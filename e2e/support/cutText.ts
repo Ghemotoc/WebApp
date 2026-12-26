@@ -148,8 +148,26 @@ async function markCuts(page: Page): Promise<FoundCut[]> {
 }
 
 /**
+ * Joins the words of an aria snapshot in reading order, without the roles before them:
+ * "- text: A keeper of a", "- mark: lighthouse" and "- text: counts" give
+ * "A keeper of a lighthouse counts".
+ *
+ * @param snapshot - the aria snapshot of a piece of plain text
+ * @returns the words a screen reader reads, one after the other
+ */
+function wordsInReadingOrder(snapshot: string): string {
+  return snapshot
+    .split('\n')
+    .map((line) => line.replace(/^\s*- [a-z]+: ("?)(.*)\1$/, '$2'))
+    .join(' ');
+}
+
+/**
  * Reads what a screen reader hears for the element that names a cut: the first line of its aria
  * snapshot ("- link \"Full title\"" or "- paragraph: Full text"), with escapes and spaces tidied.
+ * Plain text with no link, button or heading around it has no name: a screen reader reads its
+ * pieces one after the other, so a searched word marked in the middle gives several lines and
+ * they all count (a search result's blurb, S1-E5-17).
  *
  * @param page - the page
  * @param index - the cut's index
@@ -158,8 +176,12 @@ async function markCuts(page: Page): Promise<FoundCut[]> {
 async function heardName(page: Page, index: number): Promise<string> {
   const owner = page.locator(`[${nameMarker}~="${index}"]`).first();
   const snapshot = await owner.ariaSnapshot().catch(() => '');
-  const firstLine = snapshot.split('\n')[0] ?? '';
-  return firstLine.replace(/\\"/g, '"').replace(/\s+/g, ' ');
+  // The cut names itself only when nothing with a name holds it (nameOwner above).
+  const isPlainText = (await owner.getAttribute(cutMarker)) === String(index);
+  const isNamed = /^- [a-z]+ "/.test(snapshot);
+  const heard =
+    isPlainText && !isNamed ? wordsInReadingOrder(snapshot) : (snapshot.split('\n')[0] ?? '');
+  return heard.replace(/\\"/g, '"').replace(/\s+/g, ' ');
 }
 
 /**
@@ -176,7 +198,9 @@ function problemWith(cut: FoundCut, heard: string): string | null {
     const keepsMore = heard.includes(cut.text) && heard.replace(cut.text, '').trim().length > 0;
     return keepsMore ? null : `cut in code to "${cut.text.slice(0, 60)}…", name is ${heard}`;
   }
-  return heard.includes(cut.text)
+  // Spaces don't count: a marked word right before a comma is read as two pieces.
+  const withoutSpaces = (text: string) => text.replace(/\s/g, '');
+  return withoutSpaces(heard).includes(withoutSpaces(cut.text))
     ? null
     : `${cut.kind} on ${cut.element}: the name ${heard.slice(0, 80)} lacks "${cut.text.slice(0, 60)}"`;
 }
