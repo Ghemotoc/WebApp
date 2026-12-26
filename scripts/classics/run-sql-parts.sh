@@ -37,7 +37,7 @@ last_was_1102=0
 # Counted for the line at the end of the run (Quinn, 26 Dec 2026): home page checks and 1102 answers.
 home_checks=0
 answers_1102=0
-# A home page check counts only when /robots.txt answers in plain text starting with "User-agent",
+# A home page check counts only when /robots.txt answers as text/plain with a "User-agent" line,
 # which shows the site's server part runs (Quinn, 26 Dec 2026). The others are "server part off":
 # written down, not counted, and no reason to stop.
 checks_counted=0
@@ -99,12 +99,17 @@ describe_answer() {
   fi
 }
 
-# Asks /robots.txt once, with each home page check. Succeeds when its text starts with "User-agent".
+# Asks /robots.txt once, with each home page check. Succeeds when it answers as text/plain (not an
+# HTML error page) and any line of it starts with "User-agent" (the real file opens with comments).
 server_part_is_on() {
-  local robots
-  robots=$(curl --silent --location --max-time 5 "$SITE_URL/robots.txt" 2>/dev/null | head -c 200 || true)
-  robots="${robots#$'\xef\xbb\xbf'}"
-  [[ "$robots" =~ ^[[:space:]]*User-agent ]]
+  local robots type
+  robots=$(mktemp)
+  type=$(curl --silent --location --max-time 5 --output "$robots" --write-out '%{content_type}' \
+    "$SITE_URL/robots.txt" 2>/dev/null || true)
+  if [[ "$type" =~ ^text/plain ]] && LC_ALL=C grep -qE $'^(\xef\xbb\xbf)?[[:space:]]*User-agent' "$robots"; then
+    rm -f "$robots"; return 0
+  fi
+  rm -f "$robots"; return 1
 }
 
 # Opens the home page once. Succeeds when it answers with a 2xx inside the limit, the same answers
@@ -125,7 +130,7 @@ site_is_quick() {
   else
     counted=0
     checks_not_counted=$((checks_not_counted + 1))
-    echo "Home page check: server part off (/robots.txt did not start with \"User-agent\"); not counted."
+    echo "Home page check: server part off (/robots.txt not text/plain with a \"User-agent\" line); not counted."
   fi
   if [ "$code" -eq 0 ] && [[ "$status" =~ ^2[0-9][0-9]$ ]]; then
     rm -f "$headers" "$page"
