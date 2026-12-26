@@ -89,7 +89,7 @@ describe_answer() {
     | grep -oiE '(error( code)?|cf-error-code)[: ]+1[0-9]{3}' | grep -oE '1[0-9]{3}' | head -1 || true)
   last_was_1102=0
   if [ "$1" = "503" ] && { [ "${code:-}" = "1102" ] || grep -q 'error code: 1102' "$3"; }; then last_was_1102=1; fi
-  echo "Home page answer: status $1; cf-ray $(header_value "$2" cf-ray);" \
+  echo "Home page answer at $(date -u +%H:%M:%S) UTC: status $1; cf-ray $(header_value "$2" cf-ray);" \
     "server $(header_value "$2" server); retry-after $(header_value "$2" retry-after);" \
     "title \"$(printf '%s' "${title:-none}" | strip_addresses)\"; Cloudflare error code ${code:-none}."
   # The first 300 letters of a 503 page as plain text on one line (Quinn, 26 Dec 2026).
