@@ -156,6 +156,14 @@ export const aiTrainingCrawlerNames = [
 export const aiCrawlerClosedPaths = ['/s/*/'] as const;
 
 /**
+ * The later parts of the story lists ("/discover/all/classics?page=3"), closed to AI search
+ * crawlers (S1-E5-35, 26 Dec 2026). Each part asks the database for its 20 stories, about a second
+ * a time, and these crawlers open tens of thousands of pages a day. They miss nothing: the sitemap
+ * lists every story. Google and Bing may read the parts, because they go by the links.
+ */
+const laterListParts = '/*?page=';
+
+/**
  * The most robots.txt may weigh, in bytes. Google reads the first 500 KiB (512,000 bytes) and
  * ignores the rest; this leaves a little room under it, enough for about 26,000 classics at 19
  * bytes each. Past this size the classics' lines are left out, never the closing rules: see
@@ -430,8 +438,8 @@ function trainingGroup(classicChapters: string[]): string[] {
 }
 
 /**
- * The rules for AI search crawlers: everything but the private screens, writers' chapters and
- * reading lists, with each classic's chapters opened again (classicLine() writes a longer
+ * The rules for AI search crawlers: everything but the private screens, writers' chapters, the
+ * later parts of the story lists and reading lists, with each classic's chapters opened again (classicLine() writes a longer
  * rule than the one in aiCrawlerClosedPaths, so it wins).
  *
  * @param classicChapters - the classics' "Allow" lines, or none
@@ -443,6 +451,7 @@ function aiSearchGroup(classicChapters: string[], privateRules: string[]): strin
     ...aiCrawlerNames.map((name) => `User-agent: ${name}`),
     ...classicChapters,
     ...aiCrawlerClosedPaths.map((path) => `Disallow: ${path}`),
+    `Disallow: ${laterListParts}`,
     ...privateRules,
   ];
 }
