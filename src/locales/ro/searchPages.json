@@ -108,7 +108,7 @@
     "classicAuthor": {
       "worksFew": "{{count}} opere",
       "worksMany": "{{count}} de opere",
-      "titleLifeAndFact": "{{name}}: viața și {{works}} de citit gratuit",
+      "titleLifeAndFact": "{{name}}: viața, o curiozitate și {{works}} de citit gratuit",
       "titleLife": "{{name}}: viața și {{works}} de citit gratuit",
       "titleWorks": "{{name}}: {{works}} de citit gratuit online",
       "titleShort": "{{name}}: {{works}}",

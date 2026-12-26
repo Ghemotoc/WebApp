@@ -8,6 +8,8 @@ A writer has a page when this reader may open three or more of their works (Robe
 The database decides it for each reader, in `classic_author_page()`: a book hidden in the reader's
 country or rated above their age neither shows nor counts, an edition or a translation counts once,
 and a collection such as "Traditional" never has a page. The third work gives the page by itself.
+For a writer whose works are spread over languages, a person counts them and sets
+`classic_authors.works_by_hand` (S1-E5-33). Portraits sit in the `author-portraits` storage folder.
 
 - `api/authorPage.ts`: reads the page and the portrait's address.
 - `hooks/useAuthorPage.ts`: the page and the portrait; `hooks/useAuthorWorks.ts`: the other works,

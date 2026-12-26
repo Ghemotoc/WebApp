@@ -6,7 +6,7 @@
     "died": "Død",
     "wroteIn": "Skrev på"
   },
-  "yearBeforeChrist": "{{year}} f.Kr.",
+  "yearBeforeChrist": "{{year}} f.Kr.",
   "startWith": "Begynn med {{title}}",
   "inLanguage": "På {{language}}",
   "portrait": {
@@ -18,10 +18,10 @@
     "she": "Livet hennes",
     "they": "Livet",
     "unknown": "Livet",
-    "language": "Språk i biografien",
+    "language": "Språket i biografien",
     "sources": "Kilder:"
   },
-  "funFact": "Visste du at",
+  "funFact": "Visste du dette?",
   "startHere": "Begynn her",
   "startReading": "Begynn å lese",
   "works": {
@@ -31,7 +31,7 @@
     "unknown": "Andre verk",
     "filter": "Type verk",
     "showMore": "Vis {{number}} til",
-    "loadingMore": "Laster flere",
+    "loadingMore": "Laster inn flere",
     "loadFailed": "Verkene kunne ikke lastes inn. Prøv igjen."
   },
   "loadFailed": "Siden kunne ikke lastes inn. Prøv igjen.",

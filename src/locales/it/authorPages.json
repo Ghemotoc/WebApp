@@ -1,12 +1,12 @@
 {
   "facts": {
     "works": "Opere",
-    "lived": "Vissuto",
+    "lived": "Date",
     "born": "Nascita",
     "died": "Morte",
-    "wroteIn": "Scritto in"
+    "wroteIn": "Lingua"
   },
-  "yearBeforeChrist": "{{year}} a.C.",
+  "yearBeforeChrist": "{{year}} a.C.",
   "startWith": "Inizia da {{title}}",
   "inLanguage": "In {{language}}",
   "portrait": {
@@ -23,14 +23,14 @@
   },
   "funFact": "Lo sapevi?",
   "startHere": "Inizia da qui",
-  "startReading": "Inizia a leggere",
+  "startReading": "Comincia a leggere",
   "works": {
-    "he": "Le altre sue opere",
-    "she": "Le altre sue opere",
+    "he": "Le sue altre opere",
+    "she": "Le sue altre opere",
     "they": "Altre opere",
     "unknown": "Altre opere",
     "filter": "Tipo di opera",
-    "showMore": "Mostra altri {{number}}",
+    "showMore": "Mostrane altre {{number}}",
     "loadingMore": "Caricamento",
     "loadFailed": "Non è stato possibile caricare le opere. Riprova."
   },

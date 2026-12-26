@@ -1,12 +1,12 @@
 {
   "facts": {
     "works": "Werke",
-    "lived": "Gelebt",
+    "lived": "Lebensdaten",
     "born": "Geboren",
     "died": "Gestorben",
     "wroteIn": "Schrieb auf"
   },
-  "yearBeforeChrist": "{{year}} v. Chr.",
+  "yearBeforeChrist": "{{year}} v. Chr.",
   "startWith": "Beginne mit {{title}}",
   "inLanguage": "Auf {{language}}",
   "portrait": {

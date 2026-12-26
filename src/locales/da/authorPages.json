@@ -6,12 +6,12 @@
     "died": "Død",
     "wroteIn": "Skrev på"
   },
-  "yearBeforeChrist": "{{year}} f.Kr.",
+  "yearBeforeChrist": "{{year}} f.Kr.",
   "startWith": "Begynd med {{title}}",
   "inLanguage": "På {{language}}",
   "portrait": {
     "alt": "Portræt af {{name}}",
-    "publicDomain": "Offentligt domæne"
+    "publicDomain": "Fri af ophavsret"
   },
   "life": {
     "he": "Hans liv",
@@ -21,7 +21,7 @@
     "language": "Biografiens sprog",
     "sources": "Kilder:"
   },
-  "funFact": "Vidste du, at",
+  "funFact": "Vidste du det?",
   "startHere": "Begynd her",
   "startReading": "Begynd at læse",
   "works": {

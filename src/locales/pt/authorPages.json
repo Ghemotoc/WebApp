@@ -6,7 +6,7 @@
     "died": "Morte",
     "wroteIn": "Escreveu em"
   },
-  "yearBeforeChrist": "{{year}} a.C.",
+  "yearBeforeChrist": "{{year}} a.C.",
   "startWith": "Comece por {{title}}",
   "inLanguage": "Em {{language}}",
   "portrait": {
