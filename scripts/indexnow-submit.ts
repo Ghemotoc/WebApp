@@ -64,6 +64,22 @@ export function addressesIn(xml: string): SitemapAddress[] {
 }
 
 /**
+ * Reads the files a sitemap index names, and stops when it names none (S1-E1-23).
+ *
+ * Why: when the page functions are down, the plain start page answers /sitemap.xml with 200. Going
+ * on would write an empty sent log, and the next run would send every address again.
+ *
+ * @param xml - what /sitemap.xml answered
+ * @returns the files, at least one
+ * Errors: throws when the answer names no file.
+ */
+export function filesInIndex(xml: string): SitemapAddress[] {
+  const files = addressesIn(xml);
+  if (files.length === 0) throw new Error('The sitemap index names no file; nothing was sent');
+  return files;
+}
+
+/**
  * Keeps the addresses to send: every one with "all", otherwise those changed on or after a day.
  * An address without a day is sent only with "all", so a regular run doesn't resend it every time.
  *
@@ -172,10 +188,10 @@ async function fetchText(url: string): Promise<string> {
  *
  * @param origin - the site's origin
  * @returns the addresses with their days
- * Errors: throws when the index or one of its files can't be read.
+ * Errors: throws when the index or one of its files can't be read, or when the index names no file.
  */
 async function readSitemap(origin: string): Promise<SitemapAddress[]> {
-  const files = addressesIn(await fetchText(`${origin}/sitemap.xml`));
+  const files = filesInIndex(await fetchText(`${origin}/sitemap.xml`));
   const addresses: SitemapAddress[] = [];
   for (const file of files) addresses.push(...addressesIn(await fetchText(file.url)));
   return addresses;

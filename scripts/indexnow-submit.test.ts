@@ -12,6 +12,7 @@ import {
   addressesIn,
   addressesToSend,
   batchesOf,
+  filesInIndex,
   notYetSent,
   sentLogLine,
   twoDaysBefore,
@@ -38,6 +39,12 @@ describe('addressesIn', () => {
     expect(addressesIn(index)).toEqual([
       { url: 'https://example.test/sitemaps/1.xml', changedOn: null },
     ]);
+  });
+});
+
+describe('filesInIndex', () => {
+  it('stops when the site answers with a page instead of the sitemap (S1-E1-23)', () => {
+    expect(() => filesInIndex('<!doctype html><title>The site</title>')).toThrow('names no file');
   });
 });
 
