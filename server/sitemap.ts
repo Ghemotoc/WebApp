@@ -119,6 +119,10 @@ export const aiCrawlerNames = [
   'Amazonbot',
   'DuckAssistBot',
   'MistralAI-User',
+  // Reads pages for Meta AI's search answers (developers.facebook.com, Meta Web Crawlers).
+  'meta-webindexer',
+  // Builds a search index that AI agents ask (app.keenable.ai/bot).
+  'KeenableBot',
 ] as const;
 
 /**
@@ -141,6 +145,10 @@ export const aiTrainingCrawlerNames = [
   'cohere-training-data-crawler',
   'Diffbot',
   'AI2Bot',
+  // The next two say on their own pages that they collect text for training
+  // (elevenlabs.io/docs/bots, crawler.mirendil.dev/bot).
+  'ElevenlabsCrawler',
+  'MirendilBot',
 ] as const;
 
 /**

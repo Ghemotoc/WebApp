@@ -128,7 +128,13 @@ describe('robotsTxt', () => {
 
   it('lets AI search crawlers read every page search engines read but writers’ chapters (GEO-1, GEO-1b)', () => {
     const text = robotsTxt('https://example.test', 'example.test');
-    for (const crawler of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) {
+    for (const crawler of [
+      'OAI-SearchBot',
+      'Claude-SearchBot',
+      'PerplexityBot',
+      'meta-webindexer',
+      'KeenableBot',
+    ]) {
       const group = groupFor(text, crawler);
       // Closed: a writer's chapters, private screens and a space's member-only tools. Adult
       // profiles are open (an under-18's answers noindex on its own).
@@ -166,6 +172,8 @@ describe('robotsTxt', () => {
       'Google-Extended',
       'CCBot',
       'Applebot-Extended',
+      'ElevenlabsCrawler',
+      'MirendilBot',
     ]) {
       const rules = groupFor(text, crawler).filter((line) => !line.startsWith('User-agent:'));
       // /s/<story> is open (Allow: /s/ beats Disallow: /); its chapters are closed (the longer
