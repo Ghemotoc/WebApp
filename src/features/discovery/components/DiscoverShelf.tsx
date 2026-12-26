@@ -17,6 +17,7 @@ import { designsForRow, resolveCoverChoice } from '@/components/covers/automatic
 import { PlaceholderShelf } from '@/components/ui/PlaceholderShelf';
 import { Shelf } from '@/components/ui/Shelf';
 import type { ShelfToolbarPlacement } from '@/components/ui/ShelfToolbar';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { useShuffledOnce } from '@/lib/shuffle';
 
 import {
@@ -142,6 +143,8 @@ function LoadedShelf({
   const { request, cardLines, coversPerRow, isShuffled = false, isVaried = false } = shelfProps;
   const { title, eyebrow, toolbar, toolbarPlacement, anchorId, headerAction } = shelfProps;
   const frame = { title, eyebrow, toolbar, toolbarPlacement, anchorId, headerAction };
+  // The See all page opens in the address's language (S1-E5-35: a crawler follows the same link).
+  const inPageLanguage = useWebsiteLink();
   // Step 1: the row's order: this page load's shuffle, or the list's own (see isShuffled). A row
   // filled up with other languages keeps its order: the reader's own languages stay in front.
   const isFilledUp = shelf.isFilledUp === true;
@@ -154,7 +157,9 @@ function LoadedShelf({
   return (
     <Shelf
       {...frame}
-      seeAllHref={listAddress(isFilledUp ? { ...request, languageCode: everyLanguage } : request)}
+      seeAllHref={inPageLanguage(
+        listAddress(isFilledUp ? { ...request, languageCode: everyLanguage } : request),
+      )}
       totalCount={shelf.total}
       {...(coversPerRow === undefined ? {} : { coversPerRow })}
       items={storyItems(isVaried ? oneOfAKind(stories) : stories, cardLines, t, i18n.language)}

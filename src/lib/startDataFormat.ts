@@ -12,6 +12,12 @@
 /** The id of the <script type="application/json"> element that holds the answers. */
 export const START_DATA_ELEMENT_ID = 'start-data';
 
+/**
+ * The id of the <nav> element with the page's links (S1-E5-35; server/page-links.ts). index.html
+ * and src/styles/index.css keep it out of sight under this name.
+ */
+export const START_LINKS_ELEMENT_ID = 'start-links';
+
 /** The visitor's country and region with their signed tokens, as /api/signup-context answers them. */
 export interface StartCountry {
   country: string | null;

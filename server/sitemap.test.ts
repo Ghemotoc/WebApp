@@ -150,6 +150,12 @@ describe('robotsTxt', () => {
     }
   });
 
+  it('keeps AI search crawlers to the first part of a story list, search engines read them all (S1-E5-35)', () => {
+    const text = robotsTxt('https://example.test', 'example.test');
+    expect(groupFor(text, 'Claude-SearchBot')).toContain('Disallow: /*?page=');
+    expect(groupFor(text, '*')).not.toContain('Disallow: /*?page=');
+  });
+
   it('opens every classic’s chapters to AI search and training crawlers alike (GEO-1)', () => {
     const text = robotsTxt('https://example.test', 'example.test', ['amintiri-din-copilarie']);
     expect(groupFor(text, 'OAI-SearchBot')).toContain('Allow: /s/amintiri-din-copilarie/');

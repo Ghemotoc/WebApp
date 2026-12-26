@@ -5,18 +5,12 @@
  * Who calls it: StoryListPage (whether to draw the side column) and OtherLists (its rows).
  * It lives apart from the component so the component file exports components only.
  */
+import { otherListsInOrder } from '@/lib/otherListsInOrder';
+
 import type { ListKind } from '../api/storyLists';
 
 /** The lists the box can offer, in the order it offers them. */
-export const offeredLists: readonly ListKind[] = [
-  'popular',
-  'updated',
-  'completed',
-  'rising',
-  'new',
-  'shared',
-  'classics',
-];
+export const offeredLists: readonly ListKind[] = otherListsInOrder;
 
 /**
  * True for a list the box can stand beside: one named by its kind alone.

@@ -61,7 +61,8 @@
       }
       /* The page's own words stay out of sight from the first paint on: the same rule as in
          src/styles/index.css, which arrives a moment later (SPEED-2). */
-      #root > :not(div) {
+      #root > :not(div),
+      #start-links {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -212,7 +213,8 @@
         #boot-skeleton {
           display: none;
         }
-        html body #root > :not(div) {
+        html body #root > :not(div),
+        html body #start-links {
           position: static;
           width: auto;
           height: auto;

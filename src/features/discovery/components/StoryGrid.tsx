@@ -23,10 +23,10 @@ import type { ReactNode } from 'react';
 
 import { designsForRow, resolveCoverChoice } from '@/components/covers/automaticCover';
 import { Button } from '@/components/ui/Button';
+import { storiesPerPage } from '@/lib/pageNumbers';
 
 import type { ListedStory } from '../api/storyLists';
 import { useGridColumns } from '../hooks/useGridColumns';
-import { storiesPerPage } from '../hooks/useStoryList';
 import { isAdAfterStory, storiesBetweenBanners, type GridAdPlaces } from '../lib/gridAdPlaces';
 import { readCardLines } from '../lib/readCardLines';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -56,6 +56,8 @@ export interface StoryGridProps {
   cardLines?: 'reads' | 'writer';
   /** True on a ranked list in its own order (Popular, Most shared): "1", "2"… before titles. */
   isRanked?: boolean;
+  /** The first card's place in the whole list, for a ranked list opened on a later page. */
+  firstPlace?: number;
 }
 
 /**
@@ -90,6 +92,7 @@ export function StoryGrid({
   ad,
   cardLines = 'reads',
   isRanked = false,
+  firstPlace = 1,
 }: StoryGridProps) {
   const { t, i18n } = useDiscoveryTranslation();
   const covers = designsForRow(stories);
@@ -110,7 +113,7 @@ export function StoryGrid({
                 cover={covers[index] ?? resolveCoverChoice(story)}
                 {...readCardLines(story, cardLines, t, i18n.language)}
                 pillSet="languages"
-                rank={isRanked ? storyNumber : undefined}
+                rank={isRanked ? firstPlace + index : undefined}
               />
             </li>,
             hasAdAfter && (

@@ -45,6 +45,7 @@
  *   the space is fully public).
  * GET /discover and GET /forums (server/app-page-head.ts, SEO-FIX-2: the two pages' search and share
  *   tags, from the locale files).
+ * GET /discover/all/<list> (server/shelf-list-head.ts, S1-E5-35).
  * GET /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood> and a saved
  *   search, /discover/<a>/<b>[/<c>] (server/list-page-head.ts, SEO-FIX-5, SEO-FIX-6, MOODS-3 and
  *   SAVED-1: a list's search tags and first HTML, made from the database).
@@ -96,6 +97,7 @@ import { fetchOpenLanguages } from './open-languages.ts';
 import { askedPreviewLanguage } from './preview-language.ts';
 import { withPageSearchOverride } from './page-search-override.ts';
 import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
+import { handleShelfList, parseShelfListAddress } from './shelf-list-head.ts';
 import {
   fetchSampleAtlasHead,
   handleSampleAtlasPage,
@@ -350,6 +352,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
 
 /**
  * The answer for Discover, the forums' list or the contact page (server/app-page-head.ts), a
+ * named list (server/shelf-list-head.ts), a
  * category or tag page (server/list-page-head.ts), a classic writer's page (server/author-head.ts)
  * or a legal page (server/legal-head.ts), as on
  * Cloudflare (SEO-FIX-2, SEO-FIX-5).
@@ -369,6 +372,10 @@ function appOrListOrLegalAnswer(
   const findOpenLanguages = () => fetchOpenLanguages(settings);
   if (parseAppPageAddress(pathname) !== null) {
     return handleAppPage(request, { fetchIndexHtml, findOpenLanguages });
+  }
+  // A named list such as /discover/all/classics (S1-E5-35).
+  if (parseShelfListAddress(pathname) !== null) {
+    return handleShelfList(request, { fetchIndexHtml, findOpenLanguages });
   }
   if (parseListPageAddress(pathname) !== null) {
     return handleListPage(request, {
@@ -447,6 +454,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   parseProfileAddress,
   parseSpaceAddress,
   parseAppPageAddress,
+  parseShelfListAddress,
   parseListPageAddress,
   parseLegalAddress,
   parseJoinAddress,
@@ -468,7 +476,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  * @param url - the request's address
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
  *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood>,
- *   a saved search such as /discover/poetry/sad (SAVED-1)
+ *   a saved search such as /discover/poetry/sad (SAVED-1), /discover/all/<list> (S1-E5-35)
  *   (each also under /ro and every other language, LANG-2, S1-E18-02) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), /search, /series/<slug> and /s/<story>/atlas/<area>
  *   (FOOTER-SEO-1), / and /help/<address>, and for the

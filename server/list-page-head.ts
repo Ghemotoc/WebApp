@@ -70,6 +70,8 @@ import {
 import { listPageDataTag } from './list-page-data.ts';
 import { fetchSavedSearchAnswer } from './saved-search-head.ts';
 import { nameInLanguage, namesFrom, type NamesByLanguage } from '../src/lib/namesByLanguage.ts';
+import { pageAddress, pageFromSearch } from '../src/lib/pageNumbers.ts';
+import { titleOfListPart } from './list-part-title.ts';
 import { pageTextsIn } from './page-texts.ts';
 import {
   appPageAddressOf,
@@ -657,7 +659,8 @@ export async function handleListPage(request: Request, host: ListPageHeadHost): 
     });
   }
   // Step 5: the tags, the title and the words.
-  const answer = { origin: url.origin, status: page.status, headers, openLanguages };
+  const part = pageFromSearch(url.searchParams) ?? 1;
+  const answer = { origin: url.origin, status: page.status, headers, openLanguages, part };
   return listPageResponse(html, head, answer);
 }
 
@@ -666,7 +669,8 @@ export async function handleListPage(request: Request, host: ListPageHeadHost): 
  *
  * @param html - the app's index.html
  * @param head - the list's head
- * @param page - the site's origin, the answer's status, its headers and the open languages
+ * @param page - the site's origin, the answer's status, its headers, the open languages and
+ *   the part of the list the address names ("?page=3", S1-E5-35)
  * @returns the answer
  */
 function listPageResponse(
@@ -677,18 +681,24 @@ function listPageResponse(
     status: number;
     headers: Headers;
     openLanguages: readonly AppPageLanguage[];
+    part: number;
   },
 ): Response {
   const siteName = siteNameOf(html);
-  const website = listWebsiteHead(head, siteName);
+  const listHead = listWebsiteHead(head, siteName);
+  const partTitle = titleOfListPart(listHead.title, page.part, head.language);
+  const website = { ...listHead, title: partTitle, tabTitle: partTitle };
   if (website.isHidden) page.headers.set('X-Robots-Tag', 'noindex');
   // LANG-2: the page names itself canonical in its own language and links its other languages.
+  // S1-E5-35: so does a later part of the list, which has no copy with the same stories elsewhere.
   const path = listPagePath(head);
   const tags = websiteHeadTags(website, {
-    url: `${page.origin}${appPagePathIn(head.language, path)}`,
+    url: `${page.origin}${pageAddress(appPagePathIn(head.language, path), page.part)}`,
     siteName,
     origin: page.origin,
-    alternates: appPageAlternates(page.origin, path, page.openLanguages),
+    ...(page.part === 1
+      ? { alternates: appPageAlternates(page.origin, path, page.openLanguages) }
+      : {}),
   });
   // "Poezie · De citit gratuit, capitol cu capitol · SiteName" (SEO-FIX-4's 50 to 60 rule).
   const title = documentTitleOf(website, siteName, searchTitleExtras(head.kind, website.language));

@@ -5,9 +5,12 @@
  * Why: startDataFor() (server/start-data.ts) reads what the first screen will ask, 7 to 17 reads a
  * page. For a person the total stays the same, because the browser then asks for none of them. Two
  * cases would only add work for the database:
- * 1. Robots read the page and never run the app, so nobody would use the answers.
+ * 1. Robots read the page and never run the app, so nobody would use the answers. They still need
+ *    the links to the page's stories (S1-E5-35), so for them only the lists of stories are read.
  * 2. A slow database answers too late, and the browser then asks the same questions again. So after
- *    a page whose reads were mostly late, this server makes none for a minute.
+ *    a page whose reads were mostly late, this server makes none for a minute. A robot's late reads
+ *    stop the reads for robots only: a busy crawler must not slow down a person's first page
+ *    (S1-E5-35, TECHNOLOGY). A person's late reads stop both, since the database is then slow.
  * In both cases the page goes out with its own title and words, and the app asks for the rest.
  * Who calls it: server/start-data.ts. What it calls: nothing.
  */
@@ -23,10 +26,10 @@ const robotNames =
 const REST_MILLISECONDS = 60_000;
 
 /**
- * Until when this server rests (milliseconds, Date.now()). Each Cloudflare server keeps its own,
- * so a slow database is noticed by each of them separately.
+ * Until when this server rests (milliseconds, Date.now()): once for everyone, once for robots
+ * alone. Each Cloudflare server keeps its own, so a slow database is noticed by each separately.
  */
-let restsUntil = 0;
+const restsUntil = { everyone: 0, robots: 0 };
 
 /**
  * Says whether a request comes from a browser that opens the page to show it.
@@ -42,28 +45,42 @@ function isBrowserOpeningPage(request: Request): boolean {
   return request.headers.get('Sec-Fetch-Dest') === 'document';
 }
 
+/** What the server reads for a page: its whole first screen, its links only, or nothing. */
+export type ReadAhead = 'first-screen' | 'links' | 'nothing';
+
 /**
- * Says whether the server should make the first screen's reads for this page.
+ * Says what the server should read for this page before the app starts.
  *
  * @param request - the page's request
- * @returns true for a browser opening a page while the database answers in time
+ * @returns "first-screen" for a browser opening a page; "links" for everyone else, a crawler first
+ *   of all; "nothing" while the database is slow
  */
-export function shouldReadAhead(request: Request): boolean {
-  return Date.now() >= restsUntil && isBrowserOpeningPage(request);
+export function readAheadFor(request: Request): ReadAhead {
+  const now = Date.now();
+  if (now < restsUntil.everyone) return 'nothing';
+  if (isBrowserOpeningPage(request)) return 'first-screen';
+  return now < restsUntil.robots ? 'nothing' : 'links';
 }
 
 /**
  * Notes how a page's reads went, and starts the rest when half or more were late or failed.
  *
+ * @param readFor - whose page it was: a person's first screen or a robot's links
  * @param asked - how many reads the page made
- * @param answered - how many of them were answered in time
+ * @param inTime - how many of them were answered in time
  */
-export function noteReadsAhead(asked: number, answered: number): void {
-  const missing = asked - answered;
-  if (asked > 0 && missing * 2 >= asked) restsUntil = Date.now() + REST_MILLISECONDS;
+export function noteReadsAhead(
+  readFor: 'first-screen' | 'links',
+  asked: number,
+  inTime: number,
+): void {
+  const missing = asked - inTime;
+  if (asked === 0 || missing * 2 < asked) return;
+  restsUntil[readFor === 'links' ? 'robots' : 'everyone'] = Date.now() + REST_MILLISECONDS;
 }
 
 /** For unit tests only: ends the rest, so one test's slow database doesn't reach the next. */
 export function resetReadsAheadForTests(): void {
-  restsUntil = 0;
+  restsUntil.everyone = 0;
+  restsUntil.robots = 0;
 }

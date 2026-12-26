@@ -13,14 +13,13 @@ import { useId } from 'react';
 import { Link } from 'react-router';
 
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
+import { otherListsShown } from '@/lib/otherListsInOrder';
 
 import type { ListKind } from '../api/storyLists';
 import { listAddress, plainList } from '../lib/listAddresses';
 import { offeredLists } from '../lib/otherLists';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
-
-/** How many rows the box shows (board A05 draws three). */
-const rowsShown = 3;
 
 /**
  * One row: the list's title, its short line and a chevron, all one link.
@@ -30,10 +29,12 @@ const rowsShown = 3;
  */
 function OtherListRow({ kind }: { kind: ListKind }) {
   const { t } = useDiscoveryTranslation();
+  // The list opens in the address's language (S1-E5-35).
+  const inPageLanguage = useWebsiteLink();
   return (
     <li className="border-b border-border">
       <Link
-        to={listAddress(plainList(kind))}
+        to={inPageLanguage(listAddress(plainList(kind)))}
         className="flex min-h-14 items-center gap-3 px-1 py-3 text-ink no-underline"
       >
         <span className="flex min-w-0 flex-1 flex-col">
@@ -59,7 +60,7 @@ function OtherListRow({ kind }: { kind: ListKind }) {
 export function OtherLists({ currentKind }: { currentKind: ListKind }) {
   const { t } = useDiscoveryTranslation();
   const headingId = useId();
-  const kinds = offeredLists.filter((kind) => kind !== currentKind).slice(0, rowsShown);
+  const kinds = offeredLists.filter((kind) => kind !== currentKind).slice(0, otherListsShown);
   return (
     <section aria-labelledby={headingId} className="rounded-card border border-border bg-paper p-6">
       <h2 id={headingId} className="m-0 mb-3 type-subheading text-ink-heading">
