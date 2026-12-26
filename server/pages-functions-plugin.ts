@@ -53,7 +53,7 @@
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
  * and share tags, the same way; the country is LOCAL_FAKE_COUNTRY or the X-Fake-Country header).
  * GET /sitemap.xml and GET /robots.txt (server/sitemap.ts, S1-E11-38), from the local Supabase.
- * GET /search, /series/<slug> and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
+ * GET /search, /series/<slug>, /authors/<slug> (S1-E5-17) and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
  *   server/series-head.ts and server/sample-atlas-head.ts, FOOTER-SEO-1: their titles and
  *   descriptions, the series and plans read from the local Supabase).
  * Stand-ins:
@@ -102,6 +102,7 @@ import {
   parseSampleAtlasAddress,
 } from './sample-atlas-head.ts';
 import { handleSearchPage, isSearchPageAddress } from './search-page-head.ts';
+import { fetchAuthorHead, handleAuthorPage, parseAuthorAddress } from './author-head.ts';
 import { fetchSeriesHead, handleSeriesPage, parseSeriesAddress } from './series-head.ts';
 import { fetchLegalHead, handleLegalPage, parseLegalAddress } from './legal-head.ts';
 import { fetchBookContents } from './book-contents-html.ts';
@@ -349,7 +350,8 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
 
 /**
  * The answer for Discover, the forums' list or the contact page (server/app-page-head.ts), a
- * category or tag page (server/list-page-head.ts) or a legal page (server/legal-head.ts), as on
+ * category or tag page (server/list-page-head.ts), a classic writer's page (server/author-head.ts)
+ * or a legal page (server/legal-head.ts), as on
  * Cloudflare (SEO-FIX-2, SEO-FIX-5).
  *
  * @param request - the incoming GET request
@@ -372,6 +374,14 @@ function appOrListOrLegalAnswer(
     return handleListPage(request, {
       fetchIndexHtml,
       findHead: (address) => fetchListPageHead(settings, address),
+      findOpenLanguages,
+    });
+  }
+  // The page of a classic writer (S1-E5-17).
+  if (parseAuthorAddress(pathname) !== null) {
+    return handleAuthorPage(request, {
+      fetchIndexHtml,
+      findHead: (slug, language) => fetchAuthorHead(settings, slug, language),
       findOpenLanguages,
     });
   }
@@ -444,6 +454,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   // FOOTER-SEO-1: Search, a series and a story's shared plan.
   (pathname: string) => (isSearchPageAddress(pathname) ? pathname : null),
   parseSeriesAddress,
+  parseAuthorAddress,
   parseSampleAtlasAddress,
   // GEO-1: /llms.txt reads index.html for the site's name, so it shares this handler.
   (pathname: string) => (pathname === '/llms.txt' ? pathname : null),

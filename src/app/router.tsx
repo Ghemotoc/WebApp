@@ -750,6 +750,15 @@ const appPageRoutes: RouteObject[] = [
           return { Component: PromptsPage };
         },
       },
+      // The page of a classic writer with three works or more (S1-E5-17). Anyone can read it.
+      {
+        path: '/authors/:authorSlug',
+        HydrateFallback: PageFallback,
+        lazy: async () => {
+          const { AuthorPage } = await import('@/features/authors/components/AuthorPage');
+          return { Component: AuthorPage };
+        },
+      },
     ]),
   },
   // Someone's library, from their profile, when they let the reader see it (S1-E13-01), and every

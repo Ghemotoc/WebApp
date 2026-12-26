@@ -10,8 +10,9 @@
  * --destructive. The word always carries the state, so colour is never the only cue.
  * Filter chips and a writer's rank pill are not meta lines and stay as they are.
  * Who uses it: the drawn pages, as CALM-5 and CALM-7 rebuild them (InfoPill stays on the pages that
- * are not drawn yet). What it calls: nothing.
+ * are not drawn yet). What it calls: React Router's Link for a fact that leads somewhere.
  */
+import { Link } from 'react-router';
 
 /** How a fact is drawn: a plain fact, a state, a deadline or an urgent safety item. */
 export type MetaFactKind = 'fact' | 'state' | 'deadline' | 'urgent';
@@ -22,6 +23,8 @@ export interface MetaFact {
   text: string;
   /** How it is drawn; a plain fact when left out. */
   kind?: MetaFactKind;
+  /** Where the words lead: a classic writer's name opens the writer's page (S1-E5-17). */
+  to?: string;
 }
 
 /** What the line needs. */
@@ -59,7 +62,17 @@ export function MetaLine({ facts, className, label }: MetaLineProps) {
     <ul aria-label={label} className={`meta-line ${className ?? ''}`.trim()}>
       {shownFacts.map((fact, index) => (
         <li key={`${index}-${fact.text}`} className={factClasses[fact.kind ?? 'fact']}>
-          {fact.text}
+          {fact.to === undefined ? (
+            fact.text
+          ) : (
+            // Above a row that is one link from edge to edge (StoryResultRow).
+            <Link
+              to={fact.to}
+              className="hit-target relative z-10 wrap-anywhere underline underline-offset-3"
+            >
+              {fact.text}
+            </Link>
+          )}
         </li>
       ))}
     </ul>

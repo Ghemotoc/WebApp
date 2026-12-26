@@ -11,7 +11,8 @@
  * browser tab and the search result agree.
  * Where the words live: src/locales/<language>/searchPages.json (plainPages), a website-only locale file (search
  * text never reaches the apps). Both languages are read here, so the server needs no i18next.
- * Who calls it: the three server head files above and the two screens.
+ * S1-E5-17 adds the pages of classic writers (server/author-head.ts, AuthorPage).
+ * Who calls it: the server head files above and the screens.
  * What it calls: fitSearchTitle (src/lib/searchTitle.ts) for the 60-character rule and
  * otherLanguageTexts.ts for the languages besides these two.
  */
@@ -19,6 +20,7 @@ import englishSearchPages from '../locales/en/searchPages.json';
 import romanianSearchPages from '../locales/ro/searchPages.json';
 import { textsInLanguage } from './otherLanguageTexts';
 import { firstTitleThatFits, fitSearchTitle } from './searchTitle';
+import { wholeNumberWords } from './whole-number';
 
 /** A page's search words: the full <title> and the description. */
 export interface PageHeadWords {
@@ -141,5 +143,59 @@ export function sampleAtlasPageHeadWords(
     ]),
     description: fillPageHeadWords(words.description, values),
     heading: fillPageHeadWords(words.title, values),
+  };
+}
+
+/** What a classic writer's words need to know (S1-E5-17). */
+export interface ClassicAuthorHeadFacts {
+  name: string;
+  /** How many different works a reader finds on the page. */
+  worksCount: number;
+  /** The title of the work to start with. */
+  bestTitle: string;
+  hasBiography: boolean;
+  hasFunFact: boolean;
+  /** False for a writer who is alive, or whose year of death nobody knows. */
+  isKnownDead: boolean;
+}
+
+/** The longest description search results show in full. */
+const longestDescription = 155;
+
+/**
+ * The words of a classic writer's page (/authors/<slug>).
+ *
+ * They promise only what the page has: the life when there is a biography, the fun fact when there
+ * is one (Robert, 22 Dec 2026: "Ion Creangă: life, fun fact and 15 works to read free").
+ *
+ * @param language - the page's language
+ * @param facts - the writer's name, works and which texts exist
+ * @returns the title, the description and the name as the heading
+ */
+export function classicAuthorPageHeadWords(
+  language: string,
+  facts: ClassicAuthorHeadFacts,
+): PageHeadWords {
+  const words = wordsFor(language).classicAuthor;
+  // Step 1: "15 works"; Romanian says "15 opere" but "20 de opere".
+  const isFew = new Intl.PluralRules(language).select(facts.worksCount) === 'few';
+  const count = wholeNumberWords(facts.worksCount, language);
+  const works = fillPageHeadWords(isFew ? words.worksFew : words.worksMany, { count });
+  const values = { name: facts.name, works, best: facts.bestTitle };
+  // Step 2: the titles the page can keep, the fullest first.
+  const titles = [
+    ...(facts.hasBiography && facts.hasFunFact ? [words.titleLifeAndFact] : []),
+    ...(facts.hasBiography ? [words.titleLife] : []),
+    words.titleWorks,
+    words.titleShort,
+  ];
+  // Step 3: the description, with the work to start with when there is room for it.
+  const life = facts.isKnownDead ? words.descriptionLife : words.descriptionLiving;
+  const sentence = fillPageHeadWords(facts.hasBiography ? life : words.descriptionWorks, values);
+  const withBest = `${sentence} ${fillPageHeadWords(words.startWith, values)}`;
+  return {
+    title: firstTitleThatFits(titles.map((title) => fillPageHeadWords(title, values))),
+    description: withBest.length <= longestDescription ? withBest : sentence,
+    heading: facts.name,
   };
 }

@@ -50,6 +50,8 @@ const openPathPrefixes = [
   // Read: Discover, its See all lists, and a story's page and chapters (the preview only).
   '/discover',
   '/s/',
+  // The pages of classic writers (S1-E5-17).
+  '/authors/',
   // GROWTH-3: profiles (with their stories, bookshelves and library when shared) and one public
   // reading list.
   '/u/',

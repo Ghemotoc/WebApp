@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Verk",
+    "lived": "Levde",
+    "born": "Född",
+    "died": "Död",
+    "wroteIn": "Skrev på"
+  },
+  "yearBeforeChrist": "{{year}} f.Kr.",
+  "startWith": "Börja med {{title}}",
+  "inLanguage": "På {{language}}",
+  "portrait": {
+    "alt": "Porträtt av {{name}}",
+    "publicDomain": "Public domain"
+  },
+  "life": {
+    "he": "Hans liv",
+    "she": "Hennes liv",
+    "they": "Livet",
+    "unknown": "Livet",
+    "language": "Biografins språk",
+    "sources": "Källor:"
+  },
+  "funFact": "Visste du att",
+  "startHere": "Börja här",
+  "startReading": "Börja läsa",
+  "works": {
+    "he": "Hans andra verk",
+    "she": "Hennes andra verk",
+    "they": "Andra verk",
+    "unknown": "Andra verk",
+    "filter": "Typ av verk",
+    "showMore": "Visa {{number}} till",
+    "loadingMore": "Laddar fler",
+    "loadFailed": "Verken kunde inte laddas. Försök igen."
+  },
+  "loadFailed": "Sidan kunde inte laddas. Försök igen.",
+  "kinds": {
+    "novel": "Roman",
+    "short_story": "Novell",
+    "fairy_tale": "Saga",
+    "poem": "Dikt",
+    "play": "Pjäs",
+    "essay": "Essä",
+    "anthem": "Hymn"
+  },
+  "kindGroups": {
+    "novel": "Romaner",
+    "short_story": "Noveller",
+    "fairy_tale": "Sagor",
+    "poem": "Dikter",
+    "play": "Pjäser",
+    "essay": "Essäer",
+    "anthem": "Hymner"
+  }
+}

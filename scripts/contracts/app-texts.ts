@@ -40,6 +40,7 @@ const numberingLanguage = 'en';
  */
 export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
+  'authorPages',
   'canva',
   'design',
   'email',

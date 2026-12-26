@@ -23,6 +23,7 @@ import { fetchWebsiteHead, fetchWebsiteMarkets, handleWebsitePage } from './webs
 
 /** The page files whose reads a visitor waits for. */
 const pageFiles = [
+  'author-head',
   'book-contents-html',
   'chapter-text-html',
   'guide-head',

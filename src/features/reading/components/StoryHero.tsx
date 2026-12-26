@@ -22,6 +22,7 @@ import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { StorySeriesLine } from '@/features/atlas/components/StorySeriesLine';
+import { authorPagePath } from '@/features/authors/lib/authorAddress';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { useFollow } from '@/features/people/hooks/useFollow';
@@ -59,8 +60,27 @@ function titleTypeClasses(title: string): string {
 }
 
 /**
+ * A classic author's name: a link to the author's page, or plain text without one (S1-E5-17).
+ *
+ * @returns the name
+ */
+function ClassicAuthorName({ name, pageSlug }: { name: string; pageSlug?: string | null }) {
+  if (pageSlug == null)
+    return <span className="min-w-0 font-semibold wrap-anywhere text-ink">{name}</span>;
+  return (
+    <Link
+      to={authorPagePath(pageSlug)}
+      className="hit-target min-w-0 font-semibold wrap-anywhere text-ink underline underline-offset-3"
+    >
+      {name}
+    </Link>
+  );
+}
+
+/**
  * The writer's row (kit `.shero .who`): face, name, followers and Follow; for a classic, the
- * author's name alone (no account, S1-E5-06) and "Translated by Gertrude Bell" (board B21).
+ * author's name, a link to the author's page when there is one (no account, S1-E5-06), and
+ * "Translated by Gertrude Bell" (board B21).
  *
  * @returns the row
  */
@@ -73,7 +93,7 @@ function WriterRow({ story }: { story: StoryPageData }) {
     const translator = writer.classicAuthor.translatorName;
     return (
       <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-semibold text-ink">{writer.displayName}</span>
+        <ClassicAuthorName name={writer.displayName} pageSlug={writer.classicAuthor.pageSlug} />
         {translator !== null && (
           <span className="type-meta text-ink-muted">
             {t('storyPage.classicTranslatedBy', { name: translator })}

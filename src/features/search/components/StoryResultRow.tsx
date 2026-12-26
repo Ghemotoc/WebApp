@@ -6,7 +6,8 @@
  * for a story still being written with no new chapter this week), then the blurb, its matches
  * marked too.
  *
- * The whole row is one link to the story page, so it is one stop for the keyboard. The cover is
+ * The title's link covers the whole row, so the row opens the story page and is one stop for the
+ * keyboard. A classic writer with a page gets a second link, on the name (S1-E5-17). The cover is
  * decorative because the title sits right beside it as text (DoD covers).
  * Who uses it: StoryRows (SearchStoriesTab). What it calls: StoryCoverArt and DrawnCover for the
  * cover, MarkedText for the matches and Intl.RelativeTimeFormat for the day words.
@@ -19,6 +20,7 @@ import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
+import { authorPagePath } from '@/features/authors/lib/authorAddress';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import { useSearchTranslation } from '../registerSearchTranslations';
@@ -88,7 +90,14 @@ function storyFacts(
   tWriting: TFunction<'writing'>,
   language: string,
 ): MetaFact[] {
-  const facts: MetaFact[] = [{ text: story.writer.displayName }];
+  // A classic writer's name leads to the writer's page, when there is one (S1-E5-17).
+  const authorSlug = story.classicAuthorSlug ?? null;
+  const facts: MetaFact[] = [
+    {
+      text: story.writer.displayName,
+      to: authorSlug === null ? undefined : authorPagePath(authorSlug),
+    },
+  ];
   facts.push({
     text: tWriting(`categories.${story.categorySlug}`, { defaultValue: story.categorySlug }),
   });
@@ -126,10 +135,7 @@ export function StoryResultRow({ story, cover, term }: StoryResultRowProps) {
   const { t: tWriting } = useTranslation('writing');
   return (
     <li className="border-b border-border">
-      <Link
-        to={`/s/${story.slug}`}
-        className="flex items-start gap-6 py-5 text-ink-muted no-underline hover:bg-tint"
-      >
+      <div className="relative flex items-start gap-6 py-5 text-ink-muted hover:bg-tint">
         <StoryCoverArt
           story={story}
           className="w-24 shrink-0"
@@ -144,9 +150,12 @@ export function StoryResultRow({ story, cover, term }: StoryResultRowProps) {
           }
         />
         <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="type-subheading break-words text-ink-heading">
+          <Link
+            to={`/s/${story.slug}`}
+            className="type-subheading break-words text-ink-heading no-underline after:absolute after:inset-0 after:content-['']"
+          >
             <MarkedText text={story.title} term={term} />
-          </span>
+          </Link>
           <MetaLine facts={storyFacts(story, t, tWriting, i18n.language)} />
           <span className="mt-1 type-meta font-semibold text-ink-heading">
             {stateLine(story, t, i18n.language)}
@@ -157,7 +166,7 @@ export function StoryResultRow({ story, cover, term }: StoryResultRowProps) {
             </span>
           )}
         </span>
-      </Link>
+      </div>
     </li>
   );
 }

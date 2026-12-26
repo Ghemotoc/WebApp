@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Obras",
+    "lived": "Viveu",
+    "born": "Nascimento",
+    "died": "Morte",
+    "wroteIn": "Escreveu em"
+  },
+  "yearBeforeChrist": "{{year}} a.C.",
+  "startWith": "Comece por {{title}}",
+  "inLanguage": "Em {{language}}",
+  "portrait": {
+    "alt": "Retrato de {{name}}",
+    "publicDomain": "Domínio público"
+  },
+  "life": {
+    "he": "A vida dele",
+    "she": "A vida dela",
+    "they": "A vida",
+    "unknown": "A vida",
+    "language": "Idioma da biografia",
+    "sources": "Fontes:"
+  },
+  "funFact": "Você sabia?",
+  "startHere": "Comece por aqui",
+  "startReading": "Começar a ler",
+  "works": {
+    "he": "Outras obras dele",
+    "she": "Outras obras dela",
+    "they": "Outras obras",
+    "unknown": "Outras obras",
+    "filter": "Tipo de obra",
+    "showMore": "Mostrar mais {{number}}",
+    "loadingMore": "Carregando mais",
+    "loadFailed": "Não foi possível carregar as obras. Tente de novo."
+  },
+  "loadFailed": "Não foi possível carregar a página. Tente de novo.",
+  "kinds": {
+    "novel": "Romance",
+    "short_story": "Conto",
+    "fairy_tale": "Conto de fadas",
+    "poem": "Poema",
+    "play": "Peça de teatro",
+    "essay": "Ensaio",
+    "anthem": "Hino"
+  },
+  "kindGroups": {
+    "novel": "Romances",
+    "short_story": "Contos",
+    "fairy_tale": "Contos de fadas",
+    "poem": "Poemas",
+    "play": "Peças de teatro",
+    "essay": "Ensaios",
+    "anthem": "Hinos"
+  }
+}

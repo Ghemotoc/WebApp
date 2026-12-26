@@ -121,6 +121,8 @@ const pagePatterns: ReadonlyArray<readonly [RegExp, FooterPageKey]> = [
   // A story's shared plan (S1-E17-33); a story's other pages are answered before this list.
   [/^\/s\/[^/]+\/atlas\//, 'sampleAtlas'],
   [/^\/hub\//, 'hub'],
+  // The page of a classic writer (S1-E5-17).
+  [/^\/authors\/[^/]+/, 'classics'],
   [/^\/discover\/(c|t|g|m|all)\/[^/]+$/, 'list'],
   [/^\/discover\/[^/]+\/[^/]+(\/[^/]+)?$/, 'savedSearch'],
   [/^\/guides\/.+/, 'guide'],

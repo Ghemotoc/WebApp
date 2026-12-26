@@ -104,6 +104,18 @@
       "title": "{{title}}: characters, places and story map",
       "titleShort": "{{title}} · Story Atlas",
       "description": "The characters, places and connections in {{title}} by {{author}}, mapped in the Story Atlas. Read the full book free online on {{productName}}."
+    },
+    "classicAuthor": {
+      "worksFew": "{{count}} works",
+      "worksMany": "{{count}} works",
+      "titleLifeAndFact": "{{name}}: life, fun fact and {{works}} to read free",
+      "titleLife": "{{name}}: life and {{works}} to read free",
+      "titleWorks": "{{name}}: {{works}} to read free online",
+      "titleShort": "{{name}}: {{works}}",
+      "descriptionLife": "Who was {{name}}? Read a short life with its sources, then {{works}} free online with no download.",
+      "descriptionLiving": "Who is {{name}}? Read a short life with its sources, then {{works}} free online with no download.",
+      "descriptionWorks": "Read {{works}} by {{name}} free online with no download, each from the first page.",
+      "startWith": "Start with {{best}}."
     }
   }
 }

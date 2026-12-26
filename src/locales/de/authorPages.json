@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Werke",
+    "lived": "Gelebt",
+    "born": "Geboren",
+    "died": "Gestorben",
+    "wroteIn": "Schrieb auf"
+  },
+  "yearBeforeChrist": "{{year}} v. Chr.",
+  "startWith": "Beginne mit {{title}}",
+  "inLanguage": "Auf {{language}}",
+  "portrait": {
+    "alt": "Porträt von {{name}}",
+    "publicDomain": "Gemeinfrei"
+  },
+  "life": {
+    "he": "Sein Leben",
+    "she": "Ihr Leben",
+    "they": "Das Leben",
+    "unknown": "Das Leben",
+    "language": "Sprache der Biografie",
+    "sources": "Quellen:"
+  },
+  "funFact": "Schon gewusst?",
+  "startHere": "Beginne hier",
+  "startReading": "Jetzt lesen",
+  "works": {
+    "he": "Seine anderen Werke",
+    "she": "Ihre anderen Werke",
+    "they": "Andere Werke",
+    "unknown": "Andere Werke",
+    "filter": "Art des Werks",
+    "showMore": "{{number}} weitere anzeigen",
+    "loadingMore": "Weitere werden geladen",
+    "loadFailed": "Die Werke konnten nicht geladen werden. Versuch es noch einmal."
+  },
+  "loadFailed": "Die Seite konnte nicht geladen werden. Versuch es noch einmal.",
+  "kinds": {
+    "novel": "Roman",
+    "short_story": "Kurzgeschichte",
+    "fairy_tale": "Märchen",
+    "poem": "Gedicht",
+    "play": "Theaterstück",
+    "essay": "Essay",
+    "anthem": "Hymne"
+  },
+  "kindGroups": {
+    "novel": "Romane",
+    "short_story": "Kurzgeschichten",
+    "fairy_tale": "Märchen",
+    "poem": "Gedichte",
+    "play": "Theaterstücke",
+    "essay": "Essays",
+    "anthem": "Hymnen"
+  }
+}

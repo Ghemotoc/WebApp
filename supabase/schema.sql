@@ -27456,18 +27456,24 @@ COMMENT ON FUNCTION "public"."classic_author_free_slug"("author_name" "text", "d
 
 
 
-CREATE OR REPLACE FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") RETURNS "text"
-    LANGUAGE "sql" IMMUTABLE
+CREATE OR REPLACE FUNCTION "public"."classic_author_has_page"("target_author_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select coalesce(views ->> page_language, views ->> 'en');
+  select coalesce((
+    select kept.lowest_rating is not null and public.rating_allows(kept.lowest_rating)
+    from public.classic_author_totals as kept
+    where kept.author_id = target_author_id
+      and kept.country_code in ('', coalesce(public.viewer_country(), ''))
+    order by kept.country_code desc
+    limit 1), false);
 $$;
 
 
-ALTER FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."classic_author_has_page"("target_author_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") IS 'Internal: an author page line in the page''s language, falling back to English (AUTHOR-1a).';
+COMMENT ON FUNCTION "public"."classic_author_has_page"("target_author_id" "uuid") IS 'Internal: whether this reader finds a page for a classic writer, by country and age, from the kept lines (S1-E5-17).';
 
 
 
@@ -27493,7 +27499,23 @@ COMMENT ON FUNCTION "public"."classic_author_merged"("merged_author_id" "uuid", 
 
 
 
-CREATE OR REPLACE FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text" DEFAULT 'en'::"text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."classic_author_name_is_collection"("author_name" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select author_name ~* '^(unknown|various|traditional|anonymous|anon\.|folk|necunoscut|anonim|diverși|popular)\M'
+    or author_name ~* '\mscripture\M';
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_name_is_collection"("author_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_name_is_collection"("author_name" "text") IS 'Internal: whether a classic writer''s name stands for a tradition or several people, so it gets no page (S1-E5-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_page"("author_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -27501,6 +27523,7 @@ declare
   author public.classic_authors;
   moved_to text;
   shown_ids uuid[];
+  works_total integer;
   best_id uuid;
 begin
   -- Step 1: the author by address, or the address it moved to.
@@ -27512,10 +27535,16 @@ begin
     where old_slugs.slug = lower(btrim(author_slug));
     return case when moved_to is not null then jsonb_build_object('moved_to', moved_to) end;
   end if;
+  -- S1-E5-17: a collection ("Traditional") is not a writer, so it has no page.
+  if author.is_collection then
+    return null;
+  end if;
   -- Step 2: the works this reader may open, one edition each (listed_stories() applies every rule).
   shown_ids := array(select listed.id
                      from public.listed_stories('classic_author', author.id::text, null, null, null) as listed);
-  if cardinality(shown_ids) = 0 then
+  -- S1-E5-17 (Robert, 26 Dec 2026): a page only from three works, counted for this reader.
+  works_total := public.classic_works_count(shown_ids);
+  if works_total < public.classic_author_page_minimum() then
     return null;
   end if;
   -- Step 3: "Start with": staff's pick when this reader may open it, else the most read work.
@@ -27527,24 +27556,25 @@ begin
   limit 1;
   -- Step 4: the page.
   return jsonb_build_object(
+    -- The key of the list of works, browse_stories('classic_author', id). An author isn't a member,
+    -- so this is no user ID.
+    'id', author.id,
     'slug', author.slug,
     'name', author.name,
-    'is_collection', author.is_collection,
-    'birth_year', case when not author.is_collection then author.birth_year end,
-    'died_year', case when not author.is_collection then author.died_year end,
+    'birth_year', author.birth_year,
+    'died_year', author.died_year,
     'pronoun', author.pronoun,
-    'lede', public.classic_author_line(author.lede_views, page_language),
-    'hook', public.classic_author_line(author.hook_views, page_language),
-    'bio', case when not author.is_collection then public.classic_author_line(author.bio_views, page_language) end,
-    'fun_fact', case when not author.is_collection then public.classic_author_line(author.fun_fact_views, page_language) end,
+    'texts', public.classic_author_texts(
+      author.lede_views, author.hook_views, author.bio_views, author.fun_fact_views),
     'source_links', author.source_links,
     'wikidata_id', author.wikidata_id,
     'portrait', case
-      when author.portrait_path is not null and not author.is_collection and author.died_year is not null
+      when author.portrait_path is not null and author.died_year is not null
            and public.picture_is_visible('author-portraits', author.portrait_path)
       then jsonb_build_object('path', author.portrait_path, 'credit', author.portrait_credit,
              'licence', author.portrait_licence, 'source_url', author.portrait_source_url) end,
-    'works_count', cardinality(shown_ids),
+    'works_count', works_total,
+    -- The kinds of the other works: the page's grid leaves out the one under "Start here".
     'kinds', (
       select coalesce(jsonb_agg(jsonb_build_object('kind', groups.kind_group, 'count', groups.total)
                                 order by array_position(
@@ -27552,7 +27582,7 @@ begin
                                   groups.kind_group)), '[]'::jsonb)
       from (select public.classic_work_kind_group(coalesce(shown.edition_of_story_id, shown.id)) as kind_group,
                    count(*) as total
-            from public.stories as shown where shown.id = any (shown_ids)
+            from public.stories as shown where shown.id = any (shown_ids) and shown.id <> best_id
             group by 1) as groups
       where groups.kind_group is not null),
     'languages', (
@@ -27577,10 +27607,25 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."classic_author_page"("author_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") IS 'An author page as this reader sees it; null when none of the works is open to them, {moved_to} for an old address (AUTHOR-1a).';
+COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text") IS 'A classic writer''s page as this reader sees it; null under three works or for a collection, {moved_to} for an old address (AUTHOR-1a, S1-E5-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_page_minimum"() RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 3;
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_page_minimum"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_page_minimum"() IS 'Internal: how many works a classic writer needs for a page: more than two (Robert, 26 Dec 2026; S1-E5-17).';
 
 
 
@@ -27677,6 +27722,92 @@ COMMENT ON FUNCTION "public"."classic_author_text_views_ok"("views" "jsonb", "lo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."classic_author_texts"("lede_views" "jsonb", "hook_views" "jsonb", "bio_views" "jsonb", "fun_fact_views" "jsonb") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_object_agg(by_language.language_code, by_language.texts), '{}'::jsonb)
+  from (
+    select lines.language_code, jsonb_object_agg(texts.field, lines.line) as texts
+    from (values ('lede', lede_views), ('hook', hook_views),
+                 ('bio', bio_views), ('fun_fact', fun_fact_views)) as texts (field, views)
+    cross join lateral jsonb_each_text(texts.views) as lines (language_code, line)
+    group by lines.language_code) as by_language;
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_texts"("lede_views" "jsonb", "hook_views" "jsonb", "bio_views" "jsonb", "fun_fact_views" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_texts"("lede_views" "jsonb", "hook_views" "jsonb", "bio_views" "jsonb", "fun_fact_views" "jsonb") IS 'Internal: a classic writer''s texts by language, {language: {lede, hook, bio, fun_fact}} (S1-E5-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_total_candidates"() RETURNS TABLE("author_id" "uuid", "country_code" "text", "lowest_rating" "public"."story_rating", "shown_count" integer, "newest_work_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: every classic on the site with its writer and its title in a comparable form.
+  with books as materialized (
+    select stories.classic_author_id as author_id, authors.is_collection, entries.language_code,
+      public.normalise_tag(stories.title) as title, entries.rating, entries.hidden_in_countries,
+      entries.first_published_at
+    from public.story_row_entries as entries
+    join public.stories on stories.id = entries.story_id
+    join public.classic_authors as authors on authors.id = stories.classic_author_id
+    where entries.is_classic
+  ),
+  -- Step 2: the places that need a line: everywhere, and each country where a book is hidden.
+  places as (
+    select books.author_id, '' as country_code from books
+    union
+    select books.author_id, hidden.country_code
+    from books cross join lateral unnest(books.hidden_in_countries) as hidden (country_code)
+  ),
+  -- Step 3: each title once per place and language, under the lowest rating it is open at.
+  titles as (
+    select places.author_id, places.country_code, books.is_collection, books.language_code,
+      books.title, min(books.rating) as rating, count(*) as book_count,
+      max(books.first_published_at) as newest_work_at
+    from places
+    join books on books.author_id = places.author_id
+      and not (places.country_code = any (books.hidden_in_countries))
+    group by places.author_id, places.country_code, books.is_collection, books.language_code, books.title
+  ),
+  -- Step 4: the titles of a language in rating order, so the one that completes a page is known.
+  numbered as (
+    select titles.*, row_number() over (
+      partition by titles.author_id, titles.country_code, titles.language_code
+      order by titles.rating, titles.title) as place_in_language
+    from titles
+  ),
+  -- Step 5: the line of each writer and place.
+  counted as (
+    select numbered.author_id, numbered.country_code,
+      min(numbered.rating) filter (
+        where numbered.place_in_language = public.classic_author_page_minimum()
+          and not numbered.is_collection) as lowest_rating,
+      case when bool_or(numbered.is_collection) then sum(numbered.book_count)
+           else max(numbered.place_in_language) end::integer as shown_count,
+      max(numbered.newest_work_at) as newest_work_at
+    from numbered
+    group by numbered.author_id, numbered.country_code
+  )
+  -- Step 6: a country where every book is hidden has a line too, so its readers get no link.
+  select places.author_id, places.country_code, counted.lowest_rating,
+    coalesce(counted.shown_count, 0), counted.newest_work_at
+  from places
+  left join counted on counted.author_id = places.author_id and counted.country_code = places.country_code;
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_total_candidates"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_total_candidates"() IS 'Internal: the lines of classic_author_totals as they should be now (S1-E5-17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."classic_authors_dying_in"("died" integer) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -27720,6 +27851,24 @@ ALTER FUNCTION "public"."classic_authors_keep_slug"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."classic_authors_keep_slug"() IS 'Trigger: gives a new or renamed classic author an address from the name (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_authors_mark_collection"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  new.is_collection := new.is_collection or public.classic_author_name_is_collection(new.name);
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_authors_mark_collection"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_authors_mark_collection"() IS 'Trigger: marks a new classic writer whose name stands for a tradition as a collection (S1-E5-17).';
 
 
 
@@ -28056,6 +28205,33 @@ ALTER FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid") OWNER 
 
 
 COMMENT ON FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid") IS 'Internal: the group of an author page a classic belongs in: its kind, or anthem (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_works_count"("shown_story_ids" "uuid"[]) RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(max(by_language.title_count), 0)::integer
+  from (
+    select editions.language_code,
+      count(distinct public.normalise_tag(editions.title)) as title_count
+    from public.stories as shown
+    join public.stories as editions
+      on editions.id = shown.id
+      or editions.id = shown.edition_of_story_id
+      or editions.edition_of_story_id = coalesce(shown.edition_of_story_id, shown.id)
+    where shown.id = any (shown_story_ids)
+      and editions.deleted_at is null and editions.first_published_at is not null
+      and not (coalesce((select public.viewer_country()), '') = any (editions.hidden_in_countries))
+    group by editions.language_code) as by_language;
+$$;
+
+
+ALTER FUNCTION "public"."classic_works_count"("shown_story_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_works_count"("shown_story_ids" "uuid"[]) IS 'Internal: how many different works these stories are: the different titles in the language that has the most (Oscar, 26 Dec 2026; S1-E5-17).';
 
 
 
@@ -60395,6 +60571,49 @@ COMMENT ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."refresh_classic_author_totals"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed_count integer;
+  written_count integer;
+begin
+  -- Step 1: never two runs at once; the second one has nothing to add.
+  if not pg_try_advisory_xact_lock(hashtext('refresh_classic_author_totals')) then
+    return 0;
+  end if;
+  -- Step 2: the lines as they should be now.
+  create temporary table wanted_totals on commit drop as
+    select * from public.classic_author_total_candidates();
+  -- Step 3: lines nobody needs any more go.
+  delete from public.classic_author_totals as kept
+  where not exists (select 1 from pg_temp.wanted_totals as wanted
+                    where wanted.author_id = kept.author_id and wanted.country_code = kept.country_code);
+  get diagnostics removed_count = row_count;
+  -- Step 4: new lines come in, and a line that differs is replaced.
+  insert into public.classic_author_totals as kept
+    (author_id, country_code, lowest_rating, shown_count, newest_work_at)
+  select wanted.* from pg_temp.wanted_totals as wanted
+  on conflict (author_id, country_code) do update set
+    lowest_rating = excluded.lowest_rating, shown_count = excluded.shown_count,
+    newest_work_at = excluded.newest_work_at, updated_at = now()
+  where (kept.lowest_rating, kept.shown_count, kept.newest_work_at)
+    is distinct from (excluded.lowest_rating, excluded.shown_count, excluded.newest_work_at);
+  get diagnostics written_count = row_count;
+  drop table pg_temp.wanted_totals;
+  return removed_count + written_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refresh_classic_author_totals"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refresh_classic_author_totals"() IS 'Internal: writes the changed lines of classic_author_totals; pg_cron runs it every 10 minutes (S1-E5-17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."refresh_sitemap_rows"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -72371,6 +72590,17 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     from public.writing_prompts as prompts
     where prompts.deleted_at is null and prompts.starts_on <= public.romania_today()
     having count(*) > 0
+    union all
+    -- Step 18 (S1-E5-17): the page of every classic writer with enough works for a visitor. Google
+    -- reads mostly from the United States, so a page that is missing there is not listed.
+    select '/authors/' || authors.slug, greatest(authors.updated_at, kept.newest_work_at)::date
+    from public.classic_author_totals as kept
+    join public.classic_authors as authors on authors.id = kept.author_id
+    where kept.country_code = '' and kept.lowest_rating in ('all_ages', '13_plus')
+      and not exists (
+        select 1 from public.classic_author_totals as american
+        where american.author_id = kept.author_id and american.country_code = 'US'
+          and (american.lowest_rating is null or american.lowest_rating not in ('all_ages', '13_plus')))
   );
 $$;
 
@@ -76563,7 +76793,12 @@ CREATE OR REPLACE FUNCTION "public"."story_classic_author"("target_story_id" "uu
     SET "search_path" TO ''
     AS $$
   select jsonb_build_object('name', classic_authors.name, 'died_year', classic_authors.died_year,
-    'slug', classic_authors.slug, 'is_collection', classic_authors.is_collection,
+    -- S1-E5-17: the address only when this reader finds a page there, so a name never links to
+    -- "not found".
+    'slug', case when public.classic_author_has_page(classic_authors.id) then classic_authors.slug end,
+    'is_collection', classic_authors.is_collection,
+    -- S1-E5-17: novel, poem, play and so on, for the line under a cover on the writer's page.
+    'work_kind', public.classic_work_kind_group(coalesce(stories.edition_of_story_id, stories.id)),
     'source_title', works.source_title, 'source_url', works.source_url,
     'translator_name', works.translator_name,
     'first_published_year', stories.first_published_year,
@@ -76571,10 +76806,14 @@ CREATE OR REPLACE FUNCTION "public"."story_classic_author"("target_story_id" "uu
     'anthem_kind', works.anthem_kind,
     'anthem_flag', case when works.anthem_kind = 'national_official' then works.flag_country end,
     -- ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC, boards B09, B21, B24): the author card's
-    -- "N classics in the library": this author's published works, one indexed count.
-    'classics_count', (select count(*) from public.stories as same_author
-      where same_author.classic_author_id = stories.classic_author_id
-        and same_author.deleted_at is null and same_author.first_published_at is not null))
+    -- "N classics in the library". S1-E5-17: read from the kept line, because counting here ran
+    -- once for every row of a list; an author too new to have a line is counted.
+    'classics_count', coalesce(
+      (select kept.shown_count from public.classic_author_totals as kept
+       where kept.author_id = classic_authors.id and kept.country_code = ''),
+      (select count(*) from public.stories as same_author
+       where same_author.classic_author_id = stories.classic_author_id
+         and same_author.deleted_at is null and same_author.first_published_at is not null)))
   from public.stories
   join public.classic_authors on classic_authors.id = stories.classic_author_id
   left join public.classic_works as works on works.story_id = stories.id
@@ -76585,7 +76824,7 @@ $$;
 ALTER FUNCTION "public"."story_classic_author"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, slug, is_collection, source, first_published_year, anthem_kind, anthem_flag, classics_count}, or null (S1-E5-06; ANTHEM-FLAGS-1; AUTHOR-1a).';
+COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, slug (null without a page for this reader), is_collection, work_kind, source, first_published_year, anthem_kind, anthem_flag, classics_count}, or null (S1-E5-06; ANTHEM-FLAGS-1; AUTHOR-1a; S1-E5-17).';
 
 
 
@@ -86336,6 +86575,25 @@ COMMENT ON TABLE "public"."classic_author_old_slugs" IS 'kind: platform. Earlier
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."classic_author_totals" (
+    "author_id" "uuid" NOT NULL,
+    "country_code" "text" NOT NULL,
+    "lowest_rating" "public"."story_rating",
+    "shown_count" integer NOT NULL,
+    "newest_work_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "classic_author_totals_shown_count_check" CHECK (("shown_count" >= 0))
+);
+
+
+ALTER TABLE "public"."classic_author_totals" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."classic_author_totals" IS 'kind: platform. One short line per classic writer, and one more per country where some works are hidden: whether there is a page and how many works, written again every 10 minutes (S1-E5-17).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."classic_authors" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "name" "text" NOT NULL,
@@ -90223,6 +90481,11 @@ ALTER TABLE ONLY "public"."classic_author_old_slugs"
 
 
 
+ALTER TABLE ONLY "public"."classic_author_totals"
+    ADD CONSTRAINT "classic_author_totals_pkey" PRIMARY KEY ("author_id", "country_code");
+
+
+
 ALTER TABLE ONLY "public"."classic_authors"
     ADD CONSTRAINT "classic_authors_name_key" UNIQUE ("name");
 
@@ -93676,6 +93939,10 @@ CREATE OR REPLACE TRIGGER "class_teacher_points_set_updated_at" BEFORE UPDATE ON
 
 
 CREATE OR REPLACE TRIGGER "classic_authors_keep_slug" BEFORE INSERT OR UPDATE OF "name", "slug" ON "public"."classic_authors" FOR EACH ROW EXECUTE FUNCTION "public"."classic_authors_keep_slug"();
+
+
+
+CREATE OR REPLACE TRIGGER "classic_authors_mark_collection" BEFORE INSERT ON "public"."classic_authors" FOR EACH ROW EXECUTE FUNCTION "public"."classic_authors_mark_collection"();
 
 
 
@@ -97993,6 +98260,13 @@ CREATE POLICY "classic_author_old_slugs_select_everyone" ON "public"."classic_au
 
 
 COMMENT ON POLICY "classic_author_old_slugs_select_everyone" ON "public"."classic_author_old_slugs" IS 'Allows everyone to read which author page an old address moved to (AUTHOR-1a).';
+
+
+
+ALTER TABLE "public"."classic_author_totals" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "classic_author_totals_select_nobody" ON "public"."classic_author_totals" FOR SELECT TO "service_role" USING (false);
 
 
 
@@ -103557,7 +103831,7 @@ REVOKE ALL ON FUNCTION "public"."classic_author_free_slug"("author_name" "text",
 
 
 
-REVOKE ALL ON FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."classic_author_has_page"("target_author_id" "uuid") FROM PUBLIC;
 
 
 
@@ -103565,9 +103839,17 @@ REVOKE ALL ON FUNCTION "public"."classic_author_merged"("merged_author_id" "uuid
 
 
 
-REVOKE ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."classic_author_name_is_collection"("author_name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_page_minimum"() FROM PUBLIC;
 
 
 
@@ -103587,11 +103869,23 @@ REVOKE ALL ON FUNCTION "public"."classic_author_text_views_ok"("views" "jsonb", 
 
 
 
+REVOKE ALL ON FUNCTION "public"."classic_author_texts"("lede_views" "jsonb", "hook_views" "jsonb", "bio_views" "jsonb", "fun_fact_views" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_total_candidates"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."classic_authors_dying_in"("died" integer) FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."classic_authors_keep_slug"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_authors_mark_collection"() FROM PUBLIC;
 
 
 
@@ -103640,6 +103934,10 @@ REVOKE ALL ON FUNCTION "public"."classic_work_json"("target_story_id" "uuid") FR
 
 
 REVOKE ALL ON FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_works_count"("shown_story_ids" "uuid"[]) FROM PUBLIC;
 
 
 
@@ -108172,6 +108470,10 @@ REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid"
 
 
 
+REVOKE ALL ON FUNCTION "public"."refresh_classic_author_totals"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."refresh_sitemap_rows"() FROM PUBLIC;
 
 
@@ -111685,6 +111987,10 @@ GRANT SELECT("updated_at") ON TABLE "public"."class_point_gifts" TO "authenticat
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_author_old_slugs" TO "service_role";
 GRANT SELECT ON TABLE "public"."classic_author_old_slugs" TO "anon";
 GRANT SELECT ON TABLE "public"."classic_author_old_slugs" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_author_totals" TO "service_role";
 
 
 

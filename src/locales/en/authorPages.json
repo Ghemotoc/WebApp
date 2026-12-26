@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Works",
+    "lived": "Lived",
+    "born": "Born",
+    "died": "Died",
+    "wroteIn": "Wrote in"
+  },
+  "yearBeforeChrist": "{{year}} BC",
+  "startWith": "Start with {{title}}",
+  "inLanguage": "In {{language}}",
+  "portrait": {
+    "alt": "Portrait of {{name}}",
+    "publicDomain": "Public domain"
+  },
+  "life": {
+    "he": "His life",
+    "she": "Her life",
+    "they": "Their life",
+    "unknown": "Life",
+    "language": "Language of the biography",
+    "sources": "Sources:"
+  },
+  "funFact": "Fun fact",
+  "startHere": "Start here",
+  "startReading": "Start reading",
+  "works": {
+    "he": "His other works",
+    "she": "Her other works",
+    "they": "Their other works",
+    "unknown": "Other works",
+    "filter": "Kind of work",
+    "showMore": "Show {{number}} more",
+    "loadingMore": "Loading more",
+    "loadFailed": "The works could not be loaded. Try again."
+  },
+  "loadFailed": "The page could not be loaded. Try again.",
+  "kinds": {
+    "novel": "Novel",
+    "short_story": "Short story",
+    "fairy_tale": "Fairy tale",
+    "poem": "Poem",
+    "play": "Play",
+    "essay": "Essay",
+    "anthem": "Anthem"
+  },
+  "kindGroups": {
+    "novel": "Novels",
+    "short_story": "Short stories",
+    "fairy_tale": "Fairy tales",
+    "poem": "Poems",
+    "play": "Plays",
+    "essay": "Essays",
+    "anthem": "Anthems"
+  }
+}

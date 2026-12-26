@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Værker",
+    "lived": "Levede",
+    "born": "Født",
+    "died": "Død",
+    "wroteIn": "Skrev på"
+  },
+  "yearBeforeChrist": "{{year}} f.Kr.",
+  "startWith": "Begynd med {{title}}",
+  "inLanguage": "På {{language}}",
+  "portrait": {
+    "alt": "Portræt af {{name}}",
+    "publicDomain": "Offentligt domæne"
+  },
+  "life": {
+    "he": "Hans liv",
+    "she": "Hendes liv",
+    "they": "Livet",
+    "unknown": "Livet",
+    "language": "Biografiens sprog",
+    "sources": "Kilder:"
+  },
+  "funFact": "Vidste du, at",
+  "startHere": "Begynd her",
+  "startReading": "Begynd at læse",
+  "works": {
+    "he": "Hans andre værker",
+    "she": "Hendes andre værker",
+    "they": "Andre værker",
+    "unknown": "Andre værker",
+    "filter": "Værktype",
+    "showMore": "Vis {{number}} mere",
+    "loadingMore": "Henter flere",
+    "loadFailed": "Værkerne kunne ikke hentes. Prøv igen."
+  },
+  "loadFailed": "Siden kunne ikke hentes. Prøv igen.",
+  "kinds": {
+    "novel": "Roman",
+    "short_story": "Novelle",
+    "fairy_tale": "Eventyr",
+    "poem": "Digt",
+    "play": "Skuespil",
+    "essay": "Essay",
+    "anthem": "Hymne"
+  },
+  "kindGroups": {
+    "novel": "Romaner",
+    "short_story": "Noveller",
+    "fairy_tale": "Eventyr",
+    "poem": "Digte",
+    "play": "Skuespil",
+    "essay": "Essays",
+    "anthem": "Hymner"
+  }
+}

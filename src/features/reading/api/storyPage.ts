@@ -173,6 +173,8 @@ export interface ClassicAuthor {
    * answers saved before it (ANTHEM-FLAGS-1).
    */
   classicsCount?: number | null;
+  /** The address name of the author's own page; null when this reader finds none (S1-E5-17). */
+  pageSlug?: string | null;
 }
 
 /**
@@ -193,6 +195,7 @@ function classicAuthorFrom(author: ClassicAuthorAnswer | null | undefined): Clas
     anthemKind: author.anthem_kind ?? null,
     anthemFlag: author.anthem_flag ?? null,
     classicsCount: author.classics_count ?? null,
+    pageSlug: author.slug,
   };
 }
 

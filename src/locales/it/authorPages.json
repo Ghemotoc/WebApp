@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Opere",
+    "lived": "Vissuto",
+    "born": "Nascita",
+    "died": "Morte",
+    "wroteIn": "Scritto in"
+  },
+  "yearBeforeChrist": "{{year}} a.C.",
+  "startWith": "Inizia da {{title}}",
+  "inLanguage": "In {{language}}",
+  "portrait": {
+    "alt": "Ritratto di {{name}}",
+    "publicDomain": "Pubblico dominio"
+  },
+  "life": {
+    "he": "La sua vita",
+    "she": "La sua vita",
+    "they": "La vita",
+    "unknown": "La vita",
+    "language": "Lingua della biografia",
+    "sources": "Fonti:"
+  },
+  "funFact": "Lo sapevi?",
+  "startHere": "Inizia da qui",
+  "startReading": "Inizia a leggere",
+  "works": {
+    "he": "Le altre sue opere",
+    "she": "Le altre sue opere",
+    "they": "Altre opere",
+    "unknown": "Altre opere",
+    "filter": "Tipo di opera",
+    "showMore": "Mostra altri {{number}}",
+    "loadingMore": "Caricamento",
+    "loadFailed": "Non è stato possibile caricare le opere. Riprova."
+  },
+  "loadFailed": "Non è stato possibile caricare la pagina. Riprova.",
+  "kinds": {
+    "novel": "Romanzo",
+    "short_story": "Racconto",
+    "fairy_tale": "Fiaba",
+    "poem": "Poesia",
+    "play": "Opera teatrale",
+    "essay": "Saggio",
+    "anthem": "Inno"
+  },
+  "kindGroups": {
+    "novel": "Romanzi",
+    "short_story": "Racconti",
+    "fairy_tale": "Fiabe",
+    "poem": "Poesie",
+    "play": "Opere teatrali",
+    "essay": "Saggi",
+    "anthem": "Inni"
+  }
+}

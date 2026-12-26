@@ -134,6 +134,8 @@ select results_eq(
        ('class_teacher_points', 0::bigint),
        -- An author page's earlier addresses, public so an old link can redirect (AUTHOR-1a).
        ('classic_author_old_slugs', (select count(*) from public.classic_author_old_slugs)),
+       -- Which classic writers have a page: read only by the byline and the sitemap (S1-E5-17).
+       ('classic_author_totals', 0::bigint),
        -- The real authors of public-domain classics, public on every byline (S1-E5-06).
        ('classic_authors', (select count(*) from public.classic_authors)),
        -- Classics' public-domain details are staff-only (S1-E11-16); readers get the source

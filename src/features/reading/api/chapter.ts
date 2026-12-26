@@ -103,6 +103,8 @@ export interface ReaderChapter {
     isClassic: boolean;
     /** A translated classic's translator, for the full credit (FOOTER-SEO-1); null or missing otherwise. */
     translatorName?: string | null;
+    /** The address name of a classic author's page; null or missing without one (S1-E5-17). */
+    authorPageSlug?: string | null;
     /**
      * HISTDOC-1 (board B25): a classic published as a historical document, for the gate, the
      * context note above chapter 1 and the side note on every chapter; null or missing otherwise.
@@ -252,6 +254,7 @@ function storyFrom(story: ChapterAnswer['story']): ReaderChapter['story'] {
     // A classic's record is null for a member's story, and missing from older cached answers.
     isClassic: classicAuthor !== null && classicAuthor !== undefined,
     translatorName: classicAuthor?.translator_name ?? null,
+    authorPageSlug: classicAuthor?.slug ?? null,
     historicalDocument: story.historical_document ?? null,
   };
 }

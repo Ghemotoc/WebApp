@@ -104,6 +104,18 @@
       "title": "{{title}}: personaje, locuri și harta poveștii",
       "titleShort": "{{title}} · Story Atlas",
       "description": "Personajele, locurile și legăturile din {{title}} de {{author}}, în Story Atlas. Citește cartea întreagă gratuit online pe {{productName}}."
+    },
+    "classicAuthor": {
+      "worksFew": "{{count}} opere",
+      "worksMany": "{{count}} de opere",
+      "titleLifeAndFact": "{{name}}: viața și {{works}} de citit gratuit",
+      "titleLife": "{{name}}: viața și {{works}} de citit gratuit",
+      "titleWorks": "{{name}}: {{works}} de citit gratuit online",
+      "titleShort": "{{name}}: {{works}}",
+      "descriptionLife": "Cine a fost {{name}}? Citește o scurtă biografie cu surse, apoi {{works}} gratuit online, fără descărcare.",
+      "descriptionLiving": "Cine este {{name}}? Citește o scurtă biografie cu surse, apoi {{works}} gratuit online, fără descărcare.",
+      "descriptionWorks": "Citește {{works}} de {{name}} gratuit online, fără descărcare, fiecare de la prima pagină.",
+      "startWith": "Începe cu {{best}}."
     }
   }
 }

@@ -29,6 +29,7 @@ describe('footerPageKeyFor', () => {
       ['/c/write', 'write'],
       ['/discover/c/poetry', 'poetry'],
       ['/discover/g/fantasy', 'list'],
+      ['/authors/ion-creanga', 'classics'],
       ['/discover/poetry/sad', 'savedSearch'],
       ['/guides/plot/endings-that-land', 'guide'],
       ['/forums/writing-craft', 'forums'],

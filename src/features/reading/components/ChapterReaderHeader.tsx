@@ -23,6 +23,7 @@ import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { authorPagePath } from '@/features/authors/lib/authorAddress';
 import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageNameIn } from '@/lib/language-names';
 import { formatLocalShortDate } from '@/lib/local-time';
@@ -88,16 +89,23 @@ function placeLineText(chapter: ReaderChapter, t: TFunction<'reading'>, unit: Ch
 }
 
 /**
- * The writer in the credit line: a link to the profile, or plain text for a classic's author, who
- * has no account (S1-E5-06). Underlined, as a link inside a sentence must not rely on colour alone
- * (WCAG 1.4.1).
+ * The writer in the credit line: a link to the profile, or to the page of a classic's author, who
+ * has no account; plain text for an author without a page (S1-E5-06, S1-E5-17). Underlined, as a
+ * link inside a sentence must not rely on colour alone (WCAG 1.4.1).
  *
  * @param props.chapter - the open chapter
  * @returns the name
  */
 function BylineName({ chapter }: { chapter: ReaderChapter }) {
-  const { writer, isClassic } = chapter.story;
-  if (isClassic) return <span>{writer.displayName}</span>;
+  const { writer, isClassic, authorPageSlug } = chapter.story;
+  if (isClassic) {
+    if (authorPageSlug == null) return <span>{writer.displayName}</span>;
+    return (
+      <Link to={authorPagePath(authorPageSlug)} className="hit-target text-link underline">
+        {writer.displayName}
+      </Link>
+    );
+  }
   return (
     <Link to={`/u/${encodeURIComponent(writer.handle)}`} className="hit-target text-link underline">
       {creditName(writer.displayName, writer.handle)}

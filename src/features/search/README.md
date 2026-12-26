@@ -44,3 +44,5 @@ The database half is `supabase/migrations/…_s1_e5_04_search.sql`, with the typ
 `…_search_2a_typo_fixes.sql` and word forms in every story language in
 `…_search_2b_word_forms.sql`.
 - SEARCH-2e: `api/searchMeasure.ts` and `hooks/useSearchMeasure.ts` count each finished search once, by size only (`count_search()`, the `search_performed` event).
+- In a story row the title is the link, stretched over the whole row; a classic writer's name is a link
+  of its own to `/authors/<slug>` when that writer has a page (S1-E5-17).

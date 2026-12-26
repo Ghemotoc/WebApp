@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Obras",
+    "lived": "Vivió",
+    "born": "Nacimiento",
+    "died": "Muerte",
+    "wroteIn": "Escribió en"
+  },
+  "yearBeforeChrist": "{{year}} a. C.",
+  "startWith": "Empieza por {{title}}",
+  "inLanguage": "En {{language}}",
+  "portrait": {
+    "alt": "Retrato de {{name}}",
+    "publicDomain": "Dominio público"
+  },
+  "life": {
+    "he": "Su vida",
+    "she": "Su vida",
+    "they": "Su vida",
+    "unknown": "Su vida",
+    "language": "Idioma de la biografía",
+    "sources": "Fuentes:"
+  },
+  "funFact": "¿Sabías que...?",
+  "startHere": "Empieza aquí",
+  "startReading": "Empezar a leer",
+  "works": {
+    "he": "Sus otras obras",
+    "she": "Sus otras obras",
+    "they": "Sus otras obras",
+    "unknown": "Otras obras",
+    "filter": "Tipo de obra",
+    "showMore": "Mostrar {{number}} más",
+    "loadingMore": "Cargando más",
+    "loadFailed": "No se han podido cargar las obras. Inténtalo de nuevo."
+  },
+  "loadFailed": "No se ha podido cargar la página. Inténtalo de nuevo.",
+  "kinds": {
+    "novel": "Novela",
+    "short_story": "Relato",
+    "fairy_tale": "Cuento de hadas",
+    "poem": "Poema",
+    "play": "Obra de teatro",
+    "essay": "Ensayo",
+    "anthem": "Himno"
+  },
+  "kindGroups": {
+    "novel": "Novelas",
+    "short_story": "Relatos",
+    "fairy_tale": "Cuentos de hadas",
+    "poem": "Poemas",
+    "play": "Obras de teatro",
+    "essay": "Ensayos",
+    "anthem": "Himnos"
+  }
+}

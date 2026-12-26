@@ -85,4 +85,18 @@ describe('StoryResultRow', () => {
     const marks = document.querySelectorAll('mark');
     expect(Array.from(marks, (mark) => mark.textContent)).toEqual(['Salt', 'salt']);
   });
+
+  it('links a classic writer’s name to their page, and nobody else’s name (S1-E5-17)', () => {
+    drawRow({ ...story, classicAuthorSlug: 'ion-creanga' });
+    expect(screen.getByRole('link', { name: 'inkwolf' })).toHaveAttribute(
+      'href',
+      '/authors/ion-creanga',
+    );
+    expect(screen.getByRole('link', { name: /Salt/ })).toHaveAttribute(
+      'href',
+      '/s/the-salt-mine-choir',
+    );
+    drawRow(story);
+    expect(screen.getAllByRole('link', { name: 'inkwolf' })).toHaveLength(1);
+  });
 });
