@@ -7181,12 +7181,13 @@ COMMENT ON FUNCTION "public"."admin_decide_appeal"("target_appeal_id" "uuid", "o
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer DEFAULT NULL::integer, "message_to_person" "text" DEFAULT NULL::"text") RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer DEFAULT NULL::integer, "message_to_person" "text" DEFAULT NULL::"text", "kept_text_id" "uuid" DEFAULT NULL::"uuid", "kept_text_quote" "text" DEFAULT NULL::"text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   target public.cases;
+  quoted public.case_kept_texts;
 begin
   -- Step 1: may act, and may see this case.
   select * into target from public.cases where id = target_case_id for update;
@@ -7211,12 +7212,16 @@ begin
   -- the police report (S1-E10-18); deciding it here would tell the uploader at once.
   if chosen_action <> 'no_action' and exists (
       select 1 from public.abuse_image_evidence where abuse_image_evidence.case_id = target.id) then
-    raise exception 'Use "Sexual image of a minor" on this case.' using errcode = 'check_violation',
+    raise exception 'Use Sexual image of a minor on this case.' using errcode = 'check_violation',
       hint = 'use_abuse_image_step';
   end if;
-  -- Step 3: "restrict" (QA-9) is for a story readers can still see, and not already restricted.
+  -- Step 3: restrict (QA-9) is for a story readers can still see, and not already restricted.
   if chosen_action = 'restrict' then
     perform public.require_story_restrictable_by_case(target);
+  end if;
+  -- Step 3b (S1-E10-40): the earlier words the decision is about, checked before anything happens.
+  if kept_text_id is not null or btrim(coalesce(kept_text_quote, '')) <> '' then
+    quoted := public.require_quote_of_kept_text(target, chosen_action, kept_text_id, kept_text_quote);
   end if;
   -- Step 4 (S1-E18-04): a ban on a case whose text a machine translated waits for a second yes; the
   -- account is suspended meanwhile. False says that the case is still open.
@@ -7229,15 +7234,21 @@ begin
   end if;
   -- Step 5: the shared steps, with the statement of reasons.
   perform public.decide_case(target, chosen_action, note_text, message_to_person, suspension_days, true);
+  -- Step 6 (S1-E10-40): the case's statement of reasons names those words and their day.
+  if quoted.id is not null then
+    update public.statements_of_reasons
+    set kept_text_at = quoted.kept_at, kept_text_words = btrim(kept_text_quote)
+    where statements_of_reasons.case_id = target.id;
+  end if;
   return true;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text", "kept_text_id" "uuid", "kept_text_quote" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text") IS 'Moderators decide an open case; the action is carried out, the statement of reasons sent and the reporters told (S1-E10-03a, 06, 08, 04; restrict on a story from QA-9).';
+COMMENT ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text", "kept_text_id" "uuid", "kept_text_quote" "text") IS 'Moderators decide an open case; the action is carried out, the statement of reasons sent and the reporters told. It can name the earlier words the decision is about (S1-E10-03a, S1-E10-04, S1-E10-06, S1-E10-40).';
 
 
 
@@ -20495,7 +20506,9 @@ CREATE OR REPLACE FUNCTION "public"."ban_reasons_json"("statement_reference" "te
     || case when statements.item_type in ('message', 'space_join_note', 'class_point_note', 'class_teacher_note')
                  or (statements.ground_key in ('child_sexual_content', 'terrorism', 'authority_order')
                      and statements.item_type not in ('profile', 'story', 'chapter', 'picture'))
-            then jsonb_build_object('item_summary', null) else '{}'::jsonb end
+            then jsonb_build_object('item_summary', null,
+              -- What the email may not name, it may not quote either (S1-E10-40).
+              'kept_text_at', null, 'kept_text_words', null) else '{}'::jsonb end
   from public.statements_of_reasons as statements
   where statements.reference = statement_reference;
 $$;
@@ -20557,8 +20570,11 @@ CREATE TABLE IF NOT EXISTS "public"."statements_of_reasons" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "machine_translated" boolean DEFAULT false NOT NULL,
+    "kept_text_at" timestamp with time zone,
+    "kept_text_words" "text",
     CONSTRAINT "statements_of_reasons_facts_length" CHECK ((("facts" IS NULL) OR ("char_length"("facts") <= 4000))),
     CONSTRAINT "statements_of_reasons_ground_key_is_named" CHECK (("btrim"("ground_key") <> ''::"text")),
+    CONSTRAINT "statements_of_reasons_kept_text_is_whole" CHECK (((("kept_text_at" IS NULL) = ("kept_text_words" IS NULL)) AND (("kept_text_words" IS NULL) OR (("char_length"("kept_text_words") >= 1) AND ("char_length"("kept_text_words") <= 1000))))),
     CONSTRAINT "statements_of_reasons_language_is_known" CHECK ("public"."is_interface_language"("language"))
 );
 
@@ -20572,6 +20588,14 @@ Every statement of reasons sent to an account: the stored copy (S1-E10-04; DSA a
 
 
 COMMENT ON COLUMN "public"."statements_of_reasons"."machine_translated" IS 'True when a machine translated the text for the moderator, which the statement then says (DSA art. 17(3)(c); S1-E18-04).';
+
+
+
+COMMENT ON COLUMN "public"."statements_of_reasons"."kept_text_at" IS 'When the case kept the text the decision is about; null when the decision is about the text of now (S1-E10-40).';
+
+
+
+COMMENT ON COLUMN "public"."statements_of_reasons"."kept_text_words" IS 'The person''s own words the decision is about, as the case kept them (S1-E10-40; DSA art. 17(3)(b)).';
 
 
 
@@ -64599,6 +64623,63 @@ COMMENT ON FUNCTION "public"."require_picture_reviewer"() IS 'Internal: refuses 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."case_kept_texts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "case_id" "uuid" NOT NULL,
+    "report_reference" "text" NOT NULL,
+    "words" "jsonb" NOT NULL,
+    "words_hash" "text" NOT NULL,
+    "kept_at" timestamp with time zone DEFAULT "clock_timestamp"() NOT NULL,
+    CONSTRAINT "case_kept_texts_words_are_a_list" CHECK ((("jsonb_typeof"("words") = 'array'::"text") AND ("jsonb_array_length"("words") > 0)))
+);
+
+
+ALTER TABLE "public"."case_kept_texts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."case_kept_texts" IS 'kind: staff
+The words of a reported item as they were when it was reported or its case opened (S1-E10-40). There is no link to the item on purpose: the words must stay when the item is deleted. Never an email address, a date of birth or an IP address.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."require_quote_of_kept_text"("target" "public"."cases", "chosen_action" "public"."moderation_action", "kept_text_id" "uuid", "quote" "text") RETURNS "public"."case_kept_texts"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept public.case_kept_texts;
+  -- A line break and three spaces count as one space, on both sides.
+  plain_quote text := btrim(regexp_replace(coalesce(quote, ''), '\s+', ' ', 'g'));
+begin
+  -- Step 1: may these words be repeated at all?
+  if chosen_action = 'no_action' or target.item_type = 'message' or public.is_child_safety_case(target)
+     or (select ground.ground_key from public.statement_ground_for_case(target) as ground)
+        in ('child_sexual_content', 'terrorism', 'authority_order') then
+    raise exception 'Describe these words in the message instead of quoting them.'
+      using errcode = 'check_violation', hint = 'quote_not_allowed';
+  end if;
+  -- Step 2: the version belongs to this case, and the words stand in one of its lines.
+  select * into kept from public.case_kept_texts
+  where case_kept_texts.id = require_quote_of_kept_text.kept_text_id and case_kept_texts.case_id = target.id;
+  if kept.id is null or char_length(btrim(coalesce(quote, ''))) not between 1 and 1000 or not exists (
+      select 1 from jsonb_array_elements(kept.words) as line
+      where position(plain_quote in regexp_replace(line ->> 'words', '\s+', ' ', 'g')) > 0) then
+    raise exception 'These words are not in the text that was reported.'
+      using errcode = 'check_violation', hint = 'quote_not_found';
+  end if;
+  return kept;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."require_quote_of_kept_text"("target" "public"."cases", "chosen_action" "public"."moderation_action", "kept_text_id" "uuid", "quote" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."require_quote_of_kept_text"("target" "public"."cases", "chosen_action" "public"."moderation_action", "kept_text_id" "uuid", "quote" "text") IS 'Internal: checks the words a decision quotes from the text a case kept (S1-E10-40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."require_role_change_allowed"("target_user_id" "uuid", "reason_given" "text") RETURNS "void"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -75873,6 +75954,9 @@ CREATE OR REPLACE FUNCTION "public"."statement_json"("target" "public"."statemen
     'automated_detection', target.automated_detection,
     'automated_decision', target.automated_decision,
     'machine_translated', target.machine_translated,
+    -- The earlier words the decision is about, and their day (S1-E10-40); null on most statements.
+    'kept_text_at', target.kept_text_at,
+    'kept_text_words', target.kept_text_words,
     'restriction_ends_at', target.restriction_ends_at,
     'ban_can_end', target.action = 'ban' and public.is_feature_enabled('banned_account_rights'),
     'appeal_until', target.appeal_until,
@@ -86599,26 +86683,6 @@ ALTER TABLE "public"."case_actions" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."case_actions" IS 'kind: staff
 Decisions on cases: the action and the required note, by which staff member; append-only (S1-E10-03a).';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."case_kept_texts" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "case_id" "uuid" NOT NULL,
-    "report_reference" "text" NOT NULL,
-    "words" "jsonb" NOT NULL,
-    "words_hash" "text" NOT NULL,
-    "kept_at" timestamp with time zone DEFAULT "clock_timestamp"() NOT NULL,
-    CONSTRAINT "case_kept_texts_words_are_a_list" CHECK ((("jsonb_typeof"("words") = 'array'::"text") AND ("jsonb_array_length"("words") > 0)))
-);
-
-
-ALTER TABLE "public"."case_kept_texts" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."case_kept_texts" IS 'kind: staff
-The words of a reported item as they were when it was reported or its case opened (S1-E10-40). There is no link to the item on purpose: the words must stay when the item is deleted. Never an email address, a date of birth or an IP address.';
 
 
 
@@ -101608,8 +101672,8 @@ GRANT ALL ON FUNCTION "public"."admin_decide_appeal"("target_appeal_id" "uuid", 
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text", "kept_text_id" "uuid", "kept_text_quote" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chosen_action" "public"."moderation_action", "note_text" "text", "suspension_days" integer, "message_to_person" "text", "kept_text_id" "uuid", "kept_text_quote" "text") TO "authenticated";
 
 
 
@@ -109479,6 +109543,15 @@ REVOKE ALL ON FUNCTION "public"."require_picture_reviewer"() FROM PUBLIC;
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."case_kept_texts" TO "service_role";
+GRANT SELECT ON TABLE "public"."case_kept_texts" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."require_quote_of_kept_text"("target" "public"."cases", "chosen_action" "public"."moderation_action", "kept_text_id" "uuid", "quote" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."require_role_change_allowed"("target_user_id" "uuid", "reason_given" "text") FROM PUBLIC;
 
 
@@ -112379,11 +112452,6 @@ GRANT SELECT ON TABLE "public"."case_account_links" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."case_actions" TO "service_role";
 GRANT SELECT ON TABLE "public"."case_actions" TO "authenticated";
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."case_kept_texts" TO "service_role";
-GRANT SELECT ON TABLE "public"."case_kept_texts" TO "authenticated";
 
 
 

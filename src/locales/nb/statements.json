@@ -56,6 +56,7 @@
     },
     "why": "Hvorfor",
     "noFacts": "Moderatoren har ikke skrevet flere detaljer. Skriv til oss hvis du vil vite mer.",
+    "earlierText": "Denne avgjørelsen gjelder teksten din slik den var {{date}}: «{{words}}»",
     "rule": "Regelen",
     "ruleTerms": "Retningslinjer for fellesskapet: {{rule}}",
     "ruleLaw": "Loven: {{rule}}",

@@ -56,6 +56,8 @@
     <string name="statements__decisions__did__banCanEnd">A conta está encerrada. A seção 15 dos Termos de uso diz quanto tempo dura o banimento.</string>
     <string name="statements__decisions__why">Por quê</string>
     <string name="statements__decisions__noFacts">O moderador não deu mais detalhes. Escreva para nós para saber mais.</string>
+    <!-- %1 = date, %2 = words -->
+    <string name="statements__decisions__earlierText">Esta decisão é sobre seu texto como ele estava em %1$s: “%2$s”</string>
     <string name="statements__decisions__rule">A regra</string>
     <!-- %1 = rule -->
     <string name="statements__decisions__ruleTerms">Regras da comunidade: %1$s</string>

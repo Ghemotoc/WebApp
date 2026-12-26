@@ -56,6 +56,7 @@
     },
     "why": "Why",
     "noFacts": "No more details from the moderator. Write to us to learn more.",
+    "earlierText": "This decision is about your text as it was on {{date}}: “{{words}}”",
     "rule": "The rule",
     "ruleTerms": "Community guidelines: {{rule}}",
     "ruleLaw": "The law: {{rule}}",

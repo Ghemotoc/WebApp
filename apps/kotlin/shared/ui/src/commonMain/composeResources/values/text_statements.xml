@@ -56,6 +56,8 @@
     <string name="statements__decisions__did__contest_disqualified">The story left the contest. It’s unchanged and still readable.</string>
     <string name="statements__decisions__why">Why</string>
     <string name="statements__decisions__noFacts">No more details from the moderator. Write to us to learn more.</string>
+    <!-- %1 = date, %2 = words -->
+    <string name="statements__decisions__earlierText">This decision is about your text as it was on %1$s: “%2$s”</string>
     <string name="statements__decisions__rule">The rule</string>
     <!-- %1 = rule -->
     <string name="statements__decisions__ruleTerms">Community guidelines: %1$s</string>

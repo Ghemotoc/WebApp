@@ -46,6 +46,27 @@ export function whatWeDidText(
 }
 
 /**
+ * The earlier words the decision is about, with their day (S1-E10-40; Laura, LEGAL, 26 Dec 2026; DSA art.
+ * 17(3)(b)): "This decision is about your text as it was on 26 December 2026: ...".
+ *
+ * @param statement - the statement
+ * @param t - the statements translator
+ * @param language - the page's language
+ * @returns the sentence, or null for a decision about the text of now
+ */
+export function earlierTextSentence(
+  statement: StatementOfReasons,
+  t: TFunction<'statements'>,
+  language: string,
+): string | null {
+  if (statement.earlierText === null) return null;
+  return t('decisions.earlierText', {
+    date: readableDate(statement.earlierText.keptAt, language),
+    words: statement.earlierText.words,
+  });
+}
+
+/**
  * "The rule": our community guidelines, the Terms (age) or the law, with the rule's name.
  *
  * @param statement - the statement

@@ -11,7 +11,13 @@
 import { LabelRows } from '@/components/ui/LabelRows';
 
 import type { StatementOfReasons } from '../api/statements';
-import { howFoundText, readableDate, ruleText, whatWeDidText } from '../lib/statementText';
+import {
+  earlierTextSentence,
+  howFoundText,
+  readableDate,
+  ruleText,
+  whatWeDidText,
+} from '../lib/statementText';
 import { useStatementsTranslation } from '../registerStatementsTranslations';
 
 import { AppealSection } from './AppealSection';
@@ -31,9 +37,17 @@ export function StatementCard({
   isStaffView?: boolean;
 }) {
   const { t, i18n } = useStatementsTranslation();
+  // The moderator's words, then the person's own earlier words the decision is about (S1-E10-40).
+  const earlierText = earlierTextSentence(statement, t, i18n.language);
+  const why = (
+    <>
+      <span className="block">{statement.facts ?? t('decisions.noFacts')}</span>
+      {earlierText !== null && <span className="block whitespace-pre-line">{earlierText}</span>}
+    </>
+  );
   const rows = [
     { label: t('decisions.whatWeDid'), value: whatWeDidText(statement, t, i18n.language) },
-    { label: t('decisions.why'), value: statement.facts ?? t('decisions.noFacts') },
+    { label: t('decisions.why'), value: why },
     { label: t('decisions.rule'), value: ruleText(statement, t) },
     { label: t('decisions.howFound'), value: howFoundText(statement, t) },
   ];

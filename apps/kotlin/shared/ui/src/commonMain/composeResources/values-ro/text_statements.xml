@@ -56,6 +56,8 @@
     <string name="statements__decisions__did__contest_disqualified">Povestea a ieșit din concurs. E neschimbată și se poate citi în continuare.</string>
     <string name="statements__decisions__why">De ce</string>
     <string name="statements__decisions__noFacts">Moderatorul nu a adăugat detalii. Scrie-ne ca să afli mai multe.</string>
+    <!-- %1 = date, %2 = words -->
+    <string name="statements__decisions__earlierText">Această decizie este despre textul tău așa cum era pe %1$s: „%2$s”</string>
     <string name="statements__decisions__rule">Regula</string>
     <!-- %1 = rule -->
     <string name="statements__decisions__ruleTerms">Regulile comunității: %1$s</string>

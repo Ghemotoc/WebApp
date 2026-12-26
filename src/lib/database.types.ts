@@ -10681,6 +10681,8 @@ export type Database = {
           issued_at: string;
           item_summary: string | null;
           item_type: Database['public']['Enums']['reportable_type'] | null;
+          kept_text_at: string | null;
+          kept_text_words: string | null;
           language: string;
           machine_translated: boolean;
           reference: string;
@@ -10708,6 +10710,8 @@ export type Database = {
           issued_at?: string;
           item_summary?: string | null;
           item_type?: Database['public']['Enums']['reportable_type'] | null;
+          kept_text_at?: string | null;
+          kept_text_words?: string | null;
           language: string;
           machine_translated?: boolean;
           reference: string;
@@ -10731,6 +10735,8 @@ export type Database = {
           issued_at?: string;
           item_summary?: string | null;
           item_type?: Database['public']['Enums']['reportable_type'] | null;
+          kept_text_at?: string | null;
+          kept_text_words?: string | null;
           language?: string;
           machine_translated?: boolean;
           reference?: string;
@@ -14325,6 +14331,8 @@ export type Database = {
       admin_decide_case: {
         Args: {
           chosen_action: Database['public']['Enums']['moderation_action'];
+          kept_text_id?: string;
+          kept_text_quote?: string;
           message_to_person?: string;
           note_text: string;
           suspension_days?: number;
@@ -16141,6 +16149,8 @@ export type Database = {
           issued_at: string;
           item_summary: string | null;
           item_type: Database['public']['Enums']['reportable_type'] | null;
+          kept_text_at: string | null;
+          kept_text_words: string | null;
           language: string;
           machine_translated: boolean;
           reference: string;
@@ -21928,6 +21938,32 @@ export type Database = {
         Returns: undefined;
       };
       require_picture_reviewer: { Args: Record<PropertyKey, never>; Returns: undefined };
+      require_quote_of_kept_text: {
+        Args: {
+          chosen_action: Database['public']['Enums']['moderation_action'];
+          kept_text_id: string;
+          quote: string;
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: {
+          case_id: string;
+          id: string;
+          kept_at: string;
+          report_reference: string;
+          user_id: string;
+          words: NonNullable<Json>;
+          words_hash: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'case_kept_texts';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       require_role_change_allowed: {
         Args: { reason_given: string; target_user_id: string };
         Returns: undefined;

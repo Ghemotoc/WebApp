@@ -25,7 +25,12 @@ import type { AppNotification } from '@/features/notifications/api/notifications
 import type { StatementOfReasons } from '@/features/statements/api/statements';
 import { AppealForm, AppealState } from '@/features/statements/components/AppealSection';
 import { useMyReportsAndDecisions } from '@/features/statements/hooks/useMyReportsAndDecisions';
-import { readableDate, ruleText, whatWeDidText } from '@/features/statements/lib/statementText';
+import {
+  earlierTextSentence,
+  readableDate,
+  ruleText,
+  whatWeDidText,
+} from '@/features/statements/lib/statementText';
 import { useStatementsTranslation } from '@/features/statements/registerStatementsTranslations';
 
 import { useInboxTranslation } from '../registerInboxTranslations';
@@ -86,9 +91,11 @@ function DecisionFacts({ statement }: { statement: StatementOfReasons }) {
   const { t } = useInboxTranslation();
   const statements = useStatementsTranslation();
   const language = statements.i18n.language;
+  const earlierText = earlierTextSentence(statement, statements.t, language);
   const why = (
     <>
       <span className="block">{statement.facts ?? statements.t('decisions.noFacts')}</span>
+      {earlierText !== null && <span className="block whitespace-pre-line">{earlierText}</span>}
       <span className="block">{ruleText(statement, statements.t)}</span>
     </>
   );

@@ -56,6 +56,8 @@
     <string name="statements__decisions__did__banCanEnd">Le compte est fermé. La section 15 des Conditions d’utilisation indique combien de temps dure l’exclusion.</string>
     <string name="statements__decisions__why">Pourquoi</string>
     <string name="statements__decisions__noFacts">La modération n’a pas donné plus de détails. Écris-nous pour en savoir plus.</string>
+    <!-- %1 = date, %2 = words -->
+    <string name="statements__decisions__earlierText">Cette décision porte sur ton texte tel qu’il était le %1$s : « %2$s »</string>
     <string name="statements__decisions__rule">La règle</string>
     <!-- %1 = rule -->
     <string name="statements__decisions__ruleTerms">Règles de la communauté : %1$s</string>

@@ -199,7 +199,9 @@
     "handled_by_other": "Another staff member decides this.",
     "reversal_changed": "Something changed in the meantime, or an answer is missing. Read this part again, then try again.",
     "police_first": "The police come first. Report the image to them, or wait until the day they asked for. Then reverse the decision.",
-    "second_yes_too_early": "Not yet. Another moderator closes this account, or the same one after 24 hours if nobody else can."
+    "second_yes_too_early": "Not yet. Another moderator closes this account, or the same one after 24 hours if nobody else can.",
+    "quote_not_found": "These words aren’t in the text that was reported. Copy them exactly.",
+    "quote_not_allowed": "These words can’t be quoted. Describe them in the message instead."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",
@@ -846,7 +848,8 @@
       "message": "Message before it",
       "reportedMessage": "Reported message",
       "report": "Reporter’s note",
-      "appeal": "Appeal"
+      "appeal": "Appeal",
+      "textNow": "Text now"
     },
     "failures": {
       "signed_out": "Log in again, then press “Translate”.",
@@ -865,6 +868,56 @@
       "confirm": "Choose “Ban” to close the account, or decide otherwise to end the suspension.",
       "another": "Another moderator must confirm it. Any other decision ends the suspension.",
       "wait": "It can be confirmed from {{when}}. Any other decision ends the suspension."
+    }
+  },
+  "keptText": {
+    "heading": "Text when it was reported",
+    "keptOn": "Kept on {{when}} with report {{reference}}",
+    "changed": "Changed after the report",
+    "deleted": "Deleted after the report",
+    "now": "Text now",
+    "decideHint": "Decide on the text that was reported. A change is not proof of bad intent.",
+    "noCopy": "No copy was kept with this report. This is the text now.",
+    "noCopyGone": "No copy was kept with this report, and the text is deleted.",
+    "loadFailed": "Couldn’t load the text that was reported. Load the page again before you decide.",
+    "fields": {
+      "author_name": "Made by",
+      "bio": "Bio",
+      "blurb": "Blurb",
+      "content_note": "Content warning",
+      "criteria": "Criteria",
+      "description": "Description",
+      "event_date": "Date of the event",
+      "file_address": "Address of the file",
+      "handle": "Username",
+      "headline": "Headline",
+      "link": "Link",
+      "message": "Message",
+      "name": "Name",
+      "pen_name": "Pen name",
+      "picture_description": "Description of the picture",
+      "play_cast": "Characters of the play",
+      "rating": "Rating",
+      "relationship": "Relationship",
+      "rules": "Rules",
+      "signature": "Signature",
+      "stories": "Stories in the list",
+      "text": "Text",
+      "title": "Title",
+      "website_url": "Website",
+      "welcome_note": "Welcome note"
+    },
+    "quote": {
+      "label": "Which text is the decision about?",
+      "textOf": "Text of {{when}}",
+      "now": "Text now",
+      "described": "An earlier text, described in the message",
+      "textMissing": "Choose which text the decision is about.",
+      "words": "Words the decision is about (required)",
+      "wordsHint": "Copy them from that text. The person reads them with the date. Don’t quote words that are illegal to repeat, or private details of someone else.",
+      "wordsMissing": "Copy the words from that text first.",
+      "describe": "Describe the words in the message and name the day. Don’t quote them.",
+      "nameRuleOnly": "Name only the rule that was broken. Write nothing about a suspicion, the police or who reported."
     }
   }
 }

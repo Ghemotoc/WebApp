@@ -56,6 +56,7 @@
     },
     "why": "Por quê",
     "noFacts": "O moderador não deu mais detalhes. Escreva para nós para saber mais.",
+    "earlierText": "Esta decisão é sobre seu texto como ele estava em {{date}}: “{{words}}”",
     "rule": "A regra",
     "ruleTerms": "Regras da comunidade: {{rule}}",
     "ruleLaw": "A lei: {{rule}}",

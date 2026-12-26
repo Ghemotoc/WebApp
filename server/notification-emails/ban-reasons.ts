@@ -22,6 +22,9 @@ export interface BanReasons {
   item_summary: string | null;
   /** Staff's words to the person: the facts. */
   facts: string | null;
+  /** The earlier words the decision is about, and their day (S1-E10-40); null when not quoted. */
+  kept_text_at?: string | null;
+  kept_text_words?: string | null;
   ground: 'terms' | 'law';
   ground_key: string;
   automated_detection: boolean;
@@ -81,6 +84,22 @@ function aboutWords(reasons: BanReasons, read: ReadText): string {
 }
 
 /**
+ * The person's own earlier words the decision is about, with their day (S1-E10-40; DSA art. 17(3)(b)).
+ * The database leaves them out for private words and for words that are illegal to repeat.
+ *
+ * @returns one paragraph, or none
+ */
+function earlierText(reasons: BanReasons, read: ReadText, language: string): string[] {
+  if (!reasons.kept_text_at || !reasons.kept_text_words) return [];
+  return [
+    read(`${decisions}.earlierText`, {
+      date: dateOf(reasons.kept_text_at, language),
+      words: reasons.kept_text_words,
+    }),
+  ];
+}
+
+/**
  * How we found it: the site by itself, the picture check with a person, or a person; and whether a
  * machine translated the text for that person.
  *
@@ -119,6 +138,7 @@ export function banReasonsParagraphs(
     labelled('about', aboutWords(reasons, read)),
     labelled('whatWeDid', read(`${decisions}.did.${reasons.ban_can_end ? 'banCanEnd' : 'ban'}`)),
     labelled('why', reasons.facts ?? read(`${decisions}.noFacts`)),
+    ...earlierText(reasons, read, language),
     ruleLine(reasons, read),
     labelled('howFound', howFound(reasons, read)),
     // Step 2: the way to appeal, by email because the person can't sign in.

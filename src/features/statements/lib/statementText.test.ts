@@ -9,7 +9,7 @@ import { createI18n } from '@/lib/i18n';
 import { statementFromJson, type StatementOfReasons } from '../api/statements';
 import { registerStatementsTranslations } from '../registerStatementsTranslations';
 
-import { howFoundText, whatWeDidText } from './statementText';
+import { earlierTextSentence, howFoundText, whatWeDidText } from './statementText';
 
 /** The sentence for a statement with these facts. */
 function sentenceFor(facts: {
@@ -42,6 +42,27 @@ describe('howFoundText', () => {
       'A machine translated the text for the moderator. The original words count.',
     );
     expect(sentenceFor(facts)).not.toContain('machine');
+  });
+});
+
+describe('earlierTextSentence (S1-E10-40)', () => {
+  /** The sentence for a statement, in English. */
+  function sentenceOf(json: Record<string, string>) {
+    const i18n = createI18n('en');
+    registerStatementsTranslations(i18n);
+    const statement = statementFromJson({ action: 'warn', ...json }) as StatementOfReasons;
+    return earlierTextSentence(statement, i18n.getFixedT('en', 'statements'), 'en');
+  }
+
+  it('names the earlier words the decision is about, as they were written, and their day', () => {
+    const words = 'Cruel & "loud" words.';
+    expect(sentenceOf({ kept_text_at: '2026-12-26T10:40:00Z', kept_text_words: words })).toMatch(
+      /^This decision is about your text as it was on .*2026: “Cruel & "loud" words\.”$/,
+    );
+  });
+
+  it('says nothing when the decision is about the text of now', () => {
+    expect(sentenceOf({})).toBeNull();
   });
 });
 

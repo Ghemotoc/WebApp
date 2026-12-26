@@ -199,7 +199,9 @@
     "handled_by_other": "Decide altcineva din echipă.",
     "reversal_changed": "S-a schimbat ceva între timp sau lipsește un răspuns. Recitește partea aceasta, apoi încearcă din nou.",
     "police_first": "Întâi poliția. Sesizează poliția despre imagine sau așteaptă până la data cerută de ea. Apoi anulează decizia.",
-    "second_yes_too_early": "Încă nu. Alt moderator închide acest cont sau același, după 24 de ore, dacă nu mai poate altcineva."
+    "second_yes_too_early": "Încă nu. Alt moderator închide acest cont sau același, după 24 de ore, dacă nu mai poate altcineva.",
+    "quote_not_found": "Cuvintele acestea nu sunt în textul raportat. Copiază-le exact.",
+    "quote_not_allowed": "Cuvintele acestea nu pot fi citate. Descrie-le în mesaj."
   },
   "reason": {
     "hint": "Ajunge în jurnalul de audit. Doar echipa o poate citi.",
@@ -846,7 +848,8 @@
       "message": "Mesajul de dinainte",
       "reportedMessage": "Mesajul raportat",
       "report": "Nota celui care a raportat",
-      "appeal": "Contestație"
+      "appeal": "Contestație",
+      "textNow": "Textul de acum"
     },
     "failures": {
       "signed_out": "Conectează-te din nou, apoi apasă „Tradu”.",
@@ -865,6 +868,56 @@
       "confirm": "Alege „Interzice” ca să închizi contul sau decide altfel ca să închei suspendarea.",
       "another": "Alt moderator trebuie să confirme. Orice altă decizie încheie suspendarea.",
       "wait": "Se poate confirma de la {{when}}. Orice altă decizie încheie suspendarea."
+    }
+  },
+  "keptText": {
+    "heading": "Textul din momentul raportării",
+    "keptOn": "Păstrat pe {{when}}, cu raportarea {{reference}}",
+    "changed": "Modificat după raportare",
+    "deleted": "Șters după raportare",
+    "now": "Textul de acum",
+    "decideHint": "Decizia se ia pe baza textului raportat. O modificare nu dovedește rea intenție.",
+    "noCopy": "Raportarea nu are o copie a textului. Acesta este textul de acum.",
+    "noCopyGone": "Raportarea nu are o copie a textului, iar textul a fost șters.",
+    "loadFailed": "Textul raportat nu s-a încărcat. Reîncarcă pagina înainte de decizie.",
+    "fields": {
+      "author_name": "Autor",
+      "bio": "Bio",
+      "blurb": "Descriere",
+      "content_note": "Avertisment de conținut",
+      "criteria": "Criterii",
+      "description": "Descriere",
+      "event_date": "Data evenimentului",
+      "file_address": "Adresa fișierului",
+      "handle": "Nume de utilizator",
+      "headline": "Titlu de profil",
+      "link": "Link",
+      "message": "Mesaj",
+      "name": "Nume",
+      "pen_name": "Pseudonim",
+      "picture_description": "Descrierea imaginii",
+      "play_cast": "Personajele piesei",
+      "rating": "Rating",
+      "relationship": "Relație",
+      "rules": "Reguli",
+      "signature": "Semnătură",
+      "stories": "Poveștile din listă",
+      "text": "Text",
+      "title": "Titlu",
+      "website_url": "Site",
+      "welcome_note": "Mesaj de bun venit"
+    },
+    "quote": {
+      "label": "Despre ce text este decizia?",
+      "textOf": "Textul de pe {{when}}",
+      "now": "Textul de acum",
+      "described": "Un text mai vechi, descris în mesaj",
+      "textMissing": "Alege textul despre care este decizia.",
+      "words": "Cuvintele despre care este decizia (obligatoriu)",
+      "wordsHint": "Copiază-le din acel text. Persoana le citește împreună cu data. Nu cita cuvinte pe care legea interzice să le repeți sau detalii private ale altcuiva.",
+      "wordsMissing": "Copiază mai întâi cuvintele din acel text.",
+      "describe": "Descrie cuvintele în mesaj și spune din ce zi sunt. Nu le cita.",
+      "nameRuleOnly": "Numește doar regula încălcată. Nu scrie nimic despre o suspiciune, despre poliție sau despre cine a raportat."
     }
   }
 }

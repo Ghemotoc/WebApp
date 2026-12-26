@@ -6,7 +6,7 @@ Built by S1-E10-04 (SAFE-3). DSA art. 17 (the statement of reasons) and art. 16(
 
 - `api/statements.ts`: the shapes, `my_statements()` and `my_reports()`; `statementFromJson()` is shared with the staff case page.
 - `hooks/useMyReportsAndDecisions.ts`: both lists.
-- `lib/statementText.ts`: the words that depend on a statement (what we did, the rule, how it was found).
+- `lib/statementText.ts`: the words that depend on a statement (what we did, the rule, how it was found, and the earlier words it is about, S1-E10-40).
 - `components/`: `MyReportsPage`, `StatementCard` (also on the staff case page), `MyReportRow`.
 - Text: `src/locales/{ro,en}/statements.json`, loaded with the page (`registerStatementsTranslations.ts`).
 

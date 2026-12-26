@@ -56,6 +56,7 @@
     },
     "why": "Varför",
     "noFacts": "Moderatorn har inte lämnat fler uppgifter. Skriv till oss om du vill veta mer.",
+    "earlierText": "Det här beslutet gäller din text så som den var den {{date}}: ”{{words}}”",
     "rule": "Regeln",
     "ruleTerms": "Riktlinjer för gemenskapen: {{rule}}",
     "ruleLaw": "Lagen: {{rule}}",

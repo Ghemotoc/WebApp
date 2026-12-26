@@ -56,6 +56,8 @@
     <string name="statements__decisions__did__banCanEnd">Kontot är stängt. I Användarvillkoren, avsnitt 15, står hur länge spärren gäller.</string>
     <string name="statements__decisions__why">Varför</string>
     <string name="statements__decisions__noFacts">Moderatorn har inte lämnat fler uppgifter. Skriv till oss om du vill veta mer.</string>
+    <!-- %1 = date, %2 = words -->
+    <string name="statements__decisions__earlierText">Det här beslutet gäller din text så som den var den %1$s: ”%2$s”</string>
     <string name="statements__decisions__rule">Regeln</string>
     <!-- %1 = rule -->
     <string name="statements__decisions__ruleTerms">Riktlinjer för gemenskapen: %1$s</string>

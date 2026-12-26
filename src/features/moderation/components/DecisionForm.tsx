@@ -13,9 +13,10 @@
  * reasons (S1-E10-04; DSA art. 17): "What we tell the person" holds the facts in plain words, so
  * the form asks for it before sending; the note stays for staff only. For a ban the hint says that the
  * person gets these words by email (S1-E13-14).
+ * When the text was changed or deleted after the report, the form also asks which text the decision is
+ * about (KeptTextQuoteField, S1-E10-40).
  * Who shows it: CasePage and OpenPictureDecision. What it calls: the decide() it is given (useCase).
  */
-import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
@@ -26,7 +27,14 @@ import { Constants } from '@/lib/database.types';
 import { cn } from '@/lib/utils';
 
 import type { Decision, ModerationAction, ModerationFailure } from '../api/moderationQueue';
-import { errorShownByHook } from '@/lib/errorShownByHook';
+import {
+  useDecisionDraft,
+  type DecisionDraft,
+  type DecisionProblem,
+} from '../hooks/useDecisionDraft';
+import type { QuotableText } from '../lib/keptText';
+
+import { KeptTextQuoteField } from './KeptTextQuoteField';
 
 /** What the form needs. */
 export interface DecisionFormProps {
@@ -37,10 +45,9 @@ export interface DecisionFormProps {
   onDecide: (decision: Decision) => Promise<unknown>;
   isDeciding: boolean;
   failure: ModerationFailure | null;
+  /** The kept texts, when the text changed after the report (S1-E10-40); null asks nothing. */
+  quotable?: QuotableText | null;
 }
-
-/** What is still missing when Send is pressed. */
-type Problem = 'action_missing' | 'days_missing' | 'note_missing' | 'message_missing' | null;
 
 /**
  * The actions a moderator may pick on a case: "Restrict" only on a story (QA-9) and "Add a public
@@ -81,7 +88,7 @@ function ActionChips({
   offeredActions: ModerationAction[];
   chosen: ModerationAction | null;
   onChoose: (action: ModerationAction) => void;
-  problem: Problem;
+  problem: DecisionProblem;
 }) {
   const { t } = useTranslation('moderation');
   return (
@@ -138,7 +145,7 @@ function SuspensionDays({
 }: {
   days: string;
   onChange: (days: string) => void;
-  problem: Problem;
+  problem: DecisionProblem;
 }) {
   const { t } = useTranslation('moderation');
   return (
@@ -167,25 +174,6 @@ function SuspensionDays({
 }
 
 /**
- * What is missing before the decision can be sent.
- *
- * @returns the first problem, or null when everything is there
- */
-function findProblem(
-  action: ModerationAction | null,
-  days: string,
-  note: string,
-  message: string,
-): Problem {
-  if (action === null) return 'action_missing';
-  if (action === 'suspend' && days === '') return 'days_missing';
-  if (note.trim() === '') return 'note_missing';
-  // DSA art. 17(3)(b): the statement gives the facts; "No action" sends none.
-  if (action !== 'no_action' && message.trim() === '') return 'message_missing';
-  return null;
-}
-
-/**
  * "What we tell the person": the facts in their statement of reasons (S1-E10-04), shown for any
  * action but "No action".
  *
@@ -200,7 +188,7 @@ function MessageField({
   action: ModerationAction;
   message: string;
   onChange: (message: string) => void;
-  problem: Problem;
+  problem: DecisionProblem;
 }) {
   const { t } = useTranslation('moderation');
   const isBan = action === 'ban';
@@ -237,7 +225,7 @@ function NoteField({
 }: {
   note: string;
   onChange: (note: string) => void;
-  problem: Problem;
+  problem: DecisionProblem;
 }) {
   const { t } = useTranslation('moderation');
   return (
@@ -261,44 +249,65 @@ function NoteField({
 }
 
 /**
+ * What the person will read: which text the decision is about, when it changed after the report, and
+ * the moderator's words.
+ *
+ * @returns the fields, or null for "No action", which sends no statement
+ */
+function StatementFields({
+  draft,
+  change,
+  problem,
+  quotable,
+}: {
+  draft: DecisionDraft;
+  change: (changes: Partial<DecisionDraft>) => void;
+  problem: DecisionProblem;
+  quotable: QuotableText | null;
+}) {
+  const { action, message, quote } = draft;
+  if (action === null || action === 'no_action') return null;
+  return (
+    <>
+      {quotable !== null && (
+        <KeptTextQuoteField
+          quotable={quotable}
+          choice={quote}
+          onChange={(answer) => change({ quote: answer })}
+          problem={problem === 'text_missing' || problem === 'words_missing' ? problem : null}
+        />
+      )}
+      <MessageField
+        action={action}
+        message={message}
+        onChange={(words) => change({ message: words })}
+        problem={problem}
+      />
+    </>
+  );
+}
+
+/**
  * Renders the form.
  *
  * @returns the Decision panel
  */
-export function DecisionForm({
-  itemType,
-  hasAbuseRecord = false,
-  onDecide,
-  isDeciding,
-  failure,
-}: DecisionFormProps) {
+export function DecisionForm(props: DecisionFormProps) {
+  const {
+    itemType,
+    hasAbuseRecord = false,
+    onDecide,
+    isDeciding,
+    failure,
+    quotable = null,
+  } = props;
   const { t } = useTranslation('moderation');
-  const [action, setAction] = useState<ModerationAction | null>(null);
-  const [days, setDays] = useState('');
-  const [note, setNote] = useState('');
-  const [message, setMessage] = useState('');
-  const [problem, setProblem] = useState<Problem>(null);
-
-  /** Checks for an action, the length, a note and the message, then asks the database. */
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    const found = findProblem(action, days, note, message);
-    setProblem(found);
-    if (found !== null || action === null) return;
-    const decision: Decision = {
-      action,
-      note: note.trim(),
-      suspensionDays: action === 'suspend' ? Number(days) : undefined,
-      messageToPerson: action === 'no_action' ? undefined : message.trim(),
-    };
-    // The failure is shown from the hook's state (failure below), so nothing is lost here.
-    await onDecide(decision).catch(errorShownByHook);
-  }
+  const { draft, change, problem, submit } = useDecisionDraft(quotable, onDecide);
 
   return (
     <form
       noValidate
-      onSubmit={handleSubmit}
+      onSubmit={submit}
       aria-labelledby="decision-heading"
       className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
     >
@@ -310,15 +319,15 @@ export function DecisionForm({
       </h2>
       <ActionChips
         offeredActions={offeredActionsFor(itemType, hasAbuseRecord)}
-        chosen={action}
-        onChoose={setAction}
+        chosen={draft.action}
+        onChoose={(action) => change({ action })}
         problem={problem}
       />
-      {action === 'suspend' && <SuspensionDays days={days} onChange={setDays} problem={problem} />}
-      <NoteField note={note} onChange={setNote} problem={problem} />
-      {action !== null && action !== 'no_action' && (
-        <MessageField action={action} message={message} onChange={setMessage} problem={problem} />
+      {draft.action === 'suspend' && (
+        <SuspensionDays days={draft.days} onChange={(days) => change({ days })} problem={problem} />
       )}
+      <NoteField note={draft.note} onChange={(note) => change({ note })} problem={problem} />
+      <StatementFields draft={draft} change={change} problem={problem} quotable={quotable} />
       {failure !== null && <Notice tone="error">{t(`failures.${failure}`)}</Notice>}
       <div>
         <Button type="submit" disabled={isDeciding}>
