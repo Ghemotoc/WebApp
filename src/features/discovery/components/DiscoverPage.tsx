@@ -43,8 +43,9 @@ import { HintSlot } from '@/features/tips/components/HintSlot';
 import { useStopHint } from '@/features/tips/hooks/useStopHint';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
 import { useSearchTitle } from '@/lib/useSearchTitle';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
-import { everyLanguage, type ListKind, type ListRequest } from '../api/storyLists';
+import { type ListKind, type ListRequest } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { discoverListKinds, plainList } from '../lib/listAddresses';

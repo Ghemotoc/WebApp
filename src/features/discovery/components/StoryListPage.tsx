@@ -35,7 +35,7 @@ import { pageFromSearch, storiesBefore } from '@/lib/pageNumbers';
 import type { SearchTitleKind } from '@/lib/searchTitleWords';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
-import { everyLanguage, type ListRequest, type SortOrder } from '../api/storyLists';
+import { type ListRequest, type SortOrder } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
 import {
   pinnedLabelOf,
@@ -65,6 +65,7 @@ import { PopularInNote } from './PopularInNote';
 import { StoryListFilters } from './StoryListFilters';
 import { StoryListHeader } from './StoryListHeader';
 import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
 /** "There is no such list", with the way back to Discover. */
 function UnknownList() {
@@ -128,17 +129,17 @@ function withoutFilters(request: ListRequest): ListRequest {
 }
 
 /**
- * The sort a list opens with (S1-E5-02): the address's, else the one the reader picked earlier
- * in this tab (fourth criterion), else the list's own (listDefaultSort(): popular for most lists
- * since S1-E5-03).
+ * The sort the reader picked (S1-E5-02): the address's, else the one picked earlier in this tab
+ * (fourth criterion). A list nobody sorted keeps its own order, and only then the classics put the
+ * reader's languages first (S1-E5-39; Robert, 27 Nov 2026).
  *
  * @param request - the list as the address gives it
- * @returns the sort to use
+ * @returns the sort, or null when none was picked
  */
-function sortInUse(request: ListRequest): SortOrder {
+function pickedSort(request: ListRequest): SortOrder | null {
   // Search keeps its own "Best match" unless the reader picks another sort on it (S1-E5-04).
-  if (request.kind === 'search') return request.sortOrder ?? listDefaultSort('search');
-  return request.sortOrder ?? rememberedSort() ?? listDefaultSort(request.kind);
+  if (request.kind === 'search') return request.sortOrder;
+  return request.sortOrder ?? rememberedSort();
 }
 
 /**
@@ -403,10 +404,12 @@ function KnownListPage({
   // SAVED-1: a saved search fixes its form, genre and mood the same way.
   // COOK-4e: the cookbook chips (?cook=), on the four cookery genre pages only.
   const addressRequest = withCookbookChips(withPinnedFilters(fromAddress, pinned), search);
-  const sortOrder = sortInUse(addressRequest);
+  const listRequest = { ...addressRequest, sortOrder: pickedSort(addressRequest) };
+  // The sort the page names: the one picked, else the list's own (popular for most lists).
+  const sortOrder = listRequest.sortOrder ?? listDefaultSort(kind);
   // MARKETS-2d: Popular starts on the reader's country; the list waits until that is known.
-  const withCountry = useWithPopularIn({ ...addressRequest, sortOrder });
-  const request = withCountry ?? { ...addressRequest, sortOrder };
+  const withCountry = useWithPopularIn(listRequest);
+  const request = withCountry ?? listRequest;
   // S1-E5-35: "?page=3" starts the list at its 41st story.
   const page = pageFromSearch(search);
   // COOK-4e: with a chip on, the stories come from the cookbooks list, genre kept.
@@ -422,7 +425,7 @@ function KnownListPage({
   );
   // Step 2: a filter change rewrites the address in place (no new history entry per click),
   // or opens another genre's page (SEO-FIX-6).
-  const changeRequest = useListChange(sortOrder, pinned);
+  const changeRequest = useListChange(listRequest.sortOrder, pinned);
   // FOOTER-SEO-1: the footer's summary names the list (a list's row or a saved search's row).
   useFooterPageValues({ listName: heading.title, searchName: heading.title });
   if (heading.isUnknown) return <UnknownList />;

@@ -16,12 +16,12 @@
  * What it calls: storiesRequest() and paramsFor() for the address rules the page already has.
  */
 import {
-  everyLanguage,
   everywhereRanking,
   type CompletionStatus,
   type ListRequest,
   type StoryLength,
 } from '@/features/discovery/api/storyLists';
+import { everyLanguage } from '@/lib/storyListQuestion';
 import type { StoryRating } from '@/schemas/story';
 
 import { exactParam, paramsFor, type SearchTab } from './searchFilters';

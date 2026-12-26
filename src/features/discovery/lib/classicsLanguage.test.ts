@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { everyLanguage } from '../api/storyLists';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
 import { classicsLanguageCode, classicsLanguageFrom } from './classicsLanguage';
 

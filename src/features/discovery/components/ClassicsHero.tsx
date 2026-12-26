@@ -9,8 +9,8 @@
  * for its total) and ClassicsPassageCard.
  */
 import { PageContainer } from '@/components/ui/PageContainer';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
-import { everyLanguage } from '../api/storyLists';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { plainList } from '../lib/listAddresses';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';

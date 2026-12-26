@@ -13,15 +13,9 @@ import { useTranslation } from 'react-i18next';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useReadingLanguageFilter } from '@/features/language/hooks/useReadingLanguages';
 import { getSupabaseClient, type AppSupabaseClient } from '@/lib/supabase';
+import { everyLanguage, type ReaderLanguages } from '@/lib/storyListQuestion';
 
-import {
-  everyLanguage,
-  fetchStoryList,
-  languagesFirstFor,
-  type ListRequest,
-  type ReaderLanguages,
-  type StoryListPage,
-} from '../api/storyLists';
+import { fetchStoryList, type ListRequest, type StoryListPage } from '../api/storyLists';
 import { hasShelfMinimum, isUnderShelfMinimum } from '../lib/shelfMinimum';
 
 /** The first part of every list's cache key, so a block or a follow can refresh them all. */
@@ -51,16 +45,14 @@ async function fetchShelf(
   // Step 1: the list in the reader's languages.
   const page = await fetchStoryList(client, request, {
     ...firstRows,
-    readingLanguages: reading.languages,
-    // CLASSICS-ORDER: on the classics list, the reader's languages come first.
-    languagesFirst: languagesFirstFor(request, reading),
+    reader: reading,
   });
   if (!hasShelfMinimum(request) || !isUnderShelfMinimum(page.stories)) return page;
   // Step 2: too few for a shelf, so the same list in every language, the reader's first.
   const filled = await fetchStoryList(
     client,
     { ...request, languageCode: everyLanguage },
-    { ...firstRows, languagesFirst: reading.languages.join(',') },
+    { ...firstRows, reader: reading, languagesFirst: reading.languages.join(',') },
   );
   return { ...filled, isFilledUp: true };
 }

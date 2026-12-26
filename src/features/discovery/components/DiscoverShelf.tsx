@@ -19,13 +19,9 @@ import { Shelf } from '@/components/ui/Shelf';
 import type { ShelfToolbarPlacement } from '@/components/ui/ShelfToolbar';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { useShuffledOnce } from '@/lib/shuffle';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
-import {
-  everyLanguage,
-  type ListRequest,
-  type ListedStory,
-  type StoryListPage,
-} from '../api/storyLists';
+import { type ListRequest, type ListedStory, type StoryListPage } from '../api/storyLists';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { listAddress } from '../lib/listAddresses';
 import { oneOfAKind } from '../lib/oneOfAKind';

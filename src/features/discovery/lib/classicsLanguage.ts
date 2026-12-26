@@ -6,7 +6,7 @@
  * address opens on the same shelves) and ClassicsShelves.tsx (the filter). What it calls next:
  * nothing; the filter goes to browse_stories() through the usual list request.
  */
-import { everyLanguage } from '../api/storyLists';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
 /** The three chips, in the board's order. */
 export const classicsLanguageChoices = ['ro', 'en', 'world'] as const;

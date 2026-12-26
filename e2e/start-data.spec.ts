@@ -53,6 +53,33 @@ function readsOf(page: Page): string[] {
   return reads;
 }
 
+/**
+ * The list pages, which ask for their stories in the same words as the server (S1-E5-39): in the
+ * plain language, in another one and on a later page.
+ */
+const listPages = [
+  '/discover/all/classics',
+  '/ro/discover/all/classics?page=2',
+  '/discover/all/new',
+  '/discover/c/poetry',
+];
+
+for (const path of listPages) {
+  test(`${path} gets its stories with the page`, async ({ browser }) => {
+    const context = await browser.newContext({ locale: 'en-GB' });
+    const page = await context.newPage();
+    const reads = readsOf(page);
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await expect(page.locator('h1').first()).toBeVisible();
+    // A category's page also has a row of its most read stories (21), which it asks for itself.
+    const listReads = reads.filter(
+      (read) => read.startsWith('rpc/browse_stories') && read.includes('"page_size":20'),
+    );
+    expect(listReads).toEqual([]);
+    await context.close();
+  });
+}
+
 for (const path of startPages) {
   test(`${path} draws its first screen without asking the database again`, async ({ browser }) => {
     const context = await browser.newContext({ locale: 'en-GB' });

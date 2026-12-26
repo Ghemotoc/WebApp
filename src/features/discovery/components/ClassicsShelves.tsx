@@ -17,8 +17,9 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ChoiceChips } from '@/components/ui/ChoiceChips';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
-import { everyLanguage, type ListRequest } from '../api/storyLists';
+import { type ListRequest } from '../api/storyLists';
 import {
   classicsLanguageChoices,
   classicsLanguageCode,

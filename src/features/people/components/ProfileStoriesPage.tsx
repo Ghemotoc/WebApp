@@ -26,13 +26,10 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { useSession } from '@/features/auth/hooks/useSession';
-import {
-  everyLanguage,
-  type CompletionStatus,
-  type ListRequest,
-} from '@/features/discovery/api/storyLists';
+import type { CompletionStatus, ListRequest } from '@/features/discovery/api/storyLists';
 import { useStoryList } from '@/features/discovery/hooks/useStoryList';
 import { storiesPerPage } from '@/lib/pageNumbers';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
 import type { WriterProfile } from '../api/writerProfile';
 import { useWriterProfile } from '../hooks/useWriterProfile';

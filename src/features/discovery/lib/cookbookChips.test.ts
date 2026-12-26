@@ -79,7 +79,7 @@ describe('the list a cookery genre page reads (COOK-4e)', () => {
     await fetchStoryList({ rpc } as unknown as AppSupabaseClient, cookbookListOf(request), {
       pageSize: 21,
       offset: 0,
-      readingLanguages: ['ro'],
+      reader: { languages: ['ro'], isDefault: true, interfaceLanguage: 'ro' },
     });
     return rpc.mock.calls[0]?.[1] as Record<string, unknown>;
   }

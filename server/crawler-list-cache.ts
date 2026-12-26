@@ -5,8 +5,9 @@
  * Why: a crawler's page asks the database for the stories, writers and guides it links to
  * (server/start-data.ts).
  * One read takes about a second, crawlers ask for more than 100,000 pages a day, and the classics
- * list alone has over 1,200 parts in each of ten languages. The classics are the same list in every
- * language, so one kept answer serves all ten.
+ * list alone has over 1,200 parts in each of ten languages. A question with no
+ * language in it, such as a story's own, is kept once for the pages of all ten. A list is kept once
+ * for each language, the classics included, because they start with the page's language (S1-E5-39).
  * How: the answer is kept in Cloudflare's own cache, under the whole question and the visitor's
  * country. The country belongs in it: a book hidden in one country must not show there because a
  * crawler from another country asked first. Each Cloudflare location keeps its own copies.
@@ -154,7 +155,7 @@ export function crawlerListFetch(
     const functionName = String(input).split('/rpc/')[1] ?? '';
     if (cache === null || typeof body !== 'string') return ask(input, init);
     if (!Object.hasOwn(keptFunctions, functionName)) return ask(input, init);
-    // Step 2: the same question from the same country has the same answer in every language's page.
+    // Step 2: the same question from the same country has the same answer, whichever page asks it.
     const place = `${KEPT_PATH}${country ?? 'no-country'}/${functionName}`;
     const address = `${site}${place}?asked=${encodeURIComponent(body)}`;
     const kept = await keptAnswer(cache, address);

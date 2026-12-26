@@ -11,7 +11,9 @@
  * Who calls it: useStoryShelf (fills up), DiscoverShelf (hides) and DiscoverPage (its second ad
  * waits for a row that shows). What it calls: oneOfAKind.
  */
-import { followsReadingLanguages, type ListRequest, type ListedStory } from '../api/storyLists';
+import { followsReadingLanguages } from '@/lib/storyListQuestion';
+
+import type { ListedStory, ListRequest } from '../api/storyLists';
 
 import { oneOfAKind } from './oneOfAKind';
 
