@@ -311,6 +311,22 @@ describe('the page’s own text in the first HTML (S1-E11-92)', () => {
     expect(html).toContain('<h3>Free?</h3><p>Yes &lt;b&gt;.</p>');
   });
 
+  it('opens a list with an ordinary link that stays in the page’s language (S1-E5-37)', async () => {
+    const reading = {
+      kind: 'more_links',
+      de: { title: '', links: 'Fabeln | Kleine Geschichten | /discover/g/fables' },
+    };
+    const hero = { kind: 'hero', de: { title: 'Kreatives Schreiben', intro: 'Für Klassen.' } };
+    const german = { languages: ['en', 'de'], content: { blocks: [hero, reading] } };
+    const response = await handleLandingLink(
+      new Request('https://example.test/de/c/teachers'),
+      fakeHost(landingPreviewFrom(german, 'de')),
+    );
+    expect(await response.text()).toContain(
+      '<h3><a href="/de/discover/g/fables">Fabeln</a></h3><p>Kleine Geschichten</p>',
+    );
+  });
+
   it('names the page in both languages, with English as the fallback', async () => {
     const response = await handleLandingLink(
       new Request('https://example.test/ro/c/plays'),

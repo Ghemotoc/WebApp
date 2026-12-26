@@ -32,6 +32,7 @@
       "dystopian": "dystopische Romane und Geschichten",
       "elegies": "Elegien, traurige Gedichte und Gedichte über Verlust",
       "epic_fantasy": "epische Fantasyromane, lange Fantasyreihen und Geschichten",
+      "fables": "kurze Fabeln und Beispiele für Fabeln",
       "fairy_tale_retellings": "neu erzählte Märchen und Märchen mit Wendung",
       "fairy_tales": "Märchen und Feengeschichten",
       "fantasy": "Fantasygeschichten, Fantasyromane, kurze Fantasygeschichten und Bücher",
@@ -39,7 +40,7 @@
       "flash_fiction": "Flash Fiction, sehr kurze Geschichten und Mikrogeschichten",
       "free_verse": "Gedichte in freien Versen und moderne Lyrik",
       "ghost_stories": "Geistergeschichten, Gruselgeschichten und Geschichten aus Spukhäusern",
-      "haiku": "Haikus und kurze Gedichte",
+      "haiku": "Haikus, Beispiele für Haikus und kurze Gedichte",
       "historical_fiction": "historische Romane und Geschichten",
       "historical_romance": "historische Liebesromane und Liebesgeschichten aus früheren Zeiten",
       "horror": "Horrorgeschichten, Gruselgeschichten, kurze Horrorgeschichten und Horrorromane",
@@ -60,7 +61,7 @@
       "science_fiction": "Science-Fiction-Geschichten, Science-Fiction-Romane, kurze Sci-Fi und Bücher",
       "screenplays": "Drehbücher, Filmskripte und Drehbücher für Kurzfilme",
       "short_stories": "Kurzgeschichten, Sammlungen von Kurzgeschichten und Geschichten für zwischendurch",
-      "sonnets": "Sonette und Gedichte in Sonettform",
+      "sonnets": "Gedichte in Sonettform und Beispiele für Sonette",
       "spoken_word": "Spoken Word und Poetry-Slam-Texte",
       "thriller": "Thriller, spannende Geschichten und Bücher, die man nicht weglegen kann",
       "true_crime": "wahre Verbrechen und True Crime",
@@ -70,6 +71,11 @@
       "ya_fantasy": "Fantasyromane und Geschichten für Jugendliche",
       "ya_romance": "Liebesromane für Jugendliche und Geschichten über die erste Liebe",
       "young_adult": "Jugendgeschichten, Jugendromane und Young Adult"
+    },
+    "genreTitleWords": {
+      "fables": "Geschichten und Beispiele",
+      "haiku": "Gedichte und Beispiele",
+      "sonnets": "Gedichte und Beispiele"
     },
     "moodFormShort": "Geschichten und Gedichte",
     "moodWords": {

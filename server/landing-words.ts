@@ -8,7 +8,7 @@
  * doesn't show as text on its own: picture descriptions, the drawings' words (showcase_*) and
  * button labels. Nothing here is hidden text: the app draws the same words when it starts.
  * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks, parseAtlasPeople,
- * the recipe blocks' and the sample plan's readers and plainWordsOf, so the lines are read exactly as the page reads them.
+ * the recipe blocks' and the sample plan's readers, localPath and plainWordsOf, so the lines are read exactly as the page reads them.
  */
 import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
 import {
@@ -44,11 +44,14 @@ import {
   type LandingLanguage,
 } from '../src/lib/searchWords.ts';
 import { escapeHtml } from './link-preview.ts';
+import { localPath } from './page-links.ts';
 
 /** One piece of the page's text and the element it goes into. */
 export interface LandingTextPart {
   tag: 'h2' | 'h3' | 'p';
   text: string;
+  /** The page of ours these words open, without a language, when they are a link (S1-E5-37). */
+  address?: string;
 }
 
 /** One language's words of a block, as stored: texts by field, and lists of small objects. */
@@ -233,7 +236,7 @@ function blockParts(words: StoredWords): LandingTextPart[] {
     ]),
     // Step 4: the links to other pages, each with what waits there.
     ...parseMoreLinks(textOf(words.links)).flatMap((link) => [
-      ...part('h3', link.name),
+      ...part('h3', link.name).map((name) => ({ ...name, address: link.address })),
       ...part('p', link.words),
     ]),
     // Step 5: the people of the Story Atlas's sample story, each with who they are.
@@ -277,15 +280,22 @@ export function landingTextParts(blocks: unknown, language: LandingLanguage): La
 }
 
 /**
- * The parts as HTML, every word escaped.
+ * The parts as HTML, every word escaped. A link to another page is an ordinary link, in the page's
+ * language as the app writes it, so a crawler can follow it (S1-E5-37).
  *
  * @param parts - the page's text
- * @param fill - fills the tokens of one text ("{{productName}}")
+ * @param language - the page's language
  * @returns the HTML
  */
 export function landingPartsHtml(
   parts: readonly LandingTextPart[],
-  fill: (text: string) => string,
+  language: LandingLanguage,
 ): string {
-  return parts.map(({ tag, text }) => `<${tag}>${escapeHtml(fill(text))}</${tag}>`).join('');
+  return parts
+    .map(({ tag, text, address }) => {
+      const words = escapeHtml(text);
+      if (address === undefined) return `<${tag}>${words}</${tag}>`;
+      return `<${tag}><a href="${escapeHtml(localPath(language, address))}">${words}</a></${tag}>`;
+    })
+    .join('');
 }

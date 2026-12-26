@@ -207,12 +207,13 @@ export function landingCanonicalOf(url: URL, language: LandingLanguage): string 
  * escaped.
  *
  * @param preview - the page's preview
+ * @param language - the language of its words, which its links keep (S1-E5-37)
  * @returns the HTML, or an empty text when there are no words
  */
-export function landingVisibleHtml(preview: LandingPreview): string {
+export function landingVisibleHtml(preview: LandingPreview, language: LandingLanguage): string {
   if (preview.visible === undefined || preview.visible.heading === '') return '';
   const intro = preview.visible.intro === '' ? '' : `<p>${escapeHtml(preview.visible.intro)}</p>`;
-  const rest = landingPartsHtml(preview.visible.parts ?? [], (text) => text);
+  const rest = landingPartsHtml(preview.visible.parts ?? [], language);
   return `<main><h1>${escapeHtml(preview.visible.heading)}</h1>${intro}${rest}</main>`;
 }
 
@@ -494,6 +495,6 @@ export async function handleLandingLink(
   // SEO-FIX-4: the site's name after the title when it fits in 60 characters (src/lib/searchTitle.ts).
   const searchTitle = fitSearchTitle(preview.title, [], siteNameOf(html));
   const withTags = injectIntoHead(withLanguage, searchTitle, tags);
-  const withWords = injectIntoRoot(withTags, landingVisibleHtml(preview));
+  const withWords = injectIntoRoot(withTags, landingVisibleHtml(preview, language));
   return new Response(withWords, { status: page.status, headers });
 }

@@ -32,6 +32,7 @@
       "dystopian": "dystopiske romaner og fortællinger",
       "elegies": "elegier, sørgelige digte og digte om tab",
       "epic_fantasy": "episk fantasy, lange fantasyserier og fortællinger",
+      "fables": "korte fabler og eksempler på fabler",
       "fairy_tale_retellings": "genfortalte eventyr og eventyr med et tvist",
       "fairy_tales": "eventyr og folkeeventyr",
       "fantasy": "fantasyfortællinger, fantasyromaner, korte fantasyhistorier og bøger",
@@ -39,7 +40,7 @@
       "flash_fiction": "flash fiction, meget korte fortællinger og mikronoveller",
       "free_verse": "digte på frie vers og moderne poesi",
       "ghost_stories": "spøgelseshistorier, uhyggelige historier og fortællinger om hjemsøgte huse",
-      "haiku": "haikudigte og korte digte",
+      "haiku": "haikudigte, eksempler på haiku og korte digte",
       "historical_fiction": "historiske romaner og fortællinger",
       "historical_romance": "historiske kærlighedsromaner og kærlighedshistorier fra gamle dage",
       "horror": "gys, uhyggelige historier, korte gyserhistorier og gyserromaner",
@@ -60,7 +61,7 @@
       "science_fiction": "science fiction, sci-fi-romaner, korte sci-fi-historier og bøger",
       "screenplays": "filmmanuskripter og manuskripter til kortfilm",
       "short_stories": "noveller, novellesamlinger og fortællinger, du kan læse i ét stræk",
-      "sonnets": "sonetter og sonetkranse",
+      "sonnets": "digte i sonetform og eksempler på sonetter",
       "spoken_word": "spoken word og slam poetry",
       "thriller": "thrillere, spændingsromaner og bøger, du ikke kan lægge fra dig",
       "true_crime": "true crime og virkelige kriminalsager",
@@ -70,6 +71,11 @@
       "ya_fantasy": "YA-fantasy, romaner og fortællinger",
       "ya_romance": "YA-romance og kærlighedshistorier for unge",
       "young_adult": "YA-fortællinger, ungdomsromaner og bøger for unge"
+    },
+    "genreTitleWords": {
+      "fables": "fortællinger og eksempler",
+      "haiku": "digte og eksempler",
+      "sonnets": "digte og eksempler"
     },
     "moodFormShort": "fortællinger og digte",
     "moodWords": {

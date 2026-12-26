@@ -65,5 +65,5 @@ export function useListSearchName(
   const pinnedGenre = pinnedGenreOf(pinned);
   const genre = genres.find((known) => known.slug === pinnedGenre);
   const form = listForm(kind, listKey, genre?.groupKey ?? null, pinnedGenre !== null);
-  return listSearchName(name, form, i18n.language);
+  return listSearchName({ name, form, genreSlug: pinnedGenre }, i18n.language);
 }

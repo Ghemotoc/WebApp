@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { appPagePathIn } from './app-page-language';
 import {
   handleListPage,
   listPageDescription,
@@ -493,4 +494,63 @@ describe('structured data on list pages (SEO-PASS-1)', () => {
     expect(block).not.toContain('<');
     expect(block).toContain('\\u003c1>');
   });
+});
+
+describe('lists people search for examples of (S1-E5-36)', () => {
+  type Language = ListPageHead['language'];
+  const genre = (key: string, language: Language, name: string): ListPageHead => ({
+    ...familySaga,
+    key,
+    language,
+    name,
+    form: key === 'fables' ? 'fiction' : 'poetry',
+  });
+
+  it('says "examples" in the title and the description', () => {
+    const sonnets = genre('sonnets', 'en', 'Sonnets');
+    expect(listPageSearchName(sonnets)).toBe('Sonnets: poems and examples');
+    expect(listPageDescription(sonnets, 'Brand')).toContain(
+      'Sonnets: sonnet poems and sonnet examples to read free online on Brand',
+    );
+  });
+
+  // The names of the lists as the site shows them; Haiku is the same in every language.
+  it.each<[Language, string, string, RegExp]>([
+    ['en', 'Sonnets', 'Fables', /examples/],
+    ['ro', 'Sonete', 'Fabule', /exemple/],
+    ['sv', 'Sonetter', 'Fabler', /exempel/],
+    ['nb', 'Sonetter', 'Fabler', /eksempler/],
+    ['da', 'Sonetter', 'Fabler', /eksempler/],
+    ['de', 'Sonette', 'Fabeln', /Beispiele/],
+    ['fr', 'Sonnets', 'Fables', /exemples/],
+    ['es', 'Sonetos', 'Fábulas', /ejemplos/],
+    ['it', 'Sonetti', 'Favole', /esempi/],
+    ['pt', 'Sonetos', 'Fábulas', /exemplos/],
+  ])(
+    'fits in 60 characters in %s and never says classic',
+    async (language, sonnets, fables, word) => {
+      const pages = [
+        genre('sonnets', language, sonnets),
+        genre('fables', language, fables),
+        genre('haiku', language, 'Haiku'),
+      ];
+      for (const page of pages) {
+        const response = await handleListPage(
+          new Request(`https://example.test${appPagePathIn(language, listPagePath(page))}`),
+          {
+            // A name as long as the site's real one.
+            fetchIndexHtml: async () => new Response(indexHtml.replace('Brand', 'Brandnew')),
+            findHead: async () => page,
+            findOpenLanguages: async () => [language],
+          },
+        );
+        const title = titleOf(await response.text());
+        expect(title).toMatch(word);
+        expect(title.length).toBeLessThanOrEqual(60);
+        const words = `${title} ${listPageDescription(page, 'Brand')}`;
+        expect(words).toMatch(word);
+        expect(words).not.toMatch(/classic|clasic|klassi|clássic/i);
+      }
+    },
+  );
 });
