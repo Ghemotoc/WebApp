@@ -189,7 +189,7 @@ for line in open(part, encoding="utf-8"):
         calls.append((None, "-"))
 lines = open(answers, encoding="utf-8").read().split("\n")[:len(calls)]
 saved = right = 0
-problems = []
+problems, removed = [], []
 for (title, language), answer in zip(calls, lines):
     said = answer.split(": ", 1)[1] if ": " in answer else answer
     title = title or (answer.split(": ", 1)[0] if ": " in answer else "?")
@@ -199,9 +199,13 @@ for (title, language), answer in zip(calls, lines):
         problems.append(f"{title} ({language}): {said.strip() or 'no answer'}")
     else:
         saved += 1
+        if re.search(r"[1-9][0-9]* (chapters )?removed", said):
+            removed.append(f"{title} ({language}): {said.strip()}")
 print(f"Part {number} answers: {saved} saved, {right} already right, {len(problems)} not found or unchanged (of {len(calls)}).")
 for item in problems:
     print(f"  not found or unchanged: {item}")
+for item in removed:
+    print(f"  chapters removed: {item}")
 PY
 }
 
