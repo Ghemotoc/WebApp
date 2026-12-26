@@ -10,6 +10,7 @@
  * people and crawlers alike, so the first part of the page never waits for it. It stays out of
  * sight like the page's other first words (index.html), and the app takes it out once it has drawn
  * its own links (src/lib/loading/bootPlaceholder.ts), so nothing on the page moves.
+ * A story, a chapter and the guides have their own files: story-links.ts and guide-links.ts.
  * What a visitor may see: the stories come from browse_stories(), asked as a visitor with the
  * visitor's country, so ratings, blocks, countries and removed works follow the database's rules.
  * A member who wrote a story is left out: a list doesn't say whether they let search engines list
@@ -19,11 +20,10 @@
  * (src/app/navigation.ts), src/lib/pageNumbers.ts and the locale files through page-texts.ts.
  */
 import { footerColumns, linksFor, visitorMenus } from '../src/app/navigation.ts';
-import { isAppPagePath } from '../src/lib/appPageLanguages.ts';
 import { lastPageOf, pageAddress, pageFromSearch, shownPages } from '../src/lib/pageNumbers.ts';
 import { otherListsInOrder, otherListsShown } from '../src/lib/otherListsInOrder.ts';
 import { START_LINKS_ELEMENT_ID } from '../src/lib/startDataFormat.ts';
-import { isWebsitePagePath, pageLanguageOf, pathAtPlace } from '../src/lib/websitePlace.ts';
+import { pageLanguageOf } from '../src/lib/websitePlace.ts';
 import englishCommon from '../src/locales/en/common.json';
 import englishDiscovery from '../src/locales/en/discovery.json';
 import englishPageNumbers from '../src/locales/en/pageNumbers.json';
@@ -33,14 +33,17 @@ import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianPageNumbers from '../src/locales/ro/pageNumbers.json';
 import romanianWriting from '../src/locales/ro/writing.json';
 
+import { guideLinks } from './guide-links.ts';
+import {
+  localPath,
+  storyLinks,
+  type PageAnswers,
+  type PageLink,
+  type StoryRow,
+} from './link-parts.ts';
 import { escapeHtml } from './link-preview.ts';
 import { pageTextsIn } from './page-texts.ts';
-
-/** One link: its address and its words. */
-export interface PageLink {
-  href: string;
-  text: string;
-}
+import { chapterPageLinks, storyPageLinks } from './story-links.ts';
 
 /** The page the links are for. */
 export interface LinkedPage {
@@ -51,9 +54,6 @@ export interface LinkedPage {
   /** The address's query ("?page=3"). */
   search: URLSearchParams;
 }
-
-/** The answers the page's reads gave, by request (src/lib/startDataFormat.ts). */
-export type PageAnswers = Record<string, unknown>;
 
 /** The most stories a row shows (CLAUDE.md rule 20). */
 const SHELF_LENGTH = 20;
@@ -72,19 +72,6 @@ function wordsIn(language: string) {
     }),
     writing: pageTextsIn(language, 'writing', { en: englishWriting, ro: romanianWriting }),
   };
-}
-
-/**
- * A page's address in a language, as the app's own links write it (useWebsiteLink()).
- *
- * @param language - the language of the page the link is on
- * @param path - the plain address ("/discover/c/poetry?page=2")
- * @returns the address with the language in front, or the plain one for a page without a copy in it
- */
-export function localPath(language: string, path: string): string {
-  const pathOnly = path.split(/[?#]/)[0] ?? path;
-  const hasCopy = isWebsitePagePath(path) || isAppPagePath(pathOnly);
-  return hasCopy ? pathAtPlace({ country: '', language }, path) : path;
 }
 
 /**
@@ -121,13 +108,6 @@ function frameLinks(language: string): PageLink[] {
     }));
 }
 
-/** One story as browse_stories() lists it; only the parts a link needs. */
-interface StoryRow {
-  slug?: unknown;
-  title?: unknown;
-  writer?: { display_name?: unknown; classic_author?: { slug?: unknown } | null };
-}
-
 /** One page of browse_stories(). */
 interface ListAnswer {
   total?: unknown;
@@ -144,27 +124,6 @@ function listAnswers(answers: PageAnswers): ListAnswer[] {
   return Object.entries(answers)
     .filter(([key, answer]) => key.startsWith('rpc/browse_stories ') && answer !== null)
     .map(([, answer]) => answer as ListAnswer);
-}
-
-/**
- * One story's links: the story, and its writer when that is a classic writer with a page.
- *
- * @param story - the story's row
- * @param language - the page's language
- * @returns one or two links; none for a row without a title or an address
- */
-function storyLinks(story: StoryRow, language: string): PageLink[] {
-  if (typeof story.slug !== 'string' || typeof story.title !== 'string') return [];
-  const links = [{ href: `/s/${encodeURIComponent(story.slug)}`, text: story.title }];
-  const authorSlug = story.writer?.classic_author?.slug;
-  const authorName = story.writer?.display_name;
-  if (typeof authorSlug === 'string' && typeof authorName === 'string') {
-    links.push({
-      href: localPath(language, `/authors/${encodeURIComponent(authorSlug)}`),
-      text: authorName,
-    });
-  }
-  return links;
 }
 
 /**
@@ -232,6 +191,22 @@ function listPageLinks(page: LinkedPage, answers: PageAnswers): PageLink[] {
 }
 
 /**
+ * A story page's or a chapter page's own links.
+ *
+ * @param page - the page
+ * @param answers - its answers, get_story_page()'s among them
+ * @returns the links; none for any other address under /s/ (a shared passage or plan)
+ */
+function storyOrChapterLinks(page: LinkedPage, answers: PageAnswers): PageLink[] {
+  const { path, language } = page;
+  const [, , chapterCode, more] = path.slice(1).split('/');
+  if (more !== undefined) return [];
+  if (chapterCode !== undefined) return chapterPageLinks(chapterCode, language, answers);
+  const categories: Record<string, string | undefined> = wordsIn(language).writing.categories;
+  return storyPageLinks(language, categories, answers);
+}
+
+/**
  * The links of one page besides its frame's and its stories'.
  *
  * @param page - the page
@@ -251,6 +226,9 @@ function ownLinks(page: LinkedPage, answers: PageAnswers): PageLink[] {
   // The shelves' "View more" opens this list with a filter; the plain list is its one address in
   // search (its canonical link), so the link names that one.
   if (path === '/classics') return seeAllLinks(['classics'], language);
+  // A story, a chapter and the writing guides (part 2 of S1-E5-35).
+  if (path.startsWith('/s/')) return storyOrChapterLinks(page, answers);
+  if (path.startsWith('/guides')) return guideLinks(path, language, answers);
   return listPagePattern.test(path) ? listPageLinks(page, answers) : [];
 }
 

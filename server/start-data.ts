@@ -21,7 +21,7 @@
  * database was slow (start-data-gate.ts). Everyone else gets the same page without the answers.
  * The page's links (S1-E5-35, 26 Dec 2026): the last lines also hold the links the screen shows, as
  * plain HTML, for everyone (server/page-links.ts). A crawler never runs the app, so without them it
- * found no way from the home page to a story. For a robot only the lists of stories are read, and
+ * found no way from the home page to a story. For a robot only the reads of its links are made, and
  * their answers are kept for the next robot (crawler-list-cache.ts).
  * Security: every read is made as a visitor, with the public key and the visitor's own signed
  * country, so row-level security answers exactly what this visitor's browser would get. The page
@@ -32,7 +32,7 @@
  * Who calls it: the page functions in functions/ (through cloudflareStartData()) and
  * server/pages-functions-plugin.ts locally.
  * What it calls: the database's REST endpoint, start-data-gate.ts, crawler-list-cache.ts,
- * page-links.ts, signup-context.ts and signup-ip.ts.
+ * link-reads.ts, page-links.ts, signup-context.ts and signup-ip.ts.
  */
 import { firstVisitLanguageOf } from '../src/lib/browser-language.ts';
 import { landingPageArguments } from '../src/lib/landingPageRead.ts';
@@ -48,6 +48,7 @@ import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/inter
 
 import { crawlerListFetch } from './crawler-list-cache.ts';
 import type { DatabaseSettings } from './link-preview.ts';
+import { ownLinkReads, profileReadAfter } from './link-reads.ts';
 import { linkedPageOf, pageLinks, pageLinksHtml, type LinkedPage } from './page-links.ts';
 import { pageReadLimit, readForPage } from './page-read.ts';
 import { countryOfConnection, signupContextOf } from './signup-context.ts';
@@ -156,6 +157,18 @@ function fillingRead(read: StartRead, data: StartData): StartRead | null {
   const page = data.visitors[key] as { total?: number } | undefined;
   if (typeof page?.total !== 'number' || page.total >= SHELF_MINIMUM) return null;
   return { target: read.target, body: { ...wanted, languages_first: language } };
+}
+
+/**
+ * The second read of a member's story, for a robot: may search engines list the writer's profile?
+ *
+ * @param read - the first read
+ * @param data - the answers so far, this read's own among them
+ * @returns the second read, or null when there is nothing to ask
+ */
+function profileRead(read: StartRead, data: StartData): StartRead | null {
+  const key = startRequestKey(`https://site/rest/v1/${read.target}`, JSON.stringify(read.body));
+  return profileReadAfter(read.target, data.visitors[key]);
 }
 
 /** The live website content of one kind (src/features/website/api/websiteContentStore.ts). */
@@ -424,13 +437,16 @@ const linkTargets: readonly string[] = [
 ];
 
 /**
- * The reads a robot's page needs for its links (S1-E5-35): the page's lists of stories only.
+ * The reads a robot's page needs for its links (S1-E5-35): the page's lists of stories, and a
+ * story's, a chapter's or the guides' own (link-reads.ts).
  *
  * @param page - the path, language, country and part of the list
- * @returns the reads; none for a page without stories
+ * @returns the reads; none for a page without links of its own
  */
 export function linkReadsFor(page: StartPage): StartRead[] {
-  return startReadsFor(page).filter((read) => linkTargets.includes(read.target));
+  const path = page.path.replace(/\/+$/, '') || '/';
+  const lists = startReadsFor(page).filter((read) => linkTargets.includes(read.target));
+  return [...lists, ...ownLinkReads(path, page.language)];
 }
 
 /**
@@ -688,7 +704,7 @@ interface ReadsUnderWay {
  *
  * @param request - the page's request
  * @param page - its path, language, country and part of a list
- * @returns the whole first screen's for a browser, the lists of stories for a robot, none while
+ * @returns the whole first screen's for a browser, the links' for a robot, none while
  *   the database is slow
  */
 function readsNeeded(request: Request, page: StartPage): StartRead[] {
@@ -748,7 +764,7 @@ function beginReads(
       const isLate = !isForApp && Date.now() - askedAt > LATE_FOR_ROBOT_MILLISECONDS;
       if (isKept && !isLate) underWay.inTime += 1;
       // A nearly empty shelf is read once more in every language, as the app does (S1-E5-24).
-      const second = fillingRead(read, data);
+      const second = fillingRead(read, data) ?? (isForApp ? null : profileRead(read, data));
       if (second !== null) await keepAnswer(second, data, database);
     };
     // Read's Popular row needs the list of countries first; every other read starts at once.

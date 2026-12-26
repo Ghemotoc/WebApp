@@ -70,7 +70,9 @@ describe('the lists kept for crawlers', () => {
 
     expect(listReads()).toBe(1);
     // The place on our own address lets Cloudflare empty the kept lists by prefix.
-    expect([...kept.keys()][0]).toMatch(/^https:\/\/site\.example\/crawler-lists\/1\/RO\?list=/);
+    expect([...kept.keys()][0]).toMatch(
+      /^https:\/\/site\.example\/crawler-lists\/1\/RO\/browse_stories\?asked=/,
+    );
     expect(german).toContain('<a href="/s/the-kite">The Kite</a>');
     // Another part of the list is another question.
     await open('/discover/all/classics?page=4', robot);
@@ -104,6 +106,37 @@ describe('the lists kept for crawlers', () => {
     database.mockImplementation(async () => answer());
     await open('/discover/all/classics', robot);
     expect(kept.size).toBe(0);
+  });
+
+  it("keep a book's facts for the pages of its chapters, a member's story for half an hour", async () => {
+    const book = (author: object | null) => ({
+      slug: 'the-kite',
+      title: 'The Kite',
+      writer: { handle: 'wren', display_name: 'Wren', classic_author: author },
+    });
+    database.mockImplementation(async (address) =>
+      Response.json(String(address).endsWith('get_story_page') ? book({ slug: 'ada' }) : null),
+    );
+    await open('/s/the-kite/aaaaaaaa', robot);
+    await open('/s/the-kite/bbbbbbbb', robot);
+    expect(database).toHaveBeenCalledTimes(1);
+    expect(keptFor()).toEqual(['public, max-age=86400']);
+
+    kept.clear();
+    database.mockImplementation(async (address) =>
+      Response.json(String(address).endsWith('get_story_page') ? book(null) : null),
+    );
+    await open('/s/the-kite/aaaaaaaa', robot);
+    expect(keptFor()).toEqual(['public, max-age=1800']);
+  });
+
+  it("keep a story and its writer's works apart, although both are asked by the same name", async () => {
+    await open('/s/the-kite', robot);
+    const functions = [...kept.keys()].map((address) => new URL(address).pathname);
+    expect(functions).toEqual([
+      '/crawler-lists/1/RO/get_story_page',
+      '/crawler-lists/1/RO/more_by_writer',
+    ]);
   });
 
   it('are read from the database when the cache fails', async () => {

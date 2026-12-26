@@ -19,7 +19,7 @@ export const guideContentKinds = ['guide', 'guide_area', 'guide_author'] as cons
 export type GuideContentKind = (typeof guideContentKinds)[number];
 
 /** The guide area entry that holds the Guides home page's own title and line. */
-export const guidesHomeAreaKey = 'home';
+export { guidesHomeAreaKey } from '../lib/guideOrder';
 
 /** How far into an area a guide sits: the board A12 shows "First steps" and "Going further". */
 export const guideLevels = ['first_steps', 'going_further'] as const;

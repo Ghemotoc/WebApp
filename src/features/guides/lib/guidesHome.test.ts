@@ -7,7 +7,9 @@ import { describe, expect, it } from 'vitest';
 import type { GuideContent } from '@/schemas/guides';
 
 import type { GuideAreaEntry, GuideEntry } from './arrangeGuides';
-import { areaIconOf, newThisMonth, newThisMonthMost } from './guidesHome';
+import { newThisMonth, newThisMonthMost } from '@/lib/guideOrder';
+
+import { areaIconOf } from './guidesHome';
 
 /** A live guide shown from a day. */
 function guide(entryKey: string, showFrom: string): GuideEntry {
