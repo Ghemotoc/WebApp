@@ -10,9 +10,11 @@ import { describe, expect, it } from 'vitest';
 import {
   BATCH_SIZE,
   addressesIn,
+  addressesToRemember,
   addressesToSend,
   batchesOf,
   filesInIndex,
+  newestFirst,
   notYetSent,
   sentLogLine,
   twoDaysBefore,
@@ -70,6 +72,29 @@ describe('notYetSent', () => {
   it('sends a page again once it changes on a later day', () => {
     const changed = { ...page, changedOn: '2026-12-12' };
     expect(notYetSent([changed], new Set([sentLogLine(page)]))).toEqual([changed]);
+  });
+});
+
+describe('a run that sends only the newest (S1-E1-23)', () => {
+  const older = { url: 'https://example.test/s/older', changedOn: '2026-12-24' };
+  const newer = { url: 'https://example.test/s/newer', changedOn: '2026-12-26' };
+  const between = { url: 'https://example.test/s/between', changedOn: '2026-12-25' };
+
+  it('sends the latest changes first and lets the rest wait', () => {
+    expect(newestFirst([older, newer, between], 2)).toEqual([newer, between]);
+  });
+
+  it('remembers what was sent before and now, never what still waits', () => {
+    const sentBefore = new Set([sentLogLine(between)]);
+    expect(addressesToRemember([older, newer, between], sentBefore, [newer])).toEqual([
+      between,
+      newer,
+    ]);
+  });
+
+  it('sends a waiting address on the next run', () => {
+    const remembered = addressesToRemember([older, newer], new Set(), [newer]);
+    expect(notYetSent([older, newer], new Set(remembered.map(sentLogLine)))).toEqual([older]);
   });
 });
 

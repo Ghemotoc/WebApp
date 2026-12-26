@@ -12,6 +12,7 @@ import {
   handleSitemapFiles,
   isPreviewHost,
   robotsTxt,
+  seoToolCrawlerNames,
   ROBOTS_LONGEST_BYTES,
   sitemapIndexXml,
   sitemapPageFrom,
@@ -150,6 +151,7 @@ describe('robotsTxt', () => {
     for (const crawler of ['GPTBot', 'ClaudeBot', 'CCBot']) {
       const rules = groupFor(text, crawler).filter((line) => !line.startsWith('User-agent:'));
       expect(rules).toEqual([
+        'Crawl-delay: 10',
         'Allow: /s/amintiri-din-copilarie/',
         'Disallow: /s/*/',
         'Allow: /s/',
@@ -170,7 +172,22 @@ describe('robotsTxt', () => {
       const rules = groupFor(text, crawler).filter((line) => !line.startsWith('User-agent:'));
       // /s/<story> is open (Allow: /s/ beats Disallow: /); its chapters are closed (the longer
       // Disallow: /s/*/ wins); everything else, profiles included, is closed.
-      expect(rules).toEqual(['Disallow: /s/*/', 'Allow: /s/', 'Disallow: /']);
+      expect(rules).toEqual(['Crawl-delay: 10', 'Disallow: /s/*/', 'Allow: /s/', 'Disallow: /']);
+    }
+  });
+
+  it('refuses the crawlers that only collect data for SEO tools (S1-E1-23)', () => {
+    const text = robotsTxt('https://example.test', 'example.test');
+    for (const crawler of seoToolCrawlerNames) {
+      expect(groupFor(text, crawler)).toContain('Disallow: /');
+      expect([...aiCrawlerNames, ...aiTrainingCrawlerNames]).not.toContain(crawler);
+    }
+  });
+
+  it('asks every crawler to wait ten seconds between two pages (S1-E1-23)', () => {
+    const text = robotsTxt('https://example.test', 'example.test', ['amintiri-din-copilarie']);
+    for (const crawler of ['*', ...aiTrainingCrawlerNames, ...aiCrawlerNames]) {
+      expect(groupFor(text, crawler)).toContain('Crawl-delay: 10');
     }
   });
 
@@ -181,7 +198,7 @@ describe('robotsTxt', () => {
     expect(new TextEncoder().encode(text).length).toBeLessThanOrEqual(ROBOTS_LONGEST_BYTES);
     expect(groupFor(text, 'OAI-SearchBot')).toContain('Allow: /s/*c14999/');
     const training = groupFor(text, 'GPTBot').filter((line) => !line.startsWith('User-agent:'));
-    expect(training).toEqual(['Disallow: /s/*/', 'Allow: /s/', 'Disallow: /']);
+    expect(training).toEqual(['Crawl-delay: 10', 'Disallow: /s/*/', 'Allow: /s/', 'Disallow: /']);
     expect(text).toContain('Sitemap: https://example.test/sitemap.xml');
   });
 

@@ -15,6 +15,9 @@
  * <lastmod> is on or after INDEXNOW_SINCE (default: two days ago, so missed runs are caught up).
  * Each address goes once per change: the sent log (INDEXNOW_SENT_LOG, kept between runs by the
  * workflow's cache) remembers what was sent with which day, so hourly runs send only new changes.
+ * How many (S1-E1-23): at most MOST_ADDRESSES_A_RUN a run, the newest changes first. Each address
+ * brings visits from several engines, and every such visit uses one of the page functions' daily
+ * answers. The rest wait for the next run; after two days they are left to the sitemap.
  * Who calls it: .github/workflows/indexnow.yml, every hour and by hand ("Run workflow").
  * What it calls: the live /sitemap.xml and its /sitemaps/<n>.xml files, then api.indexnow.org.
  * Settings: SITE_ORIGIN (default: https:// plus brandDefaults.siteDomain from src/config/brand.ts,
@@ -36,6 +39,12 @@ export interface SitemapAddress {
 
 /** The most addresses IndexNow takes in one POST (indexnow.org, "Submitting set of URLs"). */
 export const BATCH_SIZE = 10_000;
+
+/**
+ * The most addresses one regular run sends (S1-E1-23). GitHub starts the hourly job about five
+ * times a day, so this is about 5,000 addresses a day. A full run by hand has no such limit.
+ */
+export const MOST_ADDRESSES_A_RUN = 1_000;
 
 /** Where IndexNow shares a list with every engine that takes part. */
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
@@ -120,6 +129,40 @@ export function notYetSent(addresses: SitemapAddress[], sentLines: Set<string>):
 }
 
 /**
+ * Keeps the newest changes, up to a number, so one run never sends the engines tens of thousands of
+ * addresses at once (S1-E1-23).
+ *
+ * @param addresses - the addresses no earlier run sent
+ * @param most - how many to keep
+ * @returns the addresses with the latest days, in the sitemap's order within one day
+ */
+export function newestFirst(addresses: SitemapAddress[], most: number): SitemapAddress[] {
+  // Days are written YYYY-MM-DD, so comparing the words compares the days.
+  const byDay = [...addresses].sort((first, second) =>
+    (second.changedOn ?? '').localeCompare(first.changedOn ?? ''),
+  );
+  return byDay.slice(0, most);
+}
+
+/**
+ * The addresses the sent log must remember after a run: those an earlier run sent that are still in
+ * the window, plus this run's. An address that had to wait stays out, so the next run finds it.
+ *
+ * @param due - every address in this run's window
+ * @param sentLines - the sent log's lines from earlier runs
+ * @param sentNow - the addresses this run sent
+ * @returns the addresses to write in the log
+ */
+export function addressesToRemember(
+  due: SitemapAddress[],
+  sentLines: Set<string>,
+  sentNow: SitemapAddress[],
+): SitemapAddress[] {
+  const sentEarlier = due.filter((address) => sentLines.has(sentLogLine(address)));
+  return [...sentEarlier, ...sentNow];
+}
+
+/**
  * Reads the sent log, kept between runs by the workflow's cache.
  *
  * @param path - the log's path, or "" for none
@@ -135,14 +178,14 @@ function readSentLog(path: string): Set<string> {
 }
 
 /**
- * Writes the sent log back: what earlier runs sent that is still in the window, plus this run's.
+ * Writes the sent log back.
  *
  * @param path - the log's path, or "" for none
- * @param due - every address in this run's window (sent now or before)
+ * @param sent - the addresses to remember (addressesToRemember())
  */
-function writeSentLog(path: string, due: SitemapAddress[]): void {
+function writeSentLog(path: string, sent: SitemapAddress[]): void {
   if (path === '') return;
-  writeFileSync(path, `${due.map(sentLogLine).join('\n')}\n`);
+  writeFileSync(path, `${sent.map(sentLogLine).join('\n')}\n`);
 }
 
 /**
@@ -259,14 +302,18 @@ async function main(): Promise<void> {
   // Step 2: the key, confirmed live, and the addresses due that no earlier run sent.
   const key = await confirmedKey(origin);
   const due = addressesToSend(await readSitemap(origin), since);
-  const urls = notYetSent(due, readSentLog(sentLogPath)).map((address) => address.url);
+  const sentLines = readSentLog(sentLogPath);
+  const waiting = notYetSent(due, sentLines);
+  // Step 3: a regular run sends only the newest; a full run by hand sends every address.
+  const sending = since === null ? waiting : newestFirst(waiting, MOST_ADDRESSES_A_RUN);
   console.log(
-    `${urls.length} new addresses to send of ${due.length}${since === null ? ' (all)' : ` changed since ${since}`}.`,
+    `${sending.length} of ${waiting.length} new addresses to send; ${due.length}${since === null ? ' in the sitemap' : ` changed since ${since}`}.`,
   );
   if (dryRun) return;
-  // Step 3: one POST per batch of 10,000, then the log, so a failed run sends them again.
+  // Step 4: one POST per batch of 10,000, then the log, so a failed run sends them again.
+  const urls = sending.map((address) => address.url);
   for (const batch of batchesOf(urls)) await submitBatch(origin, key, batch);
-  writeSentLog(sentLogPath, due);
+  writeSentLog(sentLogPath, addressesToRemember(due, sentLines, sending));
 }
 
 // Run only when called as a script, not when the tests import this file.

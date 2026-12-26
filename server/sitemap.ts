@@ -144,6 +144,13 @@ export const aiTrainingCrawlerNames = [
 ] as const;
 
 /**
+ * The crawlers that only collect data for SEO tools their customers pay for (S1-E1-23). They bring
+ * no readers, and each page they read uses one of the page functions' daily answers, so they are
+ * kept out of the whole site. Each of them says that it follows robots.txt.
+ */
+export const seoToolCrawlerNames = ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot'] as const;
+
+/**
  * What AI search crawlers may not read, on top of the private screens every crawler is kept out
  * of: a writer's chapters ("/s/<story>/" and anything after it; robotsTxt() opens each classic's
  * with a longer, winning rule). A story's front page (title, blurb, tags) and adult members'
@@ -396,6 +403,14 @@ function linesThatFit(lines: string[], room: number): string[] {
 }
 
 /**
+ * Asks a crawler to wait this many seconds between two pages (S1-E1-23). Every page a crawler reads
+ * uses one of the page functions' answers, which sign-up, emails and the report form need too, and
+ * the host allows a fixed number a day. Ten seconds is at most 8,640 pages a day for one crawler.
+ * Bing and several others follow it; Google doesn't.
+ */
+const crawlDelayLine = 'Crawl-delay: 10';
+
+/**
  * The rules for every crawler that no other group names (Google, Bing and the rest): everything but
  * the private screens, and where the sitemap is.
  *
@@ -406,12 +421,22 @@ function linesThatFit(lines: string[], room: number): string[] {
 function everyoneGroup(origin: string, privateRules: string[]): string[] {
   return [
     'User-agent: *',
+    crawlDelayLine,
     // The open exceptions first; the longest rule wins, so their order is for the reader.
     ...publicPathsInsidePrivate.map((path) => `Allow: ${path}`),
     ...privateRules,
     '',
     `Sitemap: ${origin}/sitemap.xml`,
   ];
+}
+
+/**
+ * The rule for crawlers that only collect data for SEO tools: nothing is open to them.
+ *
+ * @returns the group's lines
+ */
+function seoToolGroup(): string[] {
+  return [...seoToolCrawlerNames.map((name) => `User-agent: ${name}`), 'Disallow: /'];
 }
 
 /**
@@ -426,7 +451,14 @@ function everyoneGroup(origin: string, privateRules: string[]): string[] {
 function trainingGroup(classicChapters: string[]): string[] {
   const names = aiTrainingCrawlerNames.map((name) => `User-agent: ${name}`);
   const closedChapters = aiCrawlerClosedPaths.map((path) => `Disallow: ${path}`);
-  return [...names, ...classicChapters, ...closedChapters, 'Allow: /s/', 'Disallow: /'];
+  return [
+    ...names,
+    crawlDelayLine,
+    ...classicChapters,
+    ...closedChapters,
+    'Allow: /s/',
+    'Disallow: /',
+  ];
 }
 
 /**
@@ -441,6 +473,7 @@ function trainingGroup(classicChapters: string[]): string[] {
 function aiSearchGroup(classicChapters: string[], privateRules: string[]): string[] {
   return [
     ...aiCrawlerNames.map((name) => `User-agent: ${name}`),
+    crawlDelayLine,
     ...classicChapters,
     ...aiCrawlerClosedPaths.map((path) => `Disallow: ${path}`),
     ...privateRules,
@@ -470,6 +503,8 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
     [
       ...tdmReservationLines,
       ...everyoneGroup(origin, privateRules),
+      '',
+      ...seoToolGroup(),
       '',
       ...trainingGroup(forTraining),
       '',
