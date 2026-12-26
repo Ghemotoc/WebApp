@@ -28,6 +28,7 @@ start_part="${START_PART:-1}"
 part_minutes="${PART_MINUTES:-5}"
 pause_seconds="${PAUSE_SECONDS:-20}"
 site_wait_seconds="${SITE_WAIT_SECONDS:-300}"
+answers_file="$(mktemp)"   # what psql answers for the part just run (print_part_answers)
 site_short_wait_seconds="${SITE_SHORT_WAIT_SECONDS:-60}"
 # The status of the last home page check (000 when there was no answer); site_is_quick sets it.
 last_site_status=000
@@ -163,8 +164,40 @@ wait_for_quick_site() {
 run_part_once() {
   local limit_seconds=$((part_minutes * 60))
   timeout --kill-after=30 "$limit_seconds" psql "$DATABASE_URL" --quiet --no-psqlrc \
-    -v ON_ERROR_STOP=1 \
-    --file "$1" > /dev/null
+    -v ON_ERROR_STOP=1 --no-align --tuples-only \
+    --file "$1" > "$answers_file"
+}
+
+# Prints, after a part, what the loader's own calls answered (the coordinator, 26 Dec 2026): how
+# many rows saved, how many were already right, and the title and language of every row that was
+# not found or changed nothing. It reads only the part file and the answers psql gave back: no new
+# query on the database. The k-th answer line belongs to the k-th load_classic call of the part.
+# Inputs: the part's number and its file.
+print_part_answers() {
+  python3 - "$2" "$answers_file" "$1" <<'PY' || echo "Part $1 answers: could not be read."
+import json, re, sys
+part, answers, number = sys.argv[1], sys.argv[2], sys.argv[3]
+calls = []
+for line in open(part, encoding="utf-8"):
+    found = re.match(r"select pg_temp\.load_classic\(\$(w[0-9a-f]+)\$(.*)\$\1\$", line.rstrip("\n"))
+    if found:
+        row = json.loads(found.group(2))
+        calls.append((row.get("title", "?"), row.get("language", "?")))
+lines = open(answers, encoding="utf-8").read().split("\n")[:len(calls)]
+saved = right = 0
+problems = []
+for (title, language), answer in zip(calls, lines):
+    said = answer.split(": ", 1)[1] if ": " in answer else answer
+    if re.search(r"already right|already deleted|nothing to fix", said):
+        right += 1
+    elif re.search(r"not found|nothing to|NOT |no such|not loaded", said) or not said.strip():
+        problems.append(f"{title} ({language}): {said.strip() or 'no answer'}")
+    else:
+        saved += 1
+print(f"Part {number} answers: {saved} saved, {right} already right, {len(problems)} not found or unchanged (of {len(calls)}).")
+for item in problems:
+    print(f"  not found or unchanged: {item}")
+PY
 }
 
 # Runs one part, and tries again only when it gave no answer (time limit or lost connection).
@@ -175,7 +208,7 @@ run_part() {
     wait_for_quick_site "$1"
     status=0
     run_part_once "$2" || status=$?
-    if [ "$status" -eq 0 ]; then return 0; fi
+    if [ "$status" -eq 0 ]; then print_part_answers "$1" "$2"; return 0; fi
     # 124 and 137: stopped by the time limit; 2: the connection was lost.
     if [ "$attempt" -eq "$TRIES" ] || { [ "$status" -ne 124 ] && [ "$status" -ne 137 ] && [ "$status" -ne 2 ]; }; then
       echo "Part $1 failed (code $status). Run again with start_part $1 once it is fixed." >&2
