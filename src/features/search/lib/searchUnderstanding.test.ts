@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { everyLanguage, type ListRequest } from '@/features/discovery/api/storyLists';
+import type { ListRequest } from '@/features/discovery/api/storyLists';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
 import { storiesRequest } from './searchFilters';
 import {

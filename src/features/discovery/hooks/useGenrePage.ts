@@ -219,12 +219,13 @@ export function genrePageMove(next: ListRequest, pinned: PinnedLabel): string | 
 /**
  * The handler for a filter or sort change on a See all list.
  *
- * @param sortOrder - the sort in use, so a new one is remembered for this tab (S1-E5-02)
+ * @param sortOrder - the sort the reader picked, or null, so a new one is remembered for this tab
+ *   (S1-E5-02)
  * @param pinned - the genre or mood the path fixes, or null on any other list
  * @returns a function that applies the new filters
  */
 export function useListChange(
-  sortOrder: SortOrder,
+  sortOrder: SortOrder | null,
   pinned: PinnedLabel,
 ): (next: ListRequest) => void {
   const navigate = useNavigate();

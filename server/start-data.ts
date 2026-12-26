@@ -36,13 +36,14 @@
  */
 import { firstVisitLanguageOf } from '../src/lib/browser-language.ts';
 import { landingPageArguments } from '../src/lib/landingPageRead.ts';
-import { pageFromSearch, storiesPerPage } from '../src/lib/pageNumbers.ts';
+import { pageFromSearch, storiesBefore, storiesPerPage } from '../src/lib/pageNumbers.ts';
 import {
   START_DATA_ELEMENT_ID,
   startRequestKey,
   type StartCountry,
   type StartData,
 } from '../src/lib/startDataFormat.ts';
+import { storyListQuestion } from '../src/lib/storyListQuestion.ts';
 import { pageLanguageOf, pathWithoutPlace, plainAddressLanguage } from '../src/lib/websitePlace.ts';
 import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages.ts';
 
@@ -315,13 +316,6 @@ function promptsReads(page: StartPage): StartRead[] {
   return [{ target: 'rpc/prompts_page', body: { wanted_language: page.language } }];
 }
 
-/** The sort of the named lists that have one of their own (listDefaultSort()); the rest: popular. */
-const ownListSorts: Record<string, string | undefined> = {
-  new: 'newest',
-  updated: 'updated',
-  shared: 'shared',
-};
-
 /** The named lists a visitor may open (discoverListKinds, without a member's own two). */
 const visitorLists = ['popular', 'rising', 'shared', 'updated', 'new', 'completed', 'classics'];
 
@@ -339,31 +333,39 @@ function decodedName(name: string): string {
   }
 }
 
+/** The list an address names, with the one filter a genre's or a mood's address fixes. */
+interface NamedList {
+  kind: string;
+  key?: string;
+  filter?: Record<string, string>;
+}
+
 /**
- * What a list page's address asks browse_stories() for, as StoryListPage does.
+ * The list a page's address names, as StoryListPage reads it.
  *
  * @param path - the path without its language ("/discover/c/poetry")
  * @returns the list, its key and its filter; null for an address that is no list of this kind
  */
-function listWanted(path: string): Record<string, string> | null {
+function listWanted(path: string): NamedList | null {
   const [, area, name] = /^\/discover\/(all|c|g|m|t)\/([^/]+)$/.exec(path) ?? [];
   if (name === undefined) return null;
   if (area === 'all') {
     if (name !== 'cookbooks' && !visitorLists.includes(name)) return null;
-    return { list_kind: name, sort_order: ownListSorts[name] ?? 'popular' };
+    return { kind: name };
   }
-  const others: Record<string, Record<string, string>> = {
-    c: { list_kind: 'category', list_key: decodedName(name) },
-    t: { list_kind: 'tag', list_key: decodedName(name) },
+  const others: Record<string, NamedList | undefined> = {
+    c: { kind: 'category', key: decodedName(name) },
+    t: { kind: 'tag', key: decodedName(name) },
     // A genre's or a mood's page is the popular list with that one filter.
-    g: { list_kind: 'popular', genre_slug: name },
-    m: { list_kind: 'popular', mood_slug: name },
+    g: { kind: 'popular', filter: { genre_slug: name } },
+    m: { kind: 'popular', filter: { mood_slug: name } },
   };
-  return { ...others[area ?? ''], sort_order: 'popular' };
+  return others[area ?? ''] ?? null;
 }
 
 /**
- * A story list (StoryListPage): the part of it the address asks for (S1-E5-35).
+ * A story list (StoryListPage): the part of it the address asks for (S1-E5-35), in the words the
+ * screen uses too (S1-E5-39), so a page number shows the same stories in both.
  *
  * @param path - the path without its language
  * @param page - the language, the country and the part of the list
@@ -373,16 +375,14 @@ function listReads(path: string, page: StartPage): StartRead[] | null {
   const wanted = listWanted(path);
   const { listPage = 1 } = page;
   if (wanted === null || listPage === null) return null;
-  // Every list but the classics follows the languages someone reads (followsReadingLanguages()).
-  const language = wanted.list_kind === 'classics' ? {} : { language: page.language };
-  const body = {
-    ...wanted,
-    ...language,
-    page_size: storiesPerPage,
-    page_offset: (listPage - 1) * storiesPerPage,
-  };
+  // A visitor reads the page's language. A member's own languages and a sort picked in the tab are
+  // not known here: then the app asks for its list itself.
+  const visitor = { languages: [page.language], isDefault: true, interfaceLanguage: page.language };
+  const asked = { kind: wanted.kind, key: wanted.key ?? null, languageCode: null, sortOrder: null };
+  const part = { pageSize: storiesPerPage, offset: storiesBefore(listPage) };
+  const body = { ...storyListQuestion(asked, visitor, part), ...wanted.filter };
   const list: StartRead = { target: 'rpc/browse_stories', body };
-  if (wanted.list_kind !== 'popular' || page.country === null) return [list];
+  if (wanted.kind !== 'popular' || page.country === null) return [list];
   // The popular list ranks by the reader's own country when it has members.
   return [countriesWithMembers, { ...list, popularIn: page.country }];
 }

@@ -16,7 +16,6 @@ import { getSupabaseClient } from '@/lib/supabase';
 
 import {
   fetchStoryList,
-  languagesFirstFor,
   type ListedStory,
   type ListRequest,
   type StoryListPage,
@@ -44,7 +43,7 @@ function nextOffset(
 /**
  * Follows one list, page by page.
  *
- * @param request - the list, its filters and its sort
+ * @param request - the list, its filters and the sort the reader picked (null for none)
  * @param isReady - false while something the list needs isn't known yet
  * @param startPage - the page the list starts on, counted from 1 ("?page=3"; S1-E5-35), or null for a list
  *   without page numbers
@@ -78,13 +77,11 @@ export function useStoryList(request: ListRequest, isReady = true, startPage: nu
       return fetchStoryList(client, request, {
         pageSize: storiesPerPage,
         offset: pageParam,
-        readingLanguages: reading.languages ?? [],
-        // CLASSICS-ORDER: on the classics list, the reader's languages come first.
-        languagesFirst: languagesFirstFor(request, {
+        reader: {
           languages: reading.languages ?? [],
           isDefault: reading.isDefault,
           interfaceLanguage: i18n.language,
-        }),
+        },
       });
     },
   });

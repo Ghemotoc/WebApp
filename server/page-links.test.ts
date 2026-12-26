@@ -122,7 +122,7 @@ describe("the links in a page's first HTML", () => {
     stubDatabase();
     const links = await linksOn('/discover/all/classics?page=205');
     expect(asked).toEqual([
-      { list_kind: 'classics', sort_order: 'popular', page_size: 20, page_offset: 4080 },
+      { list_kind: 'classics', languages_first: 'en', page_size: 20, page_offset: 4080 },
     ]);
     expect(links.filter((link) => link.includes('/all/classics'))).toEqual([
       '/discover/all/classics',

@@ -4,7 +4,9 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { pageFromSearch } from '../src/lib/pageNumbers';
 import { startRequestKey, type StartData } from '../src/lib/startDataFormat';
+import { listQuestionCases } from '../src/test/listQuestions';
 
 import { likelyLanguageOf, startDataFor, startReadsFor } from './start-data';
 import { resetReadsAheadForTests } from './start-data-gate';
@@ -181,6 +183,16 @@ describe('the answers the server sends along', () => {
     expect(targetsOf('/help/')).toContain('rpc/website_places');
     expect(targetsOf('/s/a-story/2')).toEqual([]);
   });
+
+  it.each(listQuestionCases)(
+    '$path$query in $language asks what the screen asks (S1-E5-39)',
+    ({ path, query, language, question }) => {
+      const listPage = pageFromSearch(new URLSearchParams(query));
+      const reads = startReadsFor({ path, language, country: null, listPage });
+      const lists = reads.filter((read) => read.target === 'rpc/browse_stories');
+      expect(lists.map((read) => read.body)).toEqual([question]);
+    },
+  );
 
   it.each([
     ['a country with members', 'RO', { popular_in: 'RO' }],

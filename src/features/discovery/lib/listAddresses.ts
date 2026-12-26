@@ -25,9 +25,9 @@ import {
   type StoryRating,
   type StoryRatingReason,
 } from '@/schemas/story';
+import { everyLanguage } from '@/lib/storyListQuestion';
 
 import {
-  everyLanguage,
   everywhereRanking,
   storyLengths,
   type CompletionStatus,

@@ -16,6 +16,7 @@ import type {
   DrawnCoverChoice,
 } from '@/components/covers/coverDesigns';
 import { writerNameOnPage } from '@/lib/classicAuthorName';
+import { storyListQuestion, type ReaderLanguages } from '@/lib/storyListQuestion';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { isForEveryone, type StoryRating, type StoryRatingReason } from '@/schemas/story';
 import type { WriterRank } from '@/features/forums/lib/writerRanks';
@@ -148,90 +149,6 @@ export function popularInFor(request: ListRequest): string | null {
   const country = request.popularIn ?? null;
   if (country === null || !/^[A-Z]{2}$/.test(country)) return null;
   return country;
-}
-
-/** The See all filter's "Every language": no language filter, even where reading languages apply. */
-export const everyLanguage = 'any';
-
-/**
- * The lists that follow the languages someone reads (MARKETS-2c; IDEA-20261109-2: "Discover,
- * Trending, genres and See all"). Personal lists (library, reading lists, someone's profile, the
- * writer's page, following) and search show every language, because the reader chose those
- * stories or asked for them by name. The public-domain classics shelf shows every language too:
- * it is a curated shelf meant for every reader, with the reader's languages first
- * (languagesFirstFor, CLASSICS-ORDER).
- */
-const readingLanguageKinds: ReadonlySet<ListKind> = new Set<ListKind>([
-  'updated',
-  'new',
-  'completed',
-  'category',
-  'tag',
-  'popular',
-  'trending',
-  'rising',
-  'picked',
-  'shared',
-  'cookbooks',
-]);
-
-/**
- * Says whether a list follows the languages someone reads.
- *
- * @param kind - the list
- * @returns true for Discover's lists, Trending and the genre pages
- */
-export function followsReadingLanguages(kind: ListKind): boolean {
-  return readingLanguageKinds.has(kind);
-}
-
-/**
- * The language filter browse_stories() gets: one code, several separated by commas, or none.
- *
- * @param request - the list and its filters
- * @param readingLanguages - the languages the reader reads (useReadingLanguageFilter)
- * @returns the filter, or null for every language
- */
-export function languageFilterFor(
-  request: ListRequest,
-  readingLanguages: readonly string[],
-): string | null {
-  // Step 1: a language picked in the filter wins; "Every language" turns the filter off.
-  if (request.languageCode === everyLanguage) return null;
-  if (request.languageCode !== null) return request.languageCode;
-  // Step 2: otherwise the lists that follow them show the languages the reader reads.
-  if (!followsReadingLanguages(request.kind) || readingLanguages.length === 0) return null;
-  return readingLanguages.join(',');
-}
-
-/** What languagesFirstFor() needs to know about the reader's languages. */
-export interface ReaderLanguages {
-  /** The languages the reader reads (useReadingLanguageFilter). */
-  languages: readonly string[];
-  /** True when the reader picked none, so the list above is only the default. */
-  isDefault: boolean;
-  /** The language the app is shown in. */
-  interfaceLanguage: string;
-}
-
-/**
- * The languages whose stories come first on a list (CLASSICS-ORDER; Robert's decision card
- * "Reader's languages first", 27 Nov 2026, 20:33 UTC): on the classics list only, the reader's
- * languages (Settings › Reading languages), or the interface language when none are picked. Every
- * other language follows, so nothing is hidden. A language picked in the filter, or a sort the
- * reader chose, leaves the list's order alone.
- *
- * @param request - the list and its filters
- * @param reader - the reader's languages and the interface language
- * @returns the codes separated by commas, or null for the list's own order
- */
-export function languagesFirstFor(request: ListRequest, reader: ReaderLanguages): string | null {
-  // Step 1: only the classics list, in its own order, with no one language picked.
-  if (request.kind !== 'classics' || request.sortOrder !== null) return null;
-  if (request.languageCode !== null && request.languageCode !== everyLanguage) return null;
-  // Step 2: the reader's own pick, or the interface language when they picked none.
-  if (reader.isDefault || reader.languages.length === 0) return reader.interfaceLanguage;
-  return reader.languages.join(',');
 }
 
 /** One story as a card. */
@@ -473,24 +390,6 @@ function rangeFilterArguments(request: ListRequest): OptionalFilterArguments {
 }
 
 /**
- * The language inputs browse_stories() gets: only the ones that are set.
- *
- * @param language - the language filter (languageFilterFor), or null for every language
- * @param languagesFirst - the languages that come first (languagesFirstFor), or null
- * @returns language and languages_first, each only when set
- */
-function languageArguments(
-  language: string | null,
-  languagesFirst: string | null,
-): { language?: string; languages_first?: string } {
-  const inputs: { language?: string; languages_first?: string } = {};
-  if (language !== null) inputs.language = language;
-  // CLASSICS-ORDER: the reader's languages first on the classics list.
-  if (languagesFirst !== null) inputs.languages_first = languagesFirst;
-  return inputs;
-}
-
-/**
  * The meaning input browse_stories() gets: only on a search, only when known (SEARCH-2d).
  *
  * @param request - the list
@@ -507,9 +406,9 @@ function meaningArgument(request: ListRequest): { query_meaning?: string } {
  *
  * @param client - the shared Supabase client
  * @param request - the list and its filters
- * @param page - how many stories (pageSize) from where (offset), the languages the reader
- *   reads for the lists that follow them (MARKETS-2c) and the languages that come first
- *   (CLASSICS-ORDER)
+ * @param page - how many stories (pageSize) from where (offset), the reader's languages
+ *   (MARKETS-2c, CLASSICS-ORDER) and, for a shelf that fills up with other languages (S1-E5-24),
+ *   the languages that come first
  * @returns the page and the list's total
  * Errors: throws with Supabase's message when the database can't be reached or refuses the list.
  */
@@ -519,26 +418,21 @@ export async function fetchStoryList(
   page: {
     pageSize: number;
     offset: number;
-    readingLanguages?: readonly string[];
-    /** Languages whose stories come first (languagesFirstFor), or null. */
-    languagesFirst?: string | null;
+    reader: ReaderLanguages;
+    languagesFirst?: string;
   },
 ): Promise<StoryListPage> {
-  // Step 1: only the filters that are set go to the database; the rest keep their defaults.
-  const language = languageFilterFor(request, page.readingLanguages ?? []);
+  // Step 1: the list, its languages, its order and its part are asked as the server's first HTML
+  // asks them (S1-E5-39); of the other filters only those that are set are sent.
   const popularIn = popularInFor(request);
   const { data, error } = await client.rpc('browse_stories', {
-    list_kind: request.kind,
-    ...(request.key === null ? {} : { list_key: request.key }),
+    ...storyListQuestion(request, page.reader, page),
+    ...(page.languagesFirst === undefined ? {} : { languages_first: page.languagesFirst }),
     ...(request.categorySlug === null ? {} : { category_slug: request.categorySlug }),
     ...(request.completion === null ? {} : { completion: request.completion }),
-    ...languageArguments(language, page.languagesFirst ?? null),
-    ...(request.sortOrder === null ? {} : { sort_order: request.sortOrder }),
     ...(popularIn === null ? {} : { popular_in: popularIn }),
     ...rangeFilterArguments(request),
     ...meaningArgument(request),
-    page_size: page.pageSize,
-    page_offset: page.offset,
   });
   if (error !== null) throw new Error(`Could not read the stories: ${error.message}`);
   // Step 2: the screen's shape.

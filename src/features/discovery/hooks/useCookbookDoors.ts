@@ -11,9 +11,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useReadingLanguageFilter } from '@/features/language/hooks/useReadingLanguages';
 import { getSupabaseClient } from '@/lib/supabase';
+import { languageFilterFor } from '@/lib/storyListQuestion';
 
 import { fetchCookbookDoors, type CookbookDoor } from '../api/cookbookDoors';
-import { languageFilterFor } from '../api/storyLists';
 import { plainList } from '../lib/listAddresses';
 
 import { storyListQueryKey } from './useStoryShelf';

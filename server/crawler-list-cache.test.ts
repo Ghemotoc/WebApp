@@ -64,8 +64,8 @@ afterEach(() => {
 });
 
 describe('the lists kept for crawlers', () => {
-  it('spare the database a second robot, whatever language the classics page is in', async () => {
-    await open('/discover/all/classics?page=3', robot);
+  it('spare the database a second robot on the same page', async () => {
+    await open('/de/discover/all/classics?page=3', robot);
     const german = await open('/de/discover/all/classics?page=3', robot);
 
     expect(listReads()).toBe(1);
@@ -77,6 +77,14 @@ describe('the lists kept for crawlers', () => {
     // Another part of the list is another question.
     await open('/discover/all/classics?page=4', robot);
     expect(listReads()).toBe(2);
+  });
+
+  it('are kept for each language, because the classics start with the page’s own (S1-E5-39)', async () => {
+    await open('/discover/all/classics', robot);
+    await open('/de/discover/all/classics', robot);
+    expect(listReads()).toBe(2);
+    const questions = database.mock.calls.map(([, options]) => String(options?.body));
+    expect(questions.filter((body) => body.includes('"languages_first":"de"'))).toHaveLength(1);
   });
 
   it('are asked again for another country, whose hidden books differ', async () => {
