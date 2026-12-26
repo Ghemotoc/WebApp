@@ -12,13 +12,14 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
   `GuideJoinBand`, `GuideByline`, `GuideContents`, `GuidesBreadcrumb`, `GuideMissing`, and on the
   Guides home `GuidesStartHere`, `GuideAreaCards` and `GuidesNewThisMonth`; redrawn to the new look
   in NEWLOOK-4d), and `GuideExerciseNote` for the new-story screen.
-- `lib/guidesHome.ts` (NEWLOOK-4d): each area's icon and the Guides home's "New this month".
+- `lib/guidesHome.ts` (NEWLOOK-4d): each area's icon on the Guides home.
 - `hooks/useGuides.ts`: the live guides, areas and authors for the visitor's place;
   `hooks/usePickedGuides.ts`: the guides staff picked for Home, the Writers' hub (GUIDES-5) and the
   empty Write page (GUIDES-6).
 - `lib/movedHelpPages.ts`: the first-story help pages that became Start guides and where their old
   addresses forward (GUIDES-6; the server's 301 is `server/guide-forwards.ts`).
-- `lib/arrangeGuides.ts`: the pages' order and "Next"; `lib/guideAddresses.ts`: the addresses.
+- `lib/arrangeGuides.ts`: the pages' lists and "Next", by the order in `src/lib/guideOrder.ts`, which
+  the page server shares for the links in the first HTML (S1-E5-35); `lib/guideAddresses.ts`: the addresses.
 - `registerGuidesTranslations.ts`: the `guides` locale namespace (the words around the guides).
 - Staff › Guides (GUIDES-4): `api/staff/guideEditor.ts` (versions, reviews and the `admin_*guide*`
   calls), `hooks/useGuideEditor.ts`, `lib/guideEditorLists.ts` (the tabs), `lib/guideForm.ts` (form

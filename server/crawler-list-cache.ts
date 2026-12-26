@@ -1,8 +1,9 @@
 /**
- * Keeps the lists of stories a crawler's page needs, so many crawlers cost the database few reads
- * (S1-E5-35; asked for by TECHNOLOGY, 26 Dec 2026).
+ * Keeps the answers a crawler's page needs for its links, so many crawlers cost the database few
+ * reads (S1-E5-35; asked for by TECHNOLOGY, 26 Dec 2026).
  *
- * Why: a crawler's page asks the database for its stories to link to them (server/start-data.ts).
+ * Why: a crawler's page asks the database for the stories, writers and guides it links to
+ * (server/start-data.ts).
  * One read takes about a second, crawlers ask for more than 100,000 pages a day, and the classics
  * list alone has over 1,200 parts in each of ten languages. The classics are the same list in every
  * language, so one kept answer serves all ten.
@@ -15,21 +16,58 @@
  * Nothing about the visitor but the two letters of the country is part of a kept answer (rule 12).
  */
 
-/** How long the classics are kept: a day, because the list changes only when books are loaded. */
+/** How long the classics are kept: a day, because they change only when books are loaded. */
 const CLASSICS_SECONDS = 24 * 60 * 60;
 
-/** How long any other list is kept: half an hour, so a removed story leaves the links soon. */
-const OTHER_LISTS_SECONDS = 30 * 60;
+/** How long any other answer is kept: half an hour, so a removed story leaves the links soon. */
+const OTHER_SECONDS = 30 * 60;
 
 /**
- * The start of every kept answer's path, on the site's own address: then the kept lists can be
+ * The start of every kept answer's path, on the site's own address: then the kept answers can be
  * emptied by prefix in Cloudflare when a book must leave at once. No page lives there. The number
  * changes when the answers' shape does.
  */
 const KEPT_PATH = '/crawler-lists/1/';
 
-/** The end of the database address whose answers are kept. */
-const LIST_ADDRESS_END = '/rpc/browse_stories';
+/** A story as the database lists it; only the part that says whether it is a classic. */
+interface KeptStory {
+  writer?: { classic_author?: unknown };
+}
+
+/** True for a classic: its writer has no account, so the database names the real author. */
+function isClassic(story: KeptStory | undefined): boolean {
+  return (story?.writer?.classic_author ?? null) !== null;
+}
+
+/** The time for a row of stories: null for an empty one, which is asked again. */
+function secondsForStories(answer: unknown, areClassics: (first: KeptStory) => boolean) {
+  const { stories } = (answer ?? {}) as { stories?: KeptStory[] };
+  const first = Array.isArray(stories) ? stories[0] : undefined;
+  if (first === undefined) return null;
+  return areClassics(first) ? CLASSICS_SECONDS : OTHER_SECONDS;
+}
+
+/**
+ * The database functions whose answers are kept, each with the time its answer may stay, in
+ * seconds; null for an answer that holds nothing and is asked again.
+ */
+const keptFunctions: Record<string, (answer: unknown, body: string) => number | null> = {
+  // A list of stories: the classics are known by the question.
+  browse_stories: (answer, body) =>
+    secondsForStories(
+      answer,
+      () => (JSON.parse(body) as { list_kind?: string }).list_kind === 'classics',
+    ),
+  // A writer's other works (part 2): the same writer wrote them all.
+  more_by_writer: (answer) => secondsForStories(answer, isClassic),
+  // One story, asked for by its own page and by the page of each of its chapters.
+  get_story_page: (answer) => {
+    if (answer === null) return null;
+    return isClassic(answer as KeptStory) ? CLASSICS_SECONDS : OTHER_SECONDS;
+  },
+  // The guides, 300 KB in one answer.
+  website_content: (answer) => (Array.isArray(answer) && answer.length > 0 ? OTHER_SECONDS : null),
+};
 
 /** The two things this file asks of Cloudflare's cache. */
 type ListCache = Pick<Cache, 'match' | 'put'>;
@@ -42,17 +80,6 @@ type ListCache = Pick<Cache, 'match' | 'put'>;
 function cloudflareCache(): ListCache | null {
   const found = (globalThis as { caches?: { default?: ListCache } }).caches;
   return found?.default ?? null;
-}
-
-/**
- * How long one list may be kept.
- *
- * @param body - the question, as sent to the database
- * @returns the time in seconds
- */
-function secondsFor(body: string): number {
-  const { list_kind: kind } = JSON.parse(body) as { list_kind?: string };
-  return kind === 'classics' ? CLASSICS_SECONDS : OTHER_LISTS_SECONDS;
 }
 
 /**
@@ -71,39 +98,44 @@ async function keptAnswer(cache: ListCache, address: string): Promise<Response |
   }
 }
 
+/** One question a robot's page asks: the function, its arguments and its place in the cache. */
+interface KeptQuestion {
+  functionName: string;
+  body: string;
+  address: string;
+}
+
 /**
- * Keeps a good answer: a list with stories in it. An error or an empty list is asked again.
+ * Keeps a good answer. An error or an answer that holds nothing is asked again.
  *
  * @param cache - Cloudflare's cache
- * @param address - the address to keep it under
+ * @param question - what was asked
  * @param answer - a copy of the database's answer
- * @param seconds - how long to keep it
  * Errors: none; an answer that can't be kept is only asked for again.
  */
-async function keepList(
+async function keepAnswer(
   cache: ListCache,
-  address: string,
+  question: KeptQuestion,
   answer: Response,
-  seconds: number,
 ): Promise<void> {
   try {
     if (answer.status !== 200) return;
     const text = await answer.text();
-    const { stories } = JSON.parse(text) as { stories?: unknown[] };
-    if (!Array.isArray(stories) || stories.length === 0) return;
+    const seconds = keptFunctions[question.functionName]?.(JSON.parse(text), question.body) ?? null;
+    if (seconds === null) return;
     const headers = {
       'Content-Type': 'application/json',
       'Cache-Control': `public, max-age=${String(seconds)}`,
     };
-    await cache.put(address, new Response(text, { headers }));
+    await cache.put(question.address, new Response(text, { headers }));
   } catch {
     console.warn('Crawler lists: an answer could not be kept.');
   }
 }
 
 /**
- * A fetch for a robot's reads: a list of stories comes from the cache when it is there, and is kept
- * when it isn't. Every other request is sent as it is.
+ * A fetch for a robot's reads: an answer comes from the cache when it is there, and is kept when it
+ * isn't. Every other request is sent as it is.
  *
  * @param ask - the fetch that asks the database
  * @param site - the site's own address ("https://site.example")
@@ -116,18 +148,20 @@ export function crawlerListFetch(
   country: string | null,
 ): typeof fetch {
   return async (input, init) => {
-    // Step 1: only a list of stories, and only where there is a cache.
+    // Step 1: only the functions listed above, and only where there is a cache.
     const cache = cloudflareCache();
     const body = init?.body;
+    const functionName = String(input).split('/rpc/')[1] ?? '';
     if (cache === null || typeof body !== 'string') return ask(input, init);
-    if (!String(input).endsWith(LIST_ADDRESS_END)) return ask(input, init);
+    if (!Object.hasOwn(keptFunctions, functionName)) return ask(input, init);
     // Step 2: the same question from the same country has the same answer in every language's page.
-    const address = `${site}${KEPT_PATH}${country ?? 'no-country'}?list=${encodeURIComponent(body)}`;
+    const place = `${KEPT_PATH}${country ?? 'no-country'}/${functionName}`;
+    const address = `${site}${place}?asked=${encodeURIComponent(body)}`;
     const kept = await keptAnswer(cache, address);
     if (kept !== undefined) return kept;
     // Step 3: a new question goes to the database, and a good answer stays for the next robot.
     const answer = await ask(input, init);
-    await keepList(cache, address, answer.clone(), secondsFor(body));
+    await keepAnswer(cache, { functionName, body, address }, answer.clone());
     return answer;
   };
 }

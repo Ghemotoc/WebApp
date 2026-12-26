@@ -22,20 +22,17 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { HubPath } from '@/features/hub/components/HubPath';
 import { withBrand } from '@/features/website/lib/brandText';
+import { newThisMonth, startHereMost } from '@/lib/guideOrder';
 import { languageAttributes } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
 import { useGuides } from '../hooks/useGuides';
 import { pickedGuides, type GuideAreaEntry } from '../lib/arrangeGuides';
-import { newThisMonth } from '../lib/guidesHome';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
 import { GuideAreaCards } from './GuideAreaCards';
 import { GuidesBreadcrumb } from './GuidesBreadcrumb';
 import { GuidesNewThisMonth } from './GuidesNewThisMonth';
 import { GuidesStartHere } from './GuidesStartHere';
-
-/** How many staff picks "Start here" shows: board A11 draws two cards side by side. */
-const startHereMost = 2;
 
 /**
  * The page's header: the trail, the title and the CMS line under it.

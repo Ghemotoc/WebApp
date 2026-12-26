@@ -3,17 +3,15 @@
  *
  * Who calls it: useGuides. Pure functions, so the order rules are tested on their own
  * (arrangeGuides.test.ts).
- * The rules: areas by staff's "order" (the "home" entry holds the Guides home page's own words and
- * is not an area); guides by their area's place, then their own "order", then their address; a
- * guide whose area is not live is left out, because its address would lead nowhere.
+ * The rules themselves are in src/lib/guideOrder.ts, which the page server reads too.
  */
 import type { ParsedEntry } from '@/features/website/hooks/useWebsiteContent';
-import {
-  guidesHomeAreaKey,
-  type GuideAreaContent,
-  type GuideAuthorContent,
-  type GuideContent,
-  type GuidePickPlace,
+import { areasInOrder, guidesHomeAreaKey, guidesInOrder, guidesPickedFor } from '@/lib/guideOrder';
+import type {
+  GuideAreaContent,
+  GuideAuthorContent,
+  GuideContent,
+  GuidePickPlace,
 } from '@/schemas/guides';
 
 /** One live guide, area or author, as useWebsiteContent gives it. */
@@ -33,20 +31,6 @@ export interface ArrangedGuides {
 }
 
 /**
- * Compares two entries by their "order", then by their address, so the order never changes
- * between two reads.
- */
-function byOrderThenKey(
-  first: { entryKey: string; content: { order: number } },
-  second: { entryKey: string; content: { order: number } },
-): number {
-  if (first.content.order !== second.content.order) {
-    return first.content.order - second.content.order;
-  }
-  return first.entryKey.localeCompare(second.entryKey);
-}
-
-/**
  * Arranges the three lists.
  *
  * @param lists - the live guides, areas and authors as read
@@ -57,21 +41,9 @@ export function arrangeGuides(lists: {
   areas: GuideAreaEntry[];
   authors: GuideAuthorEntry[];
 }): ArrangedGuides {
-  // Step 1: the areas in staff's order, without the home page's own entry.
-  const areas = lists.areas
-    .filter((area) => area.entryKey !== guidesHomeAreaKey)
-    .sort(byOrderThenKey);
+  const areas = areasInOrder(lists.areas);
   const home = lists.areas.find((area) => area.entryKey === guidesHomeAreaKey);
-  // Step 2: each area's place in that order, so the guides can follow it.
-  const areaPlace = new Map(areas.map((area, index) => [area.entryKey, index]));
-  // Step 3: only guides in a live area, area by area, then by their own order.
-  const guides = lists.guides
-    .filter((guide) => areaPlace.has(guide.content.area))
-    .sort((first, second) => {
-      const areaDifference =
-        (areaPlace.get(first.content.area) ?? 0) - (areaPlace.get(second.content.area) ?? 0);
-      return areaDifference !== 0 ? areaDifference : byOrderThenKey(first, second);
-    });
+  const guides = guidesInOrder(lists.guides, areas);
   return { areas, home, guides, authors: lists.authors };
 }
 
@@ -111,5 +83,5 @@ export function pickedGuides(
   place: GuidePickPlace,
   count: number,
 ): GuideEntry[] {
-  return guides.filter((guide) => guide.content.picks.includes(place)).slice(0, count);
+  return guidesPickedFor(guides, place, count);
 }

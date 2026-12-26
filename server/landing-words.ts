@@ -44,7 +44,7 @@ import {
   type LandingLanguage,
 } from '../src/lib/searchWords.ts';
 import { escapeHtml } from './link-preview.ts';
-import { localPath } from './page-links.ts';
+import { localPath } from './link-parts.ts';
 
 /** One piece of the page's text and the element it goes into. */
 export interface LandingTextPart {

@@ -231,11 +231,11 @@ describe('the pages that go out without the answers', () => {
     ['a link preview', named('WhatsApp/2.24')],
     ['a request without a name', noName],
     ['a request that is not a browser opening a page', noDocument],
-  ])('%s gets a story page with its links alone, with no extra read', async (_who, headers) => {
+  ])('%s gets a page with its links alone, with no extra read', async (_who, headers) => {
     const database = vi.fn(async () => Response.json([]));
     vi.stubGlobal('fetch', database);
 
-    const run = startDataFor(pageRequest('/s/a-story', headers), host);
+    const run = startDataFor(pageRequest('/c/about', headers), host);
     const html = await (await run.intoPage(builtPage())).text();
 
     expect(html).toContain('<a href="/discover">');
