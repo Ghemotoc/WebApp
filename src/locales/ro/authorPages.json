@@ -6,7 +6,7 @@
     "died": "A murit",
     "wroteIn": "A scris în"
   },
-  "yearBeforeChrist": "{{year}} î.Hr.",
+  "yearBeforeChrist": "{{year}} î.Hr.",
   "startWith": "Începe cu {{title}}",
   "inLanguage": "În {{language}}",
   "portrait": {
@@ -21,7 +21,7 @@
     "language": "Limba biografiei",
     "sources": "Surse:"
   },
-  "funFact": "Știai că",
+  "funFact": "Știai asta?",
   "startHere": "Începe de aici",
   "startReading": "Începe să citești",
   "works": {
@@ -29,7 +29,7 @@
     "she": "Alte opere ale ei",
     "they": "Alte opere",
     "unknown": "Alte opere",
-    "filter": "Felul operei",
+    "filter": "Tipul operei",
     "showMore": "Arată încă {{number}}",
     "loadingMore": "Se încarcă",
     "loadFailed": "Operele nu au putut fi încărcate. Încearcă din nou."

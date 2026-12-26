@@ -19385,6 +19385,7 @@ begin
     wikidata_id = after_row.wikidata_id, portrait_path = after_row.portrait_path,
     portrait_credit = after_row.portrait_credit, portrait_licence = after_row.portrait_licence,
     portrait_source_url = after_row.portrait_source_url, best_story_id = after_row.best_story_id,
+    works_by_hand = after_row.works_by_hand,
     staff_edited_fields = case when from_staff
       then array(select distinct field from unnest(before_row.staff_edited_fields || fields) as field order by field)
       else before_row.staff_edited_fields end
@@ -20275,6 +20276,47 @@ ALTER FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_handle" 
 
 
 COMMENT ON FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_handle" "text", "target_user_id" "uuid", "from_date" "date", "to_date" "date", "row_limit" integer, "row_offset" integer) IS 'Internal: the audit log search, newest first, with usernames instead of IDs and system rows (S1-E11-01, S1-E11-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."author_portrait_is_shown"("object_name" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Robert, 18 Dec 2026, 20:44 UTC: portraits only of writers who died.
+  select exists (
+    select 1 from public.classic_authors
+    where classic_authors.portrait_path = object_name
+      and classic_authors.died_year is not null and not classic_authors.is_collection);
+$$;
+
+
+ALTER FUNCTION "public"."author_portrait_is_shown"("object_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."author_portrait_is_shown"("object_name" "text") IS 'True while a classic writer who died has this file as the portrait (S1-E5-33).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."author_portrait_upload_allowed"("object_name" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  select public.staff_may('classics', 'act')
+    and coalesce(object_name, '') ~ '^[a-z0-9]+(-[a-z0-9]+)*\.(jpe?g|png|webp)$'
+    and exists (
+      select 1 from public.classic_authors
+      where classic_authors.slug in (
+          split_part(object_name, '.', 1),
+          regexp_replace(split_part(object_name, '.', 1), '-[0-9]+$', ''))
+        and classic_authors.died_year is not null and not classic_authors.is_collection);
+$_$;
+
+
+ALTER FUNCTION "public"."author_portrait_upload_allowed"("object_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."author_portrait_upload_allowed"("object_name" "text") IS 'True for staff with the Classics area and a file named after a classic writer who died (S1-E5-33).';
 
 
 
@@ -27408,7 +27450,7 @@ CREATE OR REPLACE FUNCTION "public"."classic_author_editable_fields"() RETURNS "
     AS $$
   select array['name', 'slug', 'birth_year', 'pronoun', 'is_collection', 'lede_views', 'hook_views',
     'bio_views', 'fun_fact_views', 'source_links', 'wikidata_id', 'portrait_path', 'portrait_credit',
-    'portrait_licence', 'portrait_source_url', 'best_story_id'];
+    'portrait_licence', 'portrait_source_url', 'best_story_id', 'works_by_hand'];
 $$;
 
 
@@ -27544,6 +27586,12 @@ begin
                      from public.listed_stories('classic_author', author.id::text, null, null, null) as listed);
   -- S1-E5-17 (Robert, 26 Dec 2026): a page only from three works, counted for this reader.
   works_total := public.classic_works_count(shown_ids);
+  -- S1-E5-33: works spread over languages are counted by a person. That number is right only for a
+  -- reader who may open every book, and never with fewer than three books here.
+  if author.works_by_hand > works_total and cardinality(shown_ids) >= public.classic_author_page_minimum()
+     and public.classic_author_shows_every_book(author.id) then
+    works_total := author.works_by_hand;
+  end if;
   if works_total < public.classic_author_page_minimum() then
     return null;
   end if;
@@ -27569,8 +27617,7 @@ begin
     'source_links', author.source_links,
     'wikidata_id', author.wikidata_id,
     'portrait', case
-      when author.portrait_path is not null and author.died_year is not null
-           and public.picture_is_visible('author-portraits', author.portrait_path)
+      when public.author_portrait_is_shown(author.portrait_path)
       then jsonb_build_object('path', author.portrait_path, 'credit', author.portrait_credit,
              'licence', author.portrait_licence, 'source_url', author.portrait_source_url) end,
     'works_count', works_total,
@@ -27626,6 +27673,26 @@ ALTER FUNCTION "public"."classic_author_page_minimum"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."classic_author_page_minimum"() IS 'Internal: how many works a classic writer needs for a page: more than two (Robert, 26 Dec 2026; S1-E5-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_shows_every_book"("target_author_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select not exists (
+    select 1 from public.stories
+    where stories.classic_author_id = target_author_id
+      and stories.deleted_at is null and stories.first_published_at is not null
+      and (coalesce((select public.viewer_country()), '') = any (stories.hidden_in_countries)
+           or not public.rating_allows(stories.rating)));
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_shows_every_book"("target_author_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_shows_every_book"("target_author_id" "uuid") IS 'Internal: whether this reader may open every book of a classic writer, by country and age (S1-E5-33).';
 
 
 
@@ -27792,12 +27859,25 @@ CREATE OR REPLACE FUNCTION "public"."classic_author_total_candidates"() RETURNS 
       max(numbered.newest_work_at) as newest_work_at
     from numbered
     group by numbered.author_id, numbered.country_code
+  ),
+  -- Step 6 (S1-E5-33): the writers counted by hand, and the highest rating among their books: from
+  -- that rating a reader opens every one of them, so the number a person counted is right.
+  counted_by_hand as (
+    select authors.id as author_id, authors.works_by_hand, max(books.rating) as highest_rating
+    from public.classic_authors as authors
+    join books on books.author_id = authors.id
+    where authors.works_by_hand is not null and not authors.is_collection
+    group by authors.id
+    having count(*) >= public.classic_author_page_minimum()
   )
-  -- Step 6: a country where every book is hidden has a line too, so its readers get no link.
-  select places.author_id, places.country_code, counted.lowest_rating,
-    coalesce(counted.shown_count, 0), counted.newest_work_at
+  -- Step 7: a country where every book is hidden has a line too, so its readers get no link. The
+  -- number by hand is only for places where nothing is hidden, which is the line for everywhere.
+  select places.author_id, places.country_code,
+    least(counted.lowest_rating, by_hand.highest_rating),
+    greatest(coalesce(counted.shown_count, 0), by_hand.works_by_hand), counted.newest_work_at
   from places
-  left join counted on counted.author_id = places.author_id and counted.country_code = places.country_code;
+  left join counted on counted.author_id = places.author_id and counted.country_code = places.country_code
+  left join counted_by_hand as by_hand on by_hand.author_id = places.author_id and places.country_code = '';
 $$;
 
 
@@ -86616,6 +86696,7 @@ CREATE TABLE IF NOT EXISTS "public"."classic_authors" (
     "portrait_source_url" "text",
     "best_story_id" "uuid",
     "staff_edited_fields" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "works_by_hand" integer,
     CONSTRAINT "classic_authors_bio_views_shape" CHECK ("public"."classic_author_text_views_ok"("bio_views", 1200)),
     CONSTRAINT "classic_authors_birth_year_check" CHECK (((("birth_year" >= '-3000'::integer) AND ("birth_year" <= 2100)) AND ("birth_year" <> 0))),
     CONSTRAINT "classic_authors_born_before_died" CHECK ((("birth_year" IS NULL) OR ("died_year" IS NULL) OR ("birth_year" <= "died_year"))),
@@ -86632,7 +86713,8 @@ CREATE TABLE IF NOT EXISTS "public"."classic_authors" (
     CONSTRAINT "classic_authors_pronoun_check" CHECK (("pronoun" = ANY (ARRAY['he'::"text", 'she'::"text", 'they'::"text"]))),
     CONSTRAINT "classic_authors_slug_shape" CHECK ((("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text") AND ("char_length"("slug") <= 120))),
     CONSTRAINT "classic_authors_source_links_shape" CHECK ("public"."classic_author_source_links_ok"("source_links")),
-    CONSTRAINT "classic_authors_wikidata_id_check" CHECK (("wikidata_id" ~ '^Q[1-9][0-9]{0,11}$'::"text"))
+    CONSTRAINT "classic_authors_wikidata_id_check" CHECK (("wikidata_id" ~ '^Q[1-9][0-9]{0,11}$'::"text")),
+    CONSTRAINT "classic_authors_works_by_hand_range" CHECK ((("works_by_hand" >= 3) AND ("works_by_hand" <= 1000)))
 );
 
 
@@ -86687,7 +86769,7 @@ COMMENT ON COLUMN "public"."classic_authors"."wikidata_id" IS 'The author''s Wik
 
 
 
-COMMENT ON COLUMN "public"."classic_authors"."portrait_path" IS 'The portrait''s path in the author-portraits bucket; shown only once its picture check passed (CLAUDE.md rule 19), and only for an author who died (AUTHOR-1a).';
+COMMENT ON COLUMN "public"."classic_authors"."portrait_path" IS 'The portrait''s file in the author-portraits bucket ("ion-creanga.webp"); only for a writer who died and never for a collection (AUTHOR-1a, S1-E5-33).';
 
 
 
@@ -86708,6 +86790,10 @@ COMMENT ON COLUMN "public"."classic_authors"."best_story_id" IS 'Staff''s pick f
 
 
 COMMENT ON COLUMN "public"."classic_authors"."staff_edited_fields" IS 'The fields staff changed in Staff › Classics; the classics loader never overwrites them (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."works_by_hand" IS 'How many different works the writer has here, counted by a person, for a writer whose works are spread over languages; null for the count by titles. The higher of the two shows (S1-E5-33).';
 
 
 
@@ -92347,6 +92433,10 @@ CREATE INDEX "class_teacher_points_pupil" ON "public"."class_teacher_points" USI
 
 
 CREATE INDEX "classic_author_old_slugs_author_id_idx" ON "public"."classic_author_old_slugs" USING "btree" ("author_id");
+
+
+
+CREATE UNIQUE INDEX "classic_authors_portrait_path_key" ON "public"."classic_authors" USING "btree" ("portrait_path") WHERE ("portrait_path" IS NOT NULL);
 
 
 
@@ -102770,6 +102860,17 @@ REVOKE ALL ON FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_
 
 
 
+REVOKE ALL ON FUNCTION "public"."author_portrait_is_shown"("object_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."author_portrait_is_shown"("object_name" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."author_portrait_is_shown"("object_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."author_portrait_upload_allowed"("object_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."author_portrait_upload_allowed"("object_name" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."auto_solve_support_tickets"() FROM PUBLIC;
 
 
@@ -103850,6 +103951,10 @@ GRANT ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text") TO "a
 
 
 REVOKE ALL ON FUNCTION "public"."classic_author_page_minimum"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_shows_every_book"("target_author_id" "uuid") FROM PUBLIC;
 
 
 

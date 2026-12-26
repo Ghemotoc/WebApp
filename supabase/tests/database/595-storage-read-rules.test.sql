@@ -184,7 +184,7 @@ select is((select count(*)::integer from pg_policies where schemaname = 'storage
     and cmd = 'SELECT' and 'anon' = any (roles) and qual not like '%storage_reads_one_file()%'), 0,
   'every read rule open to visitors answers for one named file');
 select is((select count(*)::integer from pg_policies where schemaname = 'storage' and tablename = 'objects'
-    and cmd = 'SELECT' and 'anon' = any (roles)), 10, 'and there are ten of them, the tenth for a banned person''s own copy (S1-E13-10)');
+    and cmd = 'SELECT' and 'anon' = any (roles)), 11, 'and there are eleven of them, the tenth for a banned person''s own copy (S1-E13-10), the last for portraits (S1-E5-33)');
 select pg_temp.as_postgres();
 select is((select count(*)::integer
     from unnest(array['public.story_cover_may_show(uuid)', 'public.chapter_picture_may_show(public.picture_checks)',

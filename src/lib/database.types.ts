@@ -3227,6 +3227,7 @@ export type Database = {
           staff_edited_fields: string[];
           updated_at: string;
           wikidata_id: string | null;
+          works_by_hand: number | null;
         };
         ComputedFields: never;
         Insert: {
@@ -3251,6 +3252,7 @@ export type Database = {
           staff_edited_fields?: string[];
           updated_at?: string;
           wikidata_id?: string | null;
+          works_by_hand?: number | null;
         };
         Update: {
           best_story_id?: string | null;
@@ -3274,6 +3276,7 @@ export type Database = {
           staff_edited_fields?: string[];
           updated_at?: string;
           wikidata_id?: string | null;
+          works_by_hand?: number | null;
         };
         Relationships: [
           {
@@ -16038,6 +16041,8 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      author_portrait_is_shown: { Args: { object_name: string }; Returns: boolean };
+      author_portrait_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       auto_solve_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
       automatic_cover_background: { Args: { story_id: string }; Returns: string };
       avatar_recipe_valid: { Args: { recipe: Json }; Returns: boolean };
@@ -17340,6 +17345,7 @@ export type Database = {
       classic_author_name_is_collection: { Args: { author_name: string }; Returns: boolean };
       classic_author_page: { Args: { author_slug: string }; Returns: Json };
       classic_author_page_minimum: { Args: Record<PropertyKey, never>; Returns: number };
+      classic_author_shows_every_book: { Args: { target_author_id: string }; Returns: boolean };
       classic_author_slug_base: { Args: { author_name: string }; Returns: string };
       classic_author_slug_taken: {
         Args: { author_id: string; wanted_slug: string };

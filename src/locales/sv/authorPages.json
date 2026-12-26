@@ -6,12 +6,12 @@
     "died": "Död",
     "wroteIn": "Skrev på"
   },
-  "yearBeforeChrist": "{{year}} f.Kr.",
+  "yearBeforeChrist": "{{year}} f.Kr.",
   "startWith": "Börja med {{title}}",
   "inLanguage": "På {{language}}",
   "portrait": {
     "alt": "Porträtt av {{name}}",
-    "publicDomain": "Public domain"
+    "publicDomain": "Fri från upphovsrätt"
   },
   "life": {
     "he": "Hans liv",
@@ -21,7 +21,7 @@
     "language": "Biografins språk",
     "sources": "Källor:"
   },
-  "funFact": "Visste du att",
+  "funFact": "Visste du det här?",
   "startHere": "Börja här",
   "startReading": "Börja läsa",
   "works": {

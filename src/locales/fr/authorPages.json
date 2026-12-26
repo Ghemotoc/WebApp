@@ -6,7 +6,7 @@
     "died": "Mort",
     "wroteIn": "Langue"
   },
-  "yearBeforeChrist": "{{year}} av. J.-C.",
+  "yearBeforeChrist": "{{year}} av. J.-C.",
   "startWith": "Commencer par {{title}}",
   "inLanguage": "En {{language}}",
   "portrait": {
@@ -19,9 +19,9 @@
     "they": "Sa vie",
     "unknown": "Sa vie",
     "language": "Langue de la biographie",
-    "sources": "Sources :"
+    "sources": "Sources :"
   },
-  "funFact": "Le saviez-vous ?",
+  "funFact": "Le saviez-vous ?",
   "startHere": "Commence ici",
   "startReading": "Commencer la lecture",
   "works": {
@@ -30,7 +30,7 @@
     "they": "Ses autres œuvres",
     "unknown": "Autres œuvres",
     "filter": "Type d’œuvre",
-    "showMore": "En afficher {{number}} de plus",
+    "showMore": "Afficher {{number}} de plus",
     "loadingMore": "Chargement",
     "loadFailed": "Impossible de charger les œuvres. Réessaie."
   },
