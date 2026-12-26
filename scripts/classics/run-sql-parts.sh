@@ -171,7 +171,8 @@ run_part_once() {
 # Prints, after a part, what the loader's own calls answered (the coordinator, 26 Dec 2026): how
 # many rows saved, how many were already right, and the title and language of every row that was
 # not found or changed nothing. It reads only the part file and the answers psql gave back: no new
-# query on the database. The k-th answer line belongs to the k-th load_classic call of the part.
+# query on the database. Every call line of the part (load_classic, fix_classic_author,
+# copy_by_address, rating_by_address, fill_classic_author_details) gives one answer line, in order.
 # Inputs: the part's number and its file.
 print_part_answers() {
   python3 - "$2" "$answers_file" "$1" <<'PY' || echo "Part $1 answers: could not be read."
@@ -179,18 +180,22 @@ import json, re, sys
 part, answers, number = sys.argv[1], sys.argv[2], sys.argv[3]
 calls = []
 for line in open(part, encoding="utf-8"):
-    found = re.match(r"select pg_temp\.load_classic\(\$(w[0-9a-f]+)\$(.*)\$\1\$", line.rstrip("\n"))
+    line = line.rstrip("\n")
+    found = re.match(r"select pg_temp\.load_classic\(\$(w[0-9a-f]+)\$(.*)\$\1\$", line)
     if found:
         row = json.loads(found.group(2))
         calls.append((row.get("title", "?"), row.get("language", "?")))
+    elif re.match(r"select (pg_temp\.(fix_classic_author|copy_by_address|rating_by_address)|public\.fill_classic_author_details)\(", line):
+        calls.append((None, "-"))
 lines = open(answers, encoding="utf-8").read().split("\n")[:len(calls)]
 saved = right = 0
 problems = []
 for (title, language), answer in zip(calls, lines):
     said = answer.split(": ", 1)[1] if ": " in answer else answer
+    title = title or (answer.split(": ", 1)[0] if ": " in answer else "?")
     if re.search(r"already right|already deleted|nothing to fix", said):
         right += 1
-    elif re.search(r"not found|nothing to|NOT |no such|not loaded", said) or not said.strip():
+    elif re.search(r"not found|nothing to|nothing filled|set nothing|NOT |no such|not loaded", said) or not said.strip():
         problems.append(f"{title} ({language}): {said.strip() or 'no answer'}")
     else:
         saved += 1
