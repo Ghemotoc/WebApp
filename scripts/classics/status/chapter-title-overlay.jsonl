@@ -4637,6 +4637,72 @@
 {"id": "fra-dec-sainte-bible-libre-pour-le-monde-bible", "number": 108, "title": "2 Esdras 1–12", "pack": "dectitlesbible"}
 {"id": "fra-dec-sainte-bible-libre-pour-le-monde-bible", "number": 109, "title": "2 Esdras 13–16", "pack": "dectitlesbible"}
 {"id": "fra-dec-sainte-bible-libre-pour-le-monde-bible", "number": 110, "title": "Manassé", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 1, "title": "ΓΕΝΕΣΙΣ 1–26", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 2, "title": "ΓΕΝΕΣΙΣ 27–46", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 3, "title": "ΓΕΝΕΣΙΣ 47–50", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 4, "title": "ΕΞΟΔΟΣ 1–25", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 5, "title": "ΕΞΟΔΟΣ 26–40", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 6, "title": "ΛΕΥΙΤΙΚΟΝ 1–22", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 7, "title": "ΛΕΥΙΤΙΚΟΝ 23–27", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 8, "title": "ΑΡΙΘΜΟΙ 1–20", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 9, "title": "ΑΡΙΘΜΟΙ 21–36", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 10, "title": "ΔΕΥΤΕΡΟΝΟΜΙΟΝ 1–23", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 11, "title": "ΔΕΥΤΕΡΟΝΟΜΙΟΝ 24–34", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 12, "title": "ΙΗΣΟΥΣ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 13, "title": "ΚΡΙΤΑΙ 1–20", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 14, "title": "ΚΡΙΤΑΙ 21", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 15, "title": "ΡΟΥΘ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 16, "title": "ΒΑΣΙΛΕΙΩΝ Α 1–23", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 17, "title": "ΒΑΣΙΛΕΙΩΝ Α 24–31", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 18, "title": "ΒΑΣΙΛΕΙΩΝ Β 1–20", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 19, "title": "ΒΑΣΙΛΕΙΩΝ Β 21–24", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 20, "title": "ΒΑΣΙΛΕΙΩΝ Γ 1–16", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 21, "title": "ΒΑΣΙΛΕΙΩΝ Γ 17–22", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 22, "title": "ΒΑΣΙΛΕΙΩΝ Δ 1–20", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 23, "title": "ΒΑΣΙΛΕΙΩΝ Δ 21–25", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 24, "title": "ΠΑΡΑΛΕΙΠΟΜΕΝΩΝ Α 1–27", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 25, "title": "ΠΑΡΑΛΕΙΠΟΜΕΝΩΝ Α 28–29", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 26, "title": "ΠΑΡΑΛΕΙΠΟΜΕΝΩΝ Β 1–28", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 27, "title": "ΠΑΡΑΛΕΙΠΟΜΕΝΩΝ Β 29–36", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 29, "title": "ΙΩΒ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 33, "title": "ΕΚΚΛΗΣΙΑΣΤΗΣ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 34, "title": "ΑΣΜΑ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 35, "title": "ΗΣΑΙΑΣ 1–36", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 36, "title": "ΗΣΑΙΑΣ 37–66", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 37, "title": "ΙΕΡΕΜΙΑΣ 1–29", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 38, "title": "ΙΕΡΕΜΙΑΣ 30–52", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 39, "title": "ΘΡΗΝΟΙ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 40, "title": "ΙΕΖΕΚΙΗΛ 1–26", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 41, "title": "ΙΕΖΕΚΙΗΛ 27–48", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 42, "title": "ΩΣΗΕ. Αʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 43, "title": "ΙΩΗΛ. Δʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 44, "title": "ΑΜΩΣ. Βʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 45, "title": "ΟΒΔΕΙΟΥ. Εʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 46, "title": "ΙΩΝΑΣ. ϛʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 47, "title": "ΜΙΧΑΙΑΣ. Γʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 48, "title": "ΝΑΟΥΜ. Ζʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 49, "title": "ΑΜΒΑΚΟΥΜ. Ηʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 50, "title": "ΣΟΦΟΝΙΑΣ. Θʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 51, "title": "ΑΓΓΑΙΟΣ. Ιʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 52, "title": "ΖΑΧΑΡΙΑΣ. ΙΑʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 53, "title": "ΜΑΛΑΧΙΑΣ. ΙΒʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 54, "title": "ΤΩΒΙΤ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 55, "title": "ΙΟΥΔΙΘ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 56, "title": "ΕΣΘΗΡ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 57, "title": "ΣΟΦΙΑ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 58, "title": "ΣΕΙΡΑΧ 1–39", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 59, "title": "ΣΕΙΡΑΧ 40–51", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 60, "title": "ΒΑΡΟΥΧ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 61, "title": "ΕΠΙΣΤΟΛΗ ΙΕΡΕΜΙΟΥ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 62, "title": "ΣΩΣΑΝΝΑ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 63, "title": "ΒΗΛ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 64, "title": "ΜΑΚΚΑΒΑΙΩΝ Αʹ 1–11", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 65, "title": "ΜΑΚΚΑΒΑΙΩΝ Αʹ 12–16", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 66, "title": "ΜΑΚΚΑΒΑΙΩΝ Βʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 67, "title": "ΜΑΚΚΑΒΑΙΩΝ Γʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 68, "title": "ΜΑΚΚΑΒΑΙΩΝ Δʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 69, "title": "ΕΣΔΡΑΣ. Αʹ", "pack": "dectitlesbible"}
+{"id": "grc-dec-old-testament", "number": 70, "title": "ΠΡΟΣΕΥΧΗ", "pack": "dectitlesbible"}
 {"id": "hat-dec-bib-la-bible", "number": 1, "title": "Jenèz 1–26", "pack": "dectitlesbible"}
 {"id": "hat-dec-bib-la-bible", "number": 2, "title": "Jenèz 27–47", "pack": "dectitlesbible"}
 {"id": "hat-dec-bib-la-bible", "number": 3, "title": "Jenèz 48–50", "pack": "dectitlesbible"}
@@ -5678,6 +5744,60 @@
 {"id": "mya-dec-common-language-bible-bible", "number": 102, "title": "၃ ယော", "pack": "dectitlesbible"}
 {"id": "mya-dec-common-language-bible-bible", "number": 103, "title": "ယု​ဒ", "pack": "dectitlesbible"}
 {"id": "mya-dec-common-language-bible-bible", "number": 104, "title": "ဗျာ​ဒိတ်", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 1, "title": "Genesis 1–26", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 2, "title": "Genesis 27–47", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 3, "title": "Genesis 48–50", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 4, "title": "Exodus 1–24", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 5, "title": "Exodus 25–40", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 6, "title": "Leviticus 1–22", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 7, "title": "Leviticus 23–27", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 8, "title": "Numbers 1–20", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 9, "title": "Numbers 21–36", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 10, "title": "Deuteronomy 1–22", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 11, "title": "Deuteronomy 23–34", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 12, "title": "Joshua 1–23", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 13, "title": "Joshua 24", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 14, "title": "Judges 1–19", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 15, "title": "Judges 20–21", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 17, "title": "1 Samuel 1–21", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 18, "title": "1 Samuel 22–31", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 19, "title": "2 Samuel 1–21", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 20, "title": "2 Samuel 22–24", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 21, "title": "1 Kings 1–16", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 22, "title": "1 Kings 17–22", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 23, "title": "2 Kings 1–18", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 24, "title": "2 Kings 19–25", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 25, "title": "1 Chronicles 1–25", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 26, "title": "1 Chronicles 26–29", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 27, "title": "2 Chronicles 1–26", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 28, "title": "2 Chronicles 27–36", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 32, "title": "Job 1–39", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 33, "title": "Job 40–42", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 34, "title": "Psalms 1–76", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 35, "title": "Psalms 77–150", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 38, "title": "Song of Solomon", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 39, "title": "Isaiah 1–32", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 40, "title": "Isaiah 33–62", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 41, "title": "Isaiah 63–66", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 42, "title": "Jeremiah 1–23", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 43, "title": "Jeremiah 24–45", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 44, "title": "Jeremiah 46–52", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 46, "title": "Ezekiel 1–22", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 47, "title": "Ezekiel 23–42", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 48, "title": "Ezekiel 43–48", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 62, "title": "Matthew 1–22", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 63, "title": "Matthew 23–28", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 65, "title": "Luke 1–16", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 66, "title": "Luke 17–24", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 67, "title": "John 1–19", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 68, "title": "John 20–21", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 69, "title": "Acts 1–19", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 70, "title": "Acts 20–28", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 95, "title": "Wisdom of Solomon", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 96, "title": "Sirach 1–32", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 97, "title": "Sirach 33–51", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 99, "title": "1 Maccabees 1–10", "pack": "dectitlesbible"}
+{"id": "eng-dec-douay-rheims-1899-american-edition-bible", "number": 100, "title": "1 Maccabees 11–16", "pack": "dectitlesbible"}
 {"id": "eng-dec-youngs-literal-translation-bible", "number": 1, "title": "Genesis 1–25", "pack": "dectitlesbible"}
 {"id": "eng-dec-youngs-literal-translation-bible", "number": 2, "title": "Genesis 26–44", "pack": "dectitlesbible"}
 {"id": "eng-dec-youngs-literal-translation-bible", "number": 3, "title": "Genesis 45–50", "pack": "dectitlesbible"}
