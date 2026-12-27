@@ -23,6 +23,7 @@ import { drawClassicCover } from './bookCover';
 import { bookFileWordsFor, type Translate } from './bookFileWords';
 import { classicFileName, readableChapters } from './classicBook';
 import { readChapters, type WholeChapter } from './readChapters';
+import { sourceTitleWithSite } from './sourceSite';
 
 /** What the reader picked. */
 export interface ClassicDownloadChoice {
@@ -67,8 +68,11 @@ export function namesUnnamedSource(answer: ClassicDownloadAnswer, texts: string[
 /** The source and its license, by the kind of page text the database chose. */
 function creditOf(answer: ClassicDownloadAnswer): Pick<BookFacts, 'source' | 'licence'> {
   const { source_title: title, source_url: url, licence_name: name, licence_url: link } = answer;
+  // A source the file may not name stays out whole, its site's name included.
   const source =
-    answer.page_text === 'unnamed' || title === null || url === null ? null : { title, url };
+    answer.page_text === 'unnamed' || title === null || url === null
+      ? null
+      : { title: sourceTitleWithSite(title, url), url };
   const asksForCredit = answer.page_text === 'cc_by' || answer.page_text === 'cc_by_sa';
   const licence =
     asksForCredit && name !== null && link !== null

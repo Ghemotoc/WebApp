@@ -106,6 +106,8 @@ test.describe('a reader downloads a classic (S1-E5-31)', () => {
     const book = await JSZip.loadAsync(await readFile(await download.path()));
     const publisherPage = await book.file('OEBPS/publisher.xhtml')?.async('string');
     expect(publisherPage).toContain('First published in 1880.');
+    // The title comes with its site: a link says nothing on paper (LEGAL, 27 Dec 2026).
+    expect(publisherPage).toContain('The Storm, 1880, Wikisource');
     expect(publisherPage).toContain('CC BY-SA 4.0');
     expect(book.file('OEBPS/images/cover.jpg')).not.toBeNull();
     for (let number = 1; number <= chapterCount; number += 1) {

@@ -14,6 +14,8 @@ reader. When it says no there is no button and no word about it.
   a time: `ClassicDownloadChoices`, `ClassicDownloadProgress`, `ClassicDownloadOutcome`.
 - `lib/downloadClassic.ts`: the whole way from the chapters to the finished file. It loads after a
   press on Download, with `readChapters.ts`, `bookCover.ts` and `bookFileWords.ts`.
+- `lib/sourceSite.ts`: the site's name after the source's title ("Les Orages, Wikisource"). A new source
+  in the table `classic_download_sources` gets its name here too.
 - `lib/classicBook.ts`: the small rules the button needs (which classics, which languages have no
   PDF, the file's name).
 - `classicFixtures.ts`: made-up books for the tests.
