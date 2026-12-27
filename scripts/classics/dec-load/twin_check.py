@@ -45,7 +45,9 @@ def loaded_packs():
     the night loader), else every pack not in labels.NOT_LOADED."""
     listed = os.environ.get("CLASSICS_LOADED_PACKS", os.path.expanduser("~/Ghemotoc/dec-raw/logs/loaded-packs.txt"))
     if os.path.exists(listed):
-        return [line.strip() for line in open(listed, encoding="utf-8") if line.strip()]
+        # The night loader's list also holds step names (TAGSHAC, RECHECK-<pack>) that are no pack file.
+        return [line.strip() for line in open(listed, encoding="utf-8")
+                if line.strip() and os.path.exists(os.path.join(PACKS, f"works-{line.strip()}.jsonl.gz"))]
     sys.path.insert(0, HERE)
     from labels import NOT_LOADED
     return [name[6:-9] for name in sorted(os.listdir(PACKS))
