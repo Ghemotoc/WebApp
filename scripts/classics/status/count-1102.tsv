@@ -5,3 +5,4 @@ run	home_checks	answers_1102	pr_1088	note
 51957720194	75	0	after	decrating decrepair parts 281 to 355 (13:58 to 14:53), the end of decrepair; parts 279 to 280 were run 51956231895, cut by the 1090 stop
 51965131536	-	-	after	decrepairb parts 1 to 116 (15:02 to 16:22), failed at part 117; not counted, server part down from 15:20
 51977999088	-	-	after	decrepairb parts 117 to 293 (from 16:50); not counted, server part down from 15:20
+51992377895	298	0	after	decrepairc parts 1 to 298 (18:49 to 22:12); 0 counted, 298 not counted: the first robots.txt rule could not see the server part (fixed in 7cdeeca8c); not one of the three
