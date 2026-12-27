@@ -215,6 +215,32 @@ class Database:
         return False
 
 
+# Chapter titles changed on the site by a chapter_title_by_address line (dectitlesa, dectitlesb;
+# coordinator 27 Dec 2026): {"id": <work id>, "number": <chapter number>, "title": <new title>} per
+# line. The check compares those chapters with the new title, so a corrected title is no difference.
+TITLE_OVERLAY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status", "chapter-title-overlay.jsonl")
+
+
+def title_overlay():
+    """{(work id, chapter number): title} from TITLE_OVERLAY, or {} when there is none."""
+    if not os.path.exists(TITLE_OVERLAY):
+        return {}
+    found = {}
+    for line in open(TITLE_OVERLAY, encoding="utf-8"):
+        if line.strip():
+            item = json.loads(line)
+            found[(item["id"], int(item["number"]))] = item["title"]
+    return found
+
+
+OVERLAY = title_overlay()
+
+
+def chapter_title(work_id, number, chapter):
+    """A pack chapter's title, or the corrected one from the overlay."""
+    return OVERLAY.get((work_id, number), chapter.get("title"))
+
+
 def pack_works(order_file):
     """{(title, language): [entry, ...]} for the last version of each work id in load order.
 
@@ -233,10 +259,10 @@ def pack_works(order_file):
                 continue
             language = work.get("language")
             latest[work.get("id") or (work.get("title"), language)] = {
-                "pack": pack, "row": number, "language": language,
+                "pack": pack, "row": number, "language": language, "id": work.get("id"),
                 "title": clean_story_title(work.get("title"), language),
-                "md5s": [md5(clean_title(c.get("title"), language), clean_body(c.get("body"), language))
-                         for c in work["chapters"]]}
+                "md5s": [md5(clean_title(chapter_title(work.get("id"), position, c), language), clean_body(c.get("body"), language))
+                         for position, c in enumerate(work["chapters"], 1)]}
             del work
     by_title = {}
     for entry in latest.values():
@@ -250,7 +276,8 @@ def pack_chapter(entry, position):
     for number, row in enumerate(gzip.open(path, "rt", encoding="utf-8")):
         if number == entry["row"]:
             chapter = json.loads(row)["chapters"][position - 1]
-            return clean_title(chapter.get("title"), entry["language"]), clean_body(chapter.get("body"), entry["language"])
+            return (clean_title(chapter_title(entry.get("id"), position, chapter), entry["language"]),
+                    clean_body(chapter.get("body"), entry["language"]))
     raise Failed("a pack changed while the check ran")
 
 
