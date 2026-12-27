@@ -49,6 +49,8 @@ export interface ClassicDetails {
   translatorDiedYear: string;
   /** Why a translation may be shown; '' until staff choose (TRANSLATE-1d). */
   translationRights: TranslationRights | '';
+  /** The link of the license of a translation under an open license; '' otherwise (S1-E5-40). */
+  translationLicenceUrl: string;
   firstPublishedYear: string;
   /** The classic this work is an edition of, by story id; '' for a first edition (TRANSLATE-1d). */
   editionOfStoryId: string;
@@ -59,6 +61,7 @@ export const translationRightsChoices = [
   'public_domain',
   'signed_licence',
   'made_for_platform',
+  'open_licence',
 ] as const;
 export type TranslationRights = (typeof translationRightsChoices)[number];
 
@@ -78,6 +81,7 @@ export const emptyClassicDetails: ClassicDetails = {
   translatorName: '',
   translatorDiedYear: '',
   translationRights: '',
+  translationLicenceUrl: '',
   firstPublishedYear: '',
   editionOfStoryId: '',
 };
@@ -124,6 +128,8 @@ export const classicsFailures = [
   'details_unchecked',
   'translation_rights_missing',
   'translator_year_missing',
+  'translation_licence_missing',
+  'open_licence_translator_missing',
   'original_not_published',
   'edition_language_taken',
   'edition_too_many_chapters',
@@ -175,6 +181,8 @@ interface ClassicWorkRow {
   translator_name: string | null;
   translator_died_year: number | null;
   translation_rights: TranslationRights | null;
+  /** Missing from answers saved before S1-E5-40. */
+  translation_licence_url?: string | null;
   edition_of_story_id: string | null;
   first_published_year: number | null;
   free_markets: FreeMarkets;
@@ -211,6 +219,7 @@ function workFrom(row: ClassicWorkRow): ClassicWork {
     translatorName: row.translator_name ?? '',
     translatorDiedYear: row.translator_died_year === null ? '' : String(row.translator_died_year),
     translationRights: row.translation_rights ?? '',
+    translationLicenceUrl: row.translation_licence_url ?? '',
     editionOfStoryId: row.edition_of_story_id ?? '',
     firstPublishedYear: row.first_published_year === null ? '' : String(row.first_published_year),
     freeMarkets: row.free_markets,
@@ -314,6 +323,9 @@ export function detailsJson(details: ClassicDetails) {
     translator_name: details.translatorName.trim() === '' ? null : details.translatorName.trim(),
     translator_died_year: yearOrNull(details.translatorDiedYear),
     translation_rights: details.translationRights === '' ? null : details.translationRights,
+    // Kept only with an open license, so a link typed before another choice goes nowhere (S1-E5-40).
+    translation_licence_url:
+      details.translationRights === 'open_licence' ? details.translationLicenceUrl.trim() : null,
     // Only a new work reads this: an edition stays an edition of the same classic.
     edition_of_story_id: details.editionOfStoryId === '' ? null : details.editionOfStoryId,
     first_published_year: yearOrNull(details.firstPublishedYear),

@@ -73,6 +73,11 @@
     "credit": "O texto é compartilhado sob a licença {{licence}}. Ao compartilhar, mantenha este crédito e a licença e diga o que você mudou.",
     "rights": "Até onde sabemos, esta obra está livre de direitos autorais no país onde você a baixou. Outros países podem ter outras regras. {{productName}} não reivindica nenhum direito sobre a obra.",
     "rightsOfTranslation": "Até onde sabemos, esta obra e sua tradução estão livres de direitos autorais no país onde você as baixou. Outros países podem ter outras regras. {{productName}} não reivindica nenhum direito sobre a obra.",
+    "rightsOfOpenTranslation": {
+      "by": "Até onde sabemos, a obra original está livre de direitos autorais no país onde você a baixou. Outros países podem ter outras regras. A tradução é compartilhada sob a licença {{licence}}. Ao compartilhar, mantenha o nome de quem traduziu, este crédito e a licença e diga o que você mudou. {{productName}} não reivindica nenhum direito sobre o original nem sobre a tradução.",
+      "by-sa": "Até onde sabemos, a obra original está livre de direitos autorais no país onde você a baixou. Outros países podem ter outras regras. A tradução é compartilhada sob a licença {{licence}}. Ao compartilhar, mantenha o nome de quem traduziu, este crédito e a licença e diga o que você mudou. Se você mudar a tradução, compartilhe sua versão sob a mesma licença. {{productName}} não reivindica nenhum direito sobre o original nem sobre a tradução.",
+      "zero": "Até onde sabemos, a obra original está livre de direitos autorais no país onde você a baixou. Outros países podem ter outras regras. A tradução está sob {{licence}}, então qualquer pessoa pode usá-la. {{productName}} não reivindica nenhum direito sobre o original nem sobre a tradução."
+    },
     "madeThisFile": "{{productName}} criou este arquivo e mudou o layout e, em alguns livros, a ortografia antiga.",
     "readItOn": "Leia em {{productName}}: {{address}}",
     "contents": "Índice",

@@ -73,6 +73,11 @@
     "credit": "Il testo è condiviso con licenza {{licence}}. Se lo condividi, mantieni questa indicazione e la licenza e di’ che cosa hai cambiato.",
     "rights": "Per quanto ne sappiamo, quest’opera è libera da diritti d’autore nel paese in cui l’hai scaricata. Altri paesi possono avere altre regole. {{productName}} non rivendica alcun diritto sull’opera.",
     "rightsOfTranslation": "Per quanto ne sappiamo, quest’opera e la sua traduzione sono libere da diritti d’autore nel paese in cui le hai scaricate. Altri paesi possono avere altre regole. {{productName}} non rivendica alcun diritto sull’opera.",
+    "rightsOfOpenTranslation": {
+      "by": "Per quanto ne sappiamo, l’opera originale è libera da diritti d’autore nel paese in cui l’hai scaricata. Altri paesi possono avere altre regole. La traduzione è condivisa con licenza {{licence}}. Se la condividi, mantieni il nome di chi ha tradotto, questa indicazione e la licenza e di’ che cosa hai cambiato. {{productName}} non rivendica alcun diritto sull’originale né sulla traduzione.",
+      "by-sa": "Per quanto ne sappiamo, l’opera originale è libera da diritti d’autore nel paese in cui l’hai scaricata. Altri paesi possono avere altre regole. La traduzione è condivisa con licenza {{licence}}. Se la condividi, mantieni il nome di chi ha tradotto, questa indicazione e la licenza e di’ che cosa hai cambiato. Se modifichi la traduzione, condividi la tua versione con la stessa licenza. {{productName}} non rivendica alcun diritto sull’originale né sulla traduzione.",
+      "zero": "Per quanto ne sappiamo, l’opera originale è libera da diritti d’autore nel paese in cui l’hai scaricata. Altri paesi possono avere altre regole. La traduzione è rilasciata con {{licence}}, quindi chiunque può usarla. {{productName}} non rivendica alcun diritto sull’originale né sulla traduzione."
+    },
     "madeThisFile": "{{productName}} ha creato questo file e ha modificato l’impaginazione e, in alcuni libri, la vecchia ortografia.",
     "readItOn": "Leggilo su {{productName}}: {{address}}",
     "contents": "Indice",

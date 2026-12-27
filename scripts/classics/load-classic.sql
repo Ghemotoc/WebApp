@@ -150,11 +150,12 @@ begin
     -- a work in its own language leaves the three translation fields empty.
     insert into public.classic_works (story_id, kind, original_language, source_title, source_url,
       first_published_year, added_by_user_id, details_checked,
-      translator_name, translator_died_year, translation_rights)
+      translator_name, translator_died_year, translation_rights, translation_licence_url)
     values (saved_story_id, (work ->> 'kind')::public.classic_kind,
       coalesce(work ->> 'original_language', work ->> 'language'),
       work ->> 'source_title', work ->> 'source_url', (work ->> 'first_published')::integer, owner_id, true,
-      work ->> 'translator_name', (work ->> 'translator_died_year')::integer, work ->> 'translation_rights');
+      work ->> 'translator_name', (work ->> 'translator_died_year')::integer, work ->> 'translation_rights',
+      work ->> 'translation_licence_url');
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Bulk load of public-domain classics (Robert, 26 Nov 2026)', public.classic_work_json(saved_story_id));
@@ -166,11 +167,12 @@ begin
        where classic_works.story_id = saved_story_id) then
     insert into public.classic_works (story_id, kind, original_language, source_title, source_url,
       first_published_year, added_by_user_id, details_checked,
-      translator_name, translator_died_year, translation_rights)
+      translator_name, translator_died_year, translation_rights, translation_licence_url)
     values (saved_story_id, (work ->> 'kind')::public.classic_kind,
       coalesce(work ->> 'original_language', work ->> 'language'),
       work ->> 'source_title', work ->> 'source_url', (work ->> 'first_published')::integer, owner_id, true,
-      work ->> 'translator_name', (work ->> 'translator_died_year')::integer, work ->> 'translation_rights');
+      work ->> 'translator_name', (work ->> 'translator_died_year')::integer, work ->> 'translation_rights',
+      work ->> 'translation_licence_url');
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Source and details added to an early classic (Robert, 12 Dec 2026)', public.classic_work_json(saved_story_id));

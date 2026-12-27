@@ -66,6 +66,8 @@ export function bookFileWordsFor(
     credit: (licence) => t('file.credit', { licence }),
     rights: t('file.rights'),
     rightsOfTranslation: t('file.rightsOfTranslation'),
+    rightsOfOpenTranslation: (kind, licence) =>
+      t(`file.rightsOfOpenTranslation.${kind}`, { licence }),
     madeThisFile: t('file.madeThisFile'),
     readItOn: (address) => t('file.readItOn', { address }),
     contents: t('file.contents'),

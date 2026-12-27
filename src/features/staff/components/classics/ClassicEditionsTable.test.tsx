@@ -125,6 +125,7 @@ describe('ClassicEditionForm', () => {
     translatorName: '',
     translatorDiedYear: '',
     translationRights: '' as const,
+    translationLicenceUrl: '',
   };
 
   it('asks for the translator’s year of death only for a public-domain translation', () => {

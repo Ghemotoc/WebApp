@@ -1268,6 +1268,8 @@
       "too_many_rows": "Lista e prea lungă. Importă cel mult 500 de rânduri odată.",
       "translation_rights_missing": "Alege mai întâi drepturile asupra traducerii. O traducere are propriile drepturi de autor.",
       "translator_year_missing": "Adaugă anul în care a murit traducătorul sau alege alte drepturi asupra traducerii.",
+      "translation_licence_missing": "Adaugă linkul licenței: CC BY, CC BY-SA sau CC0.",
+      "open_licence_translator_missing": "Adaugă numele traducătorului. Licența îl cere.",
       "original_not_published": "Publică mai întâi originalul.",
       "edition_language_taken": "Clasicul are deja această limbă.",
       "edition_too_many_chapters": "O ediție nu poate avea mai multe capitole decât originalul."
@@ -1430,7 +1432,8 @@
       "rightsValues": {
         "public_domain": "Domeniu public",
         "signed_licence": "Licență semnată",
-        "made_for_platform": "Realizată pentru {{productName}}"
+        "made_for_platform": "Realizată pentru {{productName}}",
+        "open_licence": "Licență deschisă"
       },
       "notChecked": "Neverificat",
       "edit": "Editează",
@@ -1453,7 +1456,9 @@
         "translatorDiedYearHint": "Necesar pentru o traducere din domeniul public: rămâne protejată 70 de ani după moartea traducătorului.",
         "rights": "Drepturi asupra traducerii",
         "chooseOne": "Alege una",
-        "rightsHint": "Domeniu public, licență semnată sau realizată pentru {{productName}}. O traducere are propriile drepturi de autor.",
+        "rightsHint": "Domeniu public, licență semnată, realizată pentru {{productName}} sau licență deschisă. O traducere are propriile drepturi de autor.",
+        "licenceUrl": "Linkul licenței",
+        "licenceUrlHint": "CC BY, CC BY-SA sau CC0, de exemplu https://creativecommons.org/licenses/by/4.0/",
         "saveDraft": "Salvează ca ciornă",
         "saving": "Se salvează…",
         "cancel": "Anulează"

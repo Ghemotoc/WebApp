@@ -73,7 +73,7 @@ select is(pg_temp.card_of(public.browse_stories('new'), 'statia-meteo-seed01') -
   jsonb_build_object('name', 'Ion Creangă', 'slug', null, 'died_year', 1889, 'source_title', null,
     'source_url', null, 'translator_name', null, 'first_published_year', null,
     'anthem_kind', null, 'anthem_flag', null, 'classics_count', 1, 'is_collection', false,
-    'work_kind', null),
+    'work_kind', null, 'translation_licence_name', null, 'translation_licence_url', null),
   'and says it is a classic, with the year of death (the source comes with S1-E11-16, the first publication year on 6 Nov 2026; no anthem flag, ANTHEM-FLAGS-1; is_collection, AUTHOR-1a; no address of a page for one work, S1-E5-17)');
 select is(pg_temp.card_of(public.browse_stories('new'), 'the-girl-who-fixed-radios-seed02') -> 'writer' -> 'classic_author',
   'null'::jsonb, 'a writer''s own story is no classic');

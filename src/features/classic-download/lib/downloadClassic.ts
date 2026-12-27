@@ -81,6 +81,22 @@ function creditOf(answer: ClassicDownloadAnswer): Pick<BookFacts, 'source' | 'li
   return { source, licence };
 }
 
+/**
+ * The open license of the translation itself, by the address of its page at Creative Commons.
+ *
+ * @param answer - what classic_download() said
+ * @returns the license and which of LEGAL's words it needs, or null for any other book
+ */
+export function translationLicenceOf(
+  answer: ClassicDownloadAnswer,
+): BookFacts['translationLicence'] {
+  const name = answer.translation_licence_name ?? null;
+  const url = answer.translation_licence_url ?? null;
+  if (name === null || url === null) return null;
+  if (url.includes('/publicdomain/zero/')) return { name, url, kind: 'zero' };
+  return { name, url, kind: url.includes('/licenses/by-sa/') ? 'by-sa' : 'by' };
+}
+
 /** The newest change among the chapters, for the file's own date. */
 function newestChange(chapters: WholeChapter[]): string {
   const changes = chapters.map((chapter) => chapter.editedAt ?? chapter.publishedAt ?? '');
@@ -111,6 +127,7 @@ function factsOf(
       : null,
     firstPublishedYear: answer.first_published_year,
     ...creditOf(answer),
+    translationLicence: translationLicenceOf(answer),
     playCast: chapters.find((chapter) => chapter.layout === 'play')?.playCast ?? [],
   };
 }

@@ -23,6 +23,9 @@ import {
   storyEditionsFrom,
   type EditionFacts,
   type StoryEdition,
+  openLicenceFrom,
+  type OpenLicence,
+  type OpenLicenceAnswer,
 } from './editions';
 import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import { writerNameOnPage } from '@/lib/classicAuthorName';
@@ -159,6 +162,8 @@ export interface ClassicAuthor {
   sourceUrl: string | null;
   /** The translator, when the text is a translation. */
   translatorName: string | null;
+  /** The license of a translation under an open license, else null or left out (S1-E5-40). */
+  translationLicence?: OpenLicence | null;
   /** The year the work was first published anywhere, when staff saved it (6 Nov 2026). */
   firstPublishedYear: number | null;
   /**
@@ -183,7 +188,9 @@ export interface ClassicAuthor {
  * @param author - the database's classic_author, or null for a writer's own story
  * @returns the author with the source, or null
  */
-function classicAuthorFrom(author: ClassicAuthorAnswer | null | undefined): ClassicAuthor | null {
+function classicAuthorFrom(
+  author: (ClassicAuthorAnswer & OpenLicenceAnswer) | null | undefined,
+): ClassicAuthor | null {
   if (author === null || author === undefined) return null;
   return {
     name: author.name,
@@ -191,6 +198,7 @@ function classicAuthorFrom(author: ClassicAuthorAnswer | null | undefined): Clas
     sourceTitle: author.source_title ?? null,
     sourceUrl: author.source_url ?? null,
     translatorName: author.translator_name ?? null,
+    translationLicence: openLicenceFrom(author),
     firstPublishedYear: author.first_published_year ?? null,
     anthemKind: author.anthem_kind ?? null,
     anthemFlag: author.anthem_flag ?? null,

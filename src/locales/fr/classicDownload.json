@@ -73,6 +73,11 @@
     "credit": "Ce texte est partagé sous licence {{licence}}. Si tu le partages, garde cette mention et la licence, et dis ce que tu as modifié.",
     "rights": "À notre connaissance, cette œuvre est libre de droits d’auteur dans le pays où tu l’as téléchargée. D’autres pays peuvent avoir d’autres règles. {{productName}} ne revendique aucun droit sur l’œuvre.",
     "rightsOfTranslation": "À notre connaissance, cette œuvre et sa traduction sont libres de droits d’auteur dans le pays où tu les as téléchargées. D’autres pays peuvent avoir d’autres règles. {{productName}} ne revendique aucun droit sur l’œuvre.",
+    "rightsOfOpenTranslation": {
+      "by": "À notre connaissance, l’œuvre originale est libre de droits d’auteur dans le pays où tu l’as téléchargée. D’autres pays peuvent avoir d’autres règles. La traduction est partagée sous licence {{licence}}. Si tu la partages, garde le nom de la personne qui a traduit, cette mention et la licence, et dis ce que tu as modifié. {{productName}} ne revendique aucun droit sur l’original ni sur la traduction.",
+      "by-sa": "À notre connaissance, l’œuvre originale est libre de droits d’auteur dans le pays où tu l’as téléchargée. D’autres pays peuvent avoir d’autres règles. La traduction est partagée sous licence {{licence}}. Si tu la partages, garde le nom de la personne qui a traduit, cette mention et la licence, et dis ce que tu as modifié. Si tu modifies la traduction, partage ta version sous la même licence. {{productName}} ne revendique aucun droit sur l’original ni sur la traduction.",
+      "zero": "À notre connaissance, l’œuvre originale est libre de droits d’auteur dans le pays où tu l’as téléchargée. D’autres pays peuvent avoir d’autres règles. La traduction est sous {{licence}}, donc tout le monde peut l’utiliser. {{productName}} ne revendique aucun droit sur l’original ni sur la traduction."
+    },
     "madeThisFile": "{{productName}} a créé ce fichier et modifié la mise en page et, dans certains livres, l’orthographe ancienne.",
     "readItOn": "À lire sur {{productName}} : {{address}}",
     "contents": "Table des matières",

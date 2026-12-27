@@ -57,11 +57,12 @@ function authorDiedYear(
  */
 function yearsOf(details: ClassicDetails, authorDied: number | null): PublicDomainYears {
   const yearOf = (text: string) => (text === '' ? null : Number(text));
-  // A licensed translation, or one made for the platform, is shown by agreement, so its
+  // A translation under a license, or one made for the platform, is shown by agreement, so its
   // translator's year of death doesn't count (classic_work_json(), TRANSLATE-1d).
   const isByAgreement =
     details.translationRights === 'signed_licence' ||
-    details.translationRights === 'made_for_platform';
+    details.translationRights === 'made_for_platform' ||
+    details.translationRights === 'open_licence';
   return {
     authorDied,
     translatorDied: isByAgreement ? null : yearOf(details.translatorDiedYear),

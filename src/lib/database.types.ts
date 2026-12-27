@@ -3426,6 +3426,7 @@ export type Database = {
           source_title: string;
           source_url: string;
           story_id: string;
+          translation_licence_url: string | null;
           translation_rights: string | null;
           translator_died_year: number | null;
           translator_name: string | null;
@@ -3444,6 +3445,7 @@ export type Database = {
           source_title: string;
           source_url: string;
           story_id: string;
+          translation_licence_url?: string | null;
           translation_rights?: string | null;
           translator_died_year?: number | null;
           translator_name?: string | null;
@@ -3461,6 +3463,7 @@ export type Database = {
           source_title?: string;
           source_url?: string;
           story_id?: string;
+          translation_licence_url?: string | null;
           translation_rights?: string | null;
           translator_died_year?: number | null;
           translator_name?: string | null;
@@ -17107,6 +17110,7 @@ export type Database = {
       check_handle: { Args: { candidate: string }; Returns: string };
       check_invite: { Args: { code: string }; Returns: string };
       check_last_chapter_mark: { Args: { target_story_id: string }; Returns: undefined };
+      check_open_licence_details: { Args: { details: Json }; Returns: undefined };
       check_pen_name: { Args: { candidate: string }; Returns: string };
       check_space_text: { Args: { field: string; value: string }; Returns: string };
       check_story_basics: {
@@ -19101,6 +19105,10 @@ export type Database = {
         Returns: boolean;
       };
       is_known_time_zone: { Args: { zone_name: string }; Returns: boolean };
+      is_language_of_original: {
+        Args: { original_language: string; text_language: string };
+        Returns: boolean;
+      };
       is_moderated_away: {
         Args: { item_id: string; item_type: Database['public']['Enums']['reportable_type'] };
         Returns: boolean;
@@ -20683,6 +20691,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      open_licence_name: { Args: { licence_url: string }; Returns: string };
       open_manual_age_check_for_proof: { Args: { person_id: string }; Returns: string };
       open_picture_case: {
         Args: {

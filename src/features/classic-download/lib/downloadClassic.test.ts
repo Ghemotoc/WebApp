@@ -10,7 +10,12 @@ import { classicStory, freeSourceFacts } from '../classicFixtures';
 import { registerClassicDownloadTranslations } from '../registerClassicDownloadTranslations';
 
 import type { Translate } from './bookFileWords';
-import { downloadClassic, namesUnnamedSource, type ClassicDownloadChoice } from './downloadClassic';
+import {
+  downloadClassic,
+  namesUnnamedSource,
+  translationLicenceOf,
+  type ClassicDownloadChoice,
+} from './downloadClassic';
 
 vi.mock('../api/classicDownload', () => ({ fetchClassicDownload: vi.fn() }));
 vi.mock('./bookCover', () => ({ drawClassicCover: () => Promise.resolve(new Uint8Array([1])) }));
@@ -92,6 +97,29 @@ describe('downloadClassic', () => {
       result: 'noPdf',
       reason: 'letters',
     });
+  });
+});
+
+describe('translationLicenceOf', () => {
+  /** The kind of words the license at this address gets. */
+  function kindOf(address: string) {
+    const url = `https://creativecommons.org/${address}`;
+    const answer = {
+      ...freeSourceFacts,
+      translation_licence_name: 'X',
+      translation_licence_url: url,
+    };
+    return translationLicenceOf(answer)?.kind;
+  }
+
+  it('picks the words for each open license', () => {
+    expect(kindOf('licenses/by/3.0/ro/')).toBe('by');
+    expect(kindOf('licenses/by-sa/4.0/')).toBe('by-sa');
+    expect(kindOf('publicdomain/zero/1.0/')).toBe('zero');
+  });
+
+  it('gives any other book none, also before the database names a license', () => {
+    expect(translationLicenceOf(freeSourceFacts)).toBeNull();
   });
 });
 

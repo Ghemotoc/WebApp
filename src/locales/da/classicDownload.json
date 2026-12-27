@@ -69,6 +69,11 @@
     "credit": "Den deles under {{licence}}. Hvis du deler den videre, skal du beholde denne kreditering og licensen og skrive, hvad du har ændret.",
     "rights": "Så vidt vi ved, er værket fri af ophavsret i det land, hvor du downloadede det. Andre lande kan have andre regler. {{productName}} gør ikke krav på nogen rettigheder til værket.",
     "rightsOfTranslation": "Så vidt vi ved, er værket og oversættelsen fri af ophavsret i det land, hvor du downloadede dem. Andre lande kan have andre regler. {{productName}} gør ikke krav på nogen rettigheder til værket.",
+    "rightsOfOpenTranslation": {
+      "by": "Så vidt vi ved, er originalværket fri af ophavsret i det land, hvor du downloadede det. Andre lande kan have andre regler. Oversættelsen deles under {{licence}}. Hvis du deler den videre, skal du beholde oversætterens navn, denne kreditering og licensen og skrive, hvad du har ændret. {{productName}} gør ikke krav på nogen rettigheder til originalen eller oversættelsen.",
+      "by-sa": "Så vidt vi ved, er originalværket fri af ophavsret i det land, hvor du downloadede det. Andre lande kan have andre regler. Oversættelsen deles under {{licence}}. Hvis du deler den videre, skal du beholde oversætterens navn, denne kreditering og licensen og skrive, hvad du har ændret. Hvis du ændrer oversættelsen, skal du dele din version under samme licens. {{productName}} gør ikke krav på nogen rettigheder til originalen eller oversættelsen.",
+      "zero": "Så vidt vi ved, er originalværket fri af ophavsret i det land, hvor du downloadede det. Andre lande kan have andre regler. Oversættelsen er under {{licence}}, så alle må bruge den. {{productName}} gør ikke krav på nogen rettigheder til originalen eller oversættelsen."
+    },
     "madeThisFile": "{{productName}} har lavet filen og ændret layoutet og i nogle bøger den gamle stavning.",
     "readItOn": "Læs på {{productName}}: {{address}}",
     "contents": "Indhold",

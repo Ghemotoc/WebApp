@@ -1268,6 +1268,8 @@
       "too_many_rows": "That list is too long. Import at most 500 rows at a time.",
       "translation_rights_missing": "Choose the translation rights first. A translation has its own copyright.",
       "translator_year_missing": "Add the year the translator died, or choose other translation rights.",
+      "translation_licence_missing": "Add the link of the license: CC BY, CC BY-SA or CC0.",
+      "open_licence_translator_missing": "Add the translator’s name. The license asks for it.",
       "original_not_published": "Publish the original first.",
       "edition_language_taken": "This classic already has that language.",
       "edition_too_many_chapters": "An edition can’t have more chapters than its original."
@@ -1430,7 +1432,8 @@
       "rightsValues": {
         "public_domain": "Public domain",
         "signed_licence": "Signed license",
-        "made_for_platform": "Made for {{productName}}"
+        "made_for_platform": "Made for {{productName}}",
+        "open_licence": "Open license"
       },
       "notChecked": "Not checked",
       "edit": "Edit",
@@ -1453,7 +1456,9 @@
         "translatorDiedYearHint": "Needed for a public-domain translation: it stays protected for 70 years after its translator’s death.",
         "rights": "Translation rights",
         "chooseOne": "Choose one",
-        "rightsHint": "Public domain, a signed license, or made for {{productName}}. A translation has its own copyright.",
+        "rightsHint": "Public domain, a signed license, made for {{productName}} or an open license. A translation has its own copyright.",
+        "licenceUrl": "Link of the license",
+        "licenceUrlHint": "CC BY, CC BY-SA or CC0, for example https://creativecommons.org/licenses/by/4.0/",
         "saveDraft": "Save as draft",
         "saving": "Saving…",
         "cancel": "Cancel"

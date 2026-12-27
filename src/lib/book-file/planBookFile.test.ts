@@ -80,6 +80,16 @@ describe('the plan of a downloaded classic', () => {
     ]);
   });
 
+  it('gives an open-license translation its own rights line, with the license as a link', () => {
+    const url = 'https://creativecommons.org/licenses/by/3.0/';
+    const translationLicence = { name: 'CC BY 3.0', url, kind: 'by' as const };
+    expect(publisherLines({ translationLicence })[4]).toBe('Translation (by) under CC BY 3.0.');
+    expect(pageOf('publisher', { translationLicence }).paragraphs[4]).toContainEqual({
+      text: 'CC BY 3.0',
+      link: url,
+    });
+  });
+
   it('links the source, the license and the book', () => {
     const links = pageOf('publisher')
       .paragraphs.flat()

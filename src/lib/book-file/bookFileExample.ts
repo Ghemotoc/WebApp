@@ -22,6 +22,7 @@ export const exampleWords: BookFileWords = {
   credit: (licenceName) => `It is shared under ${licenceName}.`,
   rights: 'As far as we know, this work is free of copyright.',
   rightsOfTranslation: 'As far as we know, this work and its translation are free of copyright.',
+  rightsOfOpenTranslation: (kind, licenceName) => `Translation (${kind}) under ${licenceName}.`,
   madeThisFile: 'The site made this file and changed the layout.',
   readItOn: (address) => `Read it on the site: ${address}`,
   contents: 'Contents',
@@ -47,6 +48,7 @@ export const exampleFacts: BookFacts = {
     url: 'https://creativecommons.org/licenses/by-sa/4.0/',
     mustShareAlike: true,
   },
+  translationLicence: null,
   playCast: [
     { name: 'Mara', note: 'keeps the lamp' },
     { name: 'Tom', note: '' },

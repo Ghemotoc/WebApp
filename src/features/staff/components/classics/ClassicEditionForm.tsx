@@ -23,12 +23,19 @@ import type { LanguageChoice } from '@/lib/language-names';
 
 import type { ClassicDetails } from '../../api/classics';
 
+import { TranslationLicenceField } from './TranslationLicenceField';
 import { TranslationRightsSelect } from './TranslationRightsSelect';
 
 /** The fields of an edition that differ from the classic's first edition. */
 export type EditionValues = Pick<
   ClassicDetails,
-  'languageCode' | 'title' | 'blurb' | 'translatorName' | 'translatorDiedYear' | 'translationRights'
+  | 'languageCode'
+  | 'title'
+  | 'blurb'
+  | 'translatorName'
+  | 'translatorDiedYear'
+  | 'translationRights'
+  | 'translationLicenceUrl'
 >;
 
 /** What the form needs. */
@@ -87,9 +94,10 @@ function EditionTextFields({ formId, values, onChange }: EditionFieldsProps) {
 }
 
 /**
- * The translation rights and, for a public-domain translation, the year its translator died.
+ * The translation rights and what each asks for: the year the translator died for a public-domain
+ * translation, the license's link for an open license (S1-E5-40).
  *
- * @returns the drop-down and, when needed, the year field
+ * @returns the drop-down and, when needed, one more field
  */
 function EditionRightsFields({ formId, values, onChange }: EditionFieldsProps) {
   const { t } = useTranslation('staff');
@@ -100,6 +108,13 @@ function EditionRightsFields({ formId, values, onChange }: EditionFieldsProps) {
         value={values.translationRights}
         onChange={(value) => onChange('translationRights', value)}
       />
+      {values.translationRights === 'open_licence' && (
+        <TranslationLicenceField
+          id={`edition-licence-${formId}`}
+          value={values.translationLicenceUrl}
+          onChange={(value) => onChange('translationLicenceUrl', value)}
+        />
+      )}
       {values.translationRights === 'public_domain' && (
         <TextInput
           id={`edition-translator-died-${formId}`}

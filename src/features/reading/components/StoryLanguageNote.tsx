@@ -124,6 +124,32 @@ function rightsKey(facts: EditionFacts): TranslationRights | null {
 }
 
 /**
+ * What the "Rights" row says: an open license by its own name, as a link (S1-E5-40), and every
+ * other ground in words.
+ *
+ * @param facts - the edition facts of the story on screen
+ * @returns the words or the link, or nothing when staff haven't said
+ */
+function RightsValue({ facts }: { facts: EditionFacts }) {
+  const { t } = useEditionsTranslation();
+  const rights = rightsKey(facts);
+  const licence = facts.translationLicence ?? null;
+  if (rights === null) return null;
+  if (rights !== 'open_licence') return <>{t(`about.rightsValues.${rights}`)}</>;
+  if (licence === null) return null;
+  return (
+    <a
+      href={licence.url}
+      rel="nofollow ugc noopener"
+      target="_blank"
+      className="text-link underline hover:text-link-hover"
+    >
+      {licence.name}
+    </a>
+  );
+}
+
+/**
  * "About this edition", with "One story, counted once" under it.
  *
  * @returns the two sections, or nothing for a story in one language
@@ -137,9 +163,10 @@ export function AboutEditionCard({ story }: { story: StoryPageData }) {
     facts.translatorName === null || facts.isOriginal
       ? []
       : [{ label: t('about.translator'), value: facts.translatorName }];
-  const rights = rightsKey(facts);
   const rightsRows =
-    rights === null ? [] : [{ label: t('about.rights'), value: t(`about.rightsValues.${rights}`) }];
+    rightsKey(facts) === null
+      ? []
+      : [{ label: t('about.rights'), value: <RightsValue facts={facts} /> }];
   return (
     <>
       {/* Board B09: a plain section with a heading, label rows (label left, value right) and
