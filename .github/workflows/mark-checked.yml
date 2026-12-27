@@ -57,7 +57,8 @@ jobs:
         run: |
           psql "$DATABASE_URL" --no-psqlrc -X -q -v ON_ERROR_STOP=1 -v VERBOSITY=sqlstate \
             -c "begin transaction read only" -c "set local statement_timeout = '60s'" \
-            -c "select * from public.count_classic_downloads()" -c "commit"
+            -c "select * from public.count_classic_downloads()" -c "commit" \
+            2>/dev/null || { echo "The count failed. The database's message is not shown." >&2; exit 1; }
 
       - name: Mark the checked books
         if: inputs.confirm == 'MARK'
