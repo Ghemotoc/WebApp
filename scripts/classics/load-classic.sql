@@ -1093,6 +1093,101 @@ begin
 end;
 $byanswer$;
 
+-- A translation whose translator can't be told, deleted by its address (UNCLEAR-TRANSLATOR,
+-- the coordinator, 27 Dec 2026; scripts/classics/status/unclear-translator-52.tsv): a pack line
+-- {"unclear_translator": {"slug": "<address>", "id": "<pack id>", "title": "<its title>",
+--   "language": "<code>", "all_countries": ["AD", ...], "reason": "..."}}
+-- deletes the book only when all of these hold: the address holds a classic with that exact title
+-- and language; it is hidden in every country the line lists (the builder sends the library's
+-- whole country list); and no member has it on a shelf, a reading list or a follow, has liked it
+-- or one of its chapters, has a reading place in it, or has commented on it. A refusal names the
+-- book only, never a member. It is deleted as Step 1c deletes a book, with an audit row, and a
+-- second run answers "already deleted". A refusal stops the part (one transaction), as
+-- copy_by_address does. The builder allows at most 20 such lines in a pack.
+create or replace function pg_temp.unclear_translator_answer(order_given jsonb) returns text
+language plpgsql as $unclear$
+declare
+  owner_id uuid;
+  target public.stories;
+  countries text[];
+  removed integer;
+begin
+  if order_given ->> 'slug' is null or order_given ->> 'title' is null or order_given ->> 'language' is null
+     or jsonb_typeof(order_given -> 'all_countries') is distinct from 'array'
+     or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'unclear_translator needs slug, title, language, all_countries and reason';
+  end if;
+  countries := array(select jsonb_array_elements_text(order_given -> 'all_countries'));
+  if cardinality(countries) < 249 then
+    raise exception 'unclear_translator needs the whole country list, not % codes', cardinality(countries);
+  end if;
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  if owner_id is null then
+    raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
+  end if;
+  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  if target.id is null then
+    if exists (select 1 from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is not null) then
+      return 'already deleted';
+    end if;
+    return 'NOT deleted, no story has this address';
+  end if;
+  if not exists (select 1 from public.classic_works where classic_works.story_id = target.id) then
+    return 'NOT deleted, it is not a classic';
+  end if;
+  if target.title is distinct from order_given ->> 'title' then
+    return 'NOT deleted, its title is "' || target.title || '"';
+  end if;
+  if target.language_code is distinct from order_given ->> 'language' then
+    return 'NOT deleted, its language is ' || coalesce(target.language_code, 'empty');
+  end if;
+  if exists (select 1 from public.stories as editions
+             where editions.edition_of_story_id = target.id and editions.deleted_at is null) then
+    return 'NOT deleted, it has other editions';
+  end if;
+  if not (coalesce(target.hidden_in_countries, '{}') @> countries) then
+    return 'NOT deleted, it is not hidden in every country';
+  end if;
+  if exists (select 1 from public.library_entries where library_entries.story_id = target.id)
+     or exists (select 1 from public.reading_list_stories where reading_list_stories.story_id = target.id)
+     or exists (select 1 from public.follows_stories where follows_stories.story_id = target.id)
+     or exists (select 1 from public.story_likes where story_likes.story_id = target.id)
+     or exists (select 1 from public.reading_positions where reading_positions.story_id = target.id)
+     or exists (select 1 from public.chapter_likes join public.chapters on chapters.id = chapter_likes.chapter_id
+                where chapters.story_id = target.id)
+     or exists (select 1 from public.comments join public.chapters on chapters.id = comments.chapter_id
+                where chapters.story_id = target.id) then
+    return 'NOT deleted, a member has saved, followed, liked, read or commented on it';
+  end if;
+  update public.stories set deleted_at = now() where stories.id = target.id;
+  update public.chapters set deleted_at = now()
+  where chapters.story_id = target.id and chapters.deleted_at is null;
+  get diagnostics removed = row_count;
+  delete from public.classic_works where classic_works.story_id = target.id;
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+  values (owner_id, 'classics.deleted', 'stories', target.id::text, public.classics_account_id(),
+    'Translation with an unclear translator deleted (hidden in every country, no member data): '
+      || (order_given ->> 'reason'),
+    jsonb_build_object('slug', order_given ->> 'slug', 'id', order_given ->> 'id', 'title', order_given ->> 'title'));
+  return 'deleted (' || removed || ' chapters)';
+end;
+$unclear$;
+
+create or replace function pg_temp.unclear_translator(order_given jsonb) returns text
+language plpgsql as $unclearanswer$
+declare
+  answer text := (order_given ->> 'slug') || ' (' || coalesce(order_given ->> 'title', '') || '): '
+    || pg_temp.unclear_translator_answer(order_given);
+begin
+  if answer like '%: NOT %' then
+    raise exception 'unclear_translator refused: %', answer;
+  end if;
+  raise notice 'unclear_translator: %', answer;
+  return answer;
+end;
+$unclearanswer$;
+
 -- A loaded classic's rating, corrected by its web address (23 Dec 2026): the loader keeps a loaded
 -- book's settings, so a pack line names the book and both ratings:
 -- {"rating_by_address": {"slug": "<address>", "title": "<its title>", "from": "16_plus", "to": "13_plus",

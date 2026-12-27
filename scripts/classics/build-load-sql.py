@@ -20,7 +20,9 @@ cover colours ("ink" for scripture), which replaces the colour its ID gives its 
 author page, and a line {"author_fix": {name, died_year, rename_to, merge_into}}
 is not a work: it corrects an author (pg_temp.fix_classic_author). A line {"copy_by_address": {step, remove,
 keep, wrong_translator, reason}} hides, unhides or deletes a wrong copy named by its address
-(pg_temp.copy_by_address). A line {"rating_by_address": {slug, title, from,
+(pg_temp.copy_by_address). A line {"unclear_translator": {slug, id, title, language, all_countries,
+reason}} deletes a translation whose translator can't be told, hidden in every country and with no
+member data (pg_temp.unclear_translator; at most 20 in a pack). A line {"rating_by_address": {slug, title, from,
 to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
@@ -322,6 +324,7 @@ def main(arguments):
         loader = loader_file.read()
     # Step 2: one SQL call per piece of every work.
     calls = []
+    unclear_count = 0
     for work in read_works(paths):
         # An author fix ({"author_fix": {...}}) is one call of its own, not a work
         # (pg_temp.fix_classic_author in load-classic.sql; classics loader thread, 16 Dec 2026).
@@ -349,6 +352,20 @@ def main(arguments):
                                  f"remove, keep, wrong_translator and reason; missing {missing}")
             payload = json.dumps(order, ensure_ascii=False)
             calls.append((order["remove"], f"select pg_temp.copy_by_address({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A translation with an unclear translator, deleted by its address ({"unclear_translator": {...}};
+        # UNCLEAR-TRANSLATOR, 27 Dec 2026): at most 20 in a pack, each with the whole country list.
+        if "unclear_translator" in work:
+            order = work["unclear_translator"]
+            missing = [key for key in ("slug", "id", "title", "language", "all_countries", "reason") if not order.get(key)]
+            if missing or len(set(order.get("all_countries") or [])) < 249:
+                raise ValueError(f"unclear_translator {order.get('slug')}: needs slug, id, title, language, reason "
+                                 f"and the whole country list (all_countries); missing {missing}")
+            unclear_count += 1
+            if unclear_count > 20:
+                raise ValueError("unclear_translator: at most 20 deletions in one pack")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append((order["slug"], f"select pg_temp.unclear_translator({dollar_quote(payload)}::jsonb);\n"))
             continue
         # A loaded classic's rating corrected by its address ({"rating_by_address": {...}}, 23 Dec 2026).
         if "rating_by_address" in work:
