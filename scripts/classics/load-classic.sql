@@ -1095,7 +1095,7 @@ $byanswer$;
 
 -- A translation whose translator can't be told, deleted by its address (UNCLEAR-TRANSLATOR,
 -- the coordinator, 27 Dec 2026; scripts/classics/status/unclear-translator-52.tsv): a pack line
--- {"unclear_translator": {"slug": "<address>", "id": "<pack id>", "title": "<its title>",
+-- {"unclear_translator": {"slug": "<address>" or "source_url": "<its exact source>", "id": "<pack id>", "title": "<its title>",
 --   "language": "<code>", "all_countries": ["AD", ...], "reason": "..."}}
 -- deletes the book only when all of these hold: the address holds a classic with that exact title
 -- and language; it is hidden in every country the line lists (the builder sends the library's
@@ -1114,11 +1114,13 @@ declare
   countries text[];
   removed integer;
   saved_row jsonb;
+  matches integer;
 begin
-  if order_given ->> 'slug' is null or order_given ->> 'title' is null or order_given ->> 'language' is null
+  if (order_given ->> 'slug' is null) = (order_given ->> 'source_url' is null)
+     or order_given ->> 'title' is null or order_given ->> 'language' is null
      or jsonb_typeof(order_given -> 'all_countries') is distinct from 'array'
      or btrim(coalesce(order_given ->> 'reason', '')) = '' then
-    raise exception 'unclear_translator needs slug, title, language, all_countries and reason';
+    raise exception 'unclear_translator needs slug or source_url (one of them), title, language, all_countries and reason';
   end if;
   countries := array(select jsonb_array_elements_text(order_given -> 'all_countries'));
   if cardinality(countries) < 249 then
@@ -1129,12 +1131,36 @@ begin
   if owner_id is null then
     raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
   end if;
-  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
-  if target.id is null then
-    if exists (select 1 from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is not null) then
-      return 'already deleted';
+  if order_given ->> 'slug' is not null then
+    select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+    if target.id is null then
+      if exists (select 1 from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is not null) then
+        return 'already deleted';
+      end if;
+      return 'NOT deleted, no story has this address';
     end if;
-    return 'NOT deleted, no story has this address';
+  else
+    -- A book hidden in every country has no public address: it is found by its exact source
+    -- (classic_works.source_url), title and language, and exactly one live classic must match
+    -- (UNCLEAR-TRANSLATOR, 27 Dec 2026). A deleted book has no classic_works row any more, so a
+    -- second run finds none and answers by the audit row it wrote.
+    select count(*) into matches from public.stories join public.classic_works on classic_works.story_id = stories.id
+    where classic_works.source_url = order_given ->> 'source_url' and stories.title = order_given ->> 'title'
+      and stories.language_code = order_given ->> 'language' and stories.deleted_at is null;
+    if matches = 0 then
+      if exists (select 1 from public.audit_log where audit_log.action = 'classics.deleted'
+                 and audit_log.before_values #>> '{classic_works,source_url}' = order_given ->> 'source_url'
+                 and audit_log.after_values ->> 'title' = order_given ->> 'title') then
+        return 'already deleted';
+      end if;
+      return 'NOT deleted, no live classic has this source, title and language';
+    end if;
+    if matches > 1 then
+      return 'NOT deleted, ' || matches || ' live classics have this source, title and language';
+    end if;
+    select stories.* into target from public.stories join public.classic_works on classic_works.story_id = stories.id
+    where classic_works.source_url = order_given ->> 'source_url' and stories.title = order_given ->> 'title'
+      and stories.language_code = order_given ->> 'language' and stories.deleted_at is null;
   end if;
   if not exists (select 1 from public.classic_works where classic_works.story_id = target.id) then
     return 'NOT deleted, it is not a classic';
@@ -1189,7 +1215,8 @@ begin
     'Translation with an unclear translator deleted (hidden in every country, no member data): '
       || (order_given ->> 'reason'),
     jsonb_build_object('classic_works', saved_row),
-    jsonb_build_object('slug', order_given ->> 'slug', 'id', order_given ->> 'id', 'title', order_given ->> 'title'));
+    jsonb_build_object('slug', target.slug, 'id', order_given ->> 'id', 'title', order_given ->> 'title',
+      'source_url', saved_row ->> 'source_url'));
   return 'deleted (' || removed || ' chapters)';
 end;
 $unclear$;
@@ -1197,7 +1224,7 @@ $unclear$;
 create or replace function pg_temp.unclear_translator(order_given jsonb) returns text
 language plpgsql as $unclearanswer$
 declare
-  answer text := (order_given ->> 'slug') || ' (' || coalesce(order_given ->> 'title', '') || '): '
+  answer text := coalesce(order_given ->> 'slug', order_given ->> 'id', order_given ->> 'source_url') || ' (' || coalesce(order_given ->> 'title', '') || '): '
     || pg_temp.unclear_translator_answer(order_given);
 begin
   if answer like '%: NOT %' then

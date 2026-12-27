@@ -357,15 +357,17 @@ def main(arguments):
         # UNCLEAR-TRANSLATOR, 27 Dec 2026): at most 20 in a pack, each with the whole country list.
         if "unclear_translator" in work:
             order = work["unclear_translator"]
-            missing = [key for key in ("slug", "id", "title", "language", "all_countries", "reason") if not order.get(key)]
+            missing = [key for key in ("id", "title", "language", "all_countries", "reason") if not order.get(key)]
+            if bool(order.get("slug")) == bool(order.get("source_url")):
+                missing.append("slug or source_url (exactly one)")
             if missing or len(set(order.get("all_countries") or [])) < 249:
-                raise ValueError(f"unclear_translator {order.get('slug')}: needs slug, id, title, language, reason "
-                                 f"and the whole country list (all_countries); missing {missing}")
+                raise ValueError(f"unclear_translator {order.get('slug') or order.get('id')}: needs slug or source_url, id, title, "
+                                 f"language, reason and the whole country list (all_countries); missing {missing}")
             unclear_count += 1
             if unclear_count > 20:
                 raise ValueError("unclear_translator: at most 20 deletions in one pack")
             payload = json.dumps(order, ensure_ascii=False)
-            calls.append((order["slug"], f"select pg_temp.unclear_translator({dollar_quote(payload)}::jsonb);\n"))
+            calls.append((order.get("slug") or order["id"], f"select pg_temp.unclear_translator({dollar_quote(payload)}::jsonb);\n"))
             continue
         # A loaded classic's rating corrected by its address ({"rating_by_address": {...}}, 23 Dec 2026).
         if "rating_by_address" in work:
