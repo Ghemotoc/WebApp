@@ -1,0 +1,82 @@
+{
+  "button": "Télécharger",
+  "title": "Télécharger {{title}}",
+  "what": "Quoi",
+  "wholeBook": "Le livre entier",
+  "oneChapter": "Un chapitre",
+  "oneChapter_poem": "Un poème",
+  "chapter": "Chapitre",
+  "chapter_poem": "Poème",
+  "format": "Format",
+  "formats": {
+    "epub": "EPUB, pour les liseuses et les applis de lecture",
+    "pdf": "PDF, pour l’impression et les ordinateurs"
+  },
+  "noPdf": {
+    "language": "Un PDF ne peut pas encore afficher cette langue : {{language}}.",
+    "letters": "Un PDF ne peut pas encore afficher certaines lettres de ce livre.",
+    "length": "Le livre entier est trop long pour un PDF. Choisis un chapitre ou un EPUB.",
+    "length_poem": "Le livre entier est trop long pour un PDF. Choisis un poème ou un EPUB."
+  },
+  "chapters_one": "{{count}} chapitre",
+  "chapters_many": "{{count}} de chapitres",
+  "chapters_other": "{{count}} chapitres",
+  "chapters_few": "{{count}} chapitres",
+  "chapters_poem_one": "{{count}} poème",
+  "chapters_poem_many": "{{count}} de poèmes",
+  "chapters_poem_other": "{{count}} poèmes",
+  "chapters_poem_few": "{{count}} poèmes",
+  "submit": {
+    "epub": "Télécharger l’EPUB",
+    "pdf": "Télécharger le PDF"
+  },
+  "cancel": "Annuler",
+  "working": {
+    "epub": "Création de l’EPUB sur cet appareil",
+    "pdf": "Création du PDF sur cet appareil"
+  },
+  "progress_one": "{{arrived}} sur {{count}} chapitre",
+  "progress_many": "{{arrived}} sur {{count}} de chapitres",
+  "progress_other": "{{arrived}} sur {{count}} chapitres",
+  "progress_few": "{{arrived}} sur {{count}} chapitres",
+  "progress_poem_one": "{{arrived}} sur {{count}} poème",
+  "progress_poem_many": "{{arrived}} sur {{count}} de poèmes",
+  "progress_poem_other": "{{arrived}} sur {{count}} poèmes",
+  "progress_poem_few": "{{arrived}} sur {{count}} poèmes",
+  "stop": "Arrêter",
+  "stoppedAt": "Le téléchargement s’est arrêté au chapitre {{number}}.",
+  "stoppedAt_poem": "Le téléchargement s’est arrêté au poème {{number}}.",
+  "notMade": "Le fichier n’a pas pu être créé.",
+  "nothingSaved": "Aucun fichier n’a été enregistré. Vérifie la connexion et réessaie.",
+  "nothingSavedTryAgain": "Aucun fichier n’a été enregistré. Réessaie.",
+  "tryAgain": "Réessayer",
+  "unavailable": "Ce livre ne peut pas être téléchargé pour le moment.",
+  "saved": "Enregistré sous {{fileName}}",
+  "savedHint": {
+    "epub": "Ouvre-le dans une appli de lecture ou envoie-le sur Kindle.",
+    "pdf": "Ouvre-le dans une appli PDF ou imprime-le."
+  },
+  "close": "Fermer",
+  "file": {
+    "coverDescription": "{{title}}, par {{author}}",
+    "byAuthor": "par {{author}}",
+    "byUnknownAuthor": "d’auteur inconnu",
+    "translatedBy": "Traduction : {{translator}}",
+    "translatedFromBy": "Langue d’origine : {{language}}. Traduction : {{translator}}",
+    "holdsOneChapter": "Ce fichier contient un seul chapitre : {{chapterName}}.",
+    "holdsOneChapter_poem": "Ce fichier contient un seul poème : {{chapterName}}.",
+    "firstPublished": "Première publication : {{year}}.",
+    "originalFirstPublished": "Première publication de l’original : {{year}}.",
+    "sourceEdition": "Édition source : {{sourceTitle}}",
+    "sourceOnBookPage": "La source est indiquée sur la page du livre sur {{productName}}.",
+    "shareAlikeCredit": "Les personnes qui y ont contribué partagent leur travail sous licence {{licence}}. Si tu le partages, garde cette mention et la licence. Si tu le modifies, dis-le et utilise la même licence.",
+    "credit": "Ce texte est partagé sous licence {{licence}}. Si tu le partages, garde cette mention et la licence, et dis ce que tu as modifié.",
+    "rights": "À notre connaissance, cette œuvre est libre de droits d’auteur dans le pays où tu l’as téléchargée. D’autres pays peuvent avoir d’autres règles. {{productName}} ne revendique aucun droit sur l’œuvre.",
+    "rightsOfTranslation": "À notre connaissance, cette œuvre et sa traduction sont libres de droits d’auteur dans le pays où tu les as téléchargées. D’autres pays peuvent avoir d’autres règles. {{productName}} ne revendique aucun droit sur l’œuvre.",
+    "madeThisFile": "{{productName}} a créé ce fichier et modifié la mise en page et, dans certains livres, l’orthographe ancienne.",
+    "readItOn": "À lire sur {{productName}} : {{address}}",
+    "contents": "Table des matières",
+    "characters": "Personnages",
+    "lastLine": "Lis et commente {{title}} sur {{productName}}"
+  }
+}

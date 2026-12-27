@@ -1,0 +1,78 @@
+{
+  "button": "Herunterladen",
+  "title": "{{title}} herunterladen",
+  "what": "Was",
+  "wholeBook": "Das ganze Buch",
+  "oneChapter": "Ein Kapitel",
+  "oneChapter_poem": "Ein Gedicht",
+  "chapter": "Kapitel",
+  "chapter_poem": "Gedicht",
+  "format": "Format",
+  "formats": {
+    "epub": "EPUB, für E-Reader und Lese-Apps",
+    "pdf": "PDF, zum Drucken und für Computer"
+  },
+  "noPdf": {
+    "language": "Ein PDF kann diese Sprache noch nicht zeigen: {{language}}.",
+    "letters": "Ein PDF kann einige Buchstaben dieses Buches noch nicht zeigen.",
+    "length": "Das ganze Buch ist zu lang für ein PDF. Wähle ein Kapitel oder ein EPUB.",
+    "length_poem": "Das ganze Buch ist zu lang für ein PDF. Wähle ein Gedicht oder ein EPUB."
+  },
+  "chapters_one": "{{count}} Kapitel",
+  "chapters_other": "{{count}} Kapitel",
+  "chapters_few": "{{count}} Kapitel",
+  "chapters_poem_one": "{{count}} Gedicht",
+  "chapters_poem_other": "{{count}} Gedichte",
+  "chapters_poem_few": "{{count}} Gedichte",
+  "submit": {
+    "epub": "EPUB herunterladen",
+    "pdf": "PDF herunterladen"
+  },
+  "cancel": "Abbrechen",
+  "working": {
+    "epub": "Das EPUB wird auf diesem Gerät erstellt",
+    "pdf": "Das PDF wird auf diesem Gerät erstellt"
+  },
+  "progress_one": "{{arrived}} von {{count}} Kapitel",
+  "progress_other": "{{arrived}} von {{count}} Kapiteln",
+  "progress_few": "{{arrived}} von {{count}} Kapiteln",
+  "progress_poem_one": "{{arrived}} von {{count}} Gedicht",
+  "progress_poem_other": "{{arrived}} von {{count}} Gedichten",
+  "progress_poem_few": "{{arrived}} von {{count}} Gedichten",
+  "stop": "Stoppen",
+  "stoppedAt": "Der Download ist bei Kapitel {{number}} stehen geblieben.",
+  "stoppedAt_poem": "Der Download ist bei Gedicht {{number}} stehen geblieben.",
+  "notMade": "Die Datei konnte nicht erstellt werden.",
+  "nothingSaved": "Es wurde keine Datei gespeichert. Prüfe die Verbindung und versuche es noch einmal.",
+  "nothingSavedTryAgain": "Es wurde keine Datei gespeichert. Versuche es noch einmal.",
+  "tryAgain": "Noch einmal versuchen",
+  "unavailable": "Dieses Buch kann im Moment nicht heruntergeladen werden.",
+  "saved": "Gespeichert als {{fileName}}",
+  "savedHint": {
+    "epub": "Öffne es in einer Lese-App oder schicke es an den Kindle.",
+    "pdf": "Öffne es in einer PDF-App oder drucke es aus."
+  },
+  "close": "Schließen",
+  "file": {
+    "coverDescription": "{{title}} von {{author}}",
+    "byAuthor": "von {{author}}",
+    "byUnknownAuthor": "aus unbekannter Feder",
+    "translatedBy": "Übersetzung: {{translator}}",
+    "translatedFromBy": "Übersetzt von {{translator}}, Original: {{language}}",
+    "holdsOneChapter": "Diese Datei enthält ein Kapitel: {{chapterName}}.",
+    "holdsOneChapter_poem": "Diese Datei enthält ein Gedicht: {{chapterName}}.",
+    "firstPublished": "Zuerst erschienen {{year}}.",
+    "originalFirstPublished": "Das Original erschien zuerst {{year}}.",
+    "sourceEdition": "Quellausgabe: {{sourceTitle}}",
+    "sourceOnBookPage": "Die Quelle steht auf der Seite des Buches auf {{productName}}.",
+    "shareAlikeCredit": "Die Mitwirkenden teilen ihre Arbeit unter der Lizenz {{licence}}. Wenn du sie weitergibst, behalte diese Quellenangabe und die Lizenz bei. Wenn du etwas änderst, sag es und verwende dieselbe Lizenz.",
+    "credit": "Der Text wird unter der Lizenz {{licence}} geteilt. Wenn du ihn weitergibst, behalte diese Quellenangabe und die Lizenz bei und sag, was du geändert hast.",
+    "rights": "Soweit wir wissen, ist dieses Werk in dem Land, in dem du es heruntergeladen hast, urheberrechtsfrei. In anderen Ländern können andere Regeln gelten. {{productName}} beansprucht keine Rechte an dem Werk.",
+    "rightsOfTranslation": "Soweit wir wissen, sind dieses Werk und seine Übersetzung in dem Land, in dem du sie heruntergeladen hast, urheberrechtsfrei. In anderen Ländern können andere Regeln gelten. {{productName}} beansprucht keine Rechte an dem Werk.",
+    "madeThisFile": "{{productName}} hat diese Datei erstellt und das Layout geändert, in manchen Büchern auch die alte Rechtschreibung.",
+    "readItOn": "Lies es auf {{productName}}: {{address}}",
+    "contents": "Inhalt",
+    "characters": "Personen",
+    "lastLine": "Lies {{title}} auf {{productName}} und sprich darüber"
+  }
+}

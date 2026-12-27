@@ -269,6 +269,9 @@ export default defineConfig(({ mode }) => {
       // Cloudflare Pages publishes this folder; keep it in step with the Pages project settings.
       outDir: 'dist',
     },
+    // The worker that makes a classic's file loads its parts only when needed, which takes modules
+    // (src/lib/book-file/bookFileWorker.ts, S1-E5-31).
+    worker: { format: 'es' },
     test: {
       projects: [
         {

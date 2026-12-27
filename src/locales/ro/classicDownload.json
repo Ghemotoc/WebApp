@@ -1,0 +1,78 @@
+{
+  "button": "Descarcă",
+  "title": "Descarcă {{title}}",
+  "what": "Ce",
+  "wholeBook": "Toată cartea",
+  "oneChapter": "Un capitol",
+  "oneChapter_poem": "O poezie",
+  "chapter": "Capitol",
+  "chapter_poem": "Poezie",
+  "format": "Format",
+  "formats": {
+    "epub": "EPUB, pentru e-readere și aplicații de citit",
+    "pdf": "PDF, pentru imprimantă și calculator"
+  },
+  "noPdf": {
+    "language": "Un PDF nu poate afișa încă limba {{language}}.",
+    "letters": "Un PDF nu poate afișa încă unele litere din această carte.",
+    "length": "Cartea întreagă e prea lungă pentru un PDF. Alege un capitol sau un EPUB.",
+    "length_poem": "Cartea întreagă e prea lungă pentru un PDF. Alege o poezie sau un EPUB."
+  },
+  "chapters_one": "{{count}} capitol",
+  "chapters_few": "{{count}} capitole",
+  "chapters_other": "{{count}} de capitole",
+  "chapters_poem_one": "{{count}} poezie",
+  "chapters_poem_few": "{{count}} poezii",
+  "chapters_poem_other": "{{count}} de poezii",
+  "submit": {
+    "epub": "Descarcă EPUB",
+    "pdf": "Descarcă PDF"
+  },
+  "cancel": "Renunță",
+  "working": {
+    "epub": "Se creează EPUB-ul pe acest dispozitiv",
+    "pdf": "Se creează PDF-ul pe acest dispozitiv"
+  },
+  "progress_one": "{{arrived}} din {{count}} capitol",
+  "progress_few": "{{arrived}} din {{count}} capitole",
+  "progress_other": "{{arrived}} din {{count}} de capitole",
+  "progress_poem_one": "{{arrived}} din {{count}} poezie",
+  "progress_poem_few": "{{arrived}} din {{count}} poezii",
+  "progress_poem_other": "{{arrived}} din {{count}} de poezii",
+  "stop": "Oprește",
+  "stoppedAt": "Descărcarea s-a oprit la capitolul {{number}}.",
+  "stoppedAt_poem": "Descărcarea s-a oprit la poezia {{number}}.",
+  "notMade": "Fișierul nu a putut fi creat.",
+  "nothingSaved": "Nu s-a salvat niciun fișier. Verifică conexiunea și încearcă din nou.",
+  "nothingSavedTryAgain": "Nu s-a salvat niciun fișier. Încearcă din nou.",
+  "tryAgain": "Încearcă din nou",
+  "unavailable": "Cartea nu poate fi descărcată momentan.",
+  "saved": "Salvat ca {{fileName}}",
+  "savedHint": {
+    "epub": "Deschide-l într-o aplicație de citit sau trimite-l pe Kindle.",
+    "pdf": "Deschide-l într-o aplicație pentru PDF sau imprimă-l."
+  },
+  "close": "Închide",
+  "file": {
+    "coverDescription": "{{title}} de {{author}}",
+    "byAuthor": "de {{author}}",
+    "byUnknownAuthor": "de un autor necunoscut",
+    "translatedBy": "Tradus de {{translator}}",
+    "translatedFromBy": "Tradus din {{language}} de {{translator}}",
+    "holdsOneChapter": "Acest fișier conține un singur capitol: {{chapterName}}.",
+    "holdsOneChapter_poem": "Acest fișier conține o singură poezie: {{chapterName}}.",
+    "firstPublished": "Prima publicare: {{year}}.",
+    "originalFirstPublished": "Originalul a fost publicat prima dată în {{year}}.",
+    "sourceEdition": "Ediția sursă: {{sourceTitle}}",
+    "sourceOnBookPage": "Sursa este menționată pe pagina cărții de pe {{productName}}.",
+    "shareAlikeCredit": "Contribuitorii ei își împart munca sub licența {{licence}}. Dacă o dai mai departe, păstrează această mențiune și licența. Dacă o modifici, spune acest lucru și folosește aceeași licență.",
+    "credit": "Este oferită sub licența {{licence}}. Dacă o dai mai departe, păstrează această mențiune și licența și spune ce ai modificat.",
+    "rights": "Din câte știm, această operă nu este protejată de drepturi de autor în țara din care ai descărcat-o. Alte țări pot avea alte reguli. {{productName}} nu revendică niciun drept asupra operei.",
+    "rightsOfTranslation": "Din câte știm, această operă și traducerea ei nu sunt protejate de drepturi de autor în țara din care le-ai descărcat. Alte țări pot avea alte reguli. {{productName}} nu revendică niciun drept asupra operei.",
+    "madeThisFile": "{{productName}} a creat acest fișier și a schimbat așezarea în pagină, iar în unele cărți ortografia veche.",
+    "readItOn": "Citește pe {{productName}}: {{address}}",
+    "contents": "Cuprins",
+    "characters": "Personaje",
+    "lastLine": "Citește și comentează {{title}} pe {{productName}}"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "button": "Scarica",
+  "title": "Scarica {{title}}",
+  "what": "Che cosa",
+  "wholeBook": "Tutto il libro",
+  "oneChapter": "Un capitolo",
+  "oneChapter_poem": "Una poesia",
+  "chapter": "Capitolo",
+  "chapter_poem": "Poesia",
+  "format": "Formato",
+  "formats": {
+    "epub": "EPUB, per e-reader e app di lettura",
+    "pdf": "PDF, per la stampa e il computer"
+  },
+  "noPdf": {
+    "language": "Un PDF non può ancora mostrare questa lingua: {{language}}.",
+    "letters": "Un PDF non può ancora mostrare alcune lettere di questo libro.",
+    "length": "Il libro intero è troppo lungo per un PDF. Scegli un capitolo o un EPUB.",
+    "length_poem": "Il libro intero è troppo lungo per un PDF. Scegli una poesia o un EPUB."
+  },
+  "chapters_one": "{{count}} capitolo",
+  "chapters_many": "{{count}} de capitoli",
+  "chapters_other": "{{count}} capitoli",
+  "chapters_few": "{{count}} capitoli",
+  "chapters_poem_one": "{{count}} poesia",
+  "chapters_poem_many": "{{count}} de poesie",
+  "chapters_poem_other": "{{count}} poesie",
+  "chapters_poem_few": "{{count}} poesie",
+  "submit": {
+    "epub": "Scarica l’EPUB",
+    "pdf": "Scarica il PDF"
+  },
+  "cancel": "Annulla",
+  "working": {
+    "epub": "L’EPUB si sta creando su questo dispositivo",
+    "pdf": "Il PDF si sta creando su questo dispositivo"
+  },
+  "progress_one": "{{arrived}} di {{count}} capitolo",
+  "progress_many": "{{arrived}} di {{count}} de capitoli",
+  "progress_other": "{{arrived}} di {{count}} capitoli",
+  "progress_few": "{{arrived}} di {{count}} capitoli",
+  "progress_poem_one": "{{arrived}} di {{count}} poesia",
+  "progress_poem_many": "{{arrived}} di {{count}} de poesie",
+  "progress_poem_other": "{{arrived}} di {{count}} poesie",
+  "progress_poem_few": "{{arrived}} di {{count}} poesie",
+  "stop": "Interrompi",
+  "stoppedAt": "Il download si è fermato al capitolo {{number}}.",
+  "stoppedAt_poem": "Il download si è fermato alla poesia {{number}}.",
+  "notMade": "Non è stato possibile creare il file.",
+  "nothingSaved": "Nessun file è stato salvato. Controlla la connessione e riprova.",
+  "nothingSavedTryAgain": "Nessun file è stato salvato. Riprova.",
+  "tryAgain": "Riprova",
+  "unavailable": "Al momento questo libro non si può scaricare.",
+  "saved": "Salvato come {{fileName}}",
+  "savedHint": {
+    "epub": "Aprilo in un’app di lettura o invialo al Kindle.",
+    "pdf": "Aprilo in un’app per PDF o stampalo."
+  },
+  "close": "Chiudi",
+  "file": {
+    "coverDescription": "{{title}} di {{author}}",
+    "byAuthor": "di {{author}}",
+    "byUnknownAuthor": "di autore ignoto",
+    "translatedBy": "Traduzione di {{translator}}",
+    "translatedFromBy": "Tradotto da {{translator}}. Lingua originale: {{language}}",
+    "holdsOneChapter": "Questo file contiene un solo capitolo: {{chapterName}}.",
+    "holdsOneChapter_poem": "Questo file contiene una sola poesia: {{chapterName}}.",
+    "firstPublished": "Prima pubblicazione: {{year}}.",
+    "originalFirstPublished": "Prima pubblicazione dell’originale: {{year}}.",
+    "sourceEdition": "Edizione di origine: {{sourceTitle}}",
+    "sourceOnBookPage": "La fonte è indicata nella pagina del libro su {{productName}}.",
+    "shareAlikeCredit": "Chi ha contribuito condivide il proprio lavoro con licenza {{licence}}. Se lo condividi, mantieni questa indicazione e la licenza. Se lo modifichi, dillo e usa la stessa licenza.",
+    "credit": "Il testo è condiviso con licenza {{licence}}. Se lo condividi, mantieni questa indicazione e la licenza e di’ che cosa hai cambiato.",
+    "rights": "Per quanto ne sappiamo, quest’opera è libera da diritti d’autore nel paese in cui l’hai scaricata. Altri paesi possono avere altre regole. {{productName}} non rivendica alcun diritto sull’opera.",
+    "rightsOfTranslation": "Per quanto ne sappiamo, quest’opera e la sua traduzione sono libere da diritti d’autore nel paese in cui le hai scaricate. Altri paesi possono avere altre regole. {{productName}} non rivendica alcun diritto sull’opera.",
+    "madeThisFile": "{{productName}} ha creato questo file e ha modificato l’impaginazione e, in alcuni libri, la vecchia ortografia.",
+    "readItOn": "Leggilo su {{productName}}: {{address}}",
+    "contents": "Indice",
+    "characters": "Personaggi",
+    "lastLine": "Leggi e commenta {{title}} su {{productName}}"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "button": "Download",
+  "title": "Download {{title}}",
+  "what": "What",
+  "wholeBook": "The whole book",
+  "oneChapter": "One chapter",
+  "oneChapter_poem": "One poem",
+  "chapter": "Chapter",
+  "chapter_poem": "Poem",
+  "format": "Format",
+  "formats": {
+    "epub": "EPUB, for e-readers and book apps",
+    "pdf": "PDF, for printing and computers"
+  },
+  "noPdf": {
+    "language": "A PDF can’t show {{language}} yet.",
+    "letters": "A PDF can’t show some letters of this book yet.",
+    "length": "The whole book is too long for a PDF. Pick one chapter or an EPUB.",
+    "length_poem": "The whole book is too long for a PDF. Pick one poem or an EPUB."
+  },
+  "chapters_one": "{{count}} chapter",
+  "chapters_other": "{{count}} chapters",
+  "chapters_few": "{{count}} chapters",
+  "chapters_poem_one": "{{count}} poem",
+  "chapters_poem_other": "{{count}} poems",
+  "chapters_poem_few": "{{count}} poems",
+  "submit": {
+    "epub": "Download EPUB",
+    "pdf": "Download PDF"
+  },
+  "cancel": "Cancel",
+  "working": {
+    "epub": "Making the EPUB on this device",
+    "pdf": "Making the PDF on this device"
+  },
+  "progress_one": "{{arrived}} of {{count}} chapter",
+  "progress_other": "{{arrived}} of {{count}} chapters",
+  "progress_few": "{{arrived}} of {{count}} chapters",
+  "progress_poem_one": "{{arrived}} of {{count}} poem",
+  "progress_poem_other": "{{arrived}} of {{count}} poems",
+  "progress_poem_few": "{{arrived}} of {{count}} poems",
+  "stop": "Stop",
+  "stoppedAt": "The download stopped at chapter {{number}}.",
+  "stoppedAt_poem": "The download stopped at poem {{number}}.",
+  "notMade": "The file could not be made.",
+  "nothingSaved": "No file was saved. Check the connection and try again.",
+  "nothingSavedTryAgain": "No file was saved. Try again.",
+  "tryAgain": "Try again",
+  "unavailable": "This book can’t be downloaded at the moment.",
+  "saved": "Saved as {{fileName}}",
+  "savedHint": {
+    "epub": "Open it in an e-reader app, or send it to Kindle.",
+    "pdf": "Open it in a PDF app, or print it."
+  },
+  "close": "Close",
+  "file": {
+    "coverDescription": "{{title}} by {{author}}",
+    "byAuthor": "by {{author}}",
+    "byUnknownAuthor": "by an unknown author",
+    "translatedBy": "Translated by {{translator}}",
+    "translatedFromBy": "Translated from {{language}} by {{translator}}",
+    "holdsOneChapter": "This file holds one chapter: {{chapterName}}.",
+    "holdsOneChapter_poem": "This file holds one poem: {{chapterName}}.",
+    "firstPublished": "First published in {{year}}.",
+    "originalFirstPublished": "The original was first published in {{year}}.",
+    "sourceEdition": "Source edition: {{sourceTitle}}",
+    "sourceOnBookPage": "The source is named on the book’s page on {{productName}}.",
+    "shareAlikeCredit": "Its contributors share their work under {{licence}}. If you share it, keep this credit and the license. If you change it, say so and use the same license.",
+    "credit": "It is shared under {{licence}}. If you share it, keep this credit and the license, and say what you changed.",
+    "rights": "As far as we know, this work is free of copyright in the country where you downloaded it. Other countries can have other rules. {{productName}} claims no rights in the work.",
+    "rightsOfTranslation": "As far as we know, this work and its translation are free of copyright in the country where you downloaded it. Other countries can have other rules. {{productName}} claims no rights in the work.",
+    "madeThisFile": "{{productName}} made this file and changed the layout, and in some books the old spelling.",
+    "readItOn": "Read it on {{productName}}: {{address}}",
+    "contents": "Contents",
+    "characters": "Characters",
+    "lastLine": "Read and talk about {{title}} on {{productName}}"
+  }
+}

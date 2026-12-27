@@ -1,0 +1,78 @@
+{
+  "button": "Last ned",
+  "title": "Last ned {{title}}",
+  "what": "Hva",
+  "wholeBook": "Hele boken",
+  "oneChapter": "Ett kapittel",
+  "oneChapter_poem": "Ett dikt",
+  "chapter": "Kapittel",
+  "chapter_poem": "Dikt",
+  "format": "Format",
+  "formats": {
+    "epub": "EPUB, for lesebrett og bokapper",
+    "pdf": "PDF, for utskrift og datamaskiner"
+  },
+  "noPdf": {
+    "language": "En PDF kan ikke vise {{language}} ennå.",
+    "letters": "En PDF kan ikke vise noen av bokstavene i denne boken ennå.",
+    "length": "Hele boken er for lang for en PDF. Velg ett kapittel eller en EPUB.",
+    "length_poem": "Hele boken er for lang for en PDF. Velg ett dikt eller en EPUB."
+  },
+  "chapters_one": "{{count}} kapittel",
+  "chapters_other": "{{count}} kapitler",
+  "chapters_few": "{{count}} kapitler",
+  "chapters_poem_one": "{{count}} dikt",
+  "chapters_poem_other": "{{count}} dikt",
+  "chapters_poem_few": "{{count}} dikt",
+  "submit": {
+    "epub": "Last ned EPUB",
+    "pdf": "Last ned PDF"
+  },
+  "cancel": "Avbryt",
+  "working": {
+    "epub": "EPUB-filen lages på denne enheten",
+    "pdf": "PDF-filen lages på denne enheten"
+  },
+  "progress_one": "{{arrived}} av {{count}} kapittel",
+  "progress_other": "{{arrived}} av {{count}} kapitler",
+  "progress_few": "{{arrived}} av {{count}} kapitler",
+  "progress_poem_one": "{{arrived}} av {{count}} dikt",
+  "progress_poem_other": "{{arrived}} av {{count}} dikt",
+  "progress_poem_few": "{{arrived}} av {{count}} dikt",
+  "stop": "Stopp",
+  "stoppedAt": "Nedlastingen stoppet ved kapittel {{number}}.",
+  "stoppedAt_poem": "Nedlastingen stoppet ved dikt {{number}}.",
+  "notMade": "Filen kunne ikke lages.",
+  "nothingSaved": "Ingen fil ble lagret. Sjekk tilkoblingen og prøv igjen.",
+  "nothingSavedTryAgain": "Ingen fil ble lagret. Prøv igjen.",
+  "tryAgain": "Prøv igjen",
+  "unavailable": "Boken kan ikke lastes ned akkurat nå.",
+  "saved": "Lagret som {{fileName}}",
+  "savedHint": {
+    "epub": "Åpne den i en leseapp, eller send den til Kindle.",
+    "pdf": "Åpne den i en PDF-app, eller skriv den ut."
+  },
+  "close": "Lukk",
+  "file": {
+    "coverDescription": "{{title}} av {{author}}",
+    "byAuthor": "av {{author}}",
+    "byUnknownAuthor": "av en ukjent forfatter",
+    "translatedBy": "Oversatt av {{translator}}",
+    "translatedFromBy": "Oversatt fra {{language}} av {{translator}}",
+    "holdsOneChapter": "Denne filen inneholder ett kapittel: {{chapterName}}.",
+    "holdsOneChapter_poem": "Denne filen inneholder ett dikt: {{chapterName}}.",
+    "firstPublished": "Først utgitt i {{year}}.",
+    "originalFirstPublished": "Originalen ble først utgitt i {{year}}.",
+    "sourceEdition": "Kildeutgave: {{sourceTitle}}",
+    "sourceOnBookPage": "Kilden står på bokens side på {{productName}}.",
+    "shareAlikeCredit": "Bidragsyterne deler arbeidet sitt under {{licence}}. Hvis du deler det videre, må du beholde denne krediteringen og lisensen. Hvis du endrer noe, må du si fra om det og bruke samme lisens.",
+    "credit": "Den deles under {{licence}}. Hvis du deler den videre, må du beholde denne krediteringen og lisensen og si hva du har endret.",
+    "rights": "Så vidt vi vet, er verket fritt for opphavsrett i landet der du lastet det ned. Andre land kan ha andre regler. {{productName}} gjør ikke krav på noen rettigheter til verket.",
+    "rightsOfTranslation": "Så vidt vi vet, er verket og oversettelsen fri for opphavsrett i landet der du lastet dem ned. Andre land kan ha andre regler. {{productName}} gjør ikke krav på noen rettigheter til verket.",
+    "madeThisFile": "{{productName}} har laget filen og endret oppsettet, og i noen bøker den gamle rettskrivningen.",
+    "readItOn": "Les på {{productName}}: {{address}}",
+    "contents": "Innhold",
+    "characters": "Personer",
+    "lastLine": "Les og snakk om {{title}} på {{productName}}"
+  }
+}

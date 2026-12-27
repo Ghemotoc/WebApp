@@ -56,6 +56,13 @@ const reviewedHosts: Record<string, string> = {
   'ns.adobe.com': 'PDF metadata (XMP) namespaces (pdfmake); never loaded',
   'www.aiim.org': 'PDF/A and PDF/UA metadata namespaces (pdfmake); never loaded',
   'tools.ietf.org': 'links in the PDF library’s password error messages; never loaded',
+  // A classic's download (S1-E5-31) makes its file in a background worker, and the worker's build
+  // keeps the copyright notes of the ZIP and PDF libraries. These are addresses inside the notes.
+  'stuartk.com': 'the copyright note of the ZIP library (JSZip); never loaded',
+  'raw.github.com': 'the licence address in the ZIP library’s copyright note; never loaded',
+  'pdfmake.org': 'the copyright note of the PDF library (pdfmake); never loaded',
+  'feross.org': 'the copyright notes of two small libraries inside pdfmake; never loaded',
+  'mths.be': 'the copyright note of a text helper inside pdfmake; never loaded',
   // Music and video players (S1-E3-10; ADR 0008): loaded in an iframe only after the reader
   // presses play, never on page load. The source links are shown to moderators, never loaded.
   'www.youtube-nocookie.com': 'the YouTube player, privacy-enhanced; only after play (ADR 0008)',
