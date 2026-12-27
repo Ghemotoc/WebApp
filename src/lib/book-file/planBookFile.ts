@@ -245,6 +245,7 @@ export function planBookFile(
     languageCode: facts.languageCode,
     isRightToLeft: textDirectionOf(facts.languageCode) === 'rtl',
     wordsLanguageCode: words.languageCode,
+    isWordsRightToLeft: textDirectionOf(words.languageCode) === 'rtl',
     identifier: facts.chapterUrl ?? facts.bookUrl,
     textChangedAt: facts.textChangedAt,
     pages,

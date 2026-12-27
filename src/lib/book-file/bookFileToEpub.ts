@@ -9,7 +9,6 @@
  */
 import { escapeXml } from '@/lib/epub/chapterTextToXhtml';
 import { zipEpub, type EpubPage } from '@/lib/epub/epubPackage';
-import { textDirectionOf } from '@/lib/text-direction';
 
 import type {
   BookBlock,
@@ -239,7 +238,7 @@ function epubPages(plan: BookFilePlan): EpubPage[] {
   const names = contentsNames(plan);
   const look: WordsPageLook = {
     languageCode: plan.wordsLanguageCode,
-    isRightToLeft: textDirectionOf(plan.wordsLanguageCode) === 'rtl',
+    isRightToLeft: plan.isWordsRightToLeft,
   };
   let chapterIndex = 0;
   return plan.pages.flatMap((page) => {

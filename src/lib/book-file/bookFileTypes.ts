@@ -88,6 +88,8 @@ export interface BookFilePlan {
   isRightToLeft: boolean;
   /** The language of the words around the book: the publisher's page, the contents, the last page. */
   wordsLanguageCode: string;
+  /** Which way those words run. Worked out here, because the file makers run in a worker. */
+  isWordsRightToLeft: boolean;
   /**
    * The file's own name for e-readers: the book's public address, or the chapter's. It is the same
    * for every reader, so it says nothing about who downloaded it.
