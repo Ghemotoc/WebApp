@@ -53,6 +53,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'pageNumbers',
   'searchPages',
   'seo',
+  // The credit of an open-license translation, on the website's story page only (S1-E5-40).
+  'translationCredit',
 ];
 
 /**

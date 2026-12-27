@@ -48,10 +48,38 @@ export interface EditionFacts {
   isClassic: boolean;
   /** Why a translated classic may be shown; null when staff haven't said, or for an original. */
   translationRights: TranslationRights | null;
+  /** The license of a translation under an open license, else null or left out (S1-E5-40). */
+  translationLicence?: OpenLicence | null;
 }
 
 /** Why a translated classic may be shown (classic_works.translation_rights). */
-export type TranslationRights = 'public_domain' | 'signed_licence' | 'made_for_platform';
+export type TranslationRights =
+  'public_domain' | 'signed_licence' | 'made_for_platform' | 'open_licence';
+
+/** The open license of a translation: its short name ("CC BY 4.0") and its own page (S1-E5-40). */
+export interface OpenLicence {
+  name: string;
+  url: string;
+}
+
+/** The two license fields that story_edition_json() and story_classic_author() answer. */
+export interface OpenLicenceAnswer {
+  /** Missing from answers saved before S1-E5-40. */
+  translation_licence_name?: string | null;
+  translation_licence_url?: string | null;
+}
+
+/**
+ * A translation's open license in the app's shape.
+ *
+ * @param answer - the part of the database's answer with the two license fields
+ * @returns the license, or null for any other translation
+ */
+export function openLicenceFrom(answer: OpenLicenceAnswer): OpenLicence | null {
+  const name = answer.translation_licence_name ?? null;
+  const url = answer.translation_licence_url ?? null;
+  return name === null || url === null ? null : { name, url };
+}
 
 /** One edition as the database answers it (story_editions_json()). */
 interface StoryEditionRow {
@@ -65,7 +93,7 @@ interface StoryEditionRow {
 }
 
 /** The edition facts as the database answers them (story_edition_json()). */
-interface EditionFactsRow {
+interface EditionFactsRow extends OpenLicenceAnswer {
   original_language: string;
   is_original: boolean;
   chapters_here: number;
@@ -113,6 +141,7 @@ export function editionFactsFrom(row: unknown): EditionFacts | null {
     translatorName: facts.translator_name,
     isClassic: facts.is_classic ?? false,
     translationRights: facts.translation_rights ?? null,
+    translationLicence: openLicenceFrom(facts),
   };
 }
 

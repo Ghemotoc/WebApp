@@ -69,6 +69,11 @@
     "credit": "Der Text wird unter der Lizenz {{licence}} geteilt. Wenn du ihn weitergibst, behalte diese Quellenangabe und die Lizenz bei und sag, was du geändert hast.",
     "rights": "Soweit wir wissen, ist dieses Werk in dem Land, in dem du es heruntergeladen hast, urheberrechtsfrei. In anderen Ländern können andere Regeln gelten. {{productName}} beansprucht keine Rechte an dem Werk.",
     "rightsOfTranslation": "Soweit wir wissen, sind dieses Werk und seine Übersetzung in dem Land, in dem du sie heruntergeladen hast, urheberrechtsfrei. In anderen Ländern können andere Regeln gelten. {{productName}} beansprucht keine Rechte an dem Werk.",
+    "rightsOfOpenTranslation": {
+      "by": "Soweit wir wissen, ist das Originalwerk in dem Land, in dem du es heruntergeladen hast, urheberrechtsfrei. In anderen Ländern können andere Regeln gelten. Die Übersetzung wird unter der Lizenz {{licence}} geteilt. Wenn du sie weitergibst, behalte den Namen der Person, die übersetzt hat, diese Quellenangabe und die Lizenz bei und sag, was du geändert hast. {{productName}} beansprucht keine Rechte am Original oder an der Übersetzung.",
+      "by-sa": "Soweit wir wissen, ist das Originalwerk in dem Land, in dem du es heruntergeladen hast, urheberrechtsfrei. In anderen Ländern können andere Regeln gelten. Die Übersetzung wird unter der Lizenz {{licence}} geteilt. Wenn du sie weitergibst, behalte den Namen der Person, die übersetzt hat, diese Quellenangabe und die Lizenz bei und sag, was du geändert hast. Wenn du die Übersetzung änderst, teile deine Fassung unter derselben Lizenz. {{productName}} beansprucht keine Rechte am Original oder an der Übersetzung.",
+      "zero": "Soweit wir wissen, ist das Originalwerk in dem Land, in dem du es heruntergeladen hast, urheberrechtsfrei. In anderen Ländern können andere Regeln gelten. Die Übersetzung steht unter {{licence}}, also dürfen alle sie verwenden. {{productName}} beansprucht keine Rechte am Original oder an der Übersetzung."
+    },
     "madeThisFile": "{{productName}} hat diese Datei erstellt und das Layout geändert, in manchen Büchern auch die alte Rechtschreibung.",
     "readItOn": "Lies es auf {{productName}}: {{address}}",
     "contents": "Inhalt",

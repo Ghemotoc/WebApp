@@ -12,7 +12,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(75);
+select plan(77);
 
 -- The seed personas: 01 is adult_writer, 09 is admin, 10 is moderator.
 create function pg_temp.sign_in(persona_number text) returns void language sql as $$
@@ -105,7 +105,8 @@ select is(pg_temp.answer(1) - 'version', jsonb_build_object(
     'page_text', 'cc_by_sa', 'source_title', 'Ediția veche', 'source_url', 'https://ro.wikisource.org/wiki/Carte',
     'licence_name', 'CC BY-SA 4.0', 'licence_url', 'https://creativecommons.org/licenses/by-sa/4.0/',
     'author', jsonb_build_object('name', 'Ana Veche', 'is_collection', false),
-    'is_translation', false, 'original_language', 'ro', 'translator_name', null, 'first_published_year', 1880),
+    'is_translation', false, 'original_language', 'ro', 'translator_name', null, 'first_published_year', 1880,
+    'translation_licence_name', null, 'translation_licence_url', null),
   'a Wikisource book comes with its source, licence and writer');
 select pg_temp.add_book(3, source => 'https://www.gutenberg.org/ebooks/706');
 update public.classic_works set source_title = 'Project Gutenberg eBook 706' where story_id = pg_temp.book(3);
@@ -255,6 +256,14 @@ select is(pg_temp.answer(1), null, 'only a public book has a download');
 update public.stories set visibility = 'public', deleted_at = now() where id = pg_temp.book(1);
 select is(pg_temp.answer(1), null, 'and never a deleted one');
 update public.stories set deleted_at = null where id = pg_temp.book(1);
+
+-- S1-E5-40, migration 101607: 1,038 Chinese originals counted as translations.
+select pg_temp.add_book(20, book_language => 'zh-TW', first_language => 'zh');
+select pg_temp.mark(20);
+select is(pg_temp.answer(20) ->> 'is_translation', 'false',
+  'a Chinese original may be downloaded, and is no translation');
+select pg_temp.add_book(21, book_language => 'zh-TW', first_language => 'ru');
+select is(pg_temp.problem(21), 'translation', 'a Russian work in Chinese still needs its rights');
 
 /* ---------- 8. The fingerprint, and who writes and reads the tables ---------- */
 

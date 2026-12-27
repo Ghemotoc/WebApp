@@ -11,7 +11,8 @@ it once per piece of a work. psql or the SQL Editor runs the parts in order.
 Input files are gzip-compressed JSON lines (content/classics/bulk-2026-11/works-*.jsonl.gz), one
 work per line: {id, title, author, author_died, language, kind, category, rating, first_published,
 blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a translation
-original_language, translator_name, translator_died_year, translation_rights}. "author_died" may be
+original_language, translator_name, translator_died_year, translation_rights and, for the rights
+"open_licence", translation_licence_url (S1-E5-40)}. "author_died" may be
 null for a living or unknown author (LIVING-1). An anthem adds "anthem_kind" (national_official,
 regional, town or historic) and "flag_country" (ISO 3166); only an official national anthem
 shows its flag (ANTHEM-FLAGS-1). A work may carry "cover_colour", one of the twelve new-look

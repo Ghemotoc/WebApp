@@ -73,6 +73,11 @@
     "credit": "Se comparte bajo la licencia {{licence}}. Si lo compartes, conserva este crédito y la licencia, y di qué has cambiado.",
     "rights": "Hasta donde sabemos, esta obra está libre de derechos de autor en el país donde la descargaste. Otros países pueden tener otras reglas. {{productName}} no reclama ningún derecho sobre la obra.",
     "rightsOfTranslation": "Hasta donde sabemos, esta obra y su traducción están libres de derechos de autor en el país donde las descargaste. Otros países pueden tener otras reglas. {{productName}} no reclama ningún derecho sobre la obra.",
+    "rightsOfOpenTranslation": {
+      "by": "Hasta donde sabemos, la obra original está libre de derechos de autor en el país donde la descargaste. Otros países pueden tener otras reglas. La traducción se comparte bajo la licencia {{licence}}. Si la compartes, conserva el nombre de quien tradujo, este crédito y la licencia, y di qué has cambiado. {{productName}} no reclama ningún derecho sobre el original ni sobre la traducción.",
+      "by-sa": "Hasta donde sabemos, la obra original está libre de derechos de autor en el país donde la descargaste. Otros países pueden tener otras reglas. La traducción se comparte bajo la licencia {{licence}}. Si la compartes, conserva el nombre de quien tradujo, este crédito y la licencia, y di qué has cambiado. Si modificas la traducción, comparte tu versión bajo la misma licencia. {{productName}} no reclama ningún derecho sobre el original ni sobre la traducción.",
+      "zero": "Hasta donde sabemos, la obra original está libre de derechos de autor en el país donde la descargaste. Otros países pueden tener otras reglas. La traducción está bajo {{licence}}, así que cualquiera puede usarla. {{productName}} no reclama ningún derecho sobre el original ni sobre la traducción."
+    },
     "madeThisFile": "{{productName}} creó este archivo y cambió la maquetación y, en algunos libros, la ortografía antigua.",
     "readItOn": "Léelo en {{productName}}: {{address}}",
     "contents": "Índice",

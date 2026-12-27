@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { editionFactsFrom, storyEditionsFrom } from './editions';
+import { editionFactsFrom, openLicenceFrom, storyEditionsFrom } from './editions';
 
 describe('storyEditionsFrom', () => {
   it('gives no editions for an answer saved before stories had languages', () => {
@@ -76,6 +76,7 @@ describe('editionFactsFrom', () => {
       translatorName: null,
       isClassic: false,
       translationRights: null,
+      translationLicence: null,
     });
   });
 
@@ -91,5 +92,14 @@ describe('editionFactsFrom', () => {
     });
     expect(facts?.isClassic).toBe(true);
     expect(facts?.translationRights).toBe('made_for_platform');
+    expect(facts?.translationLicence).toBeNull();
+  });
+
+  it('reads the license of a translation under an open license (S1-E5-40)', () => {
+    const url = 'https://creativecommons.org/licenses/by-sa/4.0/';
+    expect(
+      openLicenceFrom({ translation_licence_name: 'CC BY-SA 4.0', translation_licence_url: url }),
+    ).toEqual({ name: 'CC BY-SA 4.0', url });
+    expect(openLicenceFrom({})).toBeNull();
   });
 });

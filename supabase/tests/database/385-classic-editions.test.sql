@@ -76,6 +76,7 @@ select is(public.classic_work_json((select edition_id from saved)) - 'story_id' 
     'category_slug', 'fiction', 'kind', 'novel', 'original_language', 'ro',
     'source_title', 'Wikisource, ediția 1892', 'source_url', 'https://ro.wikisource.org/wiki/Amintiri',
     'translator_name', 'Ana Vlad', 'translator_died_year', null, 'translation_rights', null,
+    'translation_licence_url', null,
     'first_published_year', null, 'hidden_in_countries', '[]'::jsonb),
   'it takes the rating, category, kind, original language and source from the first edition');
 select is(public.classic_work_json((select edition_id from saved)) -> 'author' ->> 'name', 'Ion Creangă',
@@ -146,7 +147,8 @@ select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
 select is((public.get_story_page((select edition_slug from slugs)) -> 'edition') - 'first_edition_slug',
   jsonb_build_object('original_language', 'ro', 'is_original', false, 'is_first_edition', false,
     'first_edition_language', 'ro', 'chapters_in_story', 2, 'chapters_here', 2,
-    'translator_name', 'Ana Vlad', 'is_classic', true, 'translation_rights', 'made_for_platform'),
+    'translator_name', 'Ana Vlad', 'is_classic', true, 'translation_rights', 'made_for_platform',
+    'translation_licence_name', null, 'translation_licence_url', null),
   'the story page names the translator and the rights of the edition');
 select is(public.get_story_page((select original_slug from slugs)) -> 'edition' ->> 'is_classic', 'true',
   'the original says it is a classic, for "Rights: Public domain"');

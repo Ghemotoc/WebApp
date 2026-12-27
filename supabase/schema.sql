@@ -13001,23 +13001,27 @@ begin
   if first_edition_id is not null then
     details := public.classic_edition_details(first_edition_id, target_story_id, details);
   end if;
+  perform public.check_open_licence_details(details);
   -- Step 2: the story itself (title, rating, category, author byline).
   saved_story_id := public.classic_upsert_story(target_story_id, details, public.classic_story_category(details));
   -- Step 3: the public-domain details, kept beside it. A person saved them, so they are checked.
   insert into public.classic_works (story_id, kind, original_language, source_title, source_url,
-    translator_name, translator_died_year, translation_rights, first_published_year,
+    translator_name, translator_died_year, translation_rights, translation_licence_url, first_published_year,
     added_by_user_id, details_checked)
   values (saved_story_id, (details ->> 'kind')::public.classic_kind, details ->> 'original_language',
     btrim(details ->> 'source_title'), btrim(details ->> 'source_url'),
     nullif(btrim(coalesce(details ->> 'translator_name', '')), ''),
     (details ->> 'translator_died_year')::integer,
     nullif(details ->> 'translation_rights', ''),
+    -- S1-E5-40: a link left over from another choice in the form is dropped, never kept.
+    case when details ->> 'translation_rights' = 'open_licence' then btrim(details ->> 'translation_licence_url') end,
     (details ->> 'first_published_year')::integer, (select auth.uid()), true)
   on conflict (story_id) do update set kind = excluded.kind,
     original_language = excluded.original_language, source_title = excluded.source_title,
     source_url = excluded.source_url, translator_name = excluded.translator_name,
     translator_died_year = excluded.translator_died_year,
     translation_rights = excluded.translation_rights,
+    translation_licence_url = excluded.translation_licence_url,
     first_published_year = excluded.first_published_year, details_checked = true;
   -- Step 4: the audit log, then the saved work.
   perform public.log_staff_action('classics.work_saved', 'stories', saved_story_id::text,
@@ -26035,6 +26039,35 @@ COMMENT ON FUNCTION "public"."check_last_chapter_mark"("target_story_id" "uuid")
 
 
 
+CREATE OR REPLACE FUNCTION "public"."check_open_licence_details"("details" "jsonb") RETURNS "void"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  licence_name text := public.open_licence_name(btrim(details ->> 'translation_licence_url'));
+begin
+  if details ->> 'translation_rights' is distinct from 'open_licence' then
+    return;
+  end if;
+  if licence_name is null then
+    raise exception 'Add the link of a CC BY, CC BY-SA or CC0 license.'
+      using errcode = 'check_violation', hint = 'translation_licence_missing';
+  end if;
+  if licence_name <> 'CC0 1.0' and btrim(coalesce(details ->> 'translator_name', '')) = '' then
+    raise exception 'Add the translator''s name.'
+      using errcode = 'check_violation', hint = 'open_licence_translator_missing';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_open_licence_details"("details" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."check_open_licence_details"("details" "jsonb") IS 'Internal: refuses an open-license translation without a known license link or, unless it is CC0, a translator (S1-E5-40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."check_pen_name"("candidate" "text") RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -28374,9 +28407,12 @@ begin
     'licence_url', source.licence_url,
     'author', (select jsonb_build_object('name', classic_authors.name, 'is_collection', classic_authors.is_collection)
                from public.classic_authors where classic_authors.id = story.classic_author_id),
-    'is_translation', works.original_language is distinct from story.language_code,
+    'is_translation', not public.is_language_of_original(story.language_code, works.original_language),
     'original_language', works.original_language,
     'translator_name', works.translator_name,
+    -- S1-E5-40: the license of the translation itself, for the publisher's page.
+    'translation_licence_name', public.open_licence_name(works.translation_licence_url),
+    'translation_licence_url', works.translation_licence_url,
     'first_published_year', works.first_published_year);
 end;
 $$;
@@ -28728,15 +28764,16 @@ CREATE OR REPLACE FUNCTION "public"."classic_translator_download_problem"("targe
     SET "search_path" TO ''
     AS $$
   select case
+    when works.translation_rights = 'open_licence' then null
     when works.translation_rights in ('signed_licence', 'made_for_platform') then 'translation'
-    when works.original_language is distinct from stories.language_code
+    when not public.is_language_of_original(stories.language_code, works.original_language)
          and works.translation_rights is distinct from 'public_domain' then 'translation'
     when 'free_where_readable' = any (confirmed) then null
     -- Everyone named as translator, collector or editor has been dead for 70 full years.
     when works.translator_name is not null then
       case when works.translator_died_year <= this_year - 71 then null else 'translator' end
     -- A translation that names nobody: we can't work it out, so a person confirms it.
-    when works.original_language is distinct from stories.language_code
+    when not public.is_language_of_original(stories.language_code, works.original_language)
          and not 'translator_rights_ended' = any (confirmed) then 'translator'
   end
   from public.stories
@@ -28806,11 +28843,13 @@ CREATE OR REPLACE FUNCTION "public"."classic_work_json"("target_story_id" "uuid"
     'source_title', works.source_title, 'source_url', works.source_url,
     'translator_name', works.translator_name, 'translator_died_year', works.translator_died_year,
     'translation_rights', works.translation_rights,
+    -- S1-E5-40: the license of a translation under an open license, by its link.
+    'translation_licence_url', works.translation_licence_url,
     'edition_of_story_id', stories.edition_of_story_id,
     'first_published_year', works.first_published_year,
     'details_checked', works.details_checked,
     'free_markets', public.classic_free_markets(classic_authors.died_year,
-      case when works.translation_rights in ('signed_licence', 'made_for_platform') then null
+      case when works.translation_rights in ('signed_licence', 'made_for_platform', 'open_licence') then null
            else works.translator_died_year end,
       works.first_published_year, (now() at time zone 'Europe/Bucharest')::date),
     -- COUNTRY-1: the countries where readers can't find or open it.
@@ -35384,7 +35423,7 @@ CREATE OR REPLACE FUNCTION "public"."edition_is_original"("edition" "public"."st
     SET "search_path" TO ''
     AS $$
   select coalesce(
-    (select works.original_language = left(edition.language_code, 2)
+    (select public.is_language_of_original(edition.language_code, works.original_language)
      from public.classic_works as works where works.story_id = edition.id),
     edition.edition_of_story_id is null);
 $$;
@@ -41668,6 +41707,24 @@ ALTER FUNCTION "public"."is_known_time_zone"("zone_name" "text") OWNER TO "postg
 
 
 COMMENT ON FUNCTION "public"."is_known_time_zone"("zone_name" "text") IS 'Internal: whether a time zone name is one Postgres knows (IDEAS-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_language_of_original"("text_language" "text", "original_language" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- "zh-TW" is Chinese as written in Taiwan, "pt-BR" is Portuguese: the part before the hyphen counts.
+  select split_part(lower(text_language), '-', 1) = original_language
+    -- Classical Chinese has a code of its own, and classic_works calls it "zh".
+    or (split_part(lower(text_language), '-', 1) in ('lzh', 'zh') and original_language in ('lzh', 'zh'));
+$$;
+
+
+ALTER FUNCTION "public"."is_language_of_original"("text_language" "text", "original_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_language_of_original"("text_language" "text", "original_language" "text") IS 'Whether a text is in the language its work was first written in: zh-TW and lzh count as zh, pt-BR as pt (S1-E5-31).';
 
 
 
@@ -54863,6 +54920,27 @@ ALTER FUNCTION "public"."open_forum_post_downvote_case"("target" "public"."forum
 
 
 COMMENT ON FUNCTION "public"."open_forum_post_downvote_case"("target" "public"."forum_posts") IS 'Internal: opens a lowest-tier case once a forum post has enough counted downvotes (GAPS-16c, S1-E6-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."open_licence_name"("licence_url" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case
+    when licence_url = 'https://creativecommons.org/publicdomain/zero/1.0/' then 'CC0 1.0'
+    -- The link says the kind, the version and, for some older ones, the country.
+    when licence_url ~ '^https://creativecommons\.org/licenses/(by|by-sa)/[1-4]\.[0-9]/([a-z]{2}/)?$' then
+      rtrim('CC ' || upper(split_part(licence_url, '/', 5)) || ' ' || split_part(licence_url, '/', 6)
+        || ' ' || upper(split_part(licence_url, '/', 7)))
+  end;
+$_$;
+
+
+ALTER FUNCTION "public"."open_licence_name"("licence_url" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_licence_name"("licence_url" "text") IS 'The short name of a CC BY, CC BY-SA or CC0 license from its link, or null for any other address (S1-E5-40).';
 
 
 
@@ -77741,6 +77819,9 @@ CREATE OR REPLACE FUNCTION "public"."story_classic_author"("target_story_id" "uu
     'work_kind', public.classic_work_kind_group(coalesce(stories.edition_of_story_id, stories.id)),
     'source_title', works.source_title, 'source_url', works.source_url,
     'translator_name', works.translator_name,
+    -- S1-E5-40: the credit an open license asks for; null for every other translation.
+    'translation_licence_name', public.open_licence_name(works.translation_licence_url),
+    'translation_licence_url', works.translation_licence_url,
     'first_published_year', stories.first_published_year,
     -- ANTHEM-FLAGS-1: only an official national anthem carries its flag.
     'anthem_kind', works.anthem_kind,
@@ -77955,7 +78036,10 @@ CREATE OR REPLACE FUNCTION "public"."story_edition_json"("story" "public"."stori
       where chapters.story_id = story.id and public.chapter_is_readable(chapters.id)),
     'translator_name', works.translator_name,
     'is_classic', works.story_id is not null,
-    'translation_rights', works.translation_rights)
+    'translation_rights', works.translation_rights,
+    -- S1-E5-40: the license itself, for the "Rights" row.
+    'translation_licence_name', public.open_licence_name(works.translation_licence_url),
+    'translation_licence_url', works.translation_licence_url)
   from public.stories as first_edition
   left join public.classic_works as works on works.story_id = story.id
   where first_edition.id = coalesce(story.edition_of_story_id, story.id);
@@ -87733,13 +87817,17 @@ CREATE TABLE IF NOT EXISTS "public"."classic_works" (
     "translation_rights" "text",
     "anthem_kind" "text",
     "flag_country" "text",
+    "translation_licence_url" "text",
     CONSTRAINT "classic_works_anthem_kind_check" CHECK (("anthem_kind" = ANY (ARRAY['national_official'::"text", 'regional'::"text", 'town'::"text", 'historic'::"text"]))),
     CONSTRAINT "classic_works_first_published_year_check" CHECK (((("first_published_year" >= '-3000'::integer) AND ("first_published_year" <= 2100)) AND ("first_published_year" <> 0))),
     CONSTRAINT "classic_works_flag_country_check" CHECK (("flag_country" ~ '^[A-Z]{2}$'::"text")),
+    CONSTRAINT "classic_works_open_licence_has_link" CHECK (((NOT ("translation_rights" IS DISTINCT FROM 'open_licence'::"text")) = ("translation_licence_url" IS NOT NULL))),
+    CONSTRAINT "classic_works_open_licence_known" CHECK ((("translation_licence_url" IS NULL) OR ("public"."open_licence_name"("translation_licence_url") IS NOT NULL))),
+    CONSTRAINT "classic_works_open_licence_names_translator" CHECK ((("translation_licence_url" IS NULL) OR ("translator_name" IS NOT NULL) OR ("translation_licence_url" = 'https://creativecommons.org/publicdomain/zero/1.0/'::"text"))),
     CONSTRAINT "classic_works_original_language_check" CHECK (("original_language" ~ '^[a-z]{2,3}$'::"text")),
     CONSTRAINT "classic_works_source_title_check" CHECK ((("btrim"("source_title") <> ''::"text") AND ("char_length"("source_title") <= 200))),
     CONSTRAINT "classic_works_source_url_check" CHECK ((("source_url" ~ '^https://'::"text") AND ("char_length"("source_url") <= 500))),
-    CONSTRAINT "classic_works_translation_rights_check" CHECK (("translation_rights" = ANY (ARRAY['public_domain'::"text", 'signed_licence'::"text", 'made_for_platform'::"text"]))),
+    CONSTRAINT "classic_works_translation_rights_check" CHECK (("translation_rights" = ANY (ARRAY['public_domain'::"text", 'signed_licence'::"text", 'made_for_platform'::"text", 'open_licence'::"text"]))),
     CONSTRAINT "classic_works_translator_died_year_check" CHECK ((("translator_died_year" >= 1) AND ("translator_died_year" <= 2100))),
     CONSTRAINT "classic_works_translator_name_check" CHECK ((("translator_name" IS NULL) OR (("btrim"("translator_name") <> ''::"text") AND ("char_length"("translator_name") <= 120)))),
     CONSTRAINT "classic_works_translator_year_needs_name" CHECK ((("translator_died_year" IS NULL) OR ("translator_name" IS NOT NULL)))
@@ -87757,7 +87845,7 @@ COMMENT ON COLUMN "public"."classic_works"."details_checked" IS 'False for a wor
 
 
 
-COMMENT ON COLUMN "public"."classic_works"."translation_rights" IS 'Why a translated classic may be shown: public_domain (the translator''s rights have run out), signed_licence, or made_for_platform. Null until staff choose; a translation can''t be published without it (TRANSLATE-1d).';
+COMMENT ON COLUMN "public"."classic_works"."translation_rights" IS 'Why a translated classic may be shown: public_domain (the translator''s rights have run out), signed_licence, made_for_platform, or open_licence (CC BY, CC BY-SA or CC0; S1-E5-40).';
 
 
 
@@ -87766,6 +87854,10 @@ COMMENT ON COLUMN "public"."classic_works"."anthem_kind" IS 'For an anthem: nati
 
 
 COMMENT ON COLUMN "public"."classic_works"."flag_country" IS 'For an anthem: its country as an ISO 3166 code, the flag drawn on an official national anthem (ANTHEM-FLAGS-1).';
+
+
+
+COMMENT ON COLUMN "public"."classic_works"."translation_licence_url" IS 'The page of the open license a translation is under, only with translation_rights open_licence (S1-E5-40).';
 
 
 
@@ -104731,6 +104823,10 @@ REVOKE ALL ON FUNCTION "public"."check_last_chapter_mark"("target_story_id" "uui
 
 
 
+REVOKE ALL ON FUNCTION "public"."check_open_licence_details"("details" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_pen_name"("candidate" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."check_pen_name"("candidate" "text") TO "authenticated";
 
@@ -106927,6 +107023,10 @@ REVOKE ALL ON FUNCTION "public"."is_known_time_zone"("zone_name" "text") FROM PU
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_language_of_original"("text_language" "text", "original_language" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") TO "anon";
@@ -108760,6 +108860,10 @@ REVOKE ALL ON FUNCTION "public"."open_downvote_case"("target" "public"."comments
 
 
 REVOKE ALL ON FUNCTION "public"."open_forum_post_downvote_case"("target" "public"."forum_posts") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."open_licence_name"("licence_url" "text") FROM PUBLIC;
 
 
 

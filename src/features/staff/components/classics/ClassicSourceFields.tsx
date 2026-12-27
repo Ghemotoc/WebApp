@@ -19,6 +19,7 @@ import { worldLanguageChoices } from '@/lib/world-languages';
 import type { ClassicKind } from '../../api/classics';
 
 import type { ClassicFieldsProps } from './ClassicStoryFields';
+import { TranslationLicenceField } from './TranslationLicenceField';
 import { TranslationRightsSelect } from './TranslationRightsSelect';
 
 /** The kinds of work (the classic_kind enum). */
@@ -112,6 +113,13 @@ export function ClassicSourceFields({ details, onChange }: ClassicFieldsProps) {
         value={details.translationRights}
         onChange={(value) => onChange('translationRights', value)}
       />
+      {details.translationRights === 'open_licence' && (
+        <TranslationLicenceField
+          id="classic-translation-licence"
+          value={details.translationLicenceUrl}
+          onChange={(value) => onChange('translationLicenceUrl', value)}
+        />
+      )}
       <div className="flex flex-wrap gap-4">
         {year('translatorDiedYear')}
         {year('firstPublishedYear')}

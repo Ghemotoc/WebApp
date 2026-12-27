@@ -69,6 +69,11 @@
     "credit": "It is shared under {{licence}}. If you share it, keep this credit and the license, and say what you changed.",
     "rights": "As far as we know, this work is free of copyright in the country where you downloaded it. Other countries can have other rules. {{productName}} claims no rights in the work.",
     "rightsOfTranslation": "As far as we know, this work and its translation are free of copyright in the country where you downloaded it. Other countries can have other rules. {{productName}} claims no rights in the work.",
+    "rightsOfOpenTranslation": {
+      "by": "As far as we know, the original work is free of copyright in the country where you downloaded it. Other countries can have other rules. The translation is shared under {{licence}}. If you share it, keep the name of the translator, this credit and the license, and say what you changed. {{productName}} claims no rights in the original or in the translation.",
+      "by-sa": "As far as we know, the original work is free of copyright in the country where you downloaded it. Other countries can have other rules. The translation is shared under {{licence}}. If you share it, keep the name of the translator, this credit and the license, and say what you changed. If you change the translation, share your version under the same license. {{productName}} claims no rights in the original or in the translation.",
+      "zero": "As far as we know, the original work is free of copyright in the country where you downloaded it. Other countries can have other rules. The translation is under {{licence}}, so everybody may use it. {{productName}} claims no rights in the original or in the translation."
+    },
     "madeThisFile": "{{productName}} made this file and changed the layout, and in some books the old spelling.",
     "readItOn": "Read it on {{productName}}: {{address}}",
     "contents": "Contents",

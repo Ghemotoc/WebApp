@@ -31,6 +31,9 @@ export interface BookChapterSource extends BookChapterLayout {
   markdown: string;
 }
 
+/** The three open licenses a translation can have; each has its own words (LEGAL, 27 Dec 2026). */
+export type OpenLicenceKind = 'by' | 'by-sa' | 'zero';
+
 /** The book's facts, from the story page and classic_download(). */
 export interface BookFacts {
   title: string;
@@ -49,6 +52,8 @@ export interface BookFacts {
   /** The source and its license. A null source is named only on the book's page on the site. */
   source: { title: string; url: string } | null;
   licence: { name: string; url: string; mustShareAlike: boolean } | null;
+  /** The translation's own open license (S1-E5-40); null for any other book. */
+  translationLicence: { name: string; url: string; kind: OpenLicenceKind } | null;
   playCast: CastMember[];
 }
 
@@ -70,6 +75,7 @@ export interface BookFileWords {
   credit: (licenceName: string) => string;
   rights: string;
   rightsOfTranslation: string;
+  rightsOfOpenTranslation: (kind: OpenLicenceKind, licenceName: string) => string;
   madeThisFile: string;
   readItOn: (address: string) => string;
   contents: string;
@@ -156,6 +162,16 @@ function sourceParagraph(facts: BookFacts, words: BookFileWords): BookRun[] {
   return [...sourceLine, { text: '\n' }, ...withLink(credit, licence.name, licence.url)];
 }
 
+/** Whether the work is free, and under which license an open-license translation is shared. */
+function rightsParagraph(facts: BookFacts, words: BookFileWords): BookRun[] {
+  const licence = facts.translationLicence;
+  if (licence !== null) {
+    const line = words.rightsOfOpenTranslation(licence.kind, licence.name);
+    return withLink(line, licence.name, licence.url);
+  }
+  return [{ text: facts.isTranslation ? words.rightsOfTranslation : words.rights }];
+}
+
 /** The publisher's page, in Laura's order. */
 function publisherPage(
   facts: BookFacts,
@@ -172,7 +188,7 @@ function publisherPage(
       ...chapterLine,
       ...editionParagraphs(facts, words),
       sourceParagraph(facts, words),
-      [{ text: facts.isTranslation ? words.rightsOfTranslation : words.rights }],
+      rightsParagraph(facts, words),
       [{ text: words.madeThisFile }],
       withLink(words.readItOn(address), address, facts.bookUrl),
     ],

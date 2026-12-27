@@ -6,13 +6,18 @@
  *
  * The source edition and the licence are both links; a classic added before the staff form saved
  * a source says "Source to be added." The translator sits in the hero, beside the author's name.
+ * A translation under an open license has a second line: "Translated by Mira Lane · License of the
+ * translation: CC BY 4.0 · Layout changed". Such a license asks for the name, the license and what we
+ * changed (S1-E5-40; the words are LEGAL's, 27 Dec 2026).
  * Who uses it: StoryPage's StoryColumns, for a classic.
  * What it calls: classicSourceLicence (the licence from the source link's host).
  */
 import { useTranslation } from 'react-i18next';
 
 import type { ClassicAuthor } from '../api/storyPage';
+import type { OpenLicence } from '../api/editions';
 import { classicSourceLicence } from '../lib/classicCredit';
+import { useTranslationCreditTranslation } from '../registerTranslationCreditTranslations';
 
 /** Source and licence links open in a new tab and pass nothing on (CLAUDE.md rule 8). */
 const LINK_CLASS = 'text-link underline hover:text-link-hover';
@@ -43,12 +48,52 @@ function LicencePart({ sourceUrl }: { sourceUrl: string | null }) {
 }
 
 /**
- * Renders the credit line.
+ * The credit a translation's open license asks for (S1-E5-40).
  *
- * @param author - the classic's author and source facts from get_story_page()
- * @returns the meta line
+ * @param translatorName - the translator; CC0 asks for no credit, so it may be missing
+ * @param licence - the translation's license
+ * @returns the line
  */
-export function ClassicCredit({ author }: { author: ClassicAuthor }) {
+function TranslationCreditLine({
+  translatorName,
+  licence,
+}: {
+  translatorName: string | null;
+  licence: OpenLicence;
+}) {
+  const { t } = useTranslation('reading');
+  const { t: tCredit } = useTranslationCreditTranslation();
+  // CC0 gives up every right, so it doesn't ask what was changed.
+  const asksForChanges = !licence.url.includes('/publicdomain/zero/');
+  return (
+    <p className="m-0 type-meta text-ink-muted">
+      {translatorName !== null && (
+        <>
+          {t('storyPage.classicTranslatedBy', { name: translatorName })}
+          {' · '}
+        </>
+      )}
+      {tCredit('licence')}{' '}
+      <a href={licence.url} rel="nofollow ugc noopener" target="_blank" className={LINK_CLASS}>
+        {licence.name}
+      </a>
+      {asksForChanges && (
+        <>
+          {' · '}
+          {tCredit('layoutChanged')}
+        </>
+      )}
+    </p>
+  );
+}
+
+/**
+ * The source edition and its licence.
+ *
+ * @param author - the classic's author and source facts
+ * @returns the meta line, or "Source to be added."
+ */
+function SourceLine({ author }: { author: ClassicAuthor }) {
   const { t } = useTranslation('reading');
   // A classic added before S1-E11-16 has no source yet (AC 5).
   if (author.sourceTitle === null || author.sourceUrl === null) {
@@ -62,5 +107,23 @@ export function ClassicCredit({ author }: { author: ClassicAuthor }) {
       </a>
       <LicencePart sourceUrl={author.sourceUrl} />
     </p>
+  );
+}
+
+/**
+ * Renders the credit.
+ *
+ * @param author - the classic's author and source facts from get_story_page()
+ * @returns the source line and, for a translation under an open license, its own credit
+ */
+export function ClassicCredit({ author }: { author: ClassicAuthor }) {
+  const licence = author.translationLicence ?? null;
+  return (
+    <div className="flex flex-col gap-1">
+      <SourceLine author={author} />
+      {licence !== null && (
+        <TranslationCreditLine translatorName={author.translatorName} licence={licence} />
+      )}
+    </div>
   );
 }

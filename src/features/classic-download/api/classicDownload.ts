@@ -23,6 +23,9 @@ const classicDownloadSchema = z.object({
   is_translation: z.boolean(),
   original_language: z.string().nullable(),
   translator_name: z.string().nullable(),
+  /** The license of an open-license translation (S1-E5-40); missing until its migration is live. */
+  translation_licence_name: z.string().nullish(),
+  translation_licence_url: z.string().nullish(),
   first_published_year: z.number().nullable(),
 });
 

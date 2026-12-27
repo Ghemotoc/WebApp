@@ -69,6 +69,11 @@
     "credit": "Den delas under {{licence}}. Om du delar den vidare ska du behålla den här källangivelsen och licensen och säga vad du har ändrat.",
     "rights": "Såvitt vi vet är verket fritt från upphovsrätt i landet där du laddade ner det. Andra länder kan ha andra regler. {{productName}} gör inte anspråk på några rättigheter till verket.",
     "rightsOfTranslation": "Såvitt vi vet är verket och översättningen fria från upphovsrätt i landet där du laddade ner dem. Andra länder kan ha andra regler. {{productName}} gör inte anspråk på några rättigheter till verket.",
+    "rightsOfOpenTranslation": {
+      "by": "Såvitt vi vet är originalverket fritt från upphovsrätt i landet där du laddade ner det. Andra länder kan ha andra regler. Översättningen delas under {{licence}}. Om du delar den vidare ska du behålla översättarens namn, den här källangivelsen och licensen och säga vad du har ändrat. {{productName}} gör inte anspråk på några rättigheter till originalet eller översättningen.",
+      "by-sa": "Såvitt vi vet är originalverket fritt från upphovsrätt i landet där du laddade ner det. Andra länder kan ha andra regler. Översättningen delas under {{licence}}. Om du delar den vidare ska du behålla översättarens namn, den här källangivelsen och licensen och säga vad du har ändrat. Om du ändrar översättningen ska du dela din version under samma licens. {{productName}} gör inte anspråk på några rättigheter till originalet eller översättningen.",
+      "zero": "Såvitt vi vet är originalverket fritt från upphovsrätt i landet där du laddade ner det. Andra länder kan ha andra regler. Översättningen ligger under {{licence}}, så alla får använda den. {{productName}} gör inte anspråk på några rättigheter till originalet eller översättningen."
+    },
     "madeThisFile": "{{productName}} har skapat filen och ändrat layouten, och i vissa böcker den gamla stavningen.",
     "readItOn": "Läs på {{productName}}: {{address}}",
     "contents": "Innehåll",

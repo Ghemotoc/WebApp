@@ -71,6 +71,7 @@ function AddEdition({
     translatorName: '',
     translatorDiedYear: '',
     translationRights: '',
+    translationLicenceUrl: '',
   };
 
   /** Saves the edition as a draft of the same classic, then opens it for its text. */

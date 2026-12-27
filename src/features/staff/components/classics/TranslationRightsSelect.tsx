@@ -1,8 +1,9 @@
 /**
  * TranslationRightsSelect: "Translation rights" on a classic's forms (bundle TRANSLATE-1d; board
  * TrStaff; Robert, 16 Nov 2026): why a translated text may be shown. A translation has its own
- * copyright, apart from the original's, so staff say which of three grounds applies: the
- * translation is in the public domain, a licence is signed, or it was made for the platform.
+ * copyright, apart from the original's, so staff say which of four grounds applies: the
+ * translation is in the public domain, a licence is signed, it was made for the platform, or it is
+ * under an open license (CC BY, CC BY-SA or CC0; S1-E5-40).
  *
  * Who shows it: ClassicSourceFields (a classic's own details) and ClassicEditionForm (an edition).
  * What it calls: onChange with the chosen value, or '' for "Choose one". The database refuses to

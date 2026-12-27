@@ -30,4 +30,14 @@ describe('detailsJson', () => {
     expect(json.translation_rights).toBe('public_domain');
     expect(json.edition_of_story_id).toBe('first-edition-id');
   });
+
+  it('sends the link of an open license, and drops one left over from another choice (S1-E5-40)', () => {
+    const translationLicenceUrl = ' https://creativecommons.org/licenses/by/4.0/ ';
+    const open = { ...emptyClassicDetails, translationRights: 'open_licence' as const };
+    expect(detailsJson({ ...open, translationLicenceUrl }).translation_licence_url).toBe(
+      'https://creativecommons.org/licenses/by/4.0/',
+    );
+    const signed = { ...emptyClassicDetails, translationRights: 'signed_licence' as const };
+    expect(detailsJson({ ...signed, translationLicenceUrl }).translation_licence_url).toBeNull();
+  });
 });

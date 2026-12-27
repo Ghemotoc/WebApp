@@ -69,6 +69,11 @@
     "credit": "Este oferită sub licența {{licence}}. Dacă o dai mai departe, păstrează această mențiune și licența și spune ce ai modificat.",
     "rights": "Din câte știm, această operă nu este protejată de drepturi de autor în țara din care ai descărcat-o. Alte țări pot avea alte reguli. {{productName}} nu revendică niciun drept asupra operei.",
     "rightsOfTranslation": "Din câte știm, această operă și traducerea ei nu sunt protejate de drepturi de autor în țara din care le-ai descărcat. Alte țări pot avea alte reguli. {{productName}} nu revendică niciun drept asupra operei.",
+    "rightsOfOpenTranslation": {
+      "by": "Din câte știm, opera originală nu este protejată de drepturi de autor în țara din care ai descărcat-o. Alte țări pot avea alte reguli. Traducerea este oferită sub licența {{licence}}. Dacă o distribui, păstrează numele traducătorului, această mențiune și licența și spune ce ai schimbat. {{productName}} nu revendică niciun drept asupra originalului sau asupra traducerii.",
+      "by-sa": "Din câte știm, opera originală nu este protejată de drepturi de autor în țara din care ai descărcat-o. Alte țări pot avea alte reguli. Traducerea este oferită sub licența {{licence}}. Dacă o distribui, păstrează numele traducătorului, această mențiune și licența și spune ce ai schimbat. Dacă modifici traducerea, distribuie versiunea ta sub aceeași licență. {{productName}} nu revendică niciun drept asupra originalului sau asupra traducerii.",
+      "zero": "Din câte știm, opera originală nu este protejată de drepturi de autor în țara din care ai descărcat-o. Alte țări pot avea alte reguli. Traducerea este sub {{licence}}, deci oricine o poate folosi. {{productName}} nu revendică niciun drept asupra originalului sau asupra traducerii."
+    },
     "madeThisFile": "{{productName}} a creat acest fișier și a schimbat așezarea în pagină, iar în unele cărți ortografia veche.",
     "readItOn": "Citește pe {{productName}}: {{address}}",
     "contents": "Cuprins",
