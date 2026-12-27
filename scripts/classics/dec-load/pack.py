@@ -21,6 +21,7 @@ import os
 import re
 import sys
 
+import chapter_titles
 import layout
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -220,6 +221,14 @@ def main(work_dir, pack):
             continue
         drop = set(details.get("drop") or [])
         chapters = [c for c in work["chapters"] if c["title"] not in drop] or work["chapters"]
+        # Weak chapter titles (chapter_titles.py; coordinator, 27 Dec 2026 02:31 UTC): a title that is
+        # not the work's own division waits. A book cut by size only (no divisions in the source) passes.
+        weak = {k: v for k, v in chapter_titles.book_faults({"chapters": chapters}).items()
+                if not k.startswith("mostly size cuts")}
+        if weak:
+            waiting.append([work["id"], group, work["title"], work["author"],
+                            "weak chapter titles: " + "; ".join(f"{k} ({v})" for k, v in weak.items())])
+            continue
         kind = work.get("kind") if work.get("kind") in KINDS else details.get("kind")
         kind = kind if kind in KINDS else "novel"
         rating = work.get("rating") or details.get("rating")
@@ -227,7 +236,9 @@ def main(work_dir, pack):
         blurb = (details.get("blurb") or "").strip()
         if work.get("anthology"):
             blurb = f"{EDITED_BY.get(work['language'], 'Edited by Robert Stănescu.')} {blurb}"
-        out = {key: value for key, value in work.items() if key not in INTERNAL}
+        # Working notes ("_..." keys: backups of cut text, fixes made) stay out of the pack; _cut_words is kept.
+        out = {key: value for key, value in work.items()
+               if key not in INTERNAL and not (key.startswith("_") and key != "_cut_words")}
         if len(blurb) > 300:  # never cut a sentence in half
             blurb = blurb[:300].rsplit(". ", 1)[0].rstrip(".") + "."
         out.update(kind=kind, category=CATEGORY_OF_KIND.get(kind, "fiction"), rating=rating, blurb=blurb,
