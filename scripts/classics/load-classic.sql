@@ -1292,7 +1292,11 @@ begin
   if before_row ->> 'translation_rights' = 'open_licence' and before_row ->> 'translation_licence_url' = licence
      and before_row ->> 'translator_name' is not distinct from translator
      and target.title = coalesce(new_title, order_given ->> 'title')
-     and before_hidden @> countries and countries @> before_hidden then
+     and before_hidden @> countries and countries @> before_hidden
+     and (order_given ->> 'blurb_to' is null or target.blurb is distinct from order_given ->> 'blurb_from')
+     and (order_given ->> 'chapter_title_to' is null or not exists (select 1 from public.chapters
+          where chapters.story_id = target.id and chapters.deleted_at is null
+            and order_given ->> 'chapter_title_from' in (chapters.draft_title, chapters.published_title))) then
     return 'already shown';
   end if;
   update public.classic_works set translator_name = translator, translator_died_year = null,
@@ -1301,6 +1305,19 @@ begin
   update public.stories set hidden_in_countries = countries,
     title = coalesce(new_title, stories.title)
   where stories.id = target.id;
+  -- "chapter_title_from"/"chapter_title_to" and "blurb_from"/"blurb_to": changed only while they still
+  -- read exactly "from" (coordinator, 27 Dec 2026: ਗਾਉਣ ਵਾਲੀ ਕੁੜੀ had an English blurb and chapter title).
+  if order_given ->> 'chapter_title_to' is not null then
+    update public.chapters set
+      draft_title = case when chapters.draft_title = order_given ->> 'chapter_title_from' then order_given ->> 'chapter_title_to' else chapters.draft_title end,
+      published_title = case when chapters.published_title = order_given ->> 'chapter_title_from' then order_given ->> 'chapter_title_to' else chapters.published_title end
+    where chapters.story_id = target.id and order_given ->> 'chapter_title_from' in (chapters.draft_title, chapters.published_title)
+      and chapters.deleted_at is null;
+  end if;
+  if order_given ->> 'blurb_to' is not null then
+    update public.stories set blurb = order_given ->> 'blurb_to'
+    where stories.id = target.id and stories.blurb = order_given ->> 'blurb_from';
+  end if;
   if new_title is not null then
     update public.chapters set draft_title = case when chapters.draft_title = order_given ->> 'title' then new_title else chapters.draft_title end,
       published_title = case when chapters.published_title = order_given ->> 'title' then new_title else chapters.published_title end
@@ -1310,9 +1327,10 @@ begin
   insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
   values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
     'Translation under an open license shown with its translator and license (S1-E5-40): ' || (order_given ->> 'reason'),
-    jsonb_build_object('classic_works', before_row, 'hidden_in_countries', to_jsonb(before_hidden), 'title', target.title),
+    jsonb_build_object('classic_works', before_row, 'hidden_in_countries', to_jsonb(before_hidden), 'title', target.title, 'blurb', target.blurb),
     jsonb_build_object('classic_works', (select to_jsonb(classic_works) from public.classic_works where classic_works.story_id = target.id),
-      'hidden_in_countries', to_jsonb(countries), 'title', coalesce(new_title, target.title)));
+      'hidden_in_countries', to_jsonb(countries), 'title', coalesce(new_title, target.title),
+      'blurb', (select stories.blurb from public.stories where stories.id = target.id)));
   return 'shown (' || coalesce(translator, 'no translator') || ', ' || licence || ', hidden in ' || cardinality(countries) || ' countries)';
 end;
 $olshow$;

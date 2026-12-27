@@ -2,7 +2,8 @@
 -- psql <local url> -q -f scripts/classics/tests/open-licence-show-test.sql ; everything is rolled back.
 -- Expected: 1 shown (translator, open_licence, the 3.0 link, countries set, title and chapter renamed);
 -- 2 a second run answers "already shown"; 3 an NC link, 4 an ND link, 5 no translator with CC BY-SA,
--- 6 a wrong source: refused; 7 the audit row holds before and after; 8 rating and blurb unchanged.
+-- 6 a wrong source: refused; 7 the audit row holds before and after; 8 rating and blurb unchanged;
+-- 9 blurb and chapter title changed from their exact old text, then "already shown".
 \set ON_ERROR_STOP off
 begin;
 -- 0: main's schema for S1-E5-40, only if missing
@@ -78,4 +79,22 @@ from audit_log where target_id = (select id::text from t) and reason like 'Trans
 -- 8: rating and blurb unchanged
 select case when s.rating is not distinct from (select rating from t) and s.blurb is not distinct from (select blurb from t) then 'ok' else 'FAIL' end as test_8
 from stories s where s.id = (select id from t);
+-- 9: blurb and chapter title changed only from their exact old text
+create temp table t2 as select s.id, s.title, s.language_code, w.source_url, s.blurb
+from stories s join classic_works w on w.story_id = s.id
+where s.deleted_at is null and s.id <> (select id from t) and s.blurb is not null
+  and exists (select 1 from chapters c where c.story_id = s.id and c.deleted_at is null) limit 1;
+update chapters set draft_title = 'The Chorus Girl', published_title = 'The Chorus Girl'
+where id = (select id from chapters where story_id = (select id from t2) order by position limit 1);
+select pg_temp.open_licence_show(jsonb_build_object('id','y','source_url',(select source_url from t2),'title',(select title from t2),
+  'language',(select language_code from t2),'translator_name','ਚਰਨ ਗਿੱਲ','licence_url','https://creativecommons.org/licenses/by-sa/3.0/',
+  'countries','[]'::jsonb,'chapter_title_from','The Chorus Girl','chapter_title_to','ਗਾਉਣ ਵਾਲੀ ਕੁੜੀ',
+  'blurb_from',(select blurb from t2),'blurb_to','ਨਵਾਂ ਬਲਰਬ।','reason','test'));
+select case when s.blurb = 'ਨਵਾਂ ਬਲਰਬ।' and exists (select 1 from chapters c where c.story_id = s.id and c.published_title = 'ਗਾਉਣ ਵਾਲੀ ਕੁੜੀ')
+  and not exists (select 1 from chapters c where c.story_id = s.id and c.published_title = 'The Chorus Girl') then 'ok' else 'FAIL' end as test_9
+from stories s where s.id = (select id from t2);
+select pg_temp.open_licence_show(jsonb_build_object('id','y','source_url',(select source_url from t2),'title',(select title from t2),
+  'language',(select language_code from t2),'translator_name','ਚਰਨ ਗਿੱਲ','licence_url','https://creativecommons.org/licenses/by-sa/3.0/',
+  'countries','[]'::jsonb,'chapter_title_from','The Chorus Girl','chapter_title_to','ਗਾਉਣ ਵਾਲੀ ਕੁੜੀ',
+  'blurb_from',(select blurb from t2),'blurb_to','ਨਵਾਂ ਬਲਰਬ।','reason','test')) as test_9b_already;
 rollback;
