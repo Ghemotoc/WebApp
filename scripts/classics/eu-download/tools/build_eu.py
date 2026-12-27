@@ -373,7 +373,9 @@ CUT_FROM = {
 def trim_ends(work_id, chapters):
     """Apply DROP_CHAPTERS, DROP_BETWEEN, START_AT, RETYPESET and CUT_FROM for one work, and drop
     footnote marks; each entry was checked by hand in the CONTENT thread."""
-    chapters = [(title, FOOTNOTE_MARK.sub("", body)) for title, body in chapters
+    # An author's note kept by convert_ws carries a word joiner inside its mark ("[\u2060" + "1]"), so the
+    # mark survives this step; the joiner goes right after (27 Dec 2026).
+    chapters = [(title, FOOTNOTE_MARK.sub("", body).replace("\u2060", "")) for title, body in chapters
                 if title not in DROP_CHAPTERS.get(work_id, set())]
     if work_id in DROP_BETWEEN:
         first, last = DROP_BETWEEN[work_id]

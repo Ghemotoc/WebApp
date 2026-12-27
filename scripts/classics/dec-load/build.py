@@ -64,7 +64,7 @@ def ws_chapters(work_dir, host, page, title, language):
         raise Dropped("a page did not render on Wikisource")
     if any(build_eu.EDITIONS_PAGE.search(body) for _, body in chapters):
         raise Dropped("Wikisource page lists editions, not the work")
-    chapters = [(t, build_eu.FOOTNOTE_MARK.sub("", b)) for t, b in chapters]
+    chapters = [(t, build_eu.FOOTNOTE_MARK.sub("", b).replace("\u2060", "")) for t, b in chapters]  # kept author's notes: see convert_ws
     chapters = [(t[:120], build_eu.safe_text(b)) for t, b in chapters if b.strip()]
     if not chapters:
         raise Dropped("no text came out of the Wikisource page")

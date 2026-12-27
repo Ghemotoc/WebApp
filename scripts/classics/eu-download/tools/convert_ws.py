@@ -214,8 +214,56 @@ def drop_editing_notes(soup):
         if "Editionsrichtlinien" in table.get_text(" "):
             table.decompose()
 
+# A footnote the page itself marks as the author's own ("Прим. автора", "Note de l'auteur",
+# "Anmerkung des Verfassers"...) stays with the text: our rule is that the author's notes stay
+# (coordinator, 27 Dec 2026). Every other footnote (an editor's, a translator's, a volunteer's,
+# or one with no sign of who wrote it) still goes: in doubt a note stays out.
+AUTHOR_NOTE = re.compile(
+    r"прим(ечание|еч)?\.?\s*(автора|авт\.?)(?!\w)|авторское примечание|примітка автора|прим\.\s*авт|"
+    r"note de l['’]auteur|\(\s*n\.\s*d\.\s*a\.\s*\)|author['’]s note|nota (del|dell['’]) ?autore|nota del autor|"
+    r"nota do autor|nota autorului|anm(erkung)?\.?\s*d(es)?\.?\s*(verf(assers)?|autors|dichters)\b|forfatterens anm|"
+    r"författarens anm|przyp(is)?\.?\s*aut(ora)?\b|uwaga autora|noot van de (schrijver|auteur)|σημείωση του συγγραφέα|"
+    r"作者(原)?注|著者注", re.I)
+NOTES_LOG = []  # (kept, note text) for every footnote seen: the build reports what was kept and left out
+
+
+def keep_author_footnotes(soup):
+    """Put the author's own footnotes back: the mark stays in the text as "[1]" and the note
+    follows the paragraph that carries it, as "[1] text" (the decnotes layout, 25 Dec 2026). The mark
+    carries a word joiner until build_eu has dropped the other marks, so it is not taken for one."""
+    notes = {}
+    for li in soup.select("ol.references > li[id]"):
+        text_node = li.select_one(".reference-text") or li
+        notes[li["id"]] = text_node
+    if not notes:
+        return
+    number = 0
+    for sup in soup.select("sup.reference"):
+        link = sup.find("a", href=True)
+        target = link["href"].split("#", 1)[-1] if link else ""
+        note = notes.get(target)
+        if note is None:
+            continue
+        text = " ".join(note.get_text(" ").split())
+        kept = bool(AUTHOR_NOTE.search(text) or AUTHOR_NOTE.search(sup.get_text(" ")))
+        NOTES_LOG.append((kept, text))
+        if not kept:
+            continue
+        number += 1
+        block = sup.find_parent(["p", "dd", "li"]) or sup.find_parent(class_="poem") or sup.parent
+        sup.replace_with(NavigableString(f"[\u2060{number}]"))
+        paragraph = soup.new_tag("p")
+        paragraph.string = f"[\u2060{number}] {text}"
+        anchor = block
+        while anchor.next_sibling is not None and getattr(anchor.next_sibling, "get", lambda *_: None)("data-author-note"):
+            anchor = anchor.next_sibling
+        paragraph["data-author-note"] = "1"
+        anchor.insert_after(paragraph)
+
+
 def clean(html):
     soup = BeautifulSoup(html, "lxml")
+    keep_author_footnotes(soup)
     drop_editing_notes(soup)
     drop_hidden_text(soup)
     join_drop_initials(soup)
