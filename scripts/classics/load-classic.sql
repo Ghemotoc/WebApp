@@ -503,6 +503,20 @@ begin
       where classic_works.story_id = saved_story_id and classic_works.translator_name = work ->> 'clear_translator_name';
       repaired := repaired + 1;
     end if;
+    -- "source_title_from" and "source_title_to": the source note readers see under the book, changed
+    -- only while it still reads exactly "from", so a note staff wrote stays (coordinator, 27 Dec 2026:
+    -- a CC BY-SA translation must name its translator and licence, as When God Is Born now does).
+    if work ->> 'source_title_to' is not null and exists (select 1 from public.classic_works
+         where classic_works.story_id = saved_story_id and classic_works.source_title = work ->> 'source_title_from') then
+      insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+      select owner_id, 'classics.work_saved', 'classic_works', saved_story_id::text, classics_id,
+        'Source note corrected: the licence asks for the translator and the licence (27 Dec 2026)',
+        jsonb_build_object('source_title', classic_works.source_title), jsonb_build_object('source_title', work ->> 'source_title_to')
+      from public.classic_works where classic_works.story_id = saved_story_id;
+      update public.classic_works set source_title = work ->> 'source_title_to'
+      where classic_works.story_id = saved_story_id and classic_works.source_title = work ->> 'source_title_from';
+      repaired := repaired + 1;
+    end if;
     return clean_title || case when repaired > 0 then ': label corrected' else ': label already right' end;
   end if;
   -- A work with "flags_only": true (and "details_only": true) saves only its historical-document
