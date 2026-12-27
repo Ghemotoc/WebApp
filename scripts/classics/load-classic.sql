@@ -1237,6 +1237,100 @@ begin
 end;
 $unclearanswer$;
 
+-- OPEN-LICENCE-SHOW (27 Dec 2026, after S1-E5-40): a translation hidden everywhere because its
+-- translator's rights were unclear, now shown because the translator gave it under an open license.
+-- Found by its exact source (classic_works.source_url), title and language; exactly one live classic
+-- must match. Only a CC BY, CC BY-SA or CC0 link from creativecommons.org (no NC, no ND); BY and BY-SA
+-- need the translator's name as the source writes it. One update sets translator, rights and link
+-- together (classic_works_open_licence_has_link), the countries become the order's list (from the
+-- author table), and "new_title" may correct the title and the chapter of the same title. Rating and
+-- blurb stay. The audit row keeps the values before and after; a second run answers "already shown".
+create or replace function pg_temp.open_licence_show_answer(order_given jsonb) returns text
+language plpgsql as $olshow$
+declare
+  owner_id uuid;
+  target public.stories;
+  matches integer;
+  licence text := btrim(coalesce(order_given ->> 'licence_url', ''));
+  translator text := nullif(btrim(coalesce(order_given ->> 'translator_name', '')), '');
+  countries text[];
+  new_title text := nullif(btrim(coalesce(order_given ->> 'new_title', '')), '');
+  before_row jsonb;
+  before_hidden text[];
+begin
+  if order_given ->> 'source_url' is null or order_given ->> 'title' is null or order_given ->> 'language' is null
+     or jsonb_typeof(order_given -> 'countries') is distinct from 'array'
+     or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'open_licence_show needs source_url, title, language, licence_url, countries (a list, may be empty) and reason';
+  end if;
+  if licence !~ '^https://creativecommons\.org/licenses/(by|by-sa)/[1-4]\.[0-9]/([a-z]{2}/)?$'
+     and licence <> 'https://creativecommons.org/publicdomain/zero/1.0/' then
+    return 'NOT shown, the license link is not CC BY, CC BY-SA or CC0 from creativecommons.org: ' || licence;
+  end if;
+  if translator is null and licence <> 'https://creativecommons.org/publicdomain/zero/1.0/' then
+    return 'NOT shown, CC BY and CC BY-SA need the translator''s name';
+  end if;
+  countries := array(select jsonb_array_elements_text(order_given -> 'countries'));
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  if owner_id is null then
+    raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
+  end if;
+  select count(*) into matches from public.stories join public.classic_works on classic_works.story_id = stories.id
+  where classic_works.source_url = order_given ->> 'source_url'
+    and stories.title in (order_given ->> 'title', coalesce(new_title, order_given ->> 'title'))
+    and stories.language_code = order_given ->> 'language' and stories.deleted_at is null;
+  if matches <> 1 then
+    return 'NOT shown, ' || matches || ' live classics have this source, title and language';
+  end if;
+  select stories.* into target from public.stories join public.classic_works on classic_works.story_id = stories.id
+  where classic_works.source_url = order_given ->> 'source_url'
+    and stories.title in (order_given ->> 'title', coalesce(new_title, order_given ->> 'title'))
+    and stories.language_code = order_given ->> 'language' and stories.deleted_at is null;
+  select to_jsonb(classic_works) into before_row from public.classic_works where classic_works.story_id = target.id;
+  before_hidden := coalesce(target.hidden_in_countries, '{}');
+  if before_row ->> 'translation_rights' = 'open_licence' and before_row ->> 'translation_licence_url' = licence
+     and before_row ->> 'translator_name' is not distinct from translator
+     and target.title = coalesce(new_title, order_given ->> 'title')
+     and before_hidden @> countries and countries @> before_hidden then
+    return 'already shown';
+  end if;
+  update public.classic_works set translator_name = translator, translator_died_year = null,
+    translation_rights = 'open_licence', translation_licence_url = licence
+  where classic_works.story_id = target.id;
+  update public.stories set hidden_in_countries = countries,
+    title = coalesce(new_title, stories.title)
+  where stories.id = target.id;
+  if new_title is not null then
+    update public.chapters set draft_title = case when chapters.draft_title = order_given ->> 'title' then new_title else chapters.draft_title end,
+      published_title = case when chapters.published_title = order_given ->> 'title' then new_title else chapters.published_title end
+    where chapters.story_id = target.id and order_given ->> 'title' in (chapters.draft_title, chapters.published_title)
+      and chapters.deleted_at is null;
+  end if;
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+  values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
+    'Translation under an open license shown with its translator and license (S1-E5-40): ' || (order_given ->> 'reason'),
+    jsonb_build_object('classic_works', before_row, 'hidden_in_countries', to_jsonb(before_hidden), 'title', target.title),
+    jsonb_build_object('classic_works', (select to_jsonb(classic_works) from public.classic_works where classic_works.story_id = target.id),
+      'hidden_in_countries', to_jsonb(countries), 'title', coalesce(new_title, target.title)));
+  return 'shown (' || coalesce(translator, 'no translator') || ', ' || licence || ', hidden in ' || cardinality(countries) || ' countries)';
+end;
+$olshow$;
+
+create or replace function pg_temp.open_licence_show(order_given jsonb) returns text
+language plpgsql as $olshowanswer$
+declare
+  answer text := coalesce(order_given ->> 'id', order_given ->> 'source_url') || ' (' || coalesce(order_given ->> 'title', '') || '): '
+    || pg_temp.open_licence_show_answer(order_given);
+begin
+  if answer like '%: NOT %' then
+    raise exception 'open_licence_show refused: %', answer;
+  end if;
+  raise notice 'open_licence_show: %', answer;
+  return answer;
+end;
+$olshowanswer$;
+
 -- A loaded classic's rating, corrected by its web address (23 Dec 2026): the loader keeps a loaded
 -- book's settings, so a pack line names the book and both ratings:
 -- {"rating_by_address": {"slug": "<address>", "title": "<its title>", "from": "16_plus", "to": "13_plus",

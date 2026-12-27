@@ -23,7 +23,8 @@ is not a work: it corrects an author (pg_temp.fix_classic_author). A line {"copy
 keep, wrong_translator, reason}} hides, unhides or deletes a wrong copy named by its address
 (pg_temp.copy_by_address). A line {"unclear_translator": {slug, id, title, language, all_countries,
 reason}} deletes a translation whose translator can't be told, hidden in every country and with no
-member data (pg_temp.unclear_translator; at most 20 in a pack). A line {"rating_by_address": {slug, title, from,
+member data (pg_temp.unclear_translator; at most 20 in a pack). A line {"open_licence_show": {id, source_url, title, language, translator_name,
+licence_url, countries, new_title?, reason}} shows a hidden translation under its open license (pg_temp.open_licence_show). A line {"rating_by_address": {slug, title, from,
 to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
@@ -369,6 +370,18 @@ def main(arguments):
                 raise ValueError("unclear_translator: at most 20 deletions in one pack")
             payload = json.dumps(order, ensure_ascii=False)
             calls.append((order.get("slug") or order["id"], f"select pg_temp.unclear_translator({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A hidden translation shown under its open license ({"open_licence_show": {...}};
+        # OPEN-LICENCE-SHOW, 27 Dec 2026): exact source_url, title and language, a CC link and the countries.
+        if "open_licence_show" in work:
+            order = work["open_licence_show"]
+            missing = [key for key in ("id", "source_url", "title", "language", "licence_url", "reason") if not order.get(key)]
+            if not isinstance(order.get("countries"), list):
+                missing.append("countries (a list, may be empty)")
+            if missing:
+                raise ValueError(f"open_licence_show {order.get('id')}: missing {missing}")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append((order["id"], f"select pg_temp.open_licence_show({dollar_quote(payload)}::jsonb);\n"))
             continue
         # A loaded classic's rating corrected by its address ({"rating_by_address": {...}}, 23 Dec 2026).
         if "rating_by_address" in work:
