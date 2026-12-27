@@ -1099,8 +1099,10 @@ $byanswer$;
 --   "language": "<code>", "all_countries": ["AD", ...], "reason": "..."}}
 -- deletes the book only when all of these hold: the address holds a classic with that exact title
 -- and language; it is hidden in every country the line lists (the builder sends the library's
--- whole country list); and no member has it on a shelf, a reading list or a follow, has liked it
--- or one of its chapters, has a reading place in it, or has commented on it. A refusal names the
+-- whole country list); no member has it on a shelf, a reading list or a follow, has liked it or one
+-- of its chapters, has a reading place in it, has thanked, opened it in a class, made a quote card
+-- or commented on it; and it has no moderation case and no copied-work note (Quinn, 27 Dec 2026).
+-- The audit row keeps the whole classic_works row in before_values, so it can be put back. A refusal names the
 -- book only, never a member. It is deleted as Step 1c deletes a book, with an audit row, and a
 -- second run answers "already deleted". A refusal stops the part (one transaction), as
 -- copy_by_address does. The builder allows at most 20 such lines in a pack.
@@ -1111,6 +1113,7 @@ declare
   target public.stories;
   countries text[];
   removed integer;
+  saved_row jsonb;
 begin
   if order_given ->> 'slug' is null or order_given ->> 'title' is null or order_given ->> 'language' is null
      or jsonb_typeof(order_given -> 'all_countries') is distinct from 'array'
@@ -1157,18 +1160,35 @@ begin
      or exists (select 1 from public.chapter_likes join public.chapters on chapters.id = chapter_likes.chapter_id
                 where chapters.story_id = target.id)
      or exists (select 1 from public.comments join public.chapters on chapters.id = comments.chapter_id
+                where chapters.story_id = target.id)
+     or exists (select 1 from public.finished_thanks where finished_thanks.story_id = target.id)
+     or exists (select 1 from public.class_chapter_opens join public.chapters on chapters.id = class_chapter_opens.chapter_id
+                where chapters.story_id = target.id)
+     or exists (select 1 from public.quote_cards join public.chapters on chapters.id = quote_cards.chapter_id
                 where chapters.story_id = target.id) then
-    return 'NOT deleted, a member has saved, followed, liked, read or commented on it';
+    return 'NOT deleted, a member has saved, followed, liked, read, thanked, quoted or commented on it';
   end if;
+  -- Quinn, 27 Dec 2026: a book with a moderation case (on it or one of its chapters) or a copied-work
+  -- note stays too.
+  if exists (select 1 from public.cases where (cases.item_type = 'story' and cases.item_id = target.id)
+               or (cases.item_type = 'chapter' and cases.item_id in (select chapters.id from public.chapters
+                   where chapters.story_id = target.id)))
+     or exists (select 1 from public.copied_work_notes where copied_work_notes.story_id = target.id) then
+    return 'NOT deleted, it has a moderation case or a copied-work note';
+  end if;
+  -- Quinn, 27 Dec 2026: the whole classic_works row goes into before_values first, so the book can be
+  -- put back until the nightly purge erases it (content_purge_days, 30 days).
+  select to_jsonb(classic_works) into saved_row from public.classic_works where classic_works.story_id = target.id;
   update public.stories set deleted_at = now() where stories.id = target.id;
   update public.chapters set deleted_at = now()
   where chapters.story_id = target.id and chapters.deleted_at is null;
   get diagnostics removed = row_count;
   delete from public.classic_works where classic_works.story_id = target.id;
-  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
   values (owner_id, 'classics.deleted', 'stories', target.id::text, public.classics_account_id(),
     'Translation with an unclear translator deleted (hidden in every country, no member data): '
       || (order_given ->> 'reason'),
+    jsonb_build_object('classic_works', saved_row),
     jsonb_build_object('slug', order_given ->> 'slug', 'id', order_given ->> 'id', 'title', order_given ->> 'title'));
   return 'deleted (' || removed || ' chapters)';
 end;
