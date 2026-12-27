@@ -72,13 +72,18 @@ jobs:
           export SITE_URL="${SITE_ORIGIN:-https://${domain:?No siteDomain found in src/config/brand.ts}}/"
           python3 -I scripts/classics/word-check.py --order scripts/classics/status/load-order.txt \
             --state "$RUNNER_TEMP/state.json" --out "$RUNNER_TEMP/word-check.tsv" \
+            --checked "$RUNNER_TEMP/checked-books.tsv" \
             --books "$BOOKS" --rest 2 ${FROM_STORY:+--from-story "$FROM_STORY"}
 
-      # The results: addresses, chapter numbers and counts only, never text.
+      # The results: addresses, chapter numbers and counts only, never text. checked-books.tsv holds
+      # the id and the fingerprint of each book that is word for word equal (S1-E5-31); Actions >
+      # "Mark checked classics" takes that list.
       - name: Keep the results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: word-check-results
-          path: ${{ runner.temp }}/word-check.tsv
+          path: |
+            ${{ runner.temp }}/word-check.tsv
+            ${{ runner.temp }}/checked-books.tsv
           retention-days: 30

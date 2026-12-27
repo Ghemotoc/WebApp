@@ -28298,6 +28298,29 @@ COMMENT ON FUNCTION "public"."classic_authors_remember_old_slug"() IS 'Trigger: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."classic_book_is_whole_here"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Only a chapter with one of these three marks can be closed, so only those are asked about.
+  select not exists (
+    select 1 from public.chapters
+    where chapters.story_id = target_story_id and chapters.status = 'published' and chapters.deleted_at is null
+      and (chapters.own_rating is not null or chapters.translation_of_chapter_id is not null
+        or exists (select 1 from public.moderated_items
+                   where moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id
+                     and moderated_items.restored_at is null))
+      and not public.chapter_is_readable(chapters.id));
+$$;
+
+
+ALTER FUNCTION "public"."classic_book_is_whole_here"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_book_is_whole_here"("target_story_id" "uuid") IS 'Internal: true when the reader may open every published chapter of a book they may open (S1-E5-31).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."classic_cover_colour"("story_id" "uuid") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -28312,6 +28335,149 @@ ALTER FUNCTION "public"."classic_cover_colour"("story_id" "uuid") OWNER TO "post
 
 
 COMMENT ON FUNCTION "public"."classic_cover_colour"("story_id" "uuid") IS 'The solid colour a classic cover takes, one of the twelve new-look colours picked from the story ID so it never changes (NEWLOOK-1b, 4 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_download"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  story public.stories;
+  works public.classic_works;
+  source public.classic_download_sources;
+begin
+  -- Step 1: the switch, then the book as this reader may open it now: country, age, blocks, hidden.
+  if not public.is_feature_enabled('classic_downloads') then
+    return null;
+  end if;
+  select * into story from public.reader_visible_story(story_slug);
+  if not found or story.classic_author_id is null or story.visibility <> 'public' then
+    return null;
+  end if;
+  -- Step 2: the check, the rights, and every chapter open to this reader.
+  if not public.classic_download_is_checked(story.id)
+     or public.classic_download_rights_problem(story.id) is not null
+     or not public.classic_book_is_whole_here(story.id) then
+    return null;
+  end if;
+  -- Step 3: the facts.
+  select * into works from public.classic_works where classic_works.story_id = story.id;
+  select * into source from public.classic_download_sources as sources
+  where sources.id = public.classic_download_source_id(works.source_url);
+  return jsonb_build_object(
+    'version', public.classic_text_stamp(story.id),
+    'page_text', source.page_text,
+    'source_title', case when source.page_text <> 'unnamed' then works.source_title end,
+    'source_url', case when source.page_text <> 'unnamed' then works.source_url end,
+    'licence_name', source.licence_name,
+    'licence_url', source.licence_url,
+    'author', (select jsonb_build_object('name', classic_authors.name, 'is_collection', classic_authors.is_collection)
+               from public.classic_authors where classic_authors.id = story.classic_author_id),
+    'is_translation', works.original_language is distinct from story.language_code,
+    'original_language', works.original_language,
+    'translator_name', works.translator_name,
+    'first_published_year', works.first_published_year);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_download"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_download"("story_slug" "text") IS 'The facts for a classic''s download, or null when this reader may not download it here and now (S1-E5-31).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_download_is_checked"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.classic_download_checks as checks
+    where checks.story_id = target_story_id and checks.is_allowed
+      -- "The same" or "not the same", never "newer than": a clock can't be trusted here.
+      and checks.text_stamp = public.classic_text_stamp(target_story_id));
+$$;
+
+
+ALTER FUNCTION "public"."classic_download_is_checked"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_download_is_checked"("target_story_id" "uuid") IS 'Internal: true while a book passed the word-for-word check and its text hasn''t changed since (S1-E5-31).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_download_rights_problem"("target_story_id" "uuid", "on_day" "date" DEFAULT (("now"() AT TIME ZONE 'Europe/Bucharest'::"text"))::"date") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  story public.stories;
+  works public.classic_works;
+  source public.classic_download_sources;
+  confirmed text[];
+  this_year integer := extract(year from on_day)::integer;
+begin
+  -- Step 1: a live classic with its details. A member's story has neither.
+  select * into story from public.stories where stories.id = target_story_id and stories.deleted_at is null;
+  select * into works from public.classic_works where classic_works.story_id = story.id;
+  if works.story_id is null or story.classic_author_id is null then
+    return 'not_a_classic';
+  end if;
+  confirmed := coalesce((select checks.confirmed_rights from public.classic_download_checks as checks
+                         where checks.story_id = story.id), '{}');
+  -- Step 2: a file would leave the historical document's gate and notes behind.
+  if story.context_note is not null then
+    return 'historical_note';
+  end if;
+  -- Step 3: the source is on the list and allows it.
+  select * into source from public.classic_download_sources as sources
+  where sources.id = public.classic_download_source_id(works.source_url);
+  if source.id is null or source.page_text = 'none' then
+    return 'source';
+  end if;
+  if source.needs_confirmation is not null and not source.needs_confirmation = any (confirmed) then
+    return 'source_unconfirmed';
+  end if;
+  -- Step 4: the people behind the text.
+  return coalesce(
+    public.classic_writer_download_problem(story.id, confirmed, this_year),
+    public.classic_translator_download_problem(story.id, confirmed, this_year));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_download_rights_problem"("target_story_id" "uuid", "on_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_download_rights_problem"("target_story_id" "uuid", "on_day" "date") IS 'Internal: null when a classic''s rights allow a download on that day, else one word for what is in the way (S1-E5-31; Laura, 26 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_download_source_id"("source_url" "text") RETURNS "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  -- Step 1: the address in two parts, the site and the path, without the "?" and "#" parts.
+  with address as (
+    select lower(substring(source_url from '^https://([^/?#:@]+)(?:[/?#]|$)')) as host,
+      lower(coalesce(substring(source_url from '^https://[^/?#]+/([^?#]*)'), '')) as path
+  )
+  -- Step 2: the site itself or a part of it ("ro.wikisource.org"), and whole steps of the path.
+  -- The longest path wins, so one folder can differ from the rest of its site.
+  select sources.id from public.classic_download_sources as sources, address
+  where (address.host = sources.host or right(address.host, length(sources.host) + 1) = '.' || sources.host)
+    and (sources.path_start = '' or starts_with(address.path || '/', sources.path_start || '/'))
+  order by length(sources.path_start) desc, length(sources.host) desc
+  limit 1;
+$_$;
+
+
+ALTER FUNCTION "public"."classic_download_source_id"("source_url" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_download_source_id"("source_url" "text") IS 'Internal: the line of classic_download_sources for a source address, by site and path, or null (S1-E5-31).';
 
 
 
@@ -28516,6 +28682,76 @@ $$;
 ALTER FUNCTION "public"."classic_story_category"("details" "jsonb") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."classic_text_fingerprint"("target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select encode(sha256(convert_to(string_agg(
+      chapters.position || ':' || md5(coalesce(chapters.published_title, '') || chr(10)
+        || coalesce(chapters.published_body, '')),
+      chr(10) order by chapters.position, chapters.id), 'UTF8')), 'hex')
+  from public.chapters
+  where chapters.story_id = target_story_id and chapters.status = 'published' and chapters.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."classic_text_fingerprint"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_text_fingerprint"("target_story_id" "uuid") IS 'Loader only: one hash over the published titles and texts of a book, in order (S1-E5-31).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_text_stamp"("target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select encode(sha256(convert_to(string_agg(
+      chapters.id || ':' || chapters.position || ':' || extract(epoch from chapters.updated_at),
+      chr(10) order by chapters.position, chapters.id)
+      || chr(10) || (select md5(stories.play_cast::text) from public.stories where stories.id = target_story_id),
+    'UTF8')), 'hex')
+  from public.chapters
+  where chapters.story_id = target_story_id and chapters.status = 'published' and chapters.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."classic_text_stamp"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_text_stamp"("target_story_id" "uuid") IS 'Internal: a hash that changes with every change of a published chapter or the cast, without reading the text (S1-E5-31).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_translator_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when works.translation_rights in ('signed_licence', 'made_for_platform') then 'translation'
+    when works.original_language is distinct from stories.language_code
+         and works.translation_rights is distinct from 'public_domain' then 'translation'
+    when 'free_where_readable' = any (confirmed) then null
+    -- Everyone named as translator, collector or editor has been dead for 70 full years.
+    when works.translator_name is not null then
+      case when works.translator_died_year <= this_year - 71 then null else 'translator' end
+    -- A translation that names nobody: we can't work it out, so a person confirms it.
+    when works.original_language is distinct from stories.language_code
+         and not 'translator_rights_ended' = any (confirmed) then 'translator'
+  end
+  from public.stories
+  join public.classic_works as works on works.story_id = stories.id
+  where stories.id = target_story_id;
+$$;
+
+
+ALTER FUNCTION "public"."classic_translator_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_translator_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) IS 'Internal: null when the translator''s rights have clearly run out or there is no translator, else what is unclear (S1-E5-31; Laura, 26 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."classic_upsert_story"("target_story_id" "uuid", "details" "jsonb", "wanted_category_id" "uuid") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -28638,6 +28874,35 @@ ALTER FUNCTION "public"."classic_works_count"("shown_story_ids" "uuid"[]) OWNER 
 
 
 COMMENT ON FUNCTION "public"."classic_works_count"("shown_story_ids" "uuid"[]) IS 'Internal: how many different works these stories are: the different titles in the language that has the most (Oscar, 26 Dec 2026; S1-E5-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_writer_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    -- A checked country list hides the book wherever it isn't free, so readable is enough.
+    when 'free_where_readable' = any (confirmed) then null
+    -- One known writer: dead for 70 full years. No year of death means alive or unknown to us.
+    when not author.is_collection then
+      case when author.died_year <= this_year - 71 then null else 'writer' end
+    -- "Traditional", "Anonymous": old enough, and a known editor or an edition as old.
+    when not (coalesce(works.first_published_year <= this_year - 100, false)
+              or 'ancient_work' = any (confirmed)) then 'old_text'
+    when works.translator_name is null and not 'old_edition' = any (confirmed) then 'old_text'
+  end
+  from public.stories
+  join public.classic_works as works on works.story_id = stories.id
+  join public.classic_authors as author on author.id = stories.classic_author_id
+  where stories.id = target_story_id;
+$$;
+
+
+ALTER FUNCTION "public"."classic_writer_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_writer_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) IS 'Internal: null when the writer''s rights have clearly run out, else what is unclear (S1-E5-31; Laura, 26 Dec 2026).';
 
 
 
@@ -31997,6 +32262,27 @@ ALTER FUNCTION "public"."corrected_search_word"("typed_word" "text") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."corrected_search_word"("typed_word" "text") IS 'Internal: a typed word, or the closest known spelling of it (SEARCH-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."count_classic_downloads"() RETURNS TABLE("source_host" "text", "answer" "text", "books" bigint)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select lower(substring(works.source_url from '^https://([^/?#]+)')),
+    coalesce(public.classic_download_rights_problem(stories.id), 'yes'), count(*)
+  from public.stories
+  join public.classic_works as works on works.story_id = stories.id
+  where stories.deleted_at is null and stories.visibility = 'public' and stories.first_published_at is not null
+  group by 1, 2
+  order by 3 desc, 1, 2;
+$$;
+
+
+ALTER FUNCTION "public"."count_classic_downloads"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."count_classic_downloads"() IS 'Loader only: how many live classics each source has, by what the rights rules say about a download (S1-E5-31).';
 
 
 
@@ -70182,6 +70468,48 @@ COMMENT ON FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_classic_download_check"("target_story_id" "uuid", "checked_fingerprint" "text", "allowed" boolean, "reason" "text" DEFAULT NULL::"text", "confirmed" "text"[] DEFAULT '{}'::"text"[]) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  live_fingerprint text;
+  live_stamp text;
+begin
+  -- Step 1: only a live, public classic.
+  if not exists (
+      select 1 from public.stories
+      join public.classic_works on classic_works.story_id = stories.id
+      where stories.id = target_story_id and stories.deleted_at is null
+        and stories.visibility = 'public' and stories.classic_author_id is not null) then
+    raise exception 'No such public classic.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: the text and its stamp in ONE statement, so both describe the same moment.
+  select public.classic_text_fingerprint(target_story_id), public.classic_text_stamp(target_story_id)
+    into live_fingerprint, live_stamp;
+  if live_fingerprint is null or live_fingerprint is distinct from checked_fingerprint then
+    raise exception 'The text changed since it was checked.'
+      using errcode = 'check_violation', hint = 'text_changed';
+  end if;
+  -- Step 3: one row a book; a newer check replaces the older one.
+  insert into public.classic_download_checks as checks
+    (story_id, text_fingerprint, text_stamp, is_allowed, refusal_reason, confirmed_rights)
+  values (target_story_id, live_fingerprint, live_stamp, allowed, reason, confirmed)
+  on conflict (story_id) do update
+    set text_fingerprint = excluded.text_fingerprint, text_stamp = excluded.text_stamp,
+        is_allowed = excluded.is_allowed, refusal_reason = excluded.refusal_reason,
+        confirmed_rights = excluded.confirmed_rights, checked_at = now();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_classic_download_check"("target_story_id" "uuid", "checked_fingerprint" "text", "allowed" boolean, "reason" "text", "confirmed" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_classic_download_check"("target_story_id" "uuid", "checked_fingerprint" "text", "allowed" boolean, "reason" "text", "confirmed" "text"[]) IS 'Loader only: writes that a classic passed (or failed) the word-for-word check, refusing a text that changed since (S1-E5-31).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -87329,6 +87657,66 @@ COMMENT ON COLUMN "public"."classic_authors"."works_by_hand" IS 'How many differ
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."classic_download_checks" (
+    "story_id" "uuid" NOT NULL,
+    "text_fingerprint" "text" NOT NULL,
+    "text_stamp" "text" NOT NULL,
+    "is_allowed" boolean DEFAULT false NOT NULL,
+    "refusal_reason" "text",
+    "confirmed_rights" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "checked_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "classic_download_checks_confirmed_known" CHECK (("confirmed_rights" <@ ARRAY['public_domain_edition'::"text", 'licence_read'::"text", 'ancient_work'::"text", 'old_edition'::"text", 'free_where_readable'::"text", 'translator_rights_ended'::"text"])),
+    CONSTRAINT "classic_download_checks_reason_known" CHECK (("refusal_reason" = ANY (ARRAY['source'::"text", 'modern_anthem'::"text", 'historical_note'::"text", 'translator_unclear'::"text", 'text_fault'::"text", 'other'::"text"]))),
+    CONSTRAINT "classic_download_checks_reason_when_refused" CHECK (("is_allowed" = ("refusal_reason" IS NULL)))
+);
+
+
+ALTER TABLE "public"."classic_download_checks" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."classic_download_checks" IS 'kind: platform. The classics that passed the word-for-word check, one row a book; no row means no download (S1-E5-31). Written only by the loader, through set_classic_download_check().';
+
+
+
+COMMENT ON COLUMN "public"."classic_download_checks"."confirmed_rights" IS 'What a person confirmed for this book: public_domain_edition (eBible marks this version), licence_read (its licence was read), ancient_work (ancient or medieval, no year known), old_edition (nobody is named and the printed edition is 100 years old or more), free_where_readable (a checked country list hides it wherever it isn''t free), translator_rights_ended (an unnamed translator''s rights have run out).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."classic_download_sources" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "host" "text" NOT NULL,
+    "path_start" "text" DEFAULT ''::"text" NOT NULL,
+    "page_text" "text" NOT NULL,
+    "licence_name" "text",
+    "licence_url" "text",
+    "needs_confirmation" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "classic_download_sources_confirmation_known" CHECK (("needs_confirmation" = ANY (ARRAY['public_domain_edition'::"text", 'licence_read'::"text"]))),
+    CONSTRAINT "classic_download_sources_host_shape" CHECK (("host" ~ '^[a-z0-9-]+(\.[a-z0-9-]+)+$'::"text")),
+    CONSTRAINT "classic_download_sources_licence_when_shared" CHECK ((("page_text" = ANY (ARRAY['cc_by_sa'::"text", 'cc_by'::"text"])) = (("licence_name" IS NOT NULL) AND ("licence_url" IS NOT NULL)))),
+    CONSTRAINT "classic_download_sources_page_text_known" CHECK (("page_text" = ANY (ARRAY['free_source'::"text", 'cc_by_sa'::"text", 'cc_by'::"text", 'unnamed'::"text", 'none'::"text"]))),
+    CONSTRAINT "classic_download_sources_path_shape" CHECK ((("path_start" = "lower"("path_start")) AND ("path_start" !~ '^/|/$'::"text")))
+);
+
+
+ALTER TABLE "public"."classic_download_sources" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."classic_download_sources" IS 'kind: platform. The places classics come from and what each allows in a download; a source that isn''t here allows none (S1-E5-31; Laura, 26 Dec 2026).';
+
+
+
+COMMENT ON COLUMN "public"."classic_download_sources"."page_text" IS 'The words of the publisher''s page: free_source (A), cc_by_sa (B), cc_by (C), unnamed (D: the source is never named in the file) or none (no download).';
+
+
+
+COMMENT ON COLUMN "public"."classic_download_sources"."needs_confirmation" IS 'What must be confirmed for each book (classic_download_checks.confirmed_rights) before this source counts; null for nothing.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."classic_works" (
     "story_id" "uuid" NOT NULL,
     "kind" "public"."classic_kind" NOT NULL,
@@ -91129,6 +91517,21 @@ ALTER TABLE ONLY "public"."classic_authors"
 
 
 
+ALTER TABLE ONLY "public"."classic_download_checks"
+    ADD CONSTRAINT "classic_download_checks_pkey" PRIMARY KEY ("story_id");
+
+
+
+ALTER TABLE ONLY "public"."classic_download_sources"
+    ADD CONSTRAINT "classic_download_sources_once" UNIQUE ("host", "path_start");
+
+
+
+ALTER TABLE ONLY "public"."classic_download_sources"
+    ADD CONSTRAINT "classic_download_sources_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."classic_works"
     ADD CONSTRAINT "classic_works_pkey" PRIMARY KEY ("story_id");
 
@@ -94599,6 +95002,14 @@ CREATE OR REPLACE TRIGGER "classic_authors_remember_old_slug" AFTER UPDATE ON "p
 
 
 CREATE OR REPLACE TRIGGER "classic_authors_set_updated_at" BEFORE UPDATE ON "public"."classic_authors" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "classic_download_checks_set_updated_at" BEFORE UPDATE ON "public"."classic_download_checks" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "classic_download_sources_set_updated_at" BEFORE UPDATE ON "public"."classic_download_sources" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -98951,6 +99362,28 @@ ALTER TABLE "public"."classic_authors" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "classic_authors_select_everyone" ON "public"."classic_authors" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+ALTER TABLE "public"."classic_download_checks" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "classic_download_checks_select_staff" ON "public"."classic_download_checks" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('classics'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "classic_download_checks_select_staff" ON "public"."classic_download_checks" IS 'Allows staff with the Classics area to read which classics passed the check (S1-E5-31).';
+
+
+
+ALTER TABLE "public"."classic_download_sources" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "classic_download_sources_select_staff" ON "public"."classic_download_sources" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('classics'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "classic_download_sources_select_staff" ON "public"."classic_download_sources" IS 'Allows staff with the Classics area to read which sources allow a download (S1-E5-31).';
 
 
 
@@ -104614,7 +105047,29 @@ REVOKE ALL ON FUNCTION "public"."classic_authors_remember_old_slug"() FROM PUBLI
 
 
 
+REVOKE ALL ON FUNCTION "public"."classic_book_is_whole_here"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."classic_cover_colour"("story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_download"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."classic_download"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."classic_download"("story_slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_download_is_checked"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_download_rights_problem"("target_story_id" "uuid", "on_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_download_source_id"("source_url" "text") FROM PUBLIC;
 
 
 
@@ -104646,6 +105101,18 @@ REVOKE ALL ON FUNCTION "public"."classic_story_category"("details" "jsonb") FROM
 
 
 
+REVOKE ALL ON FUNCTION "public"."classic_text_fingerprint"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_text_stamp"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_translator_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."classic_upsert_story"("target_story_id" "uuid", "details" "jsonb", "wanted_category_id" "uuid") FROM PUBLIC;
 
 
@@ -104659,6 +105126,10 @@ REVOKE ALL ON FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid"
 
 
 REVOKE ALL ON FUNCTION "public"."classic_works_count"("shown_story_ids" "uuid"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_writer_download_problem"("target_story_id" "uuid", "confirmed" "text"[], "this_year" integer) FROM PUBLIC;
 
 
 
@@ -105138,6 +105609,10 @@ REVOKE ALL ON FUNCTION "public"."copy_moderation"("old_item_id" "uuid", "new_ite
 
 
 REVOKE ALL ON FUNCTION "public"."corrected_search_word"("typed_word" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."count_classic_downloads"() FROM PUBLIC;
 
 
 
@@ -110348,6 +110823,10 @@ REVOKE ALL ON FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uu
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_classic_download_check"("target_story_id" "uuid", "checked_fingerprint" "text", "allowed" boolean, "reason" "text", "confirmed" "text"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) TO "authenticated";
 
@@ -112751,6 +113230,16 @@ GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_author_tot
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_authors" TO "service_role";
 GRANT SELECT ON TABLE "public"."classic_authors" TO "anon";
 GRANT SELECT ON TABLE "public"."classic_authors" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_download_checks" TO "service_role";
+GRANT SELECT ON TABLE "public"."classic_download_checks" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_download_sources" TO "service_role";
+GRANT SELECT ON TABLE "public"."classic_download_sources" TO "authenticated";
 
 
 

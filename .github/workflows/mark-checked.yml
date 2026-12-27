@@ -1,0 +1,73 @@
+# Marks the classics that passed the word-for-word check, so readers may download them (S1-E5-31,
+# 27 Dec 2026), or counts how many books each source would open.
+#
+# What it is for: Actions > "Word check classics" lists the books that are word for word equal to
+# their source (checked-books.tsv). Charlie (CLASSICS) puts that list on the branch as
+# scripts/classics/status/checked-books.tsv, and this workflow writes one row a book through
+# public.set_classic_download_check(). It changes no text. Nothing opens by it alone: the switch
+# classic_downloads stays off until Laura (LEGAL) has said yes to the list of sources.
+# Who starts it: a person, never on its own, and never beside a load or a release. The shared run
+# group keeps it away from loads. What it needs: the loader's secret, CLASSICS_DATABASE_URL.
+name: Mark checked classics
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type MARK to mark the checked books, or COUNT to only count what each source allows (reads, writes nothing)'
+        required: true
+        default: ''
+      from_line:
+        description: 'Carry on from this line of the list (from the last run), or 1 for the start'
+        required: false
+        default: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  mark:
+    name: Mark the checked classics
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: load-classics
+      cancel-in-progress: false
+    steps:
+      - name: Check the confirmation, the line and the secret
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          FROM_LINE: ${{ inputs.from_line }}
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: |
+          [ "$CONFIRM" = "MARK" ] || [ "$CONFIRM" = "COUNT" ] || { echo "Type MARK or COUNT in the confirm box." >&2; exit 1; }
+          echo "$FROM_LINE" | grep -Eq '^[1-9][0-9]{0,5}$' || { echo "from_line must be a whole number from 1." >&2; exit 1; }
+          [ -n "$DATABASE_URL" ] || { echo "Add the CLASSICS_DATABASE_URL secret first." >&2; exit 1; }
+
+      - uses: actions/checkout@v5
+
+      - name: Make sure psql is installed
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+
+      # Numbers only: the site, what the rules answer and how many books.
+      - name: Count what each source allows
+        if: inputs.confirm == 'COUNT'
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: |
+          psql "$DATABASE_URL" --no-psqlrc -X -q -v ON_ERROR_STOP=1 -v VERBOSITY=sqlstate \
+            -c "begin transaction read only" -c "set local statement_timeout = '60s'" \
+            -c "select * from public.count_classic_downloads()" -c "commit" \
+            2>/dev/null || { echo "The count failed. The database's message is not shown." >&2; exit 1; }
+
+      - name: Mark the checked books
+        if: inputs.confirm == 'MARK'
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
+          FROM_LINE: ${{ inputs.from_line }}
+        run: |
+          domain=$(sed -nE "s/^ *siteDomain: '([^']+)',$/\1/p" src/config/brand.ts)
+          export SITE_URL="${SITE_ORIGIN:-https://${domain:?No siteDomain found in src/config/brand.ts}}/"
+          python3 -I scripts/classics/mark-checked.py --list scripts/classics/status/checked-books.tsv \
+            --from-line "$FROM_LINE"

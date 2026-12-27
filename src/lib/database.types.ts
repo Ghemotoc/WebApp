@@ -3339,6 +3339,80 @@ export type Database = {
           },
         ];
       };
+      classic_download_checks: {
+        Row: {
+          checked_at: string;
+          confirmed_rights: string[];
+          created_at: string;
+          is_allowed: boolean;
+          refusal_reason: string | null;
+          story_id: string;
+          text_fingerprint: string;
+          text_stamp: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          checked_at?: string;
+          confirmed_rights?: string[];
+          created_at?: string;
+          is_allowed?: boolean;
+          refusal_reason?: string | null;
+          story_id: string;
+          text_fingerprint: string;
+          text_stamp: string;
+          updated_at?: string;
+        };
+        Update: {
+          checked_at?: string;
+          confirmed_rights?: string[];
+          created_at?: string;
+          is_allowed?: boolean;
+          refusal_reason?: string | null;
+          story_id?: string;
+          text_fingerprint?: string;
+          text_stamp?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      classic_download_sources: {
+        Row: {
+          created_at: string;
+          host: string;
+          id: string;
+          licence_name: string | null;
+          licence_url: string | null;
+          needs_confirmation: string | null;
+          page_text: string;
+          path_start: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          host: string;
+          id?: string;
+          licence_name?: string | null;
+          licence_url?: string | null;
+          needs_confirmation?: string | null;
+          page_text: string;
+          path_start?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          host?: string;
+          id?: string;
+          licence_name?: string | null;
+          licence_url?: string | null;
+          needs_confirmation?: string | null;
+          page_text?: string;
+          path_start?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       classic_works: {
         Row: {
           added_by_user_id: string;
@@ -17452,7 +17526,15 @@ export type Database = {
         }[];
       };
       classic_authors_dying_in: { Args: { died: number }; Returns: Json };
+      classic_book_is_whole_here: { Args: { target_story_id: string }; Returns: boolean };
       classic_cover_colour: { Args: { story_id: string }; Returns: string };
+      classic_download: { Args: { story_slug: string }; Returns: Json };
+      classic_download_is_checked: { Args: { target_story_id: string }; Returns: boolean };
+      classic_download_rights_problem: {
+        Args: { on_day?: string; target_story_id: string };
+        Returns: string;
+      };
+      classic_download_source_id: { Args: { source_url: string }; Returns: string };
       classic_edition_details: {
         Args: { details: Json; edition_id: string; first_edition_id: string };
         Returns: Json;
@@ -17477,6 +17559,12 @@ export type Database = {
       };
       classic_source_title: { Args: { source_link: string }; Returns: string };
       classic_story_category: { Args: { details: Json }; Returns: string };
+      classic_text_fingerprint: { Args: { target_story_id: string }; Returns: string };
+      classic_text_stamp: { Args: { target_story_id: string }; Returns: string };
+      classic_translator_download_problem: {
+        Args: { confirmed: string[]; target_story_id: string; this_year: number };
+        Returns: string;
+      };
       classic_upsert_story: {
         Args: { details: Json; target_story_id: string; wanted_category_id: string };
         Returns: string;
@@ -17484,6 +17572,10 @@ export type Database = {
       classic_work_json: { Args: { target_story_id: string }; Returns: Json };
       classic_work_kind_group: { Args: { work_story_id: string }; Returns: string };
       classic_works_count: { Args: { shown_story_ids: string[] }; Returns: number };
+      classic_writer_download_problem: {
+        Args: { confirmed: string[]; target_story_id: string; this_year: number };
+        Returns: string;
+      };
       classics_account_id: { Args: Record<PropertyKey, never>; Returns: string };
       clean_bible_tags: { Args: { raw_tags: Json }; Returns: string[] };
       clean_certificate_code: { Args: { typed: string }; Returns: string };
@@ -17896,6 +17988,14 @@ export type Database = {
       cookbook_print: { Args: { story_slug: string }; Returns: Json };
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
+      count_classic_downloads: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          answer: string;
+          books: number;
+          source_host: string;
+        }[];
+      };
       count_links: { Args: { body: string }; Returns: number };
       count_missing_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
       count_platform_sizes: { Args: Record<PropertyKey, never>; Returns: number };
@@ -22455,6 +22555,16 @@ export type Database = {
       set_classic_cover_colour: {
         Args: { colour: string; target_story_id: string };
         Returns: boolean;
+      };
+      set_classic_download_check: {
+        Args: {
+          allowed: boolean;
+          checked_fingerprint: string;
+          confirmed?: string[];
+          reason?: string;
+          target_story_id: string;
+        };
+        Returns: undefined;
       };
       set_forum_thread_due_date: {
         Args: { due: string; target_thread_id: string };
