@@ -25498,3 +25498,8 @@
 {"id": "ru-dec-bf7e77f826", "author": "Alexander Pushkin", "title": "Гавриилиада", "genres": ["narrative_poetry", "satire", "humorous_poetry"], "tags": ["desire", "faith", "humour", "19th century"]}
 {"id": "zh-dec-295f305641", "author": "Lu Xun", "title": "彷徨", "genres": ["short_stories", "literary_fiction"], "tags": ["loneliness", "social class", "women's lives", "melancholy", "20th century"]}
 {"id": "zh-dec-845f623f23", "author": "Lu Xun", "title": "朝花夕拾", "genres": ["memoir", "personal_essays"], "tags": ["childhood", "memory", "education", "family", "20th century"]}
+{"id": "de-the-people-of-seldwyla", "author": "Gottfried Keller", "title": "Die Leute von Seldwyla", "genres": ["short_stories", "literary_fiction", "humorous_fiction"], "tags": ["city life", "social class", "morality", "humour", "19th century"]}
+{"id": "fr-the-characters", "author": "Jean de La Bruyère", "title": "Les Caractères", "genres": ["literary_essays", "philosophy", "satire"], "tags": ["morality", "power", "social class", "ambition", "17th century"]}
+{"id": "it-the-tale-of-tales-pentamerone", "author": "Giambattista Basile", "title": "Lo cunto de li cunti", "genres": ["fairy_tales", "folklore", "short_stories"], "tags": ["magic", "folk tradition", "legend", "humour", "17th century"]}
+{"id": "nl-pallieter", "author": "Felix Timmermans", "title": "Pallieter", "genres": ["literary_fiction"], "tags": ["nature", "rural life", "seasons", "love", "20th century"]}
+{"id": "pt-the-nobles-of-the-moorish-house", "author": "Júlio Dinis", "title": "Os Fidalgos da Casa Mourisca", "genres": ["literary_fiction", "romance", "family_saga"], "tags": ["family", "rural life", "social class", "love", "19th century"]}
