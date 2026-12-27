@@ -33,7 +33,10 @@ last pack that gave it chapters wins. A live book is matched by its title and la
 several works share them, the one whose chapters match wins, else the closest.
 
 Usage: python3 -I scripts/classics/word-check.py --order <load-order.txt> --state <state.json>
-         --out <results.tsv> [--books 100] [--rest 2] [--from-story <book id>]
+         --out <results.tsv> [--checked <checked-books.tsv>] [--books 100] [--rest 2] [--from-story <book id>]
+With --checked it also writes one line for each book whose every chapter is equal: the book's id and
+its fingerprint, a hash worked out from the md5s it just compared (S1-E5-31). No extra query. The
+list is what mark-checked.py takes, so that readers may download those books.
 Environment: DATABASE_URL (required, never printed), SITE_URL (the home page for the stop rule;
 leave out only for a local test database).
 A chapter that stops being public or published between the two reads is "changed during the check".
@@ -103,6 +106,19 @@ def clean_body(body, language):
 
 def md5(title, body):
     return hashlib.md5((title + "\n" + body).encode("utf-8")).digest()
+
+
+def book_fingerprint(chapters):
+    """public.classic_text_fingerprint(), from the md5s that were compared: one line a chapter,
+    "<position>:<md5>", in order, joined by a line feed, then SHA-256. chapters: {position: md5 bytes}."""
+    return hashlib.sha256("\n".join(f"{p}:{chapters[p].hex()}" for p in sorted(chapters)).encode("utf-8")).hexdigest()
+
+
+def note_checked_book(checked_file, story_id, chapters, results):
+    """One line for a book whose every chapter is equal; nothing for any other book."""
+    if checked_file and results and set(results) == {"equal"}:
+        with open(checked_file, "a", encoding="utf-8") as checked:
+            checked.write(f"{story_id}\t{book_fingerprint(chapters)}\n")
 
 
 def words(text):
@@ -314,7 +330,7 @@ def check(args, db, out, state, totals):
             language = language or None
             chapters = live.get(story_id, {})
             entry = best_match(packs.get((title, language), []), {p: c[1] for p, c in chapters.items()})
-            book_lines = []
+            book_lines, results = [], []
             if entry is None:
                 book_lines.append(f"{slug}\t\tno pack\t\t\t\t\t\t\t")
                 totals["no pack"] = totals.get("no pack", 0) + 1
@@ -330,10 +346,12 @@ def check(args, db, out, state, totals):
                     else:
                         result, *found = compare_chapter(db, args, entry, position, chapters[position][0])
                     totals[result] = totals.get(result, 0) + 1
+                    results.append(result)
                     book_lines.append("\t".join([slug, str(position), result] + [str(x) for x in found] + [entry["pack"]]))
             # Done only now, after the book's last chapter: a stop above leaves it for next time.
             out.write("\n".join(book_lines) + "\n")
             out.flush()
+            note_checked_book(args.checked, story_id, {p: c[1] for p, c in chapters.items()}, results)
             books += 1
             state["last_story"], state["done"] = story_id, state["done"] + 1
             json.dump(state, open(args.state, "w"))
@@ -345,6 +363,7 @@ def main():
     parser.add_argument("--order", required=True)
     parser.add_argument("--state", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--checked", default="", help="also list the books whose every chapter is equal")
     parser.add_argument("--books", type=int, default=0, help="stop after this many books (0: every book)")
     parser.add_argument("--rest", type=float, default=2.0)
     parser.add_argument("--from-story", default="", help="carry on after this book id (from the last run's log)")

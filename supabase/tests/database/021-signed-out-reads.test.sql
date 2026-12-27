@@ -142,6 +142,9 @@ select results_eq(
        ('classic_authors', (select count(*) from public.classic_authors)),
        -- Classics' public-domain details are staff-only (S1-E11-16); readers get the source
        -- through the story page.
+       -- Which classics passed the check and which sources allow a download: staff with Classics only (S1-E5-31).
+       ('classic_download_checks', 0::bigint),
+       ('classic_download_sources', 0::bigint),
        ('classic_works', 0::bigint),
        ('client_errors', 0::bigint),
        ('cms_versions', 0::bigint),
