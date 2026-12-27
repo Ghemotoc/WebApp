@@ -109,7 +109,9 @@ def drop_line_numbers(soup):
         if ("float:right" in style or "float:left" in style or span_id == number
                 or "linenum" in classes or span_id == "line" + number
                 # it.wikisource: <span class="numeroriga" id="riga16">16</span> (27 Nov 2026).
-                or "numeroriga" in classes or span_id == "riga" + number):
+                or "numeroriga" in classes or span_id == "riga" + number
+                # en.wikisource: <span class="wst-pline wst-pline-r">10</span> (27 Dec 2026).
+                or "wst-pline" in classes):
             span.decompose()
     # Krylov's fables on ru.wikisource: "<br /><small>10</small>" opens a line with its number.
     for small in soup.find_all("small"):

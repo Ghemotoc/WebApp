@@ -34,7 +34,7 @@ fr-dec-uvres-de-p-corneille-in-7-parts	Œuvres de P. Corneille (in 7 parts)	Pier
 fr-dec-uvres-de-voltaire-in-2-parts	Œuvres de Voltaire (in 2 parts)	Voltaire	a single volume of a larger set; the other volumes are not here
 grc-dec-3de7e5afac	Ίων (Πλάτων)	Plato	left out at the earlier review
 grc-dec-c400723b3a	Μετεωρολογικά	Aristotle	left out at the earlier review
-hu-dec-az-egri-csillagok-i-kotet	Egri csillagok	Géza Gárdonyi	already live as Egri csillagok (pack newhu): twin check
+hu-dec-az-egri-csillagok-i-kotet	Egri csillagok	Géza Gárdonyi	already live whole as Egri csillagok (pack newhu, five parts and the lists) (27 Dec 2026)
 it-dec-i-canti	I Canti	Giacomo Leopardi	left out at the earlier review
 la-dec-cato-maior-de-senectute	Cato maior de senectute	Cicero	left out at the earlier review
 la-dec-divi-claudii-apotheosis-per-saturam	Divi Claudii apotheosis per saturam	Seneca	left out at the earlier review
@@ -67,7 +67,7 @@ sv-dec-samlade-arbeten-ii	Samlade arbeten II	Johan Ludvig Runeberg	left out at t
 uk-dec-632af16bb9	Теогонія	Ivan Franko	left out at the earlier review
 zh-dec-295f305641	徬徨	Lu Xun	incomplete: only part of the collection
 zh-dec-3165fab680	西遊記	Wu Cheng'en	left out at the earlier review
-zh-dec-3b3fbb6eb3	李太白集	Li Bai	incomplete: only part of the collection
+zh-dec-3b3fbb6eb3	李太白集	Li Bai	no whole plain edition on zh.wikisource: 李太白文集 has 3 of 30 juan, 李太白全集 has Wang Qi's commentary and 12 empty juan; the catalogue copy is a modern teaching compilation (27 Dec 2026)
 zh-dec-460d040828	全唐詩	Du Fu	left out at the earlier review
 zh-dec-845f623f23	朝花夕拾	Lu Xun	incomplete: only part of the collection
 zh-dec-9635dff626	聊齋志異	Pu Songling	left out at the earlier review
@@ -122,3 +122,8 @@ ro-dec-suvenire	Suvenire	Vasile Alecsandri	joined into a new book by the same wr
 ro-dec-vasile-alecsandri-diverse	Vasile Alecsandri: Diverse	Vasile Alecsandri	joined into a new book by the same writer (27 Dec 2026)
 ro-dec-vasile-alecsandri-opere	Vasile Alecsandri: Opere	Vasile Alecsandri	joined into a new book by the same writer (27 Dec 2026)
 ro-dec-vasile-alecsandri-varia	Vasile Alecsandri: Varia	Vasile Alecsandri	every piece is already live, held for Laura or by another writer (27 Dec 2026)
+la-dec-georgica	Georgica	Virgil	already live as Georgicon (pack decancient), the same whole text (27 Dec 2026)
+en-dec-history-of-a-six-weeks-tour-2	History of a Six Weeks' Tour	Percy Bysshe Shelley	one book: kept as one record under Mary Shelley in decbignamesc (27 Dec 2026)
+cs-dec-matka-capek	Matka (Čapek)	Karel Čapek	act three on cs.wikisource is only its opening stage direction; no whole free text found (27 Dec 2026)
+en-dec-symbolic-logic	Symbolic Logic	Lewis Carroll	its diagrams are drawn in text characters, which the reader cannot show (no fixed-width or table display) (27 Dec 2026)
+en-dec-the-game-of-logic	The Game of Logic	Lewis Carroll	its diagrams are drawn in text characters, which the reader cannot show (no fixed-width or table display) (27 Dec 2026)

@@ -25074,7 +25074,6 @@
 {"id": "ru-dec-c94f7125a9", "author": "Fyodor Dostoevsky", "title": "Как опасно предаваться честолюбивым снам (Достоевский; Григорович; Некрасов)", "genres": ["humorous_fiction", "satire"], "tags": ["ambition", "dreams", "humour", "19th century"]}
 {"id": "sv-dec-samlade-arbeten-ii", "author": "Johan Ludvig Runeberg", "title": "Samlade arbeten II", "genres": ["epic_poetry", "plays", "short_stories"], "tags": ["heroes", "myth", "faith", "love", "19th century"]}
 {"id": "zh-dec-3165fab680", "author": "Wu Cheng'en", "title": "西遊記", "genres": ["fantasy", "action_adventure", "myth_retellings"], "tags": ["journey", "adventure", "magic", "faith", "myth", "16th century"]}
-{"id": "zh-dec-845f623f23", "author": "Lu Xun", "title": "朝花夕拾", "genres": ["memoir", "personal_essays"], "tags": ["childhood", "memory", "education", "family", "20th century"]}
 {"id": "zh-dec-9635dff626", "author": "Pu Songling", "title": "聊齋志異", "genres": ["ghost_stories", "folklore", "fantasy"], "tags": ["the supernatural", "love", "morality", "magic", "18th century"]}
 {"id": "zh-dec-acb3a3079a", "author": "Luo Guanzhong", "title": "三國志演義", "genres": ["historical_fiction", "war_fiction"], "tags": ["war", "power", "history", "honour", "heroes", "middle ages"]}
 {"id": "hu-dec-az-egri-csillagok-i-kotet", "author": "Géza Gárdonyi", "title": "Egri csillagok", "genres": ["historical_fiction", "action_adventure"], "tags": ["war", "love", "heroes", "history", "national identity", "20th century"]}
@@ -25480,3 +25479,23 @@
 {"id": "sv-dec-valda-berattelser-with-notes-and-vocabulary", "author": "Selma Lagerlöf", "title": "Valda berättelser", "genres": ["short_stories", "religious_fiction"], "tags": ["faith", "morality", "legend", "history", "20th century"]}
 {"id": "zh-dec-d1aed93476", "author": "Lu Xun", "title": "阿Ｑ正傳", "genres": ["satire", "literary_fiction", "novellas"], "tags": ["revolution", "social class", "humour", "injustice", "20th century"]}
 {"id": "zh-dec-f5955f14b6", "author": "Lu Xun", "title": "吶喊", "genres": ["short_stories", "literary_fiction"], "tags": ["social class", "madness", "homeland", "injustice", "20th century"]}
+{"id": "bn-dec-5016cae712", "author": "Rabindranath Tagore", "title": "গীতাঞ্জলি", "genres": ["spiritual_poetry", "lyric_poetry"], "tags": ["faith", "nature", "mysticism", "love", "20th century"]}
+{"id": "de-dec-die-leiden-des-jungen-werther-in-2-parts", "author": "Johann Wolfgang von Goethe", "title": "Die Leiden des jungen Werther", "genres": ["epistolary_fiction", "literary_fiction"], "tags": ["love", "melancholy", "nature", "death", "youth", "18th century"]}
+{"id": "de-dec-italienische-reise-in-2-parts", "author": "Johann Wolfgang von Goethe", "title": "Italienische Reise", "genres": ["travel_writing", "letters_and_diaries"], "tags": ["journey", "art and artists", "nature", "beauty", "19th century"]}
+{"id": "de-dec-kinder-und-hausmarchen", "author": "Brothers Grimm", "title": "Kinder- und Hausmärchen", "genres": ["fairy_tales"], "tags": ["folk tradition", "magic", "family", "childhood", "19th century"]}
+{"id": "el-dec-in-4-parts", "author": "Homer", "title": "Οδύσσεια", "genres": ["epic_poetry"], "tags": ["journey", "homeland", "heroes", "myth", "family", "ancient world"]}
+{"id": "en-dec-history-of-a-six-weeks-tour", "author": "Mary Shelley", "title": "History of a Six Weeks' Tour", "genres": ["travel_writing", "letters_and_diaries"], "tags": ["journey", "nature", "19th century"]}
+{"id": "en-dec-mazeppa", "author": "Lord Byron", "title": "Mazeppa", "genres": ["narrative_poetry"], "tags": ["adventure", "love", "revenge", "19th century"]}
+{"id": "en-dec-the-nursery-alice", "author": "Lewis Carroll", "title": "The Nursery \"Alice\"", "genres": ["picture_books", "childrens_fantasy"], "tags": ["childhood", "dreams", "19th century"]}
+{"id": "fr-dec-horace-corneille", "author": "Pierre Corneille", "title": "Horace", "genres": ["plays"], "tags": ["honour", "war", "family", "homeland", "love", "17th century"]}
+{"id": "fr-dec-les-indes-noires", "author": "Jules Verne", "title": "Les Indes noires", "genres": ["action_adventure", "mystery"], "tags": ["adventure", "science", "19th century"]}
+{"id": "fr-dec-tartarin-sur-les-alpes", "author": "Alphonse Daudet", "title": "Tartarin sur les Alpes", "genres": ["humorous_fiction", "action_adventure", "satire"], "tags": ["humour", "mountains", "adventure", "journey", "19th century"]}
+{"id": "grc-dec-5cb0679652", "author": "Aristotle", "title": "Ρητορική", "genres": ["philosophy", "writing_and_craft"], "tags": ["politics", "education", "justice", "ancient world"]}
+{"id": "la-dec-agricola", "author": "Tacitus", "title": "Agricola", "genres": ["biography", "history"], "tags": ["history", "ancient world"]}
+{"id": "pt-dec-o-guarany-in-2-parts", "author": "José de Alencar", "title": "O Guarany", "genres": ["historical_fiction", "action_adventure", "romance"], "tags": ["adventure", "colonialism", "love", "nature", "19th century"]}
+{"id": "ru-dec-0131918f51", "author": "Anton Chekhov", "title": "Мужики", "genres": ["short_stories", "literary_fiction"], "tags": ["poverty", "rural life", "family", "women's lives", "19th century"]}
+{"id": "ru-dec-74ea37780f", "author": "Alexander Pushkin", "title": "Каменный гость", "genres": ["plays", "literary_fiction"], "tags": ["desire", "death", "love", "the supernatural", "19th century"]}
+{"id": "ru-dec-75517ab6d0", "author": "Alexander Pushkin", "title": "Египетские ночи", "genres": ["literary_fiction", "short_stories"], "tags": ["art and artists", "city life", "social class", "19th century"]}
+{"id": "ru-dec-bf7e77f826", "author": "Alexander Pushkin", "title": "Гавриилиада", "genres": ["narrative_poetry", "satire", "humorous_poetry"], "tags": ["desire", "faith", "humour", "19th century"]}
+{"id": "zh-dec-295f305641", "author": "Lu Xun", "title": "彷徨", "genres": ["short_stories", "literary_fiction"], "tags": ["loneliness", "social class", "women's lives", "melancholy", "20th century"]}
+{"id": "zh-dec-845f623f23", "author": "Lu Xun", "title": "朝花夕拾", "genres": ["memoir", "personal_essays"], "tags": ["childhood", "memory", "education", "family", "20th century"]}
