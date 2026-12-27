@@ -39,6 +39,7 @@ import gzip
 import json
 import os
 import re
+import unicodedata
 import secrets
 import sys
 
@@ -135,16 +136,59 @@ TRANSLATOR_BEFORE_NAME = re.compile(
     r"(?:[Tt]radução de|[Tt]raduction de|[Tt]raduzione di|[Tt]raducción de|[Пп]еревод|[Пп]ереклад)\s+[A-ZÀ-ÝА-ЯЁІЇЄҐ]")
 
 
-def check_label(work):
-    """Refuse a title or author that names the translator (LABELS-1).
+# An author line never carries an explanation in brackets ("William Shakespeare (source text: ...)",
+# "Anonymous (collected by ...)"); a pen name or a language in brackets is fine (coordinator, 27 Dec 2026).
+EXPLANATION_IN_BRACKETS = re.compile(
+    r"\([^()]*(?:source|text\b|\bed\.|edited|collected by|printed by|adapta|translat|verse|memori|"
+    r"\bdied\b|sayings|irmã de)[^()]*\)", re.I)
+# Variant forms of the same characters (simplified, traditional and Japanese forms).
+CHARACTER_VARIANTS = str.maketrans({"栋": "棟", "蔵": "藏", "兰": "蘭", "华": "華", "经": "經", "论": "論", "说": "說"})
+# A rough Latin skeleton of Arabic-script names, so "Nasrullah Munshi" matches "نصراله منشی".
+ARABIC_LETTERS = dict(zip("بپتثجچحخدذرزژسشصضطظغفقکكگلمنه", ["b", "p", "t", "s", "j", "ch", "h", "kh", "d", "z", "r", "z", "zh",
+                      "s", "sh", "s", "z", "t", "z", "gh", "f", "q", "k", "k", "g", "l", "m", "n", "h"]))
 
-    Input: one work dict. Raises: ValueError naming the work. A translator who is also the work's
-    own author (a collector such as "Hymns from the German" by Frances Elizabeth Cox) is allowed.
+
+def name_key(name):
+    """The parts of a name that survive script and spelling changes: for comparing two names only."""
+    text = unicodedata.normalize("NFKC", name).casefold().translate(CHARACTER_VARIANTS)
+    if re.search(r"[\u0600-\u06ff]", text):
+        text = "".join(ARABIC_LETTERS.get(ch, "") for ch in text)
+    else:
+        text = re.sub(r"[aeiouyw]", "", unicodedata.normalize("NFKD", text))
+    text = re.sub(r"[^\w]|_|\d", "", text)
+    return re.sub(r"(.)\1+", r"\1", text)
+
+
+def same_person(author, translator):
+    """True when the author line and the translator name one person, in any script or form."""
+    a, t = name_key(author), name_key(translator)
+    if not a or not t:
+        return False
+    if a == t:
+        return True
+    cjk = re.compile(r"^[\u3400-\u9fff\uf900-\ufaff]+$")
+    return bool(cjk.match(a) and cjk.match(t) and min(len(a), len(t)) >= 2 and (a.endswith(t) or t.endswith(a)))
+
+
+def check_label(work):
+    """Refuse a title or author that names the translator (LABELS-1), an author line with an
+    explanation in brackets, and an author who is the same person as the translator.
+
+    Input: one work dict. Raises: ValueError naming the work. Since 27 Dec 2026 (coordinator) a
+    translator is never also the author: a collection takes "Various authors" or "Traditional (...)",
+    and a book whose author is its translator carries no translator line.
     """
     if work.get("delete") or work.get("withdraw"):
         return
     title, author = work.get("title") or "", work.get("author") or ""
     label = f"{work.get('id') or title}"
+    if EXPLANATION_IN_BRACKETS.search(author):
+        raise ValueError(f"{label}: its author {author!r} has an explanation in brackets; the author line is the name only")
+    translator = work.get("translator_name") or ""
+    if translator and author and (same_person(author, translator)
+                                  or any(same_person(author, n) for n in re.split(r",| and |;|、", translator) if n.strip())):
+        raise ValueError(f"{label}: its author {author!r} and translator {translator!r} are the same person; "
+                         "leave the translator line out, or name the work's own author")
     for field, text in (("title", title), ("author", author)):
         if TRANSLATOR_PHRASES.search(text) or TRANSLATOR_BEFORE_NAME.search(text):
             raise ValueError(f"{label}: its {field} {text!r} names a translator; put the name in translator_name")

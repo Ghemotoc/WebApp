@@ -1,0 +1,42 @@
+change	classic_id	title	what
+left out	as-dec-2ce6b6ad4d	অৰণ্য কাণ্ড	author and translator are the same person (অনন্ত কন্দলী): no translator line
+author line	en-dec-the-angel-gabriel-from-heaven-came	The angel Gabriel from heaven came	Unknown -> Traditional (Basque)
+author line	sv-dec-trygg-i-min-jesu-armar	Trygg i min Jesu armar	Erik Nyström -> Fanny Crosby
+author line	el-hamlet	Αμλέτος	William Shakespeare (source text: Shakespeare's tragedy in Polylas's verse translation) -> William Shakespeare
+left out	zh-dec-18f2f9d57b	轉識論	author = translator (真諦); source header names only the translator, no author: open list
+left out	zh-dec-37b8e15cf4	法華玄論	author = translator (吉蔵/吉藏): left out
+left out	zh-dec-9dd74d6a37	佛說大安般守意經	source header gives translator=康僧會 and no author; the text shows 康僧會 wrote the preface (康僧會序) and does not name 安世高: open list
+left out	zh-dec-c29051746c	法華文句記	author = translator (湛然): left out
+left out	zh-dec-words-and-phrases-of-the-wondrous-dharma-lotus-flower	Words and Phrases of the Wondrous Dharma Lotus Flower	author = translator (智顗): left out
+author line	en-dec-o-come-all-ye-faithful-4	O Come All Ye Faithful	Traditional (English) -> Traditional (Latin)
+author line	en-dec-oh-come-all-ye-faithful-3	Oh Come, All Ye Faithful	Traditional (English) -> Traditional (Latin)
+author line	en-dec-approach-ye-faithful-come-with-exultation	Approach, Ye Faithful, Come With Exultation	Traditional (English) -> Traditional (Latin)
+author line	en-dec-come-hither-ye-faithful	Come Hither, Ye Faithful	Traditional (English) -> Traditional (Latin)
+author line	en-dec-hasten-ye-faithful-glad-joyful-and-holy	Hasten, Ye Faithful, Glad, Joyful, and Holy	Traditional (English) -> Traditional (Latin)
+author line	en-dec-o-come-all-ye-faithful-3	O Come, All Ye Faithful	Traditional (English) -> Traditional (Latin)
+author line	en-dec-o-come-all-ye-faithful-raise-the-hymn-of-glory	O Come All Ye Faithful, Raise the Hymn of Glory	Traditional (English) -> Traditional (Latin)
+author line	en-dec-oh-come-all-ye-faithful-joyful-triumph-raising	Oh, Come, All Ye Faithful, Joyful Triumph Raising	Traditional (English) -> Traditional (Latin)
+author line	en-dec-oh-come-all-ye-faithful	Oh, Come! All Ye Faithful!	Traditional (English) -> Traditional (Latin)
+author line	en-dec-oh-come-ye-faithful-and-your-homage-bring	Oh! Come Ye Faithful, And Your Homage Bring	Traditional (English) -> Traditional (Latin)
+spelling	en-dec-elias	Elias	R. Nesbit Bain -> Robert Nisbet Bain
+spelling	en-dec-the-two-brothers-and-the-gold	The Two Brothers and the Gold	R. Nesbit Bain -> Robert Nisbet Bain
+left out	fa-kalila-and-dimna	کلیله و دمنه	author = translator (Nasrullah Munshi); source header author field empty, notes say a Sanskrit original via Ibn al-Muqaffa's Arabic, no single author: open list
+left out	en-dec-when-god-is-born-no-power-prevails	When God Is Born, No Power Prevails	author Franciszek Karpiński (source header); Zawadzki translation is CC BY-SA ({{CC-BY-SA}} with no version; source given as archive.org/details/PolishPoetryInEnglish); translation_rights has no value for an open licence: open list
+author line	en-dec-chinese-fairy-tales	Chinese Fairy Tales	Herbert Allen Giles -> Traditional (Chinese)
+author line	en-dec-hindustani-lyrics	Hindustani Lyrics	Shah Mubarak Abroo -> Various authors
+left out	zh-dec-231a488d93	琉球說略	author = translator (姚文栋/姚文棟); source header names only the translator (from 琉球小志並補遺附説略, 1883): open list
+author line	en-dec-gesu-bambino	Gesu Bambino	Traditional (English) -> Pietro Yon
+translators	ro-dec-inima-pe-intelesul-tuturor-o-antologie-despre-iubire-natura	Inima pe înțelesul tuturor: o antologie despre iubire, natură și miracol	Ion Pillat (1945) -> Ion Pillat, Grigore N. Lazu, Sextil Pușcariu, Emanoil Bucuța, Ion Sân-Giorgiu, Nicolae Schelitti, Ioan Ciorănescu and Iorgu G. Toma (1950)
+translators	ro-dec-ironie-cu-lacrimi-o-antologie-despre-iubire-ironie-si-mare	Ironie cu lacrimi: o antologie despre iubire, ironie și mare	Ion Bentoiu (1952) -> Ion Bentoiu, Ștefan Octavian Iosif and Nicolae Schelitti (1952)
+translators	ro-dec-miezul-noptii-bate-de-doua-ori-o-antologie-despre-groaza-moa	Miezul nopții bate de două ori: o antologie despre groază, moarte și iubire pierdută	Emil Gulian (1942) -> Emil Gulian, Ion Luca Caragiale, Nicolae Iorga and Ioan S. Spartali (1942)
+translators	ro-dec-scotia-din-pahar-o-antologie-despre-scotia-iubire-si-liberta	Scoția din pahar: o antologie despre Scoția, iubire și libertate	Petre Grimm (1944) -> Petre Grimm, Grigore N. Lazu, Ștefan Octavian Iosif and Bonifaciu Florescu (1944)
+translators	ro-dec-talharii-si-eroii-o-antologie-despre-vitejie-soarta-si-eroi	Tâlharii și eroii: o antologie despre vitejie, soartă și eroi	Nicolae Iorga (1940) -> Nicolae Iorga, Ion Pillat, Iorgu G. Toma and Ioan Ciorănescu (1945)
+spelling	en-dec-hadji-murad	Hadji Murad	Louise Maude and Aylmer Maude -> Louise and Aylmer Maude
+translators	zh-dec-26f6b0ffd4	植物学	李善蘭 (None) -> 李善蘭, 韋廉臣 and 艾約瑟 (1905)
+countries	en-dec-gesu-bambino	Gesu Bambino	13 -> 26: 2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2043: CI; 2044: AQ ER MX SO SS; US: until the year of the translation is found
+countries	ro-dec-inima-pe-intelesul-tuturor-o-antologie-despre-iubire-natura	Inima pe înțelesul tuturor: o antologie despre iubire, natură și miracol	13 -> 30: 2030: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS; US: until the year of the translation is found
+new row	en-dec-serbian-folk-lore	Serbian Folk-lore	author Elodie Lawton Mijatovich -> Traditional (Serbian); translator Elodie Lawton Mijatovich (1908)
+new row	en-dec-hymns-from-the-german	Hymns from the German	author Frances Elizabeth Cox -> Various authors; translator Frances Elizabeth Cox (1897)
+new row	en-dec-sacred-hymns-from-the-german	Sacred Hymns from the German	author Frances Elizabeth Cox -> Various authors; translator Frances Elizabeth Cox (1897)
+left out	en-dec-indian-methodist-hymn-book	Indian Methodist Hymn-book	catalogue translators Thomas Crosby (1914), William H. Barraclough (1926), Charles Montgomery Tate (death year not found): countries cannot be checked yet: open list
+left out	en-dec-hymns-from-the-morningland	Hymns from the Morningland	author stays John Brownlie; same person as the translator, so no translator line
