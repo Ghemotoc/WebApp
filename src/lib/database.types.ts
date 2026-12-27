@@ -3351,6 +3351,7 @@ export type Database = {
           text_stamp: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           checked_at?: string;
           confirmed_rights?: string[];
@@ -3387,6 +3388,7 @@ export type Database = {
           path_start: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           host: string;
@@ -17987,7 +17989,7 @@ export type Database = {
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_classic_downloads: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           answer: string;
           books: number;
