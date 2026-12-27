@@ -151,3 +151,24 @@ decnotes2	ro-dec-hronic-cu-sabii-si-iubiri-o-antologie-despre-istorie-literat	4	
 decnotes2	ro-dec-strigatul-celor-de-jos-o-antologie-despre-nedreptate-sociala	4	0	0	3	0	0	1	place not certain (0 matches): Cenzura a desfigurat mult această epistolă cînd s-a tipărit 	
 decnotes2	ro-dec-pe-vremea-cand-totul-incepea-o-antologie-despre-limba-tradit	2	0	0	1	0	0	1	too little text before the mark: Patricii, părinții sau nobilii (Gh. A.).	
 decnotes2	ru-dec-a0aa7ef151	1	0	0	1	0	0	0		
+# decnotes2, search part (27 Dec): books whose saved pages were gone; a slow Wikisource search for the author-note wordings in each language, matched to the source page by title and revision, then only the matching pages fetched (ten per request). Same rules as above. 107 books had candidate pages; 11 get notes, 9 already carry decnotes notes and stay as they are.
+# decnotes2 left out: fr-journey-around-my-room (Voyage autour de ma chambre): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+# decnotes2 left out: fr-lorenzaccio (Lorenzaccio): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+# decnotes2 left out: fr-the-war-of-the-buttons (La Guerre des boutons): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+# decnotes2 left out: fr-an-old-mistress (Une vieille maîtresse): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+# decnotes2 left out: fr-long-live-life (Vive la vie !): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+# decnotes2 left out: fr-the-bewitched (L’Ensorcelée): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+# decnotes2 left out: fr-the-chevalier-des-touches (Le Chevalier Des Touches): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+# decnotes2 left out: fr-the-paternal-land (La terre paternelle): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+decnotes2	fr-the-capitan	12	0	0	11	0	0	1	too little text before the mark: Invocation à la foudre. Juron corse. (Note de l'auteur)	
+decnotes2	uk-withered-leaves	1	0	0	1	0	0	0		
+decnotes2	pl-the-castle-of-kaniow	2	0	0	0	0	0	2	place not certain (0 matches): Jestto prawdziwe nazwisko kaniowskiego mieszczanina który ta; place not certain (0 matches): Jestto prawdziwe nazwisko kaniowskiego mieszczanina który ta	
+decnotes2	ro-florita-din-codru	2	0	0	2	0	0	0		
+decnotes2	ro-doamna-chiajna	48	0	0	48	0	0	0		
+decnotes2	ro-mihnea-voda-cel-rau	18	0	0	17	0	0	1	place not certain (2 matches): Constantin Căpitanul (n. a.).	
+decnotes2	ro-pseudo-kynegetikos	129	0	0	126	0	0	3	too little text before the mark: Lătratul copoiului când este pe urma vânatului. Când vânatul; too little text before the mark: Nume ce se dă mai adesea de țărani câinilor de vânat. Fac ac; place not certain (3 matches): Jean Baptiste Oudry (1686-1755) școlar al lui <Nicolas> Larg	
+decnotes2	ru-a-journey-from-st-petersburg-to-moscow	24	0	0	23	0	0	1	too little text before the mark: Смерть Катонова, трагедия Еддисонова, дейс. V, явлен. I. (Пр	
+decnotes2	ru-lady-macbeth-of-the-mtsensk-district	1	0	0	1	0	0	0		
+decnotes2	ru-my-universities	3	0	0	3	0	0	0		
+decnotes2	ru-notes-from-the-house-of-the-dead	10	0	0	9	0	0	1	on a heading: Все, что я пишу здесь о наказаниях и казнях, было в мое врем	
+decnotes2	ru-the-bronze-horseman	5	0	0	5	0	0	0		
