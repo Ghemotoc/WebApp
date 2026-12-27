@@ -99,3 +99,55 @@ decrepair	bn-dec-brajendranath-bandyopadhyay-selected-works	14	0	0	6	0	6	2	2 6	9
 # Second group, left out and listed: fr-the-capitan (its 12 author's notes mark text the book does not hold); fr-ghosts-and-puppets and ru-dec-000dc200da (the note is on a title).
 # The Rime of the Ancient Mariner (25 Dec): Coleridge's own two notes of the 1817 Sibylline Leaves text (the furrow line, the lines owed to Wordsworth), numbered as the source; Wikisource's three errata notes stay out. The marginal glosses were already in the book.
 # Late sources (25 Dec): waiting books whose source was fetched on 24-25 Dec, under the first group's rules (original language, the author's unmarked notes on scan pages of a lifetime edition); notes go into the book's own waiting pack. Comtesse de Ségur's three books stay out (editions after 1874). Lezioni e racconti: both notes mark text the book does not hold.
+# decnotes2 (27 Dec): Wikisource notes the page marks as the author's ("Прим. автора", "nota autorului", "(n.a.)") or signs with the book's own author ("Прим. Л. Н. Толстого", "Nota lui V. Alecsandri", "(Gh. A.)"), in live books that lacked them; every other note stays out. In doubt a note stays out: a mark on a heading, too little text before the mark, or a place that is not certain (none or several matches in the live text). Numbers run from 1 through each book. Text otherwise unchanged (checked by taking the notes out again).
+decnotes2	ro-dec-valea-alba	8	0	0	8	0	0	0		
+decnotes2	ro-dec-spovedania-unui-invins	1	0	0	1	0	0	0		
+decnotes2	ro-dec-un-salon-din-iasi	2	0	0	2	0	0	0		
+decnotes2	ro-dec-un-episod-din-anul-1848	1	0	0	1	0	0	0		
+decnotes2	ro-dec-pe-un-volum-de-eminescu	3	0	0	3	0	0	0		
+decnotes2	ro-dec-casa-thuringer	2	0	0	2	0	0	0		
+decnotes2	ro-dec-zopira	2	0	0	2	0	0	0		
+decnotes2	ro-dec-plecarile-mele	2	0	0	2	0	0	0		
+decnotes2	ro-dec-romanii-si-poezia-lor	11	0	0	11	0	0	0		
+decnotes2	ro-dec-mos-anghel	1	0	0	1	0	0	0		
+decnotes2	ro-dec-jucarii-si-jocuri-de-copii	5	0	0	4	0	0	1	on a heading: În Moldova la plur. arșici (n.a.).	
+decnotes2	ro-dec-din-viata-militara	5	0	0	4	0	0	1	place not certain (0 matches): Bine (n.a.).	
+decnotes2	ro-dec-trecut-si-viitor	6	0	0	5	0	0	1	on a heading: Răspuns la o anchetă a ziarului Rampa, asupra debuturilor sc	
+decnotes2	ro-dec-iasii-in-1844	1	0	0	1	0	0	0		
+decnotes2	ru-dec-b303094f63	1	0	0	1	0	0	0		
+# decnotes2 left out: ru-dec-766cc3cef3 (Житие одной бабы): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+decnotes2	ru-dec-000dc200da	1	0	0	1	0	0	0		
+decnotes2	ru-dec-2ccf54d8f0	2	0	0	1	0	0	1	place not certain (0 matches): Этот небольшой отрывок был помещен в «Современнике» 1847 год	
+decnotes2	ru-dec-b5f9655a14	1	0	0	1	0	0	0		
+decnotes2	ru-dec-78321ac0c1	5	0	0	5	0	0	0		
+decnotes2	ru-dec-253444f156	1	0	0	1	0	0	0		
+decnotes2	ru-dec-f05b06850d	1	0	0	1	0	0	0		
+unchanged (decnotes2: no note placed)	ru-dec-3db9b6c914	1	0	0	0	0	0	1	too little text before the mark: Древо яда. (Прим. Пушкина.)	
+decnotes2	ru-dec-a3b5a03495	4	0	0	4	0	0	0		
+decnotes2	ru-dec-27eb0be82d	1	0	0	1	0	0	0		
+decnotes2	ru-dec-bc7828badc	1	0	0	1	0	0	0		
+decnotes2	ru-dec-9d316bd26a	1	0	0	1	0	0	0		
+decnotes2	ru-dec-1d44695bce	1	0	0	1	0	0	0		
+decnotes2	ru-dec-e003ef11e2	2	0	0	2	0	0	0		
+unchanged (decnotes2: no note placed)	ru-dec-a660f19303	1	0	0	0	0	0	1	place not certain (3 matches): Само собою разумеется, что автор пьесы лицо идеальное: в нем	
+decnotes2	ru-dec-f9b3d64ad1	1	0	0	1	0	0	0		
+decnotes2	ru-dec-f874426168	2	0	0	2	0	0	0		
+decnotes2	ru-dec-9083865027	1	0	0	1	0	0	0		
+decnotes2	ru-dec-4cf43c2c29	1	0	0	1	0	0	0		
+decnotes2	ru-dec-2e37197be2	5	0	0	5	0	0	0		
+decnotes2	ru-dec-c8801c9d5d	54	0	0	52	0	0	2	place not certain (0 matches): Spaletti: Schassler, 328. ( Примеч. Л. Н. Толстого.); place not certain (0 matches): Ibid., 820. (Примеч. Л. Н. Толстого.)	
+decnotes2	ru-dec-76c4e5fdf0	2	0	0	2	0	0	0		
+# decnotes2 left out: ru-dec-5770c2591f (Бежин луг): skipped: the live text already has numbered notes from works-decnotes.jsonl.gz
+decnotes2	ru-dec-fbb4c0bbca	1	0	0	1	0	0	0		
+decnotes2	ru-dec-384404b0a9	1	0	0	1	0	0	0		
+unchanged (decnotes2: no note placed)	ru-dec-11972b401c	1	0	0	0	0	0	1	place not certain (0 matches): Здесь должен чувствоваться большой перерыв в Плодомасовской 	
+decnotes2	ru-dec-b2c763a9e2	2	0	0	2	0	0	0		
+decnotes2	ru-dec-de8d803261	2	0	0	2	0	0	0		
+decnotes2	ru-dec-236922f5da	1	0	0	1	0	0	0		
+unchanged (decnotes2: no note placed)	ro-dec-ironia-ca-arma-alba-o-antologie-despre-arta-idei-si-spirit-c	10	0	0	0	0	0	10	place not certain (0 matches): G. Călinescu, Opera lui Eminescu, vol. I, Cultura Națională ; place not certain (0 matches): G. Călinescu, Opera lui Eminescu, vol. I, Cultura Națională ; place not certain (0 matches): Ion Vinea, Paradisul suspinelor, București, 1930, "Cultura N; place not certain (0 matches): Ion Vinea, Paradisul suspinelor, București, 1930, "Cultura N; too little text before the mark: Teodor Scorțescu: Popi. București, 1930, "Cultura Națională"; place not certain (0 matches): Teodor Scorțescu: Popi. București, 1930, "Cultura Națională"; place not certain (0 matches): G. Ibrăleanu Privind viața. București, 1930, "Cultura Națion; place not certain (0 matches): G. Ibrăleanu Privind viața. București, 1930, "Cultura Națion; place not certain (0 matches): Dragoș Protopopescu Iarmarocul metehnelor, București, Cartea; place not certain (0 matches): Dragoș Protopopescu Iarmarocul metehnelor, București, Cartea	
+unchanged (decnotes2: no note placed)	ro-dec-zeii-povestiti-bunicilor-o-antologie-despre-mituri-grecesti	1	0	0	0	0	0	1	place not certain (2 matches): Mihnea Vodă a fost publicat în foița ziarului Românul din 18	
+decnotes2	ro-dec-cand-limba-invata-sa-mearga-o-antologie-despre-fabule-si-inc	1	0	0	1	0	0	0		
+decnotes2	ro-dec-hronic-cu-sabii-si-iubiri-o-antologie-despre-istorie-literat	4	0	0	2	0	0	2	place not certain (0 matches): Subiectul acestei novele mi-a fost istorisit de poetul V. Al; place not certain (0 matches): Subiectul acestei novele mi-a fost istorisit de poetul V. Al	
+decnotes2	ro-dec-strigatul-celor-de-jos-o-antologie-despre-nedreptate-sociala	4	0	0	3	0	0	1	place not certain (0 matches): Cenzura a desfigurat mult această epistolă cînd s-a tipărit 	
+decnotes2	ro-dec-pe-vremea-cand-totul-incepea-o-antologie-despre-limba-tradit	2	0	0	1	0	0	1	too little text before the mark: Patricii, părinții sau nobilii (Gh. A.).	
+decnotes2	ru-dec-a0aa7ef151	1	0	0	1	0	0	0		
