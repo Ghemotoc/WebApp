@@ -12,7 +12,7 @@
  * column says "Sorry, this book isn't available in your country" with Share alone (COUNTRY-3).
  * Who shows it: StoryHero. What it calls: StoryReadButton, StoryLibraryButton, StoryFinishedThanks
  * (useStoryLibraryState → story_library_state()), StoryLikeButton, StoryFollowButton,
- * StoryShareButton.
+ * StoryShareButton, and ClassicDownloadButton on a classic (S1-E5-31).
  *
  * A visitor (no account, or not logged in) sees the same Add to library and Follow story buttons as
  * links to the log-in page, with "Log in to follow, like or save." under them (board B01 notes,
@@ -48,6 +48,10 @@ import { minutesLeft } from '../lib/readingTimeLeft';
 // chunk with their words, so other books never download them.
 const CookbookReadButton = lazy(() => import('../recipe/CookbookReadButton'));
 const PrintBookButton = lazy(() => import('../recipe/PrintBookButton'));
+// S1-E5-31 (boards B29, B29b): a classic's Download loads only on a classic's page.
+const ClassicDownloadButton = lazy(
+  () => import('@/features/classic-download/components/ClassicDownloadButton'),
+);
 
 /** Board B01's reading speed for "1 min left": 200 words a minute, as the reader counts it. */
 const WORDS_PER_MINUTE = 200;
@@ -93,6 +97,21 @@ function ReadingThread({ story }: { story: StoryPageData }) {
 }
 
 /**
+ * A classic's Download button (S1-E5-31), for members and visitors alike; it draws nothing when the
+ * book may not be downloaded. Never on a member's story.
+ *
+ * @returns the button's place, or nothing
+ */
+function ClassicDownload({ story }: { story: StoryPageData }) {
+  if (story.writer.classicAuthor === null) return null;
+  return (
+    <Suspense fallback={null}>
+      <ClassicDownloadButton story={story} />
+    </Suspense>
+  );
+}
+
+/**
  * A member's quiet buttons under the thread.
  *
  * @returns the buttons
@@ -108,6 +127,7 @@ function MemberButtons({ story }: { story: StoryPageData }) {
         <StoryFollowButton storySlug={story.slug} storyTitle={story.title} />
       )}
       <StoryFinishedThanks storySlug={story.slug} />
+      <ClassicDownload story={story} />
     </>
   );
 }
@@ -151,6 +171,7 @@ function VisitorButtons({ story }: { story: StoryPageData }) {
           {tPeople('follow.followStory')}
         </Link>
       )}
+      <ClassicDownload story={story} />
       <p id={promptId} className="m-0 type-meta text-ink-muted">
         {t('storyPage.visitorPrompt')}
       </p>

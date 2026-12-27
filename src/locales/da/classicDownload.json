@@ -1,0 +1,78 @@
+{
+  "button": "Download",
+  "title": "Download {{title}}",
+  "what": "Hvad",
+  "wholeBook": "Hele bogen",
+  "oneChapter": "Ét kapitel",
+  "oneChapter_poem": "Ét digt",
+  "chapter": "Kapitel",
+  "chapter_poem": "Digt",
+  "format": "Format",
+  "formats": {
+    "epub": "EPUB, til e-bogslæsere og bogapps",
+    "pdf": "PDF, til print og computere"
+  },
+  "noPdf": {
+    "language": "En PDF kan ikke vise {{language}} endnu.",
+    "letters": "En PDF kan ikke vise nogle af bogstaverne i denne bog endnu.",
+    "length": "Hele bogen er for lang til en PDF. Vælg et kapitel eller en EPUB.",
+    "length_poem": "Hele bogen er for lang til en PDF. Vælg et digt eller en EPUB."
+  },
+  "chapters_one": "{{count}} kapitel",
+  "chapters_other": "{{count}} kapitler",
+  "chapters_few": "{{count}} kapitler",
+  "chapters_poem_one": "{{count}} digt",
+  "chapters_poem_other": "{{count}} digte",
+  "chapters_poem_few": "{{count}} digte",
+  "submit": {
+    "epub": "Download EPUB",
+    "pdf": "Download PDF"
+  },
+  "cancel": "Annuller",
+  "working": {
+    "epub": "EPUB-filen laves på denne enhed",
+    "pdf": "PDF-filen laves på denne enhed"
+  },
+  "progress_one": "{{arrived}} af {{count}} kapitel",
+  "progress_other": "{{arrived}} af {{count}} kapitler",
+  "progress_few": "{{arrived}} af {{count}} kapitler",
+  "progress_poem_one": "{{arrived}} af {{count}} digt",
+  "progress_poem_other": "{{arrived}} af {{count}} digte",
+  "progress_poem_few": "{{arrived}} af {{count}} digte",
+  "stop": "Stop",
+  "stoppedAt": "Downloadet stoppede ved kapitel {{number}}.",
+  "stoppedAt_poem": "Downloadet stoppede ved digt {{number}}.",
+  "notMade": "Filen kunne ikke laves.",
+  "nothingSaved": "Ingen fil blev gemt. Tjek forbindelsen, og prøv igen.",
+  "nothingSavedTryAgain": "Ingen fil blev gemt. Prøv igen.",
+  "tryAgain": "Prøv igen",
+  "unavailable": "Bogen kan ikke downloades lige nu.",
+  "saved": "Gemt som {{fileName}}",
+  "savedHint": {
+    "epub": "Åbn den i en læseapp, eller send den til Kindle.",
+    "pdf": "Åbn den i en PDF-app, eller print den."
+  },
+  "close": "Luk",
+  "file": {
+    "coverDescription": "{{title}} af {{author}}",
+    "byAuthor": "af {{author}}",
+    "byUnknownAuthor": "af en ukendt forfatter",
+    "translatedBy": "Oversat af {{translator}}",
+    "translatedFromBy": "Oversat fra {{language}} af {{translator}}",
+    "holdsOneChapter": "Denne fil indeholder ét kapitel: {{chapterName}}.",
+    "holdsOneChapter_poem": "Denne fil indeholder ét digt: {{chapterName}}.",
+    "firstPublished": "Først udgivet i {{year}}.",
+    "originalFirstPublished": "Originalen blev først udgivet i {{year}}.",
+    "sourceEdition": "Kildeudgave: {{sourceTitle}}",
+    "sourceOnBookPage": "Kilden står på bogens side på {{productName}}.",
+    "shareAlikeCredit": "Bidragyderne deler deres arbejde under {{licence}}. Hvis du deler det videre, skal du beholde denne kreditering og licensen. Hvis du ændrer noget, skal du skrive det og bruge samme licens.",
+    "credit": "Den deles under {{licence}}. Hvis du deler den videre, skal du beholde denne kreditering og licensen og skrive, hvad du har ændret.",
+    "rights": "Så vidt vi ved, er værket fri af ophavsret i det land, hvor du downloadede det. Andre lande kan have andre regler. {{productName}} gør ikke krav på nogen rettigheder til værket.",
+    "rightsOfTranslation": "Så vidt vi ved, er værket og oversættelsen fri af ophavsret i det land, hvor du downloadede dem. Andre lande kan have andre regler. {{productName}} gør ikke krav på nogen rettigheder til værket.",
+    "madeThisFile": "{{productName}} har lavet filen og ændret layoutet og i nogle bøger den gamle stavning.",
+    "readItOn": "Læs på {{productName}}: {{address}}",
+    "contents": "Indhold",
+    "characters": "Personer",
+    "lastLine": "Læs og tal om {{title}} på {{productName}}"
+  }
+}

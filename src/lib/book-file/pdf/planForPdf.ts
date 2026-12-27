@@ -116,6 +116,7 @@ export function planForPdf(plan: BookFilePlan): PdfPlanAnswer {
   }
   // Step 3: the length, with a lower limit for the scripts that take longer.
   const total = [...counts.values()].reduce((sum, times) => sum + times, 0);
-  if (total > (limitsByFont[mainFont] ?? pdfLetterLimit)) return { canBePdf: false, reason: 'length' };
+  if (total > (limitsByFont[mainFont] ?? pdfLetterLimit))
+    return { canBePdf: false, reason: 'length' };
   return { canBePdf: true, pdf: { plan: { ...plan, pages }, mainFont, fonts: [...fonts] } };
 }
