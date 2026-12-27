@@ -25,7 +25,10 @@ keep, wrong_translator, reason}} hides, unhides or deletes a wrong copy named by
 reason}} deletes a translation whose translator can't be told, hidden in every country and with no
 member data (pg_temp.unclear_translator; at most 20 in a pack). A line {"open_licence_show": {id, source_url, title, language, translator_name,
 licence_url, countries, new_title?, reason}} shows a hidden translation under its open license (pg_temp.open_licence_show). A line {"rating_by_address": {slug, title, from,
-to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A work with
+to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A line
+{"chapter_title_by_address": {slug, title, language, chapters: [{number, from, to}], reason}} corrects
+a loaded classic's chapter titles and nothing else (pg_temp.chapter_title_by_address; at most 200
+books in a part). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
@@ -46,6 +49,9 @@ import re
 import unicodedata
 import secrets
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "dec-load"))
+import chapter_titles  # noqa: E402  the chapter-title check (dec-load/chapter_titles.py)
 
 # The Supabase SQL Editor takes about 0.5 MB per run, so each part stays under 450 KB.
 PART_LIMIT_BYTES = 450_000
@@ -261,7 +267,9 @@ def group_into_parts(calls):
     parts, current, size = [], [], 0
     for title, call in calls:
         call_size = len(call.encode())
-        if current and size + call_size > PART_LIMIT_BYTES - LOADER_ROOM_BYTES:
+        title_lines = sum(1 for t, _ in current if t.startswith("TITLES "))
+        if current and (size + call_size > PART_LIMIT_BYTES - LOADER_ROOM_BYTES
+                        or (title.startswith("TITLES ") and title_lines >= 200)):
             parts.append(current)
             current, size = [], 0
         current.append((title, call))
@@ -392,6 +400,22 @@ def main(arguments):
                                  f"(ratings all_ages, 13_plus, 16_plus or 18_plus); missing {missing}")
             payload = json.dumps(order, ensure_ascii=False)
             calls.append((order["slug"], f"select pg_temp.rating_by_address({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A loaded classic's chapter titles corrected by its address ({"chapter_title_by_address": {...}};
+        # CHAPTER-TITLE-BY-ADDRESS, 27 Dec 2026). Each new title passes the chapter-title check.
+        if "chapter_title_by_address" in work:
+            order = work["chapter_title_by_address"]
+            missing = [key for key in ("slug", "title", "language", "chapters", "reason") if not order.get(key)]
+            if missing:
+                raise ValueError(f"chapter_title_by_address {order.get('slug')}: missing {missing}")
+            for row in order["chapters"]:
+                to = row.get("to") or ""
+                if not isinstance(row.get("number"), int) or row.get("from") is None or not 1 <= len(to) <= 200 or to != to.strip():
+                    raise ValueError(f"chapter_title_by_address {order['slug']}: row {row} needs number, from and a to of 1 to 200 signs")
+                if chapter_titles.weak_title(to) or "gutenberg" in to.lower():
+                    raise ValueError(f"chapter_title_by_address {order['slug']}: new title {to!r} fails the chapter-title check")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append(("TITLES " + order["slug"], f"select pg_temp.chapter_title_by_address({dollar_quote(payload)}::jsonb);\n"))
             continue
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)

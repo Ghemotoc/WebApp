@@ -1395,3 +1395,100 @@ begin
   return answer;
 end;
 $byrating$;
+
+-- A loaded classic's chapter titles, corrected by its web address (CHAPTER-TITLE-BY-ADDRESS,
+-- coordinator 27 Dec 2026 06:40 UTC): one pack line names the book and, per chapter number, the
+-- live title and the new one:
+-- {"chapter_title_by_address": {"slug": "<address>", "title": "<book title>", "language": "<code>",
+--   "chapters": [{"number": 1, "from": "Text", "to": "<the work's title>"}], "reason": "..."}}
+-- Guards: the address must hold a live classic of the library account with that exact title and
+-- language, or the whole line is refused. Each chapter row changes only draft_title and
+-- published_title, only where the live published title equals "from" exactly; a title that already
+-- equals "to" answers "already right"; any other row is refused, printed, and the rest go on.
+-- Nothing else is touched: body, number, status, word counts, dates, the address. No trigger on
+-- public.chapters sends a notification on a title change (keep_chapter_autosave acts only for the
+-- writer's own signed-in saves; link_card_mark_chapter_change only marks the share card for a
+-- refresh; set_updated_at stamps updated_at). The text's fingerprint (md5 of every chapter's
+-- number, status, bodies and word counts) is checked before and after inside the transaction.
+-- One audit row per book.
+create or replace function pg_temp.chapter_title_by_address(order_given jsonb) returns text
+language plpgsql as $bytitle$
+declare
+  owner_id uuid;
+  target public.stories;
+  row_given jsonb;
+  live record;
+  fingerprint_before text;
+  fingerprint_after text;
+  changed jsonb := '[]'::jsonb;
+  already int := 0;
+  refused text := '';
+  new_title text;
+begin
+  if order_given ->> 'slug' is null or order_given ->> 'title' is null or order_given ->> 'language' is null
+     or jsonb_typeof(order_given -> 'chapters') is distinct from 'array'
+     or jsonb_array_length(order_given -> 'chapters') = 0
+     or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'chapter_title_by_address needs slug, title, language, chapters [{number, from, to}] and reason';
+  end if;
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  if target.id is null then
+    raise exception 'chapter_title_by_address refused: %: no live story has this address', order_given ->> 'slug';
+  elsif target.user_id is distinct from public.classics_account_id()
+        or not exists (select 1 from public.classic_works where classic_works.story_id = target.id) then
+    raise exception 'chapter_title_by_address refused: %: not a classic of the library account', order_given ->> 'slug';
+  elsif target.title is distinct from order_given ->> 'title' then
+    raise exception 'chapter_title_by_address refused: %: its title is "%"', order_given ->> 'slug', target.title;
+  elsif target.language_code is distinct from order_given ->> 'language' then
+    raise exception 'chapter_title_by_address refused: %: its language is %', order_given ->> 'slug', target.language_code;
+  end if;
+  select md5(coalesce(string_agg(concat_ws('|', c.position, c.status, md5(coalesce(c.published_body, '')),
+           md5(coalesce(c.draft_body, '')), c.word_count, c.published_word_count, c.deleted_at,
+           c.first_published_at, c.last_published_at), '#' order by c.id), ''))
+    into fingerprint_before from public.chapters c where c.story_id = target.id;
+  for row_given in select * from jsonb_array_elements(order_given -> 'chapters') loop
+    new_title := row_given ->> 'to';
+    if (row_given ->> 'number') is null or (row_given ->> 'from') is null or new_title is null
+       or char_length(btrim(new_title)) = 0 or char_length(new_title) > 200 or new_title <> btrim(new_title) then
+      refused := refused || format(' [%s: needs number, from and a "to" of 1 to 200 signs]', row_given ->> 'number');
+      continue;
+    end if;
+    select c.id, c.published_title, c.draft_title into live from public.chapters c
+    where c.story_id = target.id and c.position = (row_given ->> 'number')::int and c.deleted_at is null;
+    if live.id is null then
+      refused := refused || format(' [%s: no live chapter has this number]', row_given ->> 'number');
+    elsif live.published_title = new_title and live.draft_title is not distinct from new_title then
+      already := already + 1;
+    elsif live.published_title is distinct from row_given ->> 'from' then
+      refused := refused || format(' [%s: its title is "%s", not "%s"]', row_given ->> 'number', live.published_title, row_given ->> 'from');
+    else
+      update public.chapters set draft_title = new_title, published_title = new_title where chapters.id = live.id;
+      changed := changed || jsonb_build_array(jsonb_build_object('number', (row_given ->> 'number')::int,
+        'from', row_given ->> 'from', 'to', new_title));
+    end if;
+  end loop;
+  select md5(coalesce(string_agg(concat_ws('|', c.position, c.status, md5(coalesce(c.published_body, '')),
+           md5(coalesce(c.draft_body, '')), c.word_count, c.published_word_count, c.deleted_at,
+           c.first_published_at, c.last_published_at), '#' order by c.id), ''))
+    into fingerprint_after from public.chapters c where c.story_id = target.id;
+  if fingerprint_after is distinct from fingerprint_before then
+    raise exception 'chapter_title_by_address: %: the text changed, nothing is kept', order_given ->> 'slug';
+  end if;
+  if jsonb_array_length(changed) > 0 then
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
+      'Chapter titles corrected: ' || (order_given ->> 'reason'),
+      jsonb_build_object('chapters', (select jsonb_agg(jsonb_build_object('number', x -> 'number', 'title', x -> 'from')) from jsonb_array_elements(changed) x)),
+      jsonb_build_object('chapters', (select jsonb_agg(jsonb_build_object('number', x -> 'number', 'title', x -> 'to')) from jsonb_array_elements(changed) x)));
+  end if;
+  if refused <> '' then
+    raise warning 'chapter_title_by_address: %: refused rows:%', order_given ->> 'slug', refused;
+  end if;
+  raise notice 'chapter_title_by_address: %: % changed, % already right%', order_given ->> 'slug',
+    jsonb_array_length(changed), already, case when refused <> '' then ', refused:' || refused else '' end;
+  return format('%s: %s changed, %s already right%s', order_given ->> 'slug', jsonb_array_length(changed), already,
+    case when refused <> '' then ', refused:' || refused else '' end);
+end;
+$bytitle$;
