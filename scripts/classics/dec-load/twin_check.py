@@ -12,7 +12,10 @@ Prints one line per risky row and a total per pack; exits 1 if any pack has one.
 Who calls it: night-one.sh before every run, and build_own_pages.py / build.py when they write a pack.
 """
 import gzip
+import difflib
 import hashlib
+import re
+import unicodedata
 import json
 import os
 import sys
@@ -34,6 +37,49 @@ def full(row):
 def checksum(row):
     text = "\n".join((c.get("body") or "").strip() for c in row.get("chapters", []))
     return hashlib.md5(text.encode()).hexdigest() if len(text) > 200 else None
+
+
+def norm_title(title):
+    """The title as a work's name: no bracket (an author's name, "in 3 parts"), old Russian letters as
+    today's, Latin and own script compared as they are (coordinator, 27 Dec 2026 02:31 UTC)."""
+    t = unicodedata.normalize("NFKC", title or "").lower()
+    t = re.sub(r"\([^)]*\)|\[[^]]*\]", " ", t)
+    t = t.replace("ѣ", "е").replace("і", "и").replace("ѳ", "ф").replace("ѵ", "и")
+    t = re.sub(r"ъ\b", "", t)
+    return re.sub(r"[\W_]+", " ", t).strip()
+
+
+def size(row):
+    if "_size" in row:
+        return row["_size"]
+    return sum(len(c.get("body") or "") for c in row.get("chapters", []))
+
+
+def same_work(a, b):
+    """Same language, one title inside the other (or nearly the same letters for a Chinese or
+    Japanese title), and texts within a quarter of each other's size: the same work under another
+    author spelling (吳承恩 / Wu Cheng'en) or another title form (Чѣмъ люди живы)."""
+    ta, tb = norm_title(a["title"]), norm_title(b["title"])
+    fam = lambda l: "zh" if (l or "").split("-")[0] in ("zh", "lzh") else (l or "").split("-")[0]
+    if not ta or not tb or fam(a.get("language")) != fam(b.get("language")):
+        return False
+    if re.search(r"[\u3040-\u9fff]", ta + tb):
+        A, B = set(ta.replace(" ", "")), set(tb.replace(" ", ""))
+        close = len(A & B) / max(len(A | B), 1) >= 0.75 and min(len(A), len(B)) >= 2
+    else:
+        # the shorter title at least half the longer: "Harap-Alb" in "Povestea lui Harap-Alb",
+        # not "Simon" in "La dernière Aldini: Simon"
+        close = min(len(ta), len(tb)) >= 4 and (ta in tb or tb in ta) and min(len(ta), len(tb)) >= 0.4 * max(len(ta), len(tb))
+        # an older spelling of the same title (Vlaenderen / Vlaanderen, Illustre / Ilustre)
+        close = close or difflib.SequenceMatcher(None, ta, tb).ratio() >= 0.9
+    if close and ta != tb:
+        # one title inside the other: the same writer too, by surname, or written in another script
+        na, nb = (unicodedata.normalize("NFKD", x.get("author") or "").lower() for x in (a, b))
+        last = lambda n: re.sub(r"[^a-z]", "", (re.findall(r"[a-z\u00c0-\u024f']+", n) or [""])[-1])
+        latin = lambda n: bool(re.search(r"[a-z]", n)) and not re.search(r"[^\x00-\u024f\s.,'()-]", n)
+        close = (latin(na) != latin(nb)) or (last(na) and last(na) == last(nb))
+    sa, sb = size(a), size(b)
+    return close and sa > 0 and sb > 0 and min(sa, sb) / max(sa, sb) >= 0.75
 
 
 def key(row):
@@ -69,7 +115,7 @@ def refuse_twins(new_packs):
 def main(argv):
     split = argv.index("--")
     loaded, checked = argv[:split], argv[split + 1:]
-    by_id, by_source, by_text = {}, {}, {}
+    by_id, by_source, by_text, by_lang = {}, {}, {}, {}
     for pack in loaded:
         for row in rows_of(pack):
             if not full(row):
@@ -80,6 +126,8 @@ def main(argv):
                 by_source.setdefault((row["source_url"], row.get("language")), set()).add(entry)
             if checksum(row):
                 by_text.setdefault(checksum(row), set()).add(entry)
+            by_lang.setdefault(("zh" if (row.get("language") or "").split("-")[0] in ("zh", "lzh") else (row.get("language") or "").split("-")[0]), []).append((pack, {"title": row["title"], "language": row.get("language"), "author": row.get("author"),
+                                                                        "_size": size(row)}, key(row)))
     risky = 0
     for pack in checked:
         count = 0
@@ -92,10 +140,13 @@ def main(argv):
                                ("text", by_text.get(checksum(row), ()) if checksum(row) else ())):
                 for other_pack, other_key in found:
                     seen.setdefault(other_key, set()).add(f"{how}:{other_pack}")
+            for other_pack, other, other_key in by_lang.get(("zh" if (row.get("language") or "").split("-")[0] in ("zh", "lzh") else (row.get("language") or "").split("-")[0]), ()):
+                if other_key != key(row) and same_work(row, other):
+                    seen.setdefault(other_key, set()).add(f"work:{other_pack}")
             # A source shared by several books (a collection page) is only a risk with the same text.
             if seen and key(row) not in seen:
                 for other_key, hows in seen.items():
-                    if any(h.startswith(("id:", "text:")) for h in hows):
+                    if any(h.startswith(("id:", "text:", "work:")) for h in hows):
                         count += 1
                         print(f"{pack}\t{row['id']}\t{row['title']}\tlive as\t{other_key[0]}\t({', '.join(sorted(hows))})")
                         break

@@ -20,6 +20,7 @@ PRINTER = re.compile(r'(nyomd|typograph|tipograf|imprimerie|imprenta|druck(erei)
                      r'boktryckeri|bogtrykkeri|stamperia|rue [a-z]+,? \d|\bdepositad)', re.I)
 END = re.compile(r'^\W*(f\s*i\s*n|f\s*i\s*m|e\s*n\s*d\s*e|the end|end|sfârșit|sfîrșit|koniec|vége|slut|конец|完)\W*$', re.I)
 MARKS = re.compile(r'(?:^|[^\w])_|_(?:$|[^\w])|=|<\d+>|&lt;\d+&gt;|\[\d+\]')
+RANGE = re.compile(r'^[\dIVXLCivxlc.\s]+\s+–\s+[\dIVXLCivxlc.\s]+$')
 PART = re.compile(r'^(.*?)\s*\((?:part|parte|partie|teil|del|deel|część|rész|часть|partea|osa|parte)\s*\d+\)\s*$', re.I)
 
 
@@ -32,6 +33,7 @@ def weak_title(title):
     if END.match(base): return 'end word as a chapter'
     if PRINTER.search(base): return 'printer or publisher line'
     if MARKS.search(base): return 'marks in the title'
+    if RANGE.match(base): return 'a range of bare numbers as a title'
     return None
 
 
