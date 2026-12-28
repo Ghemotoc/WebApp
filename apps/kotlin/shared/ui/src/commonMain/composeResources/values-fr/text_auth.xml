@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Dis bonjour.</string>
     <string name="auth__signUp__band__title2">Couche-toi tard.</string>
     <string name="auth__signUp__band__title3">Continue à lire.</string>
-    <string name="auth__signUp__band__lead">C’est gratuit. Suis des auteurs, remplis tes étagères, commente la ligne que tu veux et publie quand tu veux.</string>
+    <string name="auth__signUp__band__lead">C’est gratuit. Suis une personne qui écrit, laisse un commentaire sur une ligne qui te plaît et publie un chapitre quand il est prêt.</string>
     <string name="auth__signUp__band__freeTitle">Lire et écrire gratuitement</string>
     <string name="auth__signUp__band__free">Rien à payer pour lire, ni pour écrire.</string>
     <string name="auth__signUp__band__personTitle">Une personne lit chaque signalement</string>
