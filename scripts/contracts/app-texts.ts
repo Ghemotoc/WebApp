@@ -42,8 +42,6 @@ export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
   'authorPages',
   'canva',
-  // The apps get the same downloads with S1-E16-32, which moves this file to the app list.
-  'classicDownload',
   'design',
   'email',
   'footerPages',
@@ -94,6 +92,7 @@ export const appFiles: readonly string[] = [
   'chapterEndAbout',
   'classCompetitions',
   'classPoints',
+  'classicDownload',
   'comments',
   'common',
   'contact',
