@@ -181,6 +181,14 @@ def same_person(author, translator):
     return bool(cjk.match(a) and cjk.match(t) and min(len(a), len(t)) >= 2 and (a.endswith(t) or t.endswith(a)))
 
 
+# Books whose author line keeps a bracket on purpose, each with its reason (coordinator, 28 Dec 2026).
+AUTHOR_BRACKET_KEPT = {
+    # Two different men are called Richard Wilson: this one (about 1870 to 1951) and the science
+    # fiction writer (1920 to 1987). The bracket keeps their author pages apart.
+    "en-dec-the-russian-story-book": "Richard Wilson (died 1951)",
+}
+
+
 def check_label(work):
     """Refuse a title or author that names the translator (LABELS-1), an author line with an
     explanation in brackets, and an author who is the same person as the translator.
@@ -193,7 +201,7 @@ def check_label(work):
         return
     title, author = work.get("title") or "", work.get("author") or ""
     label = f"{work.get('id') or title}"
-    if EXPLANATION_IN_BRACKETS.search(author):
+    if EXPLANATION_IN_BRACKETS.search(author) and label not in AUTHOR_BRACKET_KEPT:
         raise ValueError(f"{label}: its author {author!r} has an explanation in brackets; the author line is the name only")
     translator = work.get("translator_name") or ""
     if translator and author and (same_person(author, translator)
