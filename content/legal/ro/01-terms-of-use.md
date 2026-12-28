@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.1, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.2, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -351,9 +351,11 @@ Sponsorii nu vor avea niciodată un cuvânt de spus despre ce publicăm, cum ord
 
 Cât timp ai Pro gratuit depinde de cum te-ai înscris:
 
-- dacă te-ai înscris printr-un link de invitație, 24 de luni din ziua în care te-ai înscris;
+- dacă te-ai înscris printr-un link de invitație, 24 de luni;
 - dacă te înscrii până la 31 ianuarie 2027 (ora României), 12 luni;
 - dacă se aplică amândouă, perioada mai lungă.
+
+Aceste luni încep în ziua în care se deschid planurile. Adică în prima zi în care cineva poate cumpăra un plan plătit pe ghemotoc. Nu am stabilit încă ziua și îți spunem când o stabilim. Dacă te înscrii după acea zi printr-un link de invitație, lunile încep în ziua în care te înscrii. Aceeași regulă se aplică și dacă te-ai înscris înainte de această versiune a termenilor.
 
 Pro gratuit nu costă nimic și nu îți cerem niciodată cardul. Nu devine niciodată de la sine un plan plătit. Când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe ghemotoc ce include Pro. Îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
 

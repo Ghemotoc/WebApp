@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.1, 24 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.2, 28 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -353,9 +353,11 @@ Sponsors will never have a say over what we publish, rank or remove.
 
 How long you get Pro free depends on how you joined:
 
-- if you joined through an invitation link, 24 months from the day you joined;
+- if you joined through an invitation link, 24 months;
 - if you join by 31 January 2027 (Romanian time), 12 months;
 - if both apply, the longer one.
+
+These months start on the day plans open. That is the first day when anyone can buy a paid plan on ghemotoc. We haven’t set that day yet, and we will tell you when we do. If you join after that day through an invitation link, the months start on the day you join. The same rule applies if you joined before this version of the terms.
 
 Free Pro costs nothing and we never ask for your card. It never turns into a paid plan by itself. When it ends, your account goes back to the free plan, unless you choose a paid plan yourself. We show on ghemotoc what Pro includes. We tell you at least 30 days before your free Pro ends.
 
@@ -472,6 +474,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 
 ## Drafting notes for the lawyer
 
+- Version 1.2, section 12 (Robert, 28 December 2026, 07:38 UTC: "From the day plans open."; 07:41 UTC, card on the 24 invitation months: "Yes, start both when plans open"): free Pro starts when plans open, not on the day a person joins, because everyone has Premium free until then. "Plans open" is defined as the first day when anyone can buy a paid plan (Laura). Better for every member, so not an important change under section 14: no 30 days' notice and no new acceptance. It goes live only in the same release as the code that counts the months, because Settings shows the end date.
 - Version 1.1 and section 14 (Laura, 24 December 2026, on Vera's question): not treated as an important change, so it needs no 30 days' notice and no new acceptance. (1) The translation exception in section 4 takes no right away. The machine only helps our moderators understand a report that a person must decide on (DSA art. 16(6)). Readers never see the translation, and it is never used to train AI. It also protects people from harm, and section 14 lets a safety risk shorten the notice. (2) The rules on closed accounts now end the ban and give the copy without a request. The one stricter point is that a closed account's content is deleted after 12 months. It counts from the day this version goes live at the earliest, and we email 30 days before, so nobody loses anything without notice. (3) The other lines correct or explain what the site already does. Members are told on the site what changed. Confidence: fairly sure. Risk: a court could see (1) as important, because section 4 said "may not translate". Lawyer question: is that so, and must reports about works published before this version be read without a machine?
 - Version 1.1, sections 4 and 8 (Laura, 24 December 2026; S1-E18-04): a machine may translate reported work for the moderators. Section 4 said that we may never translate a work, so the exception is written there. Section 8 names the tool, because the terms must say which tools moderation uses (DSA art. 14(1)).
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
