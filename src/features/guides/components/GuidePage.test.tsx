@@ -2,11 +2,13 @@
  * Tests for one guide's page (story GUIDES-2; boards A13 and A14): a visitor sees the guide with
  * its byline, steps, Try it, Next and the sign-up band, and "Join to try it" keeps the exercise
  * for after sign-up; a member gets "Start a draft" and no band; a guide asked for under another
- * area says it isn't here; the guide doesn't wait for the other guides' cards (S1-E5-42).
+ * area says it isn't here; the guide doesn't wait for the other guides' cards (S1-E5-42). Since
+ * S1-E11-123: the contents beside the steps and in the bar, the exercise after the steps, and the
+ * book's box, which is left out for a reader who may not open the story.
  */
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useSession } from '@/features/auth/hooks/useSession';
 import { renderWithProviders } from '@/test/renderWithProviders';
@@ -17,6 +19,23 @@ vi.mock('@/features/auth/hooks/useSession', () => ({ useSession: vi.fn() }));
 vi.mock('@/features/flags/hooks/useFeatureFlags', () => ({
   useFeatureFlags: () => ({ isOn: (_key: string, safeDefault: boolean) => safeDefault }),
 }));
+
+/** The linked story as this reader sees it; null when they may not open it. */
+const book = vi.hoisted(() => ({ story: null as Record<string, unknown> | null }));
+vi.mock('@/features/reading/hooks/useStoryPage', () => ({
+  useStoryPage: (slug: string) => ({ story: slug === '' ? null : book.story }),
+}));
+
+/** A story the reader may open. */
+const openStory = {
+  id: '00000000-0000-4000-8000-000000000001',
+  slug: 'the-metamorphosis',
+  title: 'The Metamorphosis',
+  coverKind: 'automatic',
+  drawnCover: null,
+  writer: { displayName: 'Franz Kafka', handle: 'classics' },
+  unavailableHere: false,
+};
 
 /** The live entries each kind gives. */
 const live: Record<string, { entryKey: string; [part: string]: unknown }[]> = {
@@ -47,7 +66,11 @@ const live: Record<string, { entryKey: string; [part: string]: unknown }[]> = {
           text: 'The change is in the first sentence.',
           link: '/s/the-metamorphosis',
         },
-        tryIt: { title: 'Your first 150 words', text: 'Write the first 150 words.', minutes: 10 },
+        tryIt: {
+          title: 'Your first 150 words',
+          text: 'Write the first 150 words. Read the [tips](/help/tips).',
+          minutes: 10,
+        },
         related: ['finding-an-idea'],
         author: 'robert',
         picks: [],
@@ -121,6 +144,75 @@ function openGuide(path: string) {
 }
 
 describe('GuidePage', () => {
+  beforeEach(() => {
+    book.story = openStory;
+  });
+
+  it('links each step and the exercise from the contents, the first step marked', async () => {
+    vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
+    openGuide('/guides/start/how-to-start-a-story');
+    // The bar and the list beside the steps carry the same name; a browser shows one of them.
+    const [contents] = await screen.findAllByRole('navigation', { name: 'In this guide' });
+    const links = within(contents as HTMLElement).getAllByRole('link');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '#step-1',
+      '#step-2',
+      '#guide-try-it',
+    ]);
+    expect(links.map((link) => link.getAttribute('aria-current'))).toEqual(['true', null, null]);
+    expect(links[2]).toHaveTextContent('Your first 150 words');
+  });
+
+  it('opens the steps from the bar, and closes them on a pick and on Escape', async () => {
+    vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
+    openGuide('/guides/start/how-to-start-a-story');
+    const bar = await screen.findByRole('button', {
+      name: '1 of 2 · Start when something changes',
+    });
+    expect(bar).toHaveAttribute('aria-expanded', 'false');
+    // Picking a step closes the list.
+    fireEvent.click(bar);
+    expect(bar).toHaveAttribute('aria-expanded', 'true');
+    const nav = bar.closest('nav') as HTMLElement;
+    fireEvent.click(within(nav).getByRole('link', { name: 'End the first scene with a question' }));
+    expect(bar).toHaveAttribute('aria-expanded', 'false');
+    // Escape closes it and gives the button the focus back.
+    fireEvent.click(bar);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(bar).toHaveAttribute('aria-expanded', 'false');
+    expect(bar).toHaveFocus();
+  });
+
+  it('shows the exercise after the steps, then the book', async () => {
+    vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
+    openGuide('/guides/start/how-to-start-a-story');
+    await screen.findByRole('heading', { level: 1 });
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((item) => item.textContent);
+    expect(headings.slice(-4)).toEqual([
+      'Your first 150 words',
+      'The Metamorphosis, Franz Kafka',
+      'Next',
+      'Write the next chapter here',
+    ]);
+    // A link in the exercise's words is a real link.
+    expect(screen.getByRole('link', { name: 'tips' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Read the first chapter' })).toHaveAttribute(
+      'href',
+      '/s/the-metamorphosis',
+    );
+  });
+
+  it.each([
+    ['may not open the story', null],
+    ['is in a country where it is hidden', { ...openStory, unavailableHere: true }],
+  ])('leaves the book out when the reader %s', async (_reason, story) => {
+    vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
+    book.story = story;
+    openGuide('/guides/start/how-to-start-a-story');
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('complementary', { name: 'Classic example' })).toBeNull();
+  });
+
   it('shows a visitor the guide, its byline, steps, Try it, Next and the sign-up band', async () => {
     vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
     openGuide('/guides/start/how-to-start-a-story');

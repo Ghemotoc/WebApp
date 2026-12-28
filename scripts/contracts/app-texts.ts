@@ -50,6 +50,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'firstReaders',
   'firstReading',
   'footerPages',
+  // The contents bar of a writing guide, on the website's guide page only (S1-E11-123).
+  'guidePage',
   'landingPages',
   'llms',
   // The pages with names for characters (S1-E3-28).

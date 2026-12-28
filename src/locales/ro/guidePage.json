@@ -1,0 +1,5 @@
+{
+  "guidePage": {
+    "stepOf": "{{number}} din {{total}} · {{heading}}"
+  }
+}
