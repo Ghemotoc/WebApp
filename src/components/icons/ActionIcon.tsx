@@ -103,6 +103,16 @@ const drawings = {
       <path d="M10 5v14" />
     </>
   ),
+  // A list that stands beside the page on a tablet: its button opens and closes it. Only the apps draw
+  // it (S1-E16-33, boards D01 and D05).
+  sideList: (
+    <>
+      <path d="M4 6h16" />
+      <path d="M4 12h10" />
+      <path d="M4 18h10" />
+      <path d="M20 9l-3 3 3 3" />
+    </>
+  ),
   // Fewer: a minus, beside plus on the recipe reader's servings scaler (COOK-2b, board K01).
   minus: <path d="M5 12h14" />,
   // Bug: a beetle with feelers and legs, on the quiet "Report a bug" tab (TRIAL-FEEDBACK; Robert,

@@ -51,6 +51,7 @@ class ScreenPicturesTest {
         photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
         photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
         walkThroughTheEditor()
+        walkBetweenStories()
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
@@ -253,10 +254,18 @@ class ScreenPicturesTest {
         val write = Shot("tablet-write", TopLevelDestination.Write, device = Device.Tablet)
         val editor = write.copy(name = "tablet-editor", route = AppRoute.ChapterEditor("smp00507"))
         return listOf(
+            write,
             write.copy(name = "upright-write", device = Device.UprightTablet),
             write.copy(name = "tablet-write-chapters", route = AppRoute.StoryChapters("sample-5")),
             write.copy(name = "tablet-write-chapter-delete", route = AppRoute.StoryChapters("sample-5"), taps = listOf(MENU_OF_DRAFT, "Delete chapter")),
+            editor,
             editor.copy(name = "upright-editor", device = Device.UprightTablet),
+            write.copy(name = "tablet-write-night", device = Device.TabletNight),
+            write.copy(name = "tablet-write-closed", taps = listOf("Close story list")),
+            write.copy(name = "tablet-write-both-closed", taps = listOf("Close story list", "Close menu")),
+            write.copy(name = "tablet-write-largest", textSize = LARGEST_TEXT),
+            write.copy(name = "tablet-write-de-largest", language = "de", textSize = LARGEST_TEXT),
+            editor.copy(name = "tablet-editor-ro-closed", language = "ro", taps = listOf("Închide lista de povești")),
             write.copy(name = "tablet-prompts", route = AppRoute.Prompts()),
         )
     }

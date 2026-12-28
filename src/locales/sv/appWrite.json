@@ -1,6 +1,8 @@
 {
   "keepWriting": "Fortsätt",
   "keepWritingLabel": "Fortsätt med {{story}}",
+  "openStories": "Öppna listan med berättelser",
+  "closeStories": "Stäng listan med berättelser",
   "start": {
     "title": "Här börjar en berättelse, en diktsamling eller en pjäs.",
     "body": "Utkast är privata tills ett kapitel publiceras."

@@ -1,8 +1,8 @@
 /*
  * The Write tab: the draft to go on with, and the member's stories (S1-E16-13; boards D01, D04, X51
- * and X51e of 23 Dec 2026).
+ * and X51e of 23 Dec 2026). On a window of 1000 or wider the stories stand beside the editor (S1-E16-33).
  * Who calls it: TabRoot.
- * What it calls next: WriteViewModel; StoryList.kt for the card and the rows; the routes
+ * What it calls next: WriteViewModel; WritePanes on a wide window; StoryList.kt for the card and the rows; the routes
  * StoryChapters, ChapterEditor, Prompts and Guides. A new story, its cover and its settings are made on the website.
  */
 package tech.ghemotoc.ui.write
@@ -12,11 +12,17 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -36,10 +42,12 @@ import tech.ghemotoc.ui.components.PullToRefresh
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
+import tech.ghemotoc.ui.components.hasRoomForColumn
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalIsMenuPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__empty__body
 import tech.ghemotoc.ui.resources.appWrite__empty__title
@@ -66,17 +74,21 @@ fun WriteRoot(modifier: Modifier = Modifier) {
     }
 }
 
+/** The plus that starts a story on the website. */
+@Composable
+internal fun NewStoryButton() {
+    val browser = LocalUriHandler.current
+    IconButton(
+        GhemotocIcons.Plus,
+        stringResource(Res.string.yourWriting__newStory),
+        onClick = { browser.openUri(WriterPages.NEW_STORY) },
+    )
+}
+
 /** The tab's name, with a plus for a new story. @param canStart false while there is nothing to add one to, or writing is off. */
 @Composable
 private fun WriteTitle(canStart: Boolean) {
-    val browser = LocalUriHandler.current
-    val plus: @Composable RowScope.() -> Unit = {
-        IconButton(
-            GhemotocIcons.Plus,
-            stringResource(Res.string.yourWriting__newStory),
-            onClick = { browser.openUri(WriterPages.NEW_STORY) },
-        )
-    }
+    val plus: @Composable RowScope.() -> Unit = { NewStoryButton() }
     PageTitle(stringResource(Res.string.common__nav__write), buttons = plus.takeIf { canStart })
 }
 
@@ -88,14 +100,51 @@ private fun VisitorMessage() {
     }
 }
 
-/** The member's own page. */
+/** The member's own page: the stories beside the editor where there is room, else the stories alone. */
 @Composable
 private fun WriterPage(modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "write") { WriteViewModel(backend) }
     val state by model.loader.state.collectAsStateWithLifecycle()
-    val isRefreshing by model.loader.isRefreshing.collectAsStateWithLifecycle()
     RefreshOnReturn(model.loader)
+    val page = rememberOpenPage(first = null)
+    val hasRoom = hasRoomForColumn()
+    // Once a chapter is open it stays, whatever a later reading of the list answers.
+    val route = page.route ?: (state as? ScreenState.Ready)?.value?.let(::firstPageOf)
+    OpenAloneWhenNarrow(hasRoom, page)
+    if (hasRoom && route != null) {
+        LaunchedEffect(route) { page.show(route) }
+        // The tab's own page has nothing behind it, so its bar has no Back.
+        CompositionLocalProvider(LocalIsMenuPage provides true) {
+            WritePanes(model, route, page, modifier, onEmpty = { page.show(null) })
+        }
+    } else {
+        StoriesAlone(model, state, modifier)
+    }
+}
+
+/**
+ * The window became too narrow for both, such as an upright tablet: the text stays in front of the
+ * writer, and Back shows the stories.
+ */
+@Composable
+private fun OpenAloneWhenNarrow(hasRoom: Boolean, page: OpenPage) {
+    val navigator = LocalAppNavigator.current
+    var stoodBeside by rememberSaveable { mutableStateOf(false) }
+    // Only while the tab is in front: another page may have opened on top of it.
+    LifecycleResumeEffect(hasRoom, page.route) {
+        val route = page.route
+        if (!hasRoom && stoodBeside && route != null) navigator.open(route)
+        stoodBeside = hasRoom && route != null
+        onPauseOrDispose { }
+    }
+}
+
+/** The page without a list beside it, as on a phone. */
+@Composable
+private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>, modifier: Modifier) {
+    val backend = LocalGhemotocBackend.current
+    val isRefreshing by model.loader.isRefreshing.collectAsStateWithLifecycle()
     val content = (state as? ScreenState.Ready)?.value
     WithChapterNotice(model, modifier) {
         ListPage(
@@ -166,7 +215,7 @@ private fun LazyListScope.topOfPage(content: WriteContent) {
 
 /** The website's pages for a writer. */
 @Composable
-private fun WriterLinks() {
+internal fun WriterLinks() {
     val browser = LocalUriHandler.current
     Column {
         SettingRow(stringResource(Res.string.storyStats__title), onOpen = { browser.openUri(WriterPages.STATS) })
