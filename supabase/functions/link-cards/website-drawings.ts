@@ -87,16 +87,17 @@ export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: 
   const leftWidth = covers === null ? 0 : covers.width;
   const headline: TopPart = { kind: 'headline', lines: homeHeadlineLines(details.home), colour: cardColours.ink, start: 'sentence' };
   const top = fittedTop([headline], wordsWidthBeside(leftWidth), true);
-  const column = wordsColumn(top, cardFoot(cardWords.card.joinFree, ''), leftWidth);
+  const foot = cardFoot(cardWords.card.joinFree, '', false, wordsWidthBeside(leftWidth));
+  const column = wordsColumn(top, foot, leftWidth);
   const parts = covers === null ? [column] : [covers.stack, column];
   return cardFrame(cardColours.white, cardColours.ink, parts, bigCat(brand, false));
 }
 
 /**
  * A card with an icon circle on the left (board P05 help, guide and landing cards, Version 48):
- * kicker, title, one line, then its call to action.
+ * kicker, title, one line, then its call to action. A page's title keeps every word (S1-E18-41).
  *
- * @param parts - the colour, icon, kicker, title, line and the call to action's words
+ * @param parts - the colour, icon, kicker (an empty text for none), title, line and the call to action's words
  * @param brand - the brand
  * @returns the card
  */
@@ -110,13 +111,13 @@ function iconCard(
   const lineColour = isLight ? cardColours.body : cardColours.white;
   // Version 96: kicker, title and line fit together; the line drops before the title loses room.
   const wanted: TopPart[] = [
-    { kind: 'kicker', text: parts.kickerText },
-    { kind: 'title', text: parts.title, colour: textColour },
+    { kind: 'title', text: parts.title, colour: textColour, keepsEveryWord: true },
   ];
+  if (parts.kickerText !== '') wanted.unshift({ kind: 'kicker', text: parts.kickerText });
   if (parts.line !== '') wanted.push({ kind: 'line', text: parts.line, colour: lineColour });
   const top = fittedTop(wanted, wordsWidthBeside(FACE_SIZE), true);
   const isOnRaspberry = parts.background.toUpperCase() === RASPBERRY;
-  const foot = cardFoot(parts.action, '', isOnRaspberry);
+  const foot = cardFoot(parts.action, '', isOnRaspberry, wordsWidthBeside(FACE_SIZE));
   return cardFrame(
     parts.background,
     textColour,
@@ -172,7 +173,8 @@ export function landingCardColour(theme: unknown): string {
 
 /**
  * A landing page's card (board P05, the page's own colour): the kind of page, the hero's title
- * and the page's description.
+ * and the page's description. An information page shows no kind: "Information" above its title
+ * said nothing (S1-E18-41; Robert, 14 Dec 2026: no small labels above a heading).
  *
  * @param details - the landing page's details
  * @param cardWords - the card's words
@@ -181,7 +183,8 @@ export function landingCardColour(theme: unknown): string {
  */
 export function landingCard(details: LandingCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const { title, line } = landingWords(details);
-  const kickerText = cardWords.card.landingKinds[details.page_type] ?? '';
+  const isInformation = details.page_type === 'information';
+  const kickerText = isInformation ? '' : (cardWords.card.landingKinds[details.page_type] ?? '');
   const background = landingCardColour(details.theme);
   const action = cardWords.card.actions.landing[details.page_type] ?? cardWords.card.actions.landing.information ?? '';
   return iconCard({ background, icon: icons[details.page_type], kickerText, title, line, action }, brand);
@@ -199,7 +202,7 @@ export function landingCard(details: LandingCardDetails, cardWords: CardWords, b
 export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const headline: TopPart = { kind: 'headline', lines: homeHeadlineLines(details.home), colour: cardColours.white, start: 'sentence' };
   const top = fittedTop([headline], wordsWidthBeside(0), true);
-  const foot = cardFoot(cardWords.card.joinFree, '', true);
+  const foot = cardFoot(cardWords.card.joinFree, '', true, wordsWidthBeside(0));
   return cardFrame(RASPBERRY, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));
 }
 

@@ -143,6 +143,21 @@ function wordsOf(card: CardNode): string {
 }
 
 describe('the site card (board P05 "Home")', () => {
+  it('keeps a long button on one line, in smaller words', () => {
+    const german = { ...english, card: { ...english.card, joinFree: 'Kostenlos Mitglied werden' } };
+    const button = nodesOf(cardTreeFor(site(), german, brand)).find((node) => node.props.children === 'Kostenlos Mitglied werden');
+    expect(button?.props.style?.whiteSpace).toBe('nowrap');
+    expect(Number(button?.props.style?.fontSize)).toBeLessThan(36);
+  });
+
+  it('keeps the title of the cover at the back above the cover in front', () => {
+    const long = 'Nils Holgerssons underbara resa';
+    const nodes = nodesOf(cardTreeFor(site({ covers: [classic(long), classic('Emma')] }), english, brand));
+    const size = Number(nodes.find((node) => node.props.children === long)?.props.style?.fontSize);
+    // Three lines from 46 px down end above the front cover, which starts at 140 px.
+    expect(46 + 3 * size * 1.25).toBeLessThan(140);
+  });
+
   it('shows the home page headline and Join free, with no wordmark (Version 48)', () => {
     const texts = wordsOf(cardTreeFor(site(), english, brand));
     expect(texts).toContain('Read more. Write more. Talk about it. Join free');
@@ -248,6 +263,15 @@ describe('the writing guide card (board P05, pink)', () => {
 });
 
 describe('the landing page card (board P05, the page’s colour)', () => {
+  it('shows the whole headline, with its colored end, and no small label on an information page', () => {
+    const hero = { en: { title: 'Every story starts', title_accent: 'tangled.', intro: 'A free website.' } };
+    const page = landing({ hero, page_type: 'information' });
+    const card = wordsOf(cardTreeFor(page, english, brand));
+    expect(card).toContain('Every story starts tangled.');
+    expect(card).not.toContain('Information');
+    expect(cardAltText(page, english, 'Example')).toBe('Every story starts tangled on Example.');
+  });
+
   it('draws a contest on its theme’s colour with white words', () => {
     const card = cardTreeFor(landing(), english, brand);
     expect(card.props.style?.background).toBe('#CA064B');
