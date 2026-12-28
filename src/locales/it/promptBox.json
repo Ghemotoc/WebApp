@@ -1,0 +1,9 @@
+{
+  "seeMore": "Mostrane ancora {{count}}",
+  "showFewer": "Mostrane meno",
+  "moreStories_one": "Ancora {{count}} storia",
+  "moreStories_few": "Ancora {{count}} storie",
+  "moreStories_many": "Ancora {{count}} di storie",
+  "moreStories_other": "Ancora {{count}} storie",
+  "noStories": "Nessuna storia per ora. Scrivi la prima."
+}
