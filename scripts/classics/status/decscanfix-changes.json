@@ -6440,15 +6440,15 @@
   },
   "en-dec-behind-the-scenes-or-thirty-years-a-slave-and-four-years-in": {
    "title": "Behind the Scenes; or Thirty Years a Slave and Four Years in the White House",
-   "chapters_before": 36,
+   "chapters_before": 34,
    "changes": [
     {
-     "chapter": 28,
+     "chapter": 26,
      "joined back into the chapter before, the title line put back as a line of text": "\"MRS. LINCOLN."
     },
     {
      "chapter": 26,
-     "joined back into the chapter before, the title line put back as a line of text": "\"CHICAGO, ----."
+     "not joined": "the title is no longer found once (the book changed since the scan)"
     },
     {
      "chapter": 8,
@@ -6467,26 +6467,9 @@
      "joined back into the chapter before, the title line put back as a line of text": "\"MRS. AGNES HOBBS"
     }
    ],
-   "chapters_after": 30,
-   "letters_before": 245867,
-   "letters_after": 245934
-  },
-  "en-dec-the-complete-works-in-philosophy-politics-and-morals-of-the": {
-   "title": "The Complete Works in Philosophy, Politics and Morals of the late Dr. Benjamin Franklin",
-   "chapters_before": 82,
-   "changes": [
-    {
-     "chapter": 41,
-     "joined back into the chapter before, the title line put back as a line of text": "\"CHAP. VII."
-    },
-    {
-     "chapter": 5,
-     "joined back into the chapter before, the title line put back as a line of text": "\"B. FRANKLIN."
-    }
-   ],
-   "chapters_after": 80,
-   "letters_before": 1867921,
-   "letters_after": 1867921
+   "chapters_after": 29,
+   "letters_before": 245885,
+   "letters_after": 245945
   },
   "en-dec-o-t-a-danish-romance": {
    "title": "O. T., A Danish Romance",
@@ -6611,20 +6594,20 @@
   },
   "en-dec-in-search-of-the-unknown": {
    "title": "In Search of the Unknown",
-   "chapters_before": 32,
+   "chapters_before": 31,
    "changes": [
     {
-     "chapter": 32,
+     "chapter": 31,
      "joined back into the chapter before, the title line put back as a line of text": "\"ATLANTA, GEORGIA."
     },
     {
-     "chapter": 18,
+     "chapter": 17,
      "joined back into the chapter before, the title line put back as a line of text": "\"FARRAGO."
     }
    ],
-   "chapters_after": 30,
-   "letters_before": 311099,
-   "letters_after": 311120
+   "chapters_after": 29,
+   "letters_before": 311108,
+   "letters_after": 311129
   },
   "en-dec-new-bodies-for-old": {
    "title": "New Bodies for Old",
@@ -6866,19 +6849,6 @@
    "chapters_after": 32,
    "letters_before": 432785,
    "letters_after": 432844
-  },
-  "en-dec-gods-good-man-a-simple-love-story": {
-   "title": "God's Good Man: A Simple Love Story",
-   "chapters_before": 36,
-   "changes": [
-    {
-     "chapter": 15,
-     "joined back into the chapter before, the title line put back as a line of text": "\"CONSERVATOIRE, PARIS."
-    }
-   ],
-   "chapters_after": 35,
-   "letters_before": 923945,
-   "letters_after": 923963
   },
   "en-dec-jack-and-jill": {
    "title": "Jack and Jill",
@@ -7196,19 +7166,6 @@
    "letters_before": 1833830,
    "letters_after": 1833905
   },
-  "en-dec-a-journey-in-brazil": {
-   "title": "A Journey in Brazil",
-   "chapters_before": 45,
-   "changes": [
-    {
-     "chapter": 30,
-     "joined back into the chapter before, the title line put back as a line of text": "“ANTONIO EPAMINONDAS DE MELLO."
-    }
-   ],
-   "chapters_after": 44,
-   "letters_before": 786265,
-   "letters_after": 786290
-  },
   "en-dec-sylvie-and-bruno": {
    "title": "Sylvie and Bruno",
    "chapters_before": 27,
@@ -7423,5 +7380,10 @@
   "pa-dec-19d1fb696e": "held until the rights are clear: Brayne died 1952, Punjabi translator not named",
   "ro-dec-amintiri-din-copilarie-rosetti": "held: XIV to XX belong to another volume, Amintiri din prima tinerețe, with 'Pagini inedite'; not the same printing",
   "he-dec-abraham-isaac-kook-selected-works-b1256580 / שופרות": "held: a Rosh Hashana 5694 talk recorded and edited by Meir Madan; first printing not known; on Laura's list"
- }
+ },
+ "already joined by dectitlese (loaded 16:08 UTC)": [
+  "A Journey in Brazil",
+  "God's Good Man",
+  "The Complete Works ... Benjamin Franklin (2)"
+ ]
 }
