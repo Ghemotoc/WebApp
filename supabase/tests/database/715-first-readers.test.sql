@@ -14,7 +14,7 @@
 --   get the same answer;
 -- - the data copy gives each person their own part only.
 -- Personas: adult_writer (…01, the writer), pending_check (…05), teacher (…07), blocker (…15, follows the
--- writer) and five more adults made here. Ages, reports and the clean-up are in 715. Rolled back.
+-- writer) and five more adults made here. Ages, reports and the clean-up are in 716. Rolled back.
 begin;
 
 create extension if not exists pgtap with schema extensions;

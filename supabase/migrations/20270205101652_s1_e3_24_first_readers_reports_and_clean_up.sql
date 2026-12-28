@@ -12,7 +12,7 @@
  *
  * The long functions below are the ones from the schema with the lines marked S1-E3-24 added; nothing
  * else in them changed.
- * Tested in: supabase/tests/database/714-first-readers.test.sql and 715-first-readers-safety.test.sql.
+ * Tested in: supabase/tests/database/715-first-readers.test.sql and 716-first-readers-safety.test.sql.
  */
 
 /* ---------- 1. Reports ---------- */

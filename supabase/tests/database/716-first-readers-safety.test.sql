@@ -74,10 +74,10 @@ create function pg_temp.add_story(suffix text, number integer, wanted_rating pub
 language sql security definer as $$
   with new_story as (
     insert into public.stories (user_id, slug, title, language_code, category_id, rating, completion_status)
-    select pg_temp.member(suffix), 'draft-story-715-' || number, 'Story ' || number, 'en',
+    select pg_temp.member(suffix), 'draft-story-716-' || number, 'Story ' || number, 'en',
       (select id from public.categories where slug = 'fiction'), wanted_rating, 'ongoing' returning id, user_id)
   insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count, status)
-  select id, user_id, 'fr71400' || number, 1, 'Chapter one', 'Text of draft ' || number || '. ![x](picture:1)', 4, 'draft' from new_story;
+  select id, user_id, 'fr71600' || number, 1, 'Chapter one', 'Text of draft ' || number || '. ![x](picture:1)', 4, 'draft' from new_story;
 $$;
 select pg_temp.add_story('07', 1, 'all_ages'), pg_temp.add_story('03', 2, 'all_ages'), pg_temp.add_story('02', 3, 'all_ages'),
   pg_temp.add_story('01', 4, 'all_ages'), pg_temp.add_story('01', 5, 'all_ages'), pg_temp.add_story('02', 6, '16_plus'),
@@ -124,121 +124,121 @@ select is((select count(*)::integer from public.space_members join public.spaces
   where spaces.slug = 'clasa-a-ix-a-a'), 4, 'the teacher and three pupils are in one class');
 
 select pg_temp.sign_in('07');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714001', 'kid_14_ok')$$), 'first_readers:cannot_add:kid_14_ok',
+select is(pg_temp.hint_of($$select pg_temp.share('fr716001', 'kid_14_ok')$$), 'first_readers:cannot_add:kid_14_ok',
   'a teacher can''t share a draft with a pupil under 16');
 select pg_temp.sign_in('03');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714002', 'teacher')$$), 'first_readers:cannot_add:teacher',
+select is(pg_temp.hint_of($$select pg_temp.share('fr716002', 'teacher')$$), 'first_readers:cannot_add:teacher',
   'nor the pupil with the teacher');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714002', 'kid_14_waiting')$$), 'first_readers:cannot_add:kid_14_waiting',
+select is(pg_temp.hint_of($$select pg_temp.share('fr716002', 'kid_14_waiting')$$), 'first_readers:cannot_add:kid_14_waiting',
   'two classmates of 14 who don''t follow each other can''t share');
-select is(public.first_readers_page('fr714002') -> 'suggestions', '[]'::jsonb, 'and a class isn''t a list to pick from');
+select is(public.first_readers_page('fr716002') -> 'suggestions', '[]'::jsonb, 'and a class isn''t a list to pick from');
 select pg_temp.as_owner();
 insert into public.follows_users (user_id, followed_user_id) values (pg_temp.member('04'), pg_temp.member('03')),
   (pg_temp.member('03'), pg_temp.member('02')), (pg_temp.member('04'), pg_temp.member('02'));
 select pg_temp.sign_in('03');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714002', 'kid_14_waiting')$$), null, 'once one follows the other, that one can read');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716002', 'kid_14_waiting')$$), null, 'once one follows the other, that one can read');
 
 -- A 17-year-old who lets adults write, and then doesn't.
 select pg_temp.sign_in('01');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714004', 'teen_17')$$), 'first_readers:cannot_add:teen_17',
+select is(pg_temp.hint_of($$select pg_temp.share('fr716004', 'teen_17')$$), 'first_readers:cannot_add:teen_17',
   'an adult can''t share with a member under 18');
 select pg_temp.sign_in('02');
 select public.set_adults_may_message(true);
 select pg_temp.sign_in('01');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714004', 'teen_17', 'teacher', 'blocker')$$), null, 'unless a 17-year-old allows messages from adults');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716004', 'teen_17', 'teacher', 'blocker')$$), null, 'unless a 17-year-old allows messages from adults');
 select pg_temp.sign_in('02');
-select is(pg_temp.state('fr714004', '02'), 'open', 'who then opens the chapter');
+select is(pg_temp.state('fr716004', '02'), 'open', 'who then opens the chapter');
 select public.set_adults_may_message(false);
-select is(pg_temp.state('fr714004', '02'), 'closed', 'and closes it at once by turning that off');
-select is(public.first_reader_item(pg_temp.row_of('fr714004', '02')) -> 'copy', 'null'::jsonb, 'without the text');
-select is(pg_temp.answer('fr714004', '02', 'a', '', ''), 'first_readers:closed', 'they can''t send anything more');
+select is(pg_temp.state('fr716004', '02'), 'closed', 'and closes it at once by turning that off');
+select is(public.first_reader_item(pg_temp.row_of('fr716004', '02')) -> 'copy', 'null'::jsonb, 'without the text');
+select is(pg_temp.answer('fr716004', '02', 'a', '', ''), 'first_readers:closed', 'they can''t send anything more');
 select pg_temp.sign_in('01');
-select is((select person ->> 'is_reading' from jsonb_array_elements(public.first_readers_page('fr714004') -> 'people') as person
+select is((select person ->> 'is_reading' from jsonb_array_elements(public.first_readers_page('fr716004') -> 'people') as person
   where person ->> 'handle' = 'teen_17'), 'false', 'the writer reads the same words as when a reader leaves');
-select is(pg_temp.hint_of($$select public.add_first_reader('fr714004', 'teen_17')$$), 'first_readers:cannot_add:teen_17', 'and can''t add them again');
+select is(pg_temp.hint_of($$select public.add_first_reader('fr716004', 'teen_17')$$), 'first_readers:cannot_add:teen_17', 'and can''t add them again');
 
 /* ---------- 2. The rating counts for each reader ---------- */
 
 select pg_temp.sign_in('02');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714006', 'kid_14_ok')$$), 'first_readers:cannot_add:kid_14_ok',
+select is(pg_temp.hint_of($$select pg_temp.share('fr716006', 'kid_14_ok')$$), 'first_readers:cannot_add:kid_14_ok',
   'a 16+ draft can''t be shared with a 14-year-old');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714003', 'kid_14_ok', 'kid_14_waiting')$$), null, 'one for everyone can');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716003', 'kid_14_ok', 'kid_14_waiting')$$), null, 'one for everyone can');
 select pg_temp.sign_in('03');
-select is(pg_temp.state('fr714003', '03'), 'open', 'and opens');
+select is(pg_temp.state('fr716003', '03'), 'open', 'and opens');
 select pg_temp.as_owner();
-update public.chapters set own_rating = '16_plus' where code = 'fr714003';
+update public.chapters set own_rating = '16_plus' where code = 'fr716003';
 select pg_temp.sign_in('03');
-select is(pg_temp.state('fr714003', '03'), 'closed', 'until the chapter''s own rating is raised');
+select is(pg_temp.state('fr716003', '03'), 'closed', 'until the chapter''s own rating is raised');
 select pg_temp.as_owner();
-update public.chapters set own_rating = null where code = 'fr714003';
+update public.chapters set own_rating = null where code = 'fr716003';
 select pg_temp.sign_in('04');
-select is(pg_temp.state('fr714003', '04'), 'open', 'a reader who opens it later, with the first rating back, can read');
+select is(pg_temp.state('fr716003', '04'), 'open', 'a reader who opens it later, with the first rating back, can read');
 select pg_temp.as_owner();
-update public.stories set rating = '16_plus' where slug = 'draft-story-715-3';
+update public.stories set rating = '16_plus' where slug = 'draft-story-716-3';
 select pg_temp.sign_in('04');
-select is(pg_temp.answer('fr714003', '04', 'a', '', ''), 'first_readers:closed', 'a raised story rating stops the answers too');
+select is(pg_temp.answer('fr716003', '04', 'a', '', ''), 'first_readers:closed', 'a raised story rating stops the answers too');
 
 /* ---------- 3. Accounts that aren't active, staff and blocks ---------- */
 
 select pg_temp.sign_in('01');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714005', 'pending_check', 'teacher', 'blocker')$$), null, 'three adults get another chapter');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716005', 'pending_check', 'teacher', 'blocker')$$), null, 'three adults get another chapter');
 select pg_temp.as_owner();
 insert into public.sanctions (user_id, kind, applied_by_user_id, note, starts_at, ends_at)
   values (pg_temp.member('05'), 'suspension', pg_temp.member('10'), 'Test.', now(), now() + interval '7 days');
 select pg_temp.sign_in('05');
-select is(public.answer_first_reader_request(pg_temp.row_of('fr714005', '05'), true) ->> 'state', 'closed',
+select is(public.answer_first_reader_request(pg_temp.row_of('fr716005', '05'), true) ->> 'state', 'closed',
   'the chapter doesn''t open for a paused reader');
-select is(public.first_reader_item(pg_temp.row_of('fr714005', '05')) ? 'copy', false, 'and their Read doesn''t count');
+select is(public.first_reader_item(pg_temp.row_of('fr716005', '05')) ? 'copy', false, 'and their Read doesn''t count');
 select pg_temp.sign_in('10');
-select is(public.first_reader_item(pg_temp.row_of('fr714005', '07')), null, 'a moderator can''t open someone''s request');
+select is(public.first_reader_item(pg_temp.row_of('fr716005', '07')), null, 'a moderator can''t open someone''s request');
 select pg_temp.sign_in('07');
-select public.answer_first_reader_request(pg_temp.row_of('fr714005', '07'), true);
-select public.answer_first_reader_request(pg_temp.row_of('fr714004', '07'), true);
-select is(pg_temp.answer('fr714004', '07', 'Good.', 'Nothing.', 'The last.'), null, 'the teacher answers the first chapter');
-select is(pg_temp.answer('fr714005', '07', 'One.', '', 'Three.'), null, 'and the second');
+select public.answer_first_reader_request(pg_temp.row_of('fr716005', '07'), true);
+select public.answer_first_reader_request(pg_temp.row_of('fr716004', '07'), true);
+select is(pg_temp.answer('fr716004', '07', 'Good.', 'Nothing.', 'The last.'), null, 'the teacher answers the first chapter');
+select is(pg_temp.answer('fr716005', '07', 'One.', '', 'Three.'), null, 'and the second');
 select pg_temp.sign_in('15');
-select public.answer_first_reader_request(pg_temp.row_of('fr714005', '15'), true);
-select public.answer_first_reader_request(pg_temp.row_of('fr714004', '15'), true);
-select is(pg_temp.answer('fr714004', '15', 'Mine.', '', ''), null, 'and so does another reader');
+select public.answer_first_reader_request(pg_temp.row_of('fr716005', '15'), true);
+select public.answer_first_reader_request(pg_temp.row_of('fr716004', '15'), true);
+select is(pg_temp.answer('fr716004', '15', 'Mine.', '', ''), null, 'and so does another reader');
 select pg_temp.as_owner();
 insert into public.blocks (user_id, blocked_user_id) values (pg_temp.member('15'), pg_temp.member('01'));
 select pg_temp.sign_in('15');
-select is(pg_temp.state('fr714005', '15'), 'closed', 'a block closes the chapter at once');
+select is(pg_temp.state('fr716005', '15'), 'closed', 'a block closes the chapter at once');
 select pg_temp.as_owner();
 delete from public.blocks where user_id = pg_temp.member('15') and blocked_user_id = pg_temp.member('01');
 select pg_temp.sign_in('15');
-select is(pg_temp.state('fr714005', '15'), 'closed', 'and it stays closed when the block ends');
+select is(pg_temp.state('fr716005', '15'), 'closed', 'and it stays closed when the block ends');
 
 /* ---------- 4. Reporting a draft ---------- */
 
 select pg_temp.sign_in('16');
-select is(pg_temp.report('shared_draft', pg_temp.copy_of('fr714005')), pg_temp.report('shared_draft', gen_random_uuid()),
+select is(pg_temp.report('shared_draft', pg_temp.copy_of('fr716005')), pg_temp.report('shared_draft', gen_random_uuid()),
   'someone who was never added gets the same answer as for a chapter that doesn''t exist');
 select pg_temp.sign_in('05');
-select isnt(pg_temp.report('shared_draft', pg_temp.copy_of('fr714005')), null, 'a person who never pressed Read can''t report the text');
+select isnt(pg_temp.report('shared_draft', pg_temp.copy_of('fr716005')), null, 'a person who never pressed Read can''t report the text');
 select pg_temp.as_owner();
-update public.chapters set draft_body = 'Harmless now.' where code = 'fr714005';
+update public.chapters set draft_body = 'Harmless now.' where code = 'fr716005';
 select pg_temp.sign_in('01');
 create temp table before_report as select public.my_notifications(null, 50) as notes;
 grant select on before_report to authenticated;
 select pg_temp.sign_in('07');
-select is(pg_temp.report('shared_draft', pg_temp.copy_of('fr714005')), null, 'a reader reports the copy');
-select is(pg_temp.state('fr714005', '07'), 'closed', 'and it is closed for them at once');
+select is(pg_temp.report('shared_draft', pg_temp.copy_of('fr716005')), null, 'a reader reports the copy');
+select is(pg_temp.state('fr716005', '07'), 'closed', 'and it is closed for them at once');
 select pg_temp.as_owner();
 delete from public.sanctions where user_id = pg_temp.member('05') and note = 'Test.';
 select pg_temp.sign_in('05');
-select is(public.answer_first_reader_request(pg_temp.row_of('fr714005', '05'), true) ->> 'state', 'open', 'for the other reader it stays open');
+select is(public.answer_first_reader_request(pg_temp.row_of('fr716005', '05'), true) ->> 'state', 'open', 'for the other reader it stays open');
 select pg_temp.sign_in('01');
 select is(public.my_notifications(null, 50), (select notes from before_report), 'nothing the writer receives mentions a report');
 select is((select string_agg((person ->> 'handle') || ' ' || (person ->> 'is_reading'), ', ' order by person ->> 'handle')
-  from jsonb_array_elements(public.first_readers_page('fr714005') -> 'people') as person),
+  from jsonb_array_elements(public.first_readers_page('fr716005') -> 'people') as person),
   'blocker false, pending_check true, teacher false', 'their page says the same after a report as after a block');
 select pg_temp.as_owner();
-select is(pg_temp.case_content('shared_draft', pg_temp.copy_of('fr714005')) - 'shared_at',
+select is(pg_temp.case_content('shared_draft', pg_temp.copy_of('fr716005')) - 'shared_at',
   jsonb_build_object('title', 'Chapter one', 'story', 'Story 5', 'chapter_position', 1, 'text', 'Text of draft 5.',
     'questions', to_jsonb(pg_temp.questions()), 'rating', 'all_ages', 'ended_at', null, 'people_count', 3),
   'staff see the copy that was read, not the draft as it is now, and how many people have it');
-select matches(public.reportable_item_summary('shared_draft', pg_temp.copy_of('fr714005')),
+select matches(public.reportable_item_summary('shared_draft', pg_temp.copy_of('fr716005')),
   '^Shared draft: chapter 1 of Story 5, rated all_ages, shared on \d{4}-\d\d-\d\d with 3 people$',
   'the case says the rating, the day and the number of people, never who they are');
 select is((select string_agg(word ->> 'field', ',') from public.case_kept_texts, jsonb_array_elements(words) as word
@@ -248,30 +248,30 @@ select is((select string_agg(word ->> 'field', ',') from public.case_kept_texts,
 /* ---------- 5. Reporting an answer ---------- */
 
 select pg_temp.sign_in('07');
-select isnt(pg_temp.report('first_reader_answer', pg_temp.first_answer('fr714004', '15')), null, 'a reader can''t report another reader''s answer');
+select isnt(pg_temp.report('first_reader_answer', pg_temp.first_answer('fr716004', '15')), null, 'a reader can''t report another reader''s answer');
 select pg_temp.sign_in('01');
-select is(pg_temp.report('first_reader_answer', pg_temp.first_answer('fr714004', '07')), null, 'the writer reports an answer');
+select is(pg_temp.report('first_reader_answer', pg_temp.first_answer('fr716004', '07')), null, 'the writer reports an answer');
 select pg_temp.as_owner();
-select is(pg_temp.case_content('first_reader_answer', pg_temp.first_answer('fr714004', '07')) - 'created_at', jsonb_build_object(
+select is(pg_temp.case_content('first_reader_answer', pg_temp.first_answer('fr716004', '07')) - 'created_at', jsonb_build_object(
     'question', 'What stayed with you?', 'text', 'Good.', 'story', 'Story 4', 'chapter_position', 1, 'other_answers',
     '[{"question": "Where did you want more?", "text": "Nothing."}, {"question": "Which line would you keep?", "text": "The last."}]'::jsonb),
   'staff see the question, the answer and this reader''s other answers, not another reader''s and not the chapter');
 select is((select string_agg(word ->> 'words', ' | ') from jsonb_array_elements(
-    public.case_item_words('first_reader_answer', pg_temp.first_answer('fr714004', '07'))) as word),
+    public.case_item_words('first_reader_answer', pg_temp.first_answer('fr716004', '07'))) as word),
   E'What stayed with you? | Good. | Where did you want more?\nNothing.\n\nWhich line would you keep?\nThe last.',
   'the case keeps the same words');
 select pg_temp.sign_in('07');
-select is(pg_temp.state('fr714004', '07'), 'closed', 'the chapter closes for that reader');
+select is(pg_temp.state('fr716004', '07'), 'closed', 'the chapter closes for that reader');
 select pg_temp.sign_in('15');
-select isnt(pg_temp.row_of('fr714004', '15'), null, 'another reader is still on the list');
+select isnt(pg_temp.row_of('fr716004', '15'), null, 'another reader is still on the list');
 
 /* ---------- 6. Fourteen days ---------- */
 
 -- The last answer of the teacher to the second chapter is deleted; nobody reported that one.
 select pg_temp.sign_in('07');
-select public.delete_first_reader_answer(pg_temp.first_answer('fr714005', '07'));
+select public.delete_first_reader_answer(pg_temp.first_answer('fr716005', '07'));
 select pg_temp.as_owner();
-create temp table gone as select pg_temp.first_answer('fr714005', '07') as answer, pg_temp.copy_of('fr714004') as copy;
+create temp table gone as select pg_temp.first_answer('fr716005', '07') as answer, pg_temp.copy_of('fr716004') as copy;
 grant select on gone to authenticated;
 update public.first_reader_answers set deleted_at = now() - interval '13 days' where id = (select answer from gone);
 select public.purge_first_readers();
@@ -287,12 +287,12 @@ select public.purge_first_readers();
 select is((select count(*)::integer from public.first_reader_answers where id = (select answer from gone)), 0, 'and without the report it is deleted');
 
 select pg_temp.sign_in('01');
-select public.stop_first_readers('fr714004');
-select is(public.first_readers_page('fr714004')::text like '%Text of draft%', false, 'after the end the writer gets no text of the copy');
+select public.stop_first_readers('fr716004');
+select is(public.first_readers_page('fr716004')::text like '%Text of draft%', false, 'after the end the writer gets no text of the copy');
 select pg_temp.as_owner();
 -- As if it had been shared and read 20 days ago.
 update public.first_readers set created_at = now() - interval '20 days', agreed_at = now() - interval '20 days'
-where chapter_id = (select id from public.chapters where code = 'fr714004');
+where chapter_id = (select id from public.chapters where code = 'fr716004');
 update public.first_reader_copies set created_at = now() - interval '20 days', ended_at = now() - interval '15 days'
 where id = (select copy from gone);
 select pg_temp.sign_in('15');
@@ -302,7 +302,7 @@ select pg_temp.as_owner();
 update public.first_reader_copies set ended_at = now() - interval '13 days' where id = (select copy from gone);
 select public.purge_first_readers();
 select pg_temp.sign_in('15');
-select is(public.first_reader_item(pg_temp.row_of('fr714004', '15')) ->> 'report_copy_id', (select copy::text from gone), 'one that ended 13 days ago can');
+select is(public.first_reader_item(pg_temp.row_of('fr716004', '15')) ->> 'report_copy_id', (select copy::text from gone), 'one that ended 13 days ago can');
 select is(pg_temp.report('shared_draft', (select copy from gone)), null, 'and is reported');
 select pg_temp.as_owner();
 update public.first_reader_copies set ended_at = now() - interval '15 days' where id = (select copy from gone);
@@ -312,39 +312,39 @@ select public.delete_moderation_case(cases.id) from public.cases where item_id =
 select public.purge_first_readers();
 select is((select count(*)::integer from public.first_reader_copies where id = (select copy from gone)), 0, 'without it the copy is gone');
 update public.first_readers set removed_at = now() - interval '31 days', closed_at = null
-where chapter_id = (select id from public.chapters where code = 'fr714004');
+where chapter_id = (select id from public.chapters where code = 'fr716004');
 select public.purge_first_readers();
 select is((select count(*)::integer from public.first_readers join public.chapters on chapters.id = first_readers.chapter_id
-  where code = 'fr714004'), 0, 'the list of readers goes 30 days after the end');
+  where code = 'fr716004'), 0, 'the list of readers goes 30 days after the end');
 
 /* ---------- 7. What staff hide ---------- */
 
 select pg_temp.sign_in('01');
-select pg_temp.share('fr714007', 'blocker');
+select pg_temp.share('fr716007', 'blocker');
 select pg_temp.as_owner();
 insert into public.moderated_items (user_id, item_type, item_id, state, moderated_by_user_id, note)
-  values (pg_temp.member('01'), 'shared_draft', pg_temp.copy_of('fr714007'), 'hidden', pg_temp.member('10'), 'Test.');
+  values (pg_temp.member('01'), 'shared_draft', pg_temp.copy_of('fr716007'), 'hidden', pg_temp.member('10'), 'Test.');
 select pg_temp.sign_in('15');
-select is(pg_temp.state('fr714007', '15'), 'closed', 'a copy that staff hide opens for nobody');
+select is(pg_temp.state('fr716007', '15'), 'closed', 'a copy that staff hide opens for nobody');
 select pg_temp.sign_in('01');
-select is(public.first_readers_page('fr714007') ->> 'problem', 'hidden', 'and the chapter can''t be shared');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714007', 'blocker')$$), 'first_readers:hidden', 'not by asking the database either');
+select is(public.first_readers_page('fr716007') ->> 'problem', 'hidden', 'and the chapter can''t be shared');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716007', 'blocker')$$), 'first_readers:hidden', 'not by asking the database either');
 select pg_temp.as_owner();
-update public.first_reader_copies set ended_at = now() - interval '15 days' where id = pg_temp.copy_of('fr714007');
+update public.first_reader_copies set ended_at = now() - interval '15 days' where id = pg_temp.copy_of('fr716007');
 select public.purge_first_readers();
-select is((select body || array_to_string(questions, '') from public.first_reader_copies where id = pg_temp.copy_of('fr714007')), '',
+select is((select body || array_to_string(questions, '') from public.first_reader_copies where id = pg_temp.copy_of('fr716007')), '',
   'after 14 days its words are deleted, and only the hiding stays');
 update public.moderated_items set restored_at = now(), restored_by_user_id = pg_temp.member('10'), restore_reason = 'Test.'
-where item_id = pg_temp.copy_of('fr714007');
+where item_id = pg_temp.copy_of('fr716007');
 select pg_temp.sign_in('01');
-select is(pg_temp.hint_of($$select pg_temp.share('fr714007', 'blocker')$$), null, 'once staff restore it the chapter can be shared again');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716007', 'blocker')$$), null, 'once staff restore it the chapter can be shared again');
 
 /* ---------- 8. Accounts that close ---------- */
 
-select pg_temp.share('fr714008', 'teacher', 'blocker');
+select pg_temp.share('fr716008', 'teacher', 'blocker');
 select pg_temp.sign_in('15');
-select public.answer_first_reader_request(pg_temp.row_of('fr714008', '15'), true);
-select is(pg_temp.answer('fr714008', '15', 'Mine.', '', ''), null, 'a reader answers');
+select public.answer_first_reader_request(pg_temp.row_of('fr716008', '15'), true);
+select is(pg_temp.answer('fr716008', '15', 'Mine.', '', ''), null, 'a reader answers');
 select pg_temp.as_owner();
 select public.hide_closing_account(pg_temp.member('15'));
 select is((select count(*)::integer from public.first_readers where reader_user_id = pg_temp.member('15')
