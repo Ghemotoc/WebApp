@@ -101,7 +101,7 @@
     <string name="comments__paragraph__label">Comentarii la paragraful %1$s</string>
     <string name="comments__paragraph__earlierLabel">Comentarii la o versiune mai veche</string>
     <string name="comments__paragraph__loading">Se încarcă comentariile…</string>
-    <string name="comments__paragraph__emptyTitle">Încă niciun comentariu la acest paragraf</string>
+    <string name="comments__paragraph__emptyTitle">Încă nicio notă la acest paragraf</string>
     <string name="comments__paragraph__earlierNote">Scriitorul a schimbat paragrafele de atunci.</string>
     <string name="comments__paragraph__close">Închide</string>
     <string name="comments__paragraph__notesTitleLoading">Note</string>

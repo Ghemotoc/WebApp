@@ -184,8 +184,8 @@ private fun ColumnScope.NotesState(
 /** What became of the last change, the way to choose words, and the field. */
 @Composable
 private fun NotesFoot(open: OpenNotes, page: CommentsPage, acting: CommentActing, notes: CommentsLoader, onChoose: () -> Unit) {
-    // One sentence has nothing to choose, and an answer to somebody isn't on words of its own.
-    val canChoose = page.isMember && page.answer.isOpen && open.lines.size > 1 && acting.replyTo == null
+    // One sentence has nothing to choose, words can be chosen already, and an answer isn't on words of its own.
+    val canChoose = page.isMember && page.answer.isOpen && open.lines.size > 1 && acting.words == null && acting.replyTo == null
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         // The window already keeps clear of the screen's edges.
         Box(Modifier.consumeWindowInsets(WindowInsets.safeDrawing)) { CommentNoticeLine(acting, notes) }

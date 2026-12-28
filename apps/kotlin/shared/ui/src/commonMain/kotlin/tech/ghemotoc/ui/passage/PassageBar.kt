@@ -53,11 +53,13 @@ import tech.ghemotoc.ui.resources.forums__post__quote
 import tech.ghemotoc.ui.resources.reading__reader__partComments__tooLong
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocFixed
+import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /** The room a bar has: the page between the reader's own bars. @property gap between the bar and the words. */
 class BarRoom(val width: Int, val top: Int, val bottom: Int, val gap: Int)
@@ -163,6 +165,9 @@ private fun SelectionDot(choice: PassageChoice, isEnd: Boolean, corner: () -> Of
 private fun PassageBar(words: ChosenWords, choice: PassageChoice, actions: PassageActions, modifier: Modifier) {
     val part = choice.passage?.part ?: return
     val shape = RoundedCornerShape(GhemotocRadii.field)
+    val colors = LocalGhemotocColors.current
+    // At night a dialog's fill is almost the page's own, so the bar takes the lighter one of a card.
+    val fill = if (colors === GhemotocNightColors) colors.tint else colors.surfaceDialog
     val name = stringResource(Res.string.appReader__selectedText)
     val done = { act: () -> Unit ->
         choice.clear()
@@ -171,8 +176,8 @@ private fun PassageBar(words: ChosenWords, choice: PassageChoice, actions: Passa
     FlowRow(
         modifier
             .shadow(GhemotocSpace.small, shape)
-            .background(GhemotocTokens.colors.surfaceDialog, shape)
-            .border(GhemotocFixed.line, GhemotocTokens.colors.border, shape)
+            .background(fill, shape)
+            .border(GhemotocFixed.line, colors.border, shape)
             .clip(shape)
             .semantics { paneTitle = name }
             .padding(horizontal = GhemotocSpace.tiny),
