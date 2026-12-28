@@ -4,6 +4,8 @@
     <string name="appWrite__keepWriting">Continue</string>
     <!-- %1 = story -->
     <string name="appWrite__keepWritingLabel">Continue %1$s</string>
+    <string name="appWrite__openStories">Open story list</string>
+    <string name="appWrite__closeStories">Close story list</string>
     <string name="appWrite__start__title">A story, a book of poems or a play starts here.</string>
     <string name="appWrite__start__body">Drafts stay private until a chapter is published.</string>
     <string name="appWrite__kept__heading">On this device</string>

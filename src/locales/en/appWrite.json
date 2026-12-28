@@ -1,6 +1,8 @@
 {
   "keepWriting": "Continue",
   "keepWritingLabel": "Continue {{story}}",
+  "openStories": "Open story list",
+  "closeStories": "Close story list",
   "start": {
     "title": "A story, a book of poems or a play starts here.",
     "body": "Drafts stay private until a chapter is published."

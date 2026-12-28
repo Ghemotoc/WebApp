@@ -519,6 +519,10 @@ object GhemotocSize {
     val menuLogo: Dp
         @Composable get() = 27.dp
 
+    /** The list of stories beside the editor, on a window of 1000 or wider. */
+    val storyColumn: Dp
+        @Composable get() = 248.dp
+
     /** The usual width of a button beside a cover, on a wide window. */
     val buttonBesideCover: Dp
         @Composable get() = 180.dp
