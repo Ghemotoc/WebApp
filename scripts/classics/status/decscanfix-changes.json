@@ -1,0 +1,1474 @@
+{
+ "navigation cuts and joins": {
+  "es-dec-benito-perez-galdos-obras-escogidas-55c4e23d": {
+   "title": "Lo prohibido",
+   "chapters_before": 83,
+   "changes": [
+    {
+     "chapter": 6,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "Índice",
+      "I",
+      "II"
+     ]
+    },
+    {
+     "chapter": 7,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "I",
+      "II",
+      "III"
+     ]
+    },
+    {
+     "chapter": 8,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "II",
+      "III",
+      "IV"
+     ]
+    },
+    {
+     "chapter": 13,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "III",
+      "IV",
+      "V"
+     ]
+    },
+    {
+     "chapter": 14,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "IV",
+      "V",
+      "VI"
+     ]
+    },
+    {
+     "chapter": 15,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "V",
+      "VI",
+      "VII"
+     ]
+    },
+    {
+     "chapter": 16,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "VI",
+      "VII",
+      "VIII"
+     ]
+    },
+    {
+     "chapter": 17,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "VII",
+      "VIII",
+      "IX"
+     ]
+    },
+    {
+     "chapter": 20,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "VIII",
+      "IX",
+      "X"
+     ]
+    },
+    {
+     "chapter": 21,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "IX",
+      "X",
+      "XI"
+     ]
+    },
+    {
+     "chapter": 28,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "X",
+      "XI",
+      "XII"
+     ]
+    },
+    {
+     "chapter": 31,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XI",
+      "XII",
+      "XIII"
+     ]
+    },
+    {
+     "chapter": 35,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XII",
+      "XIII",
+      "XIV"
+     ]
+    },
+    {
+     "chapter": 36,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XIII",
+      "XIV",
+      "XV"
+     ]
+    },
+    {
+     "chapter": 37,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XIV",
+      "XV",
+      "XVI"
+     ]
+    },
+    {
+     "chapter": 38,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XV",
+      "XVI",
+      "XVII"
+     ]
+    },
+    {
+     "chapter": 40,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XVI",
+      "XVII",
+      "XVIII"
+     ]
+    },
+    {
+     "chapter": 44,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XVII",
+      "XVIII",
+      "XIX"
+     ]
+    },
+    {
+     "chapter": 48,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XVIII",
+      "XIX",
+      "XX"
+     ]
+    },
+    {
+     "chapter": 51,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XIX",
+      "XX",
+      "XXI"
+     ]
+    },
+    {
+     "chapter": 57,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XX",
+      "XXI",
+      "XXII"
+     ]
+    },
+    {
+     "chapter": 64,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XXI",
+      "XXII",
+      "XXIII"
+     ]
+    },
+    {
+     "chapter": 69,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XXII",
+      "XXIII",
+      "XXIV"
+     ]
+    },
+    {
+     "chapter": 76,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XXIII",
+      "XXIV",
+      "XXV"
+     ]
+    },
+    {
+     "chapter": 82,
+     "cut whole lines": [
+      "\\<\\<\\< Página anterior",
+      "Título del capítulo",
+      "Página siguiente \\>\\>\\>",
+      "XXIV",
+      "XXV",
+      "XXVI"
+     ]
+    }
+   ],
+   "chapters_after": 83,
+   "letters_before": 711080,
+   "letters_after": 709711
+  },
+  "es-dec-mariano-de-rementeria-y-fica-obras-escogidas": {
+   "title": "Mariano de Rementería y Fica: obras escogidas",
+   "chapters_before": 5,
+   "changes": [
+    {
+     "chapter": 3,
+     "cut whole lines": [
+      "Índice",
+      "Índice",
+      "Índice",
+      "Índice",
+      "Índice",
+      "Índice",
+      "Índice",
+      "Índice",
+      "Índice"
+     ]
+    }
+   ],
+   "chapters_after": 5,
+   "letters_before": 92830,
+   "letters_after": 92776
+  },
+  "es-stories": {
+   "title": "Cuentos",
+   "chapters_before": 2,
+   "changes": [
+    {
+     "chapter": 2,
+     "cut whole lines": [
+      "ÍNDICE"
+     ]
+    }
+   ],
+   "chapters_after": 2,
+   "letters_before": 134272,
+   "letters_after": 134266
+  },
+  "zh-dec-38b603e7a9": {
+   "title": "周禮",
+   "chapters_before": 6,
+   "changes": [
+    {
+     "chapter": 2,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    }
+   ],
+   "chapters_after": 6,
+   "letters_before": 50199,
+   "letters_after": 50181
+  },
+  "zh-dec-c714e817d8": {
+   "title": "韩诗外传",
+   "chapters_before": 10,
+   "changes": [
+    {
+     "chapter": 1,
+     "cut whole lines": [
+      "回目录 下一篇",
+      "回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 2,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 4,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 5,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 6,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 7,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 8,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 9,
+     "cut whole lines": [
+      "上一篇 回目录 下一篇",
+      "上一篇 回目录 下一篇"
+     ]
+    },
+    {
+     "chapter": 10,
+     "cut whole lines": [
+      "上一篇 回目录",
+      "上一篇 回目录"
+     ]
+    }
+   ],
+   "chapters_after": 10,
+   "letters_before": 50836,
+   "letters_after": 50686
+  },
+  "en-dec-behind-the-scenes-or-thirty-years-a-slave-and-four-years-in": {
+   "title": "Behind the Scenes; or Thirty Years a Slave and Four Years in the White House",
+   "chapters_before": 36,
+   "changes": [
+    {
+     "chapter": 28,
+     "joined back into the chapter before, the title line put back as a line of text": "\"MRS. LINCOLN."
+    },
+    {
+     "chapter": 26,
+     "joined back into the chapter before, the title line put back as a line of text": "\"CHICAGO, ----."
+    },
+    {
+     "chapter": 8,
+     "joined back into the chapter before, the title line put back as a line of text": "\"WILLIS L. WILLIAMS."
+    },
+    {
+     "chapter": 7,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ELLEN M. DOAN."
+    },
+    {
+     "chapter": 6,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ANNE P. GARLAND."
+    },
+    {
+     "chapter": 3,
+     "joined back into the chapter before, the title line put back as a line of text": "\"MRS. AGNES HOBBS"
+    }
+   ],
+   "chapters_after": 30,
+   "letters_before": 245867,
+   "letters_after": 245934
+  },
+  "en-dec-the-complete-works-in-philosophy-politics-and-morals-of-the": {
+   "title": "The Complete Works in Philosophy, Politics and Morals of the late Dr. Benjamin Franklin",
+   "chapters_before": 82,
+   "changes": [
+    {
+     "chapter": 41,
+     "joined back into the chapter before, the title line put back as a line of text": "\"CHAP. VII."
+    },
+    {
+     "chapter": 5,
+     "joined back into the chapter before, the title line put back as a line of text": "\"B. FRANKLIN."
+    }
+   ],
+   "chapters_after": 80,
+   "letters_before": 1867921,
+   "letters_after": 1867921
+  },
+  "en-dec-o-t-a-danish-romance": {
+   "title": "O. T., A Danish Romance",
+   "chapters_before": 49,
+   "changes": [
+    {
+     "chapter": 19,
+     "joined back into the chapter before, the title line put back as a line of text": "“WILHELM."
+    }
+   ],
+   "chapters_after": 48,
+   "letters_before": 404292,
+   "letters_after": 404299
+  },
+  "en-dec-rudin-a-novel": {
+   "title": "Rudin: A Novel",
+   "chapters_before": 15,
+   "changes": [
+    {
+     "chapter": 11,
+     "joined back into the chapter before, the title line put back as a line of text": "‘SIR--"
+    }
+   ],
+   "chapters_after": 14,
+   "letters_before": 195686,
+   "letters_after": 195689
+  },
+  "en-dec-the-possessed": {
+   "title": "The possessed",
+   "chapters_before": 106,
+   "changes": [
+    {
+     "chapter": 67,
+     "joined back into the chapter before, the title line put back as a line of text": "\"A NOBLE PERSONALITY"
+    }
+   ],
+   "chapters_after": 105,
+   "letters_before": 1107917,
+   "letters_after": 1107934
+  },
+  "en-dec-the-valley-of-eyes-unseen": {
+   "title": "The valley of eyes unseen",
+   "chapters_before": 18,
+   "changes": [
+    {
+     "chapter": 2,
+     "joined back into the chapter before, the title line put back as a line of text": "\"DISTINGUISHED ORIENTALIST DEAD, IS REPORT."
+    }
+   ],
+   "chapters_after": 17,
+   "letters_before": 372499,
+   "letters_after": 372535
+  },
+  "en-dec-the-coming-conquest-of-england": {
+   "title": "The Coming Conquest of England",
+   "chapters_before": 37,
+   "changes": [
+    {
+     "chapter": 29,
+     "joined back into the chapter before, the title line put back as a line of text": "“EDITH IRWIN."
+    }
+   ],
+   "chapters_after": 36,
+   "letters_before": 474539,
+   "letters_after": 474549
+  },
+  "en-dec-the-mummy-a-tale-of-the-twenty-second-century": {
+   "title": "The Mummy! A Tale of the Twenty-Second Century",
+   "chapters_before": 37,
+   "changes": [
+    {
+     "chapter": 13,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ON LOVE."
+    }
+   ],
+   "chapters_after": 36,
+   "letters_before": 757876,
+   "letters_after": 757882
+  },
+  "en-dec-the-mummy-and-miss-nitocris-a-phantasy-of-the-fourth-dimensi": {
+   "title": "The mummy and Miss Nitocris : a phantasy of the fourth dimension",
+   "chapters_before": 32,
+   "changes": [
+    {
+     "chapter": 23,
+     "joined back into the chapter before, the title line put back as a line of text": "\"SUICIDE IN THE WATERLOO ROAD"
+    },
+    {
+     "chapter": 19,
+     "joined back into the chapter before, the title line put back as a line of text": "\"SUSPICION OF FOUL PLAY."
+    }
+   ],
+   "chapters_after": 30,
+   "letters_before": 332577,
+   "letters_after": 332620
+  },
+  "en-dec-the-rejuvenation-of-miss-semaphore-a-farcical-novel": {
+   "title": "The Rejuvenation of Miss Semaphore: A Farcical Novel",
+   "chapters_before": 26,
+   "changes": [
+    {
+     "chapter": 3,
+     "joined back into the chapter before, the title line put back as a line of text": "“TO LADIES AND GENTLEMEN OF MEANS."
+    }
+   ],
+   "chapters_after": 25,
+   "letters_before": 183636,
+   "letters_after": 183663
+  },
+  "en-dec-archibald-malmaison": {
+   "title": "Archibald Malmaison",
+   "chapters_before": 15,
+   "changes": [
+    {
+     "chapter": 15,
+     "joined back into the chapter before, the title line put back as a line of text": "\"WELLESLEY HOUSE, QUEEN'S GATE, W."
+    }
+   ],
+   "chapters_after": 14,
+   "letters_before": 155337,
+   "letters_after": 155362
+  },
+  "en-dec-in-search-of-the-unknown": {
+   "title": "In Search of the Unknown",
+   "chapters_before": 32,
+   "changes": [
+    {
+     "chapter": 32,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ATLANTA, GEORGIA."
+    },
+    {
+     "chapter": 18,
+     "joined back into the chapter before, the title line put back as a line of text": "\"FARRAGO."
+    }
+   ],
+   "chapters_after": 30,
+   "letters_before": 311099,
+   "letters_after": 311120
+  },
+  "en-dec-new-bodies-for-old": {
+   "title": "New Bodies for Old",
+   "chapters_before": 20,
+   "changes": [
+    {
+     "chapter": 15,
+     "joined back into the chapter before, the title line put back as a line of text": "“EXPERIMENTS IN TRANSMISSION."
+    }
+   ],
+   "chapters_after": 19,
+   "letters_before": 275228,
+   "letters_after": 275253
+  },
+  "fr-dec-lhomme-a-loreille-cassee": {
+   "title": "L'homme à l'oreille cassée",
+   "chapters_before": 10,
+   "changes": [
+    {
+     "chapter": 2,
+     "joined back into the chapter before, the title line put back as a line of text": "«J. RENAULT."
+    }
+   ],
+   "chapters_after": 9,
+   "letters_before": 256919,
+   "letters_after": 256927
+  },
+  "fr-dec-michel-strogoff-de-moscou-a-irkoutsk": {
+   "title": "Michel Strogoff: De Moscou a Irkoutsk",
+   "chapters_before": 33,
+   "changes": [
+    {
+     "chapter": 6,
+     "joined back into the chapter before, the title line put back as a line of text": "«ARRÊTÉ DU GOUVERNEUR DE NIJNI-NOVGOROD."
+    }
+   ],
+   "chapters_after": 32,
+   "letters_before": 503131,
+   "letters_after": 503164
+  },
+  "en-dec-psychopathology-of-everyday-life": {
+   "title": "Psychopathology of Everyday Life",
+   "chapters_before": 18,
+   "changes": [
+    {
+     "chapter": 10,
+     "joined back into the chapter before, the title line put back as a line of text": "“A BLUNDER TRULY UNFORTUNATE."
+    }
+   ],
+   "chapters_after": 17,
+   "letters_before": 304267,
+   "letters_after": 304291
+  },
+  "en-dec-the-condition-of-the-working-class-in-england-in-1844": {
+   "title": "The Condition of the Working-Class in England in 1844",
+   "chapters_before": 18,
+   "changes": [
+    {
+     "chapter": 14,
+     "joined back into the chapter before, the title line put back as a line of text": "\"PENTRICH COAL MINE."
+    }
+   ],
+   "chapters_after": 17,
+   "letters_before": 556258,
+   "letters_after": 556274
+  },
+  "en-dec-the-kingdom-of-god-is-within-you-christianity-and-patriotism": {
+   "title": "The Kingdom of God is Within You / Christianity and Patriotism / Miscellanies",
+   "chapters_before": 48,
+   "changes": [
+    {
+     "chapter": 22,
+     "joined back into the chapter before, the title line put back as a line of text": "\"OPEN LETTER TO THE FRENCH STUDENTS"
+    }
+   ],
+   "chapters_after": 47,
+   "letters_before": 757801,
+   "letters_after": 757830
+  },
+  "en-dec-time-and-tide-by-weare-and-tyne": {
+   "title": "Time and Tide by Weare and Tyne",
+   "chapters_before": 34,
+   "changes": [
+    {
+     "chapter": 31,
+     "joined back into the chapter before, the title line put back as a line of text": "\"DEAR SIR,--"
+    }
+   ],
+   "chapters_after": 33,
+   "letters_before": 205951,
+   "letters_after": 205958
+  },
+  "en-dec-the-myth-of-the-manuscript-found-or-the-absurdities-of-the-s": {
+   "title": "The Myth of the \"Manuscript Found,\" or the Absurdities of the \"Spaulding Story\"",
+   "chapters_before": 22,
+   "changes": [
+    {
+     "chapter": 7,
+     "joined back into the chapter before, the title line put back as a line of text": "\"THE MORMONITES."
+    },
+    {
+     "chapter": 5,
+     "joined back into the chapter before, the title line put back as a line of text": "\"A CUNNING DEVICE DETECTED."
+    }
+   ],
+   "chapters_after": 20,
+   "letters_before": 173539,
+   "letters_after": 173574
+  },
+  "en-dec-annals-anecdotes-and-legends-a-chronicle-of-life-assurance": {
+   "title": "Annals, Anecdotes and Legends: A Chronicle of Life Assurance",
+   "chapters_before": 32,
+   "changes": [
+    {
+     "chapter": 17,
+     "joined back into the chapter before, the title line put back as a line of text": "“KNOWLES,--"
+    }
+   ],
+   "chapters_after": 31,
+   "letters_before": 323835,
+   "letters_after": 323842
+  },
+  "en-dec-bulfinchs-mythology": {
+   "title": "Bulfinch's Mythology",
+   "chapters_before": 270,
+   "changes": [
+    {
+     "chapter": 200,
+     "joined back into the chapter before, the title line put back as a line of text": "“THE BOY AND THE MANTLE"
+    },
+    {
+     "chapter": 134,
+     "joined back into the chapter before, the title line put back as a line of text": "“ON MILTON"
+    }
+   ],
+   "chapters_after": 268,
+   "letters_before": 1381023,
+   "letters_after": 1381049
+  },
+  "en-dec-cornish-characters-and-strange-events": {
+   "title": "Cornish Characters and Strange Events",
+   "chapters_before": 84,
+   "changes": [
+    {
+     "chapter": 62,
+     "joined back into the chapter before, the title line put back as a line of text": "\"MOSES PITT."
+    }
+   ],
+   "chapters_after": 83,
+   "letters_before": 934713,
+   "letters_after": 934722
+  },
+  "en-dec-female-warriors": {
+   "title": "Female Warriors",
+   "chapters_before": 17,
+   "changes": [
+    {
+     "chapter": 15,
+     "joined back into the chapter before, the title line put back as a line of text": "\"SOLDIERS AND SUBALTERNS."
+    }
+   ],
+   "chapters_after": 16,
+   "letters_before": 434283,
+   "letters_after": 434304
+  },
+  "en-dec-from-the-heart-of-israel-jewish-tales-and-types": {
+   "title": "From the Heart of Israel: Jewish Tales and Types",
+   "chapters_before": 26,
+   "changes": [
+    {
+     "chapter": 24,
+     "joined back into the chapter before, the title line put back as a line of text": "“BUREAU OF THE ADMINISTRATION."
+    }
+   ],
+   "chapters_after": 25,
+   "letters_before": 286004,
+   "letters_after": 286029
+  },
+  "en-dec-romance-of-roman-villas-the-renaissance": {
+   "title": "Romance of Roman Villas (The Renaissance)",
+   "chapters_before": 39,
+   "changes": [
+    {
+     "chapter": 30,
+     "joined back into the chapter before, the title line put back as a line of text": "\"FERDINANDO."
+    }
+   ],
+   "chapters_after": 38,
+   "letters_before": 369973,
+   "letters_after": 369983
+  },
+  "en-dec-the-age-of-chivalry": {
+   "title": "The Age of Chivalry",
+   "chapters_before": 77,
+   "changes": [
+    {
+     "chapter": 33,
+     "joined back into the chapter before, the title line put back as a line of text": "\"THE BOY AND THE MANTLE"
+    }
+   ],
+   "chapters_after": 76,
+   "letters_before": 443813,
+   "letters_after": 443831
+  },
+  "en-dec-boy-a-sketch": {
+   "title": "Boy: A Sketch",
+   "chapters_before": 28,
+   "changes": [
+    {
+     "chapter": 21,
+     "joined back into the chapter before, the title line put back as a line of text": "“MY DEAR BOY,--"
+    },
+    {
+     "chapter": 10,
+     "joined back into the chapter before, the title line put back as a line of text": "“MY DEER FREND MISS LETTY"
+    }
+   ],
+   "chapters_after": 26,
+   "letters_before": 349550,
+   "letters_after": 349579
+  },
+  "en-dec-free-opinions-freely-expressed-on-certain-phases-of-modern-s": {
+   "title": "Free Opinions, Freely Expressed on Certain Phases of Modern Social Life and Conduct",
+   "chapters_before": 35,
+   "changes": [
+    {
+     "chapter": 9,
+     "joined back into the chapter before, the title line put back as a line of text": "“JESUIT EXODUS FROM FRANCE."
+    },
+    {
+     "chapter": 6,
+     "joined back into the chapter before, the title line put back as a line of text": "“INVETERATE GAMBLER."
+    },
+    {
+     "chapter": 5,
+     "joined back into the chapter before, the title line put back as a line of text": "“A PRESS-GOVERNED EMPIRE."
+    }
+   ],
+   "chapters_after": 32,
+   "letters_before": 432785,
+   "letters_after": 432844
+  },
+  "en-dec-gods-good-man-a-simple-love-story": {
+   "title": "God's Good Man: A Simple Love Story",
+   "chapters_before": 36,
+   "changes": [
+    {
+     "chapter": 15,
+     "joined back into the chapter before, the title line put back as a line of text": "\"CONSERVATOIRE, PARIS."
+    }
+   ],
+   "chapters_after": 35,
+   "letters_before": 923945,
+   "letters_after": 923963
+  },
+  "en-dec-jack-and-jill": {
+   "title": "Jack and Jill",
+   "chapters_before": 29,
+   "changes": [
+    {
+     "chapter": 23,
+     "joined back into the chapter before, the title line put back as a line of text": "“TO MY LADY"
+    }
+   ],
+   "chapters_after": 28,
+   "letters_before": 381770,
+   "letters_after": 381778
+  },
+  "en-dec-jos-boys": {
+   "title": "Jo's Boys",
+   "chapters_before": 30,
+   "changes": [
+    {
+     "chapter": 6,
+     "joined back into the chapter before, the title line put back as a line of text": "'TO J.M.B."
+    }
+   ],
+   "chapters_after": 29,
+   "letters_before": 418344,
+   "letters_after": 418349
+  },
+  "en-dec-little-men-life-at-plumfield-with-jos-boys": {
+   "title": "Little Men: Life at Plumfield With Jo's Boys",
+   "chapters_before": 29,
+   "changes": [
+    {
+     "chapter": 23,
+     "joined back into the chapter before, the title line put back as a line of text": "“THOMAS BUCKMINSTER BANGS."
+    },
+    {
+     "chapter": 22,
+     "joined back into the chapter before, the title line put back as a line of text": "“THE CAT"
+    },
+    {
+     "chapter": 21,
+     "joined back into the chapter before, the title line put back as a line of text": "“THE SPONGE"
+    }
+   ],
+   "chapters_after": 26,
+   "letters_before": 426885,
+   "letters_after": 426922
+  },
+  "en-dec-robert-orange": {
+   "title": "Robert Orange",
+   "chapters_before": 39,
+   "changes": [
+    {
+     "chapter": 7,
+     "joined back into the chapter before, the title line put back as a line of text": "\"S. L. V. DE TREVERELL."
+    }
+   ],
+   "chapters_after": 38,
+   "letters_before": 421750,
+   "letters_after": 421764
+  },
+  "en-dec-sylvias-lovers": {
+   "title": "Sylvia's Lovers",
+   "chapters_before": 49,
+   "changes": [
+    {
+     "chapter": 40,
+     "joined back into the chapter before, the title line put back as a line of text": "'PHILIP HEPBURN."
+    },
+    {
+     "chapter": 39,
+     "joined back into the chapter before, the title line put back as a line of text": "'DEAR HESTER,--"
+    }
+   ],
+   "chapters_after": 47,
+   "letters_before": 800271,
+   "letters_after": 800294
+  },
+  "en-dec-the-life-of-charlotte-bronte": {
+   "title": "The Life of Charlotte Brontë",
+   "chapters_before": 88,
+   "changes": [
+    {
+     "chapter": 85,
+     "joined back into the chapter before, the title line put back as a line of text": "\"CHARLOTTE BRONTË."
+    },
+    {
+     "chapter": 29,
+     "joined back into the chapter before, the title line put back as a line of text": "\"CURRER BELL."
+    },
+    {
+     "chapter": 23,
+     "joined back into the chapter before, the title line put back as a line of text": "\"SUR LA MORT DE NAPOLEON."
+    },
+    {
+     "chapter": 13,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ROBERT SOUTHEY."
+    }
+   ],
+   "chapters_after": 84,
+   "letters_before": 779237,
+   "letters_after": 779294
+  },
+  "en-dec-the-marquis-de-villemer": {
+   "title": "The Marquis de Villemer",
+   "chapters_before": 31,
+   "changes": [
+    {
+     "chapter": 24,
+     "joined back into the chapter before, the title line put back as a line of text": "\"MADAME DE VILLEMER,--"
+    }
+   ],
+   "chapters_after": 30,
+   "letters_before": 412765,
+   "letters_after": 412781
+  },
+  "en-dec-the-professor": {
+   "title": "The Professor",
+   "chapters_before": 31,
+   "changes": [
+    {
+     "chapter": 28,
+     "joined back into the chapter before, the title line put back as a line of text": "“H. Y. H."
+    }
+   ],
+   "chapters_after": 30,
+   "letters_before": 389548,
+   "letters_after": 389551
+  },
+  "en-dec-the-silver-domino-or-side-whispers-social-and-literary": {
+   "title": "The Silver Domino; Or, Side Whispers, Social and Literary",
+   "chapters_before": 23,
+   "changes": [
+    {
+     "chapter": 22,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ENGLISH SCRIBES AND SMALL REVIEWERS."
+    },
+    {
+     "chapter": 2,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ALDWORTH, HASLEMERE, SURREY."
+    }
+   ],
+   "chapters_after": 21,
+   "letters_before": 245480,
+   "letters_after": 245534
+  },
+  "en-dec-under-the-lilacs": {
+   "title": "Under the Lilacs",
+   "chapters_before": 25,
+   "changes": [
+    {
+     "chapter": 12,
+     "joined back into the chapter before, the title line put back as a line of text": "\"MY KINGDOM"
+    }
+   ],
+   "chapters_after": 24,
+   "letters_before": 335882,
+   "letters_after": 335891
+  },
+  "fr-dec-histoire-de-ma-vie": {
+   "title": "Histoire de ma Vie",
+   "chapters_before": 141,
+   "changes": [
+    {
+     "chapter": 123,
+     "joined back into the chapter before, the title line put back as a line of text": "«MARIE DORVAL."
+    }
+   ],
+   "chapters_after": 140,
+   "letters_before": 2177636,
+   "letters_after": 2177647
+  },
+  "fr-dec-lettres-dun-voyageur": {
+   "title": "Lettres d'un voyageur",
+   "chapters_before": 20,
+   "changes": [
+    {
+     "chapter": 16,
+     "joined back into the chapter before, the title line put back as a line of text": "«ARABELLA."
+    }
+   ],
+   "chapters_after": 19,
+   "letters_before": 537556,
+   "letters_after": 537564
+  },
+  "en-dec-essays-of-michel-de-montaigne": {
+   "title": "Essays of Michel de Montaigne",
+   "chapters_before": 123,
+   "changes": [
+    {
+     "chapter": 107,
+     "joined back into the chapter before, the title line put back as a line of text": "\"TO MADAME DE DURAS."
+    }
+   ],
+   "chapters_after": 122,
+   "letters_before": 1838365,
+   "letters_after": 1838380
+  },
+  "en-dec-fors-clavigera": {
+   "title": "Fors Clavigera",
+   "chapters_before": 165,
+   "changes": [
+    {
+     "chapter": 162,
+     "joined back into the chapter before, the title line put back as a line of text": "“THE FUTURE OF SOCIETY."
+    },
+    {
+     "chapter": 107,
+     "joined back into the chapter before, the title line put back as a line of text": "“A PROPOS D’UNE PAIRE DE GANTS."
+    }
+   ],
+   "chapters_after": 163,
+   "letters_before": 2107482,
+   "letters_after": 2107523
+  },
+  "en-dec-mankind-in-the-making": {
+   "title": "Mankind in the Making",
+   "chapters_before": 14,
+   "changes": [
+    {
+     "chapter": 5,
+     "joined back into the chapter before, the title line put back as a line of text": "“TO PARENTS AND GUARDIANS."
+    }
+   ],
+   "chapters_after": 13,
+   "letters_before": 491758,
+   "letters_after": 491779
+  },
+  "en-dec-autobiographical-sketches": {
+   "title": "Autobiographical Sketches",
+   "chapters_before": 22,
+   "changes": [
+    {
+     "chapter": 22,
+     "joined back into the chapter before, the title line put back as a line of text": "\"SIR GEORGE JESSEL."
+    },
+    {
+     "chapter": 20,
+     "joined back into the chapter before, the title line put back as a line of text": "\"THE PLAN OF THE CAMPAIGN."
+    }
+   ],
+   "chapters_after": 20,
+   "letters_before": 314330,
+   "letters_after": 314365
+  },
+  "en-dec-george-fox-an-autobiography": {
+   "title": "George Fox: An Autobiography",
+   "chapters_before": 34,
+   "changes": [
+    {
+     "chapter": 32,
+     "joined back into the chapter before, the title line put back as a line of text": "\"ELIZABETH."
+    },
+    {
+     "chapter": 20,
+     "joined back into the chapter before, the title line put back as a line of text": "\"CHARLES R."
+    }
+   ],
+   "chapters_after": 32,
+   "letters_before": 591133,
+   "letters_after": 591150
+  },
+  "en-dec-no-cross-no-crown": {
+   "title": "No cross, no crown",
+   "chapters_before": 27,
+   "changes": [
+    {
+     "chapter": 24,
+     "joined back into the chapter before, the title line put back as a line of text": "\"JESUS BE WITH YOU."
+    }
+   ],
+   "chapters_after": 26,
+   "letters_before": 527418,
+   "letters_after": 527432
+  },
+  "en-dec-the-chronicle-of-the-canons-regular-of-mount-st-agnes": {
+   "title": "The Chronicle of the Canons Regular of Mount St. Agnes",
+   "chapters_before": 55,
+   "changes": [
+    {
+     "chapter": 53,
+     "joined back into the chapter before, the title line put back as a line of text": "\"C. ARMINIENSIS."
+    }
+   ],
+   "chapters_after": 54,
+   "letters_before": 233006,
+   "letters_after": 233018
+  },
+  "en-dec-the-journal-of-george-fox": {
+   "title": "The journal of George Fox",
+   "chapters_before": 57,
+   "changes": [
+    {
+     "chapter": 57,
+     "joined back into the chapter before, the title line put back as a line of text": "“DEAR FRIEND P. H."
+    },
+    {
+     "chapter": 53,
+     "joined back into the chapter before, the title line put back as a line of text": "“CONCERNING JUDGING."
+    },
+    {
+     "chapter": 42,
+     "joined back into the chapter before, the title line put back as a line of text": "“THIS IS FOR FRIENDS IN WESTMORLAND."
+    },
+    {
+     "chapter": 40,
+     "joined back into the chapter before, the title line put back as a line of text": "“TO THE KING."
+    },
+    {
+     "chapter": 28,
+     "joined back into the chapter before, the title line put back as a line of text": "“CHARLES R."
+    }
+   ],
+   "chapters_after": 52,
+   "letters_before": 1833830,
+   "letters_after": 1833905
+  },
+  "en-dec-a-journey-in-brazil": {
+   "title": "A Journey in Brazil",
+   "chapters_before": 45,
+   "changes": [
+    {
+     "chapter": 30,
+     "joined back into the chapter before, the title line put back as a line of text": "“ANTONIO EPAMINONDAS DE MELLO."
+    }
+   ],
+   "chapters_after": 44,
+   "letters_before": 786265,
+   "letters_after": 786290
+  },
+  "en-dec-sylvie-and-bruno": {
+   "title": "Sylvie and Bruno",
+   "chapters_before": 27,
+   "changes": [
+    {
+     "chapter": 3,
+     "joined back into the chapter before, the title line put back as a line of text": "“ARTHUR FORESTER."
+    }
+   ],
+   "chapters_after": 26,
+   "letters_before": 273705,
+   "letters_after": 273719
+  },
+  "en-dec-what-katy-did": {
+   "title": "What Katy Did",
+   "chapters_before": 18,
+   "changes": [
+    {
+     "chapter": 15,
+     "joined back into the chapter before, the title line put back as a line of text": "\"IN SCHOOL."
+    },
+    {
+     "chapter": 13,
+     "joined back into the chapter before, the title line put back as a line of text": "\"TO CECY."
+    }
+   ],
+   "chapters_after": 16,
+   "letters_before": 202756,
+   "letters_after": 202770
+  },
+  "en-dec-the-patchwork-girl-of-oz": {
+   "title": "The Patchwork Girl of Oz",
+   "chapters_before": 34,
+   "changes": [
+    {
+     "chapter": 25,
+     "joined back into the chapter before, the title line put back as a line of text": "\"MISTER YOOP--HIS CAVE"
+    }
+   ],
+   "chapters_after": 33,
+   "letters_before": 237260,
+   "letters_after": 237277
+  },
+  "nl-dec-goede-vaer-tromp": {
+   "title": "Goede Vaêr Tromp",
+   "chapters_before": 19,
+   "changes": [
+    {
+     "chapter": 2,
+     "joined back into the chapter before, the title line put back as a line of text": "'S-GRAVENHAGE, P. LOUWERSE."
+    }
+   ],
+   "chapters_after": 18,
+   "letters_before": 214523,
+   "letters_after": 214543
+  },
+  "en-dec-hortus-vitae": {
+   "title": "Hortus Vitae",
+   "chapters_before": 25,
+   "changes": [
+    {
+     "chapter": 2,
+     "joined back into the chapter before, the title line put back as a line of text": "MY DEAR MADAME BLANC,"
+    }
+   ],
+   "chapters_after": 24,
+   "letters_before": 173626,
+   "letters_after": 173643
+  }
+ },
+ "skipped parts added": {
+  "ko-dec-efe622119a": {
+   "title": "정지용 시집",
+   "parts fetched": 80,
+   "chapters": [
+    1,
+    2
+   ],
+   "letters": [
+    13991,
+    31723
+   ],
+   "old text kept letter for letter, in order": true,
+   "parts added": [
+    "향수/바다1 (3장)",
+    "향수/바다2 (3장)",
+    "향수/비로봉",
+    "향수/홍역",
+    "향수/비극",
+    "향수/시계를 죽임",
+    "향수/아침",
+    "향수/바람",
+    "향수/유리창1",
+    "향수/유리창2",
+    "향수/난초",
+    "향수/촉불과 손",
+    "향수/해협",
+    "향수/다시 해협",
+    "향수/지도",
+    "향수/귀로",
+    "향수/오월 소식",
+    "향수/이른봄 아침",
+    "향수/압천",
+    "향수/석류",
+    "향수/발열",
+    "향수/향수",
+    "향수/갑판 우",
+    "향수/태극선",
+    "향수/카페, 프란스",
+    "향수/슬픈 인상화",
+    "향수/조약돌",
+    "향수/피리",
+    "향수/따알리아",
+    "향수/홍춘",
+    "향수/저녁 햇살",
+    "향수/뻣나무 열매",
+    "향수/엽서에 쓴 글",
+    "향수/선취",
+    "향수/새빨간 기관차",
+    "향수/밤",
+    "향수/호수1",
+    "향수/호수2",
+    "향수/호면",
+    "향수/겨울",
+    "향수/달",
+    "향수/절정",
+    "향수/풍랑몽1",
+    "향수/풍랑몽2",
+    "향수/바다1 (2장)",
+    "향수/바다2 (2장)",
+    "향수/바다3",
+    "향수/바다4",
+    "향수/바다5",
+    "향수/해바라기씨",
+    "향수/지는 해",
+    "향수/띠",
+    "향수/산너머 저쪽",
+    "향수/홍시",
+    "향수/무서운 시계",
+    "향수/삼월 삼질 날",
+    "향수/딸레",
+    "향수/산소",
+    "향수/종달새",
+    "향수/병",
+    "향수/할아버지",
+    "향수/말",
+    "향수/산에서 온 새",
+    "향수/별똥",
+    "향수/기차",
+    "향수/고향",
+    "향수/산엣 색시 들녘 사내",
+    "향수/내맘에 맞는 이",
+    "향수/무어래요",
+    "향수/숨기내기",
+    "향수/비듥이",
+    "향수/불사조",
+    "향수/나무",
+    "향수/은혜",
+    "향수/별 (3장)",
+    "향수/임종",
+    "향수/갈릴레아 바다",
+    "향수/그의 반",
+    "향수/다른 한울",
+    "향수/또 하나 다른 태양"
+   ]
+  },
+  "gu-dec-0aebd3ef64": {
+   "title": "મૂરખરાજ અને તેના બે ભાઈઓ",
+   "parts fetched": 14,
+   "chapters": [
+    1,
+    3
+   ],
+   "letters": [
+    3383,
+    45043
+   ],
+   "old text kept letter for letter, in order": true,
+   "parts added": [
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રસ્તાવના",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ પહેલું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ બીજું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ ત્રીજું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ ચોથું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ પાંચમું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ છઠ્ઠું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ સાતમું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ આઠમું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ નવમું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ દસમું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ અગિયારમું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ બારમું",
+    "મૂરખરાજ અને તેના બે ભાઈઓ /પ્રકરણ તેરમું"
+   ]
+  },
+  "pa-dec-19d1fb696e": {
+   "title": "ਪੇਂਡੂ ਸੁਕਰਾਤ",
+   "parts fetched": 14,
+   "chapters": [
+    1,
+    15
+   ],
+   "letters": [
+    6148,
+    97376
+   ],
+   "old text kept letter for letter, in order": true,
+   "parts added": [
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਚਾਰ ਚੀਜ਼ਾਂ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਤਾਪ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਜ਼ਾਤ ਪਾਤ ਤੇ ਭਿੱਟ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਗਹਿਣਾ ਤੇ ਜ਼ਨਾਨੀਆਂ ਦਾ ਠੀਕ ਦਰਜਾ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਪਾਣੀ-ਬਾਲਣ ਤੇ ਰੂੜੀ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਪਿੰਡ ਦੀ ਸਫਾਈ ਜਾਂ ਆਪਣੀ ਮਦਦ ਆਪ ਕਰਨੀ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਬੇਵਸੀ ਜਾਂ ਆਪੇ ਹੀ ਹੋਵੇ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਪਿੰਡ ਦੇ ਕੁੱਤੇ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਜ਼ਨਾਨੀਆਂ ਦਾ ਮਾਨ ਤੇ ਵਡਿਆਈ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਚੰਗੀਆਂ ਪਿਤਾ ਪੁਰਖੀ ਗੱਲਾਂ ਤੇ ਮਾਸਟਰ ਦਾ ਆਦਰਸ਼",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਪਿੰਡ ਦਾ ਆਗੂ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਧਰਮ ਯੁੱਧ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਸਰਕਾਰੀ ਨੌਕਰ",
+    "ਪੇਂਡੂ ਸੁਕਰਾਤ /ਮਨੁੱਖਾ ਜਨਮ ਦੀ ਵਡਿਆਈ"
+   ]
+  },
+  "ro-dec-amintiri-din-copilarie-rosetti": {
+   "title": "Amintiri din copilărie",
+   "parts fetched": 7,
+   "chapters": [
+    10,
+    17
+   ],
+   "letters": [
+    372769,
+    584369
+   ],
+   "old text kept letter for letter, in order": true,
+   "parts added": [
+    "Amintiri (Rosetti)/Capitolul XIV. Vecini, rude, prieteni și cunoștinți",
+    "Amintiri (Rosetti)/Capitolul XV. Vecini, prieteni, rude și cunoștinți",
+    "Amintiri (Rosetti)/Capitolul XVI. Vecini, rude, prieteni și cunoștinți",
+    "Amintiri (Rosetti)/Capitolul XVII. Vecini, rude, prieteni și cunoștinți",
+    "Amintiri (Rosetti)/Capitolul XVIII. Moșu lascar. Amintiri. Plecarea din țară. Geneva. Pagini inedite",
+    "Amintiri (Rosetti)/Capitolul XIX. Ieșul decadenții. Saloane. Tipuri. Întîmplări",
+    "Amintiri (Rosetti)/Capitolul XX. Cine sunt ciocoii? Titluri și genealogii. Căderea conservatorilor la 1876"
+   ]
+  },
+  "vi-dec-tieu-lam-an-nam-quyen-thu-nhat": {
+   "title": "Tiếu lâm An Nam, quyển thứ nhất",
+   "parts fetched": 10,
+   "chapters": [
+    1,
+    2
+   ],
+   "letters": [
+    20120,
+    34888
+   ],
+   "old text kept letter for letter, in order": true,
+   "parts added": [
+    "Tiếu lâm An Nam/22",
+    "Tiếu lâm An Nam/23",
+    "Tiếu lâm An Nam/24",
+    "Tiếu lâm An Nam/25",
+    "Tiếu lâm An Nam/26",
+    "Tiếu lâm An Nam/27",
+    "Tiếu lâm An Nam/28",
+    "Tiếu lâm An Nam/29",
+    "Tiếu lâm An Nam/30",
+    "Tiếu lâm An Nam/31"
+   ]
+  },
+  "he-dec-abraham-isaac-kook-selected-works-b1256580": {
+   "title": "מאמרי הראי\"ה",
+   "parts fetched": 3,
+   "chapters": [
+    82,
+    100
+   ],
+   "letters": [
+    511967,
+    588125
+   ],
+   "old text kept letter for letter, in order": true,
+   "parts added": [
+    "מאמרי הראי\"ה/להוסיף אומץ",
+    "מאמרי הראי\"ה/התורה והתרבות האנושית",
+    "מאמרי הראי\"ה/שופרות"
+   ]
+  }
+ }
+}
