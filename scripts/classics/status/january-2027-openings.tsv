@@ -1,0 +1,394 @@
+# Live books whose copyright block ends on 31 December 2026 by our own table (scripts/classics/dec-load/firstlist_countries.py).
+# Live state read from the loaded packs, no database query. Nothing opens before 1 January 2027; no pack built.
+# Deaths counted: the author and the translator, the last one rules; both must be known. Left out: already in decjanuary 10; author death year unknown 2; historical or political block 249; late first printing (Laura's list) 86; two or more authors named, deaths not all known 19.
+# Totals per country (books that open): AE 15 AF 15 AG 15 AI 15 AO 15 AQ 36 AS 1 AW 15 AX 15 BB 15 BD 15 BI 15 BL 4 BM 15 BN 15 BO 15 BQ 15 BS 15 BT 15 BV 15 BW 15 BZ 15 CC 15 CD 15 CF 15 CG 15 CI 84 CK 15 CN 15 CO 139 CU 15 CV 15 CW 15 CX 15 DJ 15 DM 15 EH 15 ER 36 ES 139 ET 15 FJ 15 FK 15 FM 15 FO 15 FR 4 GA 15 GD 15 GF 4 GL 15 GM 15 GN 18 GP 4 GQ 18 GS 15 GT 89 GU 1 GY 15 HK 15 HM 15 HN 89 HT 15 ID 15 IN 15 IO 15 IQ 15 IR 15 JM 15 JO 15 KE 15 KG 15 KH 15 KI 15 KM 15 KN 15 KP 15 KW 15 KY 15 LA 15 LB 15 LC 15 LK 15 LR 15 LS 15 LY 15 MF 4 MG 15 MH 15 MM 15 MN 15 MO 15 MP 1 MQ 4 MR 15 MS 15 MU 15 MV 15 MW 15 MX 56 MY 15 MZ 15 NA 15 NC 4 NF 15 NP 15 NR 15 NU 15 NZ 15 PF 4 PG 15 PH 15 PK 15 PM 4 PN 15 PR 1 PS 15 PW 15 QA 15 RE 4 RW 15 SB 15 SC 15 SD 15 SH 15 SJ 15 SL 15 SO 36 SR 15 SS 36 ST 15 SX 15 SY 15 SZ 15 TC 15 TD 15 TF 4 TH 15 TJ 15 TK 15 TL 15 TM 15 TO 15 TT 15 TV 15 TW 15 TZ 15 UG 15 UM 1 US 2 UZ 15 VC 23 VG 15 VI 1 VN 15 VU 15 WF 4 WS 23 YE 15 YT 4 ZM 15 ZW 15
+address	id	title	author (died)	translator (died)	first printed	opens on 1 Jan 2027	stays hidden	why
+(address not matched)	ar-dec-1e6438b22d	معجم الأطباء	Ahmed Issa (1946)		1942	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	ar-dec-4947da47a5	تاريخ البيمارستانات في الإسلام	Ahmed Issa (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/shakib-arslan-selected-works-43wkjx	ar-dec-shakib-arslan-selected-works	Shakib Arslan: selected works	Shakib Arslan (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/abasan-mlrey0	as-dec-abasan	Abasan	Kamalananda Bhattacharya (1951)		1936	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/karengar-ligiri-ed-1-uwcr83	as-dec-karengar-ligiri-ed-1	Karengar Ligiri (Ed. 1)	Jyoti Prasad Agarwala (1951)		1934	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/labhita-zd094u	as-dec-labhita	Labhita	Jyoti Prasad Agarwala (1951)		1948	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/murali-uaamks	as-dec-murali	Murali	Sarbeswar Sarma Kataki (1946)		1924	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/naga-konwar-ed-2-wdtj55	as-dec-naga-konwar-ed-2	Naga Konwar (Ed. 2)	Kamalananda Bhattacharya (1951)		1936	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/rupalim-x1fdzh	as-dec-rupalim	Rupalim	Jyoti Prasad Agarwala (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/satyanath-borar-jiwan-charit-lebvgp	as-dec-satyanath-borar-jiwan-charit	Satyanath Borar Jiwan Charit	Sarbeswar Sarma Kataki (1946)		1928	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	as-dec-selected-works-5f8adaad	গীতাসাৰ	পদ্মনাথ গোহাঞি বৰুৱা (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	as-dec-selected-works-78feeddb	লাহৰী	পদ্মনাথ গোহাঞি বৰুৱা (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	as-dec-selected-works-b4132f88	অসমৰ বুৰঞ্জী	পদ্মনাথ গোহাঞি বৰুৱা (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/sonit-kunwari-edition-1gw6q0	as-dec-sonit-kunwari-edition	Sonit Kunwari (edition)	Jyoti Prasad Agarwala (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/tattva-aru-tathya-4cqhlo	as-dec-tattva-aru-tathya	Tattva Aru Tathya	Sarbeswar Sarma Kataki (1946)		1925	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	be-dumki	Думкі	Францішак Грышкевіч (1946)		1928	CO ES GN GQ	AQ BY CI ER MX RU SO SS UA	life + 80 (1946): CO ES GN GQ
+/s/hanulka-emfsqi	be-hanulka	Hanulka	Казімір Сваяк (1926)		1913	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	be-maia-lira	Мая ліра	Казімір Сваяк (1926)		1924	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	be-malitva-piarunu	Малітва Пяруну	Кастусь Езавітаў (1946)		1925	CO ES GN GQ	AQ BY CI ER MX RU SO SS UA	life + 80 (1946): CO ES GN GQ
+/s/mikodam-vv984l	be-mikodam	Mikodam	Казімір Сваяк (1926)		1913	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	be-na-viasennim-vetryku	На вясеньнім ветрыку	Кастусь Езавітаў (1946)		1926	CO ES GN GQ	AQ BY CI ER MX RU SO SS UA	life + 80 (1946): CO ES GN GQ
+(address not matched)	bn-dec-18bf3745df	ছোট উপকথা	Suresh Chandra Chakraborty (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	bn-dec-49e15738b3	একটি সত্যি গল্প	Suresh Chandra Chakraborty (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	bn-dec-6b4a45968a	সমুদ্রের ডাক	Suresh Chandra Chakraborty (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	bn-dec-73812f0bc0	ইরাণী উপকথা	Suresh Chandra Chakraborty (1951)		1920	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	bn-dec-9103260074	একটা অসম্ভব গল্প	Suresh Chandra Chakraborty (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	bn-dec-a331f86289	রাজকাহিনী	অবনীন্দ্রনাথ ঠাকুর (1951)		1909	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/bageshwari-shilpa-prabandhabali-nxcnzb	bn-dec-abanindranath-tagore-selected-works-1d074024	Bageshwari shilpa-prabandhabali	Abanindranath Tagore (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/buro-angla-hy68mo	bn-dec-abanindranath-tagore-selected-works-889ad8d1	Buro Angla	Abanindranath Tagore (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/gharoya-0z2fzx	bn-dec-abanindranath-tagore-selected-works-ba8a2722	Gharoya	Abanindranath Tagore (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/jorasankor-dhare-fecb0i	bn-dec-abanindranath-tagore-selected-works-f8480a42	Jorasankor Dhare	Abanindranath Tagore (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	bn-dec-b07f9344d6	দুঃখ কামার	ইম্যানুয়েল ভন বডম্যান (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	bn-dec-ebd03ce5d7	বুদ্ধের জীবন ও বাণী	শরৎকুমার রায় (1946)		1914	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	bn-dec-ed2140007a	একটা আষাঢ়ে গল্প	Suresh Chandra Chakraborty (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/trubuilhou-an-aotrou-gargam-a6z358	br-the-troubles-of-mr-gargam	Trubuilhou an aotrou Gargam	Claude-Marie Le Prat (1926)		1909	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/gos-y-gat-mgfx8e	ca-dog-and-cat	Gos y gat	Juli Francesc Guibernau (1927)		1886	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/cap-al-tard-3bkxrd	ca-towards-evening	Cap al tard	Joan Alcover (1926)		1909	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/doma-av4avi	cs-at-home	Doma	Karel Václav Rais (1926)		1883	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/bajky-velkych-de0hdn	cs-fables-of-the-great	Bajky velkých	Eliška Krásnohorská (1926)		1889	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/z-domova-xpweq7	cs-from-home	Z domova	Karel Václav Rais (1926)		1912	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/z-maje-ziti-bsiae1	cs-from-the-may-of-life	Z máje žití	Eliška Krásnohorská (1926)		1871	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/v-tretim-dvore-4lciq7	cs-in-the-third-courtyard	V třetím dvoře	Karel Matěj Čapek-Chod (1927)		1895	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/kaspar-len-bdvl0b	cs-kaspar-len	Kašpar Lén	Karel Matěj Čapek-Chod (1927)		1905	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/klapzubova-jedenactka-w4yrgc	cs-klapzuba-s-eleven	Klapzubova jedenáctka	Eduard Bass (1946)		1922	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/vzkazy-vlastenecke-u7u5qp	cs-patriotic-messages	Vzkazy vlastenecké	Karel Václav Rais (1926)		1885	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/rozpominky-39y56t	cs-recollections	Rozpomínky	Eliška Krásnohorská (1926)		1896	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/bila-pani-rozmberska-0o0eo1	cs-the-white-lady-of-rozmberk	Bílá paní Rožmberská	František Ruth (1926)		1895	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/der-rote-komet-c4l96b	de-dec-der-rote-komet	Der rote Komet	Robert Heymann (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/geschichten-vom-lieben-gott-foc02i	de-dec-geschichten-vom-lieben-gott	Geschichten vom lieben Gott	Rainer Maria Rilke (1926)		1900	MX		life + 100 (1926): MX
+/s/kinder-verwirr-buch-5hmznm	de-dec-kinder-verwirr-buch	Kinder-Verwirr-Buch	Joachim Ringelnatz (1934)		1931	AS GU MP PR UM US VI	CI MX	US and territories: printed 1931 + 95: AS GU MP PR UM US VI
+/s/marchen-do7tu9	de-dec-marchen	Märchen	Elsbeth Montzheimer (1926)		1927	MX		life + 100 (1926): MX
+/s/schulmadelgeschichten-4moyk7	de-dec-schulmadelgeschichten	Schulmädelgeschichten	Marie Beeg (1927)		1900	CI	MX	life + 99 (1927): CI
+/s/die-sonette-an-orpheus-35119s	de-sonnets-to-orpheus	Die Sonette an Orpheus	Rainer Maria Rilke (1926)		1923	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/das-stunden-buch-jy39xj	de-the-book-of-hours	Das Stunden-Buch	Rainer Maria Rilke (1926)		1905	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/die-gro-te-sunde-aly5j3	de-the-greatest-sin	Die größte Sünde	Otto Ernst (1926)		1895	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/die-weise-von-liebe-und-tod-des-cornets-christoph-rilke-we5tw2	de-the-lay-of-the-love-and-death-of-cornet-christoph-	Die Weise von Liebe und Tod des Cornets Christoph Rilke	Rainer Maria Rilke (1926)		1906	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/30-strange-stories-0rs7vb	en-dec-30-strange-stories	30 Strange Stories	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/a-modern-utopia-8ko3vj	en-dec-a-modern-utopia	A Modern Utopia	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/a-vision-of-venus-yyu58p	en-dec-a-vision-of-venus	A vision of Venus	Otis Adelbert Kline (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/all-jackson-s-children-a3kxju	en-dec-all-jacksons-children	All Jackson's Children	Daniel F. Galouye (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/angel-s-egg-fsk7fh	en-dec-angels-egg	Angel's Egg	Edgar Pangborn (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/ann-veronica-oqqol9	en-dec-ann-veronica-a-modern-love-story	Ann Veronica	H. G. Wells (1946)			CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/anticipations-of-the-reaction-of-mechanical-and-scientific-p-g7l2mi	en-dec-anticipations-of-the-reaction-of-mechanical-and-scientific-p	Anticipations of the reaction of mechanical and scientific progress upon human life and thought	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/australia-felix-u1mm7r	en-dec-australia-felix	Australia Felix	Henry Handel Richardson (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/boon-the-mind-of-the-race-the-wild-asses-of-the-devil-and-th-wcmmg9	en-dec-boon-the-mind-of-the-race-the-wild-asses-of-the-devil-and-th	Boon, The Mind of the Race, The Wild Asses of the Devil, and The Last Trump	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/collapsing-cosmoses-7x6tr4	en-dec-collapsing-cosmoses	Collapsing Cosmoses	R. H. Barlow (1951)		1938	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/first-and-last-things-a-confession-of-faith-and-rule-of-life-muw2y6	en-dec-first-and-last-things-a-confession-of-faith-and-rule-of-life	First and Last Things: A Confession of Faith and Rule of Life	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/god-the-invisible-king-khbwz9	en-dec-god-the-invisible-king	God, the Invisible King	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/gravy-train-um4xdg	en-dec-gravy-train	Gravy Train	Daniel F. Galouye (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/harilek-a2s2ei	en-dec-harilek	Harilek	Martin Louis Alan Gompertz (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/in-the-days-of-the-comet-hxfln5	en-dec-in-the-days-of-the-comet	In the Days of the Comet	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/in-the-fourth-year-anticipations-of-a-world-peace-04m7im	en-dec-in-the-fourth-year-anticipations-of-a-world-peace	In the Fourth Year: Anticipations of a World Peace	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/in-the-orbit-of-saturn-pj03b4	en-dec-in-the-orbit-of-saturn	In the Orbit of Saturn	R. F. Starzl (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/indian-currency-and-finance-e30ohi	en-dec-indian-currency-and-finance	Indian Currency and Finance	John Maynard Keynes (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/legends-of-loudoun-og5ilb	en-dec-legends-of-loudoun	Legends of Loudoun	Harrison Williams (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/mankind-in-the-making-nbz9aa	en-dec-mankind-in-the-making	Mankind in the Making	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/maurice-guest-i5xpdp	en-dec-maurice-guest	Maurice Guest	Henry Handel Richardson (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/maxim-litvinoff-on-soviet-russia-325g13	en-dec-maxim-litvinoff-on-soviet-russia	Maxim Litvinoff on Soviet Russia	Maxim Litvinov (1951)		1919	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/maza-of-the-moon-q4r22n	en-dec-maza-of-the-moon	Maza of the Moon	Otis Adelbert Kline (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/napoleon-s-young-neighbor-6apmmn	en-dec-napoleons-young-neighbor	Napoleon's Young Neighbor	Helen Leah Reed (1926)		1907	MX		life + 100 (1926): MX
+/s/new-worlds-for-old-a-plain-account-of-modern-socialism-940auk	en-dec-new-worlds-for-old-a-plain-account-of-modern-socialism	New worlds for old: A plain account of modern socialism	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/one-way-ticket-to-nowhere-dfd4bm	en-dec-one-way-ticket-to-nowhere	One-Way Ticket to Nowhere	Leroy Yerxa (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/prince-of-peril-t4iva2	en-dec-prince-of-peril	Prince of peril	Otis Adelbert Kline (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/queen-of-the-flaming-diamond-7bq26o	en-dec-queen-of-the-flaming-diamond	Queen of the Flaming Diamond	Leroy Yerxa (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/reign-of-the-telepuppets-49yn28	en-dec-reign-of-the-telepuppets	Reign of the telepuppets	Daniel F. Galouye (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/social-forces-in-england-and-america-imy880	en-dec-social-forces-in-england-and-america	Social Forces in England and America	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/socialism-and-the-family-67ijl8	en-dec-socialism-and-the-family	Socialism and the family	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/spawn-of-the-comet-15z5ks /s/spawn-of-the-comet-sa4za5	en-dec-spawn-of-the-comet-2	Spawn of the comet	Otis Adelbert Kline (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/spillthrough-xl4tcq	en-dec-spillthrough	Spillthrough	Daniel F. Galouye (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/stories-from-northern-myths-av212h	en-dec-stories-from-northern-myths	Stories from Northern Myths	Emilie Kip Baker (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/stories-of-old-greece-and-rome-4f4o62	en-dec-stories-of-old-greece-and-rome	Stories of Old Greece and Rome	Emilie Kip Baker (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/stories-of-the-prophets-before-the-exile-g6wv6m	en-dec-stories-of-the-prophets-before-the-exile	Stories of the Prophets (Before the Exile)	Isaac Landman (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/tales-of-space-and-time-l2n5or	en-dec-tales-of-space-and-time	Tales of Space and Time	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/tales-of-the-unexpected-ucmea3	en-dec-tales-of-the-unexpected	Tales of the Unexpected	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-battle-that-ended-the-century-c2547u	en-dec-the-battle-that-ended-the-century	The Battle That Ended the Century	R. H. Barlow (1951)		1934	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-bible-book-by-book-tn3jfv	en-dec-the-bible-book-by-book	The Bible Book by Book	Josiah Blake Tidwell (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-bible-period-by-period-kuc6dj	en-dec-the-bible-period-by-period	The Bible Period by Period	Josiah Blake Tidwell (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-book-of-missionary-heroes-2pl6fv	en-dec-the-book-of-missionary-heroes	The Book of Missionary Heroes	Basil Mathews (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-chasers-3va3ec	en-dec-the-chasers	The Chasers	Daniel F. Galouye (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-country-of-the-blind-and-other-stories-qc9tqt	en-dec-the-country-of-the-blind-and-other-stories	The Country of the Blind, and Other Stories	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-discovery-of-the-future-u5o239	en-dec-the-discovery-of-the-future	The Discovery of the Future	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-door-in-the-wall-and-other-stories-m19b03	en-dec-the-door-in-the-wall-and-other-stories	The Door in the Wall, and Other Stories	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-dream-a-novel-bix8gd	en-dec-the-dream-a-novel	The dream: A novel	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-economic-consequences-of-the-peace-r27mmh	en-dec-the-economic-consequences-of-the-peace	The Economic Consequences of the Peace	John Maynard Keynes (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-fall-of-a-nation-n8piib	en-dec-the-fall-of-a-nation	The Fall of a Nation	Thomas Dixon Jr. (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-first-men-in-the-moon-vjfg5s	en-dec-the-first-men-in-the-moon	The First Men in the Moon	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-food-of-the-gods-and-how-it-came-to-earth-ewhi8m	en-dec-the-food-of-the-gods-and-how-it-came-to-earth	The Food of the Gods and How It Came to Earth	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-future-in-america-a-search-after-realities-y2nife	en-dec-the-future-in-america-a-search-after-realities	The Future in America: A Search After Realities	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-getting-of-wisdom-63yent	en-dec-the-getting-of-wisdom	The Getting of Wisdom	Henry Handel Richardson (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-good-neighbors-bjeix0	en-dec-the-good-neighbors	The Good Neighbors	Edgar Pangborn (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-heads-of-apex-sgcefg	en-dec-the-heads-of-apex	The Heads of Apex	George Henry Weiss (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-island-of-doctor-moreau-gzyq6d	en-dec-the-island-of-doctor-moreau	The island of Doctor Moreau	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-legends-of-san-francisco-a9jxxw	en-dec-the-legends-of-san-francisco	The Legends of San Francisco	George Walter Caldwell (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-martian-9n8wmr	en-dec-the-martian	The Martian	A. R. Hilliard (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-martian-cabal-69ypyu	en-dec-the-martian-cabal	The Martian Cabal	R. F. Starzl (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-metal-moon-dm2fwe	en-dec-the-metal-moon	The Metal Moon	R. F. Starzl (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-moon-colony-oalbul	en-dec-the-moon-colony	The Moon Colony	William Dixon Bell (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-music-master-of-babylon-j3yy29	en-dec-the-music-master-of-babylon	The Music Master of Babylon	Edgar Pangborn (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-mysterious-affair-at-styles-x6vlfg	en-dec-the-mysterious-affair-at-styles	The Mysterious Affair at Styles	Agatha Christie (1976)		1920	AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-mystery-ukvtlw	en-dec-the-mystery	The Mystery	Stewart Edward White (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-night-ocean-g6fwhf	en-dec-the-night-ocean	The Night Ocean	R. H. Barlow (1951)		1936	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-old-world-in-the-new-q1f07n	en-dec-the-old-world-in-the-new	The Old World in the New	Edward Alsworth Ross (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-open-conspiracy-z7cn5h	en-dec-the-open-conspiracy	The open conspiracy	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-planet-of-peril-70fbty	en-dec-the-planet-of-peril	The planet of peril	Otis Adelbert Kline (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-plattner-story-and-others-oe4or3	en-dec-the-plattner-story-and-others	The Plattner Story, and Others	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-radio-ghost-6ys49p	en-dec-the-radio-ghost	The radio ghost	Otis Adelbert Kline (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-russian-story-book-6wnbhx	en-dec-the-russian-story-book	The Russian story book	Richard Wilson (died 1951) (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-salvaging-of-civilization-jqa7tr	en-dec-the-salvaging-of-civilization	The Salvaging of Civilization	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-secret-adversary-5wo1g6	en-dec-the-secret-adversary	The Secret Adversary	Agatha Christie (1976)		1922	AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-seed-of-the-toc-toc-birds-q4qar5	en-dec-the-seed-of-the-toc-toc-birds	The Seed of the Toc-Toc Birds	George Henry Weiss (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-sign-at-six-di3my6	en-dec-the-sign-at-six	The Sign at Six	Stewart Edward White (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-sleeper-awakes-yxjwec	en-dec-the-sleeper-awakes	The Sleeper Awakes	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-star-0rvm3m	en-dec-the-star	The Star	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-stolen-bacillus-and-other-incidents-1z3z55	en-dec-the-stolen-bacillus-and-other-incidents	The Stolen Bacillus and Other Incidents	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-stories-of-el-dorado-vu9yis	en-dec-the-stories-of-el-dorado	The Stories of El Dorado	Frona Eunice Wait (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-undersea-tube-0zplds	en-dec-the-undersea-tube	The Undersea Tube	L. Taylor Hansen (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/the-undying-fire-a-contemporary-novel-6b69ae	en-dec-the-undying-fire-a-contemporary-novel	The Undying Fire: A contemporary novel	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-war-in-the-air-aw1t3x	en-dec-the-war-in-the-air	The War in the Air	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/the-world-set-free-099qij	en-dec-the-world-set-free	The World Set Free	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/this-misery-of-boots-tfkt5k	en-dec-this-misery-of-boots	This Misery of Boots	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/through-the-asteroids-to-hell-5cv6dn	en-dec-through-the-asteroidsto-hell	Through the Asteroids—To Hell!	Leroy Yerxa (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/till-a-the-seas-xdjjqf	en-dec-till-a-the-seas	Till A’ the Seas	R. H. Barlow (1951)		1935	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/twelve-stories-and-a-dream-e0wawd	en-dec-twelve-stories-and-a-dream	Twelve Stories and a Dream	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/washington-and-the-riddle-of-peace-tz09ce	en-dec-washington-and-the-riddle-of-peace	Washington and the Riddle of Peace	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/wei-chi-jui-k3tt3l	en-dec-wei-chi-jui	Wei Chi-jui	Thomas Tseng Mien (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/wei-hsi-k39ca1	en-dec-wei-hsi	Wei Hsi	Thomas Tseng Mien (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/wei-li-p7502c	en-dec-wei-li	Wei Li	Thomas Tseng Mien (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/west-of-the-sun-rb4ldx	en-dec-west-of-the-sun	West of the sun	Edgar Pangborn (1976)			AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW	AD AL AM AQ AR AT AU AZ BA BE BF BG BH BJ BL BR BY CA CH CI CL CM CO CR CY CZ DE DK DO DZ EC EE EG ER ES FI FR GB GE GF GG GH GI GN GP GQ GR GT GW HN HR HU IE IL IM IS IT JE JP KR KZ LI LT LU LV MA MC MD ME MF MK ML MQ MT MX NC NE NG NI NL NO OM PA PE PF PL PM PT PY RE RO RS RU SA SE SG SI SK SM SN SO SS SV TF TG TN TR UA UY VA VC VE WF WS XK YT ZA	life + 50 (1976): AE AF AG AI AO AW AX BB BD BI BM BN BO BQ BS BT BV BW BZ CC CD CF CG CK CN CU CV CW CX DJ DM EH ET FJ FK FM FO GA GD GL GM GS GY HK HM HT ID IN IO IQ IR JM JO KE KG KH KI KM KN KP KW KY LA LB LC LK LR LS LY MG MH MM MN MO MR MS MU MV MW MY MZ NA NF NP NR NU NZ PG PH PK PN PS PW QA RW SB SC SD SH SJ SL SR ST SX SY SZ TC TD TH TJ TK TL TM TO TT TV TW TZ UG UZ VG VN VU YE ZM ZW
+/s/when-the-sleeper-wakes-ogr9sm	en-dec-when-the-sleeper-wakes	When the Sleeper Wakes	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/wild-animals-i-have-known-2fvgl8	en-dec-wild-animals-i-have-known	Wild Animals I Have Known	Ernest Thompson Seton (1946)		1898	CO ES	CI MX	life + 80 (1946): CO ES
+/s/the-invisible-man-acmh39	en-the-invisible-man	The Invisible Man	H. G. Wells (1946)		1897	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/the-prince-2fe34y	en-the-prince	The Prince	Niccolò Machiavelli (1527)	W. K. Marriott (1927)	1532	CI	AQ AS ER GU MP MX PR SO SS UM US VI	life + 99 (1927): CI
+/s/the-time-machine-weil3p	en-the-time-machine	The Time Machine	H. G. Wells (1946)		1895	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/the-war-of-the-worlds-s00wjo	en-the-war-of-the-worlds	The War of the Worlds	H. G. Wells (1946)		1898	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/versajaro-vww1jv	eo-collected-verse	Versaĵaro	Julio Mangada Rosenörn (1946)		1920	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/carne-doliente-qphr5k	es-aching-flesh	Carne doliente	Alberto Ghiraldo (1946)		1900	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/criolla-oe4r87	es-creole-woman	Criolla	Alberto Ghiraldo (1946)		1910	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/cuando-tu-estes-dispuesta-65uvvz	es-dec-cuando-tu-estes-dispuesta	Cuando tú estés dispuesta	Humberto Megget (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/el-sentido-de-la-poesia-gauchesca-nshu3v	es-dec-el-sentido-de-la-poesia-gauchesca	El sentido de la poesía gauchesca	Romildo Risso (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/flor-s7nbgf /s/flor-wruzgh	es-dec-flor-2	Flor	Romildo Risso (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/la-dictadura-republicana-3c7lqf	es-dec-la-dictadura-republicana	La dictadura republicana	José Nakens (1926)		1907	MX		life + 100 (1926): MX
+/s/la-isla-del-tesoro-ueypy7	es-dec-la-isla-del-tesoro	La isla del tesoro	Robert Louis Stevenson (1894)	Manuel Caballero (1926)	1883	MX		life + 100 (1926): MX
+/s/por-tierra-de-castilla-bkst39	es-dec-por-tierra-de-castilla	Por tierra de Castilla	Eugenio Sellés (1926)		1900	MX		life + 100 (1926): MX
+/s/san-manuel-bueno-martir-3cqvv6	es-dec-san-manuel-bueno-martir	San Manuel Bueno, mártir	Miguel de Unamuno (1936)		1931	US	MX	US and territories: printed 1931 + 95: US
+/s/tlaloc-a7b5vf	es-dec-tlaloc	Tlaloc?	Leopoldo Batres (1926)		1903	MX		life + 100 (1926): MX
+/s/gesta-m0g10s	es-deed	Gesta	Alberto Ghiraldo (1946)		1899	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/don-segundo-sombra-4hrrz7	es-don-segundo-sombra	Don Segundo Sombra	Ricardo Güiraldes (1927)		1926	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/las-ovejas-y-las-rosas-del-padre-serafin-b79en3	es-father-serafin-s-sheep-and-roses	Las ovejas y las rosas del padre Serafín	Manuel Díaz Rodríguez (1927)		1899	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/saliendo-del-baile-7803fa	es-leaving-the-ball	Saliendo del baile	Carlos Roxlo (1926)		1895	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/los-caranchos-de-la-florida-a0a32r	es-the-hawks-of-la-florida	Los caranchos de la Florida	Benito Lynch (1951)		1916	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/el-pozo-b6mvgl	es-the-well	El pozo	Benito Lynch (1951)		1921	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/libahunt-mx8md4	et-the-werewolf	Libahunt	August Kitzberg (1927)		1912	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	fa-abji-khanum	زنده بگور/آبجی خانم	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-buried-alive	زنده بگور/زنده بگور (داستان کوتاه)	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-davud-the-hunchback	زنده بگور/داود گوژپشت	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-dec-79b63bcfa8	میهنپرست	صادق هدایت (1951)		1942	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/azari-or-the-ancient-language-of-azerbaijan-7giqqy	fa-dec-azari-or-the-ancient-language-of-azerbaijan	Azari or the Ancient Language of Azerbaijan	Ahmad Kasravi (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/baha-ism-8f822v	fa-dec-bahaism	Baháʼísm	Ahmad Kasravi (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/chaharpares-of-malek-osh-shoara-bahar-iwwixi	fa-dec-chaharpares-of-malek-osh-shoara-bahar	Chaharpares of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/history-of-the-lion-and-the-sun-2dqlj7	fa-dec-history-of-the-lion-and-the-sun	History of the Lion and the Sun	Ahmad Kasravi (1946)		1930	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/masnavis-of-malek-osh-shoara-bahar-njvk8p	fa-dec-masnavis-of-malek-osh-shoara-bahar	Masnavis of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/mosammats-of-malek-osh-shoara-bahar-ltu8z8	fa-dec-mosammats-of-malek-osh-shoara-bahar	Mosammats of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/mostazads-of-malek-osh-shoara-bahar-alq2ge	fa-dec-mostazads-of-malek-osh-shoara-bahar	Mostazads of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/qasidas-of-malek-osh-shoara-bahar-te2sc0	fa-dec-qasidas-of-malek-osh-shoara-bahar	Qasidas of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/qit-as-of-malek-osh-shoara-bahar-qeyr7i	fa-dec-qitas-of-malek-osh-shoara-bahar	Qit'as of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/sadegh-hedayat-selected-works-pmxtlu	fa-dec-sadegh-hedayat-selected-works	Sadegh Hedayat: selected works	Sadegh Hedayat (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/three-drops-of-blood-f7p3r7	fa-dec-sadegh-hedayat-selected-works-d931d225	Three Drops of Blood	Sadegh Hedayat (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/shi-ism-q6b601	fa-dec-shiism	Shiʿism	Ahmad Kasravi (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/tarkib-bands-of-malek-osh-shoara-bahar-nh3suc	fa-dec-tarkib-bands-of-malek-osh-shoara-bahar	Tarkib-bands of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/tasnifs-of-malek-osh-shoara-bahar-rcp2h6	fa-dec-tasnifs-of-malek-osh-shoara-bahar	Tasnifs of Malek osh-Shoara Bahar	Mohammad-Taqi Bahar (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	fa-hajji-morad	زنده بگور/حاجی مراد	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-madeleine	زنده بگور/مادلن	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-parvin-the-sasanian-girl	پروین دختر ساسان (نمایشنامه)	Sadegh Hedayat (1951)		1928	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-the-benefits-of-vegetarianism	فواید گیاه‌خواری	Sadegh Hedayat (1951)		1927	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-the-corpse-eaters	زنده بگور/مرده‌خورها	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-the-fire-worshipper	زنده بگور/آتش‌پرست	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	fa-the-french-prisoner	زنده بگور/اسیر فرانسوی	Sadegh Hedayat (1951)		1930	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/aarnihauta-ja-muita-juttuja-x969j7	fi-dec-aarnihauta-ja-muita-juttuja	Aarnihauta ja muita juttuja	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/elainten-sankareita-iisqmb	fi-dec-elainten-sankareita	Eläinten sankareita	Ernest Thompson Seton (1946)	I. K. Inha (1930)		CO ES	CI MX	life + 80 (1946): CO ES
+/s/ensimmaiset-ihmiset-kuussa-bpz587	fi-dec-ensimmaiset-ihmiset-kuussa	Ensimmäiset ihmiset kuussa	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/eraita-kertoelmia-tg2s04	fi-dec-eraita-kertoelmia	Eräitä kertoelmia	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/hamahakkilaakso-ja-muita-kertomuksia-bjk7pr	fi-dec-hamahakkilaakso-ja-muita-kertomuksia	Hämähäkkilaakso ja muita kertomuksia	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/harmaan-karhun-elamantarina-m3p4st	fi-dec-harmaan-karhun-elamantarina	Harmaan karhun elämäntarina	Ernest Thompson Seton (1946)	I. K. Inha (1930)		CO ES	CI MX	life + 80 (1946): CO ES
+/s/hopeakauha-satuja-ja-kertomuksia-qgjg73	fi-dec-hopeakauha-satuja-ja-kertomuksia	Hopeakauha: Satuja ja kertomuksia	Alli Nissinen (1926)			MX		life + 100 (1926): MX
+/s/ilmasota-tulevaisuuden-kuvaus-t961j7	fi-dec-ilmasota-tulevaisuuden-kuvaus	Ilmasota: Tulevaisuuden kuvaus	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/kultainen-linna-satuja-suomen-lapsille-70hav5	fi-dec-kultainen-linna-satuja-suomen-lapsille	Kultainen linna: Satuja Suomen lapsille	Alfred Saukkonen (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/kun-nukkuja-heraa-romaani-x2r7s4	fi-dec-kun-nukkuja-heraa-romaani	Kun nukkuja herää: Romaani	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/sydan-kirja-nuorisolle-x0nh18	fi-dec-sydan-kirja-nuorisolle	Sydän: Kirja nuorisolle	Edmondo De Amicis (1908)	Maikki Friberg (1927)	1913	CI	MX	life + 99 (1927): CI
+/s/varastettu-basilli-ja-muita-kertomuksia-j583xk	fi-dec-varastettu-basilli-ja-muita-kertomuksia	Varastettu basilli ja muita kertomuksia	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/kolme-kuninkaantytarta-r06nd3	fi-kolme-kuninkaantytarta	Kolme kuninkaantytärtä	Rudolf Koivu (1946)		1915	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/kukko-kuninkaissa-kukkumassa-4nx3ik	fi-kukko-kuninkaissa-kukkumassa	Kukko kuninkaissa kukkumassa	Eino Leino (1926)		1903	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/kuninkaantytar-kristallivuoressa-v3273v	fi-kuninkaantytar-kristallivuoressa	Kuninkaantytär kristallivuoressa	Rudolf Koivu (1946)		1918	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/markkinaveisu-61wy4t	fi-markkinaveisu	Markkinaveisu	Viljo Tarkiainen (1951)		1899	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/noidan-linnut-lzte13	fi-noidan-linnut	Noidan linnut	Rudolf Koivu (1946)		1915	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/satu-ritarista-ja-tytosta-1d0au1	fi-satu-ritarista-ja-tytosta	Satu ritarista ja tytöstä	Rudolf Koivu (1946)		1918	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/syyskuvaus-sy5uaa	fi-syyskuvaus	Syyskuvaus	Constance Ullner (1926)		1891	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/viimeisella-kelilla-p15saw	fi-viimeisella-kelilla	Viimeisellä kelillä	Esko Virtala (1927)		1890	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/nu-er-tann-stundin-vh2s80	fo-now-the-hour-has-come	Nú er tann stundin	Jóannes Patursson (1946)		1888	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+/s/arsene-lupin-gentleman-cambrioleur-quxyom	fr-arsene-lupin-gentleman-burglar	Arsène Lupin, gentleman-cambrioleur	Maurice Leblanc (1941)		1907	BL FR GF GP MF MQ NC PF PM RE TF WF YT	AQ CI ER MX SO SS	life + 70 with war years (1941, printed 1907): BL FR GF GP MF MQ NC PF PM RE TF WF YT
+/s/baiouchki-baiou-ag7b1v	fr-baiouchki-baiou	Baïouchki Baïou	Gaston Leroux (1927)		1907	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/les-morts-bizarres-prvmeb	fr-bizarre-deaths	Les Morts bizarres	Jean Richepin (1926)		1876	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/les-blasphemes-vlnfv5	fr-blasphemies	Les Blasphèmes	Jean Richepin (1926)		1890	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/les-caresses-0jvhij	fr-caresses	Les Caresses	Jean Richepin (1926)		1877	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/dans-l-abime-qnp7cm	fr-dec-dans-labime	Dans l'abîme	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/le-mystere-de-la-chambre-jaune-73chkj	fr-dec-le-mystere-de-la-chambre-jaune	Le mystère de la chambre jaune	Gaston Leroux (1927)			CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/les-caves-du-vatican-odsoay	fr-dec-les-caves-du-vatican	Les Caves du Vatican	André Gide (1951)		1914	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	fr-emile-nelligan-and-his-work	Émile Nelligan et son œuvre	Émile Nelligan (1941)		1904	BL FR GF GP MF MQ NC PF PM RE TF WF YT	AQ CI ER MX SO SS	life + 70 with war years (1941, printed 1904): BL FR GF GP MF MQ NC PF PM RE TF WF YT
+/s/loin-de-toi-pres-de-toi-d9kw9j	fr-far-from-you-near-you	Loin de toi, près de toi	Etzer Vilaire (1951)		1914	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/kermesses-nxktvx	fr-kermesses	Kermesses	Georges Eekhoud (1927)		1881	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/myrtes-et-cypres-imfitn	fr-myrtles-and-cypresses	Myrtes et Cyprès	Georges Eekhoud (1927)		1877	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/raymonne-zwf62p	fr-raymonne	Raymonne	Georges Eekhoud (1927)		1878	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/les-faux-monnayeurs-xh9czv	fr-the-counterfeiters	Les Faux-monnayeurs	André Gide (1951)		1925	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/le-bouchon-de-cristal-wvhh88	fr-the-crystal-stopper	Le Bouchon de cristal	Maurice Leblanc (1941)		1912	BL FR GF GP MF MQ NC PF PM RE TF WF YT	AQ CI ER MX SO SS	life + 70 with war years (1941, printed 1912): BL FR GF GP MF MQ NC PF PM RE TF WF YT
+/s/la-double-vie-de-theophraste-longuet-zhzd4t	fr-the-double-life-of-theophraste-longuet	La Double Vie de Théophraste Longuet	Gaston Leroux (1927)		1904	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/l-aiguille-creuse-bk1398	fr-the-hollow-needle	L’Aiguille creuse	Maurice Leblanc (1941)		1909	BL FR GF GP MF MQ NC PF PM RE TF WF YT	AQ CI ER MX SO SS	life + 70 with war years (1941, printed 1909): BL FR GF GP MF MQ NC PF PM RE TF WF YT
+/s/l-immoraliste-47lgy8	fr-the-immoralist	L'Immoraliste	André Gide (1951)		1902	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/l-homme-qui-a-vu-le-diable-nv48ti	fr-the-man-who-saw-the-devil	L’Homme qui a vu le diable	Gaston Leroux (1927)		1908	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/la-nouvelle-carthage-u3nora	fr-the-new-carthage	La nouvelle Carthage	Georges Eekhoud (1927)		1888	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/le-parfum-de-la-dame-en-noir-bw9ea0	fr-the-perfume-of-the-lady-in-black	Le Parfum de la dame en noir	Gaston Leroux (1927)		1908	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/le-fantome-de-l-opera-d5abpa	fr-the-phantom-of-the-opera	Le Fantôme de l'Opéra	Gaston Leroux (1927)		1910	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/la-mer-nv74g1	fr-the-sea	La Mer	Jean Richepin (1926)		1886	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/la-chanson-des-gueux-168zq5	fr-the-song-of-the-beggars	La Chanson des gueux	Jean Richepin (1926)		1877	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/le-supplice-de-la-fregate-j0k47s	fr-the-torment-of-the-frigate-bird	Le Supplice de la frégate	Etzer Vilaire (1951)		1914	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/os-probes-de-deus-tgt5fm	gl-god-s-poor	Os probes de Deus	Luís Amado Carballo (1927)		1925	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/proel-ugeeyi	gl-prow	Proel	Luís Amado Carballo (1927)		1927	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/a-peneda-negra-5cwp24	gl-the-black-crag	A peneda negra	Alfredo Nan de Allariz (1927)		1900	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/o-galo-lbr33q	gl-the-cockerel	O Galo	Luís Amado Carballo (1927)		1928	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	he-moses	משה	אחד העם (1927)		1904	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	he-priest-and-prophet	כהן ונביא	אחד העם (1927)		1893	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	he-the-war-of-languages	ריב לשונות	אחד העם (1927)		1910	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/a-lathatatlan-ember-fantasztikus-regeny-8f93li	hu-dec-a-lathatatlan-ember-fantasztikus-regeny	A láthatatlan ember: Fantasztikus regény	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/az-idogep-ohtgpy	hu-dec-az-idogep	Az időgép	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/csodalatos-tortenetek-aisdis	hu-dec-csodalatos-tortenetek	Csodálatos történetek	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/dr-moreau-szigete-regeny-s381vr	hu-dec-dr-moreau-szigete-regeny	Dr. Moreau szigete: Regény	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/hetfalusi-csango-nepmesek-magyar-nepkoltesi-gyujtemeny-10-ko-rke2ym	hu-dec-hetfalusi-csango-nepmesek-magyar-nepkoltesi-gyujtemeny-10-ko	Hétfalusi csángó népmesék; Magyar népköltési gyüjtemény 10. kötet	Antal Horger (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/nepmesek-heves-es-jasz-nagykun-szolnok-megyebol-magyar-nepko-g9rtof	hu-dec-nepmesek-heves-es-jasz-nagykun-szolnok-megyebol-magyar-nepko	Népmesék Heves- és Jász-Nagykun-Szolnok-megyéből; Magyar népköltési gyüjtemény 9. kötet	János Berze Nagy (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/vilagok-harca-k9le25	hu-dec-vilagok-harca	Világok harca	H. G. Wells (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	hy-the-ancient-gods	Հին աստվածներ	Լևոն Շանթ (1951)		1912	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	hy-the-chained-one	Շղթայվածը	Լևոն Շանթ (1951)		1918	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/kabesarannja-khong-hoe-tjoe-wlshtq	id-dec-kabesarannja-khong-hoe-tjoe	Kabesarannja Khong Hoe Tjoe	Kwee Tek Hoay (1951)		1937	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/spasimo-j17a0j	it-agony	Spasimo	Federico De Roberto (1927)		1897	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/la-virtu-di-checchina-nqlkjx	it-checchina-s-virtue	La virtù di Checchina	Matilde Serao (1927)		1884	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/donna-paola-7zrv2o	it-donna-paola	Donna Paola	Matilde Serao (1927)		1897	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/ermanno-raeli-qvqoc5	it-ermanno-raeli	Ermanno Raeli	Federico De Roberto (1927)		1889	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/fantasia-t83l3y	it-fantasy	Fantasia	Matilde Serao (1927)		1883	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/fior-di-passione-9wt9dk	it-flower-of-passion	Fior di passione	Matilde Serao (1927)		1888	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/documenti-umani-nycnh9	it-human-documents	Documenti umani	Federico De Roberto (1927)		1888	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/piccole-anime-qbmf89	it-little-souls	Piccole anime	Matilde Serao (1927)		1883	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/gli-amori-bk0l8s	it-loves	Gli amori	Federico De Roberto (1927)		1898	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/leggende-napoletane-olz6nj	it-neapolitan-legends	Leggende napoletane	Matilde Serao (1927)		1881	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/cuore-infermo-f87hmq	it-sick-heart	Cuore infermo	Matilde Serao (1927)		1881	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/suor-giovanna-della-croce-4p6of9	it-sister-giovanna-of-the-cross	Suor Giovanna della Croce	Matilde Serao (1927)		1901	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/il-ventre-di-napoli-60uz73	it-the-belly-of-naples	Il ventre di Napoli	Matilde Serao (1927)		1884	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/vita-e-avventure-di-riccardo-joanna-k54z5f	it-the-life-and-adventures-of-riccardo-joanna	Vita e avventure di Riccardo Joanna	Matilde Serao (1927)		1887	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/i-vicere-blg0mh	it-the-viceroys	I Viceré	Federico De Roberto (1927)		1894	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	ja-dec-0af900138c	羅生門	Ryūnosuke Akutagawa (1927)			CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	ja-dec-7ad777d3c7	桃太郎	芥川龍之介 (1927)		1924	CI	MX	life + 99 (1927): CI
+(address not matched)	ja-dec-a44860ff25	京城帝国大学ニ関スル件	Emperor Taishō (1926)		1924	MX		life + 100 (1926): MX
+(address not matched)	ja-dec-ecad35ca04	蜘蛛の糸	芥川龍之介 (1927)		1918	CI	MX	life + 99 (1927): CI
+(address not matched)	ja-dec-ff3dc6e7cb	國有鐵道線路名稱中改正 (大正12年鉄道省告示第36号)	Enkichi Ōki (1926)		1923	MX		life + 100 (1926): MX
+/s/11-68-32rktz	ja-dec-ff3dc6e7cb-2	國有鐵道線路名稱中改正 (大正11年鉄道省告示第68号)	Enkichi Ōki (1926)		1922	MX		life + 100 (1926): MX
+/s/11-130-y2fxad	ja-dec-ff3dc6e7cb-3	國有鐵道線路名稱中改正 (大正11年鉄道省告示第130号)	Enkichi Ōki (1926)		1922	MX		life + 100 (1926): MX
+(address not matched)	ko-dec-51108450ed	벙어리 삼룡이	나도향 (1926)		1925	MX		life + 100 (1926): MX
+(address not matched)	ko-dec-bf4501832e	금수회의록	안국선 (1926)		1908	MX		life + 100 (1926): MX
+(address not matched)	ko-dec-ce780d5c1d	물레방아	나도향 (1926)		1925	MX		life + 100 (1926): MX
+(address not matched)	ko-dec-d7e9ed00bb	뽕	나도향 (1926)			MX		life + 100 (1926): MX
+/s/fire-sonata-ak3tc8	ko-dec-fire-sonata	Fire sonata	Kim Dong-in (1951)		1930	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/identical-toes-mmsu0o	ko-dec-identical-toes	Identical Toes	Kim Dong-in (1951)		1932	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/potatoes-mod97y	ko-dec-potatoes	Potatoes	Kim Dong-in (1951)		1925	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/red-mountain-kyn1by	ko-dec-red-mountain	Red mountain	Kim Dong-in (1951)		1932	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-sorrows-of-the-weak-n743qs	ko-dec-the-sorrows-of-the-weak	The Sorrows of the Weak	Kim Dong-in (1951)		1919	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/the-story-of-yeonsil-kim-emdls7	ko-dec-the-story-of-yeonsil-kim	The Story of Yeonsil Kim	Kim Dong-in (1951)		1939	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	mk-macedonia-and-slavdom	Македонија и славјанството	Крсте Петков Мисирков (1926)		1914	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	mk-macedonian-culture	Македонска култура	Крсте Петков Мисирков (1926)		1924	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	mk-macedonian-nationalism	Македонски национализам	Крсте Петков Мисирков (1926)		1925	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	mk-on-macedonian-matters	За македонцките работи	Крсте Петков Мисирков (1926)		1903	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	ml-dec-4759eaa854	കാന്തവൃത്തം	കൊടുങ്ങല്ലൂർ കൊച്ചുണ്ണിത്തമ്പുരാൻ (1926)		1911	MX		life + 100 (1926): MX
+(address not matched)	mr-dec-3a5a26d3ce	लंकेचे वर्णन व वृतांत	गोविंद चिमणाजी भाटे (1946)		1934	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	mr-dec-5162010cb2	सिंध प्रांताचे वर्णन व वृतांत	गोविंद चिमणाजी भाटे (1946)		1936	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	mr-dec-77655346aa	माझा उत्तरहिंदुस्तानचा प्रवास	गोविंद चिमणाजी भाटे (1946)		1920	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	mr-dec-7b311bb554	काशी-रामेश्वर यात्रा	गोविंद चिमणाजी भाटे (1946)		1936	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	mr-dec-cac1668218	समाजशास्त्रावरील व्याख्याने	गोविंद चिमणाजी भाटे (1946)		1914	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	mr-dec-da1a103ea8	तीन तत्त्वज्ञानी	गोविंद चिमणाजी भाटे (1946)		1921	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/baron-von-munchhausens-vidunderlige-historier-og-eventyr-oiyih5	nb-dec-baron-von-munchhausens-vidunderlige-historier-og-eventyr	Baron von Münchhausens vidunderlige historier og eventyr	Rudolf Erich Raspe (1794)	Nico Hambro (1926)	1919	MX		life + 100 (1926): MX
+/s/een-klein-heldendicht-i415ir	nl-a-small-heroic-poem	Een klein heldendicht	Herman Gorter (1927)		1906	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/sprookjes-van-jean-mace-zb7y0p	nl-dec-sprookjes-van-jean-mace	Sprookjes van Jean Macé	Jean Macé (1894)	Hermanna (1946)		CO ES	AS CI GU MP MX PR UM US VI	life + 80 (1946): CO ES
+/s/verteluurtje-67l6bx	nl-dec-verteluurtje	Verteluurtje	Hermanna (1946)		1921	CO ES	CI MX	life + 80 (1946): CO ES
+/s/mei-iyhmxy	nl-may	Mei	Herman Gorter (1927)		1889	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/przyjaciel-dziatek-wierszyki-dla-dziatwy-polskiej-w-ameryce-odg4rn	pl-dec-przyjaciel-dziatek-wierszyki-dla-dziatwy-polskiej-w-ameryce	Przyjaciel Dziatek: Wierszyki dla Dziatwy Polskiej w Ameryce	Karol Wachtl (1946)			CO ES	AS CI GU MP MX PR UM US VI	life + 80 (1946): CO ES
+/s/ksiega-ubogich-v3i0u6	pl-the-book-of-the-poor	Księga ubogich	Jan Kasprowicz (1926)		1916	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/vida-ociosa-2a-edicao-w3dayi	pt-idle-life	Vida Ociosa (2ª edição)	Godofredo Rangel (1951)		1920	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/recordacoes-d-uma-colonial-h9tb13	pt-memories-of-a-colonial-woman	Recordações d'uma colonial	Fernanda do Vale (1927)		1912	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/concepte-maioresciane-in-critica-lui-e-lovinescu-aem23y	ro-dec-concepte-maioresciane-in-critica-lui-e-lovinescu	Concepte maioresciane în critica lui E. Lovinescu	Pompiliu Constantinescu (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/debuturile-lui-e-lovinescu-9ycycb	ro-dec-debuturile-lui-e-lovinescu	Debuturile lui E. Lovinescu	Pompiliu Constantinescu (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/femeia-fantanii-wbluhh	ro-dec-femeia-fantanii	Femeia fântânii	Anna Schuller-Schullerus (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/take-ianke-si-cadar-j9zvto	ro-dec-take-ianke-si-cadar	Take, Ianke și Cadâr	Victor Ion Popa (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	ru-chapaev	Чапаев	Дмитрий Фурманов (1926)		1923	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	ru-the-petty-demon	Мелкий бес	Фёдор Сологуб (1927)		1907	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/hanka-ohnc8n	sl-hanka	Hanka	Zofka Kveder (1926)		1918	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/njeno-zivljenje-vmnryh	sl-her-life	Njeno življenje	Zofka Kveder (1926)		1918	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/herman-celjski-n2icfp	sl-herman-of-celje	Herman Celjski	Anton Novačan (1951)		1928	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/nada-digkzy	sl-nada	Nada	Zofka Kveder (1926)		1903	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/nasa-vas-i-4unyrp	sl-our-village-i	Naša vas I.	Anton Novačan (1951)		1912	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+/s/pesmi-1927-h2auzy	sl-poems-5	Pesmi (1927)	Srečko Kosovel (1926)		1927	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/misterij-zene-urwaht	sl-the-mystery-of-woman	Misterij žene	Zofka Kveder (1926)		1900	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+(address not matched)	sr-god-s-people	Божји људи	Борисав Станковић (1927)		1902	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	sr-impure-blood	Нечиста крв	Борисав Станковић (1927)		1910	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	sr-kostana	Коштана	Борисав Станковић (1927)		1902	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	sr-master-mladen	Газда Младен	Борисав Станковић (1927)		1928	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	sr-modern-women	Модерне жене	Јелица Беловић Бернаджиковска (1946)		1899	CO ES GN GQ	AQ CI ER MX SO SS	life + 80 (1946): CO ES GN GQ
+(address not matched)	sr-old-days	Стари дани	Борисав Станковић (1927)		1902	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	sr-wanderings	Лутања	Анђелија Л. Лазаревић (1926)		1924	AQ ER MX SO SS		life + 100 (1926): AQ ER MX SO SS
+/s/anna-clara-och-hennes-broder-e741bm	sv-dec-anna-clara-och-hennes-broder	Anna-Clara och hennes bröder	Hasse Zetterström (1946)		1917	CO ES	CI MX	life + 80 (1946): CO ES
+/s/helena-nybloms-sagor-j10v4v	sv-dec-helena-nybloms-sagor	Helena Nybloms Sagor	Helena Nyblom (1926)		1900	MX		life + 100 (1926): MX
+(address not matched)	te-dec-9b5f85cf9b	మహాపురుషుల జీవితములు/గాజుల లక్ష్మీనర్సు శెట్టి	చిలకమర్తి లక్ష్మీనరసింహం (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	te-dec-d1e337e9b0	మహాపురుషుల జీవితములు/సర్. కె. శేషాద్రి అయ్యరు	చిలకమర్తి లక్ష్మీనరసింహం (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	te-dec-df2825058f	మహాపురుషుల జీవితములు/రాజా సర్. మాధవరావు	చిలకమర్తి లక్ష్మీనరసింహం (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	te-dec-e57301ac4a	జర్మనీదేశ విద్యావిధానము	చిలుకూరి నారాయణరావు (1951)		1930	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/ganapati-6r1hpq	te-dec-ganapati	Ganapati	Chilakamarthi Lakshmi Narasimham (1946)		1920	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/hemalatha-9jvncx	te-dec-hemalatha	Hemalatha	Chilakamarthi Lakshmi Narasimham (1946)		1896	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/mahapurushula-jeevitamulu-yd00o8	te-dec-mahapurushula-jeevitamulu	Mahapurushula Jeevitamulu	Chilakamarthi Lakshmi Narasimham (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/musalamma-maranamu-nvyyk4	te-dec-musalamma-maranamu	Musalamma Maranamu	Cattamanchi Ramalinga Reddy (1951)		1940	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/nanak-charitra-nj0maj	te-dec-nanak-charitra	Nanak Charitra	Chilakamarthi Lakshmi Narasimham (1946)		1920	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+/s/sri-vemanayogi-jeevitamu-r4n8ic	te-dec-sri-vemanayogi-jeevitamu	Sri Vemanayogi Jeevitamu	Panchagnula Adinarayana Sastry (1951)		1917	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/alamat-ng-ilang-ilang-y0o756	tl-dec-alamat-ng-ilang-ilang	Alamat ng Ilang-Ilang	Jose N. Sevilla (1946)		1908	CO ES	CI MX	life + 80 (1946): CO ES
+/s/rubaiyat-d-omar-khayyam-mis-en-rimes-francaises-rgwm84	tr-fr-rubaiy-t-d-omar-kh-yy-m-mis-en-rimes-fran-aises	Rubaiyât d'Omar Kháyyâm mis en rimes françaises	Omar Khayyam (1131)	Jules de Marthold (1927)	1910	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	tr-parting-from-iraq	Fırâk-ı Irak	Süleyman Nazif (1927)		1918	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-bilyi-chort	Білий чорт	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-disonansy	Дісонанси	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-divchyna-chaika	Дівчина чайка	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-dvi-krapelky	Дві крапельки	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-dvi-ptytsi	Дві птиці	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-dyvnyi-tkach	Дивний ткач	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-harmoniia	Гармонія	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-khvylia	Хвиля	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-kobza	Кобза	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-mara	Мара	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-mysha	Миша	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-notes-of-a-snub-nosed-mephistopheles	Записки Кирпатого Мефістофеля	Володимир Винниченко (1951)		1917	GT HN VC WS	AQ BL CI CO ER ES FR GF GN GP GQ MF MQ MX NC PF PM RE SO SS TF WF YT	life + 75 (1951): GT HN VC WS
+(address not matched)	uk-obraz-velykoho	Образ великого	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-pevnyi-prytulok	Певний притулок	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-plavni-horiat	Плавні горять	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-samotsvity	Самоцвіти	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-shpaky	Шпаки	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-skelia	Скеля	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-snyshche	Снище	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-sobaka	Собака	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-strumok	Струмок	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-superechka	Суперечка	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-taiemnytsia	Таємниця	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-the-storm-petrel	Буревістник	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-topoli	Тополі	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-vinky	Вінки	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-vsiakomu-svoie	Всякому своє	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-works	Твори	Дніпрова Чайка (Людмила Василевська) (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+(address not matched)	uk-za-dushu	За душу	Дніпрова Чайка (1927)		1919	CI	AQ ER MX SO SS	life + 99 (1927): CI
+/s/ba-nguoi-ban-8gds9y	vi-dec-ba-nguoi-ban	Ba người bạn	Nam Cao (1951)		1942	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/bay-bong-lua-lep-dh5ogr	vi-dec-bay-bong-lua-lep-2	Bảy bông lúa lép	Nam Cao (1951)		1944	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/cau-vang-bjcms4	vi-dec-cau-vang	cậu vàng	Nam Cao (1951)		1943	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/chi-pheo-x846jj	vi-dec-chi-pheo	Chí Phèo	Nam Cao (1951)		1941	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/con-meo-mat-ngoc-ixa8q9	vi-dec-con-meo-mat-ngoc	Con mèo mắt ngọc	Nam Cao (1951)		1942	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/ngheo-nhu-giop-anqesv	vi-dec-ngheo-nhu-giop	Nghèo như Giốp	Nam Cao (1951)		1944	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/nhung-tre-khon-nan-4epbmq	vi-dec-nhung-tre-khon-nan	Những trẻ khốn nạn	Nam Cao (1951)		1942	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+/s/nu-cuoi-foopv8	vi-dec-nu-cuoi	Nụ cười	Nam Cao (1951)		1941	GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	zh-dec-5bb52bcd26	眉廬叢話	況周頤 (1926)			MX		life + 100 (1926): MX
+(address not matched)	zh-dec-b983b8a880	武汉大学纪念孙总理奉安典礼祭文	聞一多 (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	zh-dec-c1d2135a35	反三国演义	周大荒 (1951)			GT HN	CI CO ES MX	life + 75 (1951): GT HN
+(address not matched)	zh-dec-d0a1dea4df	幽默的叫賣聲	夏丏尊 (1946)		1937	CO ES	CI GT HN MX	life + 80 (1946): CO ES
+(address not matched)	zh-dec-e204e0aed1	清宮十三朝演義	許嘯天 (1946)			CO ES	CI GT HN MX	life + 80 (1946): CO ES

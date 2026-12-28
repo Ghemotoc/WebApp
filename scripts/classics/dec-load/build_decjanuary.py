@@ -60,6 +60,17 @@ RIGHTS_NOTE = {"en-dec-leon-trotsky-selected-works-9bb3487a": (
     "be missed: high confidence, not certainty.")}
 
 
+# Rows kept as written, outside the country table (the coordinator, 28 Dec 2026 04:02 and 04:04 UTC).
+# Kingdom of Promise: first printed in 1956, after the author's death (1951), so a late first printing
+# on Laura's list; Russia counts from 1956 and opens on 1 January; GT and HN stay hidden until Laura answers.
+FIXED_ROWS = [{
+    "id": "en-dec-the-kingdom-of-promise-and-prophecy", "title": "The Kingdom of Promise and Prophecy",
+    "author": "Robertson L. Whiteside", "author_died": 1951, "language": "en",
+    "source_url": "https://www.gutenberg.org/ebooks/64683", "details_only": True, "flags_only": True, "chapters": [],
+    "hidden_in_countries": ["CI", "CO", "ES", "GT", "HN", "MX"],
+    "free_from": "2027: GT HN; 2032: CO ES; 2051: CI; 2052: MX"}]
+
+
 def latest_records():
     found = {}
     for work_id, pack in BASE.items():
@@ -108,6 +119,7 @@ def main():
             row["rights_note"] = RIGHTS_NOTE[work_id]
         rows.append(row)
         print(f"{work_id}: {len(work.get('hidden_in_countries', []))} hidden now, {len(hidden)} from 1 Jan 2027; {free_from}; {why}")
+    rows.extend(FIXED_ROWS)
     with gzip.open(os.path.join(PACKS, "works-decjanuary.jsonl.gz"), "wt", encoding="utf-8") as out:
         for row in rows:
             out.write(json.dumps(row, ensure_ascii=False) + "\n")
