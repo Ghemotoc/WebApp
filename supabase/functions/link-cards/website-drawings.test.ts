@@ -216,11 +216,12 @@ describe('the site card (board P05 "Home")', () => {
 });
 
 describe('the help page card (board P05, lilac)', () => {
-  it('shows "Help", the title and the first words of the page, without Markdown marks', () => {
+  it('shows the title and the first words of the page, without Markdown marks', () => {
     const card = cardTreeFor(help(), english, brand);
     const texts = wordsOf(card);
     expect(card.props.style?.background).toBe(cardColours.lilac);
-    expect(texts).toContain('Help');
+    expect(texts).toContain('Read answers');
+    expect(texts).not.toContain('Help');
     expect(texts).toContain('Before you join');
     expect(texts).toContain('Who it is for. What the site is');
     expect(texts).not.toContain('##');
@@ -239,11 +240,12 @@ describe('the help page card (board P05, lilac)', () => {
 });
 
 describe('the writing guide card (board P05, pink)', () => {
-  it('shows "Writing guide · 6 min", the title, the summary and Read guide (Version 48)', () => {
+  it('shows the title, the summary, Read guide and the reading time, with no small label (S1-E18-42)', () => {
     const card = cardTreeFor(guide(), english, brand);
     const texts = wordsOf(card);
     expect(card.props.style?.background).toBe(cardColours.pink);
-    expect(texts).toContain('Writing guide · 6 min');
+    expect(texts).toContain('6 min read · Small habits');
+    expect(texts).not.toContain('Writing guide');
     expect(texts).toContain('Beating writer’s block');
     // Two lines of 36 px beside the circle, clear of the cat: the summary is cut at a word.
     expect(texts).toContain('Small habits that get a stuck chapter');
@@ -251,9 +253,9 @@ describe('the writing guide card (board P05, pink)', () => {
     expect(texts).not.toContain('Getting started');
   });
 
-  it('says only "Writing guide" when the guide gives no reading time', () => {
+  it('leaves the reading time out when the guide gives none', () => {
     const texts = wordsOf(cardTreeFor(guide({ minutes: null }), english, brand));
-    expect(texts).toContain('Writing guide');
+    expect(texts).toContain('Read guide');
     expect(texts).not.toContain('min');
   });
 
@@ -276,7 +278,8 @@ describe('the landing page card (board P05, the page’s colour)', () => {
     const card = cardTreeFor(landing(), english, brand);
     expect(card.props.style?.background).toBe('#CA064B');
     expect(card.props.style?.color).toBe(cardColours.white);
-    expect(wordsOf(card)).toContain('Writing contest');
+    expect(wordsOf(card)).toContain('Enter contest');
+    expect(wordsOf(card)).not.toContain('Writing contest');
     expect(wordsOf(card)).toContain('The Winter Story Contest');
   });
 

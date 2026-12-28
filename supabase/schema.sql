@@ -61491,7 +61491,7 @@ COMMENT ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "
 
 
 
-CREATE OR REPLACE FUNCTION "public"."redraw_website_link_pictures"("not_before" timestamp with time zone) RETURNS integer
+CREATE OR REPLACE FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -61502,25 +61502,20 @@ begin
   if now() < not_before then
     return 0;
   end if;
-  -- Step 2: the home page's, every landing page's, and those of help pages and guides with a long title.
-  update public.link_cards set stale = true, drawn_version = null
-  where link_cards.subject_kind in ('site', 'landing')
-     or (link_cards.subject_kind in ('help', 'guide') and exists (
-           select 1 from public.cms_versions
-           where cms_versions.id = link_cards.subject_id
-             and char_length(cms_versions.content ->> 'title') > 40));
+  -- Step 2: every picture of these kinds.
+  update public.link_cards set stale = true, drawn_version = null where link_cards.subject_kind = any(kinds);
   get diagnostics due = row_count;
   -- Step 3: once is enough.
-  perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'redraw-website-link-pictures';
+  perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'redraw-link-pictures-once';
   return due;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."redraw_website_link_pictures"("not_before" timestamp with time zone) OWNER TO "postgres";
+ALTER FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."redraw_website_link_pictures"("not_before" timestamp with time zone) IS 'Internal: draws the link pictures of the home page, landing pages and long help and guide titles again, once, then removes its own job (S1-E18-41); pg_cron.';
+COMMENT ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) IS 'Internal: draws the link pictures of some kinds again, once, after a change of the drawing, then removes its own job (S1-E18-42); pg_cron.';
 
 
 
@@ -109857,7 +109852,7 @@ REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid"
 
 
 
-REVOKE ALL ON FUNCTION "public"."redraw_website_link_pictures"("not_before" timestamp with time zone) FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) FROM PUBLIC;
 
 
 

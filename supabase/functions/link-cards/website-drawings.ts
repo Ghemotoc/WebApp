@@ -31,6 +31,7 @@ import {
 import {
   canDrawCard,
   cardColours,
+  countPhrase,
   fillIn,
   isLightColour,
   type CardBrand,
@@ -95,25 +96,26 @@ export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: 
 
 /**
  * A card with an icon circle on the left (board P05 help, guide and landing cards, Version 48):
- * kicker, title, one line, then its call to action. A page's title keeps every word (S1-E18-41).
+ * title, one line, then its call to action. A page's title keeps every word
+ * (S1-E18-41). No small label above it: the icon and the button say what the link is (S1-E18-42; Robert,
+ * 14 Dec 2026).
  *
- * @param parts - the colour, icon, kicker (an empty text for none), title, line and the call to action's words
+ * @param parts - the colour, icon, title, line, and the call to action's words
  * @param brand - the brand
  * @returns the card
  */
 function iconCard(
-  parts: { background: string; icon: string; kickerText: string; title: string; line: string; action: string },
+  parts: { background: string; icon: string; title: string; line: string; action: string },
   brand: CardBrand,
 ): CardNode {
   // Dark words on a light colour, white on a dark one (the landing page's theme may be either).
   const isLight = isLightColour(parts.background);
   const textColour = isLight ? cardColours.ink : cardColours.white;
   const lineColour = isLight ? cardColours.body : cardColours.white;
-  // Version 96: kicker, title and line fit together; the line drops before the title loses room.
+  // Version 96: title and line fit together; the line drops before the title loses room.
   const wanted: TopPart[] = [
     { kind: 'title', text: parts.title, colour: textColour, keepsEveryWord: true },
   ];
-  if (parts.kickerText !== '') wanted.unshift({ kind: 'kicker', text: parts.kickerText });
   if (parts.line !== '') wanted.push({ kind: 'line', text: parts.line, colour: lineColour });
   const top = fittedTop(wanted, wordsWidthBeside(FACE_SIZE), true);
   const isOnRaspberry = parts.background.toUpperCase() === RASPBERRY;
@@ -127,7 +129,7 @@ function iconCard(
 }
 
 /**
- * A help page's card (board P05, lilac): "Help", the page's title and its first words.
+ * A help page's card (board P05, lilac): the page's title and its first words.
  *
  * @param details - the help page's details
  * @param cardWords - the card's words
@@ -136,14 +138,13 @@ function iconCard(
  */
 export function helpCard(details: HelpCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const { title, line } = helpWords(details);
-  const kickerText = cardWords.card.help;
   const action = cardWords.card.actions.readAnswers;
-  return iconCard({ background: cardColours.lilac, icon: icons.help, kickerText, title, line, action }, brand);
+  return iconCard({ background: cardColours.lilac, icon: icons.help, title, line, action }, brand);
 }
 
 /**
- * A writing guide's card (board P05, pink, Version 48): "Writing guide · 6 min", the title, its
- * summary and Read guide.
+ * A writing guide's card (board P05, pink, Version 48): the title, then the reading time and the summary in
+ * one small line ("6 min read · Small habits…", S1-E18-42), and Read guide.
  *
  * @param details - the guide's details
  * @param cardWords - the card's words
@@ -153,9 +154,11 @@ export function helpCard(details: HelpCardDetails, cardWords: CardWords, brand: 
 export function guideCard(details: GuideCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const { title, line } = guideWords(details);
   const minutes = guideMinutes(details);
-  const kickerText = minutes === null ? cardWords.card.guide : fillIn(cardWords.card.guideMinutes, { minutes });
+  const { minutes_one: one, minutes_few: few, minutes_other: other } = cardWords.card;
+  const readingTime = minutes === null ? '' : countPhrase(details.language, { one, few, other }, minutes);
+  const smallLine = [readingTime, line].filter((part) => part !== '').join(' · ');
   const action = cardWords.card.actions.readGuide;
-  return iconCard({ background: cardColours.pink, icon: icons.guide, kickerText, title, line, action }, brand);
+  return iconCard({ background: cardColours.pink, icon: icons.guide, title, line: smallLine, action }, brand);
 }
 
 /**
@@ -172,9 +175,8 @@ export function landingCardColour(theme: unknown): string {
 }
 
 /**
- * A landing page's card (board P05, the page's own colour): the kind of page, the hero's title
- * and the page's description. An information page shows no kind: "Information" above its title
- * said nothing (S1-E18-41; Robert, 14 Dec 2026: no small labels above a heading).
+ * A landing page's card (board P05, the page's own colour): the hero's title and the page's
+ * description. The icon and the button tell a contest, a campaign and an information page apart.
  *
  * @param details - the landing page's details
  * @param cardWords - the card's words
@@ -183,11 +185,9 @@ export function landingCardColour(theme: unknown): string {
  */
 export function landingCard(details: LandingCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const { title, line } = landingWords(details);
-  const isInformation = details.page_type === 'information';
-  const kickerText = isInformation ? '' : (cardWords.card.landingKinds[details.page_type] ?? '');
   const background = landingCardColour(details.theme);
   const action = cardWords.card.actions.landing[details.page_type] ?? cardWords.card.actions.landing.information ?? '';
-  return iconCard({ background, icon: icons[details.page_type], kickerText, title, line, action }, brand);
+  return iconCard({ background, icon: icons[details.page_type], title, line, action }, brand);
 }
 
 /**
@@ -207,8 +207,7 @@ export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: 
 }
 
 /**
- * An invite link's card (board P05, deep plum, Version 88): "Invitation", "Read and write on
- * <site>.", "A member invited you to join." and Accept invitation. No offer line (see the file
+ * An invite link's card (board P05, deep plum, Version 88): "Read and write on <site>.", "A member invited you to join." and Accept invitation. No offer line (see the file
  * header). The invite link's head asks for the card in the inviter's language (server/join-head.ts).
  *
  * @param cardWords - the words of the card's language (the details hold only the language)
@@ -219,7 +218,6 @@ export function inviteCard(cardWords: CardWords, brand: CardBrand): CardNode {
   const { card } = cardWords;
   const top = fittedTop(
     [
-      { kind: 'kicker', text: card.invitation },
       { kind: 'title', text: fillIn(card.inviteTitle, { site: brand.name }), colour: cardColours.white },
       { kind: 'line', text: card.inviteLine, colour: cardColours.white },
     ],

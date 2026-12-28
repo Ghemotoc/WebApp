@@ -248,23 +248,14 @@ export interface CardWords {
     minutes_other: string;
     storyBy: string;
     by: string;
-    writer: string;
-    publicSpace: string;
     threadIn: string;
     membersPost: string;
     anyonePosts: string;
-    privateSpace: string;
     privateSpaceTitle: string;
     privateSpaceLine: string;
-    classes: string;
     classTitle: string;
     classLine: string;
-    help: string;
-    guide: string;
-    guideMinutes: string;
-    landingKinds: Record<string, string>;
     joinFree: string;
-    invitation: string;
     inviteTitle: string;
     /** The line under the invite card's title: "A member invited you to join." (Version 88). */
     inviteLine: string;

@@ -55,8 +55,8 @@ Every card carries a fingerprint, `link_card_fingerprint()`, which mixes in
 `link_card_drawing_version()`. Changing the drawing means bumping that version in a migration that
 also marks every card stale (as `20270205101125` did), so every stored card is redrawn after the
 deploy, the site, join and invite cards first. That draws every story's picture again too. When only the
-website's own pictures change, leave the version alone and make those due once with an empty
-`drawn_version`, half an hour after the deploy (as `redraw_website_link_pictures()` in `20270205101613` did).
+website's own pictures change, leave the version alone and plan `redraw_link_pictures_once()` for
+those kinds, half an hour after the deploy (as `20270205101615` did).
 
 Set up by hand at go-live: `docs/runbooks/scheduled-jobs.md` (`run-link-card-worker`) and the
 header of `index.ts`.
