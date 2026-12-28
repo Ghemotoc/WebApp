@@ -21474,7 +21474,7 @@ export type Database = {
         }[];
       };
       readable_language_editions: {
-        Args: Record<PropertyKey, never>;
+        Args: { only_story_ids?: string[] };
         Returns: {
           language_code: string;
           story_id: string;
@@ -22466,11 +22466,13 @@ export type Database = {
       };
       search_like_pattern: { Args: { term: string }; Returns: string };
       search_like_patterns: { Args: { term: string }; Returns: string[] };
+      search_match_query: { Args: { term: string }; Returns: unknown };
       search_name_is_close: {
         Args: { folded_name: string; folded_term: string };
         Returns: boolean;
       };
       search_query: { Args: { term: string }; Returns: unknown };
+      search_query_parts: { Args: { term: string }; Returns: unknown[] };
       search_snippet_source: {
         Args: { haystack: string; title: string; wanted: string };
         Returns: string;
