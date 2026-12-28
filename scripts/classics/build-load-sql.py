@@ -271,10 +271,29 @@ def pieces(work):
         yield dict(header, chapters=current)
 
 
+# Marks the start of a deletion pack's own part (see removal_pack below).
+PART_BREAK = ("PART BREAK", None)
+
+
+def removal_pack(path):
+    """True when a works file deletes, withdraws or hides pages: such a pack gets a part of its own
+    when several packs load in one run, so one pack is one transaction (coordinator, 28 Dec 2026:
+    deletion packs together in one run, one pack = one part, at most 3 rows a part)."""
+    keys = ("delete", "withdraw", "copy_by_address", "unclear_translator")
+    with gzip.open(path, "rt", encoding="utf-8") as lines:
+        return any(any(key in json.loads(line) for key in keys) for line in lines if line.strip())
+
+
 def group_into_parts(calls):
-    """Pack (title, sql call) pairs into parts under the size limit, keeping their order."""
+    """Pack (title, sql call) pairs into parts under the size limit, keeping their order.
+    A PART_BREAK closes the part before it."""
     parts, current, size = [], [], 0
     for title, call in calls:
+        if (title, call) == PART_BREAK:
+            if current:
+                parts.append(current)
+            current, size = [], 0
+            continue
         call_size = len(call.encode())
         title_lines = sum(1 for t, _ in current if t.startswith("TITLES "))
         if current and (size + call_size > PART_LIMIT_BYTES - LOADER_ROOM_BYTES
@@ -344,7 +363,13 @@ def main(arguments):
     # Step 2: one SQL call per piece of every work.
     calls = []
     unclear_count = 0
-    for work in read_works(paths):
+    removal = {path: removal_pack(path) for path in paths} if len(paths) > 1 else {}
+    previous = None
+    for path in paths:
+      if calls and (removal.get(path) or removal.get(previous)):
+        calls.append(PART_BREAK)
+      previous = path
+      for work in read_works([path]):
         # An author fix ({"author_fix": {...}}) is one call of its own, not a work
         # (pg_temp.fix_classic_author in load-classic.sql; classics loader thread, 16 Dec 2026).
         if "author_fix" in work:
@@ -446,7 +471,7 @@ def main(arguments):
     for number, part in enumerate(parts, 1):
         with open(os.path.join(out_dir, f"part-{number:03d}.sql"), "w", encoding="utf-8") as out:
             out.write(part_text(number, len(parts), part, loader))
-    print(f"{len(calls)} calls in {len(parts)} parts, written to {out_dir}")
+    print(f"{sum(1 for c in calls if c != PART_BREAK)} calls in {len(parts)} parts, written to {out_dir}")
     return 0
 
 
