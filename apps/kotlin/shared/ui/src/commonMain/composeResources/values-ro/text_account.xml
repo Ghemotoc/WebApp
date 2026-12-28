@@ -235,7 +235,7 @@
     <string name="account__onboarding__name__languageHint">Meniuri și butoane, pe orice dispozitiv. O schimbi aici sau din meniul de limbă.</string>
     <string name="account__onboarding__name__regionLabel">Județul (opțional)</string>
     <string name="account__onboarding__name__regionNone">Prefer să nu spun</string>
-    <string name="account__onboarding__name__regionHint">Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația.</string>
+    <string name="account__onboarding__name__regionHint">Opțional. Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația.</string>
     <string name="account__onboarding__name__headingLanguage">Limbă</string>
     <string name="account__onboarding__likes__heading">Ce îți place?</string>
     <string name="account__onboarding__likes__intro">Alege oricâte. Umplu raftul „Alese pentru tine” din Citește. Le schimbi din Setări.</string>
@@ -259,7 +259,7 @@
     <string name="account__onboarding__safety__messagesHeading">Cine îți poate scrie</string>
     <string name="account__onboarding__safety__messagesUnder16">Adulții nu pot scrie niciodată cuiva sub 16 ani.</string>
     <string name="account__onboarding__safety__messagesSwitch">Lasă adulții să-mi scrie</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Oprit până când îl pornești. Îl poți opri din nou din Setări.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">La 16 sau 17 ani, mesajele de la adulți sunt oprite până le pornești din Setări.</string>
     <string name="account__onboarding__safety__guidelinesHeading">Regulile comunității, pe scurt</string>
     <string name="account__onboarding__safety__guidelineKind">Fii amabil. Fără bullying, amenințări sau ură.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Publică doar ce ai scris. Răspunzi de ce publici.</string>

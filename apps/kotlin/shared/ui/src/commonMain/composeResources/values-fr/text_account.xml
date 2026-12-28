@@ -235,10 +235,10 @@
     <string name="account__onboarding__name__languageHint">Les menus et les boutons, sur tous les appareils. Tu peux la changer ici ou dans le menu des langues.</string>
     <string name="account__onboarding__name__regionLabel">Région (facultatif)</string>
     <string name="account__onboarding__name__regionNone">Je préfère ne pas le dire</string>
-    <string name="account__onboarding__name__regionHint">Sert seulement au rayon « Populaires dans ta région ». Jamais de suivi.</string>
+    <string name="account__onboarding__name__regionHint">Facultatif. Sert seulement au rayon « Populaires dans ta région ». Jamais de suivi.</string>
     <string name="account__onboarding__name__headingLanguage">Langue</string>
     <string name="account__onboarding__likes__heading">Qu’est-ce que tu aimes ?</string>
-    <string name="account__onboarding__likes__intro">Choisis ce que tu veux. Tes choix remplissent « Choisies pour toi » sur la page Lire. Tu peux les changer dans les Paramètres.</string>
+    <string name="account__onboarding__likes__intro">Choisis ce que tu veux. Tes choix remplissent « Choisis pour toi » sur la page Lire. Tu peux les changer dans les Paramètres.</string>
     <string name="account__onboarding__likes__read">J’aime lire</string>
     <string name="account__onboarding__likes__write">J’ai envie d’écrire</string>
     <string name="account__onboarding__likes__topics">Thèmes</string>
@@ -260,7 +260,7 @@
     <string name="account__onboarding__safety__messagesHeading">Qui peut t’envoyer un message</string>
     <string name="account__onboarding__safety__messagesUnder16">Les adultes ne peuvent jamais envoyer de message à une personne de moins de 16 ans.</string>
     <string name="account__onboarding__safety__messagesSwitch">Autoriser les adultes à m’envoyer des messages</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Désactivé jusqu’à ce que tu l’actives. Tu peux le désactiver à nouveau dans les Paramètres.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">À 16 ou 17 ans, les messages des adultes restent désactivés jusqu’à ce que tu les actives dans les Paramètres.</string>
     <string name="account__onboarding__safety__guidelinesHeading">Les règles de la communauté en bref</string>
     <string name="account__onboarding__safety__guidelineKind">Respecte les autres. Pas de harcèlement, de menaces ni de haine.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Publie seulement ton propre travail. Tu en es responsable.</string>

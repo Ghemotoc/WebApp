@@ -235,7 +235,7 @@
     <string name="account__onboarding__name__languageHint">Menús y botones, en todos los dispositivos. Cámbialo aquí o en el menú de idiomas.</string>
     <string name="account__onboarding__name__regionLabel">Región (opcional)</string>
     <string name="account__onboarding__name__regionNone">Prefiero no decirlo</string>
-    <string name="account__onboarding__name__regionHint">Solo se usa para el estante “Popular en tu zona”. Nunca para rastrearte.</string>
+    <string name="account__onboarding__name__regionHint">Opcional. Solo se usa para el estante “Popular en tu zona”. Nunca para rastrearte.</string>
     <string name="account__onboarding__name__headingLanguage">Idioma</string>
     <string name="account__onboarding__likes__heading">¿Qué te gusta?</string>
     <string name="account__onboarding__likes__intro">Elige lo que quieras. Con eso llenamos “Elegidas para ti” en Leer. Puedes cambiarlo en Configuración.</string>
@@ -260,7 +260,7 @@
     <string name="account__onboarding__safety__messagesHeading">Quién puede escribirte</string>
     <string name="account__onboarding__safety__messagesUnder16">Un adulto nunca puede escribir a alguien menor de 16 años.</string>
     <string name="account__onboarding__safety__messagesSwitch">Permitir que los adultos me escriban</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Desactivado hasta que lo actives. Puedes volver a desactivarlo en Configuración.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">A los 16 y 17 años, los mensajes de adultos están desactivados hasta que los actives en Configuración.</string>
     <string name="account__onboarding__safety__guidelinesHeading">Las normas de la comunidad, en resumen</string>
     <string name="account__onboarding__safety__guidelineKind">Trata bien a los demás. Nada de acoso, amenazas ni odio.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Publica solo lo que has escrito tú. La responsabilidad es tuya.</string>

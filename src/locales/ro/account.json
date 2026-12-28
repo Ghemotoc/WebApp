@@ -268,7 +268,7 @@
       "languageHint": "Meniuri și butoane, pe orice dispozitiv. O schimbi aici sau din meniul de limbă.",
       "regionLabel": "Județul (opțional)",
       "regionNone": "Prefer să nu spun",
-      "regionHint": "Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația.",
+      "regionHint": "Opțional. Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația.",
       "headingLanguage": "Limbă"
     },
     "likes": {
@@ -292,7 +292,7 @@
       "messagesHeading": "Cine îți poate scrie",
       "messagesUnder16": "Adulții nu pot scrie niciodată cuiva sub 16 ani.",
       "messagesSwitch": "Lasă adulții să-mi scrie",
-      "messagesTeenBody": "Oprit până când îl pornești. Îl poți opri din nou din Setări.",
+      "messagesTeenBody": "La 16 sau 17 ani, mesajele de la adulți sunt oprite până le pornești din Setări.",
       "guidelinesHeading": "Regulile comunității, pe scurt",
       "guidelineKind": "Fii amabil. Fără bullying, amenințări sau ură.",
       "guidelineOwnWork": "Publică doar ce ai scris. Răspunzi de ce publici.",

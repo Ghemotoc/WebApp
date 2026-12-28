@@ -268,12 +268,12 @@
       "languageHint": "Les menus et les boutons, sur tous les appareils. Tu peux la changer ici ou dans le menu des langues.",
       "regionLabel": "Région (facultatif)",
       "regionNone": "Je préfère ne pas le dire",
-      "regionHint": "Sert seulement au rayon « Populaires dans ta région ». Jamais de suivi.",
+      "regionHint": "Facultatif. Sert seulement au rayon « Populaires dans ta région ». Jamais de suivi.",
       "headingLanguage": "Langue"
     },
     "likes": {
       "heading": "Qu’est-ce que tu aimes ?",
-      "intro": "Choisis ce que tu veux. Tes choix remplissent « Choisies pour toi » sur la page Lire. Tu peux les changer dans les Paramètres.",
+      "intro": "Choisis ce que tu veux. Tes choix remplissent « Choisis pour toi » sur la page Lire. Tu peux les changer dans les Paramètres.",
       "read": "J’aime lire",
       "write": "J’ai envie d’écrire",
       "topics": "Thèmes",
@@ -293,7 +293,7 @@
       "messagesHeading": "Qui peut t’envoyer un message",
       "messagesUnder16": "Les adultes ne peuvent jamais envoyer de message à une personne de moins de 16 ans.",
       "messagesSwitch": "Autoriser les adultes à m’envoyer des messages",
-      "messagesTeenBody": "Désactivé jusqu’à ce que tu l’actives. Tu peux le désactiver à nouveau dans les Paramètres.",
+      "messagesTeenBody": "À 16 ou 17 ans, les messages des adultes restent désactivés jusqu’à ce que tu les actives dans les Paramètres.",
       "guidelinesHeading": "Les règles de la communauté en bref",
       "guidelineKind": "Respecte les autres. Pas de harcèlement, de menaces ni de haine.",
       "guidelineOwnWork": "Publie seulement ton propre travail. Tu en es responsable.",
