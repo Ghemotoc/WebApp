@@ -10,7 +10,7 @@
  * Who calls it: hooks/useReadingSettings.ts. What it calls: localStorage. Tested in
  * browserReadingSettings.test.ts.
  */
-import { Constants } from '@/lib/database.types';
+import type { Enums } from '@/lib/database.types';
 
 import { defaultReadingSettings, type ReadingSettings } from '../api/readingSettings';
 import { largestTextSize, smallestTextSize } from './readingStyle';
@@ -18,18 +18,33 @@ import { largestTextSize, smallestTextSize } from './readingStyle';
 /** The one key the visitor's settings live under. */
 export const readingSettingsStorageKey = 'tmc-reading-settings';
 
-/** The database's lists of choices, so a stored value is checked against what can be saved. */
-const choices = Constants.public.Enums;
+/**
+ * The database's lists of choices, so a stored value is checked against what can be saved. They are
+ * written here because the generated list of every database value is 7 KB, which each reader would
+ * download for these four. The types come from the database: a value that is missing here, or that
+ * the database doesn't have, fails the type check.
+ */
+const choices: {
+  font: Record<Enums<'reading_font'>, true>;
+  lineSpacing: Record<Enums<'reading_line_spacing'>, true>;
+  lineWidth: Record<Enums<'reading_line_width'>, true>;
+  paper: Record<Enums<'reading_paper'>, true>;
+} = {
+  font: { sans: true, serif: true, dyslexia_friendly: true, atkinson_hyperlegible: true },
+  lineSpacing: { compact: true, normal: true, wide: true },
+  lineWidth: { narrow: true, medium: true, wide: true },
+  paper: { white: true, sepia: true, grey: true, black: true },
+};
 
 /**
  * Whether a stored value is one of a list's choices.
  *
- * @param list - the allowed values
+ * @param list - the allowed values, as the keys of an object
  * @param value - what was stored
  * @returns true when it is allowed
  */
-function isOneOf<Value extends string>(list: readonly Value[], value: unknown): value is Value {
-  return typeof value === 'string' && (list as readonly string[]).includes(value);
+function isOneOf<Value extends string>(list: Record<Value, true>, value: unknown): value is Value {
+  return typeof value === 'string' && Object.hasOwn(list, value);
 }
 
 /**
@@ -64,15 +79,13 @@ function storedTime(value: unknown): string | null {
 export function settingsFromStored(stored: Record<string, unknown>): ReadingSettings {
   const base = defaultReadingSettings;
   return {
-    font: isOneOf(choices.reading_font, stored.font) ? stored.font : base.font,
+    font: isOneOf(choices.font, stored.font) ? stored.font : base.font,
     textSize: storedTextSize(stored.textSize),
-    lineSpacing: isOneOf(choices.reading_line_spacing, stored.lineSpacing)
+    lineSpacing: isOneOf(choices.lineSpacing, stored.lineSpacing)
       ? stored.lineSpacing
       : base.lineSpacing,
-    lineWidth: isOneOf(choices.reading_line_width, stored.lineWidth)
-      ? stored.lineWidth
-      : base.lineWidth,
-    paper: isOneOf(choices.reading_paper, stored.paper) ? stored.paper : base.paper,
+    lineWidth: isOneOf(choices.lineWidth, stored.lineWidth) ? stored.lineWidth : base.lineWidth,
+    paper: isOneOf(choices.paper, stored.paper) ? stored.paper : base.paper,
     nightByClock: stored.nightByClock === true,
     nightFrom: storedTime(stored.nightFrom),
     nightUntil: storedTime(stored.nightUntil),
