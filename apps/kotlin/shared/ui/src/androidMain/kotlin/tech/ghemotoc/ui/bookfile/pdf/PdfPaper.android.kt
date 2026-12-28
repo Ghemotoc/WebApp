@@ -11,6 +11,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.fonts.Font
 import android.graphics.fonts.FontFamily
+import android.graphics.fonts.FontStyle
 import android.graphics.pdf.PdfDocument
 import android.os.Build
 import android.text.Layout
@@ -74,7 +75,7 @@ private class PdfDocumentPages(private val width: Float, private val height: Flo
 /** Literata's three files, each followed by the phone's own fonts for the letters it doesn't have. */
 class BookTypefaces(fonts: PdfFonts) {
     internal val regular = typefaceOf(fonts.regular)
-    internal val semibold = typefaceOf(fonts.semibold)
+    internal val semibold = typefaceOf(fonts.semibold, isBold = true)
     internal val italic = typefaceOf(fonts.italic)
 
     /** The family has no bold italic, so bold wins, as on the website. */
@@ -85,16 +86,19 @@ class BookTypefaces(fonts: PdfFonts) {
     }
 }
 
-private fun typefaceOf(font: ByteArray): Typeface =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) typefaceWithSerifs(font) else typefaceFromFile(font)
+private fun typefaceOf(font: ByteArray, isBold: Boolean = false): Typeface =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) typefaceWithSerifs(font, isBold) else typefaceFromFile(font)
 
 /** From Android 10 the letters Literata doesn't have come from the phone's serif fonts first. */
 @RequiresApi(Build.VERSION_CODES.Q)
-private fun typefaceWithSerifs(font: ByteArray): Typeface {
+private fun typefaceWithSerifs(font: ByteArray, isBold: Boolean): Typeface {
     val bytes = ByteBuffer.allocateDirect(font.size).put(font)
     bytes.rewind()
     val family = FontFamily.Builder(Font.Builder(bytes).build()).build()
-    return Typeface.CustomFallbackBuilder(family).setSystemFallback("serif").build()
+    // The phone's own fonts take their weight from the typeface, not from Literata's file.
+    val weight = if (isBold) FontStyle.FONT_WEIGHT_SEMI_BOLD else FontStyle.FONT_WEIGHT_NORMAL
+    val style = FontStyle(weight, FontStyle.FONT_SLANT_UPRIGHT)
+    return Typeface.CustomFallbackBuilder(family).setStyle(style).setSystemFallback("serif").build()
 }
 
 /**

@@ -9,16 +9,17 @@
 package tech.ghemotoc.ui.bookfile.pdf
 
 import androidx.compose.ui.graphics.Color
-import kotlinx.cinterop.CPointer
+import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CPointed
+import kotlinx.cinterop.CPointer
+import kotlinx.cinterop.DoubleVar
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.alloc
+import kotlinx.cinterop.convert
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.refTo
 import kotlinx.cinterop.reinterpret
-import kotlinx.cinterop.toCValues
-import kotlinx.cinterop.convert
 import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.value
 import platform.CoreFoundation.CFAttributedStringCreateMutable
@@ -154,7 +155,7 @@ private fun coreColor(color: Color) =
     CGColorCreateSRGB(color.red.toDouble(), color.green.toDouble(), color.blue.toDouble(), color.alpha.toDouble())
 
 private fun coreNumber(number: Float) = memScoped {
-    val value = alloc<kotlinx.cinterop.DoubleVar>()
+    val value = alloc<DoubleVar>()
     value.value = number.toDouble()
     CFNumberCreate(null, kCFNumberDoubleType, value.ptr)
 }
@@ -163,11 +164,11 @@ private fun coreNumber(number: Float) = memScoped {
 private fun addParagraphLook(words: CFMutableAttributedStringRef, length: Int, language: PdfLanguage) {
     words.look(0, length, kCTLanguageAttributeName, coreString(language.code))
     val style = memScoped {
-        val direction = alloc<kotlinx.cinterop.ByteVar>()
+        val direction = alloc<ByteVar>()
         direction.value = (if (language.isRightToLeft) kCTWritingDirectionRightToLeft else kCTWritingDirectionLeftToRight).convert()
         val setting = alloc<CTParagraphStyleSetting>()
         setting.spec = kCTParagraphStyleSpecifierBaseWritingDirection
-        setting.valueSize = sizeOf<kotlinx.cinterop.ByteVar>().convert()
+        setting.valueSize = sizeOf<ByteVar>().convert()
         setting.value = direction.ptr
         CTParagraphStyleCreate(setting.ptr, 1u)
     }
