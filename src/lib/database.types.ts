@@ -24451,6 +24451,7 @@ export type Database = {
         Args: { wanted: Database['public']['Enums']['story_rating']; writer_id: string };
         Returns: boolean;
       };
+      writer_rank_refresh_is_skipped: { Args: Record<PropertyKey, never>; Returns: boolean };
       writer_reader_stops: {
         Args: { target_chapter_id: string; writer_id: string };
         Returns: Json;

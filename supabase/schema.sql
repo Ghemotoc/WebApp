@@ -24920,18 +24920,25 @@ CREATE OR REPLACE FUNCTION "public"."chapters_refresh_writer_rank"() RETURNS "tr
     SET "search_path" TO ''
     AS $$
 begin
-  -- Step 1: the classics bulk load asked to skip the refresh for its transaction (S1-E11-16).
-  -- A session from the API (members and staff) can't use the switch: its rank is always refreshed.
-  if coalesce(current_setting('classics.skip_writer_rank', true), '') = 'on'
-     and session_user not in ('authenticator', 'anon', 'authenticated', 'service_role') then
+  -- Step 1: the classics loader works the rank out itself, once, at the end (S1-E11-16).
+  if public.writer_rank_refresh_is_skipped() then
     return null;
   end if;
-  -- Step 2: everyone else, as before: the writer's rank is worked out again (S1-E8-09).
-  if tg_op = 'DELETE' then
-    perform public.refresh_writer_rank(old.user_id);
-  else
+  if tg_op <> 'DELETE' then
     perform public.refresh_writer_rank(new.user_id);
+    return null;
   end if;
+  -- Step 2: an erased chapter that didn't count takes nothing away: it was deleted before, or a draft.
+  if old.deleted_at is not null or old.status <> 'published' then
+    return null;
+  end if;
+  -- Step 3: nor does one whose story is deleted. When the story's row is erased with it, that row is gone
+  -- already; only deleted stories are erased (purge_deleted_stories(), delete_account_stories()).
+  if not exists (select 1 from public.stories
+                 where stories.id = old.story_id and stories.deleted_at is null) then
+    return null;
+  end if;
+  perform public.refresh_writer_rank(old.user_id);
   return null;
 end;
 $$;
@@ -24940,7 +24947,7 @@ $$;
 ALTER FUNCTION "public"."chapters_refresh_writer_rank"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). The classics bulk load may skip it for its own transaction with classics.skip_writer_rank (S1-E11-16).';
+COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). Not when an erased chapter didn''t count (S1-E1-25), and not while the classics loader does it itself (S1-E11-16).';
 
 
 
@@ -77455,6 +77462,10 @@ CREATE OR REPLACE FUNCTION "public"."stories_refresh_writer_rank"() RETURNS "tri
     SET "search_path" TO ''
     AS $$
 begin
+  -- The classics loader works the rank out itself, once, at the end (S1-E1-25).
+  if public.writer_rank_refresh_is_skipped() then
+    return null;
+  end if;
   perform public.refresh_writer_rank(new.user_id);
   return null;
 end;
@@ -77464,7 +77475,7 @@ $$;
 ALTER FUNCTION "public"."stories_refresh_writer_rank"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."stories_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a story is deleted or restored (S1-E8-09).';
+COMMENT ON FUNCTION "public"."stories_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a story is deleted or restored (S1-E8-09). Not while the classics loader does it itself (S1-E1-25).';
 
 
 
@@ -85901,6 +85912,22 @@ ALTER FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "p
 
 
 COMMENT ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") IS 'Internal: whether a writer''s age allows a rating; 18+ needs 18 and over, unknown is no (ADULT-18a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writer_rank_refresh_is_skipped"() RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(current_setting('classics.skip_writer_rank', true), '') = 'on'
+    and session_user not in ('authenticator', 'anon', 'authenticated', 'service_role');
+$$;
+
+
+ALTER FUNCTION "public"."writer_rank_refresh_is_skipped"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_rank_refresh_is_skipped"() IS 'Internal: true while the classics loader works the writer''s rank out itself (classics.skip_writer_rank); never for a session from the API (S1-E11-16, S1-E1-25).';
 
 
 
@@ -112892,6 +112919,10 @@ REVOKE ALL ON FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writer_rank_refresh_is_skipped"() FROM PUBLIC;
 
 
 
