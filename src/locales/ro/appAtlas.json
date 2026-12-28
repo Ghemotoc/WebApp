@@ -18,7 +18,7 @@
   "deleteEvent": "Ștergi „{{title}}”? Nu se mai poate recupera.",
   "characterHint": "Cititorii văd personajul cât timp Personaje, harta sau arborele sunt publice.",
   "actHeading": "Actul {{number}}. {{name}}",
-  "limit": "O poveste nu poate avea mai multe pe planul Free.",
+  "limit": "O poveste nu poate avea mai multe pe planul Gratuit.",
   "person": "Persoană",
   "titleMissing": "Dă un titlu.",
   "noText": "Încă fără text.",
