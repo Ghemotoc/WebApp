@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.6, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.5, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -51,7 +51,7 @@ Ce ne dai tu:
 - Profilul tău: numele de utilizator, plus pseudonimul și descrierea, dacă le adaugi. Păstrăm avatarul desenat pe care îl construiești ca listă a alegerilor tale. Nu este niciodată o fotografie și nu se încarcă nimic.
 - Setările tale: limba interfeței și cum arată site-ul pentru tine (tema, luminos sau noapte). Păstrăm și categoriile și etichetele care îți plac, plus județul sau regiunea, dacă alegi una.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
-- Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale. Dacă trimiți o ciornă primilor cititori, avem și întrebările tale și lista celor cu care o împarți. Dacă ești prim cititor, avem răspunsurile tale.
+- Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.
 - Ce faci: aprecieri, urmăriri, biblioteca ta și unde ai ajuns într-o poveste, plus voturile negative private (doar echipa noastră le poate vedea). Citirile sunt numărate pe zi, ca totaluri, nu ca o listă cu cine ce a citit. Există o singură excepție. Într-o clasă care folosește puncte, notăm ce capitole ale colegilor ai deschis, pentru că poți da puncte doar unui capitol pe care l-ai deschis. Profesorul și colegii nu văd această notă.
 - Zilele tale de scris: câte cuvinte adaugi în capitolele tale în fiecare zi. Păstrăm doar numărul, niciodată cuvintele. Niciun alt membru nu îl poate vedea.
 - Când ne contactezi: mesajele către suport, raportările pe care le faci, contestațiile și cererile despre date.
@@ -123,7 +123,7 @@ Temei legal: contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR) și obliga�
 
 Verificarea vârstei. Legea cere o verificare reală a vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii din una dintre aceste țări, Didit îți verifică vârsta. Noi păstrăm rezultatul, cum s-a făcut și când. În alte țări nu există selfie. Folosim data nașterii pe care o dai. Dacă avem motive serioase să credem că e falsă, îți cerem o dovadă a vârstei (Termenii, secțiunea 2).
 
-Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit, pe care ți-l cerem înainte de selfie (art. 9 alin. (2) lit. (a) din GDPR). Poți spune nu. Atunci ne poți trimite în schimb o dovadă a vârstei, iar un om din echipa noastră o verifică.
+Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit pe ecranul Didit (art. 9 alin. (2) lit. (a) din GDPR).
 
 Dovada vârstei. Uneori trebuie să-ți verificăm vârsta de mână. De exemplu, o verificare a vârstei poate să nu se potrivească cu data nașterii pe care ai dat-o. Sau putem avea motive serioase să credem că o dată a nașterii e falsă. Atunci deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Până decidem, poți doar să citești.
 
@@ -255,7 +255,7 @@ Retragerea acordului. Ne bazăm pe acordul tău doar pentru extra opționale. Î
 
 Sub vârsta de acord din țara ta. Locul în care trăiești stabilește vârsta de la care poți fi de acord singur cu folosirea datelor tale. Este 16 ani în România. „Vârste pe țări” arată celelalte țări. Sub această vârstă trebuie să fie de acord și un părinte sau tutore. Îi trimitem un link pe email. Până când este de acord, poți doar să citești. Un părinte sau tutore își poate retrage oricând acordul. Atunci poți doar să citești, iar noi vă spunem amândurora ce urmează.
 
-Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de la cele mai private alegeri. Adulții nu pot trimite niciodată mesaje cuiva sub 16 ani. Dacă ai 16 sau 17 ani, mesajele de la adulți sunt oprite dacă nu le pornești tu și doar tu poți face asta. Nimic de pe ghemotoc nu îi spune unui adult câți ani ai. Nu primești emailuri de marketing, iar notificările au ore de liniște. Regulile pentru mesaje hotărăsc și cine poate împărți o ciornă cu cine.
+Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de la cele mai private alegeri. Adulții nu pot trimite niciodată mesaje cuiva sub 16 ani. Dacă ai 16 sau 17 ani, mesajele de la adulți sunt oprite dacă nu le pornești tu și doar tu poți face asta. Nimic de pe ghemotoc nu îi spune unui adult câți ani ai. Nu primești emailuri de marketing, iar notificările au ore de liniște.
 
 Decizii automate. Nu lăsăm niciodată doar un calculator să ia o decizie despre tine care are efecte juridice sau la fel de serioase. Unele lucruri sunt parțial automate și un om este mereu disponibil:
 
@@ -275,9 +275,9 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 
 **Text complet**
 
-Alți oameni de pe ghemotoc. Cititorii pe care îi permit setările și clasificările tale văd ce publici, sub pseudonimul sau numele tău de utilizator. Oamenii cărora le trimiți mesaje îți văd mesajele. Dacă împarți o ciornă cu primii cititori, o pot citi doar oamenii pe care îi alegi. Ei nu văd cine o mai poate citi. Dacă răspunzi ca prim cititor, doar scriitorul îți vede răspunsurile, cu numele tău de utilizator. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Dacă ești adult și nu ai oprit opțiunea, vizitatorii pot vedea că scrii acum (secțiunea 3). Nu văd niciodată acolo ce scrii.
+Alți oameni de pe ghemotoc. Cititorii pe care îi permit setările și clasificările tale văd ce publici, sub pseudonimul sau numele tău de utilizator. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Dacă ești adult și nu ai oprit opțiunea, vizitatorii pot vedea că scrii acum (secțiunea 3). Nu văd niciodată acolo ce scrii.
 
-Scriitorii își văd cititorii doar ca totaluri. Sub cinci cititori văd „mai puțin de 5”. Primii cititori sunt o excepție. Scriitorul știe pe cine a ales și cine a răspuns, dar nu și cine a deschis ciorna. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
+Scriitorii își văd cititorii doar ca totaluri. Sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
 
 Motoare de căutare și instrumente de AI. Motoarele de căutare și instrumentele de AI, cum ar fi căutarea cu AI, pot deschide două lucruri, ca oamenii să le poată găsi:
 
@@ -286,7 +286,7 @@ Motoare de căutare și instrumente de AI. Motoarele de căutare și instrumente
 
 Aceste companii păstrează și folosesc ce citesc după propriile reguli. Textul capitolelor tale, profilurile membrilor sub 18 ani, mesajele și listele tale de lectură le rămân închise. Nu dăm nimănui textele tale pentru a antrena AI. Temei legal: interesul nostru legitim de a-i ajuta pe cititori să găsească povești și scriitori (art. 6 alin. (1) lit. (f) din GDPR).
 
-Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor. Notăm când deschid ceva sensibil, cum ar fi adresa ta completă de email, un mesaj raportat, o imagine reținută sau dovada vârstei. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Citesc textul unei ciorne sau răspunsurile unui prim cititor doar în trei cazuri: fac parte dintr-o raportare, scriitorul sau cititorul ne-a cerut datele sale sau legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
+Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor. Notăm când deschid ceva sensibil, cum ar fi adresa ta completă de email, un mesaj raportat, o imagine reținută sau dovada vârstei. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
 
 Companiile care lucrează pentru noi. Aceste companii folosesc datele după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor). Doar Didit folosește unele date și pentru un scop al ei, iar rândul ei de mai jos spune care:
 
@@ -366,9 +366,6 @@ Ce creezi
 - Postări pe forum: rămân după ștergerea contului tău, sub „Cont șters”, până le scoate un moderator sau spațiul.
 - Punctele dintr-o clasă și nota cu ce capitole ai deschis acolo: șterse la 30 de zile după arhivarea clasei sau când pleci din clasă.
 - Mesaje private: șterse după ce ambele persoane au șters conversația.
-- Răspunsurile primilor cititori: până când le ștergi tu sau scriitorul ori până când se șterge capitolul sau unul dintre cele două conturi.
-- Lista celor cu care ai împărțit o ciornă: 30 de zile după ce se încheie împărțirea.
-- Copia ciornei citite de primii cititori, după ce se încheie împărțirea, și un răspuns, după ce este șters: nu le mai poate deschide nimeni. Pot fi raportate încă 14 zile. Apoi le ștergem.
 - Copii în copiile de siguranță: suprascrise în 30 de zile.
 
 Siguranță

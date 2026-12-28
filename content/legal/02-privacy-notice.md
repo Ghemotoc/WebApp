@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.6, 28 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.5, 28 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -53,7 +53,7 @@ What you give us:
 - Your profile: your username, and your pen name and bio if you add them. We keep the drawn avatar you build as a list of the choices you made. It is never a photo, and nothing is uploaded.
 - Your settings: the interface language and how the site looks to you (theme, light or night). We also keep the categories and tags you like, and your county or region if you pick one.
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
-- What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories. If you share a draft with first readers, we also have your questions and the list of people you share it with. If you are a first reader, we have your answers.
+- What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
 - What you do: likes, follows, your library and where you are in a story, and private downvotes (only our staff can see these). Reads are counted per day as totals, not as a list of who read what. There is one exception. In a class that uses points, we note which classmates’ chapters you opened, because you can give points only to a chapter you opened. Your teacher and classmates can’t see that note.
 - Your writing days: how many words you add to your chapters each day. We keep only the number, never the words themselves. No other member can see it.
 - When you contact us: support messages, reports you make, appeals and data requests.
@@ -125,7 +125,7 @@ Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to p
 
 Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries there is no selfie. We use the date of birth you give. If we have good reason to think it is false, we ask you for proof of age (Terms, section 2).
 
-Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent, which we ask for before the selfie (GDPR art. 9(2)(a)). You can say no. You can then send us proof of age instead, and a person on our team checks it.
+Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent on Didit’s screen (GDPR art. 9(2)(a)).
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
@@ -257,7 +257,7 @@ Withdrawing consent. We rely on your consent only for optional extras. You can w
 
 Below your country’s age for consent. Where you live sets the age from which you can agree to your own data use. It is 16 in Romania. “Ages by country” lists the other countries. Below that age, a parent or guardian must agree too. We email them a link. Until they agree, you can only read. A parent or guardian can withdraw their consent at any time. You can then only read, and we tell you both what happens next.
 
-Protections for under-18s. If you’re under 18, your settings start at the most private choices. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on, and only you can do that. Nothing on ghemotoc tells an adult how old you are. You get no marketing emails, and quiet hours apply to notifications. The rules for messages also decide who can share a draft with whom.
+Protections for under-18s. If you’re under 18, your settings start at the most private choices. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on, and only you can do that. Nothing on ghemotoc tells an adult how old you are. You get no marketing emails, and quiet hours apply to notifications.
 
 Automatic decisions. We never let a computer alone make a decision about you that has legal or similarly serious effects. Some things are partly automatic, and a person is always available:
 
@@ -277,9 +277,9 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 
 **Full text**
 
-Other people on ghemotoc. The readers your settings and ratings allow see what you publish, under your pen name or username. The people you message see your messages. If you share a draft with first readers, only the people you pick can read it. They don’t see who else can. If you answer as a first reader, only the writer sees your answers, with your username. Space and class members see what you post in that space, and your teacher sees what you share with the class. If you’re an adult and haven’t turned it off, visitors can see that you’re writing right now (section 3). They never see what you write there.
+Other people on ghemotoc. The readers your settings and ratings allow see what you publish, under your pen name or username. The people you message see your messages. Space and class members see what you post in that space, and your teacher sees what you share with the class. If you’re an adult and haven’t turned it off, visitors can see that you’re writing right now (section 3). They never see what you write there.
 
-Writers see their readers only as totals. Below five readers they see “fewer than 5”. First readers are an exception. The writer knows whom they picked and who answered, but not who opened the draft. Nobody else sees your email address, your age, your date of birth or your age check result.
+Writers see their readers only as totals. Below five readers they see “fewer than 5”. Nobody else sees your email address, your age, your date of birth or your age check result.
 
 Search engines and AI tools. Search engines and AI tools, such as AI search, can open two things, so that people can find them:
 
@@ -288,7 +288,7 @@ Search engines and AI tools. Search engines and AI tools, such as AI search, can
 
 Those companies keep and use what they read under their own rules. They can’t open the text of your chapters, the profiles of members under 18, your messages or your reading lists. We never give your writing to anyone to train AI. Legal basis: our legitimate interest in helping readers find stories and writers (GDPR art. 6(1)(f)).
 
-Our staff. Only staff who need your data for their job can see it. We log it when they open something sensitive, such as your full email address, a reported message, a held picture or your proof of age. They read private messages only when the messages are part of a report or the law requires it. They read the text of a draft, or a first reader’s answers, only in three cases: they are part of a report, the writer or the reader asked us for their data, or the law requires it. When a person checks your age, that staff member sees your date of birth and any proof of age you send. Nobody else on our team does.
+Our staff. Only staff who need your data for their job can see it. We log it when they open something sensitive, such as your full email address, a reported message, a held picture or your proof of age. They read private messages only when the messages are part of a report or the law requires it. When a person checks your age, that staff member sees your date of birth and any proof of age you send. Nobody else on our team does.
 
 Companies that work for us. These companies handle data on our instructions, under a contract that protects it (a data processing agreement). Only Didit also uses some data for a purpose of its own, and its line below says which:
 
@@ -368,9 +368,6 @@ What you make
 - Forum posts: they stay after your account is deleted, shown under “Deleted account”, until a moderator or the space removes them.
 - Points in a class, and the note of which chapters you opened there: deleted 30 days after the class is archived, or when you leave the class.
 - Private messages: deleted once both people have deleted the conversation.
-- Answers from first readers: until you or the writer delete them, or until the chapter or one of the two accounts is deleted.
-- The list of people a draft was shared with: 30 days after the sharing ends.
-- The copy of a draft that first readers read, once the sharing ends, and an answer, once it is deleted: nobody can open them anymore. They can still be reported for 14 days. Then we delete them.
 - Copies in backups: overwritten within 30 days.
 
 Safety
@@ -501,8 +498,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
-- Version 1.6 (Laura with Vera, PRIVACY, 28 December 2026): two features in one version, so members get one notice (Oscar, BUILD ORDER). (1) S1-E10-40: a report keeps the text as it was (GDPR art. 13(1)(c), 13(2)(a) and 17(3)(e); DSA art. 17 and 20). (2) S1-E3-24, first readers (Robert's yes, 28 December 2026): who reads a shared draft and its answers, and for how long. Legal basis: the contract, GDPR art. 6(1)(b), as for messages. Both switches stay off until this version is live in ten languages and members have seen the short notice (GDPR art. 13(3)). Two old lines are corrected: the link to the data copy counts 14 days from the closing, and seasonal themes no longer exist. No new consent and no 30 days' notice.
-- Version 1.5 (approved by Robert on 22 December 2026 at 23:56 UTC): members in the UK, Australia and Brazil can say no to the selfie and send proof of age instead (GDPR art. 7(4) and 9(2)(a)). It goes live only together with that feature.
+- Version 1.5 (Laura with Vera, PRIVACY, 28 December 2026; S1-E10-40): a report keeps the text as it was (GDPR art. 13(1)(c), 13(2)(a) and 17(3)(e); DSA art. 17 and 20). The switch stays off until this version is live in ten languages and members have seen the short notice (GDPR art. 13(3)). Two old lines are corrected: the link to the data copy counts 14 days from the closing, and seasonal themes no longer exist. No new consent and no 30 days' notice.
 - Version 1.4, translating reports (Laura with Vera, PRIVACY, 24 December 2026; S1-E18-04): Cloudflare Workers AI is named for the Translate button on moderation cases (GDPR art. 13(1)(e)). The search line now speaks only about the search, because the two lines would contradict each other. The switch case_translation goes on only after this version is live. Lawyer question: which exception of GDPR art. 9(2) covers health or sexual details in a reported private message.
 - Version 1.4, lines that disagreed (Laura, 23 December 2026, Vera to confirm): "Suggesting writers" starts on for adults, so its legal basis is legitimate interest and not consent (GDPR art. 4(11), 6(1)(f), 21); "Because you read" is named; Didit is the one processor with a purpose of its own; the 30 days are about accounts we close, not about the 14 days for a parent's answer; the date for unused accounts is a second date.
 - Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.
