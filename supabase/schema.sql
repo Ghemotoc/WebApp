@@ -686,7 +686,9 @@ CREATE TYPE "public"."reportable_type" AS ENUM (
     'class_point_note',
     'class_teacher_note',
     'class_competition',
-    'story_series'
+    'story_series',
+    'shared_draft',
+    'first_reader_answer'
 );
 
 
@@ -786,7 +788,9 @@ CREATE TYPE "public"."notification_kind" AS ENUM (
     'story_completed',
     'space_moderator_invited',
     'profile_changed_by_staff',
-    'series_new_book'
+    'series_new_book',
+    'first_reader_invited',
+    'first_reader_answered'
 );
 
 
@@ -1989,6 +1993,9 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('email_unsubscribe_keys', 'delete', 1, null),
     ('exports', 'delete', 1, null),
     ('finished_thanks', 'delete', 1, null),
+    ('first_reader_answers', 'own_step', 0, 'deleted both ways, unless a report holds them (S1-E3-24)'),
+    ('first_reader_copies', 'own_step', 0, 'deleted unless a report holds the copy (S1-E3-24)'),
+    ('first_readers', 'own_step', 0, 'deleted both ways: whom the person shared with and who shared with them'),
     ('follows_series', 'delete', 1, null),
     ('follows_stories', 'delete', 1, null),
     ('follows_users', 'own_step', 0, 'deleted both ways: whom the person followed and who followed them'),
@@ -2989,6 +2996,230 @@ ALTER FUNCTION "public"."add_email_to_support_ticket"("ticket" "public"."support
 
 
 COMMENT ON FUNCTION "public"."add_email_to_support_ticket"("ticket" "public"."support_tickets", "body" "text", "email_message_id" "text") IS 'Internal: an incoming email joins its support ticket, which opens again when it was waiting or solved (S1-E11-13).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."add_first_reader"("chapter_code" "text", "wanted_handle" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  chapter public.chapters := public.first_reader_chapter(chapter_code);
+  copy public.first_reader_copies;
+begin
+  select * into copy from public.first_reader_copies as copies where copies.chapter_id = chapter.id and copies.ended_at is null;
+  if copy.id is null then
+    raise exception 'Share the chapter first.' using errcode = 'check_violation', hint = 'first_readers:not_shared';
+  end if;
+  perform public.close_parted_first_readers(chapter.id);
+  -- The higher of the copy's rating and today's.
+  perform public.add_first_reader_rows(chapter,
+    greatest(copy.rating, (select draft.rating from public.first_reader_draft(chapter) as draft)), array[wanted_handle]);
+  return public.first_readers_page(chapter_code);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."add_first_reader"("chapter_code" "text", "wanted_handle" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."add_first_reader"("chapter_code" "text", "wanted_handle" "text") IS 'Adds one person to a chapter the caller already shares (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_kinds"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- chapter-kinds:start
+  select array[
+    'chapter', 'prologue', 'epilogue', 'foreword', 'preface', 'introduction', 'afterword',
+    'authors_note', 'appendix', 'notes', 'glossary', 'acknowledgements', 'references',
+    'part', 'interlude'
+  ]::text[];
+  -- chapter-kinds:end
+$$;
+
+
+ALTER FUNCTION "public"."chapter_kinds"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_kinds"() IS 'Internal: every kind a chapter can be; only chapter is numbered (CHAPTER-KINDS).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."chapters" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "code" "text" NOT NULL,
+    "position" integer NOT NULL,
+    "draft_title" "text" DEFAULT ''::"text" NOT NULL,
+    "draft_body" "text" DEFAULT ''::"text" NOT NULL,
+    "draft_version" integer DEFAULT 1 NOT NULL,
+    "draft_saved_at" timestamp with time zone,
+    "published_title" "text",
+    "published_body" "text",
+    "status" "public"."chapter_status" DEFAULT 'draft'::"public"."chapter_status" NOT NULL,
+    "scheduled_for" timestamp with time zone,
+    "first_published_at" timestamp with time zone,
+    "last_published_at" timestamp with time zone,
+    "edited_at" timestamp with time zone,
+    "word_count" integer DEFAULT 0 NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "unpublished_at" timestamp with time zone,
+    "published_word_count" integer,
+    "is_poem" boolean DEFAULT false NOT NULL,
+    "translation_of_chapter_id" "uuid",
+    "is_last" boolean DEFAULT false NOT NULL,
+    "tell_followers" boolean DEFAULT true NOT NULL,
+    "layout" "text" DEFAULT 'prose'::"text" NOT NULL,
+    "poem_alignment" "text" DEFAULT 'left'::"text" NOT NULL,
+    "kind" "text" DEFAULT 'chapter'::"text" NOT NULL,
+    "show_line_numbers" boolean DEFAULT false NOT NULL,
+    "own_rating" "public"."story_rating",
+    "draft_layout_fields" "jsonb",
+    "published_layout_fields" "jsonb",
+    CONSTRAINT "chapters_code_shape" CHECK (("code" ~ '^[a-z0-9]{8}$'::"text")),
+    CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 200)),
+    CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
+    CONSTRAINT "chapters_kind_known" CHECK (("kind" = ANY ("public"."chapter_kinds"()))),
+    CONSTRAINT "chapters_layout_fields_are_objects" CHECK (((("draft_layout_fields" IS NULL) OR ("jsonb_typeof"("draft_layout_fields") = 'object'::"text")) AND (("published_layout_fields" IS NULL) OR ("jsonb_typeof"("published_layout_fields") = 'object'::"text")))),
+    CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text", 'recipe'::"text", 'how_to'::"text"]))),
+    CONSTRAINT "chapters_poem_alignment_known" CHECK (("poem_alignment" = ANY (ARRAY['left'::"text", 'centre'::"text"]))),
+    CONSTRAINT "chapters_position_positive" CHECK (("position" >= 1)),
+    CONSTRAINT "chapters_published_has_copy" CHECK ((("status" <> 'published'::"public"."chapter_status") OR ("published_body" IS NOT NULL))),
+    CONSTRAINT "chapters_scheduled_has_time" CHECK ((("status" <> 'scheduled'::"public"."chapter_status") OR ("scheduled_for" IS NOT NULL))),
+    CONSTRAINT "chapters_translation_not_of_itself" CHECK ((("translation_of_chapter_id" IS NULL) OR ("translation_of_chapter_id" <> "id")))
+);
+
+
+ALTER TABLE "public"."chapters" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."chapters" IS 'kind: user_content; reportable: chapter
+One row per chapter: the draft and, once published, the public copy; owned by the story''s writer (S1-E3-02a).';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."user_id" IS 'The writer''s user ID, always the story''s owner (a trigger enforces it); never shown publicly (rule 15).';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."code" IS 'The 8-character public address part (/s/<story>/<code>); fixed at creation, so reordering never breaks a link.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."draft_version" IS 'Grows on every save; save_chapter_draft() refuses a stale expected_version, which S1-E3-02b shows as a conflict.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."unpublished_at" IS 'When the writer last unpublished it; the published copy and its comments are kept (S1-E3-03).';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."published_word_count" IS 'The published copy''s word count, for the minutes to read (S1-E4-01a); the draft has its own.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."is_poem" IS 'True when the chapter is a poem: the editor keeps every line and indent and the reader draws each line and stanza (MUST-2). Set by the writer through set_chapter_poem_mode(); a new chapter of a Poetry story starts true.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."translation_of_chapter_id" IS 'For a chapter of a later language edition: the first edition''s chapter it translates. Null for every other chapter (TRANSLATE-1a).';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."is_last" IS 'The writer marked this as the story''s last chapter when publishing or scheduling it (CALM-6; Robert, 20 Nov 2026, 12:43 UTC). Readers see "of N" only while a marked chapter is published or scheduled.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."tell_followers" IS 'Whether followers hear when this chapter goes out (board D06 "Tell followers"); set by publish_chapter() and schedule_chapter().';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."layout" IS 'How the chapter is written and drawn: prose, play, poem, recipe or how_to (LAYOUTS-1, COOK-1). A new chapter takes it from the story''s form; the writer changes it with set_chapter_layout(). is_poem follows it.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."poem_alignment" IS 'How a poem''s lines sit: left (indents kept) or centre (indents ignored), LAYOUTS-4. Set with set_chapter_poem_alignment().';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."kind" IS 'chapter (numbered) or a named part such as prologue or epilogue (CHAPTER-KINDS). A translation reads the original''s.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."show_line_numbers" IS 'Readers see a poem''s line numbers only when this is on (board D15, NEWLOOK-7b). Set with set_chapter_line_numbers().';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."own_rating" IS 'A poem''s own rating, never lower than its book''s; null means the same as the book (board D15, NEWLOOK-7b). Checked by chapter_is_readable(). Set with set_chapter_rating().';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."draft_layout_fields" IS 'A recipe''s or how-to''s fields in the writer''s draft (serves, times, ingredients or materials, steps…), checked by clean_layout_fields(); null for other layouts (COOK-1).';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."published_layout_fields" IS 'The fields readers get, copied from the draft when the chapter is published or updated (COOK-1).';
+
+
+
+COMMENT ON CONSTRAINT "chapters_draft_title_length" ON "public"."chapters" IS 'A chapter title has up to 200 characters, spaces included (TITLES-1; Robert, 11 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  writer_id uuid := chapter.user_id;
+  handle text;
+  person public.profiles;
+  added public.first_readers;
+begin
+  -- Two shares at the same moment wait for each other, so the daily limit holds.
+  perform pg_advisory_xact_lock(hashtextextended('first_readers:' || writer_id, 0));
+  foreach handle in array coalesce(handles, '{}') loop
+    -- Step 1: someone who is listed already stays as they are.
+    continue when exists (
+      select 1 from public.first_readers as readers join public.profile_for_handle(handle) as listed on listed.id = readers.reader_user_id
+      where readers.chapter_id = chapter.id and readers.removed_at is null and readers.closed_at is null);
+    -- Step 2: the check when a person is added.
+    person := public.first_reader_candidate(chapter.id, rating, handle);
+    if person.id is null then
+      raise exception 'This person can''t be added.' using errcode = 'check_violation',
+        hint = 'first_readers:cannot_add:' || btrim(handle, ' @');
+    end if;
+    -- Step 3: the two limits.
+    if (select count(*) from public.first_readers as readers where readers.chapter_id = chapter.id
+          and readers.removed_at is null and readers.closed_at is null) >= 5 then
+      raise exception 'At most 5 people at a time.' using errcode = 'check_violation', hint = 'first_readers:full';
+    end if;
+    if (select count(*) from public.first_readers as readers where readers.user_id = writer_id
+          and readers.created_at > now() - interval '24 hours') >= 20 then
+      raise exception 'At most 20 new people a day.' using errcode = 'program_limit_exceeded', hint = 'first_readers:daily';
+    end if;
+    -- Step 4: the row and its notification.
+    insert into public.first_readers (user_id, reader_user_id, story_id, chapter_id, agreed_at)
+    values (writer_id, person.id, chapter.story_id, chapter.id,
+      case when exists (select 1 from public.follows_users
+                        where follows_users.user_id = person.id and follows_users.followed_user_id = writer_id) then now() end)
+    returning * into added;
+    perform public.notify_first_reader(added);
+  end loop;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) IS 'Internal: adds first readers to a chapter, with the check and the limits (S1-E3-24).';
 
 
 
@@ -16410,151 +16641,6 @@ COMMENT ON FUNCTION "public"."admin_support_view_counts"() IS 'The counts of the
 
 
 
-CREATE OR REPLACE FUNCTION "public"."chapter_kinds"() RETURNS "text"[]
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $$
-  -- chapter-kinds:start
-  select array[
-    'chapter', 'prologue', 'epilogue', 'foreword', 'preface', 'introduction', 'afterword',
-    'authors_note', 'appendix', 'notes', 'glossary', 'acknowledgements', 'references',
-    'part', 'interlude'
-  ]::text[];
-  -- chapter-kinds:end
-$$;
-
-
-ALTER FUNCTION "public"."chapter_kinds"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."chapter_kinds"() IS 'Internal: every kind a chapter can be; only chapter is numbered (CHAPTER-KINDS).';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."chapters" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "story_id" "uuid" NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "code" "text" NOT NULL,
-    "position" integer NOT NULL,
-    "draft_title" "text" DEFAULT ''::"text" NOT NULL,
-    "draft_body" "text" DEFAULT ''::"text" NOT NULL,
-    "draft_version" integer DEFAULT 1 NOT NULL,
-    "draft_saved_at" timestamp with time zone,
-    "published_title" "text",
-    "published_body" "text",
-    "status" "public"."chapter_status" DEFAULT 'draft'::"public"."chapter_status" NOT NULL,
-    "scheduled_for" timestamp with time zone,
-    "first_published_at" timestamp with time zone,
-    "last_published_at" timestamp with time zone,
-    "edited_at" timestamp with time zone,
-    "word_count" integer DEFAULT 0 NOT NULL,
-    "deleted_at" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "unpublished_at" timestamp with time zone,
-    "published_word_count" integer,
-    "is_poem" boolean DEFAULT false NOT NULL,
-    "translation_of_chapter_id" "uuid",
-    "is_last" boolean DEFAULT false NOT NULL,
-    "tell_followers" boolean DEFAULT true NOT NULL,
-    "layout" "text" DEFAULT 'prose'::"text" NOT NULL,
-    "poem_alignment" "text" DEFAULT 'left'::"text" NOT NULL,
-    "kind" "text" DEFAULT 'chapter'::"text" NOT NULL,
-    "show_line_numbers" boolean DEFAULT false NOT NULL,
-    "own_rating" "public"."story_rating",
-    "draft_layout_fields" "jsonb",
-    "published_layout_fields" "jsonb",
-    CONSTRAINT "chapters_code_shape" CHECK (("code" ~ '^[a-z0-9]{8}$'::"text")),
-    CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 200)),
-    CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
-    CONSTRAINT "chapters_kind_known" CHECK (("kind" = ANY ("public"."chapter_kinds"()))),
-    CONSTRAINT "chapters_layout_fields_are_objects" CHECK (((("draft_layout_fields" IS NULL) OR ("jsonb_typeof"("draft_layout_fields") = 'object'::"text")) AND (("published_layout_fields" IS NULL) OR ("jsonb_typeof"("published_layout_fields") = 'object'::"text")))),
-    CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text", 'recipe'::"text", 'how_to'::"text"]))),
-    CONSTRAINT "chapters_poem_alignment_known" CHECK (("poem_alignment" = ANY (ARRAY['left'::"text", 'centre'::"text"]))),
-    CONSTRAINT "chapters_position_positive" CHECK (("position" >= 1)),
-    CONSTRAINT "chapters_published_has_copy" CHECK ((("status" <> 'published'::"public"."chapter_status") OR ("published_body" IS NOT NULL))),
-    CONSTRAINT "chapters_scheduled_has_time" CHECK ((("status" <> 'scheduled'::"public"."chapter_status") OR ("scheduled_for" IS NOT NULL))),
-    CONSTRAINT "chapters_translation_not_of_itself" CHECK ((("translation_of_chapter_id" IS NULL) OR ("translation_of_chapter_id" <> "id")))
-);
-
-
-ALTER TABLE "public"."chapters" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."chapters" IS 'kind: user_content; reportable: chapter
-One row per chapter: the draft and, once published, the public copy; owned by the story''s writer (S1-E3-02a).';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."user_id" IS 'The writer''s user ID, always the story''s owner (a trigger enforces it); never shown publicly (rule 15).';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."code" IS 'The 8-character public address part (/s/<story>/<code>); fixed at creation, so reordering never breaks a link.';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."draft_version" IS 'Grows on every save; save_chapter_draft() refuses a stale expected_version, which S1-E3-02b shows as a conflict.';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."unpublished_at" IS 'When the writer last unpublished it; the published copy and its comments are kept (S1-E3-03).';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."published_word_count" IS 'The published copy''s word count, for the minutes to read (S1-E4-01a); the draft has its own.';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."is_poem" IS 'True when the chapter is a poem: the editor keeps every line and indent and the reader draws each line and stanza (MUST-2). Set by the writer through set_chapter_poem_mode(); a new chapter of a Poetry story starts true.';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."translation_of_chapter_id" IS 'For a chapter of a later language edition: the first edition''s chapter it translates. Null for every other chapter (TRANSLATE-1a).';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."is_last" IS 'The writer marked this as the story''s last chapter when publishing or scheduling it (CALM-6; Robert, 20 Nov 2026, 12:43 UTC). Readers see "of N" only while a marked chapter is published or scheduled.';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."tell_followers" IS 'Whether followers hear when this chapter goes out (board D06 "Tell followers"); set by publish_chapter() and schedule_chapter().';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."layout" IS 'How the chapter is written and drawn: prose, play, poem, recipe or how_to (LAYOUTS-1, COOK-1). A new chapter takes it from the story''s form; the writer changes it with set_chapter_layout(). is_poem follows it.';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."poem_alignment" IS 'How a poem''s lines sit: left (indents kept) or centre (indents ignored), LAYOUTS-4. Set with set_chapter_poem_alignment().';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."kind" IS 'chapter (numbered) or a named part such as prologue or epilogue (CHAPTER-KINDS). A translation reads the original''s.';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."show_line_numbers" IS 'Readers see a poem''s line numbers only when this is on (board D15, NEWLOOK-7b). Set with set_chapter_line_numbers().';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."own_rating" IS 'A poem''s own rating, never lower than its book''s; null means the same as the book (board D15, NEWLOOK-7b). Checked by chapter_is_readable(). Set with set_chapter_rating().';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."draft_layout_fields" IS 'A recipe''s or how-to''s fields in the writer''s draft (serves, times, ingredients or materials, steps…), checked by clean_layout_fields(); null for other layouts (COOK-1).';
-
-
-
-COMMENT ON COLUMN "public"."chapters"."published_layout_fields" IS 'The fields readers get, copied from the draft when the chapter is published or updated (COOK-1).';
-
-
-
-COMMENT ON CONSTRAINT "chapters_draft_title_length" ON "public"."chapters" IS 'A chapter title has up to 200 characters, spaces included (TITLES-1; Robert, 11 Dec 2026).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."admin_swap_chapter_words"("chapter_row" "public"."chapters", "starts_at" integer, "original" "text", "replacement" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -18899,6 +18985,35 @@ COMMENT ON FUNCTION "public"."answer_data_request_parent"("token" "text", "is_ou
 
 
 
+CREATE OR REPLACE FUNCTION "public"."answer_first_reader_request"("item_id" "uuid", "should_read" boolean) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  item public.first_readers;
+begin
+  select * into item from public.first_readers as readers
+  where readers.id = item_id and readers.reader_user_id = (select auth.uid())
+    and readers.agreed_at is null and readers.declined_at is null
+  for update;
+  if item.id is not null and not should_read then
+    -- "No thanks" always works, also when the share has closed.
+    update public.first_readers set declined_at = now() where first_readers.id = item.id;
+  elsif item.id is not null and public.first_reader_access(item) = 'ok' then
+    update public.first_readers set agreed_at = now() where first_readers.id = item.id;
+  end if;
+  return public.first_reader_item(item_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."answer_first_reader_request"("item_id" "uuid", "should_read" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."answer_first_reader_request"("item_id" "uuid", "should_read" boolean) IS 'Read or No thanks: the caller''s answer to a chapter shared with them (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."answer_home_comment_pick"("pick_id" "uuid", "agrees" boolean) RETURNS "text"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -20549,7 +20664,9 @@ CREATE OR REPLACE FUNCTION "public"."ban_reasons_json"("statement_reference" "te
     SET "search_path" TO ''
     AS $$
   select public.statement_json(statements)
-    || case when statements.item_type in ('message', 'space_join_note', 'class_point_note', 'class_teacher_note')
+    || case when statements.item_type in ('message', 'space_join_note', 'class_point_note', 'class_teacher_note',
+                                              -- Seen by a few people only (S1-E3-24).
+                                              'shared_draft', 'first_reader_answer')
                  or (statements.ground_key in ('child_sexual_content', 'terrorism', 'authority_order')
                      and statements.item_type not in ('profile', 'story', 'chapter', 'picture'))
             then jsonb_build_object('item_summary', null,
@@ -21674,6 +21791,27 @@ ALTER FUNCTION "public"."blank_old_scrambled_ips"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."blank_old_scrambled_ips"() IS 'Job: blanks scrambled IP addresses on pictures and deletes sign-up IPs after 30 days (Q48, ADMIN-2 parts e2b and f2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."block_closes_first_readers"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  update public.first_readers as readers set closed_at = now()
+  where readers.closed_at is null and readers.removed_at is null
+    and ((readers.user_id = new.user_id and readers.reader_user_id = new.blocked_user_id)
+         or (readers.user_id = new.blocked_user_id and readers.reader_user_id = new.user_id));
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."block_closes_first_readers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."block_closes_first_readers"() IS 'Trigger: a block closes the shared chapters between two people (S1-E3-24).';
 
 
 
@@ -23230,6 +23368,9 @@ CREATE OR REPLACE FUNCTION "public"."case_item_content"("target" "public"."cases
     -- A series: its name (S1-E10-40; until now a reported series gave an empty evidence pack).
     when 'story_series' then (select jsonb_build_object('name', series.name, 'created_at', series.created_at)
         from public.story_series as series where series.id = target.item_id)
+    -- S1-E3-24.
+    when 'shared_draft' then public.shared_draft_content(target.item_id)
+    when 'first_reader_answer' then public.first_reader_answer_content(target.item_id)
   end;
 $$;
 
@@ -23275,6 +23416,12 @@ CREATE OR REPLACE FUNCTION "public"."case_item_is_deleted"("item_type" "public".
       join storage.objects on objects.bucket_id = pictures.bucket and objects.name = pictures.path
       where pictures.id = case_item_is_deleted.item_id and pictures.deleted_at is null)
     when 'atlas_item' then exists (select 1 from public.plan_item_row(case_item_is_deleted.item_id))
+    -- S1-E3-24: a copy that is no longer shared, and an answer that either person deleted.
+    when 'shared_draft' then exists (
+      select 1 from public.first_reader_copies as copies where copies.id = case_item_is_deleted.item_id and copies.ended_at is null)
+    when 'first_reader_answer' then exists (
+      select 1 from public.first_reader_answers as answers
+      where answers.id = case_item_is_deleted.item_id and public.first_reader_answer_gone_at(answers) = 'infinity')
   end;
 $$;
 
@@ -23416,6 +23563,14 @@ CREATE OR REPLACE FUNCTION "public"."case_item_words"("item_type" "public"."repo
       select array[public.kept_word_line('file_address', pictures.bucket || '/' || pictures.path)]
       from public.picture_checks as pictures where pictures.id = case_item_words.item_id)
     when 'atlas_item' then public.atlas_item_words(case_item_words.item_id)
+    -- S1-E3-24: the text the readers got with its questions, or the answer with its question.
+    when 'shared_draft' then (
+      select array[public.kept_word_line('title', copies.chapter_title), public.kept_word_line('text', copies.body),
+        public.kept_word_line('questions', array_to_string(copies.questions, E'\n'))]
+      from public.first_reader_copies as copies where copies.id = case_item_words.item_id)
+    when 'first_reader_answer' then (
+      select array[public.kept_word_line('questions', answers.question), public.kept_word_line('text', answers.body)]
+      from public.first_reader_answers as answers where answers.id = case_item_words.item_id)
   end, null)), '[]'::jsonb);
 $$;
 
@@ -24184,6 +24339,24 @@ ALTER FUNCTION "public"."chapter_embed_states"("body" "text", "owner_id" "uuid")
 
 
 COMMENT ON FUNCTION "public"."chapter_embed_states"("body" "text", "owner_id" "uuid") IS 'Internal: each music or video card in a chapter text, as the reader draws it (S1-E3-10).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_ends_first_reader_share"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.end_first_reader_share(new.id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."chapter_ends_first_reader_share"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_ends_first_reader_share"() IS 'Trigger: a published or deleted chapter is no longer shared with first readers (S1-E3-24).';
 
 
 
@@ -29045,6 +29218,34 @@ COMMENT ON FUNCTION "public"."clean_country_codes"("codes" "text"[]) IS 'Interna
 
 
 
+CREATE OR REPLACE FUNCTION "public"."clean_first_reader_words"("words" "text", "longest" integer, "keeps_lines" boolean) RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean text := replace(public.normalise_romanian_letters(words), E'\r', '');
+begin
+  clean := case when keeps_lines then regexp_replace(clean, '\n{3,}', E'\n\n', 'g')
+    else regexp_replace(clean, '\s+', ' ', 'g') end;
+  clean := btrim(clean, E' \n\t');
+  if char_length(clean) > longest then
+    raise exception 'At most % characters.', longest using errcode = 'check_violation', hint = 'first_readers:too_long';
+  end if;
+  if public.has_html_tag(clean) then
+    raise exception 'HTML tags are not allowed.' using errcode = 'check_violation', hint = 'first_readers:html';
+  end if;
+  return clean;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."clean_first_reader_words"("words" "text", "longest" integer, "keeps_lines" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."clean_first_reader_words"("words" "text", "longest" integer, "keeps_lines" boolean) IS 'Internal: checks one question or answer of first readers (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."clean_genre_slugs"("wanted" "text"[]) RETURNS "text"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -29368,6 +29569,26 @@ COMMENT ON FUNCTION "public"."clear_my_sign_in_failures"() IS 'Forgets the wrong
 
 
 
+CREATE OR REPLACE FUNCTION "public"."close_account_first_readers"("target_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.end_first_reader_share(copies.chapter_id) from public.first_reader_copies as copies
+  where copies.user_id = target_user_id and copies.ended_at is null;
+  update public.first_readers as readers set closed_at = now()
+  where readers.reader_user_id = target_user_id and readers.closed_at is null and readers.removed_at is null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."close_account_first_readers"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."close_account_first_readers"("target_user_id" "uuid") IS 'Internal: ends the shares of a closing account and the ones it reads (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."close_account_for_abuse_image"("found_case" "public"."cases", "note_text" "text", "account_message" "text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -29555,6 +29776,30 @@ ALTER FUNCTION "public"."close_member_hint"("wanted_key" "text") OWNER TO "postg
 
 
 COMMENT ON FUNCTION "public"."close_member_hint"("wanted_key" "text") IS 'Closes a tip for new members for good for the caller (board A16).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."close_parted_first_readers"("only_chapter_id" "uuid" DEFAULT NULL::"uuid") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  closed_count integer;
+begin
+  update public.first_readers set closed_at = now()
+  where first_readers.closed_at is null and first_readers.removed_at is null
+    and (only_chapter_id is null or first_readers.chapter_id = only_chapter_id)
+    and public.first_readers_are_apart(first_readers.user_id, first_readers.reader_user_id);
+  get diagnostics closed_count = row_count;
+  return closed_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."close_parted_first_readers"("only_chapter_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."close_parted_first_readers"("only_chapter_id" "uuid") IS 'Internal: closes the rows of writers and readers who may no longer share (S1-E3-24).';
 
 
 
@@ -33527,6 +33772,9 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('email_outbox', false, 'copies of notifications waiting to be emailed; the notifications themselves are included'),
     ('email_unsubscribe_keys', false, 'a secret key for the one-click unsubscribe link'),
     ('finished_thanks', true, null),
+    ('first_reader_answers', true, null),
+    ('first_reader_copies', true, null),
+    ('first_readers', true, null),
     ('follows_series', true, null),
     ('follows_stories', true, null),
     ('follows_users', true, null),
@@ -34182,6 +34430,29 @@ COMMENT ON FUNCTION "public"."delete_account_data"("target_user_id" "uuid") IS '
 
 
 
+CREATE OR REPLACE FUNCTION "public"."delete_account_first_readers"("target_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.close_account_first_readers(target_user_id);
+  delete from public.first_reader_answers as answers
+  where target_user_id in (answers.user_id, answers.writer_user_id)
+    and not public.first_reader_answers_are_held(answers.sent_id);
+  delete from public.first_reader_copies as copies
+  where copies.user_id = target_user_id and not public.content_is_held_for_moderation('shared_draft', copies.id);
+  delete from public.first_readers as readers where target_user_id in (readers.user_id, readers.reader_user_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."delete_account_first_readers"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."delete_account_first_readers"("target_user_id" "uuid") IS 'Internal: deletes the first reader rows of a deleted account, except what a report holds (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -34230,6 +34501,7 @@ declare
   rule record;
 begin
   -- Step 1: the content, keeping only what a case holds.
+  perform public.delete_account_first_readers(target_user_id);
   perform public.delete_account_stories(target_user_id);
   perform public.delete_account_conversation(target_user_id);
   perform public.delete_account_forum_posts(target_user_id);
@@ -34688,6 +34960,23 @@ ALTER FUNCTION "public"."delete_ended_ban_records"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."delete_ended_ban_records"() IS 'Internal: deletes a ban, its case and the scrambled email address after 3 or 5 years (S1-E13-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."delete_first_reader_answer"("answer_id" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  update public.first_reader_answers as answers set deleted_at = now()
+  where answers.id = answer_id and answers.deleted_at is null
+    and (select auth.uid()) in (answers.user_id, answers.writer_user_id);
+$$;
+
+
+ALTER FUNCTION "public"."delete_first_reader_answer"("answer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."delete_first_reader_answer"("answer_id" "uuid") IS 'Deletes an answer the caller sent or received as part of first readers (S1-E3-24).';
 
 
 
@@ -35945,6 +36234,26 @@ COMMENT ON FUNCTION "public"."end_comment_pauses"() IS 'Every 5 minutes: ends th
 
 
 
+CREATE OR REPLACE FUNCTION "public"."end_first_reader_share"("target_chapter_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  update public.first_reader_copies as copies set ended_at = now()
+  where copies.chapter_id = target_chapter_id and copies.ended_at is null;
+  update public.first_readers as readers set removed_at = now()
+  where readers.chapter_id = target_chapter_id and readers.removed_at is null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."end_first_reader_share"("target_chapter_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."end_first_reader_share"("target_chapter_id" "uuid") IS 'Internal: ends the share of a chapter with first readers (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."end_live_class_invites"("target_space_id" "uuid") RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -36415,6 +36724,53 @@ COMMENT ON FUNCTION "public"."export_file_extension"("kind" "public"."export_kin
 
 
 
+CREATE OR REPLACE FUNCTION "public"."export_first_reader_answers_of"("owner_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', answers.id, 'story_title', answers.story_title,
+      'question', answers.question, 'answer', answers.body, 'created_at', answers.created_at)
+    order by answers.created_at, answers.question_number), '[]')
+  from public.first_reader_answers as answers
+  where answers.user_id = owner_id and public.first_reader_answer_state(answers) in ('shown', 'removed');
+$$;
+
+
+ALTER FUNCTION "public"."export_first_reader_answers_of"("owner_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."export_first_reader_answers_of"("owner_id" "uuid") IS 'Internal: the answers a person wrote as a first reader, for their data copy (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."export_first_readers_of"("owner_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(listed.entry order by listed.created_at), '[]')
+  from (
+    select readers.created_at, jsonb_build_object('role', 'writer', 'reader_handle', people.handle,
+      'story_id', readers.story_id, 'chapter_id', readers.chapter_id, 'created_at', readers.created_at,
+      'answered_at', readers.answered_at) as entry
+    from public.first_readers as readers join public.profiles as people on people.id = readers.reader_user_id
+    where readers.user_id = owner_id
+    union all
+    select readers.created_at, jsonb_build_object('role', 'reader', 'writer_handle', people.handle,
+      'story_title', (select (public.story_as_shown(stories)).title from public.stories where stories.id = readers.story_id),
+      'created_at', readers.created_at, 'agreed_at', readers.agreed_at, 'declined_at', readers.declined_at,
+      'answered_at', readers.answered_at)
+    from public.first_readers as readers join public.profiles as people on people.id = readers.user_id
+    where readers.reader_user_id = owner_id) as listed;
+$$;
+
+
+ALTER FUNCTION "public"."export_first_readers_of"("owner_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."export_first_readers_of"("owner_id" "uuid") IS 'Internal: the first reader lists in a person''s data copy (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."export_held_about_of"("owner_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -36742,7 +37098,8 @@ declare
 begin
   -- Step 1: every included table of data_export_tables(), the person's own rows.
   for entry in select listed.table_name from public.data_export_tables() as listed
-               where listed.is_included and listed.table_name <> 'picture_checks'
+               where listed.is_included
+                 and listed.table_name not in ('picture_checks', 'first_readers', 'first_reader_answers')
                order by listed.table_name loop
     execute format(
       'select coalesce(jsonb_agg(public.export_row_for_owner(to_jsonb(owned)) order by owned.created_at), ''[]''::jsonb)
@@ -36752,6 +37109,9 @@ begin
   end loop;
   -- Step 2: their pictures, with the fields listed in export_pictures_of() (S1-E10-31).
   result := result || jsonb_build_object('picture_checks', public.export_pictures_of(owner_id));
+  -- Step 2b: first readers: each person gets their own part, never the other's (S1-E3-24).
+  result := result || jsonb_build_object('first_readers', public.export_first_readers_of(owner_id),
+    'first_reader_answers', public.export_first_reader_answers_of(owner_id));
   -- Step 3: the support tickets, then what staff tables hold about them (QA-7).
   result := result || jsonb_build_object('support_tickets', public.export_support_tickets_of(owner_id));
   return result || jsonb_build_object('held_about_you', public.export_held_about_of(owner_id));
@@ -37402,6 +37762,859 @@ ALTER FUNCTION "public"."first_outside_comment_at"("target_chapter" "uuid", "wri
 
 
 COMMENT ON FUNCTION "public"."first_outside_comment_at"("target_chapter" "uuid", "writer_id" "uuid") IS 'Internal: when another member first commented on a chapter, or null (S1-E15-07).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."first_readers" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "reader_user_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "chapter_id" "uuid" NOT NULL,
+    "agreed_at" timestamp with time zone,
+    "declined_at" timestamp with time zone,
+    "closed_at" timestamp with time zone,
+    "removed_at" timestamp with time zone,
+    "answered_at" timestamp with time zone,
+    "answered_copy_id" "uuid",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "first_readers_two_people" CHECK (("user_id" <> "reader_user_id"))
+);
+
+
+ALTER TABLE "public"."first_readers" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."first_readers" IS 'kind: user_action
+Who may read a shared chapter, one row for each time a person is added (S1-E3-24). Deleted 30 days after the share ends.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_access"("target" "public"."first_readers") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  copy public.first_reader_copies;
+  chapter public.chapters;
+  story public.stories;
+begin
+  -- Step 1: over for these two people.
+  if target.closed_at is not null or target.removed_at is not null or target.declined_at is not null
+     or public.first_readers_are_apart(target.user_id, target.reader_user_id) then
+    return 'closed';
+  end if;
+  -- Step 2: both accounts are active and the switch is on.
+  if not public.is_feature_enabled('first_readers')
+     or public.account_state(target.user_id) <> 'active'
+     or public.account_state(target.reader_user_id) <> 'active' then
+    return 'waiting';
+  end if;
+  -- Step 3: a live copy of a chapter that is still a draft.
+  select * into copy from public.first_reader_copies as copies
+  where copies.chapter_id = target.chapter_id and copies.ended_at is null;
+  select * into chapter from public.chapters
+  where chapters.id = target.chapter_id and chapters.deleted_at is null and chapters.status <> 'published';
+  select * into story from public.stories where stories.id = target.story_id and stories.deleted_at is null;
+  if copy.id is null or chapter.id is null or story.id is null then
+    return 'waiting';
+  end if;
+  -- Step 4: nothing of it is hidden by staff.
+  if public.is_moderated_away('shared_draft', copy.id) or public.is_moderated_away('chapter', chapter.id)
+     or public.is_moderated_away('story', story.id) or public.is_moderated_away('profile', target.user_id) then
+    return 'waiting';
+  end if;
+  -- Step 5: the highest rating of the copy, the story and the chapter fits the reader's age now.
+  if not public.rating_allows_person(target.reader_user_id,
+      greatest(copy.rating, story.rating, public.chapter_own_rating_shown(chapter))) then
+    return 'waiting';
+  end if;
+  return 'ok';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_access"("target" "public"."first_readers") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_access"("target" "public"."first_readers") IS 'Internal: ok, waiting or closed: whether this first reader may open the chapter now (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_answer_content"("answer_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('question', reported.question, 'text', reported.body, 'story', reported.story_title,
+    'chapter_position', (reported.chapter_place ->> 'position')::integer, 'created_at', reported.created_at,
+    'other_answers', (select coalesce(jsonb_agg(jsonb_build_object('question', others.question, 'text', others.body)
+        order by others.question_number), '[]')
+      from public.first_reader_answers as others
+      where others.sent_id = reported.sent_id and others.id <> reported.id))
+  from public.first_reader_answers as reported where reported.id = answer_id;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_answer_content"("answer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_answer_content"("answer_id" "uuid") IS 'Internal: a reported answer of a first reader as staff see it (S1-E3-24).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."first_reader_answers" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "writer_user_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "chapter_id" "uuid" NOT NULL,
+    "story_title" "text" NOT NULL,
+    "chapter_place" "jsonb" NOT NULL,
+    "copy_id" "uuid" NOT NULL,
+    "first_reader_id" "uuid" NOT NULL,
+    "sent_id" "uuid" NOT NULL,
+    "question_number" integer NOT NULL,
+    "question" "text" NOT NULL,
+    "body" "text" NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "first_reader_answers_length" CHECK ((("char_length"("body") >= 1) AND ("char_length"("body") <= 1000))),
+    CONSTRAINT "first_reader_answers_question_number" CHECK ((("question_number" >= 1) AND ("question_number" <= 3)))
+);
+
+
+ALTER TABLE "public"."first_reader_answers" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."first_reader_answers" IS 'kind: user_content; reportable: first_reader_answer
+The answers of first readers, one row for each answered question, read only by the writer and the reader (S1-E3-24). Kept until either deletes it or the chapter or an account goes, plus 14 days.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_answer_gone_at"("answer" "public"."first_reader_answers") RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select least(answer.deleted_at,
+    -- A chapter that is deleted for good has no row any more.
+    coalesce((select least(chapters.deleted_at, stories.deleted_at, 'infinity')
+              from public.chapters join public.stories on stories.id = chapters.story_id
+              where chapters.id = answer.chapter_id), '-infinity'),
+    (select min(profiles.deleted_at) from public.profiles
+     where profiles.id in (answer.user_id, answer.writer_user_id)));
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_answer_gone_at"("answer" "public"."first_reader_answers") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_answer_gone_at"("answer" "public"."first_reader_answers") IS 'Internal: when this answer disappeared; infinity while it can be read (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_answer_state"("answer" "public"."first_reader_answers") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when public.is_moderated_away('first_reader_answer', answer.id) then 'removed'
+    when answer_end.gone_at > now() then 'shown'
+    when answer_end.gone_at > now() - public.first_reader_report_time() then 'deleted'
+    else 'gone' end
+  from (select public.first_reader_answer_gone_at(answer) as gone_at) as answer_end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_answer_state"("answer" "public"."first_reader_answers") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_answer_state"("answer" "public"."first_reader_answers") IS 'Internal: shown, removed, deleted or gone (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_answers_are_held"("answers_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.first_reader_answers as answers
+                 where answers.sent_id = answers_id
+                   and public.content_is_held_for_moderation('first_reader_answer', answers.id));
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_answers_are_held"("answers_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_answers_are_held"("answers_id" "uuid") IS 'Internal: whether a report holds these answers (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_answers_received"("answers_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when count(*) > 0 then jsonb_build_object(
+    'reader', (array_agg(jsonb_build_object('handle', people.handle,
+                 'display_name', public.display_name(people.handle, people.pen_name))))[1],
+    'story_title', min(answers.story_title),
+    'chapter', (array_agg(answers.chapter_place))[1],
+    -- The chapter's address, while it isn't deleted, for "Open chapter 4".
+    'chapter_code', (select chapters.code from public.chapters
+                     where chapters.id = (array_agg(answers.chapter_id))[1] and chapters.deleted_at is null),
+    'story_slug', (select stories.slug from public.stories
+                   where stories.id = (array_agg(answers.story_id))[1] and stories.deleted_at is null),
+    'sent_at', min(answers.created_at),
+    'answers', jsonb_agg(jsonb_build_object('id', answers.id, 'question_number', answers.question_number,
+        'question', answers.question, 'state', now_is.state,
+        'body', case when now_is.state = 'shown' then answers.body end,
+        'reportable_until', case when now_is.state = 'deleted'
+          then public.first_reader_answer_gone_at(answers) + public.first_reader_report_time() end)
+      order by answers.question_number)) end
+  from public.first_reader_answers as answers
+  cross join lateral (select public.first_reader_answer_state(answers) as state) as now_is
+  join public.profiles as people on people.id = answers.user_id
+  where answers.sent_id = answers_id and answers.writer_user_id = (select auth.uid()) and now_is.state <> 'gone';
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_answers_received"("answers_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_answers_received"("answers_id" "uuid") IS 'The answers one first reader sent to the caller, the chapter''s writer (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") RETURNS "public"."profiles"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  writer_id uuid := (select auth.uid());
+  person public.profiles;
+begin
+  select * into person from public.messaging_partner(wanted_handle);
+  if person.id is null
+     or public.account_state(person.id) <> 'active'
+     or not public.can_message(writer_id, person.id)
+     or not public.rating_allows_person(person.id, rating)
+     or exists (select 1 from public.first_readers as readers
+                where readers.chapter_id = target_chapter_id and readers.reader_user_id = person.id
+                  and (readers.declined_at is not null or readers.closed_at is not null)) then
+    return null;
+  end if;
+  return person;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") IS 'Internal: the person a writer may add as a first reader, or null without a reason (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_chapter"("chapter_code" "text") RETURNS "public"."chapters"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  chapter public.chapters;
+  problem text;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Log in to share a chapter.' using errcode = 'insufficient_privilege';
+  end if;
+  if not public.is_feature_enabled('first_readers') then
+    raise exception 'First readers are switched off.' using errcode = 'check_violation', hint = 'first_readers:off';
+  end if;
+  if not public.is_active_member() then
+    raise exception 'This account can''t share now.' using errcode = 'check_violation', hint = 'first_readers:not_active';
+  end if;
+  select chapters.* into chapter from public.chapters
+  join public.stories on stories.id = chapters.story_id
+  where chapters.code = chapter_code and chapters.user_id = (select auth.uid())
+    and chapters.deleted_at is null and stories.deleted_at is null
+  for update of chapters;
+  if chapter.id is null then
+    raise exception 'There is no such chapter.' using errcode = 'check_violation', hint = 'first_readers:not_found';
+  end if;
+  problem := public.first_reader_share_problem(chapter);
+  if problem is not null then
+    raise exception 'This chapter can''t be shared now.' using errcode = 'check_violation', hint = 'first_readers:' || problem;
+  end if;
+  return chapter;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_chapter"("chapter_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_chapter"("chapter_code" "text") IS 'Internal: the caller''s own draft, locked and ready to share, or an error with its reason (S1-E3-24).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."first_reader_copies" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "chapter_id" "uuid" NOT NULL,
+    "story_title" "text" NOT NULL,
+    "chapter_title" "text" DEFAULT ''::"text" NOT NULL,
+    "chapter_place" "jsonb" NOT NULL,
+    "language_code" "text" NOT NULL,
+    "body" "text" NOT NULL,
+    "pictures_left_out" boolean DEFAULT false NOT NULL,
+    "layout" "text" NOT NULL,
+    "poem_alignment" "text" NOT NULL,
+    "show_line_numbers" boolean NOT NULL,
+    "rating" "public"."story_rating" NOT NULL,
+    "questions" "text"[] NOT NULL,
+    "ended_at" timestamp with time zone,
+    "text_removed_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "first_reader_copies_three_questions" CHECK (("cardinality"("questions") = 3))
+);
+
+
+ALTER TABLE "public"."first_reader_copies" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."first_reader_copies" IS 'kind: user_content; reportable: shared_draft
+The fixed copy of an unpublished chapter that first readers get, with its three questions (S1-E3-24). Deleted 14 days after it ends, unless a report holds it.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_copy_json"("copy" "public"."first_reader_copies") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('id', copy.id, 'title', copy.chapter_title, 'chapter', copy.chapter_place,
+    'language_code', copy.language_code, 'body', copy.body, 'word_count', public.count_words(copy.body),
+    'pictures_left_out', copy.pictures_left_out, 'layout', copy.layout, 'poem_alignment', copy.poem_alignment,
+    'show_line_numbers', copy.show_line_numbers, 'questions', to_jsonb(copy.questions), 'shared_at', copy.created_at);
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_copy_json"("copy" "public"."first_reader_copies") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_copy_json"("copy" "public"."first_reader_copies") IS 'Internal: a shared copy as its reader gets it (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_draft"("target" "public"."chapters") RETURNS TABLE("story_title" "text", "chapter_title" "text", "language_code" "text", "body" "text", "pictures_left_out" boolean, "layout" "text", "poem_alignment" "text", "show_line_numbers" boolean, "rating" "public"."story_rating")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select stories.title, target.draft_title, stories.language_code, public.first_reader_text(target.draft_body),
+    target.draft_body ~ '\]\((picture|embed):', target.layout, target.poem_alignment, target.show_line_numbers,
+    greatest(stories.rating, public.chapter_own_rating_shown(target))
+  from public.stories where stories.id = target.story_id;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_draft"("target" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_draft"("target" "public"."chapters") IS 'Internal: what a first reader copy of this chapter would hold today (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_item"("item_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  item public.first_readers;
+  copy public.first_reader_copies;
+  is_open boolean;
+  answer jsonb;
+begin
+  -- Step 1: the caller's own row, and the check at this moment.
+  select * into item from public.first_readers as readers
+  where readers.id = item_id and readers.reader_user_id = (select auth.uid());
+  if item.id is null or not public.is_feature_enabled('first_readers') then
+    return null;
+  end if;
+  perform public.close_parted_first_readers(item.chapter_id);
+  select * into copy from public.first_reader_copies as copies
+  where copies.chapter_id = item.chapter_id and copies.ended_at is null;
+  -- The second check reads the country of the connection too (rating_allows()).
+  is_open := public.first_reader_access(item) = 'ok' and public.rating_allows(copy.rating);
+  -- Step 2: before Read: who, which story and its rating.
+  select jsonb_build_object('id', item.id,
+      'state', case when not is_open then 'closed' when item.agreed_at is null then 'asked' else 'open' end,
+      'writer', jsonb_build_object('handle', writers.handle, 'display_name', public.display_name(writers.handle, writers.pen_name)),
+      'story_title', case when is_open or item.agreed_at is not null then (public.story_as_shown(stories)).title end,
+      'rating', case when is_open then greatest(copy.rating, stories.rating) end)
+    into answer
+  from public.profiles as writers left join public.stories on stories.id = item.story_id
+  where writers.id = item.user_id;
+  if item.agreed_at is null then
+    return answer;
+  end if;
+  -- Step 3: after Read: the copy while it is open, and one's own answers.
+  return answer || jsonb_build_object(
+    'copy', case when is_open then public.first_reader_copy_json(copy) end,
+    'has_answered', coalesce(item.answered_copy_id = copy.id, false),
+    'answers', public.first_reader_own_answers(item.id),
+    'published', case when not is_open then public.first_reader_published_chapter(item.chapter_id) end,
+    'report_copy_id', (select copies.id from public.first_reader_copies as copies
+                       where copies.chapter_id = item.chapter_id
+                         and public.first_reader_may_report_copy(item.reader_user_id, copies)
+                       order by copies.created_at desc, copies.ended_at desc nulls first limit 1));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_item"("item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_item"("item_id" "uuid") IS 'A chapter shared with the caller before it is published: the request, the text or that it is closed (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_may_report_copy"("reader_id" "uuid", "copy" "public"."first_reader_copies") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select copy.text_removed_at is null and exists (
+    select 1 from public.first_readers as readers
+    -- When this copy ended for this person; empty while it goes on.
+    cross join lateral (select least(copy.ended_at, readers.removed_at, readers.closed_at) as ended_at) as here
+    where readers.chapter_id = copy.chapter_id and readers.reader_user_id = reader_id
+      and readers.agreed_at <= coalesce(here.ended_at, 'infinity')
+      and copy.created_at <= coalesce(here.ended_at, 'infinity')
+      and coalesce(here.ended_at, 'infinity') > now() - public.first_reader_report_time());
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_may_report_copy"("reader_id" "uuid", "copy" "public"."first_reader_copies") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_may_report_copy"("reader_id" "uuid", "copy" "public"."first_reader_copies") IS 'Internal: whether this person had this copy, now or in the last 14 days (S1-E3-24).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."notifications" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "kind" "public"."notification_kind" NOT NULL,
+    "actor_user_ids" "uuid"[] DEFAULT '{}'::"uuid"[] NOT NULL,
+    "actor_count" integer DEFAULT 0 NOT NULL,
+    "story_id" "uuid",
+    "chapter_id" "uuid",
+    "comment_id" "uuid",
+    "case_id" "uuid",
+    "decision" "public"."moderation_action",
+    "group_key" "text",
+    "is_required" boolean DEFAULT false NOT NULL,
+    "read_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "statement_id" "uuid",
+    "appeal_id" "uuid",
+    "mail_thread_id" "uuid",
+    "space_id" "uuid",
+    "change_request_id" "uuid",
+    "story_revision_id" "uuid",
+    "data_request_id" "uuid",
+    "landing_page_id" "uuid",
+    "writer_rank" "public"."writer_rank",
+    "live_session_id" "uuid",
+    "forum_thread_id" "uuid",
+    "profile_change_id" "uuid",
+    "first_reader_item_id" "uuid"
+);
+
+
+ALTER TABLE "public"."notifications" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."notifications" IS 'kind: user_action
+In-app notifications, one row per person told (S1-E7-01). Read through my_notifications(), which answers usernames, never user IDs.';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."statement_id" IS 'The statement of reasons a decision links to (S1-E10-04).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."appeal_id" IS 'The appeal an appeal_decided notification is about (S1-E10-07).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."mail_thread_id" IS 'The thread a moderator_mail_reply notification is about (S1-E10-11).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."space_id" IS 'The space a join request or approval is about (FORUMS-2c).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."change_request_id" IS 'The change request a notification is about (S1-E8-08).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."story_revision_id" IS 'For story_changed_by_staff: the staff change the writer is told about (S1-E11-08 criterion 4).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."data_request_id" IS 'The data request a notice is about (S1-E11-09).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."landing_page_id" IS 'The landing page an "entries are open" notification is about (S1-E11-14).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."writer_rank" IS 'For rank_reached: the rank the writer reached (IDEAS-3a).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."live_session_id" IS 'The live session a live_session_soon notification is about (GAPS-12h).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."forum_thread_id" IS 'The followed forum thread a forum_reply notification is about (GAPS-16a).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."profile_change_id" IS 'The staff change to account details a profile_changed_by_staff notice is about (ADMIN-EDIT).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."first_reader_item_id" IS 'The first_readers row an invitation is about, or the sent_id of the answers that arrived (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_note_is_shown"("target" "public"."notifications") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  item public.first_readers;
+begin
+  if not public.is_feature_enabled('first_readers') then
+    return false;
+  end if;
+  if target.kind = 'first_reader_answered' then
+    return exists (select 1 from public.first_reader_answers as answers
+                   where answers.sent_id = target.first_reader_item_id and answers.writer_user_id = target.user_id
+                     and public.first_reader_answer_state(answers) in ('shown', 'deleted'));
+  end if;
+  select * into item from public.first_readers as readers
+  where readers.id = target.first_reader_item_id and readers.reader_user_id = target.user_id;
+  if item.id is null or item.declined_at is not null then
+    return false;
+  end if;
+  if public.first_reader_access(item) = 'ok' then
+    return true;
+  end if;
+  return item.agreed_at is not null and (
+    exists (select 1 from public.first_reader_copies as copies
+            where copies.chapter_id = item.chapter_id and public.first_reader_may_report_copy(item.reader_user_id, copies))
+    or exists (select 1 from public.first_reader_answers as answers
+               where answers.first_reader_id = item.id and public.first_reader_answer_state(answers) = 'shown'));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_note_is_shown"("target" "public"."notifications") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_note_is_shown"("target" "public"."notifications") IS 'Internal: whether a notification about first readers is still shown (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_note_json"("target" "public"."notifications") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('id', target.first_reader_item_id,
+    'is_asked', exists (select 1 from public.first_readers as readers
+                        where readers.id = target.first_reader_item_id and readers.agreed_at is null),
+    'chapter', (select answers.chapter_place from public.first_reader_answers as answers
+                where target.kind = 'first_reader_answered' and answers.sent_id = target.first_reader_item_id
+                limit 1))
+  where target.kind in ('first_reader_invited', 'first_reader_answered');
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_note_json"("target" "public"."notifications") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_note_json"("target" "public"."notifications") IS 'Internal: the part of a notification that belongs to first readers (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_own_answers"("reader_row_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', answers.id, 'question_number', answers.question_number,
+      'question', answers.question, 'body', answers.body, 'sent_at', answers.created_at)
+    order by answers.created_at desc, answers.question_number), '[]')
+  from public.first_reader_answers as answers
+  where answers.first_reader_id = reader_row_id and public.first_reader_answer_state(answers) = 'shown';
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_own_answers"("reader_row_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_own_answers"("reader_row_id" "uuid") IS 'Internal: the answers a first reader sent and can still read (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_people"("target_chapter_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', readers.id,
+      'handle', people.handle,
+      'display_name', public.display_name(people.handle, people.pen_name),
+      'follows', exists (select 1 from public.follows_users where follows_users.user_id = readers.reader_user_id
+                           and follows_users.followed_user_id = readers.user_id),
+      'is_reading', readers.closed_at is null,
+      'shared_at', readers.created_at,
+      'answered_at', readers.answered_at,
+      'answers_id', (select answers.sent_id from public.first_reader_answers as answers
+                     where answers.first_reader_id = readers.id and public.first_reader_answer_state(answers) in ('shown', 'deleted')
+                     order by answers.created_at desc limit 1))
+    order by readers.created_at, people.handle), '[]')
+  from public.first_readers as readers
+  join public.profiles as people on people.id = readers.reader_user_id
+  where readers.chapter_id = target_chapter_id and readers.removed_at is null
+    -- A closed account is gone from the list, as everywhere.
+    and people.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_people"("target_chapter_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_people"("target_chapter_id" "uuid") IS 'Internal: the people a chapter is shared with, as its writer sees them (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_person"("chapter_code" "text", "wanted_handle" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  chapter public.chapters := public.first_reader_chapter(chapter_code);
+  person public.profiles;
+begin
+  person := public.first_reader_candidate(chapter.id,
+    (select draft.rating from public.first_reader_draft(chapter) as draft), wanted_handle);
+  if person.id is null then
+    return null;
+  end if;
+  return jsonb_build_object('handle', person.handle, 'display_name', public.display_name(person.handle, person.pen_name),
+    'follows', exists (select 1 from public.follows_users where follows_users.user_id = person.id
+                         and follows_users.followed_user_id = chapter.user_id));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_person"("chapter_code" "text", "wanted_handle" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_person"("chapter_code" "text", "wanted_handle" "text") IS 'Whether the caller may add this person as a first reader of their chapter; null without a reason (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_published_chapter"("target_chapter_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('story_slug', stories.slug, 'chapter_code', chapters.code)
+  from public.chapters join public.stories on stories.id = chapters.story_id
+  where chapters.id = target_chapter_id and chapters.status = 'published'
+    and exists (select 1 from public.readable_chapter(stories.slug, chapters.code));
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_published_chapter"("target_chapter_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_published_chapter"("target_chapter_id" "uuid") IS 'Internal: the address of a chapter that was shared before and is published now (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_report_time"() RETURNS interval
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$ select interval '14 days' $$;
+
+
+ALTER FUNCTION "public"."first_reader_report_time"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_report_time"() IS 'Internal: 14 days, the time an ended copy or a deleted answer can still be reported (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_share_problem"("target" "public"."chapters") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  draft record;
+begin
+  if target.status = 'published' then
+    return 'published';
+  end if;
+  if target.layout in ('recipe', 'how_to') then
+    return 'layout';
+  end if;
+  if public.is_moderated_away('story', target.story_id) or public.is_moderated_away('chapter', target.id)
+     or exists (select 1 from public.first_reader_copies as copies
+                where copies.chapter_id = target.id and public.is_moderated_away('shared_draft', copies.id)) then
+    return 'hidden';
+  end if;
+  select * into draft from public.first_reader_draft(target);
+  if not public.writer_may_give_rating(target.user_id, draft.rating) then
+    return 'rating';
+  end if;
+  return case when draft.body = '' then 'empty' end;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_share_problem"("target" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_share_problem"("target" "public"."chapters") IS 'Internal: why this chapter can''t be shared with first readers now, or null (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with known as (
+    -- Followers first: they need no request. At most 60 people are looked at.
+    select people.handle, bool_or(links.follows) as follows
+    from (select follows_users.user_id as person_id, true as follows from public.follows_users
+          where follows_users.followed_user_id = target.user_id
+          union all
+          select follows_users.followed_user_id, false from public.follows_users
+          where follows_users.user_id = target.user_id) as links
+    join public.profiles as people on people.id = links.person_id
+    where people.handle is not null and not exists (
+      select 1 from public.first_readers as readers
+      where readers.chapter_id = target.id and readers.reader_user_id = people.id
+        and readers.removed_at is null and readers.closed_at is null)
+    group by people.handle order by bool_or(links.follows) desc, people.handle limit 60
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('handle', found.handle, 'display_name', found.display_name,
+      'follows', found.follows) order by found.follows desc, lower(found.display_name), found.handle), '[]')
+  from (select allowed.handle, public.display_name(allowed.handle, allowed.pen_name) as display_name, known.follows
+        from known cross join lateral public.first_reader_candidate(target.id, rating, known.handle) as allowed
+        where allowed.id is not null limit 20) as found;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") IS 'Internal: people a writer may add as first readers (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_text"("draft_body" "text") RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean text := coalesce(draft_body, '');
+begin
+  -- Step 1: every picture and video card, with its description.
+  clean := regexp_replace(clean, '!\[(?:[^]\\]|\\.)*\]\((?:[^()\\]|\\.|\([^()]*\))*\)', '', 'g');
+  -- Step 2: "[words](address)" becomes its words; a footnote, "[note](footnote:)", stays.
+  clean := regexp_replace(clean, '\[((?:[^]\\]|\\.)*)\]\((?!footnote:)(?:[^()\\]|\\.|\([^()]*\))*\)', '\1', 'g');
+  -- Step 3: "[1]: address" would make a link elsewhere in the text, so its brackets become plain signs.
+  clean := regexp_replace(clean, '(^|\n)( {0,3})\[((?:[^]\\]|\\.)+)\]:', '\1\2\\[\3\\]:', 'g');
+  return btrim(clean, E' \n');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_text"("draft_body" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_text"("draft_body" "text") IS 'Internal: a draft''s text without pictures, videos and link addresses (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_readers_are_apart"("writer_id" "uuid", "reader_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.account_state(writer_id) = 'active' and not public.can_message(writer_id, reader_id);
+$$;
+
+
+ALTER FUNCTION "public"."first_readers_are_apart"("writer_id" "uuid", "reader_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_readers_are_apart"("writer_id" "uuid", "reader_id" "uuid") IS 'Internal: true when the message rules no longer let this writer reach this reader (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_readers_page"("chapter_code" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  chapter public.chapters;
+  copy public.first_reader_copies;
+  draft record;
+  problem text;
+begin
+  -- Step 1: the caller's own chapter.
+  select chapters.* into chapter from public.chapters join public.stories on stories.id = chapters.story_id
+  where chapters.code = chapter_code and chapters.user_id = (select auth.uid())
+    and chapters.deleted_at is null and stories.deleted_at is null;
+  if chapter.id is null or not public.is_feature_enabled('first_readers') then
+    return null;
+  end if;
+  -- Step 2: rows of people who may no longer share are closed first.
+  perform public.close_parted_first_readers(chapter.id);
+  select * into copy from public.first_reader_copies as copies where copies.chapter_id = chapter.id and copies.ended_at is null;
+  select * into draft from public.first_reader_draft(chapter);
+  problem := case when public.is_active_member() then public.first_reader_share_problem(chapter) else 'not_active' end;
+  -- Step 3: the page.
+  return jsonb_build_object(
+    'problem', problem,
+    'limit', 5,
+    'chapter', jsonb_build_object('code', chapter.code, 'title', chapter.draft_title, 'position', chapter.position)
+      || coalesce(public.chapter_kind_place_json(chapter.id), '{}'),
+    'story', (select jsonb_build_object('slug', stories.slug, 'title', stories.title) from public.stories
+              where stories.id = chapter.story_id),
+    'shared_at', copy.created_at,
+    'has_changed', copy.id is not null
+      and (copy.body, copy.chapter_title, copy.story_title, copy.rating, copy.layout, copy.poem_alignment)
+        is distinct from (draft.body, draft.chapter_title, draft.story_title, draft.rating, draft.layout, draft.poem_alignment),
+    'questions', to_jsonb(copy.questions),
+    'people', public.first_reader_people(chapter.id),
+    'suggestions', case when problem is null then public.first_reader_suggestions(chapter, draft.rating) else '[]'::jsonb end);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."first_readers_page"("chapter_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_readers_page"("chapter_code" "text") IS 'The writer''s First readers page for one of their own chapters (S1-E3-24).';
 
 
 
@@ -40735,6 +41948,8 @@ begin
   where stories.user_id = target_user_id and stories.deleted_at is null;
   update public.comments set deleted_at = now(), deleted_by = 'author'
   where comments.user_id = target_user_id and comments.deleted_at is null;
+  -- Step 3: chapters shared before they are published, both ways (S1-E3-24).
+  perform public.close_account_first_readers(target_user_id);
 end;
 $$;
 
@@ -46103,6 +47318,22 @@ COMMENT ON FUNCTION "public"."leave_class_competition"("target_competition_id" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."leave_first_readers"("item_id" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  update public.first_readers set closed_at = now()
+  where first_readers.id = item_id and first_readers.reader_user_id = (select auth.uid()) and first_readers.closed_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."leave_first_readers"("item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."leave_first_readers"("item_id" "uuid") IS 'The caller stops reading a chapter shared with them (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."leave_space"("slug" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -48278,6 +49509,35 @@ COMMENT ON FUNCTION "public"."make_class_invite"("slug" "text", "valid_days" int
 
 
 
+CREATE OR REPLACE FUNCTION "public"."make_first_reader_copy"("chapter" "public"."chapters", "questions" "text"[]) RETURNS "public"."first_reader_copies"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  saved public.first_reader_copies;
+begin
+  update public.first_reader_copies as copies set ended_at = now()
+  where copies.chapter_id = chapter.id and copies.ended_at is null;
+  insert into public.first_reader_copies (user_id, story_id, chapter_id, story_title, chapter_title, chapter_place,
+    language_code, body, pictures_left_out, layout, poem_alignment, show_line_numbers, rating, questions)
+  select chapter.user_id, chapter.story_id, chapter.id, draft.story_title, draft.chapter_title,
+    jsonb_build_object('position', chapter.position) || coalesce(public.chapter_kind_place_json(chapter.id), '{}'),
+    draft.language_code, draft.body, draft.pictures_left_out, draft.layout, draft.poem_alignment,
+    draft.show_line_numbers, draft.rating, questions
+  from public.first_reader_draft(chapter) as draft
+  returning * into saved;
+  return saved;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."make_first_reader_copy"("chapter" "public"."chapters", "questions" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."make_first_reader_copy"("chapter" "public"."chapters", "questions" "text"[]) IS 'Internal: ends the live copy of a chapter and saves a new one (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."make_quote_card"("story_slug" "text", "chapter_code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -49897,6 +51157,27 @@ ALTER FUNCTION "public"."moderated_state_of"("item_type" "public"."reportable_ty
 
 
 COMMENT ON FUNCTION "public"."moderated_state_of"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'hidden, removed or null for an item (S1-E10-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."moderation_ends_first_reader_share"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.end_first_reader_share(copies.chapter_id) from public.first_reader_copies as copies
+  where copies.user_id = new.user_id and copies.ended_at is null
+    and new.item_id = case new.item_type when 'shared_draft' then copies.id when 'chapter' then copies.chapter_id
+                        else copies.story_id end;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."moderation_ends_first_reader_share"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."moderation_ends_first_reader_share"() IS 'Trigger: what staff hide is no longer shared with first readers (S1-E3-24).';
 
 
 
@@ -53754,6 +55035,8 @@ CREATE OR REPLACE FUNCTION "public"."notification_category"("kind" "public"."not
     when 'comments_resumed' then 'stories'
     when 'story_completed' then 'stories'
     when 'series_new_book' then 'stories'
+    when 'first_reader_invited' then 'stories'
+    when 'first_reader_answered' then 'replies'
     else 'replies'
   end;
 $$;
@@ -53763,93 +55046,6 @@ ALTER FUNCTION "public"."notification_category"("kind" "public"."notification_ki
 
 
 COMMENT ON FUNCTION "public"."notification_category"("kind" "public"."notification_kind") IS 'Internal: the filter chip a notification kind sits under (S1-E7-01).';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."notifications" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "kind" "public"."notification_kind" NOT NULL,
-    "actor_user_ids" "uuid"[] DEFAULT '{}'::"uuid"[] NOT NULL,
-    "actor_count" integer DEFAULT 0 NOT NULL,
-    "story_id" "uuid",
-    "chapter_id" "uuid",
-    "comment_id" "uuid",
-    "case_id" "uuid",
-    "decision" "public"."moderation_action",
-    "group_key" "text",
-    "is_required" boolean DEFAULT false NOT NULL,
-    "read_at" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "statement_id" "uuid",
-    "appeal_id" "uuid",
-    "mail_thread_id" "uuid",
-    "space_id" "uuid",
-    "change_request_id" "uuid",
-    "story_revision_id" "uuid",
-    "data_request_id" "uuid",
-    "landing_page_id" "uuid",
-    "writer_rank" "public"."writer_rank",
-    "live_session_id" "uuid",
-    "forum_thread_id" "uuid",
-    "profile_change_id" "uuid"
-);
-
-
-ALTER TABLE "public"."notifications" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."notifications" IS 'kind: user_action
-In-app notifications, one row per person told (S1-E7-01). Read through my_notifications(), which answers usernames, never user IDs.';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."statement_id" IS 'The statement of reasons a decision links to (S1-E10-04).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."appeal_id" IS 'The appeal an appeal_decided notification is about (S1-E10-07).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."mail_thread_id" IS 'The thread a moderator_mail_reply notification is about (S1-E10-11).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."space_id" IS 'The space a join request or approval is about (FORUMS-2c).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."change_request_id" IS 'The change request a notification is about (S1-E8-08).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."story_revision_id" IS 'For story_changed_by_staff: the staff change the writer is told about (S1-E11-08 criterion 4).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."data_request_id" IS 'The data request a notice is about (S1-E11-09).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."landing_page_id" IS 'The landing page an "entries are open" notification is about (S1-E11-14).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."writer_rank" IS 'For rank_reached: the rank the writer reached (IDEAS-3a).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."live_session_id" IS 'The live session a live_session_soon notification is about (GAPS-12h).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."forum_thread_id" IS 'The followed forum thread a forum_reply notification is about (GAPS-16a).';
-
-
-
-COMMENT ON COLUMN "public"."notifications"."profile_change_id" IS 'The staff change to account details a profile_changed_by_staff notice is about (ADMIN-EDIT).';
 
 
 
@@ -53868,6 +55064,10 @@ begin
   end if;
   if target.kind = 'moderation_decision' then
     return true;
+  end if;
+  -- Step 1b: a shared chapter and its answers have rules of their own (S1-E3-24).
+  if target.kind in ('first_reader_invited', 'first_reader_answered') then
+    return public.first_reader_note_is_shown(target);
   end if;
   -- Step 2: a row is left out only when everyone in it is now blocked either way; in a grouped row
   -- the others stay, and notification_json() leaves the blocked person out.
@@ -53981,11 +55181,12 @@ CREATE OR REPLACE FUNCTION "public"."notification_json"("target" "public"."notif
           'display_name', public.display_name(profiles.handle, profiles.pen_name)) order by actor.position)
       from (select listed.id, listed.position
             from unnest(target.actor_user_ids) with ordinality as listed(id, position)
-            where not public.is_blocked_with(listed.id)
+            -- S1-E3-24: a closed share names the other person whatever the reason, so nobody learns of a block.
+            where target.first_reader_item_id is not null or not public.is_blocked_with(listed.id)
             order by listed.position limit 2) as actor
       join public.profiles on profiles.id = actor.id), '[]'::jsonb),
     'actor_count', target.actor_count - (select count(*)::integer from unnest(target.actor_user_ids) as listed(id)
-      where public.is_blocked_with(listed.id)),
+      where target.first_reader_item_id is null and public.is_blocked_with(listed.id)),
     -- ADMIN-2b3: the title as the recipient may see it (S1-E11-08).
     'story', (select jsonb_build_object('slug', stories.slug, 'title', (public.story_as_shown(stories)).title)
               from public.stories where stories.id = target.story_id),
@@ -54082,6 +55283,8 @@ CREATE OR REPLACE FUNCTION "public"."notification_json"("target" "public"."notif
     -- ADMIN-EDIT: the account detail staff changed, and why.
     'profile_change', case when target.kind = 'profile_changed_by_staff'
                         then public.notification_profile_change_json(target.profile_change_id) end,
+    -- S1-E3-24: a chapter shared before it is published, or the answers to it.
+    'first_reader', public.first_reader_note_json(target),
     'is_required', target.is_required,
     'is_read', target.read_at is not null,
     'at', target.updated_at);
@@ -54175,7 +55378,7 @@ begin
   -- the alert that staff opened an uploaded picture (ADMIN-2e2a).
   insert into public.notifications (user_id, kind, actor_user_ids, actor_count, story_id, chapter_id,
     comment_id, case_id, decision, statement_id, appeal_id, mail_thread_id, space_id, change_request_id,
-    story_revision_id, data_request_id, landing_page_id, live_session_id, forum_thread_id, group_key, is_required)
+    story_revision_id, data_request_id, landing_page_id, live_session_id, forum_thread_id, first_reader_item_id, group_key, is_required)
   values (recipient_id, notification_kind,
     case when actor_id is null then '{}'::uuid[] else array[actor_id] end,
     case when actor_id is null then 0 else 1 end,
@@ -54185,7 +55388,7 @@ begin
     (about ->> 'space_id')::uuid, (about ->> 'change_request_id')::uuid,
     (about ->> 'story_revision_id')::uuid, (about ->> 'data_request_id')::uuid,
     (about ->> 'landing_page_id')::uuid, (about ->> 'live_session_id')::uuid,
-    (about ->> 'forum_thread_id')::uuid, notify.group_key,
+    (about ->> 'forum_thread_id')::uuid, (about ->> 'first_reader_item_id')::uuid, notify.group_key,
     notification_kind in ('moderation_decision', 'appeal_decided', 'customisation_change_requested',
                           'story_changed_by_staff', 'data_request_confirm',
                           'data_request_extended', 'data_request_copy_ready', 'picture_opened_by_staff'));
@@ -54342,6 +55545,27 @@ ALTER FUNCTION "public"."notify_comment_reaction"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."notify_comment_reaction"() IS 'Internal trigger: a new reaction notifies the comment''s author, grouped within an hour (S1-E7-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."notify_first_reader"("target" "public"."first_readers") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.notifications
+  where notifications.user_id = target.reader_user_id and notifications.kind = 'first_reader_invited'
+    and notifications.first_reader_item_id = target.id;
+  perform public.notify(target.reader_user_id, 'first_reader_invited', target.user_id,
+    jsonb_build_object('story_id', target.story_id, 'first_reader_item_id', target.id));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."notify_first_reader"("target" "public"."first_readers") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."notify_first_reader"("target" "public"."first_readers") IS 'Internal: the notification that a chapter waits for this first reader (S1-E3-24).';
 
 
 
@@ -58820,6 +60044,63 @@ COMMENT ON FUNCTION "public"."purge_expired_exports"() IS 'Job: deletes expired 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_first_readers"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  cutoff constant timestamptz := now() - public.first_reader_report_time();
+  removed_now integer;
+  removed_count integer := 0;
+begin
+  -- Step 1: end what is over but still marked as live.
+  perform public.close_parted_first_readers();
+  perform public.end_first_reader_share(copies.chapter_id) from public.first_reader_copies as copies
+  where copies.ended_at is null and (public.account_state(copies.user_id) in ('deleted', 'banned')
+    or not exists (select 1 from public.chapters where chapters.id = copies.chapter_id));
+  -- Step 2: the copies.
+  update public.first_reader_copies as copies
+  set body = '', chapter_title = '', questions = array['', '', ''], text_removed_at = now()
+  where copies.ended_at < cutoff and copies.text_removed_at is null
+    and public.is_moderated_away('shared_draft', copies.id)
+    and not public.content_is_held_for_moderation('shared_draft', copies.id);
+  delete from public.first_reader_copies as copies
+  where copies.ended_at < cutoff and not public.content_is_held_for_moderation('shared_draft', copies.id)
+    and (not public.is_moderated_away('shared_draft', copies.id)
+         or exists (select 1 from public.profiles where profiles.id = copies.user_id and profiles.deleted_at < cutoff)
+         or not exists (select 1 from public.chapters where chapters.id = copies.chapter_id));
+  get diagnostics removed_now = row_count;
+  removed_count := removed_count + removed_now;
+  -- Step 3: the answers.
+  delete from public.first_reader_answers as answers
+  where public.first_reader_answer_gone_at(answers) < cutoff and not public.first_reader_answers_are_held(answers.sent_id);
+  get diagnostics removed_now = row_count;
+  removed_count := removed_count + removed_now;
+  -- Step 4: the lists.
+  delete from public.first_readers as readers
+  where readers.removed_at < now() - interval '30 days'
+    and ((readers.declined_at is null and readers.closed_at is null)
+         or not exists (select 1 from public.first_reader_copies as copies
+                        where copies.chapter_id = readers.chapter_id and copies.ended_at is null));
+  get diagnostics removed_now = row_count;
+  removed_count := removed_count + removed_now;
+  -- Step 5: notifications with nothing behind them.
+  delete from public.notifications
+  where notifications.first_reader_item_id is not null
+    and not exists (select 1 from public.first_readers as readers where readers.id = notifications.first_reader_item_id)
+    and not exists (select 1 from public.first_reader_answers as answers where answers.sent_id = notifications.first_reader_item_id);
+  return removed_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_first_readers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_first_readers"() IS 'Nightly: deletes ended copies, deleted answers and old lists of first readers (S1-E3-24, docs/retention.md).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_kept_case_texts"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -60039,6 +61320,43 @@ ALTER FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") 
 
 
 COMMENT ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") IS 'May the caller see a story with this rating; the one rule every reader path uses. 18+ needs a date of birth of 18 or over, and the age check in the age_check_countries (S1-E3-06, S1-E10-16, rule 18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."rating_allows_person"("person_id" "uuid", "wanted" "public"."story_rating") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  band public.age_band := public.age_band_of(person_id);
+  person public.profiles;
+begin
+  -- Step 1: the age group. Someone whose age isn't known gets only what is for everyone.
+  if wanted = 'all_ages' then
+    return true;
+  end if;
+  if band = 'unknown' or not public.rating_fits_band(wanted, band) then
+    return false;
+  end if;
+  if wanted <> '18_plus' or public.is_feature_enabled('adults_only') then
+    return true;
+  end if;
+  -- Step 2: Adult also needs a full date of birth, and the age check where the law asks for it
+  -- (the same rules as rating_allows(); S1-E10-16).
+  select * into person from public.profiles where profiles.id = person_id;
+  if person.birth_date is null or person.age_check_result in ('13_or_over', 'failed') then
+    return false;
+  end if;
+  return person.age_check_result = '18_or_over'
+    or not coalesce(public.setting_value('age_check_countries'), '[]'::jsonb) ? upper(coalesce(person.country_code, ''));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."rating_allows_person"("person_id" "uuid", "wanted" "public"."story_rating") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."rating_allows_person"("person_id" "uuid", "wanted" "public"."story_rating") IS 'Internal: whether this person is old enough for this rating (S1-E3-24); rating_allows() answers for the caller.';
 
 
 
@@ -63208,6 +64526,32 @@ COMMENT ON FUNCTION "public"."remove_character_picture"("character_id" "uuid") I
 
 
 
+CREATE OR REPLACE FUNCTION "public"."remove_first_reader"("reader_row_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed public.first_readers;
+begin
+  update public.first_readers as readers set removed_at = now()
+  where readers.id = reader_row_id and readers.user_id = (select auth.uid()) and readers.removed_at is null
+  returning * into removed;
+  if removed.id is not null and not exists (
+      select 1 from public.first_readers as readers
+      where readers.chapter_id = removed.chapter_id and readers.removed_at is null and readers.closed_at is null) then
+    perform public.end_first_reader_share(removed.chapter_id);
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."remove_first_reader"("reader_row_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."remove_first_reader"("reader_row_id" "uuid") IS 'Removes a first reader from the caller''s own chapter (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."remove_my_quote_card_picture"() RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -63862,6 +65206,33 @@ COMMENT ON FUNCTION "public"."report_client_error"("error_name" "text", "error_m
 
 
 
+CREATE OR REPLACE FUNCTION "public"."report_closes_first_reader"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  reported_chapter_id uuid;
+begin
+  if new.item_type = 'shared_draft' then
+    select copies.chapter_id into reported_chapter_id from public.first_reader_copies as copies where copies.id = new.item_id;
+  else
+    select answers.chapter_id into reported_chapter_id from public.first_reader_answers as answers where answers.id = new.item_id;
+  end if;
+  update public.first_readers as readers set closed_at = now()
+  where readers.chapter_id = reported_chapter_id and readers.closed_at is null and readers.removed_at is null
+    and readers.reader_user_id in (new.user_id, new.reported_user_id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."report_closes_first_reader"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."report_closes_first_reader"() IS 'Trigger: a report about a shared draft or an answer closes the chapter between those two people (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."report_item"("item_type" "public"."reportable_type", "item_reference" "text", "reason" "public"."report_reason", "details" "text" DEFAULT NULL::"text", "copy_details" "jsonb" DEFAULT NULL::"jsonb") RETURNS TABLE("report_reference" "text", "received_at" timestamp with time zone)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -64180,6 +65551,20 @@ begin
         select series.id, series.user_id from public.story_series as series
         where is_row_id and series.id = item_reference::uuid
           and (public.public_series(series.slug) ->> 'outcome') = 'ok';
+    -- S1-E3-24: a shared draft only for a reader who pressed Read, while they have it and for 14 days
+    -- after; for anyone else it doesn't exist.
+    when 'shared_draft' then
+      return query
+        select copies.id, copies.user_id from public.first_reader_copies as copies
+        where is_row_id and copies.id = item_reference::uuid
+          and public.first_reader_may_report_copy((select auth.uid()), copies);
+    -- S1-E3-24: an answer only for the writer it was sent to, for 14 days after it was deleted too.
+    when 'first_reader_answer' then
+      return query
+        select answers.id, answers.user_id from public.first_reader_answers as answers
+        where is_row_id and answers.id = item_reference::uuid
+          and answers.writer_user_id = (select auth.uid())
+          and public.first_reader_answer_state(answers) in ('shown', 'deleted');
   end case;
   if not found then
     raise exception 'There is no such % to report.', item_type using errcode = 'check_violation';
@@ -64304,6 +65689,14 @@ begin
       select format('Series "%s"', series.name) into summary
       from public.story_series as series
       where series.id = item_id;
+    -- S1-E3-24: a draft that readers got before it was published, and an answer to one of its questions.
+    when 'shared_draft' then
+      select format('Shared draft: chapter %s of %s', copies.chapter_place ->> 'position', copies.story_title)
+        into summary from public.first_reader_copies as copies where copies.id = item_id;
+    when 'first_reader_answer' then
+      select format('Answer about chapter %s of %s: %s', answers.chapter_place ->> 'position', answers.story_title,
+          case when char_length(answers.body) > 80 then left(answers.body, 80) || '…' else answers.body end)
+        into summary from public.first_reader_answers as answers where answers.id = item_id;
   end case;
   return coalesce(summary, '(gone)');
 end;
@@ -66714,6 +68107,7 @@ begin
     'purge_abuse_image_evidence', 'purge_old_moderation_records', 'purge_kept_case_texts',
     'purge_old_data_requests',
     'blank_old_scrambled_ips', 'purge_old_reading_minutes', 'purge_class_points',
+    'purge_first_readers',
     'purge_old_staff_recent_records']
   loop
     execute format('select public.%I()', job_name) into removed_count;
@@ -69010,6 +70404,58 @@ ALTER FUNCTION "public"."send_finished_thanks"("story_slug" "text") OWNER TO "po
 
 
 COMMENT ON FUNCTION "public"."send_finished_thanks"("story_slug" "text") IS 'Tells a story''s writer, in fixed words, that the caller finished it; once per story (IDEAS-1c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."send_first_reader_answers"("item_id" "uuid", "read_copy_id" "uuid", "answers" "text"[]) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  item public.first_readers;
+  copy public.first_reader_copies;
+  sending_id uuid := gen_random_uuid();
+begin
+  -- Step 1: the check at this moment.
+  select * into item from public.first_readers as readers
+  where readers.id = item_id and readers.reader_user_id = (select auth.uid()) for update;
+  select * into copy from public.first_reader_copies as copies
+  where copies.id = read_copy_id and copies.chapter_id = item.chapter_id;
+  if item.agreed_at is null or public.first_reader_access(item) <> 'ok'
+     or copy.id is null or not public.rating_allows(copy.rating)
+     or not public.first_reader_may_report_copy(item.reader_user_id, copy)
+     or not public.may_keep_writing(item.reader_user_id, item.user_id) then
+    raise exception 'This chapter is closed.' using errcode = 'check_violation', hint = 'first_readers:closed';
+  end if;
+  -- Step 2: once for each copy, also when the answers were deleted.
+  if item.answered_copy_id = copy.id or exists (
+      select 1 from public.first_reader_answers as sent where sent.copy_id = copy.id and sent.user_id = item.reader_user_id) then
+    raise exception 'These answers are sent already.' using errcode = 'check_violation', hint = 'first_readers:answered';
+  end if;
+  -- Step 3: a row for each written answer, at most 1,000 characters.
+  insert into public.first_reader_answers (user_id, writer_user_id, story_id, chapter_id, story_title, chapter_place,
+    copy_id, first_reader_id, sent_id, question_number, question, body)
+  select item.reader_user_id, item.user_id, copy.story_id, copy.chapter_id, copy.story_title, copy.chapter_place,
+    copy.id, item.id, sending_id, written.position, copy.questions[written.position], written.words
+  from (select given.position, public.clean_first_reader_words(given.words, 1000, true) as words
+        from unnest(answers[1:3]) with ordinality as given (words, position)) as written
+  where written.words <> '';
+  if not found then
+    raise exception 'Write at least one answer.' using errcode = 'check_violation', hint = 'first_readers:empty';
+  end if;
+  update public.first_readers set answered_at = now(), answered_copy_id = copy.id where first_readers.id = item.id;
+  -- Step 4: the writer hears of it, without the words.
+  perform public.notify(item.user_id, 'first_reader_answered', item.reader_user_id,
+    jsonb_build_object('story_id', item.story_id, 'first_reader_item_id', sending_id));
+  return public.first_reader_item(item_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."send_first_reader_answers"("item_id" "uuid", "read_copy_id" "uuid", "answers" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."send_first_reader_answers"("item_id" "uuid", "read_copy_id" "uuid", "answers" "text"[]) IS 'Sends the caller''s answers to the writer of a chapter shared with them, once for each copy (S1-E3-24).';
 
 
 
@@ -72790,6 +74236,48 @@ COMMENT ON FUNCTION "public"."share_options"("story_slug" "text", "chapter_code"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."share_with_first_readers"("chapter_code" "text", "people" "text"[], "questions" "text"[]) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  chapter public.chapters := public.first_reader_chapter(chapter_code);
+  clean_questions text[];
+  copy public.first_reader_copies;
+  reader public.first_readers;
+begin
+  -- Step 1: three questions of at most 200 characters.
+  select array_agg(public.clean_first_reader_words(asked.words, 200, false) order by asked.position) into clean_questions
+  from unnest(questions) with ordinality as asked (words, position);
+  if coalesce(cardinality(clean_questions), 0) <> 3 or '' = any (clean_questions) then
+    raise exception 'Write three questions.' using errcode = 'check_violation', hint = 'first_readers:question';
+  end if;
+  -- Step 2: the people who read already hear of the new version, once they have agreed.
+  perform public.close_parted_first_readers(chapter.id);
+  copy := public.make_first_reader_copy(chapter, clean_questions);
+  for reader in select * from public.first_readers as readers
+                where readers.chapter_id = chapter.id and readers.removed_at is null and readers.closed_at is null
+                  and readers.agreed_at is not null loop
+    perform public.notify_first_reader(reader);
+  end loop;
+  -- Step 3: the new people.
+  perform public.add_first_reader_rows(chapter, copy.rating, people);
+  if not exists (select 1 from public.first_readers as readers
+                 where readers.chapter_id = chapter.id and readers.removed_at is null and readers.closed_at is null) then
+    raise exception 'Add at least one person.' using errcode = 'check_violation', hint = 'first_readers:nobody';
+  end if;
+  return public.first_readers_page(chapter_code);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."share_with_first_readers"("chapter_code" "text", "people" "text"[], "questions" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."share_with_first_readers"("chapter_code" "text", "people" "text"[], "questions" "text"[]) IS 'Shares the caller''s draft chapter, or its new version, with first readers (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."shareable_chapter"("story_slug" "text", "chapter_code" "text") RETURNS TABLE("chapter_id" "uuid", "writer_id" "uuid", "quote_cards_enabled" boolean)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -72841,6 +74329,29 @@ ALTER FUNCTION "public"."shared_block"("block_text" "text", "story" "public"."st
 
 
 COMMENT ON FUNCTION "public"."shared_block"("block_text" "text", "story" "public"."stories", "target_chapter_id" "uuid") IS 'Internal: one block of a shared passage as a preview may show it (S1-E4-11).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."shared_draft_content"("copy_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('title', copies.chapter_title, 'story', copies.story_title,
+    'chapter_position', (copies.chapter_place ->> 'position')::integer, 'text', copies.body,
+    'questions', to_jsonb(copies.questions), 'rating', copies.rating, 'shared_at', copies.created_at,
+    'ended_at', copies.ended_at,
+    'people_count', (select count(*) from public.first_readers as readers
+      where readers.chapter_id = copies.chapter_id
+        and readers.created_at <= coalesce(copies.ended_at, 'infinity')
+        and coalesce(readers.removed_at, 'infinity') >= copies.created_at))
+  from public.first_reader_copies as copies where copies.id = copy_id;
+$$;
+
+
+ALTER FUNCTION "public"."shared_draft_content"("copy_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."shared_draft_content"("copy_id" "uuid") IS 'Internal: a reported first reader copy as staff see it (S1-E3-24).';
 
 
 
@@ -76923,6 +78434,26 @@ COMMENT ON FUNCTION "public"."stop_deletion_of_lifted_ban"() IS 'Trigger: a lift
 
 
 
+CREATE OR REPLACE FUNCTION "public"."stop_first_readers"("chapter_code" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Works for a paused account too: stopping is always possible.
+  perform public.end_first_reader_share(chapters.id) from public.chapters
+  where chapters.code = chapter_code and chapters.user_id = (select auth.uid());
+  return public.first_readers_page(chapter_code);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."stop_first_readers"("chapter_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stop_first_readers"("chapter_code" "text") IS 'Stops sharing one of the caller''s own chapters with first readers (S1-E3-24).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."stop_reading_habit"() RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -78090,6 +79621,25 @@ ALTER FUNCTION "public"."story_editions_json"("story" "public"."stories", "sourc
 
 
 COMMENT ON FUNCTION "public"."story_editions_json"("story" "public"."stories", "source_chapter_id" "uuid") IS 'Internal: the languages a story can be read in, for the Read in switch; empty unless there are at least two (TRANSLATE-1a; Robert, 16 Nov 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_ends_first_reader_shares"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.end_first_reader_share(copies.chapter_id) from public.first_reader_copies as copies
+  where copies.user_id = new.user_id and copies.story_id = new.id and copies.ended_at is null;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_ends_first_reader_shares"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_ends_first_reader_shares"() IS 'Trigger: the chapters of a deleted story are no longer shared with first readers (S1-E3-24).';
 
 
 
@@ -91844,6 +93394,26 @@ ALTER TABLE ONLY "public"."finished_thanks"
 
 
 
+ALTER TABLE ONLY "public"."first_reader_answers"
+    ADD CONSTRAINT "first_reader_answers_once" UNIQUE ("sent_id", "question_number");
+
+
+
+ALTER TABLE ONLY "public"."first_reader_answers"
+    ADD CONSTRAINT "first_reader_answers_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."first_reader_copies"
+    ADD CONSTRAINT "first_reader_copies_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."first_readers"
+    ADD CONSTRAINT "first_readers_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."follows_series"
     ADD CONSTRAINT "follows_series_one_per_pair" UNIQUE ("user_id", "series_id");
 
@@ -93673,6 +95243,50 @@ CREATE INDEX "finished_thanks_story_id_fk_idx" ON "public"."finished_thanks" USI
 
 
 
+CREATE INDEX "first_reader_answers_chapter" ON "public"."first_reader_answers" USING "btree" ("chapter_id");
+
+
+
+CREATE INDEX "first_reader_answers_reader" ON "public"."first_reader_answers" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "first_reader_answers_row" ON "public"."first_reader_answers" USING "btree" ("first_reader_id");
+
+
+
+CREATE INDEX "first_reader_answers_writer" ON "public"."first_reader_answers" USING "btree" ("writer_user_id");
+
+
+
+CREATE INDEX "first_reader_copies_chapter" ON "public"."first_reader_copies" USING "btree" ("chapter_id", "created_at" DESC);
+
+
+
+CREATE UNIQUE INDEX "first_reader_copies_one_live" ON "public"."first_reader_copies" USING "btree" ("chapter_id") WHERE ("ended_at" IS NULL);
+
+
+
+CREATE INDEX "first_reader_copies_writer" ON "public"."first_reader_copies" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "first_readers_chapter" ON "public"."first_readers" USING "btree" ("chapter_id");
+
+
+
+CREATE UNIQUE INDEX "first_readers_once_a_chapter" ON "public"."first_readers" USING "btree" ("chapter_id", "reader_user_id") WHERE (("removed_at" IS NULL) AND ("closed_at" IS NULL));
+
+
+
+CREATE INDEX "first_readers_reader" ON "public"."first_readers" USING "btree" ("reader_user_id");
+
+
+
+CREATE INDEX "first_readers_writer" ON "public"."first_readers" USING "btree" ("user_id", "created_at" DESC);
+
+
+
 CREATE INDEX "follows_series_series_id" ON "public"."follows_series" USING "btree" ("series_id");
 
 
@@ -94873,6 +96487,10 @@ CREATE OR REPLACE TRIGGER "banned_account_copy_links_set_updated_at" BEFORE UPDA
 
 
 
+CREATE OR REPLACE TRIGGER "blocks_close_first_readers" AFTER INSERT ON "public"."blocks" FOR EACH ROW EXECUTE FUNCTION "public"."block_closes_first_readers"();
+
+
+
 CREATE OR REPLACE TRIGGER "blocks_set_updated_at" BEFORE UPDATE ON "public"."blocks" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -94986,6 +96604,10 @@ CREATE OR REPLACE TRIGGER "chapter_scenes_set_updated_at" BEFORE UPDATE ON "publ
 
 
 CREATE OR REPLACE TRIGGER "chapters_count_writing_day" AFTER INSERT OR UPDATE OF "word_count" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."count_writing_day"();
+
+
+
+CREATE OR REPLACE TRIGGER "chapters_end_first_reader_share" AFTER UPDATE OF "status", "deleted_at" ON "public"."chapters" FOR EACH ROW WHEN (((("new"."status" = 'published'::"public"."chapter_status") AND ("old"."status" IS DISTINCT FROM "new"."status")) OR (("new"."deleted_at" IS NOT NULL) AND ("old"."deleted_at" IS NULL)))) EXECUTE FUNCTION "public"."chapter_ends_first_reader_share"();
 
 
 
@@ -95270,6 +96892,26 @@ CREATE OR REPLACE TRIGGER "feature_flags_set_updated_at" BEFORE UPDATE ON "publi
 
 
 CREATE OR REPLACE TRIGGER "finished_thanks_set_updated_at" BEFORE UPDATE ON "public"."finished_thanks" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "first_reader_answers_refuse_user_id_change" BEFORE UPDATE ON "public"."first_reader_answers" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "first_reader_answers_set_updated_at" BEFORE UPDATE ON "public"."first_reader_answers" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "first_reader_copies_refuse_user_id_change" BEFORE UPDATE ON "public"."first_reader_copies" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "first_reader_copies_set_updated_at" BEFORE UPDATE ON "public"."first_reader_copies" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "first_readers_set_updated_at" BEFORE UPDATE ON "public"."first_readers" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -95569,6 +97211,10 @@ CREATE OR REPLACE TRIGGER "messages_set_updated_at" BEFORE UPDATE ON "public"."m
 
 
 
+CREATE OR REPLACE TRIGGER "moderated_items_end_first_reader_share" AFTER INSERT ON "public"."moderated_items" FOR EACH ROW WHEN ((("new"."item_type" = ANY (ARRAY['shared_draft'::"public"."reportable_type", 'chapter'::"public"."reportable_type", 'story'::"public"."reportable_type"])) AND ("new"."restored_at" IS NULL))) EXECUTE FUNCTION "public"."moderation_ends_first_reader_share"();
+
+
+
 CREATE OR REPLACE TRIGGER "moderated_items_keep_abuse_image_removed" BEFORE UPDATE OF "restored_at" ON "public"."moderated_items" FOR EACH ROW WHEN ((("new"."item_type" = 'picture'::"public"."reportable_type") AND ("old"."state" = 'removed'::"public"."moderated_state") AND ("old"."restored_at" IS NULL) AND ("new"."restored_at" IS NOT NULL))) EXECUTE FUNCTION "public"."keep_abuse_image_removed"();
 
 
@@ -95782,6 +97428,10 @@ CREATE OR REPLACE TRIGGER "report_detail_requests_set_updated_at" BEFORE UPDATE 
 
 
 CREATE OR REPLACE TRIGGER "report_reason_tiers_set_updated_at" BEFORE UPDATE ON "public"."report_reason_tiers" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "reports_close_first_reader" AFTER INSERT ON "public"."reports" FOR EACH ROW WHEN (("new"."item_type" = ANY (ARRAY['shared_draft'::"public"."reportable_type", 'first_reader_answer'::"public"."reportable_type"]))) EXECUTE FUNCTION "public"."report_closes_first_reader"();
 
 
 
@@ -96010,6 +97660,10 @@ CREATE OR REPLACE TRIGGER "stories_editions_follow_cover_look" AFTER UPDATE OF "
 
 
 CREATE OR REPLACE TRIGGER "stories_editions_follow_first" AFTER UPDATE ON "public"."stories" FOR EACH ROW WHEN (("new"."edition_of_story_id" IS NULL)) EXECUTE FUNCTION "public"."stories_editions_follow_first"();
+
+
+
+CREATE OR REPLACE TRIGGER "stories_end_first_reader_shares" AFTER UPDATE OF "deleted_at" ON "public"."stories" FOR EACH ROW WHEN ((("new"."deleted_at" IS NOT NULL) AND ("old"."deleted_at" IS NULL))) EXECUTE FUNCTION "public"."story_ends_first_reader_shares"();
 
 
 
@@ -97300,6 +98954,31 @@ ALTER TABLE ONLY "public"."finished_thanks"
 
 ALTER TABLE ONLY "public"."finished_thanks"
     ADD CONSTRAINT "finished_thanks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."first_reader_answers"
+    ADD CONSTRAINT "first_reader_answers_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."first_reader_answers"
+    ADD CONSTRAINT "first_reader_answers_writer_user_id_fkey" FOREIGN KEY ("writer_user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."first_reader_copies"
+    ADD CONSTRAINT "first_reader_copies_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."first_readers"
+    ADD CONSTRAINT "first_readers_reader_user_id_fkey" FOREIGN KEY ("reader_user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."first_readers"
+    ADD CONSTRAINT "first_readers_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
 
 
 
@@ -99784,6 +101463,39 @@ COMMENT ON POLICY "finished_thanks_select_own" ON "public"."finished_thanks" IS 
 
 
 
+ALTER TABLE "public"."first_reader_answers" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "first_reader_answers_no_client" ON "public"."first_reader_answers" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "first_reader_answers_no_client" ON "public"."first_reader_answers" IS 'Allows nobody: every look goes through a function that leaves out deleted answers (S1-E3-24).';
+
+
+
+ALTER TABLE "public"."first_reader_copies" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "first_reader_copies_no_client" ON "public"."first_reader_copies" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "first_reader_copies_no_client" ON "public"."first_reader_copies" IS 'Allows nobody: every look goes through a function that checks who may read now (S1-E3-24).';
+
+
+
+ALTER TABLE "public"."first_readers" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "first_readers_no_client" ON "public"."first_readers" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "first_readers_no_client" ON "public"."first_readers" IS 'Allows nobody: the writer must not see who pressed Read or No thanks (S1-E3-24; Vera, 28 Dec 2026).';
+
+
+
 ALTER TABLE "public"."follows_series" ENABLE ROW LEVEL SECURITY;
 
 
@@ -101774,6 +103486,24 @@ REVOKE ALL ON FUNCTION "public"."add_email_to_support_ticket"("ticket" "public".
 
 
 
+REVOKE ALL ON FUNCTION "public"."add_first_reader"("chapter_code" "text", "wanted_handle" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."add_first_reader"("chapter_code" "text", "wanted_handle" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_kinds"() FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapters" TO "service_role";
+GRANT SELECT ON TABLE "public"."chapters" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."add_marketing_detail"("story_slug" "text", "detail_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."add_marketing_detail"("story_slug" "text", "detail_name" "text") TO "authenticated";
 
@@ -103440,15 +105170,6 @@ GRANT ALL ON FUNCTION "public"."admin_support_view_counts"() TO "authenticated";
 
 
 
-REVOKE ALL ON FUNCTION "public"."chapter_kinds"() FROM PUBLIC;
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapters" TO "service_role";
-GRANT SELECT ON TABLE "public"."chapters" TO "authenticated";
-
-
-
 REVOKE ALL ON FUNCTION "public"."admin_swap_chapter_words"("chapter_row" "public"."chapters", "starts_at" integer, "original" "text", "replacement" "text") FROM PUBLIC;
 
 
@@ -103765,6 +105486,11 @@ GRANT ALL ON FUNCTION "public"."answer_data_request"("request_reference" "text",
 REVOKE ALL ON FUNCTION "public"."answer_data_request_parent"("token" "text", "is_ours" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."answer_data_request_parent"("token" "text", "is_ours" boolean) TO "anon";
 GRANT ALL ON FUNCTION "public"."answer_data_request_parent"("token" "text", "is_ours" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."answer_first_reader_request"("item_id" "uuid", "should_read" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."answer_first_reader_request"("item_id" "uuid", "should_read" boolean) TO "authenticated";
 
 
 
@@ -104157,6 +105883,10 @@ REVOKE ALL ON FUNCTION "public"."birth_date_problem"("typed_date" "date") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."blank_old_scrambled_ips"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."block_closes_first_readers"() FROM PUBLIC;
 
 
 
@@ -104553,6 +106283,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_embed_references"("body" "text") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."chapter_embed_states"("body" "text", "owner_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_ends_first_reader_share"() FROM PUBLIC;
 
 
 
@@ -105245,6 +106979,10 @@ REVOKE ALL ON FUNCTION "public"."clean_country_codes"("codes" "text"[]) FROM PUB
 
 
 
+REVOKE ALL ON FUNCTION "public"."clean_first_reader_words"("words" "text", "longest" integer, "keeps_lines" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."clean_genre_slugs"("wanted" "text"[]) FROM PUBLIC;
 
 
@@ -105287,6 +107025,10 @@ GRANT ALL ON FUNCTION "public"."clear_my_sign_in_failures"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."close_account_first_readers"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."close_account_for_abuse_image"("found_case" "public"."cases", "note_text" "text", "account_message" "text") FROM PUBLIC;
 
 
@@ -105309,6 +107051,10 @@ REVOKE ALL ON FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") F
 
 REVOKE ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."close_parted_first_readers"("only_chapter_id" "uuid") FROM PUBLIC;
 
 
 
@@ -105947,6 +107693,10 @@ REVOKE ALL ON FUNCTION "public"."delete_account_data"("target_user_id" "uuid") F
 
 
 
+REVOKE ALL ON FUNCTION "public"."delete_account_first_readers"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -106013,6 +107763,11 @@ GRANT ALL ON FUNCTION "public"."delete_criteria_template"("target_template_id" "
 
 
 REVOKE ALL ON FUNCTION "public"."delete_ended_ban_records"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."delete_first_reader_answer"("answer_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."delete_first_reader_answer"("answer_id" "uuid") TO "authenticated";
 
 
 
@@ -106201,6 +107956,10 @@ REVOKE ALL ON FUNCTION "public"."end_comment_pauses"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."end_first_reader_share"("target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."end_live_class_invites"("target_space_id" "uuid") FROM PUBLIC;
 
 
@@ -106271,6 +108030,14 @@ GRANT ALL ON FUNCTION "public"."export_download_allowed"("object_name" "text") T
 
 
 REVOKE ALL ON FUNCTION "public"."export_file_extension"("kind" "public"."export_kind", "story_id" "uuid", "choices" boolean[], "document_format" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."export_first_reader_answers_of"("owner_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."export_first_readers_of"("owner_id" "uuid") FROM PUBLIC;
 
 
 
@@ -106409,6 +108176,126 @@ REVOKE ALL ON FUNCTION "public"."first_other_book"("target_series_id" "uuid", "l
 
 
 REVOKE ALL ON FUNCTION "public"."first_outside_comment_at"("target_chapter" "uuid", "writer_id" "uuid") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."first_readers" TO "service_role";
+GRANT SELECT ON TABLE "public"."first_readers" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_access"("target" "public"."first_readers") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_answer_content"("answer_id" "uuid") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."first_reader_answers" TO "service_role";
+GRANT SELECT ON TABLE "public"."first_reader_answers" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_answer_gone_at"("answer" "public"."first_reader_answers") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_answer_state"("answer" "public"."first_reader_answers") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_answers_are_held"("answers_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_answers_received"("answers_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."first_reader_answers_received"("answers_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_chapter"("chapter_code" "text") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."first_reader_copies" TO "service_role";
+GRANT SELECT ON TABLE "public"."first_reader_copies" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_copy_json"("copy" "public"."first_reader_copies") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_draft"("target" "public"."chapters") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_item"("item_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."first_reader_item"("item_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_may_report_copy"("reader_id" "uuid", "copy" "public"."first_reader_copies") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."notifications" TO "service_role";
+GRANT SELECT ON TABLE "public"."notifications" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_note_is_shown"("target" "public"."notifications") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_note_json"("target" "public"."notifications") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_own_answers"("reader_row_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_people"("target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_person"("chapter_code" "text", "wanted_handle" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."first_reader_person"("chapter_code" "text", "wanted_handle" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_published_chapter"("target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_report_time"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_share_problem"("target" "public"."chapters") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_text"("draft_body" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_readers_are_apart"("writer_id" "uuid", "reader_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_readers_page"("chapter_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."first_readers_page"("chapter_code" "text") TO "authenticated";
 
 
 
@@ -107613,6 +109500,11 @@ GRANT ALL ON FUNCTION "public"."leave_class_competition"("target_competition_id"
 
 
 
+REVOKE ALL ON FUNCTION "public"."leave_first_readers"("item_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."leave_first_readers"("item_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."leave_space"("slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."leave_space"("slug" "text") TO "authenticated";
 
@@ -107912,6 +109804,10 @@ GRANT ALL ON FUNCTION "public"."make_class_invite"("slug" "text", "valid_days" i
 
 
 
+REVOKE ALL ON FUNCTION "public"."make_first_reader_copy"("chapter" "public"."chapters", "questions" "text"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."make_quote_card"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."make_quote_card"("story_slug" "text", "chapter_code" "text") TO "authenticated";
 
@@ -108166,6 +110062,10 @@ REVOKE ALL ON FUNCTION "public"."moderated_items_refresh_writer_rank"() FROM PUB
 REVOKE ALL ON FUNCTION "public"."moderated_state_of"("item_type" "public"."reportable_type", "item_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."moderated_state_of"("item_type" "public"."reportable_type", "item_id" "uuid") TO "anon";
 GRANT ALL ON FUNCTION "public"."moderated_state_of"("item_type" "public"."reportable_type", "item_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."moderation_ends_first_reader_share"() FROM PUBLIC;
 
 
 
@@ -108737,11 +110637,6 @@ GRANT ALL ON FUNCTION "public"."note_safety_contact_gap"("wanted_country_code" "
 
 
 
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."notifications" TO "service_role";
-GRANT SELECT ON TABLE "public"."notifications" TO "authenticated";
-
-
-
 REVOKE ALL ON FUNCTION "public"."notification_is_shown"("target" "public"."notifications") FROM PUBLIC;
 
 
@@ -108779,6 +110674,10 @@ REVOKE ALL ON FUNCTION "public"."notify_comment_posted"("payload" "jsonb") FROM 
 
 
 REVOKE ALL ON FUNCTION "public"."notify_comment_reaction"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."notify_first_reader"("target" "public"."first_readers") FROM PUBLIC;
 
 
 
@@ -109427,6 +111326,10 @@ REVOKE ALL ON FUNCTION "public"."purge_expired_exports"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."purge_first_readers"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_kept_case_texts"() FROM PUBLIC;
 
 
@@ -109605,6 +111508,10 @@ REVOKE ALL ON FUNCTION "public"."ranking_setting"("setting_key" "text", "fallbac
 
 GRANT ALL ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") TO "anon";
 GRANT ALL ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."rating_allows_person"("person_id" "uuid", "wanted" "public"."story_rating") FROM PUBLIC;
 
 
 
@@ -109997,6 +111904,11 @@ GRANT ALL ON FUNCTION "public"."remove_character_picture"("character_id" "uuid")
 
 
 
+REVOKE ALL ON FUNCTION "public"."remove_first_reader"("reader_row_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remove_first_reader"("reader_row_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."remove_my_quote_card_picture"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."remove_my_quote_card_picture"() TO "authenticated";
 
@@ -110088,6 +112000,10 @@ GRANT ALL ON FUNCTION "public"."report_class_points"("target_chapter_id" "uuid",
 REVOKE ALL ON FUNCTION "public"."report_client_error"("error_name" "text", "error_message" "text", "route_path" "text", "app_version" "text", "browser_family" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."report_client_error"("error_name" "text", "error_message" "text", "route_path" "text", "app_version" "text", "browser_family" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."report_client_error"("error_name" "text", "error_message" "text", "route_path" "text", "app_version" "text", "browser_family" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."report_closes_first_reader"() FROM PUBLIC;
 
 
 
@@ -110731,6 +112647,11 @@ GRANT ALL ON FUNCTION "public"."send_finished_thanks"("story_slug" "text") TO "a
 
 
 
+REVOKE ALL ON FUNCTION "public"."send_first_reader_answers"("item_id" "uuid", "read_copy_id" "uuid", "answers" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."send_first_reader_answers"("item_id" "uuid", "read_copy_id" "uuid", "answers" "text"[]) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."send_landing_reminders"() FROM PUBLIC;
 
 
@@ -111220,11 +113141,20 @@ GRANT ALL ON FUNCTION "public"."share_options"("story_slug" "text", "chapter_cod
 
 
 
+REVOKE ALL ON FUNCTION "public"."share_with_first_readers"("chapter_code" "text", "people" "text"[], "questions" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."share_with_first_readers"("chapter_code" "text", "people" "text"[], "questions" "text"[]) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."shareable_chapter"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."shared_block"("block_text" "text", "story" "public"."stories", "target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."shared_draft_content"("copy_id" "uuid") FROM PUBLIC;
 
 
 
@@ -111800,6 +113730,11 @@ REVOKE ALL ON FUNCTION "public"."stop_deletion_of_lifted_ban"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."stop_first_readers"("chapter_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."stop_first_readers"("chapter_code" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."stop_reading_habit"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."stop_reading_habit"() TO "authenticated";
 
@@ -111942,6 +113877,10 @@ REVOKE ALL ON FUNCTION "public"."story_edition_json"("story" "public"."stories")
 
 
 REVOKE ALL ON FUNCTION "public"."story_editions_json"("story" "public"."stories", "source_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_ends_first_reader_shares"() FROM PUBLIC;
 
 
 

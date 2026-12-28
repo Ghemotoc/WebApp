@@ -23,7 +23,7 @@
  *
  * Flow: the publish window -> share_with_first_readers() -> a notification -> first_reader_item() ->
  * send_first_reader_answers() -> a notification -> first_reader_answers_received().
- * Tested in: supabase/tests/database/709-first-readers.test.sql.
+ * Tested in: supabase/tests/database/713-first-readers.test.sql.
  */
 
 /* ---------- 1. The switch ---------- */

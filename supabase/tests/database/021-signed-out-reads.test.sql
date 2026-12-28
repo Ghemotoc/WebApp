@@ -181,6 +181,10 @@ select results_eq(
        ('featured_picks', 0::bigint),
        ('finished_thanks', 0::bigint),
        ('follows_stories', 0::bigint),
+       -- First readers: every look goes through a function (S1-E3-24).
+       ('first_reader_answers', 0::bigint),
+       ('first_reader_copies', 0::bigint),
+       ('first_readers', 0::bigint),
        -- Who follows a series: the follower only (PREMIUM-2d).
        ('follows_series', 0::bigint),
        ('follows_users', 0::bigint),
