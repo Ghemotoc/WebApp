@@ -49,6 +49,10 @@ import {
 } from '../src/locales/sv/reading.json';
 import swedishSearchPages from '../src/locales/sv/searchPages.json';
 import swedishSeo from '../src/locales/sv/seo.json';
+import {
+  intro as swedishSpacesIntro,
+  title as swedishSpacesTitle,
+} from '../src/locales/sv/spaces.json';
 import { linkPreview as swedishLinkPreview } from '../src/locales/sv/sharedLink.json';
 import { categories as swedishCategories } from '../src/locales/sv/writing.json';
 import { signIn as norwegianSignIn, signUp as norwegianSignUp } from '../src/locales/nb/auth.json';
@@ -71,6 +75,10 @@ import {
 } from '../src/locales/nb/reading.json';
 import norwegianSearchPages from '../src/locales/nb/searchPages.json';
 import norwegianSeo from '../src/locales/nb/seo.json';
+import {
+  intro as norwegianSpacesIntro,
+  title as norwegianSpacesTitle,
+} from '../src/locales/nb/spaces.json';
 import { linkPreview as norwegianLinkPreview } from '../src/locales/nb/sharedLink.json';
 import { categories as norwegianCategories } from '../src/locales/nb/writing.json';
 import { signIn as danishSignIn, signUp as danishSignUp } from '../src/locales/da/auth.json';
@@ -93,6 +101,10 @@ import {
 } from '../src/locales/da/reading.json';
 import danishSearchPages from '../src/locales/da/searchPages.json';
 import danishSeo from '../src/locales/da/seo.json';
+import {
+  intro as danishSpacesIntro,
+  title as danishSpacesTitle,
+} from '../src/locales/da/spaces.json';
 import { linkPreview as danishLinkPreview } from '../src/locales/da/sharedLink.json';
 import { categories as danishCategories } from '../src/locales/da/writing.json';
 import { signIn as germanSignIn, signUp as germanSignUp } from '../src/locales/de/auth.json';
@@ -115,6 +127,10 @@ import {
 } from '../src/locales/de/reading.json';
 import germanSearchPages from '../src/locales/de/searchPages.json';
 import germanSeo from '../src/locales/de/seo.json';
+import {
+  intro as germanSpacesIntro,
+  title as germanSpacesTitle,
+} from '../src/locales/de/spaces.json';
 import { linkPreview as germanLinkPreview } from '../src/locales/de/sharedLink.json';
 import { categories as germanCategories } from '../src/locales/de/writing.json';
 import { signIn as frenchSignIn, signUp as frenchSignUp } from '../src/locales/fr/auth.json';
@@ -137,6 +153,10 @@ import {
 } from '../src/locales/fr/reading.json';
 import frenchSearchPages from '../src/locales/fr/searchPages.json';
 import frenchSeo from '../src/locales/fr/seo.json';
+import {
+  intro as frenchSpacesIntro,
+  title as frenchSpacesTitle,
+} from '../src/locales/fr/spaces.json';
 import { linkPreview as frenchLinkPreview } from '../src/locales/fr/sharedLink.json';
 import { categories as frenchCategories } from '../src/locales/fr/writing.json';
 import { signIn as spanishSignIn, signUp as spanishSignUp } from '../src/locales/es/auth.json';
@@ -159,6 +179,10 @@ import {
 } from '../src/locales/es/reading.json';
 import spanishSearchPages from '../src/locales/es/searchPages.json';
 import spanishSeo from '../src/locales/es/seo.json';
+import {
+  intro as spanishSpacesIntro,
+  title as spanishSpacesTitle,
+} from '../src/locales/es/spaces.json';
 import { linkPreview as spanishLinkPreview } from '../src/locales/es/sharedLink.json';
 import { categories as spanishCategories } from '../src/locales/es/writing.json';
 import { signIn as italianSignIn, signUp as italianSignUp } from '../src/locales/it/auth.json';
@@ -181,6 +205,10 @@ import {
 } from '../src/locales/it/reading.json';
 import italianSearchPages from '../src/locales/it/searchPages.json';
 import italianSeo from '../src/locales/it/seo.json';
+import {
+  intro as italianSpacesIntro,
+  title as italianSpacesTitle,
+} from '../src/locales/it/spaces.json';
 import { linkPreview as italianLinkPreview } from '../src/locales/it/sharedLink.json';
 import { categories as italianCategories } from '../src/locales/it/writing.json';
 import {
@@ -206,6 +234,10 @@ import {
 } from '../src/locales/pt/reading.json';
 import portugueseSearchPages from '../src/locales/pt/searchPages.json';
 import portugueseSeo from '../src/locales/pt/seo.json';
+import {
+  intro as portugueseSpacesIntro,
+  title as portugueseSpacesTitle,
+} from '../src/locales/pt/spaces.json';
 import { linkPreview as portugueseLinkPreview } from '../src/locales/pt/sharedLink.json';
 import { categories as portugueseCategories } from '../src/locales/pt/writing.json';
 import romanianAuthorNames from '../src/locales/ro/authorNames.json';
@@ -228,6 +260,8 @@ export interface PageTexts extends LanguageTexts {
   searchPages: object;
   /** The extra words in a search title. */
   seo: object;
+  /** spaces.json, two texts: the title and lead line of the list of spaces (S1-E18-40). */
+  spaces: object;
   /**
    * common.json, three parts: "website" (the help centre), and "nav" and "shell" (the words of the
    * top bar's and the footer's links, S1-E5-35).
@@ -268,6 +302,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: swedishContact,
     searchPages: swedishSearchPages,
     seo: swedishSeo,
+    spaces: { title: swedishSpacesTitle, intro: swedishSpacesIntro },
     common: { nav: swedishNav, shell: swedishShell, website: swedishWebsite },
     hub: { promptsPage: swedishPrompts },
     reading: { storyPage: swedishStoryPage, storyFooter: swedishStoryFooter },
@@ -286,6 +321,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: norwegianContact,
     searchPages: norwegianSearchPages,
     seo: norwegianSeo,
+    spaces: { title: norwegianSpacesTitle, intro: norwegianSpacesIntro },
     common: { nav: norwegianNav, shell: norwegianShell, website: norwegianWebsite },
     hub: { promptsPage: norwegianPrompts },
     reading: { storyPage: norwegianStoryPage, storyFooter: norwegianStoryFooter },
@@ -304,6 +340,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: danishContact,
     searchPages: danishSearchPages,
     seo: danishSeo,
+    spaces: { title: danishSpacesTitle, intro: danishSpacesIntro },
     common: { nav: danishNav, shell: danishShell, website: danishWebsite },
     hub: { promptsPage: danishPrompts },
     reading: { storyPage: danishStoryPage, storyFooter: danishStoryFooter },
@@ -322,6 +359,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: germanContact,
     searchPages: germanSearchPages,
     seo: germanSeo,
+    spaces: { title: germanSpacesTitle, intro: germanSpacesIntro },
     common: { nav: germanNav, shell: germanShell, website: germanWebsite },
     hub: { promptsPage: germanPrompts },
     reading: { storyPage: germanStoryPage, storyFooter: germanStoryFooter },
@@ -340,6 +378,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: frenchContact,
     searchPages: frenchSearchPages,
     seo: frenchSeo,
+    spaces: { title: frenchSpacesTitle, intro: frenchSpacesIntro },
     common: { nav: frenchNav, shell: frenchShell, website: frenchWebsite },
     hub: { promptsPage: frenchPrompts },
     reading: { storyPage: frenchStoryPage, storyFooter: frenchStoryFooter },
@@ -358,6 +397,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: spanishContact,
     searchPages: spanishSearchPages,
     seo: spanishSeo,
+    spaces: { title: spanishSpacesTitle, intro: spanishSpacesIntro },
     common: { nav: spanishNav, shell: spanishShell, website: spanishWebsite },
     hub: { promptsPage: spanishPrompts },
     reading: { storyPage: spanishStoryPage, storyFooter: spanishStoryFooter },
@@ -376,6 +416,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: italianContact,
     searchPages: italianSearchPages,
     seo: italianSeo,
+    spaces: { title: italianSpacesTitle, intro: italianSpacesIntro },
     common: { nav: italianNav, shell: italianShell, website: italianWebsite },
     hub: { promptsPage: italianPrompts },
     reading: { storyPage: italianStoryPage, storyFooter: italianStoryFooter },
@@ -394,6 +435,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     contact: portugueseContact,
     searchPages: portugueseSearchPages,
     seo: portugueseSeo,
+    spaces: { title: portugueseSpacesTitle, intro: portugueseSpacesIntro },
     common: { nav: portugueseNav, shell: portugueseShell, website: portugueseWebsite },
     hub: { promptsPage: portuguesePrompts },
     reading: { storyPage: portugueseStoryPage, storyFooter: portugueseStoryFooter },
