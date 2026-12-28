@@ -124,4 +124,6 @@ dependencies {
     testImplementation(kotlin("test-junit"))
     // Runs Android on the computer, to draw every screen as a picture (APPS-SHOTS-1).
     testImplementation(libs.robolectric)
+    // The bytes of a downloaded classic's file (S1-E16-32).
+    testImplementation(libs.okio)
 }

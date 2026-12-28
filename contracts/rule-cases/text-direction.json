@@ -1,0 +1,23 @@
+{
+  "$comment": "Shared cases for textDirectionOf() in src/lib/text-direction.ts and isRightToLeft() in the apps (S1-E16-32).",
+  "rightToLeft": [
+    "ar",
+    "he",
+    "iw",
+    "yi",
+    "fa",
+    "fa-AF",
+    "prs",
+    "ur",
+    "syr",
+    "nqo",
+    "ckb",
+    "AR",
+    "ar-EG",
+    "ar_EG",
+    "ku-Arab",
+    "ku-Arab-IQ",
+    "az-Arab"
+  ],
+  "leftToRight": ["en", "ro", "ku", "ku-Latn", "ar-Latn", "zh-Hant", "ja", "grc", "en-GB", ""]
+}
