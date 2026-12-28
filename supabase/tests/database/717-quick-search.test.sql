@@ -1,5 +1,5 @@
 -- Database tests for the quicker search (S1-E5-41).
--- Migration 20270205101620 changes how search finds its answers, never which answers. So each part is
+-- Migration 20270205101617 changes how search finds its answers, never which answers. So each part is
 -- held to the older, slower way of asking the same question, for a visitor, a member of 14 and an adult:
 -- - a word with two English spellings comes back as before;
 -- - a search finds the stories whose words match, after every rule about who may see them;
