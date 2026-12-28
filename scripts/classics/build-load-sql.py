@@ -28,7 +28,8 @@ licence_url, countries, new_title?, reason}} shows a hidden translation under it
 to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A line
 {"chapter_title_by_address": {slug, title, language, chapters: [{number, from, to}], reason}} corrects
 a loaded classic's chapter titles and nothing else (pg_temp.chapter_title_by_address; at most 200
-books in a part). A work with
+books in a part). A line {"clear_first_published": {slug, id, title, language, was, reason}} empties
+a loaded classic's first-publication year while it still equals "was" (pg_temp.clear_first_published). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
@@ -416,6 +417,17 @@ def main(arguments):
                     raise ValueError(f"chapter_title_by_address {order['slug']}: new title {to!r} fails the chapter-title check")
             payload = json.dumps(order, ensure_ascii=False)
             calls.append(("TITLES " + order["slug"], f"select pg_temp.chapter_title_by_address({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A loaded classic's first-publication year emptied by its address ({"clear_first_published": {...}};
+        # CLEAR-FIRST-PUBLISHED, 28 Dec 2026): only while the year still equals "was".
+        if "clear_first_published" in work:
+            order = work["clear_first_published"]
+            missing = [key for key in ("slug", "id", "title", "language", "reason") if not order.get(key)]
+            if missing or not isinstance(order.get("was"), int) or isinstance(order.get("was"), bool):
+                raise ValueError(f"clear_first_published {order.get('slug')}: needs slug, id, title, language, "
+                                 f"was (a year) and reason; missing {missing}")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append(("YEAR " + order["slug"], f"select pg_temp.clear_first_published({dollar_quote(payload)}::jsonb);\n"))
             continue
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)

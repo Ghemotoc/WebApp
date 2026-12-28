@@ -1492,3 +1492,62 @@ begin
     case when refused <> '' then ', refused:' || refused else '' end);
 end;
 $bytitle$;
+
+-- A loaded classic's first-publication year emptied by its web address (CLEAR-FIRST-PUBLISHED,
+-- coordinator 28 Dec 2026 02:35 UTC; decyears A): for a year that is only the year a web file was made
+-- (a "Source edition" before 1931 proves the old printing). One pack line names one book:
+-- {"clear_first_published": {"slug": "<address>", "id": "<pack id>", "title": "<book title>",
+--   "language": "<code>", "was": <year>, "reason": "..."}}
+-- Guards: the address must hold a live classic of the library account with that exact title and
+-- language, or the whole part stops (an unknown address raises). The year is emptied only while
+-- classic_works.first_published_year still equals "was"; an empty year answers "already empty"; any
+-- other year is kept and answered "kept". Only classic_works.first_published_year changes; the
+-- trigger classic_works_copy_first_published_year copies the empty year onto stories (set_updated_at
+-- stamps stories.updated_at). Body, chapters, source, translator, hidden countries and the address are
+-- not touched. One audit row per book, inside the part's transaction.
+create or replace function pg_temp.clear_first_published(order_given jsonb) returns text
+language plpgsql as $clearyear$
+declare
+  owner_id uuid;
+  target public.stories;
+  year_now integer;
+  year_was integer;
+begin
+  if order_given ->> 'slug' is null or order_given ->> 'id' is null or order_given ->> 'title' is null
+     or order_given ->> 'language' is null or jsonb_typeof(order_given -> 'was') is distinct from 'number'
+     or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'clear_first_published needs slug, id, title, language, was (a year) and reason';
+  end if;
+  year_was := (order_given ->> 'was')::integer;
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  if target.id is null then
+    raise exception 'clear_first_published refused: %: no live story has this address', order_given ->> 'slug';
+  elsif target.user_id is distinct from public.classics_account_id()
+        or not exists (select 1 from public.classic_works where classic_works.story_id = target.id) then
+    raise exception 'clear_first_published refused: %: not a classic of the library account', order_given ->> 'slug';
+  elsif target.title is distinct from order_given ->> 'title' then
+    raise exception 'clear_first_published refused: %: its title is "%"', order_given ->> 'slug', target.title;
+  elsif target.language_code is distinct from order_given ->> 'language' then
+    raise exception 'clear_first_published refused: %: its language is %', order_given ->> 'slug', target.language_code;
+  end if;
+  select classic_works.first_published_year into year_now from public.classic_works
+  where classic_works.story_id = target.id;
+  if year_now is null then
+    raise notice 'clear_first_published: %: already empty', order_given ->> 'slug';
+    return format('%s: already empty', order_given ->> 'slug');
+  elsif year_now is distinct from year_was then
+    raise warning 'clear_first_published: %: kept: its year is %, not %', order_given ->> 'slug', year_now, year_was;
+    return format('%s: kept: its year is %s, not %s', order_given ->> 'slug', year_now, year_was);
+  end if;
+  update public.classic_works set first_published_year = null
+  where classic_works.story_id = target.id and classic_works.first_published_year = year_was;
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+  values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
+    'First-publication year emptied (' || (order_given ->> 'id') || '): ' || (order_given ->> 'reason'),
+    jsonb_build_object('first_published_year', year_was), jsonb_build_object('first_published_year', null));
+  raise notice 'clear_first_published: %: % emptied', order_given ->> 'slug', year_was;
+  return format('%s: %s emptied', order_given ->> 'slug', year_was);
+end;
+$clearyear$;
