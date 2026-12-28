@@ -1,0 +1,63 @@
+{
+  "request": {
+    "kind": "Solicitud de primera lectura",
+    "heading": "¿Leer un capítulo antes de que se publique?",
+    "writer": "Escrito por",
+    "story": "Historia",
+    "rating": "Clasificación",
+    "opens": "El capítulo se abre después de «Leer», con tres preguntas al final.",
+    "onlyWriter": "Solo {{name}} ve las respuestas, con el nombre de usuario @{{handle}}.",
+    "canStop": "Se puede dejar de leer en cualquier momento, con una pulsación.",
+    "read": "Leer",
+    "no": "No, gracias",
+    "afterNo": "Después de «No, gracias», {{name}} no recibe ningún aviso y no puede volver a pedirlo mientras comparta el capítulo.",
+    "closed": "Esta solicitud está cerrada."
+  },
+  "reading": {
+    "notice": "Este capítulo todavía no está publicado. No lo copies ni lo compartas.",
+    "notice_poem": "Este poema todavía no está publicado. No lo copies ni lo compartas.",
+    "stop": "Dejar de leer",
+    "noPictures": "Las imágenes y los vídeos no se incluyen.",
+    "reportLabel": "el capítulo de {{name}}",
+    "reportLabel_poem": "el poema de {{name}}"
+  },
+  "questions": {
+    "heading": "Tres preguntas de {{name}}",
+    "once": "Solo {{name}} ve las respuestas, con el nombre de usuario @{{handle}}. Se pueden enviar una vez, con hasta 1000 caracteres cada una.",
+    "missing": "Escribe al menos una respuesta.",
+    "send": "Enviar respuestas",
+    "sent": "Respuestas enviadas",
+    "onlyWriter": "Solo {{name}} las ve."
+  },
+  "answers": {
+    "delete": "Eliminar",
+    "deleteName": "Eliminar la respuesta {{number}}",
+    "deleteQuestion": "¿Eliminar esta respuesta para siempre?",
+    "deleteNow": "Eliminar la respuesta",
+    "keep": "Conservarla",
+    "reportLabel": "la respuesta {{number}}"
+  },
+  "closed": {
+    "heading": "Este capítulo está cerrado",
+    "heading_poem": "Este poema está cerrado",
+    "line": "Ya no se puede abrir aquí.",
+    "readPublished": "Leer la versión publicada",
+    "canReport": "Se puede denunciar durante 14 días después del cierre."
+  },
+  "received": {
+    "heading": "Respuestas de {{name}}",
+    "openNumbered": "Abrir el capítulo {{number}}",
+    "openNamed": "Abrir {{kindInSentence}}",
+    "deleted": "Respuesta eliminada.",
+    "deletedUntil": "Respuesta eliminada. Se puede denunciar hasta el {{day}}.",
+    "notFound": "Estas respuestas ya no están aquí."
+  },
+  "problems": {
+    "closed": "Este capítulo ya está cerrado, así que las respuestas no se pueden enviar.",
+    "closed_poem": "Este poema ya está cerrado, así que las respuestas no se pueden enviar.",
+    "answered": "Estas respuestas ya se enviaron.",
+    "too_long": "Una respuesta es demasiado larga. Caben hasta 1000 caracteres.",
+    "html": "Las etiquetas HTML no funcionan aquí. Quítalas e inténtalo de nuevo.",
+    "failed": "No ha funcionado. Inténtalo de nuevo."
+  }
+}

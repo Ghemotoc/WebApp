@@ -12,12 +12,27 @@ import type { TFunction } from 'i18next';
 
 import { chapterPhrase } from '@/lib/chapter-kinds';
 
+import {
+  firstReaderAnswersAddress,
+  firstReaderRequestAddress,
+  firstReadingAddress,
+} from '@/lib/first-readers-addresses';
+
 import type { AppNotification } from '../api/notifications';
 
 import { whoDidIt, type NotificationText } from './notificationText';
 
-/** Where these rows lead: the Inbox, which shows what is behind them. */
-const inboxAddress = '/inbox';
+/**
+ * Where a first_reader_invited row leads: the request in the Inbox while it waits, the chapter
+ * after that, and nowhere when the row lost its item.
+ */
+function invitedAddress(notification: AppNotification): string | null {
+  const invite = notification.firstReader ?? null;
+  if (invite === null) return null;
+  return invite.isAsked
+    ? firstReaderRequestAddress(notification.id)
+    : firstReadingAddress(invite.id);
+}
 
 /**
  * The words of a first_reader_invited row, for the person asked to read.
@@ -39,7 +54,7 @@ export function firstReaderInvitedText(
     quote: null,
     grouped: null,
     actionLabel: t(isAsked ? 'actions.openRequest' : 'actions.openChapter'),
-    href: inboxAddress,
+    href: invitedAddress(notification),
   };
 }
 
@@ -55,7 +70,8 @@ export function firstReaderAnsweredText(
   notification: AppNotification,
 ): NotificationText {
   const story = notification.story?.title ?? '';
-  const place = notification.firstReader?.chapter ?? null;
+  const answers = notification.firstReader ?? null;
+  const place = answers?.chapter ?? null;
   const where =
     place === null
       ? story
@@ -71,6 +87,6 @@ export function firstReaderAnsweredText(
     quote: null,
     grouped: null,
     actionLabel: t('actions.openAnswers'),
-    href: inboxAddress,
+    href: answers === null ? null : firstReaderAnswersAddress(answers.id),
   };
 }

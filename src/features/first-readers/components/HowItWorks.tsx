@@ -27,7 +27,7 @@ export function HowItWorks({ lines }: { lines: string[] }) {
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {lines.map((line) => (
           <li key={line} className="flex gap-3 type-body text-ink">
-            <CheckIcon size={18} className="mt-0.5 flex-none text-ink-heading" />
+            <CheckIcon size={18} className="mt-1 flex-none text-ink-heading" />
             <span className="min-w-0">{line}</span>
           </li>
         ))}

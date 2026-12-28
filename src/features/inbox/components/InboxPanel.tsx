@@ -5,18 +5,21 @@
  * while something is open, under a "Back to the Inbox" link (CLAUDE.md rule 21: one thing at a
  * time below 1024 px).
  * Who shows it: InboxPage. What it calls: InboxChatPanel, InboxNotePanel, InboxDecisionPanel (a
- * decision about the reader's post, board E17) and InboxSettingsPanel (board E15).
+ * decision about the reader's post, board E17), InboxFirstReaderRequest and
+ * InboxFirstReaderAnswers (S1-E3-24, boards D21c and D21e) and InboxSettingsPanel (board E15).
  */
 import { Link } from 'react-router';
 
 import type { AppNotification } from '@/features/notifications/api/notifications';
 import { cn } from '@/lib/utils';
 
-import { inboxHref, type InboxFilter } from '../lib/inboxItems';
+import { inboxHref, isPanelInUse, type InboxFilter } from '../lib/inboxItems';
 import { useInboxTranslation } from '../registerInboxTranslations';
 
 import { InboxChatPanel } from './InboxChatPanel';
 import { InboxDecisionPanel } from './InboxDecisionPanel';
+import { InboxFirstReaderAnswers } from './InboxFirstReaderAnswers';
+import { InboxFirstReaderRequest } from './InboxFirstReaderRequest';
 import { InboxNotePanel } from './InboxNotePanel';
 import { InboxSettingsPanel } from './InboxSettingsPanel';
 
@@ -27,6 +30,8 @@ export interface InboxPanelProps {
   chatHandle: string | null;
   /** The note open, once it is among the notes loaded, or null. */
   note: AppNotification | null;
+  /** The first reader's answers open, or null (S1-E3-24). */
+  answersId: string | null;
   ownHandle: string | null;
   onOpenNote: (notificationId: string) => void;
   /** True while Inbox settings are open in the panel (board E15, ?panel=settings). */
@@ -34,9 +39,31 @@ export interface InboxPanelProps {
 }
 
 /**
+ * A note open in the panel, drawn by the component for its kind.
+ *
+ * @returns the decision, the request to read a chapter, or the note on a chapter
+ */
+function NoteInside({ note, ...props }: InboxPanelProps & { note: AppNotification }) {
+  if (note.kind === 'moderation_decision') {
+    return <InboxDecisionPanel key={note.id} notification={note} onOpen={props.onOpenNote} />;
+  }
+  if (note.kind === 'first_reader_invited') {
+    return <InboxFirstReaderRequest key={note.id} notification={note} onOpen={props.onOpenNote} />;
+  }
+  return (
+    <InboxNotePanel
+      key={note.id}
+      notification={note}
+      ownHandle={props.ownHandle}
+      onOpen={props.onOpenNote}
+    />
+  );
+}
+
+/**
  * What sits inside the panel.
  *
- * @returns the settings, the chat, the decision, the note or the line asking to pick one
+ * @returns the settings, the chat, the answers, the note or the line asking to pick one
  */
 function PanelInside(props: InboxPanelProps) {
   const { t } = useInboxTranslation();
@@ -46,6 +73,7 @@ function PanelInside(props: InboxPanelProps) {
       filter: props.filter,
       chat: props.chatHandle,
       note: props.note?.id,
+      answers: props.answersId,
     });
     return <InboxSettingsPanel backTo={backTo} />;
   }
@@ -58,21 +86,17 @@ function PanelInside(props: InboxPanelProps) {
       />
     );
   }
-  if (props.note !== null && props.note.kind === 'moderation_decision') {
+  if (props.answersId !== null) {
     return (
-      <InboxDecisionPanel key={props.note.id} notification={props.note} onOpen={props.onOpenNote} />
-    );
-  }
-  if (props.note !== null) {
-    return (
-      <InboxNotePanel
-        key={props.note.id}
+      <InboxFirstReaderAnswers
+        key={props.answersId}
+        answersId={props.answersId}
         notification={props.note}
-        ownHandle={props.ownHandle}
         onOpen={props.onOpenNote}
       />
     );
   }
+  if (props.note !== null) return <NoteInside {...props} note={props.note} />;
   return (
     <div className="flex flex-1 items-center justify-center p-12">
       <p className="m-0 type-body text-ink-muted">{t('panel.pick')}</p>
@@ -87,7 +111,7 @@ function PanelInside(props: InboxPanelProps) {
  */
 export function InboxPanel(props: InboxPanelProps) {
   const { t } = useInboxTranslation();
-  const isSomethingOpen = props.isSettingsOpen || props.chatHandle !== null || props.note !== null;
+  const isSomethingOpen = isPanelInUse(props);
   return (
     <div className={cn('min-w-0 flex-col gap-4', isSomethingOpen ? 'flex' : 'hidden lg:flex')}>
       {isSomethingOpen && (

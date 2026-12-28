@@ -12,6 +12,14 @@ The writer's side:
 - `components/RatingTick.tsx`: the writer confirms the rating before each version is shared, because first readers may be under 18.
 - `hooks/useFirstReaders.ts` and `api/firstReaders.ts`: the page, its actions and the refusals in words.
 
-Texts: `src/locales/<language>/firstReaders.json`, only on the website for now.
+The reader's side:
 
-Tests: `components/FirstReadersPage.test.tsx`, `e2e/first-readers.spec.ts` and `supabase/tests/database/715` and `716`.
+- The request opens in the Inbox (`src/features/inbox/components/InboxFirstReaderRequest.tsx` draws `components/FirstReaderRequest.tsx`). Before Read it shows only the writer, the story and the rating.
+- `components/FirstReadingPage.tsx`: `/inbox/first-readers/:itemId`, the chapter in the reader's own look with Laura's line, Stop reading, the three questions (`AnswerForm.tsx`), the answers once sent (`OwnAnswers.tsx`) and Report and Block. A closed chapter (`ClosedReading.tsx`) never says why it closed.
+- `components/AnswersFromReader.tsx`: one reader's answers in the writer's Inbox (`/inbox?answers=…`), each with Report and Delete. Answers are drawn as plain words, so a web address is never a link.
+- `hooks/useFirstReading.ts`, `hooks/useAnswersReceived.ts` and `api/firstReading.ts`: the item, the answers and what can be done with them.
+- The addresses are in `src/lib/first-readers-addresses.ts`, because the editor, the Inbox and the notifications lead here.
+
+Texts: `src/locales/<language>/firstReaders.json` (the writer) and `firstReading.json` (the reader), only on the website for now.
+
+Tests: `components/FirstReadersPage.test.tsx`, `components/FirstReadingPage.test.tsx`, `e2e/first-readers.spec.ts`, `e2e/first-reading.spec.ts` and `supabase/tests/database/715` and `716`.

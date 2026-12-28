@@ -24,7 +24,7 @@ import type { FirstReadersAction } from '../hooks/useFirstReaders';
 import { useProblemText } from '../hooks/useProblemText';
 import { useRatingTick } from '../hooks/useRatingTick';
 import { useThreeQuestions } from '../hooks/useThreeQuestions';
-import { firstReaderAnswersAddress } from '../lib/addresses';
+import { firstReaderAnswersAddress } from '@/lib/first-readers-addresses';
 import { useFirstReadersTranslation } from '../registerFirstReadersTranslations';
 
 import { AddReaderField } from './AddReaderField';

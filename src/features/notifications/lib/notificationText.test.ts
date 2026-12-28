@@ -94,6 +94,7 @@ describe('notificationText', () => {
       'Ink Wolf asked you to read a chapter of The Salt Mine Choir before it’s published.',
     );
     expect(request.actionLabel).toBe('Open the request');
+    expect(request.href).toBe(`/inbox?show=requests&note=${invited.id}`);
     const shared = notificationText(
       englishT(),
       { ...invited, firstReader: { id: 'r1', isAsked: false, chapter: null } },
@@ -103,6 +104,7 @@ describe('notificationText', () => {
       'Ink Wolf shared a chapter of The Salt Mine Choir with you before it’s published.',
     );
     expect(shared.actionLabel).toBe('Open the chapter');
+    expect(shared.href).toBe('/inbox/first-readers/r1');
   });
 
   it('answers from a first reader name the chapter, or the story when that is gone (S1-E3-24)', () => {
@@ -118,6 +120,7 @@ describe('notificationText', () => {
       'Ink Wolf answered the questions about Chapter 4 of The Salt Mine Choir.',
     );
     expect(text.actionLabel).toBe('Open the answers');
+    expect(text.href).toBe('/inbox?answers=a1');
     const withoutChapter = notificationText(englishT(), { ...answered, firstReader: null }, null);
     expect(withoutChapter.what).toBe('answered the questions about The Salt Mine Choir.');
   });

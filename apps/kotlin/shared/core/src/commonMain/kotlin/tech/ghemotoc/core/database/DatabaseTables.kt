@@ -72,8 +72,10 @@ data class ChaptersRow(
     @SerialName("chapter_gate_outcome") val chapterGateOutcome: String? = null,
     @SerialName("chapter_own_rating_shown") val chapterOwnRatingShown: StoryRating? = null,
     @SerialName("chapter_publish_now") val chapterPublishNow: Unit? = null,
+    @SerialName("first_reader_chapter_place") val firstReaderChapterPlace: JsonElement? = null,
     @SerialName("first_reader_draft") val firstReaderDraft: ChaptersRowFirstReaderDraft? = null,
     @SerialName("first_reader_share_problem") val firstReaderShareProblem: String? = null,
+    @SerialName("first_reader_suggestions") val firstReaderSuggestions: JsonElement? = null,
     @SerialName("is_adult_chapter_refused") val isAdultChapterRefused: Boolean? = null,
     @SerialName("mark_chapter_last") val markChapterLast: Unit? = null,
 )

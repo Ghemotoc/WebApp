@@ -7,7 +7,7 @@
 import { useNavigate } from 'react-router';
 
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
-import { firstReadersAddress } from '@/features/first-readers/lib/addresses';
+import { firstReadersAddress } from '@/lib/first-readers-addresses';
 
 import type { MyChapter } from '../api/chapters';
 

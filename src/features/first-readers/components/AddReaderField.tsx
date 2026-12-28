@@ -115,9 +115,11 @@ export function AddReaderField({
         </datalist>
       </div>
       {/* 28 px down: the button sits beside the field, not beside the label over it. */}
-      <Button type="submit" variant="secondary" disabled={isAdding} className="mt-7 h-12">
-        {t('who.addButton')}
-      </Button>
+      <div className="pt-5">
+        <Button type="submit" variant="secondary" disabled={isAdding} className="mt-2 h-12">
+          {t('who.addButton')}
+        </Button>
+      </div>
     </form>
   );
 }

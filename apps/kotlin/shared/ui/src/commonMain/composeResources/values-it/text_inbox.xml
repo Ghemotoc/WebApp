@@ -31,6 +31,9 @@
     <!-- %1 = text -->
     <string name="inbox__row__notFollowed">Non ancora tra i seguiti. %1$s</string>
     <string name="inbox__row__notFollowedOnly">Non ancora tra i seguiti.</string>
+    <string name="inbox__row__firstReaderRequest">richiesta di lettura</string>
+    <string name="inbox__row__firstReaderChapter">capitolo condiviso</string>
+    <string name="inbox__row__firstReaderAnswers">risposte</string>
     <string name="inbox__request__accept">Accetta</string>
     <string name="inbox__request__decline">Rifiuta</string>
     <string name="inbox__request__block">Blocca</string>

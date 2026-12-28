@@ -31,6 +31,9 @@
     <!-- %1 = text -->
     <string name="inbox__row__notFollowed">Du folgst dieser Person noch nicht. %1$s</string>
     <string name="inbox__row__notFollowedOnly">Du folgst dieser Person noch nicht.</string>
+    <string name="inbox__row__firstReaderRequest">Anfrage zum Testlesen</string>
+    <string name="inbox__row__firstReaderChapter">geteiltes Kapitel</string>
+    <string name="inbox__row__firstReaderAnswers">Antworten</string>
     <string name="inbox__request__accept">Annehmen</string>
     <string name="inbox__request__decline">Ablehnen</string>
     <string name="inbox__request__block">Blockieren</string>

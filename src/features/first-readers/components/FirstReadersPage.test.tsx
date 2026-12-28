@@ -113,7 +113,7 @@ describe('before the chapter is shared', () => {
       name: '“Everyone” is the right rating for this chapter',
     });
     expect(tick).toHaveFocus();
-    expect(tick).toHaveAccessibleDescription('Check the rating and tick the box.');
+    expect(tick).toHaveAccessibleDescription('Check the rating and select the box.');
     expect(run).not.toHaveBeenCalled();
 
     fireEvent.click(tick);

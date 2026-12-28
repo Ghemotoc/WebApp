@@ -558,6 +558,12 @@ function forwardToInbox(path: string, to: 'messages' | 'notes'): RouteObject {
 const notificationRoutes: RouteObject[] = [
   // The Inbox (NEWLOOK-9a, boards E11 to E13): messages, notes and requests in one place.
   lazyPage('/inbox', async () => (await import('@/features/inbox/components/InboxPage')).InboxPage),
+  // A chapter someone shared before it is published (S1-E3-24, board D21d).
+  lazyPage(
+    '/inbox/first-readers/:itemId',
+    async () =>
+      (await import('@/features/first-readers/components/FirstReadingPage')).FirstReadingPage,
+  ),
   forwardToInbox('/notifications', 'notes'),
   {
     path: '/unsubscribe',

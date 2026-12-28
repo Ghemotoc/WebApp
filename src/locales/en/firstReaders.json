@@ -57,14 +57,17 @@
     "fits": "“{{rating}}” is the right rating for this chapter",
     "fits_poem": "“{{rating}}” is the right rating for this poem",
     "change": "Change the rating",
-    "missing": "Check the rating and tick the box."
+    "missing": "Check the rating and select the box."
   },
   "share": {
     "numbered_one": "Share chapter {{number}} with {{count}} person",
     "numbered_poem_one": "Share poem {{number}} with {{count}} person",
+    "numbered_few": "Share chapter {{number}} with {{count}} people",
     "numbered_other": "Share chapter {{number}} with {{count}} people",
+    "numbered_poem_few": "Share poem {{number}} with {{count}} people",
     "numbered_poem_other": "Share poem {{number}} with {{count}} people",
     "named_one": "Share {{kindInSentence}} with {{count}} person",
+    "named_few": "Share {{kindInSentence}} with {{count}} people",
     "named_other": "Share {{kindInSentence}} with {{count}} people",
     "numberedAlone": "Share chapter {{number}}",
     "numberedAlone_poem": "Share poem {{number}}",
