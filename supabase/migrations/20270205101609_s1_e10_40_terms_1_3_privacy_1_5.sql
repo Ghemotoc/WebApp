@@ -7,9 +7,11 @@
  * Why, Terms sections 4 and 8 and Privacy sections 3 and 5 (S1-E10-40): a report keeps a copy of the
  * reported text as it was, and the pages say who sees the copy and when it is deleted. The switch
  * keep_reported_text stays off here; a later release turns it on.
+ * Why, Terms section 2 (S1-E2-34): a new Teacher badge comes only after the school has signed an
+ * agreement (Robert, 28 Dec 2026, 08:42 UTC: "No, contract first"). Badges given before stay.
  * Terms 1.2 was only a draft: 1.3 holds its change too, so members get one new version, not two.
  *
- * LEGAL decided that neither change is an important one (is_material = false), so nobody accepts
+ * LEGAL decided that none of the changes is an important one (is_material = false), so nobody accepts
  * anything again. English and Romanian by the LEGAL thread, read by PRIVACY; the eight others by the
  * LANGUAGES thread.
  *
@@ -114,7 +116,7 @@ Members who joined before 12 December 2026. The next time you sign in, we ask fo
 
 Signing in with Google, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
 
-Teachers. Adults can ask for a Teacher badge by confirming a school email address or sending proof that they teach. Our staff check it and then delete the proof. The badge lets you create class spaces. It is not a background check.
+Teachers. Adults can get a Teacher badge once their school has signed an agreement with us. Our staff check that they teach there, and delete any proof they send. This rule is for new badges. The badge lets you create class spaces. It is not a background check.
 
 ## 3. Your account
 
@@ -589,7 +591,7 @@ Membrii înscriși înainte de 12 decembrie 2026. Data viitoare când te conecte
 
 Conectarea cu Google, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
 
-Profesori. Adulții pot cere o insignă de Profesor confirmând o adresă de email a școlii sau trimițând o dovadă că predau. Echipa noastră o verifică și apoi șterge dovada. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
+Profesori. Adulții pot primi insigna de Profesor după ce școala lor a semnat un acord cu noi. Echipa noastră verifică dacă predau acolo și șterge orice dovadă trimisă. Regula este pentru insignele noi. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
 
 ## 3. Contul tău
 
@@ -1064,7 +1066,7 @@ Medlemmar som gick med före den 12 december 2026. Nästa gång du loggar in fr�
 
 Logga in med Google, Microsoft eller Discord. De tjänsterna berättar inte för oss hur gammal du är, så födelsedatumet och, där den gäller, ålderskontrollen gäller ändå.
 
-Lärare. Vuxna kan be om ett Lärarmärke genom att bekräfta en e-postadress på en skola eller skicka bevis på att de undervisar. Vårt team kontrollerar beviset och raderar det sedan. Med märket kan du skapa klassrum. Det är ingen bakgrundskontroll.
+Lärare. Vuxna kan få ett Lärarmärke när deras skola har skrivit under ett avtal med oss. Vårt team kontrollerar att de undervisar där och raderar alla bevis som de skickar. Regeln gäller nya märken. Med märket kan du skapa klassrum. Det är ingen bakgrundskontroll.
 
 ## 3. Ditt konto
 
@@ -1539,7 +1541,7 @@ Medlemmer som ble med før 12. desember 2026. Neste gang du logger inn, spør vi
 
 Logge inn med Google, Microsoft eller Discord. Disse tjenestene forteller oss ikke hvor gammel du er. Derfor gjelder fødselsdatoen og, der den brukes, alderskontrollen likevel.
 
-Lærere. Voksne kan be om et lærermerke ved å bekrefte en e-postadresse på en skole eller sende bevis på at de underviser. Teamet vårt kontrollerer beviset og sletter det etterpå. Med merket kan du opprette klasserom. Merket er ikke en bakgrunnssjekk.
+Lærere. Voksne kan få et lærermerke når skolen deres har signert en avtale med oss. Teamet vårt kontrollerer at de underviser der, og sletter alle bevis de sender. Regelen gjelder nye merker. Med merket kan du opprette klasserom. Merket er ikke en bakgrunnssjekk.
 
 ## 3. Kontoen din
 
@@ -2014,7 +2016,7 @@ Medlemmer, der kom til før 12. december 2026. Næste gang du logger ind, beder 
 
 Log ind med Google, Microsoft eller Discord. Disse tjenester fortæller os ikke, hvor gammel du er, så fødselsdatoen og, hvor den gælder, alderskontrollen gælder stadig.
 
-Lærere. Voksne kan bede om et Lærermærke ved at bekræfte en skole-e-mail eller sende et bevis på, at de underviser. Vores medarbejdere kontrollerer beviset og sletter det derefter. Mærket giver dig mulighed for at oprette klasserum. Det er ikke en baggrundskontrol.
+Lærere. Voksne kan få et Lærermærke, når deres skole har underskrevet en aftale med os. Vores medarbejdere kontrollerer, at de underviser der, og sletter alle beviser, som de sender. Reglen gælder for nye mærker. Mærket giver dig mulighed for at oprette klasserum. Det er ikke en baggrundskontrol.
 
 ## 3. Din konto
 
@@ -2489,7 +2491,7 @@ Wer vor dem 12. Dezember 2026 Mitglied geworden ist. Wenn du dich das nächste M
 
 Einloggen mit Google, Microsoft oder Discord. Diese Dienste sagen uns nicht, wie alt du bist, deshalb gelten das Geburtsdatum und, wo sie vorgesehen ist, die Altersprüfung trotzdem.
 
-Lehrkräfte. Erwachsene können ein Lehrkraft-Abzeichen beantragen, indem sie eine E-Mail-Adresse einer Schule bestätigen oder einen Nachweis senden, dass sie unterrichten. Unser Team prüft den Nachweis und löscht ihn danach. Mit dem Abzeichen kannst du Klassenräume eröffnen. Es ist keine Überprüfung der Person.
+Lehrkräfte. Erwachsene können ein Lehrkraft-Abzeichen bekommen, sobald ihre Schule eine Vereinbarung mit uns unterschrieben hat. Unser Team prüft, ob sie dort unterrichten, und löscht jeden Nachweis, den sie senden. Diese Regel gilt für neue Abzeichen. Mit dem Abzeichen kannst du Klassenräume eröffnen. Es ist keine Überprüfung der Person.
 
 ## 3. Dein Konto
 
@@ -2964,7 +2966,7 @@ Membres inscrits avant le 12 décembre 2026. À ta prochaine connexion, nous te 
 
 Connexion avec Google, Microsoft ou Discord. Ces services ne nous disent pas quel âge tu as. La date de naissance et, là où elle est demandée, la vérification de l’âge s’appliquent donc quand même.
 
-Enseignement. Un adulte peut demander un badge Enseignement en confirmant une adresse e-mail d’école ou en envoyant une preuve qu’il enseigne. Notre équipe vérifie la preuve, puis la supprime. Le badge permet de créer des espaces de classe. Ce n’est pas une vérification des antécédents.
+Enseignement. Un adulte peut obtenir un badge Enseignement une fois que son école a signé un accord avec nous. Notre équipe vérifie qu’il y enseigne et supprime toute preuve qu’il envoie. Cette règle concerne les nouveaux badges. Le badge permet de créer des espaces de classe. Ce n’est pas une vérification des antécédents.
 
 ## 3. Ton compte
 
@@ -3439,7 +3441,7 @@ Miembros que se registraron antes del 12 de diciembre de 2026. La próxima vez q
 
 Iniciar sesión con Google, Microsoft o Discord. Estos servicios no nos dicen qué edad tienes, así que la fecha de nacimiento y, donde corresponda, la verificación de edad se aplican igual.
 
-Docentes. Las personas adultas pueden pedir el distintivo Docente si confirman un correo electrónico de una escuela o envían una prueba de que dan clases. Nuestro equipo la revisa y después la elimina. El distintivo te permite crear espacios de clase. No es una comprobación de antecedentes.
+Docentes. Las personas adultas pueden recibir el distintivo Docente una vez que su escuela haya firmado un acuerdo con nosotros. Nuestro equipo comprueba que dan clases allí y elimina cualquier prueba que envíen. Esta regla es para los distintivos nuevos. El distintivo te permite crear espacios de clase. No es una comprobación de antecedentes.
 
 ## 3. Tu cuenta
 
@@ -3914,7 +3916,7 @@ Membri iscritti prima del 12 dicembre 2026. Al prossimo accesso ti chiediamo la 
 
 Accedere con Google, Microsoft o Discord. Questi servizi non ci dicono quanti anni hai, quindi la data di nascita e, dove prevista, la verifica dell’età valgono lo stesso.
 
-Docenti. Gli adulti possono chiedere un badge Docente confermando un indirizzo email della scuola o inviando una prova che insegnano. Il nostro team la controlla e poi la elimina. Il badge permette di creare spazi classe. Non è un controllo dei precedenti.
+Docenti. Gli adulti possono ottenere un badge Docente dopo che la loro scuola ha firmato un accordo con noi. Il nostro team controlla che insegnino lì ed elimina ogni prova che inviano. Questa regola vale per i nuovi badge. Il badge permette di creare spazi classe. Non è un controllo dei precedenti.
 
 ## 3. Il tuo account
 
@@ -4389,7 +4391,7 @@ Membros que criaram conta antes de 12 de dezembro de 2026. Na próxima vez que v
 
 Entrar com Google, Microsoft ou Discord. Esses serviços não nos dizem sua idade, então a data de nascimento e, onde for o caso, a verificação de idade continuam valendo.
 
-Docentes. Adultos podem pedir o selo Docente confirmando um e-mail da escola ou enviando uma prova de que ensinam. Nossa equipe verifica a prova e depois a exclui. O selo permite criar espaços de turma. Ele não é uma verificação de antecedentes.
+Docentes. Adultos podem receber o selo Docente depois que a escola deles assinar um acordo conosco. Nossa equipe verifica se eles ensinam lá e exclui qualquer prova que enviarem. Esta regra vale para os novos selos. O selo permite criar espaços de turma. Ele não é uma verificação de antecedentes.
 
 ## 3. Sua conta
 

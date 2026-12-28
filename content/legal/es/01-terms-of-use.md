@@ -86,7 +86,7 @@ Miembros que se registraron antes del 12 de diciembre de 2026. La próxima vez q
 
 Iniciar sesión con Google, Microsoft o Discord. Estos servicios no nos dicen qué edad tienes, así que la fecha de nacimiento y, donde corresponda, la verificación de edad se aplican igual.
 
-Docentes. Las personas adultas pueden pedir el distintivo Docente si confirman un correo electrónico de una escuela o envían una prueba de que dan clases. Nuestro equipo la revisa y después la elimina. El distintivo te permite crear espacios de clase. No es una comprobación de antecedentes.
+Docentes. Las personas adultas pueden recibir el distintivo Docente una vez que su escuela haya firmado un acuerdo con nosotros. Nuestro equipo comprueba que dan clases allí y elimina cualquier prueba que envíen. Esta regla es para los distintivos nuevos. El distintivo te permite crear espacios de clase. No es una comprobación de antecedentes.
 
 ## 3. Tu cuenta
 

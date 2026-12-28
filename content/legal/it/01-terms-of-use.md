@@ -86,7 +86,7 @@ Membri iscritti prima del 12 dicembre 2026. Al prossimo accesso ti chiediamo la 
 
 Accedere con Google, Microsoft o Discord. Questi servizi non ci dicono quanti anni hai, quindi la data di nascita e, dove prevista, la verifica dell’età valgono lo stesso.
 
-Docenti. Gli adulti possono chiedere un badge Docente confermando un indirizzo email della scuola o inviando una prova che insegnano. Il nostro team la controlla e poi la elimina. Il badge permette di creare spazi classe. Non è un controllo dei precedenti.
+Docenti. Gli adulti possono ottenere un badge Docente dopo che la loro scuola ha firmato un accordo con noi. Il nostro team controlla che insegnino lì ed elimina ogni prova che inviano. Questa regola vale per i nuovi badge. Il badge permette di creare spazi classe. Non è un controllo dei precedenti.
 
 ## 3. Il tuo account
 

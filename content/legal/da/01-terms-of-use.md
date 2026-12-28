@@ -86,7 +86,7 @@ Medlemmer, der kom til før 12. december 2026. Næste gang du logger ind, beder 
 
 Log ind med Google, Microsoft eller Discord. Disse tjenester fortæller os ikke, hvor gammel du er, så fødselsdatoen og, hvor den gælder, alderskontrollen gælder stadig.
 
-Lærere. Voksne kan bede om et Lærermærke ved at bekræfte en skole-e-mail eller sende et bevis på, at de underviser. Vores medarbejdere kontrollerer beviset og sletter det derefter. Mærket giver dig mulighed for at oprette klasserum. Det er ikke en baggrundskontrol.
+Lærere. Voksne kan få et Lærermærke, når deres skole har underskrevet en aftale med os. Vores medarbejdere kontrollerer, at de underviser der, og sletter alle beviser, som de sender. Reglen gælder for nye mærker. Mærket giver dig mulighed for at oprette klasserum. Det er ikke en baggrundskontrol.
 
 ## 3. Din konto
 

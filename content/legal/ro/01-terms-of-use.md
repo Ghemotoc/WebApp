@@ -86,7 +86,7 @@ Membrii înscriși înainte de 12 decembrie 2026. Data viitoare când te conecte
 
 Conectarea cu Google, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
 
-Profesori. Adulții pot cere o insignă de Profesor confirmând o adresă de email a școlii sau trimițând o dovadă că predau. Echipa noastră o verifică și apoi șterge dovada. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
+Profesori. Adulții pot primi insigna de Profesor după ce școala lor a semnat un acord cu noi. Echipa noastră verifică dacă predau acolo și șterge orice dovadă trimisă. Regula este pentru insignele noi. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
 
 ## 3. Contul tău
 

@@ -86,7 +86,7 @@ Membres inscrits avant le 12 décembre 2026. À ta prochaine connexion, nous te 
 
 Connexion avec Google, Microsoft ou Discord. Ces services ne nous disent pas quel âge tu as. La date de naissance et, là où elle est demandée, la vérification de l’âge s’appliquent donc quand même.
 
-Enseignement. Un adulte peut demander un badge Enseignement en confirmant une adresse e-mail d’école ou en envoyant une preuve qu’il enseigne. Notre équipe vérifie la preuve, puis la supprime. Le badge permet de créer des espaces de classe. Ce n’est pas une vérification des antécédents.
+Enseignement. Un adulte peut obtenir un badge Enseignement une fois que son école a signé un accord avec nous. Notre équipe vérifie qu’il y enseigne et supprime toute preuve qu’il envoie. Cette règle concerne les nouveaux badges. Le badge permet de créer des espaces de classe. Ce n’est pas une vérification des antécédents.
 
 ## 3. Ton compte
 

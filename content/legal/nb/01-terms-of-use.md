@@ -86,7 +86,7 @@ Medlemmer som ble med før 12. desember 2026. Neste gang du logger inn, spør vi
 
 Logge inn med Google, Microsoft eller Discord. Disse tjenestene forteller oss ikke hvor gammel du er. Derfor gjelder fødselsdatoen og, der den brukes, alderskontrollen likevel.
 
-Lærere. Voksne kan be om et lærermerke ved å bekrefte en e-postadresse på en skole eller sende bevis på at de underviser. Teamet vårt kontrollerer beviset og sletter det etterpå. Med merket kan du opprette klasserom. Merket er ikke en bakgrunnssjekk.
+Lærere. Voksne kan få et lærermerke når skolen deres har signert en avtale med oss. Teamet vårt kontrollerer at de underviser der, og sletter alle bevis de sender. Regelen gjelder nye merker. Med merket kan du opprette klasserom. Merket er ikke en bakgrunnssjekk.
 
 ## 3. Kontoen din
 

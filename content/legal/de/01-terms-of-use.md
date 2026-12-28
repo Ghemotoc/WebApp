@@ -86,7 +86,7 @@ Wer vor dem 12. Dezember 2026 Mitglied geworden ist. Wenn du dich das nächste M
 
 Einloggen mit Google, Microsoft oder Discord. Diese Dienste sagen uns nicht, wie alt du bist, deshalb gelten das Geburtsdatum und, wo sie vorgesehen ist, die Altersprüfung trotzdem.
 
-Lehrkräfte. Erwachsene können ein Lehrkraft-Abzeichen beantragen, indem sie eine E-Mail-Adresse einer Schule bestätigen oder einen Nachweis senden, dass sie unterrichten. Unser Team prüft den Nachweis und löscht ihn danach. Mit dem Abzeichen kannst du Klassenräume eröffnen. Es ist keine Überprüfung der Person.
+Lehrkräfte. Erwachsene können ein Lehrkraft-Abzeichen bekommen, sobald ihre Schule eine Vereinbarung mit uns unterschrieben hat. Unser Team prüft, ob sie dort unterrichten, und löscht jeden Nachweis, den sie senden. Diese Regel gilt für neue Abzeichen. Mit dem Abzeichen kannst du Klassenräume eröffnen. Es ist keine Überprüfung der Person.
 
 ## 3. Dein Konto
 

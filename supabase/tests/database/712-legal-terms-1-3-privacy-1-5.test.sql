@@ -2,14 +2,15 @@
 -- Covers: both versions are there in ten languages, nobody accepts again and they count already;
 -- every language says that a copy of a reported text is kept and when it is deleted; the English and
 -- Romanian pages say who sees the copy; the seasonal themes are gone; the times on the page are the
--- times the clean-up job works with; and there is no Terms 1.2 beside them.
+-- times the clean-up job works with; there is no Terms 1.2 beside them; and a new Teacher badge comes
+-- only after the school has signed (S1-E2-34).
 -- Who runs it: CI's database job. What it checks: the rows written by migration
 -- 20270205101609_s1_e10_40_terms_1_3_privacy_1_5.sql. Personas: none. Test data: none; reads only.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(7);
+select plan(8);
 
 create temporary table new_pages on commit drop as
   select documents.slug, versions.*
@@ -84,6 +85,27 @@ select is(
 select is(
   (select is_enabled from public.feature_flags where key = 'keep_reported_text'), false,
   'no text is copied before the pages have been live');
+
+-- Step 7: section 2 asks for a signed agreement with the school (Robert, 28 Dec 2026; S1-E2-34).
+create temporary table signed_words (language text, words text) on commit drop;
+insert into signed_words values
+  ('en', 'once their school has signed an agreement with us'),
+  ('ro', 'după ce școala lor a semnat un acord cu noi'),
+  ('sv', 'när deras skola har skrivit under ett avtal med oss'),
+  ('nb', 'når skolen deres har signert en avtale med oss'),
+  ('da', 'når deres skole har underskrevet en aftale med os'),
+  ('de', 'sobald ihre Schule eine Vereinbarung mit uns unterschrieben hat'),
+  ('fr', 'une fois que son école a signé un accord avec nous'),
+  ('es', 'una vez que su escuela haya firmado un acuerdo con nosotros'),
+  ('it', 'dopo che la loro scuola ha firmato un accordo con noi'),
+  ('pt', 'depois que a escola deles assinar um acordo conosco');
+select is(
+  (select string_agg(signed_words.language, ', ') from signed_words
+   where not exists (
+     select 1 from new_pages
+     where new_pages.slug = 'terms' and new_pages.language = signed_words.language
+       and position(signed_words.words in new_pages.body_markdown) > 0)),
+  null, 'every language says that the school signs before a new Teacher badge');
 
 select * from finish();
 rollback;

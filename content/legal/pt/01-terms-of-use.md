@@ -86,7 +86,7 @@ Membros que criaram conta antes de 12 de dezembro de 2026. Na próxima vez que v
 
 Entrar com Google, Microsoft ou Discord. Esses serviços não nos dizem sua idade, então a data de nascimento e, onde for o caso, a verificação de idade continuam valendo.
 
-Docentes. Adultos podem pedir o selo Docente confirmando um e-mail da escola ou enviando uma prova de que ensinam. Nossa equipe verifica a prova e depois a exclui. O selo permite criar espaços de turma. Ele não é uma verificação de antecedentes.
+Docentes. Adultos podem receber o selo Docente depois que a escola deles assinar um acordo conosco. Nossa equipe verifica se eles ensinam lá e exclui qualquer prova que enviarem. Esta regra vale para os novos selos. O selo permite criar espaços de turma. Ele não é uma verificação de antecedentes.
 
 ## 3. Sua conta
 

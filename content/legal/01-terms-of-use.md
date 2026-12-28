@@ -88,7 +88,7 @@ Members who joined before 12 December 2026. The next time you sign in, we ask fo
 
 Signing in with Google, Microsoft or Discord. These services donâ€™t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
 
-Teachers. Adults can ask for a Teacher badge by confirming a school email address or sending proof that they teach. Our staff check it and then delete the proof. The badge lets you create class spaces. It is not a background check.
+Teachers. Adults can get a Teacher badge once their school has signed an agreement with us. Our staff check that they teach there, and delete any proof they send. This rule is for new badges. The badge lets you create class spaces. It is not a background check.
 
 ## 3. Your account
 
@@ -474,6 +474,7 @@ If a court finds part of these terms invalid, the rest still applies. If we donâ
 
 ## Drafting notes for the lawyer
 
+- Version 1.3, section 2 (Robert, 28 December 2026, 08:42 UTC, card "Can a teacher get the badge before the school signs a contract?": "No, contract first"): nobody new gets the Teacher badge before the school has signed an agreement. People who have the badge keep it, because the decision is about new ones (Quinn and Laura), so the text says that the rule is for new badges. Not an important change under section 14: nobody loses anything they have (medium certainty). The badge lines of the Privacy notice stay as they are until the request form is closed (S1-E2-34), because until then a person can still send an address or a proof. The agreement with schools is not written yet; a lawyer reads it before the first school signs.
 - Version 1.3, sections 4 and 8 (Laura with Vera, PRIVACY, and Nora, SAFETY, 28 December 2026; S1-E10-40): a report keeps the text as it was. Section 4 allowed a longer copy only in two cases, so the third is written there. The terms must explain how moderation works (DSA art. 14(1)). Not an important change under section 14: readers never see the copy, it only helps to decide a report, and it covers only reports made after the switch goes on (medium certainty, on the lawyer list).
 - Version 1.2 was a draft and was never published. Its change went live as part of version 1.3 on 29 December 2026.
 - Version 1.2, section 12 (Robert, 28 December 2026, 07:38 UTC: "From the day plans open."; 07:41 UTC, card on the 24 invitation months: "Yes, start both when plans open"): free Pro starts when plans open, not on the day a person joins, because everyone has Premium free until then. "Plans open" is defined as the first day when anyone can buy a paid plan (Laura). Better for every member, so not an important change under section 14: no 30 days' notice and no new acceptance. It goes live only in the same release as the code that counts the months, because Settings shows the end date.

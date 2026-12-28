@@ -86,7 +86,7 @@ Medlemmar som gick med före den 12 december 2026. Nästa gång du loggar in fr�
 
 Logga in med Google, Microsoft eller Discord. De tjänsterna berättar inte för oss hur gammal du är, så födelsedatumet och, där den gäller, ålderskontrollen gäller ändå.
 
-Lärare. Vuxna kan be om ett Lärarmärke genom att bekräfta en e-postadress på en skola eller skicka bevis på att de undervisar. Vårt team kontrollerar beviset och raderar det sedan. Med märket kan du skapa klassrum. Det är ingen bakgrundskontroll.
+Lärare. Vuxna kan få ett Lärarmärke när deras skola har skrivit under ett avtal med oss. Vårt team kontrollerar att de undervisar där och raderar alla bevis som de skickar. Regeln gäller nya märken. Med märket kan du skapa klassrum. Det är ingen bakgrundskontroll.
 
 ## 3. Ditt konto
 
