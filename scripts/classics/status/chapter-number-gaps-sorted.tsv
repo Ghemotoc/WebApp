@@ -666,9 +666,9 @@ en-dec-the-age-of-chivalry	The Age of Chivalry	en	77	not in the text	67	CHAPTER 
 fr-les-miserables	Les Misérables	fr	366	not in the text	85	14	86	16	1	?	source not checked: ws (file not here)	Victor Hugo	5
 sr-god-s-people	Божји људи	sr	21	not in the text	7	VII	17	XVII	9	?	source not checked: ws (file not here)	Борисав Станковић	5
 sr-god-s-people	Божји људи	sr	21	not in the text	17	XVII	20	XX	2	?	source not checked: ws (file not here)	Борисав Станковић	5
-zh-dec-selected-works-330-4efa6b24	民國演義	zh-TW	140	not in the text	132	131	133	139	7	4	an edition of selections; the source has the same gap	蔡東藩	5
-zh-dec-selected-works-330-4efa6b24	民國演義	zh-TW	140	not in the text	135	141	136	149	7	4	an edition of selections; the source has the same gap	蔡東藩	5
-zh-dec-selected-works-330-4efa6b24	民國演義	zh-TW	140	not in the text	138	151	139	159	7	4	an edition of selections; the source has the same gap	蔡東藩	5
+zh-dec-selected-works-330-4efa6b24	民國演義	zh-TW	140	not in the text	132	131	133	139	7	1	the source has the pages but they hold no text (checked 28 Dec 2026); no full free text on Wikisource or Gutenberg	蔡東藩	5
+zh-dec-selected-works-330-4efa6b24	民國演義	zh-TW	140	not in the text	135	141	136	149	7	1	the source has the pages but they hold no text (checked 28 Dec 2026); no full free text on Wikisource or Gutenberg	蔡東藩	5
+zh-dec-selected-works-330-4efa6b24	民國演義	zh-TW	140	not in the text	138	151	139	159	7	1	the source has the pages but they hold no text (checked 28 Dec 2026); no full free text on Wikisource or Gutenberg	蔡東藩	5
 zh-dec-50139b695f	譚嗣同集	lzh	37	not in the text	1	01	18	03	1	2b	the source (ws) has the heading 2; the text is in ours, only the heading line is missing	谭嗣同	5
 zh-dec-50139b695f	譚嗣同集	lzh	37	not in the text	24	09	30	12	2	2b	the source (ws) has the headings 10, 11; the text is in ours, only the heading line is missing	谭嗣同	5
 en-dec-stories-of-the-old-world	Stories of the Old World	en	27	not in the text	9	CHAPTER II.	13	CHAPTER VI.	3	2b	the source (pg) has the headings III, IV, V; the text is in ours, only the heading line is missing	Alfred John Church	4
