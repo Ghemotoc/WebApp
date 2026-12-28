@@ -40,10 +40,10 @@ private const val WRAPPED_INDENT = 1.4
 
 /** One block of the poem. */
 @Composable
-fun PoemPartView(part: PoemPart, chapter: ChapterAnswer, look: TextLook) {
+fun PoemPartView(part: PoemPart, chapter: ChapterAnswer, look: TextLook, marks: TextMarks = NoMarks) {
     val isCentred = chapter.poemAlignment == CENTRED
     when (part) {
-        is PoemPart.Stanza -> StanzaView(part, look, isCentred, hasNumbers = chapter.showLineNumbers == true)
+        is PoemPart.Stanza -> StanzaView(part, StanzaLook(look, isCentred, hasNumbers = chapter.showLineNumbers == true), marks)
         is PoemPart.Other -> when (val other = part.part) {
             is ChapterPart.Heading -> PoemHeading(other, look, isCentred)
             else -> ChapterPartView(other, chapter, look)
@@ -54,15 +54,26 @@ fun PoemPartView(part: PoemPart, chapter: ChapterAnswer, look: TextLook) {
 /** The value of poem_alignment for a poem in the middle of the page. */
 internal const val CENTRED = "centre"
 
+/** How a poem's stanzas look. */
+private class StanzaLook(val text: TextLook, val isCentred: Boolean, val hasNumbers: Boolean)
+
 /** A stanza, line by line, named by its number for screen readers. */
 @Composable
-private fun StanzaView(stanza: PoemPart.Stanza, look: TextLook, isCentred: Boolean, hasNumbers: Boolean) {
+private fun StanzaView(stanza: PoemPart.Stanza, look: StanzaLook, marks: TextMarks) {
     val spokenName = stringResource(Res.string.reading__poem__stanza, stanza.number)
-    Column(Modifier.fillMaxWidth().semantics { contentDescription = spokenName }) {
+    Column(marks.modifier.fillMaxWidth().semantics { contentDescription = spokenName }) {
         stanza.lines.forEach { line ->
             Row(Modifier.fillMaxWidth()) {
-                if (hasNumbers) LineNumber(line.shownNumber)
-                RunsText(line.runs, look, Modifier.weight(1f), style = lineStyle(look.body, line, isCentred), joinsLines = false)
+                if (look.hasNumbers) LineNumber(line.shownNumber)
+                RunsText(
+                    line.runs,
+                    look.text,
+                    Modifier.weight(1f),
+                    style = lineStyle(look.text.body, line, look.isCentred),
+                    joinsLines = false,
+                    // Only the words: a finger's place in one line says nothing about the stanza.
+                    marks = TextMarks(words = marks.words),
+                )
             }
         }
     }

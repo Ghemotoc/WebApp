@@ -9,6 +9,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
+import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inspector.WindowInspector
@@ -18,6 +20,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
@@ -26,6 +29,7 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
 import androidx.core.view.children
 import androidx.navigation.NavHostController
@@ -100,6 +104,7 @@ enum class Device(val qualifiers: String) {
  * @property typed typed into the screen's field and not sent.
  * @property isAtFoot the page scrolled to its end before the taps.
  * @property taps the names of the controls to press before the picture, in order.
+ * @property heldOn the words in a text to press for long, after the taps.
  * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
  * @property testPage a page of shared parts instead of the app.
@@ -116,6 +121,7 @@ data class Shot(
     val typed: String? = null,
     val isAtFoot: Boolean = false,
     val taps: List<String> = emptyList(),
+    val heldOn: String? = null,
     val scrolledTo: String? = null,
     val isAfterAWait: Boolean = false,
     val testPage: TestPage? = null,
@@ -132,6 +138,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     if (shot.isAtFoot) app.scrollToFoot()
     // What came late made the page longer, so its foot is looked for again.
     shot.taps.forEach { words -> app.tapOn(words, whileWaiting = { if (shot.isAtFoot) app.scrollToFoot() }) }
+    shot.heldOn?.let { app.holdOn(it) }
     shot.scrolledTo?.let { app.scrollTo(it) }
     if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
     if (shot.hasPhoto) app.waitForPhotos()
@@ -253,6 +260,42 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         letItSettle()
         // What the tap brought is measured, and asks for its answers, only once it is drawn.
         measureParts()
+    }
+
+    /** Keeps a finger on [words] in a text until a window opens. */
+    fun holdOn(words: String) {
+        measureParts()
+        waitFor({ textWith(words) != null })
+        // A page that sizes itself by its bars stands where it should only the second time.
+        measureParts()
+        val text = checkNotNull(textWith(words)) { "No text with \"$words\"" }
+        val layouts = mutableListOf<TextLayoutResult>()
+        text.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        val layout = layouts.first()
+        val finger = layout.getBoundingBox(layout.layoutInput.text.indexOf(words)).center + text.positionInWindow
+        val start = SystemClock.uptimeMillis()
+        // The finger leaves the page it came down on, whatever opened over it.
+        val page = window
+        page.touch(MotionEvent.ACTION_DOWN, start, finger)
+        // Compose times a press in real time, which the app's own clock doesn't move.
+        waitFor({ window !== page })
+        check(window !== page) { "A long press on \"$words\" opened nothing" }
+        page.touch(MotionEvent.ACTION_UP, start, finger)
+        letItSettle()
+        measureParts()
+    }
+
+    private fun View.touch(action: Int, start: Long, finger: Offset) {
+        val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, finger.x, finger.y, 0)
+        dispatchTouchEvent(event)
+        event.recycle()
+    }
+
+    /** The text with [words], once it has more to offer than reading. */
+    private fun textWith(words: String): SemanticsNode? = nodes.firstOrNull { node ->
+        SemanticsActions.CustomActions in node.config &&
+            SemanticsActions.GetTextLayoutResult in node.config &&
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
     }
 
     /** Scrolls the page to its end, as a screen reader would. */

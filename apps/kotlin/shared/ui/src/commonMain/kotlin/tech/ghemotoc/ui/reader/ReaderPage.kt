@@ -44,6 +44,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import tech.ghemotoc.data.TimeLeftPlace
+import tech.ghemotoc.ui.notes.NoteTouch
+import tech.ghemotoc.ui.notes.NotedPart
+import tech.ghemotoc.ui.notes.linesToChoose
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The items above the first part of the text. */
@@ -147,16 +150,28 @@ private fun ChapterList(
                 }
             }
         }
-        textItems(text, look)
+        textItems(text, look, actions.notes, onTap)
         item(key = "end") { TextWidth(look.column) { ChapterEnd(content, actions) } }
     }
 }
 
 /** One item for each part of the text. */
-private fun LazyListScope.textItems(text: ReaderText, look: TextLook) {
+private fun LazyListScope.textItems(text: ReaderText, look: TextLook, notes: NoteActions?, onTap: () -> Unit) {
     items(text.parts.size, key = { "part-$it" }) { index ->
-        TextWidth(look.column, text.hasGapUnder(index)) { text.Part(index, look) }
+        TextWidth(look.column, text.hasGapUnder(index)) { PartWithNotes(index, text, look, notes, onTap) }
     }
+}
+
+/** A part of the text, with its notes where it can have any. */
+@Composable
+private fun PartWithNotes(index: Int, text: ReaderText, look: TextLook, notes: NoteActions?, onTap: () -> Unit) {
+    val runs = text.notableRuns(index)
+    val partNotes = notes?.counts?.at(index)
+    if (notes == null || runs == null || partNotes == null) return text.Part(index, look)
+    // Only a paragraph is one text, where a finger's place says which sentence it is on.
+    val lines = remember(text, index) { if (text.isProse) linesToChoose(runs, isPoem = false) else emptyList() }
+    val touch = NoteTouch(onTap, onOpen = { line -> notes.open(index, line) }, lines)
+    NotedPart(partNotes, touch, look.body.lineHeight) { marks -> text.Part(index, look, marks) }
 }
 
 /** What stands over the text, if anything: a credit, the context note, the offer to go back to a saved place. */

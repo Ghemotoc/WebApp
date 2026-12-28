@@ -42,7 +42,7 @@ class ScreenPicturesTest {
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots() + cookingShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots())
+        photograph(READER, memberShots() + poemNoteShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots())
         photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
         photograph("forums", forumShots() + inLongLanguages(forumShots()))
         photograph("classes", classShots() + inLongLanguages(classShots()))
@@ -144,7 +144,7 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
-        ) + commentShots()
+        ) + commentShots() + noteShots()
     }
 
     /** A chapter's comments: many, none, paused and off (answers/reader-pages.json). */

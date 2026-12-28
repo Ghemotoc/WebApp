@@ -1,7 +1,7 @@
 /*
  * What stands at the foot of a chapter's comments: the field, or why this reader can't comment
  * (S1-E16-36; board X13).
- * Who calls it: CommentsScreen.
+ * Who calls it: CommentsScreen, and NotesWindow for the notes on a paragraph.
  * What it calls next: CommentsLoader; Log in.
  */
 package tech.ghemotoc.ui.comments
@@ -35,16 +35,22 @@ import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.TickRow
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.notes.oneLine
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.comments__composer__cancel
 import tech.ghemotoc.ui.resources.comments__composer__counter
 import tech.ghemotoc.ui.resources.comments__composer__counterLabel
 import tech.ghemotoc.ui.resources.comments__composer__label
+import tech.ghemotoc.ui.resources.comments__composer__paragraphLabel
 import tech.ghemotoc.ui.resources.comments__composer__post
+import tech.ghemotoc.ui.resources.comments__composer__postNote
 import tech.ghemotoc.ui.resources.comments__composer__postReply
 import tech.ghemotoc.ui.resources.comments__composer__replyLabel
 import tech.ghemotoc.ui.resources.comments__composer__spoiler
 import tech.ghemotoc.ui.resources.comments__failures__paused_unknown
+import tech.ghemotoc.ui.resources.comments__part__addNoteOnWords
+import tech.ghemotoc.ui.resources.comments__part__commentingOn
+import tech.ghemotoc.ui.resources.comments__part__wholeParagraph
 import tech.ghemotoc.ui.resources.comments__section__followersOnly
 import tech.ghemotoc.ui.resources.comments__section__logIn
 import tech.ghemotoc.ui.resources.comments__section__off
@@ -72,15 +78,20 @@ internal fun CommentFoot(page: CommentsPage, acting: CommentActing, loader: Comm
     val answer = page.answer
     // An empty page already says that comments are off.
     if (!answer.isOn && answer.total == 0) return
-    BottomBar {
-        val navigator = LocalAppNavigator.current
-        when {
-            !answer.isOn -> WhyNot(stringResource(Res.string.comments__section__off))
-            answer.pausedUntil != null -> PausedLine(answer.pausedUntil, answer.canResume, acting.isSaving, loader::resume)
-            !page.isMember -> LinkButton(stringResource(Res.string.comments__section__logIn), { navigator.open(AppRoute.LogIn) })
-            !answer.mayComment -> WhyNot(stringResource(Res.string.comments__section__followersOnly))
-            else -> CommentField(acting, loader)
-        }
+    BottomBar { FieldOrReason(page, acting, loader) }
+}
+
+/** The field, or why there is none. */
+@Composable
+internal fun FieldOrReason(page: CommentsPage, acting: CommentActing, loader: CommentsLoader) {
+    val answer = page.answer
+    val navigator = LocalAppNavigator.current
+    when {
+        !answer.isOn -> WhyNot(stringResource(Res.string.comments__section__off))
+        answer.pausedUntil != null -> PausedLine(answer.pausedUntil, answer.canResume, acting.isSaving, loader::resume)
+        !page.isMember -> LinkButton(stringResource(Res.string.comments__section__logIn), { navigator.open(AppRoute.LogIn) })
+        !answer.mayComment -> WhyNot(stringResource(Res.string.comments__section__followersOnly))
+        else -> CommentField(acting, loader)
     }
 }
 
@@ -111,10 +122,26 @@ internal fun openingTime(until: String?): String? = until?.let { Instant.parseOr
 private fun CommentField(acting: CommentActing, loader: CommentsLoader) {
     val replyTo = acting.replyTo
     val problem = acting.problem?.let { commentProblemWords(it, acting.limit) }
-    val name = stringResource(Res.string.comments__composer__label)
-    val send = if (replyTo == null) Res.string.comments__composer__post else Res.string.comments__composer__postReply
+    val words = acting.words.takeIf { replyTo == null }
+    val name = when {
+        words != null -> stringResource(Res.string.comments__part__addNoteOnWords, acting.limit)
+        acting.isNote -> stringResource(Res.string.comments__composer__paragraphLabel, acting.limit)
+        else -> stringResource(Res.string.comments__composer__label)
+    }
+    val send = when {
+        replyTo != null -> Res.string.comments__composer__postReply
+        acting.isNote -> Res.string.comments__composer__postNote
+        else -> Res.string.comments__composer__post
+    }
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-        if (replyTo != null) ReplyLine(replyTo.author.shownName, onRemove = { loader.replyTo(null) })
+        if (replyTo != null) {
+            val line = stringResource(Res.string.comments__composer__replyLabel, replyTo.author.shownName)
+            AboutLine(line, stringResource(Res.string.comments__composer__cancel), onRemove = { loader.replyTo(null) })
+        }
+        if (words != null) {
+            val line = stringResource(Res.string.comments__part__commentingOn, oneLine(words.text))
+            AboutLine(line, stringResource(Res.string.comments__part__wholeParagraph), onRemove = { loader.choose(null) })
+        }
         if (problem != null) ProblemLine(problem)
         Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small), verticalAlignment = Alignment.Bottom) {
             FieldBox(
@@ -155,18 +182,18 @@ private fun SpoilerAndCount(acting: CommentActing, loader: CommentsLoader) {
     )
 }
 
-/** "Reply to mara" with a cross that takes it off. */
+/** "Reply to mara", or the words the note is on, with a cross that takes it off. @param removeName what the cross does. */
 @Composable
-private fun ReplyLine(name: String, onRemove: () -> Unit) {
+private fun AboutLine(line: String, removeName: String, onRemove: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            stringResource(Res.string.comments__composer__replyLabel, name),
+            line,
             Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
             style = GhemotocText.meta,
             color = GhemotocTokens.colors.meta,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        IconButtonBox(onRemove) { CrossIcon(stringResource(Res.string.comments__composer__cancel)) }
+        IconButtonBox(onRemove) { CrossIcon(removeName) }
     }
 }

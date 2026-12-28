@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.serialization.json.jsonPrimitive
 import tech.ghemotoc.android.home.FakeHomeDatabase
 import tech.ghemotoc.core.database.ReactionKind
 import tech.ghemotoc.data.CommentLimits
@@ -30,6 +31,7 @@ import tech.ghemotoc.ui.comments.CommentRepository
 import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.comments.CommentsLoader
 import tech.ghemotoc.ui.comments.commentProblemFor
+import tech.ghemotoc.ui.notes.ChosenWords
 import tech.ghemotoc.ui.posting.BeforePosting
 import tech.ghemotoc.ui.posting.PostingChecks
 import tech.ghemotoc.ui.posting.PostingQuestion
@@ -72,12 +74,21 @@ class CommentsLoaderTest {
             "restore_comment" to "true",
             "downvote_comment" to "true",
             "react_to_comment" to """{"counts":{"heart":3},"mine":"heart"}""",
+            "paragraph_comments" to pageJson(commentJson("n")),
+            "post_paragraph_comment" to """{"id":"new"}""",
+            "post_passage_comment" to """{"id":"new"}""",
             "end_my_comment_pause" to """{"outcome":"ok"}""",
         ),
     )
 
-    private fun loader(openAt: String? = null) = CommentsLoader(
-        scope, signIn, CommentRepository(database), BeforePosting(checks), { CommentLimits(3000, 500) }, chapter, openAt,
+    private fun loader(openAt: String? = null, place: CommentPlace? = null) = CommentsLoader(
+        scope,
+        signIn,
+        CommentRepository(database),
+        BeforePosting(checks),
+        { CommentLimits(3000, 500) },
+        chapter.copy(place = place),
+        openAt,
     )
 
     private fun CommentsLoader.ids() = loader.page?.answer?.comments?.map { it.id }
@@ -287,4 +298,50 @@ class CommentsLoaderTest {
         counter.read()
         assertEquals(CommentCount(0, hasPage = false), counter.count.value)
     }
+
+    @Test
+    fun `a note goes on its paragraph, with the paragraph's limit`() {
+        val notes = loader(place = CommentPlace.Paragraph(4))
+        assertEquals(listOf("n"), notes.ids())
+        assertEquals("4", database.sentTo("paragraph_comments", "block_number"))
+        assertEquals(500, notes.acting.value.limit)
+        notes.type("Lovely")
+        notes.send()
+        assertEquals("4", database.sentTo("post_paragraph_comment", "block_number"))
+        assertFalse("chapter_comments" in database.asked)
+    }
+
+    @Test
+    fun `a note on chosen words says where they stand, and the next one is on the whole paragraph`() {
+        val notes = loader(place = CommentPlace.Paragraph(4))
+        notes.choose(ChosenWords("Three. Four.", 9, 21))
+        notes.type("Lovely")
+        notes.send()
+        assertEquals("Three. Four.", database.sentTo("post_passage_comment", "quote"))
+        assertEquals("9", database.sentTo("post_passage_comment", "start_offset"))
+        assertEquals("21", database.sentTo("post_passage_comment", "end_offset"))
+        assertEquals("4", database.sentTo("post_passage_comment", "end_block"))
+        assertNull(notes.acting.value.words)
+    }
+
+    @Test
+    fun `an answer to a note is on no words of its own`() {
+        val notes = loader(place = CommentPlace.Paragraph(4))
+        notes.choose(ChosenWords("Three.", 9, 15))
+        notes.replyTo(notes.first())
+        notes.type("Lovely")
+        notes.send()
+        assertTrue("post_comment" in database.asked)
+        assertFalse("post_passage_comment" in database.asked)
+    }
+
+    @Test
+    fun `words that left the chapter, and too many of them, have their own reasons`() {
+        fun problem(hint: String) = commentProblemFor(DataResult.Failure(DataProblem.Refused, hint))
+        assertEquals(CommentProblem.QuoteGone, problem("quote_not_found"))
+        assertEquals(CommentProblem.QuoteTooLong, problem("quote_too_long"))
+    }
 }
+
+/** One thing that came with the last question called [name]. */
+private fun FakeHomeDatabase.sentTo(name: String, argument: String): String? = sent[name]?.get(argument)?.jsonPrimitive?.content

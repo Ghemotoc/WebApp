@@ -88,7 +88,7 @@ fun CommentsScreen(chapter: CommentedChapter, openAt: String?, modifier: Modifie
 
 /** What became of the last change, at the foot; screen readers read it out. */
 @Composable
-private fun CommentNoticeLine(acting: CommentActing, comments: CommentsLoader, modifier: Modifier) {
+internal fun CommentNoticeLine(acting: CommentActing, comments: CommentsLoader, modifier: Modifier = Modifier) {
     val notice = acting.notice
     val undo = (notice as? CommentNotice.Deleted)?.let {
         NoticeAction(stringResource(Res.string.appLibrary__undo)) { comments.undo(it) }

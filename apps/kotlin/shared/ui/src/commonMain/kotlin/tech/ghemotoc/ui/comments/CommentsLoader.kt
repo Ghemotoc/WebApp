@@ -22,6 +22,7 @@ import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.notes.ChosenWords
 import tech.ghemotoc.ui.posting.AccountPostingChecks
 import tech.ghemotoc.ui.posting.BeforePosting
 import tech.ghemotoc.ui.posting.PostingQuestion
@@ -66,6 +67,8 @@ sealed interface CommentNotice {
  *
  * @property text what is typed; it stays until it has gone out.
  * @property replyTo the comment the text answers, or null.
+ * @property words the words of the paragraph the note is on, or null for the whole of it.
+ * @property isNote the text goes on a paragraph, where comments are shorter.
  * @property question what is asked before the text goes out, or null.
  * @property goTo the comment to scroll to, or null.
  */
@@ -73,6 +76,8 @@ data class CommentActing(
     val text: String = "",
     val isSpoiler: Boolean = false,
     val replyTo: CommentAnswer? = null,
+    val words: ChosenWords? = null,
+    val isNote: Boolean = false,
     val limits: CommentLimits = CommentLimits(),
     val isSaving: Boolean = false,
     val problem: CommentProblem? = null,
@@ -81,7 +86,7 @@ data class CommentActing(
     val goTo: String? = null,
 ) {
     /** The most characters the text may have: an answer on a paragraph is as short as the comments there. */
-    val limit: Int get() = if (replyTo?.place == null) limits.chapter else limits.paragraph
+    val limit: Int get() = if (isNote || replyTo?.place != null) limits.paragraph else limits.chapter
 }
 
 /** The comments of [chapter]. @param openAt the comment a link names, or null. */
@@ -94,7 +99,7 @@ class CommentsLoader(
     private val chapter: CommentedChapter,
     openAt: String? = null,
 ) {
-    private val currentActing = MutableStateFlow(CommentActing(goTo = openAt))
+    private val currentActing = MutableStateFlow(CommentActing(goTo = openAt, isNote = chapter.place != null))
     private var order = CommentOrder.Newest
 
     /** The comment to look for beyond the first page, or null once it was looked for. */
@@ -180,6 +185,9 @@ class CommentsLoader(
     /** The text answers [comment], or nobody in particular. */
     fun replyTo(comment: CommentAnswer?) = act { it.copy(replyTo = comment, problem = null) }
 
+    /** The note is on these [words], or on the whole paragraph. */
+    fun choose(words: ChosenWords?) = act { it.copy(words = words, problem = null) }
+
     /** Sends what is typed, unless there is something to ask first. */
     fun send() {
         val text = currentActing.value.text.trim()
@@ -210,10 +218,10 @@ class CommentsLoader(
     /** Posts [text]; it leaves the field once the database has it. */
     private suspend fun post(text: String) {
         val typed = currentActing.value
-        when (val sent = comments.post(chapter, NewComment(text, typed.isSpoiler, typed.replyTo?.id))) {
+        when (val sent = comments.post(chapter, NewComment(text, typed.isSpoiler, typed.replyTo?.id, typed.words))) {
             is DataResult.Failure -> act { it.copy(problem = commentProblemFor(sent)) }
             is DataResult.Success -> {
-                act { it.copy(text = "", isSpoiler = false, replyTo = null, problem = null, goTo = sent.value.id) }
+                act { it.copy(text = "", isSpoiler = false, replyTo = null, words = null, problem = null, goTo = sent.value.id) }
                 wanted = sent.value.id
                 readAgain()
             }

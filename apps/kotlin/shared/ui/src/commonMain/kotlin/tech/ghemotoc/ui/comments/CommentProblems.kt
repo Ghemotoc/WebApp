@@ -19,6 +19,8 @@ import tech.ghemotoc.ui.resources.comments__failures__followers_only
 import tech.ghemotoc.ui.resources.comments__failures__gone
 import tech.ghemotoc.ui.resources.comments__failures__paused
 import tech.ghemotoc.ui.resources.comments__failures__paused_unknown
+import tech.ghemotoc.ui.resources.comments__failures__quote_gone
+import tech.ghemotoc.ui.resources.comments__failures__quote_too_long
 import tech.ghemotoc.ui.resources.comments__failures__read_only
 import tech.ghemotoc.ui.resources.comments__failures__refused
 import tech.ghemotoc.ui.resources.comments__failures__too_long
@@ -50,6 +52,12 @@ sealed interface CommentProblem {
     /** Too long for a paragraph's comments. */
     data object TooLong : CommentProblem
 
+    /** The note is on more words than a note may be on. */
+    data object QuoteTooLong : CommentProblem
+
+    /** The writer changed the words the note is on. */
+    data object QuoteGone : CommentProblem
+
     /** The writer turned comments off. */
     data object Off : CommentProblem
 
@@ -75,6 +83,8 @@ fun commentProblemFor(failure: DataResult.Failure): CommentProblem = when (failu
     DataProblem.Refused -> when {
         failure.hint == "too_many_links" -> CommentProblem.TooManyLinks
         failure.hint?.startsWith("paragraph_too_long") == true -> CommentProblem.TooLong
+        failure.hint == "quote_too_long" -> CommentProblem.QuoteTooLong
+        failure.hint == "quote_not_found" -> CommentProblem.QuoteGone
         else -> CommentProblem.Refused
     }
     DataProblem.NotFound -> CommentProblem.Gone
@@ -97,6 +107,8 @@ internal fun commentProblemWords(problem: CommentProblem, limit: Int): String = 
         ?: stringResource(Res.string.comments__failures__too_many_unknown)
     CommentProblem.TooManyLinks -> stringResource(Res.string.comments__failures__too_many_links)
     CommentProblem.TooLong -> stringResource(Res.string.comments__failures__too_long, limit)
+    CommentProblem.QuoteTooLong -> stringResource(Res.string.comments__failures__quote_too_long)
+    CommentProblem.QuoteGone -> stringResource(Res.string.comments__failures__quote_gone)
     CommentProblem.Off -> stringResource(Res.string.comments__failures__comments_off)
     is CommentProblem.Paused -> openingTime(problem.until)?.let { stringResource(Res.string.comments__failures__paused, it) }
         ?: stringResource(Res.string.comments__failures__paused_unknown)

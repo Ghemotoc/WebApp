@@ -9083,5 +9083,69 @@
         "total": 0,
         "has_more": false,
         "comments": []
+    },
+    "paragraph_comment_counts {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "paragraphs": [],
+        "earlier": 0,
+        "parts": [],
+        "answered": [],
+        "chapter_comments": 0,
+        "readers_reached_end": 0
+    },
+    "paragraph_comment_counts {\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": {
+        "comments_enabled": true,
+        "paragraphs": [
+            {
+                "block": 1,
+                "count": 1
+            }
+        ],
+        "earlier": 0,
+        "parts": [],
+        "answered": [],
+        "chapter_comments": 0,
+        "readers_reached_end": 0
+    },
+    "paragraph_comments {\"block_number\":1,\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 1,
+        "has_more": false,
+        "comments": [
+            {
+                "id": "00000000-0000-4000-9700-000000000024",
+                "author": {
+                    "handle": "mara",
+                    "display_name": "Mara"
+                },
+                "is_writer": false,
+                "is_mine": false,
+                "created_at": "2026-12-21T18:00:00+00:00",
+                "is_spoiler": false,
+                "state": "live",
+                "body": "Read this one out loud.",
+                "can_delete": false,
+                "reactions": {
+                    "counts": {},
+                    "mine": null
+                },
+                "downvoted_by_me": false,
+                "paragraph": 1,
+                "quote": null,
+                "replies": []
+            }
+        ]
+    },
+    "paragraph_comment_counts {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": {
+        "comments_enabled": true,
+        "paragraphs": [],
+        "earlier": 0,
+        "parts": [],
+        "answered": [],
+        "chapter_comments": 0,
+        "readers_reached_end": 0
     }
 }

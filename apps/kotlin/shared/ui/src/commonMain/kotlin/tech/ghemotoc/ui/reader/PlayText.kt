@@ -30,14 +30,15 @@ private const val ACT_SIZE = 1.1f
 
 /** One block of the play. */
 @Composable
-fun PlayPartView(part: PlayPart, chapter: ChapterAnswer, look: TextLook) {
+fun PlayPartView(part: PlayPart, chapter: ChapterAnswer, look: TextLook, marks: TextMarks = NoMarks) {
     when (part) {
-        is PlayPart.Speech -> SpeechView(part, look)
+        is PlayPart.Speech -> SpeechView(part, look, marks)
         is PlayPart.Direction -> RunsText(
             part.runs,
             look,
-            Modifier.fillMaxWidth(),
+            marks.modifier.fillMaxWidth(),
             style = look.body.copy(color = GhemotocTokens.colors.meta),
+            marks = TextMarks(words = marks.words),
         )
         is PlayPart.Other -> when (val other = part.part) {
             is ChapterPart.Heading -> ActHeading(other, look)
@@ -48,9 +49,9 @@ fun PlayPartView(part: PlayPart, chapter: ChapterAnswer, look: TextLook) {
 
 /** The name and the line; a screen reader reads them together. */
 @Composable
-private fun SpeechView(speech: PlayPart.Speech, look: TextLook) {
+private fun SpeechView(speech: PlayPart.Speech, look: TextLook, marks: TextMarks) {
     Column(
-        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { },
+        marks.modifier.fillMaxWidth().semantics(mergeDescendants = true) { },
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
         Text(
@@ -60,7 +61,7 @@ private fun SpeechView(speech: PlayPart.Speech, look: TextLook) {
                 color = GhemotocTokens.colors.heading,
             ),
         )
-        if (speech.line.isNotEmpty()) RunsText(speech.line, look)
+        if (speech.line.isNotEmpty()) RunsText(speech.line, look, marks = TextMarks(words = marks.words))
     }
 }
 

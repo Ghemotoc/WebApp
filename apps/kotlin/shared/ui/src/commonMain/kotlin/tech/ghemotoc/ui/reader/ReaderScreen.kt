@@ -38,6 +38,7 @@ import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.notes.readerNotes
 import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
@@ -164,14 +165,16 @@ private fun OpenChapter(
     var footnote by remember { mutableStateOf<TextRun.Footnote?>(null) }
     var reportedPicture by remember { mutableStateOf<ChapterPart.Picture?>(null) }
     val chapter = content.answer
-    val actions = readerActions(content, model, address, onOpen) { overlayName = it.name }
+    val text = readerText(content)
+    val notes = readerNotes(content, text, model.notes, address)
+    val actions = readerActions(content, model, address, onOpen, notes) { overlayName = it.name }
     val reportPicture = pictureReport(content) { reportedPicture = it }
     val textLook = textLook(look.settings, chapter.story.languageCode, { footnote = it }, reportPicture)
 
     when (doorOf(chapter)) {
         ReaderDoor.OPEN -> ReaderPage(
             content,
-            readerText(content),
+            text,
             textLook,
             look.pageColour,
             actions,
@@ -233,6 +236,7 @@ private fun readerActions(
     model: ReaderViewModel,
     address: ReaderAddress,
     onOpen: OpenChapterAt,
+    notes: NoteActions?,
     onOverlay: (ReaderOverlay) -> Unit,
 ): ReaderActions {
     val navigator = LocalAppNavigator.current
@@ -252,6 +256,7 @@ private fun readerActions(
         like = model.reader::like,
         comments = model.comments,
         openComments = { navigator.open(AppRoute.ChapterComments(slug, address.chapterCode)) },
+        notes = notes,
     )
 }
 

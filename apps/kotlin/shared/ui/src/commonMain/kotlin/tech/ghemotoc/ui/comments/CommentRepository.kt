@@ -15,7 +15,10 @@ import tech.ghemotoc.core.database.ChapterCommentsRpc
 import tech.ghemotoc.core.database.DeleteCommentRpc
 import tech.ghemotoc.core.database.DownvoteCommentRpc
 import tech.ghemotoc.core.database.EndMyCommentPauseRpc
+import tech.ghemotoc.core.database.ParagraphCommentsRpc
 import tech.ghemotoc.core.database.PostCommentRpc
+import tech.ghemotoc.core.database.PostParagraphCommentRpc
+import tech.ghemotoc.core.database.PostPassageCommentRpc
 import tech.ghemotoc.core.database.ReactToCommentRpc
 import tech.ghemotoc.core.database.ReactionKind
 import tech.ghemotoc.core.database.RestoreCommentRpc
@@ -23,21 +26,48 @@ import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.call
+import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.forums.orNotFound
+import tech.ghemotoc.ui.notes.ChosenWords
 
-/** The chapter the comments are about, by the addresses the website uses. */
-data class CommentedChapter(val storySlug: String, val chapterCode: String)
+/**
+ * The chapter the comments are about, by the addresses the website uses.
+ *
+ * @property place one paragraph, whose notes these are; null for the whole chapter's comments.
+ */
+data class CommentedChapter(val storySlug: String, val chapterCode: String, val place: CommentPlace? = null)
 
 /** The orders the comments can stand in. */
 enum class CommentOrder { Newest, Oldest }
 
-/** A comment on its way. @property replyTo the comment it answers, or null. */
-data class NewComment(val body: String, val isSpoiler: Boolean = false, val replyTo: String? = null)
+/**
+ * A comment on its way.
+ *
+ * @property replyTo the comment it answers, or null.
+ * @property words the words of the paragraph it is on, or null for the whole of it.
+ */
+data class NewComment(val body: String, val isSpoiler: Boolean = false, val replyTo: String? = null, val words: ChosenWords? = null)
 
 /** The comments. */
 class CommentRepository(private val calls: DatabaseCalls) {
     /** One page. @param after the last comment shown, to go on from, or null for the first page. */
-    suspend fun page(chapter: CommentedChapter, order: CommentOrder, after: CommentAnswer? = null): DataResult<CommentsAnswer> = calls.call(
+    suspend fun page(chapter: CommentedChapter, order: CommentOrder, after: CommentAnswer? = null): DataResult<CommentsAnswer> =
+        if (chapter.place == null) chapterPage(chapter, order, after) else notes(chapter)
+
+    /** The notes on one paragraph, newest first. They come at once, a hundred at most. */
+    private suspend fun notes(chapter: CommentedChapter): DataResult<CommentsAnswer> = calls.call(
+        ParagraphCommentsRpc.NAME,
+        // Without a number the database sends the notes on an earlier version.
+        ParagraphCommentsRpc.Args((chapter.place as? CommentPlace.Paragraph)?.number?.toDouble(), chapter.chapterCode, chapter.storySlug),
+        ParagraphCommentsRpc.Args.serializer(),
+        CommentsAnswer.serializer().nullable,
+    ).orNotFound().map { it.copy(hasMore = false) }
+
+    private suspend fun chapterPage(
+        chapter: CommentedChapter,
+        order: CommentOrder,
+        after: CommentAnswer?,
+    ): DataResult<CommentsAnswer> = calls.call(
         ChapterCommentsRpc.NAME,
         ChapterCommentsRpc.Args(
             chapterCode = chapter.chapterCode,
@@ -49,8 +79,42 @@ class CommentRepository(private val calls: DatabaseCalls) {
         CommentsAnswer.serializer().nullable,
     ).orNotFound()
 
-    /** Posts a comment or a reply; the answer is its ID. */
-    suspend fun post(chapter: CommentedChapter, comment: NewComment): DataResult<PostedComment> = calls.call(
+    /** Posts a comment, a note or a reply; the answer is its ID. */
+    suspend fun post(chapter: CommentedChapter, comment: NewComment): DataResult<PostedComment> {
+        val block = (chapter.place as? CommentPlace.Paragraph)?.number?.toDouble()
+        return when {
+            // A reply is on whatever the comment it answers is on.
+            block == null || comment.replyTo != null -> postOnChapter(chapter, comment)
+            comment.words == null -> postOnParagraph(chapter, comment, block)
+            else -> postOnWords(chapter, comment, block, comment.words)
+        }
+    }
+
+    private suspend fun postOnParagraph(chapter: CommentedChapter, comment: NewComment, block: Double) = calls.call(
+        PostParagraphCommentRpc.NAME,
+        PostParagraphCommentRpc.Args(block, comment.body, chapter.chapterCode, comment.isSpoiler, chapter.storySlug),
+        PostParagraphCommentRpc.Args.serializer(),
+        PostedComment.serializer(),
+    )
+
+    private suspend fun postOnWords(chapter: CommentedChapter, comment: NewComment, block: Double, words: ChosenWords) = calls.call(
+        PostPassageCommentRpc.NAME,
+        PostPassageCommentRpc.Args(
+            body = comment.body,
+            chapterCode = chapter.chapterCode,
+            endBlock = block,
+            endOffset = words.end.toDouble(),
+            isSpoiler = comment.isSpoiler,
+            quote = words.text,
+            startBlock = block,
+            startOffset = words.start.toDouble(),
+            storySlug = chapter.storySlug,
+        ),
+        PostPassageCommentRpc.Args.serializer(),
+        PostedComment.serializer(),
+    )
+
+    private suspend fun postOnChapter(chapter: CommentedChapter, comment: NewComment) = calls.call(
         PostCommentRpc.NAME,
         PostCommentRpc.Args(comment.body, chapter.chapterCode, comment.isSpoiler, comment.replyTo, chapter.storySlug),
         PostCommentRpc.Args.serializer(),

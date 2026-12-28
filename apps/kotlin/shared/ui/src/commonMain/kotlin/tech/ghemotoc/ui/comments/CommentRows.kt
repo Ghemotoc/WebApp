@@ -1,18 +1,25 @@
 /*
  * The comments of a chapter, each with its replies under it (S1-E16-36; board X13).
- * Who calls it: CommentsScreen.
+ * Who calls it: CommentsScreen, and NotesWindow for the notes on a paragraph.
  * What it calls next: PostRow and PostText for each comment, CommentReactionRow, CommentsLoader
  * for what can be done with one, the writer's page.
  */
 package tech.ghemotoc.ui.comments
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -28,6 +35,7 @@ import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.LocalHasLineUnder
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
@@ -40,6 +48,7 @@ import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.forums.PostText
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.notes.oneLine
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__takeBackDownvote
@@ -78,15 +87,15 @@ private const val ITEMS_BEFORE_COMMENTS = 1
 /** One line of the list. @property isReply it stands under the comment it answers. */
 private data class CommentLine(val comment: CommentAnswer, val isReply: Boolean)
 
-/** What this reader can do among the comments. */
-private class CommentAbilities(val isMember: Boolean, val canPost: Boolean)
+/** What this reader can do among the comments. @property isBesideText every row is on the one paragraph the page is about. */
+private class CommentAbilities(val isMember: Boolean, val canPost: Boolean, val isBesideText: Boolean = false)
 
 /** The list. @param onReport opens the report form for a comment. */
 @Composable
 internal fun CommentRows(page: CommentsPage, acting: CommentActing, loader: CommentsLoader, onReport: (ReportedItem) -> Unit) {
     val list = rememberLazyListState()
     val answer = page.answer
-    val lines = answer.comments.flatMap { comment -> listOf(CommentLine(comment, false)) + comment.replies.map { CommentLine(it, true) } }
+    val lines = answer.comments.asLines()
     val abilities = CommentAbilities(page.isMember, canPost = page.isMember && answer.isOpen)
     // Moves to the comment a link names, and to a new one once it is in the list.
     LaunchedEffect(acting.goTo, lines.size) {
@@ -108,6 +117,40 @@ internal fun CommentRows(page: CommentsPage, acting: CommentActing, loader: Comm
         }
     }
 }
+
+/** The notes on one paragraph, under each other in their window. */
+@Composable
+internal fun NoteRows(page: CommentsPage, acting: CommentActing, loader: CommentsLoader, onReport: (ReportedItem) -> Unit) {
+    val lines = page.answer.comments.asLines()
+    val abilities = CommentAbilities(page.isMember, canPost = page.isMember && page.answer.isOpen, isBesideText = true)
+    Column {
+        lines.forEachIndexed { index, line ->
+            key(line.comment.id) {
+                CompositionLocalProvider(LocalHasLineUnder provides (index < lines.lastIndex)) {
+                    ComesIntoView(isWanted = line.comment.id == acting.goTo, loader::arrived) {
+                        CommentView(line, abilities, loader, onReport)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Scrolls the window to its content while it [isWanted]: a note the reader just posted. */
+@Composable
+private fun ComesIntoView(isWanted: Boolean, onArrived: () -> Unit, content: @Composable () -> Unit) {
+    val place = remember { BringIntoViewRequester() }
+    LaunchedEffect(isWanted) {
+        if (!isWanted) return@LaunchedEffect
+        place.bringIntoView()
+        onArrived()
+    }
+    Box(Modifier.bringIntoViewRequester(place)) { content() }
+}
+
+/** Each comment with its replies after it. */
+private fun List<CommentAnswer>.asLines(): List<CommentLine> =
+    flatMap { comment -> listOf(CommentLine(comment, false)) + comment.replies.map { CommentLine(it, true) } }
 
 /** "41 comments" with their order, or that there are none. */
 @Composable
@@ -148,7 +191,7 @@ private fun CommentView(line: CommentLine, abilities: CommentAbilities, loader: 
         isRemoved = gone != null,
     ) {
         if (gone != null) return@PostRow
-        aboutWords(comment)?.let { HintLine(it) }
+        aboutWords(comment, abilities.isBesideText)?.let { HintLine(it) }
         CommentWords(comment)
         if (comment.state == CommentState.Hidden) HintLine(stringResource(Res.string.comments__comment__hiddenNote))
         CommentActions(line, abilities, loader, onReport)
@@ -163,16 +206,16 @@ private fun goneWords(state: CommentState): String? = when (state) {
     CommentState.Live, CommentState.Hidden -> null
 }
 
-/** "On paragraph 4 · “the words”", or null for a comment on the whole chapter. */
+/** "On paragraph 4 · “the words”", or null for a comment on the whole chapter. Beside the text, only the words. */
 @Composable
-private fun aboutWords(comment: CommentAnswer): String? {
+private fun aboutWords(comment: CommentAnswer, isBesideText: Boolean): String? {
     val place = when (val place = comment.place) {
         is CommentPlace.Paragraph -> stringResource(Res.string.comments__comment__onParagraph, place.number)
         CommentPlace.Earlier -> stringResource(Res.string.comments__comment__onEarlierVersion)
         null -> null
     }
-    val quote = comment.quote?.let { stringResource(Res.string.comments__paragraph__quotedWords, it.text) }
-    return metaLine(place, quote).takeIf { it.isNotEmpty() }
+    val quote = comment.quote?.let { stringResource(Res.string.comments__paragraph__quotedWords, oneLine(it.text)) }
+    return metaLine(place.takeUnless { isBesideText }, quote).takeIf { it.isNotEmpty() }
 }
 
 /** The words, or a button first when they give something away. */

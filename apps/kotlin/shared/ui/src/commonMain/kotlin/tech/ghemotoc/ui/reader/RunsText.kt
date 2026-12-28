@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -79,6 +80,18 @@ internal fun textLook(
 }
 
 /**
+ * What the notes add to a paragraph (S1-E16-36).
+ *
+ * @property modifier for the words themselves: what a screen reader can do with them.
+ * @property words chosen by readers, a line each, which are underlined.
+ * @property onLaidOut told where the words stand, so that a long press finds its sentence.
+ */
+class TextMarks(val modifier: Modifier = Modifier, val words: List<String> = emptyList(), val onLaidOut: (TextLayoutResult) -> Unit = { })
+
+/** Text without notes. */
+val NoMarks = TextMarks()
+
+/**
  * One paragraph.
  *
  * @param joinsLines true for prose, where the writer's single new lines are only spaces.
@@ -90,9 +103,22 @@ fun RunsText(
     modifier: Modifier = Modifier,
     style: TextStyle = look.body,
     joinsLines: Boolean = true,
+    marks: TextMarks = NoMarks,
 ) {
     val words = styledWords(runs, look, GhemotocTokens.colors.link.let(::linkStyles), GhemotocTokens.fonts.body, joinsLines)
-    Text(words, modifier, style = style)
+    Text(words.underlining(marks.words), modifier, style = style, onTextLayout = marks.onLaidOut)
+}
+
+/** These words with a line under each of the [chosen] ones that is in them. */
+private fun AnnotatedString.underlining(chosen: List<String>): AnnotatedString {
+    val places = chosen.map { it to text.indexOf(it) }.filter { (words, start) -> words.isNotBlank() && start >= 0 }
+    if (places.isEmpty()) return this
+    return buildAnnotatedString {
+        append(this@underlining)
+        places.forEach { (words, start) ->
+            addStyle(SpanStyle(textDecoration = TextDecoration.Underline), start, start + words.length)
+        }
+    }
 }
 
 /** Links are underlined as well as coloured, so colour is never the only sign (WCAG 1.4.1). */
