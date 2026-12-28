@@ -34,10 +34,12 @@ import tech.ghemotoc.ui.covers.coverFor
 import tech.ghemotoc.ui.platform.toJpeg
 import tech.ghemotoc.ui.story.coverSource
 
-/** The picture's size: the cover is 400 dp wide at three pixels each. */
+/** The picture's size in pixels, and how many of them stand for one dp of the drawing. */
 private val pictureSize = IntSize(1200, 1800)
-private val coverWidth = 400.dp
 private const val PIXELS_PER_DP = 3f
+
+/** The cover's width for the drawing. */
+private val coverWidth = (pictureSize.width / PIXELS_PER_DP).dp
 
 /** How long to wait for the screen to draw the cover: a page in the background draws nothing. */
 private const val LONGEST_WAIT = 5_000L

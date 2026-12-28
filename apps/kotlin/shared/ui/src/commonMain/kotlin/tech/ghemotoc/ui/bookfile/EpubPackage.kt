@@ -80,10 +80,15 @@ private const val CONTAINER_FILE = """<?xml version="1.0" encoding="UTF-8"?>
 </container>
 """
 
-/** A whole XHTML page around a body. */
-private fun xhtmlPage(name: String, body: String, languageCode: String): String {
+/** A whole XHTML page around a body; the contents pass [runsRightToLeft], as they list the book's own names. */
+private fun xhtmlPage(
+    name: String,
+    body: String,
+    languageCode: String,
+    runsRightToLeft: Boolean = isRightToLeft(languageCode),
+): String {
     val language = escapeXml(languageCode)
-    val direction = if (isRightToLeft(languageCode)) " dir=\"rtl\"" else ""
+    val direction = if (runsRightToLeft) " dir=\"rtl\"" else ""
     return """<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="$language" lang="$language"$direction>
@@ -113,7 +118,7 @@ $items
 <nav epub:type="landmarks" hidden="">
 <ol><li><a epub:type="bodymatter" href="${first.fileName}">${escapeXml(first.name)}</a></li></ol>
 </nav>"""
-    return xhtmlPage(heading, body, book.contentsLanguageCode)
+    return xhtmlPage(heading, body, book.contentsLanguageCode, isRightToLeft(book.languageCode))
 }
 
 /** The older readers' table of contents (toc.ncx). */
