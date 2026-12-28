@@ -499,6 +499,21 @@ object ClassWinnerNoticeRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function classic_download(). */
+object ClassicDownloadRpc {
+    /** The name to call it by. */
+    const val NAME = "classic_download"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function clear_my_sign_in_failures(). */
 object ClearMySignInFailuresRpc {
     /** The name to call it by. */

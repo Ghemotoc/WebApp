@@ -57,6 +57,7 @@ class ScreenPicturesTest {
         walkThroughPublishing()
         publishOnOtherScreens()
         walkThroughSearch()
+        walkThroughADownload()
     }
 
     /** What a person without an account can open. */
