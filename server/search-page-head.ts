@@ -8,19 +8,22 @@
  * HTML. A results page (/search?q=…) says "noindex, follow" (SEO doc: "Search result pages with a
  * query stay out of the index, so only the plain Search page is listed"), so endless result pages
  * never fill the index while the stories they link to are still found.
- * Search has no Romanian address of its own (LANG-2 gave one only to Discover, its lists, the
- * forums and Contact us), so its words are English, the plain address's language.
+ * Search has one address (LANG-2 gave one in each language only to Discover, its lists, the
+ * forums and Contact us), so its words are English, or in the open language that the link asks for
+ * ("/search?lang=sv", S1-E18-40).
  * Who calls it: functions/search.ts on Cloudflare Pages, and server/pages-functions-plugin.ts
  * locally.
- * What it calls: src/lib/pageHeadWords.ts for the words and server/plain-page-head.ts to write
- * them. It reads no database, so it can't fail on one.
+ * What it calls: src/lib/pageHeadWords.ts for the words, server/preview-language.ts for their
+ * language and server/plain-page-head.ts to write them.
  * Never logged: the request, the visitor or the words searched for (CLAUDE.md rule 12).
  */
 import { searchPageHeadWords } from '../src/lib/pageHeadWords';
+import type { AppPageLanguage, OpenLanguagesHost } from './app-page-language.ts';
 import { pageWithHead, readIndexPage, type PlainPageHead } from './plain-page-head.ts';
+import { previewLanguageFor } from './preview-language.ts';
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface SearchPageHost {
+export interface SearchPageHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
 }
@@ -43,14 +46,19 @@ export function isSearchPageAddress(pathname: string): boolean {
  *
  * @param siteName - the site's name from index.html
  * @param hasQuery - true for a results page (/search?q=…)
+ * @param language - the language of the words; English by default
  * @returns the head: listed without a query, "noindex, follow" with one
  */
-export function searchPageHead(siteName: string, hasQuery: boolean): PlainPageHead {
-  const words = searchPageHeadWords('en', siteName);
+export function searchPageHead(
+  siteName: string,
+  hasQuery: boolean,
+  language: AppPageLanguage = 'en',
+): PlainPageHead {
+  const words = searchPageHeadWords(language, siteName);
   return {
     title: words.title,
     description: words.description,
-    language: 'en',
+    language,
     robots: hasQuery ? 'noindex, follow' : 'index',
     visible: { heading: words.heading, paragraphs: [words.description] },
   };
@@ -73,10 +81,12 @@ export async function handleSearchPage(request: Request, host: SearchPageHost): 
   if (read === null) return page;
   // Step 2: the head; an empty "q" is the plain page, as the screen treats it.
   const hasQuery = (url.searchParams.get('q') ?? '').trim() !== '';
-  return pageWithHead(read.html, searchPageHead(read.siteName, hasQuery), {
+  const language = await previewLanguageFor(url, host, null);
+  return pageWithHead(read.html, searchPageHead(read.siteName, hasQuery, language), {
     canonicalUrl: `${url.origin}${SEARCH_PATH}`,
     siteName: read.siteName,
     status: page.status,
     headers: page.headers,
+    openedUrl: url,
   });
 }

@@ -293,6 +293,10 @@ describe('form words (SEARCHWORDS-1)', () => {
   it('names a fiction genre with every prose word, whatever length its stories reach', () => {
     const romance: ListPageHead = { ...familySaga, name: 'Romance', language: 'en' };
     expect(listPageSearchName(romance)).toBe('Romance: stories and novels');
+    // S1-E18-40: French sets a space that never breaks before the colon.
+    expect(listPageSearchName({ ...romance, name: 'Mystère', language: 'fr' })).toBe(
+      'Mystère\u00a0: histoires et romans',
+    );
     expect(listPageDescription(romance, 'Brand')).toContain(
       'Romance: stories, short stories, novellas, novels and books to read free online',
     );

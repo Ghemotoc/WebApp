@@ -43,6 +43,7 @@
  * GET /u/… (server/profile-head.ts, GROWTH-3: a profile's search and share tags, the same way).
  * GET /spaces/<slug>… and /forums/space-<slug>/… (server/space-head.ts, GROWTH-4: noindex unless
  *   the space is fully public).
+ * GET /forums/<slug>[/<number>] (server/forum-head.ts, S1-E18-40: a staff forum's or thread's tags).
  * GET /discover and GET /forums (server/app-page-head.ts, SEO-FIX-2: the two pages' search and share
  *   tags, from the locale files).
  * GET /discover/all/<list> (server/shelf-list-head.ts, S1-E5-35).
@@ -103,6 +104,7 @@ import {
   handleSampleAtlasPage,
   parseSampleAtlasAddress,
 } from './sample-atlas-head.ts';
+import { fetchForumHead, handleForumPage, parseForumAddress } from './forum-head.ts';
 import { handleSearchPage, isSearchPageAddress } from './search-page-head.ts';
 import { fetchAuthorHead, handleAuthorPage, parseAuthorAddress } from './author-head.ts';
 import { fetchSeriesHead, handleSeriesPage, parseSeriesAddress } from './series-head.ts';
@@ -317,14 +319,9 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
         findOpenLanguages,
       });
     }
-    // A space's page or thread says noindex unless the space is fully public (GROWTH-4).
-    if (parseSpaceAddress(new URL(request.url).pathname) !== null) {
-      return handleSpacePage(request, {
-        fetchIndexHtml,
-        findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
-        findOpenLanguages,
-      });
-    }
+    // A staff forum, a public space or a thread in one of them (S1-E18-40, GROWTH-4).
+    const forumOrSpace = forumOrSpaceAnswer(request, settings, fetchIndexHtml);
+    if (forumOrSpace !== null) return forumOrSpace;
     // The joining and signing-in pages, Search, a series and a story's shared plan in Story
     // Atlas (LINKCARDS-V88; FOOTER-SEO-1, part 2).
     const joinOrPlainPage = joinOrPlainPageAnswer(request, settings, fetchIndexHtml);
@@ -404,6 +401,42 @@ function appOrListOrLegalAnswer(
 }
 
 /**
+ * The answer for a staff forum or its thread (server/forum-head.ts) and for a space's page or thread
+ * (server/space-head.ts), as on Cloudflare.
+ *
+ * @param request - the incoming GET request
+ * @param settings - the local Supabase's address and anon key
+ * @param fetchIndexHtml - how this server reads index.html
+ * @returns the answer, or null for any other address
+ */
+function forumOrSpaceAnswer(
+  request: Request,
+  settings: DatabaseSettings,
+  fetchIndexHtml: () => Promise<Response>,
+): Promise<Response> | null {
+  const { pathname } = new URL(request.url);
+  // The languages a link may ask its preview for (S1-E18-35), read fresh so a test can open one.
+  const findOpenLanguages = () => fetchOpenLanguages(settings);
+  // A staff forum or a thread in it has a name, line and picture of its own (S1-E18-40).
+  if (parseForumAddress(pathname) !== null) {
+    return handleForumPage(request, {
+      fetchIndexHtml,
+      findHead: (address, language) => fetchForumHead(settings, address, language),
+      findOpenLanguages,
+    });
+  }
+  // A space's page or thread says noindex unless the space is fully public (GROWTH-4).
+  if (parseSpaceAddress(pathname) !== null) {
+    return handleSpacePage(request, {
+      fetchIndexHtml,
+      findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
+      findOpenLanguages,
+    });
+  }
+  return null;
+}
+
+/**
  * The answer for the joining and signing-in pages (server/join-head.ts), Search
  * (server/search-page-head.ts), a series (server/series-head.ts) or a story's shared plan in
  * Story Atlas (server/sample-atlas-head.ts), as on Cloudflare (LINKCARDS-V88; FOOTER-SEO-1,
@@ -430,7 +463,9 @@ function joinOrPlainPageAnswer(
     return handleJoinPage(request, { ...host, findOpenLanguages });
   }
   // Search, a series and a story's shared plan in Story Atlas (FOOTER-SEO-1, part 2).
-  if (isSearchPageAddress(pathname)) return handleSearchPage(request, { fetchIndexHtml });
+  if (isSearchPageAddress(pathname)) {
+    return handleSearchPage(request, { fetchIndexHtml, findOpenLanguages });
+  }
   if (parseSeriesAddress(pathname) !== null) {
     return handleSeriesPage(request, {
       fetchIndexHtml,
@@ -453,6 +488,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   parseLandingAddress,
   parseProfileAddress,
   parseSpaceAddress,
+  parseForumAddress,
   parseAppPageAddress,
   parseShelfListAddress,
   parseListPageAddress,

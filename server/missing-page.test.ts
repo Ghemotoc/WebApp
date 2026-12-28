@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { onRequestGet } from './localised-page-function';
-import { missingPageAnswer, plainPageForward } from './missing-page';
+import { missingPageAnswer, plainPageForward, plainPageLocation } from './missing-page';
 
 const indexHtml = '<!doctype html><html lang="en"><head><title>Brand</title></head></html>';
 
@@ -44,7 +44,23 @@ describe('an address under a language with no page', () => {
   it('forwards to the plain address, with its query, when the page exists there', async () => {
     const response = await open('/ro/search?q=mare');
     expect(response.status).toBe(302);
-    expect(response.headers.get('Location')).toBe('/search?q=mare');
+    expect(response.headers.get('Location')).toBe('/search?q=mare&lang=ro');
+  });
+
+  it('keeps the language of the address for the link’s preview (S1-E18-40)', async () => {
+    const forwards = {
+      '/sv/classics': '/classics?lang=sv',
+      '/sv/sign-up': '/sign-up?lang=sv',
+      '/da/forums/feedback-swap': '/forums/feedback-swap?lang=da',
+      // A link that names a language already keeps it.
+      '/sv/search?lang=de': '/search?lang=de',
+      // About us is a landing page, with an address in each language.
+      '/sv/about': '/sv/c/about',
+    };
+    for (const [asked, wanted] of Object.entries(forwards)) {
+      expect((await open(asked)).headers.get('Location')).toBe(wanted);
+    }
+    expect(plainPageLocation(new URL('https://example.test/classics'))).toBeNull();
   });
 
   it('answers 404 with noindex and still sends the app when there is no such page', async () => {
