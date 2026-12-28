@@ -28,7 +28,8 @@ licence_url, countries, new_title?, reason}} shows a hidden translation under it
 to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A line
 {"chapter_title_by_address": {slug, title, language, chapters: [{number, from, to}], reason}} corrects
 a loaded classic's chapter titles and nothing else (pg_temp.chapter_title_by_address; at most 200
-books in a part). A line {"clear_first_published": {slug, id, title, language, was, reason}} empties
+books in a part). A line {"title_by_address": {slug, title, author, language, to, reason}} corrects a loaded
+classic's own title by its address, for twin pages (pg_temp.title_by_address). A line {"clear_first_published": {slug, id, title, language, was, reason}} empties
 a loaded classic's first-publication year while it still equals "was" (pg_temp.clear_first_published). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
@@ -434,6 +435,18 @@ def main(arguments):
                                  f"(ratings all_ages, 13_plus, 16_plus or 18_plus); missing {missing}")
             payload = json.dumps(order, ensure_ascii=False)
             calls.append((order["slug"], f"select pg_temp.rating_by_address({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A loaded classic's own title corrected by its address ({"title_by_address": {...}}; TITLE-BY-ADDRESS,
+        # 28 Dec 2026): for twin pages with the same title, author and language.
+        if "title_by_address" in work:
+            order = work["title_by_address"]
+            missing = [key for key in ("slug", "title", "author", "language", "to", "reason") if not order.get(key)]
+            to = order.get("to") or ""
+            if missing or not 1 <= len(to) <= 300 or to != to.strip():
+                raise ValueError(f"title_by_address {order.get('slug')}: needs slug, title, author, language, "
+                                 f"to (1 to 300 signs) and reason; missing {missing}")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append(("TITLES " + order["slug"], f"select pg_temp.title_by_address({dollar_quote(payload)}::jsonb);\n"))
             continue
         # A loaded classic's chapter titles corrected by its address ({"chapter_title_by_address": {...}};
         # CHAPTER-TITLE-BY-ADDRESS, 27 Dec 2026). Each new title passes the chapter-title check.

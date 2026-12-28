@@ -1493,6 +1493,63 @@ begin
 end;
 $bytitle$;
 
+-- A loaded classic's own title, corrected by its web address (TITLE-BY-ADDRESS, coordinator
+-- 28 Dec 2026 13:29 UTC): for twin pages that share title, author and language, where
+-- find_classic would take the oldest page. One pack line names one book:
+-- {"title_by_address": {"slug": "<address>", "title": "<live title>", "author": "<live author>",
+--   "language": "<code>", "to": "<new title>", "reason": "..."}}
+-- Guards: exactly one live story has the address; it is a classic of the library account; its live
+-- title, author and language equal the line's, or the whole line is refused. A title that already
+-- equals "to" answers "already right" (a second run changes nothing). Only stories.title changes:
+-- the address, blurb, chapters and settings stay. One audit row.
+create or replace function pg_temp.title_by_address(order_given jsonb) returns text
+language plpgsql as $bybooktitle$
+declare
+  owner_id uuid;
+  target public.stories;
+  live_author text;
+  matches int;
+  new_title text := order_given ->> 'to';
+begin
+  if order_given ->> 'slug' is null or order_given ->> 'title' is null or order_given ->> 'author' is null
+     or order_given ->> 'language' is null or new_title is null
+     or char_length(btrim(new_title)) = 0 or char_length(new_title) > 300 or new_title <> btrim(new_title)
+     or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'title_by_address needs slug, title, author, language, to (1 to 300 signs) and reason';
+  end if;
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  select count(*) into matches from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  if matches = 0 then
+    raise exception 'title_by_address refused: %: no live story has this address', order_given ->> 'slug';
+  elsif matches > 1 then
+    raise exception 'title_by_address refused: %: % live stories have this address', order_given ->> 'slug', matches;
+  end if;
+  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  select classic_authors.name into live_author from public.classic_authors where classic_authors.id = target.classic_author_id;
+  if target.user_id is distinct from public.classics_account_id()
+     or not exists (select 1 from public.classic_works where classic_works.story_id = target.id) then
+    raise exception 'title_by_address refused: %: not a classic of the library account', order_given ->> 'slug';
+  elsif target.language_code is distinct from order_given ->> 'language' then
+    raise exception 'title_by_address refused: %: its language is %', order_given ->> 'slug', target.language_code;
+  elsif live_author is distinct from order_given ->> 'author' then
+    raise exception 'title_by_address refused: %: its author is "%"', order_given ->> 'slug', live_author;
+  elsif target.title = new_title then
+    raise notice 'title_by_address: %: already right', order_given ->> 'slug';
+    return format('%s: already right', order_given ->> 'slug');
+  elsif target.title is distinct from order_given ->> 'title' then
+    raise exception 'title_by_address refused: %: its title is "%"', order_given ->> 'slug', target.title;
+  end if;
+  update public.stories set title = new_title where stories.id = target.id;
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+  values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
+    'Title corrected by address: ' || (order_given ->> 'reason'),
+    jsonb_build_object('title', target.title), jsonb_build_object('title', new_title));
+  raise notice 'title_by_address: %: changed', order_given ->> 'slug';
+  return format('%s: changed', order_given ->> 'slug');
+end;
+$bybooktitle$;
+
 -- A loaded classic's first-publication year emptied by its web address (CLEAR-FIRST-PUBLISHED,
 -- coordinator 28 Dec 2026 02:35 UTC; decyears A): for a year that is only the year a web file was made
 -- (a "Source edition" before 1931 proves the old printing). One pack line names one book:
