@@ -25,6 +25,8 @@
     <string name="premium__plan__why__invite_link">Iscrizione con un invito · fino al %1$s</string>
     <!-- %1 = date -->
     <string name="premium__plan__why__early_member">Per chi si iscrive entro il 31 gennaio 2027 · fino al %1$s</string>
+    <string name="premium__plan__whyUntilPlansOpen__invite_link">Iscrizione con un invito · comincia all’apertura dei piani</string>
+    <string name="premium__plan__whyUntilPlansOpen__early_member">Iscrizione entro il 31 gennaio 2027 · comincia all’apertura dei piani</string>
     <string name="premium__plan__openToAll">Tutte le funzioni di Premium sono gratuite per tutti finché non cominciano i pagamenti.</string>
     <string name="premium__plan__compareTitle">Confronta i piani</string>
     <string name="premium__plan__compareHint">Gratis, Pro e Premium, ognuno per chi legge, per chi scrive o per entrambi</string>

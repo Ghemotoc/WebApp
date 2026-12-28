@@ -18,7 +18,7 @@ set local role anon;
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'is-it-free'),
-  'Yes. Reading, writing and comments stay free. Join by 31 January 2027 and Pro is free for 12 months, or 24 with an invite link.',
+  'Yes. Reading, writing and comments stay free. Join by 31 January 2027 and Pro is free for 12 months once plans open. With an invite link it’s 24 months.',
   '"Is it free?" keeps the Pro offer line without "no card"');
 
 -- 2. "Who can join?" says the minimum age depends on the country, in both languages.

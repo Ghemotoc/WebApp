@@ -1,6 +1,6 @@
 # Conditions d’utilisation
 
-**Version 1.1, 24 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.2, 28 décembre 2026. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 
@@ -351,9 +351,11 @@ Les sponsors n’auront jamais leur mot à dire sur ce que nous publions, classo
 
 La durée de ton Pro gratuit dépend de ton inscription :
 
-- avec un lien d’invitation, 24 mois à partir du jour de ton inscription ;
+- avec un lien d’invitation, 24 mois ;
 - avec une inscription au plus tard le 31 janvier 2027 (heure de Roumanie), 12 mois ;
 - si les deux s’appliquent, la durée la plus longue.
+
+Ces mois commencent le jour de l’ouverture des formules. C’est le premier jour où quelqu’un peut acheter une formule payante sur ghemotoc. Nous n’avons pas encore fixé ce jour et nous te le dirons quand ce sera fait. Si tu t’inscris après ce jour avec un lien d’invitation, les mois commencent le jour de ton inscription. La même règle s’applique si ton inscription date d’avant cette version des conditions.
 
 Pro gratuit ne coûte rien et nous ne demandons jamais ta carte bancaire. Il ne devient jamais une formule payante tout seul. Quand il se termine, ton compte revient à la formule gratuite, sauf si tu choisis toi-même une formule payante. Nous montrons sur ghemotoc ce que Pro comprend. Nous te prévenons au moins 30 jours avant la fin de ton Pro gratuit.
 

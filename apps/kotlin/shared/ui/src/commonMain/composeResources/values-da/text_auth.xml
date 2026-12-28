@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Bliv medlem · %1$s</string>
     <string name="auth__signUp__heading">Bliv medlem gratis</string>
-    <string name="auth__signUp__earlyMemberOffer">Bliv medlem senest den 31. januar 2027: Pro gratis i 12 måneder.</string>
+    <string name="auth__signUp__earlyMemberOffer">Bliv medlem senest den 31. januar 2027: Pro gratis i 12 måneder, når abonnementerne åbner.</string>
     <string name="auth__signUp__subheading">Én konto til at læse og skrive. Det tager et minut.</string>
     <string name="auth__signUp__formLabel">Bliv medlem med e-mail</string>
     <string name="auth__signUp__email__label">E-mail</string>
@@ -105,7 +105,7 @@
     <string name="auth__invite__checking">Kontrollerer invitationen …</string>
     <string name="auth__invite__accepted">Invitationen er godkendt</string>
     <!-- %1 = code -->
-    <string name="auth__invite__acceptedPro">Pro følger med, gratis i 24 måneder. Kode %1$s.</string>
+    <string name="auth__invite__acceptedPro">Den giver dig Pro gratis i 24 måneder, når abonnementerne åbner. Kode %1$s.</string>
     <string name="auth__invite__ended">Invitationen er udløbet. Bed om en ny.</string>
     <string name="auth__invite__unknown">Ukendt kode. Tjek den, og prøv igen.</string>
     <string name="auth__invite__unreachable">Kunne ikke kontrollere invitationen. Prøv igen.</string>

@@ -25,6 +25,8 @@
     <string name="premium__plan__why__invite_link">Intrat printr-o invitație · până la %1$s</string>
     <!-- %1 = date -->
     <string name="premium__plan__why__early_member">Oricine se alătură până la 31 ianuarie 2027 · până la %1$s</string>
+    <string name="premium__plan__whyUntilPlansOpen__invite_link">Intrat printr-o invitație · începe când se deschid planurile</string>
+    <string name="premium__plan__whyUntilPlansOpen__early_member">Înscris până la 31 ianuarie 2027 · începe când se deschid planurile</string>
     <string name="premium__plan__openToAll">Toate funcțiile Premium sunt gratuite pentru toți până încep plățile.</string>
     <string name="premium__plan__compareTitle">Compară planurile</string>
     <string name="premium__plan__compareHint">Gratuit, Pro și Premium, fiecare pentru cititori, scriitori sau ambele</string>

@@ -1,4 +1,4 @@
--- Database test for Terms of use 1.1, Privacy notice 1.4, Community guidelines 1.1, Accessibility
+-- Database test for Terms of use 1.1 (1.2 since S1-E2-33, which keeps every line of 1.1 but section 12), Privacy notice 1.4, Community guidelines 1.1, Accessibility
 -- statement 1.1 and Contact and company details 1.2 (story S1-E14-12).
 -- Covers: the five versions are current in English and Romanian and nobody accepts again; the pages
 -- say how long a ban lasts, that a banned person gets a copy of their data and when their content is
@@ -29,7 +29,7 @@ select results_eq(
      where language in ('en', 'ro') order by slug, language $$,
   array['accessibility en 1.1', 'accessibility ro 1.1', 'contact en 1.2', 'contact ro 1.2',
         'guidelines en 1.1', 'guidelines ro 1.1', 'privacy en 1.4', 'privacy ro 1.4',
-        'terms en 1.1', 'terms ro 1.1'],
+        'terms en 1.2', 'terms ro 1.2'],
   'the five new versions are current in English and Romanian');
 
 -- Step 2: no important change.

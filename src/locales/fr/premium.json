@@ -23,6 +23,10 @@
       "invite_link": "Inscription avec une invitation · jusqu’au {{date}}",
       "early_member": "Pour toute inscription jusqu’au 31 janvier 2027 inclus · jusqu’au {{date}}"
     },
+    "whyUntilPlansOpen": {
+      "invite_link": "Inscription avec une invitation · commence à l’ouverture des formules",
+      "early_member": "Inscription au plus tard le 31 janvier 2027 · commence à l’ouverture des formules"
+    },
     "openToAll": "Toutes les fonctions Premium sont gratuites pour tout le monde jusqu’au début des paiements.",
     "compareTitle": "Comparer les formules",
     "compareHint": "Gratuit, Pro et Premium, chacune pour lire, pour écrire ou pour les deux",

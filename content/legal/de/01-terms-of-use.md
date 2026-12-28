@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-**Version 1.1, 24. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.2, 28. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 
@@ -351,9 +351,11 @@ Sponsoren werden nie mitbestimmen, was wir veröffentlichen, wie wir es ordnen o
 
 Wie lange du Pro kostenlos bekommst, hängt davon ab, wie du Mitglied geworden bist:
 
-- wenn du über einen Einladungslink Mitglied geworden bist: 24 Monate ab dem Tag, an dem du Mitglied geworden bist;
+- wenn du über einen Einladungslink Mitglied geworden bist: 24 Monate;
 - wenn du bis zum 31. Januar 2027 (rumänische Zeit) Mitglied wirst: 12 Monate;
 - wenn beides zutrifft: der längere Zeitraum.
+
+Diese Monate beginnen an dem Tag, an dem die Tarife starten. Das ist der erste Tag, an dem jemand auf ghemotoc einen bezahlten Tarif kaufen kann. Wir haben diesen Tag noch nicht festgelegt und sagen es dir, wenn wir es tun. Wenn du nach diesem Tag über einen Einladungslink Mitglied wirst, beginnen die Monate an dem Tag, an dem du Mitglied wirst. Dieselbe Regel gilt, wenn du vor dieser Version der Nutzungsbedingungen Mitglied geworden bist.
 
 Kostenloses Pro kostet nichts, und wir fragen nie nach deiner Karte. Es wird nie von selbst zu einem bezahlten Tarif. Wenn es endet, geht dein Konto zum kostenlosen Tarif zurück, außer du wählst selbst einen bezahlten Tarif. Wir zeigen auf ghemotoc, was Pro enthält. Wir sagen es dir mindestens 30 Tage, bevor dein kostenloses Pro endet.
 

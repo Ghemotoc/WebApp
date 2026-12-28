@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Join · %1$s</string>
     <string name="auth__signUp__heading">Join free</string>
-    <string name="auth__signUp__earlyMemberOffer">Join by 31 January 2027: Pro free for 12 months.</string>
+    <string name="auth__signUp__earlyMemberOffer">Join by 31 January 2027: Pro free for 12 months once plans open.</string>
     <string name="auth__signUp__subheading">One account to read and write. Takes a minute.</string>
     <string name="auth__signUp__formLabel">Join with email</string>
     <string name="auth__signUp__email__label">Email</string>
@@ -105,7 +105,7 @@
     <string name="auth__invite__checking">Checking the invitation…</string>
     <string name="auth__invite__accepted">Invitation accepted</string>
     <!-- %1 = code -->
-    <string name="auth__invite__acceptedPro">Pro free for 24 months comes with it. Code %1$s.</string>
+    <string name="auth__invite__acceptedPro">It gives Pro free for 24 months once plans open. Code %1$s.</string>
     <string name="auth__invite__ended">This invitation ended. Ask for a new one.</string>
     <string name="auth__invite__unknown">Unknown code. Check it and try again.</string>
     <string name="auth__invite__unreachable">Couldn’t check the invitation. Try again.</string>

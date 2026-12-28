@@ -1,6 +1,6 @@
 # Termos de uso
 
-**Versão 1.1, 24 de dezembro de 2026. Ainda não foi revisada por um advogado.**
+**Versão 1.2, 28 de dezembro de 2026. Ainda não foi revisada por um advogado.**
 
 ## Em resumo
 
@@ -351,9 +351,11 @@ Patrocinadores nunca terão voz sobre o que publicamos, ordenamos ou removemos.
 
 Por quanto tempo você tem o Pro grátis depende de como criou a conta:
 
-- se criou a conta por um link de convite, 24 meses a partir do dia em que a criou;
+- se criou a conta por um link de convite, 24 meses;
 - se criar a conta até 31 de janeiro de 2027 (horário da Romênia), 12 meses;
 - se as duas coisas valerem, o período mais longo.
+
+Esses meses começam no dia da abertura dos planos. É o primeiro dia em que alguém pode comprar um plano pago no ghemotoc. Ainda não marcamos esse dia e avisaremos você quando marcarmos. Se você criar a conta depois desse dia por um link de convite, os meses começam no dia em que você criar a conta. A mesma regra vale se você criou a conta antes desta versão dos termos.
 
 O Pro grátis não custa nada, e nunca pedimos seu cartão. Ele nunca vira um plano pago sozinho. Quando acaba, sua conta volta ao plano grátis, a menos que você mesmo escolha um plano pago. Mostramos no ghemotoc o que o Pro inclui. Avisamos você pelo menos 30 dias antes de o seu Pro grátis acabar.
 

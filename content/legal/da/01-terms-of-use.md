@@ -1,6 +1,6 @@
 # Vilkår
 
-**Version 1.1, 24. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
+**Version 1.2, 28. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
 
 ## Kort fortalt
 
@@ -351,9 +351,11 @@ Sponsorer får aldrig noget at sige om, hvad vi publicerer, rangerer eller fjern
 
 Hvor længe du får Pro gratis, afhænger af, hvordan du blev medlem:
 
-- hvis du blev medlem via et invitationslink, 24 måneder fra den dag, du blev medlem;
+- hvis du blev medlem via et invitationslink, 24 måneder;
 - hvis du bliver medlem senest 31. januar 2027 (rumænsk tid), 12 måneder;
 - hvis begge dele gælder, den længste af dem.
+
+Disse måneder begynder den dag, abonnementerne åbner. Det er den første dag, hvor nogen kan købe et betalt abonnement på ghemotoc. Vi har ikke fastsat den dag endnu, og vi fortæller dig det, når vi gør det. Hvis du bliver medlem via et invitationslink efter den dag, begynder månederne den dag, du bliver medlem. Den samme regel gælder, hvis du blev medlem før denne version af vilkårene.
 
 Gratis Pro koster intet, og vi beder aldrig om dit kort. Det bliver aldrig til et betalt abonnement af sig selv. Når det slutter, går din konto tilbage til gratisabonnementet, medmindre du selv vælger et betalt abonnement. Vi viser på ghemotoc, hvad Pro indeholder. Vi fortæller dig det mindst 30 dage, før din gratis Pro slutter.
 

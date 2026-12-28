@@ -18795,6 +18795,10 @@ export type Database = {
       };
       free_limit: { Args: { limit_name: string }; Returns: number };
       free_limit_reached: { Args: { current_count: number; limit_name: string }; Returns: boolean };
+      free_pro_end: {
+        Args: { end_from_joining: string; reason: string };
+        Returns: string;
+      };
       free_story_slug: { Args: { wanted_slug: string }; Returns: string };
       generate_invite_code: { Args: Record<PropertyKey, never>; Returns: string };
       genre_name_in: {
@@ -20986,6 +20990,7 @@ export type Database = {
       };
       plan_story_readable: { Args: { target_story_id: string }; Returns: boolean };
       plan_text: { Args: { raw_text: string }; Returns: string };
+      plans_open_since: { Args: Record<PropertyKey, never>; Returns: string };
       platform_total_database_size: { Args: Record<PropertyKey, never>; Returns: Json };
       platform_total_members: { Args: { today: string }; Returns: Json };
       platform_total_night_jobs: { Args: Record<PropertyKey, never>; Returns: Json };

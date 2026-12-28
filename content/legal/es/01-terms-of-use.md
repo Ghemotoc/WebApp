@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-**Versión 1.1, 24 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.2, 28 de diciembre de 2026. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 
@@ -351,9 +351,11 @@ Los patrocinadores nunca podrán opinar sobre lo que publicamos, ordenamos o ret
 
 El tiempo que tienes Pro gratis depende de cómo te registraste:
 
-- si te registraste con un enlace de invitación, 24 meses desde el día en que te registraste;
+- si te registraste con un enlace de invitación, 24 meses;
 - si te registras a más tardar el 31 de enero de 2027 (hora de Rumania), 12 meses;
 - si se cumplen las dos cosas, el plazo más largo.
+
+Estos meses empiezan el día en que abran los planes. Es el primer día en que alguien pueda comprar un plan de pago en ghemotoc. Todavía no hemos fijado ese día y te lo diremos cuando lo hagamos. Si te registras después de ese día con un enlace de invitación, los meses empiezan el día en que te registras. La misma regla se aplica si te registraste antes de esta versión de las condiciones.
 
 Pro gratis no cuesta nada y nunca te pedimos la tarjeta. Nunca se convierte por sí solo en un plan de pago. Cuando termina, tu cuenta vuelve al plan gratis, a menos que tú elijas un plan de pago. En ghemotoc mostramos qué incluye Pro. Te avisamos al menos 30 días antes de que termine tu Pro gratis.
 
