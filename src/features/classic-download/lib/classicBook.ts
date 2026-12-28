@@ -5,6 +5,7 @@
  * Who calls it: the button, the dialog and downloadClassic.ts.
  */
 import type { StoryPageChapter, StoryPageData } from '@/features/reading/api/storyPage';
+import { startOfFileName } from '@/lib/startOfFileName';
 
 /** Why a book has no PDF: its language, a rare letter or its length. */
 export type NoPdfReason = 'language' | 'letters' | 'length';
@@ -59,8 +60,6 @@ export function hasNoPdfFont(languageCode: string): boolean {
 /** Letters no computer allows in a file's name, and control characters. */
 // eslint-disable-next-line no-control-regex -- control characters are what must go
 const lettersNotInFileNames = /[\\/:*?"<>|\u0000-\u001f]/g;
-/** Long enough for any title a shelf can show, short enough for every system. */
-const longestFileName = 100;
 
 /**
  * The file's name: the title without accents, as board B29b shows it ("Les Miserables.epub").
@@ -82,9 +81,6 @@ export function classicFileName(
     .replace(/(\p{Script=Latin})\p{Mark}+/gu, '$1')
     .normalize('NFC');
   const clean = withoutAccents.replace(lettersNotInFileNames, ' ').replace(/\s+/g, ' ').trim();
-  const short = Array.from(clean)
-    .slice(0, longestFileName)
-    .join('')
-    .replace(/[. ]+$/, '');
+  const short = startOfFileName(clean);
   return `${short === '' ? 'book' : short}.${format}`;
 }

@@ -194,4 +194,11 @@ describe('atlasPdfFileName', () => {
       'Mină Lac 2 Atlas 30 Nov 2026.pdf',
     );
   });
+
+  it('cuts a very long title and keeps "Atlas" and the date whole', () => {
+    // " Atlas 30 Nov 2026" takes 18 bytes, which leaves 182: 60 Chinese letters of 3 bytes.
+    expect(atlasPdfFileName('書'.repeat(200), 'Atlas', '30 Nov 2026')).toBe(
+      `${'書'.repeat(60)} Atlas 30 Nov 2026.pdf`,
+    );
+  });
 });
