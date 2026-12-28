@@ -12,6 +12,8 @@
   (APPS-SOCIAL-1). Its address starts with the app's own ID, and its host is the one in
   COMPANY_RETURN_ADDRESS (CompanySignIn.kt); CompanyReturnActivityTest keeps the two the same.
   queries lets the app find the phone's email app, which "Open the email app" opens (S1-E16-21).
+  FileProvider lends a downloaded classic to the reading app the reader picks, one file at a time
+  and nothing else (res/xml/book_folder.xml; S1-E16-32).
   allowBackup="false" with dataExtractionRules keeps the app's data out of Google backups and
   phone-to-phone transfers on every Android version (res/xml/data_extraction_rules.xml).
 -->
@@ -62,6 +64,15 @@
                     android:scheme="${applicationId}" />
             </intent-filter>
         </activity>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.books"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/book_folder" />
+        </provider>
     </application>
 
 </manifest>

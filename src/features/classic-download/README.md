@@ -19,6 +19,8 @@ reader. When it says no there is no button and no word about it.
 - `lib/classicBook.ts`: the small rules the button needs (which classics, which languages have no
   PDF, the file's name).
 - `classicFixtures.ts`: made-up books for the tests.
+- `lib/bookFileCases.test.ts`: books that must give the same file here and in the apps (S1-E16-32). When
+  a file changes on purpose, change `ui/bookfile/` in the apps too; the test says how.
 
 The pages of the file and the EPUB and PDF makers are in `src/lib/book-file`.
 
