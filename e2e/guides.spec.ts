@@ -12,8 +12,7 @@
  *   (GUIDES-6 criterion 1);
  * - every Guides page passes axe and doesn't scroll sideways at 390, 768 and 1440 px, by day and
  *   at night, and keeps the look rules.
- * "How to start a story" gets a new text on 8 January 2027 (S1-E11-65), so the first test and the
- * search title accept the text of either day.
+ * "How to start a story" shows its full text (S1-E11-65), open since S1-E11-124.
  * Test data: the launch guides, areas and author the migration guides6_launch_guides publishes;
  * nothing is added or removed here.
  */
@@ -41,14 +40,13 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
       '/guides/authors/robert',
     );
     await expect(
-      page.getByRole('heading', {
-        level: 2,
-        name: /^(Start when something changes\.|Take a famous opening apart: Jane Eyre)$/,
-      }),
+      page.getByRole('heading', { level: 2, name: 'Take a famous opening apart: Jane Eyre' }),
     ).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Classic example' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Join to try it' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Finding a story idea' })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'How to come up with a story idea' }),
+    ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Write the next chapter here' })).toBeVisible();
   });
 
@@ -57,10 +55,7 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
   }) => {
     const html = await (await request.get(guideAddress)).text();
     // The seeded guide has a search title, and staff's search title wins in the tab (S1-E11-37).
-    // The first one is past 60 characters, so the site's name stays off (SEO-FIX-4, fitSearchTitle).
-    expect(html).toMatch(
-      /<title[^>]*>How to start a story: (5 steps for a first page readers keep reading<\/title>|examples and a weak opening fixed)/,
-    );
+    expect(html).toMatch(/<title[^>]*>How to start a story: examples and a weak opening fixed/);
     expect(html).toContain(`<link rel="canonical" href="`);
     expect(html).toContain(`${guideAddress}">`);
     expect(html).toContain('hreflang="ro"');
