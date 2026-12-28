@@ -2,7 +2,8 @@
 -- psql <local url> -q -f scripts/classics/tests/clear-first-published-test.sql ; everything is rolled back.
 -- Expected: 1 the right year is emptied on classic_works and stories, with one audit row; 2 a different
 -- year stays ("kept"); 3 an already empty year answers "already empty"; 4 an unknown address stops the
--- part; 5 a wrong title stops the part; 6 nothing but the year changed (chapters fingerprint the same).
+-- part; 5 a wrong title stops the part; 6 nothing but the year changed (chapters fingerprint the same);
+-- 7 a second language whose first language still has a year stops the part.
 \set ON_ERROR_STOP off
 begin;
 \i scripts/classics/load-classic.sql
@@ -47,4 +48,20 @@ select pg_temp.clear_first_published(jsonb_build_object('slug', (select slug fro
   'title', 'Wrong title', 'language', (select language_code from t offset 1 limit 1),
   'was', (select y from t offset 1 limit 1), 'reason', 'test'));
 rollback to savepoint b;
+-- 7: a second language whose first language keeps a year -> stops. A copy of the first test book is made
+-- a second language of the second one (an edition can only be made at insert).
+savepoint c;
+create temp table e as select gen_random_uuid() as id, 'test-second-language-x7q2' as slug,
+  (select title from t limit 1) as title,
+  (select l from unnest(array['en','fr','de','sv']) l where l <> (select language_code from t offset 1 limit 1) limit 1) as language_code;
+insert into stories select (jsonb_populate_record(null::stories, to_jsonb(s) || jsonb_build_object('id', (select id from e),
+  'slug', (select slug from e), 'language_code', (select language_code from e), 'edition_of_story_id', (select id from t offset 1 limit 1)))).*
+  from stories s where s.id = (select id from t limit 1);
+insert into classic_works select (jsonb_populate_record(null::classic_works, to_jsonb(c) || jsonb_build_object('story_id', (select id from e),
+  'first_published_year', 1999))).* from classic_works c where c.story_id = (select id from t limit 1);
+select 'TEST 7 second language set up, page year: ' || coalesce(first_published_year::text, 'empty') from stories where id = (select id from e);
+select pg_temp.clear_first_published(jsonb_build_object('slug', (select slug from e), 'id', 'test-7',
+  'title', (select title from stories where id = (select id from e)), 'language', (select language_code from e),
+  'was', 1999, 'reason', 'test'));
+rollback to savepoint c;
 rollback;

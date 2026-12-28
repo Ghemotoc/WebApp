@@ -1543,6 +1543,12 @@ begin
   end if;
   update public.classic_works set first_published_year = null
   where classic_works.story_id = target.id and classic_works.first_published_year = year_was;
+  -- A second language takes its year from its first language (stories_edition_rules, Quinn 28 Dec
+  -- 2026): if the page still shows a year, the whole part stops and nothing is saved.
+  if (select stories.first_published_year from public.stories where stories.id = target.id) is not null then
+    raise exception 'clear_first_published refused: %: the page still shows the year % (a second language takes the year of its first language)',
+      order_given ->> 'slug', (select stories.first_published_year from public.stories where stories.id = target.id);
+  end if;
   insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
   values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
     'First-publication year emptied (' || (order_given ->> 'id') || '): ' || (order_given ->> 'reason'),
