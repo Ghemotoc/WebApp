@@ -1,0 +1,5 @@
+{
+  "guidePage": {
+    "stepOf": "{{number}} of {{total}} · {{heading}}"
+  }
+}

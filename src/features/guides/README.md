@@ -10,9 +10,15 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
 - `components/` (GUIDES-2, GUIDES-3): `GuidesRoutes` (the one router entry, `guides/*`, picking the
   page with `lib/guidesSplat.ts`) and the public pages, `GuidesHomePage`, `GuideAreaPage`,
   `GuidePage` and `GuideAuthorPage`, with their parts (`GuideCard`, `GuideSteps`, `GuideTryIt`,
-  `GuideJoinBand`, `GuideByline`, `GuideContents`, `GuidesBreadcrumb`, `GuideMissing`, and on the
+  `GuideJoinBand`, `GuideByline`, `GuidesBreadcrumb`, `GuideMissing`, and on the
   Guides home `GuidesStartHere`, `GuideAreaCards` and `GuidesNewThisMonth`; redrawn to the new look
   in NEWLOOK-4d), and `GuideExerciseNote` for the new-story screen.
+- A guide's page since S1-E11-123: `GuideReading` holds the steps and their contents, `GuideContents`
+  beside them from 1200 px and `GuideContentsBar` above them on smaller screens; both follow the
+  reader (`hooks/useStepInView.ts`) and stay under the header (`hooks/useHeaderHeight.ts`). Then
+  come the exercise (`GuideTryIt`) and the book (`GuideBook`). The bar's words are in the
+  website-only `guidePage` namespace (`registerGuidePageTranslations.ts`), the ids the contents
+  link to in `lib/stepAnchors.ts`.
 - `lib/guidesHome.ts` (NEWLOOK-4d): each area's icon on the Guides home.
 - `hooks/useGuides.ts`: the guides' cards, areas and authors for the visitor's place;
   `hooks/useGuide.ts`: one guide, read when it opens or, through `GuideLink`, a moment before;

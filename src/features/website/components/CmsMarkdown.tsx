@@ -12,7 +12,7 @@
  * font (S1-E11-66).
  */
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import Markdown, { type Components } from 'react-markdown';
+import Markdown, { type Components, type ExtraProps } from 'react-markdown';
 
 import { brand } from '@/config/brand';
 import { fillBrandTokens } from '@/features/legal/lib/fillBrandTokens';
@@ -90,7 +90,7 @@ interface QuotedPassageProps {
  */
 function QuotedPassage({ children, gapClass }: QuotedPassageProps) {
   return (
-    <blockquote className={`m-0 flex flex-col pl-6 font-story text-story-ink ${gapClass}`}>
+    <blockquote className={`m-0 flex flex-col ps-6 font-story text-story-ink ${gapClass}`}>
       {children}
     </blockquote>
   );
@@ -104,17 +104,57 @@ const cmsComponents: Components = {
     <h3 className="m-0 font-heading type-long font-bold text-ink-heading">{children}</h3>
   ),
   p: ({ children }) => <p className="m-0">{children}</p>,
-  ul: ({ children }) => <ul className="m-0 flex list-disc flex-col gap-2 pl-4">{children}</ul>,
-  ol: ({ children }) => <ol className="m-0 flex list-decimal flex-col gap-2 pl-4">{children}</ol>,
+  ul: ({ children }) => <ul className="m-0 flex list-disc flex-col gap-2 ps-4">{children}</ul>,
+  ol: ({ children }) => <ol className="m-0 flex list-decimal flex-col gap-2 ps-4">{children}</ol>,
   li: ({ children }) => <li>{children}</li>,
   a: ({ href, children }) => <CmsLink href={href}>{children}</CmsLink>,
   img: () => null,
   blockquote: ({ children }) => <QuotedPassage gapClass="gap-3">{children}</QuotedPassage>,
 };
 
-/** The same in a guide's article text, whose paragraphs stand 20 px apart. */
+/**
+ * Says whether every item of a list opens with bold words, as a guide's list of terms does.
+ *
+ * @param list - the list as Markdown read it
+ * @returns true when each item's first words are bold
+ */
+function startsEachItemInBold(list: ExtraProps['node']): boolean {
+  // Step 1: the items alone; the line breaks between them are text.
+  const items = (list?.children ?? []).filter((child) => child.type === 'element');
+  // Step 2: each item's first piece is a bold one.
+  return items.every((item) => {
+    const first = item.children[0];
+    return first?.type === 'element' && first.tagName === 'strong';
+  });
+}
+
+/**
+ * The gap between a guide's list items: 12 px when each opens in bold, so the terms stand apart,
+ * otherwise the usual 8 px (S1-E11-123).
+ *
+ * @param list - the list as Markdown read it
+ * @returns the gap class
+ */
+function articleListGap(list: ExtraProps['node']): string {
+  return startsEachItemInBold(list) ? 'gap-3' : 'gap-2';
+}
+
+/**
+ * The same in a guide's article text, whose paragraphs stand 20 px apart. Its lists stop at 66
+ * characters a line, as its paragraphs do.
+ */
 const articleComponents: Components = {
   ...cmsComponents,
+  ul: ({ children, node }) => (
+    <ul className={`m-0 flex max-w-[66ch] list-disc flex-col ps-5 ${articleListGap(node)}`}>
+      {children}
+    </ul>
+  ),
+  ol: ({ children, node }) => (
+    <ol className={`m-0 flex max-w-[66ch] list-decimal flex-col ps-5 ${articleListGap(node)}`}>
+      {children}
+    </ol>
+  ),
   blockquote: ({ children }) => <QuotedPassage gapClass="gap-5">{children}</QuotedPassage>,
 };
 
