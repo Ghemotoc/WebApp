@@ -5,10 +5,13 @@
  * takes the app's index.html and writes the page's title (about 50 to 60 characters), description,
  * canonical link, share tags and words, its <h1> among them, into it, from the Romanian locale
  * file the screen uses. The
- * app then starts in the browser as on any other address. It reads no database, so it needs no
- * settings beyond the security headers'.
+ * app then starts in the browser as on any other address. A link may ask for
+ * its words in another open language ("/classics?lang=sv", S1-E18-40).
+ * Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, to read which languages are open; without
+ * them the page has its English and Romanian words.
  */
 import { handleAppPage } from '../server/app-page-head';
+import { openLanguagesOf } from '../server/open-languages';
 import { withPageSearchOverride } from '../server/page-search-override';
 import { withSecurityHeaders } from '../server/security-headers';
 import { cloudflareStartData } from '../server/start-data';
@@ -42,6 +45,8 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
       // The app's index.html, the page every address of the single-page app starts from.
       fetchIndexHtml: () =>
         context.env.ASSETS.fetch(new Request(new URL('/', context.request.url))),
+      // The languages a link may ask its preview for.
+      findOpenLanguages: () => openLanguagesOf(settings),
     }),
   );
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
