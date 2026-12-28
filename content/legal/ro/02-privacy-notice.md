@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.5, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.6, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -49,9 +49,9 @@ Ce ne dai tu:
 - Contul tău: adresa de email, parola și data nașterii. Păstrăm parola într-o formă amestecată pe care nu o poate citi nimeni, nici măcar noi. Nu îți cerem niciodată numele legal.
 - Pro, dacă îl ai gratuit: de ce l-ai primit și data la care se termină. Motivul este fie un link de invitație, fie înscrierea până pe 31 ianuarie 2027. Nimeni altcineva de pe ghemotoc nu îl vede.
 - Profilul tău: numele de utilizator, plus pseudonimul și descrierea, dacă le adaugi. Păstrăm avatarul desenat pe care îl construiești ca listă a alegerilor tale. Nu este niciodată o fotografie și nu se încarcă nimic.
-- Setările tale: limba interfeței și cum arată site-ul pentru tine (tema, luminos sau noapte, temele de sezon pornite sau oprite). Păstrăm și categoriile și etichetele care îți plac, plus județul sau regiunea, dacă alegi una.
+- Setările tale: limba interfeței și cum arată site-ul pentru tine (tema, luminos sau noapte). Păstrăm și categoriile și etichetele care îți plac, plus județul sau regiunea, dacă alegi una.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
-- Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.
+- Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale. Dacă trimiți o ciornă primilor cititori, avem și întrebările tale și lista celor cu care o împarți. Dacă ești prim cititor, avem răspunsurile tale.
 - Ce faci: aprecieri, urmăriri, biblioteca ta și unde ai ajuns într-o poveste, plus voturile negative private (doar echipa noastră le poate vedea). Citirile sunt numărate pe zi, ca totaluri, nu ca o listă cu cine ce a citit. Există o singură excepție. Într-o clasă care folosește puncte, notăm ce capitole ale colegilor ai deschis, pentru că poți da puncte doar unui capitol pe care l-ai deschis. Profesorul și colegii nu văd această notă.
 - Zilele tale de scris: câte cuvinte adaugi în capitolele tale în fiecare zi. Păstrăm doar numărul, niciodată cuvintele. Niciun alt membru nu îl poate vedea.
 - Când ne contactezi: mesajele către suport, raportările pe care le faci, contestațiile și cererile despre date.
@@ -149,7 +149,7 @@ Dacă ai sub vârsta de acord din țara ta, trebuie să spună da și părintele
 
 Temei legal: pentru adulți, interesul nostru legitim de a-i ajuta pe cititori să găsească scriitori. Poți opri opțiunea oricând. Pentru membrii sub 18 ani, consimțământul tău, pentru că o pornești chiar tu. Sub vârsta de acord din țara ta, și consimțământul părintelui sau tutorelui tău.
 
-Siguranța oamenilor. Citim raportări, moderăm, avertizăm, suspendăm, trimitem expuneri ale motivelor și ne ocupăm de contestații. Verificăm și imaginile la încărcare, cât timp această verificare e pornită. Temei legal: obligațiile noastre legale din legislația UE privind platformele. Este și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
+Siguranța oamenilor. Citim raportări, moderăm, avertizăm, suspendăm, trimitem expuneri ale motivelor și ne ocupăm de contestații. Când cineva raportează ceva sau când deschidem un caz în alt mod, salvăm o copie a textului așa cum era în acel moment. Dacă textul este schimbat sau șters mai târziu, echipa noastră poate vedea în continuare ce s-a raportat. La o poveste salvăm titlul, descrierea și setările, nu capitolele. Verificăm și imaginile la încărcare, cât timp această verificare e pornită. Temei legal: obligațiile noastre legale din legislația UE privind platformele. Este și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
 
 Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în pericol, putem împărtăși ce este necesar cu poliția sau serviciile de urgență. Temei legal: obligația noastră legală de a raporta amenințările la adresa vieții sau siguranței și protejarea intereselor vitale ale cuiva.
 
@@ -212,7 +212,7 @@ Temei legal: interesul nostru legitim de a ști cum merge ghemotoc și de a ară
 
 - îți trimitem un email de reamintire o dată pe an și la fiecare 3 luni în al cincilea an;
 - după 5 ani, îți scriem că se închide contul în 30 de zile;
-- în ziua în care se închide, îți trimitem un link pentru descărcarea unei copii a datelor. Linkul funcționează 14 zile după ce te conectezi;
+- în ziua în care se închide, îți trimitem un link pentru descărcarea unei copii a datelor. Linkul funcționează 14 zile din acea zi și trebuie să te conectezi ca să îl folosești;
 - apoi ștergem contul și tot ce e în el, la fel ca atunci când îl ștergi tu.
 
 Ca să păstrezi contul, conectează-te și folosește site-ul oricând până atunci. Doar descărcarea copiei nu îl păstrează. Temei legal: păstrăm datele personale doar cât e nevoie de ele (art. 5 alin. (1) lit. (e) din GDPR).
@@ -255,7 +255,7 @@ Retragerea acordului. Ne bazăm pe acordul tău doar pentru extra opționale. Î
 
 Sub vârsta de acord din țara ta. Locul în care trăiești stabilește vârsta de la care poți fi de acord singur cu folosirea datelor tale. Este 16 ani în România. „Vârste pe țări” arată celelalte țări. Sub această vârstă trebuie să fie de acord și un părinte sau tutore. Îi trimitem un link pe email. Până când este de acord, poți doar să citești. Un părinte sau tutore își poate retrage oricând acordul. Atunci poți doar să citești, iar noi vă spunem amândurora ce urmează.
 
-Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de la cele mai private alegeri. Adulții nu pot trimite niciodată mesaje cuiva sub 16 ani. Dacă ai 16 sau 17 ani, mesajele de la adulți sunt oprite dacă nu le pornești tu și doar tu poți face asta. Nimic de pe ghemotoc nu îi spune unui adult câți ani ai. Nu primești emailuri de marketing, iar notificările au ore de liniște.
+Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de la cele mai private alegeri. Adulții nu pot trimite niciodată mesaje cuiva sub 16 ani. Dacă ai 16 sau 17 ani, mesajele de la adulți sunt oprite dacă nu le pornești tu și doar tu poți face asta. Nimic de pe ghemotoc nu îi spune unui adult câți ani ai. Nu primești emailuri de marketing, iar notificările au ore de liniște. Regulile pentru mesaje hotărăsc și cine poate împărți o ciornă cu cine.
 
 Decizii automate. Nu lăsăm niciodată doar un calculator să ia o decizie despre tine care are efecte juridice sau la fel de serioase. Unele lucruri sunt parțial automate și un om este mereu disponibil:
 
@@ -275,9 +275,9 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 
 **Text complet**
 
-Alți oameni de pe ghemotoc. Cititorii pe care îi permit setările și clasificările tale văd ce publici, sub pseudonimul sau numele tău de utilizator. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Dacă ești adult și nu ai oprit opțiunea, vizitatorii pot vedea că scrii acum (secțiunea 3). Nu văd niciodată acolo ce scrii.
+Alți oameni de pe ghemotoc. Cititorii pe care îi permit setările și clasificările tale văd ce publici, sub pseudonimul sau numele tău de utilizator. Oamenii cărora le trimiți mesaje îți văd mesajele. Dacă împarți o ciornă cu primii cititori, o pot citi doar oamenii pe care îi alegi. Ei nu văd cine o mai poate citi. Dacă răspunzi ca prim cititor, doar scriitorul îți vede răspunsurile, cu numele tău de utilizator. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Dacă ești adult și nu ai oprit opțiunea, vizitatorii pot vedea că scrii acum (secțiunea 3). Nu văd niciodată acolo ce scrii.
 
-Scriitorii își văd cititorii doar ca totaluri. Sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
+Scriitorii își văd cititorii doar ca totaluri. Sub cinci cititori văd „mai puțin de 5”. Primii cititori sunt o excepție. Scriitorul știe pe cine a ales și cine a răspuns, dar nu și cine a deschis ciorna. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
 
 Motoare de căutare și instrumente de AI. Motoarele de căutare și instrumentele de AI, cum ar fi căutarea cu AI, pot deschide două lucruri, ca oamenii să le poată găsi:
 
@@ -286,7 +286,7 @@ Motoare de căutare și instrumente de AI. Motoarele de căutare și instrumente
 
 Aceste companii păstrează și folosesc ce citesc după propriile reguli. Textul capitolelor tale, profilurile membrilor sub 18 ani, mesajele și listele tale de lectură le rămân închise. Nu dăm nimănui textele tale pentru a antrena AI. Temei legal: interesul nostru legitim de a-i ajuta pe cititori să găsească povești și scriitori (art. 6 alin. (1) lit. (f) din GDPR).
 
-Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor. Notăm când deschid ceva sensibil, cum ar fi adresa ta completă de email, un mesaj raportat, o imagine reținută sau dovada vârstei. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
+Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor. Notăm când deschid ceva sensibil, cum ar fi adresa ta completă de email, un mesaj raportat, o imagine reținută sau dovada vârstei. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Citesc textul unei ciorne sau răspunsurile unui prim cititor doar în trei cazuri: fac parte dintr-o raportare, scriitorul sau cititorul ne-a cerut datele sale sau legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
 
 Companiile care lucrează pentru noi. Aceste companii folosesc datele după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor). Doar Didit folosește unele date și pentru un scop al ei, iar rândul ei de mai jos spune care:
 
@@ -330,7 +330,7 @@ Reclame. Nu îți folosim datele ca să alegem reclame, pentru nimeni.
 **Pe scurt**
 
 - Fiecare fel de date are propria limită de timp, enumerată mai jos. Raportările sunt păstrate 3 ani după ce se închid.
-- Când îți ștergi contul, îți ștergem datele și poveștile, în afară de ce legea spune că trebuie să păstrăm. Postările tale de pe forum rămân și apar ca „Cont șters”.
+- Când îți ștergi contul, îți ștergem datele și poveștile, în afară de ce ne obligă legea să păstrăm și de evidențele de siguranță enumerate mai jos. Postările tale de pe forum rămân și apar ca „Cont șters”.
 - Dacă nimeni nu folosește un cont timp de 5 ani, îți scriem și îl închidem după 30 de zile. Îl ștergem la fel după încă 14 zile. Poveștile lui rămân într-o arhivă privată încă 5 ani.
 
 **Text complet**
@@ -362,16 +362,20 @@ Acordul părintelui sau tutorelui
 
 Ce creezi
 
-- Povești, capitole, comentarii și imagini: până le ștergi sau până îți este șters contul. Elementele șterse dispar din sistemele noastre în 30 de zile.
+- Povești, capitole, comentarii și imagini: până le ștergi sau până îți este șters contul. Elementele șterse dispar din sistemele noastre în 30 de zile. Copia unui text raportat poate rămâne mai mult (vezi Siguranță, mai jos).
 - Postări pe forum: rămân după ștergerea contului tău, sub „Cont șters”, până le scoate un moderator sau spațiul.
 - Punctele dintr-o clasă și nota cu ce capitole ai deschis acolo: șterse la 30 de zile după arhivarea clasei sau când pleci din clasă.
 - Mesaje private: șterse după ce ambele persoane au șters conversația.
+- Răspunsurile primilor cititori: până când le ștergi tu sau scriitorul ori până când se șterge capitolul sau unul dintre cele două conturi.
+- Lista celor cu care ai împărțit o ciornă: 30 de zile după ce se încheie împărțirea.
+- Copia ciornei citite de primii cititori, după ce se încheie împărțirea, și un răspuns, după ce este șters: nu le mai poate deschide nimeni. Pot fi raportate încă 14 zile. Apoi le ștergem.
 - Copii în copiile de siguranță: suprascrise în 30 de zile.
 
 Siguranță
 
 - Raportările, inclusiv numele și emailul persoanei care a raportat: 3 ani după închiderea raportării, apoi șterse.
 - Deciziile de moderare, motivările și contestațiile: 3 ani după închiderea cazului, apoi se șterg.
+- Copia unui text raportat, așa cum era când l-a raportat cineva sau când s-a deschis cazul: dacă am luat o măsură, 3 ani după închiderea cazului. Dacă nu am luat nicio măsură, 6 luni după închiderea cazului sau până când decidem o contestație, dacă asta se întâmplă mai târziu. Apoi o ștergem. Păstrăm copia chiar dacă schimbi sau ștergi textul ori contul. Mesajele private raportate, interdicțiile, cazurile de siguranță a copiilor și conținutul terorist au propriile limite de timp în această listă.
 - Mesajele private raportate, cu cel mult 20 de mesaje dinaintea fiecăruia: 3 ani după ce luăm decizia, apoi se șterg.
 - Conținutul eliminat după un ordin de eliminare a conținutului terorist: păstrat 6 luni, cum cere legea, dacă o autoritate nu cere mai mult.
 - Conținutul dintr-un proces în desfășurare: păstrat până se termină procesul.
