@@ -21741,7 +21741,7 @@ export type Database = {
         };
         Returns: undefined;
       };
-      redraw_website_link_pictures: { Args: { not_before: string }; Returns: number };
+      redraw_link_pictures_once: { Args: { kinds: string[]; not_before: string }; Returns: number };
       refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_row_entries: { Args: Record<PropertyKey, never>; Returns: number };
