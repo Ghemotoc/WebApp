@@ -116,18 +116,27 @@ def main(argv):
     split = argv.index("--")
     loaded, checked = argv[:split], argv[split + 1:]
     by_id, by_source, by_text, by_lang = {}, {}, {}, {}
+    # A details-only row with "was_author" renames a live book's author (deccredits, 26 Dec 2026):
+    # the book is then live under its new name, so a row with the new name is the same page, not a twin.
+    renames = {}
+    for pack in loaded:
+        for row in rows_of(pack):
+            if row.get("details_only") and row.get("was_author") and row.get("title"):
+                renames[(row["title"].strip(), row["was_author"].strip(), row.get("language"))] = key(row)
+    def live_key(k, seen=()):
+        return live_key(renames[k], seen + (k,)) if k in renames and k not in seen else k
     for pack in loaded:
         for row in rows_of(pack):
             if not full(row):
                 continue
-            entry = (pack, key(row))
+            entry = (pack, live_key(key(row)))
             by_id.setdefault(row["id"], set()).add(entry)
             if row.get("source_url"):
                 by_source.setdefault((row["source_url"], row.get("language")), set()).add(entry)
             if checksum(row):
                 by_text.setdefault(checksum(row), set()).add(entry)
             by_lang.setdefault(("zh" if (row.get("language") or "").split("-")[0] in ("zh", "lzh") else (row.get("language") or "").split("-")[0]), []).append((pack, {"title": row["title"], "language": row.get("language"), "author": row.get("author"),
-                                                                        "_size": size(row)}, key(row)))
+                                                                        "_size": size(row)}, live_key(key(row))))
     risky = 0
     for pack in checked:
         count = 0
