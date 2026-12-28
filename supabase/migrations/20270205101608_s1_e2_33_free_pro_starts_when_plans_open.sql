@@ -4,7 +4,7 @@
  * open").
  *
  * Why: every member uses Premium free until payments start, so months counted from the day a person
- * joins would run out while everything is free anyway. The rule is in section 12 of the Terms (1.2).
+ * joins would run out while everything is free anyway. The rule is in section 12 of the Terms (1.3).
  * What it does:
  *   1. The setting plans_open_at: the day plans open, empty until a release fills it.
  *   2. plans_open_since() and free_pro_end(): when free Pro ends, worked out from that day.

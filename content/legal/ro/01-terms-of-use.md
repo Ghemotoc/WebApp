@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.2, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.3, 29 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -125,7 +125,7 @@ Permisiunea pe care ne-o dai. Când salvezi sau publici ceva pe ghemotoc, ne dai
 - Ce nu acoperă niciodată. Nu avem voie să vindem textele tale, să le tipărim sau să facem din ele o carte electronică. Nu avem voie să le traducem, să le adaptăm sau să le edităm. Există o singură excepție. Dacă un text de-al tău este raportat și moderatorii noștri nu îi cunosc limba, textul poate fi tradus automat pentru ei, doar ca să poată decide asupra raportării. Nu avem voie să le folosim în reclame în afara ghemotoc. Nu avem voie să le dăm cuiva ca să le folosească în scopurile lui. Nu avem voie să le folosim, nici să lăsăm pe altcineva să le folosească, ca să antreneze sau să îmbunătățească AI. Dacă vom vrea vreodată oricare dintre acestea, te întrebăm întâi, separat și în scris.
 - Neexclusivă, mondială și gratuită. Neexclusivă înseamnă că îți poți publica textele oriunde altundeva. Mondială înseamnă că cititorii le pot vedea oriunde e deschis ghemotoc. Gratuită înseamnă că niciunul dintre noi nu plătește licența.
 - Companiile care ne ajută. Unele companii găzduiesc și administrează ghemotoc pentru noi, iar Nota de confidențialitate le enumeră. Se pot ocupa de textele tale doar ca să facă acea treabă pentru noi.
-- Cât durează. Se încheie când ștergi textul sau când textul e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar în două cazuri. Fie legea o cere, fie avem nevoie de ea pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități. O păstrăm atunci doar cât durează acestea.
+- Cât durează. Se încheie când ștergi textul sau când textul e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar în trei cazuri. Legea o cere. Avem nevoie de ea pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități. Sau este copia unui text raportat (secțiunea 8). În primele două cazuri o păstrăm doar cât durează acestea. Nota de confidențialitate spune cât păstrăm copia unui text raportat.
 - Cine o deține: operatorul numit pe pagina Contact. Dacă o companie preia ghemotoc mai târziu, licența trece la ea, în aceleași condiții.
 
 AI și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor împotriva extragerii de text și date. Extragerea de text și date înseamnă folosirea unui program ca să analizeze cantități mari de text. Spunem asta în forma pe care legea UE o recunoaște și care poate fi citită automat, ca să o poată citi și programele.
@@ -236,7 +236,7 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 
 **Text complet**
 
-Echipa noastră moderează ghemotoc, în română și engleză. Nu folosim companii de moderare din afară. Nu îți scanăm automat scrisul. Acționăm pe baza raportărilor. Dacă moderatorii noștri nu cunosc limba unei raportări, textul poate fi tradus automat pentru ei. Decizia o ia întotdeauna o persoană. Oricine poate raporta, cu sau fără cont. Se pot raporta povești, capitole, comentarii, profiluri, spații, discuții, postări, imagini și mesaje. Ne ocupăm întâi de tot ce poate pune un copil în pericol.
+Echipa noastră moderează ghemotoc, în română și engleză. Nu folosim companii de moderare din afară. Nu îți scanăm automat scrisul. Acționăm pe baza raportărilor. Când cineva raportează ceva sau când deschidem un caz în alt mod, salvăm o copie a textului așa cum era în acel moment, ca o schimbare de mai târziu să nu îl ascundă. Doar cei din echipă care pot deschide cazul văd această copie. Dacă moderatorii noștri nu cunosc limba unei raportări, textul poate fi tradus automat pentru ei. Decizia o ia întotdeauna o persoană. Oricine poate raporta, cu sau fără cont. Se pot raporta povești, capitole, comentarii, profiluri, spații, discuții, postări, imagini și mesaje. Ne ocupăm întâi de tot ce poate pune un copil în pericol.
 
 Ce putem face. Dacă ceva încalcă legea, acești termeni sau Regulile comunității, putem:
 

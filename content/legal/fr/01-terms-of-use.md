@@ -1,6 +1,6 @@
 # Conditions d’utilisation
 
-**Version 1.2, 28 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.3, 29 décembre 2026. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 
@@ -125,7 +125,7 @@ L’autorisation que tu nous donnes. Quand tu enregistres ou publies quelque cho
 - Ce qu’elle ne couvre jamais. Nous ne pouvons pas vendre ton œuvre, l’imprimer ni en faire un livre numérique. Nous ne pouvons pas la traduire, l’adapter ni la modifier. Il y a une exception. Si ton œuvre est signalée et que notre équipe de modération ne sait pas lire sa langue, une machine peut la traduire pour elle, uniquement pour qu’elle puisse décider de la suite à donner au signalement. Nous ne pouvons pas l’utiliser dans de la publicité en dehors de ghemotoc. Nous ne pouvons la donner à personne pour ses propres besoins. Nous ne pouvons pas l’utiliser, ni laisser quelqu’un l’utiliser, pour entraîner ou améliorer une IA. Si un jour nous voulons l’une de ces choses, nous te le demandons d’abord, à part et par écrit.
 - Non exclusive, mondiale et gratuite. Non exclusive veut dire que tu peux publier ton œuvre partout ailleurs. Mondiale veut dire qu’on peut la voir partout où ghemotoc est ouvert. Gratuite veut dire qu’aucun de nous ne paie l’autre pour la licence.
 - Les entreprises qui nous aident. Certaines entreprises hébergent et font fonctionner ghemotoc pour nous, et la Politique de confidentialité en donne la liste. Elles ne peuvent traiter ton œuvre que pour faire ce travail pour nous.
-- Combien de temps elle dure. Elle prend fin quand tu supprimes l’œuvre, ou quand l’œuvre est supprimée avec ton compte. Des copies peuvent rester jusqu’à 7 jours dans les caches et jusqu’à 30 jours dans les sauvegardes. Nous gardons une copie plus longtemps dans deux cas seulement. Soit la loi l’exige, soit nous en avons besoin pour un signalement en cours, une affaire en justice ou l’injonction d’une autorité. Nous la gardons alors seulement tant que cela dure.
+- Combien de temps elle dure. Elle prend fin quand tu supprimes l’œuvre, ou quand l’œuvre est supprimée avec ton compte. Des copies peuvent rester jusqu’à 7 jours dans les caches et jusqu’à 30 jours dans les sauvegardes. Nous gardons une copie plus longtemps dans trois cas seulement. La loi l’exige. Nous en avons besoin pour un signalement en cours, une affaire en justice ou l’injonction d’une autorité. Ou il s’agit de la copie d’un texte signalé (section 8). Dans les deux premiers cas, nous la gardons seulement tant que cela dure. La Politique de confidentialité indique combien de temps nous gardons la copie d’un texte signalé.
 - Qui la détient : l’exploitant nommé sur la page Contact. Si une société reprend ghemotoc plus tard, la licence lui est transmise aux mêmes conditions.
 
 IA et extraction automatique. Nous réservons les droits sur les textes des membres contre la fouille de textes et de données. La fouille de textes et de données veut dire l’utilisation de logiciels pour analyser de grandes quantités de texte. Nous l’indiquons dans le format lisible par machine que le droit de l’UE reconnaît, pour que les logiciels puissent aussi le lire.
@@ -236,7 +236,7 @@ Chaque atteinte confirmée au droit d’auteur compte comme une sanction. Une sa
 
 **Texte complet**
 
-C’est notre propre équipe qui modère ghemotoc, en roumain et en anglais. Nous ne faisons pas appel à des entreprises de modération extérieures. Nous n’analysons pas tes textes automatiquement. Nous agissons sur signalement. Si notre équipe de modération ne sait pas lire la langue d’un signalement, une machine peut le traduire pour elle. C’est toujours une personne qui décide. Tout le monde peut signaler une histoire, un chapitre, un commentaire, un profil, un espace, une discussion, un message du forum, une image ou un message privé, avec ou sans compte. Nous traitons en premier tout ce qui peut mettre un enfant en danger.
+C’est notre propre équipe qui modère ghemotoc, en roumain et en anglais. Nous ne faisons pas appel à des entreprises de modération extérieures. Nous n’analysons pas tes textes automatiquement. Nous agissons sur signalement. Quand quelqu’un signale quelque chose, ou quand nous ouvrons un dossier à ce sujet d’une autre façon, nous enregistrons une copie du texte tel qu’il était à ce moment-là, pour qu’une modification faite plus tard ne le cache pas. Seules les personnes de notre équipe qui ont le droit d’ouvrir le dossier peuvent voir cette copie. Si notre équipe de modération ne sait pas lire la langue d’un signalement, une machine peut le traduire pour elle. C’est toujours une personne qui décide. Tout le monde peut signaler une histoire, un chapitre, un commentaire, un profil, un espace, une discussion, un message du forum, une image ou un message privé, avec ou sans compte. Nous traitons en premier tout ce qui peut mettre un enfant en danger.
 
 Ce que nous pouvons faire. Si quelque chose enfreint la loi, ces conditions ou les Règles de la communauté, nous pouvons :
 

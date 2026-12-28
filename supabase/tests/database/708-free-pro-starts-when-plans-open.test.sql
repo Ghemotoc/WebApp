@@ -9,7 +9,7 @@
 -- - the helpers are internal: a signed-in member can't call them;
 -- - the public words in ten languages say that the months start when plans open, and the versions
 --   from 1 February 2027 no longer name the offer;
--- - Terms 1.2 is there in ten languages, is not an important change and says the same.
+-- - Terms 1.3 is there in ten languages, is not an important change and says the same.
 -- Who runs it: npx supabase test db. Personas: adult_writer and the admin. The words are read from the
 -- tables, not from today's page, so the test says the same on any later day.
 begin;
@@ -148,14 +148,14 @@ select is(
      or later.content #>> array['blocks', '4', language_code, 'items', '1', 'answer'] ~ '(12|2027)'),
   0, 'and neither does the plans page');
 
-/* ---------- 5. Terms 1.2 ---------- */
+/* ---------- 5. Terms 1.3 ---------- */
 
 select is(
   (select count(*)::integer from public.legal_document_versions as versions
    join public.legal_documents as documents on documents.id = versions.document_id
    join opening_words on opening_words.language_code = versions.language
-   where documents.slug = 'terms' and versions.version_label = '1.2' and not versions.is_material),
-  10, 'Terms 1.2 is there in ten languages, and nobody accepts anything again');
+   where documents.slug = 'terms' and versions.version_label = '1.3' and not versions.is_material),
+  10, 'Terms 1.3 is there in ten languages, and nobody accepts anything again');
 
 select * from finish();
 rollback;

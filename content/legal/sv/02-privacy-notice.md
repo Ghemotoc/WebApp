@@ -1,6 +1,6 @@
 # Integritetspolicy
 
-**Version 1.4, 24 december 2026. Texten är inte granskad av en jurist än.**
+**Version 1.5, 29 december 2026. Texten är inte granskad av en jurist än.**
 
 ## I korthet
 
@@ -49,7 +49,7 @@ Det du ger oss:
 - Ditt konto: din e-postadress, ditt lösenord och ditt födelsedatum. Vi lagrar lösenordet i en omkodad form som ingen kan läsa, inte ens vi. Vi frågar aldrig efter ditt juridiska namn.
 - Pro, om du har det gratis: varför du fick det och vilket datum det tar slut. Skälet är antingen en inbjudningslänk eller att du gick med senast den 31 januari 2027. Ingen annan på ghemotoc ser det.
 - Din profil: ditt användarnamn, och din pseudonym och din presentation om du lägger till dem. Den ritade avataren du bygger sparar vi som en lista över valen du gjorde. Den är aldrig ett foto, och inget laddas upp.
-- Dina inställningar: språket på webbplatsen och hur den ser ut för dig (tema, ljust eller natt, säsongsteman på eller av). Vi sparar också kategorierna och taggarna du gillar, och ditt län eller din region om du väljer ett.
+- Dina inställningar: språket på webbplatsen och hur den ser ut för dig (tema, ljust eller natt). Vi sparar också kategorierna och taggarna du gillar, och ditt län eller din region om du väljer ett.
 - Din födelsedagsmånad, om du lägger till en: bara månaden, aldrig dagen eller året. Bara du ser den, och vi använder den bara för att gratulera dig den månaden. Du kan när som helst ta bort den i Inställningar.
 - Det du gör: berättelser, kapitel, utkast, kommentarer, foruminlägg, privata meddelanden, bilder och teckningar. Också åldersgränserna och märkningarna du ger dina berättelser.
 - Hur du använder ghemotoc: gilla-markeringar, vem du följer, ditt bibliotek och var du är i en berättelse, och privata nedröster (bara vårt team kan se dem). Läsningar räknas per dag som summor, inte som en lista över vem som läste vad. Det finns ett undantag. I en klass som använder poäng antecknar vi vilka klasskamraters kapitel du har öppnat, eftersom du bara kan ge poäng till ett kapitel som du har öppnat. Din lärare och dina klasskamrater kan inte se den anteckningen.
@@ -149,7 +149,7 @@ Om du är för ung för att själv samtycka i ditt land måste din förälder el
 
 Rättslig grund: för vuxna vårt berättigade intresse av att hjälpa läsare att hitta skribenter. Du kan stänga av det när som helst. För medlemmar under 18 år ditt samtycke, eftersom du själv slår på det. Om du är för ung för att själv samtycka i ditt land krävs också din förälders eller vårdnadshavares samtycke.
 
-Hålla människor trygga. Vi läser anmälningar, modererar, varnar, stänger av tillfälligt, skickar motiveringar och hanterar överklaganden. Vi kontrollerar också bilder när de laddas upp, när den kontrollen är på. Rättslig grund: våra rättsliga förpliktelser enligt EU:s regler för plattformar. Det är också vårt berättigade intresse av att hålla ghemotoc tryggt, särskilt för unga.
+Hålla människor trygga. Vi läser anmälningar, modererar, varnar, stänger av tillfälligt, skickar motiveringar och hanterar överklaganden. När någon anmäler något, eller när vi öppnar ett ärende om det på något annat sätt, sparar vi en kopia av texten så som den var i det ögonblicket. Om texten ändras eller raderas senare kan vårt team fortfarande se vad som anmäldes. För en berättelse sparar vi titeln, baksidestexten och inställningarna, inte kapitlen. Vi kontrollerar också bilder när de laddas upp, när den kontrollen är på. Rättslig grund: våra rättsliga förpliktelser enligt EU:s regler för plattformar. Det är också vårt berättigade intresse av att hålla ghemotoc tryggt, särskilt för unga.
 
 Skydda någon som är i fara. Om någons liv eller säkerhet är i fara kan vi dela det som behövs med polisen eller räddningstjänsten. Rättslig grund: vår rättsliga förpliktelse att anmäla hot mot liv eller säkerhet, och att skydda någons grundläggande intressen.
 
@@ -330,7 +330,7 @@ Annonser. Vi använder inte dina uppgifter för att välja annonser, inte för n
 **I korthet**
 
 - Varje slags uppgift har sin egen tidsgräns, som står här nedanför. Anmälningar sparas i 3 år efter att de har avslutats.
-- När du raderar ditt konto raderar vi dina uppgifter och dina berättelser, utom det som lagen säger att vi måste spara. Dina foruminlägg finns kvar och visas som ”Raderat konto”.
+- När du raderar ditt konto raderar vi dina uppgifter och dina berättelser, utom det som lagen säger att vi måste spara och de uppgifter om människors trygghet som står i listan nedan. Dina foruminlägg finns kvar och visas som ”Raderat konto”.
 - Om ingen använder ett konto på 5 år mejlar vi dig och stänger det 30 dagar senare. Vi raderar det på samma sätt 14 dagar efter det. Berättelserna ligger kvar i ett privat arkiv i 5 år till.
 
 **Hela texten**
@@ -362,7 +362,7 @@ En förälders eller vårdnadshavares samtycke
 
 Det du skapar
 
-- Berättelser, kapitel, kommentarer och bilder: tills du raderar dem, eller tills ditt konto raderas. Det som har raderats tas bort från våra system inom 30 dagar.
+- Berättelser, kapitel, kommentarer och bilder: tills du raderar dem, eller tills ditt konto raderas. Det som har raderats tas bort från våra system inom 30 dagar. Kopian av en anmäld text kan sparas längre (se ”Trygghet” nedan).
 - Foruminlägg: de finns kvar efter att ditt konto har raderats, under ”Raderat konto”, tills en moderator eller rummet tar bort dem.
 - Poäng i en klass, och anteckningen om vilka kapitel du öppnade där: raderas 30 dagar efter att klassen har arkiverats, eller när du lämnar klassen.
 - Privata meddelanden: raderas när båda har raderat konversationen.
@@ -372,6 +372,7 @@ Trygghet
 
 - Anmälningar, med namn och e-postadress till den som anmälde: 3 år efter att anmälan har avslutats, sedan raderas de.
 - Modereringsbeslut, motiveringar och överklaganden: 3 år efter att ärendet har avslutats, sedan raderas de.
+- Kopian av en anmäld text, så som den var när någon anmälde den eller när ärendet öppnades: om vi vidtog en åtgärd, 3 år efter att ärendet har avslutats. Om vi inte vidtog någon åtgärd, 6 månader efter att ärendet har avslutats, eller tills vi har beslutat om ett överklagande om det är senare. Sedan raderar vi den. Vi sparar kopian även om du ändrar eller raderar texten eller ditt konto. Anmälda privata meddelanden, spärrar, ärenden om barns säkerhet och terrorisminnehåll har egna tidsgränser i den här listan.
 - Anmälda privata meddelanden, med upp till 20 meddelanden före varje: 3 år efter att vi har beslutat, sedan raderas de.
 - Innehåll som har tagits bort efter en avlägsnandeorder om terrorisminnehåll: sparas i 6 månader, så som lagen kräver, om inte en myndighet ber om längre tid.
 - Innehåll som ingår i ett öppet rättsfall: sparas tills fallet är avslutat.

@@ -1,6 +1,6 @@
 # Vilkår
 
-**Versjon 1.2, 28. desember 2026. Teksten er ikke gjennomgått av en jurist ennå.**
+**Versjon 1.3, 29. desember 2026. Teksten er ikke gjennomgått av en jurist ennå.**
 
 ## Kort sagt
 
@@ -125,7 +125,7 @@ Tillatelsen du gir oss. Når du lagrer eller publiserer noe på ghemotoc, gir du
 - Hva den aldri omfatter. Vi har ikke lov til å selge verket ditt, trykke det eller lage en e-bok av det. Vi har ikke lov til å oversette, bearbeide eller redigere det. Det finnes ett unntak. Hvis verket ditt blir rapportert og moderatorene våre ikke kan lese språket, kan vi la en maskin oversette det for dem, bare for at de skal kunne ta en avgjørelse om rapporten. Vi har ikke lov til å bruke det i reklame utenfor ghemotoc. Vi har ikke lov til å gi det til noen som vil bruke det til egne formål. Vi har ikke lov til å bruke det, eller la noen bruke det, til å trene eller forbedre KI. Hvis vi noen gang ønsker noe av dette, spør vi deg først, særskilt og skriftlig.
 - Ikke eksklusiv, verdensomspennende og gratis. Ikke eksklusiv betyr at du kan publisere verket ditt hvor som helst ellers. Verdensomspennende betyr at lesere kan se det overalt der ghemotoc er åpent. Gratis betyr at ingen av oss betaler den andre for lisensen.
 - Selskaper som hjelper oss. Noen selskaper lagrer og drifter ghemotoc for oss, og personvernerklæringen lister dem opp. De har bare lov til å håndtere verket ditt for å gjøre den jobben for oss.
-- Hvor lenge den varer. Den opphører når du sletter verket, eller når verket blir slettet sammen med kontoen din. Kopier kan bli liggende i mellomlagre i opptil 7 dager og i sikkerhetskopier i opptil 30 dager. Vi beholder en kopi lenger bare i to tilfeller. Enten krever loven det, eller så trenger vi den til en åpen rapport, en rettssak eller et pålegg fra en myndighet. Da beholder vi den bare så lenge det varer.
+- Hvor lenge den varer. Den opphører når du sletter verket, eller når verket blir slettet sammen med kontoen din. Kopier kan bli liggende i mellomlagre i opptil 7 dager og i sikkerhetskopier i opptil 30 dager. Vi beholder en kopi lenger bare i tre tilfeller. Loven krever det. Vi trenger den til en åpen rapport, en rettssak eller et pålegg fra en myndighet. Eller det er kopien av en rapportert tekst (punkt 8). I de to første tilfellene beholder vi den bare så lenge det varer. Personvernerklæringen sier hvor lenge vi beholder kopien av en rapportert tekst.
 - Hvem som har den: den som driver ghemotoc og er oppgitt på kontaktsiden. Hvis et selskap overtar ghemotoc senere, går lisensen over til selskapet på de samme vilkårene.
 
 KI og automatisk innhenting. Vi tar forbehold om rettighetene til medlemmenes tekster når det gjelder tekst- og datautvinning. Tekst- og datautvinning betyr å bruke programvare til å analysere store mengder tekst. Vi oppgir dette i den maskinlesbare formen som EU-retten anerkjenner, slik at også programvare kan lese det.
@@ -236,7 +236,7 @@ Hvert bekreftede brudd på opphavsretten er en anmerkning. En anmerkning varer i
 
 **Hele teksten**
 
-Vårt eget team modererer ghemotoc, på rumensk og engelsk. Vi bruker ingen eksterne modereringsselskaper. Vi skanner ikke tekstene dine automatisk. Vi handler ut fra rapporter. Hvis moderatorene våre ikke kan lese språket i en rapport, kan vi la en maskin oversette den for dem. Det er alltid et menneske som avgjør. Hvem som helst kan rapportere en fortelling, et kapittel, en kommentar, en profil, et rom, en tråd, et innlegg, et bilde eller en melding, med eller uten konto. Vi tar først det som kan sette et barn i fare.
+Vårt eget team modererer ghemotoc, på rumensk og engelsk. Vi bruker ingen eksterne modereringsselskaper. Vi skanner ikke tekstene dine automatisk. Vi handler ut fra rapporter. Når noen rapporterer noe, eller når vi åpner en sak om det på en annen måte, lagrer vi en kopi av teksten slik den var i det øyeblikket, slik at en senere endring ikke skjuler den. Bare de i teamet som har lov til å åpne saken, kan se kopien. Hvis moderatorene våre ikke kan lese språket i en rapport, kan vi la en maskin oversette den for dem. Det er alltid et menneske som avgjør. Hvem som helst kan rapportere en fortelling, et kapittel, en kommentar, en profil, et rom, en tråd, et innlegg, et bilde eller en melding, med eller uten konto. Vi tar først det som kan sette et barn i fare.
 
 Hva vi kan gjøre. Hvis noe bryter loven, disse vilkårene eller Retningslinjer for fellesskapet, kan vi:
 

@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Version 1.4, 24 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.5, 29 décembre 2026. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 
@@ -49,7 +49,7 @@ Ce que tu nous donnes :
 - Ton compte : ton adresse e-mail, ton mot de passe et ta date de naissance. Nous conservons le mot de passe sous une forme illisible que personne ne peut lire, pas même nous. Nous ne te demandons jamais ton nom légal.
 - Pro, si tu l’as gratuitement : la raison pour laquelle tu l’as et la date où il se termine. La raison est soit un lien d’invitation, soit une inscription au plus tard le 31 janvier 2027. Personne d’autre ne la voit sur ghemotoc.
 - Ton profil : ton nom d’utilisateur, et ton nom de plume et ta bio si tu les ajoutes. Nous gardons l’avatar dessiné que tu composes comme une liste des choix que tu as faits. Ce n’est jamais une photo, et rien n’est téléversé.
-- Tes paramètres : la langue de l’interface et l’apparence du site pour toi (thème, clair ou nuit, thèmes de saison activés ou non). Nous gardons aussi les catégories et les tags que tu aimes, et ton département ou ta région si tu en choisis un.
+- Tes paramètres : la langue de l’interface et l’apparence du site pour toi (thème, clair ou nuit). Nous gardons aussi les catégories et les tags que tu aimes, et ton département ou ta région si tu en choisis un.
 - Ton mois d’anniversaire, si tu en ajoutes un : le mois seulement, jamais le jour ni l’année. Personne d’autre ne le voit, et il nous sert seulement à te souhaiter un bon mois d’anniversaire. Tu peux le retirer dans les Paramètres à tout moment.
 - Ce que tu crées : histoires, chapitres, brouillons, commentaires, messages de forum, messages privés, images et dessins. Aussi les classifications et les mentions que tu donnes à tes histoires.
 - Ce que tu fais : les J’aime, les abonnements, ta bibliothèque et l’endroit où tu en es dans une histoire, et les votes contre, qui sont privés (seule notre équipe peut les voir). Les lectures sont comptées par jour, en totaux, et non comme une liste de qui a lu quoi. Il y a une exception. Dans une classe qui utilise des points, nous notons quels chapitres de tes camarades tu as ouverts, parce que tu peux donner des points seulement à un chapitre que tu as ouvert. La personne qui enseigne et tes camarades ne peuvent pas voir cette note.
@@ -149,7 +149,7 @@ Si tu n’as pas l’âge du consentement numérique de ton pays, ton parent ou 
 
 Base légale : pour les adultes, notre intérêt légitime à aider le public à trouver des auteurs. Tu peux désactiver ce choix à tout moment. Pour les membres de moins de 18 ans, ton consentement, parce que tu l’actives toi-même. En dessous de l’âge du consentement numérique de ton pays, le consentement de ton parent ou responsable légal aussi.
 
-Protéger les gens. Nous lisons les signalements, modérons, avertissons, suspendons, envoyons des exposés des motifs et traitons les réclamations. Nous vérifions aussi les images quand elles sont téléversées, tant que cette vérification est activée. Base légale : nos obligations légales selon le droit de l’UE sur les plateformes. C’est aussi notre intérêt légitime à ce que ghemotoc reste sûr, surtout pour les jeunes.
+Protéger les gens. Nous lisons les signalements, modérons, avertissons, suspendons, envoyons des exposés des motifs et traitons les réclamations. Quand quelqu’un signale quelque chose, ou quand nous ouvrons un dossier à ce sujet d’une autre façon, nous enregistrons une copie du texte tel qu’il était à ce moment-là. Si le texte est modifié ou supprimé plus tard, notre équipe peut encore voir ce qui a été signalé. Pour une histoire, nous enregistrons le titre, le résumé et les paramètres, pas les chapitres. Nous vérifions aussi les images quand elles sont téléversées, tant que cette vérification est activée. Base légale : nos obligations légales selon le droit de l’UE sur les plateformes. C’est aussi notre intérêt légitime à ce que ghemotoc reste sûr, surtout pour les jeunes.
 
 Protéger une personne en danger. Si la vie ou la sécurité de quelqu’un est en danger, nous pouvons transmettre ce qui est nécessaire à la police ou aux services d’urgence. Base légale : notre obligation légale de signaler les menaces pour la vie ou la sécurité, et la protection des intérêts vitaux d’une personne.
 
@@ -330,7 +330,7 @@ Publicité. Nous n’utilisons pas tes données pour choisir des publicités, po
 **En bref**
 
 - Chaque type de données a sa propre durée, indiquée plus bas. Les signalements sont gardés pendant 3 ans après leur clôture.
-- Quand tu supprimes ton compte, nous supprimons tes données et tes histoires, sauf ce que la loi nous oblige à garder. Tes messages de forum restent, sous « Compte supprimé ».
+- Quand tu supprimes ton compte, nous supprimons tes données et tes histoires, sauf ce que la loi nous oblige à garder et les données liées à la sécurité des personnes indiquées plus bas. Tes messages de forum restent, sous « Compte supprimé ».
 - Si personne n’utilise un compte pendant 5 ans, nous t’écrivons par e-mail et le fermons 30 jours plus tard. Nous le supprimons de la même façon 14 jours après. Ses histoires restent dans une archive privée pendant 5 ans de plus.
 
 **Texte complet**
@@ -362,7 +362,7 @@ Consentement d’un parent ou responsable légal
 
 Ce que tu crées
 
-- Histoires, chapitres, commentaires et images : jusqu’à ce que tu les supprimes, ou jusqu’à la suppression de ton compte. Les éléments supprimés sont retirés de nos systèmes dans les 30 jours.
+- Histoires, chapitres, commentaires et images : jusqu’à ce que tu les supprimes, ou jusqu’à la suppression de ton compte. Les éléments supprimés sont retirés de nos systèmes dans les 30 jours. La copie d’un texte signalé peut rester plus longtemps (voir « Sécurité des personnes » plus bas).
 - Messages de forum : ils restent après la suppression de ton compte, sous « Compte supprimé », jusqu’à ce que la modération ou l’espace les retire.
 - Points dans une classe, et la note des chapitres que tu y as ouverts : supprimés 30 jours après l’archivage de la classe, ou quand tu quittes la classe.
 - Messages privés : supprimés quand les deux personnes ont supprimé la conversation.
@@ -372,6 +372,7 @@ Sécurité des personnes
 
 - Signalements, avec le nom et l’e-mail de la personne qui a signalé : 3 ans après la clôture du signalement, puis supprimés.
 - Décisions de modération, exposés des motifs et réclamations : 3 ans après la clôture du dossier, puis supprimés.
+- La copie d’un texte signalé, tel qu’il était quand quelqu’un l’a signalé ou quand le dossier a été ouvert : si nous avons pris une mesure, 3 ans après la clôture du dossier. Si nous n’avons pris aucune mesure, 6 mois après la clôture du dossier, ou jusqu’à notre décision sur une réclamation si elle intervient plus tard. Ensuite, nous la supprimons. Nous gardons la copie même si tu modifies ou supprimes le texte ou ton compte. Les messages privés signalés, les exclusions, les affaires de protection de l’enfance et le contenu terroriste ont leurs propres durées dans cette liste.
 - Messages privés signalés, avec jusqu’à 20 messages avant chacun : 3 ans après notre décision, puis supprimés.
 - Contenu retiré après une injonction de retrait de contenu terroriste : gardé pendant 6 mois, comme la loi l’exige, sauf si une autorité demande plus longtemps.
 - Contenu concerné par une affaire en justice en cours : gardé jusqu’à la fin de l’affaire.

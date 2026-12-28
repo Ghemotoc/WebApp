@@ -1,6 +1,6 @@
 # Användarvillkor
 
-**Version 1.2, 28 december 2026. Texten är inte granskad av en jurist än.**
+**Version 1.3, 29 december 2026. Texten är inte granskad av en jurist än.**
 
 ## I korthet
 
@@ -125,7 +125,7 @@ Rätten du ger oss. När du sparar eller publicerar något på ghemotoc ger du o
 - Vad den aldrig omfattar. Vi får inte sälja ditt verk, trycka det eller göra en e-bok av det. Vi får inte översätta, bearbeta eller redigera det. Det finns ett undantag. Om ditt verk blir anmält och våra moderatorer inte kan läsa språket får vi låta en maskin översätta det åt dem, bara för att de ska kunna fatta beslut om anmälan. Vi får inte använda det i reklam utanför ghemotoc. Vi får inte ge det till någon för deras egna syften. Vi får inte använda det, eller låta någon använda det, för att träna eller förbättra AI. Om vi någon gång vill göra något av detta frågar vi dig först, separat och skriftligt.
 - Icke-exklusiv, för hela världen och kostnadsfri. Icke-exklusiv betyder att du kan publicera ditt verk var du vill utöver här. För hela världen betyder att läsare kan se det överallt där ghemotoc är öppet. Kostnadsfri betyder att ingen av oss betalar den andra för licensen.
 - Företag som hjälper oss. Några företag lagrar och driver ghemotoc åt oss, och integritetspolicyn räknar upp dem. De får bara hantera ditt verk för att göra det arbetet åt oss.
-- Hur länge den gäller. Den upphör när du raderar verket, eller när verket raderas med ditt konto. Kopior kan finnas kvar i cacheminnen i upp till 7 dagar och i säkerhetskopior i upp till 30 dagar. Vi sparar en kopia längre bara i två fall. Antingen kräver lagen det, eller så behöver vi den för en öppen anmälan, ett rättsfall eller ett föreläggande från en myndighet. Då sparar vi den bara så länge det pågår.
+- Hur länge den gäller. Den upphör när du raderar verket, eller när verket raderas med ditt konto. Kopior kan finnas kvar i cacheminnen i upp till 7 dagar och i säkerhetskopior i upp till 30 dagar. Vi sparar en kopia längre bara i tre fall. Lagen kräver det. Vi behöver den för en öppen anmälan, ett rättsfall eller ett föreläggande från en myndighet. Eller så är det kopian av en anmäld text (avsnitt 8). I de två första fallen sparar vi den bara så länge det pågår. Integritetspolicyn säger hur länge vi sparar kopian av en anmäld text.
 - Vem som har den: den som driver ghemotoc och som nämns på kontaktsidan. Om ett företag tar över ghemotoc längre fram går licensen över till företaget på samma villkor.
 
 AI och automatisk insamling. Vi förbehåller oss rättigheterna till medlemmarnas texter när det gäller text- och datautvinning. Text- och datautvinning betyder att använda program för att analysera stora mängder text. Vi anger det i den maskinläsbara form som EU-rätten erkänner, så att också program kan läsa det.
@@ -236,7 +236,7 @@ Varje bekräftat upphovsrättsintrång ger en anmärkning. En anmärkning gälle
 
 **Hela texten**
 
-Vårt eget team modererar ghemotoc, på rumänska och engelska. Vi använder inga utomstående modereringsföretag. Vi skannar inte dina texter automatiskt. Vi agerar på anmälningar. Om våra moderatorer inte kan läsa språket i en anmälan kan vi låta en maskin översätta den åt dem. Det är alltid en människa som beslutar. Vem som helst kan anmäla en berättelse, ett kapitel, en kommentar, en profil, ett rum, en tråd, ett inlägg, en bild eller ett meddelande, med eller utan konto. Vi tar först hand om allt som kan innebära en risk för ett barn.
+Vårt eget team modererar ghemotoc, på rumänska och engelska. Vi använder inga utomstående modereringsföretag. Vi skannar inte dina texter automatiskt. Vi agerar på anmälningar. När någon anmäler något, eller när vi öppnar ett ärende om det på något annat sätt, sparar vi en kopia av texten så som den var i det ögonblicket, så att en senare ändring inte döljer den. Bara de i teamet som får öppna ärendet kan se kopian. Om våra moderatorer inte kan läsa språket i en anmälan kan vi låta en maskin översätta den åt dem. Det är alltid en människa som beslutar. Vem som helst kan anmäla en berättelse, ett kapitel, en kommentar, en profil, ett rum, en tråd, ett inlägg, en bild eller ett meddelande, med eller utan konto. Vi tar först hand om allt som kan innebära en risk för ett barn.
 
 Vad vi kan göra. Om något bryter mot lagen, de här villkoren eller Riktlinjerna för gemenskapen kan vi:
 

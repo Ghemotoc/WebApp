@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-**Versione 1.4, 24 dicembre 2026. Non ancora controllata da un avvocato.**
+**Versione 1.5, 29 dicembre 2026. Non ancora controllata da un avvocato.**
 
 ## In breve
 
@@ -49,7 +49,7 @@ Che cosa ci dai tu:
 - Il tuo account: indirizzo email, password e data di nascita. Conserviamo la password in una forma illeggibile, che nessuno può leggere, nemmeno noi. Non ti chiediamo mai il nome anagrafico.
 - Pro, se ce l’hai gratis: perché ce l’hai e la data in cui finisce. Il motivo è un link di invito o l’iscrizione entro il 31 gennaio 2027. Nessun altro su ghemotoc lo vede.
 - Il tuo profilo: nome utente, e pseudonimo e bio se li aggiungi. L’avatar disegnato che crei lo conserviamo come elenco delle scelte che hai fatto. Non è mai una foto, e non viene caricato niente.
-- Le tue impostazioni: la lingua dell’interfaccia e come vedi il sito (tema, chiaro o notte, temi stagionali attivi o no). Conserviamo anche le categorie e i tag che ti piacciono, e la tua provincia o regione se ne scegli una.
+- Le tue impostazioni: la lingua dell’interfaccia e come vedi il sito (tema, chiaro o notte). Conserviamo anche le categorie e i tag che ti piacciono, e la tua provincia o regione se ne scegli una.
 - Il mese del tuo compleanno, se lo aggiungi: solo il mese, mai il giorno o l’anno. Lo vedi solo tu, e lo usiamo solo per farti gli auguri nel mese del tuo compleanno. Puoi toglierlo dalle Impostazioni in qualsiasi momento.
 - Quello che crei: storie, capitoli, bozze, commenti, post nei forum, messaggi privati, immagini e disegni. Anche le classificazioni e le etichette che dai alle tue storie.
 - Quello che fai: mi piace, account che segui, la tua biblioteca e il punto in cui sei in una storia, e i voti contrari privati (li può vedere solo il nostro team). Le letture si contano come totali al giorno, non come elenco di chi ha letto che cosa. C’è un’eccezione. In una classe che usa i punti, annotiamo quali capitoli dei tuoi compagni hai aperto, perché puoi dare punti solo a un capitolo che hai aperto. Il docente e i compagni non possono vedere quella nota.
@@ -149,7 +149,7 @@ Se non hai ancora l’età per dare il consenso nel tuo paese, deve dire di sì 
 
 Base giuridica: per gli adulti, il nostro legittimo interesse ad aiutare i lettori a trovare autori. Puoi disattivarlo in qualsiasi momento. Per i membri con meno di 18 anni, il tuo consenso, perché lo attivi tu. Sotto l’età per dare il consenso nel tuo paese, anche il consenso del tuo genitore o tutore.
 
-Proteggere le persone. Leggiamo le segnalazioni, moderiamo, avvertiamo, sospendiamo, inviamo motivazioni e gestiamo i reclami. Controlliamo anche le immagini quando vengono caricate, finché quel controllo è attivo. Base giuridica: i nostri obblighi legali secondo il diritto dell’UE sulle piattaforme. È anche il nostro legittimo interesse a tenere ghemotoc sicuro, soprattutto per i giovani.
+Proteggere le persone. Leggiamo le segnalazioni, moderiamo, avvertiamo, sospendiamo, inviamo motivazioni e gestiamo i reclami. Quando qualcuno segnala qualcosa, o quando apriamo un caso al riguardo in un altro modo, salviamo una copia del testo com’era in quel momento. Se in seguito il testo viene modificato o eliminato, il nostro team può ancora vedere che cosa è stato segnalato. Di una storia salviamo il titolo, la trama e le impostazioni, non i capitoli. Controlliamo anche le immagini quando vengono caricate, finché quel controllo è attivo. Base giuridica: i nostri obblighi legali secondo il diritto dell’UE sulle piattaforme. È anche il nostro legittimo interesse a tenere ghemotoc sicuro, soprattutto per i giovani.
 
 Proteggere chi è in pericolo. Se la vita o la sicurezza di qualcuno è a rischio, possiamo condividere quello che serve con la polizia o i servizi di emergenza. Base giuridica: il nostro obbligo legale di segnalare le minacce alla vita o alla sicurezza, e la protezione degli interessi vitali di qualcuno.
 
@@ -330,7 +330,7 @@ Pubblicità. Non usiamo i tuoi dati per scegliere la pubblicità, per nessuno.
 **In breve**
 
 - Ogni tipo di dato ha il proprio termine, elencato qui sotto. Le segnalazioni si conservano per 3 anni dopo la chiusura.
-- Quando elimini l’account, eliminiamo i tuoi dati e le tue storie, tranne quello che la legge ci impone di conservare. I tuoi post nei forum restano, con il nome “Account eliminato”.
+- Quando elimini l’account, eliminiamo i tuoi dati e le tue storie, tranne quello che la legge ci impone di conservare e i dati sulla protezione delle persone elencati più avanti. I tuoi post nei forum restano, con il nome “Account eliminato”.
 - Se nessuno usa un account per 5 anni, ti scriviamo per email e lo chiudiamo 30 giorni dopo. Lo eliminiamo nello stesso modo 14 giorni dopo la chiusura. Le sue storie restano in un archivio privato per altri 5 anni.
 
 **Testo completo**
@@ -362,7 +362,7 @@ Consenso di un genitore o tutore
 
 Quello che crei
 
-- Storie, capitoli, commenti e immagini: finché non li elimini, o finché non viene eliminato il tuo account. Quello che elimini viene tolto dai nostri sistemi entro 30 giorni.
+- Storie, capitoli, commenti e immagini: finché non li elimini, o finché non viene eliminato il tuo account. Quello che elimini viene tolto dai nostri sistemi entro 30 giorni. La copia di un testo segnalato può restare più a lungo (vedi “Protezione” più sotto).
 - Post nei forum: restano dopo l’eliminazione del tuo account, con il nome “Account eliminato”, finché non li rimuove un moderatore o lo spazio.
 - Punti di classe, e la nota di quali capitoli hai aperto lì: eliminati 30 giorni dopo che la classe è stata archiviata, o quando lasci la classe.
 - Messaggi privati: eliminati quando tutte e due le persone hanno eliminato la conversazione.
@@ -372,6 +372,7 @@ Protezione
 
 - Segnalazioni, compresi il nome e l’email di chi ha segnalato: 3 anni dopo la chiusura della segnalazione, poi eliminate.
 - Decisioni di moderazione, motivazioni e reclami: 3 anni dopo la chiusura del caso, poi eliminati.
+- La copia di un testo segnalato, com’era quando qualcuno lo ha segnalato o quando è stato aperto il caso: se abbiamo preso un provvedimento, 3 anni dopo la chiusura del caso. Se non abbiamo preso alcun provvedimento, 6 mesi dopo la chiusura del caso, o fino alla nostra decisione su un reclamo, se arriva più tardi. Poi la eliminiamo. Conserviamo la copia anche se modifichi o elimini il testo o il tuo account. I messaggi privati segnalati, le espulsioni, i casi di protezione dei minori e i contenuti terroristici hanno termini propri in questo elenco.
 - Messaggi privati segnalati, con un massimo di 20 messaggi prima di ognuno: 3 anni dopo la nostra decisione, poi eliminati.
 - Contenuti rimossi dopo un ordine di rimuovere contenuti terroristici: conservati per 6 mesi, come la legge richiede, a meno che un’autorità non chieda un periodo più lungo.
 - Contenuti oggetto di una causa aperta: conservati finché la causa non finisce.

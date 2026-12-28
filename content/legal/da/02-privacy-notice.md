@@ -1,6 +1,6 @@
 # Privatlivspolitik
 
-**Version 1.4, 24. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
+**Version 1.5, 29. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
 
 ## Kort fortalt
 
@@ -49,7 +49,7 @@ Det, du giver os:
 - Din konto: din e-mailadresse, din adgangskode og din fødselsdato. Vi gemmer adgangskoden i en omkodet form, som ingen kan læse, heller ikke vi. Vi beder aldrig om dit juridiske navn.
 - Pro, hvis du har det gratis: hvorfor du fik det, og hvilken dato det slutter. Grunden er enten et invitationslink, eller at du blev medlem senest 31. januar 2027. Ingen andre på ghemotoc kan se det.
 - Din profil: dit brugernavn og dit pseudonym og din bio, hvis du tilføjer dem. Vi gemmer den tegnede avatar, du bygger, som en liste over dine valg. Den er aldrig et foto, og intet bliver uploadet.
-- Dine indstillinger: sproget på webstedet, og hvordan det ser ud for dig (tema, lyst eller nat, sæsontemaer slået til eller fra). Vi gemmer også de kategorier og emneord, du kan lide, og din region, hvis du vælger en.
+- Dine indstillinger: sproget på webstedet, og hvordan det ser ud for dig (tema, lyst eller nat). Vi gemmer også de kategorier og emneord, du kan lide, og din region, hvis du vælger en.
 - Din fødselsdagsmåned, hvis du tilføjer en: kun måneden, aldrig dagen eller året. Kun du kan se den, og vi bruger den kun til at ønske dig en god fødselsdagsmåned. Du kan fjerne den under Indstillinger når som helst.
 - Det, du laver: fortællinger, kapitler, kladder, kommentarer, forumindlæg, private beskeder, billeder og tegninger. Også de aldersgrænser og den mærkning, du giver dine fortællinger.
 - Det, du gør: likes, hvem du følger, dit bibliotek, og hvor du er i en fortælling, og private nedstemmer (kun vores medarbejdere kan se dem). Læsninger tælles pr. dag som samlede tal, ikke som en liste over, hvem der læste hvad. Der er én undtagelse. I en klasse, der bruger point, noterer vi, hvilke klassekammeraters kapitler du har åbnet, for du kan kun give point til et kapitel, du har åbnet. Din lærer og dine klassekammerater kan ikke se den note.
@@ -149,7 +149,7 @@ Hvis du er for ung til selv at give samtykke i dit land, skal din forælder elle
 
 Retsgrundlag: for voksne vores legitime interesse i at hjælpe læsere med at finde skribenter. Du kan slå det fra når som helst. For medlemmer under 18 dit samtykke, fordi du selv slår det til. Hvis du er for ung til selv at give samtykke i dit land, også din forælders eller værges samtykke.
 
-Holde folk sikre. Vi læser rapporter, modererer, giver advarsler, lukker konti midlertidigt, sender begrundelser og behandler klager. Vi kontrollerer også billeder, når de bliver uploadet, mens den kontrol er slået til. Retsgrundlag: vores retlige forpligtelser efter EU's regler for platforme. Det er også vores legitime interesse i at holde ghemotoc sikkert, især for unge.
+Holde folk sikre. Vi læser rapporter, modererer, giver advarsler, lukker konti midlertidigt, sender begrundelser og behandler klager. Når nogen rapporterer noget, eller når vi åbner en sag om det på en anden måde, gemmer vi en kopi af teksten, som den var i det øjeblik. Hvis teksten bliver ændret eller slettet senere, kan vores medarbejdere stadig se, hvad der blev rapporteret. For en fortælling gemmer vi titlen, bagsideteksten og indstillingerne, ikke kapitlerne. Vi kontrollerer også billeder, når de bliver uploadet, mens den kontrol er slået til. Retsgrundlag: vores retlige forpligtelser efter EU's regler for platforme. Det er også vores legitime interesse i at holde ghemotoc sikkert, især for unge.
 
 Beskytte nogen, der er i fare. Hvis nogens liv eller sikkerhed er i fare, kan vi dele det, der er nødvendigt, med politiet eller alarmberedskabet. Retsgrundlag: vores retlige forpligtelse til at anmelde trusler mod liv eller sikkerhed og beskyttelse af nogens vitale interesser.
 
@@ -330,7 +330,7 @@ Annoncer. Vi bruger ikke dine data til at vælge annoncer, for nogen.
 **Kort fortalt**
 
 - Hver slags data har sin egen frist, som står nedenfor. Rapporter bliver gemt i 3 år, efter at de er afsluttet.
-- Når du sletter din konto, sletter vi dine data og dine fortællinger, bortset fra det, loven siger, vi skal beholde. Dine forumindlæg bliver stående, vist som »Slettet konto«.
+- Når du sletter din konto, sletter vi dine data og dine fortællinger, bortset fra det, loven siger, vi skal beholde, og de oplysninger om menneskers sikkerhed, der står i listen nedenfor. Dine forumindlæg bliver stående, vist som »Slettet konto«.
 - Hvis ingen bruger en konto i 5 år, sender vi dig en e-mail og nedlægger den 30 dage senere. Vi sletter den på samme måde 14 dage efter det. Dens fortællinger bliver i et privat arkiv i 5 år mere.
 
 **Hele teksten**
@@ -362,7 +362,7 @@ Samtykke fra en forælder eller værge
 
 Det, du laver
 
-- Fortællinger, kapitler, kommentarer og billeder: indtil du sletter dem, eller indtil din konto bliver slettet. Det, du sletter, bliver fjernet fra vores systemer inden for 30 dage.
+- Fortællinger, kapitler, kommentarer og billeder: indtil du sletter dem, eller indtil din konto bliver slettet. Det, du sletter, bliver fjernet fra vores systemer inden for 30 dage. Kopien af en rapporteret tekst kan blive gemt længere (se »Sikkerhed for mennesker« nedenfor).
 - Forumindlæg: De bliver stående, efter at din konto er slettet, vist under »Slettet konto«, indtil en moderator eller rummet fjerner dem.
 - Point i en klasse og noten om, hvilke kapitler du åbnede der: slettes 30 dage efter, at klassen er arkiveret, eller når du forlader klassen.
 - Private beskeder: slettes, når begge personer har slettet samtalen.
@@ -372,6 +372,7 @@ Sikkerhed for mennesker
 
 - Rapporter, også navn og e-mail på den, der rapporterede: 3 år efter at rapporten er afsluttet, derefter slettes de.
 - Modereringsafgørelser, begrundelser og klager: 3 år efter at sagen er afsluttet, derefter slettes de.
+- Kopien af en rapporteret tekst, som den var, da nogen rapporterede den, eller da sagen blev åbnet: Hvis vi traf en foranstaltning, 3 år efter at sagen er afsluttet. Hvis vi ikke traf nogen foranstaltning, 6 måneder efter at sagen er afsluttet, eller indtil vi har afgjort en klage, hvis det er senere. Derefter sletter vi den. Vi beholder kopien, også selvom du ændrer eller sletter teksten eller din konto. Rapporterede private beskeder, udelukkelser, sager om børns sikkerhed og terrorindhold har deres egne frister i denne liste.
 - Rapporterede private beskeder med op til 20 beskeder før hver af dem: 3 år efter vores afgørelse, derefter slettes de.
 - Indhold, der er fjernet efter et påbud om at fjerne terrorindhold: beholdes i 6 måneder, som loven kræver, medmindre en myndighed beder om længere tid.
 - Indhold i en åben retssag: beholdes, indtil sagen slutter.

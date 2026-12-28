@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-**Versión 1.2, 28 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.3, 29 de diciembre de 2026. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 
@@ -125,7 +125,7 @@ El permiso que nos das. Cuando guardas o publicas algo en ghemotoc, nos das una 
 - Qué no cubre nunca. No podemos vender tu obra, imprimirla ni hacer un libro electrónico con ella. No podemos traducirla, adaptarla ni modificarla. Hay una excepción. Si alguien denuncia tu obra y nuestro equipo de moderación no puede leer el idioma, una máquina puede traducírsela, solo para que pueda decidir sobre la denuncia. No podemos usarla en publicidad fuera de ghemotoc. No podemos dársela a nadie para que la use con sus propios fines. No podemos usarla, ni dejar que nadie la use, para entrenar o mejorar IA. Si alguna vez queremos algo de esto, te lo pedimos antes, por separado y por escrito.
 - No exclusiva, mundial y gratuita. No exclusiva significa que puedes publicar tu obra en cualquier otro lugar. Mundial significa que los lectores pueden verla dondequiera que ghemotoc esté abierto. Gratuita significa que ni tú ni nosotros pagamos por la licencia.
 - Empresas que nos ayudan. Algunas empresas alojan y hacen funcionar ghemotoc para nosotros, y la Política de privacidad las enumera. Solo pueden tratar tu obra para hacer ese trabajo para nosotros.
-- Cuánto dura. Termina cuando eliminas la obra, o cuando la obra se elimina con tu cuenta. Pueden quedar copias en cachés hasta 7 días y en copias de seguridad hasta 30 días. Solo conservamos una copia más tiempo en dos casos: cuando la ley lo exige, o cuando la necesitamos para una denuncia abierta, un procedimiento judicial o la orden de una autoridad. Entonces la conservamos solo mientras dure eso.
+- Cuánto dura. Termina cuando eliminas la obra, o cuando la obra se elimina con tu cuenta. Pueden quedar copias en cachés hasta 7 días y en copias de seguridad hasta 30 días. Solo conservamos una copia más tiempo en tres casos: cuando la ley lo exige, cuando la necesitamos para una denuncia abierta, un procedimiento judicial o la orden de una autoridad, o cuando es la copia de un texto denunciado (sección 8). En los dos primeros casos la conservamos solo mientras dure eso. La Política de privacidad dice cuánto tiempo conservamos la copia de un texto denunciado.
 - Quién la tiene: el responsable indicado en la página de contacto. Si más adelante una empresa se hace cargo de ghemotoc, la licencia pasa a ella con las mismas condiciones.
 
 IA y extracción de datos. Reservamos los derechos sobre los textos de los miembros frente a la minería de textos y datos. La minería de textos y datos es el uso de programas para analizar grandes cantidades de texto. Lo declaramos en el formato legible por máquina que reconoce el derecho de la UE, para que los programas también puedan leerlo.
@@ -236,7 +236,7 @@ Cada infracción confirmada de derechos de autor es una falta. Una falta dura 12
 
 **Texto completo**
 
-Nuestro propio equipo modera ghemotoc, en rumano y en inglés. No usamos empresas de moderación externas. No analizamos de forma automática lo que escribes. Actuamos a partir de las denuncias. Si nuestro equipo de moderación no puede leer el idioma de una denuncia, una máquina puede traducírsela. Siempre decide una persona. Cualquiera puede denunciar una historia, un capítulo, un comentario, un perfil, un espacio, un hilo, un mensaje del foro, una imagen o un mensaje privado, con o sin cuenta. Primero atendemos todo lo que pueda poner en riesgo a un menor.
+Nuestro propio equipo modera ghemotoc, en rumano y en inglés. No usamos empresas de moderación externas. No analizamos de forma automática lo que escribes. Actuamos a partir de las denuncias. Cuando alguien denuncia algo, o cuando abrimos un caso sobre ello de otra manera, guardamos una copia del texto tal como estaba en ese momento, para que un cambio posterior no lo oculte. Solo las personas del equipo que pueden abrir el caso pueden ver esa copia. Si nuestro equipo de moderación no puede leer el idioma de una denuncia, una máquina puede traducírsela. Siempre decide una persona. Cualquiera puede denunciar una historia, un capítulo, un comentario, un perfil, un espacio, un hilo, un mensaje del foro, una imagen o un mensaje privado, con o sin cuenta. Primero atendemos todo lo que pueda poner en riesgo a un menor.
 
 Qué podemos hacer. Si algo incumple la ley, estas condiciones o las Normas de la comunidad, podemos:
 

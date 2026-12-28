@@ -1,6 +1,6 @@
 # Termos de uso
 
-**Versão 1.2, 28 de dezembro de 2026. Ainda não foi revisada por um advogado.**
+**Versão 1.3, 29 de dezembro de 2026. Ainda não foi revisada por um advogado.**
 
 ## Em resumo
 
@@ -125,7 +125,7 @@ A permissão que você nos dá. Quando você salva ou publica algo no ghemotoc, 
 - O que ela nunca cobre. Não podemos vender sua obra, imprimi-la nem fazer um e-book dela. Não podemos traduzi-la, adaptá-la nem modificá-la. Há uma exceção. Se sua obra for denunciada e nossa equipe de moderação não souber ler o idioma, uma máquina pode traduzi-la para a equipe, só para que ela possa decidir sobre a denúncia. Não podemos usá-la em publicidade fora do ghemotoc. Não podemos dá-la a ninguém para fins próprios. Não podemos usá-la, nem deixar ninguém usá-la, para treinar ou melhorar IA. Se um dia quisermos alguma dessas coisas, pedimos antes a você, em separado e por escrito.
 - Não exclusiva, mundial e gratuita. Não exclusiva quer dizer que você pode publicar sua obra em qualquer outro lugar. Mundial quer dizer que leitores podem vê-la onde quer que o ghemotoc esteja aberto. Gratuita quer dizer que nenhum de nós paga ao outro pela licença.
 - Empresas que nos ajudam. Algumas empresas hospedam e operam o ghemotoc para nós, e o Aviso de privacidade as lista. Elas só podem lidar com sua obra para fazer esse trabalho para nós.
-- Quanto tempo ela dura. Ela acaba quando você exclui a obra, ou quando a obra é excluída com sua conta. Cópias podem ficar em caches por até 7 dias e em backups por até 30 dias. Guardamos uma cópia por mais tempo só em dois casos. Ou a lei exige, ou precisamos dela para uma denúncia aberta, um processo ou uma ordem de uma autoridade. Nesse caso, nós a guardamos só enquanto isso durar.
+- Quanto tempo ela dura. Ela acaba quando você exclui a obra, ou quando a obra é excluída com sua conta. Cópias podem ficar em caches por até 7 dias e em backups por até 30 dias. Guardamos uma cópia por mais tempo só em três casos. A lei exige. Precisamos dela para uma denúncia aberta, um processo ou uma ordem de uma autoridade. Ou é a cópia de um texto denunciado (seção 8). Nos dois primeiros casos, nós a guardamos só enquanto isso durar. O Aviso de privacidade diz por quanto tempo guardamos a cópia de um texto denunciado.
 - Quem a detém: o operador indicado na página de contato. Se uma empresa assumir o ghemotoc no futuro, a licença passa para ela nos mesmos termos.
 
 IA e coleta automática. Reservamos os direitos sobre os textos dos membros contra a mineração de textos e dados. Mineração de textos e dados quer dizer usar programas para analisar grandes quantidades de texto. Declaramos isso no formato legível por máquina que o direito da UE reconhece, para que os programas também possam ler.
@@ -236,7 +236,7 @@ Cada violação de direitos autorais confirmada é uma advertência. Uma advert�
 
 **Texto completo**
 
-Nossa própria equipe modera o ghemotoc, em romeno e em inglês. Não usamos empresas de moderação externas. Não analisamos seus textos automaticamente. Agimos a partir de denúncias. Se nossa equipe de moderação não souber ler o idioma de uma denúncia, uma máquina pode traduzi-la para a equipe. Quem decide é sempre uma pessoa. Qualquer pessoa pode denunciar uma história, um capítulo, um comentário, um perfil, um espaço, um tópico, um post, uma imagem ou uma mensagem, com ou sem conta. Tratamos primeiro de tudo o que possa pôr uma criança ou adolescente em risco.
+Nossa própria equipe modera o ghemotoc, em romeno e em inglês. Não usamos empresas de moderação externas. Não analisamos seus textos automaticamente. Agimos a partir de denúncias. Quando alguém denuncia algo, ou quando abrimos um caso sobre isso de outra forma, salvamos uma cópia do texto como ele estava naquele momento, para que uma alteração feita depois não o esconda. Só as pessoas da equipe que podem abrir o caso podem ver essa cópia. Se nossa equipe de moderação não souber ler o idioma de uma denúncia, uma máquina pode traduzi-la para a equipe. Quem decide é sempre uma pessoa. Qualquer pessoa pode denunciar uma história, um capítulo, um comentário, um perfil, um espaço, um tópico, um post, uma imagem ou uma mensagem, com ou sem conta. Tratamos primeiro de tudo o que possa pôr uma criança ou adolescente em risco.
 
 O que podemos fazer. Se algo viola a lei, estes termos ou as Regras da comunidade, podemos:
 
