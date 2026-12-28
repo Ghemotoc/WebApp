@@ -650,13 +650,13 @@
     <string name="editor__recipe__allergens__fish">Fish</string>
     <string name="editor__recipe__allergens__lupin">Lupin</string>
     <string name="editor__recipe__allergens__milk">Milk</string>
-    <string name="editor__recipe__allergens__molluscs">Molluscs</string>
+    <string name="editor__recipe__allergens__molluscs">Mollusks</string>
     <string name="editor__recipe__allergens__mustard">Mustard</string>
     <string name="editor__recipe__allergens__nuts">Nuts</string>
     <string name="editor__recipe__allergens__peanuts">Peanuts</string>
     <string name="editor__recipe__allergens__sesame">Sesame</string>
-    <string name="editor__recipe__allergens__soya">Soya</string>
-    <string name="editor__recipe__allergens__sulphites">Sulphites</string>
+    <string name="editor__recipe__allergens__soya">Soy</string>
+    <string name="editor__recipe__allergens__sulphites">Sulfites</string>
     <string name="editor__recipe__diets__vegetarian">Vegetarian</string>
     <string name="editor__recipe__diets__vegan">Vegan</string>
     <string name="editor__recipe__diets__gluten_free">Gluten free</string>
