@@ -67,8 +67,8 @@ FIXED_ROWS = [{
     "id": "en-dec-the-kingdom-of-promise-and-prophecy", "title": "The Kingdom of Promise and Prophecy",
     "author": "Robertson L. Whiteside", "author_died": 1951, "language": "en",
     "source_url": "https://www.gutenberg.org/ebooks/64683", "details_only": True, "flags_only": True, "chapters": [],
-    "hidden_in_countries": ["CI", "CO", "ES", "GT", "HN", "MX"],
-    "free_from": "2027: GT HN; 2032: CO ES; 2051: CI; 2052: MX"}]
+    "hidden_in_countries": ["AQ", "CI", "CO", "ER", "ES", "GN", "GQ", "GT", "HN", "MX", "SO", "SS", "VC", "WS"],
+    "free_from": "2027: GT HN VC WS, held until Laura answers (late first printing); 2032: CO ES GN GQ; 2051: CI; 2052: AQ ER MX SO SS"}]
 
 
 def latest_records():

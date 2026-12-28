@@ -58,33 +58,56 @@ BOOKS = {
 }
 
 
+RULES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "country-rules.csv")
+# Where the script's own list gave a longer term than the table for a country Laura did not name,
+# the longer term hides (the coordinator, 28 Dec 2026 04:17 UTC).
+LONGER_IN_SCRIPT = {"BY": 70, "DZ": 70, "EG": 70, "SA": 70, "VE": 70, "ZA": 70}
+
+
+def load_rules():
+    """{country: term in years} from scripts/classics/country-rules.csv (Laura, 28 Dec 2026: every
+    country from the table, never a default). A country of ALL_COUNTRIES missing from the table, or
+    one without a term, stops the build."""
+    import csv
+    terms = {}
+    for row in csv.DictReader(open(RULES_CSV, encoding="utf-8")):
+        if row["term_years"].strip().isdigit():
+            terms[row["country_code"]] = int(row["term_years"])
+    missing = [code for code in ALL_COUNTRIES if code not in terms]
+    if missing:
+        raise SystemExit(f"country-rules.csv has no term for {' '.join(missing)}: add them before building")
+    for code, years in LONGER_IN_SCRIPT.items():
+        terms[code] = max(terms[code], years)
+    return terms
+
+
+RULES = load_rules()
+
+
 def free_years(death, published):
-    """{country: first free year} for one death year and first publication."""
-    years = {}
-    for code in MEXICO_LIKE:
-        years[code] = death + 101
-    years["CI"] = death + 100
-    for code in SPAIN_LIKE:
-        years[code] = death + 81
-    for code in GT_HN:
-        years[code] = death + 76
+    """{country: first free year} for one death year and first publication.
+    The table's term for every country, with the rules Laura keeps in the script: France and its
+    territories add the war years; the US and its territories count 95 years from a printing in
+    1927 or later; Japan (1967), South Korea (1962) and Canada (1971) did not bring back works
+    already free; Jamaica's 95 years cover only authors who died in 1962 or later."""
     extension = (6 + 152 / 365 if published < 1921 else 0) + (8 + 120 / 365 if published < 1948 else 0)
-    france = int(death + 71 + extension + 0.999)  # free from the 1 January after the extension ends
-    for code in FRANCE:
-        years[code] = france
-    for code in US_AND_TERRITORIES:
-        years[code] = published + 96 if published >= 1927 else 0
-    for code in LIFE_PLUS_70:
-        if code in SPECIAL:
-            continue
-        years[code] = death + 71
-    if death <= 1967:
-        years["JP"] = death + 51
-    if death <= 1962:
-        years["KR"] = death + 51
-    years["CA"] = death + 71 if death >= 1972 else death + 51
+    years = {}
     for code in ALL_COUNTRIES:
-        years.setdefault(code, death + 51)
+        term = RULES[code]
+        if code in US_AND_TERRITORIES:
+            years[code] = published + 96 if published >= 1927 else 0
+        elif code in FRANCE:
+            years[code] = int(death + term + 1 + extension + 0.999)  # the 1 January after the extension ends
+        elif code == "JP":
+            years[code] = death + 51 if death <= 1967 else death + term + 1
+        elif code == "KR":
+            years[code] = death + 51 if death <= 1962 else death + term + 1
+        elif code == "CA":
+            years[code] = death + 51 if death <= 1971 else death + term + 1
+        elif code == "JM":
+            years[code] = death + term + 1 if death >= 1962 else 0
+        else:
+            years[code] = death + term + 1
     return years
 
 
