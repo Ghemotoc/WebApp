@@ -82,6 +82,46 @@ describe('notificationText', () => {
     expect(text.href).toBe('/s/salt-mine-choir');
   });
 
+  it('a chapter shared before it is published names the story, first as a request (S1-E3-24)', () => {
+    const invited: AppNotification = {
+      ...newChapter,
+      kind: 'first_reader_invited',
+      chapter: null,
+      firstReader: { id: 'r1', isAsked: true, chapter: null },
+    };
+    const request = notificationText(englishT(), invited, null);
+    expect(`${request.who} ${request.what}`).toBe(
+      'Ink Wolf asked you to read a chapter of The Salt Mine Choir before it’s published.',
+    );
+    expect(request.actionLabel).toBe('Open the request');
+    const shared = notificationText(
+      englishT(),
+      { ...invited, firstReader: { id: 'r1', isAsked: false, chapter: null } },
+      null,
+    );
+    expect(`${shared.who} ${shared.what}`).toBe(
+      'Ink Wolf shared a chapter of The Salt Mine Choir with you before it’s published.',
+    );
+    expect(shared.actionLabel).toBe('Open the chapter');
+  });
+
+  it('answers from a first reader name the chapter, or the story when that is gone (S1-E3-24)', () => {
+    const answered: AppNotification = {
+      ...newChapter,
+      kind: 'first_reader_answered',
+      category: 'replies',
+      chapter: null,
+      firstReader: { id: 'a1', isAsked: false, chapter: { kind: 'chapter', kindNumber: 4 } },
+    };
+    const text = notificationText(englishT(), answered, null);
+    expect(`${text.who} ${text.what}`).toBe(
+      'Ink Wolf answered the questions about Chapter 4 of The Salt Mine Choir.',
+    );
+    expect(text.actionLabel).toBe('Open the answers');
+    const withoutChapter = notificationText(englishT(), { ...answered, firstReader: null }, null);
+    expect(withoutChapter.what).toBe('answered the questions about The Salt Mine Choir.');
+  });
+
   it("a comment on paragraph 4 opens the chapter at that paragraph's thread (IDEAS-1e)", () => {
     const comment: AppNotification = {
       ...newChapter,

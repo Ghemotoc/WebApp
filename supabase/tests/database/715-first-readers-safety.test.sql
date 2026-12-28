@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(67);
+select plan(69);
 
 create function pg_temp.member(suffix text) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000000000' || suffix)::uuid;
@@ -74,7 +74,7 @@ create function pg_temp.add_story(suffix text, number integer, wanted_rating pub
 language sql security definer as $$
   with new_story as (
     insert into public.stories (user_id, slug, title, language_code, category_id, rating, completion_status)
-    select pg_temp.member(suffix), 'draft-story-714-' || number, 'Story ' || number, 'en',
+    select pg_temp.member(suffix), 'draft-story-715-' || number, 'Story ' || number, 'en',
       (select id from public.categories where slug = 'fiction'), wanted_rating, 'ongoing' returning id, user_id)
   insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count, status)
   select id, user_id, 'fr71400' || number, 1, 'Chapter one', 'Text of draft ' || number || '. ![x](picture:1)', 4, 'draft' from new_story;
@@ -174,7 +174,7 @@ update public.chapters set own_rating = null where code = 'fr714003';
 select pg_temp.sign_in('04');
 select is(pg_temp.state('fr714003', '04'), 'open', 'a reader who opens it later, with the first rating back, can read');
 select pg_temp.as_owner();
-update public.stories set rating = '16_plus' where slug = 'draft-story-714-3';
+update public.stories set rating = '16_plus' where slug = 'draft-story-715-3';
 select pg_temp.sign_in('04');
 select is(pg_temp.answer('fr714003', '04', 'a', '', ''), 'first_readers:closed', 'a raised story rating stops the answers too');
 
@@ -238,6 +238,9 @@ select is(pg_temp.case_content('shared_draft', pg_temp.copy_of('fr714005')) - 's
   jsonb_build_object('title', 'Chapter one', 'story', 'Story 5', 'chapter_position', 1, 'text', 'Text of draft 5.',
     'questions', to_jsonb(pg_temp.questions()), 'rating', 'all_ages', 'ended_at', null, 'people_count', 3),
   'staff see the copy that was read, not the draft as it is now, and how many people have it');
+select matches(public.reportable_item_summary('shared_draft', pg_temp.copy_of('fr714005')),
+  '^Shared draft: chapter 1 of Story 5, rated all_ages, shared on \d{4}-\d\d-\d\d with 3 people$',
+  'the case says the rating, the day and the number of people, never who they are');
 select is((select string_agg(word ->> 'field', ',') from public.case_kept_texts, jsonb_array_elements(words) as word
   where report_reference in (select reference from public.reports where item_type = 'shared_draft')), 'title,text,questions',
   'the case keeps the title, the text and the questions');
@@ -253,6 +256,10 @@ select is(pg_temp.case_content('first_reader_answer', pg_temp.first_answer('fr71
     'question', 'What stayed with you?', 'text', 'Good.', 'story', 'Story 4', 'chapter_position', 1, 'other_answers',
     '[{"question": "Where did you want more?", "text": "Nothing."}, {"question": "Which line would you keep?", "text": "The last."}]'::jsonb),
   'staff see the question, the answer and this reader''s other answers, not another reader''s and not the chapter');
+select is((select string_agg(word ->> 'words', ' | ') from jsonb_array_elements(
+    public.case_item_words('first_reader_answer', pg_temp.first_answer('fr714004', '07'))) as word),
+  E'What stayed with you? | Good. | Where did you want more?\nNothing.\n\nWhich line would you keep?\nThe last.',
+  'the case keeps the same words');
 select pg_temp.sign_in('07');
 select is(pg_temp.state('fr714004', '07'), 'closed', 'the chapter closes for that reader');
 select pg_temp.sign_in('15');

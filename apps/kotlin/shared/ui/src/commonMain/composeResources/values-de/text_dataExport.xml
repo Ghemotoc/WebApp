@@ -245,6 +245,9 @@
     <string name="dataExport__guide__tables__conversations">Die privaten Chats, die du begonnen hast.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Bitten des Moderationsteams, eine Signatur oder das Aussehen des Profils zu ändern.</string>
     <string name="dataExport__guide__tables__finished_thanks">Dankesgrüße nach dem Lesen einer ganzen Geschichte.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Kapitel, die du mit Testlesern geteilt hast, im Stand dieses Tages, mit den Fragen.</string>
+    <string name="dataExport__guide__tables__first_readers">Testleser: Personen, mit denen du ein Kapitel geteilt hast, und Kapitel, die mit dir geteilt wurden.</string>
+    <string name="dataExport__guide__tables__first_reader_answers">Antworten, die du zu geteilten Kapiteln geschickt hast.</string>
     <string name="dataExport__guide__tables__follows_stories">Die Geschichten, denen du folgst.</string>
     <string name="dataExport__guide__tables__follows_series">Die Reihen, denen du folgst.</string>
     <string name="dataExport__guide__tables__follows_users">Die Menschen, denen du folgst.</string>

@@ -128,7 +128,10 @@
     "newFollower_few": "følger dig nu.",
     "storyFinished_few": "har læst {{story}} færdig og siger tak, fordi du skrev den.",
     "storyCompleted_few": "har skrevet {{story}} færdig.",
-    "seriesNewBook_few": "har føjet {{story}} til en serie, du følger."
+    "seriesNewBook_few": "har føjet {{story}} til en serie, du følger.",
+    "firstReaderAsked": "har spurgt, om du vil læse et kapitel af {{story}}, før det bliver publiceret.",
+    "firstReaderShared": "har delt et kapitel af {{story}} med dig, før det bliver publiceret.",
+    "firstReaderAnswered": "har svaret på spørgsmålene om {{where}}."
   },
   "grouped": {
     "reactions_one": "{{count}} reaktion",
@@ -153,7 +156,9 @@
     "class_point_note": "din hilsen med klassepoint",
     "class_teacher_note": "din note om en elevs arbejde",
     "class_competition": "din klassekonkurrence",
-    "story_series": "navnet på din serie"
+    "story_series": "navnet på din serie",
+    "shared_draft": "kapitlet, du delte med testlæsere",
+    "first_reader_answer": "dit svar på en forfatters spørgsmål"
   },
   "decisions": {
     "no_action": "en moderator har undersøgt en rapport om {{item}} og har ikke grebet ind.",
@@ -186,6 +191,8 @@
     "openLibrary": "Åbn biblioteket",
     "openStory": "Åbn fortællingen",
     "seeRequests": "Se anmodningerne",
+    "openRequest": "Åbn anmodningen",
+    "openAnswers": "Åbn svarene",
     "openSpace": "Åbn rummet",
     "changeIt": "Ret det",
     "openCertificates": "Åbn diplomerne",

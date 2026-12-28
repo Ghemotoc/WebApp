@@ -128,7 +128,10 @@
     "newFollower_few": "började följa dig.",
     "storyFinished_few": "har läst ut {{story}} och tackar för att du skrev den.",
     "storyCompleted_few": "har skrivit klart {{story}}.",
-    "seriesNewBook_few": "la till {{story}} i en serie du följer."
+    "seriesNewBook_few": "la till {{story}} i en serie du följer.",
+    "firstReaderAsked": "bad dig läsa ett kapitel ur {{story}} innan det publiceras.",
+    "firstReaderShared": "delade ett kapitel ur {{story}} med dig innan det publiceras.",
+    "firstReaderAnswered": "svarade på frågorna om {{where}}."
   },
   "grouped": {
     "reactions_one": "{{count}} reaktion",
@@ -153,7 +156,9 @@
     "class_point_note": "din anteckning till klasspoäng",
     "class_teacher_note": "din anteckning om en elevs arbete",
     "class_competition": "din klasstävling",
-    "story_series": "namnet på din serie"
+    "story_series": "namnet på din serie",
+    "shared_draft": "kapitlet du delade med testläsare",
+    "first_reader_answer": "ditt svar på en författares fråga"
   },
   "decisions": {
     "no_action": "en moderator granskade en anmälan om {{item}} och vidtog ingen åtgärd.",
@@ -186,6 +191,8 @@
     "openLibrary": "Öppna biblioteket",
     "openStory": "Öppna berättelsen",
     "seeRequests": "Se förfrågningarna",
+    "openRequest": "Öppna förfrågan",
+    "openAnswers": "Öppna svaren",
     "openSpace": "Öppna rummet",
     "changeIt": "Ändra",
     "openCertificates": "Öppna Diplom",

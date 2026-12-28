@@ -12,10 +12,30 @@
  *
  * The long functions below are the ones from the schema with the lines marked S1-E3-24 added; nothing
  * else in them changed.
- * Tested in: supabase/tests/database/713-first-readers.test.sql and 714-first-readers-safety.test.sql.
+ * Tested in: supabase/tests/database/714-first-readers.test.sql and 715-first-readers-safety.test.sql.
  */
 
 /* ---------- 1. Reports ---------- */
+
+/**
+ * How many people a copy was shared with. A number only: staff never see who they are (Nora, SAFETY).
+ * Who calls it: reportable_item_summary() and shared_draft_content().
+ */
+create or replace function public.shared_draft_people_count(copy public.first_reader_copies)
+returns bigint
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select count(*) from public.first_readers as readers
+  where readers.chapter_id = copy.chapter_id
+    and readers.created_at <= coalesce(copy.ended_at, 'infinity')
+    and coalesce(readers.removed_at, 'infinity') >= copy.created_at;
+$$;
+comment on function public.shared_draft_people_count(public.first_reader_copies) is
+  'Internal: how many people a first reader copy was shared with (S1-E3-24).';
+revoke all on function public.shared_draft_people_count(public.first_reader_copies) from public, anon, authenticated;
 
 create or replace function public.reportable_item_owner(item_type public.reportable_type, item_reference text) returns table(item_id uuid, owner_user_id uuid)
 language plpgsql
@@ -290,8 +310,14 @@ begin
       where series.id = item_id;
     -- S1-E3-24: a draft that readers got before it was published, and an answer to one of its questions.
     when 'shared_draft' then
-      select format('Shared draft: chapter %s of %s', copies.chapter_place ->> 'position', copies.story_title)
-        into summary from public.first_reader_copies as copies where copies.id = item_id;
+      -- With its rating, the day and how many people have it, which the case page shows nowhere else.
+      select format('Shared draft: chapter %s of %s, rated %s, shared on %s with %s', copies.chapter_place ->> 'position',
+          copies.story_title, copies.rating, to_char(copies.created_at at time zone 'Europe/Bucharest', 'YYYY-MM-DD'),
+          case when people.total = 1 then '1 person' else people.total || ' people' end)
+        into summary
+      from public.first_reader_copies as copies
+      cross join lateral (select public.shared_draft_people_count(copies) as total) as people
+      where copies.id = item_id;
     when 'first_reader_answer' then
       select format('Answer about chapter %s of %s: %s', answers.chapter_place ->> 'position', answers.story_title,
           case when char_length(answers.body) > 80 then left(answers.body, 80) || '…' else answers.body end)
@@ -318,10 +344,7 @@ as $$
     'chapter_position', (copies.chapter_place ->> 'position')::integer, 'text', copies.body,
     'questions', to_jsonb(copies.questions), 'rating', copies.rating, 'shared_at', copies.created_at,
     'ended_at', copies.ended_at,
-    'people_count', (select count(*) from public.first_readers as readers
-      where readers.chapter_id = copies.chapter_id
-        and readers.created_at <= coalesce(copies.ended_at, 'infinity')
-        and coalesce(readers.removed_at, 'infinity') >= copies.created_at))
+    'people_count', public.shared_draft_people_count(copies))
   from public.first_reader_copies as copies where copies.id = copy_id;
 $$;
 comment on function public.shared_draft_content(uuid) is
@@ -519,7 +542,12 @@ as $$
         public.kept_word_line('questions', array_to_string(copies.questions, E'\n'))]
       from public.first_reader_copies as copies where copies.id = case_item_words.item_id)
     when 'first_reader_answer' then (
-      select array[public.kept_word_line('questions', answers.question), public.kept_word_line('text', answers.body)]
+      -- The reader's other answers to the same copy are context (Nora, SAFETY, 28 Dec 2026).
+      select array[public.kept_word_line('questions', answers.question), public.kept_word_line('text', answers.body),
+        public.kept_word_line('other_answers', (
+          select string_agg(others.question || E'\n' || others.body, E'\n\n' order by others.question_number)
+          from public.first_reader_answers as others
+          where others.sent_id = answers.sent_id and others.id <> answers.id))]
       from public.first_reader_answers as answers where answers.id = case_item_words.item_id)
   end, null)), '[]'::jsonb);
 $$;

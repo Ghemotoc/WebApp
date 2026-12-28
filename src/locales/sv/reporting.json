@@ -17,7 +17,9 @@
       "class_point_note": "Anmäl anteckningen",
       "class_teacher_note": "Anmäl anteckningen",
       "class_competition": "Anmäl tävlingen",
-      "story_series": "Anmäl serien"
+      "story_series": "Anmäl serien",
+      "shared_draft": "Anmäl kapitlet",
+      "first_reader_answer": "Anmäl svaret"
     },
     "anonymous": "{{item}}. Personen får inte veta vem som anmälde.",
     "whatIsWrong": "Varför?",

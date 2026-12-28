@@ -5043,8 +5043,9 @@ export type Database = {
           updated_at: string;
           user_id: string;
           first_reader_copy_json: Json | null;
+          shared_draft_people_count: number | null;
         };
-        ComputedFields: 'first_reader_copy_json';
+        ComputedFields: 'first_reader_copy_json' | 'shared_draft_people_count';
         Insert: {
           body: string;
           chapter_id: string;
@@ -23316,6 +23317,15 @@ export type Database = {
         Returns: Json;
       };
       shared_draft_content: { Args: { copy_id: string }; Returns: Json };
+      shared_draft_people_count: {
+        Args: {
+          copy: Omit<
+            Database['public']['Tables']['first_reader_copies']['Row'],
+            Database['public']['Tables']['first_reader_copies']['ComputedFields']
+          >;
+        };
+        Returns: number;
+      };
       show_passed_avatar: {
         Args: {
           picture: Omit<

@@ -218,6 +218,8 @@ enum class NotificationKind {
     @SerialName("space_moderator_invited") SPACE_MODERATOR_INVITED,
     @SerialName("profile_changed_by_staff") PROFILE_CHANGED_BY_STAFF,
     @SerialName("series_new_book") SERIES_NEW_BOOK,
+    @SerialName("first_reader_invited") FIRST_READER_INVITED,
+    @SerialName("first_reader_answered") FIRST_READER_ANSWERED,
 }
 
 /** The database enum profile_audience. */
@@ -311,6 +313,8 @@ enum class ReportableType {
     @SerialName("class_teacher_note") CLASS_TEACHER_NOTE,
     @SerialName("class_competition") CLASS_COMPETITION,
     @SerialName("story_series") STORY_SERIES,
+    @SerialName("shared_draft") SHARED_DRAFT,
+    @SerialName("first_reader_answer") FIRST_READER_ANSWER,
 }
 
 /** The database enum safety_contact_kind. */

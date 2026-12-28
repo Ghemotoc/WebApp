@@ -245,6 +245,9 @@
     <string name="dataExport__guide__tables__conversations">De private samtalene du har startet.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Forespørsler fra moderatorene om å endre en signatur eller utseendet på profilen.</string>
     <string name="dataExport__guide__tables__finished_thanks">Takk du har sendt når du har lest en fortelling ferdig.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Kapitler delt med testlesere, slik de var den dagen, med spørsmålene.</string>
+    <string name="dataExport__guide__tables__first_readers">Testlesere: personer du har delt et kapittel med, og kapitler som er delt med deg.</string>
+    <string name="dataExport__guide__tables__first_reader_answers">Svar du har sendt om kapitler som er delt med deg.</string>
     <string name="dataExport__guide__tables__follows_stories">Fortellingene du følger.</string>
     <string name="dataExport__guide__tables__follows_series">Seriene du følger.</string>
     <string name="dataExport__guide__tables__follows_users">Folk du følger.</string>

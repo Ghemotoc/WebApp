@@ -18,6 +18,8 @@
     <string name="reporting__dialog__title__class_teacher_note">Diese Notiz der Lehrkraft melden</string>
     <string name="reporting__dialog__title__class_competition">Diesen Wettbewerb melden</string>
     <string name="reporting__dialog__title__story_series">Diese Reihe melden</string>
+    <string name="reporting__dialog__title__shared_draft">Dieses Kapitel melden</string>
+    <string name="reporting__dialog__title__first_reader_answer">Diese Antwort melden</string>
     <!-- %1 = item -->
     <string name="reporting__dialog__anonymous">%1$s. Die Person erfährt nicht, wer gemeldet hat.</string>
     <string name="reporting__dialog__whatIsWrong">Warum?</string>
