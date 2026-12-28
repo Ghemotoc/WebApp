@@ -2,7 +2,7 @@
  * A list that stands beside the page on a wide window, with one button that closes and opens it
  * (S1-E16-33; boards D01 and D05 of 28 Dec 2026). "The tablet columns are accordions that can be
  * collapsed" (Robert, 28 Dec 2026).
- * Who calls it: WritePanes for the stories beside the editor.
+ * Who calls it: WritePanes for the stories beside the editor, InboxPanes for the chats beside a message.
  * What it calls next: DeviceNotes, which keeps the choice; ScreenTopBar draws the button that opens
  * a closed list, through LocalBarLead.
  *
@@ -116,10 +116,23 @@ internal fun rememberSideColumnMemory(noteName: String): SideColumnMemory {
  */
 internal class ColumnWords(val open: String, val close: String)
 
+/** How the list stands beside the page. */
+internal enum class ColumnShown {
+    /** Open or closed, as the person left it. */
+    AsChosen,
+
+    /** Open and without a button, while the page beside it is empty: closing it would leave nothing. */
+    Always,
+
+    /** Not there at all, while it has nothing to list. */
+    Never,
+}
+
 /**
  * The page with the list beside it, or alone with the button that opens the list in its bar.
  *
  * @param width how wide the list is.
+ * @param shown whether the person's choice counts now.
  * @param column the list; it starts with a ColumnHead, which gets the button that closes it.
  * @param page the page; its ScreenTopBar shows the button while the list is closed.
  */
@@ -129,10 +142,12 @@ internal fun PageWithColumn(
     width: Dp,
     words: ColumnWords,
     modifier: Modifier = Modifier,
+    shown: ColumnShown = ColumnShown.AsChosen,
     column: @Composable (closeButton: @Composable () -> Unit) -> Unit,
     page: @Composable () -> Unit,
 ) {
-    val isOpen = !memory.isClosed
+    val isOpen = shown == ColumnShown.Always || (shown == ColumnShown.AsChosen && !memory.isClosed)
+    val button: (@Composable () -> Unit)? = if (shown == ColumnShown.AsChosen) ({ ColumnButton(memory, words) }) else null
     val start = WindowInsets.safeDrawing.only(WindowInsetsSides.Start)
     Row(modifier.fillMaxSize()) {
         if (isOpen) {
@@ -140,14 +155,13 @@ internal fun PageWithColumn(
             Row(Modifier.fillMaxHeight().windowInsetsPadding(start).semantics { isTraversalGroup = true }) {
                 // The list ends where the page begins, so the window's other edge is none of its business.
                 val listEdges = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
-                Box(Modifier.width(width).fillMaxHeight().consumeWindowInsets(listEdges)) { column { ColumnButton(memory, words) } }
+                Box(Modifier.width(width).fillMaxHeight().consumeWindowInsets(listEdges)) { column { button?.invoke() } }
                 VerticalDivider(color = GhemotocTokens.colors.border)
             }
         }
         val room = if (isOpen) Modifier.consumeWindowInsets(start) else Modifier
         Box(room.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
-            val lead: (@Composable () -> Unit)? = if (isOpen) null else ({ ColumnButton(memory, words) })
-            CompositionLocalProvider(LocalBarLead provides lead, content = page)
+            CompositionLocalProvider(LocalBarLead provides button.takeIf { !isOpen }, content = page)
         }
     }
 }

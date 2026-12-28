@@ -39,4 +39,6 @@
     <string name="appInbox__copyText">Text kopieren</string>
     <string name="appInbox__nameOrUsername">Name oder Benutzername</string>
     <string name="appInbox__nobodyFound">Niemand mit diesem Namen</string>
+    <string name="appInbox__openChats">Liste der Chats öffnen</string>
+    <string name="appInbox__closeChats">Liste der Chats schließen</string>
 </resources>

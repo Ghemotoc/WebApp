@@ -30,9 +30,8 @@ import tech.ghemotoc.ui.guides.GuidesScreen
 import tech.ghemotoc.ui.help.HelpPageScreen
 import tech.ghemotoc.ui.help.HelpTopicScreen
 import tech.ghemotoc.ui.help.SupportRequestScreen
-import tech.ghemotoc.ui.inbox.ChatScreen
+import tech.ghemotoc.ui.inbox.InboxPage
 import tech.ghemotoc.ui.inbox.InboxScreen
-import tech.ghemotoc.ui.inbox.RequestsScreen
 import tech.ghemotoc.ui.legal.LegalDocumentScreen
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
@@ -100,8 +99,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)
         AppRoute.Following -> FollowingScreen(modifier)
         AppRoute.Inbox -> InboxScreen(modifier)
-        AppRoute.MessageRequests -> RequestsScreen(modifier)
-        is AppRoute.Chat -> ChatScreen(route.handle, modifier)
+        AppRoute.MessageRequests, is AppRoute.Chat -> InboxPage(route, modifier)
         AppRoute.Together -> TogetherScreen(modifier)
         is AppRoute.ForumSearch -> ForumSearchScreen(route.forumSlug, modifier)
         is AppRoute.Forum -> ForumScreen(route.slug, modifier)

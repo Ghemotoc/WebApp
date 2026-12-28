@@ -27,5 +27,7 @@
   "viewProfile": "View profile",
   "copyText": "Copy text",
   "nameOrUsername": "Name or username",
-  "nobodyFound": "Nobody with that name"
+  "nobodyFound": "Nobody with that name",
+  "openChats": "Open chat list",
+  "closeChats": "Close chat list"
 }

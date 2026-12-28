@@ -1,6 +1,5 @@
 /* Which page stands beside the list of stories (S1-E16-33). */
 package tech.ghemotoc.android.write
-
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
