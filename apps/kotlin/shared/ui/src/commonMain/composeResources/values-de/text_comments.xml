@@ -101,7 +101,7 @@
     <string name="comments__paragraph__label">Kommentare zu Absatz %1$s</string>
     <string name="comments__paragraph__earlierLabel">Kommentare zu einer früheren Fassung</string>
     <string name="comments__paragraph__loading">Kommentare werden geladen …</string>
-    <string name="comments__paragraph__emptyTitle">Noch keine Anmerkungen zu diesem Absatz</string>
+    <string name="comments__paragraph__emptyTitle">Noch keine Kommentare zu diesem Absatz</string>
     <string name="comments__paragraph__earlierNote">Diese Absätze wurden seitdem geändert.</string>
     <string name="comments__paragraph__close">Schließen</string>
     <string name="comments__paragraph__notesTitleLoading">Anmerkungen</string>

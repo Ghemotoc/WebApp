@@ -98,7 +98,7 @@
     "label": "Kommentarer till stycke {{number}}",
     "earlierLabel": "Kommentarer till en tidigare version",
     "loading": "Laddar kommentarerna …",
-    "emptyTitle": "Inga anteckningar till stycket än",
+    "emptyTitle": "Inga kommentarer till stycket än",
     "earlierTitle_one": "{{count}} kommentar till en tidigare version",
     "earlierTitle_few": "{{count}} kommentarer till en tidigare version",
     "earlierTitle_other": "{{count}} kommentarer till en tidigare version",

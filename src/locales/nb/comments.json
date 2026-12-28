@@ -98,7 +98,7 @@
     "label": "Kommentarer til avsnitt {{number}}",
     "earlierLabel": "Kommentarer til en tidligere versjon",
     "loading": "Laster inn kommentarene …",
-    "emptyTitle": "Ingen notater til dette avsnittet ennå",
+    "emptyTitle": "Ingen kommentarer til dette avsnittet ennå",
     "earlierTitle_one": "{{count}} kommentar til en tidligere versjon",
     "earlierTitle_few": "{{count}} kommentarer til en tidligere versjon",
     "earlierTitle_other": "{{count}} kommentarer til en tidligere versjon",

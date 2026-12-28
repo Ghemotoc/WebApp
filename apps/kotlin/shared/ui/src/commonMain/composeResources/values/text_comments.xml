@@ -101,7 +101,7 @@
     <string name="comments__paragraph__label">Comments on paragraph %1$s</string>
     <string name="comments__paragraph__earlierLabel">Comments on an earlier version</string>
     <string name="comments__paragraph__loading">Loading the comments…</string>
-    <string name="comments__paragraph__emptyTitle">No notes on this paragraph yet</string>
+    <string name="comments__paragraph__emptyTitle">No comments on this paragraph yet</string>
     <string name="comments__paragraph__earlierNote">The writer changed these paragraphs since.</string>
     <string name="comments__paragraph__close">Close</string>
     <string name="comments__paragraph__notesTitleLoading">Notes</string>

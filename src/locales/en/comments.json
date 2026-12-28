@@ -98,7 +98,7 @@
     "label": "Comments on paragraph {{number}}",
     "earlierLabel": "Comments on an earlier version",
     "loading": "Loading the comments…",
-    "emptyTitle": "No notes on this paragraph yet",
+    "emptyTitle": "No comments on this paragraph yet",
     "earlierTitle_one": "{{count}} comment on an earlier version",
     "earlierTitle_few": "{{count}} comments on an earlier version",
     "earlierTitle_other": "{{count}} comments on an earlier version",

@@ -101,7 +101,7 @@
     <string name="comments__paragraph__label">Kommentarer till stycke %1$s</string>
     <string name="comments__paragraph__earlierLabel">Kommentarer till en tidigare version</string>
     <string name="comments__paragraph__loading">Laddar kommentarerna …</string>
-    <string name="comments__paragraph__emptyTitle">Inga anteckningar till stycket än</string>
+    <string name="comments__paragraph__emptyTitle">Inga kommentarer till stycket än</string>
     <string name="comments__paragraph__earlierNote">Skribenten har ändrat de här styckena sedan dess.</string>
     <string name="comments__paragraph__close">Stäng</string>
     <string name="comments__paragraph__notesTitleLoading">Anteckningar</string>
