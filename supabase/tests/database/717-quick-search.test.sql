@@ -11,7 +11,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(46);
+select plan(48);
 
 create function pg_temp.sign_in(persona_number text) returns void language sql as $$
   select set_config('request.jwt.claims', case when persona_number is null then '{"role": "anon"}'
@@ -247,6 +247,18 @@ values ('00000000-0000-4000-8000-000000000007', '00000000-0000-4000-8000-0000000
 select pg_temp.sign_in(null);
 select ok(pg_temp.languages_agree() and not pg_temp.languages() @> array['isl'],
   'a story removed since then takes its language along at once');
+
+-- A long list of stories is tested another way than a short one, so both must give the same answer.
+select set_eq(
+  $$select story_id from public.listed_story_ids('popular', null, null, null, null, null,
+      array(select stories.id from public.stories union all select gen_random_uuid() from generate_series(1, 250)))$$,
+  $$select story_id from public.listed_story_ids('popular', null, null, null, null)$$,
+  'a long list of named stories gives the same stories as the whole library');
+select set_eq(
+  $$select story_id from public.listed_story_ids('search', 'quillwharf', null, null, null,
+      array(select gen_random_uuid() from generate_series(1, 250)))$$,
+  $$select story_id from public.listed_story_ids('search', 'quillwharf', null, null, null)$$,
+  'a search with a long list of matches gives the same stories as with a short one');
 
 /* ---------- 6. For the server only ---------- */
 

@@ -247,6 +247,10 @@ declare
   search_terms tsquery;
   search_pattern text;
   matched_ids uuid[];
+  original_ids uuid[];
+  -- The only stories to look at, or null for every story; and whether that list is long.
+  wanted_ids uuid[] := only_story_ids;
+  has_many_wanted boolean;
 begin
   -- Step 0 (S1-E5-27): nothing picked (a visitor never has), or no library this reader may see:
   -- the list is empty, and no story has to be read to know it.
@@ -274,18 +278,23 @@ begin
       -- too; every rule below still decides whether this reader sees them.
       select closest.story_id from unnest(meaning_story_ids) as closest (story_id));
     -- TRANSLATE-1a: a match in any edition finds the story, whichever edition is shown.
+    -- The IDs travel as lists and not as joins, so the search stays quick while the database hasn't
+    -- counted a big book load yet.
+    original_ids := array(
+      select coalesce(matched.edition_of_story_id, matched.id)
+      from public.stories as matched where matched.id = any (matched_ids));
     matched_ids := array(
       select unnest(matched_ids)
       union
-      select matched.edition_of_story_id from public.stories as matched
-      where matched.id = any (matched_ids) and matched.edition_of_story_id is not null
+      select unnest(original_ids)
       union
       select related.id from public.stories as related
-      where related.edition_of_story_id is not null
-        and related.edition_of_story_id in (
-          select coalesce(matched.edition_of_story_id, matched.id)
-          from public.stories as matched where matched.id = any (matched_ids)));
+      where related.edition_of_story_id = any (original_ids));
+    wanted_ids := case when only_story_ids is null then matched_ids else array(
+      select unnest(matched_ids) intersect select unnest(only_story_ids)) end;
   end if;
+
+  has_many_wanted := coalesce(cardinality(wanted_ids) > 200, false);
 
   -- Step 2: the list, with each rule as a join or a test on the whole set.
   return query
@@ -293,10 +302,11 @@ begin
   from public.stories
   join public.categories on categories.id = stories.category_id
   where stories.deleted_at is null
-    -- SPEED-1: only these stories, when the caller named them.
-    and (only_story_ids is null or stories.id = any (only_story_ids))
-    -- S1-E5-41: for a search, only the stories that answer it (step 1).
-    and (not is_search or stories.id = any (matched_ids))
+    -- SPEED-1 and S1-E5-41: only the stories the caller named or the search found. A few are looked
+    -- up through the index. Many are tested while the stories are read once: "is true" keeps a long
+    -- list out of the index, where it would be searched again for every story after a big book load.
+    and (wanted_ids is null or has_many_wanted or stories.id = any (wanted_ids))
+    and (not has_many_wanted or (stories.id = any (wanted_ids)) is true)
     -- At least one published chapter that moderators haven't removed (story_has_readable_chapter()).
     and exists (
       select 1 from public.chapters
@@ -675,6 +685,7 @@ declare
   tried_ids uuid[];
   found_languages text[];
   other_story_ids uuid[];
+  original_ids uuid[];
 begin
   -- Step 1: a few stories of each language that this reader can probably open, from the rows kept
   -- for Home. A story in one language only, because which edition of the others shows depends on
@@ -700,17 +711,17 @@ begin
   other_story_ids := array(
     select stories.id from public.stories
     where stories.deleted_at is null and not (stories.language_code = any (found_languages)));
+  -- As lists and not as joins, for the same reason as in listed_story_ids().
+  original_ids := array(
+    select coalesce(others.edition_of_story_id, others.id)
+    from public.stories as others where others.id = any (other_story_ids));
   other_story_ids := array(
     select unnest(other_story_ids)
     union
-    select editions.edition_of_story_id from public.stories as editions
-    where editions.id = any (other_story_ids) and editions.edition_of_story_id is not null
+    select unnest(original_ids)
     union
     select editions.id from public.stories as editions
-    where editions.edition_of_story_id is not null
-      and editions.edition_of_story_id in (
-        select coalesce(others.edition_of_story_id, others.id)
-        from public.stories as others where others.id = any (other_story_ids)));
+    where editions.edition_of_story_id = any (original_ids));
   -- Step 4: both together.
   return query
   select found.language_code from unnest(found_languages) as found (language_code)
