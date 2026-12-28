@@ -1,5 +1,5 @@
 -- Database tests for the words "the school signs an agreement first" (story S1-E2-34; migration
--- 20270205101617_s1_e2_34_school_signs_first).
+-- 20270205101610_s1_e2_34_school_signs_first).
 -- What it proves: Help, two questions, the page for teachers and About us say it in all ten
 -- languages; no live Help page asks for a school email or a proof any more; the version before stays
 -- in the history; support has the ready answer in two languages.
