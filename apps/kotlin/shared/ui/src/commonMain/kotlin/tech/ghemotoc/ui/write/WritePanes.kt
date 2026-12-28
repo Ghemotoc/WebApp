@@ -10,23 +10,23 @@
 package tech.ghemotoc.ui.write
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BesideList
 import tech.ghemotoc.ui.components.ColumnWords
+import tech.ghemotoc.ui.components.OpenPage
 import tech.ghemotoc.ui.components.PageWithColumn
 import tech.ghemotoc.ui.components.hasRoomForColumn
+import tech.ghemotoc.ui.components.rememberOpenPage
 import tech.ghemotoc.ui.components.rememberSideColumnMemory
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RefreshOnReturn
@@ -68,7 +68,6 @@ fun ChapterEditorPage(code: String, modifier: Modifier = Modifier) {
  */
 @Composable
 internal fun WritePanes(model: WriteViewModel, route: AppRoute, page: OpenPage, modifier: Modifier, onEmpty: () -> Unit) {
-    val outside = LocalAppNavigator.current
     FollowStories(model, route, page, onEmpty)
     PageWithColumn(
         rememberSideColumnMemory(CLOSED_NOTE),
@@ -77,15 +76,10 @@ internal fun WritePanes(model: WriteViewModel, route: AppRoute, page: OpenPage, 
         modifier,
         column = { closeButton -> StoryColumn(model, route, page::show, closeButton) },
     ) {
-        val models = viewModel(key = "beside-stories") { OpenPageModels() }
-        // A new chapter starts as a new page: its own scroll, its own cursor and its own models.
-        key(route) {
-            CompositionLocalProvider(
-                LocalViewModelStoreOwner provides remember { models.ownerOf(route.key) },
-                LocalAppNavigator provides remember(outside, page) { BesideNavigator(outside, page) },
-            ) { BesidePage(route, Modifier, model.loader::reloadAfterChange) }
+        // A chapter opened from here, such as one just added, takes this one's place.
+        BesideList(route, page, "beside-stories", isBeside = { it is AppRoute.ChapterEditor }) {
+            BesidePage(route, Modifier, model.loader::reloadAfterChange)
         }
-        LaunchedEffect(route) { models.keepOnly(route.key) }
     }
 }
 

@@ -523,6 +523,10 @@ object GhemotocSize {
     val storyColumn: Dp
         @Composable get() = 248.dp
 
+    /** The list of chats beside a message, on a window of 1000 or wider. */
+    val chatColumn: Dp
+        @Composable get() = 320.dp
+
     /** The usual width of a button beside a cover, on a wide window. */
     val buttonBesideCover: Dp
         @Composable get() = 180.dp

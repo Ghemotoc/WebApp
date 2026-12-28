@@ -16,13 +16,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -35,6 +32,7 @@ import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.OpenAloneWhenNarrow
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
@@ -43,6 +41,7 @@ import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.hasRoomForColumn
+import tech.ghemotoc.ui.components.rememberOpenPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -120,23 +119,6 @@ private fun WriterPage(modifier: Modifier) {
         }
     } else {
         StoriesAlone(model, state, modifier)
-    }
-}
-
-/**
- * The window became too narrow for both, such as an upright tablet: the text stays in front of the
- * writer, and Back shows the stories.
- */
-@Composable
-private fun OpenAloneWhenNarrow(hasRoom: Boolean, page: OpenPage) {
-    val navigator = LocalAppNavigator.current
-    var stoodBeside by rememberSaveable { mutableStateOf(false) }
-    // Only while the tab is in front: another page may have opened on top of it.
-    LifecycleResumeEffect(hasRoom, page.route) {
-        val route = page.route
-        if (!hasRoom && stoodBeside && route != null) navigator.open(route)
-        stoodBeside = hasRoom && route != null
-        onPauseOrDispose { }
     }
 }
 

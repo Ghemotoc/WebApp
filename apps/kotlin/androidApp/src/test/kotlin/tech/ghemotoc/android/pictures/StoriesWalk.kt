@@ -93,7 +93,7 @@ private class TwoStoriesAccount : DatabaseCalls, TableReads {
 }
 
 /** Whether a text field holds [words]. The screen is measured first: a pane that just came has no parts before that. */
-private fun OpenApp.holdsText(words: String): Boolean {
+internal fun OpenApp.holdsText(words: String): Boolean {
     measureParts()
     return nodes.any { words in it.config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty() }
 }

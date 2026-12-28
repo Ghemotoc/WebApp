@@ -52,6 +52,7 @@ class ScreenPicturesTest {
         photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
         walkThroughTheEditor()
         walkBetweenStories()
+        walkBetweenChats()
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
@@ -358,6 +359,11 @@ class ScreenPicturesTest {
             Shot("tablet-inbox-member", device = Device.Tablet),
             Shot("tablet-inbox-closed", device = Device.Tablet, taps = listOf("Close menu")),
             chat.copy(name = "tablet-chat", device = Device.Tablet),
+            chat.copy(name = "tablet-chat-night", device = Device.TabletNight),
+            chat.copy(name = "tablet-chat-closed", device = Device.Tablet, taps = listOf("Close chat list")),
+            chat.copy(name = "tablet-chat-largest", device = Device.Tablet, textSize = LARGEST_TEXT),
+            chats.copy(name = "tablet-inbox-chats", device = Device.Tablet),
+            requests.copy(name = "tablet-requests", device = Device.Tablet),
             notes.copy(name = "inbox-night", device = Device.PhoneNight),
             notes.copy(name = "inbox-ro-small", language = "ro", device = Device.SmallPhone),
             notes.copy(name = "inbox-large", textSize = LARGEST_TEXT),
