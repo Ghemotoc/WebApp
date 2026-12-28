@@ -7,7 +7,7 @@
  * What it proves:
  * - a request shows only the writer, the story and the rating; Read opens the chapter;
  * - the answers go once, reach the writer's Inbox, and either side can delete one;
- * - Stop reading closes the chapter at once, No thanks takes the request away;
+ * - Stop reading closes the chapter at once; No thanks or a report takes the request away;
  * - web addresses in a chapter or an answer stay plain words;
  * - axe finds nothing serious, nothing overlaps or scrolls sideways and the look rules hold.
  * Test data: e2e/support/firstReaders.ts.
@@ -48,6 +48,11 @@ const screens: Screen[] = [
           and user_id = '00000000-0000-4000-8000-000000000007';`);
       return Promise.resolve(`/inbox?show=requests&note=${note}`);
     },
+  },
+  {
+    name: 'the request on its own page',
+    persona: 'teacher',
+    prepare: () => Promise.resolve(`/inbox/first-readers/${itemOf('teacher')}`),
   },
   {
     name: 'the open chapter',
@@ -148,6 +153,23 @@ test.describe('reading a chapter before it is published (S1-E3-24)', () => {
     expect(notes).toBe('0');
   });
 
+  test('a request can be reported before Read, and then it goes away', async ({ browser }) => {
+    const page = await openAs(browser, 'teacher', '/inbox?show=requests');
+    await page.getByRole('link', { name: /first reader request/ }).click();
+    await page.getByRole('button', { name: /^Report the chapter/ }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('radio').first().check();
+    await dialog.getByRole('button', { name: 'Send report' }).click();
+    await dialog.getByRole('button', { name: 'Close' }).first().click();
+    await expect(page.getByRole('link', { name: /first reader request/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+    // The same address says only that the chapter is closed.
+    await page.goto(`/inbox/first-readers/${itemOf('teacher')}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Read', exact: true })).toHaveCount(0);
+    await page.context().close();
+  });
+
   test('web addresses in the chapter and the answers stay plain words', async ({ browser }) => {
     runSql(`update public.first_reader_copies
       set body = 'Vezi https://example.com/lift pentru rest.'
@@ -165,6 +187,8 @@ test.describe('reading a chapter before it is published (S1-E3-24)', () => {
 
   for (const screen of screens) {
     test(`${screen.name} keeps the look and is easy to use at every width`, async ({ browser }) => {
+      // Twelve openings with an axe run each, then the look rules: about 30 seconds, the usual limit.
+      test.slow();
       const address = await screen.prepare();
       await expectLookRulesByDayAndNight(browser, screen.persona, address, async (page) => {
         await expect(page.getByRole('button', { name: /^(Read|Block)/ }).first()).toBeVisible();

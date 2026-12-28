@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(80);
+select plan(88);
 
 create function pg_temp.member(suffix text) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000000000' || suffix)::uuid;
@@ -255,11 +255,30 @@ select is(pg_temp.state('fr716005', '15'), 'closed', 'and it stays closed when t
 
 /* ---------- 4. Reporting a draft ---------- */
 
+-- The request shows the story's title, so it can be reported before Read (Nora).
+select pg_temp.add_story('01', 9, 'all_ages');
+select pg_temp.sign_in('01');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716009', 'teacher')$$), null, 'a chapter waits for the teacher''s answer');
+select pg_temp.sign_in('07');
+select is(public.first_reader_item(pg_temp.row_of('fr716009', '07')) - 'id' - 'writer', jsonb_build_object('state', 'asked',
+  'rating', 'all_ages', 'story_title', 'Story 9', 'report_copy_id', pg_temp.copy_of('fr716009')),
+  'the request holds the title, the rating and what a report needs, never the text');
+select is(pg_temp.report('shared_draft', pg_temp.copy_of('fr716009')), null, 'it can be reported without pressing Read');
+select is(pg_temp.state('fr716009', '07'), 'closed', 'then the request is closed');
+select is(public.answer_first_reader_request(pg_temp.row_of('fr716009', '07'), true) ->> 'state', 'closed', 'Read doesn''t open it any more');
+select isnt(pg_temp.report('shared_draft', pg_temp.copy_of('fr716009')), null, 'and it can''t be reported twice');
+select pg_temp.as_owner();
+select is((select count(*)::integer from public.notifications where first_reader_item_id = pg_temp.row_of('fr716009', '07')
+  and public.notification_is_shown(notifications)), 0, 'the request leaves the Inbox');
+select pg_temp.sign_in('01');
+select is(pg_temp.hint_of($$select public.add_first_reader('fr716009', 'teacher')$$), 'first_readers:cannot_add:teacher',
+  'and the writer can''t ask that person again for this chapter');
+
 select pg_temp.sign_in('16');
 select is(pg_temp.report('shared_draft', pg_temp.copy_of('fr716005')), pg_temp.report('shared_draft', gen_random_uuid()),
   'someone who was never added gets the same answer as for a chapter that doesn''t exist');
 select pg_temp.sign_in('05');
-select isnt(pg_temp.report('shared_draft', pg_temp.copy_of('fr716005')), null, 'a person who never pressed Read can''t report the text');
+select isnt(pg_temp.report('shared_draft', pg_temp.copy_of('fr716005')), null, 'a person whose request is shut can''t report the text');
 select pg_temp.as_owner();
 update public.chapters set draft_body = 'Harmless now.' where code = 'fr716005';
 select pg_temp.sign_in('01');
@@ -286,7 +305,8 @@ select matches(public.reportable_item_summary('shared_draft', pg_temp.copy_of('f
   '^Shared draft: chapter 1 of Story 5, rated all_ages, shared on \d{4}-\d\d-\d\d with 3 people$',
   'the case says the rating, the day and the number of people, never who they are');
 select is((select string_agg(word ->> 'field', ',') from public.case_kept_texts, jsonb_array_elements(words) as word
-  where report_reference in (select reference from public.reports where item_type = 'shared_draft')), 'title,text,questions',
+  where report_reference in (select reference from public.reports where item_type = 'shared_draft'
+    and item_id = pg_temp.copy_of('fr716005'))), 'title,text,questions',
   'the case keeps the title, the text and the questions');
 
 /* ---------- 5. Reporting an answer ---------- */
@@ -400,8 +420,8 @@ select public.hide_closing_account(pg_temp.member('01'));
 select is((select count(*)::integer from public.first_reader_copies where user_id = pg_temp.member('01') and ended_at is null), 0,
   'a writer''s shares end the day the account closes');
 select public.delete_account_rows(pg_temp.member('01'));
-select is((select string_agg(story_title, ',') from public.first_reader_copies where user_id = pg_temp.member('01')), 'Story 5',
-  'when the account is deleted only the reported copy stays');
+select is((select string_agg(story_title, ',' order by story_title) from public.first_reader_copies where user_id = pg_temp.member('01')),
+  'Story 5,Story 9', 'when the account is deleted only the reported copies stay');
 select is((select count(*)::integer from public.first_readers where user_id = pg_temp.member('01')), 0, 'and no list');
 select public.delete_moderation_case(cases.id) from public.cases where item_type in ('shared_draft', 'first_reader_answer');
 update public.first_reader_copies set ended_at = now() - interval '15 days' where user_id = pg_temp.member('01');

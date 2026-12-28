@@ -58,7 +58,12 @@ export function ClosedReading({ item, state, unit, hasJustClosed }: ClosedReadin
         )}
       </div>
       <OwnAnswers item={item} state={state} />
-      <ReportOrBlock writer={item.writer} copyId={item.reportCopyId} unit={unit} />
+      <ReportOrBlock
+        writer={item.writer}
+        copyId={item.reportCopyId}
+        unit={unit}
+        onReportClosed={() => void state.refresh()}
+      />
     </div>
   );
 }

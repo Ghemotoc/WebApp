@@ -18,11 +18,12 @@ import { useInboxTranslation } from '@/features/inbox/registerInboxTranslations'
 import type { ChapterUnit } from '@/lib/chapter-kinds';
 
 import type { FirstReading } from '../api/firstReading';
-import { useFirstReading, type FirstReadingState } from '../hooks/useFirstReading';
+import { leaveIfReported, useFirstReading, type FirstReadingState } from '../hooks/useFirstReading';
 import { useFirstReadingTranslation } from '../registerFirstReadingTranslations';
 
 import { ClosedReading } from './ClosedReading';
 import { FirstReaderRequest } from './FirstReaderRequest';
+import { ReportOrBlock } from './ReportOrBlock';
 import { SharedChapterReading } from './SharedChapterReading';
 
 /** Back to the Inbox, over everything but the open chapter, which has it in its bar. */
@@ -40,6 +41,7 @@ function ItemInItsState({ item, state }: { item: FirstReading; state: FirstReadi
   const navigate = useNavigate();
   // Remembered from the first drawing: a chapter that closes while it is open moves the focus.
   const [stateAtFirst] = useState(item.state);
+  const backToInbox = () => void navigate('/inbox', { state: { focusTitle: true } });
   const unit: ChapterUnit = item.copy?.layout === 'poem' ? 'poem' : 'chapter';
   if (item.state === 'open' && item.copy !== null) {
     return <SharedChapterReading item={item} copy={item.copy} state={state} unit={unit} />;
@@ -48,13 +50,21 @@ function ItemInItsState({ item, state }: { item: FirstReading; state: FirstReadi
     <div className="flex flex-col gap-6 pt-3">
       <BackToInbox />
       {item.state === 'asked' ? (
-        <FirstReaderRequest
-          item={item}
-          state={state}
-          headingLevel="h1"
-          onRead={() => undefined}
-          onDeclined={() => void navigate('/inbox', { state: { focusTitle: true } })}
-        />
+        <>
+          <FirstReaderRequest
+            item={item}
+            state={state}
+            headingLevel="h1"
+            onRead={() => undefined}
+            onDeclined={backToInbox}
+          />
+          <ReportOrBlock
+            writer={item.writer}
+            copyId={item.reportCopyId}
+            unit={unit}
+            onReportClosed={() => void leaveIfReported(state, backToInbox)}
+          />
+        </>
       ) : (
         <ClosedReading
           item={item}

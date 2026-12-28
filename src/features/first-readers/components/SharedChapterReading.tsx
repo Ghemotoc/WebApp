@@ -98,7 +98,14 @@ export function SharedChapterReading(props: SharedChapterReadingProps) {
   const look = useReadingLook(copy.id);
   return (
     <>
-      <FirstReadingBar item={item} copy={copy} unit={unit} progress={progress} look={look} />
+      <FirstReadingBar
+        item={item}
+        copy={copy}
+        unit={unit}
+        progress={progress}
+        look={look}
+        onReportClosed={() => void state.refresh()}
+      />
       <div className={look.page.areaClassName} data-theme={look.page.dataTheme}>
         <div
           className={cn('mx-auto w-full', look.page.className)}
@@ -127,7 +134,12 @@ export function SharedChapterReading(props: SharedChapterReadingProps) {
             ) : (
               <AnswerForm key={copy.id} item={item} copy={copy} state={state} unit={unit} />
             )}
-            <ReportOrBlock writer={item.writer} copyId={copy.id} unit={unit} />
+            <ReportOrBlock
+              writer={item.writer}
+              copyId={copy.id}
+              unit={unit}
+              onReportClosed={() => void state.refresh()}
+            />
           </div>
         </div>
       </div>

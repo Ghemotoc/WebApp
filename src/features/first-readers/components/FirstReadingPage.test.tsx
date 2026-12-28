@@ -16,7 +16,7 @@ import {
   type FirstReading,
 } from '../api/firstReading';
 import type { useAnswersReceived } from '../hooks/useAnswersReceived';
-import type { FirstReadingState } from '../hooks/useFirstReading';
+import { leaveIfReported, type FirstReadingState } from '../hooks/useFirstReading';
 
 import { AnswersFromReader } from './AnswersFromReader';
 import { FirstReadingPage } from './FirstReadingPage';
@@ -24,13 +24,17 @@ import { FirstReadingPage } from './FirstReadingPage';
 const run = vi.fn<FirstReadingState['run']>();
 let item: FirstReading | null = null;
 
-vi.mock('../hooks/useFirstReading', () => ({
+const refresh = vi.fn<FirstReadingState['refresh']>();
+
+vi.mock('../hooks/useFirstReading', async (original) => ({
+  ...(await original<object>()),
   useFirstReading: () => ({
     item,
     isSignedIn: true,
     isKnown: true,
     loadFailed: false,
     run,
+    refresh,
     isBusy: false,
   }),
 }));
@@ -89,6 +93,7 @@ function linksOut() {
 
 beforeEach(() => {
   run.mockReset().mockResolvedValue(null);
+  refresh.mockReset().mockResolvedValue(null);
 });
 
 describe('a chapter shared before it is published', () => {
@@ -111,6 +116,25 @@ describe('a chapter shared before it is published', () => {
     fireEvent.click(screen.getByRole('button', { name: 'No thanks' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/inbox'));
     expect(run).toHaveBeenCalledWith({ kind: 'decline' });
+  });
+
+  it('a request can be reported or its writer blocked before Read', () => {
+    item = itemWith({ state: 'asked', copy: null, report_copy_id: 'copy-1' });
+    openPage();
+    expect(
+      screen.getByRole('button', { name: 'Report the chapter from Teo Ink' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Block/ })).toBeInTheDocument();
+  });
+
+  it('a request is left once a report closed it, and stays when the dialog was only closed', async () => {
+    const leave = vi.fn();
+    refresh.mockResolvedValue(itemWith({ state: 'asked', copy: null }));
+    await leaveIfReported({ refresh }, leave);
+    expect(leave).not.toHaveBeenCalled();
+    refresh.mockResolvedValue(itemWith({ state: 'closed', copy: null }));
+    await leaveIfReported({ refresh }, leave);
+    expect(leave).toHaveBeenCalledOnce();
   });
 
   it('the open chapter asks not to copy it, and one press stops the reading', () => {

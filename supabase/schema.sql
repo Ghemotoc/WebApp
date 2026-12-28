@@ -38184,7 +38184,7 @@ begin
   from public.profiles as writers left join public.stories on stories.id = item.story_id
   where writers.id = item.user_id;
   if item.agreed_at is null then
-    return answer;
+    return answer || case when is_open then jsonb_build_object('report_copy_id', copy.id) else '{}' end;
   end if;
   -- Step 3: after Read: the copy while it is open, and one's own answers.
   return answer || jsonb_build_object(
@@ -38211,21 +38211,26 @@ CREATE OR REPLACE FUNCTION "public"."first_reader_may_report_copy"("reader_id" "
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select copy.text_removed_at is null and exists (
+  select copy.text_removed_at is null and (exists (
     select 1 from public.first_readers as readers
     -- When this copy ended for this person; empty while it goes on.
     cross join lateral (select least(copy.ended_at, readers.removed_at, readers.closed_at) as ended_at) as here
     where readers.chapter_id = copy.chapter_id and readers.reader_user_id = reader_id
       and readers.agreed_at <= coalesce(here.ended_at, 'infinity')
       and copy.created_at <= coalesce(here.ended_at, 'infinity')
-      and coalesce(here.ended_at, 'infinity') > now() - public.first_reader_report_time());
+      and coalesce(here.ended_at, 'infinity') > now() - public.first_reader_report_time())
+    -- Asked, not answered yet: the copy they would open.
+    or (copy.ended_at is null and exists (
+      select 1 from public.first_readers as readers
+      where readers.chapter_id = copy.chapter_id and readers.reader_user_id = reader_id
+        and readers.agreed_at is null and public.first_reader_access(readers) = 'ok')));
 $$;
 
 
 ALTER FUNCTION "public"."first_reader_may_report_copy"("reader_id" "uuid", "copy" "public"."first_reader_copies") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."first_reader_may_report_copy"("reader_id" "uuid", "copy" "public"."first_reader_copies") IS 'Internal: whether this person had this copy, now or in the last 14 days (S1-E3-24).';
+COMMENT ON FUNCTION "public"."first_reader_may_report_copy"("reader_id" "uuid", "copy" "public"."first_reader_copies") IS 'Internal: whether this person is asked to read this copy, or had it in the last 14 days (S1-E3-24).';
 
 
 
@@ -65580,8 +65585,8 @@ begin
         select series.id, series.user_id from public.story_series as series
         where is_row_id and series.id = item_reference::uuid
           and (public.public_series(series.slug) ->> 'outcome') = 'ok';
-    -- S1-E3-24: a shared draft only for a reader who pressed Read, while they have it and for 14 days
-    -- after; for anyone else it doesn't exist.
+    -- S1-E3-24: a shared draft only for a reader who is asked now or pressed Read, while they have it and
+    -- for 14 days after; for anyone else it doesn't exist.
     when 'shared_draft' then
       return query
         select copies.id, copies.user_id from public.first_reader_copies as copies

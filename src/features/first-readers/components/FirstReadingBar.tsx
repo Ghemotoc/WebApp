@@ -5,7 +5,7 @@
  * reader, and without Contents.
  *
  * Who shows it: SharedChapterReading. What it calls: ReadingSettingsControl, ReadingSettingsBar
- * and ReportButton.
+ * and ReportSharedDraft.
  */
 import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,12 +21,12 @@ import {
 import type { useReadingLook } from '@/features/reading/hooks/useReadingLook';
 import { minutesLeft } from '@/features/reading/lib/readingTimeLeft';
 import { wordCountText } from '@/features/reading/lib/storyWords';
-import { ReportButton } from '@/features/reporting/components/ReportButton';
-import { chapterHeading, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
+import { chapterHeading, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 
 import type { FirstReading, SharedCopy } from '../api/firstReading';
-import { useFirstReadingTranslation } from '../registerFirstReadingTranslations';
+
+import { ReportSharedDraft } from './ReportSharedDraft';
 
 /** Aa's settings, fetched on the first press, as in the reader. */
 const ReadingSettingsBar = lazy(async () => {
@@ -45,6 +45,8 @@ export interface FirstReadingBarProps {
   /** How far through the chapter the reader is, 0 to 100. */
   progress: number;
   look: ReturnType<typeof useReadingLook>;
+  /** Called when the report dialog closes, sent or not. */
+  onReportClosed: () => void;
 }
 
 /** "Chapter 3 · 2,480 words · 12 min left", as in the reader's bar. */
@@ -69,7 +71,6 @@ export function FirstReadingBar(props: FirstReadingBarProps) {
   const { item, copy, look } = props;
   const reading = useTranslation('reading');
   const inbox = useInboxTranslation();
-  const { t } = useFirstReadingTranslation();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const metaLine = useMetaLine(props);
   // One bar while reading, as over a published chapter (board B02).
@@ -99,14 +100,11 @@ export function FirstReadingBar(props: FirstReadingBarProps) {
           isOpen={isSettingsOpen}
           onToggle={() => setIsSettingsOpen((isOpen) => !isOpen)}
         />
-        <ReportButton
-          look="quiet"
-          itemType="shared_draft"
-          itemReference={copy.id}
-          itemLabel={t('reading.reportLabel', {
-            name: item.writer.displayName,
-            ...unitContext(props.unit),
-          })}
+        <ReportSharedDraft
+          writer={item.writer}
+          copyId={copy.id}
+          unit={props.unit}
+          onClosed={props.onReportClosed}
         />
       </nav>
       {/* For the eye only: the minutes left say it in words. */}

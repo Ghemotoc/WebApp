@@ -18,6 +18,7 @@ import {
   SendingError,
   sendFirstReaderAnswers,
   stopFirstReading,
+  type FirstReading,
 } from '../api/firstReading';
 
 /** One press by the reader. */
@@ -45,7 +46,8 @@ async function send(itemId: string, action: FirstReadingAction): Promise<void> {
  *
  * @param itemId - the item's id, from the notification or the address
  * @returns item (null when there is none), isKnown, isSignedIn, loadFailed; run(action), which
- *   answers null when it worked, else why not; isBusy
+ *   answers null when it worked, else why not; refresh(), which asks the database again and
+ *   answers the item as it is now; isBusy
  */
 export function useFirstReading(itemId: string) {
   const { userId, isKnown: isSessionKnown } = useSession();
@@ -56,13 +58,16 @@ export function useFirstReading(itemId: string) {
     enabled: userId !== null,
     queryFn: async () => fetchFirstReading(await requireClient(), itemId),
   });
+
+  /** Asks again, for the item and the Inbox's rows. */
+  const askAgain = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: itemKey }),
+      queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+    ]);
   const action = useMutation({
     mutationFn: (wanted: FirstReadingAction) => send(itemId, wanted),
-    onSettled: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: itemKey }),
-        queryClient.invalidateQueries({ queryKey: ['notifications'] }),
-      ]),
+    onSettled: askAgain,
   });
 
   return {
@@ -78,9 +83,28 @@ export function useFirstReading(itemId: string) {
         return error instanceof SendingError ? error : new SendingError('failed');
       }
     },
+    refresh: async (): Promise<FirstReading | null> => {
+      await askAgain();
+      return queryClient.getQueryData<FirstReading | null>(itemKey) ?? null;
+    },
     isBusy: action.isPending,
   };
 }
 
 /** What useFirstReading returns, for the page's parts. */
 export type FirstReadingState = ReturnType<typeof useFirstReading>;
+
+/**
+ * After the report dialog of a request closed: a sent report closes the request, so its screen is
+ * left as after No thanks. A dialog closed without a report changes nothing.
+ *
+ * @param state - the request's item
+ * @param leave - goes to where the reader is after No thanks
+ */
+export async function leaveIfReported(
+  state: Pick<FirstReadingState, 'refresh'>,
+  leave: () => void,
+): Promise<void> {
+  const item = await state.refresh();
+  if (item?.state !== 'asked') leave();
+}

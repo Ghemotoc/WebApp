@@ -21,7 +21,10 @@ export interface FirstReaderPerson {
 /** Someone the chapter is shared with. */
 export interface FirstReader extends FirstReaderPerson {
   id: string;
-  /** False once the reader stopped, said no or may no longer be shared with; never which one. */
+  /**
+   * False once the reader stopped or may no longer be shared with; never which one. After "No
+   * thanks" it stays true, so the writer learns nothing (Vera, PRIVACY, 28 Dec 2026).
+   */
   isReading: boolean;
   sharedAt: string;
   answeredAt: string | null;

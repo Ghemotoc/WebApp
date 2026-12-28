@@ -1,9 +1,10 @@
 /**
  * InboxFirstReaderRequest: a request to read a chapter before it is published, open in the panel
  * beside the Inbox's list (story S1-E3-24, board D21c). Read opens the chapter; after No thanks
- * the row goes and the focus returns to the Inbox's title.
+ * or a report the row goes and the focus returns to the Inbox's title.
  *
- * Who shows it: InboxPanel. What it calls: useFirstReading and FirstReaderRequest.
+ * Who shows it: InboxPanel. What it calls: useFirstReading, FirstReaderRequest and
+ * ReportSharedDraft.
  */
 import { useEffect, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +14,12 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { FirstReaderRequest } from '@/features/first-readers/components/FirstReaderRequest';
-import { useFirstReading } from '@/features/first-readers/hooks/useFirstReading';
+import { ReportSharedDraft } from '@/features/first-readers/components/ReportSharedDraft';
+import {
+  leaveIfReported,
+  useFirstReading,
+  type FirstReadingState,
+} from '@/features/first-readers/hooks/useFirstReading';
 import { useFirstReadingTranslation } from '@/features/first-readers/registerFirstReadingTranslations';
 import type { AppNotification } from '@/features/notifications/api/notifications';
 import { firstReadingAddress } from '@/lib/first-readers-addresses';
@@ -21,11 +27,11 @@ import { firstReadingAddress } from '@/lib/first-readers-addresses';
 import { InboxPersonHeader } from './InboxPersonHeader';
 
 /** The request itself, or why there is nothing to answer any more. */
-function RequestInside({ itemId }: { itemId: string }) {
+function RequestInside(props: { itemId: string; state: FirstReadingState; onGone: () => void }) {
+  const { itemId, state, onGone } = props;
   const { t } = useFirstReadingTranslation();
   const reading = useTranslation('reading');
   const navigate = useNavigate();
-  const state = useFirstReading(itemId);
   const address = firstReadingAddress(itemId);
   if (!state.isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (state.loadFailed) return <Notice tone="error">{reading.t('reader.loadFailed')}</Notice>;
@@ -36,7 +42,7 @@ function RequestInside({ itemId }: { itemId: string }) {
         state={state}
         headingLevel="h2"
         onRead={() => void navigate(address)}
-        onDeclined={() => void navigate('/inbox?show=requests', { state: { focusTitle: true } })}
+        onDeclined={onGone}
       />
     );
   }
@@ -71,14 +77,34 @@ export function InboxFirstReaderRequest(props: {
   useEffect(() => {
     markOnce();
   }, [notification.id]);
+  const navigate = useNavigate();
+  const itemId = notification.firstReader?.id ?? '';
+  const state = useFirstReading(itemId);
+  const leave = () => void navigate('/inbox?show=requests', { state: { focusTitle: true } });
   const person = notification.actors[0];
+  // Before Read too: the request shows the story's title to someone who didn't ask (Nora, SAFETY).
+  const copyId = state.item?.state === 'asked' ? state.item.reportCopyId : null;
   return (
     <>
       {person !== undefined && (
-        <InboxPersonHeader person={person} heading={person.displayName} line={t('request.kind')} />
+        <InboxPersonHeader
+          person={person}
+          heading={person.displayName}
+          line={t('request.kind')}
+          report={
+            copyId !== null && (
+              <ReportSharedDraft
+                writer={person}
+                copyId={copyId}
+                unit="chapter"
+                onClosed={() => void leaveIfReported(state, leave)}
+              />
+            )
+          }
+        />
       )}
       <div className="flex flex-1 flex-col p-6">
-        <RequestInside itemId={notification.firstReader?.id ?? ''} />
+        <RequestInside itemId={itemId} state={state} onGone={leave} />
       </div>
     </>
   );

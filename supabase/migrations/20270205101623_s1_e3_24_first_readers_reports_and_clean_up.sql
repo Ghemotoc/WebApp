@@ -176,8 +176,8 @@ begin
         select series.id, series.user_id from public.story_series as series
         where is_row_id and series.id = item_reference::uuid
           and (public.public_series(series.slug) ->> 'outcome') = 'ok';
-    -- S1-E3-24: a shared draft only for a reader who pressed Read, while they have it and for 14 days
-    -- after; for anyone else it doesn't exist.
+    -- S1-E3-24: a shared draft only for a reader who is asked now or pressed Read, while they have it and
+    -- for 14 days after; for anyone else it doesn't exist.
     when 'shared_draft' then
       return query
         select copies.id, copies.user_id from public.first_reader_copies as copies

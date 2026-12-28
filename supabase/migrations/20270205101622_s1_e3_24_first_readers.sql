@@ -418,8 +418,9 @@ revoke all on function public.first_reader_access(public.first_readers) from pub
 
 /**
  * Whether a reader may report a copy.
- * Only someone who pressed Read, while they had it and for 14 days after (Nora). For anyone else the copy
- * doesn't exist.
+ * Someone who pressed Read, while they had it and for 14 days after, and someone who is asked now and could
+ * press Read: the request shows the story's title, so they needn't open the chapter to report it (Nora). For
+ * anyone else, also when the rating shuts it, the copy doesn't exist.
  */
 create or replace function public.first_reader_may_report_copy(reader_id uuid, copy public.first_reader_copies)
 returns boolean
@@ -428,17 +429,22 @@ stable
 security definer
 set search_path = ''
 as $$
-  select copy.text_removed_at is null and exists (
+  select copy.text_removed_at is null and (exists (
     select 1 from public.first_readers as readers
     -- When this copy ended for this person; empty while it goes on.
     cross join lateral (select least(copy.ended_at, readers.removed_at, readers.closed_at) as ended_at) as here
     where readers.chapter_id = copy.chapter_id and readers.reader_user_id = reader_id
       and readers.agreed_at <= coalesce(here.ended_at, 'infinity')
       and copy.created_at <= coalesce(here.ended_at, 'infinity')
-      and coalesce(here.ended_at, 'infinity') > now() - public.first_reader_report_time());
+      and coalesce(here.ended_at, 'infinity') > now() - public.first_reader_report_time())
+    -- Asked, not answered yet: the copy they would open.
+    or (copy.ended_at is null and exists (
+      select 1 from public.first_readers as readers
+      where readers.chapter_id = copy.chapter_id and readers.reader_user_id = reader_id
+        and readers.agreed_at is null and public.first_reader_access(readers) = 'ok')));
 $$;
 comment on function public.first_reader_may_report_copy(uuid, public.first_reader_copies) is
-  'Internal: whether this person had this copy, now or in the last 14 days (S1-E3-24).';
+  'Internal: whether this person is asked to read this copy, or had it in the last 14 days (S1-E3-24).';
 revoke all on function public.first_reader_may_report_copy(uuid, public.first_reader_copies) from public, anon, authenticated;
 
 /**
@@ -1094,7 +1100,8 @@ grant execute on function public.first_reader_answers_received(uuid) to authenti
  * A shared chapter for its reader.
  * Input: their row's ID, from the notification.
  * Returns: null for anyone else; else a JSON object with state and:
- *   - 'asked': the writer, the story's title and the rating, nothing more (Vera);
+ *   - 'asked': the writer, the story's title and the rating, nothing more about the chapter (Vera), and the
+ *     copy's ID, so that they can report it without opening it (Nora);
  *   - 'open': also the copy with its text and questions, and the answers they sent for it;
  *   - 'closed': the answers they sent, the published chapter's address if there is one, and the copy's ID
  *     while they can still report it. Never why it closed.
@@ -1133,7 +1140,7 @@ begin
   from public.profiles as writers left join public.stories on stories.id = item.story_id
   where writers.id = item.user_id;
   if item.agreed_at is null then
-    return answer;
+    return answer || case when is_open then jsonb_build_object('report_copy_id', copy.id) else '{}' end;
   end if;
   -- Step 3: after Read: the copy while it is open, and one's own answers.
   return answer || jsonb_build_object(

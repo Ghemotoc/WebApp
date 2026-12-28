@@ -1,44 +1,46 @@
 /**
- * ReportOrBlock: Report and Block under a shared chapter, while it is open and after it closed
- * (story S1-E3-24; Nora, SAFETY, 28 Dec 2026: both must be easy to find, also once it ended).
+ * ReportOrBlock: Report and Block under a request, under the shared chapter and after it closed
+ * (story S1-E3-24; Nora, SAFETY, 28 Dec 2026: both must be easy to find, before Read and once it
+ * ended too).
  *
- * Who shows it: SharedChapterReading and ClosedReading. What it calls: ReportButton and
- * ChatBlockDialog.
+ * Who shows it: FirstReadingPage, SharedChapterReading and ClosedReading. What it calls:
+ * ReportSharedDraft and ChatBlockDialog.
  */
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { ChatBlockDialog } from '@/features/messages/components/ChatBlockDialog';
 import { useMessagesTranslation } from '@/features/messages/registerMessagesTranslations';
-import { ReportButton } from '@/features/reporting/components/ReportButton';
-import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
+import type { ChapterUnit } from '@/lib/chapter-kinds';
 
 import type { FirstReadingPerson } from '../api/firstReading';
-import { useFirstReadingTranslation } from '../registerFirstReadingTranslations';
+
+import { ReportSharedDraft } from './ReportSharedDraft';
 
 /**
  * Renders the two buttons.
  *
  * @param props.copyId - the copy to report, or null when it can't be reported any more
+ * @param props.onReportClosed - called when the report dialog closes, sent or not
  * @returns the row
  */
 export function ReportOrBlock(props: {
   writer: FirstReadingPerson;
   copyId: string | null;
   unit: ChapterUnit;
+  onReportClosed: () => void;
 }) {
-  const { t } = useFirstReadingTranslation();
   const messages = useMessagesTranslation();
   const [isBlockOpen, setIsBlockOpen] = useState(false);
   const name = props.writer.displayName;
   return (
     <div className="flex flex-wrap items-center gap-3">
       {props.copyId !== null && (
-        <ReportButton
-          look="quiet"
-          itemType="shared_draft"
-          itemReference={props.copyId}
-          itemLabel={t('reading.reportLabel', { name, ...unitContext(props.unit) })}
+        <ReportSharedDraft
+          writer={props.writer}
+          copyId={props.copyId}
+          unit={props.unit}
+          onClosed={props.onReportClosed}
         />
       )}
       <Button

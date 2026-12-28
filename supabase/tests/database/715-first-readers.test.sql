@@ -143,13 +143,13 @@ select is((select count(*)::integer from public.first_readers), 0,
 /* ---------- 3. Before Read ---------- */
 
 select pg_temp.sign_in('05');
-select is(public.first_reader_item(pg_temp.row_of('fr71200a', '05')) - 'id', jsonb_build_object('state', 'asked',
+select is(public.first_reader_item(pg_temp.row_of('fr71200a', '05')) - 'id' - 'report_copy_id', jsonb_build_object('state', 'asked',
     'writer', jsonb_build_object('handle', 'adult_writer', 'display_name', 'Lia Scrie'), 'story_title', 'Under the Lift', 'rating', 'all_ages'),
   'before Read a reader gets the writer, the title and the rating, nothing more');
 select is(pg_temp.hint_of(format($$select public.send_first_reader_answers(%L, %L, array['a', '', ''])$$,
     pg_temp.row_of('fr71200a', '05'), pg_temp.copy_of('fr71200a'))), 'first_readers:closed', 'and can''t answer');
-select is(pg_temp.hint_of(format($$select public.report_item('shared_draft', %L, 'spam')$$, pg_temp.copy_of('fr71200a'))), '23514',
-  'nor report a text they haven''t opened');
+select is(public.first_reader_item(pg_temp.row_of('fr71200a', '05')) ->> 'report_copy_id', pg_temp.copy_of('fr71200a')::text,
+  'but can report the request (test 716 sends the report)');
 select is((public.my_notifications(null, 1)::text like '%fr71200a%'), false, 'the notification doesn''t name the chapter');
 select pg_temp.sign_in('07');
 select is(public.first_reader_item(pg_temp.row_of('fr71200a', '05')), null, 'someone else gets nothing for that address');
