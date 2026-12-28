@@ -52,6 +52,8 @@ export function DeleteAnswer({ number, isBusy, onDelete }: DeleteAnswerProps) {
     return (
       <Button
         variant="text"
+        // The tiny size keeps the 13 px words, the same as Report beside it.
+        size="tiny"
         className="hit-target h-6 type-meta font-normal text-ink-muted"
         aria-label={t('answers.deleteName', { number })}
         onClick={() => setIsAsking(true)}
