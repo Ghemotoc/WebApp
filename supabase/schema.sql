@@ -51205,18 +51205,29 @@ CREATE OR REPLACE FUNCTION "public"."my_legal_documents_to_accept"() RETURNS TAB
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select
-    documents.slug,
-    current_version.version_label,
-    current_version.change_summary
+  select documents.slug, newest.version_label, own_words.change_summary
   from public.legal_documents_to_accept((select auth.uid())) as documents
+  -- Step 1: which version is the newest one that is live, in any language.
   cross join lateral (
-    select versions.version_label, versions.change_summary
+    select versions.version_label
     from public.legal_document_versions as versions
     where versions.document_id = documents.id and versions.published_at <= now()
     order by versions.published_at desc, versions.language = 'en' desc
     limit 1
-  ) as current_version
+  ) as newest
+  -- Step 2: that version's line, first in the person's language, then in English.
+  left join lateral (
+    select versions.change_summary
+    from public.legal_document_versions as versions
+    where versions.document_id = documents.id
+      and versions.version_label = newest.version_label
+      and versions.published_at <= now()
+      and versions.change_summary is not null
+      and versions.language in ('en', (select profiles.locale from public.profiles
+                                       where profiles.id = (select auth.uid())))
+    order by versions.language = 'en', versions.published_at desc
+    limit 1
+  ) as own_words on true
   where (select auth.uid()) is not null
   order by documents.sort_order;
 $$;
@@ -51225,7 +51236,7 @@ $$;
 ALTER FUNCTION "public"."my_legal_documents_to_accept"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_legal_documents_to_accept"() IS 'The signed-in person''s legal documents waiting for acceptance (S1-E14-01).';
+COMMENT ON FUNCTION "public"."my_legal_documents_to_accept"() IS 'The signed-in person''s legal documents waiting for acceptance, with what changed in their own language, else in English (S1-E14-01, S1-E14-22).';
 
 
 
