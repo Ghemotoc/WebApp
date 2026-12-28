@@ -28,6 +28,9 @@ enum class SettingsPage(val pageName: String) {
     /** What others see. */
     Privacy("privacy"),
 
+    /** What moderators decided, and what came of the member's reports. */
+    ReportsAndDecisions("reports"),
+
     /** Who may start a chat. */
     Messages("messages"),
 

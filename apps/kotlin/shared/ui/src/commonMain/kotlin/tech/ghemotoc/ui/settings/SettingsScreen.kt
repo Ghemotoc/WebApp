@@ -31,6 +31,7 @@ import tech.ghemotoc.ui.help.HelpCenterScreen
 import tech.ghemotoc.ui.help.HelpScreen
 import tech.ghemotoc.ui.help.SupportRequestsScreen
 import tech.ghemotoc.ui.legal.LegalListScreen
+import tech.ghemotoc.ui.decisions.ReportsScreen
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
@@ -77,6 +78,7 @@ fun SettingsPartScreen(page: SettingsPage, modifier: Modifier = Modifier) {
         SettingsPage.Reading -> ReadingLookScreen(modifier)
         SettingsPage.Notifications -> EmailSettingsScreen(modifier)
         SettingsPage.Privacy -> PrivacyScreen(modifier)
+        SettingsPage.ReportsAndDecisions -> ReportsScreen(modifier)
         SettingsPage.Messages -> MessageSettingsScreen(modifier)
         SettingsPage.BlockedAccounts -> BlockedAccountsScreen(modifier)
         SettingsPage.Language -> LanguageScreen(modifier)

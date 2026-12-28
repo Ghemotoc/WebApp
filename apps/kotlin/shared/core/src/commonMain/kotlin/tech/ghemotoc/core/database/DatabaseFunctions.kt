@@ -1911,6 +1911,15 @@ object MyReportDetailRequestsRpc {
     val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
 }
 
+/** The database function my_reports(). */
+object MyReportsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_reports"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function my_sanctions(). */
 object MySanctionsRpc {
     /** The name to call it by. */
@@ -1932,6 +1941,15 @@ object MySanctionsRpc {
 object MySeriesRpc {
     /** The name to call it by. */
     const val NAME = "my_series"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function my_statements(). */
+object MyStatementsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_statements"
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
@@ -3925,6 +3943,22 @@ object StoryTranslationChaptersRpc {
     @Serializable
     data class Args(
         @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function submit_appeal(). */
+object SubmitAppealRpc {
+    /** The name to call it by. */
+    const val NAME = "submit_appeal"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("explanation") val explanation: String,
+        @SerialName("statement_reference") val statementReference: String,
     )
 
     /** Reads what it returns: JsonElement. */

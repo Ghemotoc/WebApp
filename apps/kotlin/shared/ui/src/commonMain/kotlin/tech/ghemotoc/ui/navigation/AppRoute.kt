@@ -288,6 +288,16 @@ sealed interface AppRoute {
         override val key: String get() = "$SUPPORT_REQUEST/$number"
     }
 
+    /** One decision of the moderators about the member. @property reference its name, such as "S-000123". */
+    data class Decision(val reference: String) : AppRoute {
+        override val key: String get() = "$DECISION/$reference"
+    }
+
+    /** One report the member sent. @property reference its name, such as "R-000031". */
+    data class SentReport(val reference: String) : AppRoute {
+        override val key: String get() = "$SENT_REPORT/$reference"
+    }
+
     /** A legal page. @property slug which one, such as "terms". */
     data class LegalDocument(val slug: String) : AppRoute {
         override val key: String get() = "$LEGAL_DOCUMENT/$slug"
@@ -339,6 +349,8 @@ sealed interface AppRoute {
         private const val HELP_TOPIC = "help-topic"
         private const val HELP_PAGE = "help-page"
         private const val SUPPORT_REQUEST = "support-request"
+        private const val DECISION = "decision"
+        private const val SENT_REPORT = "sent-report"
         private const val LEGAL_DOCUMENT = "legal"
 
         /** The routes that are one word. */
@@ -415,6 +427,8 @@ sealed interface AppRoute {
             HELP_TOPIC -> HelpTopic(topic = unescaped(value))
             HELP_PAGE -> HelpPage(entryKey = unescaped(value))
             SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }
+            DECISION -> Decision(reference = value)
+            SENT_REPORT -> SentReport(reference = value)
             LEGAL_DOCUMENT -> LegalDocument(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null

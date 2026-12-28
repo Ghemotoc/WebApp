@@ -915,7 +915,81 @@
         "can_show_stories_in_search": true
     },
     "my_reading_languages {}": null,
+    "my_reports {}": [
+        {
+            "reference": "R-000031",
+            "reason": "spam",
+            "item_type": "comment",
+            "item_summary": "A comment by @quickdeals",
+            "sent_at": "2026-12-27T10:00:00+00:00",
+            "is_decided": false,
+            "outcome": null,
+            "decided_at": null
+        },
+        {
+            "reference": "R-000022",
+            "reason": "copied_published_work",
+            "item_type": "story",
+            "item_summary": "Night Train",
+            "sent_at": "2026-12-10T10:00:00+00:00",
+            "is_decided": true,
+            "outcome": "removed",
+            "decided_at": "2026-12-12T10:00:00+00:00"
+        }
+    ],
     "my_sanctions {}": [],
+    "my_statements {}": [
+        {
+            "item_type": "comment",
+            "ground": "terms",
+            "automated_detection": false,
+            "automated_decision": false,
+            "machine_translated": false,
+            "kept_text_at": "2026-12-19T10:00:00+00:00",
+            "kept_text_words": "Only a fool would like this ending.",
+            "restriction_ends_at": null,
+            "ban_can_end": false,
+            "case_reference": null,
+            "reference": "S-000041",
+            "action": "hide",
+            "item_summary": "A comment on The Salt Road",
+            "facts": "The comment calls another reader names.",
+            "ground_key": "harassment",
+            "appeal_until": "2027-06-20T10:00:00+00:00",
+            "can_challenge": true,
+            "can_appeal": true,
+            "appeal": null,
+            "issued_at": "2026-12-20T10:00:00+00:00"
+        },
+        {
+            "item_type": "story",
+            "ground": "terms",
+            "automated_detection": false,
+            "automated_decision": false,
+            "machine_translated": false,
+            "kept_text_at": null,
+            "kept_text_words": null,
+            "restriction_ends_at": null,
+            "ban_can_end": false,
+            "case_reference": null,
+            "reference": "S-000012",
+            "action": "rating_raised",
+            "item_summary": "The Winter House",
+            "facts": null,
+            "ground_key": "rating_rules",
+            "appeal_until": "2027-05-02T10:00:00+00:00",
+            "can_challenge": true,
+            "can_appeal": true,
+            "appeal": {
+                "reference": "A-000003",
+                "status": "upheld",
+                "created_at": "2026-11-05T10:00:00+00:00",
+                "decided_at": "2026-11-09T10:00:00+00:00",
+                "message": "Two chapters describe violence in detail, so Young Adult fits."
+            },
+            "issued_at": "2026-11-02T10:00:00+00:00"
+        }
+    ],
     "my_support_ticket {\"ticket_number\":1042}": {
         "number": 1042,
         "subject": "A chapter disappeared after an update",

@@ -21,6 +21,7 @@ import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__ageCheck__notice__action
 import tech.ghemotoc.ui.resources.account__ageCheck__notice__body
@@ -126,5 +127,5 @@ private fun suspendedWords(until: String?): OffWords {
         null -> stringResource(Res.string.appWrite__off__suspendedTitle)
         else -> stringResource(Res.string.account__sanction__suspension__title, longDate(end))
     }
-    return OffWords(title, body, Res.string.appWrite__off__decision, address = "${GhemotocBrand.siteUrl}/my-reports")
+    return OffWords(title, body, Res.string.appWrite__off__decision, AppRoute.SettingsPart(SettingsPage.ReportsAndDecisions))
 }

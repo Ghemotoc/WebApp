@@ -108,6 +108,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The member's own support requests. */
     val support: SupportRepository = SupportRepository(calls)
 
+    /** What moderators decided about the member's posts, their own reports and appeals. */
+    val statements: StatementRepository = StatementRepository(calls)
+
     /** The legal pages. */
     val legal: LegalRepository = LegalRepository(services.tables)
 

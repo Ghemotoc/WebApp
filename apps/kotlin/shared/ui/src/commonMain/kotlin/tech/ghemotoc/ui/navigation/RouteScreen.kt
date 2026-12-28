@@ -23,6 +23,8 @@ import tech.ghemotoc.ui.classes.ClassStoriesScreen
 import tech.ghemotoc.ui.classes.JoinClassScreen
 import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.comments.CommentsScreen
+import tech.ghemotoc.ui.decisions.DecisionScreen
+import tech.ghemotoc.ui.decisions.SentReportScreen
 import tech.ghemotoc.ui.forums.ForumScreen
 import tech.ghemotoc.ui.forums.ForumSearchScreen
 import tech.ghemotoc.ui.forums.ThreadScreen
@@ -126,6 +128,8 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.HelpTopic -> HelpTopicScreen(route.topic, modifier)
         is AppRoute.HelpPage -> HelpPageScreen(route.entryKey, modifier)
         is AppRoute.SupportRequest -> SupportRequestScreen(route.number, modifier)
+        is AppRoute.Decision -> DecisionScreen(route.reference, modifier)
+        is AppRoute.SentReport -> SentReportScreen(route.reference, modifier)
         is AppRoute.LegalDocument -> LegalDocumentScreen(route.slug, modifier)
     }
 }
