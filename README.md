@@ -5,6 +5,7 @@ A writer-first platform for stories, poems and essays, for Romania and English-s
 This repository is built with Claude Code, one user story per pull request.
 
 - Rules for Claude Code: [CLAUDE.md](CLAUDE.md)
+- Commands: [docs/commands.md](docs/commands.md)
 - Architecture: [docs/architecture.md](docs/architecture.md)
 - Definition of Ready and Done: [docs/definition-of-done.md](docs/definition-of-done.md)
 - Stories: [docs/stories/](docs/stories/)

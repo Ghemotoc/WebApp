@@ -1,14 +1,14 @@
 # Code tour
 
-The map for a new developer: where the app starts, how one click travels to the database and back, where each kind of thing lives, and what to read first. Created by S1-E1-01. Every story that adds a feature, table, edge function or job adds a few lines here in the same pull request (CLAUDE.md, Readable code).
+The map for a new developer: where the app starts, how one click travels to the database and back, where each kind of thing lives, and what to read first. Created by S1-E1-01. Add lines here only when a new part changes how things fit together; a story no longer has to (Robert, 25 Dec 2026, S1-E19-01).
 
-Today the app is the whole of Stage 1 (writing, reading, discovery, comments, forums and spaces, messages, reporting and moderation, the admin site and the website CMS); a few pieces wait for decisions or outside accounts and say so where they are described. This file grows by one section per feature, in the order they were built, so use the list below to find your way, then search for a function or file name. For the commonest changes (a new field end to end, a setting, a wording, a migration, finding the live version of a function), go straight to `docs/recipes.md`.
+Today the app is the whole of Stage 1 (writing, reading, discovery, comments, forums and spaces, messages, reporting and moderation, the admin site and the website CMS); a few pieces wait for decisions or outside accounts and say so where they are described. The sections stand in the order the features were built, so use the list below to find your way, then search for a function or file name. For the commonest changes (a new field end to end, a setting, a wording, a migration, finding the live version of a function), go straight to `docs/recipes.md`.
 
 ## Start here (read this first)
 
 Read in this order; each file's header comment says what it is for and where things go next.
 
-1. `CLAUDE.md`: the rules, then `docs/architecture.md` sections 1.5 to 1.7 and `docs/definition-of-done.md`.
+1. `CLAUDE.md`: the rules on one page (`docs/older-rules.md` explains the rule numbers that older comments name), then `docs/architecture.md` sections 1.5 to 1.7 and `docs/definition-of-done.md`.
 2. `index.html` → `src/main.tsx` → `src/app/AppProviders.tsx` → `src/app/router.tsx`: how the app starts.
 3. `src/features/website/components/HelpPageView.tsx` and `hooks/useWebsiteContent.ts`: a small public page, from the URL to the database and back.
 4. `src/config/brand.ts` and `src/lib/i18n.ts`: where the name and the words come from.
@@ -319,8 +319,8 @@ Things that need a secret or talk to another company (email, the picture check, 
 | `scripts/ops/` | Operations scripts run by a person, never by CI: `check-uptime.ts` (what "up" means, run after a deploy) and `compare-restore.sh` (checks a restored database row for row in the restore drill). Runbooks: `docs/runbooks/uptime-checks.md`, `docs/runbooks/restore.md` | QA-8 |
 | `.github/workflows/`, `.github/dependabot.yml` | CI (`ci.yml`), the disabled production release, the story issue sync. In `ci.yml` every pull request and every push to main run every job: `checks` (which starts with `npm audit --audit-level=high`), `database`, the five browser test parts (`e2e-shards`; four until S1-E1-18) and `e2e`, which passes only when all five did (CI-4; the check main's ruleset asks for). Dependabot opens one grouped pull request a week for packages and one for Actions. Both Supabase-backed jobs start Supabase through `scripts/ci/start-supabase.sh`, which tries three times when the image registry is busy | S1-E1-01; full tests on every pull request, 8 Nov 2026; audit, Dependabot and the start script, QA-9 |
 | `.claude/` | Claude Code settings and the SessionStart hook: on every start and resume it puts Node 24 first on PATH (through `CLAUDE_ENV_FILE`), starts Docker for the local Supabase stack if it is down, and installs packages when the lock file changes | S1-E1-01, Tooling (18 Oct 2026) |
-| `docs/` | Architecture, Definition of Done, decisions, stories, runbooks, this tour; `mocks.md` (mocks and stubs still on); `epic-reports/` (one report per epic check) | starter kit, then every story |
-| `design/` | Boards (source of truth for screens), renders and pictures. The simplified design (20 Nov 2026) is in `design/boards/simplified/` (its nine boards) and `design/simplified-system/` (its design system: rules, tokens, `bundle.css` and 21 components), as reference only; `design/README.md` says how to read them | starter kit, CALM-1 |
+| `docs/` | Architecture, Definition of Done, commands, older rules, decisions, stories, runbooks, this tour; `mocks.md` (mocks and stubs still on); `epic-reports/` (one report per epic check) | starter kit, then every story |
+| `design/` | Boards, renders and pictures. Start with `design/README.md`: it links the boards to build from. The simplified design (20 Nov 2026) is in `design/boards/simplified/` (its nine boards) and `design/simplified-system/` (its design system: rules, tokens, `bundle.css` and 21 components), as reference only; `design/boards/README.md` lists the first boards of October | starter kit, CALM-1 |
 | `design/assets/*.svg` | The 16 drawn cover backgrounds and the old boards' doodles, kept as a record only (the app draws no doodles, NO-DOODLES) | canvas |
 
 **Where the app runs.** Locally: Vite's dev server plus the Supabase CLI in Docker. Staging: Cloudflare Pages project `ghemotoc` builds `main` (`npm run build`, output `dist`) and gives each pull request a preview link; Supabase's GitHub integration applies migrations to the staging project. Production: a tagged release, approved in GitHub (`.github/workflows/release-production.yml`, switched off until a production project exists).
