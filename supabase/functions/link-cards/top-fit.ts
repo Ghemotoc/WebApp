@@ -24,6 +24,7 @@ import {
   wrapWords,
   fitKickerText,
   fitOtherLine,
+  fitPageTitle,
   fitQuote,
   fitsOneLine,
   fitTitle,
@@ -37,8 +38,8 @@ import {
 export type TopPart =
   /** .lp-k: the small capitals line above the title. */
   | { kind: 'kicker'; text: string }
-  /** .lp-t: the big title in Literata. */
-  | { kind: 'title'; text: string; colour: string; start?: TitleStart }
+  /** .lp-t: the big title in Literata; a page's title (keepsEveryWord) gets smaller before it is cut. */
+  | { kind: 'title'; text: string; colour: string; start?: TitleStart; keepsEveryWord?: boolean }
   /** .lp-t.m: the home page's headline, one sentence a line. */
   | { kind: 'headline'; lines: string[]; colour: string; start?: TitleStart }
   /** .lp-m "by …": the writer line; name is the pen name or @username alone. */
@@ -190,7 +191,11 @@ const partFitters: { [Kind in TopPart['kind']]: PartFitter<Kind> } = {
   kicker: (part, width, giveWay) =>
     giveWay.dropKicker ? null : { node: kicker(fitKickerText(part.text.trim(), width)), height: KICKER_LINE },
   title: (part, width, giveWay) =>
-    literataPart(fitTitle(part.text, width + CAT_CLEARANCE, part.start, giveWay.titleLines), part.colour),
+    literataPart(
+      (part.keepsEveryWord === true ? fitPageTitle : fitTitle)(
+        part.text, width + CAT_CLEARANCE, part.start, giveWay.titleLines),
+      part.colour,
+    ),
   headline: (part, width) => literataPart(fitTitleInLines(part.lines, width + CAT_CLEARANCE, part.start), part.colour),
   writer: (part, width) => interPart(fitWriter(part.text, part.name, width), 600),
   meta: (part, width, giveWay) => interPart(fitOtherLine(part.text, 'inter-600', width, giveWay.otherLines), 600),

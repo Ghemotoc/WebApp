@@ -198,7 +198,7 @@ export interface LandingCardDetails {
   page_type: 'contest' | 'campaign' | 'information';
   theme: unknown;
   /** The hero's words in Romanian and English, and in the card's own language when it is another. */
-  hero: Partial<Record<CardLanguage, { title?: unknown; intro?: unknown } | null>>;
+  hero: Partial<Record<CardLanguage, { title?: unknown; title_accent?: unknown; intro?: unknown } | null>>;
   search: ({ hidden?: unknown } & Partial<Record<CardLanguage, unknown>>) | null;
 }
 
