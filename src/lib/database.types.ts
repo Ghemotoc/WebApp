@@ -18795,10 +18795,7 @@ export type Database = {
       };
       free_limit: { Args: { limit_name: string }; Returns: number };
       free_limit_reached: { Args: { current_count: number; limit_name: string }; Returns: boolean };
-      free_pro_end: {
-        Args: { end_from_joining: string; reason: string };
-        Returns: string;
-      };
+      free_pro_end: { Args: { end_from_joining: string; reason: string }; Returns: string };
       free_story_slug: { Args: { wanted_slug: string }; Returns: string };
       generate_invite_code: { Args: Record<PropertyKey, never>; Returns: string };
       genre_name_in: {
