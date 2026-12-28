@@ -13,7 +13,8 @@
  * page behind the link still opens in the reader's own language, nothing is saved, and the page's
  * canonical address stays the plain one (Oscar, BUILD ORDER, 24 Dec 2026). Only the shared address
  * (og:url) keeps the language, because Facebook reads the preview from there (Leo, SEO, 24 Dec 2026).
- * Who calls it: link-preview.ts, profile-head.ts, space-head.ts, join-head.ts and series-head.ts, and
+ * Who calls it: link-preview.ts, profile-head.ts, space-head.ts, forum-head.ts, join-head.ts, series-head.ts,
+ * search-page-head.ts and app-page-head.ts (classics and the list of spaces), and
  * functions/sign-up.ts and sign-in.ts for staff's own search words. What it calls: page-texts.ts for
  * the languages that have words here, and the host's list of open languages (open-languages.ts).
  */

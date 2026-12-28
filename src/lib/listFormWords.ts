@@ -69,6 +69,21 @@ export function listPageWordsIn(language: string) {
   }).listPages;
 }
 
+/** French sets a space before a colon; it is one that never breaks, so the colon keeps its word. */
+const FRENCH_COLON = '\u00a0:';
+
+/**
+ * A name and the words after it, with the colon as the language writes it (S1-E18-40).
+ *
+ * @param name - the first part ("Mystère")
+ * @param words - the words after the colon ("histoires et romans")
+ * @param language - the page's language
+ * @returns "Mystery: stories and novels", "Mystère : histoires et romans"
+ */
+function withColon(name: string, words: string, language: string): string {
+  return `${name}${language.startsWith('fr') ? FRENCH_COLON : ':'} ${words}`;
+}
+
 /** A list page, as its search name needs it. */
 export interface NamedListPage {
   /** The page's name as its screen shows it ("Romance"). */
@@ -92,7 +107,7 @@ export function listSearchName(page: NamedListPage, language: string): string {
   const words = listPageWordsIn(language);
   const genreWords: Record<string, string | undefined> = words.genreTitleWords;
   const ownWords = genreSlug === null ? undefined : genreWords[genreSlug];
-  return `${name}: ${ownWords ?? words.formWordsShort[form]}`;
+  return withColon(name, ownWords ?? words.formWordsShort[form], language);
 }
 
 /**
@@ -106,7 +121,7 @@ export function listSearchName(page: NamedListPage, language: string): string {
  */
 export function moodSearchName(name: string, language: string): string {
   if (name === '') return name;
-  return `${name}: ${listPageWordsIn(language).moodFormShort}`;
+  return withColon(name, listPageWordsIn(language).moodFormShort, language);
 }
 
 /**
@@ -151,7 +166,7 @@ export function savedSearchName(labels: SavedSearchLabels, language: string): st
   );
   if (!language.startsWith('en')) {
     const capitalised = formWords.charAt(0).toUpperCase() + formWords.slice(1);
-    return named.length === 0 ? capitalised : `${capitalised}: ${named.join(', ')}`;
+    return named.length === 0 ? capitalised : withColon(capitalised, named.join(', '), language);
   }
   // English: "Sad" stays capitalised at the front; the genre after it reads in lower case.
   const [firstLabel, ...otherLabels] = [labels.moodName, labels.genreName].filter(
