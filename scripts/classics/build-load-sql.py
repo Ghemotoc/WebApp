@@ -367,7 +367,10 @@ def main(arguments):
     removal = {path: removal_pack(path) for path in paths} if len(paths) > 1 else {}
     previous = None
     for path in paths:
-      if calls and (removal.get(path) or removal.get(previous)):
+      # A run that carries a removal pack gives every pack its own part(s), in the order given, so the
+      # run stops at the first pack that fails and the packs before it stay (coordinator, 28 Dec 2026
+      # 13:24 UTC: one combined run, each pack a separate part).
+      if calls and (removal.get(path) or removal.get(previous) or any(removal.values())):
         calls.append(PART_BREAK)
       previous = path
       for work in read_works([path]):
