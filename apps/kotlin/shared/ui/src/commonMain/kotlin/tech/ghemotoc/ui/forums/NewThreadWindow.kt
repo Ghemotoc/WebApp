@@ -51,7 +51,8 @@ import tech.ghemotoc.ui.resources.forums__newThread__leave__title
 import tech.ghemotoc.ui.resources.forums__newThread__missingBody
 import tech.ghemotoc.ui.resources.forums__newThread__missingTitle
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.terms.TermsBeforePosting
+import tech.ghemotoc.ui.terms.TermsWindow
+import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The window. @param onClose also runs when the thread was started and opens. */
@@ -89,6 +90,8 @@ internal fun NewThreadWindow(place: ThreadPlace, onClose: () -> Unit) {
 @Composable
 private fun NewThreadForm(place: ThreadPlace, state: NewThreadState, loader: NewThreadLoader) {
     var body by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(state.draft.body)) }
+    val refused = state.problemOf(ForumField.Form)
+    val terms = termsCheck("new-thread", refused?.refusal == ForumRefusal.NotActive, state.isSaving)
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         PlaceLine(place, state, loader::pickForum)
         TextField(
@@ -119,12 +122,11 @@ private fun NewThreadForm(place: ThreadPlace, state: NewThreadState, loader: New
             },
             isLocked = state.isSaving,
         )
-        state.problemOf(ForumField.Form)?.let { ProblemLine(forumProblemWords(it)) }
+        refused?.takeUnless { terms.hidesRefusal }?.let { ProblemLine(forumProblemWords(it)) }
         val asked = if (place is ThreadPlace.InSpace) place.rules.joinToString("\n") else state.hint.orEmpty()
         if (asked.isNotEmpty()) CenteredHint(asked)
     }
-    val isRefused = state.problemOf(ForumField.Form)?.refusal == ForumRefusal.NotActive
-    TermsBeforePosting("new-thread", isRefused, state.isSaving, loader::post)
+    TermsWindow(terms)
 }
 
 /** The forum, which can be changed, or "In Fantasy writers’ circle". */

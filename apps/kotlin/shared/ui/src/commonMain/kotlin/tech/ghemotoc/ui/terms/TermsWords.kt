@@ -1,6 +1,6 @@
 /*
  * What changed in the terms, in words (S1-E16-37). The words are the website's own.
- * Who calls it: TermsCard, TermsMessage and TermsBeforePosting.
+ * Who calls it: TermsCard, TermsMessage and TermsWindow.
  * What it calls next: the generated texts; the changes themselves come from the database.
  */
 package tech.ghemotoc.ui.terms

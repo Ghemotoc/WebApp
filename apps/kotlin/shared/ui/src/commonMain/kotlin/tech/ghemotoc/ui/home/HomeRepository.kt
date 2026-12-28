@@ -26,9 +26,9 @@ import tech.ghemotoc.ui.stories.StoryShelfContent
 /**
  * Reads Home's lists.
  *
- * @param readNotices what the boxes at the top say; see noticesOnHome().
+ * @param readNotice what the box at the top says; see noticeOnHome().
  */
-class HomeRepository(private val calls: DatabaseCalls, private val readNotices: suspend () -> List<HomeNotice> = { emptyList() }) {
+class HomeRepository(private val calls: DatabaseCalls, private val readNotice: suspend () -> HomeNotice? = { null }) {
     /**
      * Home for the signed-in member.
      *
@@ -41,7 +41,7 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotices: 
         val cards = async { calls.call(MyDiscoverCardsRpc.NAME, null, DiscoverCardsAnswer.serializer()) }
         val followed = async { followed(interfaceLanguage) }
         val tips = async { hasTips() }
-        val notices = async { readNotices() }
+        val notice = async { readNotice() }
         val cardsAnswer = cards.await()
         val followedAnswer = followed.await()
         if (cardsAnswer is DataResult.Failure) return@coroutineScope cardsAnswer
@@ -51,11 +51,14 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotices: 
 
         // Step 2: the two shelves only when no followed writer has anything to read.
         if (newChapters.isNotEmpty()) {
-            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await(), notices.await()))
+            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await(), notice.await()))
         }
         shelves(interfaceLanguage, isMember = true)
-            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notices.await()) }
+            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notice.await()) }
     }
+
+    /** Only the box at the top, asked for again once the member did what it said. */
+    suspend fun notice(): HomeNotice? = readNotice()
 
     /** Whether the tips for new members are due; a page is whole without them, so a problem means no. */
     private suspend fun hasTips(): Boolean {

@@ -29,6 +29,7 @@ import tech.ghemotoc.data.DecisionAppeal
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.WebsiteWindow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
@@ -99,7 +100,11 @@ private fun Appeal(decision: Decision, model: DecisionModel) {
         val lastDay = dayText(decision.appealUntil)
         if (decision.canAppeal) {
             if (lastDay != null) DetailLine(stringResource(Res.string.statements__appeals__until, lastDay))
-            ButtonGroup { MainButton(stringResource(Res.string.statements__appeals__open_form), onClick = model::openAppeal) }
+            ButtonGroup {
+                val words = stringResource(Res.string.statements__appeals__open_form)
+                // Once it was looked at again, asking a second time is no longer the main thing here.
+                if (decision.appeal == null) MainButton(words, model::openAppeal) else QuietButton(words, model::openAppeal)
+            }
         } else if (!decision.isWithinAppealTime && lastDay != null) {
             DetailLine(stringResource(Res.string.statements__appeals__ended, lastDay))
         }

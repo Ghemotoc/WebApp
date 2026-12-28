@@ -52,7 +52,8 @@ import tech.ghemotoc.ui.resources.messages__deleteChat__failed
 import tech.ghemotoc.ui.resources.messages__deleteChat__title
 import tech.ghemotoc.ui.resources.messages__request__noThanks
 import tech.ghemotoc.ui.state.RepeatWhileInView
-import tech.ghemotoc.ui.terms.TermsBeforePosting
+import tech.ghemotoc.ui.terms.TermsWindow
+import tech.ghemotoc.ui.terms.termsCheck
 
 /** How often the chat is asked for while it is in view. */
 private const val CHAT_REFRESH_MILLIS = 5_000L
@@ -86,6 +87,8 @@ internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: 
     LaunchedEffect(writing.hasLeft) { if (writing.hasLeft) leave() }
 
     val shown = (state as? ScreenState.Ready)?.value
+    val terms = termsCheck("chat", shown != null && writing.failure?.reason == SendFailure.Reason.NotTaking, writing.isSaving)
+    val shownWriting = if (terms.hidesRefusal) writing.copy(failure = null) else writing
     val newest = shown?.messages?.lastOrNull()?.id
     LaunchedEffect(newest) { if (newest != null) onChanged() }
     val title = shown?.shownName ?: "@$handle"
@@ -96,7 +99,7 @@ internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: 
                 if (shown != null) ChatMenu(shown, onNoThanks = { chat.answerRequest(RequestAnswer.NoThanks) }) { window = it }
             }
         },
-        foot = shown?.let { { ChatFootBar(it, writing, chat) } },
+        foot = shown?.let { { ChatFootBar(it, shownWriting, chat) } },
     ) {
         if (state == ScreenState.Problem(DataProblem.NotFound)) {
             StartPage { StartMessage(stringResource(Res.string.messages__chat__notFound)) }
@@ -105,8 +108,8 @@ internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: 
         }
     }
     if (shown != null) {
-        TermsBeforePosting("chat", writing.failure?.reason == SendFailure.Reason.NotTaking, writing.isSaving, chat::send)
-        ChatWindows(shown, window, writing, chat, onClose = { window = null }, onLeave = leave)
+        TermsWindow(terms)
+        ChatWindows(shown, window, shownWriting, chat, onClose = { window = null }, onLeave = leave)
     }
 }
 

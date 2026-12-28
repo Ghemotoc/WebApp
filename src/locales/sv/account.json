@@ -268,7 +268,7 @@
       "languageHint": "Menyer och knappar, på alla enheter. Ändra det här eller i språkmenyn.",
       "regionLabel": "Region (valfritt)",
       "regionNone": "Jag vill inte svara",
-      "regionHint": "Valfritt. Används bara för hyllan ”Populärt nära dig”. Spåras aldrig.",
+      "regionHint": "Används bara för hyllan ”Populärt nära dig”. Spåras aldrig.",
       "headingLanguage": "Språk"
     },
     "likes": {
@@ -292,7 +292,7 @@
       "messagesHeading": "Vem som kan skicka meddelanden till dig",
       "messagesUnder16": "Vuxna kan aldrig skicka meddelanden till någon under 16 år.",
       "messagesSwitch": "Låt vuxna skicka meddelanden till mig",
-      "messagesTeenBody": "Är du 16 eller 17 år är meddelanden från vuxna avstängda tills du slår på dem i Inställningar.",
+      "messagesTeenBody": "Av tills du slår på det. Du kan stänga av det igen i Inställningar.",
       "guidelinesHeading": "Riktlinjerna för gemenskapen i korthet",
       "guidelineKind": "Var snäll. Ingen mobbning, inga hot och inget hat.",
       "guidelineOwnWork": "Publicera bara det du själv har gjort. Du ansvarar för det.",

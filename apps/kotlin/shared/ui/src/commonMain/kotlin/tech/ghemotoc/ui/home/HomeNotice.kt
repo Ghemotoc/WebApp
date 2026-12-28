@@ -1,7 +1,7 @@
 /*
  * What still stands between a member and writing: new terms and a missing date of birth
  * (S1-E16-37), an age check or a parent's yes (S1-E16-21; board X05).
- * Who calls it: HomeRepository asks noticesOnHome(); HomeList draws HomeNoticeCard first of all.
+ * Who calls it: HomeRepository asks noticeOnHome(); HomeList draws HomeNoticeCard first of all.
  * What it calls next: TermsCard, the routes FinishAccount, AgeCheck and AskParent, and ParentConsentFlow to send the email again.
  */
 package tech.ghemotoc.ui.home
@@ -60,7 +60,7 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** What a box at the top of Home says. */
+/** What the box at the top of Home says. */
 sealed interface HomeNotice {
     /** The terms changed and wait for a yes. @property updates what changed. */
     data class NewTerms(val updates: List<LegalUpdate>) : HomeNotice
@@ -97,15 +97,15 @@ private suspend fun GhemotocBackend.firstChoicesNotice(): HomeNotice? {
     return if (mine.isDue && mine.hasHandle) HomeNotice.FirstChoices else null
 }
 
-/** Asks the questions side by side. New terms stand over the step: they wait for everyone. */
-internal suspend fun GhemotocBackend.noticesOnHome(): List<HomeNotice> = coroutineScope {
+/** Asks the questions side by side. New terms come alone and first: they wait for everyone, and one box is enough. */
+internal suspend fun GhemotocBackend.noticeOnHome(): HomeNotice? = coroutineScope {
     val updates = async { (legalUpdates.waiting() as? DataResult.Success)?.value.orEmpty() }
     val gaps = async { finishAccount.read() }
     val check = async { ageCheck.read() }
     val consent = async { parentConsent.read() }
     val terms = updates.await().takeIf { it.isNotEmpty() }?.let { HomeNotice.NewTerms(it) }
     val step = homeNoticeFrom(gaps.await(), check.await(), consent.await())
-    listOfNotNull(terms, step ?: firstChoicesNotice())
+    terms ?: step ?: firstChoicesNotice()
 }
 
 /** The card. @param onOpen opens the step's own page. @param onAccepted the new terms have a yes. */

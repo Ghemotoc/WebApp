@@ -107,8 +107,8 @@ private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
  * @param menu what the menu beside the page shows already is left out here.
  */
 private fun LazyListScope.memberCards(content: HomeContent.Member, menu: SideMenu, actions: HomeActions) {
-    content.notices.forEachIndexed { index, notice ->
-        item(key = "notice-$index") { PageSection { HomeNoticeCard(notice, actions.openStep, actions.termsAccepted) } }
+    content.notice?.let { notice ->
+        item(key = "notice") { PageSection { HomeNoticeCard(notice, actions.openStep, actions.termsAccepted) } }
     }
     if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
     content.continueReading?.takeUnless { menu.hasContinue }?.let { reading ->

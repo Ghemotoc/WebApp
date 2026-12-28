@@ -27,7 +27,8 @@ import tech.ghemotoc.ui.resources.appForums__post
 import tech.ghemotoc.ui.resources.forums__post__cancel
 import tech.ghemotoc.ui.resources.forums__post__delete
 import tech.ghemotoc.ui.resources.forums__post__save
-import tech.ghemotoc.ui.terms.TermsBeforePosting
+import tech.ghemotoc.ui.terms.TermsWindow
+import tech.ghemotoc.ui.terms.termsCheck
 
 /** The window that is open, if one is. */
 @Composable
@@ -42,6 +43,7 @@ internal fun ThreadWindows(window: ThreadWindow?, acting: ThreadActing, loader: 
 @Composable
 private fun EditPostWindow(post: PostAnswer, acting: ThreadActing, loader: ThreadLoader, onClose: () -> Unit) {
     var text by rememberSaveable(post.id, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(post.body.orEmpty())) }
+    val terms = termsCheck("edit-post", acting.problem?.refusal == ForumRefusal.NotActive, acting.isSaving)
     WindowPage(
         stringResource(Res.string.appForums__editPost),
         onClose,
@@ -57,11 +59,11 @@ private fun EditPostWindow(post: PostAnswer, acting: ThreadActing, loader: Threa
                 loader.forgetProblem()
             },
             placeholder = "",
-            problem = acting.problem?.let { forumProblemWords(it) },
+            problem = acting.problem?.takeUnless { terms.hidesRefusal }?.let { forumProblemWords(it) },
             isLocked = acting.isSaving,
         )
     }
-    TermsBeforePosting("edit-post", acting.problem?.refusal == ForumRefusal.NotActive, acting.isSaving) { loader.edit(post, text.text) }
+    TermsWindow(terms)
 }
 
 /** Asks before the words go. */

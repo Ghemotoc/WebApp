@@ -235,7 +235,7 @@
     <string name="account__onboarding__name__languageHint">Menus and buttons, on every device. Change it here or in the language menu.</string>
     <string name="account__onboarding__name__regionLabel">County (optional)</string>
     <string name="account__onboarding__name__regionNone">I’d rather not say</string>
-    <string name="account__onboarding__name__regionHint">Optional. Used only for the “Popular in your area” shelf. Never tracked.</string>
+    <string name="account__onboarding__name__regionHint">Used only for the “Popular in your area” shelf. Never tracked.</string>
     <string name="account__onboarding__name__headingLanguage">Language</string>
     <string name="account__onboarding__likes__heading">What do you like?</string>
     <string name="account__onboarding__likes__intro">Pick any. They fill “Picked for you” on Read. Change them in Settings.</string>
@@ -259,7 +259,7 @@
     <string name="account__onboarding__safety__messagesHeading">Who can message you</string>
     <string name="account__onboarding__safety__messagesUnder16">Adults can never message anyone under 16.</string>
     <string name="account__onboarding__safety__messagesSwitch">Let adults message me</string>
-    <string name="account__onboarding__safety__messagesTeenBody">At 16 or 17, messages from adults stay off until you turn them on in Settings.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">Off until you turn it on. You can turn it off again in Settings.</string>
     <string name="account__onboarding__safety__guidelinesHeading">The community guidelines, in short</string>
     <string name="account__onboarding__safety__guidelineKind">Be kind. No bullying, threats or hate.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Post only your own work. You answer for it.</string>

@@ -76,6 +76,7 @@ import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.signin.LinkLine
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -144,9 +145,11 @@ private fun Step(page: ChoicesPage, state: ChoicesState, model: FirstChoicesMode
 @Composable
 private fun StepButtons(isLast: Boolean, isSaving: Boolean, model: FirstChoicesModel) {
     val next = if (isLast) Res.string.appSignIn__firstChoices__goToBrowse else Res.string.account__onboarding__next
-    ButtonGroup {
-        MainButton(stringResource(if (isSaving) Res.string.account__onboarding__saving else next), model::next, isResting = isSaving)
-        LinkButton(stringResource(Res.string.account__onboarding__skip), model::skip)
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
+        ButtonGroup {
+            MainButton(stringResource(if (isSaving) Res.string.account__onboarding__saving else next), model::next, isResting = isSaving)
+        }
+        LinkLine { LinkButton(stringResource(Res.string.account__onboarding__skip), model::skip) }
     }
 }
 

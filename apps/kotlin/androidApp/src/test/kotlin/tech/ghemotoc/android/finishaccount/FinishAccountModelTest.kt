@@ -4,6 +4,7 @@ package tech.ghemotoc.android.finishaccount
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
@@ -21,6 +22,7 @@ import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.finishaccount.FinishAccountModel
 import tech.ghemotoc.ui.signin.JoinField
 import tech.ghemotoc.ui.signin.JoinProblem
+import tech.ghemotoc.ui.terms.RefusalReason
 import tech.ghemotoc.ui.terms.TermsFlow
 
 private const val BOTH = """{"needs_birth_date":true,"needs_email":true,"email":"lia@example.com"}"""
@@ -86,16 +88,40 @@ class FinishAccountModelTest {
     }
 
     @Test
-    fun newTermsOpenAfterARefusalAndTheYesSendsTheTextAgain() {
+    fun newTermsOpenAfterARefusalAndTheYesOnlyClosesTheWindow() {
         account.answers["my_legal_documents_to_accept"] = """[{"document_slug":"terms","version_label":"1.7"}]"""
         account.answers["accept_current_legal_versions"] = "1"
         val flow = TermsFlow(scope, backend.legalUpdates, "en")
-        var sentAgain = 0
+        assertNull(flow.state.value.reason)
         flow.askWhy()
         assertEquals("terms", flow.state.value.waiting.single().slug)
-        flow.accept(flow.state.value.waiting) { sentAgain++ }
-        assertEquals(1, sentAgain)
+        flow.accept(flow.state.value.waiting)
         assertTrue(flow.state.value.waiting.isEmpty())
+        // The screen still knows that this refusal was no fault of the text, so it shows no error.
+        assertEquals(RefusalReason.NewTerms, flow.state.value.reason)
+    }
+
+    @Test
+    fun aRefusalForAnotherReasonIsLeftToTheScreen() {
+        account.answers["my_legal_documents_to_accept"] = "[]"
+        val flow = TermsFlow(scope, backend.legalUpdates, "en")
+        flow.askWhy()
+        assertEquals(RefusalReason.Other, flow.state.value.reason)
+        flow.startOver()
+        assertNull(flow.state.value.reason)
+    }
+
+    @Test
+    fun aClosedWindowOpensAgainOnlyWithTheNextTry() {
+        account.answers["my_legal_documents_to_accept"] = """[{"document_slug":"terms"}]"""
+        val flow = TermsFlow(scope, backend.legalUpdates, "en")
+        flow.askWhy()
+        flow.close()
+        flow.askWhy()
+        assertTrue(flow.state.value.waiting.isEmpty())
+        flow.startOver()
+        flow.askWhy()
+        assertEquals(1, flow.state.value.waiting.size)
     }
 
     @Test

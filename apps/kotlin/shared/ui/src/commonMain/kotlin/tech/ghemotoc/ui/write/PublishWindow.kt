@@ -62,7 +62,8 @@ import tech.ghemotoc.ui.resources.editor__publish__updateButton
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
-import tech.ghemotoc.ui.terms.TermsBeforePosting
+import tech.ghemotoc.ui.terms.TermsWindow
+import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSize
 
 /**
@@ -83,20 +84,11 @@ internal class PublishActions(val run: (PublishStep) -> Unit, val saveDraft: () 
 internal fun PublishWindow(place: ChapterPlace, page: PublishingPage, actions: PublishActions, onClose: () -> Unit) {
     val choices = rememberPublishChoices()
     val open = page as? PublishingPage.Open
-    // The step that was pressed last, to send again once new terms have a yes.
-    var pressed by remember { mutableStateOf<PublishStep?>(null) }
-    val steps = PublishActions(
-        run = {
-            pressed = it
-            actions.run(it)
-        },
-        saveDraft = actions.saveDraft,
-        tryAgain = actions.tryAgain,
-    )
+    val terms = termsCheck("publish", open?.problem == PublishProblem.NotActive, open?.isBusy == true)
     WindowPage(
         windowName(place, open?.chapter?.stage),
         onClose,
-        buttons = if (open == null) null else ({ StageButtons(open, choices, steps) }),
+        buttons = if (open == null) null else ({ StageButtons(open, choices, actions) }),
     ) {
         when (page) {
             PublishingPage.Loading -> LoadingPlaceholder(stringResource(Res.string.editor__bar__publish)) {
@@ -104,12 +96,12 @@ internal fun PublishWindow(place: ChapterPlace, page: PublishingPage, actions: P
             }
             is PublishingPage.Problem -> CouldNotLoad(page.problem, failedTries = 0, actions.tryAgain, wholePage = false)
             is PublishingPage.Open -> {
-                StageContent(page, choices, steps)
-                page.problem?.let { ProblemLine(stringResource(wordsFor(it))) }
+                StageContent(page, choices, actions)
+                page.problem?.takeUnless { terms.hidesRefusal }?.let { ProblemLine(stringResource(wordsFor(it))) }
             }
         }
     }
-    TermsBeforePosting("publish", open?.problem == PublishProblem.NotActive, open?.isBusy == true) { pressed?.let(actions.run) }
+    TermsWindow(terms)
 }
 
 /** "Publish chapter 4" for a draft; "Chapter 4" once it is out, and "Prologue" for a named part. */

@@ -63,7 +63,8 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.terms.TermsBeforePosting
+import tech.ghemotoc.ui.terms.TermsWindow
+import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
@@ -94,7 +95,9 @@ internal fun NotesWindow(open: OpenNotes, onClose: () -> Unit) {
     val key = "notes-${chapter.storySlug}-${chapter.chapterCode}-${chapter.place}-$language"
     val notes = viewModel(key = key) { CommentsViewModel(backend, language, chapter, openAt = null) }.comments
     val state by notes.loader.state.collectAsStateWithLifecycle()
-    val acting by notes.acting.collectAsStateWithLifecycle()
+    val latest by notes.acting.collectAsStateWithLifecycle()
+    val terms = termsCheck("notes", latest.problem == CommentProblem.ReadOnly, latest.isSaving)
+    val acting = if (terms.hidesRefusal) latest.copy(problem = null) else latest
     var isChoosing by rememberSaveable { mutableStateOf(false) }
     var reported by remember { mutableStateOf<ReportedItem?>(null) }
 
@@ -113,7 +116,7 @@ internal fun NotesWindow(open: OpenNotes, onClose: () -> Unit) {
     acting.question?.let { question ->
         PostingWindows(question, language, notes::changeText, notes::sendAnyway, notes::finishRules)
     }
-    TermsBeforePosting("notes", acting.problem == CommentProblem.ReadOnly, acting.isSaving, notes::send)
+    TermsWindow(terms)
     reported?.let { ReportSheet(it, onClose = { reported = null }) }
 }
 
