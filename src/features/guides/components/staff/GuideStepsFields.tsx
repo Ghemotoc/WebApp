@@ -44,45 +44,51 @@ function StepFields(props: StepFieldsProps) {
   // Only a step the English guide doesn't have can go from a translation.
   const isEnglishStep = englishGuide !== null && number <= englishGuide.steps.length;
   return (
-    <li className="flex flex-col gap-3 border-b border-hairline pb-4">
-      <CountedField
-        id={guideFieldIdOf(`${path}.heading`)}
-        label={labelOf(`${path}.heading`)}
-        value={step.heading}
-        {...languageAttributes(language)}
-        serverProblem={problemOf(`${path}.heading`)}
-        onChange={(heading) => change({ ...step, heading })}
-      />
-      <MarkdownField
-        id={guideFieldIdOf(`${path}.body`)}
-        label={labelOf(`${path}.body`)}
-        value={step.body}
-        rows={5}
-        language={language}
-        serverProblem={problemOf(`${path}.body`)}
-        onChange={(body) => change({ ...step, body })}
-      />
-      <GuideBlocksFields
-        blocks={step.blocks ?? []}
-        path={`${path}.blocks`}
-        language={language}
-        isLocked={englishGuide !== null}
-        problemOf={problemOf}
-        onChange={(blocks) => change({ ...step, blocks })}
-      />
-      {!isEnglishStep && (
-        <div>
-          <Button
-            variant="text"
-            aria-label={t('removeStepLabel', { number })}
-            onClick={() =>
-              onChange({ ...guide, steps: guide.steps.filter((_, index) => index !== number - 1) })
-            }
-          >
-            {t('removeStep')}
-          </Button>
-        </div>
-      )}
+    <li className="border-b border-hairline pb-4">
+      {/* The group's name tells a screen reader which step a "Block" or "Question 1" belongs to. */}
+      <div role="group" aria-label={t('places.steps', { number })} className="flex flex-col gap-3">
+        <CountedField
+          id={guideFieldIdOf(`${path}.heading`)}
+          label={labelOf(`${path}.heading`)}
+          value={step.heading}
+          {...languageAttributes(language)}
+          serverProblem={problemOf(`${path}.heading`)}
+          onChange={(heading) => change({ ...step, heading })}
+        />
+        <MarkdownField
+          id={guideFieldIdOf(`${path}.body`)}
+          label={labelOf(`${path}.body`)}
+          value={step.body}
+          rows={5}
+          language={language}
+          serverProblem={problemOf(`${path}.body`)}
+          onChange={(body) => change({ ...step, body })}
+        />
+        <GuideBlocksFields
+          blocks={step.blocks ?? []}
+          path={`${path}.blocks`}
+          language={language}
+          isLocked={englishGuide !== null}
+          problemOf={problemOf}
+          onChange={(blocks) => change({ ...step, blocks })}
+        />
+        {!isEnglishStep && (
+          <div>
+            <Button
+              variant="text"
+              aria-label={t('removeStepLabel', { number })}
+              onClick={() =>
+                onChange({
+                  ...guide,
+                  steps: guide.steps.filter((_, index) => index !== number - 1),
+                })
+              }
+            >
+              {t('removeStep')}
+            </Button>
+          </div>
+        )}
+      </div>
     </li>
   );
 }

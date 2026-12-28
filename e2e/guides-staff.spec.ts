@@ -98,14 +98,14 @@ test.describe('Staff › Guides (GUIDES-4)', () => {
     await page.getByRole('button', { name: 'New guide' }).click();
     await page.getByLabel('Web address').fill('e2e-staff-guide');
     await page.getByLabel('Title', { exact: true }).fill('E2E staff guide');
-    // A step with a ready block: a checklist, picked from the list and filled in (S1-E11-125).
-    await page.getByRole('button', { name: 'Add a step' }).click();
-    await page.getByLabel('Block', { exact: true }).selectOption('checklist');
-    await page.getByRole('button', { name: 'Add a block' }).click();
-    await page.getByLabel('Question 1').fill('Who speaks?');
+    // The first step gets a ready block: a checklist, picked and filled in (S1-E11-125).
+    const firstStep = page.getByRole('group', { name: 'Step 1', exact: true });
+    await firstStep.getByLabel('Block', { exact: true }).selectOption('checklist');
+    await firstStep.getByRole('button', { name: 'Add a block' }).click();
+    await firstStep.getByLabel('Question 1', { exact: true }).fill('Who speaks?');
     await page.getByRole('button', { name: 'Save draft' }).click();
     await expect(page.getByText('Draft saved.')).toBeVisible();
-    await expect(page.getByLabel('Question 1')).toHaveValue('Who speaks?');
+    await expect(firstStep.getByLabel('Question 1', { exact: true })).toHaveValue('Who speaks?');
     await expectAccessibleAndFitting(page);
     // Step 2: no Publish for a content editor; asking for a review moves it to the waiting list.
     await expect(page.getByRole('button', { name: 'Publish' })).toHaveCount(0);
