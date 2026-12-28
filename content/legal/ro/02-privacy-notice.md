@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.5, 29 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.5, 31 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
