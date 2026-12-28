@@ -18,4 +18,6 @@
     <string name="appReader__cookView">Mod de gătit</string>
     <!-- %1 = name -->
     <string name="appReader__moreForComment">Mai multe pentru comentariul de la %1$s</string>
+    <string name="appReader__note">Notă</string>
+    <string name="appReader__selectedText">Text selectat</string>
 </resources>

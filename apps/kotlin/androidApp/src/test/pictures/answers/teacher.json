@@ -9147,5 +9147,17 @@
         "answered": [],
         "chapter_comments": 0,
         "readers_reached_end": 0
+    },
+    "quote_card_state {\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": {
+        "allowed": true,
+        "already_made": false
+    },
+    "quote_card_state {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
+        "allowed": false,
+        "already_made": false
+    },
+    "quote_card_state {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": {
+        "allowed": false,
+        "already_made": false
     }
 }

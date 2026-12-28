@@ -18,4 +18,6 @@
     <string name="appReader__cookView">Matlagingsmodus</string>
     <!-- %1 = name -->
     <string name="appReader__moreForComment">Flere valg for kommentaren fra %1$s</string>
+    <string name="appReader__note">Notat</string>
+    <string name="appReader__selectedText">Markert tekst</string>
 </resources>

@@ -1,7 +1,7 @@
 /*
  * Where a note belongs: the paragraph's number, and the lines or sentences a reader can choose in
  * it (S1-E16-36; the website's numberBlocks.ts and textParts.ts).
- * Who calls it: NoteCounter for the numbers; NotesWindow, WordsWindow and NotedPart for the sentences.
+ * Who calls it: NoteCounter for the numbers; NotesWindow and WordsWindow for the sentences.
  * What it calls next: ChapterMarkdown.kt and core's chapterBlocks(), which cuts the text as the
  * database does. NotePlacesTest covers every function.
  */
@@ -108,9 +108,6 @@ fun tickedAfter(ticked: Set<Int>, place: Int): Set<Int> = when {
     place == ticked.min() -> ticked - place
     else -> (ticked.min() until place).toSet()
 }
-
-/** The sentence at the character [offset] of a paragraph, or null when there is none. */
-fun lineAt(lines: List<TextLine>, offset: Int): Int? = lines.indexOfLast { it.start <= offset }.takeIf { it >= 0 }
 
 /** Chosen words in one line: a poem's lines are told apart by a stroke, as in any quote. */
 fun oneLine(words: String): String = words.split('\n').joinToString(" / ")

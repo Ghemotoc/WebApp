@@ -44,9 +44,12 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import tech.ghemotoc.data.TimeLeftPlace
-import tech.ghemotoc.ui.notes.NoteTouch
 import tech.ghemotoc.ui.notes.NotedPart
-import tech.ghemotoc.ui.notes.linesToChoose
+import tech.ghemotoc.ui.passage.ChoosablePart
+import tech.ghemotoc.ui.passage.PassageChoice
+import tech.ghemotoc.ui.passage.PassagePart
+import tech.ghemotoc.ui.passage.PassageTools
+import tech.ghemotoc.ui.platform.OnSystemBack
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The items above the first part of the text. */
@@ -134,10 +137,14 @@ private fun ChapterList(
     onTap: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val choice = remember(text) { PassageChoice() }
+    // A tap beside selected words ends the selection first, as does the phone's Back.
+    val tapped = { if (choice.passage == null) onTap() else choice.clear() }
+    if (choice.passage != null) OnSystemBack(choice::clear)
     var isOfferOpen by rememberSaveable { mutableStateOf(content.savedPercent != null) }
     // The tap isn't a button to a screen reader: with one on, the bars stay where they are.
     LazyColumn(
-        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onTap() } },
+        Modifier.fillMaxSize().pointerInput(choice) { detectTapGestures { tapped() } },
         state = list,
         contentPadding = room,
     ) {
@@ -150,28 +157,36 @@ private fun ChapterList(
                 }
             }
         }
-        textItems(text, look, actions.notes, onTap)
+        textItems(text, look) { index -> PartToRead(index, text, look, actions, choice, tapped) }
         item(key = "end") { TextWidth(look.column) { ChapterEnd(content, actions) } }
     }
+    PassageTools(choice, actions.passages, room)
 }
 
 /** One item for each part of the text. */
-private fun LazyListScope.textItems(text: ReaderText, look: TextLook, notes: NoteActions?, onTap: () -> Unit) {
+private fun LazyListScope.textItems(text: ReaderText, look: TextLook, part: @Composable (index: Int) -> Unit) {
     items(text.parts.size, key = { "part-$it" }) { index ->
-        TextWidth(look.column, text.hasGapUnder(index)) { PartWithNotes(index, text, look, notes, onTap) }
+        TextWidth(look.column, text.hasGapUnder(index)) { part(index) }
     }
 }
 
-/** A part of the text, with its notes where it can have any. */
+/** A part of the text, with its notes and with words that can be selected, where it can have any. */
 @Composable
-private fun PartWithNotes(index: Int, text: ReaderText, look: TextLook, notes: NoteActions?, onTap: () -> Unit) {
-    val runs = text.notableRuns(index)
-    val partNotes = notes?.counts?.at(index)
-    if (notes == null || runs == null || partNotes == null) return text.Part(index, look)
-    // Only a paragraph is one text, where a finger's place says which sentence it is on.
-    val lines = remember(text, index) { if (text.isProse) linesToChoose(runs, isPoem = false) else emptyList() }
-    val touch = NoteTouch(onTap, onOpen = { line -> notes.open(index, line) }, lines)
-    NotedPart(partNotes, touch, look.body.lineHeight) { marks -> text.Part(index, look, marks) }
+private fun PartToRead(
+    index: Int,
+    text: ReaderText,
+    look: TextLook,
+    actions: ReaderActions,
+    choice: PassageChoice,
+    onTap: () -> Unit,
+) {
+    val words = remember(text, index) { text.plainWords(index) }
+    val notes = actions.notes?.counts?.at(index)
+    val offered = actions.passages.whereNotes(areOn = notes != null)
+    if (words == null || !offered.hasAny) return text.Part(index, look)
+    NotedPart(notes, look.body.lineHeight, onOpen = { offered.note?.invoke(index, null) }) {
+        ChoosablePart(PassagePart(index, words, notes, offered), choice, onTap) { marks -> text.Part(index, look, marks) }
+    }
 }
 
 /** What stands over the text, if anything: a credit, the context note, the offer to go back to a saved place. */

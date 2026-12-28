@@ -1655,5 +1655,17 @@
         "answered": [],
         "chapter_comments": 0,
         "readers_reached_end": 0
+    },
+    "quote_card_state {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
+        "allowed": false,
+        "already_made": false
+    },
+    "quote_card_state {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": {
+        "allowed": false,
+        "already_made": false
+    },
+    "quote_card_state {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": {
+        "allowed": false,
+        "already_made": false
     }
 }

@@ -60,8 +60,9 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
     /** Whether the chapter is read in lines, so that a note is on lines and not on sentences. */
     val isPoem: Boolean get() = poem != null
 
-    /** True for ordinary paragraphs, where a finger's place says which sentence it is on. */
-    val isProse: Boolean get() = poem == null && play == null
+    /** The words of the part at [index] that can be selected, or null. Only a poem keeps its line breaks. */
+    fun plainWords(index: Int): String? =
+        notableRuns(index)?.plainText?.let { if (isPoem) it else it.replace('\n', ' ') }?.takeIf { it.isNotBlank() }
 
     /** The part at [index], drawn. */
     @Composable

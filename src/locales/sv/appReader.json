@@ -11,5 +11,7 @@
   "recipeDone": "Receptet är läst",
   "guideDone": "Guiden är läst",
   "cookView": "Matlagningsläge",
-  "moreForComment": "Mer för kommentaren av {{name}}"
+  "moreForComment": "Mer för kommentaren av {{name}}",
+  "note": "Anteckning",
+  "selectedText": "Markerad text"
 }

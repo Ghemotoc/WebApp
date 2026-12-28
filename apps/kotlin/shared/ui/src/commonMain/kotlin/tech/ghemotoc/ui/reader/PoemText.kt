@@ -62,7 +62,7 @@ private class StanzaLook(val text: TextLook, val isCentred: Boolean, val hasNumb
 private fun StanzaView(stanza: PoemPart.Stanza, look: StanzaLook, marks: TextMarks) {
     val spokenName = stringResource(Res.string.reading__poem__stanza, stanza.number)
     Column(marks.modifier.fillMaxWidth().semantics { contentDescription = spokenName }) {
-        stanza.lines.forEach { line ->
+        stanza.lines.forEachIndexed { index, line ->
             Row(Modifier.fillMaxWidth()) {
                 if (look.hasNumbers) LineNumber(line.shownNumber)
                 RunsText(
@@ -71,8 +71,8 @@ private fun StanzaView(stanza: PoemPart.Stanza, look: StanzaLook, marks: TextMar
                     Modifier.weight(1f),
                     style = lineStyle(look.text.body, line, look.isCentred),
                     joinsLines = false,
-                    // Only the words: a finger's place in one line says nothing about the stanza.
-                    marks = TextMarks(words = marks.words),
+                    marks = marks,
+                    line = index,
                 )
             }
         }

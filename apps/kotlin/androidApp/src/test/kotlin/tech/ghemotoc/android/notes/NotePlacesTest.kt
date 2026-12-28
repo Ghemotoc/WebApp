@@ -11,7 +11,6 @@ import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.notes.ChosenWords
 import tech.ghemotoc.ui.notes.NoteCounter
 import tech.ghemotoc.ui.notes.chosenWords
-import tech.ghemotoc.ui.notes.lineAt
 import tech.ghemotoc.ui.notes.linesToChoose
 import tech.ghemotoc.ui.notes.oneLine
 import tech.ghemotoc.ui.notes.partBlocks
@@ -52,9 +51,6 @@ class NotePlacesTest {
     fun `a sentence knows where it stands`() {
         val lines = sentences("One two. Three.")
         assertEquals(listOf(0, 9), lines.map { it.start })
-        assertEquals(0, lineAt(lines, 3))
-        assertEquals(1, lineAt(lines, 14))
-        assertNull(lineAt(emptyList(), 3))
     }
 
     @Test
@@ -100,6 +96,7 @@ class NotePlacesTest {
         assertEquals(0, notes.at(0)?.count)
         assertNull(notes.at(9))
         assertNull(counted("""{"comments_enabled":false}""").at(1))
+        assertEquals(2, counted("""{"comments_enabled":false}""").blockAt(1), "a link to the paragraph needs no notes")
         assertNull(counted("null").at(1))
     }
 

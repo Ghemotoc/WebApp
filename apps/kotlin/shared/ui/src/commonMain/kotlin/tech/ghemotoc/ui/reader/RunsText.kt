@@ -38,6 +38,9 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** A footnote mark's size beside the words. */
 private const val MARK_SIZE = 0.65
 
+/** What a footnote mark's link is called, before its number. The mark is no word of the text. */
+internal const val FOOTNOTE_TAG = "footnote-"
+
 /**
  * How a chapter's words look and what a tap in the text does.
  *
@@ -80,21 +83,35 @@ internal fun textLook(
 }
 
 /**
- * What the notes add to a paragraph (S1-E16-36).
+ * How one text on the screen says where it stands.
  *
- * @property modifier for the words themselves: what a screen reader can do with them.
- * @property words chosen by readers, a line each, which are underlined.
- * @property onLaidOut told where the words stand, so that a long press finds its sentence.
+ * @property modifier for the text itself.
+ * @property onLaidOut told where its characters are.
  */
-class TextMarks(val modifier: Modifier = Modifier, val words: List<String> = emptyList(), val onLaidOut: (TextLayoutResult) -> Unit = { })
+class TextPlace(val modifier: Modifier = Modifier, val onLaidOut: (TextLayoutResult) -> Unit = { })
 
-/** Text without notes. */
+/**
+ * What notes and selecting add to a paragraph (S1-E16-36).
+ *
+ * @property modifier for the whole part: what a finger and a screen reader can do with it.
+ * @property words chosen by readers, a line each, which are underlined.
+ * @property placeOf what the text on each line of the part needs; a paragraph has only line 0.
+ */
+class TextMarks(
+    val modifier: Modifier = Modifier,
+    val words: List<String> = emptyList(),
+    val placeOf: (line: Int) -> TextPlace = { TextPlace() },
+)
+
+/** Text that is only read. */
 val NoMarks = TextMarks()
 
 /**
  * One paragraph.
  *
  * @param joinsLines true for prose, where the writer's single new lines are only spaces.
+ * @param marks of the whole part; its modifier belongs to whoever draws the part.
+ * @param line which text of the part this is, from 0.
  */
 @Composable
 fun RunsText(
@@ -104,9 +121,11 @@ fun RunsText(
     style: TextStyle = look.body,
     joinsLines: Boolean = true,
     marks: TextMarks = NoMarks,
+    line: Int = 0,
 ) {
     val words = styledWords(runs, look, GhemotocTokens.colors.link.let(::linkStyles), GhemotocTokens.fonts.body, joinsLines)
-    Text(words.underlining(marks.words), modifier, style = style, onTextLayout = marks.onLaidOut)
+    val place = marks.placeOf(line)
+    Text(words.underlining(marks.words), modifier.then(place.modifier), style = style, onTextLayout = place.onLaidOut)
 }
 
 /** These words with a line under each of the [chosen] ones that is in them. */
@@ -154,7 +173,7 @@ private fun styledWords(
                     baselineShift = BaselineShift.Superscript,
                     textDecoration = TextDecoration.None,
                 )
-                val open = LinkAnnotation.Clickable("footnote-${run.number}", TextLinkStyles(mark)) { look.onFootnote(run) }
+                val open = LinkAnnotation.Clickable("$FOOTNOTE_TAG${run.number}", TextLinkStyles(mark)) { look.onFootnote(run) }
                 // The thin space keeps the mark off the word and gives the finger a little more to hit.
                 withLink(open) { append("\u2009${run.number}\u2009") }
             }

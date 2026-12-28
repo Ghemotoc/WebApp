@@ -11,5 +11,7 @@
   "recipeDone": "Opskriften er læst",
   "guideDone": "Vejledningen er læst",
   "cookView": "Køkkenvisning",
-  "moreForComment": "Mere for kommentaren fra {{name}}"
+  "moreForComment": "Mere for kommentaren fra {{name}}",
+  "note": "Kommentar",
+  "selectedText": "Markeret tekst"
 }

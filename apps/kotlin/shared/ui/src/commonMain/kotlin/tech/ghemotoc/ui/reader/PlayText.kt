@@ -38,7 +38,7 @@ fun PlayPartView(part: PlayPart, chapter: ChapterAnswer, look: TextLook, marks: 
             look,
             marks.modifier.fillMaxWidth(),
             style = look.body.copy(color = GhemotocTokens.colors.meta),
-            marks = TextMarks(words = marks.words),
+            marks = marks,
         )
         is PlayPart.Other -> when (val other = part.part) {
             is ChapterPart.Heading -> ActHeading(other, look)
@@ -61,7 +61,7 @@ private fun SpeechView(speech: PlayPart.Speech, look: TextLook, marks: TextMarks
                 color = GhemotocTokens.colors.heading,
             ),
         )
-        if (speech.line.isNotEmpty()) RunsText(speech.line, look, marks = TextMarks(words = marks.words))
+        if (speech.line.isNotEmpty()) RunsText(speech.line, look, marks = marks)
     }
 }
 

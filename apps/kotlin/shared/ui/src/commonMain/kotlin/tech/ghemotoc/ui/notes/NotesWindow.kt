@@ -1,6 +1,7 @@
 /*
- * The notes on one paragraph, in a window over the chapter (S1-E16-36; boards B03, B10 and B13).
- * Who calls it: ReaderScreen, when a member opens the number beside a paragraph or presses its words.
+ * The notes on one paragraph, in a window over the chapter or in a panel beside it on a wide tablet
+ * (S1-E16-36; boards B03, B10 and B13).
+ * Who calls it: ReaderScreen, when a member opens the number beside a paragraph or selects its words.
  * What it calls next: the same CommentsLoader, rows and field as the chapter's comments; WordsWindow
  * to choose the sentences a note is on; ReportSheet and PostingWindows over it.
  */
@@ -12,7 +13,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,6 +43,7 @@ import tech.ghemotoc.ui.comments.isOpen
 import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.SidePanel
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RowsSkeleton
@@ -65,17 +71,19 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
  * @property lines what a reader can choose in it.
  * @property isPoem the lines are a poem's.
  * @property isAnswered its writer answered there.
- * @property startWith the sentence the reader pressed, or null.
+ * @property startWith the words the reader selected, or null for the whole paragraph.
+ * @property isBesidePage they stand in a panel beside the chapter instead of over it.
  */
 class OpenNotes(
     val chapter: CommentedChapter,
     val lines: List<TextLine>,
     val isPoem: Boolean,
     val isAnswered: Boolean,
-    val startWith: Int?,
+    val startWith: ChosenWords?,
+    val isBesidePage: Boolean = false,
 )
 
-/** The window. @param onClose also asks for the numbers again. */
+/** The window or the panel. @param onClose also asks for the numbers again. */
 @Composable
 internal fun NotesWindow(open: OpenNotes, onClose: () -> Unit) {
     val backend = LocalGhemotocBackend.current
@@ -88,16 +96,15 @@ internal fun NotesWindow(open: OpenNotes, onClose: () -> Unit) {
     var isChoosing by rememberSaveable { mutableStateOf(false) }
     var reported by remember { mutableStateOf<ReportedItem?>(null) }
 
-    StartWithSentence(open, notes)
+    StartWithWords(open, notes)
     if (isChoosing) {
         WordsWindow(open.lines, open.isPoem, acting.words, onChoose = notes::choose, onClose = { isChoosing = false })
-    } else {
+    }
+    // The list of sentences takes the window's place, but it stands over the panel.
+    if (open.isBesidePage || !isChoosing) {
         val page = (state as? ScreenState.Ready)?.value
-        WindowPage(
-            windowTitle(page),
-            onClose,
-            foot = page?.let { { NotesFoot(open, it, acting, notes, onChoose = { isChoosing = true }) } },
-        ) {
+        val foot: (@Composable () -> Unit)? = page?.let { { NotesFoot(open, it, acting, notes, onChoose = { isChoosing = true }) } }
+        NotesFrame(open.isBesidePage, windowTitle(page), onClose, foot) {
             NotesState(open, state, acting, notes, onReport = { reported = it })
         }
     }
@@ -107,17 +114,34 @@ internal fun NotesWindow(open: OpenNotes, onClose: () -> Unit) {
     reported?.let { ReportSheet(it, onClose = { reported = null }) }
 }
 
-/** Puts the note on the sentence that was pressed, once, and reads what came in since the last visit. */
+/** The panel beside the page, or the window over it. */
 @Composable
-private fun StartWithSentence(open: OpenNotes, notes: CommentsLoader) {
+private fun NotesFrame(
+    isBesidePage: Boolean,
+    title: String,
+    onClose: () -> Unit,
+    foot: (@Composable () -> Unit)?,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    if (!isBesidePage) return WindowPage(title, onClose, foot = foot, content = content)
+    SidePanel(title, onClose, foot) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = GhemotocSpace.pageMargin),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
+            content = content,
+        )
+    }
+}
+
+/** Puts the note on the words that were selected, once, and reads what came in since the last visit. */
+@Composable
+private fun StartWithWords(open: OpenNotes, notes: CommentsLoader) {
     var hasStarted by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(notes) {
         if (hasStarted) return@LaunchedEffect
         hasStarted = true
         notes.loader.refreshQuietly()
-        // The only sentence of a paragraph is the paragraph itself.
-        val pressed = open.startWith?.takeIf { open.lines.size > 1 } ?: return@LaunchedEffect
-        notes.choose(chosenWords(open.lines, setOf(pressed), open.isPoem))
+        open.startWith?.let(notes::choose)
     }
 }
 

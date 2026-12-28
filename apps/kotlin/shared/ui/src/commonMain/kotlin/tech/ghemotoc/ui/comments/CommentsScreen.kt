@@ -1,7 +1,7 @@
 /*
  * A chapter's comments (S1-E16-36; board X13).
  * Who calls it: RouteScreen, for the route ChapterComments: the chip at a chapter's end, and links
- * to a comment. It takes the whole phone, like a thread.
+ * to a comment. It takes the whole phone, like a thread. ReaderScreen draws the panel on a wide tablet.
  * What it calls next: CommentRows for the comments, CommentFoot for the field, PostingWindows for
  * the questions before a comment goes out, ReportSheet.
  */
@@ -25,6 +25,7 @@ import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.NoticeAction
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.SidePanel
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RowsSkeleton
 import tech.ghemotoc.ui.posting.PostingWindows
@@ -56,35 +57,73 @@ private const val COMMENTS_REFRESH_MILLIS = 60_000L
  */
 @Composable
 fun CommentsScreen(chapter: CommentedChapter, openAt: String?, modifier: Modifier = Modifier) {
+    val comments = rememberComments(chapter, openAt)
+    val name = stringResource(Res.string.comments__section__eyebrow)
+    CommentsWithWindows(comments) { state, acting, onReport ->
+        Box(modifier) {
+            ListPage(
+                Modifier.imePadding(),
+                bar = { ScreenTopBar(name) },
+                foot = state.page?.let { { CommentFoot(it, acting, comments) } },
+            ) { CommentsState(state, name, acting, comments, onReport) }
+            CommentNoticeLine(acting, comments, Modifier.align(Alignment.BottomCenter))
+        }
+    }
+}
+
+/** The same comments beside their chapter on a wide tablet (board B03). @param onClose closes the panel. */
+@Composable
+internal fun CommentsPanel(chapter: CommentedChapter, onClose: () -> Unit) {
+    val comments = rememberComments(chapter, openAt = null)
+    val name = stringResource(Res.string.comments__section__eyebrow)
+    CommentsWithWindows(comments) { state, acting, onReport ->
+        // An empty page already says that comments are off.
+        val page = state.page?.takeIf { it.answer.isOn || it.answer.total > 0 }
+        SidePanel(name, onClose, foot = page?.let { { FieldOrReason(it, acting, comments) } }) {
+            CommentsState(state, name, acting, comments, onReport)
+            CommentNoticeLine(acting, comments, Modifier.align(Alignment.BottomCenter))
+        }
+    }
+}
+
+private val ScreenState<CommentsPage>.page: CommentsPage? get() = (this as? ScreenState.Ready)?.value
+
+/** The comments of [chapter], which a page and a panel keep apart. */
+@Composable
+private fun rememberComments(chapter: CommentedChapter, openAt: String?): CommentsLoader {
     val backend = LocalGhemotocBackend.current
     val language = interfaceLanguage()
     val key = "comments-${chapter.storySlug}-${chapter.chapterCode}-$openAt-$language"
-    val comments = viewModel(key = key) { CommentsViewModel(backend, language, chapter, openAt) }.comments
+    return viewModel(key = key) { CommentsViewModel(backend, language, chapter, openAt) }.comments
+}
+
+/** Keeps the comments fresh while they are in view, and draws the questions and the report form over [content]. */
+@Composable
+private fun CommentsWithWindows(
+    comments: CommentsLoader,
+    content: @Composable (ScreenState<CommentsPage>, CommentActing, onReport: (ReportedItem) -> Unit) -> Unit,
+) {
     val state by comments.loader.state.collectAsStateWithLifecycle()
     val acting by comments.acting.collectAsStateWithLifecycle()
     var reported by remember { mutableStateOf<ReportedItem?>(null) }
 
     RepeatWhileInView(comments, COMMENTS_REFRESH_MILLIS, comments.loader::refreshQuietly)
-
-    val page = (state as? ScreenState.Ready)?.value
-    val name = stringResource(Res.string.comments__section__eyebrow)
-    Box(modifier) {
-        ListPage(
-            Modifier.imePadding(),
-            bar = { ScreenTopBar(name) },
-            foot = page?.let { { CommentFoot(it, acting, comments) } },
-        ) {
-            ListPageState(state, name, comments.loader::tryAgain, { RowsSkeleton() }) {
-                CommentRows(it, acting, comments, onReport = { item -> reported = item })
-            }
-        }
-        CommentNoticeLine(acting, comments, Modifier.align(Alignment.BottomCenter))
-    }
+    content(state, acting) { reported = it }
     acting.question?.let { question ->
-        PostingWindows(question, language, comments::changeText, comments::sendAnyway, comments::finishRules)
+        PostingWindows(question, interfaceLanguage(), comments::changeText, comments::sendAnyway, comments::finishRules)
     }
     reported?.let { ReportSheet(it, onClose = { reported = null }) }
 }
+
+/** The list, or what stands in its place. */
+@Composable
+private fun CommentsState(
+    state: ScreenState<CommentsPage>,
+    name: String,
+    acting: CommentActing,
+    comments: CommentsLoader,
+    onReport: (ReportedItem) -> Unit,
+) = ListPageState(state, name, comments.loader::tryAgain, { RowsSkeleton() }) { CommentRows(it, acting, comments, onReport) }
 
 /** What became of the last change, at the foot; screen readers read it out. */
 @Composable

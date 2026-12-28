@@ -11,5 +11,7 @@
   "recipeDone": "Ricetta finita",
   "guideDone": "Guida finita",
   "cookView": "Modalità cucina",
-  "moreForComment": "Altre opzioni per il commento di {{name}}"
+  "moreForComment": "Altre opzioni per il commento di {{name}}",
+  "note": "Nota",
+  "selectedText": "Testo selezionato"
 }

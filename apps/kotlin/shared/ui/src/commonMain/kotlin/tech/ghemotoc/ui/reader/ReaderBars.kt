@@ -42,6 +42,8 @@ import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.notes.ChapterNotes
+import tech.ghemotoc.ui.notes.ChosenWords
+import tech.ghemotoc.ui.passage.PassageActions
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__textButton
 import tech.ghemotoc.ui.resources.editions__readInList
@@ -53,7 +55,12 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** What the reader's buttons do. @property notes null where nobody can leave one, as for a visitor. */
+/**
+ * What the reader's buttons do.
+ *
+ * @property notes null where nobody can leave one, as for a visitor.
+ * @property passages what can be done with selected words.
+ */
 class ReaderActions(
     val openChapter: (String) -> Unit,
     val openText: () -> Unit,
@@ -65,15 +72,16 @@ class ReaderActions(
     val comments: CommentCounter,
     val openComments: () -> Unit,
     val notes: NoteActions? = null,
+    val passages: PassageActions = PassageActions(),
 )
 
 /**
  * The notes beside the text (S1-E16-36).
  *
  * @property counts the numbers.
- * @property open opens the notes of the part at an index, on one of its sentences or on the whole.
+ * @property open opens the notes of the part at an index, on some of its words or on the whole.
  */
-class NoteActions(val counts: ChapterNotes, val open: (index: Int, line: Int?) -> Unit)
+class NoteActions(val counts: ChapterNotes, val open: (index: Int, words: ChosenWords?) -> Unit)
 
 /** The button's two letters. They are a drawing of text sizes, not a word, so they stay the same in every language. */
 private const val TEXT_SIGN = "Aa"

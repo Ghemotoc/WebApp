@@ -2727,5 +2727,57 @@
     "total": 0,
     "has_more": false,
     "comments": []
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"notes\"}": {
+    "allowed": true,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"ends\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"last\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"latest\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"classic\"}": {
+    "allowed": true,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"historical\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-steps\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-end\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide-steps\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-cook\"}": {
+    "allowed": false,
+    "already_made": false
   }
 }

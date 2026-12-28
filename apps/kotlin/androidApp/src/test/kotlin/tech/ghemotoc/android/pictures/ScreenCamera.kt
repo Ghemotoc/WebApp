@@ -79,6 +79,9 @@ private const val LONG_WAY = 100_000f
 /** How often, and how many milliseconds apart, a control that isn't there yet is looked for. */
 private const val TRIES = 40
 private const val PAUSE_MILLIS = 50L
+
+/** Long enough for a press to count as a long one. */
+private const val PRESS_PAUSES = 14
 private val STEP: Duration = Duration.ofMillis(100)
 
 /** Longer than any page waits before it says that an answer takes long. */
@@ -105,6 +108,8 @@ enum class Device(val qualifiers: String) {
  * @property isAtFoot the page scrolled to its end before the taps.
  * @property taps the names of the controls to press before the picture, in order.
  * @property heldOn the words in a text to press for long, after the taps.
+ * @property heldUntil where the finger goes next, so that everything between is selected.
+ * @property tapsOnWords the controls to press once those words are selected.
  * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
  * @property testPage a page of shared parts instead of the app.
@@ -122,6 +127,8 @@ data class Shot(
     val isAtFoot: Boolean = false,
     val taps: List<String> = emptyList(),
     val heldOn: String? = null,
+    val heldUntil: String? = null,
+    val tapsOnWords: List<String> = emptyList(),
     val scrolledTo: String? = null,
     val isAfterAWait: Boolean = false,
     val testPage: TestPage? = null,
@@ -138,7 +145,8 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     if (shot.isAtFoot) app.scrollToFoot()
     // What came late made the page longer, so its foot is looked for again.
     shot.taps.forEach { words -> app.tapOn(words, whileWaiting = { if (shot.isAtFoot) app.scrollToFoot() }) }
-    shot.heldOn?.let { app.holdOn(it) }
+    shot.heldOn?.let { app.holdOn(it, shot.heldUntil) }
+    shot.tapsOnWords.forEach { app.tapOn(it) }
     shot.scrolledTo?.let { app.scrollTo(it) }
     if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
     if (shot.hasPhoto) app.waitForPhotos()
@@ -262,27 +270,38 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         measureParts()
     }
 
-    /** Keeps a finger on [words] in a text until a window opens. */
-    fun holdOn(words: String) {
+    /**
+     * Keeps a finger on [words] in a text until the word is selected.
+     *
+     * @param until words in the same text that the finger then moves to, or null.
+     */
+    fun holdOn(words: String, until: String?) {
         measureParts()
         waitFor({ textWith(words) != null })
         // A page that sizes itself by its bars stands where it should only the second time.
         measureParts()
         val text = checkNotNull(textWith(words)) { "No text with \"$words\"" }
-        val layouts = mutableListOf<TextLayoutResult>()
-        text.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
-        val layout = layouts.first()
-        val finger = layout.getBoundingBox(layout.layoutInput.text.indexOf(words)).center + text.positionInWindow
         val start = SystemClock.uptimeMillis()
-        // The finger leaves the page it came down on, whatever opened over it.
         val page = window
-        page.touch(MotionEvent.ACTION_DOWN, start, finger)
+        page.touch(MotionEvent.ACTION_DOWN, start, text.middleOf(words))
         // Compose times a press in real time, which the app's own clock doesn't move.
-        waitFor({ window !== page })
-        check(window !== page) { "A long press on \"$words\" opened nothing" }
-        page.touch(MotionEvent.ACTION_UP, start, finger)
+        repeat(PRESS_PAUSES) {
+            Thread.sleep(PAUSE_MILLIS)
+            letItSettle()
+        }
+        if (until != null) page.touch(MotionEvent.ACTION_MOVE, start, text.middleOf(until))
+        page.touch(MotionEvent.ACTION_UP, start, text.middleOf(until ?: words))
         letItSettle()
         measureParts()
+        check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
+    }
+
+    /** Where [words] stand on the screen. */
+    private fun SemanticsNode.middleOf(words: String): Offset {
+        val layouts = mutableListOf<TextLayoutResult>()
+        config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        val layout = layouts.first()
+        return layout.getBoundingBox(layout.layoutInput.text.indexOf(words)).center + positionInWindow
     }
 
     private fun View.touch(action: Int, start: Long, finger: Offset) {
@@ -291,9 +310,9 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         event.recycle()
     }
 
-    /** The text with [words], once it has more to offer than reading. */
+    /** The text with [words], once it, or the poem it is a line of, has more to offer than reading. */
     private fun textWith(words: String): SemanticsNode? = nodes.firstOrNull { node ->
-        SemanticsActions.CustomActions in node.config &&
+        generateSequence(node) { it.parent }.any { SemanticsActions.CustomActions in it.config } &&
             SemanticsActions.GetTextLayoutResult in node.config &&
             node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
     }

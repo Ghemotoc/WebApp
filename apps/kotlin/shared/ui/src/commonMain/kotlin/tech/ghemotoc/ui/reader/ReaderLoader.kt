@@ -29,6 +29,7 @@ import tech.ghemotoc.ui.comments.CommentCounter
 import tech.ghemotoc.ui.comments.CommentRepository
 import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.notes.NoteCounter
+import tech.ghemotoc.ui.passage.PassageSharing
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.story.GateQuestion
 import tech.ghemotoc.ui.story.GateStep
@@ -204,4 +205,7 @@ class ReaderViewModel(backend: GhemotocBackend, address: ReaderAddress) : ViewMo
 
     /** The numbers beside the paragraphs. */
     val notes = NoteCounter(viewModelScope, backend.calls, CommentedChapter(address.storySlug, address.chapterCode))
+
+    /** Whether the chapter's passages may be shared, and the links to them. */
+    val sharing = PassageSharing(viewModelScope, backend.calls, CommentedChapter(address.storySlug, address.chapterCode))
 }

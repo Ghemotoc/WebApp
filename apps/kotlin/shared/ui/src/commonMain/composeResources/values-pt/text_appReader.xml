@@ -18,4 +18,6 @@
     <string name="appReader__cookView">Modo cozinha</string>
     <!-- %1 = name -->
     <string name="appReader__moreForComment">Mais opções para o comentário de %1$s</string>
+    <string name="appReader__note">Nota</string>
+    <string name="appReader__selectedText">Texto selecionado</string>
 </resources>

@@ -53,10 +53,13 @@ data class PartNotes(val block: Int, val count: Int = 0, val isAnswered: Boolean
 class ChapterNotes(private val blocks: List<Int> = emptyList(), private val answer: NoteCountsAnswer = NoteCountsAnswer()) {
     private val counts = answer.paragraphs.associate { it.block to it.count }
 
+    /** The paragraph number of the part at [index], or null until it is known. A link to it needs no notes. */
+    fun blockAt(index: Int): Int? = blocks.getOrNull(index)
+
     /** The notes of the part at [index], or null where nobody can leave one. */
     fun at(index: Int): PartNotes? {
         if (!answer.isOn) return null
-        val block = blocks.getOrNull(index) ?: return null
+        val block = blockAt(index) ?: return null
         return PartNotes(block, counts[block] ?: 0, block in answer.answered, answer.parts.filter { it.block == block }.map { it.quote })
     }
 }

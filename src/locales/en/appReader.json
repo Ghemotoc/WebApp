@@ -11,5 +11,7 @@
   "recipeDone": "Recipe done",
   "guideDone": "Guide done",
   "cookView": "Cook view",
-  "moreForComment": "More for the comment by {{name}}"
+  "moreForComment": "More for the comment by {{name}}",
+  "note": "Note",
+  "selectedText": "Selected text"
 }
