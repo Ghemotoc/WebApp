@@ -29,15 +29,14 @@ fun playParts(parts: List<ChapterPart>): List<PlayPart> = parts.map { part ->
     val runs = (part as? ChapterPart.Paragraph)?.runs
     when {
         runs == null -> PlayPart.Other(part)
-        isDirection(runs) -> PlayPart.Direction(runs)
-        else -> speech(runs) ?: PlayPart.Other(part)
+        else -> speech(runs) ?: if (isDirection(runs)) PlayPart.Direction(runs) else PlayPart.Other(part)
     }
 }
 
-/** True when every word is italic and nothing else is said. */
+/** True when every word is italic, a character's bold name in it too ("Enter **Prospero**"). */
 private fun isDirection(runs: List<TextRun>): Boolean {
     val words = runs.filterIsInstance<TextRun.Words>().filter { it.text.isNotBlank() }
-    return words.isNotEmpty() && words.all { it.isItalic && !it.isBold }
+    return words.isNotEmpty() && words.all { it.isItalic }
 }
 
 /** The name and the line, or null when the paragraph is no speech. */

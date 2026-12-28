@@ -9,6 +9,7 @@
     ],
     "avatarRecipe": ["avatarRecipeSchema"],
     "chapter": ["chapterDraftSchema"],
+    "classicDownload": ["classicDownloadAnswerSchema"],
     "contact": ["pageContextSchema", "contactRequestSchema", "contactResponseSchema"],
     "embed": ["embedRequestSchema", "embedResponseSchema", "embedFailureSchema"],
     "layoutFields": ["recipeFieldsSchema", "howToFieldsSchema"],

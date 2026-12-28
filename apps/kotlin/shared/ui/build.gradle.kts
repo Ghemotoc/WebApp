@@ -53,6 +53,8 @@ kotlin {
             // itself, and the HTTP engines come with :shared:data.
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
+            // The files of downloaded classics: their bytes, compression and place on the phone (S1-E16-32).
+            implementation(libs.okio)
         }
         // The browser tab for Continue with Google and Apple (APPS-SOCIAL-1); iOS has its own sheet.
         androidMain.dependencies {
