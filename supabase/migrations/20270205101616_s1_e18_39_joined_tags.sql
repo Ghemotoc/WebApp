@@ -419,7 +419,7 @@ create or replace function public.data_export_tables()
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$
+AS $$
   values
     ('account_deletions', true, null),
     ('account_last_used', true, null),
@@ -533,7 +533,7 @@ AS $function$
     ('writing_days', true, null),
     ('writing_habits', true, null),
     ('writer_ranks', false, 'worked out from the person''s published chapters, which are in the export; the rank itself shows on the profile');
-$function$;
+$$;
 
 /* ---------- 4. Joining two tags ---------- */
 
