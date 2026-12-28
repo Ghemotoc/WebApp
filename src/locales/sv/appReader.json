@@ -10,5 +10,6 @@
   "placeInBook": "{{number}} av {{total}}",
   "recipeDone": "Receptet är läst",
   "guideDone": "Guiden är läst",
-  "cookView": "Matlagningsläge"
+  "cookView": "Matlagningsläge",
+  "moreForComment": "Mer för kommentaren av {{name}}"
 }

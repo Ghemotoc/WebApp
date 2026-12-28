@@ -10,5 +10,6 @@
   "placeInBook": "{{number}} von {{total}}",
   "recipeDone": "Rezept gelesen",
   "guideDone": "Anleitung gelesen",
-  "cookView": "Kochansicht"
+  "cookView": "Kochansicht",
+  "moreForComment": "Mehr zum Kommentar von {{name}}"
 }

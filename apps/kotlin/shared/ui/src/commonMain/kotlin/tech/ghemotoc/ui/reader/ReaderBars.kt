@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.comments.CommentCounter
 import tech.ghemotoc.ui.components.IconButtonBox
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
@@ -60,6 +61,8 @@ class ReaderActions(
     val share: () -> Unit,
     val report: () -> Unit,
     val like: (Boolean) -> Unit,
+    val comments: CommentCounter,
+    val openComments: () -> Unit,
 )
 
 /** The button's two letters. They are a drawing of text sizes, not a word, so they stay the same in every language. */

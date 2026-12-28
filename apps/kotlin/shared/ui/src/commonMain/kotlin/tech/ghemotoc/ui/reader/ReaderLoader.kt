@@ -25,6 +25,9 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.comments.CommentCounter
+import tech.ghemotoc.ui.comments.CommentRepository
+import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.story.GateQuestion
 import tech.ghemotoc.ui.story.GateStep
@@ -189,5 +192,12 @@ class ReaderViewModel(backend: GhemotocBackend, address: ReaderAddress) : ViewMo
         repository = ReaderRepository(backend.calls),
         gates = StoryPageRepository(backend.calls, VisitAnswers.current),
         readChapters = ReadChapters.shared,
+    )
+
+    /** The number on the chip at the chapter's end. */
+    val comments = CommentCounter(
+        viewModelScope,
+        CommentRepository(backend.calls),
+        CommentedChapter(address.storySlug, address.chapterCode),
     )
 }

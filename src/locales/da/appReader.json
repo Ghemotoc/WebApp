@@ -10,5 +10,6 @@
   "placeInBook": "{{number}} af {{total}}",
   "recipeDone": "Opskriften er læst",
   "guideDone": "Vejledningen er læst",
-  "cookView": "Køkkenvisning"
+  "cookView": "Køkkenvisning",
+  "moreForComment": "Mere for kommentaren fra {{name}}"
 }

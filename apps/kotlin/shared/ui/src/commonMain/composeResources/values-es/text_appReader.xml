@@ -16,4 +16,6 @@
     <string name="appReader__recipeDone">Fin de la receta</string>
     <string name="appReader__guideDone">Fin de la guía</string>
     <string name="appReader__cookView">Modo cocina</string>
+    <!-- %1 = name -->
+    <string name="appReader__moreForComment">Más opciones para el comentario de %1$s</string>
 </resources>

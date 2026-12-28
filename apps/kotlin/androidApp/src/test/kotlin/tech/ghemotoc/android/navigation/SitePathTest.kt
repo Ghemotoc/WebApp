@@ -19,8 +19,17 @@ class SitePathTest {
     }
 
     @Test
-    fun `a comment and a page the app doesn't have open on the website`() {
-        assertNull(routeForSitePath("/s/salt/abcd1234#comment-1"))
+    fun `a link to a comment opens the chapter's comments at it`() {
+        assertEquals(AppRoute.ChapterComments("salt", "abcd1234", "c1"), routeForSitePath("/s/salt/abcd1234#comment-c1"))
+        assertNull(routeForSitePath("/s/salt/abcd1234#comment-"))
+        assertNull(routeForSitePath("/s/salt#comment-c1"))
+        for (route in listOf(AppRoute.ChapterComments("salt", "abcd1234", "c1"), AppRoute.ChapterComments("salt", "abcd1234"))) {
+            assertEquals(route, AppRoute.fromKey(route.key))
+        }
+    }
+
+    @Test
+    fun `a page the app doesn't have opens on the website`() {
         assertNull(routeForSitePath("/settings#teacher-badge"))
         assertNull(routeForSitePath("/spaces/class-7b/settings"))
         assertNull(routeForSitePath("/spaces/new"))

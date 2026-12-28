@@ -9056,5 +9056,32 @@
                 }
             ]
         }
-    ]
+    ],
+    "chapter_comments {\"chapter_code\":\"smp00101\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 0,
+        "has_more": false,
+        "comments": []
+    },
+    "chapter_comments {\"chapter_code\":\"smp00701\",\"oldest_first\":false,\"story_slug\":\"sample-7\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 0,
+        "has_more": false,
+        "comments": []
+    },
+    "chapter_comments {\"chapter_code\":\"smp00901\",\"oldest_first\":false,\"story_slug\":\"sample-9\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 0,
+        "has_more": false,
+        "comments": []
+    }
 }

@@ -16,4 +16,6 @@
     <string name="appReader__recipeDone">Rezept gelesen</string>
     <string name="appReader__guideDone">Anleitung gelesen</string>
     <string name="appReader__cookView">Kochansicht</string>
+    <!-- %1 = name -->
+    <string name="appReader__moreForComment">Mehr zum Kommentar von %1$s</string>
 </resources>

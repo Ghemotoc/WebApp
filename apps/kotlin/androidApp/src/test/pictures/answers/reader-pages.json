@@ -2021,5 +2021,342 @@
     "grace_until": null,
     "parent_email": null,
     "needs_consent": false
-  }
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"classic\"}": {
+    "comments_enabled": false,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"ends\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 8,
+    "has_more": true,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000001",
+        "author": {
+          "handle": "mara",
+          "display_name": "Mara"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "The salt keeping the note is the best line in the book. I read it *twice* on the train.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": [
+          {
+            "id": "00000000-0000-4000-9700-000000000002",
+            "author": {
+              "handle": "adult_writer",
+              "display_name": "Lia Scrie"
+            },
+            "is_writer": true,
+            "is_mine": false,
+            "created_at": "2026-12-23T09:00:00+00:00",
+            "is_spoiler": false,
+            "state": "live",
+            "body": "Thank you! It was almost cut.",
+            "can_delete": false,
+            "reactions": {
+              "counts": {
+                "heart": 1
+              },
+              "mine": null
+            },
+            "downvoted_by_me": false,
+            "paragraph": null,
+            "quote": null,
+            "replies": []
+          },
+          {
+            "id": "00000000-0000-4000-9700-000000000003",
+            "author": {
+              "handle": "teacher",
+              "display_name": "Ana Dascăl"
+            },
+            "is_writer": false,
+            "is_mine": true,
+            "created_at": "2026-12-23T10:00:00+00:00",
+            "is_spoiler": false,
+            "state": "live",
+            "body": "I am glad it stayed.",
+            "can_delete": true,
+            "reactions": {
+              "counts": {},
+              "mine": null
+            },
+            "downvoted_by_me": false,
+            "paragraph": null,
+            "quote": null,
+            "replies": []
+          }
+        ]
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000004",
+        "author": {
+          "handle": "teodor.reads",
+          "display_name": null
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-22T18:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "Why does he close the hymnbook before the last verse?",
+        "can_delete": false,
+        "reactions": {
+          "counts": {},
+          "mine": null
+        },
+        "downvoted_by_me": false,
+        "paragraph": 1,
+        "quote": {
+          "text": "Petru closed the hymnbook."
+        },
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000005",
+        "author": {
+          "handle": "mara",
+          "display_name": "Mara"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-21T18:00:00+00:00",
+        "is_spoiler": true,
+        "state": "live",
+        "body": "Petru knew all along.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {},
+          "mine": null
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000006",
+        "author": {
+          "handle": "teodor.reads",
+          "display_name": null
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-20T18:00:00+00:00",
+        "is_spoiler": false,
+        "state": "deleted",
+        "body": null,
+        "can_delete": false,
+        "reactions": {
+          "counts": {},
+          "mine": null
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": [
+          {
+            "id": "00000000-0000-4000-9700-000000000007",
+            "author": {
+              "handle": "mara",
+              "display_name": "Mara"
+            },
+            "is_writer": false,
+            "is_mine": false,
+            "created_at": "2026-12-20T19:00:00+00:00",
+            "is_spoiler": false,
+            "state": "live",
+            "body": "I thought so too.",
+            "can_delete": false,
+            "reactions": {
+              "counts": {},
+              "mine": null
+            },
+            "downvoted_by_me": false,
+            "paragraph": null,
+            "quote": null,
+            "replies": []
+          }
+        ]
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000008",
+        "author": {
+          "handle": "teodor.reads",
+          "display_name": null
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-19T18:00:00+00:00",
+        "is_spoiler": false,
+        "state": "removed",
+        "body": null,
+        "can_delete": false,
+        "reactions": {
+          "counts": {},
+          "mine": null
+        },
+        "downvoted_by_me": false,
+        "paragraph": "earlier",
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"guide\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"guide-steps\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"historical\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"last\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": "2026-12-30T17:00:00+00:00",
+    "can_resume_comments": true,
+    "total": 1,
+    "has_more": false,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000009",
+        "author": {
+          "handle": "teodor.reads",
+          "display_name": null
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-19T18:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "A strong end.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {},
+          "mine": null
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"latest\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"missing\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"recipe\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"recipe-cook\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"recipe-end\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"recipe-steps\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"translated\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 0,
+    "has_more": false,
+    "comments": []
+  },
+  "settings?key,value": [
+    {
+      "key": "comment_max_characters",
+      "value": 3000
+    },
+    {
+      "key": "paragraph_comment_max_characters",
+      "value": 500
+    }
+  ]
 }

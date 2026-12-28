@@ -10,5 +10,6 @@
   "placeInBook": "{{number}} di {{total}}",
   "recipeDone": "Ricetta finita",
   "guideDone": "Guida finita",
-  "cookView": "Modalità cucina"
+  "cookView": "Modalità cucina",
+  "moreForComment": "Altre opzioni per il commento di {{name}}"
 }

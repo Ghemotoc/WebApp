@@ -16,4 +16,6 @@
     <string name="appReader__recipeDone">Rețetă gata</string>
     <string name="appReader__guideDone">Ghid gata</string>
     <string name="appReader__cookView">Mod de gătit</string>
+    <!-- %1 = name -->
+    <string name="appReader__moreForComment">Mai multe pentru comentariul de la %1$s</string>
 </resources>

@@ -144,6 +144,24 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
+        ) + commentShots()
+    }
+
+    /** A chapter's comments: many, none, paused and off (answers/reader-pages.json). */
+    private fun commentShots(): List<Shot> {
+        fun commentsOf(story: String) = AppRoute.ChapterComments(story, "rdr1")
+        val many = Shot("comments", route = commentsOf("ends"))
+        return listOf(
+            many,
+            many.copy(name = "comments-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            many.copy(name = "comments-night", device = Device.PhoneNight),
+            many.copy(name = "comments-tablet", device = Device.Tablet),
+            many.copy(name = "comments-menu", taps = listOf("More for the comment by Mara")),
+            many.copy(name = "comments-reactions", taps = listOf("Add a reaction")),
+            many.copy(name = "comments-reply", taps = listOf("Reply to Mara")),
+            Shot("comments-none", route = commentsOf("latest")),
+            Shot("comments-paused", route = commentsOf("last")),
+            Shot("comments-off", route = commentsOf("classic")),
         )
     }
 
