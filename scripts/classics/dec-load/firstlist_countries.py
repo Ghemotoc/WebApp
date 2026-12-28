@@ -8,9 +8,8 @@ year given:
   Mexico's): death + 101.  Cote d'Ivoire: death + 100.
 - Spain, Colombia, Guinea and Equatorial Guinea: death + 81.  Guatemala, Honduras, Saint Vincent
   and the Grenadines and Samoa: death + 76.
-- France and its overseas territories: death + 71, plus the war extensions for works published
-  before them (6 years 152 days for the First World War, before 1921; 8 years 120 days for the
-  Second, before 1948).
+- France and its overseas territories: death + 71, without war years (Laura, 28 Dec 2026: the
+  Cour de cassation, 27 Feb 2007, held them absorbed by the 70 years).
 - The US and its territories: publication + 96 (95 years from publication) for works
   published 1927 or later; earlier works are free there.
 - Every other life + 70 country (prepare.LIFE_PLUS_70): death + 71. Japan and South Korea
@@ -87,17 +86,18 @@ RULES = load_rules()
 def free_years(death, published):
     """{country: first free year} for one death year and first publication.
     The table's term for every country, with the rules Laura keeps in the script: France and its
-    territories add the war years; the US and its territories count 95 years from a printing in
+    territories count life + 70 without war years (28 Dec 2026); the US and its territories count 95 years from a printing in
     1927 or later; Japan (1967), South Korea (1962) and Canada (1971) did not bring back works
     already free; Jamaica's 95 years cover only authors who died in 1962 or later."""
-    extension = (6 + 152 / 365 if published < 1921 else 0) + (8 + 120 / 365 if published < 1948 else 0)
     years = {}
     for code in ALL_COUNTRIES:
         term = RULES[code]
         if code in US_AND_TERRITORIES:
             years[code] = published + 96 if published >= 1927 else 0
         elif code in FRANCE:
-            years[code] = int(death + term + 1 + extension + 0.999)  # the 1 January after the extension ends
+            # No war years (Laura, 28 Dec 2026 04:35 UTC): the Cour de cassation (27 Feb 2007) held them
+            # absorbed by the 70 years, so France and its territories count life + 70 like the rest.
+            years[code] = death + term + 1
         elif code == "JP":
             years[code] = death + 51 if death <= 1967 else death + term + 1
         elif code == "KR":

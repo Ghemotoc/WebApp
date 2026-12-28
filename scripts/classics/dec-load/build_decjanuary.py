@@ -98,6 +98,9 @@ def main():
         if us_free:
             hidden = [code for code in hidden if code not in fc.US_AND_TERRITORIES]
         hidden = sorted(set(hidden) | set(EXTRA_HIDDEN.get(work_id, [])))
+        # France blocks there today stay until Laura's war-year list is answered (28 Dec 2026 04:35 UTC)
+        france_kept = sorted(set(work.get("hidden_in_countries") or []) & set(fc.FRANCE) - set(hidden))
+        hidden = sorted(set(hidden) | set(france_kept))
         years = {}
         for death in deaths:
             for code, year in fc.free_years(death, published).items():
@@ -106,6 +109,8 @@ def main():
         for code in hidden:
             if code in EXTRA_HIDDEN.get(work_id, []) and years[code] <= DAY.year:
                 continue
+            if code in france_kept:
+                continue
             by_year.setdefault(years[code], []).append(code)
         free_from = "; ".join(f"{year}: {' '.join(sorted(c))}" for year, c in sorted(by_year.items()))
         if work_id in BASE:
@@ -113,6 +118,8 @@ def main():
         else:
             row = {key: work[key] for key in ("id", "title", "author", "author_died", "language", "source_url")}
         row.update(details_only=True, flags_only=True, chapters=[], hidden_in_countries=hidden, free_from=free_from)
+        if france_kept:
+            row["free_from"] += f"; held for Laura's war-year list: {' '.join(france_kept)}"
         if work_id in EXTRA_HIDDEN:
             row["free_from"] += f"; held by the safety lead's list: {' '.join(EXTRA_HIDDEN[work_id])}"
         if work_id in RIGHTS_NOTE:
