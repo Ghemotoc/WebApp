@@ -19,7 +19,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(94);
+select plan(96);
 
 create function pg_temp.member(suffix text) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000000000' || suffix)::uuid;
@@ -93,6 +93,15 @@ select pg_temp.as_owner();
 update public.feature_flags set is_enabled = true where key = 'first_readers';
 select pg_temp.sign_in('01');
 select is(public.first_readers_page('fr71200a') ->> 'problem', null, 'a draft can be shared once the switch is on');
+select is(public.first_readers_page('fr71200b') -> 'chapter' ->> 'kind_number', '2',
+  'a draft has the number its writer sees in the editor, although nothing is published');
+select pg_temp.as_owner();
+update public.chapters set kind = 'prologue' where code = 'fr71200a';
+select pg_temp.sign_in('01');
+select is(public.first_readers_page('fr71200b') -> 'chapter' ->> 'kind_number', '1', 'a prologue doesn''t count as a chapter');
+select pg_temp.as_owner();
+update public.chapters set kind = 'chapter' where code = 'fr71200a';
+select pg_temp.sign_in('01');
 select is(public.first_readers_page('fr71200c') ->> 'problem', 'empty', 'a chapter with only a picture has nothing to share');
 select is(public.first_readers_page('fr71200d') ->> 'problem', 'layout', 'a recipe can''t be shared yet');
 select pg_temp.sign_in('05');

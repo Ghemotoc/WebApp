@@ -968,6 +968,17 @@ const writeRoutes: RouteObject[] = [
       return { Component: StorySettingsPage };
     },
   },
+  // A draft chapter for up to five people before it is published (S1-E3-24); while the
+  // first_readers switch is off the page says that there is no such chapter.
+  {
+    path: '/write/s/:storySlug/c/:chapterCode/first-readers',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { FirstReadersPage } =
+        await import('@/features/first-readers/components/FirstReadersPage');
+      return { Component: FirstReadersPage };
+    },
+  },
   // One story in several languages (TRANSLATE-1c; Robert, 16 Nov 2026): the story's languages,
   // one language's chapter list, and one chapter translated side by side with its original.
   {

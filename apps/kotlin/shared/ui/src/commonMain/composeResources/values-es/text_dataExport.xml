@@ -249,8 +249,8 @@
     <string name="dataExport__guide__tables__conversations">Los chats privados que empezaste.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Peticiones del equipo de moderación para cambiar una firma o el aspecto del perfil.</string>
     <string name="dataExport__guide__tables__finished_thanks">Notas de agradecimiento enviadas al terminar una historia.</string>
-    <string name="dataExport__guide__tables__first_reader_copies">Capítulos compartidos con lectores de prueba, tal como estaban ese día, con las preguntas.</string>
-    <string name="dataExport__guide__tables__first_readers">Lectores de prueba: personas con quienes compartiste un capítulo y capítulos que compartieron contigo.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Capítulos compartidos con primeros lectores, tal como estaban ese día, con las preguntas.</string>
+    <string name="dataExport__guide__tables__first_readers">Primeros lectores: personas con quienes compartiste un capítulo y capítulos que compartieron contigo.</string>
     <string name="dataExport__guide__tables__first_reader_answers">Respuestas que enviaste sobre capítulos compartidos contigo.</string>
     <string name="dataExport__guide__tables__follows_stories">Las historias que sigues.</string>
     <string name="dataExport__guide__tables__follows_series">Las series que sigues.</string>

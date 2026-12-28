@@ -2462,6 +2462,7 @@ export type Database = {
           chapter_gate_outcome: string | null;
           chapter_own_rating_shown: Database['public']['Enums']['story_rating'] | null;
           chapter_publish_now: undefined | null;
+          first_reader_chapter_place: Json | null;
           first_reader_draft: {
             body: string;
             chapter_title: string;
@@ -2474,6 +2475,7 @@ export type Database = {
             story_title: string;
           } | null;
           first_reader_share_problem: string | null;
+          first_reader_suggestions: Json | null;
           is_adult_chapter_refused: boolean | null;
           mark_chapter_last: undefined | null;
         };
@@ -2481,8 +2483,10 @@ export type Database = {
           | 'chapter_gate_outcome'
           | 'chapter_own_rating_shown'
           | 'chapter_publish_now'
+          | 'first_reader_chapter_place'
           | 'first_reader_draft'
           | 'first_reader_share_problem'
+          | 'first_reader_suggestions'
           | 'is_adult_chapter_refused'
           | 'mark_chapter_last';
         Insert: {
@@ -14151,7 +14155,6 @@ export type Database = {
             Database['public']['Tables']['chapters']['ComputedFields']
           >;
           handles: string[];
-          rating: Database['public']['Enums']['story_rating'];
         };
         Returns: undefined;
       };
@@ -18857,11 +18860,7 @@ export type Database = {
       first_reader_answers_are_held: { Args: { answers_id: string }; Returns: boolean };
       first_reader_answers_received: { Args: { answers_id: string }; Returns: Json };
       first_reader_candidate: {
-        Args: {
-          rating: Database['public']['Enums']['story_rating'];
-          target_chapter_id: string;
-          wanted_handle: string;
-        };
+        Args: { target_chapter_id: string; wanted_handle: string };
         Returns: {
           adults_may_message: boolean;
           age_check_method: Database['public']['Enums']['age_check_method'] | null;
@@ -18986,6 +18985,15 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      first_reader_chapter_place: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
       first_reader_copy_json: {
         Args: {
           copy: Omit<
@@ -19059,7 +19067,6 @@ export type Database = {
       };
       first_reader_suggestions: {
         Args: {
-          rating: Database['public']['Enums']['story_rating'];
           target: Omit<
             Database['public']['Tables']['chapters']['Row'],
             Database['public']['Tables']['chapters']['ComputedFields']

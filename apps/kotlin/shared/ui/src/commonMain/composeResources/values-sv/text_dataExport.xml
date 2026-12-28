@@ -182,7 +182,7 @@
     <string name="dataExport__epub__book__about__heading">Om skribenten</string>
     <!-- %1 = name -->
     <string name="dataExport__epub__book__about__linkLine">Mer av %1$s:</string>
-    <string name="dataExport__epub__sampleHeading">En EPUB med smakprov för testläsare</string>
+    <string name="dataExport__epub__sampleHeading">En EPUB med smakprov för förstaläsare</string>
     <string name="dataExport__epub__sampleIntro">En e-bok med bara de ikryssade kapitlen, märkt som smakprov. Bara publicerade kapitel.</string>
     <string name="dataExport__epub__sampleOpen">Skapa en EPUB med smakprov</string>
     <!-- %1 = title -->
@@ -245,8 +245,8 @@
     <string name="dataExport__guide__tables__conversations">De privata chattar du har startat.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Moderatorers begäran om att ändra en signatur eller profilens utseende.</string>
     <string name="dataExport__guide__tables__finished_thanks">Tack du har skickat när du läst klart en berättelse.</string>
-    <string name="dataExport__guide__tables__first_reader_copies">Kapitel som delats med testläsare, som de såg ut den dagen, med frågorna.</string>
-    <string name="dataExport__guide__tables__first_readers">Testläsare: personer du har delat ett kapitel med, och kapitel som delats med dig.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Kapitel som delats med förstaläsare, som de såg ut den dagen, med frågorna.</string>
+    <string name="dataExport__guide__tables__first_readers">Förstaläsare: personer du har delat ett kapitel med, och kapitel som delats med dig.</string>
     <string name="dataExport__guide__tables__first_reader_answers">Svar du har skickat om kapitel som delats med dig.</string>
     <string name="dataExport__guide__tables__follows_stories">Berättelserna du följer.</string>
     <string name="dataExport__guide__tables__follows_series">Serierna du följer.</string>

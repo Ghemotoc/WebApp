@@ -3012,9 +3012,7 @@ begin
     raise exception 'Share the chapter first.' using errcode = 'check_violation', hint = 'first_readers:not_shared';
   end if;
   perform public.close_parted_first_readers(chapter.id);
-  -- The higher of the copy's rating and today's.
-  perform public.add_first_reader_rows(chapter,
-    greatest(copy.rating, (select draft.rating from public.first_reader_draft(chapter) as draft)), array[wanted_handle]);
+  perform public.add_first_reader_rows(chapter, array[wanted_handle]);
   return public.first_readers_page(chapter_code);
 end;
 $$;
@@ -3172,7 +3170,7 @@ COMMENT ON CONSTRAINT "chapters_draft_title_length" ON "public"."chapters" IS 'A
 
 
 
-CREATE OR REPLACE FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "handles" "text"[]) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -3190,7 +3188,7 @@ begin
       select 1 from public.first_readers as readers join public.profile_for_handle(handle) as listed on listed.id = readers.reader_user_id
       where readers.chapter_id = chapter.id and readers.removed_at is null and readers.closed_at is null);
     -- Step 2: the check when a person is added.
-    person := public.first_reader_candidate(chapter.id, rating, handle);
+    person := public.first_reader_candidate(chapter.id, handle);
     if person.id is null then
       raise exception 'This person can''t be added.' using errcode = 'check_violation',
         hint = 'first_readers:cannot_add:' || btrim(handle, ' @');
@@ -3205,21 +3203,24 @@ begin
       raise exception 'At most 20 new people a day.' using errcode = 'program_limit_exceeded', hint = 'first_readers:daily';
     end if;
     -- Step 4: the row and its notification.
-    insert into public.first_readers (user_id, reader_user_id, story_id, chapter_id, agreed_at)
-    values (writer_id, person.id, chapter.story_id, chapter.id,
-      case when exists (select 1 from public.follows_users
-                        where follows_users.user_id = person.id and follows_users.followed_user_id = writer_id) then now() end)
-    returning * into added;
+    insert into public.first_readers (user_id, reader_user_id, story_id, chapter_id)
+    values (writer_id, person.id, chapter.story_id, chapter.id) returning * into added;
+    -- A follower has agreed already, unless the chapter is shut for them.
+    if public.first_reader_access(added) = 'ok' and exists (
+        select 1 from public.follows_users
+        where follows_users.user_id = person.id and follows_users.followed_user_id = writer_id) then
+      update public.first_readers set agreed_at = now() where first_readers.id = added.id;
+    end if;
     perform public.notify_first_reader(added);
   end loop;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) OWNER TO "postgres";
+ALTER FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "handles" "text"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) IS 'Internal: adds first readers to a chapter, with the check and the limits (S1-E3-24).';
+COMMENT ON FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "handles" "text"[]) IS 'Internal: adds first readers to a chapter, with the check and the limits (S1-E3-24).';
 
 
 
@@ -36761,7 +36762,9 @@ CREATE OR REPLACE FUNCTION "public"."export_first_readers_of"("owner_id" "uuid")
     where readers.user_id = owner_id
     union all
     select readers.created_at, jsonb_build_object('role', 'reader', 'writer_handle', people.handle,
-      'story_title', (select (public.story_as_shown(stories)).title from public.stories where stories.id = readers.story_id),
+      -- The title only when they agreed or could: it never opened for someone too young for it.
+      'story_title', case when readers.agreed_at is not null or public.first_reader_access(readers) = 'ok' then
+        (select (public.story_as_shown(stories)).title from public.stories where stories.id = readers.story_id) end,
       'created_at', readers.created_at, 'agreed_at', readers.agreed_at, 'declined_at', readers.declined_at,
       'answered_at', readers.answered_at)
     from public.first_readers as readers join public.profiles as people on people.id = readers.user_id
@@ -37991,7 +37994,7 @@ COMMENT ON FUNCTION "public"."first_reader_answers_received"("answers_id" "uuid"
 
 
 
-CREATE OR REPLACE FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") RETURNS "public"."profiles"
+CREATE OR REPLACE FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "wanted_handle" "text") RETURNS "public"."profiles"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -38003,7 +38006,6 @@ begin
   if person.id is null
      or public.account_state(person.id) <> 'active'
      or not public.can_message(writer_id, person.id)
-     or not public.rating_allows_person(person.id, rating)
      or exists (select 1 from public.first_readers as readers
                 where readers.chapter_id = target_chapter_id and readers.reader_user_id = person.id
                   and (readers.declined_at is not null or readers.closed_at is not null)) then
@@ -38014,10 +38016,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "wanted_handle" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") IS 'Internal: the person a writer may add as a first reader, or null without a reason (S1-E3-24).';
+COMMENT ON FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "wanted_handle" "text") IS 'Internal: the person a writer may add as a first reader, or null without a reason (S1-E3-24).';
 
 
 
@@ -38059,6 +38061,27 @@ ALTER FUNCTION "public"."first_reader_chapter"("chapter_code" "text") OWNER TO "
 
 
 COMMENT ON FUNCTION "public"."first_reader_chapter"("chapter_code" "text") IS 'Internal: the caller''s own draft, locked and ready to share, or an error with its reason (S1-E3-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_reader_chapter_place"("chapter" "public"."chapters") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('position', originals.position, 'kind', originals.kind,
+    'kind_number', case when originals.kind = 'chapter' then
+      (select count(*) from public.chapters as earlier
+       where earlier.story_id = originals.story_id and earlier.deleted_at is null
+         and earlier.kind = 'chapter' and earlier.position <= originals.position) end)
+  from public.chapters as originals
+  where originals.id = coalesce(chapter.translation_of_chapter_id, chapter.id);
+$$;
+
+
+ALTER FUNCTION "public"."first_reader_chapter_place"("chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_reader_chapter_place"("chapter" "public"."chapters") IS 'Internal: a draft chapter''s kind and number as its writer sees them (S1-E3-24).';
 
 
 
@@ -38417,8 +38440,7 @@ declare
   chapter public.chapters := public.first_reader_chapter(chapter_code);
   person public.profiles;
 begin
-  person := public.first_reader_candidate(chapter.id,
-    (select draft.rating from public.first_reader_draft(chapter) as draft), wanted_handle);
+  person := public.first_reader_candidate(chapter.id, wanted_handle);
   if person.id is null then
     return null;
   end if;
@@ -38501,7 +38523,7 @@ COMMENT ON FUNCTION "public"."first_reader_share_problem"("target" "public"."cha
 
 
 
-CREATE OR REPLACE FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -38523,15 +38545,15 @@ CREATE OR REPLACE FUNCTION "public"."first_reader_suggestions"("target" "public"
   select coalesce(jsonb_agg(jsonb_build_object('handle', found.handle, 'display_name', found.display_name,
       'follows', found.follows) order by found.follows desc, lower(found.display_name), found.handle), '[]')
   from (select allowed.handle, public.display_name(allowed.handle, allowed.pen_name) as display_name, known.follows
-        from known cross join lateral public.first_reader_candidate(target.id, rating, known.handle) as allowed
+        from known cross join lateral public.first_reader_candidate(target.id, known.handle) as allowed
         where allowed.id is not null limit 20) as found;
 $$;
 
 
-ALTER FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") OWNER TO "postgres";
+ALTER FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") IS 'Internal: people a writer may add as first readers (S1-E3-24).';
+COMMENT ON FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters") IS 'Internal: people a writer may add as first readers (S1-E3-24).';
 
 
 
@@ -38601,8 +38623,10 @@ begin
   return jsonb_build_object(
     'problem', problem,
     'limit', 5,
-    'chapter', jsonb_build_object('code', chapter.code, 'title', chapter.draft_title, 'position', chapter.position)
-      || coalesce(public.chapter_kind_place_json(chapter.id), '{}'),
+    -- The rating that readers would get, so the writer can confirm it before sharing (Nora).
+    'rating', draft.rating,
+    'chapter', jsonb_build_object('code', chapter.code, 'title', chapter.draft_title)
+      || public.first_reader_chapter_place(chapter),
     'story', (select jsonb_build_object('slug', stories.slug, 'title', stories.title) from public.stories
               where stories.id = chapter.story_id),
     'shared_at', copy.created_at,
@@ -38611,7 +38635,7 @@ begin
         is distinct from (draft.body, draft.chapter_title, draft.story_title, draft.rating, draft.layout, draft.poem_alignment),
     'questions', to_jsonb(copy.questions),
     'people', public.first_reader_people(chapter.id),
-    'suggestions', case when problem is null then public.first_reader_suggestions(chapter, draft.rating) else '[]'::jsonb end);
+    'suggestions', case when problem is null then public.first_reader_suggestions(chapter) else '[]'::jsonb end);
 end;
 $$;
 
@@ -49526,7 +49550,7 @@ begin
   insert into public.first_reader_copies (user_id, story_id, chapter_id, story_title, chapter_title, chapter_place,
     language_code, body, pictures_left_out, layout, poem_alignment, show_line_numbers, rating, questions)
   select chapter.user_id, chapter.story_id, chapter.id, draft.story_title, draft.chapter_title,
-    jsonb_build_object('position', chapter.position) || coalesce(public.chapter_kind_place_json(chapter.id), '{}'),
+    public.first_reader_chapter_place(chapter),
     draft.language_code, draft.body, draft.pictures_left_out, draft.layout, draft.poem_alignment,
     draft.show_line_numbers, draft.rating, questions
   from public.first_reader_draft(chapter) as draft
@@ -65697,7 +65721,8 @@ begin
     -- S1-E3-24: a draft that readers got before it was published, and an answer to one of its questions.
     when 'shared_draft' then
       -- With its rating, the day and how many people have it, which the case page shows nowhere else.
-      select format('Shared draft: chapter %s of %s, rated %s, shared on %s with %s', copies.chapter_place ->> 'position',
+      select format('Shared draft: chapter %s of %s, rated %s, shared on %s with %s',
+          coalesce(copies.chapter_place ->> 'kind_number', copies.chapter_place ->> 'kind'),
           copies.story_title, copies.rating, to_char(copies.created_at at time zone 'Europe/Bucharest', 'YYYY-MM-DD'),
           case when people.total = 1 then '1 person' else people.total || ' people' end)
         into summary
@@ -65705,7 +65730,8 @@ begin
       cross join lateral (select public.shared_draft_people_count(copies) as total) as people
       where copies.id = item_id;
     when 'first_reader_answer' then
-      select format('Answer about chapter %s of %s: %s', answers.chapter_place ->> 'position', answers.story_title,
+      select format('Answer about chapter %s of %s: %s',
+          coalesce(answers.chapter_place ->> 'kind_number', answers.chapter_place ->> 'kind'), answers.story_title,
           case when char_length(answers.body) > 80 then left(answers.body, 80) || '…' else answers.body end)
         into summary from public.first_reader_answers as answers where answers.id = item_id;
   end case;
@@ -74272,7 +74298,7 @@ begin
     perform public.notify_first_reader(reader);
   end loop;
   -- Step 3: the new people.
-  perform public.add_first_reader_rows(chapter, copy.rating, people);
+  perform public.add_first_reader_rows(chapter, people);
   if not exists (select 1 from public.first_readers as readers
                  where readers.chapter_id = chapter.id and readers.removed_at is null and readers.closed_at is null) then
     raise exception 'Add at least one person.' using errcode = 'check_violation', hint = 'first_readers:nobody';
@@ -103526,7 +103552,7 @@ GRANT SELECT ON TABLE "public"."chapters" TO "authenticated";
 
 
 
-REVOKE ALL ON FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "rating" "public"."story_rating", "handles" "text"[]) FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."add_first_reader_rows"("chapter" "public"."chapters", "handles" "text"[]) FROM PUBLIC;
 
 
 
@@ -108240,11 +108266,15 @@ GRANT ALL ON FUNCTION "public"."first_reader_answers_received"("answers_id" "uui
 
 
 
-REVOKE ALL ON FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "rating" "public"."story_rating", "wanted_handle" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."first_reader_candidate"("target_chapter_id" "uuid", "wanted_handle" "text") FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."first_reader_chapter"("chapter_code" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_reader_chapter_place"("chapter" "public"."chapters") FROM PUBLIC;
 
 
 
@@ -108308,7 +108338,7 @@ REVOKE ALL ON FUNCTION "public"."first_reader_share_problem"("target" "public"."
 
 
 
-REVOKE ALL ON FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters", "rating" "public"."story_rating") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."first_reader_suggestions"("target" "public"."chapters") FROM PUBLIC;
 
 
 

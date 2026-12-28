@@ -44,7 +44,7 @@ create table public.first_reader_copies (
   chapter_id uuid not null,
   story_title text not null,
   chapter_title text not null default '',
-  -- Which chapter it was: position, kind, kind_number and last_kind_number (chapter_kind_place_json()).
+  -- Which chapter it was: position, kind and kind_number (first_reader_chapter_place()).
   chapter_place jsonb not null,
   language_code text not null,
   -- The text without pictures, videos and link addresses (first_reader_text()).
@@ -215,7 +215,7 @@ revoke all on function public.first_reader_text(text) from public, anon, authent
  * Whether a person is old enough for a rating.
  * Inputs: the person and the rating. rating_allows() asks the same about the caller; this one works for
  *   someone else, so it reads the country of the account, not of the connection.
- * Where it fits: first_reader_access() and first_reader_candidate().
+ * Where it fits: first_reader_access().
  */
 create or replace function public.rating_allows_person(person_id uuid, wanted public.story_rating)
 returns boolean
@@ -491,13 +491,14 @@ revoke all on function public.first_reader_answer_state(public.first_reader_answ
 
 /**
  * The person behind a typed username, when this writer may share this chapter with them.
- * Inputs: the chapter, its rating and the username. The caller is the writer.
- * Returns: the profile, or null. One answer for "no such person", "not allowed", "too young",
- *   "account not active", "said No thanks" and "left", so it never tells which (Vera and Nora).
+ * Inputs: the chapter and the username. The caller is the writer.
+ * Returns: the profile, or null. One answer for "no such person", "not allowed", "account not active",
+ *   "said No thanks" and "left", so it never tells which (Vera and Nora).
+ * The rating isn't asked here: a writer could compare two drafts and learn an age group (Nora and Vera,
+ *   28 Dec 2026). first_reader_access() asks it each time the chapter would open.
  * Where it fits: first_reader_person(), the suggestions and add_first_reader_rows().
  */
-create or replace function public.first_reader_candidate(
-  target_chapter_id uuid, rating public.story_rating, wanted_handle text)
+create or replace function public.first_reader_candidate(target_chapter_id uuid, wanted_handle text)
 returns public.profiles
 language plpgsql
 stable
@@ -512,7 +513,6 @@ begin
   if person.id is null
      or public.account_state(person.id) <> 'active'
      or not public.can_message(writer_id, person.id)
-     or not public.rating_allows_person(person.id, rating)
      or exists (select 1 from public.first_readers as readers
                 where readers.chapter_id = target_chapter_id and readers.reader_user_id = person.id
                   and (readers.declined_at is not null or readers.closed_at is not null)) then
@@ -521,9 +521,9 @@ begin
   return person;
 end;
 $$;
-comment on function public.first_reader_candidate(uuid, public.story_rating, text) is
+comment on function public.first_reader_candidate(uuid, text) is
   'Internal: the person a writer may add as a first reader, or null without a reason (S1-E3-24).';
-revoke all on function public.first_reader_candidate(uuid, public.story_rating, text) from public, anon, authenticated;
+revoke all on function public.first_reader_candidate(uuid, text) from public, anon, authenticated;
 
 /**
  * The writer's own draft, ready to share.
@@ -626,13 +626,16 @@ revoke all on function public.notify_first_reader(public.first_readers) from pub
 
 /**
  * Adds people to a shared chapter.
- * Inputs: the chapter, its rating and the usernames; people who are listed already are passed over.
+ * Inputs: the chapter, whose copy is saved already, and the usernames; people who are listed already are
+ *   passed over.
  * Rules: at most 5 people at a time and 20 new ones a day for a writer (Nora). Someone who follows the
  *   writer has agreed already, as with messages; anyone else is asked first (Vera).
+ * Someone who is too young for the rating is added like anybody else, and the writer isn't told. For them
+ *   nothing appears: the chapter stays shut, the notification hidden and agreed_at empty, so they can't
+ *   report a copy they never had (Nora, 28 Dec 2026).
  * Errors: check_violation with the hint 'first_readers:cannot_add:<username>', ':full' or ':daily'.
  */
-create or replace function public.add_first_reader_rows(
-  chapter public.chapters, rating public.story_rating, handles text[])
+create or replace function public.add_first_reader_rows(chapter public.chapters, handles text[])
 returns void
 language plpgsql
 security definer
@@ -652,7 +655,7 @@ begin
       select 1 from public.first_readers as readers join public.profile_for_handle(handle) as listed on listed.id = readers.reader_user_id
       where readers.chapter_id = chapter.id and readers.removed_at is null and readers.closed_at is null);
     -- Step 2: the check when a person is added.
-    person := public.first_reader_candidate(chapter.id, rating, handle);
+    person := public.first_reader_candidate(chapter.id, handle);
     if person.id is null then
       raise exception 'This person can''t be added.' using errcode = 'check_violation',
         hint = 'first_readers:cannot_add:' || btrim(handle, ' @');
@@ -667,18 +670,48 @@ begin
       raise exception 'At most 20 new people a day.' using errcode = 'program_limit_exceeded', hint = 'first_readers:daily';
     end if;
     -- Step 4: the row and its notification.
-    insert into public.first_readers (user_id, reader_user_id, story_id, chapter_id, agreed_at)
-    values (writer_id, person.id, chapter.story_id, chapter.id,
-      case when exists (select 1 from public.follows_users
-                        where follows_users.user_id = person.id and follows_users.followed_user_id = writer_id) then now() end)
-    returning * into added;
+    insert into public.first_readers (user_id, reader_user_id, story_id, chapter_id)
+    values (writer_id, person.id, chapter.story_id, chapter.id) returning * into added;
+    -- A follower has agreed already, unless the chapter is shut for them.
+    if public.first_reader_access(added) = 'ok' and exists (
+        select 1 from public.follows_users
+        where follows_users.user_id = person.id and follows_users.followed_user_id = writer_id) then
+      update public.first_readers set agreed_at = now() where first_readers.id = added.id;
+    end if;
     perform public.notify_first_reader(added);
   end loop;
 end;
 $$;
-comment on function public.add_first_reader_rows(public.chapters, public.story_rating, text[]) is
+comment on function public.add_first_reader_rows(public.chapters, text[]) is
   'Internal: adds first readers to a chapter, with the check and the limits (S1-E3-24).';
-revoke all on function public.add_first_reader_rows(public.chapters, public.story_rating, text[]) from public, anon, authenticated;
+revoke all on function public.add_first_reader_rows(public.chapters, text[]) from public, anon, authenticated;
+
+/**
+ * Which chapter a draft is, with the number its writer sees in the editor.
+ * Why not chapter_kind_place_json(): that one counts published and scheduled chapters, because it is
+ * for readers of the story, so the first draft of a new story would be "chapter 0".
+ * Inputs: the chapter (for a translation, the original's place counts).
+ * Returns: position, kind, and kind_number among chapters, drafts included (null for a prologue and
+ *   the other named kinds).
+ */
+create or replace function public.first_reader_chapter_place(chapter public.chapters)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object('position', originals.position, 'kind', originals.kind,
+    'kind_number', case when originals.kind = 'chapter' then
+      (select count(*) from public.chapters as earlier
+       where earlier.story_id = originals.story_id and earlier.deleted_at is null
+         and earlier.kind = 'chapter' and earlier.position <= originals.position) end)
+  from public.chapters as originals
+  where originals.id = coalesce(chapter.translation_of_chapter_id, chapter.id);
+$$;
+comment on function public.first_reader_chapter_place(public.chapters) is
+  'Internal: a draft chapter''s kind and number as its writer sees them (S1-E3-24).';
+revoke all on function public.first_reader_chapter_place(public.chapters) from public, anon, authenticated;
 
 /**
  * Saves the fixed copy that readers get from now on, in place of the one before.
@@ -699,7 +732,7 @@ begin
   insert into public.first_reader_copies (user_id, story_id, chapter_id, story_title, chapter_title, chapter_place,
     language_code, body, pictures_left_out, layout, poem_alignment, show_line_numbers, rating, questions)
   select chapter.user_id, chapter.story_id, chapter.id, draft.story_title, draft.chapter_title,
-    jsonb_build_object('position', chapter.position) || coalesce(public.chapter_kind_place_json(chapter.id), '{}'),
+    public.first_reader_chapter_place(chapter),
     draft.language_code, draft.body, draft.pictures_left_out, draft.layout, draft.poem_alignment,
     draft.show_line_numbers, draft.rating, questions
   from public.first_reader_draft(chapter) as draft
@@ -751,7 +784,7 @@ revoke all on function public.first_reader_people(uuid) from public, anon, authe
  * so the list never shows who has blocked them or changed a setting (Nora).
  * Returns: a JSON list of handle, display_name and follows, at most 20.
  */
-create or replace function public.first_reader_suggestions(target public.chapters, rating public.story_rating)
+create or replace function public.first_reader_suggestions(target public.chapters)
 returns jsonb
 language sql
 stable
@@ -776,12 +809,12 @@ as $$
   select coalesce(jsonb_agg(jsonb_build_object('handle', found.handle, 'display_name', found.display_name,
       'follows', found.follows) order by found.follows desc, lower(found.display_name), found.handle), '[]')
   from (select allowed.handle, public.display_name(allowed.handle, allowed.pen_name) as display_name, known.follows
-        from known cross join lateral public.first_reader_candidate(target.id, rating, known.handle) as allowed
+        from known cross join lateral public.first_reader_candidate(target.id, known.handle) as allowed
         where allowed.id is not null limit 20) as found;
 $$;
-comment on function public.first_reader_suggestions(public.chapters, public.story_rating) is
+comment on function public.first_reader_suggestions(public.chapters) is
   'Internal: people a writer may add as first readers (S1-E3-24).';
-revoke all on function public.first_reader_suggestions(public.chapters, public.story_rating) from public, anon, authenticated;
+revoke all on function public.first_reader_suggestions(public.chapters) from public, anon, authenticated;
 
 /**
  * Everything the writer's First readers page shows.
@@ -819,8 +852,10 @@ begin
   return jsonb_build_object(
     'problem', problem,
     'limit', 5,
-    'chapter', jsonb_build_object('code', chapter.code, 'title', chapter.draft_title, 'position', chapter.position)
-      || coalesce(public.chapter_kind_place_json(chapter.id), '{}'),
+    -- The rating that readers would get, so the writer can confirm it before sharing (Nora).
+    'rating', draft.rating,
+    'chapter', jsonb_build_object('code', chapter.code, 'title', chapter.draft_title)
+      || public.first_reader_chapter_place(chapter),
     'story', (select jsonb_build_object('slug', stories.slug, 'title', stories.title) from public.stories
               where stories.id = chapter.story_id),
     'shared_at', copy.created_at,
@@ -829,7 +864,7 @@ begin
         is distinct from (draft.body, draft.chapter_title, draft.story_title, draft.rating, draft.layout, draft.poem_alignment),
     'questions', to_jsonb(copy.questions),
     'people', public.first_reader_people(chapter.id),
-    'suggestions', case when problem is null then public.first_reader_suggestions(chapter, draft.rating) else '[]'::jsonb end);
+    'suggestions', case when problem is null then public.first_reader_suggestions(chapter) else '[]'::jsonb end);
 end;
 $$;
 comment on function public.first_readers_page(text) is
@@ -853,8 +888,7 @@ declare
   chapter public.chapters := public.first_reader_chapter(chapter_code);
   person public.profiles;
 begin
-  person := public.first_reader_candidate(chapter.id,
-    (select draft.rating from public.first_reader_draft(chapter) as draft), wanted_handle);
+  person := public.first_reader_candidate(chapter.id, wanted_handle);
   if person.id is null then
     return null;
   end if;
@@ -903,7 +937,7 @@ begin
     perform public.notify_first_reader(reader);
   end loop;
   -- Step 3: the new people.
-  perform public.add_first_reader_rows(chapter, copy.rating, people);
+  perform public.add_first_reader_rows(chapter, people);
   if not exists (select 1 from public.first_readers as readers
                  where readers.chapter_id = chapter.id and readers.removed_at is null and readers.closed_at is null) then
     raise exception 'Add at least one person.' using errcode = 'check_violation', hint = 'first_readers:nobody';
@@ -935,9 +969,7 @@ begin
     raise exception 'Share the chapter first.' using errcode = 'check_violation', hint = 'first_readers:not_shared';
   end if;
   perform public.close_parted_first_readers(chapter.id);
-  -- The higher of the copy's rating and today's.
-  perform public.add_first_reader_rows(chapter,
-    greatest(copy.rating, (select draft.rating from public.first_reader_draft(chapter) as draft)), array[wanted_handle]);
+  perform public.add_first_reader_rows(chapter, array[wanted_handle]);
   return public.first_readers_page(chapter_code);
 end;
 $$;

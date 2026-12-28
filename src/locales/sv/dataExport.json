@@ -180,7 +180,7 @@
         "linkLine": "Mer av {{name}}:"
       }
     },
-    "sampleHeading": "En EPUB med smakprov för testläsare",
+    "sampleHeading": "En EPUB med smakprov för förstaläsare",
     "sampleIntro": "En e-bok med bara de ikryssade kapitlen, märkt som smakprov. Bara publicerade kapitel.",
     "sampleOpen": "Skapa en EPUB med smakprov",
     "sampleDialogHeading": "En EPUB med smakprov ur {{title}}",
@@ -252,8 +252,8 @@
       "conversations": "De privata chattar du har startat.",
       "customisation_change_requests": "Moderatorers begäran om att ändra en signatur eller profilens utseende.",
       "finished_thanks": "Tack du har skickat när du läst klart en berättelse.",
-      "first_reader_copies": "Kapitel som delats med testläsare, som de såg ut den dagen, med frågorna.",
-      "first_readers": "Testläsare: personer du har delat ett kapitel med, och kapitel som delats med dig.",
+      "first_reader_copies": "Kapitel som delats med förstaläsare, som de såg ut den dagen, med frågorna.",
+      "first_readers": "Förstaläsare: personer du har delat ett kapitel med, och kapitel som delats med dig.",
       "first_reader_answers": "Svar du har skickat om kapitel som delats med dig.",
       "follows_stories": "Berättelserna du följer.",
       "follows_series": "Serierna du följer.",

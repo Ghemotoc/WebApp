@@ -182,7 +182,7 @@
     <string name="dataExport__epub__book__about__heading">Om skribenten</string>
     <!-- %1 = name -->
     <string name="dataExport__epub__book__about__linkLine">Mere af %1$s:</string>
-    <string name="dataExport__epub__sampleHeading">En læseprøve som EPUB til testlæsere</string>
+    <string name="dataExport__epub__sampleHeading">En læseprøve som EPUB til førstelæsere</string>
     <string name="dataExport__epub__sampleIntro">En e-bog med kun de valgte kapitler, mærket som læseprøve. Kun publicerede kapitler.</string>
     <string name="dataExport__epub__sampleOpen">Lav en læseprøve som EPUB</string>
     <!-- %1 = title -->
@@ -245,8 +245,8 @@
     <string name="dataExport__guide__tables__conversations">De private chats, du har startet.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Moderatorers anmodninger om at ændre en signatur eller profilens udseende.</string>
     <string name="dataExport__guide__tables__finished_thanks">Tak, du har sendt, da du havde læst en fortælling færdig.</string>
-    <string name="dataExport__guide__tables__first_reader_copies">Kapitler delt med testlæsere, som de så ud den dag, med spørgsmålene.</string>
-    <string name="dataExport__guide__tables__first_readers">Testlæsere: personer, du har delt et kapitel med, og kapitler, der er delt med dig.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Kapitler delt med førstelæsere, som de så ud den dag, med spørgsmålene.</string>
+    <string name="dataExport__guide__tables__first_readers">Førstelæsere: personer, du har delt et kapitel med, og kapitler, der er delt med dig.</string>
     <string name="dataExport__guide__tables__first_reader_answers">Svar, du har sendt om kapitler, der er delt med dig.</string>
     <string name="dataExport__guide__tables__follows_stories">De fortællinger, du følger.</string>
     <string name="dataExport__guide__tables__follows_series">De serier, du følger.</string>

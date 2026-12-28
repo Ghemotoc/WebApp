@@ -311,7 +311,8 @@ begin
     -- S1-E3-24: a draft that readers got before it was published, and an answer to one of its questions.
     when 'shared_draft' then
       -- With its rating, the day and how many people have it, which the case page shows nowhere else.
-      select format('Shared draft: chapter %s of %s, rated %s, shared on %s with %s', copies.chapter_place ->> 'position',
+      select format('Shared draft: chapter %s of %s, rated %s, shared on %s with %s',
+          coalesce(copies.chapter_place ->> 'kind_number', copies.chapter_place ->> 'kind'),
           copies.story_title, copies.rating, to_char(copies.created_at at time zone 'Europe/Bucharest', 'YYYY-MM-DD'),
           case when people.total = 1 then '1 person' else people.total || ' people' end)
         into summary
@@ -319,7 +320,8 @@ begin
       cross join lateral (select public.shared_draft_people_count(copies) as total) as people
       where copies.id = item_id;
     when 'first_reader_answer' then
-      select format('Answer about chapter %s of %s: %s', answers.chapter_place ->> 'position', answers.story_title,
+      select format('Answer about chapter %s of %s: %s',
+          coalesce(answers.chapter_place ->> 'kind_number', answers.chapter_place ->> 'kind'), answers.story_title,
           case when char_length(answers.body) > 80 then left(answers.body, 80) || '…' else answers.body end)
         into summary from public.first_reader_answers as answers where answers.id = item_id;
   end case;
@@ -1302,7 +1304,9 @@ as $$
     where readers.user_id = owner_id
     union all
     select readers.created_at, jsonb_build_object('role', 'reader', 'writer_handle', people.handle,
-      'story_title', (select (public.story_as_shown(stories)).title from public.stories where stories.id = readers.story_id),
+      -- The title only when they agreed or could: it never opened for someone too young for it.
+      'story_title', case when readers.agreed_at is not null or public.first_reader_access(readers) = 'ok' then
+        (select (public.story_as_shown(stories)).title from public.stories where stories.id = readers.story_id) end,
       'created_at', readers.created_at, 'agreed_at', readers.agreed_at, 'declined_at', readers.declined_at,
       'answered_at', readers.answered_at)
     from public.first_readers as readers join public.profiles as people on people.id = readers.user_id

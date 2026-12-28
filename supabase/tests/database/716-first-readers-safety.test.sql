@@ -4,6 +4,7 @@
 -- - a chapter goes only between people who may send each other messages, checked when someone is added,
 --   at Read, each time the chapter opens and when answers are sent; classmates and teachers are no exception;
 -- - the higher of the story's and the chapter's rating counts for each reader, also after it was raised;
+-- - the writer gets the same answer about a person for every rating, so an age group can't be guessed;
 -- - a report closes the chapter between two people only, and nobody is told about it;
 -- - staff see the copy that was read, or one answer with this reader's other answers, never names of others;
 -- - what ended can be reported for 14 days, then it is deleted, unless a report holds it;
@@ -15,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(69);
+select plan(80);
 
 create function pg_temp.member(suffix text) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000000000' || suffix)::uuid;
@@ -159,9 +160,52 @@ select is(pg_temp.hint_of($$select public.add_first_reader('fr716004', 'teen_17'
 
 /* ---------- 2. The rating counts for each reader ---------- */
 
+select pg_temp.as_owner();
+-- The writer never learns somebody's age group: every answer is the same for each rating (Nora and Vera).
+create temp table answers_by_rating (rating text, answer jsonb);
+grant insert, select on answers_by_rating to authenticated;
+create function pg_temp.note_answers(rating text) returns void language sql as $$
+  insert into answers_by_rating select rating, jsonb_build_object(
+    'person', public.first_reader_person('fr716006', 'kid_14_ok'),
+    'suggestions', public.first_readers_page('fr716006') -> 'suggestions');
+$$;
+create function pg_temp.rate_six(new_rating public.story_rating) returns void language sql security definer as $$
+  update public.stories set rating = new_rating where slug = 'draft-story-716-6';
+$$;
+grant execute on function pg_temp.note_answers(text), pg_temp.rate_six(public.story_rating) to authenticated;
 select pg_temp.sign_in('02');
-select is(pg_temp.hint_of($$select pg_temp.share('fr716006', 'kid_14_ok')$$), 'first_readers:cannot_add:kid_14_ok',
-  'a 16+ draft can''t be shared with a 14-year-old');
+select pg_temp.note_answers('16_plus');
+select pg_temp.rate_six('all_ages');
+select pg_temp.note_answers('all_ages');
+select pg_temp.rate_six('16_plus');
+select is((select answer #>> '{person,handle}' from answers_by_rating where rating = '16_plus'), 'kid_14_ok',
+  'the writer of a 16+ draft may add a 14-year-old they can write to');
+select is((select count(distinct answer)::integer from answers_by_rating), 1,
+  'the person and the suggestions are the same when the rating goes up or down');
+select is(public.first_readers_page('fr716006') ->> 'rating', '16_plus', 'the page says the rating, so the writer can confirm it');
+select is(pg_temp.hint_of($$select pg_temp.share('fr716006', 'kid_14_ok', 'kid_14_waiting')$$), null, 'sharing says nothing either');
+select is((select jsonb_agg(person - 'id' - 'handle' - 'display_name' - 'shared_at' order by person ->> 'handle')
+    from jsonb_array_elements(public.first_readers_page('fr716006') -> 'people') as person),
+  '[{"follows": true, "is_reading": true, "answered_at": null, "answers_id": null},
+    {"follows": true, "is_reading": true, "answered_at": null, "answers_id": null}]'::jsonb,
+  'and the list shows them like anybody who hasn''t answered');
+select pg_temp.sign_in('03');
+select is(public.first_reader_item(pg_temp.row_of('fr716006', '03')) - 'id' - 'writer',
+  '{"state": "closed", "rating": null, "story_title": null}'::jsonb, 'the 14-year-old gets no text, title or rating');
+select public.answer_first_reader_request(pg_temp.row_of('fr716006', '03'), true);
+select is(public.first_reader_item(pg_temp.row_of('fr716006', '03')) ->> 'state', 'closed', 'Read doesn''t open it');
+select is(pg_temp.report('shared_draft', pg_temp.copy_of('fr716006')) is null, false, 'they can''t report a copy they never had');
+select pg_temp.as_owner();
+select is((select count(*)::integer from public.first_readers where id = pg_temp.row_of('fr716006', '03') and agreed_at is not null), 0,
+  'a follower who is too young hasn''t agreed to anything');
+select is((select count(*)::integer from public.notifications where user_id = pg_temp.member('03')
+    and first_reader_item_id = pg_temp.row_of('fr716006', '03') and public.notification_is_shown(notifications)), 0,
+  'and no notification shows');
+select is(public.export_first_readers_of(pg_temp.member('03'))::text like '%Story 6%', false, 'their data copy doesn''t name the story');
+select pg_temp.rate_six('all_ages');
+select pg_temp.sign_in('03');
+select is(pg_temp.state('fr716006', '03'), 'closed', 'a lower story rating alone doesn''t open the copy that was shared as 16+');
+select pg_temp.sign_in('02');
 select is(pg_temp.hint_of($$select pg_temp.share('fr716003', 'kid_14_ok', 'kid_14_waiting')$$), null, 'one for everyone can');
 select pg_temp.sign_in('03');
 select is(pg_temp.state('fr716003', '03'), 'open', 'and opens');

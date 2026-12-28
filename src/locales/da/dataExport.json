@@ -180,7 +180,7 @@
         "linkLine": "Mere af {{name}}:"
       }
     },
-    "sampleHeading": "En læseprøve som EPUB til testlæsere",
+    "sampleHeading": "En læseprøve som EPUB til førstelæsere",
     "sampleIntro": "En e-bog med kun de valgte kapitler, mærket som læseprøve. Kun publicerede kapitler.",
     "sampleOpen": "Lav en læseprøve som EPUB",
     "sampleDialogHeading": "En læseprøve af {{title}} som EPUB",
@@ -252,8 +252,8 @@
       "conversations": "De private chats, du har startet.",
       "customisation_change_requests": "Moderatorers anmodninger om at ændre en signatur eller profilens udseende.",
       "finished_thanks": "Tak, du har sendt, da du havde læst en fortælling færdig.",
-      "first_reader_copies": "Kapitler delt med testlæsere, som de så ud den dag, med spørgsmålene.",
-      "first_readers": "Testlæsere: personer, du har delt et kapitel med, og kapitler, der er delt med dig.",
+      "first_reader_copies": "Kapitler delt med førstelæsere, som de så ud den dag, med spørgsmålene.",
+      "first_readers": "Førstelæsere: personer, du har delt et kapitel med, og kapitler, der er delt med dig.",
       "first_reader_answers": "Svar, du har sendt om kapitler, der er delt med dig.",
       "follows_stories": "De fortællinger, du følger.",
       "follows_series": "De serier, du følger.",

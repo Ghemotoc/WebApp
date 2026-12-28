@@ -44,6 +44,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'canva',
   'design',
   'email',
+  // First readers, on the website first (S1-E3-24); it moves to appFiles when the apps get it.
+  'firstReaders',
   'footerPages',
   'landingPages',
   'llms',
