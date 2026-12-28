@@ -16,12 +16,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.IntSize
 import androidx.core.view.children
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -144,6 +149,8 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     ShadowChoreographer.setPaused(true)
     ShadowChoreographer.setFrameDelay(FRAME)
 
+    pretendSize.value = null
+
     // Step 2: the app, as MainActivity starts it.
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
     // Each picture is of a phone that remembers nothing, whatever the pictures before it did.
@@ -151,7 +158,8 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     lateinit var navigation: NavHostController
     controller.get().setContent {
         navigation = rememberNavController()
-        CompositionLocalProvider(LocalGhemotocBackend provides backend) {
+        val window = LocalWindowInfo.current
+        CompositionLocalProvider(LocalGhemotocBackend provides backend, LocalWindowInfo provides remember(window) { MeasuredWindow(window) }) {
             GhemotocTheme {
                 when (shot.testPage) {
                     TestPage.Parts -> PartsPage()
@@ -168,6 +176,14 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
     return OpenApp(controller)
+}
+
+/** The window's size as the screens measure it, when a walk makes it narrower; null for its own. */
+private val pretendSize = mutableStateOf<IntSize?>(null)
+
+/** The app's window with [pretendSize] in place of its own size. */
+private class MeasuredWindow(private val real: WindowInfo) : WindowInfo by real {
+    override val containerSize: IntSize get() = pretendSize.value ?: real.containerSize
 }
 
 /** The running app, ready to be pictured or used. */
@@ -290,6 +306,22 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     fun typeAndSend(words: String) {
         typeWords(words)
         field().config[SemanticsActions.OnImeAction].action?.invoke()
+        letItSettle()
+    }
+
+    /** Makes the screens believe that the window is [widthInDp] wide, as beside another app; null for its own width. */
+    fun measureWindowAs(widthInDp: Int?) {
+        val screen = controller.get().resources.displayMetrics
+        pretendSize.value = widthInDp?.let { IntSize((it * screen.density).toInt(), screen.heightPixels) }
+        letItSettle()
+        measureParts()
+    }
+
+    /** Puts another app in front for a moment. */
+    fun pauseAndReturn() {
+        controller.pause()
+        letItSettle()
+        controller.resume()
         letItSettle()
     }
 

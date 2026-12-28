@@ -1,6 +1,8 @@
 {
   "keepWriting": "Continuă",
   "keepWritingLabel": "Continuă {{story}}",
+  "openStories": "Deschide lista de povești",
+  "closeStories": "Închide lista de povești",
   "start": {
     "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru.",
     "body": "Ciornele rămân private până la publicarea unui capitol."

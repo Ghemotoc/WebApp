@@ -159,11 +159,16 @@ export function playBlockOf(paragraph: Paragraph): PlayBlock | null {
   if (holdsMedia(paragraph)) return null;
   const speech = speechOf(paragraph);
   if (speech !== null) return speech;
-  // A direction: every part with words in it is italic.
-  const parts = paragraph.children.filter((child) => textOf(child).trim() !== '');
-  if (parts.length === 0 || !parts.every((child) => child.type === 'emphasis')) return null;
+  // Step 1: a direction is a paragraph whose every part with words in it is italic.
+  const partsWithWords = paragraph.children.filter((child) => textOf(child).trim() !== '');
+  const isAllItalic = partsWithWords.every((child) => child.type === 'emphasis');
+  if (partsWithWords.length === 0 || !isAllItalic) return null;
+  // Step 2: its words, with the parts between them: a line break, a space and a footnote's number
+  // hold no words, but without them two lines run together (S1-E5-31).
   return {
     kind: 'direction',
-    words: parts.flatMap((part) => (part.type === 'emphasis' ? part.children : [part])),
+    words: paragraph.children.flatMap((child) =>
+      child.type === 'emphasis' ? child.children : [child],
+    ),
   };
 }

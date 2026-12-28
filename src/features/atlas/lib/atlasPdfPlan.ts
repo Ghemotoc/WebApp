@@ -26,6 +26,7 @@ import {
   type PlanWords,
   type StoryRows,
 } from '@/features/data-export/lib/planForWord';
+import { startOfFileName } from '@/lib/startOfFileName';
 import type { WordPlan, WordPlanPart } from '@/lib/word/wordTypes';
 
 /** The parts the writer can tick, as the dialog names them (board E43). */
@@ -209,7 +210,8 @@ export function atlasPdfPlan(
 
 /**
  * The file's name: "<title> Atlas <date>.pdf", as the dialog promises (board E43), with the
- * characters a file name can't hold taken out.
+ * characters a file name can't hold taken out. A very long title is cut, so that the file can be saved
+ * (S1-E17-37); "Atlas" and the date always stay.
  *
  * @param title - the series' name or the book's title
  * @param atlasWord - "Atlas", translated
@@ -221,5 +223,6 @@ export function atlasPdfFileName(title: string, atlasWord: string, date: string)
     .replace(/[\\/:*?"<>|]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return `${safeTitle} ${atlasWord} ${date}.pdf`;
+  const wordsAfterTitle = ` ${atlasWord} ${date}`;
+  return `${startOfFileName(safeTitle, wordsAfterTitle)}${wordsAfterTitle}.pdf`;
 }

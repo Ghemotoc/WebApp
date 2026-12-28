@@ -4,6 +4,8 @@
     <string name="appWrite__keepWriting">Fortsæt</string>
     <!-- %1 = story -->
     <string name="appWrite__keepWritingLabel">Fortsæt med %1$s</string>
+    <string name="appWrite__openStories">Åbn listen med fortællinger</string>
+    <string name="appWrite__closeStories">Luk listen med fortællinger</string>
     <string name="appWrite__start__title">Her begynder en fortælling, en digtsamling eller et skuespil.</string>
     <string name="appWrite__start__body">Kladder er private, indtil et kapitel bliver publiceret.</string>
     <string name="appWrite__kept__heading">På denne enhed</string>
