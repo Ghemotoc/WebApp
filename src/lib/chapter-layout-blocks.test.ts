@@ -63,6 +63,31 @@ describe('playBlockOf', () => {
     expect(block?.kind === 'direction' && wordsOf(block.words)).toBe('She counts the floors.');
   });
 
+  // S1-E5-31: a file made "ennui ;Mais" of two lines, because a line break holds no words.
+  it('keeps the line breaks, the spaces and the footnote numbers of a stage direction', () => {
+    const kindsOf = (markdown: string) => {
+      const block = playBlockOf(firstParagraph(markdown));
+      return block?.kind === 'direction' ? block.words.map((node) => node.type) : null;
+    };
+    expect(kindsOf('*First line,  \nsecond line.*')).toEqual(['text', 'break', 'text']);
+    expect(kindsOf('*First line,*  \n*second line.*')).toEqual(['text', 'break', 'text']);
+    const spaced = playBlockOf(firstParagraph('*She waits.* *He leaves.*'));
+    expect(spaced?.kind === 'direction' && wordsOf(spaced.words)).toBe('She waits. He leaves.');
+    // takeFootnotes() leaves a footnote's number in the paragraph as a part without words.
+    const noted: Paragraph = {
+      type: 'paragraph',
+      children: [
+        { type: 'emphasis', children: [{ type: 'text', value: 'She waits.' }] },
+        { type: 'footnoteReference', identifier: '1' },
+      ],
+    };
+    const block = playBlockOf(noted);
+    expect(block?.kind === 'direction' && block.words.map((node) => node.type)).toEqual([
+      'text',
+      'footnoteReference',
+    ]);
+  });
+
   it('leaves anything else to the prose rules', () => {
     expect(playBlockOf(firstParagraph('Plain words.'))).toBeNull();
     expect(playBlockOf(firstParagraph('**Bold** without a colon.'))).toBeNull();

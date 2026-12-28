@@ -23,7 +23,7 @@ import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './l
 import { withSecurityHeaders } from './security-headers.ts';
 import { cloudflareStartData } from './start-data.ts';
 import { englishAddressForward, olderAddressForward } from '../src/lib/websitePlace';
-import { missingPageAnswer, plainPageForward } from './missing-page.ts';
+import { missingPageAnswer, plainPageLocation } from './missing-page.ts';
 import { parseWebsiteAddress } from './website-head.ts';
 import { websitePageAnswer, type WebsitePagesContext } from './website-head-function.ts';
 
@@ -65,11 +65,11 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
   if (parseWebsiteAddress(pathname) !== null) return websitePageAnswer(context);
   // Step 4: a page of the app that has no address in this language ("/ro/classics") forwards to its
   // plain address (S1-E1-13). For now, not for good (302): browsers keep a 301, and such a page
-  // may get a Romanian address of its own later.
-  const plainPath = plainPageForward(pathname);
-  if (plainPath !== null) {
-    const { search } = new URL(context.request.url);
-    return new Response(null, { status: 302, headers: { Location: `${plainPath}${search}` } });
+  // may get a Romanian address of its own later. The language goes along in the query, so the
+  // link's preview keeps it (S1-E18-40).
+  const plainLocation = plainPageLocation(new URL(context.request.url));
+  if (plainLocation !== null) {
+    return new Response(null, { status: 302, headers: { Location: plainLocation } });
   }
   // Step 5: no page at all: the app with a 404, so search engines leave the address out.
   return unknownAddressAnswer(await fetchIndexHtml());

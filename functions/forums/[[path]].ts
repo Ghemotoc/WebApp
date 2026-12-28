@@ -8,11 +8,13 @@
  * the tests: for a space's page or one of its threads it asks space_search_head() whether the
  * space is fully public, and adds noindex when it isn't, plus the drawn link card (NEWLOOK-13b). The forums' list at "/forums" itself gets
  * its title, description, canonical link and heading from server/app-page-head.ts (SEO-FIX-2).
- * Every other address (the staff forums) goes out unchanged. The app then starts in the browser as on any other address.
+ * A staff forum and its threads get theirs from server/forum-head.ts (S1-E18-40).
+ * Every other address (the search, "Start a thread") goes out unchanged. The app then starts in the browser as on any other address.
  * Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, the same public values the app is built
  * with (see functions/s/[[path]].ts). Without them a space's page goes out as noindex.
  */
 import { handleAppPage, parseAppPageAddress } from '../../server/app-page-head';
+import { fetchForumHead, handleForumPage, parseForumAddress } from '../../server/forum-head';
 import { fetchSpaceHead, handleSpacePage } from '../../server/space-head';
 import { openLanguagesOf } from '../../server/open-languages';
 import { withPageSearchOverride } from '../../server/page-search-override';
@@ -55,17 +57,27 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     const listAnswer = await intoPage(withPageSearchOverride(context.request, settings, page));
     return withSecurityHeaders(listAnswer, context.env.VITE_SUPABASE_URL ?? '');
   }
-  // Step 2: a space's page or thread, noindex unless the space is fully public (GROWTH-4).
   const settings = {
     supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
     anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
     giveUp: pageReadLimit(),
   };
+  // S1-E18-35: the languages a link may ask its preview for.
+  const findOpenLanguages = () => openLanguagesOf(settings);
+  // Step 2: a staff forum or a thread in it: its own name, line and picture (S1-E18-40).
+  if (parseForumAddress(new URL(context.request.url).pathname) !== null) {
+    const forumAnswer = await handleForumPage(context.request, {
+      fetchIndexHtml,
+      findHead: (address, language) => fetchForumHead(settings, address, language),
+      findOpenLanguages,
+    });
+    return withSecurityHeaders(forumAnswer, context.env.VITE_SUPABASE_URL ?? '');
+  }
+  // Step 3: a space's thread, noindex unless the space is fully public (GROWTH-4).
   const answer = await handleSpacePage(context.request, {
     fetchIndexHtml,
     findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
-    // S1-E18-35: the languages a link may ask its preview for.
-    findOpenLanguages: () => openLanguagesOf(settings),
+    findOpenLanguages,
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');

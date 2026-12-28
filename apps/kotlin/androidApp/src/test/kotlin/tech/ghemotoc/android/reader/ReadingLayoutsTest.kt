@@ -36,8 +36,8 @@ class ReadingLayoutsTest {
     }
 
     @Test
-    fun `an italic paragraph is a direction`() {
-        val parts = play("## Act one\n\n*A kitchen.*\n\n*She sits.*\n\n**Mara:** *softly* No.")
+    fun `an italic paragraph is a direction, with a bold name in it too`() {
+        val parts = play("## Act one\n\n*A kitchen.*\n\n*Enter **Mara**, wet.*\n\n**Mara:** *softly* No.")
         assertIs<PlayPart.Direction>(parts[1])
         assertIs<PlayPart.Direction>(parts[2])
         assertIs<PlayPart.Speech>(parts[3])

@@ -45,6 +45,7 @@ import {
 import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import { injectIntoHead, injectIntoRoot, siteNameOf } from './link-preview.ts';
 import { pageTextsIn } from './page-texts.ts';
+import { previewLanguageFor, withLanguageInSharedAddress } from './preview-language.ts';
 import {
   documentTitleOf,
   visibleWordsHtml,
@@ -68,7 +69,10 @@ const appPagePaths: Record<AppPage, string> = {
   prompts: '/prompts',
 };
 
-/** The pages with an address in English only, so they name no other language (S1-E1-13). */
+/**
+ * The pages with an address in English only, so they name no other language (S1-E1-13). Their link
+ * may ask for its preview in another one ("/classics?lang=sv", S1-E18-40).
+ */
 const englishOnlyPages: readonly AppPage[] = ['classics', 'spaces'];
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -193,7 +197,10 @@ function appPageWords(page: AppPage, language: AppPageLanguage): AppPageWords {
   }
   // S1-E11-58: the spaces list went out with the site's name as its whole title.
   if (page === 'spaces') {
-    const { title, intro } = language === 'ro' ? romanianSpaces : englishSpaces;
+    const { title, intro } = pageTextsIn(language, 'spaces', {
+      en: { title: englishSpaces.title, intro: englishSpaces.intro },
+      ro: { title: romanianSpaces.title, intro: romanianSpaces.intro },
+    });
     return { title, heading: title, intro, more: [] };
   }
   if (page === 'prompts') return promptsWordsIn(language);
@@ -255,10 +262,14 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   const url = new URL(request.url);
   const [page, openLanguages] = await Promise.all([host.fetchIndexHtml(), openLanguagesFrom(host)]);
   const appPage = parseAppPageAddress(url.pathname);
-  const language = appPageAddressOf(url.pathname)?.language ?? 'en';
   if (appPage === null || !page.ok) return page;
   const forward = closedLanguageForward(url, openLanguages);
   if (forward !== null) return forward;
+  // The address says the language; a page with one address takes the link's ("?lang=sv").
+  const hasOneAddress = englishOnlyPages.includes(appPage);
+  const language = hasOneAddress
+    ? await previewLanguageFor(url, { findOpenLanguages: async () => openLanguages }, null)
+    : (appPageAddressOf(url.pathname)?.language ?? 'en');
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -270,15 +281,15 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   const head = withSiteName(appPageHead(appPage, language), siteName);
   // LANG-2: canonical in the page's own language, with hreflang links to every open one.
   const path = appPagePaths[appPage];
-  const tags = websiteHeadTags(head, {
-    url: `${url.origin}${appPagePathIn(language, path)}`,
+  const plainTags = websiteHeadTags(head, {
+    url: `${url.origin}${hasOneAddress ? path : appPagePathIn(language, path)}`,
     siteName,
     origin: url.origin,
     // S1-E1-13: a page with no Romanian address must not name one.
-    ...(englishOnlyPages.includes(appPage)
-      ? {}
-      : { alternates: appPageAlternates(url.origin, path, openLanguages) }),
+    ...(hasOneAddress ? {} : { alternates: appPageAlternates(url.origin, path, openLanguages) }),
   });
+  // Facebook takes the preview from the shared address, so that one keeps the link's language.
+  const tags = hasOneAddress ? withLanguageInSharedAddress(plainTags, url, language) : plainTags;
   const titled = withMarkedTitle(
     withLanguage(html, head.language),
     // SEO-FIX-4: "Citește · Povești, poezii și clasici gratuite · SiteName", about 50 to 60

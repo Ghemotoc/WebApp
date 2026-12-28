@@ -26,6 +26,7 @@ import tech.ghemotoc.core.database.ReadingLineSpacing
 import tech.ghemotoc.core.database.ReadingLineWidth
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class RuleCasesTest {
@@ -308,5 +309,15 @@ class RuleCasesTest {
             fun part(name: String) = case.getValue(name).jsonPrimitive.int
             assertEquals(TimeParts(part("days"), part("hours"), part("rest")), timeParts(part("minutes")), "timeParts $case")
         }
+    }
+
+    // Languages ---------------------------------------------------------------
+
+    @Test
+    fun aLanguageRunsTheWayItDoesOnTheWebsite() {
+        val cases = casesOf(RuleCases.TEXT_DIRECTION)
+        fun tags(name: String) = cases.getValue(name).jsonArray.map { it.jsonPrimitive.content }
+        for (tag in tags("rightToLeft")) assertTrue(isRightToLeft(tag), tag)
+        for (tag in tags("leftToRight")) assertFalse(isRightToLeft(tag), tag)
     }
 }
