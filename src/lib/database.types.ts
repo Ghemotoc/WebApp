@@ -6132,6 +6132,98 @@ export type Database = {
         };
         Relationships: [];
       };
+      joined_tag_stories: {
+        Row: {
+          created_at: string;
+          had_both: boolean;
+          joined_tag_id: string;
+          story_id: string;
+          tagged_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          had_both: boolean;
+          joined_tag_id: string;
+          story_id: string;
+          tagged_at: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          had_both?: boolean;
+          joined_tag_id?: string;
+          story_id?: string;
+          tagged_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'joined_tag_stories_joined_tag_id_fkey';
+            columns: ['joined_tag_id'];
+            isOneToOne: false;
+            referencedRelation: 'joined_tags';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'joined_tag_stories_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: false;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'joined_tag_stories_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      joined_tags: {
+        Row: {
+          created_at: string;
+          id: string;
+          kept_names: NonNullable<Json>;
+          name: string;
+          normalised_name: string;
+          old_names: NonNullable<Json>;
+          old_tag: NonNullable<Json>;
+          tag_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kept_names?: NonNullable<Json>;
+          name: string;
+          normalised_name: string;
+          old_names?: NonNullable<Json>;
+          old_tag: NonNullable<Json>;
+          tag_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kept_names?: NonNullable<Json>;
+          name?: string;
+          normalised_name?: string;
+          old_names?: NonNullable<Json>;
+          old_tag?: NonNullable<Json>;
+          tag_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'joined_tags_tag_id_fkey';
+            columns: ['tag_id'];
+            isOneToOne: false;
+            referencedRelation: 'tags';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       kept_sketches: {
         Row: {
           body: string;
@@ -19200,6 +19292,7 @@ export type Database = {
         Returns: Json[];
       };
       join_space: { Args: { note?: string; slug: string }; Returns: Json };
+      join_tags: { Args: { kept_id: string; old_id: string }; Returns: number };
       join_use_series_character: {
         Args: {
           book_id: string;
@@ -19222,6 +19315,7 @@ export type Database = {
         Args: { new_user_id: string; sign_up_data: Json };
         Returns: undefined;
       };
+      joined_tag_id: { Args: { typed_name: string }; Returns: string };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
       keep_abuse_image_addresses: { Args: { target_evidence_id: string }; Returns: undefined };
       keep_case_text: {
@@ -20137,6 +20231,10 @@ export type Database = {
       move_plan_item_to_series: { Args: { item_id: string; item_kind: string }; Returns: Json };
       move_series_book: {
         Args: { direction: string; series_slug: string; target_story_id: string };
+        Returns: undefined;
+      };
+      move_tag_links: {
+        Args: { kept_id: string; old_id: string; old_normalised: string };
         Returns: undefined;
       };
       my_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
