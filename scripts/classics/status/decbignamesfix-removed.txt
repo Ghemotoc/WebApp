@@ -1,0 +1,645 @@
+#1 A trachisi nők [DO, from decancient]
+  title: 'MÁSODIK KIADÁS.: Budapest. – DEJANIRA.' -> 'SZEMÉLYEK. – DEJANIRA.'
+  - ### MAGYAR IROD. INTÉZET ÉS KÖNYVNYOMDA.
+  - 1899.
+#2 Myths and Legends of China [DO, from decmythsa]
+  title: 'Preface' -> 'Preface'
+  - George G. Harrap & Co. Ltd.  
+  - London Bombay Sydney
+#3 Der Sinn und Wert des Lebens [DO, from decnonfictiona]
+  title: 'Der Sinn und Wert. des Lebens' -> 'Der Sinn und Wert. des Lebens'
+  - Fünfte,  
+  - völlig umgearbeitete Auflage
+  - Achtzehntes bis zwanzigstes Tausend
+  - Verlag von Quelle & Meyer in Leipzig 1917
+  - Satzanordnung und Einbandzeichnung  
+  - von Professor Georg Belwe.
+  - Pierersche Hofbuchdruckerei Stephan Geibel & Co., Altenburg, S.-A.
+#4 Hymnen an die Nacht / Die Christenheit oder Europa [DO, from decnonfictiona]
+  title: 'Text' -> 'Text'
+  - Anmerkungen zur Transkription
+  - Text der im Original g e s p e r r t gesetzt ist,  
+  - ist hier *so* gekennzeichnet.
+  - Hymnen an die Nacht
+  - \*
+  - Die Christenheit
+  - oder
+  - Europa
+  - ==========================  
+  - Im Insel-Verlag zu Leipzig
+#5 Über Psychoanalyse: Fünf Vorlesungen [DO, from decnonfictiona]
+  title: '_FRANZ DEUTICKE_' -> 'Über Psychoanalyse: Fünf Vorlesungen'
+  - 1910.
+  - Verlags-Nr. 1701.
+  - K. und K. Hofbuchdruckerei Karl Prochaska in Teschen.
+#7 Heretics [DO, from decnonfictiona]
+  title: 'Heretics' -> 'Heretics'
+  - Source
+  - Heretics was copyrighted in 1905 by the John Lane Company. This electronic text is derived from the twelfth (1919) edition published by the John Lane Company of
+#8 Antigoné [DO, from decownpage]
+  title: 'CSIKY GERGELY.: Harmadik Kiadás. – ISMENE.' -> 'SZEMÉLYEK – ISMENE.'
+  - ### MAGYAR IROD. INTÉZET ÉS KÖNYVNYOMDA
+  - 1899.
+#9 Dat Nie Testament vun unsen Herrn un Heiland Jesus Christus [DO, from decreligiousa]
+  title: 'Dat Nie Testament – Dat 7. Kapitel.' -> 'Dat Nie Testament – Dat 7. Kapitel.'
+  - Kropp.  
+  - Verlag vun de Bokhandlung »Eben-Ezer.«  
+  - 1885.
+  - BREMER  
+  - Bokdruckerie »Eben-Ezer.«
+#10 Märchen (Illustriert von Alfred Kubin) [DO, from decrepairb]
+  title: 'Märchen (Illustriert von Alfred Kubin)' -> 'Märchen (Illustriert von Alfred Kubin)'
+  - Im Verlag von Bruno Cassirer, Berlin  
+  - 1922
+#11 Rübezahl [DO, from decrepaire]
+  title: 'Rübezahl' -> 'Rübezahl'
+  - Meidinger's Jugendschriften Verlag G. m. b. H.  
+  - Berlin
+#12 Kuvaelmia itä-suomalaisten vanhoista tavoista 1: Joulun viet [DO, from decrepaire]
+  title: 'Kuvaelmia itä-suomalaisten vanhoista tavoista 1: Joulun vietto (part 1)' -> 'Kuvaelmia itä-suomalaisten vanhoista tavoista 1: Joulun vietto (part 1)'
+  - Helsingissä,  
+  - Suomalaisen Kirjallisuuden Seura,  
+  - 1893.
+#13 Kuvaelmia itä-suomalaisten vanhoista tavoista 4: Talvitoimet [DO, from decrepaire]
+  title: 'Kuvaelmia itä-suomalaisten vanhoista tavoista 4: Talvitoimet (part 1)' -> 'Kuvaelmia itä-suomalaisten vanhoista tavoista 4: Talvitoimet (part 1)'
+  - Helsingissä,  
+  - Suomalaisen Kirjallisuuden Seura,  
+  - 1893.
+#14 Kuvaelmia itä-suomalaisten vanhoista tavoista 5: Kesäaskaree [DO, from decrepaire]
+  title: 'Kuvaelmia itä-suomalaisten vanhoista tavoista 5: Kesäaskareet (part 1)' -> 'Kuvaelmia itä-suomalaisten vanhoista tavoista 5: Kesäaskareet (part 1)'
+  - Helsingissä,  
+  - Suomalaisen Kirjallisuuden Seura,  
+  - 1897.
+#15 Kuvaelmia itä-suomalaisten vanhoista tavoista 6: Naimistavat [DO, from decrepaire]
+  title: 'Kuvaelmia itä-suomalaisten vanhoista tavoista 6: Naimistavat (part 1)' -> 'Kuvaelmia itä-suomalaisten vanhoista tavoista 6: Naimistavat (part 1)'
+  - Helsingissä,  
+  - Suomalaisen Kirjallisuuden Seura,  
+  - 1899.
+#16 Uudempia Uloswalituita Satuja [DO, from decrepaire]
+  title: 'Uudempia Uloswalituita Satuja (part 1)' -> 'Uudempia Uloswalituita Satuja (part 1)'
+  - Waasassa,  
+  - Prändätty Georg Wilhelm Londicerildä,  
+  - 1784.
+#17 Das Protistenreich [DO, from decsciencea]
+  title: 'Das Protistenreich (Teil 1)' -> 'Das Protistenreich (Teil 1)'
+  - Leipzig.
+  - Ernst Günther’s Verlag.
+  - 1878.
+#18 The whistle [DO, from decsciencea]
+  title: 'Text' -> 'Text'
+  - *Copyright, 1921,*  
+  - *Brad Stephens & Co., Boston*
+  - *Published by*  
+  - BRAD STEPHENS & COMPANY  
+  - *142 BERKELEY STREET*,  
+  - BOSTON
+#20 Les Fleurs du Mal [DO, from decbignamesa]
+  title: 'Les Fleurs du Mal' -> 'Les Fleurs du Mal'
+  - Il commença, dit-on, par étonner les sots, mais il devait étonner bien davantage les gens d'esprit en laissant à la postérité ce livre immortel: *les Fleurs du 
+  - Henry FRICHET.
+#21 Eine Kindheitserinnerung aus »Dichtung und Wahrheit« [DO, from decnonfictiona]
+  title: 'Preface' -> 'Preface'
+  - Im Original gesperrt gedruckter Text wurde mit \_ markiert.  
+  - \]
+#22 Zeitgemäßes über Krieg und Tod [DO, from decnonfictiona]
+  title: 'Text' -> 'Text'
+  - \[ Anmerkungen zur Transkription:
+  - Der Text stammt aus: Imago. Zeitschrift für Anwendung der  
+  - Psychoanalyse auf die Geisteswissenschaften IV (1915). S. 1-21.
+  - Im Original gesperrt gedruckter Text wurde mit \_ markiert.  
+  - \]
+#26 চন্দ্রাবতীর রামায়ণ [DO, from decasiaa]
+  title: 'চন্দ্রাবতীর রামায়ণ' -> 'চন্দ্রাবতীর রামায়ণ'
+  - **চন্দ্রাবতীর রামায়ণ**
+  - **চন্দ্রাবতীর রামায়ণ**
+#27 The Bird of Time [DO, from decasiaa]
+  title: 'The Bird of Time – The Hussain Saagar' -> 'The Bird of Time – The Hussain Saagar'
+  - The Bird of Time
+#28 ગામડાંની વહારે [DO, from decasiab]
+  title: 'ગામડાંની વહારે – ૬. ગામડાંના રસ્તા' -> 'ગામડાંની વહારે – ૬. ગામડાંના રસ્તા'
+  - ગામડાંની વહારે
+  - આર્ષવાણી
+#29 故郷の空 [DO, from decasiab]
+  title: '故郷の空' -> '故郷の空'
+  ~ line 3: '故郷の空大和田建樹 作歌' -> '大和田建樹 作歌'
+#30 九天應元雷聲普化天尊玉樞寶經 [DO, from decasiad]
+  title: '九天應元雷聲普化天尊玉樞寶經' -> '九天應元雷聲普化天尊玉樞寶經'
+  - 九天應元雷聲普化天尊玉樞寶經
+#32 Dracula's Guest [DO, from decbignamesa]
+  title: "Dracula's Guest" -> "Dracula's Guest"
+  - Dracula’s Guest
+#52 Flor de las nieves [DO, from declatam]
+  title: 'CAPÍTULO I.' -> 'CAPÍTULO I.'
+  - FLOR DE LAS NIEVES
+#54 Borís Godunóv [DO, from decrussiana]
+  title: 'Borís Godunóv (part 1)' -> 'Borís Godunóv (part 1)'
+  - BORÍS GODUNÓV
+#55 Life Is Worth Living [DO, from decrussiana]
+  title: 'Life Is Worth Living' -> 'Life Is Worth Living'
+  - LIFE IS WORTH LIVING.
+#56 The Swedish Match [DO, from decrussiana]
+  title: 'The Swedish Match' -> 'The Swedish Match'
+  - THE SWEDISH MATCH
+#57 Two Old Men [DO, from decrussiana]
+  title: 'Two Old Men' -> 'Two Old Men'
+  - TWO OLD MEN.
+#59 In the name of Time [DO, from decwomena]
+  title: 'IN THE NAME OF TIME: Other Works By Michael Field – ACT II' -> 'IN THE NAME OF TIME – ACT II'
+  - ### IN THE NAME OF TIME: Other Works By Michael Field
+  - ### IN THE NAME OF TIME
+  ~ line 5: '### IN THE NAME OF TIME:' -> '### IN THE NAME OF TIME'
+#60 Idylls of the Bible [DO, from decaawomen]
+  title: '1006 BAINBRIDGE STREET – CHAPTER IV.' -> 'MOSES. – CHAPTER IV.'
+  - ### 1006 BAINBRIDGE STREET
+  - 1901
+#61 Herodoti Historiarum Libri IX [DO, from decancient]
+  title: 'VIA JACOB, 56.' -> 'HISTORIARUM LIBER PRIMUS.'
+  - 1858.
+#73 Otava, Osa II [DO, from decfewerchapters]
+  title: 'C. A. GOTTLUNDILTA Oppiva.' -> 'C. A. GOTTLUNDILTA Oppiva.'
+  - Tukholmassa,  
+  - Painettu B.M. Bredbergin Kirja-pajassa,  
+  - 1832.
+#76 Hymns from the East [DO, from dechymns]
+  title: 'Preface – III' -> 'Preface – III'
+  - PAISLEY: ALEXANDER GARDNER
+  - Publisher by Appointment to the late Queen Victoria
+#77 Hymns from the Morningland [DO, from dechymns]
+  title: 'Preface – V' -> 'Preface – V'
+  - PAISLEY: ALEXANDER GARDNER  
+  - *Publisher by Appointment to the late Queen Victoria*  
+  - 1911
+  - PRINTED BY ALEXANDER GARDNER, PAISLEY.
+#78 Indian Methodist Hymn-book [DO, from dechymns]
+  title: 'Preface – 39 HAVE YOU BEEN TO JESUS.' -> 'Preface – 39 HAVE YOU BEEN TO JESUS.'
+  - Compiled and Printed by Rev. W.H. Barraclough,  
+  - Chilliwack, B.C. 1898.
+#82 An Introduction to Mythology [DO, from decmythsa]
+  title: 'AN INTRODUCTION TO MYTHOLOGY – FETISHISM' -> 'AN INTRODUCTION TO MYTHOLOGY – FETISHISM'
+  - ### MOFFAT YARD AND COMPANY
+  - 1921
+#83 Basque Legends; With an Essay on the Basque Language [DO, from decmythsa]
+  title: "Preface – M. D'ABBADIE'S VERSION." -> "Preface – M. D'ABBADIE'S VERSION."
+  - 1879.
+#84 Egyptian Ideas of the Future Life [DO, from decmythsa]
+  title: '_THIRD EDITION_' -> 'Egyptian Ideas of the Future Life'
+  - 1908
+#85 Indian Legends and Other Poems [DO, from decmythsa]
+  title: "INDIAN LEGENDS: And – MISCELLANEOUS.: The Pilgrims' Fast." -> "INDIAN LEGENDS: And – MISCELLANEOUS.: The Pilgrims' Fast."
+  - BY
+  - 1855.
+  - THE VESPER CHIME                                   60
+  - THE MANIAC                                         68
+  - THE VOICE OF THE DEAD                              72
+  - "A DREAM THAT WAS NOT ALL A DREAM"                 75
+  - THE JUDGMENT OF THE DEAD                           78
+  - THE HIGHLAND GIRL'S LAMENT                         82
+  - TO MY SISTER ON HER BIRTHDAY                       89
+  - THE POET'S LESSON                                  92
+  - ### MADELINE.--A LEGEND OF THE MOHAWK                  95: The Deformed Artist                               104
+  - THE CHILD'S APPEAL                                110
+  - THE DYING YEAR                                    115
+  - SONG OF THE NEW YEAR                              119
+  - ### I WOULD NOT LIVE ALWAY                            123: The Fall Of Jerusalem                             126
+  - THE FIRST LOOK                                    132
+  - THE DAUGHTER OF JEPHTHAH AMONG THE MOUNTAINS      135
+  - ### LITTLE KATE                                       152: A Thought Of The Stars                            155
+  - A MOTHER'S PRAYER                                 160
+  - NOTES                                             165
+#86 Legends of the Middle Ages [year only goes, from decmythsa]
+  title: 'EPIGRAPH' -> 'EPIGRAPH'
+  - 1896
+#87 Massasoit's Town Sowams in Pokanoket, Its History Legends an [DO, from decmythsa]
+  title: 'WARREN, R. I.' -> 'WARREN, R. I.'
+  - 1904
+#92 The Legend of Dah-nol-yo, Squaw Rock [DO, from decmythsa]
+  title: 'Text' -> 'Text'
+  - Text enclosed by underscores is in italics (*italics*), and text enclosed by equal signs is in bold (**bold**).
+  - Additional Transcriber’s Notes are at the end.
+  - \*       \*       \*       \*       \*
+  - Compliments of  
+  - THE SAN FRANCISCO AND NORTH PACIFIC RAILWAY,  
+  - The Picturesque Route of California.
+  - \*       \*       \*       \*       \*
+#94 Ifigenio en Taŭrido [DO, from decmythsb]
+  title: 'IFIGENIO EN TAŬRIDO – IFIGENIO.' -> 'IFIGENIO EN TAŬRIDO – IFIGENIO.'
+  - 1908.
+#95 Friedrich Nietzsche: Ein Kämpfer gegen seine Zeit [DO, from decnonfictiona]
+  title: 'EIN KÄMPFER GEGEN SEINE ZEIT. – 3.' -> 'EIN KÄMPFER GEGEN SEINE ZEIT. – 3.'
+  - Von
+  - ### VERLAG VON EMIL FELBER.
+  - 1895.
+#96 Phänomenologie des Geistes: unchanged (Hegel: nothing printed before the text but the title, author and composition year)
+#97 A journey round my room [DO, from decnonfictiona]
+  title: 'LONGMANS, GREEN, READER, AND DYER. – XIII.' -> 'I. – XIII.'
+  - ### LONGMANS, GREEN, READER, AND DYER.
+  - 1871
+  - PREFACE                                                              iii
+  - I. A BOOK OF DISCOVERIES (*Vignette.*)                                 1
+  - ### XI. ROSE AND WHITE                                                    33
+  - XII. THE HILLOCK (*Vignette*.)                                        36
+  - ### XV. A DIFFICULTY                                                      42
+  - XVI. SOLUTION (*Vignette*)                                            45
+  - ### XX. ALBERT AND CHARLOTTE                                              57
+  - XXI. A FRIEND (*Vignette*)                                            59
+  - ### XXXIV. CORRESPONDENCE                                                 99
+  - XXXV. THE WITHERED ROSE (*Vignette*)                                 104
+  - ### XLI. THE TRAVELLING-COAT                                             132
+  - XLII. ASPASIA’S BUSKIN (*Vignette*)                                  137
+  - ### LIBERTY                                                              150
+  - Circumstances beyond my control prevented my seeing any proof of these pages. Such Latinized forms as *behavior* and *favor*; the misplaced hyphen on the first 
+  - The reader will oblige by substituting *comfortable* for *agreeable* on page 38 line 3, *sweet* for *lovely* on page 68 line 4, and *ignoramuses* for *ignorant*
+  - WEYSSIER D.      GUILLAUME, S.  
+  - \]
+#98 Aesthetic as Science of Expression and General Linguistic [DO, from decnonfictiona]
+  title: 'DOUGLAS AINSLIE B.A. (OXON.)' -> 'Aesthetic as Science of Expression and General Linguistic'
+  - 1909
+#99 An Inquiry into the Nature and Progress of Rent, and the Pri [DO, from decnonfictiona]
+  title: 'PRINTED FOR JOHN MURRAY, ALBEMARLE STREET.' -> 'An Inquiry into the Nature and Progress of Rent, and the Principles by Which It is Regulated'
+  - 1815.
+#100 Critiques and Addresses: unchanged (year-only chapter: held for Robert)
+#101 Democracy in France. January 1849 [DO, from decnonfictiona]
+  title: '_FOURTH EDITION._' -> 'Democracy in France. January 1849'
+  - 1849.
+#104 Lives of the Necromancers [DO, from decnonfictiona]
+  title: 'LIVES OF THE NECROMANCERS: – INTERPRETATION OF DREAMS.' -> 'LIVES OF THE NECROMANCERS: – INTERPRETATION OF DREAMS.'
+  - 1834
+#106 Social Origins and Primal Law [DO, from decnonfictionb]
+  title: 'NEW YORK AND BOMBAY – THE FAMILY. THEORY OF MR. ATKINSON' -> 'INTRODUCTION – THE FAMILY. THEORY OF MR. ATKINSON'
+  - ### NEW YORK AND BOMBAY
+  - 1903
+#107 The Beauties of Nature, and the Wonders of the World We Live [DO, from decnonfictionb]
+  title: 'THE BEAUTIES OF NATURE – INTRODUCTION' -> 'INTRODUCTION'
+  - ### AND LONDON
+  - 1892
+#108 The Consolation of Philosophy [DO, from decnonfictionb]
+  title: 'Preface – III.' -> 'Preface – III.'
+  - 1897.
+#109 The Doctor's Dilemma: Preface on Doctors [DO, from decnonfictionb]
+  title: "THE DOCTOR'S DILEMMA: PREFACE ON DOCTORS – MEDICAL POVERTY" -> "THE DOCTOR'S DILEMMA: PREFACE ON DOCTORS – MEDICAL POVERTY"
+  - 1909
+#111 The Nicomachean ethics of Aristotle [RULE, from decnonfictionb]
+  title: 'J. A. SMITH – Chapter IV.' -> 'Chapter I. – Chapter IV.'
+  - ### J. A. SMITH
+  - The following is a list of the works of Aristotle:—
+  - First edition of works (with omission of Rhetorica, Poetica, and second book of Economica), 5 vols by Aldus Manutius, Venice, 1495 8, re impression supervised b
+  - ENGLISH TRANSLATIONS Edited by T Taylor, with Porphyry’s Introduction, 9 vols, 1812, under editorship of J A Smith and W D Ross, II vols, 1908-31, Loeb editions
+  - Later editions of separate works *De Anima* Torstrik, 1862, Trendelenburg, 2nd edition, 1877, with English translation, L Wallace, 1882, Biehl, 1884, 1896, with
+  - *Historia Animalium* Schneider, 1812, Aubert and Wimmer, 1860; Dittmeyer, 1907
+  - *Metaphysica* Schwegler, 1848, W Christ, 1899
+  - *Organon* Waitz, 1844 6
+  - *Poetica* Vahlen, 1867, 1874, with Notes by E Moore, 1875, with English translation by E R Wharton, 1883, 1885, Uberweg, 1870, 1875, with German translation, Su
+  - *De Republica Athenientium* Text and facsimile of Papyrus, F G Kenyon, 1891, 3rd edition, 1892, Kaibel and Wilamowitz-Moellendorf, 1891, 3rd edition, 1898, Van 
+  - *Politica* Susemihl, 1872, with German, 1878, 3rd edition, 1882, Susemihl and Hicks, 1894, etc, O Immisch, 1909
+  - *Physica* C Prantl, 1879
+  - *Rhetorica* Stahr, 1862, Sprengel (with Latin text), 1867, Cope and Sandys, 1877, Roemer, 1885, 1898
+  - ENGLISH TRANSLATIONS OF ONE OR MORE WORKS De Anima (with Parva Naturalia), by W A Hammond, 1902 Ethica Of Morals to Nicomachus, by E Pargiter, 1745, with Politi
+  - LIFE, ETC J W Blakesley, 1839, A Crichton (Jardine’s Naturalist’s Library), 1843, JS Blackie, Four Phases of Morals, Socrates, Aristotle, etc, 1871, G Grote, Ar
+#112 The Right to Ignore the State [DO, from decnonfictionb]
+  title: 'LONDON.: Freedom Press, 127 Ossulston Street, N. W.' -> 'The Right to Ignore the State.'
+  - 1913.
+  - \*       \*       \*       \*       \*
+  - \*       \*       \*       \*       \*
+#117 El Criterio [DO, from decnonfictionc]
+  title: 'NUEVA EDICION. – § VII.' -> 'CONSIDERACIONES PRELIMINARES. – § VII.'
+  - 1849.
+#120 La Pensée de l'Humanité [DO, from decnonfictionc]
+  title: 'LÉON TOLSTOÏ – 2' -> "PRÉFACE DE L'AUTEUR – 2"
+  - ### 47, RUE DE BERRI, 47
+  - 1912
+#121 Le positivisme anglais: Etude sur Stuart Mill [DO, from decnonfictionc]
+  title: 'ÉTUDE SUR STUART MILL – IV' -> 'ÉTUDE SUR STUART MILL – IV'
+  - 1864
+  - \*       \*       \*       \*       \*
+#122 Les opinions et les croyances [DO, from decnonfictionc]
+  title: 'GENÈSE--ÉVOLUTION' -> 'GENÈSE--ÉVOLUTION'
+  - 1911
+  - Droits de traduction et de reproduction réservés pour tous les pays,  
+  - y compris la Suède et la Norvège.
+  - PRINCIPALES PUBLICATIONS DU Dr GUSTAVE LE BON
+  - 1º VOYAGES, HISTOIRE, PHILOSOPHIE
+  - Voyage aux monts Tatras, avec une carte et un panorama dressés par l’auteur (publié par la *Société géographique de Paris*).
+  - Voyage au Népal, avec nombreuses illustrations, d’après les photographies et dessins exécutés par l’auteur pendant son exploration (publié par le *Tour du Monde
+  - L’Homme et les Sociétés.--Leurs origines et leur histoire. Tome Ier: Développement physique et intellectuel de l’homme.--Tome II: Développement des sociétés. (*
+  - Les Premières Civilisations de l’Orient (Égypte, Assyrie, Judée, etc.). Grand in-4º, illustré de 430 gravures, 2 cartes et 9 photographies. (Flammarion.)
+  - La Civilisation des Arabes. Grand in-4º, illustré de 366 gravures, 4 cartes et 11 planches en couleurs, d’après les photographies et aquarelles de l’auteur. (Fi
+  - Les Civilisations de l’Inde. Grand in-4º, illustré de 352 photogravures et 2 cartes, d’après les photographies exécutées par l’auteur. 2e édition. (*Épuisé.*)
+  - Les Monuments de l’Inde. In-folio, illustré de 400 planches d’après les documents, photographies, plans et dessins de l’auteur. (Firmin-Didot.) (*Épuisé.*)
+  - Lois psychologiques de l’évolution des peuples. In-18. 9e édition.
+  - Psychologie des foules. 1 vol. in-18. 15e édition.
+  - Psychologie du Socialisme. 1 vol. in-8º. 6e édition.
+  - Psychologie de l’Éducation. 1 vol. in-18. 13e mille.
+  - Psychologie politique. 1 vol. in-18. 6e mille.
+  - Les Opinions et les Croyances. 1 vol. in-18.
+  - 2º RECHERCHES EXPÉRIMENTALES
+  - La Fumée du Tabac. 2e édition augmentée de recherches sur divers alcaloïdes nouveaux que la fumée du tabac contient. (*Épuisé.*)
+  - La Vie.--Traité de physiologie humaine.--1 volume in-8º illustré de 300 gravures. (*Épuisé.*)
+  - Recherches expérimentales sur l’Asphyxie. (Comptes rendus de l’Académie des sciences.)
+  - Recherches anatomiques et mathématiques sur les lois des variations du volume du crâne. (Mémoire couronné par l’*Académie des sciences* et par la *Société d’Ant
+  - La Méthode graphique et les Appareils Enregistreurs, contenant la description de nouveaux instruments de l’auteur. 1 vol. in-8º, avec 63 figures dessinées au la
+  - Les Levers photographiques. Exposé des nouvelles méthodes de levers de cartes et de plans employées par l’auteur pendant ses voyages. 2 vol. in-18. (Gauthier-Vi
+  - L’équitation actuelle et ses principes.--Recherches expérimentales. 3e édition. 1 vol. in-8º, avec 73 figures et un atlas de 200 photographies instantanées. (*É
+  - Mémoires de Physique. Lumière noire. Phosphorescence invisible. Ondes hertziennes. Dissociation de la matière, etc. (*Revue scientifique.*)
+  - L’Évolution de la Matière, avec 63 figures. 21e mille.
+  - L’Évolution des Forces, avec 40 figures. 10e mille.
+  - L’Évanouissement de la Matière. 1 brochure in-18. (Librairie du *Mercure de France*.)
+  - Il existe des traductions en Anglais, Allemand, Espagnol, Italien, Danois, Russe, Arabe, Polonais, Tchèque, Turc, Hindostani, Japonais, etc., de quelques-uns de
+  - Droits de traduction et de reproduction réservés pour tous les pays.
+  - Copyright 1911,
+  - by ERNEST FLAMMARION.
+#123 Lois psychologiques de l'évolution des peuples [DO, from decnonfictionc]
+  title: '108, BOULEVARD SAINT-GERMAIN, 108' -> "Lois psychologiques de l'évolution des peuples"
+  - 1895
+  - Tous droits réservés.
+#124 Psychologie des foules [DO, from decnonfictionc]
+  title: 'DU MÊME AUTEUR – NOTES:' -> 'PRÉFACE – NOTES:'
+  - ### 108, BOULEVARD SAINT-GERMAIN, 108
+  - 1895
+#125 Im-ígyen szóla Zarathustra [DO, from decnonfictionc]
+  title: 'IM-IGYEN SZÓLA ZARATHUSTRA – 9.' -> 'IM-IGYEN SZÓLA ZARATHUSTRA – 9.'
+  - 1908.
+  - 1908.
+#126 Kant prolegomenái minden leendő metafizikához [RULE, from decnonfictionc]
+  title: 'MELY TUDOMÁNYKÉNT FOG SZEREPELHETNI. (part 1)' -> 'MELY TUDOMÁNYKÉNT FOG SZEREPELHETNI. (part 1)'
+  - 1783.
+#127 L'uomo delinquente: unchanged (dated preface letter, stays)
+#128 The three additions to Daniel, a study [RULE, from decnotes]
+  title: 'LONDON G. BELL & SONS' -> 'PREFACE'
+  - 1906
+#129 Marc. Aurel. Antoninus elmélkedései [RULE, from decrechapter]
+  title: 'Antoninus elmélkedései. Első könyv.' -> 'Antoninus elmélkedései. Első könyv.'
+  - 1847.
+#130 Handbuch der Germanischen Mythologie [RULE, from decrechapter]
+  title: 'Vorwort.' -> 'Vorwort.'
+  - 1895.
+#131 History of European Morals From Augustus to Charle: unchanged (dated advertisement by the author, stays)
+#132 About The Holy Bible: A Lecture [RULE, from decreligiousa]
+  title: 'ABOUT THE HOLY BIBLE – THE STORY OF JOSEPH.' -> 'ABOUT THE HOLY BIBLE – THE STORY OF JOSEPH.'
+  - 1894.
+#133 Book of Mormon Stories. No. 1 [RULE, from decreligiousa]
+  title: "BOOK OF MORMON: Stories. – LEHI AND HIS SONS.: Nephi'S Vision." -> "BOOK OF MORMON: Stories. – LEHI AND HIS SONS.: Nephi'S Vision."
+  - 1892.
+#134 From the Caves and Jungles of Hindostan: unchanged (translator's preface, prefaces stay)
+#135 General Smith's Views of the Powers and Policy of the Govern [RULE, from decreligiousa]
+  title: 'Text' -> 'Text'
+  - 1844.
+#136 Heart Talks: unchanged (dated preface, stays)
+#137 Hebrew Heroes: A Tale Founded on Jewish History [RULE, from decreligiousa]
+  title: 'EDINBURGH; AND NEW YORK.' -> 'Preface'
+  - 1870.
+#138 The Bible: I. Authenticity II. Credibility III. Mo: unchanged (dedication and preface, stay)
+#139 The Bible of Bibles; Or, Twenty-Seven "Divine" Revelations [RULE, from decreligiousb]
+  title: 'TWENTY-SEVEN "DIVINE" REVELATIONS: – CHAPTER III.--WHY THIS WORK WAS WRITTEN,' -> 'TWENTY-SEVEN "DIVINE" REVELATIONS: – CHAPTER III.--WHY THIS WORK WAS WRITTEN,'
+  - 1879.
+#140 The Buddha's Path of Virtue: A Translation of the Dhammapada [RULE, from decreligiousb]
+  title: 'MADRAS--LONDON – CHAPTER TWELVE.' -> 'CHAPTER ONE. – CHAPTER TWELVE.'
+  - ### MADRAS--LONDON
+  - 1921
+#141 The Causes of the Corruption of the Traditional Te: unchanged (nothing before the text)
+#142 The Last Twelve Verses of the Gospel According to S. Mark [RULE, from decreligiousb]
+  title: 'S. MARK' -> 'S. MARK'
+  - 1871.
+#143 The New Testament of our Lord and Savior Jesus Christ [RULE, from decreligiousc]
+  title: 'COMMITTEE OF THE AMERICAN BIBLE UNION. – VIII.' -> 'I. – VIII.'
+  - ### TRUBNER & CO., 60 PATERNOSTER ROW.
+  - 1866.
+#144 The Riches of Bunyan: Selected from His Works [RULE, from decreligiousc]
+  title: 'THE RICHES OF BUNYAN: – GLORY OF GOD.' -> 'THE RICHES OF BUNYAN: – GLORY OF GOD.'
+  - ### NEW YORK
+  - 1850
+#145 The Testimony of the Bible Concerning the Assumpti: unchanged (motto and foreword, stay)
+#147 Works of John Bunyan [RULE, from decreligiousc]
+  title: 'GRACE ABOUNDING TO THE CHIEF OF SINNERS:' -> 'GRACE ABOUNDING TO THE CHIEF OF SINNERS:'
+  - London: Printed by George Larkin, 1666.
+  - This title page was afterwards altered, and instead of what follows the first line, he inserted,
+#148 Reina Valera New Testament of the Bible 1862 [DO, from decreligiousc]
+  title: 'Preface – CAPITULO 7.' -> 'CAPITULO 1. – CAPITULO 7.'
+  - Introducción a la Valera 1862 de la SPCC.
+  - Guillermo Kincaid
+  - \[End Notice and Introduction\]
+  - El
+  - 1884
+#149 Dissertatiunculae Quaedam Critico-Theologicae [RULE, from decreligiousc]
+  title: 'MONITUM' -> 'MONITUM'
+  - \*       \*       \*       \*       \*
+  - DISSERT. 1. De quarta Oratione S. Athanasii contra Arianos         pag. 1
+  - \2. De Ecthesi Ephesina contra Paulum Samosatenum                       24
+  - 3. De vocibus πρὶν γεννηθῆναι οὐκ ἦν  
+  - Anathematismi Nicaeni                                               41
+  - 4. De vocibus ἐξ ἑτέρας ὑποστάσεως ἢ οὐσίας  
+  - Anathematismi Nicaeni                                               58
+  - \*       \*       \*       \*       \*
+#150 Aline et Valcour [DO, from decrepair]
+  title: 'ORNÉ DE SEIZE GRAVURES.' -> 'Aline et Valcour'
+  - 1795.
+#152 Bewick's Select Fables of Æsop and others [RULE, from decrepair]
+  title: 'Preface' -> 'Preface'
+  - *The above appeared on the titles of both the 1776 and 1784 editions of* “SELECT FABLES,” *T. Saint, Newcastle-upon-Tyne*.
+  - PRINTED BY BALLANTYNE AND COMPANY  
+  - EDINBURGH AND LONDON
+#153 Eneida; v.1 de 2 [DO, from decrepair]
+  title: 'MIGUEL ANTONIO CARO: Tomo I – VI.' -> 'I. – VI.'
+  - 1905
+  - ES PROPIEDAD
+#154 The Works of Horace, with English Notes [DO, from decrepair]
+  title: 'REGINALD H. CHASE, A.M. – CARMEN XVI.' -> 'CARMEN I. – CARMEN XVI.'
+  - ### ALLYN AND BACON.
+  - 1895.
+#156 Népdalok és mondák (1. kötet); Magyar népköltési gyüjtemény [DO, from decrepairb]
+  title: 'BIZOMÁNYBAN EMICH GUSZTÁVNÁL. – 34.' -> 'ELŐSZÓ – 34.'
+  - ### BIZOMÁNYBAN EMICH GUSZTÁVNÁL.
+  - 1846.
+  - ### NYOMATOTT BEIMEL JÓZSEFNÉL.
+  - 1846.
+#157 Népdalok és mondák (3. kötet); Magyar népköltési gyüjtemény [DO, from decrepairb]
+  title: 'NYOMATOTT BEIMEL JÓZSEFNÉL. – 82.' -> 'ELŐSZÓ. – 82.'
+  - ### NYOMATOTT BEIMEL JÓZSEFNÉL.
+  - 1848.
+#158 Le cycle mythologique irlandais et la mythologie celtique [DO, from decrepairc]
+  title: '7, RUE DE MÉDICIS, 7' -> 'PRÉFACE'
+  - 1884
+#165 The Tower of Oblivion [RULE, from decrepaird]
+  title: 'THE AUTHOR' -> 'THE AUTHOR'
+  - Page  
+  - THE SIDE-SLIP                     1  
+  - THE STERN CHASE                  57  
+  - THE STRAPHANGER                  91  
+  - THE DOUBLE CROSS                129  
+  - THE PIVOT                       181
+#168 L'Atlantide [DO, from decrepaird]
+  title: 'ROMAN' -> 'ROMAN'
+  - PARIS  
+  - ALBIN MICHEL, ÉDITEUR  
+  - 22, RUE HUYGHENS, 22
+#169 A magyar népköltés gyöngyei: A legszebb népdalok g: unchanged (year-only chapter: held for Robert)
+#170 The Education of Children [DO, from decrepaire]
+  title: 'The Education of Children' -> 'The Education of Children'
+  - This e-text includes characters that require UTF-8 (Unicode) file encoding:
+  - ẽ ũ \[e, u with overline = following n or m\]
+  - Superscripts are shown with carets: w^t, y^e. All pilcrows ¶ in the body text were added by the transcriber (see endnotes).
+#181 The Kybalion [RULE, from decsacred]
+  title: 'ISBN 0 911662-25-1' -> 'The Kybalion'
+#182 American Addresses, with a Lecture on the Study of Biology [year goes, from decsciencea]
+  title: 'THOMAS H. HUXLEY.' -> 'THOMAS H. HUXLEY.'
+  - 1877
+#183 An Inquiry into the Causes and Effects of the Variolae Vacci [year goes, from decsciencea]
+  title: 'LUCRETIUS.' -> 'LUCRETIUS.'
+  - 1798.
+#184 Benjamin Franklin and the First Balloons: unchanged (dated letter, the text itself)
+#185 Experiments with Alternate Currents of High Potential and Hi [DO, from decsciencea]
+  title: 'Experiments with Alternate Currents of High Potential and High Frequency A Lecture Delivered before the Institution of E' -> 'Experiments with Alternate Currents of High Potential and High Frequency A Lecture Delivered before the Institution of E'
+  - 1892
+#186 Introductory notes on lying-in institutions [DO, from decsciencea]
+  title: 'LONGMANS, GREEN, AND CO.' -> 'Introductory notes on lying-in institutions'
+  - 1871.
+#187 Lay Sermons, Addresses and Reviews: unchanged (year-only chapter: held for Robert)
+#190 The Complete Works in Philosophy, Politics and Morals of the [DO, from decsciencea]
+  title: 'VOL. 1.: Printed, – MY DEAR SON,' -> 'LIFE OF DR. BENJAMIN FRANKLIN – MY DEAR SON,'
+  - 1806.
+  - Observations and suppositions, towards forming a new hypothesis,  
+  - for explaining the several phenomena of thunder-gusts.             203
+  - Introductory letter to some additional papers.                     216
+  - Opinions and conjectures, concerning the properties and effects  
+  - of the electrical matter, and the means of preserving buildings,  
+  - ships, &c. from lightning, arising from experiments and  
+  - observations made at Philadelphia, 1749.--Golden fish.--Extraction  
+  - of effluvial virtues by electricity impracticable.                 217
+  - Additional experiments: proving that the Leyden bottle has no more  
+  - electrical fire in it when charged, than before: nor less when  
+  - discharged: that in discharging, the fire does not issue from the  
+  - wire and the coating at the same time, as some have thought, but  
+  - that the coating always receives what is discharged by the wire,  
+  - or an equal quantity: the outer surface being always in a negative  
+  - state of electricity, when the inner surface is in a positive  
+  - state.                                                             245
+  - Accumulation of the electrical fire proved to be in the electrified  
+  - glass.--Effect of lightning on the needle of compasses,  
+  - explained.--Gunpowder fired by the electric flame.                 247
+  - Unlimited nature of the electric force.                            250
+  - The terms, electric per se, and non-electric, improper.--New  
+  - relation between metals and water.--Effects of air in electrical  
+  - experiments.--Experiment for discovering more of the qualities of  
+  - the electric fluid.                                                252
+  - Mistake, that only metals and water were conductors,  
+  - rectified.--Supposition of a region of electric fire above our  
+  - atmosphere.--Theorem concerning light.--Poke-weed a cure for  
+  - cancers.                                                           256
+  - New experiments.--Paradoxes inferred from them.--Difference in  
+  - the electricity of a globe of glass charged, and a globe of  
+  - sulphur.--Difficulty of ascertaining which is positive and which  
+  - negative.                                                          261
+  - Probable cause of the different attractions and repulsions of the  
+  - two electrified globes mentioned in the two preceding letters.     264
+  - Reasons for supposing, that the glass globe charges positively,  
+  - and the sulphur negatively.--Hint respecting a leather globe for  
+  - experiments when travelling.                                     *ibid.*
+  - Electrical kite.                                                   267
+  - Hypothesis, of the sea being the grand source of lightning,  
+  - retracted.--Positive, and sometimes negative, electricity of the  
+  - clouds discovered.--New experiments and conjectures in support of  
+  - this discovery.--Observations recommended for ascertaining the  
+  - direction of the electric fluid.--Size of rods for conductors to  
+  - buildings.--Appearance of a thunder-cloud described.               269
+  - Additional proofs of the positive and negative state of electricity  
+  - in the clouds.--New method of ascertaining it.                     284
+  - Electrical experiments, with an attempt to account for their  
+  - several phenomena, &c.                                             286
+  - Experiments made in pursuance of those made by Mr. Canton, dated  
+  - December 6, 1753; with explanations, by Mr. Benjamin Franklin.     294
+  - Turkey killed by electricity.--Effect of a shock on the operator  
+  - in making the experiment.                                          299
+  - Differences in the qualities of glass.--Account of Domien, an  
+  - electrician and traveller.--Conjectures respecting the pores of  
+  - glass.--Origin of the author's idea of drawing down lightning.--No  
+  - satisfactory hypothesis respecting the manner in which clouds  
+  - become electrified.--Six men knocked down at once by an electrical  
+  - shock.--Reflections on the spirit of invention.                    301
+  - Beccaria's work on electricity.--Sentiments of Franklin on pointed  
+  - rods, not fully understood in Europe.--Effect of lightning on the  
+  - church of Newbury, in New England.--Remarks on the subject.        309
+  - Notice of another packet of letters.                               313
+  - Extract of a letter from a gentleman in Boston, to Benjamin  
+  - Franklin, Esq. concerning the crooked direction, and the source of  
+  - lightning, and the swiftness of the electric fire.                 314
+  - Observations on the subjects of the preceding letter.--Reasons for  
+  - supposing the sea to be the grand source of lightning.--Reasons for  
+  - doubting this hypothesis.--Improvement in a globe for raising the  
+  - electric fire.                                                     320
+  - Effect of lightning on captain Waddel's compass, and the Dutch  
+  - church at New York.                                                324
+  - Proposal of an experiment to measure the time taken up by an  
+  - Electric spark, in moving through any given space.                 327
+  - Experiments on boiling water, and glass heated by boiling  
+  - water.--Doctrine of repulsion in electrised bodies  
+  - doubted.--Electricity of the atmosphere at different  
+  - heights.--Electrical horse-race.--Electrical thermometer.--In  
+  - what cases the electrical fire produces heat.--Wire lengthened by  
+  - electricity.--Good effect of a rod on the house of Mr. West, of  
+  - Philadelphia.                                                      331
+  - Answer to some of the foregoing subjects.--How long the Leyden  
+  - bottle may be kept charged.--Heated glass rendered permeable by the  
+  - electric fluid.--Electrical attraction and repulsion.--Reply to  
+  - other subjects in the preceding paper.--Numerous ways of kindling  
+  - fire.--Explosion of water.--Knobs and points.                      343
+  - Accounts from Carolina (mentioned in the foregoing letter) of the  
+  - effects of lightning on two of the rods commonly affixed to houses  
+  - there, for securing them against lightning.                        361
+  - Mr. William Maine's account of the effects of the lightning on his  
+  - rod, dated at Indian Land, in South Carolina, Aug. 28, 1760.       362
+  - On the electricity of the tourmalin.                               369
+  - New observation relating to electricity in the atmosphere.         373
+  - Flash of lightning that struck St. Bride's steeple.                374
+  - Best method of securing a powder magazine from lightning.          375
+  - Of lightning, and the methods (now used in America) of securing  
+  - buildings and persons from its mischievous effects.                377
+  - St. Bride's steeple.--Utility of electrical conductors to  
+  - Steeples.--Singular kind of glass tube.                            382
+  - Experiments, observations, and facts, tending to support the  
+  - opinion of the utility of long pointed rods, for securing  
+  - buildings from damage by strokes of lightning.                     383
+  - On the utility of electrical conductors.                           400
+  - On the effects of electricity in paralytic cases.                  401
+  - Electrical experiments on amber.                                   403
+  - On the electricity of the fogs in Ireland.                         405
+  - Mode of ascertaining, whether the power, giving a shock to those  
+  - who touch either the Surinam eel, or the torpedo, be electrical.   408
+  - On the analogy between magnetism and electricity.                  410
+  - Concerning the mode of rendering meat tender by electricity.       413
+  - Answer to some queries concerning the choice of glass for the  
+  - Leyden experiment.                                                 416
+  - Concerning the Leyden bottle.                                      418
+  - ### APPENDIX.
+  - No. 1. Account of experiments made in electricity at Marly.        420
+  - A more particular account of the same, &c.                         422
+  - ### Letter of Mr. W. Watson, F. R. S. to the Royal Society, concerning the electrical experiments in England upon thunder-cl
+  - No. 2. Remarks on the Abbé Nollet's Letters to Benjamin Franklin,  
+  - Esq. of Philadelphia, on electricity.                              430
+  - ### LIST OF THE PLATES
+#191 The Discovery of Radium Address by Madame M. Curie at Vassar [DO, from decsciencea]
+  title: 'Text' -> 'Text'
+  - Ellen S. Richards Monographs No. 2  
+  - Published by Vassar College
+#192 The Glaciers of the Alps Being a narrative of excursions and [DO, from decsciencea]
+  title: '_NEW EDITION._' -> 'The Glaciers of the Alps Being a narrative of excursions and ascents, an account of the origin and phenomena of glaciers'
+  - LONGMANS, GREEN, AND CO.  
+  - LONDON, NEW YORK, AND BOMBAY.  
+  - 1896.
+  - *All rights reserved*
+#193 Vie de Benjamin Franklin, écrite par lui-même [DO, from decsciencea]
+  title: 'Preface – PIERRE FOLGER.' -> 'Preface – PIERRE FOLGER.'
+  - ART. 2. Leurs héritiers ou Cessionnaires jouiront du même droit durant l'espace de dix ans après la mort des auteurs.
+  - ART. 4. Tout Contrefacteur sera tenu de payer au véritable Propriétaire une somme équivalente au prix de trois mille exemplaires de l'Édition originale.
+#201 Oedipus király [DO, from dectitlesfix]
+  title: 'Oedipus király' -> 'Oedipus király'
+  - 1904.
+#202 Philoktetes [DO, from dectitlesfix]
+  title: 'Philoktetes' -> 'Philoktetes'
+  - 1903.
+  - FRANKLIN-TÁRSULAT NYOMDÁJA.
+#215 Moods [DO, from decwomena]
+  title: 'LOUISA M. ALCOTT.' -> 'LOUISA M. ALCOTT.'
+  - LORING, Publisher,  
+  - 319 WASHINGTON STREET,  
+  - BOSTON.
+  - Entered according to Act of Congress, in the year 1864, by A. K. LORING, in the Clerk's Office of the District Court of the District of Massachusetts.
+#222 Un amant: unchanged ('1801' is the novel's own first word, stays)
