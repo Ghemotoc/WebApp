@@ -22,7 +22,7 @@
  * 2026, or from an hour ago on a database that runs this earlier: a version with a later time is not
  * shown yet.
  * Who runs it: Supabase's GitHub integration when main changes. Who reads the result: the Legal
- * centre. Guarded by supabase/tests/database/709-legal-terms-1-3-privacy-1-5.test.sql.
+ * centre. Guarded by supabase/tests/database/712-legal-terms-1-3-privacy-1-5.test.sql.
  */
 insert into public.legal_document_versions (
   document_id, version_label, language, title, body_markdown, is_material, is_lawyer_reviewed,
