@@ -7,7 +7,8 @@
  * While no country has 5 members, the countries' card is gone and the other five close up. When
  * the numbers can't be read, the whole section is left out: never a 0 and never an error.
  * Who shows it: LandingPageScreen, on /c/about only, as a lazy chunk.
- * What it calls: useAboutNumbers, CountingNumber, AboutCountries and wholeNumberWords().
+ * What it calls: useAboutNumbers, CountingNumber, AboutCountries, AboutMotionStyles (the classic
+ * authors' card is a grey box by day and as grey as the others at night) and wholeNumberWords().
  */
 import { AboutIcon, type AboutIconName } from '@/components/icons/AboutIcon';
 import { wholeNumberWords } from '@/lib/whole-number';
@@ -18,6 +19,7 @@ import { useAboutNumbers } from '../../hooks/useAboutNumbers';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
 
 import { AboutCountries } from './AboutCountries';
+import { AboutMotionStyles } from './AboutMotionStyles';
 import { AboutSectionHeading } from './AboutSectionHeading';
 import { CountingNumber } from './CountingNumber';
 
@@ -128,7 +130,7 @@ function NumberCards({ numbers, language, words }: NumberCardsProps) {
         count={numbers.classicAuthors}
         label={words('classicAuthors')}
         language={language}
-        className={`bg-surface ${width('small')}`}
+        className={`about-sand-card ${width('small')}`}
       />
       <NumberCard
         icon="book"
@@ -156,6 +158,7 @@ export default function AboutNumbers({ language }: { language: LandingLanguage }
   const words = (key: string) => t(`about.numbers.${key}`, { lng: language });
   return (
     <section aria-labelledby="about-numbers" className="flex flex-col">
+      <AboutMotionStyles />
       <AboutSectionHeading id="about-numbers" heading={words('heading')} />
       <NumberCards numbers={numbers} language={language} words={words} />
     </section>

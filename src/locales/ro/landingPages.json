@@ -751,12 +751,12 @@
     "sources": "Surse",
     "numbers": {
       "heading": "{{productName}} în cifre",
-      "countries": "Unde sunt cei mai mulți membri",
+      "countries": "Țările cu cei mai mulți membri",
       "members": "membri",
-      "memberWorks": "lucrări ale membrilor",
+      "memberWorks": "scrieri ale membrilor",
       "languages": "limbi în care poți citi",
       "classicAuthors": "autori clasici",
-      "classicWorks": "opere clasice, de citit gratuit"
+      "classicWorks": "opere clasice de citit gratuit"
     }
   },
   "atlasAreas": "Părțile Atlasului poveștii",

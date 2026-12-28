@@ -103,7 +103,7 @@ describe('the numbers of the About us page', () => {
   it('writes numbers, words and countries in the language of the page', () => {
     vi.mocked(useAboutNumbers).mockReturnValue(numbers);
     renderWithProviders(<AboutNumbers language="ro" />, 'ro');
-    expect(cards()[5]).toHaveTextContent('24.150 opere clasice, de citit gratuit');
+    expect(cards()[5]).toHaveTextContent('24.150 opere clasice de citit gratuit');
     expect(cards()[1]).toHaveTextContent('Suedia');
   });
 

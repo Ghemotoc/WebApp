@@ -2,7 +2,8 @@
  * AboutCountries: "Where most members are", the list inside the About us page's numbers
  * (S1-E5-15): each country with its flag, its name, a bar and its number of members.
  *
- * The bar is drawn against the first country, which has the most members. Flag and bar are for the
+ * The bar is drawn against the first country, which has the most members, and is never narrower than
+ * it is tall, so a small country has a dot and not a thin line. Flag and bar are for the
  * eyes only: a screen reader reads the name and the number. Columns line up over the whole list
  * (subgrid), and a long name wraps instead of pushing the number out.
  * Who draws it: AboutNumbers. What it calls: countryName() and our own flags (lib/anthemFlags.ts).
@@ -52,7 +53,7 @@ export function AboutCountries({ heading, countries, language }: AboutCountriesP
             </span>{' '}
             <span aria-hidden="true" className="h-3">
               <span
-                className="block h-full rounded-full bg-accent"
+                className="block h-full min-w-3 rounded-full bg-accent"
                 style={{ width: `${String((members / mostMembers) * 100)}%` }}
               />
             </span>
