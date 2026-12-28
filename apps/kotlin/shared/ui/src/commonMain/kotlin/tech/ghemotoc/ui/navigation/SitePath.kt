@@ -55,6 +55,8 @@ fun routeForSitePath(path: String): AppRoute? {
         "guides" -> guideRoute(parts)
         // "/my-reports#S-000123" names one decision.
         "my-reports" -> reportsRoute(place).takeIf { parts.size == 1 }
+        "setup" -> AppRoute.FirstChoices.takeIf { parts.size == 1 }
+        "finish-account" -> AppRoute.FinishAccount.takeIf { parts.size == 1 }
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null
     }

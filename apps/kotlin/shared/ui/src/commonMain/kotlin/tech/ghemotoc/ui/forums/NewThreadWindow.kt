@@ -51,6 +51,7 @@ import tech.ghemotoc.ui.resources.forums__newThread__leave__title
 import tech.ghemotoc.ui.resources.forums__newThread__missingBody
 import tech.ghemotoc.ui.resources.forums__newThread__missingTitle
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.terms.TermsBeforePosting
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The window. @param onClose also runs when the thread was started and opens. */
@@ -122,6 +123,8 @@ private fun NewThreadForm(place: ThreadPlace, state: NewThreadState, loader: New
         val asked = if (place is ThreadPlace.InSpace) place.rules.joinToString("\n") else state.hint.orEmpty()
         if (asked.isNotEmpty()) CenteredHint(asked)
     }
+    val isRefused = state.problemOf(ForumField.Form)?.refusal == ForumRefusal.NotActive
+    TermsBeforePosting("new-thread", isRefused, state.isSaving, loader::post)
 }
 
 /** The forum, which can be changed, or "In Fantasy writers’ circle". */

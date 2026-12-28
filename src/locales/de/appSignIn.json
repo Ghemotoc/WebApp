@@ -48,5 +48,11 @@
     "october": "Oktober",
     "november": "November",
     "december": "Dezember"
+  },
+  "firstChoices": {
+    "likesIntro": "Wähle, was dir gefällt. Danach richtet sich „Für dich ausgesucht“ unter Stöbern. Ändern kannst du es in den Einstellungen.",
+    "noticeBody": "Wähle eine Sprache und was du lesen und schreiben möchtest. Eine Minute, jeder Schritt ist freiwillig.",
+    "settingsIntro": "Auswahl hinter „Für dich ausgesucht“ unter Stöbern. Nur du siehst sie.",
+    "goToBrowse": "Zu „Stöbern“"
   }
 }

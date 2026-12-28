@@ -114,6 +114,15 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The legal pages. */
     val legal: LegalRepository = LegalRepository(services.tables)
 
+    /** New versions of the terms, waiting for the member's yes. */
+    val legalUpdates: LegalUpdateRepository = LegalUpdateRepository(calls)
+
+    /** The date of birth and the confirmed email an account still owes. */
+    val finishAccount: FinishAccountRepository = FinishAccountRepository(calls)
+
+    /** The first choices after joining, and what the member likes. */
+    val firstChoices: FirstChoicesRepository = FirstChoicesRepository(calls, services.tables)
+
     /** Bug reports. */
     val bugReports: BugReportRepository = BugReportRepository(services.website, services.auth, services.tables)
 
@@ -131,6 +140,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
         AccountDeletionKeeper(AccountDeletionRepository(calls), session)
     }
 
+    /** Tells the account which clock the phone follows. Made on first use, like [accountDeletion]. */
+    val timeZone: TimeZoneKeeper by lazy { TimeZoneKeeper(calls, services.tables, session) }
+
     /** The member's own stories, drafts and chapters. */
     val writing: WritingRepository = WritingRepository(calls, services.tables)
 
@@ -147,7 +159,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
     val series: SeriesRepository = SeriesRepository(calls, services.tables)
 
     /** Whether the member can write now, and if not, why. */
-    val writeAccess: WriteAccessRepository = WriteAccessRepository(calls, services.tables)
+    val writeAccess: WriteAccessRepository = WriteAccessRepository(calls, services.tables, legalUpdates, finishAccount)
 
     /**
      * Saves the chapters being written, for as long as the app runs: a save must not stop because

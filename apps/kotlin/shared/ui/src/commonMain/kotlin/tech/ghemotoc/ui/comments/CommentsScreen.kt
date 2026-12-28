@@ -45,6 +45,7 @@ import tech.ghemotoc.ui.resources.comments__section__resumeFailed
 import tech.ghemotoc.ui.resources.comments__section__resumeNotActive
 import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.terms.TermsBeforePosting
 
 /** How often the comments are asked for while they are in view. */
 private const val COMMENTS_REFRESH_MILLIS = 60_000L
@@ -112,6 +113,7 @@ private fun CommentsWithWindows(
     acting.question?.let { question ->
         PostingWindows(question, interfaceLanguage(), comments::changeText, comments::sendAnyway, comments::finishRules)
     }
+    TermsBeforePosting("comments", acting.problem == CommentProblem.ReadOnly, acting.isSaving, comments::send)
     reported?.let { ReportSheet(it, onClose = { reported = null }) }
 }
 

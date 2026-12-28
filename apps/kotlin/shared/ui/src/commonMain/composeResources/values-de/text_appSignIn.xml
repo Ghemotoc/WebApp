@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">Oktober</string>
     <string name="appSignIn__months__november">November</string>
     <string name="appSignIn__months__december">Dezember</string>
+    <string name="appSignIn__firstChoices__likesIntro">Wähle, was dir gefällt. Danach richtet sich „Für dich ausgesucht“ unter Stöbern. Ändern kannst du es in den Einstellungen.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Wähle eine Sprache und was du lesen und schreiben möchtest. Eine Minute, jeder Schritt ist freiwillig.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Auswahl hinter „Für dich ausgesucht“ unter Stöbern. Nur du siehst sie.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Zu „Stöbern“</string>
 </resources>

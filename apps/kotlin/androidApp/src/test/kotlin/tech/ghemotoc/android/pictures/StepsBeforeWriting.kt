@@ -1,5 +1,6 @@
 /*
- * The pictures of the age check and of asking a parent (S1-E16-21; boards H09 to H11 and X05).
+ * The pictures of new terms, a missing date of birth (S1-E16-37; boards H04 and H17), the age check
+ * and asking a parent (S1-E16-21; boards H09 to H11 and X05).
  * Who calls it: ScreenPicturesTest. Each picture is the same new member with another answer to one
  * question, so the answers stand here and not in a file for each.
  */
@@ -9,6 +10,8 @@ import tech.ghemotoc.ui.navigation.AppRoute
 
 private const val AGE_QUESTION = "my_age_check {}"
 private const val PARENT_QUESTION = "my_parental_consent {}"
+internal const val TERMS_QUESTION = "my_legal_documents_to_accept {}"
+private const val FINISH_QUESTION = "my_finish_account {}"
 private const val LARGEST = 2f
 
 /** An age check that is asked for, with [more] about where it stands. */
@@ -22,7 +25,53 @@ private fun parent(more: String = "") =
 private const val EMAIL_SENT = ""","status":"waiting","parent_email":"parent@example.com","language":"en""""
 
 /** Every picture, with the answers behind it. */
-internal fun stepsBeforeWriting(): List<Pair<Map<String, String>, List<Shot>>> = ageCheckShots() + parentShots()
+internal fun stepsBeforeWriting(): List<Pair<Map<String, String>, List<Shot>>> = termsShots() + finishShots() + choicesShots() + ageCheckShots() + parentShots()
+
+/** New terms in both documents people meet most. */
+internal const val NEW_TERMS = """[
+    {"document_slug":"terms","version_label":"1.8","change_summary":"The rules for downloads of classics are new."},
+    {"document_slug":"privacy","version_label":"1.8","change_summary":"The notice says how long a report is kept."}]"""
+
+/** An account with what [missing] says. */
+private fun finish(missing: String) = mapOf(FINISH_QUESTION to """{$missing,"email":"noor@example.com"}""")
+
+/** What a new member of [ageBand] chose so far. */
+private fun choices(ageBand: String) = mapOf(
+    "my_onboarding {}" to """{"outcome":"ok","is_due":true,"has_handle":true,"age_band":"$ageBand","country_code":"RO"}""",
+    "save_my_preferences {\"read_categories\":[],\"topic_tag_ids\":[],\"write_categories\":[]}" to "null",
+)
+
+/** The first choices after joining: two steps, and staying safe under 18. */
+private fun choicesShots(): List<Pair<Map<String, String>, List<Shot>>> {
+    val language = Shot("first-choices", route = AppRoute.FirstChoices)
+    val likes = language.copy(name = "first-choices-likes", taps = listOf("Next"))
+    val safety = language.copy(name = "first-choices-safety", taps = listOf("Next", "Next"))
+    return listOf(
+        choices("18_plus") to language.inOtherLooks() + likes.inOtherLooks().map { it.inItsLanguage("Next" to "Mai departe") } + Shot("home-first-choices"),
+        choices("16_to_17") to safety.inOtherLooks().map { it.inItsLanguage("Next" to "Mai departe") },
+        choices("13_to_15") to listOf(safety.copy(name = "first-choices-safety-under-16")),
+    )
+}
+
+/** The same picture; in Romanian it presses the button by its Romanian name. */
+private fun Shot.inItsLanguage(name: Pair<String, String>): Shot =
+    if (language == "ro") copy(taps = taps.map { if (it == name.first) name.second else it }) else this
+
+/** The box on Home. */
+private fun termsShots(): List<Pair<Map<String, String>, List<Shot>>> =
+    listOf(mapOf(TERMS_QUESTION to NEW_TERMS) to Shot("home-new-terms").inOtherLooks())
+
+/** The date of birth, the email, and Home's box for both. */
+private fun finishShots(): List<Pair<Map<String, String>, List<Shot>>> {
+    val page = Shot("finish-account", route = AppRoute.FinishAccount)
+    val onlyDate = """"needs_birth_date":true,"needs_email":false"""
+    return listOf(
+        finish(onlyDate) to page.inOtherLooks() + Shot("home-finish-account") + page.copy(name = "finish-account-missing", taps = listOf("Save")),
+        finish(""""needs_birth_date":true,"needs_email":true""") to
+            listOf(page.copy(name = "finish-account-two"), page.copy(name = "finish-account-two-ro-large", language = "ro", textSize = LARGEST)),
+        finish(""""needs_birth_date":false,"needs_email":true""") to listOf(page.copy(name = "finish-account-email")),
+    )
+}
 
 /** The age check, from the first page to its results. */
 private fun ageCheckShots(): List<Pair<Map<String, String>, List<Shot>>> {
@@ -54,7 +103,7 @@ private fun parentShots(): List<Pair<Map<String, String>, List<Shot>>> {
 }
 
 /** This page on the phone, at night, on the smallest phone, on a tablet, and in Romanian with the largest text. */
-private fun Shot.inOtherLooks(): List<Shot> = listOf(
+internal fun Shot.inOtherLooks(): List<Shot> = listOf(
     this,
     copy(name = "$name-night", device = Device.PhoneNight),
     copy(name = "$name-small", device = Device.SmallPhone),

@@ -615,6 +615,12 @@
         ],
         "popular_in": null
     },
+    "feature_flags?key,is_enabled": [
+        {
+            "key": "member_time_zone",
+            "is_enabled": false
+        }
+    ],
     "legal_document_versions?version_label, language, title, body_markdown, published_at, legal_documents!inner(slug)&legal_documents.slug=guidelines": [
         {
             "version_label": "1.0",
@@ -842,6 +848,7 @@
         "email_sent_at": null,
         "needs_birth_date": false
     },
+    "my_legal_documents_to_accept {}": [],
     "my_login_methods {}": {
         "outcome": "ok",
         "has_password": true,
@@ -861,7 +868,7 @@
             "emails_on": true,
             "quiet_from": "22:00",
             "quiet_until": "07:00",
-            "quiet_hours_on": false,
+            "quiet_hours_on": true,
             "must_keep_quiet_hours": false
         },
         "audience": "everyone",
@@ -886,6 +893,24 @@
             "delivery": "daily"
         }
     ],
+    "my_onboarding {}": {
+        "outcome": "ok",
+        "is_due": false,
+        "has_handle": true,
+        "age_band": "18_plus",
+        "country_code": "RO",
+        "region_code": "RO-CJ",
+        "read_categories": [
+            "fiction",
+            "poetry"
+        ],
+        "write_categories": [
+            "poetry"
+        ],
+        "topic_tag_ids": [
+            "00000000-0000-4000-8000-000000000003"
+        ]
+    },
     "my_parental_consent {}": {
         "status": null,
         "outcome": "ok",
@@ -1059,6 +1084,82 @@
     "my_waitlist {}": {
         "on_list": false
     },
+    "onboarding_topics {\"wanted_language\":\"en\"}": [
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000000",
+            "name": "Dragons"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000001",
+            "name": "Fairy tales"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000002",
+            "name": "Friendship"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000003",
+            "name": "Ghosts"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000004",
+            "name": "Love"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000005",
+            "name": "Mystery"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000006",
+            "name": "Sea"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Slow burn"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000008",
+            "name": "Time travel"
+        }
+    ],
+    "onboarding_topics {\"wanted_language\":\"ro\"}": [
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000000",
+            "name": "Dragoni"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000001",
+            "name": "Basme"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000002",
+            "name": "Prietenie"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000003",
+            "name": "Fantome"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000004",
+            "name": "Dragoste"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000005",
+            "name": "Mister"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000006",
+            "name": "Mare"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Slow burn"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000008",
+            "name": "Călătorii în timp"
+        }
+    ],
     "profiles?handle": [
         {
             "handle": "teacher"
@@ -1075,6 +1176,20 @@
         }
     ],
     "reading_settings?font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel": [],
+    "regions?code,country_code,name_ro,name_en": [
+        {
+            "code": "RO-B",
+            "country_code": "RO",
+            "name_ro": "București",
+            "name_en": "Bucharest"
+        },
+        {
+            "code": "RO-CJ",
+            "country_code": "RO",
+            "name_ro": "Cluj",
+            "name_en": "Cluj"
+        }
+    ],
     "settings?key,value": [
         {
             "key": "handle_change_days",

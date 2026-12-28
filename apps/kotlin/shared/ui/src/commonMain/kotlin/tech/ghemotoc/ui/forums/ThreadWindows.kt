@@ -27,6 +27,7 @@ import tech.ghemotoc.ui.resources.appForums__post
 import tech.ghemotoc.ui.resources.forums__post__cancel
 import tech.ghemotoc.ui.resources.forums__post__delete
 import tech.ghemotoc.ui.resources.forums__post__save
+import tech.ghemotoc.ui.terms.TermsBeforePosting
 
 /** The window that is open, if one is. */
 @Composable
@@ -60,6 +61,7 @@ private fun EditPostWindow(post: PostAnswer, acting: ThreadActing, loader: Threa
             isLocked = acting.isSaving,
         )
     }
+    TermsBeforePosting("edit-post", acting.problem?.refusal == ForumRefusal.NotActive, acting.isSaving) { loader.edit(post, text.text) }
 }
 
 /** Asks before the words go. */

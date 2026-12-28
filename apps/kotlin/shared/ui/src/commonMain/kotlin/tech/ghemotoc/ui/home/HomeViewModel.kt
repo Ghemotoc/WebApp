@@ -12,7 +12,7 @@ import tech.ghemotoc.data.GhemotocBackend
 
 /** Holds Home's [loader] for as long as the tab lives. */
 class HomeViewModel(backend: GhemotocBackend, interfaceLanguage: String) : ViewModel() {
-    private val repository = HomeRepository(backend.calls, backend::noticeOnHome)
+    private val repository = HomeRepository(backend.calls, backend::noticesOnHome)
 
     /** Loads and refreshes Home. */
     val loader = HomeLoader(
@@ -21,6 +21,11 @@ class HomeViewModel(backend: GhemotocBackend, interfaceLanguage: String) : ViewM
         repository = repository,
         interfaceLanguage = interfaceLanguage,
     )
+
+    /** The new terms have a yes, so their box goes at once. */
+    fun termsAccepted() = loader.change { home ->
+        if (home is HomeContent.Member) home.copy(notices = home.notices.filterNot { it is HomeNotice.NewTerms }) else home
+    }
 
     /** Hides the tips at once and for good. If the database can't be reached, they come back later. */
     fun hideTips() {

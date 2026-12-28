@@ -37,6 +37,9 @@ enum class SettingsPage(val pageName: String) {
     /** Accounts the member blocked. */
     BlockedAccounts("blocked"),
 
+    /** The county, what to read and write, and topics. */
+    Likes("likes"),
+
     /** The language of the app and of the stories. */
     Language("language"),
 

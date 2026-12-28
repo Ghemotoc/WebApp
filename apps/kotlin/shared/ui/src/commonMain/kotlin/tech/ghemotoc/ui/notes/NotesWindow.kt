@@ -33,6 +33,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.comments.CommentActing
 import tech.ghemotoc.ui.comments.CommentNoticeLine
+import tech.ghemotoc.ui.comments.CommentProblem
 import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.comments.CommentsLoader
 import tech.ghemotoc.ui.comments.CommentsPage
@@ -62,6 +63,7 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.terms.TermsBeforePosting
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
@@ -111,6 +113,7 @@ internal fun NotesWindow(open: OpenNotes, onClose: () -> Unit) {
     acting.question?.let { question ->
         PostingWindows(question, language, notes::changeText, notes::sendAnyway, notes::finishRules)
     }
+    TermsBeforePosting("notes", acting.problem == CommentProblem.ReadOnly, acting.isSaving, notes::send)
     reported?.let { ReportSheet(it, onClose = { reported = null }) }
 }
 

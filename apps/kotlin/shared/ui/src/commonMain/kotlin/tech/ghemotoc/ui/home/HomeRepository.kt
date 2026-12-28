@@ -26,9 +26,9 @@ import tech.ghemotoc.ui.stories.StoryShelfContent
 /**
  * Reads Home's lists.
  *
- * @param readNotice the step that still stands before writing, or null; see noticeOnHome().
+ * @param readNotices what the boxes at the top say; see noticesOnHome().
  */
-class HomeRepository(private val calls: DatabaseCalls, private val readNotice: suspend () -> HomeNotice? = { null }) {
+class HomeRepository(private val calls: DatabaseCalls, private val readNotices: suspend () -> List<HomeNotice> = { emptyList() }) {
     /**
      * Home for the signed-in member.
      *
@@ -41,7 +41,7 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotice: s
         val cards = async { calls.call(MyDiscoverCardsRpc.NAME, null, DiscoverCardsAnswer.serializer()) }
         val followed = async { followed(interfaceLanguage) }
         val tips = async { hasTips() }
-        val notice = async { readNotice() }
+        val notices = async { readNotices() }
         val cardsAnswer = cards.await()
         val followedAnswer = followed.await()
         if (cardsAnswer is DataResult.Failure) return@coroutineScope cardsAnswer
@@ -51,10 +51,10 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotice: s
 
         // Step 2: the two shelves only when no followed writer has anything to read.
         if (newChapters.isNotEmpty()) {
-            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await(), notice.await()))
+            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await(), notices.await()))
         }
         shelves(interfaceLanguage, isMember = true)
-            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notice.await()) }
+            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notices.await()) }
     }
 
     /** Whether the tips for new members are due; a page is whole without them, so a problem means no. */

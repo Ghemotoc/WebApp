@@ -40,7 +40,6 @@ import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__firstNewPost
 import tech.ghemotoc.ui.resources.appForums__reportThread
-import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.forums__post__linkCopied
 import tech.ghemotoc.ui.resources.forums__thread__follow__failed
@@ -50,8 +49,10 @@ import tech.ghemotoc.ui.resources.forums__thread__loadFailed
 import tech.ghemotoc.ui.resources.forums__thread__notFound
 import tech.ghemotoc.ui.resources.forums__thread__reportLabel
 import tech.ghemotoc.ui.resources.forums__votes__failed
+import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.terms.TermsBeforePosting
 
 /** How often the thread is asked for while it is in view. */
 private const val THREAD_REFRESH_MILLIS = 60_000L
@@ -109,6 +110,10 @@ fun ThreadScreen(number: Long, openAt: Int?, modifier: Modifier = Modifier) {
         }
         val words = acting.notice?.let { stringResource(noticeWords(it)) }
         Notice(words, thread::noticeShown, Modifier.align(Alignment.BottomCenter), event = acting.notice)
+    }
+    // A window over the page sends its own text again.
+    if (window == null) {
+        TermsBeforePosting("thread", acting.problem?.refusal == ForumRefusal.NotActive, acting.isSaving, thread::send)
     }
     ThreadWindows(window, acting, thread, onClose = {
         thread.forgetProblem()

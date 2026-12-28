@@ -44,4 +44,8 @@
     <string name="appSignIn__months__october">octobre</string>
     <string name="appSignIn__months__november">novembre</string>
     <string name="appSignIn__months__december">décembre</string>
+    <string name="appSignIn__firstChoices__likesIntro">Choisis ce que tu veux. Tes choix remplissent « Choisies pour toi » sur la page Parcourir. Tu peux les changer dans les Paramètres.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Choisis une langue et ce que tu veux lire et écrire. Une minute, et chaque étape est facultative.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Les choix derrière « Choisies pour toi » sur la page Parcourir. Personne d’autre ne les voit.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Aller à Parcourir</string>
 </resources>

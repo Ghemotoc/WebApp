@@ -52,6 +52,7 @@ import tech.ghemotoc.ui.resources.messages__deleteChat__failed
 import tech.ghemotoc.ui.resources.messages__deleteChat__title
 import tech.ghemotoc.ui.resources.messages__request__noThanks
 import tech.ghemotoc.ui.state.RepeatWhileInView
+import tech.ghemotoc.ui.terms.TermsBeforePosting
 
 /** How often the chat is asked for while it is in view. */
 private const val CHAT_REFRESH_MILLIS = 5_000L
@@ -104,6 +105,7 @@ internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: 
         }
     }
     if (shown != null) {
+        TermsBeforePosting("chat", writing.failure?.reason == SendFailure.Reason.NotTaking, writing.isSaving, chat::send)
         ChatWindows(shown, window, writing, chat, onClose = { window = null }, onLeave = leave)
     }
 }

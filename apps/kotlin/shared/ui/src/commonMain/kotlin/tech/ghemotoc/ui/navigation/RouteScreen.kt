@@ -25,6 +25,8 @@ import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.comments.CommentsScreen
 import tech.ghemotoc.ui.decisions.DecisionScreen
 import tech.ghemotoc.ui.decisions.SentReportScreen
+import tech.ghemotoc.ui.finishaccount.FinishAccountScreen
+import tech.ghemotoc.ui.firstchoices.FirstChoicesScreen
 import tech.ghemotoc.ui.forums.ForumScreen
 import tech.ghemotoc.ui.forums.ForumSearchScreen
 import tech.ghemotoc.ui.forums.ThreadScreen
@@ -98,6 +100,8 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.LogIn -> SignInScreen(SignInPage.LogIn, modifier)
         AppRoute.Join -> SignInScreen(SignInPage.Join, modifier)
         AppRoute.FinishJoining -> SignInScreen(SignInPage.Finish, modifier)
+        AppRoute.FinishAccount -> FinishAccountScreen(modifier)
+        AppRoute.FirstChoices -> FirstChoicesScreen(modifier)
         AppRoute.AgeCheck -> AgeCheckScreen(modifier)
         AppRoute.AskParent -> ParentConsentScreen(modifier)
         is AppRoute.Shelf -> ShelfScreen(route.shelfId, modifier)

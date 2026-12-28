@@ -44,4 +44,8 @@
     <string name="appSignIn__months__october">ottobre</string>
     <string name="appSignIn__months__november">novembre</string>
     <string name="appSignIn__months__december">dicembre</string>
+    <string name="appSignIn__firstChoices__likesIntro">Scegli gli argomenti che vuoi. Riempiono “Scelte per te” in Sfoglia. Puoi cambiarli nelle Impostazioni.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Scegli una lingua e che cosa leggere e scrivere. Un minuto, ogni passaggio è facoltativo.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Le scelte dietro “Scelte per te” in Sfoglia. Le vedi solo tu.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Vai a Sfoglia</string>
 </resources>
