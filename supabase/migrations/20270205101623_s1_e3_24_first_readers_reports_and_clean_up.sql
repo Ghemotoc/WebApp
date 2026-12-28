@@ -19,7 +19,7 @@
 
 /**
  * How many people a copy was shared with. A number only: staff never see who they are (Nora, SAFETY).
- * Who calls it: reportable_item_summary() and shared_draft_content().
+ * Who calls it: shared_draft_content() and admin_case_shared_draft().
  */
 create or replace function public.shared_draft_people_count(copy public.first_reader_copies)
 returns bigint
@@ -309,20 +309,16 @@ begin
       from public.story_series as series
       where series.id = item_id;
     -- S1-E3-24: a draft that readers got before it was published, and an answer to one of its questions.
+    -- The person who reported reads this line too (my_reports()). So it never holds how many people have
+    -- the chapter, which readers don't know, or a word of an answer that its reader may have deleted
+    -- (Vera, PRIVACY, 28 Dec 2026). Staff read both on the case page.
     when 'shared_draft' then
-      -- With its rating, the day and how many people have it, which the case page shows nowhere else.
-      select format('Shared draft: chapter %s of %s, rated %s, shared on %s with %s',
-          coalesce(copies.chapter_place ->> 'kind_number', copies.chapter_place ->> 'kind'),
-          copies.story_title, copies.rating, to_char(copies.created_at at time zone 'Europe/Bucharest', 'YYYY-MM-DD'),
-          case when people.total = 1 then '1 person' else people.total || ' people' end)
-        into summary
-      from public.first_reader_copies as copies
-      cross join lateral (select public.shared_draft_people_count(copies) as total) as people
-      where copies.id = item_id;
+      select format('Shared draft: chapter %s of %s',
+          coalesce(copies.chapter_place ->> 'kind_number', copies.chapter_place ->> 'kind'), copies.story_title)
+        into summary from public.first_reader_copies as copies where copies.id = item_id;
     when 'first_reader_answer' then
-      select format('Answer about chapter %s of %s: %s',
-          coalesce(answers.chapter_place ->> 'kind_number', answers.chapter_place ->> 'kind'), answers.story_title,
-          case when char_length(answers.body) > 80 then left(answers.body, 80) || '…' else answers.body end)
+      select format('Answer about chapter %s of %s',
+          coalesce(answers.chapter_place ->> 'kind_number', answers.chapter_place ->> 'kind'), answers.story_title)
         into summary from public.first_reader_answers as answers where answers.id = item_id;
   end case;
   return coalesce(summary, '(gone)');
@@ -352,6 +348,40 @@ $$;
 comment on function public.shared_draft_content(uuid) is
   'Internal: a reported first reader copy as staff see it (S1-E3-24).';
 revoke all on function public.shared_draft_content(uuid) from public, anon, authenticated;
+
+/**
+ * The facts of a reported copy that its text doesn't say: the rating, the day it was shared and how many
+ * people have it (a number, never who they are; Nora, SAFETY).
+ * Who calls it: the staff case page, for a shared_draft case. Same check as admin_case_embed().
+ * Returns: the facts, or null when the case is about something else or the copy is deleted.
+ * Raises: insufficient_privilege when the caller may not see the case.
+ */
+create or replace function public.admin_case_shared_draft(target_case_id uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  target public.cases;
+begin
+  select * into target from public.cases where id = target_case_id;
+  if target.id is null or not public.staff_may('moderation', 'view') or not public.may_see_case(target.is_safeguarding) then
+    raise exception 'You can''t see this case.' using errcode = 'insufficient_privilege';
+  end if;
+  if target.item_type <> 'shared_draft' then
+    return null;
+  end if;
+  return (select jsonb_build_object('rating', copies.rating, 'shared_at', copies.created_at,
+      'people_count', public.shared_draft_people_count(copies))
+    from public.first_reader_copies as copies where copies.id = target.item_id);
+end;
+$$;
+comment on function public.admin_case_shared_draft(uuid) is
+  'Rating, day and number of people of a reported first reader copy, for the staff case page (S1-E3-24).';
+revoke all on function public.admin_case_shared_draft(uuid) from public, anon;
+grant execute on function public.admin_case_shared_draft(uuid) to authenticated;
 
 /**
  * What staff see of a reported answer: the question, the answer, which chapter, and this reader's other

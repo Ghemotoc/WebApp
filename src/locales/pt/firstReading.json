@@ -9,8 +9,8 @@
     "onlyWriter": "Só {{name}} vê as respostas, com o nome de usuário @{{handle}}.",
     "canStop": "Dá para parar de ler a qualquer momento, com um toque.",
     "read": "Ler",
-    "no": "Não, obrigado",
-    "afterNo": "Depois de “Não, obrigado”, {{name}} não recebe nenhum aviso e não pode pedir de novo enquanto o capítulo estiver compartilhado.",
+    "no": "Prefiro não",
+    "afterNo": "Depois de “Prefiro não”, {{name}} não recebe nenhum aviso e não pode pedir de novo enquanto o capítulo estiver compartilhado.",
     "closed": "Este pedido está encerrado."
   },
   "reading": {

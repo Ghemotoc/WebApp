@@ -14458,6 +14458,7 @@ export type Database = {
           reporter_handle: string;
         }[];
       };
+      admin_case_shared_draft: { Args: { target_case_id: string }; Returns: Json };
       admin_case_statements: { Args: { target_case_id: string }; Returns: Json };
       admin_case_support_contacts: { Args: { target_case_id: string }; Returns: Json };
       admin_case_texts_to_translate: { Args: { target_case_id: string }; Returns: Json };

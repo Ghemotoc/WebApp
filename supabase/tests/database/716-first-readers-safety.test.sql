@@ -6,6 +6,7 @@
 -- - the higher of the story's and the chapter's rating counts for each reader, also after it was raised;
 -- - the writer gets the same answer about a person for every rating, so an age group can't be guessed;
 -- - a report closes the chapter between two people only, and nobody is told about it;
+-- - My reports never holds the number of readers or a word of an answer (Vera, 28 Dec 2026);
 -- - staff see the copy that was read, or one answer with this reader's other answers, never names of others;
 -- - what ended can be reported for 14 days, then it is deleted, unless a report holds it;
 -- - a closed account's shares end the same day and nothing of them is left once it is deleted;
@@ -16,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(88);
+select plan(92);
 
 create function pg_temp.member(suffix text) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000000000' || suffix)::uuid;
@@ -301,9 +302,22 @@ select is(pg_temp.case_content('shared_draft', pg_temp.copy_of('fr716005')) - 's
   jsonb_build_object('title', 'Chapter one', 'story', 'Story 5', 'chapter_position', 1, 'text', 'Text of draft 5.',
     'questions', to_jsonb(pg_temp.questions()), 'rating', 'all_ages', 'ended_at', null, 'people_count', 3),
   'staff see the copy that was read, not the draft as it is now, and how many people have it');
-select matches(public.reportable_item_summary('shared_draft', pg_temp.copy_of('fr716005')),
-  '^Shared draft: chapter 1 of Story 5, rated all_ages, shared on \d{4}-\d\d-\d\d with 3 people$',
-  'the case says the rating, the day and the number of people, never who they are');
+create temp table draft_case as select cases.id from public.cases
+  where cases.item_type = 'shared_draft' and cases.item_id = pg_temp.copy_of('fr716005');
+grant select on draft_case to authenticated;
+select pg_temp.sign_in('10');
+select is(public.admin_case_shared_draft((select id from draft_case)) - 'shared_at',
+  '{"rating": "all_ages", "people_count": 3}'::jsonb,
+  'the case page has the rating and the number of people, never who they are');
+select ok((public.admin_case_shared_draft((select id from draft_case)) ->> 'shared_at')::timestamptz <= now(),
+  'and the day it was shared');
+select pg_temp.sign_in('07');
+select throws_ok('select public.admin_case_shared_draft((select id from draft_case))', '42501',
+  'You can''t see this case.', 'a member can''t read them');
+select ok((select bool_and(report ->> 'item_summary' ~ '^Shared draft: chapter 1 of Story \d$')
+  from jsonb_array_elements(public.my_reports()) as report where report ->> 'item_summary' like 'Shared%'),
+  'My reports never says how many people have the chapter');
+select pg_temp.as_owner();
 select is((select string_agg(word ->> 'field', ',') from public.case_kept_texts, jsonb_array_elements(words) as word
   where report_reference in (select reference from public.reports where item_type = 'shared_draft'
     and item_id = pg_temp.copy_of('fr716005'))), 'title,text,questions',
@@ -341,6 +355,8 @@ update public.first_reader_answers set deleted_at = now() - interval '13 days' w
 select public.purge_first_readers();
 select pg_temp.sign_in('01');
 select is(pg_temp.report('first_reader_answer', (select answer from gone)), null, 'an answer deleted 13 days ago can be reported');
+select ok(public.my_reports()::text like '%Answer about chapter 1 of Story 5"%' and public.my_reports()::text not like '%One.%',
+  'My reports never holds a word of a deleted answer');
 select pg_temp.as_owner();
 select is(pg_temp.case_content('first_reader_answer', (select answer from gone)) ->> 'text', 'One.', 'and the case shows it');
 update public.first_reader_answers set deleted_at = now() - interval '15 days' where id = (select answer from gone);

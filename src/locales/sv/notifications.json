@@ -157,8 +157,8 @@
     "class_teacher_note": "din anteckning om en elevs arbete",
     "class_competition": "din klasstävling",
     "story_series": "namnet på din serie",
-    "shared_draft": "kapitlet du delade med testläsare",
-    "first_reader_answer": "ditt svar på en författares fråga"
+    "shared_draft": "kapitlet du delade med förstaläsare",
+    "first_reader_answer": "ditt svar på en fråga från en skribent"
   },
   "decisions": {
     "no_action": "en moderator granskade en anmälan om {{item}} och vidtog ingen åtgärd.",

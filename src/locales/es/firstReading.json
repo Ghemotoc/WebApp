@@ -5,19 +5,19 @@
     "writer": "Escrito por",
     "story": "Historia",
     "rating": "Clasificación",
-    "opens": "El capítulo se abre después de «Leer», con tres preguntas al final.",
+    "opens": "El capítulo se abre después de “Leer”, con tres preguntas al final.",
     "onlyWriter": "Solo {{name}} ve las respuestas, con el nombre de usuario @{{handle}}.",
     "canStop": "Se puede dejar de leer en cualquier momento, con una pulsación.",
     "read": "Leer",
     "no": "No, gracias",
-    "afterNo": "Después de «No, gracias», {{name}} no recibe ningún aviso y no puede volver a pedirlo mientras comparta el capítulo.",
+    "afterNo": "Después de “No, gracias”, {{name}} no recibe ningún aviso y no puede volver a pedirlo mientras comparta el capítulo.",
     "closed": "Esta solicitud está cerrada."
   },
   "reading": {
     "notice": "Este capítulo todavía no está publicado. No lo copies ni lo compartas.",
     "notice_poem": "Este poema todavía no está publicado. No lo copies ni lo compartas.",
     "stop": "Dejar de leer",
-    "noPictures": "Las imágenes y los vídeos no se incluyen.",
+    "noPictures": "Las imágenes y los videos no se incluyen.",
     "reportLabel": "el capítulo de {{name}}",
     "reportLabel_poem": "el poema de {{name}}"
   },

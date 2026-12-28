@@ -1,9 +1,9 @@
 {
   "request": {
-    "kind": "Anmodning om at læse før udgivelsen",
-    "heading": "Læse et kapitel, før det udgives?",
-    "writer": "Forfatter",
-    "story": "Historie",
+    "kind": "Anmodning om at læse før publiceringen",
+    "heading": "Læse et kapitel, før det bliver publiceret?",
+    "writer": "Skribent",
+    "story": "Fortælling",
     "rating": "Aldersgrænse",
     "opens": "Kapitlet åbner efter Læs, med tre spørgsmål til sidst.",
     "onlyWriter": "Kun {{name}} ser svarene, med brugernavnet @{{handle}}.",
@@ -14,8 +14,8 @@
     "closed": "Anmodningen er lukket."
   },
   "reading": {
-    "notice": "Kapitlet er ikke udgivet endnu. Kopiér det ikke, og del det ikke videre.",
-    "notice_poem": "Digtet er ikke udgivet endnu. Kopiér det ikke, og del det ikke videre.",
+    "notice": "Kapitlet er ikke publiceret endnu. Kopiér det ikke, og del det ikke videre.",
+    "notice_poem": "Digtet er ikke publiceret endnu. Kopiér det ikke, og del det ikke videre.",
     "stop": "Stop med at læse",
     "noPictures": "Billeder og videoer er ikke med.",
     "reportLabel": "kapitlet fra {{name}}",
@@ -41,7 +41,7 @@
     "heading": "Kapitlet er lukket",
     "heading_poem": "Digtet er lukket",
     "line": "Det kan ikke åbnes her længere.",
-    "readPublished": "Læs den udgivne version",
+    "readPublished": "Læs den publicerede version",
     "canReport": "Det kan rapporteres i 14 dage, efter det blev lukket."
   },
   "received": {

@@ -232,7 +232,7 @@
     <string name="notifications__items__class_teacher_note">ton mot sur le travail d’un élève</string>
     <string name="notifications__items__class_competition">ton concours de classe</string>
     <string name="notifications__items__story_series">le nom de ta série</string>
-    <string name="notifications__items__shared_draft">le chapitre partagé avec tes premiers lecteurs</string>
+    <string name="notifications__items__shared_draft">le chapitre partagé avec tes premiers lecteurs et lectrices</string>
     <string name="notifications__items__first_reader_answer">ta réponse à une question sur un chapitre</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">une personne a vérifié un signalement sur %1$s et n’a pris aucune mesure.</string>

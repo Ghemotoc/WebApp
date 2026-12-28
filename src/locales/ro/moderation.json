@@ -547,6 +547,12 @@
     "link": "Linkul scriitorului",
     "decisionHint": "Deschide linkul într-o filă nouă ca să-l judeci; aici nu se încarcă nimic de la serviciu. Eliminarea scoate doar acest card; capitolul rămâne."
   },
+  "sharedDraft": {
+    "heading": "Capitolul trimis înainte de publicare",
+    "rating": "Clasificare",
+    "sharedOn": "Trimis pe",
+    "people": "Persoane care îl au"
+  },
   "message": {
     "heading": "Mesajul raportat și cele 20 dinaintea lui",
     "between": "O conversație privată între @{{first}} și @{{second}}.",

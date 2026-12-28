@@ -157,8 +157,8 @@
     "class_teacher_note": "beskjeden din om arbeidet til en elev",
     "class_competition": "klassekonkurransen din",
     "story_series": "navnet på serien din",
-    "shared_draft": "kapittelet du delte med testlesere",
-    "first_reader_answer": "svaret ditt på et spørsmål fra en forfatter"
+    "shared_draft": "kapittelet du delte med førstelesere",
+    "first_reader_answer": "svaret ditt på et spørsmål fra en skribent"
   },
   "decisions": {
     "no_action": "en moderator vurderte en rapport om {{item}} og grep ikke inn.",

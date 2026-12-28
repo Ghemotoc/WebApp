@@ -219,7 +219,7 @@
     <string name="notifications__items__class_teacher_note">deine Notiz zu einer Schularbeit</string>
     <string name="notifications__items__class_competition">dein Klassenwettbewerb</string>
     <string name="notifications__items__story_series">der Name deiner Reihe</string>
-    <string name="notifications__items__shared_draft">das Kapitel für deine Testleser</string>
+    <string name="notifications__items__shared_draft">das Kapitel für deine Testlesenden</string>
     <string name="notifications__items__first_reader_answer">deine Antwort auf eine Frage zum Kapitel</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">Wir haben eine Meldung geprüft und keine Maßnahme ergriffen. Es ging um: %1$s.</string>

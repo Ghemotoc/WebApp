@@ -219,8 +219,8 @@
     <string name="notifications__items__class_teacher_note">din note om en elevs arbejde</string>
     <string name="notifications__items__class_competition">din klassekonkurrence</string>
     <string name="notifications__items__story_series">navnet på din serie</string>
-    <string name="notifications__items__shared_draft">kapitlet, du delte med testlæsere</string>
-    <string name="notifications__items__first_reader_answer">dit svar på en forfatters spørgsmål</string>
+    <string name="notifications__items__shared_draft">kapitlet, du delte med førstelæsere</string>
+    <string name="notifications__items__first_reader_answer">dit svar på et spørgsmål fra en skribent</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">en moderator har undersøgt en rapport om %1$s og har ikke grebet ind.</string>
     <!-- %1 = item -->

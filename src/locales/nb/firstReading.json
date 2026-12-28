@@ -2,8 +2,8 @@
   "request": {
     "kind": "Forespørsel om å lese før publisering",
     "heading": "Lese et kapittel før det publiseres?",
-    "writer": "Forfatter",
-    "story": "Historie",
+    "writer": "Skribent",
+    "story": "Fortelling",
     "rating": "Aldersgrense",
     "opens": "Kapittelet åpnes etter Les, med tre spørsmål til slutt.",
     "onlyWriter": "Bare {{name}} ser svarene, med brukernavnet @{{handle}}.",

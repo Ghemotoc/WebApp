@@ -5,12 +5,12 @@
     "writer": "Scritto da",
     "story": "Storia",
     "rating": "Classificazione",
-    "opens": "Il capitolo si apre dopo «Leggi», con tre domande alla fine.",
+    "opens": "Il capitolo si apre dopo “Leggi”, con tre domande alla fine.",
     "onlyWriter": "Solo {{name}} vede le risposte, con il nome utente @{{handle}}.",
     "canStop": "Si può smettere di leggere in qualsiasi momento, con un solo tocco.",
     "read": "Leggi",
     "no": "No, grazie",
-    "afterNo": "Dopo «No, grazie», {{name}} non riceve nessun avviso e non può chiedere di nuovo finché il capitolo è condiviso.",
+    "afterNo": "Dopo “No, grazie”, {{name}} non riceve nessun avviso e non può chiedere di nuovo finché il capitolo è condiviso.",
     "closed": "Questa richiesta è chiusa."
   },
   "reading": {
