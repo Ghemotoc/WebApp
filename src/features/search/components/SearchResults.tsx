@@ -14,6 +14,9 @@
  * close spelling that does, every tab shows the corrected search, with "Showing results for …"
  * and "Search for … instead" (board A08c); when they find stories, "Did you mean …?" sits above
  * them (board A08b). The address keeps the words as typed.
+ * The stories are asked first (S1-E5-41): the writers and the filter's languages are heavy
+ * questions for the database too, so they wait until the stories have answered, unless the reader
+ * opened the Writers tab.
  * Each finished search is counted once, by size only (SEARCH-2e, useSearchMeasure()).
  * Who uses it: SearchPage. What it calls: useStoryList(), useSearchSuggestion(),
  * useFoundWritersList(), useForumSearch(), useFoundSpaces() and useSearchMeasure().
@@ -189,19 +192,23 @@ function countText(total: number | null, hasMore = false): string {
 }
 
 /**
- * Follows the four lists for one term, all at once, so every tab shows its count.
+ * Follows the four lists for one term, so every tab shows its count. The writers come after the
+ * stories (S1-E5-41); Together and Spaces are light questions and start at once.
  *
  * @param term - the search term
- * @param request - the stories list with its filters
- * @param isReady - false while the stories wait for the words' meaning (SEARCH-2d)
- * @returns the four lists
+ * @param shown - the search on screen, with its stories list
+ * @param tab - the open tab
+ * @returns the four lists, and whether the stories have answered (or failed)
  */
-function useSearchTabs(term: string, request: ListRequest, isReady: boolean) {
-  const stories = useStoryList(request, isReady);
-  const writers = useFoundWritersList(term);
+function useSearchTabs(term: string, shown: ShownSearch, tab: SearchTab) {
+  const stories = useStoryList(shown.request, shown.isReady);
+  // While the page settles, the words may still change, and the writers would be asked twice.
+  const haveStoriesAnswered = !shown.isSettling && (stories.isLoaded || stories.loadFailed);
+  // A reader who opened the Writers tab waits for the writers, not for the stories.
+  const writers = useFoundWritersList(term, haveStoriesAnswered || tab === 'writers');
   const together = useForumSearch({ term, forumSlug: null, authorHandle: null });
   const spaces = useFoundSpaces(term, spacesPageSize);
-  return { stories, writers, together, spaces };
+  return { stories, writers, together, spaces, haveStoriesAnswered };
 }
 
 /** What the page searches for and what it says about it. */
@@ -317,7 +324,7 @@ export function SearchResults({ term }: { term: string }) {
   const shown = useShownSearch(term, params);
   // SEARCH-2c: when every word was a filter, the other tabs still search for the words as typed.
   const peopleTerm = shown.term.trim() === '' ? term : shown.term;
-  const lists = useSearchTabs(peopleTerm, shown.request, shown.isReady);
+  const lists = useSearchTabs(peopleTerm, shown, tab);
   useMeasureShownSearch(shown, lists.stories.total);
   const counts: Record<SearchTab, string> = {
     stories: countText(lists.stories.total),
@@ -358,6 +365,7 @@ export function SearchResults({ term }: { term: string }) {
           term={shown.term}
           request={shown.request}
           list={lists.stories}
+          haveStoriesAnswered={lists.haveStoriesAnswered}
           correction={shown.correction}
           isSettling={shown.isSettling}
           understood={shown.applied?.filters ?? []}
