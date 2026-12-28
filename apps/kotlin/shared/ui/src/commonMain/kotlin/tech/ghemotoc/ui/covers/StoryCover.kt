@@ -2,7 +2,8 @@
  * A story's cover, drawn like the website's DrawnCover (APPS-HUB-1; src/components/covers/
  * DrawnCover.tsx and the cover-* styles in src/styles/index.css, board Q01-Covers), or the
  * writer's own picture (APPS-PIC-1, UploadedCover.kt).
- * Who calls it: Home's Continue reading card and shelves, Library, and later the story page.
+ * Who calls it: Home's Continue reading card and shelves, Library, the story page, and the file of
+ * a downloaded classic (BookCover.kt).
  * What it calls next: CoverDesigns.kt and CoverArtwork.kt for colours and patterns, and
  * CoverTitle.kt in :shared:core for the size at which the whole title fits.
  *
@@ -148,6 +149,17 @@ fun StoryCover(
                 automatic = { DrawnParts(words, isNight) },
             )
         }
+    }
+}
+
+/**
+ * The drawn cover by day, without corners or a shadow: the picture inside a downloaded classic
+ * (S1-E16-32). A picture the writer uploaded isn't used; its automatic cover is drawn instead.
+ */
+@Composable
+internal fun FlatStoryCover(title: String, writer: String, choice: CoverChoice, width: Dp) {
+    Box(Modifier.width(width).aspectRatio(2f / 3f).background(choice.background.paint(isNight = false))) {
+        DrawnParts(CoverWords(title, writer, choice, width), isNight = false)
     }
 }
 

@@ -2,7 +2,9 @@
  * Runs the shared rule cases in contracts/rule-cases/ against the website's own rules (APPS-2d).
  * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
  * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
- * chapter blocks, chapter pictures, cover titles and contact details in a text. How a chapter's
+ * chapter blocks, chapter pictures, cover titles, contact details in a text and which way a
+ * language runs. A downloaded classic is checked in
+ * src/features/classic-download/lib/bookFileCases.test.ts. How a chapter's
  * text looks is checked in src/features/reading/lib/readingLookCases.test.ts: that rule reads
  * files through "@/", which the scripts can't. A case that fails here means the website's rule changed:
  * change the case file, run npm run apps:rules and port the change to Kotlin.
@@ -26,6 +28,7 @@ import {
   type CoverTitleFontKey,
   type CoverTitleLook,
 } from '../../src/lib/cover-title';
+import { textDirectionOf } from '../../src/lib/text-direction';
 
 /** Reads one case file. */
 function cases<Shape>(name: string): Shape {
@@ -182,5 +185,17 @@ describe('shared contact detail cases', () => {
 
   it.each(file.leftAlone)('leaves "$text" alone', ({ text }) => {
     expect(findPersonalDetails(text)).toEqual([]);
+  });
+});
+
+describe('the shared cases of which way a language runs', () => {
+  const file = cases<{ rightToLeft: string[]; leftToRight: string[] }>('text-direction');
+
+  it.each(file.rightToLeft)('runs "%s" from right to left', (languageTag) => {
+    expect(textDirectionOf(languageTag)).toBe('rtl');
+  });
+
+  it.each(file.leftToRight)('runs "%s" from left to right', (languageTag) => {
+    expect(textDirectionOf(languageTag)).toBe('ltr');
   });
 });
