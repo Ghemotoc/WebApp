@@ -19,7 +19,7 @@ import { formatCalendarDate } from '@/lib/local-time';
 import { languageAttributes } from '@/lib/text-direction';
 
 import { useGuides, type GuidesState } from '../hooks/useGuides';
-import type { GuideAuthorEntry, GuideEntry } from '../lib/arrangeGuides';
+import type { GuideAuthorEntry, GuideCardEntry } from '../lib/arrangeGuides';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
 import { GuideCardGrid } from './GuideCard';
 import { GuideMissing } from './GuideMissing';
@@ -32,7 +32,7 @@ import { GuidesBreadcrumb } from './GuidesBreadcrumb';
  * @param guides - their live guides
  * @returns a "YYYY-MM-DD" day
  */
-function lastUpdatedOn(author: GuideAuthorEntry, guides: readonly GuideEntry[]): string {
+function lastUpdatedOn(author: GuideAuthorEntry, guides: readonly GuideCardEntry[]): string {
   // ISO days sort as text, so the largest is the newest.
   return guides.reduce(
     (newest, guide) => (guide.showFrom > newest ? guide.showFrom : newest),
@@ -47,7 +47,7 @@ function lastUpdatedOn(author: GuideAuthorEntry, guides: readonly GuideEntry[]):
  * @param props.guides - their live guides, for the count and the date
  * @returns the band
  */
-function AuthorBand({ author, guides }: { author: GuideAuthorEntry; guides: GuideEntry[] }) {
+function AuthorBand({ author, guides }: { author: GuideAuthorEntry; guides: GuideCardEntry[] }) {
   const { t, i18n } = useGuidesTranslation();
   const name = withBrand(author.content.name);
   // Step 1: the facts line, leaving out a role staff left empty.

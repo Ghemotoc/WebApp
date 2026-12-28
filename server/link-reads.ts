@@ -13,11 +13,19 @@ export interface LinkRead {
   body: Record<string, unknown>;
 }
 
-/** The live website content of one kind, as the page's head asks for it (guide-head.ts). */
-function liveContent(kind: string, language: string): LinkRead {
+/** The guides as cards, which hold all a link and the guides' order need (S1-E5-42). */
+function guideCards(language: string): LinkRead {
+  return {
+    target: 'rpc/guide_cards',
+    body: { visitor_country: '', wanted_language: language },
+  };
+}
+
+/** The live guide areas, as the page's head asks for them (guide-head.ts). */
+function guideAreas(language: string): LinkRead {
   return {
     target: 'rpc/website_content',
-    body: { wanted_kind: kind, visitor_country: '', wanted_language: language },
+    body: { wanted_kind: 'guide_area', visitor_country: '', wanted_language: language },
   };
 }
 
@@ -38,7 +46,7 @@ export function ownLinkReads(path: string, language: string): LinkRead[] {
   }
   // Step 2: the Guides home and an area list their guides.
   if (!/^\/guides(?:\/[^/]+)?$/.test(path)) return [];
-  return [liveContent('guide', language), liveContent('guide_area', language)];
+  return [guideCards(language), guideAreas(language)];
 }
 
 /**
