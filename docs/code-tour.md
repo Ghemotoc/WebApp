@@ -912,7 +912,7 @@ Delete my account → request_account_deletion() → 14 days → purge_closed_ac
 
 ## The Teacher badge (S1-E2-11)
 
-An adult shows they teach in Settings › Teacher badge (setup never asks, BUGS, 12 Dec 2026):
+The school signs an agreement before a teacher gets the badge (S1-E2-34; Robert, 28 Dec 2026), so Settings › Teacher badge shows `SchoolSignsFirst` with a link to Contact us and no form. The two ways below stay in the code behind one switch, `openTeacherCheckWays.ts`, empty today; a request that is already waiting still goes through the staff page (setup never asks, BUGS, 12 Dec 2026):
 
 ```
 TeacherBadgeSection (useMyTeacherCheck → my_teacher_check())   src/features/teacher-badge/

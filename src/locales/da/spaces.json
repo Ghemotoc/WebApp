@@ -180,7 +180,7 @@
     "previewNote": "Bannerets farve vises som et lille felt, indtil et logo har bestået kontrollen.",
     "previewName": "Rummets navn",
     "createNote": "Åbner med det samme, klar til at dele eller invitere til.",
-    "kindClassNeedsBadge": "Kræver et Lærermærke."
+    "kindClassNeedsBadge": "Kræver et Lærermærke, som du kan få, når skolen har underskrevet en aftale med os."
   },
   "newThread": {
     "eyebrow": "Ny tråd",
@@ -227,7 +227,7 @@
     "request_missing": "Den anmodning venter ikke længere.",
     "reason_too_long": "Begrundelsen kan højst have 500 tegn.",
     "class_only": "Et klasserum. Kom med ved hjælp af lærerens kode.",
-    "not_teacher": "Kun dem med et Lærermærke kan oprette et klasserum.",
+    "not_teacher": "Kun dem med et Lærermærke kan oprette et klasserum. Først underskriver skolen en aftale med os. Skriv til os.",
     "welcome": {
       "too_long": "En velkomsthilsen kan højst have 500 tegn.",
       "html": "Ingen HTML i velkomsthilsner."
@@ -497,8 +497,10 @@
     "noteAdsTitle": "Ingen annoncer",
     "noteAds": "Klasserum viser aldrig annoncer.",
     "teacherBoxTitle": "Underviser du en klasse?",
-    "teacherBoxLine": "Opret et klasserum med et Lærermærke.",
-    "teacherBoxLink": "Opret et klasserum"
+    "teacherBoxLine": "Først underskriver skolen en aftale med os, og så kan lærerne åbne klasserum.",
+    "teacherBoxLink": "Opret et klasserum",
+    "teacherBoxWrite": "Skriv til os",
+    "teacherBoxLineWithBadge": "Åbn et privat rum til klassen."
   },
   "classLock": {
     "eyebrow": "Når skoleåret slutter",
@@ -540,8 +542,8 @@
     "lockedTitle": "Dette rum er låst.",
     "lockedText": "Klasserum bliver låst, når skoleåret slutter, og så kan ingen skrive mere. Medlemmerne kan stadig læse alt, så længe de har en konto, og de beholder deres fortællinger og kladder.",
     "howTitle": "Sådan begynder et klasserum",
-    "step1Title": "Læreren får et Lærermærke",
-    "step1Text": "Søg om det under Indstillinger med en skolemail eller et brev. Vores team kontrollerer det.",
+    "step1Title": "Skolen underskriver en aftale med os",
+    "step1Text": "Så søger hver lærer om et Lærermærke. Vi kan ikke indgå aftaler med skoler endnu. Skriv til os, så siger vi til, når det kan lade sig gøre.",
     "step2Title": "Læreren opretter et rum og vælger »Klasserum«",
     "step2Text": "Den almindelige formular til rum. Klasserum er private og har en invitationskode.",
     "step3Title": "Eleverne kommer med ved hjælp af koden",

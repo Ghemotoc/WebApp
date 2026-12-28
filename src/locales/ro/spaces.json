@@ -180,7 +180,7 @@
     "previewNote": "Culoarea bannerului apare ca pătrățică până trece verificarea un logo.",
     "previewName": "Numele spațiului",
     "createNote": "Se deschide imediat, gata de trimis sau de invitat.",
-    "kindClassNeedsBadge": "Are nevoie de insigna de profesor."
+    "kindClassNeedsBadge": "Are nevoie de insigna de Profesor, pe care o primești după ce școala semnează un acord cu noi."
   },
   "newThread": {
     "eyebrow": "Discuție nouă",
@@ -227,7 +227,7 @@
     "request_missing": "Cererea nu mai așteaptă.",
     "reason_too_long": "Motivul poate avea cel mult 500 de caractere.",
     "class_only": "Spațiul unei clase. Intri cu codul profesorului.",
-    "not_teacher": "Doar cei cu insigna de Profesor pot crea spațiul unei clase.",
+    "not_teacher": "Doar cei cu insigna de Profesor pot crea spațiul unei clase. Mai întâi școala semnează un acord cu noi. Scrie-ne.",
     "welcome": {
       "too_long": "Mesajul de bun venit are cel mult 500 de caractere.",
       "html": "Fără HTML în mesajul de bun venit."
@@ -497,8 +497,10 @@
     "noteAdsTitle": "Fără reclame",
     "noteAds": "Spațiile claselor nu arată niciuna.",
     "teacherBoxTitle": "Predai la o clasă?",
-    "teacherBoxLine": "Creează un spațiu al clasei cu insigna de profesor.",
-    "teacherBoxLink": "Creează un spațiu al clasei"
+    "teacherBoxLine": "Mai întâi școala semnează un acord cu noi, apoi profesorii pot deschide spații de clasă.",
+    "teacherBoxLink": "Creează un spațiu al clasei",
+    "teacherBoxWrite": "Scrie-ne",
+    "teacherBoxLineWithBadge": "Deschide un spațiu privat pentru clasă."
   },
   "classLock": {
     "eyebrow": "Sfârșitul anului școlar",
@@ -540,9 +542,9 @@
     "lockedTitle": "Acest spațiu e închis.",
     "lockedText": "Spațiile claselor se închid la sfârșitul anului școlar: fără postări noi. Membrii citesc în continuare tot cât au cont și își păstrează poveștile și ciornele.",
     "howTitle": "Cum începe spațiul unei clase",
-    "step1Title": "Profesorul primește insigna de Profesor",
-    "step1Text": "Ceri din Setări, cu un email sau o scrisoare de la școală. Echipa noastră verifică.",
-    "step2Title": "Creează un spațiu și alege „Spațiul unei clase”",
+    "step1Title": "Școala semnează un acord cu noi",
+    "step1Text": "Apoi fiecare profesor cere insigna de Profesor. Încă nu putem semna acorduri cu școlile. Scrie-ne și te anunțăm când se poate.",
+    "step2Title": "Profesorul creează un spațiu și alege „Spațiul unei clase”",
     "step2Text": "Formularul obișnuit. Spațiile claselor sunt private, cu cod de invitație.",
     "step3Title": "Elevii intră cu codul",
     "step3Text": "Profesorul dă codul sau linkul. Elevii îl scriu în Împreună › Intră într-o clasă.",

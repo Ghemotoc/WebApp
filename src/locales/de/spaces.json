@@ -180,7 +180,7 @@
     "previewNote": "Die Bannerfarbe erscheint als kleines Feld, bis ein Logo die Prüfung besteht.",
     "previewName": "Name des Raums",
     "createNote": "Öffnet sofort, bereit zum Teilen und Einladen.",
-    "kindClassNeedsBadge": "Nur mit Lehrkraft-Abzeichen."
+    "kindClassNeedsBadge": "Nur mit Lehrkraft-Abzeichen. Das gibt es, sobald die Schule eine Vereinbarung mit uns unterschrieben hat."
   },
   "newThread": {
     "eyebrow": "Neuer Thread",
@@ -227,7 +227,7 @@
     "request_missing": "Diese Anfrage wartet nicht mehr.",
     "reason_too_long": "Die Begründung hat höchstens 500 Zeichen.",
     "class_only": "Das ist ein Klassenraum. Tritt mit dem Code der Lehrkraft bei.",
-    "not_teacher": "Einen Klassenraum eröffnen kann nur, wer ein Lehrkraft-Abzeichen hat.",
+    "not_teacher": "Einen Klassenraum eröffnen kann nur, wer ein Lehrkraft-Abzeichen hat. Zuerst unterschreibt die Schule eine Vereinbarung mit uns. Schreib uns.",
     "welcome": {
       "too_long": "Ein Willkommensgruß hat höchstens 500 Zeichen.",
       "html": "Kein HTML im Willkommensgruß."
@@ -497,8 +497,10 @@
     "noteAdsTitle": "Keine Werbung",
     "noteAds": "In Klassenräumen gibt es nie Werbung.",
     "teacherBoxTitle": "Unterrichtest du eine Klasse?",
-    "teacherBoxLine": "Eröffne mit einem Lehrkraft-Abzeichen einen Klassenraum.",
-    "teacherBoxLink": "Klassenraum eröffnen"
+    "teacherBoxLine": "Zuerst unterschreibt die Schule eine Vereinbarung mit uns, dann können Lehrkräfte Klassenräume eröffnen.",
+    "teacherBoxLink": "Klassenraum eröffnen",
+    "teacherBoxWrite": "Schreib uns",
+    "teacherBoxLineWithBadge": "Eröffne einen privaten Raum für die Klasse."
   },
   "classLock": {
     "eyebrow": "Ende des Schuljahres",
@@ -540,8 +542,8 @@
     "lockedTitle": "Dieser Raum ist gesperrt.",
     "lockedText": "Klassenräume werden am Ende des Schuljahres gesperrt: Es gibt keine neuen Beiträge mehr. Mitglieder können weiter alles lesen, solange sie ein Konto haben, und behalten ihre Geschichten und Entwürfe.",
     "howTitle": "Wie ein Klassenraum entsteht",
-    "step1Title": "Die Lehrkraft bekommt ein Lehrkraft-Abzeichen",
-    "step1Text": "Beantrage es in den Einstellungen mit einer Schul-E-Mail oder einem Schreiben. Unser Team prüft den Antrag.",
+    "step1Title": "Die Schule unterschreibt eine Vereinbarung mit uns",
+    "step1Text": "Danach beantragt jede Lehrkraft ein Lehrkraft-Abzeichen. Wir können noch keine Vereinbarungen mit Schulen unterschreiben. Schreib uns, dann sagen wir Bescheid, sobald es geht.",
     "step2Title": "Die Lehrkraft eröffnet einen Raum und wählt „Klassenraum“",
     "step2Text": "Das normale Formular für Räume. Klassenräume sind privat und haben einen Einladungscode.",
     "step3Title": "Lernende treten mit dem Code bei",

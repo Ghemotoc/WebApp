@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">Ultima cerere nu a fost aprobată. Echipa a spus: „%1$s”</string>
     <string name="teacherBadge__settings__tryAgain">Încearcă din nou cu altă adresă de școală sau o dovadă.</string>
-    <string name="teacherBadge__settings__removed">Insigna de Profesor a fost retrasă. O poți cere din nou.</string>
+    <string name="teacherBadge__settings__removed">Insigna de Profesor a fost retrasă. Scrie-ne dacă ai întrebări.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">Primești insigna după ce școala a semnat un acord cu noi. Încă nu putem semna acorduri cu școlile.</string>
+    <string name="teacherBadge__settings__writeToUs">Scrie-ne și te anunțăm când se poate</string>
     <string name="teacherBadge__confirm__band__title1">Insigna de</string>
     <string name="teacherBadge__confirm__band__title2">profesor.</string>
     <string name="teacherBadge__confirm__band__lead">Spații private de clasă, fără reclame, văzute doar de clasă.</string>

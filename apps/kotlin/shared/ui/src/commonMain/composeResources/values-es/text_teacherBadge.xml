@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">La última solicitud no se aprobó. El equipo dijo: “%1$s”</string>
     <string name="teacherBadge__settings__tryAgain">Inténtalo de nuevo con otro correo de la escuela u otra prueba.</string>
-    <string name="teacherBadge__settings__removed">Se quitó el distintivo Docente. Puedes volver a pedirlo cuando quieras.</string>
+    <string name="teacherBadge__settings__removed">Se quitó el distintivo Docente. Escríbenos si tienes preguntas.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">El distintivo llega cuando la escuela ha firmado un acuerdo con nosotros. Todavía no podemos firmar acuerdos con escuelas.</string>
+    <string name="teacherBadge__settings__writeToUs">Escríbenos y te avisaremos cuando sea posible</string>
     <string name="teacherBadge__confirm__band__title1">Distintivo</string>
     <string name="teacherBadge__confirm__band__title2">Docente.</string>
     <string name="teacherBadge__confirm__band__lead">Espacios de clase privados, sin anuncios y visibles solo para la clase.</string>
