@@ -94,6 +94,20 @@ function asWebsiteError(error: unknown): WebsiteContentError {
 }
 
 /**
+ * Reads every guide version in one language, with the reviews.
+ *
+ * @param languageCode - for example 'en'
+ * @returns the query
+ */
+export function useGuideVersions(languageCode: string) {
+  return useQuery({
+    queryKey: ['guide-versions', languageCode],
+    retry: false,
+    queryFn: async () => guideEditor(await requireClient()).listVersions(languageCode),
+  });
+}
+
+/**
  * Follows the guides in one language.
  *
  * @param languageCode - for example 'en'
@@ -102,11 +116,7 @@ function asWebsiteError(error: unknown): WebsiteContentError {
 export function useGuideEditor(languageCode: string) {
   const queryClient = useQueryClient();
   const [outcome, setOutcome] = useState<GuideEditorOutcome | null>(null);
-  const versions = useQuery({
-    queryKey: ['guide-versions', languageCode],
-    retry: false,
-    queryFn: async () => guideEditor(await requireClient()).listVersions(languageCode),
-  });
+  const versions = useGuideVersions(languageCode);
   const mutation = useMutation({
     mutationFn: runAction,
     onMutate: () => setOutcome(null),

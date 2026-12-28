@@ -22,5 +22,10 @@ export interface GuideFieldsProps {
   /** The problem the database named for a field, or null. */
   problemOf: (path: string) => string | null;
   onChange: (next: GuideContent) => void;
+  /**
+   * The English guide a translation follows, or null for a guide in English (and for a translation
+   * without one). With it, the steps, blocks and settings are the English ones (S1-E11-125).
+   */
+  englishGuide: GuideContent | null;
   choices: GuideChoices;
 }

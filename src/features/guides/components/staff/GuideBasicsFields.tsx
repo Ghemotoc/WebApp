@@ -39,7 +39,7 @@ function useProblemText(problemOf: GuideFieldsProps['problemOf']) {
  */
 function GuideWordsFields({ guide, language, labelOf, problemOf, onChange }: GuideFieldsProps) {
   const { t } = useTranslation('guidesAdmin');
-  const text = (path: 'title' | 'summary' | 'subtitle', limit: number, hint?: string) => (
+  const text = (path: 'title' | 'summary' | 'subtitle', limit?: number, hint?: string) => (
     <CountedField
       id={guideFieldIdOf(path)}
       label={labelOf(path)}
@@ -56,7 +56,7 @@ function GuideWordsFields({ guide, language, labelOf, problemOf, onChange }: Gui
       {text('title', guideLimits.title)}
       <div className="grid gap-4 md:grid-cols-2">
         {text('summary', guideLimits.summary, t('hints.summary'))}
-        {text('subtitle', guideLimits.subtitle, t('hints.subtitle'))}
+        {text('subtitle', undefined, t('hints.subtitle'))}
       </div>
     </>
   );

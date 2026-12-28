@@ -65,7 +65,12 @@
     "longer_than_a_year": "Yearly items last a year at most.",
     "unknown": "Pick one that exists.",
     "too_many": "There are too many.",
-    "bad_format": "The lines don’t follow the format in the hint."
+    "bad_format": "The lines don’t follow the format in the hint.",
+    "too_few": "Add more: this list is too short.",
+    "not_like_english": "The blocks differ from the English guide. Open the guide again and save it.",
+    "phrase_not_found": "This phrase isn’t in the scene.",
+    "phrase_twice": "This phrase is in the scene more than once. Copy a longer one.",
+    "phrase_signs": "Leave out the * and _ signs."
   },
   "failures": {
     "not_allowed": "Only the owner and admins can edit the website.",
