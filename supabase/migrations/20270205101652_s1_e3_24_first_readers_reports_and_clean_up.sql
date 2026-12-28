@@ -42,7 +42,7 @@ language plpgsql
 stable
 security definer
 set search_path = ''
-as $_$
+as $$
 declare
   is_row_id boolean := item_reference ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
 begin
@@ -195,7 +195,7 @@ begin
     raise exception 'There is no such % to report.', item_type using errcode = 'check_violation';
   end if;
 end;
-$_$;
+$$;
 
 create or replace function public.reportable_item_summary(item_type public.reportable_type, item_id uuid) returns text
 language plpgsql
@@ -1131,7 +1131,7 @@ create or replace function public.delete_account_rows(target_user_id uuid) retur
 language plpgsql
 security definer
 set search_path = ''
-as $_$
+as $$
 declare
   rule record;
 begin
@@ -1153,7 +1153,7 @@ begin
     execute format('delete from public.%I where user_id = $1', rule.table_name) using target_user_id;
   end loop;
 end;
-$_$;
+$$;
 
 create or replace function public.account_deletion_rules() returns table(table_name text, action text, step integer, why text)
 language sql
@@ -1460,7 +1460,7 @@ language plpgsql
 stable
 security definer
 set search_path = ''
-as $_$
+as $$
 declare
   result jsonb := '{}'::jsonb;
   entry record;
@@ -1486,7 +1486,7 @@ begin
   result := result || jsonb_build_object('support_tickets', public.export_support_tickets_of(owner_id));
   return result || jsonb_build_object('held_about_you', public.export_held_about_of(owner_id));
 end;
-$_$;
+$$;
 
 /* ---------- 5. The nightly clean-up ---------- */
 

@@ -263,6 +263,7 @@
     <string name="dataExport__guide__tables__forum_thread_reads">Até onde cada tópico foi lido.</string>
     <string name="dataExport__guide__tables__forum_threads">Os tópicos que você começou.</string>
     <string name="dataExport__guide__tables__held_about_you">Sanções, o que os moderadores ocultaram ou removeram, mudanças da equipe em histórias com os motivos, restrições, observações sobre obras copiadas, pedidos de dados, o endereço ilegível de quando a conta foi criada e qualquer função de equipe. Os nomes da equipe e as observações internas ficam de fora.</string>
+    <string name="dataExport__guide__tables__historical_document_acceptances">O texto sobre um documento histórico que você aceitou antes de ler: a versão e a data.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Comentários que a equipe pediu para mostrar na página inicial, e a resposta.</string>
     <string name="dataExport__guide__tables__invites">Convites que você fez ou usou.</string>
     <string name="dataExport__guide__tables__landing_page_reminders">Lembretes pedidos em páginas de concursos e campanhas.</string>

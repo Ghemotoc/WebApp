@@ -263,6 +263,7 @@
     <string name="dataExport__guide__tables__forum_thread_reads">Jusqu’où chaque discussion du forum a été lue.</string>
     <string name="dataExport__guide__tables__forum_threads">Les discussions du forum que tu as lancées.</string>
     <string name="dataExport__guide__tables__held_about_you">Les sanctions, ce que la modération a masqué ou retiré, les changements faits par l’équipe à des histoires avec leurs raisons, les restrictions, les notes sur des œuvres copiées, les demandes de données, l’adresse d’inscription rendue illisible et les rôles dans l’équipe. Les noms de l’équipe et les notes internes n’y sont pas.</string>
+    <string name="dataExport__guide__tables__historical_document_acceptances">Le texte sur un document historique que tu as accepté avant de le lire : la version et la date.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Les commentaires que l’équipe a demandé à montrer sur la page d’accueil, et la réponse.</string>
     <string name="dataExport__guide__tables__invites">Les invitations que tu as créées ou utilisées.</string>
     <string name="dataExport__guide__tables__landing_page_reminders">Les rappels demandés sur les pages de concours et de campagnes.</string>
