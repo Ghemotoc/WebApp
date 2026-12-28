@@ -238,7 +238,7 @@
     <string name="account__onboarding__name__regionHint">Sert seulement au rayon « Populaires dans ta région ». Jamais de suivi.</string>
     <string name="account__onboarding__name__headingLanguage">Langue</string>
     <string name="account__onboarding__likes__heading">Qu’est-ce que tu aimes ?</string>
-    <string name="account__onboarding__likes__intro">Choisis ce que tu veux. Tes choix remplissent « Choisis pour toi » sur la page Lire. Tu peux les changer dans les Paramètres.</string>
+    <string name="account__onboarding__likes__intro">Choisis ce que tu veux. Tes choix remplissent « Choisies pour toi » sur la page Lire. Tu peux les changer dans les Paramètres.</string>
     <string name="account__onboarding__likes__read">J’aime lire</string>
     <string name="account__onboarding__likes__write">J’ai envie d’écrire</string>
     <string name="account__onboarding__likes__topics">Thèmes</string>
