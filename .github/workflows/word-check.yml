@@ -56,7 +56,7 @@ jobs:
         run: |
           [ -n "$DATABASE_URL" ] || { echo "Add the CLASSICS_DATABASE_URL secret first." >&2; exit 1; }
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Make sure psql is installed
         run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
@@ -80,7 +80,7 @@ jobs:
       # "Mark checked classics" takes that list.
       - name: Keep the results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: word-check-results
           path: |
