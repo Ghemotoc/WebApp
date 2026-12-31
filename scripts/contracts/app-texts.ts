@@ -52,6 +52,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'llms',
   'pageHeads',
   'pageNumbers',
+  // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).
+  'promptBox',
   'searchPages',
   'seo',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).

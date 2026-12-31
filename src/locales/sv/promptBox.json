@@ -1,0 +1,8 @@
+{
+  "seeMore": "Visa {{count}} till",
+  "showFewer": "Visa färre",
+  "moreStories_one": "{{count}} berättelse till",
+  "moreStories_few": "{{count}} berättelser till",
+  "moreStories_other": "{{count}} berättelser till",
+  "noStories": "Inga berättelser än. Skriv den första."
+}
