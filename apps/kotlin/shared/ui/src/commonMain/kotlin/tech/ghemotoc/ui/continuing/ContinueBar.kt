@@ -51,6 +51,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LocalBarRoom
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.components.hasSideMenu
@@ -68,6 +69,7 @@ import tech.ghemotoc.ui.resources.library__continue__button
 import tech.ghemotoc.ui.resources.library__continue__buttonLabel
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -163,7 +165,7 @@ internal fun ContinueBar(reading: ContinueReadingAnswer, minutes: Int?, navigato
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The name above says it in one sentence, so the words themselves aren't read again.
-        BarWords(story, facts, Modifier.weight(1f).clearAndSetSemantics { })
+        BarWords(story, metaLine(*facts.toTypedArray()), Modifier.weight(1f).clearAndSetSemantics { })
         Text(
             stringResource(Res.string.library__continue__button),
             Modifier.clearAndSetSemantics { },
@@ -177,7 +179,7 @@ internal fun ContinueBar(reading: ContinueReadingAnswer, minutes: Int?, navigato
 
 /** The title over the chapter and the time left: on one line, or on up to two where the text is large. */
 @Composable
-private fun BarWords(story: StoryCardAnswer, facts: List<String>, modifier: Modifier) {
+private fun BarWords(story: StoryCardAnswer, facts: String, modifier: Modifier) {
     Column(modifier) {
         Text(
             story.title,
@@ -186,6 +188,6 @@ private fun BarWords(story: StoryCardAnswer, facts: List<String>, modifier: Modi
             maxLines = if (hasLargeText()) 2 else 1,
             overflow = TextOverflow.Ellipsis,
         )
-        FactLines(facts, GhemotocText.meta, GhemotocTokens.colors.meta)
+        FactsText(facts, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
     }
 }

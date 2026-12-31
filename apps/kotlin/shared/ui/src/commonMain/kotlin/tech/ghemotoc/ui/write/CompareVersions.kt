@@ -43,6 +43,7 @@ import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.SavedChapter
 import tech.ghemotoc.data.VersionChoice
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.FullWindowPage
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
@@ -141,7 +142,7 @@ private fun CompareHead(picked: Int, shown: Version?, hasFailed: Boolean, onPick
         if (hasFailed) ProblemLine(stringResource(Res.string.editor__conflict__keepFailed))
         if (shown != null) {
             val count = remember(shown.words) { wordCount(shown.words.body) }
-            Text(metaLine(shown.savedAt, wordsText(count)), style = GhemotocText.meta.centered(), color = GhemotocTokens.colors.meta)
+            FactsText(metaLine(shown.savedAt, wordsText(count)), style = GhemotocText.meta.centered(), color = GhemotocTokens.colors.meta)
         }
     }
 }

@@ -28,6 +28,7 @@ import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.data.daysUntil
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
@@ -109,7 +110,7 @@ private fun OtherPrompt(prompt: PromptAnswer) {
 /** A line of facts; nothing when there are none. */
 @Composable
 private fun Fact(words: String) {
-    if (words.isNotEmpty()) Text(words, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+    if (words.isNotEmpty()) FactsText(words, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }
 
 /** Opens a new story from [prompt]; a visitor joins first. */

@@ -178,7 +178,8 @@ private fun StepBar(
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
-            style = GhemotocText.titleBar,
+            // Centered for the second line that large text may need.
+            style = GhemotocText.titleBar.centered(),
             color = GhemotocTokens.colors.heading,
             maxLines = if (hasLargeText()) 2 else 1,
             overflow = TextOverflow.Ellipsis,

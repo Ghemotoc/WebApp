@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -48,13 +47,13 @@ internal fun PostRow(
     Column(modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = GhemotocSpace.medium), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
             Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium), verticalAlignment = Alignment.CenterVertically) {
-                Text(
+                FactsText(
                     name,
                     Modifier.weight(1f),
                     style = GhemotocText.label,
                     color = colors.heading,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    // A name stays on one line; "Lia · Writer" takes a second one where it doesn't fit.
+                    maxLines = if (FACT_DOT in name) Int.MAX_VALUE else 1,
                 )
                 if (time != null) {
                     Text(

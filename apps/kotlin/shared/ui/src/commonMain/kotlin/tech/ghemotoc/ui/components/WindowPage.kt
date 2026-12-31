@@ -310,7 +310,7 @@ private fun CloseButton(onClose: () -> Unit) =
 /** The words of a question or an answer, in the middle of the window. */
 @Composable
 fun WindowText(text: String, modifier: Modifier = Modifier) {
-    Text(
+    FactsText(
         text,
         modifier.fillMaxWidth(),
         style = GhemotocText.body.centered(),

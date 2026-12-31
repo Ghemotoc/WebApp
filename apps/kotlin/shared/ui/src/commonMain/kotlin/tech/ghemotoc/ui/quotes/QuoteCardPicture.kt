@@ -34,6 +34,7 @@ import kotlinx.coroutines.withContext
 import okio.Path
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.platform.PhoneFile
 import tech.ghemotoc.ui.platform.toJpeg
 import tech.ghemotoc.ui.platform.writeFile
@@ -99,7 +100,7 @@ internal fun QuoteCard(quoted: QuotedChapter, color: QuoteColor, layer: Graphics
             color = GhemotocLightColors.onCard,
             textAlign = TextAlign.Center,
         )
-        Text(
+        FactsText(
             metaLine(quoted.storyTitle, quoted.writer, GhemotocBrand.productName),
             style = GhemotocText.meta,
             color = GhemotocLightColors.meta,

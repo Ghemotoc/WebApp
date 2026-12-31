@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -44,6 +43,7 @@ import tech.ghemotoc.data.POEM_LEFT
 import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.isOn
 import tech.ghemotoc.ui.components.AddChip
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LinkChip
 import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.components.hasSideMenu
@@ -125,7 +125,7 @@ internal fun savedWords(page: ChapterEditorState, save: SaveState): String {
 }
 
 @Composable
-private fun SavedLine(words: String) = Text(
+private fun SavedLine(words: String) = FactsText(
     words,
     Modifier.padding(horizontal = GhemotocSpace.large, vertical = GhemotocSpace.small),
     style = GhemotocText.meta.centered(),

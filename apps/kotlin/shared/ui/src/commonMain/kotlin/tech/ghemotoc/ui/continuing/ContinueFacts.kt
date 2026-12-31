@@ -1,6 +1,7 @@
 /*
  * Where the reader is in the story to continue: "Chapter 14 · 2 min left" (S1-E16-48).
- * Who calls it: ContinueBar on a phone and ContinueBox in a tablet's menu, which say the same.
+ * Who calls it: ContinueBar on a phone, ContinueBox in a tablet's menu and ContinueReadingCard on Home,
+ * which say the same.
  * What it calls next: ChapterMinutes, in the ContinueReadingKeeper that the frame provides.
  */
 package tech.ghemotoc.ui.continuing

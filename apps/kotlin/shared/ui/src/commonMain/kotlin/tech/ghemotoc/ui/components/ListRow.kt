@@ -174,7 +174,7 @@ private fun boldInLine() = SpanStyle(color = GhemotocTokens.colors.ink, fontWeig
 
 /** The fact; a screen reader hears its full words. */
 @Composable
-private fun EndFact(end: RowEnd) = Text(
+private fun EndFact(end: RowEnd) = FactsText(
     end.text,
     Modifier.semantics { contentDescription = end.spoken },
     style = GhemotocText.meta,

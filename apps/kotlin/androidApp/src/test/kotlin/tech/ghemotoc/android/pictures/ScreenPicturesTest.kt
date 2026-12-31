@@ -75,6 +75,7 @@ class ScreenPicturesTest {
         walkThroughStoryStats()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()
+        assertEquals(emptySet(), LinesOfFacts.found, "Facts that wrapped and kept their dots (S1-E16-49)")
     }
 
     /** What a person without an account can open. */

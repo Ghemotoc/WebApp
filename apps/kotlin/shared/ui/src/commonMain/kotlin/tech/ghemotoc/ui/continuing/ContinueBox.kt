@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AccountClosing
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.home.ContinueReadingAnswer
@@ -82,7 +83,7 @@ fun ContinueBox(reading: ContinueReadingAnswer, navigator: AppNavigator, modifie
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The name above says it in one sentence, so the words themselves aren't read again.
-        BoxWords(story, facts, Modifier.weight(1f).clearAndSetSemantics { })
+        BoxWords(story, metaLine(*facts.toTypedArray()), Modifier.weight(1f).clearAndSetSemantics { })
         ForwardArrow()
     }
 }
@@ -92,7 +93,7 @@ private const val BOX_LINES = 2
 
 /** The title over the place. */
 @Composable
-private fun BoxWords(story: StoryCardAnswer, facts: List<String>, modifier: Modifier) {
+private fun BoxWords(story: StoryCardAnswer, facts: String, modifier: Modifier) {
     Column(modifier) {
         Text(
             story.title,
@@ -101,6 +102,6 @@ private fun BoxWords(story: StoryCardAnswer, facts: List<String>, modifier: Modi
             maxLines = BOX_LINES,
             overflow = TextOverflow.Ellipsis,
         )
-        FactLines(facts, GhemotocText.meta, GhemotocTokens.colors.onCard)
+        FactsText(facts, style = GhemotocText.meta, color = GhemotocTokens.colors.onCard)
     }
 }
