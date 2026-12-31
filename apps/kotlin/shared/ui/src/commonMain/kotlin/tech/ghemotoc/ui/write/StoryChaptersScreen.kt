@@ -3,8 +3,7 @@
  * 23 Dec 2026).
  * Who calls it: RouteScreen for AppRoute.StoryChapters; WritePanes for a story without a chapter,
  * beside the stories.
- * What it calls next: WriteViewModel; the routes ChapterEditor and StorySettings; ChapterMenu; the
- * website for stats.
+ * What it calls next: WriteViewModel; the routes ChapterEditor, StorySettings and StoryStats; ChapterMenu.
  */
 package tech.ghemotoc.ui.write
 
@@ -21,7 +20,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -261,13 +259,12 @@ private fun NoChaptersYet(list: ChapterList) {
 /** The Atlas, the series, the numbers (on the website) and the settings of a story. */
 @Composable
 private fun StoryLinks(story: MyStory) {
-    val browser = LocalUriHandler.current
     val navigator = LocalAppNavigator.current
     Column {
         SettingRow(stringResource(Res.string.atlas__home__heading), onOpen = { navigator.open(AppRoute.Atlas(story.slug)) })
         SettingRow(stringResource(Res.string.appAtlas__series__title), onOpen = { navigator.open(AppRoute.StorySeries(story.slug)) })
         if (story.chapters.isNotEmpty()) {
-            SettingRow(stringResource(Res.string.storyStats__title), onOpen = { browser.openUri(WriterPages.stats(story.slug)) })
+            SettingRow(stringResource(Res.string.storyStats__title), onOpen = { navigator.open(AppRoute.StoryStats(story.slug)) })
         }
         LastRow {
             SettingRow(

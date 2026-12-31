@@ -415,6 +415,18 @@ object GhemotocSize {
     val chartBarWidth: Dp
         @Composable get() = 28.dp
 
+    /** A bar at 100% in the read-through of Story stats. */
+    val readThroughChart: Dp
+        @Composable get() = 96.dp
+
+    /** The width of a chapter's bar in it. */
+    val readThroughBar: Dp
+        @Composable get() = 56.dp
+
+    /** The least room for a chapter's bar and its name. */
+    val readThroughChapter: Dp
+        @Composable get() = 88.dp
+
     /** The widest a page's content grows. */
     val columnMax: Dp
         @Composable get() = 720.dp

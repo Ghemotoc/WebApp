@@ -61,6 +61,7 @@ class ScreenPicturesTest {
         walkThroughSearch()
         walkThroughADownload()
         walkThroughTheDownloadWindow()
+        walkThroughStoryStats()
     }
 
     /** What a person without an account can open. */

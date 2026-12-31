@@ -153,6 +153,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Starts, changes, deletes and restores the member's own stories. */
     val ownStories: OwnStoryRepository = OwnStoryRepository(calls, services.tables, pictureUploads, writing)
 
+    /** The numbers of the member's own stories. */
+    val storyStats: StoryStatsRepository = StoryStatsRepository(calls)
+
     /** The tags people already use. */
     val tags: TagsRepository = TagsRepository(services.tables)
 

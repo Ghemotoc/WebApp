@@ -4140,6 +4140,23 @@ object StoryReadingListsRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function story_stats(). */
+object StoryStatsRpc {
+    /** The name to call it by. */
+    const val NAME = "story_stats"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("first_day") val firstDay: String,
+        @SerialName("last_day") val lastDay: String,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function story_storyline(). */
 object StoryStorylineRpc {
     /** The name to call it by. */

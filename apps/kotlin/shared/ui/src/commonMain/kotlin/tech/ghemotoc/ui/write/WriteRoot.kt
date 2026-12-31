@@ -21,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -210,9 +209,9 @@ private fun LazyListScope.topOfPage(content: WriteContent, onSolved: () -> Unit)
 /** How the stories are read (on the website), the deleted ones, the prompts and the guides. */
 @Composable
 internal fun WriterLinks(deleted: List<DeletedStory>) {
-    val browser = LocalUriHandler.current
+    val navigator = LocalAppNavigator.current
     Column {
-        SettingRow(stringResource(Res.string.storyStats__title), onOpen = { browser.openUri(WriterPages.STATS) })
+        SettingRow(stringResource(Res.string.storyStats__title), onOpen = { navigator.open(AppRoute.StoryStats()) })
         RecentlyDeletedRow(deleted)
         PromptsAndGuides()
     }

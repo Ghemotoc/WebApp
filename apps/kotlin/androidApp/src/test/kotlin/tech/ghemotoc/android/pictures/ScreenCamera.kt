@@ -95,6 +95,9 @@ private val FRAME: Duration = Duration.ofMillis(16)
 enum class Device(val qualifiers: String) {
     Phone("w390dp-h844dp-notnight-xhdpi"),
     PhoneNight("w390dp-h844dp-night-xhdpi"),
+
+    /** A whole long page in one picture. */
+    TallPhone("w390dp-h2600dp-notnight-xhdpi"),
     SmallPhone("w320dp-h640dp-notnight-xhdpi"),
     Tablet("w1024dp-h768dp-notnight-hdpi"),
     TabletNight("w1024dp-h768dp-night-hdpi"),

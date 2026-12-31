@@ -518,6 +518,18 @@
       "value": 28,
       "use": "The width of a day's bar in it."
     },
+    "readThroughChart": {
+      "value": 96,
+      "use": "A bar at 100% in the read-through of Story stats."
+    },
+    "readThroughBar": {
+      "value": 56,
+      "use": "The width of a chapter's bar in it."
+    },
+    "readThroughChapter": {
+      "value": 88,
+      "use": "The least room for a chapter's bar and its name."
+    },
     "columnMax": {
       "value": 720,
       "use": "The widest a page's content grows."

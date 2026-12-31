@@ -59,6 +59,7 @@ import tech.ghemotoc.ui.spaces.SpaceSearchScreen
 import tech.ghemotoc.ui.spaces.SpacesScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
+import tech.ghemotoc.ui.storystats.StoryStatsScreen
 import tech.ghemotoc.ui.storyworld.StoryWorldScreen
 import tech.ghemotoc.ui.write.ChapterEditorPage
 import tech.ghemotoc.ui.write.StoryChaptersScreen
@@ -131,6 +132,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
             StoryChaptersScreen(route.storySlug, modifier)
         }
         is AppRoute.StorySettings -> StorySettingsScreen(route.storySlug, modifier)
+        is AppRoute.StoryStats -> StoryStatsScreen(route.storySlug, modifier)
         is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
         is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)

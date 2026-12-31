@@ -259,6 +259,11 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_SETTINGS/$storySlug"
     }
 
+    /** The numbers of the member's own stories. @property storySlug the story to open on, or null for every story. */
+    data class StoryStats(val storySlug: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(STORY_STATS, storySlug).joinToString("/")
+    }
+
     /** The chapter editor. @property chapterCode the member's own chapter. */
     data class ChapterEditor(val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
@@ -360,6 +365,7 @@ sealed interface AppRoute {
         private const val GUIDE = "guide"
         private const val STORY_CHAPTERS = "story-chapters"
         private const val STORY_SETTINGS = "story-settings"
+        private const val STORY_STATS = "story-stats"
         private const val CHAPTER_EDITOR = "chapter-editor"
         private const val ATLAS = "atlas"
         private const val STORY_WORLD = "story-world"
@@ -375,7 +381,7 @@ sealed interface AppRoute {
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
-                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides,
+                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides, StoryStats(),
             ).plus(formRoutes).associateBy { it.key }
         }
 
@@ -440,6 +446,7 @@ sealed interface AppRoute {
             GUIDE -> Guide(guideKey = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
             STORY_SETTINGS -> StorySettings(storySlug = value)
+            STORY_STATS -> StoryStats(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
             STORY_WORLD -> StoryWorld(storySlug = value)
             STORY_SERIES -> StorySeries(storySlug = value)

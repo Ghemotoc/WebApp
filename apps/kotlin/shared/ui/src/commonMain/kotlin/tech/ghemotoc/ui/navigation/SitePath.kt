@@ -26,6 +26,9 @@ private const val GUIDE_PARTS = 3
 /** "/write/s/the-salt-mine-choir/settings". */
 private const val SETTINGS_PARTS = 4
 
+/** "/write/stats/<story>" has three parts at most. */
+private const val STATS_PARTS = 3
+
 /** Stands where an area would in the address of a guide's author. */
 private const val GUIDE_AUTHORS = "authors"
 
@@ -91,8 +94,9 @@ private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (par
     else -> null
 }
 
-/** A story's settings; the app opens the other pages for writers from Write. */
+/** Story stats or a story's settings; the app opens the other pages for writers from Write. */
 private fun writeRoute(parts: List<String>): AppRoute? {
+    if (parts.getOrNull(1) == "stats" && parts.size <= STATS_PARTS) return AppRoute.StoryStats(parts.getOrNull(2))
     val isSettings = parts.size == SETTINGS_PARTS && parts[1] == "s" && parts.last() == "settings"
     return if (isSettings) AppRoute.StorySettings(parts[2]) else null
 }
