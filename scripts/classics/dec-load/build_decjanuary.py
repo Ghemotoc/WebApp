@@ -67,8 +67,11 @@ FIXED_ROWS = [{
     "id": "en-dec-the-kingdom-of-promise-and-prophecy", "title": "The Kingdom of Promise and Prophecy",
     "author": "Robertson L. Whiteside", "author_died": 1951, "language": "en",
     "source_url": "https://www.gutenberg.org/ebooks/64683", "details_only": True, "flags_only": True, "chapters": [],
-    "hidden_in_countries": ["AQ", "CI", "CO", "ER", "ES", "GN", "GQ", "GT", "HN", "MX", "SO", "SS", "VC", "WS"],
-    "free_from": "2027: GT HN VC WS, held until Laura answers (late first printing); 2032: CO ES GN GQ; 2051: CI; 2052: AQ ER MX SO SS"}]
+    "hidden_in_countries": ["AQ", "AS", "CI", "CO", "ER", "ES", "GN", "GQ", "GU", "MP", "MX", "PR", "SO", "SS", "UM", "US", "VI"],
+    "free_from": "2032: CO ES GN GQ; 2051: CI; 2052: AQ AS ER GU MP MX PR SO SS UM US VI (US and territories: first printed 1956, after the author's death, so 1956 + 95 to the end of 2051 by Laura's table B)"}]
+# Laura's table B (coordinator, 31 Dec 2026 16:57 UTC): US and territories hidden to the end of 2051; GT HN VC WS open on
+# 1 January by their own rows in country-rules.csv (life + 75 ends in 2026; the 25-year posthumous term ended in 1981);
+# Russia opens too (1956 + 70 ends in 2026).
 
 
 def latest_records():
