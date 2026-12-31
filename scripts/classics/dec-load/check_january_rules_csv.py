@@ -12,6 +12,7 @@ def free(code, deaths, pub):
         return max(deaths) + 70 <= 2026, 'US life+70'
     r = rules.get(code)
     if not r: return False, 'no row'
+    if code == 'JM' and max(deaths) <= 1961: return True, 'JM: death before 1962 (Laura, 28 Dec)'
     t = int(r['term_years']); ok = max(deaths) + t <= 2026
     return ok, f'life+{t} ({max(deaths)}): free from {max(deaths)+t+1}'
 cases = []

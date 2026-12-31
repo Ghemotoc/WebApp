@@ -118,6 +118,9 @@ def main():
             if code in fc.US_AND_TERRITORIES:
                 continue
             until = max(deaths) + int(rule["term_years"])
+            # Laura, 28 Dec 2026: Jamaica's 95 years count only for deaths in 1962 or later; earlier deaths are free there.
+            if code == "JM" and max(deaths) <= 1961:
+                continue
             if until >= DAY.year:
                 if code not in hidden:
                     hidden = sorted(set(hidden) | {code})
