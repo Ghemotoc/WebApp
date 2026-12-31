@@ -85,7 +85,16 @@
     "play": "Afspil",
     "meaningsLabel": "Hvad navnet betyder",
     "waysLabel": "Sådan kan du hjælpe",
-    "sources": "Kilder"
+    "sources": "Kilder",
+    "numbers": {
+      "heading": "{{productName}} i tal",
+      "countries": "Her er der flest medlemmer",
+      "members": "medlemmer",
+      "memberWorks": "værker af medlemmer",
+      "languages": "sprog at læse på",
+      "classicAuthors": "klassiske forfattere",
+      "classicWorks": "klassiske værker, gratis at læse"
+    }
   },
   "atlasAreas": "Dele af Story Atlas",
   "planShare": {

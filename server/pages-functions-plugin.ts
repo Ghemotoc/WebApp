@@ -19,6 +19,7 @@
  * /api/canva/… (server/canva.ts, S1-E3-12: always the Canva stand-in locally, with its own token
  * key),
  * /age-check/app-return (server/age-check/app-return.ts, S1-E16-21),
+ * /sign-in/app-return (server/app-return/sign-in-return.ts, S1-E16-12),
  * /api/age-check/… (server/age-check.ts, S1-E2-08: always the Yoti stand-in locally, signed with
  * AGE_CHECK_SECRET, the same value the tests put in the local Vault),
  * /api/parent-consent/… (server/parent-consent.ts, S1-E2-03: signed with PARENTAL_CONSENT_SECRET,
@@ -79,6 +80,7 @@ import { loadEnv, type Connect, type Plugin } from 'vite';
 import { brandDefaults, readBrand, type BrandEnvironment } from '../src/config/brand.ts';
 
 import { appReturnPage } from './age-check/app-return.ts';
+import { signInReturnPage } from './app-return/sign-in-return.ts';
 import { handleAgeCheck } from './age-check.ts';
 import { handleAgeProof } from './age-proof.ts';
 import { handleCanva } from './canva.ts';
@@ -809,6 +811,10 @@ function outsideServiceHandlerFor(
   if ((url ?? '').split('?')[0] === '/age-check/app-return') {
     // The page that opens an app again after its age check (S1-E16-21).
     return (request) => Promise.resolve(appReturnPage(request));
+  }
+  if ((url ?? '').split('?')[0] === '/sign-in/app-return') {
+    // The page that opens an app again after Google's or Apple's sign-in (S1-E16-12).
+    return (request) => Promise.resolve(signInReturnPage(request));
   }
   // The functions that email a signed link come last.
   return signedLinkHandlerFor(url, environment);

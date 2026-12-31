@@ -132,7 +132,7 @@ function circleCard(
 }
 
 /**
- * A public space's card (board P04, green, Version 48; Version 97): "Public space", its name, then
+ * A public space's card (board P04, green, Version 48; Version 97; no small label, S1-E18-42): its name, then
  * who may post as the line above Open space ("Anyone can read. Members post."). Nothing sits beside
  * the button, and the space's own description is not drawn: it goes into og:description (the
  * space's page head, server/space-head.ts), so the fit rules never drop it from the card.
@@ -145,7 +145,6 @@ function circleCard(
 export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(FACE_SIZE);
   const parts: TopPart[] = [
-    { kind: 'kicker', text: cardWords.card.publicSpace },
     { kind: 'title', text: details.name, colour: cardColours.ink },
     {
       kind: 'line',
@@ -184,8 +183,8 @@ export function threadCard(details: ThreadCardDetails, cardWords: CardWords, bra
 }
 
 /**
- * A card that names nothing (board P04, Version 48): "Private space", "Members only" and Log in to
- * open on the box colour, or "Class", "A class on <site>" and Join class on pink. The same picture
+ * A card that names nothing (board P04, Version 48; no small label, S1-E18-42): "Members only" and
+ * Log in to open on the box colour, or "A class on <site>" and Join class on pink. The same picture
  * serves every private space or class in a language.
  *
  * @param details - the kind and language
@@ -199,7 +198,6 @@ export function noNameCard(details: NoNameCardDetails, cardWords: CardWords, bra
   const width = wordsWidthBeside(FACE_SIZE);
   const title = isClass ? fillIn(card.classTitle, { site: brand.name }) : card.privateSpaceTitle;
   const parts: TopPart[] = [
-    { kind: 'kicker', text: isClass ? card.classes : card.privateSpace },
     { kind: 'title', text: title, colour: cardColours.ink },
     { kind: 'line', text: isClass ? card.classLine : card.privateSpaceLine, colour: cardColours.body },
   ];

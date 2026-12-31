@@ -14,6 +14,7 @@ import {
   fitKickerText,
   fitOtherLine,
   fitQuote,
+  fitPageTitle,
   fitTitle,
   fitTitleInLines,
   fitWriter,
@@ -75,6 +76,15 @@ describe('titles (Version 96, rules 1 to 3)', () => {
     expect(fitted.lines[2]).toMatch(/…$/);
   });
 
+  it('makes a page’s title smaller before it cuts a word (S1-E18-41)', () => {
+    const title = 'Den eigenen Text überarbeiten, von der Handlung bis zum Komma';
+    expect(fitTitle(title, 726).lines.join(' ')).toContain('…');
+    const whole = fitPageTitle(title, 726);
+    expect(whole.lines.join(' ')).toBe(title);
+    expect(whole.lines.length).toBeLessThanOrEqual(3);
+    expect(whole.fontSize).toBeLessThan(64);
+  });
+
   it('keeps fewer lines when the card’s height asks for them', () => {
     const title = 'A '.repeat(80) + 'very long ending';
     expect(fitTitle(title, TITLE_ROOM, 'normal', 2).lines).toHaveLength(2);
@@ -99,6 +109,11 @@ describe('titles the page already breaks (the home headline)', () => {
     const fitted = fitTitleInLines(['Read more. Write more.', 'Talk about it.'], 1000, 'sentence');
     expect(fitted.lines).toEqual(['Read more.', 'Write more.', 'Talk about it.']);
     expect(fitted.fontSize).toBe(96);
+  });
+
+  it('makes the words smaller rather than break a sentence (S1-E18-41)', () => {
+    const fitted = fitTitleInLines(['Leia mais. Escreva mais.', 'Converse sobre isso.'], 620, 'sentence');
+    expect(fitted.lines).toEqual(['Leia mais.', 'Escreva mais.', 'Converse sobre isso.']);
   });
 
   it('puts a one-sentence title on one line', () => {

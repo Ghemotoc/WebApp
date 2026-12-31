@@ -5,19 +5,22 @@
  * What it calls next: TableReads for the switches.
  *
  * How it works: the phone opens the company's own page in a browser sheet. Afterwards Supabase
- * Auth sends the browser to [COMPANY_RETURN_ADDRESS], which only the phone's apps can open, with a
+ * Auth sends the browser to [companyReturnAddress], which only the phone's apps can open, with a
  * code that works once. The app swaps the code for a session together with a secret it kept on the
  * phone (PKCE), so a code from our page that another app got hold of is worth nothing.
  *
- * What this doesn't stop: any app may register the same scheme and open a page of its own. Only a
- * web address the phone checks against ghemotoc.tech does; that needs the store accounts' signing
- * keys, so the return address changes to one before the apps are in the stores.
+ * What this doesn't stop: any app may register the same scheme and open a page of its own. A web
+ * address the phone checks against ghemotoc.tech does, so sign-in uses [CHECKED_RETURN_ADDRESS] on
+ * a phone that can check it (S1-E16-12), and then the first address leaves Supabase's list.
  */
 package tech.ghemotoc.data
 
 import io.ktor.http.Parameters
 import io.ktor.http.parseQueryString
 import okio.ByteString.Companion.encodeUtf8
+import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.core.PlatformKind
+import tech.ghemotoc.core.currentPlatform
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -29,6 +32,23 @@ const val COMPANY_RETURN_SCHEME: String = "tech.ghemotoc.app"
  * its list (Authentication, URL configuration), so this one has to be on it.
  */
 const val COMPANY_RETURN_ADDRESS: String = "$COMPANY_RETURN_SCHEME://sign-in"
+
+/** The last part of [CHECKED_RETURN_ADDRESS]; signInReturnPath in src/config/appSigning.ts is the same. */
+const val CHECKED_RETURN_PATH: String = "/sign-in/app-return"
+
+/** The same way back through our own website, which the phone opens only in an app the website names. */
+const val CHECKED_RETURN_ADDRESS: String = GhemotocBrand.siteUrl + CHECKED_RETURN_PATH
+
+/** Whether [platform] checks our return addresses: only once its value in appSigning.ts is filled in. */
+fun isReturnChecked(platform: PlatformKind = currentPlatform()): Boolean = when (platform) {
+    PlatformKind.Android -> GhemotocBrand.isAndroidReturnChecked
+    PlatformKind.Ios -> GhemotocBrand.isAppleReturnChecked
+    PlatformKind.Desktop -> false
+}
+
+/** Where the company's page ends on this phone. */
+internal fun companyReturnAddress(isChecked: Boolean = isReturnChecked()): String =
+    if (isChecked) CHECKED_RETURN_ADDRESS else COMPANY_RETURN_ADDRESS
 
 /**
  * A fresh secret for one page: 64 letters and digits from the phone's secure random numbers, which
@@ -63,9 +83,10 @@ internal sealed interface CompanyReturn {
  * Supabase Auth puts what it has to say after "?" or after "#".
  */
 internal fun companyReturnFrom(address: String): CompanyReturn {
-    if (!address.startsWith("$COMPANY_RETURN_ADDRESS?") && !address.startsWith("$COMPANY_RETURN_ADDRESS#")) {
-        return CompanyReturn.Failed
-    }
+    // Both addresses count: on Android the website's page uses the first one when the phone couldn't
+    // check the second. The code is worth nothing without this phone's secret either way.
+    val place = address.substringBefore('#').substringBefore('?')
+    if (place != COMPANY_RETURN_ADDRESS && place != CHECKED_RETURN_ADDRESS) return CompanyReturn.Failed
     // Step 1: an error wins over everything else in the address.
     val query = parseQueryString(address.substringBefore('#').substringAfter('?', ""))
     val fragment = parseQueryString(address.substringAfter('#', ""))

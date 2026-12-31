@@ -15,7 +15,7 @@
  * A page that ends in its own call to action (LANDING-CTA) leaves the steps without the button,
  * so the main button isn't drawn three times on one page.
  */
-import { Suspense } from 'react';
+import { Suspense, type ReactNode } from 'react';
 
 import { formatCalendarDate } from '@/lib/local-time';
 import type { LandingBlock, LandingContent, LandingLanguage } from '@/schemas/landingPages';
@@ -45,6 +45,8 @@ interface LandingPageViewProps {
   isPreview?: boolean;
   /** The take-down date (ISO), for "Ended on 30 November"; null when none was set. */
   takeDownOn?: string | null;
+  /** A section that isn't one of the staff's blocks, at the page's end (About us: its numbers). */
+  lastSection?: ReactNode;
 }
 
 /**
@@ -128,6 +130,7 @@ export function LandingPageView({
   extras,
   isPreview = false,
   takeDownOn = null,
+  lastSection,
 }: LandingPageViewProps) {
   // Step 1: the hero is the first block; the checks before publishing make sure there is one.
   const hero = content.blocks.find((block) => block.kind === 'hero');
@@ -175,6 +178,8 @@ export function LandingPageView({
           ))}
           {/* Step 4: a contest's published results (contests part b2b). */}
           {extras.results != null && <ContestResultsBlock results={extras.results} />}
+          {/* Step 5: the page's own last section, if it has one (S1-E5-15). */}
+          {lastSection}
         </div>
       </Suspense>
     </article>
