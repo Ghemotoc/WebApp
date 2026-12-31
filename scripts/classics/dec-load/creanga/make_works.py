@@ -33,6 +33,6 @@ def book(id_, title, names, first_pub, hidden):
     print(id_, len(chapters), sum(len(c['body']) for c in chapters), 'words', total, 'added', len(added), added[:8])
     return id_, {'words': total, 'source_words': total, 'added': len(added), 'left_out': 0, 'sample': added[:5]}
 US = ['AS', 'GU', 'MP', 'PR', 'UM', 'US', 'VI']
-checks = dict([book('ro-dec-ion-creanga-postume-tiparite', 'Rostiri, poezii populare și o comedie (postume)', OPEN, 1892, []),
+checks = dict([book('ro-dec-ion-creanga-postume-tiparite', 'Rostiri, poezii populare și începutul unei comedii (postume)', OPEN, 1892, []),
                book('ro-dec-ion-creanga-scrisori-si-satirice', 'Scrisori și versuri satirice (postume)', HIDDEN, None, US)])
 json.dump(checks, open(P + '/_check.json', 'w'), ensure_ascii=False)
