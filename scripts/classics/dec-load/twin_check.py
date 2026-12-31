@@ -49,6 +49,15 @@ def norm_title(title):
     return re.sub(r"[\W_]+", " ", t).strip()
 
 
+# Two different works the title test takes for one (a book and its sequel). Only pairs the coordinator
+# approved by name go in, each with the reason; the pair is let through the title test only, never a
+# shared id, source or text.
+DIFFERENT_WORKS = {
+    frozenset(("en-dec-english-fairy-tales", "en-dec-more-english-fairy-tales")):
+        "first book of 1890 and its sequel of 1894, different tales (coordinator, 31 Dec 2026 19:50 UTC; no tale shared)",
+}
+
+
 def size(row):
     if "_size" in row:
         return row["_size"]
@@ -136,7 +145,7 @@ def main(argv):
             if checksum(row):
                 by_text.setdefault(checksum(row), set()).add(entry)
             by_lang.setdefault(("zh" if (row.get("language") or "").split("-")[0] in ("zh", "lzh") else (row.get("language") or "").split("-")[0]), []).append((pack, {"title": row["title"], "language": row.get("language"), "author": row.get("author"),
-                                                                        "_size": size(row)}, live_key(key(row))))
+                                                                        "_size": size(row), "id": row["id"]}, live_key(key(row))))
     risky = 0
     for pack in checked:
         count = 0
@@ -150,7 +159,7 @@ def main(argv):
                 for other_pack, other_key in found:
                     seen.setdefault(other_key, set()).add(f"{how}:{other_pack}")
             for other_pack, other, other_key in by_lang.get(("zh" if (row.get("language") or "").split("-")[0] in ("zh", "lzh") else (row.get("language") or "").split("-")[0]), ()):
-                if other_key != key(row) and same_work(row, other):
+                if other_key != key(row) and frozenset((row["id"], other["id"])) not in DIFFERENT_WORKS and same_work(row, other):
                     seen.setdefault(other_key, set()).add(f"work:{other_pack}")
             # A source shared by several books (a collection page) is only a risk with the same text.
             if seen and key(row) not in seen:
