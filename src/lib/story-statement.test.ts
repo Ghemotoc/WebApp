@@ -131,21 +131,21 @@ describe('the story statement', () => {
   });
 
   it('closes a story page with the line about the site and the first chapter', () => {
-    const place = { isClassic: false, chapterName: null };
+    const place = { isClassic: false, chapterName: null, isStoryPage: true };
     expect(statementClosingLine(english, factsWith({}), place, 'Brand')).toBe(
       'Brand is a free website to read and write stories online. Read the first chapter now, with no download, or add the story to the library to come back to it.',
     );
   });
 
   it('closes the reader with a line that names the chapter', () => {
-    const place = { isClassic: false, chapterName: 'Chapter 3' };
+    const place = { isClassic: false, chapterName: 'Chapter 3', isStoryPage: false };
     expect(statementClosingLine(english, factsWith({}), place, 'Brand')).toBe(
       'Read Chapter 3 of The Weather Station free online on Brand. Change the text size or switch to night mode, comment on any paragraph and continue from the same spot next time.',
     );
   });
 
-  it("closes a classic's page and reader with the classic's line", () => {
-    const place = { isClassic: true, chapterName: 'Chapter 3' };
+  it("closes a classic's reader with the classic's line", () => {
+    const place = { isClassic: true, chapterName: 'Chapter 3', isStoryPage: false };
     expect(statementClosingLine(english, factsWith({}), place, 'Brand')).toBe(
       "Read The Weather Station by Lia Writes free online on Brand: the full text, with no download. The source and license are named on the book's page.",
     );

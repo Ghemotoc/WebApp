@@ -13,6 +13,7 @@
  */
 import englishReading from '../src/locales/en/reading.json';
 import romanianReading from '../src/locales/ro/reading.json';
+import { repeatsShorterSearch } from '../src/lib/savedSearch.ts';
 import { appPagePathIn, type AppPageLanguage } from './app-page-language.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
 import { readForPage } from './page-read.ts';
@@ -33,16 +34,34 @@ interface ListLinkRow {
 }
 
 /**
+ * A slug from the answer, or null.
+ *
+ * @param value - one field of a row
+ * @returns the slug, or null when it is missing or empty
+ */
+function textOrNull(value: unknown): string | null {
+  return typeof value === 'string' && value !== '' ? value : null;
+}
+
+/**
  * The saved-search key of one row: its slugs in their one order ("poetry/sad").
  *
  * @param row - one row of story_list_links()
- * @returns the key, or null when the row has no form
+ * @returns the key, or null when the row has no form or repeats a shorter page (S1-E5-44)
  */
 function keyOf(row: ListLinkRow): string | null {
-  const parts = [row.category_slug, row.genre_slug, row.mood_slug].filter(
-    (part): part is string => typeof part === 'string' && part !== '',
+  // Step 1: "plays/plays/sad" is "plays/sad" again, under the same name.
+  const filters = {
+    categorySlug: textOrNull(row.category_slug),
+    genreSlug: textOrNull(row.genre_slug),
+    moodSlug: textOrNull(row.mood_slug),
+  };
+  if (repeatsShorterSearch(filters)) return null;
+  // Step 2: the slugs in their one order.
+  const parts = [filters.categorySlug, filters.genreSlug, filters.moodSlug].filter(
+    (part) => part !== null,
   );
-  return typeof row.category_slug === 'string' && parts.length >= 2 ? parts.join('/') : null;
+  return filters.categorySlug !== null && parts.length >= 2 ? parts.join('/') : null;
 }
 
 /**
