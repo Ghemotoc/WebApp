@@ -23,9 +23,15 @@ export interface Premium {
   features: Record<PremiumFeature, boolean>;
   /** How many of each Atlas item the free plan keeps per story once premium closes. */
   freeLimits: Record<FreeLimitKind, number>;
-  /** When this member's free Pro ends (ISO time), or null without Pro (OPEN-SIGNUP). */
+  /**
+   * When this member's free Pro ends (ISO time). Null without Pro, and null until plans open,
+   * because the free months start on that day (OPEN-SIGNUP, S1-E2-33; Robert, 28 Dec 2026).
+   */
   proUntil: string | null;
-  /** Why the member has Pro: an invite link (24 months) or joining by 31 Dec 2026 (12 months). */
+  /**
+   * Why the member has Pro: an invite link (24 months) or joining by 31 Jan 2027 (12 months). Null
+   * without Pro, or once it has ended.
+   */
   proReason: 'invite_link' | 'early_member' | null;
 }
 

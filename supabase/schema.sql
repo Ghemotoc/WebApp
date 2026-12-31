@@ -17970,7 +17970,7 @@ COMMENT ON COLUMN "public"."profiles"."is_staff_account" IS 'True for an account
 
 
 
-COMMENT ON COLUMN "public"."profiles"."pro_until" IS 'When this member''s free Pro ends; null for no Pro. Pro is every premium feature, with ads (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+COMMENT ON COLUMN "public"."profiles"."pro_until" IS 'The earliest end of this member''s free Pro: the day of joining plus the free months; null for no Pro. The real end counts from the day plans open: free_pro_end() (OPEN-SIGNUP, S1-E2-33; Robert, 2 and 28 Dec 2026).';
 
 
 
@@ -39230,6 +39230,37 @@ COMMENT ON FUNCTION "public"."free_limit_reached"("limit_name" "text", "current_
 
 
 
+CREATE OR REPLACE FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") RETURNS timestamp with time zone
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  opened_at timestamptz := public.plans_open_since();
+  free_months integer;
+begin
+  -- Step 1: no free Pro, or plans are not open: there is no end to show.
+  if opened_at is null or reason is null then
+    return null;
+  end if;
+  -- Step 2: 24 months after an invitation, else 12 (the two settings grant_sign_up_pro() reads).
+  if reason = 'invite_link' then
+    free_months := coalesce(public.setting_value('pro_months_invite_link') #>> '{}', '24')::integer;
+  else
+    free_months := coalesce(public.setting_value('pro_months_early_member') #>> '{}', '12')::integer;
+  end if;
+  -- Step 3: the later of the two ends.
+  return greatest(end_from_joining, opened_at + make_interval(months => free_months));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") IS 'Internal: when free Pro ends: null until plans open, then the later of the end kept at sign-up and the opening day plus the free months (S1-E2-33; Robert, 28 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."free_story_slug"("wanted_slug" "text") RETURNS "text"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -40061,7 +40092,7 @@ $$;
 ALTER FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") IS 'Internal: 24 months of Pro after an invite link, else 12 months for a sign-up by 31 Dec 2026 (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+COMMENT ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") IS 'Internal: free Pro at sign-up: 24 months after an invite link, else 12 for a sign-up before pro_early_member_until. The months start when plans open: free_pro_end() (OPEN-SIGNUP, S1-E2-33; Robert, 2 and 28 Dec 2026).';
 
 
 
@@ -40548,7 +40579,9 @@ CREATE OR REPLACE FUNCTION "public"."has_pro"() RETURNS boolean
     AS $$
   select exists (
     select 1 from public.profiles
-    where profiles.id = (select auth.uid()) and profiles.pro_until > now()
+    where profiles.id = (select auth.uid())
+      and profiles.pro_reason is not null
+      and coalesce(public.free_pro_end(profiles.pro_until, profiles.pro_reason) > now(), true)
   );
 $$;
 
@@ -40556,7 +40589,7 @@ $$;
 ALTER FUNCTION "public"."has_pro"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."has_pro"() IS 'Internal: true while the signed-in member''s free Pro lasts (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+COMMENT ON FUNCTION "public"."has_pro"() IS 'Internal: true while the signed-in member''s free Pro lasts; it has no end until plans open (OPEN-SIGNUP, S1-E2-33; Robert, 2 and 28 Dec 2026).';
 
 
 
@@ -51734,9 +51767,11 @@ begin
   if auth.uid() is null then
     raise exception 'Sign in to see premium.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: the member's Pro, while it lasts.
-  select profiles.pro_until, profiles.pro_reason into pro
-  from public.profiles where profiles.id = (select auth.uid()) and profiles.pro_until > now();
+  -- Step 2: the member's free Pro, while it lasts, and its end once plans are open.
+  select profiles.pro_reason as reason,
+    public.free_pro_end(profiles.pro_until, profiles.pro_reason) as ends_at
+  into pro
+  from public.profiles where profiles.id = (select auth.uid()) and public.has_pro();
   -- Step 3: the answer.
   return jsonb_build_object(
     'openToAll', coalesce((public.setting_value('premium_open_to_all'))::boolean, false),
@@ -51746,8 +51781,8 @@ begin
       'story_stats_deep', public.can_use_premium('story_stats_deep'),
       'atlas_unlimited', public.can_use_premium('atlas_unlimited')),
     'freeLimits', public.setting_value('premium_free_limits'),
-    'proUntil', pro.pro_until,
-    'proReason', pro.pro_reason);
+    'proUntil', pro.ends_at,
+    'proReason', pro.reason);
 end;
 $$;
 
@@ -56652,6 +56687,23 @@ ALTER FUNCTION "public"."plan_text"("raw_text" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."plan_text"("raw_text" "text") IS 'Internal: a planning text with ş/ţ corrected and the ends trimmed (S1-E17-24).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."plans_open_since"() RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select opening.opens_at
+  from (select (public.setting_value('plans_open_at') #>> '{}')::timestamptz as opens_at) as opening
+  where opening.opens_at <= now();
+$$;
+
+
+ALTER FUNCTION "public"."plans_open_since"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."plans_open_since"() IS 'Internal: the moment plans opened, or null while they are not open (S1-E2-33; Robert, 28 Dec 2026).';
 
 
 
@@ -106706,6 +106758,10 @@ REVOKE ALL ON FUNCTION "public"."free_limit_reached"("limit_name" "text", "curre
 
 
 
+REVOKE ALL ON FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."free_story_slug"("wanted_slug" "text") FROM PUBLIC;
 
 
@@ -109115,6 +109171,10 @@ REVOKE ALL ON FUNCTION "public"."plan_story_readable"("target_story_id" "uuid") 
 
 
 REVOKE ALL ON FUNCTION "public"."plan_text"("raw_text" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."plans_open_since"() FROM PUBLIC;
 
 
 
