@@ -17,14 +17,14 @@
  *     "bookshelf" means one thing (Bookshelf, the collections members make).
  * Who uses it: Discover, Classics, Library, profiles, search, the website home page and /design.
  */
-import { useId, useRef, type ReactNode, type RefObject } from 'react';
+import { useId, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 
 import { Eyebrow } from './Eyebrow';
-import { coversInViewClasses, rowGridClasses, sixCoversInViewClasses } from './shelfRowStyles';
 import { ShelfArrows } from './ShelfArrows';
+import { ShelfRow } from './ShelfRow';
 import { useShelfScroll } from './useShelfScroll';
 import { ViewMoreCard } from './ViewMoreCard';
 import { ShelfToolbar, type ShelfToolbarPlacement } from './ShelfToolbar';
@@ -73,10 +73,6 @@ export interface ShelfProps {
   emptyNote?: string;
 }
 
-/** The scrolling region around the list: no scroll bar, snapping to covers, smooth only with motion. */
-const regionClasses =
-  'overflow-x-auto overscroll-x-contain tmc-noscroll snap-x snap-mandatory motion-safe:scroll-smooth';
-
 /** The "View 54" link beside the arrows; its full name says which row it opens. */
 function SeeAllLink({ href, count, title }: { href: string; count: number; title: string }) {
   const { t } = useTranslation();
@@ -88,56 +84,6 @@ function SeeAllLink({ href, count, title }: { href: string; count: number; title
       {t('shelf.viewCount', { count })}{' '}
       <span className="sr-only">{t('shelf.inRow', { title })}</span>
     </a>
-  );
-}
-
-/**
- * The scrolling row: a focusable region (so the keyboard can scroll it) holding the list of
- * places, each a snap point, then the View more card when there is one.
- *
- * @returns the region, or the note of an empty row
- */
-function ShelfRow({
-  rowRef,
-  title,
-  items,
-  viewMore,
-  coversPerRow,
-  emptyNote,
-}: {
-  rowRef: RefObject<HTMLDivElement | null>;
-  title: string;
-  items: ShelfItem[];
-  viewMore?: ReactNode;
-  coversPerRow: 5 | 6;
-  emptyNote: string | undefined;
-}) {
-  const { t } = useTranslation();
-  // An empty row is a line of text, not a scrolling region with nothing to scroll.
-  if (emptyNote !== undefined && items.length === 0) {
-    return <p className="m-0 type-body text-ink-muted">{emptyNote}</p>;
-  }
-  return (
-    <div
-      ref={rowRef}
-      role="region"
-      tabIndex={0}
-      aria-label={t('shelf.regionLabel', { title })}
-      className={regionClasses}
-    >
-      <ul
-        className={`${coversPerRow === 6 ? sixCoversInViewClasses : coversInViewClasses} ${rowGridClasses}`}
-      >
-        {/* Each item is "relative", so nothing absolutely positioned inside a card (a
-            screen-reader-only label, a badge) can escape the row and widen the page (17 CHECK). */}
-        {items.map((item) => (
-          <li key={item.key} className="relative min-w-0 snap-start">
-            {item.content}
-          </li>
-        ))}
-        {viewMore !== undefined && <li className="relative min-w-0 snap-start">{viewMore}</li>}
-      </ul>
-    </div>
   );
 }
 

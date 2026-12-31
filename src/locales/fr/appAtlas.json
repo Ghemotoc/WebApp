@@ -21,7 +21,7 @@
   "deleteEvent": "Supprimer « {{title}} » ? On ne peut pas annuler.",
   "characterHint": "Le public voit ce personnage tant que Personnages, la carte ou l’arbre est public.",
   "actHeading": "Acte {{number}}. {{name}}",
-  "limit": "Avec Free, une histoire ne peut pas en contenir plus.",
+  "limit": "Avec la formule Gratuit, une histoire ne peut pas en contenir plus.",
   "person": "Personne",
   "titleMissing": "Donne un titre à la fiche.",
   "noText": "Pas encore de texte.",

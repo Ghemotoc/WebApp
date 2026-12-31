@@ -1,6 +1,6 @@
 # Condizioni d’uso
 
-**Versione 1.1, 24 dicembre 2026. Non ancora controllata da un avvocato.**
+**Versione 1.3, 31 dicembre 2026. Non ancora controllata da un avvocato.**
 
 ## In breve
 
@@ -86,7 +86,7 @@ Membri iscritti prima del 12 dicembre 2026. Al prossimo accesso ti chiediamo la 
 
 Accedere con Google, Microsoft o Discord. Questi servizi non ci dicono quanti anni hai, quindi la data di nascita e, dove prevista, la verifica dell’età valgono lo stesso.
 
-Docenti. Gli adulti possono chiedere un badge Docente confermando un indirizzo email della scuola o inviando una prova che insegnano. Il nostro team la controlla e poi la elimina. Il badge permette di creare spazi classe. Non è un controllo dei precedenti.
+Docenti. Gli adulti possono ottenere un badge Docente dopo che la loro scuola ha firmato un accordo con noi. Il nostro team controlla che insegnino lì ed elimina ogni prova che inviano. Questa regola vale per i nuovi badge. Il badge permette di creare spazi classe. Non è un controllo dei precedenti.
 
 ## 3. Il tuo account
 
@@ -125,7 +125,7 @@ Il permesso che ci dai. Quando salvi o pubblichi qualcosa su ghemotoc, ci dai un
 - Che cosa non comprende mai. Non possiamo vendere la tua opera, stamparla o farne un ebook. Non possiamo tradurla, adattarla o modificarla. C’è un’eccezione. Se la tua opera viene segnalata e i nostri moderatori non sanno leggere la lingua, una macchina può tradurla per loro, solo perché possano decidere sulla segnalazione. Non possiamo usarla nella pubblicità fuori da ghemotoc. Non possiamo darla a nessuno perché la usi per i propri scopi. Non possiamo usarla, né permettere ad altri di usarla, per addestrare o migliorare l’IA. Se un giorno vorremo fare una di queste cose, te lo chiederemo prima, a parte e per iscritto.
 - Non esclusiva, mondiale e gratuita. Non esclusiva vuol dire che puoi pubblicare la tua opera da qualsiasi altra parte. Mondiale vuol dire che i lettori possono vederla ovunque ghemotoc sia aperto. Gratuita vuol dire che nessuno dei due paga l’altro per la licenza.
 - Le società che ci aiutano. Alcune società ospitano e fanno funzionare ghemotoc per noi, e l’Informativa sulla privacy le elenca. Possono trattare la tua opera solo per fare quel lavoro per noi.
-- Quanto dura. Finisce quando elimini l’opera, o quando l’opera viene eliminata con il tuo account. Delle copie possono restare nelle cache fino a 7 giorni e nei backup fino a 30 giorni. Conserviamo una copia più a lungo solo in due casi. O lo richiede la legge, o ci serve per una segnalazione aperta, una causa o l’ordine di un’autorità. In quel caso la conserviamo solo finché dura.
+- Quanto dura. Finisce quando elimini l’opera, o quando l’opera viene eliminata con il tuo account. Delle copie possono restare nelle cache fino a 7 giorni e nei backup fino a 30 giorni. Conserviamo una copia più a lungo solo in tre casi. Lo richiede la legge. Ci serve per una segnalazione aperta, una causa o l’ordine di un’autorità. Oppure è la copia di un testo segnalato (sezione 8). Nei primi due casi la conserviamo solo finché dura quella necessità. L’Informativa sulla privacy dice per quanto tempo conserviamo la copia di un testo segnalato.
 - Chi la detiene: il gestore indicato nella pagina dei contatti. Se in seguito una società subentra nella gestione di ghemotoc, la licenza passa a lei alle stesse condizioni.
 
 IA e raccolta automatica. Riserviamo i diritti sui testi dei membri contro l’estrazione di testo e di dati. L’estrazione di testo e di dati è l’uso di software per analizzare grandi quantità di testo. Lo dichiariamo nella forma leggibile da dispositivo automatico che il diritto dell’UE riconosce, così che anche il software possa leggerlo.
@@ -236,7 +236,7 @@ Ogni violazione confermata del diritto d’autore è un’ammonizione. Un’ammo
 
 **Testo completo**
 
-A moderare ghemotoc è il nostro team, in rumeno e in inglese. Non usiamo società di moderazione esterne. Non analizziamo i tuoi testi in modo automatico. Interveniamo in base alle segnalazioni. Se i nostri moderatori non sanno leggere la lingua di una segnalazione, una macchina può tradurla per loro. Decide sempre una persona. Chiunque può segnalare una storia, un capitolo, un commento, un profilo, uno spazio, una discussione, un post, un’immagine o un messaggio, con o senza un account. Ci occupiamo per prima cosa di tutto quello che può mettere in pericolo un minore.
+A moderare ghemotoc è il nostro team, in rumeno e in inglese. Non usiamo società di moderazione esterne. Non analizziamo i tuoi testi in modo automatico. Interveniamo in base alle segnalazioni. Quando qualcuno segnala qualcosa, o quando apriamo un caso al riguardo in un altro modo, salviamo una copia del testo com’era in quel momento, così una modifica successiva non lo nasconde. Solo chi nel team può aprire il caso può vedere quella copia. Se i nostri moderatori non sanno leggere la lingua di una segnalazione, una macchina può tradurla per loro. Decide sempre una persona. Chiunque può segnalare una storia, un capitolo, un commento, un profilo, uno spazio, una discussione, un post, un’immagine o un messaggio, con o senza un account. Ci occupiamo per prima cosa di tutto quello che può mettere in pericolo un minore.
 
 Che cosa possiamo fare. Se qualcosa viola la legge, queste condizioni o le Regole della community, possiamo:
 
@@ -351,9 +351,11 @@ Gli sponsor non avranno mai voce in capitolo su quello che pubblichiamo, ordinia
 
 Per quanto tempo hai Pro gratis dipende da come ti sei iscritto:
 
-- se ti sei iscritto con un link di invito, 24 mesi dal giorno dell’iscrizione;
+- se ti sei iscritto con un link di invito, 24 mesi;
 - se ti iscrivi entro il 31 gennaio 2027 (ora della Romania), 12 mesi;
 - se valgono tutti e due i casi, il periodo più lungo.
+
+Questi mesi cominciano il giorno dell’apertura dei piani. È il primo giorno in cui qualcuno può comprare un piano a pagamento su ghemotoc. Non abbiamo ancora fissato quel giorno e te lo diremo quando lo faremo. Se ti iscrivi dopo quel giorno con un link di invito, i mesi cominciano il giorno in cui ti iscrivi. La stessa regola vale se la tua iscrizione è precedente a questa versione dei termini.
 
 Pro gratis non costa niente e non ti chiediamo mai la carta. Non diventa mai da solo un piano a pagamento. Quando finisce, il tuo account torna al piano gratuito, a meno che tu non scelga un piano a pagamento. Su ghemotoc mostriamo che cosa comprende Pro. Ti avvisiamo almeno 30 giorni prima che finisca il tuo Pro gratis.
 

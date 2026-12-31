@@ -54,7 +54,9 @@
     "linkWaiting": "Apri entro il {{date}} il link inviato all’indirizzo {{domain}}.",
     "rejected": "L’ultima richiesta non è stata approvata. Il team ha scritto: “{{reason}}”",
     "tryAgain": "Riprova con un altro indirizzo email della scuola o un’altra prova.",
-    "removed": "Badge Docente tolto. Puoi chiederlo di nuovo quando vuoi."
+    "removed": "Badge Docente tolto. Scrivici se hai domande.",
+    "schoolSignsFirst": "Il badge arriva dopo che la scuola ha firmato un accordo con noi. Per ora non possiamo firmare accordi con le scuole.",
+    "writeToUs": "Scrivici e ti avvisiamo appena si può"
   },
   "confirm": {
     "band": {

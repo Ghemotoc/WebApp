@@ -44,4 +44,6 @@
     <string name="appInbox__copyText">Copiază textul</string>
     <string name="appInbox__nameOrUsername">Nume sau nume de utilizator</string>
     <string name="appInbox__nobodyFound">Nimeni cu acest nume</string>
+    <string name="appInbox__openChats">Deschide lista de conversații</string>
+    <string name="appInbox__closeChats">Închide lista de conversații</string>
 </resources>

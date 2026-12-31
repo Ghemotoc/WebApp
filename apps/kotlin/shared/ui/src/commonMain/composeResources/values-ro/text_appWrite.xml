@@ -4,6 +4,8 @@
     <string name="appWrite__keepWriting">Continuă</string>
     <!-- %1 = story -->
     <string name="appWrite__keepWritingLabel">Continuă %1$s</string>
+    <string name="appWrite__openStories">Deschide lista de povești</string>
+    <string name="appWrite__closeStories">Închide lista de povești</string>
     <string name="appWrite__start__title">Aici începe o poveste, o carte de poezii sau o piesă de teatru.</string>
     <string name="appWrite__start__body">Ciornele rămân private până la publicarea unui capitol.</string>
     <string name="appWrite__kept__heading">Pe acest dispozitiv</string>

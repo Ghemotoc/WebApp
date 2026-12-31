@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-**Version 1.1, 24. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.3, 31. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 
@@ -86,7 +86,7 @@ Wer vor dem 12. Dezember 2026 Mitglied geworden ist. Wenn du dich das nächste M
 
 Einloggen mit Google, Microsoft oder Discord. Diese Dienste sagen uns nicht, wie alt du bist, deshalb gelten das Geburtsdatum und, wo sie vorgesehen ist, die Altersprüfung trotzdem.
 
-Lehrkräfte. Erwachsene können ein Lehrkraft-Abzeichen beantragen, indem sie eine E-Mail-Adresse einer Schule bestätigen oder einen Nachweis senden, dass sie unterrichten. Unser Team prüft den Nachweis und löscht ihn danach. Mit dem Abzeichen kannst du Klassenräume eröffnen. Es ist keine Überprüfung der Person.
+Lehrkräfte. Erwachsene können ein Lehrkraft-Abzeichen bekommen, sobald ihre Schule eine Vereinbarung mit uns unterschrieben hat. Unser Team prüft, ob sie dort unterrichten, und löscht jeden Nachweis, den sie senden. Diese Regel gilt für neue Abzeichen. Mit dem Abzeichen kannst du Klassenräume eröffnen. Es ist keine Überprüfung der Person.
 
 ## 3. Dein Konto
 
@@ -125,7 +125,7 @@ Die Erlaubnis, die du uns gibst. Wenn du auf ghemotoc etwas speicherst oder ver�
 - Was sie nie umfasst. Wir dürfen dein Werk nicht verkaufen, nicht drucken und kein E-Book daraus machen. Wir dürfen es nicht übersetzen, bearbeiten oder redigieren. Es gibt eine Ausnahme. Wenn dein Werk gemeldet wird und unser Moderationsteam die Sprache nicht lesen kann, darf eine Maschine es für das Team übersetzen, nur damit es über die Meldung entscheiden kann. Wir dürfen es nicht für Werbung außerhalb von ghemotoc nutzen. Wir dürfen es niemandem für eigene Zwecke geben. Wir dürfen damit keine KI trainieren oder verbessern und es auch niemand anderem erlauben. Wenn wir je etwas davon möchten, fragen wir dich vorher, gesondert und schriftlich.
 - Nicht ausschließlich, weltweit und kostenlos. Nicht ausschließlich heißt, dass du dein Werk überall sonst veröffentlichen kannst. Weltweit heißt, dass Lesende es überall sehen können, wo ghemotoc geöffnet ist. Kostenlos heißt, dass keine Seite der anderen etwas für die Lizenz zahlt.
 - Unternehmen, die uns helfen. Einige Unternehmen hosten und betreiben ghemotoc für uns, und die Datenschutzerklärung führt sie auf. Sie dürfen mit deinem Werk nur umgehen, um diese Aufgabe für uns zu erledigen.
-- Wie lange sie dauert. Sie endet, wenn du das Werk löschst oder wenn das Werk mit deinem Konto gelöscht wird. Kopien können bis zu 7 Tage in Caches und bis zu 30 Tage in Sicherungskopien bleiben. Nur in zwei Fällen behalten wir eine Kopie länger. Entweder verlangt es das Gesetz, oder wir brauchen sie für eine offene Meldung, ein Gerichtsverfahren oder die Anordnung einer Behörde. Dann behalten wir sie nur, solange das dauert.
+- Wie lange sie dauert. Sie endet, wenn du das Werk löschst oder wenn das Werk mit deinem Konto gelöscht wird. Kopien können bis zu 7 Tage in Caches und bis zu 30 Tage in Sicherungskopien bleiben. Nur in drei Fällen behalten wir eine Kopie länger. Das Gesetz verlangt es. Wir brauchen sie für eine offene Meldung, ein Gerichtsverfahren oder die Anordnung einer Behörde. Oder es ist die Kopie eines gemeldeten Textes (Abschnitt 8). In den ersten beiden Fällen behalten wir sie nur, solange das dauert. In der Datenschutzerklärung steht, wie lange wir die Kopie eines gemeldeten Textes behalten.
 - Wer sie hält: der auf der Seite Kontakt genannte Betreiber. Wenn später ein Unternehmen ghemotoc übernimmt, geht die Lizenz zu denselben Bedingungen auf dieses Unternehmen über.
 
 KI und automatisches Auslesen. Wir behalten uns die Rechte an den Texten der Mitglieder gegenüber Text- und Data-Mining vor. Text- und Data-Mining heißt, große Mengen Text mit Software auszuwerten. Wir erklären das in der maschinenlesbaren Form, die das EU-Recht anerkennt, damit auch Software es lesen kann.
@@ -236,7 +236,7 @@ Jeder bestätigte Urheberrechtsverstoß ist eine Verwarnung. Eine Verwarnung gil
 
 **Vollständiger Text**
 
-Unser eigenes Team moderiert ghemotoc, auf Rumänisch und Englisch. Wir nutzen keine externen Moderationsfirmen. Wir durchsuchen deine Texte nicht automatisch. Wir handeln auf Meldungen hin. Wenn unser Moderationsteam die Sprache einer Meldung nicht lesen kann, darf eine Maschine sie für das Team übersetzen. Es entscheidet immer ein Mensch. Alle können eine Geschichte, ein Kapitel, einen Kommentar, ein Profil, einen Raum, einen Thread, einen Beitrag, ein Bild oder eine Nachricht melden, mit oder ohne Konto. Zuerst kümmern wir uns um alles, was ein Kind gefährden könnte.
+Unser eigenes Team moderiert ghemotoc, auf Rumänisch und Englisch. Wir nutzen keine externen Moderationsfirmen. Wir durchsuchen deine Texte nicht automatisch. Wir handeln auf Meldungen hin. Wenn jemand etwas meldet oder wir auf anderem Weg einen Fall dazu eröffnen, speichern wir eine Kopie des Textes, wie er in diesem Moment war. So kann eine spätere Änderung ihn nicht verbergen. Nur Teammitglieder, die den Fall öffnen dürfen, können diese Kopie sehen. Wenn unser Moderationsteam die Sprache einer Meldung nicht lesen kann, darf eine Maschine sie für das Team übersetzen. Es entscheidet immer ein Mensch. Alle können eine Geschichte, ein Kapitel, einen Kommentar, ein Profil, einen Raum, einen Thread, einen Beitrag, ein Bild oder eine Nachricht melden, mit oder ohne Konto. Zuerst kümmern wir uns um alles, was ein Kind gefährden könnte.
 
 Was wir tun können. Wenn etwas gegen das Gesetz, diese Bedingungen oder die Community-Richtlinien verstößt, können wir:
 
@@ -351,9 +351,11 @@ Sponsoren werden nie mitbestimmen, was wir veröffentlichen, wie wir es ordnen o
 
 Wie lange du Pro kostenlos bekommst, hängt davon ab, wie du Mitglied geworden bist:
 
-- wenn du über einen Einladungslink Mitglied geworden bist: 24 Monate ab dem Tag, an dem du Mitglied geworden bist;
+- wenn du über einen Einladungslink Mitglied geworden bist: 24 Monate;
 - wenn du bis zum 31. Januar 2027 (rumänische Zeit) Mitglied wirst: 12 Monate;
 - wenn beides zutrifft: der längere Zeitraum.
+
+Diese Monate beginnen an dem Tag, an dem die Tarife starten. Das ist der erste Tag, an dem jemand auf ghemotoc einen bezahlten Tarif kaufen kann. Wir haben diesen Tag noch nicht festgelegt und sagen es dir, wenn wir es tun. Wenn du nach diesem Tag über einen Einladungslink Mitglied wirst, beginnen die Monate an dem Tag, an dem du Mitglied wirst. Dieselbe Regel gilt, wenn du vor dieser Version der Nutzungsbedingungen Mitglied geworden bist.
 
 Kostenloses Pro kostet nichts, und wir fragen nie nach deiner Karte. Es wird nie von selbst zu einem bezahlten Tarif. Wenn es endet, geht dein Konto zum kostenlosen Tarif zurück, außer du wählst selbst einen bezahlten Tarif. Wir zeigen auf ghemotoc, was Pro enthält. Wir sagen es dir mindestens 30 Tage, bevor dein kostenloses Pro endet.
 

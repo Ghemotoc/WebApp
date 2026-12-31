@@ -1,6 +1,6 @@
 # Conditions d’utilisation
 
-**Version 1.1, 24 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.3, 31 décembre 2026. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 
@@ -86,7 +86,7 @@ Membres inscrits avant le 12 décembre 2026. À ta prochaine connexion, nous te 
 
 Connexion avec Google, Microsoft ou Discord. Ces services ne nous disent pas quel âge tu as. La date de naissance et, là où elle est demandée, la vérification de l’âge s’appliquent donc quand même.
 
-Enseignement. Un adulte peut demander un badge Enseignement en confirmant une adresse e-mail d’école ou en envoyant une preuve qu’il enseigne. Notre équipe vérifie la preuve, puis la supprime. Le badge permet de créer des espaces de classe. Ce n’est pas une vérification des antécédents.
+Enseignement. Un adulte peut obtenir un badge Enseignement une fois que son école a signé un accord avec nous. Notre équipe vérifie qu’il y enseigne et supprime toute preuve qu’il envoie. Cette règle concerne les nouveaux badges. Le badge permet de créer des espaces de classe. Ce n’est pas une vérification des antécédents.
 
 ## 3. Ton compte
 
@@ -125,7 +125,7 @@ L’autorisation que tu nous donnes. Quand tu enregistres ou publies quelque cho
 - Ce qu’elle ne couvre jamais. Nous ne pouvons pas vendre ton œuvre, l’imprimer ni en faire un livre numérique. Nous ne pouvons pas la traduire, l’adapter ni la modifier. Il y a une exception. Si ton œuvre est signalée et que notre équipe de modération ne sait pas lire sa langue, une machine peut la traduire pour elle, uniquement pour qu’elle puisse décider de la suite à donner au signalement. Nous ne pouvons pas l’utiliser dans de la publicité en dehors de ghemotoc. Nous ne pouvons la donner à personne pour ses propres besoins. Nous ne pouvons pas l’utiliser, ni laisser quelqu’un l’utiliser, pour entraîner ou améliorer une IA. Si un jour nous voulons l’une de ces choses, nous te le demandons d’abord, à part et par écrit.
 - Non exclusive, mondiale et gratuite. Non exclusive veut dire que tu peux publier ton œuvre partout ailleurs. Mondiale veut dire qu’on peut la voir partout où ghemotoc est ouvert. Gratuite veut dire qu’aucun de nous ne paie l’autre pour la licence.
 - Les entreprises qui nous aident. Certaines entreprises hébergent et font fonctionner ghemotoc pour nous, et la Politique de confidentialité en donne la liste. Elles ne peuvent traiter ton œuvre que pour faire ce travail pour nous.
-- Combien de temps elle dure. Elle prend fin quand tu supprimes l’œuvre, ou quand l’œuvre est supprimée avec ton compte. Des copies peuvent rester jusqu’à 7 jours dans les caches et jusqu’à 30 jours dans les sauvegardes. Nous gardons une copie plus longtemps dans deux cas seulement. Soit la loi l’exige, soit nous en avons besoin pour un signalement en cours, une affaire en justice ou l’injonction d’une autorité. Nous la gardons alors seulement tant que cela dure.
+- Combien de temps elle dure. Elle prend fin quand tu supprimes l’œuvre, ou quand l’œuvre est supprimée avec ton compte. Des copies peuvent rester jusqu’à 7 jours dans les caches et jusqu’à 30 jours dans les sauvegardes. Nous gardons une copie plus longtemps dans trois cas seulement. La loi l’exige. Nous en avons besoin pour un signalement en cours, une affaire en justice ou l’injonction d’une autorité. Ou il s’agit de la copie d’un texte signalé (section 8). Dans les deux premiers cas, nous la gardons seulement tant que cela dure. La Politique de confidentialité indique combien de temps nous gardons la copie d’un texte signalé.
 - Qui la détient : l’exploitant nommé sur la page Contact. Si une société reprend ghemotoc plus tard, la licence lui est transmise aux mêmes conditions.
 
 IA et extraction automatique. Nous réservons les droits sur les textes des membres contre la fouille de textes et de données. La fouille de textes et de données veut dire l’utilisation de logiciels pour analyser de grandes quantités de texte. Nous l’indiquons dans le format lisible par machine que le droit de l’UE reconnaît, pour que les logiciels puissent aussi le lire.
@@ -236,7 +236,7 @@ Chaque atteinte confirmée au droit d’auteur compte comme une sanction. Une sa
 
 **Texte complet**
 
-C’est notre propre équipe qui modère ghemotoc, en roumain et en anglais. Nous ne faisons pas appel à des entreprises de modération extérieures. Nous n’analysons pas tes textes automatiquement. Nous agissons sur signalement. Si notre équipe de modération ne sait pas lire la langue d’un signalement, une machine peut le traduire pour elle. C’est toujours une personne qui décide. Tout le monde peut signaler une histoire, un chapitre, un commentaire, un profil, un espace, une discussion, un message du forum, une image ou un message privé, avec ou sans compte. Nous traitons en premier tout ce qui peut mettre un enfant en danger.
+C’est notre propre équipe qui modère ghemotoc, en roumain et en anglais. Nous ne faisons pas appel à des entreprises de modération extérieures. Nous n’analysons pas tes textes automatiquement. Nous agissons sur signalement. Quand quelqu’un signale quelque chose, ou quand nous ouvrons un dossier à ce sujet d’une autre façon, nous enregistrons une copie du texte tel qu’il était à ce moment-là, pour qu’une modification faite plus tard ne le cache pas. Seules les personnes de notre équipe qui ont le droit d’ouvrir le dossier peuvent voir cette copie. Si notre équipe de modération ne sait pas lire la langue d’un signalement, une machine peut le traduire pour elle. C’est toujours une personne qui décide. Tout le monde peut signaler une histoire, un chapitre, un commentaire, un profil, un espace, une discussion, un message du forum, une image ou un message privé, avec ou sans compte. Nous traitons en premier tout ce qui peut mettre un enfant en danger.
 
 Ce que nous pouvons faire. Si quelque chose enfreint la loi, ces conditions ou les Règles de la communauté, nous pouvons :
 
@@ -351,9 +351,11 @@ Les sponsors n’auront jamais leur mot à dire sur ce que nous publions, classo
 
 La durée de ton Pro gratuit dépend de ton inscription :
 
-- avec un lien d’invitation, 24 mois à partir du jour de ton inscription ;
+- avec un lien d’invitation, 24 mois ;
 - avec une inscription au plus tard le 31 janvier 2027 (heure de Roumanie), 12 mois ;
 - si les deux s’appliquent, la durée la plus longue.
+
+Ces mois commencent le jour de l’ouverture des formules. C’est le premier jour où quelqu’un peut acheter une formule payante sur ghemotoc. Nous n’avons pas encore fixé ce jour et nous te le dirons quand ce sera fait. Si tu t’inscris après ce jour avec un lien d’invitation, les mois commencent le jour de ton inscription. La même règle s’applique si ton inscription date d’avant cette version des conditions.
 
 Pro gratuit ne coûte rien et nous ne demandons jamais ta carte bancaire. Il ne devient jamais une formule payante tout seul. Quand il se termine, ton compte revient à la formule gratuite, sauf si tu choisis toi-même une formule payante. Nous montrons sur ghemotoc ce que Pro comprend. Nous te prévenons au moins 30 jours avant la fin de ton Pro gratuit.
 

@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">Die letzte Anfrage wurde nicht genehmigt. Das Team schreibt: „%1$s“</string>
     <string name="teacherBadge__settings__tryAgain">Versuche es mit einer anderen Schuladresse oder einem anderen Nachweis noch einmal.</string>
-    <string name="teacherBadge__settings__removed">Das Lehrkraft-Abzeichen wurde entfernt. Du kannst es jederzeit wieder beantragen.</string>
+    <string name="teacherBadge__settings__removed">Das Lehrkraft-Abzeichen wurde entfernt. Schreib uns, wenn du Fragen hast.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">Das Abzeichen gibt es, sobald die Schule eine Vereinbarung mit uns unterschrieben hat. Wir können noch keine Vereinbarungen mit Schulen unterschreiben.</string>
+    <string name="teacherBadge__settings__writeToUs">Schreib uns, dann sagen wir Bescheid, sobald es geht</string>
     <string name="teacherBadge__confirm__band__title1">Lehrkraft-</string>
     <string name="teacherBadge__confirm__band__title2">Abzeichen.</string>
     <string name="teacherBadge__confirm__band__lead">Private Klassenräume ohne Werbung, nur für die Klasse sichtbar.</string>

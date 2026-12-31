@@ -146,6 +146,16 @@ class BookFileCasesTest {
     }
 
     @Test
+    fun aLongNameIsCutWhereThePhoneCanStillSaveIt() {
+        // 200 bytes at most: a Chinese letter takes 3, an emoji 4.
+        assertEquals("書".repeat(66) + ".epub", classicFileName("書".repeat(99), null, "epub"))
+        assertEquals("\uD83D\uDD6F".repeat(50) + ".pdf", classicFileName("\uD83D\uDD6F".repeat(80), null, "pdf"))
+        assertEquals("a".repeat(100) + ".pdf", classicFileName("a".repeat(300), null, "pdf"))
+        // A Bengali letter is never cut from its vowel sign: together they take 6.
+        assertEquals("ক" + "কি".repeat(32) + ".pdf", classicFileName("ক" + "কি".repeat(60), null, "pdf"))
+    }
+
+    @Test
     fun aSourceIsNamedWithItsSite() {
         for (case in list("sourceTitles")) {
             assertEquals(case.text("expected"), sourceTitleWithSite(case.text("title"), case.text("url")))

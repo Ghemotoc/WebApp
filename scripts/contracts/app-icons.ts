@@ -4,8 +4,8 @@
  *
  * Who runs it: scripts/contracts/app-theme.ts, which `npm run apps:theme` and
  * `npm run apps:theme:check` (CI, job "checks") call, so the apps never drift from the website.
- * What it reads: CrossIcon.tsx and the `drawings` of NavIcon.tsx, ActionIcon.tsx and MoodIcon.tsx (24 px
- * grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is filled dots).
+ * What it reads: CrossIcon.tsx and the `drawings` of NavIcon.tsx, ActionIcon.tsx, MoodIcon.tsx and
+ * appOnlyIcons.tsx (24 px grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is filled dots).
  * What it gives back: the Kotlin file `GhemotocIcons.kt` (one ImageVector per icon, drawn in the
  * colour Compose's Icon tints it with) and the iPhone tab bar's vector image sets
  * (`ghemotoc.<name>.imageset`, template rendering, so iOS colours them like system symbols).
@@ -20,6 +20,8 @@ export const iconSources: readonly string[] = [
   'src/components/icons/ActionIcon.tsx',
   // MOODS-1: the twelve moods' line icons (moodSad, moodCosy…), for the apps' mood chips.
   'src/components/icons/MoodIcon.tsx',
+  // S1-E16-33: what only the apps draw, so that the website's pages stay as small as they are.
+  'src/components/icons/appOnlyIcons.tsx',
 ];
 
 /**

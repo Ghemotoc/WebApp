@@ -1,6 +1,6 @@
 /*
  * One chat (S1-E16-23; boards E13, E13b, E13d and E13e).
- * Who calls it: RouteScreen, for the route Chat. It takes the whole phone, like the reader.
+ * Who calls it: InboxPage, alone on a phone and beside the chats on a tablet.
  * What it calls next: ChatMessages, ChatFootBar, BlockDialog, ReportSheet and the writer's page.
  */
 package tech.ghemotoc.ui.inbox
@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -58,21 +59,34 @@ private const val CHAT_REFRESH_MILLIS = 5_000L
 /** The windows a chat can open. */
 private enum class ChatWindow { Block, Report, Delete }
 
-/** The page. @param handle the other person's username. @param modifier size and padding from the frame. */
+/**
+ * The page.
+ *
+ * @param handle the other person's username.
+ * @param modifier size and padding from the frame.
+ * @param onLeave the chat is gone, so its page closes; null goes back.
+ * @param onChanged a message came or went, so a list of chats beside it is out of date.
+ */
 @Composable
-fun ChatScreen(handle: String, modifier: Modifier = Modifier) {
+internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: (() -> Unit)? = null, onChanged: () -> Unit = {}) {
     val backend = LocalGhemotocBackend.current
-    val navigator = LocalAppNavigator.current
+    val leave = onLeave ?: LocalAppNavigator.current::back
     val chat = viewModel(key = "chat-$handle") { ChatViewModel(backend, handle) }.chat
     val state by chat.loader.state.collectAsStateWithLifecycle()
     val writing by chat.writing.collectAsStateWithLifecycle()
     var window by rememberSaveable { mutableStateOf<ChatWindow?>(null) }
 
     RepeatWhileInView(chat, CHAT_REFRESH_MILLIS, chat.loader::refreshQuietly)
+    LifecycleResumeEffect(chat) {
+        chat.comeBack()
+        onPauseOrDispose { }
+    }
     // The chat was deleted or its request declined: there is nothing left to show.
-    LaunchedEffect(writing.hasLeft) { if (writing.hasLeft) navigator.back() }
+    LaunchedEffect(writing.hasLeft) { if (writing.hasLeft) leave() }
 
     val shown = (state as? ScreenState.Ready)?.value
+    val newest = shown?.messages?.lastOrNull()?.id
+    LaunchedEffect(newest) { if (newest != null) onChanged() }
     val title = shown?.shownName ?: "@$handle"
     ListPage(
         modifier,
@@ -90,7 +104,7 @@ fun ChatScreen(handle: String, modifier: Modifier = Modifier) {
         }
     }
     if (shown != null) {
-        ChatWindows(shown, window, writing, chat, onClose = { window = null }, onLeave = navigator::back)
+        ChatWindows(shown, window, writing, chat, onClose = { window = null }, onLeave = leave)
     }
 }
 

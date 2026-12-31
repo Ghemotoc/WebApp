@@ -1,6 +1,8 @@
 {
   "keepWriting": "Fortsæt",
   "keepWritingLabel": "Fortsæt med {{story}}",
+  "openStories": "Åbn listen med fortællinger",
+  "closeStories": "Luk listen med fortællinger",
   "start": {
     "title": "Her begynder en fortælling, en digtsamling eller et skuespil.",
     "body": "Kladder er private, indtil et kapitel bliver publiceret."

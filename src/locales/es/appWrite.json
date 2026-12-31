@@ -1,6 +1,8 @@
 {
   "keepWriting": "Continuar",
   "keepWritingLabel": "Continuar {{story}}",
+  "openStories": "Abrir la lista de historias",
+  "closeStories": "Cerrar la lista de historias",
   "start": {
     "title": "Aquí empieza una historia, un poemario o una obra de teatro.",
     "body": "Los borradores son privados hasta que se publica un capítulo."

@@ -5,6 +5,8 @@
  * What it calls next: :shared:core for rules such as the width-based layout, and :shared:data
  * for the repositories, screen states and view models (APPS-3).
  */
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
@@ -62,7 +64,18 @@ kotlin {
             // The phone's Back within a screen of steps (S1-E16-21).
             implementation(libs.androidx.activity.compose)
         }
+        // What only an iPhone can do, such as its PDFs; the other tests of the screens are in :androidApp.
+        iosTest.dependencies {
+            implementation(kotlin("test"))
+        }
     }
+}
+
+// The simulator reads the book's fonts from this folder (ApplePdfPaperTest). simctl passes on only
+// the settings whose names start with SIMCTL_CHILD_, without that start.
+tasks.withType<KotlinNativeTest>().configureEach {
+    environment("SHARED_UI_FOLDER", projectDir.path)
+    environment("SIMCTL_CHILD_SHARED_UI_FOLDER", projectDir.path)
 }
 
 // Generated texts (APPS-2b): scripts/contracts/app-texts.ts writes composeResources/values (English,
