@@ -107,6 +107,10 @@ def main():
         hidden = sorted(set(hidden) | set(EXTRA_HIDDEN.get(work_id, [])))
         # France blocks there today stay until Laura's war-year list is answered (28 Dec 2026 04:35 UTC)
         france_kept = sorted(set(work.get("hidden_in_countries") or []) & set(fc.FRANCE) - set(hidden))
+        # Laura settled the war years on 28 Dec 2026 (not added to the 70 years; only authors who died for France
+        # stay hidden). The coordinator, 31 Dec 2026 18:01 UTC: open France and its territories for the 1956 books.
+        if max(deaths) == 1956:
+            france_kept = []
         hidden = sorted(set(hidden) | set(france_kept))
         years = {}
         for death in deaths:
