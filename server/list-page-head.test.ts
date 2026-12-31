@@ -194,6 +194,17 @@ describe('handleListPage', () => {
     expect(romanian.headers.get('Location')).toBe('/ro/discover/t/Humor');
   });
 
+  it('forwards the address of a tag that was joined into another one to the tag that stayed', async () => {
+    // S1-E18-39: the database answers for the old Romanian tag with the joined tag.
+    const winter: ListPageHead = { ...thinTag, key: 'winter', name: 'Iarnă', language: 'ro' };
+    const answer = await handleListPage(
+      new Request('https://example.test/ro/discover/t/iarn%C4%83'),
+      hostWith(winter),
+    );
+    expect(answer.status).toBe(301);
+    expect(answer.headers.get('Location')).toBe('/ro/discover/t/winter');
+  });
+
   it('opens a tag typed with other capitals, accents or spaces without a forward', async () => {
     const response = await handleListPage(
       new Request('https://example.test/ro/discover/t/SET%20%20in%20rom%C3%A2nia'),
