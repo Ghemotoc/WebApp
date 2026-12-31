@@ -2010,6 +2010,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('home_comment_picks', 'delete', 1, null),
     ('identity_link_requests', 'delete', 1, null),
     ('invites', 'kept', 0, 'invites staff made; purged 90 days after they expire (docs/retention.md)'),
+    ('joined_tag_stories', 'own_step', 0, 'deleted with their story, unless the story is kept for a case'),
     ('kept_sketches', 'delete', 1, null),
     ('landing_page_reminders', 'delete', 1, null),
     ('learning_path_progress', 'delete', 1, null),
@@ -33823,6 +33824,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('home_comment_picks', true, null),
     ('identity_link_requests', false, 'a ten-minute step while connecting a way to log in; the ways to log in are in the account part'),
     ('invites', true, null),
+    ('joined_tag_stories', false, 'which stories had a tag before it was joined into another one; the file lists the tags each story has now'),
     ('kept_sketches', true, null),
     ('landing_page_reminders', true, null),
     ('learning_path_progress', true, null),
@@ -44059,6 +44061,70 @@ COMMENT ON FUNCTION "public"."join_space"("slug" "text", "note" "text") IS 'Join
 
 
 
+CREATE OR REPLACE FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") RETURNS integer
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_tag public.tags;
+  joined_id uuid;
+  story_count integer;
+begin
+  -- Step 1: two different tags.
+  if kept_id = old_id then
+    raise exception 'A tag can''t be joined with itself.' using errcode = 'check_violation';
+  end if;
+  select * into old_tag from public.tags where tags.id = old_id for update;
+  if old_tag.id is null or not exists (select 1 from public.tags where tags.id = kept_id) then
+    raise exception 'Both tags must exist to be joined.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: write down the old tag and its stories. Tags joined into the old one earlier move along.
+  update public.joined_tags set tag_id = kept_id where joined_tags.tag_id = old_id;
+  insert into public.joined_tags (name, normalised_name, tag_id, old_tag, old_names, kept_names)
+  values (old_tag.name, old_tag.normalised_name, kept_id, to_jsonb(old_tag),
+    coalesce((select jsonb_object_agg(tag_names.language_code, tag_names.name)
+      from public.tag_names where tag_names.tag_id = old_id), '{}'::jsonb),
+    coalesce((select jsonb_object_agg(tag_names.language_code, tag_names.name)
+      from public.tag_names where tag_names.tag_id = kept_id), '{}'::jsonb))
+  returning joined_tags.id into joined_id;
+  insert into public.joined_tag_stories (joined_tag_id, story_id, user_id, had_both, tagged_at)
+  select joined_id, story_tags.story_id, story_tags.user_id,
+    exists (select 1 from public.story_tags as same
+      where same.story_id = story_tags.story_id and same.tag_id = kept_id),
+    story_tags.created_at
+  from public.story_tags where story_tags.tag_id = old_id;
+  get diagnostics story_count = row_count;
+  -- Step 3: the stories. A story with both only loses the old tag.
+  delete from public.story_tags using public.joined_tag_stories as noted
+  where noted.joined_tag_id = joined_id and noted.had_both
+    and story_tags.story_id = noted.story_id and story_tags.tag_id = old_id;
+  update public.story_tags set tag_id = kept_id where story_tags.tag_id = old_id;
+  -- Step 4: everything else, then the old tag and its names go.
+  perform public.move_tag_links(kept_id, old_id, old_tag.normalised_name);
+  delete from public.tags where tags.id = old_id;
+  -- Step 5: the tag that stays takes what only the old one had.
+  update public.tags
+  set genre_slug = coalesce(tags.genre_slug, old_tag.genre_slug),
+      mood_slug = coalesce(tags.mood_slug, old_tag.mood_slug),
+      is_recommended = tags.is_recommended or old_tag.is_recommended,
+      status = case when old_tag.status = 'approved' then 'approved' else tags.status end
+  where tags.id = kept_id;
+  -- Step 6: search writes these stories' words again within minutes (the job of S1-E18-16).
+  insert into public.story_search_waiting (story_id)
+  select story_tags.story_id from public.story_tags where story_tags.tag_id = kept_id
+  on conflict (story_id) do nothing;
+  return story_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") IS 'Internal: joins two tags that mean the same, moves what points at the old one and remembers it in joined_tags (S1-E18-39).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -44155,6 +44221,22 @@ ALTER FUNCTION "public"."joined_case_keep_text"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."joined_case_keep_text"() IS 'Trigger: a report or notice that joins a case keeps the words of its item, when they changed (S1-E10-40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."joined_tag_id"("typed_name" "text") RETURNS "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select joined_tags.tag_id from public.joined_tags
+  where joined_tags.normalised_name = public.normalise_tag(typed_name);
+$$;
+
+
+ALTER FUNCTION "public"."joined_tag_id"("typed_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."joined_tag_id"("typed_name" "text") IS 'Internal: the tag that an old tag was joined into, by the old name, or null (S1-E18-39).';
 
 
 
@@ -51526,6 +51608,58 @@ ALTER FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_i
 
 
 COMMENT ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") IS 'Moves a book one place earlier or later in the writer''s series (PREMIUM-2a, board E40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept_normalised text := (select tags.normalised_name from public.tags where tags.id = kept_id);
+begin
+  -- Step 1: members who follow the old tag or picked it follow the joined one, once.
+  update public.topic_follows set tag_id = kept_id
+  where topic_follows.tag_id = old_id and not exists (
+    select 1 from public.topic_follows as same
+    where same.tag_id = kept_id and same.user_id = topic_follows.user_id);
+  update public.reading_preferences set tag_id = kept_id
+  where reading_preferences.tag_id = old_id and not exists (
+    select 1 from public.reading_preferences as same
+    where same.tag_id = kept_id and same.user_id = reading_preferences.user_id
+      and same.preference_kind = reading_preferences.preference_kind);
+  -- Step 2: the background and the line staff chose for the tag's page.
+  update public.list_page_backgrounds set tag_id = kept_id
+  where list_page_backgrounds.tag_id = old_id and not exists (
+    select 1 from public.list_page_backgrounds as same
+    where same.tag_id = kept_id
+      and same.market_country is not distinct from list_page_backgrounds.market_country);
+  update public.list_page_lines set tag_id = kept_id
+  where list_page_lines.tag_id = old_id and not exists (
+    select 1 from public.list_page_lines as same
+    where same.tag_id = kept_id and same.language = list_page_lines.language);
+  -- Step 3: the badges a writer picked keep their order, each tag once.
+  update public.stories set rank_badge_tag_ids = array(
+    select picked.tag_id
+    from unnest(array_replace(stories.rank_badge_tag_ids, old_id, kept_id))
+      with ordinality as picked (tag_id, place)
+    group by picked.tag_id order by min(picked.place))
+  where stories.rank_badge_tag_ids @> array[old_id];
+  -- Step 4: sponsors choose tags by name.
+  update public.ad_bookings set target_tags = array(
+    select distinct unnest(array_replace(ad_bookings.target_tags, old_normalised, kept_normalised)))
+  where ad_bookings.target_tags @> array[old_normalised];
+  update public.sponsor_campaigns set target_tags = array(
+    select distinct unnest(array_replace(sponsor_campaigns.target_tags, old_normalised, kept_normalised)))
+  where sponsor_campaigns.target_tags @> array[old_normalised];
+end;
+$$;
+
+
+ALTER FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") IS 'Internal: moves follows, picked topics, page looks, rank badges and sponsor choices from one tag to another, for join_tags() (S1-E18-39).';
 
 
 
@@ -80491,9 +80625,12 @@ begin
     -- (CMS-1e).
     -- S1-E18-19: an address with the other English spelling finds the tag too; the name in the
     -- answer is the tag's own, so the server forwards "/discover/t/Humour" to it.
-    where tags.normalised_name = any (public.english_spellings(public.normalise_tag(list_key)))
+    -- S1-E18-39: so does the address of a tag that was joined into this one ("/discover/t/iarnă").
+    where (tags.normalised_name = any (public.english_spellings(public.normalise_tag(list_key)))
+        or tags.id = public.joined_tag_id(list_key))
       and tags.status = 'approved'
-    order by tags.normalised_name = public.normalise_tag(list_key) desc
+    order by tags.normalised_name = public.normalise_tag(list_key) desc,
+      tags.normalised_name = any (public.english_spellings(public.normalise_tag(list_key))) desc
     limit 1;
     if found_tag_id is null then return null; end if;
     listed_ids := public.searchable_stories_among(array(
@@ -83078,14 +83215,30 @@ CREATE OR REPLACE FUNCTION "public"."tag_for_name"("typed_name" "text", "preferr
     from public.tags, wanted
     where tags.normalised_name = wanted.normalised
     union all
+    -- S1-E18-39: the stored form of a tag that was joined into another one counts as that one's own,
+    -- so an old word or address finds what it always found.
+    select joined_tags.tag_id, 1, wanted.place
+    from public.joined_tags, wanted
+    where joined_tags.normalised_name = wanted.normalised
+    union all
     -- Its name in any language; the preferred language first.
-    select tag_names.tag_id, case when tag_names.language_code = preferred_language then 1 else 2 end, wanted.place
+    select tag_names.tag_id, case when tag_names.language_code = preferred_language then 2 else 3 end, wanted.place
     from public.tag_names, wanted
     where tag_names.normalised_name = wanted.normalised
+    union all
+    -- S1-E18-39: last, a name either tag had in some language before the two were joined.
+    select joined_tags.tag_id, 4, wanted.place
+    from public.joined_tags
+    cross join lateral (
+      select value from jsonb_each_text(joined_tags.old_names)
+      union all
+      select value from jsonb_each_text(joined_tags.kept_names)
+    ) as earlier_name
+    join wanted on wanted.normalised = public.normalise_tag(earlier_name.value)
   ) as found
   join public.tags on tags.id = found.tag_id
   where tags.status = 'approved' or (include_waiting and tags.status = 'waiting')
-  order by (tags.status = 'approved') desc, found.spelling_place, found.rank_order
+  order by (tags.status = 'approved') desc, found.rank_order = 4, found.spelling_place, found.rank_order
   limit 1;
 $$;
 
@@ -83790,9 +83943,12 @@ begin
   if topic_kind = 'tag' then
     return query select null::uuid, tags.id from public.tags
       -- S1-E18-19: in either English spelling, the one as typed first.
-      where tags.normalised_name = any (public.english_spellings(public.normalise_tag(topic_key)))
+      where (tags.normalised_name = any (public.english_spellings(public.normalise_tag(topic_key)))
+          -- S1-E18-39: or by the name of a tag that was joined into it.
+          or tags.id = public.joined_tag_id(topic_key))
         and tags.status = 'approved'
-      order by tags.normalised_name = public.normalise_tag(topic_key) desc
+      order by tags.normalised_name = public.normalise_tag(topic_key) desc,
+        tags.normalised_name = any (public.english_spellings(public.normalise_tag(topic_key))) desc
       limit 1;
     return;
   end if;
@@ -90296,6 +90452,45 @@ COMMENT ON COLUMN "public"."join_prompt_promotions"."placement" IS 'Where the li
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."joined_tag_stories" (
+    "joined_tag_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "had_both" boolean NOT NULL,
+    "tagged_at" timestamp with time zone NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."joined_tag_stories" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."joined_tag_stories" IS 'kind: user_action
+The stories that had a tag when it was joined into another one, so a wrong join can be undone (S1-E18-39).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."joined_tags" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "name" "text" NOT NULL,
+    "normalised_name" "text" NOT NULL,
+    "tag_id" "uuid" NOT NULL,
+    "old_tag" "jsonb" NOT NULL,
+    "old_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "kept_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "joined_tags_normalised_name_matches" CHECK (("normalised_name" = "public"."normalise_tag"("name")))
+);
+
+
+ALTER TABLE "public"."joined_tags" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."joined_tags" IS 'kind: platform
+Tags that were joined into another tag because both meant the same: an old name or address leads to the tag that stayed (S1-E18-39).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."kept_sketches" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -93685,6 +93880,21 @@ ALTER TABLE ONLY "public"."join_prompt_promotions"
 
 
 
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_pkey" PRIMARY KEY ("joined_tag_id", "story_id");
+
+
+
+ALTER TABLE ONLY "public"."joined_tags"
+    ADD CONSTRAINT "joined_tags_normalised_name_key" UNIQUE ("normalised_name");
+
+
+
+ALTER TABLE ONLY "public"."joined_tags"
+    ADD CONSTRAINT "joined_tags_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."kept_sketches"
     ADD CONSTRAINT "kept_sketches_pkey" PRIMARY KEY ("id");
 
@@ -95501,6 +95711,18 @@ CREATE INDEX "jobs_unprocessed_idx" ON "public"."jobs" USING "btree" ("kind", "r
 
 
 CREATE INDEX "join_prompt_promotions_place_language_idx" ON "public"."join_prompt_promotions" USING "btree" ("placement", "language_code", "shows_from");
+
+
+
+CREATE INDEX "joined_tag_stories_story_id_idx" ON "public"."joined_tag_stories" USING "btree" ("story_id");
+
+
+
+CREATE INDEX "joined_tag_stories_user_id_idx" ON "public"."joined_tag_stories" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "joined_tags_tag_id_idx" ON "public"."joined_tags" USING "btree" ("tag_id");
 
 
 
@@ -99283,6 +99505,26 @@ ALTER TABLE ONLY "public"."invites"
 
 
 
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_joined_tag_id_fkey" FOREIGN KEY ("joined_tag_id") REFERENCES "public"."joined_tags"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."joined_tags"
+    ADD CONSTRAINT "joined_tags_tag_id_fkey" FOREIGN KEY ("tag_id") REFERENCES "public"."tags"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."kept_sketches"
     ADD CONSTRAINT "kept_sketches_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -101845,6 +102087,28 @@ CREATE POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_pro
 
 
 COMMENT ON POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_promotions" IS 'Staff with the website area read every promotion line (board A19). Visitors read only the live line through join_prompt_now(); changes go through the admin_ functions.';
+
+
+
+ALTER TABLE "public"."joined_tag_stories" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "joined_tag_stories_select_staff" ON "public"."joined_tag_stories" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('moderation'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "joined_tag_stories_select_staff" ON "public"."joined_tag_stories" IS 'Allows staff who may view moderation to read which stories had a joined tag; only join_tags() writes (S1-E18-39).';
+
+
+
+ALTER TABLE "public"."joined_tags" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "joined_tags_select_staff" ON "public"."joined_tags" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('moderation'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "joined_tags_select_staff" ON "public"."joined_tags" IS 'Allows staff who may view moderation to read which tags were joined; only join_tags() writes (S1-E18-39).';
 
 
 
@@ -109175,6 +109439,10 @@ GRANT ALL ON FUNCTION "public"."join_space"("slug" "text", "note" "text") TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") FROM PUBLIC;
 
 
@@ -109188,6 +109456,10 @@ REVOKE ALL ON FUNCTION "public"."join_waitlist_at_sign_up"("new_user_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."joined_case_keep_text"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."joined_tag_id"("typed_name" "text") FROM PUBLIC;
 
 
 
@@ -110192,6 +110464,10 @@ GRANT ALL ON FUNCTION "public"."move_plan_item_to_series"("item_kind" "text", "i
 
 REVOKE ALL ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") FROM PUBLIC;
 
 
 
@@ -115642,6 +115918,16 @@ GRANT SELECT ON TABLE "public"."jobs" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."join_prompt_promotions" TO "service_role";
 GRANT SELECT ON TABLE "public"."join_prompt_promotions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."joined_tag_stories" TO "service_role";
+GRANT SELECT ON TABLE "public"."joined_tag_stories" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."joined_tags" TO "service_role";
+GRANT SELECT ON TABLE "public"."joined_tags" TO "authenticated";
 
 
 
