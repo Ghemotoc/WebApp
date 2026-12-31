@@ -85,7 +85,16 @@
     "play": "Spela upp",
     "meaningsLabel": "Vad namnet betyder",
     "waysLabel": "Sätt att hjälpa till",
-    "sources": "Källor"
+    "sources": "Källor",
+    "numbers": {
+      "heading": "{{productName}} i siffror",
+      "countries": "Här finns flest medlemmar",
+      "members": "medlemmar",
+      "memberWorks": "verk av medlemmar",
+      "languages": "språk att läsa på",
+      "classicAuthors": "klassiska författare",
+      "classicWorks": "klassiska verk, gratis att läsa"
+    }
   },
   "atlasAreas": "Delar av Story Atlas",
   "planShare": {

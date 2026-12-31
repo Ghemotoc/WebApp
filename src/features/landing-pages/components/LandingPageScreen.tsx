@@ -8,9 +8,11 @@
  * A contest's page also says "Sponsored by" when a sponsor's campaign credits the contest (bundle
  * SPONSORS-b3; S1-E12-02 criterion 3).
  * A page that rests (src/lib/restingPages.ts, S1-E20-19) leads to the home page instead.
- * Who shows it: the router. What it calls: usePublicLandingPage, LandingPageView and
- * SponsoredByLine.
+ * The About us page ends with its live numbers (S1-E5-15), which no other page has.
+ * Who shows it: the router. What it calls: usePublicLandingPage, LandingPageView, SponsoredByLine
+ * and AboutNumbers.
  */
+import { lazy, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useParams } from 'react-router';
 
@@ -22,12 +24,25 @@ import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SponsoredByLine } from '@/features/ads/components/SponsoredByLine';
 import { landingLanguageShown } from '@/lib/landingPageRead';
 import { homePathFor, isRestingLandingPage } from '@/lib/restingPages';
+import type { LandingLanguage } from '@/schemas/landingPages';
 
 import { usePublicLandingPage } from '../hooks/usePublicLandingPage';
 import { wordsOf } from '../lib/blocks';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { LandingPageView } from './LandingPageView';
+
+/** The About us page's live numbers, loaded only there (S1-E5-15). */
+const AboutNumbers = lazy(() => import('./about/AboutNumbers'));
+
+/**
+ * The section a page ends with that staff don't write: the numbers, on the About us page only.
+ *
+ * @returns the section, or undefined on every other page
+ */
+function lastSectionOf(slug: string, language: LandingLanguage): ReactNode {
+  return slug === 'about' ? <AboutNumbers language={language} /> : undefined;
+}
 
 /**
  * Renders the screen.
@@ -88,6 +103,7 @@ function PublishedPage({ slug }: { slug: string }) {
         takeDownOn={published.take_down_on}
         pageType={published.type}
         extras={extras}
+        lastSection={lastSectionOf(slug, language)}
       />
     </PageContainer>
   );

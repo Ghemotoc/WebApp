@@ -3,6 +3,40 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      about_page_numbers_kept: {
+        Row: {
+          classic_authors: number;
+          classic_works: number;
+          counted_at: string;
+          countries: NonNullable<Json>;
+          is_only_line: boolean;
+          languages: number;
+          member_works: number;
+          members: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          classic_authors: number;
+          classic_works: number;
+          counted_at?: string;
+          countries: NonNullable<Json>;
+          is_only_line?: boolean;
+          languages: number;
+          member_works: number;
+          members: number;
+        };
+        Update: {
+          classic_authors?: number;
+          classic_works?: number;
+          counted_at?: string;
+          countries?: NonNullable<Json>;
+          is_only_line?: boolean;
+          languages?: number;
+          member_works?: number;
+          members?: number;
+        };
+        Relationships: [];
+      };
       abuse_image_addresses: {
         Row: {
           created_at: string;
@@ -13806,6 +13840,9 @@ export type Database = {
     };
     Functions: {
       about_cover_wall: { Args: Record<PropertyKey, never>; Returns: Json };
+      about_page_classic_works: { Args: Record<PropertyKey, never>; Returns: number };
+      about_page_countries: { Args: Record<PropertyKey, never>; Returns: Json };
+      about_page_numbers: { Args: Record<PropertyKey, never>; Returns: Json };
       abuse_image_address_keep_time: { Args: Record<PropertyKey, never>; Returns: string };
       abuse_image_addresses_held: {
         Args: {
@@ -18084,6 +18121,7 @@ export type Database = {
       cookbook_print: { Args: { story_slug: string }; Returns: Json };
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
+      count_about_page_numbers: { Args: Record<PropertyKey, never>; Returns: undefined };
       count_classic_downloads: {
         Args: Record<PropertyKey, never>;
         Returns: {

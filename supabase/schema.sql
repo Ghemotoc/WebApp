@@ -1507,6 +1507,80 @@ COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."about_page_classic_works"() RETURNS bigint
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select count(distinct entries.first_edition_id)
+  from public.story_row_entries as entries
+  left join public.classic_works as works on works.story_id = entries.story_id
+  where entries.is_classic
+    and works.translator_name is null
+    -- A classic without details yet is taken as an original.
+    and (works.story_id is null
+         or public.is_language_of_original(entries.language_code, works.original_language));
+$$;
+
+
+ALTER FUNCTION "public"."about_page_classic_works"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_page_classic_works"() IS 'Internal: classic works open to read, each once, without translations (S1-E5-15).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."about_page_countries"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('country', largest.country_code, 'members', largest.total)
+                            order by largest.total desc, largest.country_code), '[]'::jsonb)
+  from (
+    select profiles.country_code, count(*) as total
+    from public.counted_members() as members
+    join public.profiles on profiles.id = members.member_id
+    where profiles.country_code is not null
+    group by profiles.country_code
+    -- The lower limit: from 5 members up.
+    having count(*) >= 5
+    order by count(*) desc, profiles.country_code
+    limit 5
+  ) as largest;
+$$;
+
+
+ALTER FUNCTION "public"."about_page_countries"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_page_countries"() IS 'Internal: the 5 countries with most members, only those with 5 members or more, totals only (S1-E5-15).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."about_page_numbers"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'members', kept.members,
+    'countries', kept.countries,
+    'member_works', kept.member_works,
+    'languages', kept.languages,
+    'classic_authors', kept.classic_authors,
+    'classic_works', kept.classic_works)
+  from public.about_page_numbers_kept as kept
+  where kept.counted_at > now() - interval '1 day'
+    and least(kept.members, kept.member_works, kept.languages,
+              kept.classic_authors, kept.classic_works) > 0;
+$$;
+
+
+ALTER FUNCTION "public"."about_page_numbers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; null when there is nothing right to show (S1-E5-15).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."abuse_image_address_keep_time"() RETURNS interval
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -32309,6 +32383,42 @@ ALTER FUNCTION "public"."corrected_search_word"("typed_word" "text") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."corrected_search_word"("typed_word" "text") IS 'Internal: a typed word, or the closest known spelling of it (SEARCH-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."count_about_page_numbers"() RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  insert into public.about_page_numbers_kept as kept
+    (is_only_line, members, countries, member_works, languages, classic_authors, classic_works, counted_at)
+  values (
+    true,
+    (select count(*) from public.counted_members()),
+    public.about_page_countries(),
+    (select count(*) from public.counted_member_works()),
+    -- "pt-BR" is Portuguese: the part before the hyphen counts, so a language counts once.
+    (select count(distinct split_part(lower(entries.language_code), '-', 1))
+     from public.story_row_entries as entries),
+    -- "Anonymous" and other collections are no author.
+    (select count(distinct stories.classic_author_id)
+     from public.story_row_entries as entries
+     join public.stories on stories.id = entries.story_id
+     join public.classic_authors as authors on authors.id = stories.classic_author_id
+     where entries.is_classic and not authors.is_collection),
+    public.about_page_classic_works(),
+    now())
+  on conflict (is_only_line) do update set
+    members = excluded.members, countries = excluded.countries, member_works = excluded.member_works,
+    languages = excluded.languages, classic_authors = excluded.classic_authors,
+    classic_works = excluded.classic_works, counted_at = excluded.counted_at;
+$$;
+
+
+ALTER FUNCTION "public"."count_about_page_numbers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."count_about_page_numbers"() IS 'Internal: counts the About us numbers and replaces the stored line; pg_cron runs it every 10 minutes (S1-E5-15).';
 
 
 
@@ -87158,6 +87268,26 @@ COMMENT ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."about_page_numbers_kept" (
+    "is_only_line" boolean DEFAULT true NOT NULL,
+    "members" bigint NOT NULL,
+    "countries" "jsonb" NOT NULL,
+    "member_works" bigint NOT NULL,
+    "languages" bigint NOT NULL,
+    "classic_authors" bigint NOT NULL,
+    "classic_works" bigint NOT NULL,
+    "counted_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "about_page_numbers_kept_one_line" CHECK ("is_only_line")
+);
+
+
+ALTER TABLE "public"."about_page_numbers_kept" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."about_page_numbers_kept" IS 'kind: platform. The totals of the About us page, one line, written again every 10 minutes; never about a person (S1-E5-15).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."abuse_image_addresses" (
     "evidence_id" "uuid" NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -91658,6 +91788,11 @@ COMMENT ON COLUMN "public"."writing_habits"."month_goal" IS 'The writing month''
 
 
 COMMENT ON COLUMN "public"."writing_habits"."shows_streak" IS 'Whether the member asked to see a streak; only members 18 and over may (handover Features tab, 6).';
+
+
+
+ALTER TABLE ONLY "public"."about_page_numbers_kept"
+    ADD CONSTRAINT "about_page_numbers_kept_pkey" PRIMARY KEY ("is_only_line");
 
 
 
@@ -99440,6 +99575,17 @@ CREATE POLICY "a student reads their own assignment reminders" ON "public"."assi
 
 
 
+ALTER TABLE "public"."about_page_numbers_kept" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "about_page_numbers_kept_no_client" ON "public"."about_page_numbers_kept" FOR SELECT TO "service_role" USING (false);
+
+
+
+COMMENT ON POLICY "about_page_numbers_kept_no_client" ON "public"."about_page_numbers_kept" IS 'Allows nobody: the numbers leave only through about_page_numbers() (S1-E5-15).';
+
+
+
 ALTER TABLE "public"."abuse_image_addresses" ENABLE ROW LEVEL SECURITY;
 
 
@@ -102120,6 +102266,20 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 REVOKE ALL ON FUNCTION "public"."about_cover_wall"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "anon";
 GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."about_page_classic_works"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."about_page_countries"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."about_page_numbers"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."about_page_numbers"() TO "anon";
+GRANT ALL ON FUNCTION "public"."about_page_numbers"() TO "authenticated";
 
 
 
@@ -106280,6 +106440,10 @@ REVOKE ALL ON FUNCTION "public"."copy_moderation"("old_item_id" "uuid", "new_ite
 
 
 REVOKE ALL ON FUNCTION "public"."corrected_search_word"("typed_word" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."count_about_page_numbers"() FROM PUBLIC;
 
 
 
@@ -113662,6 +113826,10 @@ GRANT ALL ON FUNCTION "public"."written_language_for"("code" "text") TO "authent
 REVOKE ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "anon";
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."about_page_numbers_kept" TO "service_role";
 
 
 
