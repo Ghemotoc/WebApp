@@ -6,10 +6,12 @@
  * address remembered through sign-up for a visitor's "Join to try it"), so the exercise stays in
  * sight while the writer names the story. An address that isn't a live guide shows nothing.
  * Who shows it: NewStoryPage, beside PromptNote. What it calls: useGuide, which reads
- * that one guide in the interface language (S1-E5-42).
+ * that one guide in the interface language (S1-E5-42), and CmsMarkdown, which draws the words as
+ * the guide's steps do.
  */
 import { useSearchParams } from 'react-router';
 
+import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
 
@@ -44,7 +46,8 @@ export function GuideExerciseNote() {
       <p className="m-0 font-semibold type-long text-ink-heading">
         {withBrand(guide.content.tryIt.title)}
       </p>
-      <p className="m-0 type-long break-words text-ink">{withBrand(guide.content.tryIt.text)}</p>
+      {/* The words with their lists, paragraphs, links and italics. */}
+      <CmsMarkdown markdown={guide.content.tryIt.text} language={guide.languageCode} isArticle />
     </div>
   );
 }
