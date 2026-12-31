@@ -7,14 +7,15 @@
 -- - members and works by members are the same numbers as on Staff > Metrics;
 -- - a language counts once, a collection is no author, and a translation is no work of its own;
 -- - the page reads a stored line: a new member changes it only at the next count;
--- - with a number at 0 or a count older than a day the answer is empty, so the section is left out;
+-- - a number at 0 is passed on beside the others, because the page leaves out its card (S1-E5-47);
+-- - with a count older than a day or no count the answer is empty, so the section is left out;
 -- - the answer holds totals only, and the job runs every 10 minutes.
 -- Test data: seed personas, which lose their test-account mark here; rolled back at the end.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(23);
+select plan(24);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -153,9 +154,10 @@ update public.profiles set deleted_at = now() where id = '00000000-0000-4000-800
 select is((public.about_page_numbers() ->> 'members')::bigint, (select members from expected),
   'reading never counts: a change shows only after the next count');
 update public.about_page_numbers_kept set member_works = 0;
-select is(public.about_page_numbers(), null, 'a number at 0 empties the answer, so no 0 is ever shown');
+select is(public.about_page_numbers() -> 'member_works', '0'::jsonb, 'a number at 0 is passed on, and the page leaves out its card');
+select is((public.about_page_numbers() ->> 'members')::bigint, (select members from expected), 'the other numbers come with it');
 update public.about_page_numbers_kept set member_works = 1, counted_at = now() - interval '25 hours';
-select is(public.about_page_numbers(), null, 'and so does a count older than a day');
+select is(public.about_page_numbers(), null, 'a count older than a day empties the answer');
 delete from public.about_page_numbers_kept;
 select is(public.about_page_numbers(), null, 'and no count at all');
 
