@@ -268,7 +268,7 @@
       "languageHint": "Menús y botones, en todos los dispositivos. Cámbialo aquí o en el menú de idiomas.",
       "regionLabel": "Región (opcional)",
       "regionNone": "Prefiero no decirlo",
-      "regionHint": "Opcional. Solo se usa para el estante “Popular en tu zona”. Nunca para rastrearte.",
+      "regionHint": "Solo se usa para el estante “Popular en tu zona”. Nunca para rastrearte.",
       "headingLanguage": "Idioma"
     },
     "likes": {
@@ -293,7 +293,7 @@
       "messagesHeading": "Quién puede escribirte",
       "messagesUnder16": "Un adulto nunca puede escribir a alguien menor de 16 años.",
       "messagesSwitch": "Permitir que los adultos me escriban",
-      "messagesTeenBody": "A los 16 y 17 años, los mensajes de adultos están desactivados hasta que los actives en Configuración.",
+      "messagesTeenBody": "Desactivado hasta que lo actives. Puedes volver a desactivarlo en Configuración.",
       "guidelinesHeading": "Las normas de la comunidad, en resumen",
       "guidelineKind": "Trata bien a los demás. Nada de acoso, amenazas ni odio.",
       "guidelineOwnWork": "Publica solo lo que has escrito tú. La responsabilidad es tuya.",

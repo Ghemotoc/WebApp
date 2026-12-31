@@ -268,7 +268,7 @@
       "languageHint": "Menus and buttons, on every device. Change it here or in the language menu.",
       "regionLabel": "County (optional)",
       "regionNone": "I’d rather not say",
-      "regionHint": "Optional. Used only for the “Popular in your area” shelf. Never tracked.",
+      "regionHint": "Used only for the “Popular in your area” shelf. Never tracked.",
       "headingLanguage": "Language"
     },
     "likes": {
@@ -292,7 +292,7 @@
       "messagesHeading": "Who can message you",
       "messagesUnder16": "Adults can never message anyone under 16.",
       "messagesSwitch": "Let adults message me",
-      "messagesTeenBody": "At 16 or 17, messages from adults stay off until you turn them on in Settings.",
+      "messagesTeenBody": "Off until you turn it on. You can turn it off again in Settings.",
       "guidelinesHeading": "The community guidelines, in short",
       "guidelineKind": "Be kind. No bullying, threats or hate.",
       "guidelineOwnWork": "Post only your own work. You answer for it.",
