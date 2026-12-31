@@ -18767,6 +18767,7 @@ export type Database = {
       };
       forum_name_problems: { Args: { names: Json }; Returns: string[] };
       forum_new_for_you: { Args: { how_many?: number; language_code?: string }; Returns: Json };
+      forum_new_thread_counts: { Args: Record<PropertyKey, never>; Returns: Json };
       forum_person_json: { Args: { person_id: string }; Returns: Json };
       forum_post_history: { Args: { post_id: string }; Returns: Json };
       forum_post_is_space_hidden: {
@@ -20448,6 +20449,7 @@ export type Database = {
       my_discover_cards: { Args: Record<PropertyKey, never>; Returns: Json };
       my_embeds: { Args: { embed_ids: string[] }; Returns: Json };
       my_finish_account: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_followed_threads: { Args: { how_many?: number }; Returns: Json };
       my_followers: {
         Args: Record<PropertyKey, never>;
         Returns: {
