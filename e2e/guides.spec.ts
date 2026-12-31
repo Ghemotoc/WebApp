@@ -10,6 +10,8 @@
  * - the Guides home, an area and the author page show, and an unknown guide says it isn't here;
  * - a first-story help page's old address forwards with a 301 to the Start guide it became
  *   (GUIDES-6 criterion 1);
+ * - a guide's page asks for that guide and for cards, never for every guide in full, and a card asks
+ *   for its guide a moment before it opens (S1-E5-42);
  * - every Guides page passes axe and doesn't scroll sideways at 390, 768 and 1440 px, by day and
  *   at night, and keeps the look rules.
  * "How to start a story" shows its full text (S1-E11-65), open since S1-E11-124.
@@ -48,6 +50,37 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
       page.getByRole('link', { name: 'How to come up with a story idea' }),
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Write the next chapter here' })).toBeVisible();
+  });
+
+  test('a guide’s page loads that guide alone, and a card asks for its guide early (S1-E5-42)', async ({
+    page,
+  }) => {
+    // Step 1: remember what the page asks the database for guides.
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const [, name] =
+        /\/rpc\/(guide_cards|guide_by_address|website_content)$/.exec(request.url()) ?? [];
+      if (name === undefined) return;
+      const body = request.postDataJSON() as { wanted_kind?: string; guide_address?: string };
+      asked.push([name, body.guide_address ?? body.wanted_kind].filter(Boolean).join(' '));
+    });
+    await page.goto(guideAddress);
+    const nextGuide = page.getByRole('link', { name: 'Finding a story idea' });
+    await expect(nextGuide).toBeVisible();
+    // Step 2: this guide and the cards, and no list of whole guides.
+    expect(asked).toContain('guide_by_address how-to-start-a-story');
+    expect(asked).toContain('guide_cards');
+    expect(asked).not.toContain('website_content guide');
+    expect(asked.filter((name) => name.startsWith('guide_by_address'))).toHaveLength(1);
+    // Step 3: the keyboard reaches a card, and its guide is asked for; opening it asks nothing more.
+    await nextGuide.focus();
+    const early = 'guide_by_address finding-a-story-idea';
+    await expect.poll(() => asked).toContain(early);
+    await nextGuide.press('Enter');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Finding a story idea' }),
+    ).toBeVisible();
+    expect(asked.filter((name) => name === early)).toHaveLength(1);
   });
 
   test('the first HTML carries the search title, canonical, hreflang and Article data', async ({

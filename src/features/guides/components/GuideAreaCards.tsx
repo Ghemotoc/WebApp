@@ -11,7 +11,7 @@ import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
 
-import type { GuideAreaEntry, GuideEntry } from '../lib/arrangeGuides';
+import type { GuideAreaEntry, GuideCardEntry } from '../lib/arrangeGuides';
 import { guideAreaPath } from '../lib/guideAddresses';
 import { areaIconOf } from '../lib/guidesHome';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
@@ -62,7 +62,7 @@ export function GuideAreaCards({
   guides,
 }: {
   areas: GuideAreaEntry[];
-  guides: GuideEntry[];
+  guides: GuideCardEntry[];
 }) {
   const { t } = useGuidesTranslation();
   // Step 1: each area with its count, leaving out an area with no live guide.

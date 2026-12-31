@@ -40422,6 +40422,45 @@ COMMENT ON FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_gu
 
 
 
+CREATE OR REPLACE FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text" DEFAULT NULL::"text", "wanted_language" "text" DEFAULT NULL::"text") RETURNS TABLE("entry_key" "text", "market_code" "text", "language_code" "text", "content" "jsonb", "show_from" "date", "show_until" "date")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select live.entry_key, live.market_code, live.language_code, live.content, live.show_from, live.show_until
+  from public.website_content('guide', visitor_country, wanted_language) as live
+  where live.entry_key = guide_address;
+$$;
+
+
+ALTER FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") IS 'One live writing guide by its address, English when its translation is missing (S1-E5-42).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."guide_cards"("visitor_country" "text" DEFAULT NULL::"text", "wanted_language" "text" DEFAULT NULL::"text") RETURNS TABLE("entry_key" "text", "market_code" "text", "language_code" "text", "content" "jsonb", "show_from" "date", "show_until" "date")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  -- The card's fields are named one by one, so a field added to guides later stays out until it is needed.
+  select live.entry_key, live.market_code, live.language_code,
+    (select jsonb_object_agg(fields.name, fields.value)
+     from jsonb_each(live.content) as fields (name, value)
+     where fields.name in ('title', 'summary', 'area', 'level', 'order', 'minutes', 'picks', 'related', 'author')),
+    live.show_from, live.show_until
+  from public.website_content('guide', visitor_country, wanted_language) as live
+  order by live.entry_key;
+$$;
+
+
+ALTER FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") IS 'The live writing guides with only their card fields, English when a translation is missing (S1-E5-42).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."handle_new_auth_user"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -107353,6 +107392,18 @@ REVOKE ALL ON FUNCTION "public"."guardian_link_by_token"("raw_token" "text") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_guardian_links") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") TO "authenticated";
 
 
 
