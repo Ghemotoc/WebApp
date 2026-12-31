@@ -106,6 +106,13 @@ const reviewedHosts: Record<string, string> = {
 const distFolder = 'dist';
 
 /**
+ * Files another company made that must stay exactly as they came. The app never opens them.
+ * Pinterest's file proves who owns the site and names two Pinterest picture hosts; the site's
+ * content security policy (server/security-headers.ts) stops a browser from loading them.
+ */
+const filesKeptAsTheyCame = new Set([join(distFolder, 'pinterest-d2b95.html')]);
+
+/**
  * Every file under a folder, at any depth.
  *
  * @param folder - the folder to walk
@@ -190,7 +197,8 @@ function main(): void {
   if (ownDatabase !== null) allowed.add(ownDatabase);
   // Step 3: check index.html's tags, then every script and stylesheet.
   const problems = indexPageProblems(readFileSync(join(distFolder, 'index.html'), 'utf8'));
-  for (const path of files.filter((file) => /\.(js|css|html)$/.test(file))) {
+  const ownFiles = files.filter((file) => !filesKeptAsTheyCame.has(file));
+  for (const path of ownFiles.filter((file) => /\.(js|css|html)$/.test(file))) {
     problems.push(...bundleProblems(path, allowed));
   }
   if (problems.length > 0) {

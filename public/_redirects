@@ -1,3 +1,6 @@
 # About us (bundle ABOUT-1): the short address opens the landing page at /c/about.
 /about /c/about 301
+# Pinterest reads its file at this exact address to check who owns the site. Without this
+# line Cloudflare sends it on to the address without .html.
+/pinterest-d2b95.html /pinterest-d2b95 200
 /* /index.html 200
