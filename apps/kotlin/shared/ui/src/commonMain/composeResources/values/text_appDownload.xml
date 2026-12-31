@@ -14,4 +14,17 @@
     <string name="appDownload__noMatch">Nothing matches “%1$s”.</string>
     <string name="appDownload__notSaved">The file could not be saved. Try again.</string>
     <string name="appDownload__noApp">No app on this device opens this file.</string>
+    <string name="appDownload__formats__word">Word</string>
+    <string name="appDownload__formats__pdf">PDF</string>
+    <string name="appDownload__formats__markdown">Markdown</string>
+    <string name="appDownload__data__line">The whole account in one ZIP. Stories come as Word and PDF.</string>
+    <string name="appDownload__data__ask">Ask for a copy</string>
+    <string name="appDownload__data__hint">Ready in a few minutes</string>
+    <string name="appDownload__data__making">Making the copy. Keep this page open until it’s ready.</string>
+    <string name="appDownload__data__ready">The copy is ready. It stays here for seven days.</string>
+    <string name="appDownload__data__earlier">Earlier copies</string>
+    <string name="appDownload__data__expired">Expired</string>
+    <!-- %1 = date -->
+    <string name="appDownload__data__until">Until %1$s</string>
+    <string name="appDownload__data__tooMany">That’s three copies in an hour. Try again later.</string>
 </resources>

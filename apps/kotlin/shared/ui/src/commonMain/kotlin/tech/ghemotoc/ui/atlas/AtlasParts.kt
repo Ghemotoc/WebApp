@@ -117,6 +117,7 @@ internal class NameWords(val title: String, val label: String, val button: Strin
  * @param start what stands in the field at first.
  * @param longest how many letters it takes.
  * @param problem why the last try didn't save.
+ * @param hint a help line under the field.
  * @param more what stands under the field, such as another choice.
  */
 @Composable
@@ -128,6 +129,7 @@ internal fun NameWindow(
     problem: String?,
     onSave: (String) -> Unit,
     onClose: () -> Unit,
+    hint: String? = null,
     more: @Composable () -> Unit = {},
 ) {
     var name by rememberSaveable { mutableStateOf(start) }
@@ -153,6 +155,7 @@ internal fun NameWindow(
             fieldModifier = Modifier.focusRequester(focus),
             typing = FieldTyping(KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done), save),
             problem = words.missing.takeIf { isMissing },
+            hint = hint,
         )
         more()
     }

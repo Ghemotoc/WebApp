@@ -38,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">Un lien pour choisir un nouveau mot de passe est envoyé à %1$s.</string>
     <string name="appSettings__sendLink">Envoyer le lien par e-mail</string>
-    <string name="appSettings__downloadLine">Tout le compte dans un seul ZIP, créé dans le navigateur. Les histoires sont en Word et en PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Les réponses arrivent ici et par e-mail : %1$s.</string>
     <string name="appSettings__neverShown">L’âge et l’adresse e-mail ne s’affichent jamais.</string>

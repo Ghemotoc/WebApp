@@ -1,7 +1,7 @@
 /*
  * What every window that makes a file ends with: the file is ready, Open and Save, or why there is
- * none (S1-E16-32; boards B29f to B29i).
- * Who calls it: DownloadSteps.kt.
+ * none (S1-E16-32; boards B29f to B29i). A classic and the member's own work share it (S1-E16-41).
+ * Who calls it: DownloadSteps.kt and FileWindow.kt.
  * What it calls next: BookWindows for the phone's own windows.
  */
 package tech.ghemotoc.ui.bookfile

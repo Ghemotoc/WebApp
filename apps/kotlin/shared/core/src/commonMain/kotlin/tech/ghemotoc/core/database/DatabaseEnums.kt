@@ -102,6 +102,21 @@ enum class EmailDelivery {
     @SerialName("off") OFF,
 }
 
+/** The database enum export_kind. */
+@Serializable
+enum class ExportKind {
+    @SerialName("all_my_data") ALL_MY_DATA,
+    @SerialName("my_stories") MY_STORIES,
+    @SerialName("data_request") DATA_REQUEST,
+}
+
+/** The database enum export_state. */
+@Serializable
+enum class ExportState {
+    @SerialName("building") BUILDING,
+    @SerialName("ready") READY,
+}
+
 /** The database enum forum_accent. */
 @Serializable
 enum class ForumAccent {

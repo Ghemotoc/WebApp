@@ -30,6 +30,7 @@ internal class BackendServices(
     val device: DeviceStore = MemoryDeviceStore(),
     val website: WebsiteCalls = UnavailableWebsiteCalls,
     val uploads: FileUploads = UnavailableFileUploads,
+    val accountFiles: AccountFiles = UnavailableAccountFiles,
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
@@ -173,6 +174,21 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The Story Atlas of the member's own stories. */
     val atlas: AtlasRepository = AtlasRepository(calls)
 
+    /** The plan beside each chapter (S1-E16-41). */
+    val chapterPlans: ChapterPlanRepository = ChapterPlanRepository(calls)
+
+    /** The writer's own details and the pictures on character sheets (S1-E16-41). */
+    val characterDetails: CharacterDetailsRepository = CharacterDetailsRepository(calls, pictureUploads)
+
+    /** The marketing notes of a story (S1-E16-41). */
+    val marketing: MarketingRepository = MarketingRepository(calls)
+
+    /** The member's own words, for files made on this phone (S1-E16-41). */
+    val ownData: OwnDataRepository = OwnDataRepository(calls, services.accountFiles)
+
+    /** The copies of the whole account (S1-E16-41). */
+    val dataCopies: DataCopyRepository = DataCopyRepository(calls, services.tables, services.accountFiles)
+
     /** What writers share of an Atlas with readers. */
     val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)
 
@@ -224,6 +240,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 device = PhoneDeviceStore(),
                 website = SignedInWebsiteCalls(client),
                 uploads = SupabaseFileUploads(client),
+                accountFiles = SupabaseAccountFiles(client),
             )
             // Text a member wrote without a connection goes to their account as soon as there is one.
             return GhemotocBackend(services).also { it.writingDesk.sendKeptDrafts() }
@@ -245,6 +262,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             tables: TableReads = UnavailableTableReads,
             website: WebsiteCalls = UnavailableWebsiteCalls,
             uploads: FileUploads = UnavailableFileUploads,
+            accountFiles: AccountFiles = UnavailableAccountFiles,
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
@@ -256,6 +274,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 tables = tables,
                 website = website,
                 uploads = uploads,
+                accountFiles = accountFiles,
             )
             return GhemotocBackend(services)
         }

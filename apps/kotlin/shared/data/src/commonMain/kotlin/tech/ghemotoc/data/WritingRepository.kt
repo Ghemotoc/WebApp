@@ -227,7 +227,7 @@ private data class StoryName(
 internal val CastMembers = ListSerializer(CastMember.serializer())
 
 /** The characters in a stored cast; an entry that isn't one is left out, so the editor still opens. */
-private fun castFrom(stored: JsonElement?): List<CastMember> =
+fun castFrom(stored: JsonElement?): List<CastMember> =
     (stored as? JsonArray).orEmpty().mapNotNull { entry ->
         readOrNull { DataJson.decodeFromJsonElement(CastMember.serializer(), entry) }
     }

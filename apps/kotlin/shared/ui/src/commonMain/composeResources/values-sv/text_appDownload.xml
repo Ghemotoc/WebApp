@@ -14,4 +14,17 @@
     <string name="appDownload__noMatch">Inget matchar ”%1$s”.</string>
     <string name="appDownload__notSaved">Filen kunde inte sparas. Försök igen.</string>
     <string name="appDownload__noApp">Ingen app på den här enheten öppnar filen.</string>
+    <string name="appDownload__formats__word">Word</string>
+    <string name="appDownload__formats__pdf">PDF</string>
+    <string name="appDownload__formats__markdown">Markdown</string>
+    <string name="appDownload__data__line">Hela kontot i en ZIP-fil. Berättelserna kommer som Word och PDF.</string>
+    <string name="appDownload__data__ask">Be om en kopia</string>
+    <string name="appDownload__data__hint">Klar om några minuter</string>
+    <string name="appDownload__data__making">Kopian görs. Håll sidan öppen tills den är klar.</string>
+    <string name="appDownload__data__ready">Kopian är klar. Den finns kvar här i sju dagar.</string>
+    <string name="appDownload__data__earlier">Tidigare kopior</string>
+    <string name="appDownload__data__expired">Har gått ut</string>
+    <!-- %1 = date -->
+    <string name="appDownload__data__until">Till %1$s</string>
+    <string name="appDownload__data__tooMany">Det blev tre kopior på en timme. Försök igen senare.</string>
 </resources>

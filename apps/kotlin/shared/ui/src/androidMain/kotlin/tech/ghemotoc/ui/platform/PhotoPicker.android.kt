@@ -95,7 +95,7 @@ private fun turnOf(notes: ExifInterface): Float =
     }
 
 /** A JPEG has no see-through parts; they become white instead of black. */
-private fun onWhite(photo: Bitmap): Bitmap {
+internal fun onWhite(photo: Bitmap): Bitmap {
     if (!photo.hasAlpha()) return photo
     val page = Bitmap.createBitmap(photo.width, photo.height, Bitmap.Config.ARGB_8888)
     Canvas(page).apply {

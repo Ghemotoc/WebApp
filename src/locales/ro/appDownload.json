@@ -9,5 +9,21 @@
   "chapterSearch": "Număr sau nume",
   "noMatch": "Nimic nu se potrivește cu „{{text}}”.",
   "notSaved": "Fișierul nu s-a putut salva. Încearcă din nou.",
-  "noApp": "Nicio aplicație de pe acest dispozitiv nu deschide acest fișier."
+  "noApp": "Nicio aplicație de pe acest dispozitiv nu deschide acest fișier.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "Tot contul într-un singur ZIP. Poveștile vin ca Word și PDF.",
+    "ask": "Cere o copie",
+    "hint": "Gata în câteva minute",
+    "making": "Se face copia. Ține pagina deschisă până e gata.",
+    "ready": "Copia este gata. Rămâne aici șapte zile.",
+    "earlier": "Copii mai vechi",
+    "expired": "Expirată",
+    "until": "Până pe {{date}}",
+    "tooMany": "Sunt deja trei copii într-o oră. Încearcă mai târziu."
+  }
 }

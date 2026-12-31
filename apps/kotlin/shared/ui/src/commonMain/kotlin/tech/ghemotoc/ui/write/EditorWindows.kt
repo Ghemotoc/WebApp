@@ -1,9 +1,9 @@
 /*
- * The windows over the editor's page: footnote, link, picture, layout, kind and the play's cast
- * (S1-E16-43; boards D13, D25c and D25d of 28 Dec 2026).
+ * The windows over the editor's page: footnote, link, picture, layout, kind, the play's cast
+ * and the chapter's plan (S1-E16-43 and S1-E16-41; boards D13, D25c and D25d of 28 Dec 2026).
  * Who calls it: ChapterEditorScreen.
  * What it calls next: EditorTools and ChapterEditorState; PictureWindows.kt and CastWindows.kt for
- * the longer ones.
+ * the longer ones, ChapterPlanWindow for the plan.
  */
 package tech.ghemotoc.ui.write
 
@@ -27,6 +27,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlace
+import tech.ghemotoc.ui.atlas.ChapterPlanWindow
+import tech.ghemotoc.ui.atlas.PlanOf
+import tech.ghemotoc.ui.atlas.planNumber
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.MainButton
@@ -80,9 +83,16 @@ internal fun EditorWindows(place: ChapterPlace, page: ChapterEditorState, tools:
         is EditorWindow.AltText -> AltTextWindow(open.picture, page, close)
         EditorWindow.Layout -> LayoutWindow(place, page, tools)
         EditorWindow.Kind -> KindWindow(place, page, tools, onKindChanged)
+        EditorWindow.Plan -> ChapterPlanWindow(planOf(place), isInAtlas = false, close)
         EditorWindow.Cast -> CastWindow(place, page, tools)
         is EditorWindow.Character -> CharacterWindow(open, place, page, tools)
     }
+}
+
+/** The chapter as its plan names it; a poem is "this chapter", as on the website. */
+private fun planOf(place: ChapterPlace): PlanOf {
+    val number = if (place.layout == WritingLayout.Poem.code) null else planNumber(place.kind, place.number)
+    return PlanOf(place.code, place.storySlug, number)
 }
 
 /** The lines a footnote's field is high before anything is typed. */

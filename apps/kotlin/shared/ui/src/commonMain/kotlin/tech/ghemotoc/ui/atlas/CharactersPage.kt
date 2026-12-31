@@ -31,7 +31,6 @@ import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
-import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.atlas__characters__createFailed
 import tech.ghemotoc.ui.resources.atlas__characters__details__addConfirm
@@ -87,7 +86,7 @@ internal fun PersonLine(character: AtlasCharacter, line: String, onOpen: () -> U
         line.ifEmpty { null },
         titleLook(),
         onOpen,
-        before = { PersonCircle(character.name, character.id, storedColour = null, GhemotocSize.portraitRow) },
+        before = { CharacterFace(character, GhemotocSize.portraitRow) },
     )
 }
 

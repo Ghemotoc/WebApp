@@ -9,5 +9,21 @@
   "chapterSearch": "Nummer eller namn",
   "noMatch": "Inget matchar ”{{text}}”.",
   "notSaved": "Filen kunde inte sparas. Försök igen.",
-  "noApp": "Ingen app på den här enheten öppnar filen."
+  "noApp": "Ingen app på den här enheten öppnar filen.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "Hela kontot i en ZIP-fil. Berättelserna kommer som Word och PDF.",
+    "ask": "Be om en kopia",
+    "hint": "Klar om några minuter",
+    "making": "Kopian görs. Håll sidan öppen tills den är klar.",
+    "ready": "Kopian är klar. Den finns kvar här i sju dagar.",
+    "earlier": "Tidigare kopior",
+    "expired": "Har gått ut",
+    "until": "Till {{date}}",
+    "tooMany": "Det blev tre kopior på en timme. Försök igen senare."
+  }
 }

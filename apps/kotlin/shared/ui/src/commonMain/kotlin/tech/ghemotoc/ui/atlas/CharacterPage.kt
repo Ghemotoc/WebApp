@@ -1,8 +1,9 @@
 /*
- * One character: look and voice, the rest of the sheet, their relationships and whether readers
- * see them (S1-E16-28; boards E23 and E24).
+ * One character: the groups of their sheet, their relationships and whether readers see them
+ * (S1-E16-28; boards E23 and E24), with their picture and the writer's own details (S1-E16-41).
  * Who calls it: AtlasScreen.
- * What it calls next: AtlasRepository; RelationshipWindow; CharacterSheet.
+ * What it calls next: AtlasRepository; CharacterGroups, CharacterPictureWindow,
+ * CharacterDetailsWindow and RelationshipWindow.
  */
 package tech.ghemotoc.ui.atlas
 
@@ -22,7 +23,6 @@ import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.then
-import tech.ghemotoc.ui.atlas.moreOfSheet
 import tech.ghemotoc.ui.components.HeadingWithLink
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.PageList
@@ -33,19 +33,19 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__characterHint
-import tech.ghemotoc.ui.resources.atlas__bible__entry__edit
 import tech.ghemotoc.ui.resources.atlas__bible__entry__more
 import tech.ghemotoc.ui.resources.atlas__characters__delete__button
 import tech.ghemotoc.ui.resources.atlas__characters__delete__confirm
 import tech.ghemotoc.ui.resources.atlas__characters__delete__failed
 import tech.ghemotoc.ui.resources.atlas__characters__delete__keep
-import tech.ghemotoc.ui.resources.atlas__characters__groups__lookAndVoice
 import tech.ghemotoc.ui.resources.atlas__characters__heading
 import tech.ghemotoc.ui.resources.atlas__characters__name
 import tech.ghemotoc.ui.resources.atlas__characters__nameRequired
+import tech.ghemotoc.ui.resources.atlas__characters__picture__heading
 import tech.ghemotoc.ui.resources.atlas__connections__add__heading
 import tech.ghemotoc.ui.resources.atlas__connections__heading
 import tech.ghemotoc.ui.resources.atlas__connections__list__none
+import tech.ghemotoc.ui.resources.atlas__fieldsSection__heading
 import tech.ghemotoc.ui.resources.atlas__ideas__add__button
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.manageChapters__rename
@@ -56,7 +56,7 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 internal data class CharacterContent(val cast: AtlasCast, val keptPrivate: Set<String>)
 
 /** The window that is open. */
-private enum class CharacterWindow { Rename, Delete, Sheet, Relationship }
+private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Relationship }
 
 /** The page. */
 @Composable
@@ -70,9 +70,12 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
     val state by model.loader.state.collectAsStateWithLifecycle()
     val saving by model.saving.collectAsStateWithLifecycle()
     var window by rememberSaveable { mutableStateOf<CharacterWindow?>(null) }
+    var groupKey by rememberSaveable { mutableStateOf("") }
     val character = (state as? ScreenState.Ready)?.value?.cast?.characters?.firstOrNull { it.id == characterId }
     val lines = listOf(
         stringResource(Res.string.manageChapters__rename) to { window = CharacterWindow.Rename },
+        stringResource(Res.string.atlas__characters__picture__heading) to { window = CharacterWindow.Picture },
+        stringResource(Res.string.atlas__fieldsSection__heading) to { window = CharacterWindow.Details },
         stringResource(Res.string.atlas__characters__delete__button) to { window = CharacterWindow.Delete },
     )
     AtlasFrame(
@@ -86,8 +89,12 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
         if (character == null) {
             ItemGone(model.loader::tryAgain)
         } else {
-            CharacterSheet(character, content, storySlug, model, onEdit = { window = CharacterWindow.Sheet }, onAdd = { window = CharacterWindow.Relationship })
-            window?.let { OpenWindow(it, character, content.cast, model) { window = null } }
+            val edit = { group: SheetGroup ->
+                groupKey = group.place.key
+                window = CharacterWindow.Group
+            }
+            CharacterSheet(character, content, model, edit, onAdd = { window = CharacterWindow.Relationship })
+            window?.let { OpenWindow(it, groupKey, character, content.cast, model) { window = null } }
         }
     }
 }
@@ -97,26 +104,17 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
 private fun CharacterSheet(
     character: AtlasCharacter,
     content: CharacterContent,
-    storySlug: String,
     model: AtlasPageModel<CharacterContent>,
-    onEdit: () -> Unit,
+    onEdit: (SheetGroup) -> Unit,
     onAdd: () -> Unit,
 ) {
     val atlas = LocalGhemotocBackend.current.atlas
     PageList {
         item(key = "face") { PageSection { CharacterHead(character, firstChapterOf(character, content.cast)) } }
-        item(key = "basics") { CharacterFacts(character) }
-        item(key = "look") {
-            PageSection(top = GhemotocSpace.section) {
-                Column {
-                    val edit = stringResource(Res.string.atlas__bible__entry__edit)
-                    HeadingWithLink(stringResource(Res.string.atlas__characters__groups__lookAndVoice), edit, onOpen = onEdit)
-                    SheetText(character, lookAndVoice)
-                }
-            }
+        sheetGroups(content.cast).forEach { group ->
+            item(key = group.place.key) { GroupOnSheet(group, character) { onEdit(group) } }
         }
-        moreOfSheet(character)
-        relationshipRows(character, content.cast, storySlug, onAdd)
+        relationshipRows(character, content.cast, content.cast.story.slug, onAdd)
         item(key = "private") {
             PageSection(top = GhemotocSpace.section) {
                 KeepPrivateSwitch(Res.string.appAtlas__characterHint, character.id in content.keptPrivate) { isPrivate ->
@@ -156,10 +154,11 @@ private fun LazyListScope.relationshipRows(character: AtlasCharacter, cast: Atla
     }
 }
 
-/** The window the writer opened. */
+/** The window the writer opened. @param groupKey which group of the sheet, for that window. */
 @Composable
 private fun OpenWindow(
     window: CharacterWindow,
+    groupKey: String,
     character: AtlasCharacter,
     cast: AtlasCast,
     model: AtlasPageModel<CharacterContent>,
@@ -172,7 +171,9 @@ private fun OpenWindow(
     when (window) {
         CharacterWindow.Rename -> RenameWindow(character, model, close)
         CharacterWindow.Delete -> DeleteCharacterWindow(character, model, close)
-        CharacterWindow.Sheet -> LookAndVoiceWindow(character, model, close)
+        CharacterWindow.Picture -> CharacterPictureWindow(character, cast.story.id, model, close)
+        CharacterWindow.Details -> CharacterDetailsWindow(cast.story.slug, cast.details, model, close)
+        CharacterWindow.Group -> sheetGroups(cast).firstOrNull { it.place.key == groupKey }?.let { GroupWindow(it, character, model, close) }
         CharacterWindow.Relationship -> RelationshipWindow(character, cast, model, close)
     }
 }

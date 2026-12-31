@@ -38,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">Se envía a %1$s un enlace para elegir una contraseña nueva.</string>
     <string name="appSettings__sendLink">Enviar el enlace por correo</string>
-    <string name="appSettings__downloadLine">Toda la cuenta en un solo ZIP, creado en el navegador. Las historias vienen en Word y PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Las respuestas llegan por correo y aquí: %1$s.</string>
     <string name="appSettings__neverShown">La edad y el correo no se muestran nunca.</string>

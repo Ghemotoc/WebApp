@@ -143,7 +143,7 @@ val DownloadPicksSaver: Saver<DownloadPicks, Any> = Saver(
 val DownloadPhaseSaver: Saver<DownloadPhase, Any> = Saver(
     save = { phase ->
         when (phase) {
-            is DownloadPhase.Ready -> with(phase.file) { arrayListOf(READY, name, path.toString(), format.name) }
+            is DownloadPhase.Ready -> with(phase.file) { arrayListOf(READY, name, path.toString(), kind.ending) }
             DownloadPhase.Making -> arrayListOf(MAKING)
             else -> arrayListOf(CHOOSING)
         }
@@ -151,7 +151,7 @@ val DownloadPhaseSaver: Saver<DownloadPhase, Any> = Saver(
     restore = { saved ->
         val parts = (saved as List<*>).map { it as String }
         when (parts.first()) {
-            READY -> DownloadPhase.Ready(BookFile(parts[1], parts[2].toPath(), BookFormat.valueOf(parts[3])))
+            READY -> DownloadPhase.Ready(BookFile(parts[1], parts[2].toPath(), BookFormat.entries.first { it.ending == parts[3] }))
             MAKING -> DownloadPhase.Making
             else -> DownloadPhase.Choosing
         }

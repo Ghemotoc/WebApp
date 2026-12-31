@@ -38,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">A link to set a new password goes to %1$s.</string>
     <string name="appSettings__sendLink">Email the link</string>
-    <string name="appSettings__downloadLine">The whole account in one ZIP, made in the browser. Stories come as Word and PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Answers come to %1$s and email.</string>
     <string name="appSettings__neverShown">Age and email are never shown.</string>

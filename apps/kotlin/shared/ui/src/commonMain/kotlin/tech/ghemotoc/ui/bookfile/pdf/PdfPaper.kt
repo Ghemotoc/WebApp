@@ -10,7 +10,22 @@
 package tech.ghemotoc.ui.bookfile.pdf
 
 import androidx.compose.ui.graphics.Color
+import okio.ByteString
 import tech.ghemotoc.ui.bookfile.BookRun
+
+/** The size of a page and of its margin, in points. */
+enum class PdfSheet(val width: Float, val height: Float, val margin: Float) {
+    /** A book's page. */
+    A5(width = 419.53f, height = 595.28f, margin = 50f),
+
+    /** A page for a printer at home. */
+    A4(width = 595.28f, height = 841.89f, margin = 72f),
+    ;
+
+    /** The room for text from side to side, and where it ends at the bottom. */
+    internal val textWidth: Float get() = width - 2 * margin
+    internal val textBottom: Float get() = height - margin
+}
 
 /** The side or the middle that lines stand at; [START] is the right side of a right-to-left text. */
 enum class PdfAlign { START, CENTRE, END }
@@ -68,14 +83,20 @@ interface PdfPaper : AutoCloseable {
     /** Draws a fine line from side to side. */
     fun drawRule(left: Float, top: Float, width: Float)
 
+    /** Draws a picture; what the phone can't read as one leaves its place empty. */
+    fun drawPicture(jpeg: ByteString, left: Float, top: Float, width: Float, height: Float)
+
+    /** Fills a square. */
+    fun drawSquare(left: Float, top: Float, side: Float, color: Color)
+
     fun endPage()
 
     /** The file, once every page has ended. */
     fun finish(): ByteArray
 }
 
-/** This phone's paper for pages of [width] by [height] points. */
-internal expect fun newPdfPaper(fonts: PdfFonts, width: Float, height: Float): PdfPaper
+/** This phone's paper for pages of [sheet]'s size. */
+internal expect fun newPdfPaper(fonts: PdfFonts, sheet: PdfSheet): PdfPaper
 
 /** How far apart a book's lines stand, as a part of the font's own height (the website's pdfFonts.ts). */
 internal const val PDF_LINE_HEIGHT = 1.15f

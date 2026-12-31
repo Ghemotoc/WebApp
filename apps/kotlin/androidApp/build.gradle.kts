@@ -128,4 +128,6 @@ dependencies {
     testImplementation(libs.robolectric)
     // The bytes of a downloaded classic's file (S1-E16-32).
     testImplementation(libs.okio)
+    // The clock of the tests, for what saves a moment after the last letter.
+    testImplementation(libs.kotlinx.coroutines.test)
 }

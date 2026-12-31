@@ -79,6 +79,7 @@ import tech.ghemotoc.ui.resources.appWrite__note__conflictTitle
 import tech.ghemotoc.ui.resources.appWrite__openEditor
 import tech.ghemotoc.ui.resources.appWrite__poems
 import tech.ghemotoc.ui.resources.appWrite__websiteLayout
+import tech.ghemotoc.ui.resources.atlas__paper__label
 import tech.ghemotoc.ui.resources.editor__bodyLabel
 import tech.ghemotoc.ui.resources.editor__conflict__compare
 import tech.ghemotoc.ui.resources.editor__history__button
@@ -304,7 +305,7 @@ internal class EditorMenuLine(val name: StringResource, val onPick: (AppNavigato
 
 /**
  * The layout, the kind and the cast; the story's chapters, where a tap on the story opens its text
- * instead; the earlier versions and the story's settings.
+ * instead; the chapter's plan, the earlier versions and the story's settings.
  */
 @Composable
 private fun chapterMenu(place: ChapterPlace, page: ChapterEditorState, tools: EditorTools): List<EditorMenuLine> {
@@ -315,6 +316,7 @@ private fun chapterMenu(place: ChapterPlace, page: ChapterEditorState, tools: Ed
         EditorMenuLine(Res.string.editor__kind__label) { tools.open(EditorWindow.Kind, page) }.takeIf { !place.isTranslation },
         EditorMenuLine(Res.string.editor__play__cast__heading) { tools.open(EditorWindow.Cast, page) }
             .takeIf { page.layout == WritingLayout.Play },
+        EditorMenuLine(Res.string.atlas__paper__label) { tools.open(EditorWindow.Plan, page) },
         EditorMenuLine(parts, AppRoute.StoryChapters(place.storySlug)).takeIf { hasRoomForColumn() },
         EditorMenuLine.history(place),
         EditorMenuLine(Res.string.writing__storyCard__settings, AppRoute.StorySettings(place.storySlug)),

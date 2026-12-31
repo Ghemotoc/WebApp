@@ -9,5 +9,21 @@
   "chapterSearch": "Nummer oder Name",
   "noMatch": "Nichts passt zu „{{text}}“.",
   "notSaved": "Die Datei konnte nicht gespeichert werden. Versuche es noch einmal.",
-  "noApp": "Keine App auf diesem Gerät öffnet diese Datei."
+  "noApp": "Keine App auf diesem Gerät öffnet diese Datei.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "Das ganze Konto in einem ZIP. Geschichten kommen als Word und PDF.",
+    "ask": "Kopie anfordern",
+    "hint": "In wenigen Minuten fertig",
+    "making": "Die Kopie wird erstellt. Lass diese Seite offen, bis sie fertig ist.",
+    "ready": "Die Kopie ist fertig. Sie bleibt sieben Tage hier.",
+    "earlier": "Frühere Kopien",
+    "expired": "Abgelaufen",
+    "until": "Bis {{date}}",
+    "tooMany": "Das waren drei Kopien in einer Stunde. Versuche es später noch einmal."
+  }
 }

@@ -92,7 +92,7 @@ private fun ready(photo: UIImage): PickedPhoto {
 
 /** Apple's bytes as Kotlin's. */
 @OptIn(ExperimentalForeignApi::class)
-private fun NSData.toBytes(): ByteArray {
+internal fun NSData.toBytes(): ByteArray {
     val bytes = ByteArray(length.toInt())
     if (bytes.isNotEmpty()) bytes.usePinned { memcpy(it.addressOf(0), this.bytes, length) }
     return bytes

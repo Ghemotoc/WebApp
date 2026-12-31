@@ -27,9 +27,8 @@ import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.WholeChapters
 import tech.ghemotoc.ui.bookfile.pdf.BookPdfResult
 import tech.ghemotoc.ui.bookfile.pdf.NoPdfReason
-import tech.ghemotoc.ui.bookfile.pdf.PAGE_HEIGHT
-import tech.ghemotoc.ui.bookfile.pdf.PAGE_WIDTH
 import tech.ghemotoc.ui.bookfile.pdf.PdfFonts
+import tech.ghemotoc.ui.bookfile.pdf.PdfSheet
 import tech.ghemotoc.ui.bookfile.pdf.newPdfPaper
 import tech.ghemotoc.ui.bookfile.pdf.writeBookPdf
 import tech.ghemotoc.ui.platform.bookFolder
@@ -114,7 +113,7 @@ class ClassicBookMaker internal constructor(
         facts: ClassicDownloadAnswer,
         chapters: List<ChapterAnswer>,
         choice: ClassicBookChoice,
-        picture: BookCoverPicture,
+        picture: BookPicture,
     ): ClassicBookResult {
         val sources = chapters.map { it.asSource(texts) }
         val book = bookFacts(story, facts, chapters, texts.author, choice.chapterCode, texts.language)
@@ -133,8 +132,8 @@ class ClassicBookMaker internal constructor(
     }
 
     /** Draws the PDF. A long one takes seconds, so a stop is looked for before each paragraph. */
-    private suspend fun writePdf(plan: BookFilePlan, picture: BookCoverPicture, name: String): ClassicBookResult {
-        val paper = newPdfPaper(bookFonts(), PAGE_WIDTH, PAGE_HEIGHT)
+    private suspend fun writePdf(plan: BookFilePlan, picture: BookPicture, name: String): ClassicBookResult {
+        val paper = newPdfPaper(bookFonts(), PdfSheet.A5)
         val job = currentCoroutineContext()
         val pdf = writeBookPdf(plan, picture, GhemotocLightColors.meta, paper) { job.ensureActive() }
         return when (pdf) {
@@ -145,7 +144,7 @@ class ClassicBookMaker internal constructor(
 }
 
 /** The book's own font, from the app's files. */
-private suspend fun bookFonts() = PdfFonts(
+internal suspend fun bookFonts() = PdfFonts(
     regular = Res.readBytes("font/literata_regular.ttf"),
     semibold = Res.readBytes("font/literata_semibold.ttf"),
     italic = Res.readBytes("font/literata_italic.ttf"),

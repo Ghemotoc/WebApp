@@ -38,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">Linkul pentru o parolă nouă ajunge la %1$s.</string>
     <string name="appSettings__sendLink">Trimite linkul pe email</string>
-    <string name="appSettings__downloadLine">Tot contul într-un ZIP, făcut în browser. Poveștile vin ca Word și PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Răspunsurile vin în %1$s și pe e-mail.</string>
     <string name="appSettings__neverShown">Vârsta și e-mailul nu apar niciodată.</string>

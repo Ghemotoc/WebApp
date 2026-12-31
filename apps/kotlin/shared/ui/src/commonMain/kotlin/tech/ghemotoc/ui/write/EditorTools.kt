@@ -59,6 +59,9 @@ sealed interface EditorWindow {
     /** Chapter, prologue, epilogue and the rest. */
     data object Kind : EditorWindow
 
+    /** The plan of the chapter (S1-E16-41). */
+    data object Plan : EditorWindow
+
     /** The characters of the play. */
     data object Cast : EditorWindow
 

@@ -9,5 +9,21 @@
   "chapterSearch": "Number or name",
   "noMatch": "Nothing matches “{{text}}”.",
   "notSaved": "The file could not be saved. Try again.",
-  "noApp": "No app on this device opens this file."
+  "noApp": "No app on this device opens this file.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "The whole account in one ZIP. Stories come as Word and PDF.",
+    "ask": "Ask for a copy",
+    "hint": "Ready in a few minutes",
+    "making": "Making the copy. Keep this page open until it’s ready.",
+    "ready": "The copy is ready. It stays here for seven days.",
+    "earlier": "Earlier copies",
+    "expired": "Expired",
+    "until": "Until {{date}}",
+    "tooMany": "That’s three copies in an hour. Try again later."
+  }
 }

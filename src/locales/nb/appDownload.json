@@ -9,5 +9,21 @@
   "chapterSearch": "Nummer eller navn",
   "noMatch": "Ingenting passer til «{{text}}».",
   "notSaved": "Filen kunne ikke lagres. Prøv igjen.",
-  "noApp": "Ingen app på denne enheten åpner filen."
+  "noApp": "Ingen app på denne enheten åpner filen.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "Hele kontoen i én ZIP. Fortellingene kommer som Word og PDF.",
+    "ask": "Be om en kopi",
+    "hint": "Klar om noen minutter",
+    "making": "Kopien lages. Hold siden åpen til den er klar.",
+    "ready": "Kopien er klar. Den ligger her i sju dager.",
+    "earlier": "Tidligere kopier",
+    "expired": "Utløpt",
+    "until": "Til {{date}}",
+    "tooMany": "Det er tre kopier på en time. Prøv igjen senere."
+  }
 }

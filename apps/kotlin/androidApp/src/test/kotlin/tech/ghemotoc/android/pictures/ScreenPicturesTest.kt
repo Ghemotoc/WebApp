@@ -31,7 +31,7 @@ private const val WAITING_MEMBER = "kid_14_waiting"
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], application = android.app.Application::class)
+@Config(sdk = [36], application = android.app.Application::class, shadows = [DrawnPdf::class])
 class ScreenPicturesTest {
     /**
      * One test for every picture on purpose: Compose keeps its frame clock for the whole run and
@@ -59,12 +59,16 @@ class ScreenPicturesTest {
         walkBetweenChats()
         walkThroughOwnStories()
         walkThroughLanguages()
+        walkThroughThePlan()
+        walkThroughSheets()
+        walkThroughASeries()
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
         walkThroughSearch()
         walkThroughADownload()
         walkThroughTheDownloadWindow()
+        walkThroughOwnFiles()
         walkThroughStoryStats()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()

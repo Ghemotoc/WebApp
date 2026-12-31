@@ -1,10 +1,10 @@
 /*
  * Sending a member's own picture to the account (S1-E16-35, S1-E16-43; the website's
  * src/features/pictures/api/pictureUploads.ts).
- * Who calls it: OwnStoryRepository for a cover and ChapterPictureRepository for a picture in a
- * chapter. A profile picture goes the same way, with its own bucket and kind.
- * What it calls next: Supabase Storage under the bucket's own rules, register_picture() or
- * register_chapter_picture(), and the website's picture check, in that order.
+ * Who calls it: OwnStoryRepository for a cover, ChapterPictureRepository for a picture in a
+ * chapter and CharacterDetailsRepository for a character's. A profile picture goes the same way, with its own bucket and kind.
+ * What it calls next: Supabase Storage under the bucket's own rules, register_picture(),
+ * register_chapter_picture() or register_atlas_picture(), and the website's picture check, in that order.
  *
  * The picture is made ready on the phone first (ui/platform/PhotoPicker.kt): smaller, turned the
  * right way up, and without the place and the time the camera wrote in it.
@@ -14,13 +14,14 @@ package tech.ghemotoc.data
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.storage.storage
 import io.ktor.http.ContentType
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import tech.ghemotoc.core.database.PictureKind
+import tech.ghemotoc.core.database.RegisterAtlasPictureRpc
 import tech.ghemotoc.core.database.RegisterChapterPictureRpc
 import tech.ghemotoc.core.database.RegisterPictureRpc
-import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
 /** The longest file name the picture check takes. */
 private const val LONGEST_NAME = 200
@@ -61,6 +62,9 @@ class ReadyPicture(val jpeg: ByteArray, val name: String)
 enum class PicturePlace(internal val bucket: String, internal val kind: PictureKind, val mostBytes: Int) {
     Cover("covers", PictureKind.COVER, mostBytes = 5 * 1024 * 1024),
     Chapter("chapter-images", PictureKind.CHAPTER_PICTURE, mostBytes = 5 * 1024 * 1024),
+
+    /** A character's picture in the Story Atlas. */
+    Atlas("atlas-images", PictureKind.ATLAS_IMAGE, mostBytes = 5 * 1024 * 1024),
 }
 
 /** A picture the account has now. @property path its address in the bucket. */
@@ -104,6 +108,13 @@ class PictureUploadRepository(
             RegisterChapterPictureRpc.Args(path),
             RegisterChapterPictureRpc.Args.serializer(),
             RegisterChapterPictureRpc.result,
+        )
+        // This one checks that the folder is one of the member's own stories.
+        PicturePlace.Atlas -> calls.call(
+            RegisterAtlasPictureRpc.NAME,
+            RegisterAtlasPictureRpc.Args(path),
+            RegisterAtlasPictureRpc.Args.serializer(),
+            RegisterAtlasPictureRpc.result,
         )
     }
 

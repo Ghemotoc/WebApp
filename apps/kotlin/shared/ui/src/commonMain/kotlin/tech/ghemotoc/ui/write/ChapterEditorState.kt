@@ -57,7 +57,7 @@ class NoteSpot internal constructor(val field: EditorPart.Field, internal val pl
  * What a page that is only a part of a chapter starts from (S1-E16-40: one paragraph of a translation).
  *
  * @property notesBefore how many footnotes come before it in the chapter.
- * @property kind in a play: what the first words will be while there are none; null for the usual.
+ * @property kind what the first words will be while there are none, such as a heading; null for the usual.
  */
 class FieldStart(val notesBefore: Int = 0, val kind: ParagraphKind? = null)
 
@@ -319,13 +319,18 @@ class ChapterEditorState(
         field.value = typed.copy(selection = place)
     }
 
-    /** The look for words typed now, when Bold or Italic was pressed for them; else null. */
+    /** The look for words typed now, when a button or an empty page chose one; null to go on as the words before. */
     private fun lookOfNextWords(field: EditorPart.Field, change: TextChange): CharacterLook? {
-        if (field.nextWords.isEmpty() || change.words.isEmpty()) return null
-        return field.nextWords.entries.fold(field.text.lookForTypingAt(change.start, change.end)) { look, (emphasis, isOn) ->
-            look.with(emphasis, isOn)
-        }
+        if (change.words.isEmpty()) return null
+        val firstLook = lookOfFirstWords(field)
+        if (field.nextWords.isEmpty()) return firstLook
+        val goesOnFrom = firstLook ?: field.text.lookForTypingAt(change.start, change.end)
+        return field.nextWords.entries.fold(goesOnFrom) { look, (emphasis, isOn) -> look.with(emphasis, isOn) }
     }
+
+    /** The translation of a heading or a quote starts as one; null once the field has words, or nothing was asked. */
+    private fun lookOfFirstWords(field: EditorPart.Field): CharacterLook? =
+        start.kind?.takeIf { layout != WritingLayout.Play && field.text.text.isEmpty() }?.let { CharacterLook(kind = it) }
 
     private fun show(field: EditorPart.Field, typed: Typed) =
         show(field, typed.text, TextFieldValue(typed.text.text, typed.selection), typed.emptyKind)

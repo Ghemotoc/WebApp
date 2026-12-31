@@ -38,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">En länk för att välja ett nytt lösenord skickas till %1$s.</string>
     <string name="appSettings__sendLink">Mejla länken</string>
-    <string name="appSettings__downloadLine">Hela kontot i en ZIP-fil som skapas i webbläsaren. Berättelserna kommer som Word och PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Svaren kommer i %1$s och via mejl.</string>
     <string name="appSettings__neverShown">Ålder och e-postadress visas aldrig.</string>

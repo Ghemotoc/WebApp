@@ -53,6 +53,20 @@ sealed interface BookBlock {
 
     /** The chapter's footnotes, in the order of their numbers. */
     data class Notes(val notes: List<String>) : BookBlock
+
+    /**
+     * A picture the writer put in the text; only files of a writer's own work have it.
+     *
+     * @property description for people who can't see it.
+     * @property missingLine what stands there when the picture can't be read.
+     */
+    data class Picture(val pictureId: String, val description: String, val missingLine: String = description) : BookBlock
+
+    /** A short line on its own, such as "Role: Lead"; the lines after it start at the edge too. */
+    data class Line(val runs: List<BookRun>) : BookBlock
+
+    /** A character's name beside their picture, or beside their [initials] without one. */
+    data class Face(val name: String, val pictureId: String?, val initials: String) : BookBlock
 }
 
 /** A chapter's heading: its place ("Chapter 3") above its own title, when it has one. */

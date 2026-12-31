@@ -109,6 +109,31 @@ data class CountryAgeRulesRow(
     @SerialName("age_rule_needs_review") val ageRuleNeedsReview: Boolean? = null,
 )
 
+/** A row of the exports table. */
+@Serializable
+data class ExportsRow(
+    @SerialName("chapter_ids") val chapterIds: List<String>? = null,
+    @SerialName("content_fingerprint") val contentFingerprint: String? = null,
+    @SerialName("created_at") val createdAt: String,
+    @SerialName("data_request_id") val dataRequestId: String? = null,
+    @SerialName("display_name") val displayName: String? = null,
+    @SerialName("document_format") val documentFormat: String,
+    @SerialName("expires_at") val expiresAt: String? = null,
+    @SerialName("file_name") val fileName: String,
+    @SerialName("file_size") val fileSize: Double? = null,
+    @SerialName("id") val id: String,
+    @SerialName("include_chapters") val includeChapters: Boolean,
+    @SerialName("include_data") val includeData: Boolean,
+    @SerialName("include_plan") val includePlan: Boolean,
+    @SerialName("kind") val kind: ExportKind,
+    @SerialName("ready_at") val readyAt: String? = null,
+    @SerialName("state") val state: ExportState,
+    @SerialName("story_count") val storyCount: Double? = null,
+    @SerialName("story_id") val storyId: String? = null,
+    @SerialName("updated_at") val updatedAt: String,
+    @SerialName("user_id") val userId: String,
+)
+
 /** A row of the feature_flags table. */
 @Serializable
 data class FeatureFlagsRow(

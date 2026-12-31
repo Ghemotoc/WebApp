@@ -16,7 +16,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.CoverKind
 import tech.ghemotoc.data.CommentPause
 import tech.ghemotoc.data.KnownTag
@@ -27,14 +26,12 @@ import tech.ghemotoc.ui.classes.StoryClassShare
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.WebsiteWindow
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.ownfiles.StoryDownloadWindow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appOwnStory__ai
 import tech.ghemotoc.ui.resources.appOwnStory__readOn
-import tech.ghemotoc.ui.resources.appWrite__websitePart
 import tech.ghemotoc.ui.resources.appearance__off
-import tech.ghemotoc.ui.resources.manageChapters__download
 import tech.ghemotoc.ui.resources.spaces__storyClass__intro
 import tech.ghemotoc.ui.resources.spaces__storyClass__legend
 import tech.ghemotoc.ui.resources.spaces__storyClass__sharedWithDeleted
@@ -72,7 +69,7 @@ internal fun OpenSettingWindow(settings: StorySettings, model: StorySettingsMode
         SettingWindow.SetIn, SettingWindow.HiddenIn -> CountryWindow(open, story, model)
         SettingWindow.SchoolClass -> ClassWindow(settings.classShare, model)
         SettingWindow.Rating, SettingWindow.Labels, SettingWindow.Ai -> LabelWindow(open, settings, model)
-        SettingWindow.Download -> DownloadOnWebsite(story.slug, model::close)
+        SettingWindow.Download -> StoryDownloadWindow(story.slug, model::close)
         SettingWindow.Delete -> DeleteStoryWindow(story.title, model)
         else -> ChoiceWindow(open, story, model)
     }
@@ -291,12 +288,3 @@ private fun PauseRows(story: StoryDetails, model: StorySettingsModel) {
 
 /** The website's Story settings. */
 private fun websiteSettings(slug: String): String = "/write/s/$slug/settings"
-
-/** The download of a story is made on the website. */
-@Composable
-private fun DownloadOnWebsite(slug: String, onClose: () -> Unit) = WebsiteWindow(
-    stringResource(Res.string.manageChapters__download),
-    stringResource(Res.string.appWrite__websitePart, GhemotocBrand.siteDomain),
-    websiteSettings(slug),
-    onClose,
-)

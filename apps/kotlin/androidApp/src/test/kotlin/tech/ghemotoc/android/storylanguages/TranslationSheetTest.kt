@@ -54,6 +54,16 @@ class TranslationSheetTest {
     }
 
     @Test
+    fun `the translation of a heading or a quote is one too, with plain words under it`() {
+        val body = "## Low water\n\n> Nobody spoke.\n\n### At noon"
+        val page = TranslationSheet(body, ChapterWords("", ""), WritingLayout.Prose) { saved += it }
+        page.paragraphs[0].field!!.write("Apă mică\nEra noapte.")
+        page.paragraphs[1].field!!.write("Nimeni nu a vorbit.")
+        page.paragraphs[2].field!!.write("La prânz")
+        assertEquals("## Apă mică\nEra noapte.\n\n> Nimeni nu a vorbit.\n\n### La prânz", saved.last().body)
+    }
+
+    @Test
     fun `a title stays on one line and saves with the text`() {
         val page = sheet("The tide **turned**.\n\n- salt\n- rope\n\nNimeni nu a vorbit.")
         page.typeTitle("Mareea\nnoastră")

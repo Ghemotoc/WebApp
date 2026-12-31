@@ -619,6 +619,18 @@
         ],
         "popular_in": null
     },
+    "exports?id,state,file_name,file_size,story_count,created_at,ready_at,expires_at&kind=all_my_data": [
+        {
+            "id": "00000000-0000-4000-8000-0000000000e1",
+            "state": "ready",
+            "file_name": "sample/e1.zip",
+            "file_size": 48213,
+            "story_count": 2,
+            "created_at": "2026-12-20T10:00:00+00:00",
+            "ready_at": "2026-12-20T10:01:00+00:00",
+            "expires_at": "2026-12-27T10:01:00+00:00"
+        }
+    ],
     "feature_flags?key,is_enabled": [
         {
             "key": "member_time_zone",
