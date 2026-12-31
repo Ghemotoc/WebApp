@@ -66,7 +66,7 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
   // Step 4: a page of the app that has no address in this language ("/ro/classics") forwards to its
   // plain address (S1-E1-13). For now, not for good (302): browsers keep a 301, and such a page
   // may get a Romanian address of its own later. The language goes along in the query, so the
-  // link's preview keeps it (S1-E18-40).
+  // link's preview and the page itself keep it (S1-E18-40, S1-E18-44).
   const plainLocation = plainPageLocation(new URL(context.request.url));
   if (plainLocation !== null) {
     return new Response(null, { status: 302, headers: { Location: plainLocation } });
