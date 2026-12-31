@@ -44,6 +44,21 @@ for r in rows:
         r["translation"] = "Translator named" if t.startswith(("Shown", "Shown with")) else ("Translator unknown, original kept" if "original kept" in t else ("Translator unknown, no free original" if "no free original" in t else t))
     elif r["translator"]:
         r["translation"] = "Translator named"
+# labelfix (23 Dec) is never loaded: every change in it was made by later packs (checked 31 Dec 2026)
+for r in rows:
+    if "details or labels wait in labelfix" in r["note"]:
+        r["note"] = re.sub(r"(; )?details or labels wait in labelfix", "", r["note"]).strip("; ")
+        r["note"] = (r["note"] + "; " if r["note"] else "") + "labelfix's title and author changes made by later packs"
+        if r["status"] == "Live, to be repaired" and "wait" not in r["note"]: r["status"] = "Live"
+# decopenlicence (run 52112956282, 27 Dec 2026): 8 translations shown under their open licence (read signed out 31 Dec)
+if "decopenlicence" in order:
+    for l in gzip.open(f"{P}/works-decopenlicence.jsonl.gz", "rt", encoding="utf-8"):
+        o = json.loads(l).get("open_licence_show")
+        for r in rows:
+            if o and r["classic_id"] == o["id"]:
+                r["status"] = "Live"; r["hidden_in_countries"] = ""; r["translation"] = "Translator named (open licence)"
+                if o.get("new_title"): r["title"] = o["new_title"]
+                r["note"] = (r["note"] + "; " if r["note"] else "") + "shown under its open licence by decopenlicence on 2026-12-27"
 for r in rows:
     if r["translation"].startswith("Being checked"): r["translation"] = "Being checked: " + ("open licence" if "open licence" in r["translation"] else "our text differs from the printed source")
 with open(f"{S}/classics-status.csv", "w", encoding="utf-8", newline="") as f:
