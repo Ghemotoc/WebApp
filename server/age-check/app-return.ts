@@ -8,13 +8,11 @@
  * app asks my_age_check() with the member's own session.
  * Who calls it: functions/age-check/app-return.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally; server/age-check.ts and server/age-check/stub.ts read the two addresses.
- * What it calls next: nothing.
+ * What it calls next: server/app-return/open-app-page.ts, which draws the page. A phone that checks
+ * our addresses (S1-E16-12) opens the app instead of this page.
  */
 import { appIdentifier } from '../../src/config/brand';
-import englishAccount from '../../src/locales/en/account.json';
-import romanianAccount from '../../src/locales/ro/account.json';
-import { writtenLanguages } from '../../src/schemas/interfaceLanguages';
-import { likelyLanguageOf } from '../start-data';
+import { openAppPage } from '../app-return/open-app-page';
 
 /**
  * The address that opens the app at its age check. It must stay the one the apps listen for: their
@@ -45,17 +43,6 @@ export function ageCheckReturnUrl(origin: string, isFromApp: boolean): string {
   return `${origin}/age-check/${isFromApp ? 'app-return' : 'return'}`;
 }
 
-/** The look: the main colors of src/styles/tokens.css, by day and at night, with system fonts. */
-const pageStyle = `
-:root{color-scheme:light dark}
-body{margin:0;background:#fff;color:#33283a;font:400 15px/24px system-ui,sans-serif}
-main{box-sizing:border-box;min-height:100vh;max-width:332px;margin:0 auto;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-h1{margin:0 0 8px;color:#2a0e33;font:600 24px/30px Georgia,serif}
-p{margin:0 0 20px}
-a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:#ca064b;color:#fff;font-weight:600;text-decoration:none}
-a:focus-visible{outline:2px solid #2a0e33;outline-offset:2px}
-@media (prefers-color-scheme:dark){body{background:#0e0e10;color:#fff}h1{color:#fff}a:focus-visible{outline-color:#fff}}`;
-
 /**
  * The page.
  *
@@ -63,22 +50,5 @@ a:focus-visible{outline:2px solid #2a0e33;outline-offset:2px}
  * @returns the page, in Romanian or English, never cached and hidden from search engines
  */
 export function appReturnPage(request: Request): Response {
-  const isRomanian = likelyLanguageOf(request, writtenLanguages) === 'ro';
-  const texts = (isRomanian ? romanianAccount : englishAccount).ageCheck.appReturn;
-  // The refresh opens the app without a tap; a phone that doesn't allow it leaves the button.
-  const html = `<!doctype html>
-<html lang="${isRomanian ? 'ro' : 'en'}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url=${appAgeCheckAddress}">
-<title>${texts.heading}</title><style>${pageStyle}</style></head>
-<body><main><h1>${texts.heading}</h1><p>${texts.body}</p><a href="${appAgeCheckAddress}">${texts.action}</a></main></body></html>`;
-  return new Response(html, {
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex',
-      Vary: 'Accept-Language',
-    },
-  });
+  return openAppPage(request, appAgeCheckAddress);
 }

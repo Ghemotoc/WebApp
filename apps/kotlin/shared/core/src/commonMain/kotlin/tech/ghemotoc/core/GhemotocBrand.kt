@@ -14,4 +14,10 @@ object GhemotocBrand {
     const val operatorAddress = "Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden"
     const val socialHandle = "@writeonghemotoc"
     const val siteUrl = "https://ghemotoc.tech"
+
+    /** Whether iPhones check our return addresses (src/config/appSigning.ts, S1-E16-12). */
+    const val isAppleReturnChecked = false
+
+    /** Whether Android phones check our return addresses. */
+    const val isAndroidReturnChecked = false
 }
