@@ -21,6 +21,9 @@
  *   character, the characters with no family links are named, and Generations says it in words
  *   (S1-E17-16; story 6.7, board E26); on a phone the tree scrolls sideways inside its box,
  *   opened on the chosen character, with the swipe line once;
+ * - a map and a family tree wider than their box can be reached to the last person with Previous
+ *   and Next, with a mouse alone, on the writer's page and the readers', on a computer and a phone
+ *   (S1-E17-38);
  * - a character's gender picks the family word (mother, son), told from the child on the child's
  *   own sheet, and "Add a relationship" over the tree opens the same dialog as a sheet: a double
  *   click saves once, the same relationship again is refused, and a long name stays in its box
@@ -29,7 +32,8 @@
  *   1440 px, light and night, Romanian and English.
  * Test data: adult_writer's seed story "Stația meteo" gets five characters (deleted at the end);
  * suspended_user (whose language no other spec changes) gets one seeded story with three
- * connected characters for the accessibility checks.
+ * connected characters for the accessibility checks. A story of a parent with eight children, for
+ * the wide drawings, is adult_writer's too and is deleted at the end.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { type Browser, type Page } from '@playwright/test';
@@ -63,7 +67,7 @@ function cleanUp() {
     -- starts from orange again.
     update public.story_plans set relationship_colours = '{}'::jsonb
       where story_id = '${writerStoryId}';
-    delete from public.stories where slug = 'atlas-links-seed01';
+    delete from public.stories where slug in ('atlas-links-seed01', 'atlas-wide-seed01');
     update public.profiles set locale = 'ro' where handle in ('adult_writer', 'suspended_user');`);
 }
 
@@ -101,6 +105,66 @@ function seedAxeStory() {
       ('e2e17141-0000-4000-8000-000000000003', 'e2e17141-0000-4000-8000-000000000002', 'resents')
     ) as links (from_id, to_id, kind)
     where stories.slug = 'atlas-links-seed01';`);
+}
+
+/** adult_writer's published story of a parent with eight children: a wide map and a wide tree. */
+function seedWideStory() {
+  runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id, rating, first_published_at)
+    values ('${writerId}', 'atlas-wide-seed01', 'Opt frați', 'O familie mare.', 'ro',
+      (select id from public.categories where slug = 'fiction'), 'all_ages', now());
+    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, status,
+      published_title, published_body, first_published_at, last_published_at)
+    select id, user_id, 'e2e38aaa', 1, 'Unu', 'Unu.', 'published', 'Unu', 'Unu.', now(), now()
+    from public.stories where slug = 'atlas-wide-seed01';
+    insert into public.story_characters (id, story_id, user_id, name)
+    select ('e2e17380-0000-4000-8000-00000000000' || n)::uuid, stories.id, stories.user_id,
+      case n when 0 then 'Mama' else 'Copil ' || n end
+    from public.stories, generate_series(0, 8) as n where stories.slug = 'atlas-wide-seed01';
+    insert into public.story_character_relationships (story_id, user_id, from_character_id, to_character_id, kind, note)
+    select stories.id, stories.user_id, 'e2e17380-0000-4000-8000-000000000000',
+      ('e2e17380-0000-4000-8000-00000000000' || n)::uuid, 'parent_of', ''
+    from public.stories, generate_series(1, 8) as n where stories.slug = 'atlas-wide-seed01';
+    insert into public.story_plans (story_id, user_id, public_areas)
+    select id, user_id, array['relationship_map', 'family_tree'] from public.stories
+    where slug = 'atlas-wide-seed01'
+    on conflict (story_id) do update set public_areas = excluded.public_areas;`);
+}
+
+/** The two boxes that hold a wide drawing. */
+type DrawingId = 'atlas-relationship-map' | 'atlas-family-tree';
+
+/**
+ * Whether the drawing's card furthest to one side sits whole inside the box, so a person can read
+ * it. The furthest card is measured, because the children stand in no promised order.
+ */
+async function isOuterCardInView(page: Page, drawing: DrawingId, side: 'left' | 'right') {
+  return page.getByTestId(drawing).evaluate((region, wantedSide) => {
+    const cards = [...region.querySelectorAll('li')].map((item) => item.getBoundingClientRect());
+    cards.sort((one, other) => one.left - other.left);
+    const card = wantedSide === 'left' ? cards[0] : cards[cards.length - 1];
+    if (card === undefined) return false;
+    const box = region.getBoundingClientRect();
+    const isAcross = card.left >= box.left - 1 && card.right <= box.right + 1;
+    return isAcross && card.top >= box.top - 1 && card.bottom <= box.bottom + 1;
+  }, side);
+}
+
+/**
+ * Presses one of a drawing's two buttons until it says it is at its end.
+ *
+ * @param page - the page with the drawing
+ * @param buttonName - "Next in Family tree", for example
+ */
+async function pressToTheEnd(page: Page, buttonName: string) {
+  const button = page.getByRole('button', { name: buttonName, exact: true });
+  await expect(button).toBeVisible();
+  // Eight cards are never more than twelve presses wide, on the smallest phone too.
+  for (let press = 0; press < 12; press += 1) {
+    if ((await button.getAttribute('aria-disabled')) === 'true') break;
+    await button.click();
+    await page.waitForTimeout(50);
+  }
+  await expect(button).toHaveAttribute('aria-disabled', 'true');
 }
 
 /** Opens an address in English as a persona, at a width, in a fresh browser context. */
@@ -182,6 +246,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     cleanUp();
     seedWriterCast();
     seedAxeStory();
+    seedWideStory();
   });
   test.afterAll(cleanUp);
 
@@ -388,6 +453,46 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     }));
     expect(sizes.scrollWidth).toBeGreaterThan(sizes.clientWidth);
     expect(sizes.pageWidth).toBeLessThanOrEqual(390);
+    await page.context().close();
+  });
+
+  for (const width of [390, 768, 1440]) {
+    test(`every person on a wide map or family tree can be reached with the buttons at ${width} px`, async ({
+      browser,
+    }) => {
+      const page = await openAs(browser, 'adult_writer', '/s/atlas-wide-seed01/atlas/map', width);
+      // The readers' map, then the writer's own: both draw the same box.
+      for (const address of [
+        '/s/atlas-wide-seed01/atlas/map',
+        '/plan/s/atlas-wide-seed01/connections',
+      ]) {
+        await page.goto(address);
+        const back = page.getByRole('button', { name: 'Previous in Relationship map' });
+        await expect(back).toHaveAttribute('aria-disabled', 'true');
+        expect(await isOuterCardInView(page, 'atlas-relationship-map', 'right')).toBe(false);
+        await pressToTheEnd(page, 'Next in Relationship map');
+        expect(await isOuterCardInView(page, 'atlas-relationship-map', 'right')).toBe(true);
+        await pressToTheEnd(page, 'Previous in Relationship map');
+        expect(await isOuterCardInView(page, 'atlas-relationship-map', 'left')).toBe(true);
+      }
+      // The family tree opens on its chosen person, so both ends are tried.
+      await page.goto('/s/atlas-wide-seed01/atlas/family-tree');
+      await pressToTheEnd(page, 'Next in Family tree');
+      expect(await isOuterCardInView(page, 'atlas-family-tree', 'right')).toBe(true);
+      await pressToTheEnd(page, 'Previous in Family tree');
+      expect(await isOuterCardInView(page, 'atlas-family-tree', 'left')).toBe(true);
+      // The drawing moves inside its box; the page itself never scrolls sideways.
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width,
+      );
+      await page.context().close();
+    });
+  }
+
+  test('a map that fits its box has no buttons', async ({ browser }) => {
+    const page = await openAs(browser, 'suspended_user', axeAddress);
+    await expect(page.getByTestId('atlas-relationship-map')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Next in Relationship map' })).toHaveCount(0);
     await page.context().close();
   });
 
