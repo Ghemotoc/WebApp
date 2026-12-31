@@ -171,7 +171,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { href: '/c/about', labelKey: 'shell.footer.aboutUs' },
       { href: '/c/plans', labelKey: 'shell.footer.plans' },
-      { href: '/c/apps', labelKey: 'shell.footer.apps' },
+      // "The apps" (/c/apps) rests until the apps can be downloaded (src/lib/restingPages.ts).
       { href: '/c/partners', labelKey: 'shell.footer.forPartners' },
       // Help: the CMS help pages and questions (S1-E11-12).
       { href: '/help', labelKey: 'nav.help' },

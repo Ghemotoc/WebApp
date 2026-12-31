@@ -439,6 +439,10 @@
     <string name="atlas__connections__add__firstStandIn">il primo personaggio</string>
     <string name="atlas__connections__add__secondStandIn">l’altro personaggio</string>
     <string name="atlas__connections__add__open">Aggiungi una relazione</string>
+    <string name="atlas__connections__change__open">Cambia</string>
+    <string name="atlas__connections__change__heading">Cambia una relazione</string>
+    <string name="atlas__connections__change__save">Salva</string>
+    <string name="atlas__connections__change__changedUndo">Relazione cambiata.</string>
     <string name="atlas__connections__list__heading">Relazioni</string>
     <string name="atlas__connections__list__sheetHeading">Relazioni</string>
     <string name="atlas__connections__list__none">Ancora nessuna relazione.</string>

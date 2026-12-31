@@ -7,12 +7,13 @@
  * - a relationship added on a sheet, with a type and a note, is listed on both characters'
  *   sheets; the type list offers every type; a custom one needs its label; Delete asks twice
  *   (S1-E17-14);
- * - the Connections page switches between the map, the family tree and the list; the map draws
- *   the linked characters as cards and the relationships as lines, names the characters not on
- *   it, a category switch hides its lines, a card opens the sheet, and on a phone the map fits
- *   the width and, zoomed in, scrolls inside its own region while the page doesn't (S1-E17-15);
- * - a card dragged to an empty spot keeps its place, Arrange for me puts it back, and a card
- *   dropped on another opens Add a relationship with both picked (G10b2);
+ * - Change opens the relationship filled in; its type, direction and note change in the list, Undo
+ *   puts the old one back, "Keep private" stays, a double is refused and a clash gets the same advice
+ *   (S1-E17-41);
+ * - the Connections page switches between the map, with the list under it, and the family tree; the
+ *   map draws one line for each two people and names the characters not on it; a kind brings out
+ *   its lines; a name opens the person's card, which leads to the sheet (S1-E17-15, S1-E17-39; the
+ *   rest of the map is in relationship-map.spec.ts);
  * - "Add a relationship" at the head of this page is its one main button and opens the dialog of
  *   board E24 over the map and the tree alike, and ?add=1 opens it at once (NEWLOOK-8b, boards
  *   E25 and E26); the page is called Relationships (CALM-9a);
@@ -21,9 +22,8 @@
  *   character, the characters with no family links are named, and Generations says it in words
  *   (S1-E17-16; story 6.7, board E26); on a phone the tree scrolls sideways inside its box,
  *   opened on the chosen character, with the swipe line once;
- * - a map and a family tree wider than their box can be reached to the last person with Previous
- *   and Next, with a mouse alone, on the writer's page and the readers', on a computer and a phone
- *   (S1-E17-38);
+ * - a family tree wider than its box can be reached to the last person with Previous and Next, with
+ *   a mouse alone, on a computer and a phone (S1-E17-38);
  * - a character's gender picks the family word (mother, son), told from the child on the child's
  *   own sheet, and "Add a relationship" over the tree opens the same dialog as a sheet: a double
  *   click saves once, the same relationship again is refused, and a long name stays in its box
@@ -107,7 +107,7 @@ function seedAxeStory() {
     where stories.slug = 'atlas-links-seed01';`);
 }
 
-/** adult_writer's published story of a parent with eight children: a wide map and a wide tree. */
+/** adult_writer's published story of a parent with eight children: a wide tree. */
 function seedWideStory() {
   runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id, rating, first_published_at)
     values ('${writerId}', 'atlas-wide-seed01', 'Opt frați', 'O familie mare.', 'ro',
@@ -130,8 +130,8 @@ function seedWideStory() {
     on conflict (story_id) do update set public_areas = excluded.public_areas;`);
 }
 
-/** The two boxes that hold a wide drawing. */
-type DrawingId = 'atlas-relationship-map' | 'atlas-family-tree';
+/** The box that holds a wide drawing. */
+type DrawingId = 'atlas-family-tree';
 
 /**
  * Whether the drawing's card furthest to one side sits whole inside the box, so a person can read
@@ -319,6 +319,84 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await page.context().close();
   });
 
+  test('Change opens a relationship filled in, saves it, and Undo puts the old one back', async ({
+    browser,
+  }) => {
+    // Kept private first, to see that a change leaves that alone.
+    runSql(`update public.story_character_relationships set is_private = true
+      where from_character_id = '${cast.ana}' and to_character_id = '${cast.vali}';`);
+    const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
+    const list = page.getByRole('region', { name: 'Relationships', exact: true });
+    await list.getByRole('button', { name: 'Change Ana is the parent of Vali' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Change a relationship' });
+    // Step 1: the form holds the relationship; only its own two characters can be picked.
+    const first = dialog.getByLabel('Character', { exact: true });
+    await expect(first).toHaveValue(cast.ana);
+    await expect(first.locator('option')).toHaveText(['Ana', 'Vali']);
+    await expect(dialog.getByRole('group', { name: 'Other character' })).toContainText('Vali');
+    const kinds = dialog.getByLabel('Relationship', { exact: true });
+    await expect(kinds).toHaveValue('parent_of');
+    const note = dialog.getByRole('textbox', { name: 'Note (optional)' });
+    await expect(note).toHaveValue('Raised him alone.');
+    // Step 2: another type, the other way round; the note stays without typing it again.
+    await kinds.selectOption('loves');
+    await first.selectOption({ label: 'Vali' });
+    await expect(dialog.getByRole('group', { name: 'Other character' })).toContainText('Ana');
+    await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(list.getByText('Vali loves Ana', { exact: true }).first()).toBeVisible();
+    await expect(list.getByText('Raised him alone.')).toBeVisible();
+    await expect(list.getByText('Ana is the parent of Vali', { exact: true })).toHaveCount(0);
+    expect(
+      runSql(`select kind || ' ' || is_private from public.story_character_relationships
+        where from_character_id = '${cast.vali}' and to_character_id = '${cast.ana}';`).trim(),
+    ).toBe('loves true');
+    // Step 3: Undo puts the old one back.
+    await expect(page.getByText('Relationship changed.')).toBeVisible();
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(
+      list.getByText('Ana is the parent of Vali', { exact: true }).first(),
+    ).toBeVisible();
+    runSql(`update public.story_character_relationships set is_private = false
+      where from_character_id = '${cast.ana}' and to_character_id = '${cast.vali}';`);
+    await page.context().close();
+  });
+
+  test('Change refuses a double and gives the same advice on a clash as Add', async ({
+    browser,
+  }) => {
+    // Ana is also a friend and an enemy of Vali, beside the parent of the first test.
+    runSql(`insert into public.story_character_relationships
+        (story_id, user_id, from_character_id, to_character_id, kind)
+      select '${writerStoryId}', '${writerId}', '${cast.ana}', '${cast.vali}', kind
+      from unnest(array['friend_of', 'enemy_of']) as kind;`);
+    const page = await openAs(browser, 'adult_writer', `${planAddress}/characters/${cast.ana}`);
+    const section = page.getByRole('region', { name: 'Relationships', exact: true });
+    await section.getByRole('button', { name: 'Change Ana is a friend of Vali' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Change a relationship' });
+    const kinds = dialog.getByLabel('Relationship', { exact: true });
+    const save = dialog.getByRole('button', { name: 'Save', exact: true });
+    // A double: the same words as in Add.
+    await kinds.selectOption('enemy_of');
+    await save.click();
+    await expect(dialog.getByText('That relationship is already there.')).toBeVisible();
+    // A clash with the parent: the same advice, and Go back returns to the form.
+    await kinds.selectOption('sibling_of');
+    await save.click();
+    await expect(dialog.getByText('This clashes with one already there')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Save anyway' })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Go back' }).click();
+    // Only the note: a relationship is never its own double.
+    await kinds.selectOption('friend_of');
+    await dialog.getByRole('textbox', { name: 'Note (optional)' }).fill('Since school.');
+    await save.click();
+    await expect(dialog).toBeHidden();
+    await expect(section.getByText('Since school.')).toBeVisible();
+    runSql(`delete from public.story_character_relationships
+      where story_id = '${writerStoryId}' and kind in ('friend_of', 'enemy_of');`);
+    await page.context().close();
+  });
+
   test('Add a relationship at the head of the Relationships page opens the dialog over both views', async ({
     browser,
   }) => {
@@ -344,7 +422,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await page.context().close();
   });
 
-  test('the map draws every relationship, hides a category and opens a sheet', async ({
+  test('the map draws every relationship, a kind picks its lines and a name opens the sheet', async ({
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
@@ -359,8 +437,9 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     });
     await addOnConnections(page, { from: 'Ion', kind: 'Killed', to: 'Lupul' });
     const map = page.getByTestId('atlas-relationship-map');
-    await expect(map.locator('[data-category]')).toHaveCount(3);
-    await expect(map.locator('[data-category="conflict"]')).toHaveCount(1);
+    // At rest: one line for each two people, none of them in a category's color (S1-E17-39).
+    await expect(map.locator('[data-map-line]')).toHaveCount(3);
+    await expect(map.locator('[data-category]')).toHaveCount(0);
     // Mara has no relationship yet, so she is named under the map instead (G10b2).
     await expect(page.getByText('Not on the map yet: Mara', { exact: true })).toBeVisible();
     // The same relationships in words under the map (story 6.6), with their count and category.
@@ -370,19 +449,19 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     // The old List view (?view=list) opens the map, whose list is under it.
     await page.goto(`${planAddress}/connections?view=list`);
     await expect(page.getByRole('radio', { name: 'Map', exact: true })).toBeChecked();
-    // Turning Conflict off hides its line and its row in the list together.
-    await page.getByRole('button', { name: 'Conflict' }).click();
-    await expect(page.getByRole('button', { name: 'Conflict' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
-    await expect(map.locator('[data-category="conflict"]')).toHaveCount(0);
-    await expect(map.locator('[data-category]')).toHaveCount(2);
-    await expect(list.getByText('Ion killed Lupul', { exact: true })).toHaveCount(0);
-    await expect(list.getByText('2 relationships', { exact: true })).toBeVisible();
-    // A card is a real link to the sheet.
-    await map.getByRole('link', { name: 'Lupul', exact: true }).focus();
+    // Conflict brings out its one line; the list under the map keeps every relationship.
+    const conflict = page.getByRole('button', { name: 'Conflict' });
+    await conflict.click();
+    await expect(conflict).toHaveAttribute('aria-pressed', 'true');
+    await expect(map.locator('[data-category]')).toHaveCount(1);
+    await expect(map.locator('[data-category="conflict"]')).toHaveCount(1);
+    await expect(list.getByText('3 relationships', { exact: true })).toBeVisible();
+    // Only the kinds this story uses have a chip.
+    await expect(page.getByRole('button', { name: 'Love' })).toHaveCount(0);
+    // A name opens the person's card with the keyboard too, and the card leads to the sheet.
+    await map.getByRole('button', { name: 'Lupul', exact: true }).focus();
     await page.keyboard.press('Enter');
+    await page.getByTestId('atlas-map-card').getByRole('link', { name: 'Open character' }).click();
     await expect(page).toHaveURL(new RegExp(`/characters/${cast.lupul}$`));
     await expect(page.getByRole('heading', { level: 2, name: 'Lupul' })).toBeVisible();
     await page.context().close();
@@ -393,10 +472,12 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
   }) => {
     const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
     const map = page.getByTestId('atlas-relationship-map');
+    // Conflict stands out, so its line shows in its color.
+    await page.getByRole('button', { name: 'Conflict' }).click();
     await expect(map.locator('[data-category="conflict"]')).toHaveCount(1);
     // Conflict starts orange, its default.
     await expect(map.locator('[data-category="conflict"]')).toHaveAttribute(
-      'data-colour',
+      'stroke',
       'var(--atlas-swatch-orange)',
     );
     // Open the fold and pick Red for Conflict.
@@ -412,7 +493,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       'true',
     );
     await expect(map.locator('[data-category="conflict"]')).toHaveAttribute(
-      'data-colour',
+      'stroke',
       'var(--atlas-swatch-red)',
     );
     // Arrow keys move along the group and choose, as in any radio group: Red to Blue.
@@ -433,50 +514,25 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       )
       .toBe('blue');
     await page.reload();
+    await page.getByRole('button', { name: 'Conflict' }).click();
     await expect(map.locator('[data-category="conflict"]')).toHaveAttribute(
-      'data-colour',
+      'stroke',
       'var(--atlas-swatch-blue)',
     );
     await page.context().close();
   });
 
-  test('on a phone the map scrolls sideways inside its own box, never the page', async ({
-    browser,
-  }) => {
-    const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`, 390);
-    const map = page.getByTestId('atlas-relationship-map');
-    await expect(map.getByRole('link', { name: 'Ana', exact: true })).toBeVisible();
-    const sizes = await map.evaluate((region) => ({
-      scrollWidth: region.scrollWidth,
-      clientWidth: region.clientWidth,
-      pageWidth: document.documentElement.scrollWidth,
-    }));
-    expect(sizes.scrollWidth).toBeGreaterThan(sizes.clientWidth);
-    expect(sizes.pageWidth).toBeLessThanOrEqual(390);
-    await page.context().close();
-  });
-
   for (const width of [390, 768, 1440]) {
-    test(`every person on a wide map or family tree can be reached with the buttons at ${width} px`, async ({
+    test(`every person on a wide family tree can be reached with the buttons at ${width} px`, async ({
       browser,
     }) => {
-      const page = await openAs(browser, 'adult_writer', '/s/atlas-wide-seed01/atlas/map', width);
-      // The readers' map, then the writer's own: both draw the same box.
-      for (const address of [
-        '/s/atlas-wide-seed01/atlas/map',
-        '/plan/s/atlas-wide-seed01/connections',
-      ]) {
-        await page.goto(address);
-        const back = page.getByRole('button', { name: 'Previous in Relationship map' });
-        await expect(back).toHaveAttribute('aria-disabled', 'true');
-        expect(await isOuterCardInView(page, 'atlas-relationship-map', 'right')).toBe(false);
-        await pressToTheEnd(page, 'Next in Relationship map');
-        expect(await isOuterCardInView(page, 'atlas-relationship-map', 'right')).toBe(true);
-        await pressToTheEnd(page, 'Previous in Relationship map');
-        expect(await isOuterCardInView(page, 'atlas-relationship-map', 'left')).toBe(true);
-      }
+      const page = await openAs(
+        browser,
+        'adult_writer',
+        '/s/atlas-wide-seed01/atlas/family-tree',
+        width,
+      );
       // The family tree opens on its chosen person, so both ends are tried.
-      await page.goto('/s/atlas-wide-seed01/atlas/family-tree');
       await pressToTheEnd(page, 'Next in Family tree');
       expect(await isOuterCardInView(page, 'atlas-family-tree', 'right')).toBe(true);
       await pressToTheEnd(page, 'Previous in Family tree');
@@ -488,46 +544,6 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       await page.context().close();
     });
   }
-
-  test('a map that fits its box has no buttons', async ({ browser }) => {
-    const page = await openAs(browser, 'suspended_user', axeAddress);
-    await expect(page.getByTestId('atlas-relationship-map')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Next in Relationship map' })).toHaveCount(0);
-    await page.context().close();
-  });
-
-  test('the map places parents above their children, the circle to the right, and rings the protagonist', async ({
-    browser,
-  }) => {
-    // Ana is the parent of Vali and Ion's partner; Ion killed Lupul, who is not family.
-    const roleBefore = runSql(
-      `select role from public.story_characters where id = '${cast.ana}';`,
-    ).trim();
-    runSql(`update public.story_characters set role = 'protagonist' where id = '${cast.ana}';`);
-    const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
-    const card = (id: string) => page.locator(`[data-map-card="${id}"]`);
-    await expect(card(cast.lupul)).toBeVisible();
-    // Where the map put each card, read from the card itself, so a scrolling page can't skew it.
-    const placeOf = (id: string) =>
-      card(id).evaluate((element: HTMLElement) => ({
-        x: Number.parseFloat(element.style.left),
-        y: Number.parseFloat(element.style.top),
-      }));
-    const ana = await placeOf(cast.ana);
-    const ion = await placeOf(cast.ion);
-    const vali = await placeOf(cast.vali);
-    const lupul = await placeOf(cast.lupul);
-    expect(ion.y).toBe(ana.y);
-    expect(vali.y).toBeGreaterThan(ana.y);
-    expect(lupul.x).toBeGreaterThan(Math.max(ana.x, ion.x));
-    expect(lupul.y).toBe(ion.y);
-    // The protagonist is the map's focus: the ring, and "protagonist" in the meta line.
-    await expect(card(cast.ana)).toHaveAttribute('data-focus', 'true');
-    await expect(card(cast.ana)).toContainText('protagonist');
-    await expect(card(cast.ion)).not.toHaveAttribute('data-focus');
-    runSql(`update public.story_characters set role = '${roleBefore}' where id = '${cast.ana}';`);
-    await page.context().close();
-  });
 
   test('the family tree lays out generations and names who is left off', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', `${planAddress}/connections?view=tree`);
@@ -801,7 +817,9 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       const page = await context.newPage();
       await checkScreen(page, view);
       await expect(
-        page.getByTestId('atlas-relationship-map').getByRole('link', { name: 'Radu', exact: true }),
+        page
+          .getByTestId('atlas-relationship-map')
+          .getByRole('button', { name: 'Radu', exact: true }),
       ).toBeVisible();
       await expectNoDoodles(page);
       await context.close();

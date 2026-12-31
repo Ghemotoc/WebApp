@@ -403,6 +403,12 @@
       "secondStandIn": "die andere Figur",
       "open": "Beziehung hinzufügen"
     },
+    "change": {
+      "open": "Ändern",
+      "heading": "Beziehung ändern",
+      "save": "Speichern",
+      "changedUndo": "Beziehung geändert."
+    },
     "list": {
       "heading": "Beziehungen",
       "sheetHeading": "Beziehungen",

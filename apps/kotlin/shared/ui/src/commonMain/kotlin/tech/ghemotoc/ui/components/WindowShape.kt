@@ -1,7 +1,7 @@
 /*
  * How the window's size changes the layout: a menu at the side instead of the bar at the foot, and a
  * story's cover beside its title (APPS-HUB-7; S1-E16-18g). Every page is one column in the middle.
- * Who calls it: the Android frame for the menu; the bars, the windows and a story's head.
+ * Who calls it: the Android frame for the menu; the bars, the windows, a story's head and SidePanel.
  * What it calls next: nothing.
  *
  * The rules look at the window, never at the device (Robert, 16 Dec 2026): half a tablet's screen
@@ -10,6 +10,7 @@
 package tech.ghemotoc.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -32,9 +33,13 @@ fun canOpenSideMenu(window: DpSize): Boolean = hasSideMenu(window) && window.wid
 /** True when a story's cover stands beside its title, also on a phone held sideways. */
 fun hasHeadBeside(window: DpSize): Boolean = window.width >= GhemotocFixed.headBesideFromWidth
 
-/** The window's size now; it changes when the phone turns or a foldable opens. */
+/** The size of the panel that is being drawn beside a page, or null on the page itself. */
+internal val LocalPanelSize = compositionLocalOf<DpSize?> { null }
+
+/** The window's size now; it changes when the phone turns or a foldable opens. In a side panel it is the panel's. */
 @Composable
 fun windowSize(): DpSize {
+    LocalPanelSize.current?.let { return it }
     val pixels = LocalWindowInfo.current.containerSize
     return with(LocalDensity.current) { DpSize(pixels.width.toDp(), pixels.height.toDp()) }
 }

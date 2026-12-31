@@ -100,7 +100,7 @@
     "label": "Commenti al paragrafo {{number}}",
     "earlierLabel": "Commenti a una versione precedente",
     "loading": "Caricamento dei commenti…",
-    "emptyTitle": "Nessun commento a questo paragrafo per ora",
+    "emptyTitle": "Nessuna nota a questo paragrafo per ora",
     "earlierTitle_one": "{{count}} commento a una versione precedente",
     "earlierTitle_few": "{{count}} commenti a una versione precedente",
     "earlierTitle_many": "{{count}} di commenti a una versione precedente",

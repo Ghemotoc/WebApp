@@ -10,5 +10,8 @@
   "placeInBook": "{{number}} av {{total}}",
   "recipeDone": "Oppskriften er lest",
   "guideDone": "Veiledningen er lest",
-  "cookView": "Matlagingsmodus"
+  "cookView": "Matlagingsmodus",
+  "moreForComment": "Flere valg for kommentaren fra {{name}}",
+  "note": "Notat",
+  "selectedText": "Markert tekst"
 }

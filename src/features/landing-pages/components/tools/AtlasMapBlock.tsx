@@ -125,7 +125,6 @@ export function AtlasMapBlock({
           {isNear ? (
             <Suspense fallback={placeHolder}>
               <AtlasMapSample
-                sampleKey={block.id}
                 people={wordsOf(block, language, 'people')}
                 ties={wordsOf(block, language, 'ties')}
               />

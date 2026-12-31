@@ -101,6 +101,17 @@ describe('app icons', () => {
     expect([...iconsOfFile(source).keys()]).toEqual(['check', 'plus']);
   });
 
+  it('has the six reactions to a comment, faces with their shared outline and eyes', () => {
+    const icons = readAppIcons(root);
+    for (const name of ['Heart', 'Fire', 'Laugh', 'Wow', 'Sad', 'Star']) {
+      expect(icons.get(`reaction${name}`)).toHaveLength(1);
+    }
+    // No placeholder of the website's template text is left in a path.
+    expect(icons.get('reactionLaugh')?.[0]?.pathData).toMatch(
+      /^M22 12a10[^$]+M9 9h\.01M15 9h\.01$/,
+    );
+  });
+
   it('has the tab icons, with Profile drawn as the person icon', () => {
     const icons = readAppIcons(root);
     for (const name of ['home', 'library', 'write', 'profile', 'search', 'back'])

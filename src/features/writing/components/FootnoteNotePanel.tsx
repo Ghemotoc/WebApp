@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { MAXIMUM_FOOTNOTE_LENGTH } from '@/lib/chapter-footnotes';
 import { normaliseTypedText } from '@/lib/romanian-text';
+import { useWritingLanguage } from '@/lib/writing-language';
 
 import type { FootnoteEditing, OpenFootnote } from '../hooks/useFootnoteEditing';
 import { useIsWideEditor } from '../hooks/useIsWideEditor';
@@ -125,6 +126,8 @@ function PanelHeading(props: { id: string; number: number }) {
 
 /** The note's field and its count. */
 function NoteField(props: { number: number; note: string; onChange: (note: string) => void }) {
+  // What is typed here is in the story's language (S1-E3-29).
+  const writingLanguage = useWritingLanguage();
   const { t } = useEditorTranslation();
   const fieldId = useId();
   const fieldRef = useRef<HTMLTextAreaElement>(null);
@@ -138,6 +141,7 @@ function NoteField(props: { number: number; note: string; onChange: (note: strin
       <textarea
         ref={fieldRef}
         id={fieldId}
+        {...writingLanguage}
         value={props.note}
         maxLength={MAXIMUM_FOOTNOTE_LENGTH}
         aria-describedby={`${fieldId}-count`}
