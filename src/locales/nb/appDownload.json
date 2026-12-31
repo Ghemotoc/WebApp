@@ -1,0 +1,13 @@
+{
+  "ready": "{{fileName}} er klar",
+  "readyHint": "Åpne den i en app, eller lagre den på denne enheten.",
+  "open": "Åpne",
+  "save": "Lagre",
+  "saveOrOpen": "Lagre eller åpne",
+  "noConnection": "Ingen forbindelse",
+  "checkConnection": "Sjekk tilkoblingen og prøv igjen.",
+  "chapterSearch": "Nummer eller navn",
+  "noMatch": "Ingenting passer til «{{text}}».",
+  "notSaved": "Filen kunne ikke lagres. Prøv igjen.",
+  "noApp": "Ingen app på denne enheten åpner filen."
+}

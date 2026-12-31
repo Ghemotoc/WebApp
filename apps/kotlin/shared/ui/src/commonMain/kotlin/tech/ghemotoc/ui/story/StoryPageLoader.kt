@@ -20,8 +20,20 @@ import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.state.PageLoader
 
-/** Something that didn't work, said in one line at the foot of the page. */
-enum class StoryNotice { ShelfNotSaved, FollowNotSaved, FollowNotAllowed }
+/** What one line at the foot of the page says. */
+sealed interface StoryNotice {
+    /** The shelf didn't change. */
+    data object ShelfNotSaved : StoryNotice
+
+    /** The follow didn't change. */
+    data object FollowNotSaved : StoryNotice
+
+    /** This account can't follow. */
+    data object FollowNotAllowed : StoryNotice
+
+    /** The reader saved a downloaded classic (board B29j). */
+    data class FileSaved(val fileName: String) : StoryNotice
+}
 
 /** Where the answer to the question in front of a work has got to. */
 enum class GateStep { Asking, Saving, Failed }
@@ -46,11 +58,19 @@ class StoryPageLoader(
     private val currentGateStep = MutableStateFlow(GateStep.Asking)
     private var isSaving = false
 
+    /** Reads the chapters of a classic for its file. */
+    val downloads get() = repository.downloads
+
     /** The line to show, or null. */
     val notice: StateFlow<StoryNotice?> = currentNotice.asStateFlow()
 
     /** How far the reader's answer has got. */
     val gateStep: StateFlow<GateStep> = currentGateStep.asStateFlow()
+
+    /** The reader saved a file of this story. */
+    fun fileSaved(fileName: String) {
+        currentNotice.value = StoryNotice.FileSaved(fileName)
+    }
 
     /** The line was shown. */
     fun noticeShown() {

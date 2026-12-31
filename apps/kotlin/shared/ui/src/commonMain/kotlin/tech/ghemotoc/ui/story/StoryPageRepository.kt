@@ -13,6 +13,7 @@ import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import tech.ghemotoc.core.api.ClassicDownloadAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.database.ConfirmHistoricalDocumentRpc
 import tech.ghemotoc.core.database.ConfirmMatureContentRpc
@@ -21,12 +22,14 @@ import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.core.database.SetLibraryShelfRpc
 import tech.ghemotoc.core.database.StoryFollowStateRpc
 import tech.ghemotoc.core.database.StoryLibraryStateRpc
+import tech.ghemotoc.data.ClassicDownloadRepository
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.StoryRepository
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.bookfile.mayHaveDownload
 
 /**
  * The historical-document words as the reader saw them. The record keeps them without the work's
@@ -38,8 +41,11 @@ data class HistoricalAcceptance(val textVersion: String, val locale: String, val
 class StoryPageRepository(private val calls: DatabaseCalls, private val visit: VisitAnswers) {
     private val stories = StoryRepository(calls)
 
+    /** Reads what a downloaded classic is made of. */
+    val downloads = ClassicDownloadRepository(calls)
+
     /**
-     * The story, and for a member their shelf, place and follow.
+     * The story, whether it can be downloaded, and for a member their shelf, place and follow.
      *
      * @return the content, or the first problem: a page that lost the reader's place without
      *   saying so would send them back to chapter one.
@@ -50,15 +56,30 @@ class StoryPageRepository(private val calls: DatabaseCalls, private val visit: V
             is DataResult.Failure -> return@coroutineScope answer
             is DataResult.Success -> answer.value
         }
-        if (!isMember) return@coroutineScope DataResult.Success(contentFor(story, isMember, null, null))
+        // Step 2: whether a classic has a file. The page waits for it, so that no button turns up
+        // under a finger; without an answer there is no button (board B29).
+        val download = async { downloadFacts(story) }
+        if (!isMember) {
+            return@coroutineScope DataResult.Success(contentFor(story, isMember, null, null).copy(download = download.await()))
+        }
 
-        // Step 2: the member's own part, side by side.
+        // Step 3: the member's own part, side by side.
         val library = async { library(storySlug) }
         val follow = async { follow(storySlug) }
         val libraryAnswer = library.await()
         val followAnswer = follow.await()
+        val facts = download.await()
         if (libraryAnswer is DataResult.Failure) return@coroutineScope libraryAnswer
-        followAnswer.map { contentFor(story, isMember, (libraryAnswer as DataResult.Success).value, it) }
+        followAnswer.map { contentFor(story, isMember, (libraryAnswer as DataResult.Success).value, it).copy(download = facts) }
+    }
+
+    /** What the file of a classic would say about it, or null: no download, or no answer. */
+    private suspend fun downloadFacts(story: StoryPageAnswer): ClassicDownloadAnswer? {
+        if (!story.mayHaveDownload) return null
+        return when (val answer = downloads.facts(story.slug)) {
+            is DataResult.Failure -> null
+            is DataResult.Success -> answer.value
+        }
     }
 
     /** Puts the parts together, with the question in front of the work when there is one. */

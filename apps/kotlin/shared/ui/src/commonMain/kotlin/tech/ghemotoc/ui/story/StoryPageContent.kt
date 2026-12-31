@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.story
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import tech.ghemotoc.core.api.ClassicDownloadAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.home.ReadingPlaceAnswer
@@ -45,6 +46,8 @@ enum class GateQuestion {
  *
  * @property library null for a visitor.
  * @property follow null for a visitor.
+ * @property download what a file of this classic says about it, or null when this reader can't
+ *   download the story.
  * @property gate what to ask before the page can be read, or null when it is open.
  */
 data class StoryPageContent(
@@ -53,6 +56,7 @@ data class StoryPageContent(
     val library: StoryLibrary?,
     val follow: StoryFollow?,
     val gate: GateQuestion?,
+    val download: ClassicDownloadAnswer? = null,
 )
 
 /**

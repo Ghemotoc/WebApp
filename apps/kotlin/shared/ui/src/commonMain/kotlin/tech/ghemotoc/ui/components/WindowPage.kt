@@ -82,6 +82,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param mustAnswer true for a question in front of a page that is closed: there is no cross and a
  *   tap outside does nothing. Swiping it down and Back still call [onClose], which leaves the page.
  * @param darkensPage false when the reader looks at the page while choosing, as in the text window.
+ * @param closesOnTapOutside false while a tap beside the window would lose work.
  * @param contentKey the step on screen, so that the next one starts at its top.
  * @param content what it holds; it scrolls when it is taller than the screen.
  */
@@ -96,6 +97,7 @@ fun WindowPage(
     problem: String? = null,
     mustAnswer: Boolean = false,
     darkensPage: Boolean = true,
+    closesOnTapOutside: Boolean = true,
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -118,7 +120,7 @@ fun WindowPage(
             darkensPage -> BottomSheetDefaults.ScrimColor
             else -> BottomSheetDefaults.ScrimColor.copy(alpha = FAINT_SCRIM)
         },
-        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer && closesOnTapOutside),
     ) {
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
         val lastPart: (@Composable () -> Unit)? = when {
@@ -131,7 +133,7 @@ fun WindowPage(
             if (isPhone) {
                 WindowBox(hasShadow = mustAnswer) { WindowContent(title, close, onBack, lastPart, contentKey, content) }
             } else {
-                MiddleWindow(hasShadow = mustAnswer, onTapOutside = close) {
+                MiddleWindow(hasShadow = mustAnswer, onTapOutside = close.takeIf { closesOnTapOutside }) {
                     MiddleContent(title, close, onBack, lastPart, contentKey, content)
                 }
             }

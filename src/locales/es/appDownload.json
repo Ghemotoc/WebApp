@@ -1,0 +1,13 @@
+{
+  "ready": "{{fileName}} está listo",
+  "readyHint": "Ábrelo en una app o guárdalo en este dispositivo.",
+  "open": "Abrir",
+  "save": "Guardar",
+  "saveOrOpen": "Guardar o abrir",
+  "noConnection": "Sin conexión",
+  "checkConnection": "Revisa la conexión e inténtalo de nuevo.",
+  "chapterSearch": "Número o nombre",
+  "noMatch": "Nada coincide con “{{text}}”.",
+  "notSaved": "No se pudo guardar el archivo. Inténtalo de nuevo.",
+  "noApp": "Ninguna app de este dispositivo abre este archivo."
+}

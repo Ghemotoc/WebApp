@@ -6,6 +6,7 @@
 package tech.ghemotoc.android.pictures
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
@@ -386,6 +387,9 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         controller.resume()
         letItSettle()
     }
+
+    /** What the app asked Android to open last, such as a book in another app. */
+    fun startedActivity(): Intent? = shadowOf(controller.get()).nextStartedActivity
 
     /** Leaves the app. */
     fun close() {

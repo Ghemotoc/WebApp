@@ -2,7 +2,8 @@
  * A window for a task with steps or a long text: write a new story, publish, compare two versions
  * (S1-E16-18d; the full form of WindowPage in Sasha's rules of 23 Dec 2026). A short task or a
  * question is a WindowPage.
- * Who calls it: CompareVersions and the steps of a new story (S1-E16-35).
+ * Who calls it: CompareVersions, the steps of a new story (S1-E16-35) and the chapters of a
+ * classic to download (S1-E16-32).
  * What it calls next: BottomBar for its buttons, and whatever the screen puts in it.
  *
  * It decides the size, the margins, the bar and where the buttons stand: the whole screen on a
@@ -63,7 +64,8 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param onBack goes one step back inside the window, or null on its first step.
  * @param step where the person is, such as "2 of 5", or null for a window of one step. A new one is
  *   read out and starts at its top.
- * @param scroll how far the content is scrolled, for a window that opens at a certain place.
+ * @param scroll how far the content is scrolled, for a window that opens at a certain place; null for
+ *   a content that scrolls itself, such as a list of a thousand rows.
  * @param head what stays in sight under the bar while the content scrolls, such as tabs, or null.
  * @param buttons its buttons, the main one first; they stay in sight while the content scrolls.
  * @param buttonNote a small line under the buttons, or null.
@@ -75,7 +77,7 @@ internal fun FullWindowPage(
     onClose: () -> Unit,
     onBack: (() -> Unit)? = null,
     step: String? = null,
-    scroll: ScrollState = key(step) { rememberScrollState() },
+    scroll: ScrollState? = key(step) { rememberScrollState() },
     head: (@Composable () -> Unit)? = null,
     buttons: (@Composable () -> Unit)? = null,
     buttonNote: String? = null,
@@ -94,7 +96,7 @@ internal fun FullWindowPage(
             Column(
                 Modifier
                     .weight(1f, fill = fillsScreen)
-                    .verticalScroll(scroll)
+                    .then(if (scroll == null) Modifier else Modifier.verticalScroll(scroll))
                     .fillMaxWidth()
                     .padding(horizontal = GhemotocSpace.sheetEdge)
                     .padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.large),

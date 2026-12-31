@@ -31,6 +31,15 @@ import tech.ghemotoc.ui.story.StoryPageLoader
 import tech.ghemotoc.ui.story.StoryPageRepository
 import tech.ghemotoc.ui.story.VisitAnswers
 
+/** What makes the sample story a classic. */
+private const val CLASSIC = ""","writer":{"display_name":"ghemotoc","handle":"ghemotoc","bio":"","classic_author":{"name":"Victor Hugo"}}"""
+
+/** What the database says about a classic that has a file. */
+private const val CLASSIC_FACTS = """{"version":"v1","page_text":"free_source","source_title":"Les Misérables",
+    "source_url":"https://en.wikisource.org/wiki/Les_Mis%C3%A9rables","licence_name":null,"licence_url":null,
+    "author":{"name":"Victor Hugo","is_collection":false},"is_translation":true,"original_language":"fr",
+    "translator_name":"Isabel Hapgood","first_published_year":1862}"""
+
 class StoryPageLoaderTest {
     private val scope = CoroutineScope(Job() + Dispatchers.Unconfined)
     private val signIn = MutableStateFlow(SignInState.SignedIn)
@@ -61,6 +70,39 @@ class StoryPageLoaderTest {
         assertFalse(page.isMember)
         assertNull(page.library)
         assertEquals(listOf("get_story_page"), database.askedNames)
+    }
+
+    @Test
+    fun `a visitor and a member can download a classic when the database says so`() {
+        database.answers["get_story_page"] = storyPageJson(CLASSIC)
+        database.answers["classic_download"] = CLASSIC_FACTS
+        assertEquals("v1", open().shown.download?.version)
+        signIn.value = SignInState.SignedOut
+        assertEquals("v1", open().shown.download?.version)
+    }
+
+    @Test
+    fun `a classic without a file, or without an answer about it, opens without the button`() {
+        database.answers["get_story_page"] = storyPageJson(CLASSIC)
+        database.answers["classic_download"] = "null"
+        assertNull(open().shown.download)
+        database.problems["classic_download"] = DataProblem.Offline
+        val page = open().shown
+        assertNull(page.download)
+        assertEquals(LibraryShelf.READING, page.library?.shelf)
+    }
+
+    @Test
+    fun `a member's story is never asked for a file`() {
+        assertNull(open().shown.download)
+        assertFalse("classic_download" in database.askedNames)
+    }
+
+    @Test
+    fun `the page says under which name a file was saved`() {
+        val story = open()
+        story.fileSaved("Les Miserables.epub")
+        assertEquals(StoryNotice.FileSaved("Les Miserables.epub"), story.notice.value)
     }
 
     @Test
