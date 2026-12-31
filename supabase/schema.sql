@@ -50215,37 +50215,58 @@ CREATE OR REPLACE FUNCTION "public"."more_by_writer"("story_slug" "text") RETURN
   -- Step 1: the story the row sits beside, only when the caller may see it, with its real author
   -- (null for a writer's own story).
   with shown_beside as (
-    select visible.story_id, visible.writer_id, stories.classic_author_id
+    select visible.writer_id, stories.classic_author_id,
+      -- One ID for the story and its other languages.
+      coalesce(stories.edition_of_story_id, stories.id) as first_edition_id,
+      public.normalise_tag(stories.title) as title_key,
+      -- Beside a classic, the works in its language; "no" and "nn" are Norwegian like "nb".
+      case when stories.classic_author_id is null then null
+           when stories.language_code in ('nb', 'nn', 'no') then 'nb,nn,no'
+           else stories.language_code end as wanted_languages
     from public.visible_story_by_slug(story_slug) as visible
     join public.stories on stories.id = visible.story_id
   ),
   -- Step 2: the other stories with the same byline (SPEED-1: found through the author's or the
   -- writer's index, so the rest of the library stays unread).
   same_byline as (
-    -- A classic: the same real author, whichever account published it.
+    -- A classic: the same real author, whichever account published it, but not the same book.
     select other_story.id
     from shown_beside
     join public.stories as other_story on other_story.classic_author_id = shown_beside.classic_author_id
-    where other_story.id <> shown_beside.story_id
+    where coalesce(other_story.edition_of_story_id, other_story.id) <> shown_beside.first_edition_id
+      and public.normalise_tag(other_story.title) <> shown_beside.title_key
     union all
     -- A writer's own story: the same writer's own stories, never a classic.
     select other_story.id
     from shown_beside
     join public.stories as other_story on other_story.user_id = shown_beside.writer_id
     where shown_beside.classic_author_id is null and other_story.classic_author_id is null
-      and other_story.id <> shown_beside.story_id
+      and coalesce(other_story.edition_of_story_id, other_story.id) <> shown_beside.first_edition_id
   ),
-  -- Step 2b: those the caller may see, most popular first.
-  others as (
-    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at
-    from public.listed_story_ids('popular', null, null, null, null, null,
+  -- Step 3: those the caller may see. For a classic, copies with the same title are counted from
+  -- the most popular down; a member may give two stories the same title, so theirs all count as 1.
+  visible_others as (
+    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at,
+      case when stories.classic_author_id is null then 1
+           else row_number() over (
+             partition by stories.classic_author_id, public.normalise_tag(stories.title)
+             order by coalesce(scores.score, 0) desc, stories.first_published_at desc nulls last,
+                      stories.id) end as copy_number
+    from public.listed_story_ids('popular', null, null, null,
+           (select shown_beside.wanted_languages from shown_beside), null,
            array(select same_byline.id from same_byline)) as listed
     join public.stories on stories.id = listed.story_id
     left join public.story_scores as scores on scores.story_id = stories.id
-    order by score desc, stories.first_published_at desc nulls last
+  ),
+  -- Step 4: the first copy of each, most popular first.
+  others as (
+    select visible_others.id, visible_others.score, visible_others.first_published_at
+    from visible_others
+    where visible_others.copy_number = 1
+    order by visible_others.score desc, visible_others.first_published_at desc nulls last
     limit public.suggestion_row_size()
   )
-  -- Step 3: the cards, in the same order.
+  -- Step 5: the cards, in the same order.
   select jsonb_build_object('stories', coalesce(
     (select jsonb_agg(public.story_card_json(others.id) order by others.score desc,
                       others.first_published_at desc nulls last) from others), '[]'::jsonb));
@@ -50255,7 +50276,7 @@ $$;
 ALTER FUNCTION "public"."more_by_writer"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."more_by_writer"("story_slug" "text") IS 'More by: the other stories with the same byline the caller may see (a classic''s real author, or the writer), most popular first (S1-E15-06; BUGS, 26 Nov 2026).';
+COMMENT ON FUNCTION "public"."more_by_writer"("story_slug" "text") IS 'More by: the other stories with the same byline the caller may see, most popular first (S1-E15-06). Beside a classic: the author''s works in the book''s language, each title once, never the book itself in another edition or copy (S1-E5-44). Beside a member''s story: the member''s other stories. For visitors and members.';
 
 
 
@@ -84447,19 +84468,20 @@ CREATE OR REPLACE FUNCTION "public"."visible_story_by_slug"("story_slug" "text")
     SET "search_path" TO ''
     AS $$
   -- SPEED-1: the one story with this address, then the list's rules for that story alone.
-  select stories.id, stories.user_id
-  from public.stories
-  join public.listed_story_ids('popular', null, null, null, null, null,
-         array(select addressed.id from public.stories as addressed where addressed.slug = story_slug))
-    as listed on listed.story_id = stories.id
-  where stories.slug = story_slug;
+  -- S1-E5-44: asked in the story's own language. A list shows a story once, in the edition that fits
+  -- the page, so without this an English book had no rows on a German page.
+  select addressed.id, addressed.user_id
+  from public.stories as addressed
+  cross join lateral public.listed_story_ids('popular', null, null, null, addressed.language_code,
+    null, array[addressed.id]) as listed
+  where addressed.slug = story_slug;
 $$;
 
 
 ALTER FUNCTION "public"."visible_story_by_slug"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'Internal: a story the caller may find in a list, by its slug (S1-E15-06).';
+COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'Internal: a story the caller may find in a list, by its slug, in its own language so that the edition on screen counts (S1-E15-06; S1-E5-44).';
 
 
 
