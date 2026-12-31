@@ -1572,16 +1572,14 @@ CREATE OR REPLACE FUNCTION "public"."about_page_numbers"() RETURNS "jsonb"
     'classic_authors', kept.classic_authors,
     'classic_works', kept.classic_works)
   from public.about_page_numbers_kept as kept
-  where kept.counted_at > now() - interval '1 day'
-    and least(kept.members, kept.member_works, kept.languages,
-              kept.classic_authors, kept.classic_works) > 0;
+  where kept.counted_at > now() - interval '1 day';
 $$;
 
 
 ALTER FUNCTION "public"."about_page_numbers"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; null when there is nothing right to show (S1-E5-15).';
+COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; a 0 is passed on and the page leaves its card out; null when the count is missing or older than a day (S1-E5-15, S1-E5-47).';
 
 
 
@@ -24282,6 +24280,83 @@ ALTER FUNCTION "public"."certificate_student_id"("space" "public"."spaces", "typ
 
 
 COMMENT ON FUNCTION "public"."certificate_student_id"("space" "public"."spaces", "typed_handle" "text") IS 'Internal: an active student of the class by username (S1-E8-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text" DEFAULT ''::"text", "cousin_degree" integer DEFAULT NULL::integer, "cousin_removed" integer DEFAULT NULL::integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  link public.story_character_relationships;
+  second_character_id uuid;
+  is_custom boolean := relationship_kind = 'custom';
+  is_cousin boolean := relationship_kind = 'cousin_of';
+  -- The types that say the same thing from both sides, as add_character_relationship() has them.
+  reads_both_ways boolean := relationship_kind in
+    ('sibling_of', 'partner_of', 'cousin_of', 'friend_of', 'ally_of', 'enemy_of');
+begin
+  -- Step 1: a signed-in writer and their own relationship, between two characters still theirs.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to change your characters.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into link from public.story_character_relationships as links
+  where links.id = relationship_id and links.user_id = (select auth.uid());
+  if link.id is null
+     or (public.my_story_character(link.from_character_id)).id is null
+     or (public.my_story_character(link.to_character_id)).id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: the direction. The sentence starts with one of the same two characters.
+  if first_character_id = link.from_character_id then
+    second_character_id := link.to_character_id;
+  elsif first_character_id = link.to_character_id then
+    second_character_id := link.from_character_id;
+  else
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 3: the same lock and the same "recorded once" rule as add_character_relationship(). The
+  -- relationship being changed doesn't count as its own double.
+  perform pg_advisory_xact_lock(hashtext('story_character_relationships:' || link.story_id));
+  if not is_custom and exists (
+    select 1 from public.story_character_relationships as existing
+    where existing.kind = relationship_kind
+      and existing.id <> link.id
+      and ((existing.from_character_id = first_character_id and existing.to_character_id = second_character_id)
+        or (reads_both_ways
+            and existing.from_character_id = second_character_id and existing.to_character_id = first_character_id))
+  ) then
+    raise exception 'That relationship is already there.'
+      using errcode = 'check_violation', hint = 'already_there';
+  end if;
+  -- Step 4: the change; values that don't belong to the type are dropped, and the table's checks
+  -- refuse the rest. The columns that aren't named here stay as they were.
+  update public.story_character_relationships as links set
+    from_character_id = first_character_id,
+    to_character_id = second_character_id,
+    kind = relationship_kind,
+    custom_label = case when is_custom
+      then btrim(coalesce(change_character_relationship.custom_label, '')) else '' end,
+    reverse_label = case when is_custom
+      then btrim(coalesce(change_character_relationship.reverse_label, '')) else '' end,
+    note = btrim(coalesce(change_character_relationship.note, '')),
+    cousin_degree = case when is_cousin then change_character_relationship.cousin_degree end,
+    cousin_removed = case when is_cousin
+      then coalesce(change_character_relationship.cousin_removed, 0) end
+  where links.id = link.id;
+  -- Step 5: deleted in another tab between step 1 and here: say so instead of "ok".
+  if not found then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  return jsonb_build_object('outcome', 'ok');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) IS 'Changes the type, direction, labels and note of one of the caller''s relationships between characters, and nothing else about it, so a writer need not delete it and type it again. Only its writer may; the same relationship a second time is refused (S1-E17-41).';
 
 
 
@@ -107079,6 +107154,11 @@ REVOKE ALL ON FUNCTION "public"."certificate_status"("target" "public"."certific
 
 
 REVOKE ALL ON FUNCTION "public"."certificate_student_id"("space" "public"."spaces", "typed_handle" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) TO "authenticated";
 
 
 

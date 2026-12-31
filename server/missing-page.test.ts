@@ -44,16 +44,17 @@ describe('an address under a language with no page', () => {
   it('forwards to the plain address, with its query, when the page exists there', async () => {
     const response = await open('/ro/search?q=mare');
     expect(response.status).toBe(302);
-    expect(response.headers.get('Location')).toBe('/search?q=mare&lang=ro');
+    expect(response.headers.get('Location')).toBe('/search?q=mare&lang=ro&open-in=ro');
   });
 
-  it('keeps the language of the address for the link’s preview (S1-E18-40)', async () => {
+  it('keeps the language of the address for the preview and the page (S1-E18-40, S1-E18-44)', async () => {
     const forwards = {
-      '/sv/classics': '/classics?lang=sv',
-      '/sv/sign-up': '/sign-up?lang=sv',
-      '/da/forums/feedback-swap': '/forums/feedback-swap?lang=da',
-      // A link that names a language already keeps it.
-      '/sv/search?lang=de': '/search?lang=de',
+      '/sv/classics': '/classics?lang=sv&open-in=sv',
+      '/sv/sign-up': '/sign-up?lang=sv&open-in=sv',
+      '/da/forums/feedback-swap': '/forums/feedback-swap?lang=da&open-in=da',
+      '/ro/class/ABC123': '/class/ABC123?lang=ro&open-in=ro',
+      // A link that names a preview language already keeps it; the page follows the address.
+      '/sv/search?lang=de': '/search?lang=de&open-in=sv',
       // About us is a landing page, with an address in each language.
       '/sv/about': '/sv/c/about',
     };

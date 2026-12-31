@@ -12,12 +12,14 @@
  * Who calls it: src/app/router.tsx. What it calls: usePublicPlan, PublicPlanHero, PublicPlanView and
  * PublicPlanStoryCard.
  */
+import { useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
 import type { PlanArea, PublicPlan } from '../api/publicPlan';
+import { CastCardPlaceContext } from '../hooks/castCardPlaceContext';
 import { usePublicPlan } from '../hooks/usePublicPlan';
 import { areaFromPath, areaPaths, readerPlanBase } from '../lib/publicPlanAreas';
 import { findPublicEntry } from '../lib/worldEntries';
@@ -38,20 +40,26 @@ function PublicPlanBody({
   area: PlanArea;
   itemId: string | undefined;
 }) {
+  // Where the relationship map puts the card of the person picked (S1-E17-39).
+  const [cardPlace, setCardPlace] = useState<HTMLElement | null>(null);
   return (
     // Boards E35 to E37: the page and a 400 px story card, 48 px apart, from 1024 px.
     <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
       <div className="flex min-w-0 flex-col gap-8">
         <PublicPlanHero plan={plan} storyAddress={`/s/${plan.storySlug}`} />
-        <PublicPlanView
-          plan={plan}
-          area={area}
-          itemId={itemId}
-          base={readerPlanBase(plan.storySlug)}
-          isPreview={false}
-        />
+        <CastCardPlaceContext value={cardPlace}>
+          <PublicPlanView
+            plan={plan}
+            area={area}
+            itemId={itemId}
+            base={readerPlanBase(plan.storySlug)}
+            isPreview={false}
+          />
+        </CastCardPlaceContext>
       </div>
-      <aside className="min-w-0 lg:self-start">
+      {/* It follows down a tall map, so the card is beside the name that was pressed. */}
+      <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+        <div ref={setCardPlace} className="empty:hidden" />
         <PublicPlanStoryCard plan={plan} />
       </aside>
     </div>

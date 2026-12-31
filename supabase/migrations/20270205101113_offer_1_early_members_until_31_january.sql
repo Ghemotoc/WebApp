@@ -159,6 +159,14 @@ where content_kind = 'question'
   and entry_key = 'is-it-free'
   and status = 'published'
   and show_from = date '2027-01-01'
+  -- Changed after the merge, for new databases only (S1-E1-16, Quinn's yes, 31 Dec 2026). A database
+  -- built on 1 January 2027 gives its versions "from today" this same date, and this step moved
+  -- those too, so the questions came out in the wrong order for that one day. The three conditions
+  -- below keep it to the version that faqlegal1 scheduled. The live database ran this file before
+  -- the change and doesn't run it again.
+  and content ->> 'answer' not like '%Premium%'
+  and content ->> 'answer' not like '%12 months%'
+  and content ->> 'answer' not like '%12 luni%'
   and language_code in ('en', 'ro')
   and user_id is null;
 

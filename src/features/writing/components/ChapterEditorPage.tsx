@@ -57,6 +57,7 @@ import { useChapterPublishing } from '../hooks/useChapterPublishing';
 import { useMissingPartsFocus } from '../hooks/useMissingPartsFocus';
 import { useDeviceDraft } from '../hooks/useDeviceDraft';
 import { useFootnoteEditing } from '../hooks/useFootnoteEditing';
+import { WritingLanguageContext } from '@/lib/writing-language';
 import { useMyStories } from '../hooks/useMyStories';
 import { usePlayCast } from '../hooks/usePlayCast';
 import { usePoemAlignment } from '../hooks/usePoemAlignment';
@@ -890,7 +891,8 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
   const heading = useKindHeading(loaded.kind, unit);
   const columns = { chapter, story, heading, loaded, conflict, panels, publishing, unit };
   return (
-    <>
+    // Every box of the page, the dialogs too, carries the story's language (S1-E3-29).
+    <WritingLanguageContext value={story?.languageCode ?? null}>
       <EditorDocumentTitle chapter={chapter} title={loaded.title} heading={heading} />
       <EditorBar
         storySlug={chapter.story.slug}
@@ -930,7 +932,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         story={story}
         unit={unit}
       />
-    </>
+    </WritingLanguageContext>
   );
 }
 

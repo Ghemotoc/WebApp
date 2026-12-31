@@ -203,14 +203,36 @@ describe('handleLandingLink', () => {
         };
       },
     };
-    const response = await handleLandingLink(new Request('https://example.test/ro/c/apps/'), host);
+    const response = await handleLandingLink(
+      new Request('https://example.test/ro/c/partners/'),
+      host,
+    );
     const html = await response.text();
     expect(asked).toEqual(['ro']);
     expect(html).toContain('<html lang="ro">');
-    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/c/apps">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/c/partners">');
     expect(html).toContain(
       '<div id="root"><main><h1>Aplicațiile</h1><p>Pe telefon &lt;azi&gt;.</p></main></div>',
     );
+  });
+
+  it('a page that rests forwards to the home page in the same language, for now (S1-E20-19)', async () => {
+    const host: LandingLinkHost = {
+      fetchIndexHtml: async () => new Response(indexHtml),
+      findPreview: async () => {
+        throw new Error('a page that rests is never read');
+      },
+    };
+    const forwards = [
+      ['/c/apps', '/'],
+      ['/c/apps/', '/'],
+      ['/ro/c/apps?ref=a', '/ro?ref=a'],
+    ];
+    for (const [address, home] of forwards) {
+      const response = await handleLandingLink(new Request(`https://example.test${address}`), host);
+      expect(response.status).toBe(302);
+      expect(response.headers.get('Location')).toBe(home);
+    }
   });
 
   it('a language the page isn’t complete in reads the English words and names the English address', async () => {
@@ -222,13 +244,16 @@ describe('handleLandingLink', () => {
         return { title: 'The apps', description: '', colour: 'plum', isHidden: false };
       },
     };
-    const english = await handleLandingLink(new Request('https://example.test/c/apps'), host);
-    const swedish = await handleLandingLink(new Request('https://example.test/sv/c/apps'), host);
+    const english = await handleLandingLink(new Request('https://example.test/c/partners'), host);
+    const swedish = await handleLandingLink(
+      new Request('https://example.test/sv/c/partners'),
+      host,
+    );
     expect(asked).toEqual(['en', 'sv']);
     expect(await english.text()).toContain('<html lang="en">');
     const swedishHtml = await swedish.text();
     expect(swedishHtml).toContain('<html lang="en">');
-    expect(swedishHtml).toContain('<link rel="canonical" href="https://example.test/c/apps">');
+    expect(swedishHtml).toContain('<link rel="canonical" href="https://example.test/c/partners">');
     expect(swedishHtml).not.toContain('hreflang="sv"');
   });
 
@@ -251,13 +276,13 @@ describe('handleLandingLink', () => {
       'sv',
     );
     const response = await handleLandingLink(
-      new Request('https://example.test/sv/c/apps'),
+      new Request('https://example.test/sv/c/partners'),
       fakeHost(preview),
     );
     const html = await response.text();
     expect(html).toContain('<html lang="sv">');
-    expect(html).toContain('<link rel="canonical" href="https://example.test/sv/c/apps">');
-    expect(html).toContain('hreflang="sv" href="https://example.test/sv/c/apps"');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/sv/c/partners">');
+    expect(html).toContain('hreflang="sv" href="https://example.test/sv/c/partners"');
     expect(html).toContain('<h1>Apparna</h1><p>På mobilen.</p>');
   });
 });

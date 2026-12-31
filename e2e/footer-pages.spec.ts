@@ -5,7 +5,7 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a visitor opens "About the apps" from the footer and reads the page staff write at /c/apps;
+ * - "The apps" rests (S1-E20-19): its address opens the home page and no link leads to it;
  * - "For partners" opens /c/partners, whose last button leads to Contact us;
  * - "About us" (bundle ABOUT-1) opens /c/about through /about, with the brand name filled in and
  *   a last button to Contact us;
@@ -28,18 +28,30 @@ async function openHomeInEnglish(page: Page): Promise<void> {
 }
 
 test.describe('footer pages', () => {
-  // NEWLOOK-2 (boards A01 and A02): the slim footer no longer lists About the apps or For
-  // partners; both pages stay at their addresses.
-  test('About the apps opens at its address', async ({ page }) => {
-    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
-    await page.goto('/c/apps');
-    await expect(page).toHaveURL(/\/c\/apps$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'The apps' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Start reading' })).toHaveAttribute(
-      'href',
-      '/discover',
-    );
-  });
+  // S1-E20-19: the page rests until the apps can be downloaded (src/lib/restingPages.ts).
+  for (const [address, home] of [
+    ['/c/apps', '/'],
+    ['/ro/c/apps', '/ro'],
+  ] as const) {
+    test(`an old link to ${address} opens the home page, and no footer link leads there`, async ({
+      page,
+      request,
+    }) => {
+      // Step 1: the forward is for now, not for good, because the page comes back.
+      const answer = await request.get(address, { maxRedirects: 0 });
+      expect(answer.status()).toBe(302);
+      expect(answer.headers().location).toBe(home);
+      // Step 2: a visitor lands on the home page, not on an error.
+      await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+      await page.goto(address);
+      await expect(page).toHaveURL(new URL(home, page.url()).href);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      // Step 3: the footer has its other links, and none to the resting page.
+      const footer = page.getByRole('contentinfo');
+      await expect(footer.locator('a[href$="/c/partners"]')).toBeVisible();
+      await expect(page.locator('a[href*="/c/apps"]')).toHaveCount(0);
+    });
+  }
 
   test('For partners opens at its address and ends with a button to Contact us', async ({
     page,
@@ -150,7 +162,7 @@ test.describe('footer pages', () => {
     }
   }
 
-  for (const view of everyView(['/c/apps', '/c/partners', '/c/about'])) {
+  for (const view of everyView(['/c/partners', '/c/about'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {

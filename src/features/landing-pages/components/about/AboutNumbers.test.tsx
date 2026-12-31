@@ -1,6 +1,6 @@
 /**
  * Tests for the live numbers at the end of the About us page (S1-E5-15): the six cards and their
- * order, five cards without a gap when no country has 5 members, nothing at all when the numbers
+ * order, a 0 and a country list without a country leave no card and no gap (S1-E5-47), nothing at all when the numbers
  * can't be read, and a count that a screen reader and a reader with less motion never notice.
  * Calls: AboutNumbers with useAboutNumbers mocked, and fetchAboutNumbers with a small stand-in
  * for the database.
@@ -125,6 +125,31 @@ describe('the numbers of the About us page', () => {
     expect(widths).toEqual([6, 6, 3, 3, 6]);
   });
 
+  it('leaves out the card of a 0 and shows the others', () => {
+    vi.mocked(useAboutNumbers).mockReturnValue({ ...numbers, countries: [], memberWorks: 0 });
+    renderWithProviders(<AboutNumbers language="en" />, 'en');
+    expect(cards().map((card) => card.textContent)).toEqual([
+      expect.stringContaining('312 members'),
+      expect.stringContaining('131 languages to read'),
+      expect.stringContaining('9,700 classic authors'),
+      expect.stringContaining('24,150 classic works, free to read'),
+    ]);
+    expect(screen.queryByText(/works by members/)).not.toBeInTheDocument();
+  });
+
+  it('leaves the section out with fewer than three cards', () => {
+    const almostEmpty = {
+      ...numbers,
+      countries: [],
+      memberWorks: 0,
+      languages: 0,
+      classicAuthors: 0,
+    };
+    vi.mocked(useAboutNumbers).mockReturnValue(almostEmpty);
+    renderWithProviders(<AboutNumbers language="en" />, 'en');
+    expect(screen.queryByRole('region')).not.toBeInTheDocument();
+  });
+
   it('leaves the section out when there are no numbers to show', () => {
     vi.mocked(useAboutNumbers).mockReturnValue(null);
     renderWithProviders(<AboutNumbers language="en" />, 'en');
@@ -177,9 +202,14 @@ describe('reading the numbers', () => {
     await expect(fetchAboutNumbers(client)).resolves.toBeNull();
   });
 
-  it('refuses a 0 and an answer it does not know', async () => {
-    const zero = databaseWith({ data: { ...databaseAnswer, members: 0 }, error: null });
-    await expect(fetchAboutNumbers(zero)).rejects.toThrow();
+  it('takes a 0, because the page leaves its card out', async () => {
+    const client = databaseWith({ data: { ...databaseAnswer, member_works: 0 }, error: null });
+    await expect(fetchAboutNumbers(client)).resolves.toEqual({ ...numbers, memberWorks: 0 });
+  });
+
+  it('refuses a number below 0 and an answer it does not know', async () => {
+    const below = databaseWith({ data: { ...databaseAnswer, members: -1 }, error: null });
+    await expect(fetchAboutNumbers(below)).rejects.toThrow();
     const failed = databaseWith({ data: null, error: { message: 'No connection' } });
     await expect(fetchAboutNumbers(failed)).rejects.toThrow('No connection');
   });

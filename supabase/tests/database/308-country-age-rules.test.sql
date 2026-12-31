@@ -37,7 +37,7 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 update public.feature_flags set is_enabled = false where key in ('adults_only', 'invite_only');
 update public.feature_flags set is_enabled = true where key = 'parental_consent';
 -- The kid is 14 by the year alone, wherever the test runs in the year.
-update public.profiles set birth_year = extract(year from now())::integer - 15, birth_month = null
+update public.profiles set birth_year = extract(year from public.romania_today())::integer - 15, birth_month = null
   where id = '00000000-0000-4000-8000-000000000004';
 
 /* ---------- 1. The rules ---------- */
@@ -50,15 +50,15 @@ select is((public.age_rule_for('CA', 'ON')).parental_consent_below, 13::smallint
   'a region without its own rule follows the country (Canada: 13)');
 select is((public.age_rule_for('JP', '')).country_code, 'ZZ',
   'an unlisted country gets the strictest default');
-select is(array[public.age_rule_outcome(extract(year from now())::integer - 15, null, 'GB', ''),
-                public.age_rule_outcome(extract(year from now())::integer - 15, null, 'CA', 'QC'),
-                public.age_rule_outcome(extract(year from now())::integer - 15, null, 'RO', ''),
-                public.age_rule_outcome(extract(year from now())::integer - 15, null, 'AU', '')],
+select is(array[public.age_rule_outcome(extract(year from public.romania_today())::integer - 15, null, 'GB', ''),
+                public.age_rule_outcome(extract(year from public.romania_today())::integer - 15, null, 'CA', 'QC'),
+                public.age_rule_outcome(extract(year from public.romania_today())::integer - 15, null, 'RO', ''),
+                public.age_rule_outcome(extract(year from public.romania_today())::integer - 15, null, 'AU', '')],
   array['ok', 'ok', 'consent_needed', 'blocked'],
   'a 14-year-old: fine in the UK and Quebec, needs a parent in Romania, blocked in Australia');
-select ok(public.birth_year_needs_month_where(extract(year from now())::integer - 14, current_date, 'CA', 'QC'),
+select ok(public.birth_year_needs_month_where(extract(year from public.romania_today())::integer - 14, public.romania_today(), 'CA', 'QC'),
   'born 14 years ago: the month matters in Quebec (14)');
-select ok(not public.birth_year_needs_month_where(extract(year from now())::integer - 14, current_date, 'RO', ''),
+select ok(not public.birth_year_needs_month_where(extract(year from public.romania_today())::integer - 14, public.romania_today(), 'RO', ''),
   'and not in Romania, whose ages are 13 and 16');
 
 /* ---------- 2. Sign-up ---------- */
@@ -70,9 +70,9 @@ select is(public.sign_up_country('{"country": "ZZ"}'::jsonb) ->> 'country', null
 select is(public.sign_up_country('{"country": "RO", "legal_region": "B"}'::jsonb) ->> 'region', '',
   'a region without its own rule is not kept');
 update public.markets set status = 'open' where country_code in ('AU', 'GB');
-select is(public.sign_up_market_outcome('AU', extract(year from now())::integer - 15, null, ''),
+select is(public.sign_up_market_outcome('AU', extract(year from public.romania_today())::integer - 15, null, ''),
   'under_market_age', 'Australia refuses a 14-year-old at sign-up');
-select is(public.sign_up_market_outcome('GB', extract(year from now())::integer - 15, null, ''),
+select is(public.sign_up_market_outcome('GB', extract(year from public.romania_today())::integer - 15, null, ''),
   'ok', 'the UK takes them');
 
 /* ---------- 3. Who may read and write the rules ---------- */
