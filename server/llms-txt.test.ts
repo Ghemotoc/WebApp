@@ -164,6 +164,18 @@ describe('handleLlmsTxt', () => {
     expect(text).toContain('- 12 public-domain classics');
   });
 
+  it('leaves out a page that rests (S1-E20-19)', async () => {
+    const host = hostWith();
+    const response = await handleLlmsTxt(new Request('https://example.test/llms.txt'), {
+      ...host,
+      callFunction: async (name, body) =>
+        name === 'llms_landing_slugs' ? ['apps', 'write'] : host.callFunction(name, body),
+    });
+    const text = await response.text();
+    expect(text).toContain('https://example.test/c/write');
+    expect(text).not.toContain('/c/apps');
+  });
+
   it('still answers, with the facts and main pages, when the database can’t be reached', async () => {
     const response = await handleLlmsTxt(
       new Request('https://example.test/llms.txt'),

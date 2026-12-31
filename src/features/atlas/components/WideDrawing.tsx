@@ -1,7 +1,7 @@
 /**
- * WideDrawing: the tinted box round a drawing that can be wider than the page, such as the
- * relationship map and the family tree (stories S1-E17-15 and S1-E17-16; the buttons
- * S1-E17-38).
+ * WideDrawing: the tinted box round a drawing that can be wider than the page, the family
+ * tree (story S1-E17-16; the buttons S1-E17-38). The relationship map had it too until S1-E17-39,
+ * whose map always fits its box.
  *
  * The drawing scrolls sideways inside the box, so the page itself never does. No scrollbar shows on
  * the site (Robert, 23 Nov 2026), so a wide drawing looked cut off and a mouse could not move it
@@ -9,7 +9,7 @@
  * Next stand above it: the same two buttons as a row of covers. They show on phones too, because a
  * drawing has no half cover at its edge that says there is more. The box can also be focused and
  * scrolled with the arrow keys.
- * Who uses it: RelationshipMap and FamilyTreeDrawing. What it calls: useShelfScroll and ShelfArrow.
+ * Who uses it: FamilyTreeDrawing. What it calls: useShelfScroll and ShelfArrow.
  */
 import type { ReactNode, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';

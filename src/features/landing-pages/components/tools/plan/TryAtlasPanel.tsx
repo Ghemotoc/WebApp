@@ -40,7 +40,7 @@ export default function TryAtlasPanel({ block, language, open }: TryAtlasPanelPr
     );
   }
   if (open === 1) {
-    return <AtlasMapSample sampleKey={block.id} people={words('people')} ties={words('ties')} />;
+    return <AtlasMapSample people={words('people')} ties={words('ties')} />;
   }
   if (open === 2) {
     return (
