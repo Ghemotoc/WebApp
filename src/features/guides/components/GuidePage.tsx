@@ -142,7 +142,7 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
             language={guide.languageCode}
           />
         </article>
-        <GuideTryIt tryIt={content.tryIt} guideKey={guide.entryKey} />
+        <GuideTryIt tryIt={content.tryIt} guideKey={guide.entryKey} language={guide.languageCode} />
         <NextGuides guides={nextGuidesFor(guide, state.guides)} state={state} />
         <GuideJoinBand guideKey={guide.entryKey} />
       </div>
