@@ -4,7 +4,7 @@
  *
  * Top to bottom: the map with its chips (S1-E17-39; "Category colours" under it, where the writer
  * picks each category's colour, saved on the story), then
- * "Relationships" with the count and every relationship in words (each with Delete, which offers
+ * "Relationships" with the count and every relationship in words (each with Change, S1-E17-41, and Delete, which offers
  * "Removed. Undo" for 8 seconds, "Keep private" and "Readers see it from", story 6.14). The
  * list always holds every relationship, whatever is picked on the map. "Add a relationship" is the page's
  * heading button, which opens a dialog (boards E24 and E25, NEWLOOK-8b); the form no longer sits
@@ -35,7 +35,7 @@ export interface ConnectionsMapViewProps {
 /** "Relationships": the count, then every relationship in words. */
 function RelationshipsSection({ slug, cast, words }: Omit<ConnectionsMapViewProps, 'addressOf'>) {
   const { t } = useAtlasTranslation();
-  const { unrelate } = useRelationshipChangers(slug);
+  const { change, unrelate } = useRelationshipChangers(slug);
   return (
     // Each section opens with a hairline and 24 px above its heading (board E25's .fgroup).
     <section
@@ -52,10 +52,12 @@ function RelationshipsSection({ slug, cast, words }: Omit<ConnectionsMapViewProp
         {t('connections.list.count', { count: cast.relationships.length })}
       </p>
       <RelationshipList
+        cast={cast}
         relationships={cast.relationships}
         words={words}
         colours={cast.relationshipColours}
         showsSeriesLabels={cast.series !== null}
+        onChange={change}
         onDelete={unrelate}
         extra={(relationship, sentence) => (
           <ItemVisibilityControls

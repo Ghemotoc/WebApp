@@ -427,6 +427,10 @@
     <string name="atlas__connections__add__firstStandIn">the first character</string>
     <string name="atlas__connections__add__secondStandIn">the other character</string>
     <string name="atlas__connections__add__open">Add a relationship</string>
+    <string name="atlas__connections__change__open">Change</string>
+    <string name="atlas__connections__change__heading">Change a relationship</string>
+    <string name="atlas__connections__change__save">Save</string>
+    <string name="atlas__connections__change__changedUndo">Relationship changed.</string>
     <string name="atlas__connections__list__heading">Relationships</string>
     <string name="atlas__connections__list__sheetHeading">Relationships</string>
     <string name="atlas__connections__list__none">No relationships yet.</string>
