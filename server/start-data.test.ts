@@ -219,6 +219,9 @@ describe('the answers the server sends along', () => {
         new Request(`https://site.example${path}`, { headers: { 'Accept-Language': accepted } }),
       );
     expect(languageOf('/ro/help', 'en-GB')).toBe('ro');
+    // A page with one address takes the language the server kept in the query (S1-E18-44).
+    expect(languageOf('/classics?lang=sv&open-in=sv', 'en-GB')).toBe('sv');
+    expect(languageOf('/classics?lang=sv', 'en-GB')).toBe('en');
     expect(languageOf('/help', 'ro-RO,ro;q=0.9,en;q=0.8')).toBe('ro');
     expect(languageOf('/help', 'fr-FR,en;q=0.8')).toBe('fr');
     expect(languageOf('/', 'no, en;q=0.8')).toBe('nb');
