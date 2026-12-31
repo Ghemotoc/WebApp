@@ -16,7 +16,7 @@ import { entriesOf } from '../lib/entries';
 import { tintClassOf } from '../lib/tints';
 
 /** Both headings, in the product pages' sizes. */
-const headingClass = 'm-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display';
+const headingClass = 'm-0 type-h2 text-ink-heading sm:type-title lg:type-display';
 
 /** What each block needs. */
 interface TermBlockProps {

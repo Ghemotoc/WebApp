@@ -44,7 +44,7 @@ function PromptsHeader() {
     <header className="flex flex-col gap-3">
       <Breadcrumb label={tCommon('website.help.breadcrumb')} steps={steps} />
       <h1 className="page-title m-0">{t('promptsPage.pageTitle')}</h1>
-      <p className="m-0 type-long text-balance min-[600px]:type-lead">{t('promptsPage.intro')}</p>
+      <p className="m-0 type-long min-[600px]:type-lead">{t('promptsPage.intro')}</p>
     </header>
   );
 }
