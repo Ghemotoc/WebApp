@@ -98,7 +98,7 @@
     "label": "Comentarii la paragraful {{number}}",
     "earlierLabel": "Comentarii la o versiune mai veche",
     "loading": "Se încarcă comentariile…",
-    "emptyTitle": "Încă niciun comentariu la acest paragraf",
+    "emptyTitle": "Încă nicio notă la acest paragraf",
     "earlierTitle_one": "{{count}} comentariu la o versiune mai veche",
     "earlierTitle_few": "{{count}} comentarii la o versiune mai veche",
     "earlierTitle_other": "{{count}} de comentarii la o versiune mai veche",

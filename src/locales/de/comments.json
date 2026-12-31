@@ -98,7 +98,7 @@
     "label": "Kommentare zu Absatz {{number}}",
     "earlierLabel": "Kommentare zu einer früheren Fassung",
     "loading": "Kommentare werden geladen …",
-    "emptyTitle": "Noch keine Kommentare zu diesem Absatz",
+    "emptyTitle": "Noch keine Anmerkungen zu diesem Absatz",
     "earlierTitle_one": "{{count}} Kommentar zu einer früheren Fassung",
     "earlierTitle_few": "{{count}} Kommentare zu einer früheren Fassung",
     "earlierTitle_other": "{{count}} Kommentare zu einer früheren Fassung",

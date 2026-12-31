@@ -29,7 +29,7 @@ sealed interface AppRoute {
      */
     val isFullScreen: Boolean
         get() = when (this) {
-            is Chapter, is Chat, is Thread, is Guide, is ChapterEditor -> true
+            is Chapter, is ChapterComments, is Chat, is Thread, is Guide, is ChapterEditor -> true
             else -> this in formRoutes
         }
 
@@ -52,6 +52,11 @@ sealed interface AppRoute {
     /** One chapter in the reader. @property storySlug the story; @property chapterCode the chapter's code. */
     data class Chapter(val storySlug: String, val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER/$storySlug/$chapterCode"
+    }
+
+    /** A chapter's comments. @property commentId the comment to open at, or null for the top. */
+    data class ChapterComments(val storySlug: String, val chapterCode: String, val commentId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(CHAPTER_COMMENTS, storySlug, chapterCode, commentId).joinToString("/")
     }
 
     /** A writer's public profile. @property handle the writer's username, never their user ID. */
@@ -314,6 +319,7 @@ sealed interface AppRoute {
         private const val TOGETHER = "together"
         private const val FORUM_SEARCH = "forum-search"
         private const val FORUM = "forum"
+        private const val CHAPTER_COMMENTS = "chapter-comments"
         private const val THREAD = "thread"
         private const val SPACES = "spaces"
         private const val SPACE_SEARCH = "space-search"
@@ -374,6 +380,7 @@ sealed interface AppRoute {
                 values.isEmpty() -> plainRoutes[kind]
                 values.size == 1 -> routeWithOnePart(kind, values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
+                kind == CHAPTER_COMMENTS && values.size in 2..3 -> ChapterComments(values[0], values[1], values.getOrNull(2))
                 kind == THREAD && values.size == 2 -> thread(values[0], values[1])
                 kind == ATLAS && values.size in 2..3 -> atlasPage(values)
                 kind == STORY_WORLD && values.size == 2 -> StoryWorld(storySlug = values[0], itemId = values[1])

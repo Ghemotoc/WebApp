@@ -491,6 +491,14 @@ object GhemotocSize {
     val pickerWheels: Dp
         @Composable get() = 216.dp
 
+    /** The notes and comments beside a chapter on a wide tablet. */
+    val sidePanel: Dp
+        @Composable get() = 320.dp
+
+    /** The dot at each end of selected words; the finger still has 48. */
+    val selectionHandle: Dp
+        @Composable get() = 16.dp
+
     /** The open menu at the left of a tablet. */
     val menu: Dp
         @Composable get() = 240.dp

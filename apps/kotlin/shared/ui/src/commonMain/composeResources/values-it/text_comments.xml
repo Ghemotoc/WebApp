@@ -103,7 +103,7 @@
     <string name="comments__paragraph__label">Commenti al paragrafo %1$s</string>
     <string name="comments__paragraph__earlierLabel">Commenti a una versione precedente</string>
     <string name="comments__paragraph__loading">Caricamento dei commenti…</string>
-    <string name="comments__paragraph__emptyTitle">Nessun commento a questo paragrafo per ora</string>
+    <string name="comments__paragraph__emptyTitle">Nessuna nota a questo paragrafo per ora</string>
     <string name="comments__paragraph__earlierNote">Da allora questi paragrafi sono stati cambiati.</string>
     <string name="comments__paragraph__close">Chiudi</string>
     <string name="comments__paragraph__notesTitleLoading">Note</string>

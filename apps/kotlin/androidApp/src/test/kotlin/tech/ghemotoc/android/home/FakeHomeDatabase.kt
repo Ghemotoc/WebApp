@@ -38,9 +38,13 @@ class FakeHomeDatabase(
     /** The languages asked for, by list kind. */
     val languages = mutableMapOf<String, String?>()
 
+    /** What came with the last question, by name. */
+    val sent = mutableMapOf<String, JsonObject?>()
+
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
         val kind = args?.get("list_kind")?.jsonPrimitive?.contentOrNull ?: name
         asked.add(kind)
+        sent[kind] = args
         languages[kind] = args?.get("language")?.jsonPrimitive?.contentOrNull
         problems[kind]?.let { return DataResult.Failure(it) }
         return DataResult.Success(DataJson.decodeFromString(result, answers.getValue(kind)))

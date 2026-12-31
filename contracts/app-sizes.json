@@ -594,6 +594,14 @@
       "value": 216,
       "use": "Apple's wheels for a time."
     },
+    "sidePanel": {
+      "value": 320,
+      "use": "The notes and comments beside a chapter on a wide tablet."
+    },
+    "selectionHandle": {
+      "value": 16,
+      "use": "The dot at each end of selected words; the finger still has 48."
+    },
     "menu": {
       "value": 240,
       "use": "The open menu at the left of a tablet."
