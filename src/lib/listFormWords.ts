@@ -84,6 +84,25 @@ function withColon(name: string, words: string, language: string): string {
   return `${name}${language.startsWith('fr') ? FRENCH_COLON : ':'} ${words}`;
 }
 
+/**
+ * Whether a genre's name already says its form, so the form's words would repeat it: "Ghost stories"
+ * needs no "stories and novels" after it (S1-E5-48). A name says it when one of its
+ * words ends with one of the form's nouns, because Swedish, Norwegian, Danish and German join
+ * words: "Kärleksdikter" ends with "dikter".
+ *
+ * @param name - the genre's name in the page's language, or null for no genre
+ * @param form - the form its stories take
+ * @param language - the page's language
+ * @returns true when the form's words should stay away
+ */
+function saysItsForm(name: string | null, form: ListPageForm, language: string): boolean {
+  if (name === null || form === 'any') return false;
+  const nouns = listPageWordsIn(language).formNouns[form].split(', ');
+  // The words of the name: letters only, so "l’école" and "Science-Fiction" fall apart.
+  const nameWords = name.toLocaleLowerCase(language).split(/[^\p{L}]+/u);
+  return nameWords.some((word) => nouns.some((noun) => word.endsWith(noun)));
+}
+
 /** A list page, as its search name needs it. */
 export interface NamedListPage {
   /** The page's name as its screen shows it ("Romance"). */
@@ -100,6 +119,7 @@ export interface NamedListPage {
  * @param page - the page's name, form and genre
  * @param language - the page's language
  * @returns "Romance: stories and novels", "Sonnets: poems and examples"; the name alone for "any"
+ *   and for a genre whose name says its form ("Ghost stories")
  */
 export function listSearchName(page: NamedListPage, language: string): string {
   const { name, form, genreSlug } = page;
@@ -107,6 +127,10 @@ export function listSearchName(page: NamedListPage, language: string): string {
   const words = listPageWordsIn(language);
   const genreWords: Record<string, string | undefined> = words.genreTitleWords;
   const ownWords = genreSlug === null ? undefined : genreWords[genreSlug];
+  // Only a genre's name can repeat its form; the category "Poetry: poems and verse" is on purpose.
+  if (ownWords === undefined && genreSlug !== null && saysItsForm(name, form, language)) {
+    return name;
+  }
   return withColon(name, ownWords ?? words.formWordsShort[form], language);
 }
 
@@ -153,7 +177,8 @@ export function savedSearchHeading(labels: SavedSearchLabels): string {
  * "romance novels" should find the page): in English the words people type, mood first, then
  * the genre and the form's short words ("Sad poems and verse", "Sad romance stories and
  * novels"); in every other language the form's words, then the labels ("Poezii și versuri:
- * Trist"), because there an adjective would have to agree with its noun (S1-E18-02).
+ * Trist"), because there an adjective would have to agree with its noun (S1-E18-02). When the genre's name
+ * already says the form, the form's words stay away: "Scary short stories", "Povești cu fantome".
  *
  * @param labels - the page's labels
  * @param language - the page's language
@@ -164,7 +189,9 @@ export function savedSearchName(labels: SavedSearchLabels, language: string): st
   const named = [labels.genreName, labels.moodName].filter(
     (label): label is string => label !== null && label !== '',
   );
+  const isFormSaid = saysItsForm(labels.genreName, labels.form, language);
   if (!language.startsWith('en')) {
+    if (isFormSaid) return named.join(', ');
     const capitalised = formWords.charAt(0).toUpperCase() + formWords.slice(1);
     return named.length === 0 ? capitalised : withColon(capitalised, named.join(', '), language);
   }
@@ -174,5 +201,5 @@ export function savedSearchName(labels: SavedSearchLabels, language: string): st
   );
   if (firstLabel === undefined) return formWords.charAt(0).toUpperCase() + formWords.slice(1);
   const rest = otherLabels.map((label) => label.toLowerCase());
-  return [firstLabel, ...rest, formWords].join(' ');
+  return [firstLabel, ...rest, ...(isFormSaid ? [] : [formWords])].join(' ');
 }
