@@ -1,6 +1,6 @@
 # Aviso de privacidade
 
-**Versão 1.5, 29 de dezembro de 2026. Ainda não foi revisada por um advogado.**
+**Versão 1.5, 31 de dezembro de 2026. Ainda não foi revisada por um advogado.**
 
 ## Em resumo
 

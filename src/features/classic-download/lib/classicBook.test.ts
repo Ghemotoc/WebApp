@@ -68,4 +68,14 @@ describe('classicFileName', () => {
   it('cuts a very long title', () => {
     expect(classicFileName('a'.repeat(300), null, 'pdf')).toBe(`${'a'.repeat(100)}.pdf`);
   });
+
+  it('cuts a long Chinese title at 200 bytes, because a letter takes 3', () => {
+    expect(classicFileName('書'.repeat(99), null, 'epub')).toBe(`${'書'.repeat(66)}.epub`);
+  });
+
+  it('keeps a Bengali letter and its vowel sign together where it cuts', () => {
+    // "ক" takes 3 bytes and "কি" 6, so 32 of them make 195. The next "ক" alone would still fit
+    // (198 bytes), but without its vowel sign it would be another letter.
+    expect(classicFileName(`ক${'কি'.repeat(60)}`, null, 'pdf')).toBe(`ক${'কি'.repeat(32)}.pdf`);
+  });
 });

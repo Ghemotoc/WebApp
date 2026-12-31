@@ -42,8 +42,6 @@ export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
   'authorPages',
   'canva',
-  // The apps get the same downloads with S1-E16-32, which moves this file to the app list.
-  'classicDownload',
   'design',
   'email',
   'footerPages',
@@ -51,6 +49,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'llms',
   'pageHeads',
   'pageNumbers',
+  // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).
+  'promptBox',
   'searchPages',
   'seo',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
@@ -94,6 +94,7 @@ export const appFiles: readonly string[] = [
   'chapterEndAbout',
   'classCompetitions',
   'classPoints',
+  'classicDownload',
   'comments',
   'common',
   'contact',

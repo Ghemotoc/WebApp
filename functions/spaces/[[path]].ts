@@ -49,7 +49,11 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     const list = withPageSearchOverride(
       context.request,
       settings,
-      handleAppPage(context.request, { fetchIndexHtml }),
+      handleAppPage(context.request, {
+        fetchIndexHtml,
+        // The languages a link may ask its preview for.
+        findOpenLanguages: () => openLanguagesOf(settings),
+      }),
     );
     return withSecurityHeaders(await intoPage(list), context.env.VITE_SUPABASE_URL ?? '');
   }

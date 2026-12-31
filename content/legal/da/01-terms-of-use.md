@@ -1,6 +1,6 @@
 # Vilkår
 
-**Version 1.3, 29. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
+**Version 1.3, 31. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
 
 ## Kort fortalt
 

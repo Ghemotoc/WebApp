@@ -1,6 +1,6 @@
 # Termos de uso
 
-**Versão 1.3, 29 de dezembro de 2026. Ainda não foi revisada por um advogado.**
+**Versão 1.3, 31 de dezembro de 2026. Ainda não foi revisada por um advogado.**
 
 ## Em resumo
 

@@ -7,10 +7,13 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages';
+import type { OpenLanguagesHost } from './app-page-language';
+import { handleAppPage } from './app-page-head';
 import { handleJoinPage, joinPageWords } from './join-head';
 import { handleSharedLink, type LinkPreview } from './link-preview';
 import { previewLanguageFor } from './preview-language';
 import { handleProfilePage } from './profile-head';
+import { handleSearchPage } from './search-page-head';
 import { handleSeriesPage } from './series-head';
 import { handleSpacePage } from './space-head';
 
@@ -70,6 +73,39 @@ async function openStory(query: string, preview: LinkPreview = story, host = eve
   );
   return response.text();
 }
+
+describe('pages with one address for every language (S1-E18-40)', () => {
+  const open = async (path: string, host: OpenLanguagesHost = everyLanguageOpen) => {
+    const request = new Request(`https://example.com${path}`);
+    const pages = { ...host, fetchIndexHtml };
+    const answer = path.startsWith('/search')
+      ? handleSearchPage(request, pages)
+      : handleAppPage(request, pages);
+    return (await answer).text();
+  };
+
+  it('classics, the list of spaces and search follow the language of the link', async () => {
+    for (const path of ['/classics', '/spaces', '/search']) {
+      const english = meta(await open(path), 'og:title');
+      const titles = new Set([english]);
+      for (const language of interfaceLanguages.filter((code) => code !== 'en')) {
+        const html = await open(`${path}?lang=${language}`);
+        titles.add(meta(html, 'og:title'));
+        expect(html).toContain(`<html lang="${language}">`);
+        expect(meta(html, 'og:url')).toBe(`https://example.com${path}?lang=${language}`);
+        // Search engines still list one address.
+        expect(html).toContain(`<link rel="canonical" href="https://example.com${path}">`);
+      }
+      // Two languages may share a word; most must differ from English.
+      expect(titles.size, path).toBeGreaterThan(5);
+    }
+  });
+
+  it('stays in English for a closed language', async () => {
+    const closed = { findOpenLanguages: async () => ['en', 'ro'] as const };
+    expect(await open('/classics?lang=sv', closed)).toContain('<html lang="en">');
+  });
+});
 
 describe('previewLanguageFor', () => {
   const url = (query: string) => new URL(`https://example.com/s/a${query}`);

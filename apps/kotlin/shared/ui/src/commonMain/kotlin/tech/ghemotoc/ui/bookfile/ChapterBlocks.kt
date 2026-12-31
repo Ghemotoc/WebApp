@@ -1,0 +1,103 @@
+/*
+ * Turns a chapter's stored text into the pieces a book file draws (S1-E16-32; Kotlin port of the
+ * website's src/lib/book-file/chapterToBlocks.ts): paragraphs, headings, quotes, lists, scene
+ * breaks, a poem's stanzas, a play's speeches and directions, and the footnotes.
+ *
+ * It reads the text with the reader's own code, so the file says what the screen says. A picture
+ * leaves its description in italics, because the rights of a picture inside a classic aren't always
+ * clear (Laura, LEGAL, 26 Dec 2026), and a music or video card is left out.
+ * Who calls it: planBookFile().
+ * What it calls next: chapterParts(), playParts() and poemParts() in ui/reader/.
+ */
+package tech.ghemotoc.ui.bookfile
+
+import tech.ghemotoc.ui.reader.ChapterPart
+import tech.ghemotoc.ui.reader.LayoutRow
+import tech.ghemotoc.ui.reader.PlayPart
+import tech.ghemotoc.ui.reader.PoemPart
+import tech.ghemotoc.ui.reader.TextRun
+import tech.ghemotoc.ui.reader.chapterParts
+import tech.ghemotoc.ui.reader.playParts
+import tech.ghemotoc.ui.reader.poemParts
+
+/** A new line inside words is only a space, as on a web page. */
+private val newLineInWords = Regex("""\s*\n\s*""")
+
+/** A chapter's text as pieces, in reading order, with the footnotes last. */
+internal fun chapterBlocks(chapter: BookChapterSource): List<BookBlock> = ChapterBlockMaker().blocksOf(chapter)
+
+/** Makes the pieces of one chapter and keeps its footnotes for the end. */
+private class ChapterBlockMaker {
+    private val notes = mutableMapOf<Int, String>()
+
+    fun blocksOf(chapter: BookChapterSource): List<BookBlock> {
+        // Step 1: each piece by its layout's rules.
+        val parts = chapterParts(chapter.markdown)
+        val blocks = when (chapter.layout) {
+            BookLayout.PROSE -> parts.mapNotNull(::proseBlock)
+            BookLayout.PLAY -> playBlocks(parts)
+            BookLayout.POEM -> poemBlocks(parts, chapter.isCentredPoem)
+        }
+        // Step 2: the notes the pieces mentioned, by their numbers.
+        if (notes.isEmpty()) return blocks
+        return blocks + BookBlock.Notes(notes.entries.sortedBy { it.key }.map { it.value })
+    }
+
+    /** One piece by the prose rules, or null when nothing of it is left. */
+    private fun proseBlock(part: ChapterPart): BookBlock? = when (part) {
+        is ChapterPart.Paragraph -> paragraph(runsOf(part.runs))
+        is ChapterPart.Heading -> heading(part, isCentred = false)
+        is ChapterPart.Quote -> BookBlock.Quote(part.parts.mapNotNull(::proseBlock))
+        is ChapterPart.ItemList -> BookBlock.ItemList(part.firstNumber, part.items.map { it.mapNotNull(::proseBlock) })
+        ChapterPart.SceneBreak -> BookBlock.SceneBreak
+        is ChapterPart.Picture -> paragraph(listOf(BookRun(part.description, isItalic = true)))
+        is ChapterPart.Card -> null
+        // The rows of a guide or a recipe: such a classic has no download (mayHaveDownload).
+        is LayoutRow -> null
+    }
+
+    private fun paragraph(runs: List<BookRun>): BookBlock? =
+        if (runs.any { it.text.isNotBlank() }) BookBlock.Paragraph(runs) else null
+
+    private fun heading(part: ChapterPart.Heading, isCentred: Boolean) =
+        BookBlock.Heading(part.level, isCentred, runsOf(part.runs))
+
+    /** A play: acts and scenes in the middle, speeches and directions. */
+    private fun playBlocks(parts: List<ChapterPart>): List<BookBlock> =
+        playParts(parts).mapIndexedNotNull { index, part ->
+            when (part) {
+                is PlayPart.Speech -> BookBlock.Speech(part.name, runsOf(part.line))
+                is PlayPart.Direction -> {
+                    // A direction right after a heading sets the scene. Its italics are the file's own look.
+                    val setsScene = parts.getOrNull(index - 1) is ChapterPart.Heading
+                    BookBlock.Direction(setsScene, runsOf(part.runs).map { it.copy(isItalic = false) })
+                }
+                is PlayPart.Other -> centredHeadingOrProse(part.part)
+            }
+        }
+
+    /** A poem: stanzas line by line, and its titles. */
+    private fun poemBlocks(parts: List<ChapterPart>, isCentred: Boolean): List<BookBlock> =
+        poemParts(parts, isCentred, hasLineNumbers = false).mapNotNull { part ->
+            when (part) {
+                is PoemPart.Stanza ->
+                    BookBlock.Stanza(isCentred, part.lines.map { BookPoemLine(it.indentSteps, runsOf(it.runs)) })
+                is PoemPart.Other -> if (isCentred) centredHeadingOrProse(part.part) else proseBlock(part.part)
+            }
+        }
+
+    private fun centredHeadingOrProse(part: ChapterPart): BookBlock? =
+        if (part is ChapterPart.Heading) heading(part, isCentred = true) else proseBlock(part)
+
+    /** The reader's runs as the file's; a footnote leaves its number here and its words for the end. */
+    private fun runsOf(runs: List<TextRun>): List<BookRun> = runs.map { run ->
+        when (run) {
+            is TextRun.Words -> BookRun(run.text.replace(newLineInWords, " "), run.isBold, run.isItalic, run.link)
+            TextRun.LineBreak -> BookRun("\n")
+            is TextRun.Footnote -> {
+                notes[run.number] = run.note
+                BookRun(run.number.toString(), noteNumber = run.number)
+            }
+        }
+    }.filter { it.text.isNotEmpty() }
+}

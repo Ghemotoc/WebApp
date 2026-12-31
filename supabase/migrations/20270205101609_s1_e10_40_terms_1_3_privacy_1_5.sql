@@ -20,7 +20,7 @@
  *
  * How: the output of scripts/build-legal-migration.ts, from content/legal/ and its language folders;
  * brand values are {{tokens}} the Legal centre fills in from src/config/brand.ts. Do not edit the
- * texts by hand. One thing differs from the output: a version counts from the start of 29 December
+ * texts by hand. One thing differs from the output: a version counts from the start of 31 December
  * 2026, or from an hour ago on a database that runs this earlier: a version with a later time is not
  * shown yet.
  * Who runs it: Supabase's GitHub integration when main changes. Who reads the result: the Legal
@@ -498,7 +498,7 @@ Swedish law governs these terms. Wherever you live, in the EU or elsewhere, you 
 
 If a court finds part of these terms invalid, the rest still applies. If we don’t enforce a term right away, we can still enforce it later.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -973,7 +973,7 @@ Acești termeni sunt guvernați de legea suedeză. Oriunde locuiești, în UE sa
 
 Dacă o instanță găsește nevalidă o parte din acești termeni, restul se aplică în continuare. Dacă nu aplicăm imediat o prevedere, o putem aplica mai târziu.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -1448,7 +1448,7 @@ Svensk lag gäller för de här villkoren. Var du än bor, i eller utanför EU, 
 
 Om en domstol anser att en del av de här villkoren är ogiltig gäller resten ändå. Om vi inte kräver att ett villkor följs direkt kan vi ändå göra det senare.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -1923,7 +1923,7 @@ Svensk lov gjelder for disse vilkårene. Uansett hvor du bor, i EU eller andre s
 
 Hvis en domstol mener at en del av disse vilkårene er ugyldig, gjelder resten likevel. Hvis vi ikke håndhever et vilkår med en gang, kan vi fortsatt håndheve det senere.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -2398,7 +2398,7 @@ Disse vilkår er underlagt svensk ret. Uanset hvor du bor, i EU eller andre sted
 
 Hvis en domstol finder en del af disse vilkår ugyldig, gælder resten stadig. Hvis vi ikke håndhæver et vilkår med det samme, kan vi stadig håndhæve det senere.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -2873,7 +2873,7 @@ Für diese Bedingungen gilt schwedisches Recht. Wo auch immer du lebst, in der E
 
 Wenn ein Gericht einen Teil dieser Bedingungen für ungültig hält, gilt der Rest weiter. Wenn wir eine Bedingung nicht sofort durchsetzen, können wir es trotzdem später tun.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -3348,7 +3348,7 @@ Le droit suédois régit ces conditions. Où que tu habites, dans l’UE ou aill
 
 Si un tribunal juge qu’une partie de ces conditions n’est pas valable, le reste s’applique toujours. Si nous ne faisons pas appliquer une clause tout de suite, nous pouvons encore le faire plus tard.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -3823,7 +3823,7 @@ Estas condiciones se rigen por la ley sueca. Vivas donde vivas, en la UE o fuera
 
 Si un tribunal declara inválida una parte de estas condiciones, el resto se sigue aplicando. Si no hacemos cumplir una condición de inmediato, todavía podemos hacerla cumplir más tarde.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -4298,7 +4298,7 @@ A queste condizioni si applica la legge svedese. Ovunque tu viva, nell’UE o al
 
 Se un tribunale ritiene invalida una parte di queste condizioni, il resto continua ad applicarsi. Se non facciamo valere subito una condizione, possiamo comunque farla valere più tardi.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -4773,7 +4773,7 @@ A lei sueca rege estes termos. Onde quer que você more, na UE ou fora dela, voc
 
 Se um tribunal considerar inválida uma parte destes termos, o resto continua valendo. Se não aplicarmos um termo na hora, ainda podemos aplicá-lo mais tarde.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -5248,7 +5248,7 @@ Because everything we store is needed for {{productName}} to work, the law doesn
 
 Every new script or stored item is checked before it goes live, so this list stays true.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -5723,7 +5723,7 @@ Pentru că tot ce păstrăm este necesar ca {{productName}} să funcționeze, le
 
 Fiecare script nou sau element păstrat nou este verificat înainte să apară, ca această listă să rămână adevărată.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -6198,7 +6198,7 @@ Eftersom allt vi lagrar behövs för att {{productName}} ska fungera kräver lag
 
 Varje nytt skript och allt nytt som lagras kontrolleras innan det publiceras, så att listan fortsätter att stämma.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -6673,7 +6673,7 @@ Fordi alt vi lagrer, trengs for at {{productName}} skal fungere, krever ikke lov
 
 Hvert nytt skript eller element som lagres, blir kontrollert før det tas i bruk, slik at denne listen alltid stemmer.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -7148,7 +7148,7 @@ Fordi alt, hvad vi gemmer, er nødvendigt for, at {{productName}} virker, kræve
 
 Hvert nyt script eller gemt element bliver kontrolleret, før det tages i brug, så denne liste altid passer.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -7623,7 +7623,7 @@ Weil alles, was wir speichern, nötig ist, damit {{productName}} funktioniert, v
 
 Jedes neue Skript und jeder neue gespeicherte Eintrag wird geprüft, bevor er live geht, damit diese Liste richtig bleibt.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -8098,7 +8098,7 @@ Comme tout ce que nous conservons est nécessaire pour que {{productName}} march
 
 Chaque nouveau script ou élément conservé est vérifié avant sa mise en ligne, pour que cette liste reste vraie.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -8573,7 +8573,7 @@ Como todo lo que guardamos es necesario para que {{productName}} funcione, la le
 
 Cada script nuevo o elemento guardado se comprueba antes de publicarse, para que esta lista siga siendo cierta.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -9048,7 +9048,7 @@ Tutto quello che conserviamo è necessario perché {{productName}} funzioni, qui
 
 Ogni nuovo script o elemento conservato viene controllato prima di andare online, così questo elenco resta vero.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -9523,5 +9523,5 @@ Como tudo o que guardamos é necessário para o {{productName}} funcionar, a lei
 
 Cada novo script ou item guardado é verificado antes de entrar no ar, para que esta lista continue verdadeira.
 $legal_text$,
-  false, false, least(now() - interval '1 hour', timestamptz '2026-12-29T00:00:00Z')
+  false, false, least(now() - interval '1 hour', timestamptz '2026-12-31T00:00:00Z')
 from public.legal_documents where legal_documents.slug = 'privacy';

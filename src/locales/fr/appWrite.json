@@ -1,6 +1,8 @@
 {
   "keepWriting": "Continuer",
   "keepWritingLabel": "Continuer {{story}}",
+  "openStories": "Ouvrir la liste des histoires",
+  "closeStories": "Fermer la liste des histoires",
   "start": {
     "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.",
     "body": "Les brouillons restent privés jusqu’à la publication d’un chapitre."

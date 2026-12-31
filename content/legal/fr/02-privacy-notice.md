@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Version 1.5, 29 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.5, 31 décembre 2026. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 

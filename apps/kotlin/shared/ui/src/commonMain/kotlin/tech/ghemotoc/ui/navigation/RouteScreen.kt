@@ -30,9 +30,8 @@ import tech.ghemotoc.ui.guides.GuidesScreen
 import tech.ghemotoc.ui.help.HelpPageScreen
 import tech.ghemotoc.ui.help.HelpTopicScreen
 import tech.ghemotoc.ui.help.SupportRequestScreen
-import tech.ghemotoc.ui.inbox.ChatScreen
+import tech.ghemotoc.ui.inbox.InboxPage
 import tech.ghemotoc.ui.inbox.InboxScreen
-import tech.ghemotoc.ui.inbox.RequestsScreen
 import tech.ghemotoc.ui.legal.LegalDocumentScreen
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
@@ -53,7 +52,7 @@ import tech.ghemotoc.ui.spaces.SpacesScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
 import tech.ghemotoc.ui.storyworld.StoryWorldScreen
-import tech.ghemotoc.ui.write.ChapterEditorScreen
+import tech.ghemotoc.ui.write.ChapterEditorPage
 import tech.ghemotoc.ui.write.StoryChaptersScreen
 import tech.ghemotoc.ui.writer.WriterScreen
 import tech.ghemotoc.ui.writer.WriterShelvesScreen
@@ -100,8 +99,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)
         AppRoute.Following -> FollowingScreen(modifier)
         AppRoute.Inbox -> InboxScreen(modifier)
-        AppRoute.MessageRequests -> RequestsScreen(modifier)
-        is AppRoute.Chat -> ChatScreen(route.handle, modifier)
+        AppRoute.MessageRequests, is AppRoute.Chat -> InboxPage(route, modifier)
         AppRoute.Together -> TogetherScreen(modifier)
         is AppRoute.ForumSearch -> ForumSearchScreen(route.forumSlug, modifier)
         is AppRoute.Forum -> ForumScreen(route.slug, modifier)
@@ -117,7 +115,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.Guides -> GuidesScreen(modifier)
         is AppRoute.Guide -> GuideScreen(route.guideKey, modifier)
         is AppRoute.StoryChapters -> StoryChaptersScreen(route.storySlug, modifier)
-        is AppRoute.ChapterEditor -> ChapterEditorScreen(route.chapterCode, modifier)
+        is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
         is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)
         is AppRoute.StorySeries -> SeriesScreen(route.storySlug, modifier)

@@ -1,6 +1,6 @@
 # Personvernerklæring
 
-**Versjon 1.5, 29. desember 2026. Teksten er ikke gjennomgått av en jurist ennå.**
+**Versjon 1.5, 31. desember 2026. Teksten er ikke gjennomgått av en jurist ennå.**
 
 ## Kort sagt
 

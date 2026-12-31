@@ -51,10 +51,13 @@ class ScreenPicturesTest {
         photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
         photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
         walkThroughTheEditor()
+        walkBetweenStories()
+        walkBetweenChats()
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
         walkThroughSearch()
+        walkThroughADownload()
     }
 
     /** What a person without an account can open. */
@@ -253,10 +256,18 @@ class ScreenPicturesTest {
         val write = Shot("tablet-write", TopLevelDestination.Write, device = Device.Tablet)
         val editor = write.copy(name = "tablet-editor", route = AppRoute.ChapterEditor("smp00507"))
         return listOf(
+            write,
             write.copy(name = "upright-write", device = Device.UprightTablet),
             write.copy(name = "tablet-write-chapters", route = AppRoute.StoryChapters("sample-5")),
             write.copy(name = "tablet-write-chapter-delete", route = AppRoute.StoryChapters("sample-5"), taps = listOf(MENU_OF_DRAFT, "Delete chapter")),
+            editor,
             editor.copy(name = "upright-editor", device = Device.UprightTablet),
+            write.copy(name = "tablet-write-night", device = Device.TabletNight),
+            write.copy(name = "tablet-write-closed", taps = listOf("Close story list")),
+            write.copy(name = "tablet-write-both-closed", taps = listOf("Close story list", "Close menu")),
+            write.copy(name = "tablet-write-largest", textSize = LARGEST_TEXT),
+            write.copy(name = "tablet-write-de-largest", language = "de", textSize = LARGEST_TEXT),
+            editor.copy(name = "tablet-editor-ro-closed", language = "ro", taps = listOf("Închide lista de povești")),
             write.copy(name = "tablet-prompts", route = AppRoute.Prompts()),
         )
     }
@@ -348,6 +359,11 @@ class ScreenPicturesTest {
             Shot("tablet-inbox-member", device = Device.Tablet),
             Shot("tablet-inbox-closed", device = Device.Tablet, taps = listOf("Close menu")),
             chat.copy(name = "tablet-chat", device = Device.Tablet),
+            chat.copy(name = "tablet-chat-night", device = Device.TabletNight),
+            chat.copy(name = "tablet-chat-closed", device = Device.Tablet, taps = listOf("Close chat list")),
+            chat.copy(name = "tablet-chat-largest", device = Device.Tablet, textSize = LARGEST_TEXT),
+            chats.copy(name = "tablet-inbox-chats", device = Device.Tablet),
+            requests.copy(name = "tablet-requests", device = Device.Tablet),
             notes.copy(name = "inbox-night", device = Device.PhoneNight),
             notes.copy(name = "inbox-ro-small", language = "ro", device = Device.SmallPhone),
             notes.copy(name = "inbox-large", textSize = LARGEST_TEXT),

@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-**Versión 1.3, 29 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.3, 31 de diciembre de 2026. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 

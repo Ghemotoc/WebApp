@@ -73,6 +73,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
 
+    /** Whether a classic may be downloaded, and its text for the file. */
+    val classicDownloads: ClassicDownloadRepository = ClassicDownloadRepository(calls)
+
     /** The files behind the pictures in a chapter. */
     val pictures: PictureRepository = PictureRepository(services.files)
 

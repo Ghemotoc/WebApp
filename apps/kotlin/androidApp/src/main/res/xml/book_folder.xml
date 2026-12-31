@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The one folder the app lends files from: downloaded classics in the cache (S1-E16-32).
+  Used by the FileProvider in AndroidManifest.xml; BookWindows.android.kt holds the same name.
+-->
+<paths>
+    <cache-path
+        name="books"
+        path="books/" />
+</paths>
