@@ -99,7 +99,8 @@ private fun deviceKind(): String {
 @Composable
 private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen: OpenChapterAt) {
     val backend = LocalGhemotocBackend.current
-    val reader = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }.reader
+    val model = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }
+    val reader = model.reader
     val state by reader.loader.state.collectAsStateWithLifecycle()
     // Leaving the chapter or the app saves the place at once.
     LifecycleResumeEffect(reader) {
@@ -107,7 +108,7 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen:
         onPauseOrDispose { reader.leaving() }
     }
     ReadingPaperPage(modifier) { look ->
-        ReaderBody(onceSettled(state), reader, address, look, onOpen)
+        ReaderBody(onceSettled(state), model, address, look, onOpen)
         ReaderNoticeLine(reader, Modifier.align(Alignment.BottomCenter))
     }
 }
@@ -116,7 +117,7 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen:
 @Composable
 private fun ReaderBody(
     state: ScreenState<ReaderContent>,
-    reader: ReaderLoader,
+    model: ReaderViewModel,
     address: ReaderAddress,
     look: PaperLook,
     onOpen: OpenChapterAt,
@@ -127,7 +128,7 @@ private fun ReaderBody(
             is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, look.pageColour) {
                 content.answer.original.let { onOpen(it.slug, it.code) }
             }
-            is ReaderContent.Chapter -> OpenChapter(content, reader, address, look, onOpen)
+            is ReaderContent.Chapter -> OpenChapter(content, model, address, look, onOpen)
         }
         else -> Column {
             ScreenTopBar(background = look.pageColour)
@@ -136,7 +137,7 @@ private fun ReaderBody(
                     LoadingPlaceholder(stringResource(Res.string.reading__reader__chapterBar)) { ReaderSkeleton() }
                 }
                 state is ScreenState.Problem && state.problem != DataProblem.NotFound ->
-                    StartPage { CouldNotLoad(state.problem, failedTries, reader.loader::tryAgain) }
+                    StartPage { CouldNotLoad(state.problem, failedTries, model.reader.loader::tryAgain) }
                 else -> ChapterUnavailable()
             }
         }
@@ -152,30 +153,35 @@ private fun ChapterUnavailable() =
 @Composable
 private fun OpenChapter(
     content: ReaderContent.Chapter,
-    reader: ReaderLoader,
+    model: ReaderViewModel,
     address: ReaderAddress,
     look: PaperLook,
     onOpen: OpenChapterAt,
 ) {
+    val reader = model.reader
     // Saved by name, because the iPhone keeps only plain values.
     var overlayName by rememberSaveable { mutableStateOf<String?>(null) }
     var footnote by remember { mutableStateOf<TextRun.Footnote?>(null) }
     var reportedPicture by remember { mutableStateOf<ChapterPart.Picture?>(null) }
     val chapter = content.answer
-    val actions = readerActions(content, reader, address, onOpen) { overlayName = it.name }
+    val text = readerText(content)
+    val beside = besidePage(content, text, model, address)
+    val actions = readerActions(content, model, address, onOpen, beside) { overlayName = it.name }
     val reportPicture = pictureReport(content) { reportedPicture = it }
     val textLook = textLook(look.settings, chapter.story.languageCode, { footnote = it }, reportPicture)
 
     when (doorOf(chapter)) {
-        ReaderDoor.OPEN -> ReaderPage(
-            content,
-            readerText(content),
-            textLook,
-            look.pageColour,
-            actions,
-            look.settings.timeLeft,
-            reader::movedTo,
-        )
+        ReaderDoor.OPEN -> PageWithPanel(beside) {
+            ReaderPage(
+                content,
+                text,
+                textLook,
+                look.pageColour,
+                actions,
+                look.settings.timeLeft,
+                reader::movedTo,
+            )
+        }
         ReaderDoor.NO_TEXT -> Column {
             ReaderBar(chapter, look.pageColour, actions)
             ChapterUnavailable()
@@ -228,9 +234,10 @@ private fun PictureReportSheet(picture: ChapterPart.Picture, onClose: () -> Unit
 @Composable
 private fun readerActions(
     content: ReaderContent.Chapter,
-    reader: ReaderLoader,
+    model: ReaderViewModel,
     address: ReaderAddress,
     onOpen: OpenChapterAt,
+    beside: BesidePage,
     onOverlay: (ReaderOverlay) -> Unit,
 ): ReaderActions {
     val navigator = LocalAppNavigator.current
@@ -247,7 +254,11 @@ private fun readerActions(
         report = {
             if (content.isMember) onOverlay(ReaderOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")
         },
-        like = reader::like,
+        like = model.reader::like,
+        comments = model.comments,
+        openComments = beside.openComments ?: { navigator.open(AppRoute.ChapterComments(slug, address.chapterCode)) },
+        notes = beside.notes.actions,
+        passages = passageActions(content, model, beside.notes.actions),
     )
 }
 

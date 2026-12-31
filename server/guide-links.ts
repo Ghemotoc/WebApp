@@ -5,7 +5,7 @@
  * screens show: the Guides home its picks, its areas and this month's guides (GuidesHomePage), an
  * area page every guide of the area and the other areas (GuideAreaPage). So every guide is two
  * links away from /guides, and no list is made for crawlers only.
- * Language: website_content() answers in the page's language, and every link keeps it.
+ * Language: guide_cards() and website_content() answer in the page's language, and every link keeps it.
  * Who calls it: server/page-links.ts. What it calls: the guides' own order
  * (src/lib/guideOrder.ts), so the server and the screen never pick different guides.
  */
@@ -20,7 +20,7 @@ import {
 
 import { localPath, type PageAnswers, type PageLink } from './link-parts.ts';
 
-/** One row of website_content(); only the parts a link needs. */
+/** One row of guide_cards() or website_content(); only the parts a link needs. */
 interface LiveRow {
   entry_key: string;
   show_from: string;
@@ -28,16 +28,20 @@ interface LiveRow {
 }
 
 /**
- * The live entries of one kind among a page's answers.
+ * The rows of one read among a page's answers (link-reads.ts makes both).
  *
  * @param answers - the page's answers, by request
- * @param kind - "guide" or "guide_area"
+ * @param functionName - "guide_cards", or "website_content" for the areas
  * @returns the rows; none while the read is missing
  */
-function liveRows(answers: PageAnswers, kind: string): LiveRow[] {
-  const isOfKind = (key: string) =>
-    key.startsWith('rpc/website_content ') && key.includes(`"wanted_kind":"${kind}"`);
-  const rows = Object.entries(answers).find(([key]) => isOfKind(key))?.[1];
+function liveRows(
+  answers: PageAnswers,
+  functionName: 'guide_cards' | 'website_content',
+): LiveRow[] {
+  const isWanted = (key: string) =>
+    key.startsWith(`rpc/${functionName} `) &&
+    (functionName === 'guide_cards' || key.includes('"wanted_kind":"guide_area"'));
+  const rows = Object.entries(answers).find(([key]) => isWanted(key))?.[1];
   return Array.isArray(rows) ? (rows as LiveRow[]) : [];
 }
 
@@ -50,7 +54,7 @@ interface LinkedEntry {
 
 /**
  * One row in the shape the guides' own rules read. Only the parts those rules and a link use are
- * filled in: checking a whole guide, with all its steps, would cost time and change no link.
+ * filled in.
  *
  * @param row - the live row
  * @returns its address, its day and the few fields of its content
@@ -91,8 +95,8 @@ export function guideLinks(
   today: Date = new Date(),
 ): PageLink[] {
   // Step 1: the live guides and areas, in the pages' own order; an area without a guide isn't shown.
-  const areas = areasInOrder(liveRows(answers, 'guide_area').map(entryOf));
-  const guides = guidesInOrder(liveRows(answers, 'guide').map(entryOf), areas);
+  const areas = areasInOrder(liveRows(answers, 'website_content').map(entryOf));
+  const guides = guidesInOrder(liveRows(answers, 'guide_cards').map(entryOf), areas);
   const areaLinks = areas
     .filter((area) => guides.some((guide) => guide.content.area === area.entryKey))
     .map((area) => ({

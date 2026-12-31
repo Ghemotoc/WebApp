@@ -19524,6 +19524,28 @@ export type Database = {
         };
         Returns: string;
       };
+      guide_by_address: {
+        Args: { guide_address: string; visitor_country?: string; wanted_language?: string };
+        Returns: {
+          content: Json;
+          entry_key: string;
+          language_code: string;
+          market_code: string;
+          show_from: string;
+          show_until: string;
+        }[];
+      };
+      guide_cards: {
+        Args: { visitor_country?: string; wanted_language?: string };
+        Returns: {
+          content: Json;
+          entry_key: string;
+          language_code: string;
+          market_code: string;
+          show_from: string;
+          show_until: string;
+        }[];
+      };
       has_chapter_out_after: {
         Args: { after_position: number; target_story_id: string };
         Returns: boolean;

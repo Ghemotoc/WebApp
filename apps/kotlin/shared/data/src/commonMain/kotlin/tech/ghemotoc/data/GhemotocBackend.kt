@@ -102,6 +102,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The help pages and questions. */
     val help: HelpRepository = HelpRepository(calls, services.connection)
 
+    /** What is checked before a member's words go out. */
+    val postingRules: PostingRulesRepository = PostingRulesRepository(calls, services.tables)
+
     /** The member's own support requests. */
     val support: SupportRepository = SupportRepository(calls)
 

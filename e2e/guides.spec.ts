@@ -10,10 +10,11 @@
  * - the Guides home, an area and the author page show, and an unknown guide says it isn't here;
  * - a first-story help page's old address forwards with a 301 to the Start guide it became
  *   (GUIDES-6 criterion 1);
+ * - a guide's page asks for that guide and for cards, never for every guide in full, and a card asks
+ *   for its guide a moment before it opens (S1-E5-42);
  * - every Guides page passes axe and doesn't scroll sideways at 390, 768 and 1440 px, by day and
  *   at night, and keeps the look rules.
- * "How to start a story" gets a new text on 8 January 2027 (S1-E11-65), so the first test and the
- * search title accept the text of either day.
+ * "How to start a story" shows its full text (S1-E11-65), open since S1-E11-124.
  * Test data: the launch guides, areas and author the migration guides6_launch_guides publishes;
  * nothing is added or removed here.
  */
@@ -41,15 +42,45 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
       '/guides/authors/robert',
     );
     await expect(
-      page.getByRole('heading', {
-        level: 2,
-        name: /^(Start when something changes\.|Take a famous opening apart: Jane Eyre)$/,
-      }),
+      page.getByRole('heading', { level: 2, name: 'Take a famous opening apart: Jane Eyre' }),
     ).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Classic example' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Join to try it' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Finding a story idea' })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'How to come up with a story idea' }),
+    ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Write the next chapter here' })).toBeVisible();
+  });
+
+  test('a guide’s page loads that guide alone, and a card asks for its guide early (S1-E5-42)', async ({
+    page,
+  }) => {
+    // Step 1: remember what the page asks the database for guides.
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const [, name] =
+        /\/rpc\/(guide_cards|guide_by_address|website_content)$/.exec(request.url()) ?? [];
+      if (name === undefined) return;
+      const body = request.postDataJSON() as { wanted_kind?: string; guide_address?: string };
+      asked.push([name, body.guide_address ?? body.wanted_kind].filter(Boolean).join(' '));
+    });
+    await page.goto(guideAddress);
+    const nextGuide = page.getByRole('link', { name: 'Finding a story idea' });
+    await expect(nextGuide).toBeVisible();
+    // Step 2: this guide and the cards, and no list of whole guides.
+    expect(asked).toContain('guide_by_address how-to-start-a-story');
+    expect(asked).toContain('guide_cards');
+    expect(asked).not.toContain('website_content guide');
+    expect(asked.filter((name) => name.startsWith('guide_by_address'))).toHaveLength(1);
+    // Step 3: the keyboard reaches a card, and its guide is asked for; opening it asks nothing more.
+    await nextGuide.focus();
+    const early = 'guide_by_address finding-a-story-idea';
+    await expect.poll(() => asked).toContain(early);
+    await nextGuide.press('Enter');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Finding a story idea' }),
+    ).toBeVisible();
+    expect(asked.filter((name) => name === early)).toHaveLength(1);
   });
 
   test('the first HTML carries the search title, canonical, hreflang and Article data', async ({
@@ -57,10 +88,7 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
   }) => {
     const html = await (await request.get(guideAddress)).text();
     // The seeded guide has a search title, and staff's search title wins in the tab (S1-E11-37).
-    // The first one is past 60 characters, so the site's name stays off (SEO-FIX-4, fitSearchTitle).
-    expect(html).toMatch(
-      /<title[^>]*>How to start a story: (5 steps for a first page readers keep reading<\/title>|examples and a weak opening fixed)/,
-    );
+    expect(html).toMatch(/<title[^>]*>How to start a story: examples and a weak opening fixed/);
     expect(html).toContain(`<link rel="canonical" href="`);
     expect(html).toContain(`${guideAddress}">`);
     expect(html).toContain('hreflang="ro"');

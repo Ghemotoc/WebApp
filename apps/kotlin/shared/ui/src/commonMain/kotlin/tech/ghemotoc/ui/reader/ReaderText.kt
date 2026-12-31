@@ -51,15 +51,28 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
     /** Where the step at [place] stands among the parts. */
     fun indexOfStep(place: Int): Int = parts.indexOfFirst { it is LayoutRow.RecipeStep && it.place == place }
 
+    /**
+     * The words of the part at [index] a note can be on, or null: a paragraph of prose, a stanza or
+     * a speech, never a heading, a list, or a line of a recipe or a guide, as on the website.
+     */
+    fun notableRuns(index: Int): List<TextRun>? = (parts[index] as? ChapterPart.Paragraph)?.runs?.takeIf { cook == null }
+
+    /** Whether the chapter is read in lines, so that a note is on lines and not on sentences. */
+    val isPoem: Boolean get() = poem != null
+
+    /** The words of the part at [index] that can be selected, or null. Only a poem keeps its line breaks. */
+    fun plainWords(index: Int): String? =
+        notableRuns(index)?.plainText?.let { if (isPoem) it else it.replace('\n', ' ') }?.takeIf { it.isNotBlank() }
+
     /** The part at [index], drawn. */
     @Composable
-    fun Part(index: Int, look: TextLook) {
+    fun Part(index: Int, look: TextLook, marks: TextMarks = NoMarks) {
         val part = parts[index]
         when {
             part is LayoutRow && cook != null -> LayoutRowView(part, chapter, cook, look)
-            play != null -> PlayPartView(play[index], chapter, look)
-            poem != null -> PoemPartView(poem[index], chapter, look)
-            else -> ChapterPartView(parts[index], chapter, look)
+            play != null -> PlayPartView(play[index], chapter, look, marks)
+            poem != null -> PoemPartView(poem[index], chapter, look, marks)
+            else -> ChapterPartView(parts[index], chapter, look, marks)
         }
     }
 }

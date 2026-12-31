@@ -153,7 +153,9 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     // guides" lists the hub's picks and "Guides" opens the Guides home (GUIDES-5, HUBMATCH-4).
     await page.goto('/hub');
     const hubGuides = page.getByRole('region', { name: 'Writing guides' });
-    await expect(hubGuides.getByRole('link', { name: 'Finding a story idea' })).toBeVisible();
+    await expect(
+      hubGuides.getByRole('link', { name: 'How to come up with a story idea' }),
+    ).toBeVisible();
     await expect(hubGuides.getByRole('link', { name: 'Guides', exact: true })).toHaveAttribute(
       'href',
       /\/guides$/,
