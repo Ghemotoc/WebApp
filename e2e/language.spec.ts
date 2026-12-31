@@ -10,8 +10,12 @@
  * - a visitor's top bar shows the language from 1024 px (NEWLOOK-2, board A02), the phone header
  *   none;
  * - a signed-in person's choice in Settings is saved to the account and opens on a second device;
+ * - an account language that arrives late never cancels a page the person has just opened, and a
+ *   person who stays on Home still gets Home in that language (S1-E18-43);
  * - nothing scrolls sideways at 390, 768 and 1440 px (CLAUDE.md rule 21).
  */
+import type { Page } from '@playwright/test';
+
 import { expect, test } from './support/test';
 import {
   chooseFooterLanguage,
@@ -24,6 +28,25 @@ import { signInPersona, useSessionInBrowser } from './support/personas';
 /** The home heading in each language. */
 const romanianHeading = 'Citește mai mult. Scrie mai mult. Discută cu lumea.';
 const englishHeading = 'Read more. Write more. Talk about it.';
+
+/**
+ * Holds back every request whose address matches, until the returned function is called.
+ *
+ * @param page - the page whose requests wait
+ * @param address - which requests wait
+ * @returns a function that lets them all go on
+ */
+async function holdRequests(page: Page, address: RegExp): Promise<() => void> {
+  let letGo = () => {};
+  const released = new Promise<void>((resolve) => {
+    letGo = resolve;
+  });
+  await page.route(address, async (route) => {
+    await released;
+    await route.continue();
+  });
+  return () => letGo();
+}
 
 test.describe('a browser set to English', () => {
   test.use({ locale: 'en-GB' });
@@ -113,5 +136,52 @@ test.describe('a signed-in person', () => {
 
     await firstDevice.close();
     await secondDevice.close();
+  });
+
+  test('a late account language never cancels the page the person has just opened', async ({
+    browser,
+  }) => {
+    // The account is in English; the browser prefers Romanian, so Home first opens at /ro.
+    const { client, session } = await signInPersona('adult_writer');
+    expect((await client.rpc('set_my_locale', { new_locale: 'en' })).error).toBeNull();
+    const context = await browser.newContext({ locale: 'ro-RO' });
+    await useSessionInBrowser(context, session);
+    const page = await context.newPage();
+    const sendAccountLanguage = await holdRequests(page, /\/rest\/v1\/profiles\?select=locale/);
+    const sendSettingsPage = await holdRequests(page, /\/assets\/SettingsPage-.*\.js/);
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/ro$/);
+
+    // Settings is opened, and while its page is on the way the account's language arrives.
+    await page.getByRole('button', { name: /^Cont și setări/ }).click();
+    await page.getByRole('link', { name: 'Setări', exact: true }).click();
+    sendAccountLanguage();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    // Settings still opens, in English, instead of Home again.
+    sendSettingsPage();
+    await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    await expect(page).toHaveURL(/\/settings$/);
+    await context.close();
+  });
+
+  test('a late account language still moves Home to its address when no page is opening', async ({
+    browser,
+  }) => {
+    const { client, session } = await signInPersona('adult_writer');
+    expect((await client.rpc('set_my_locale', { new_locale: 'en' })).error).toBeNull();
+    const context = await browser.newContext({ locale: 'ro-RO' });
+    await useSessionInBrowser(context, session);
+    const page = await context.newPage();
+    const sendAccountLanguage = await holdRequests(page, /\/rest\/v1\/profiles\?select=locale/);
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/ro$/);
+
+    // Nothing else is opened, so Home takes the account's language and its address: "/".
+    sendAccountLanguage();
+    await expect(page).toHaveURL(/:\d+\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('button', { name: /^Account and settings/ })).toBeVisible();
+    await context.close();
   });
 });
