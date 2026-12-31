@@ -25,6 +25,7 @@ import {
   fitsOneLine,
   textWidth,
   type TextStyle,
+  wrapWords,
 } from './fit.ts';
 
 /** The card's padding top and bottom, and left and right (board .lpc, canvas Version 46). */
@@ -99,9 +100,14 @@ export interface CoverInput {
  *
  * @param input - the title, rating, cover and a classic's author
  * @param coverWidth - the cover's width (300 px on a story card, 260 px on a chapter card)
+ * @param titleSize - the title's size when the cover has less room than its own label
  * @returns the cover
  */
-export function coverOf(input: CoverInput, coverWidth: number): CardNode {
+export function coverOf(
+  input: CoverInput,
+  coverWidth: number,
+  titleSize = coverTitleSize(input.title, coverWidth),
+): CardNode {
   const colour = coverColourFor(input);
   const isPlain = colour === null;
   const label = words(
@@ -116,9 +122,11 @@ export function coverOf(input: CoverInput, coverWidth: number): CardNode {
       color: cardColours.ink,
       fontFamily: READING_FONT,
       fontWeight: 600,
-      fontSize: coverTitleSize(input.title, coverWidth),
+      fontSize: titleSize,
       lineHeight: 1.25,
+      // Both: textAlign centers the lines of a long title, justifyContent a title of one word ("Emma").
       textAlign: 'center',
+      justifyContent: 'center',
     },
     input.title,
   );
@@ -143,6 +151,27 @@ export function coverOf(input: CoverInput, coverWidth: number): CardNode {
 export const STACK_WIDTH = 310;
 const STACK_HEIGHT = 440;
 const STACK_COVER_WIDTH = 200;
+/** How far down the second cover starts, over the first one. */
+const STACK_DROP = 140;
+/** The room for the first cover's title: from its label's top (36 px, 10 px inside) to 6 px above the second cover. */
+const BACK_TITLE_HEIGHT = STACK_DROP - 36 - 2 * 10 - 6;
+/** A cover's title line: 72.8% of the cover's width (coverTitleSize()). */
+const BACK_TITLE_WIDTH = STACK_COVER_WIDTH * 0.728;
+
+/**
+ * The title's size on the cover at the back of the stack, small enough that the cover in front
+ * never hides a line ("Nils Holgerssons underbara resa", S1-E18-41). Never under 11 px.
+ *
+ * @param title - the story's title
+ * @returns the size in pixels
+ */
+function backTitleSize(title: string): number {
+  let size = coverTitleSize(title, STACK_COVER_WIDTH);
+  const heightAt = (fontSize: number) =>
+    wrapWords(title, { font: 'literata-600', fontSize }, BACK_TITLE_WIDTH).length * fontSize * 1.25;
+  while (size > 11 && heightAt(size) > BACK_TITLE_HEIGHT) size -= 1;
+  return size;
+}
 
 /**
  * Two covers that overlap, the second forward, 110 px right and 140 px down (board .lp-stack), so
@@ -153,11 +182,13 @@ const STACK_COVER_WIDTH = 200;
  * @returns the stack
  */
 export function coverStack(covers: CoverInput[]): CardNode {
-  const placed = covers.slice(0, 2).map((cover, index) =>
-    box({ position: 'absolute', left: index === 0 ? 0 : 110, top: index === 0 ? 0 : 140 }, [
-      coverOf(cover, STACK_COVER_WIDTH),
-    ]),
-  );
+  const placed = covers.slice(0, 2).map((cover, index) => {
+    const isBehind = index === 0 && covers.length >= 2;
+    const titleSize = isBehind ? backTitleSize(cover.title) : undefined;
+    return box({ position: 'absolute', left: index === 0 ? 0 : 110, top: index === 0 ? 0 : STACK_DROP }, [
+      coverOf(cover, STACK_COVER_WIDTH, titleSize),
+    ]);
+  });
   // One cover alone is only its own 2:3 height, so the frame's centring puts it level with the
   // words; two need the room for the second cover's 140 px drop.
   const height = covers.length >= 2 ? STACK_HEIGHT : STACK_COVER_WIDTH * 1.5;
@@ -255,9 +286,10 @@ export const RASPBERRY = '#CA064B';
  *
  * @param label - its words
  * @param isOnRaspberry - true on a raspberry card
+ * @param fontSize - the words' size (buttonFontSize())
  * @returns the button
  */
-export function actionButton(label: string, isOnRaspberry: boolean): CardNode {
+export function actionButton(label: string, isOnRaspberry: boolean, fontSize = BUTTON_STYLE.fontSize): CardNode {
   return box(
     {
       alignItems: 'center',
@@ -268,8 +300,9 @@ export function actionButton(label: string, isOnRaspberry: boolean): CardNode {
       background: isOnRaspberry ? cardColours.white : RASPBERRY,
       color: isOnRaspberry ? RASPBERRY : cardColours.white,
       fontWeight: 600,
-      fontSize: BUTTON_STYLE.fontSize,
+      fontSize,
       lineHeight: 1,
+      whiteSpace: 'nowrap',
     },
     label,
   );
@@ -293,10 +326,26 @@ export function cardFoot(
   isOnRaspberry = false,
   columnWidth = NARROWEST_WORDS_WIDTH,
 ): CardNode {
-  const button = actionButton(label, isOnRaspberry);
-  const facts = fitFacts(factsLine, FACTS_STYLE, roomBesideButton(label, columnWidth));
+  const fontSize = buttonFontSize(label, columnWidth);
+  const button = actionButton(label, isOnRaspberry, fontSize);
+  const facts = fitFacts(factsLine, FACTS_STYLE, roomBesideButton(label, columnWidth, fontSize));
   if (facts === '') return box({ alignItems: 'center' }, [button]);
   return box({ alignItems: 'center', gap: FOOT_GAP }, [button, factsWords(facts)]);
+}
+
+/**
+ * The size of the button's words: 36 px, smaller only when they would pass the column, so they
+ * always stay on one line ("Kostenlos Mitglied werden", S1-E18-41). Never under 26 px.
+ *
+ * @param label - the call to action's words
+ * @param columnWidth - the room beside the cat
+ * @returns the size in pixels
+ */
+function buttonFontSize(label: string, columnWidth: number): number {
+  const room = columnWidth - BUTTON_SIDES;
+  let fontSize = BUTTON_STYLE.fontSize;
+  while (fontSize > 26 && textWidth(label, BUTTON_STYLE.font, fontSize) > room) fontSize -= 2;
+  return fontSize;
 }
 
 /**
@@ -304,10 +353,11 @@ export function cardFoot(
  *
  * @param label - the call to action's words
  * @param columnWidth - the room beside the cat
+ * @param fontSize - the size of the button's words
  * @returns the width in pixels
  */
-function roomBesideButton(label: string, columnWidth: number): number {
-  return columnWidth - textWidth(label, BUTTON_STYLE.font, BUTTON_STYLE.fontSize) - BUTTON_SIDES - FOOT_GAP;
+function roomBesideButton(label: string, columnWidth: number, fontSize: number): number {
+  return columnWidth - textWidth(label, BUTTON_STYLE.font, fontSize) - BUTTON_SIDES - FOOT_GAP;
 }
 
 /** The button's words (Inter 600 36 px) and its 44 px sides (board .lp-cta, Version 88). */

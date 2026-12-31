@@ -162,7 +162,8 @@ describe('the cards that name nothing (board P04, P07)', () => {
   it('draws a private space on the box colour with no name', () => {
     const card = cardTreeFor({ kind: 'private_space', language: 'en' }, english, brand);
     expect(card.props.style?.background).toBe(cardColours.box);
-    expect(wordsOf(card)).toContain('Private space Members only');
+    expect(wordsOf(card)).toContain('Members only');
+    expect(wordsOf(card)).not.toContain('Private space');
     expect(wordsOf(card)).toContain('Log in to open');
   });
 

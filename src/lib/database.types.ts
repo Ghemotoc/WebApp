@@ -21741,6 +21741,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      redraw_link_pictures_once: { Args: { kinds: string[]; not_before: string }; Returns: number };
       refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_row_entries: { Args: Record<PropertyKey, never>; Returns: number };
@@ -24453,6 +24454,7 @@ export type Database = {
         Args: { wanted: Database['public']['Enums']['story_rating']; writer_id: string };
         Returns: boolean;
       };
+      writer_rank_refresh_is_skipped: { Args: Record<PropertyKey, never>; Returns: boolean };
       writer_reader_stops: {
         Args: { target_chapter_id: string; writer_id: string };
         Returns: Json;
