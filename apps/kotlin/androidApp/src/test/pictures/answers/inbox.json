@@ -1337,5 +1337,23 @@
         "grace_until": null,
         "parent_email": null,
         "needs_consent": false
+    },
+    "chapter_comments {\"chapter_code\":\"smp00101\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 0,
+        "has_more": false,
+        "comments": []
+    },
+    "paragraph_comment_counts {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "paragraphs": [],
+        "earlier": 0,
+        "parts": [],
+        "answered": [],
+        "chapter_comments": 0,
+        "readers_reached_end": 0
     }
 }
