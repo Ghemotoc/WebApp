@@ -37,6 +37,7 @@ import { displayName } from '@/features/account/lib/nameRules';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { GuideExerciseNote } from '@/features/guides/components/GuideExerciseNote';
 import { PromptNote } from '@/features/hub/components/PromptNote';
+import { WritingLanguageContext } from '@/lib/writing-language';
 
 import { useNewStoryForm } from '../hooks/useNewStoryForm';
 import { newStoryStepFields, stepOfField, useNewStorySteps } from '../hooks/useNewStorySteps';
@@ -156,7 +157,10 @@ export function NewStoryPage() {
               else next();
             }}
           >
-            <div key={steps[wizard.openIndex]?.key}>{steps[wizard.openIndex]?.content}</div>
+            {/* The boxes carry the story's language as soon as it is chosen (S1-E3-29). */}
+            <WritingLanguageContext value={form.answers.languageCode}>
+              <div key={steps[wizard.openIndex]?.key}>{steps[wizard.openIndex]?.content}</div>
+            </WritingLanguageContext>
             <NewStoryFormFoot
               isFirstStep={wizard.openIndex === 0}
               isLastStep={isLastStep}
