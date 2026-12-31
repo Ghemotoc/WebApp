@@ -10,6 +10,8 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   and one page's editor).
 - `components/LandingPageScreen.tsx` (the route), `LandingPageView.tsx` and `LandingBlockView.tsx`
   (the page, also used by the editor's preview).
+- `src/lib/restingPages.ts`: the pages that are off the site for now, such as `/c/apps` until the apps
+  can be downloaded (S1-E20-19). Their address leads to the home page.
 - `components/staff/`: the Landing pages tab of Staff › Website and its editor.
 - `hooks/useLandingPictures.ts`, `components/LandingPicture.tsx`, `components/FeaturedStoriesBlock.tsx`
   and `components/staff/BlockPictureField.tsx`, `FeaturedFields.tsx`: pictures and featured stories
