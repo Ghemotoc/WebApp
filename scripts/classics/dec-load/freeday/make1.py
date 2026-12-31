@@ -49,7 +49,7 @@ M = {  # kind, rating, genres, tags, blurb
    'Joseph Marti wird Gehilfe beim Erfinder Tobler in einer Villa am Zürichsee und erlebt von innen mit, wie das Haus und seine Erfindungen langsam zugrunde gehen.'),
  'es-dec-el-arbol-de-la-ciencia': ('novel', '16_plus', ['literary_fiction', 'philosophical_fiction'], ['death', 'melancholy', 'love', '19th century'],
    'Andrés Hurtado estudia medicina en el Madrid de fin de siglo, ejerce en un pueblo de la Mancha y busca sin éxito un sentido a la vida. Algunos pasajes recogen los prejuicios antisemitas de su época.'),
- 'es-dec-zalacain-el-aventurero': ('novel', '13_plus', ['historical_fiction', 'adventure'], ['adventure', 'war', 'love', '19th century'],
+ 'es-dec-zalacain-el-aventurero': ('novel', '13_plus', ['historical_fiction', 'action_adventure'], ['adventure', 'war', 'love', '19th century'],
    'Martín Zalacaín, muchacho pobre de un pueblo vasco, se hace contrabandista y aventurero en los años de la última guerra carlista.'),
 }
 words = lambda s: set(re.findall(r'[^\W\d_]+', s.lower()))

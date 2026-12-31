@@ -5,6 +5,13 @@ sys.path.insert(0, os.path.expanduser('~/Ghemotoc/classics-bulk-dec/scripts/clas
 import pg_text, build
 PG = os.path.expanduser('~/Ghemotoc/dec-raw/raw/pg')
 def blocks_of(n):
+    if isinstance(n, str) and n.startswith('pga:'):
+        t = open(os.path.expanduser(f'~/Ghemotoc/dec-raw/raw/pga/{n[4:]}.u8.txt'), encoding='utf-8').read().replace('\r', '')
+        h = re.search(r'(?m)^-{20,}\s*$', t[t.find('gutenberg.net.au', 200):]) if 'gutenberg.net.au' in t[200:6000] else None
+        start = t.find('gutenberg.net.au', 200) + h.end() if h else 0
+        end = min([i for i in (t.rfind('End of this Project Gutenberg'), t.rfind('Project Gutenberg Australia')) if i > start] or [len(t)])
+        t = re.sub(r'(?s)\[Illustration[^\]]*\]', '\n\n', t[start:end])
+        return pg_text.paragraphs(t)
     t = pg_text.strip_catalogue(open(f'{PG}/{n}.txt', encoding='utf-8', errors='replace').read())
     t = re.sub(r'(?s)\[Illustration[^\]]*\]', '\n\n', t)
     return pg_text.paragraphs(t)

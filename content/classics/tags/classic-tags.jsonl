@@ -25531,4 +25531,10 @@
 {"id": "en-dec-when-we-were-very-young", "author": "A. A. Milne", "title": "When We Were Very Young", "genres": ["poetry_for_children", "humorous_poetry"], "tags": ["childhood", "humour", "family", "20th century"]}
 {"id": "en-dec-zuleika-dobson", "author": "Max Beerbohm", "title": "Zuleika Dobson; or, An Oxford Love Story", "genres": ["satire", "humorous_fiction"], "tags": ["love", "humour", "death", "20th century"]}
 {"id": "es-dec-el-arbol-de-la-ciencia", "author": "Pío Baroja", "title": "El árbol de la ciencia", "genres": ["literary_fiction", "philosophical_fiction"], "tags": ["death", "melancholy", "love", "20th century"]}
-{"id": "es-dec-zalacain-el-aventurero", "author": "Pío Baroja", "title": "Zalacaín el aventurero", "genres": ["historical_fiction", "adventure"], "tags": ["adventure", "war", "love", "20th century"]}
+{"id": "es-dec-zalacain-el-aventurero", "author": "Pío Baroja", "title": "Zalacaín el aventurero", "genres": ["historical_fiction", "action_adventure"], "tags": ["adventure", "war", "love", "20th century"]}
+{"id": "en-dec-maid-in-waiting", "author": "John Galsworthy", "title": "Maid in Waiting", "genres": ["literary_fiction", "family_saga"], "tags": ["family", "love", "20th century"]}
+{"id": "en-dec-mapp-and-lucia", "author": "E. F. Benson", "title": "Mapp and Lucia", "genres": ["humorous_fiction", "satire"], "tags": ["friendship", "humour", "20th century"]}
+{"id": "en-dec-mourning-becomes-electra", "author": "Eugene O'Neill", "title": "Mourning Becomes Electra: A Trilogy", "genres": ["plays", "historical_fiction"], "tags": ["family", "revenge", "death", "war", "20th century"]}
+{"id": "en-dec-shadows-on-the-rock", "author": "Willa Cather", "title": "Shadows on the Rock", "genres": ["historical_fiction", "literary_fiction"], "tags": ["family", "faith", "childhood", "20th century"]}
+{"id": "en-dec-the-waves", "author": "Virginia Woolf", "title": "The Waves", "genres": ["literary_fiction", "psychological_fiction"], "tags": ["friendship", "death", "loneliness", "nature", "20th century"]}
+{"id": "en-dec-turnabout", "author": "Thorne Smith", "title": "Turnabout", "genres": ["humorous_fiction", "fantasy"], "tags": ["marriage", "magic", "humour", "20th century"]}
