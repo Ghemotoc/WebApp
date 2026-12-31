@@ -3,12 +3,9 @@
  * numbers in the card tints, each counting up once as it comes into view (a plain number with an
  * optional short suffix: "28", "754 m"; others such as "1 in 3" stand as written), then the
  * paragraph across the full width and the sources under it (Robert, 19 Dec 2026, 16:14 UTC).
- * The count is for the eyes only: screen readers read the final number from the start, and with
- * less motion asked for the number never moves.
- * Who draws it: AboutBlockView. What it calls: parseNumbers(), parseSources() and countableValue().
+ * Who draws it: AboutBlockView. What it calls: CountingNumber, parseNumbers(), parseSources() and
+ * countableValue().
  */
-import { useEffect, useRef, useState } from 'react';
-
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
 import { countableValue, parseNumbers, parseSources } from '../../lib/aboutLines';
@@ -17,56 +14,22 @@ import { wordsOf } from '../../lib/blocks';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
 
 import { AboutSectionHeading } from './AboutSectionHeading';
-
-/** How long a count takes, as the board's. */
-const countMilliseconds = 900;
+import { CountingNumber } from './CountingNumber';
 
 /**
- * A number that counts up from 0 once it is well in view (60% of it, as the board).
+ * A number as staff wrote it, counting up when it is a plain number.
  *
  * @returns the number, final for screen readers
  */
 function CountingValue({ value }: { value: string }) {
-  const [shown, setShown] = useState(value);
-  const element = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const countable = countableValue(value);
-    const target = element.current;
-    const wantsLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (
-      countable === null ||
-      target === null ||
-      wantsLessMotion ||
-      !('IntersectionObserver' in window)
-    )
-      return;
-    let frame = 0;
-    // Step 1: start at 0, then step to the final number over the count's time once in view.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        const start = performance.now();
-        const step = (now: number) => {
-          const share = Math.min(1, (now - start) / countMilliseconds);
-          setShown(`${String(Math.round(countable.end * share))}${countable.suffix}`);
-          if (share < 1) frame = requestAnimationFrame(step);
-        };
-        frame = requestAnimationFrame(step);
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(target);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
+  const countable = countableValue(value);
   return (
-    <b ref={element} className="font-heading type-display text-ink-heading lg:type-display-2">
-      <span aria-hidden="true">{shown}</span>
-      <span className="sr-only">{value}</span>
-    </b>
+    <CountingNumber
+      end={countable?.end ?? null}
+      write={(count) => `${String(count)}${countable?.suffix ?? ''}`}
+      finalWords={value}
+      className="font-heading type-display text-ink-heading lg:type-display-2"
+    />
   );
 }
 
