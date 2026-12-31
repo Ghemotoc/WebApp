@@ -7540,6 +7540,162 @@
                 ]
             },
             "updated_on": "2026-12-02"
+        },
+        {
+            "entry_key": "same-person",
+            "language_code": "en",
+            "content": {
+                "title": "Keep a character the same person",
+                "summary": "Catch the details that drift.",
+                "subtitle": "",
+                "area": "characters",
+                "level": "going_further",
+                "order": 9,
+                "minutes": 6,
+                "intro": "Characters drift, because a story takes weeks to write and an afternoon to read.",
+                "steps": [
+                    {
+                        "heading": "Compare two chapters",
+                        "body": "Lina is older than her brother Marc. Read both scenes.\n\nNow go through the notes.",
+                        "blocks": [
+                            {
+                                "type": "scenes",
+                                "afterParagraph": 1,
+                                "question": "What has changed?",
+                                "cards": [
+                                    {
+                                        "title": "Chapter 2",
+                                        "scene": "Lina had gray eyes and three years on Marc.\n\n\"Go on, then,\" he said."
+                                    },
+                                    {
+                                        "title": "Chapter 9",
+                                        "lineBefore": "The first draft.",
+                                        "crossedOutLine": "\"I am afraid of the water,\" said Lina.",
+                                        "scene": "The salt stung her brown eyes.",
+                                        "source": "*A made-up story*, 2026",
+                                        "marks": [
+                                            {
+                                                "phrase": "brown eyes",
+                                                "note": "They were gray. A fact. Fix it."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "hologram",
+                                "afterParagraph": 1,
+                                "beam": "from a later version"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Keep one page for each person",
+                        "body": "Write down what a reader can check.",
+                        "blocks": [
+                            {
+                                "type": "filledCard",
+                                "name": "Lina",
+                                "line": "Sixteen, lives by the harbor",
+                                "rows": [
+                                    {
+                                        "label": "Eyes",
+                                        "text": "Gray",
+                                        "chapter": "Chapter 2"
+                                    },
+                                    {
+                                        "label": "Says",
+                                        "text": "\"Shut up\", and means it"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "markedScene",
+                                "scene": "Lina turned around to face the water.",
+                                "marks": [
+                                    {
+                                        "phrase": "to face the water",
+                                        "note": "In chapter 2 she had her back to it."
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "lineInTime",
+                                "timePoints": [
+                                    {
+                                        "title": "March",
+                                        "line": "She sits with her back to the sea."
+                                    },
+                                    {
+                                        "title": "June",
+                                        "line": "She goes in.",
+                                        "standsOut": true
+                                    },
+                                    {
+                                        "line": "Nobody talks about it."
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "pictureWithMarks",
+                                "picture": {
+                                    "file": "harbor.webp",
+                                    "width": 1200,
+                                    "height": 900
+                                },
+                                "altText": "A drawing of a harbor wall with two people on it.",
+                                "caption": "Where it happens",
+                                "marks": [
+                                    {
+                                        "x": 10,
+                                        "y": 20,
+                                        "title": "The wall",
+                                        "note": "She always sits here."
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "checklist",
+                                "questions": [
+                                    "Do the eyes match in every chapter?",
+                                    "Did the reader see what caused the change?"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "example": {
+                    "title": "Pride and Prejudice",
+                    "author": "Jane Austen",
+                    "text": "Cover the name and you still know who is talking.",
+                    "link": "/s/pride-and-prejudice",
+                    "heading": "Read a character who never drifts",
+                    "quote": "I see no occasion for that."
+                },
+                "tryIt": {
+                    "title": "The ferry challenge",
+                    "text": "Lina and Marc have to take a ferry. Write the scene, and let nobody say what changed.",
+                    "minutes": 20,
+                    "limit": "Ten lines. Twenty minutes.",
+                    "rules": [
+                        "Keep one fact about Lina.",
+                        "Keep her voice."
+                    ],
+                    "timePoints": [
+                        {
+                            "title": "Ten o'clock",
+                            "line": "The ferry leaves."
+                        }
+                    ],
+                    "question": "Can a reader tell that something happened?",
+                    "sample": "\"It's forty minutes,\" said Marc.\n\n\"I can count.\"",
+                    "explanation": "She is still short with him, and that is the point."
+                },
+                "related": [
+                    "writing-dialogue"
+                ]
+            },
+            "updated_on": "2026-12-02"
         }
     ],
     "published_guides {\"wanted_language\":\"ro\"}": [
@@ -8165,6 +8321,162 @@
                 "author": "robert",
                 "picks": [
                     "write"
+                ]
+            },
+            "updated_on": "2026-12-02"
+        },
+        {
+            "entry_key": "same-person",
+            "language_code": "en",
+            "content": {
+                "title": "Keep a character the same person",
+                "summary": "Catch the details that drift.",
+                "subtitle": "",
+                "area": "characters",
+                "level": "going_further",
+                "order": 9,
+                "minutes": 6,
+                "intro": "Characters drift, because a story takes weeks to write and an afternoon to read.",
+                "steps": [
+                    {
+                        "heading": "Compare two chapters",
+                        "body": "Lina is older than her brother Marc. Read both scenes.\n\nNow go through the notes.",
+                        "blocks": [
+                            {
+                                "type": "scenes",
+                                "afterParagraph": 1,
+                                "question": "What has changed?",
+                                "cards": [
+                                    {
+                                        "title": "Chapter 2",
+                                        "scene": "Lina had gray eyes and three years on Marc.\n\n\"Go on, then,\" he said."
+                                    },
+                                    {
+                                        "title": "Chapter 9",
+                                        "lineBefore": "The first draft.",
+                                        "crossedOutLine": "\"I am afraid of the water,\" said Lina.",
+                                        "scene": "The salt stung her brown eyes.",
+                                        "source": "*A made-up story*, 2026",
+                                        "marks": [
+                                            {
+                                                "phrase": "brown eyes",
+                                                "note": "They were gray. A fact. Fix it."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "hologram",
+                                "afterParagraph": 1,
+                                "beam": "from a later version"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Keep one page for each person",
+                        "body": "Write down what a reader can check.",
+                        "blocks": [
+                            {
+                                "type": "filledCard",
+                                "name": "Lina",
+                                "line": "Sixteen, lives by the harbor",
+                                "rows": [
+                                    {
+                                        "label": "Eyes",
+                                        "text": "Gray",
+                                        "chapter": "Chapter 2"
+                                    },
+                                    {
+                                        "label": "Says",
+                                        "text": "\"Shut up\", and means it"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "markedScene",
+                                "scene": "Lina turned around to face the water.",
+                                "marks": [
+                                    {
+                                        "phrase": "to face the water",
+                                        "note": "In chapter 2 she had her back to it."
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "lineInTime",
+                                "timePoints": [
+                                    {
+                                        "title": "March",
+                                        "line": "She sits with her back to the sea."
+                                    },
+                                    {
+                                        "title": "June",
+                                        "line": "She goes in.",
+                                        "standsOut": true
+                                    },
+                                    {
+                                        "line": "Nobody talks about it."
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "pictureWithMarks",
+                                "picture": {
+                                    "file": "harbor.webp",
+                                    "width": 1200,
+                                    "height": 900
+                                },
+                                "altText": "A drawing of a harbor wall with two people on it.",
+                                "caption": "Where it happens",
+                                "marks": [
+                                    {
+                                        "x": 10,
+                                        "y": 20,
+                                        "title": "The wall",
+                                        "note": "She always sits here."
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "checklist",
+                                "questions": [
+                                    "Do the eyes match in every chapter?",
+                                    "Did the reader see what caused the change?"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "example": {
+                    "title": "Pride and Prejudice",
+                    "author": "Jane Austen",
+                    "text": "Cover the name and you still know who is talking.",
+                    "link": "/s/pride-and-prejudice",
+                    "heading": "Read a character who never drifts",
+                    "quote": "I see no occasion for that."
+                },
+                "tryIt": {
+                    "title": "The ferry challenge",
+                    "text": "Lina and Marc have to take a ferry. Write the scene, and let nobody say what changed.",
+                    "minutes": 20,
+                    "limit": "Ten lines. Twenty minutes.",
+                    "rules": [
+                        "Keep one fact about Lina.",
+                        "Keep her voice."
+                    ],
+                    "timePoints": [
+                        {
+                            "title": "Ten o'clock",
+                            "line": "The ferry leaves."
+                        }
+                    ],
+                    "question": "Can a reader tell that something happened?",
+                    "sample": "\"It's forty minutes,\" said Marc.\n\n\"I can count.\"",
+                    "explanation": "She is still short with him, and that is the point."
+                },
+                "related": [
+                    "writing-dialogue"
                 ]
             },
             "updated_on": "2026-12-02"

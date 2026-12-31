@@ -59,6 +59,7 @@ class ScreenPicturesTest {
         walkBetweenStories()
         walkBetweenChats()
         walkThroughOwnStories()
+        openTheSampleOfAnExercise()
         walkThroughLanguages()
         walkThroughThePlan()
         walkThroughSheets()
@@ -533,6 +534,24 @@ class ScreenPicturesTest {
             guides.copy(name = "writing-guides-hub", taps = listOf("Writers’ hub"), isAtFoot = true),
             guide.copy(name = "writing-guide-text", taps = listOf("Text size, page and font")),
             Shot("writing-guide-missing", route = AppRoute.Guide("nowhere")),
+        ) + guideBlockShots()
+    }
+
+    /** A guide with every block, a challenge and its sample; the blocks are ours, not a live guide's (S1-E16-45). */
+    private fun guideBlockShots(): List<Shot> {
+        val top = Shot("guide-blocks", route = AppRoute.Guide("same-person"))
+        val end = top.copy(name = "guide-blocks-end", isAtFoot = true)
+        val sample = end.copy(name = "guide-blocks-sample", taps = listOf("See how I did it"))
+        return listOf(top, end, sample).flatMap { shot ->
+            listOf(
+                shot,
+                shot.copy(name = "${shot.name}-night", device = Device.PhoneNight),
+                shot.copy(name = "${shot.name}-large", device = Device.SmallPhone, textSize = LARGEST_TEXT),
+            )
+        } + listOf(
+            top.copy(name = "guide-blocks-tall", device = Device.TallPhone),
+            top.copy(name = "guide-blocks-tablet", device = Device.Tablet),
+            sample.copy(name = "guide-blocks-sample-tall", device = Device.TallPhone),
         )
     }
 
