@@ -197,14 +197,14 @@ export function iconsOfFile(source: string): Map<string, IconShape[]> {
 export function reactionIconsOf(source: string): Map<string, IconShape[]> {
   // Step 1: the parts several faces share, by the name of their constant.
   const sharedParts = new Map<string, string>();
-  for (const [, name, pathData] of source.matchAll(/^const (\w+) = '([^']+)';/gm)) {
+  for (const [, name = '', pathData = ''] of source.matchAll(/^const (\w+) = '([^']+)';/gm)) {
     sharedParts.set(name, pathData);
   }
   // Step 2: each kind's path, with the shared parts put in.
   const start = source.indexOf('const reactionPaths');
   const body = source.slice(start, source.indexOf('};', start));
   const icons = new Map<string, IconShape[]>();
-  for (const [, kind, , written] of body.matchAll(/^ {2}(\w+):\s+(['`])([^'`]+)\2,/gm)) {
+  for (const [, kind = '', written = ''] of body.matchAll(/^ {2}(\w+):\s+['`]([^'`]+)['`],/gm)) {
     const pathData = written.replace(/\$\{(\w+)\}/g, (_, name: string) => {
       const part = sharedParts.get(name);
       if (!part) throw new Error(`The reaction ${kind} uses ${name}, which isn't in the file.`);
