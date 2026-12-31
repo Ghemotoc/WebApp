@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Version 1.4, 24. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.5, 31. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 
@@ -49,7 +49,7 @@ Was du uns gibst:
 - Dein Konto: deine E-Mail-Adresse, dein Passwort und dein Geburtsdatum. Das Passwort speichern wir in umgewandelter Form, die niemand lesen kann, auch wir nicht. Nach deinem amtlichen Namen fragen wir nie.
 - Pro, wenn du es kostenlos hast: warum du es bekommen hast und wann es endet. Der Grund ist entweder ein Einladungslink oder dass du bis zum 31. Januar 2027 Mitglied geworden bist. Niemand sonst auf ghemotoc sieht das.
 - Dein Profil: dein Benutzername, dazu dein Pseudonym und deine Biografie, falls du sie hinzufügst. Den gezeichneten Avatar, den du zusammenstellst, speichern wir als Liste der Dinge, die du ausgewählt hast. Er ist nie ein Foto, und es wird nichts hochgeladen.
-- Deine Einstellungen: die Sprache der Oberfläche und wie die Website für dich aussieht (Design, hell oder Nacht, saisonale Designs an oder aus). Wir speichern auch die Kategorien und Schlagwörter, die du magst, und deine Region, falls du eine auswählst.
+- Deine Einstellungen: die Sprache der Oberfläche und wie die Website für dich aussieht (Design, hell oder Nacht). Wir speichern auch die Kategorien und Schlagwörter, die du magst, und deine Region, falls du eine auswählst.
 - Deinen Geburtstagsmonat, falls du einen hinzufügst: nur den Monat, nie den Tag oder das Jahr. Nur du siehst ihn, und wir nutzen ihn nur, um dir einen schönen Geburtstagsmonat zu wünschen. Du kannst ihn jederzeit in den Einstellungen entfernen.
 - Was du machst: Geschichten, Kapitel, Entwürfe, Kommentare, Beiträge in Foren, private Nachrichten, Bilder und Zeichnungen. Außerdem die Altersfreigaben und Kennzeichnungen, die du deinen Geschichten gibst.
 - Was du tust: Likes, wem du folgst, deine Bibliothek und wo du in einer Geschichte bist, und private Stimmen dagegen (nur unser Team kann diese sehen). Aufrufe zählen wir pro Tag als Summen, nicht als Liste, wer was gelesen hat. Es gibt eine Ausnahme. In einer Klasse, die Punkte nutzt, halten wir fest, welche Kapitel deiner Mitschülerinnen und Mitschüler du geöffnet hast, weil du nur einem Kapitel Punkte geben kannst, das du geöffnet hast. Deine Lehrkraft und die Klasse können diesen Vermerk nicht sehen.
@@ -149,7 +149,7 @@ Wenn du jünger bist als das Alter, ab dem du in deinem Land selbst einwilligen 
 
 Rechtsgrundlage: bei Erwachsenen unser berechtigtes Interesse daran, dass Lesende neue Schreibende finden. Du kannst es jederzeit ausschalten. Bei Mitgliedern unter 18 deine Einwilligung, weil du es selbst einschaltest. Wenn du in deinem Land noch nicht selbst einwilligen kannst, auch die Einwilligung deines Elternteils oder der sorgeberechtigten Person.
 
-Menschen schützen. Wir lesen Meldungen, moderieren, warnen, sperren Konten vorübergehend, senden Begründungen und bearbeiten Beschwerden. Wir prüfen auch Bilder beim Hochladen, solange diese Prüfung an ist. Rechtsgrundlage: unsere rechtlichen Verpflichtungen nach dem EU-Recht für Plattformen. Es ist auch unser berechtigtes Interesse, ghemotoc zu schützen, vor allem für junge Menschen.
+Menschen schützen. Wir lesen Meldungen, moderieren, warnen, sperren Konten vorübergehend, senden Begründungen und bearbeiten Beschwerden. Wenn jemand etwas meldet oder wir auf anderem Weg einen Fall dazu eröffnen, speichern wir eine Kopie des Textes, wie er in diesem Moment war. Auch wenn der Text später geändert oder gelöscht wird, kann unser Team noch sehen, was gemeldet wurde. Bei einer Geschichte speichern wir den Titel, den Klappentext und die Einstellungen, nicht die Kapitel. Wir prüfen auch Bilder beim Hochladen, solange diese Prüfung an ist. Rechtsgrundlage: unsere rechtlichen Verpflichtungen nach dem EU-Recht für Plattformen. Es ist auch unser berechtigtes Interesse, ghemotoc zu schützen, vor allem für junge Menschen.
 
 Jemanden in Gefahr schützen. Wenn das Leben oder die Sicherheit eines Menschen in Gefahr ist, können wir das Nötige an die Polizei oder die Rettungsdienste weitergeben. Rechtsgrundlage: unsere rechtliche Verpflichtung, Gefahren für Leben oder Sicherheit zu melden, und der Schutz lebenswichtiger Interessen eines Menschen.
 
@@ -330,7 +330,7 @@ Anzeigen. Wir nutzen deine Daten nicht, um Anzeigen auszuwählen, für niemanden
 **Kurz gesagt**
 
 - Jede Art von Daten hat eine eigene Frist, die unten steht. Meldungen speichern wir 3 Jahre, nachdem sie abgeschlossen sind.
-- Wenn du dein Konto löschst, löschen wir deine Daten und deine Geschichten, außer dem, was wir nach dem Gesetz behalten müssen. Deine Beiträge in Foren bleiben und stehen unter „Gelöschtes Konto“.
+- Wenn du dein Konto löschst, löschen wir deine Daten und deine Geschichten, außer dem, was wir nach dem Gesetz behalten müssen, und den Aufzeichnungen zur Sicherheit von Menschen, die unten aufgeführt sind. Deine Beiträge in Foren bleiben und stehen unter „Gelöschtes Konto“.
 - Wenn niemand ein Konto 5 Jahre lang nutzt, schreiben wir dir eine E-Mail und lösen es 30 Tage später auf. 14 Tage danach löschen wir es auf dieselbe Weise. Seine Geschichten bleiben 5 weitere Jahre in einem privaten Archiv.
 
 **Vollständiger Text**
@@ -362,7 +362,7 @@ Einwilligung eines Elternteils oder einer sorgeberechtigten Person
 
 Was du machst
 
-- Geschichten, Kapitel, Kommentare und Bilder: bis du sie löschst oder bis dein Konto gelöscht wird. Gelöschtes wird innerhalb von 30 Tagen aus unseren Systemen entfernt.
+- Geschichten, Kapitel, Kommentare und Bilder: bis du sie löschst oder bis dein Konto gelöscht wird. Gelöschtes wird innerhalb von 30 Tagen aus unseren Systemen entfernt. Die Kopie eines gemeldeten Textes kann länger bleiben (siehe „Sicherheit von Menschen“ weiter unten).
 - Beiträge in Foren: Sie bleiben, nachdem dein Konto gelöscht ist, unter „Gelöschtes Konto“, bis das Moderationsteam oder der Raum sie entfernt.
 - Punkte in einer Klasse und der Vermerk, welche Kapitel du dort geöffnet hast: gelöscht 30 Tage, nachdem die Klasse archiviert wurde, oder wenn du die Klasse verlässt.
 - Private Nachrichten: gelöscht, sobald beide Personen die Unterhaltung gelöscht haben.
@@ -372,6 +372,7 @@ Sicherheit von Menschen
 
 - Meldungen, mit dem Namen und der E-Mail-Adresse der Person, die gemeldet hat: 3 Jahre, nachdem die Meldung abgeschlossen ist, dann gelöscht.
 - Entscheidungen der Moderation, Begründungen und Beschwerden: 3 Jahre, nachdem der Fall abgeschlossen ist, dann gelöscht.
+- Die Kopie eines gemeldeten Textes, wie er war, als jemand ihn gemeldet hat oder als der Fall eröffnet wurde: Wenn wir eine Maßnahme ergriffen haben, 3 Jahre, nachdem der Fall abgeschlossen ist. Wenn wir keine Maßnahme ergriffen haben, 6 Monate, nachdem der Fall abgeschlossen ist, oder bis wir über eine Beschwerde entschieden haben, falls das später ist. Dann löschen wir sie. Wir behalten die Kopie auch dann, wenn du den Text oder dein Konto änderst oder löschst. Für gemeldete private Nachrichten, Ausschlüsse, Fälle zur Sicherheit von Kindern und terroristische Inhalte gelten eigene Fristen in dieser Liste.
 - Gemeldete private Nachrichten, mit bis zu 20 Nachrichten vor jeder: 3 Jahre, nachdem wir entschieden haben, dann gelöscht.
 - Inhalte, die nach einer Anordnung zur Entfernung terroristischer Inhalte entfernt wurden: 6 Monate aufbewahrt, wie das Gesetz es verlangt, außer eine Behörde verlangt länger.
 - Inhalte in einem offenen rechtlichen Fall: aufbewahrt, bis der Fall abgeschlossen ist.

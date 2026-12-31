@@ -11,7 +11,7 @@
  * What it proves:
  * - each page opens with its h1, its own hero (the try-it editor, a passage, a story with its
  *   comments or a class) and the main button that goes where the board says: Join free to Sign up
- *   for Write and Together, Start reading straight to Discover, Start a class space straight to
+ *   for Write and Together, Start reading straight to Discover, Ask about class spaces straight to
  *   Contact us;
  * - the Write page's small editor, in the hero, takes typing and counts the words, saving nothing;
  * - the visitor's menus open each page;
@@ -56,7 +56,7 @@ const pages = [
     slug: 'teachers',
     title: /^Creative writing for schools, in a private space$/,
     hero: { region: 'Creative writing' },
-    button: 'Start a class space',
+    button: 'Ask about class spaces',
     href: '/contact',
   },
 ] as const;

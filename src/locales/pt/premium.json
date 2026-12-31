@@ -23,6 +23,10 @@
       "invite_link": "Conta criada com um convite · até {{date}}",
       "early_member": "Para quem cria uma conta até 31 de janeiro de 2027 · até {{date}}"
     },
+    "whyUntilPlansOpen": {
+      "invite_link": "Conta criada com um convite · começa na abertura dos planos",
+      "early_member": "Conta criada até 31 de janeiro de 2027 · começa na abertura dos planos"
+    },
     "openToAll": "Todos os recursos Premium são grátis para todos até os pagamentos começarem.",
     "compareTitle": "Comparar os planos",
     "compareHint": "Grátis, Pro e Premium, cada um para quem lê, para quem escreve ou para os dois",

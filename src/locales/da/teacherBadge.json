@@ -54,7 +54,9 @@
     "linkWaiting": "Åbn det link, vi har sendt til {{domain}}-adressen, senest {{date}}.",
     "rejected": "Den seneste ansøgning blev ikke godkendt. Teamet skrev: »{{reason}}«",
     "tryAgain": "Prøv igen med en anden skoleadresse eller et andet bevis.",
-    "removed": "Lærermærket er fjernet. Du kan søge om det igen, når du vil."
+    "removed": "Lærermærket er fjernet. Skriv til os, hvis du har spørgsmål.",
+    "schoolSignsFirst": "Du kan få mærket, når skolen har underskrevet en aftale med os. Vi kan ikke indgå aftaler med skoler endnu.",
+    "writeToUs": "Skriv til os, så siger vi til, når det kan lade sig gøre"
   },
   "confirm": {
     "band": {

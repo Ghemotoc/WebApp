@@ -115,6 +115,17 @@ jobs:
           xcodebuild -version
       - name: Shared rules tests (iPhone simulator)
         run: ./gradlew --stacktrace :shared:core:iosSimulatorArm64Test :shared:data:iosSimulatorArm64Test
+      # The PDFs of classics are made with Apple's own classes, which run nowhere else (S1-E16-32).
+      - name: A classic's PDF on the iPhone simulator
+        run: ./gradlew --stacktrace :shared:ui:iosSimulatorArm64Test
+      - name: Keep the PDFs for a person to look at
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-book-pdfs
+          path: apps/kotlin/shared/ui/build/book-pdfs/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Build the iPhone app (simulator, unsigned)
         run: >-
           xcodebuild -project iosApp/iosApp.xcodeproj -target iosApp

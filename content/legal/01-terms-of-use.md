@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.1, 24 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.3, 31 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -88,7 +88,7 @@ Members who joined before 12 December 2026. The next time you sign in, we ask fo
 
 Signing in with Google, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
 
-Teachers. Adults can ask for a Teacher badge by confirming a school email address or sending proof that they teach. Our staff check it and then delete the proof. The badge lets you create class spaces. It is not a background check.
+Teachers. Adults can get a Teacher badge once their school has signed an agreement with us. Our staff check that they teach there, and delete any proof they send. This rule is for new badges. The badge lets you create class spaces. It is not a background check.
 
 ## 3. Your account
 
@@ -127,7 +127,7 @@ The permission you give us. When you save or publish anything on ghemotoc, you g
 - What it never covers. We may not sell your work, print it or make an ebook of it. We may not translate, adapt or edit it. There is one exception. If your work is reported and our moderators can’t read its language, a machine may translate it for them, only so that they can decide on the report. We may not use it in advertising outside ghemotoc. We may not give it to anyone to use for their own purposes. We may not use it, or let anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
 - Not exclusive, worldwide and free. Not exclusive means you can publish your work anywhere else. Worldwide means readers can see it wherever ghemotoc is open. Free means neither of us pays the other for the license.
 - Companies that help us. Some companies host and run ghemotoc for us, and the Privacy notice lists them. They may handle your work only to do that job for us.
-- How long it lasts. It ends when you delete the work, or when the work is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only in two cases. Either the law requires it, or we need it for an open report, a legal case or an authority’s order. We then keep it only for as long as that lasts.
+- How long it lasts. It ends when you delete the work, or when the work is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only in three cases. The law requires it. We need it for an open report, a legal case or an authority’s order. Or it is the copy of a reported text (section 8). In the first two cases we keep it only for as long as that lasts. The Privacy notice says how long we keep the copy of a reported text.
 - Who holds it: the operator named on the Contact page. If a company takes over ghemotoc later, the license passes to it on the same terms.
 
 AI and scraping. We reserve the rights in members’ writing against text and data mining. Text and data mining means using software to analyze large amounts of text. We state this in the machine-readable form that EU law recognizes, so that software can read it too.
@@ -238,7 +238,7 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 
 **Full text**
 
-Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. If our moderators can’t read the language of a report, a machine may translate it for them. A person always decides. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
+Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. When someone reports something, or we open a case about it in another way, we save a copy of its text as it was at that moment, so changing the text later doesn’t hide it. Only staff who may open the case can see that copy. If our moderators can’t read the language of a report, a machine may translate it for them. A person always decides. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
 
 What we may do. If something breaks the law, these terms or the Community guidelines, we may:
 
@@ -353,9 +353,11 @@ Sponsors will never have a say over what we publish, rank or remove.
 
 How long you get Pro free depends on how you joined:
 
-- if you joined through an invitation link, 24 months from the day you joined;
+- if you joined through an invitation link, 24 months;
 - if you join by 31 January 2027 (Romanian time), 12 months;
 - if both apply, the longer one.
+
+These months start on the day plans open. That is the first day when anyone can buy a paid plan on ghemotoc. We haven’t set that day yet, and we will tell you when we do. If you join after that day through an invitation link, the months start on the day you join. The same rule applies if you joined before this version of the terms.
 
 Free Pro costs nothing and we never ask for your card. It never turns into a paid plan by itself. When it ends, your account goes back to the free plan, unless you choose a paid plan yourself. We show on ghemotoc what Pro includes. We tell you at least 30 days before your free Pro ends.
 
@@ -472,6 +474,11 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 
 ## Drafting notes for the lawyer
 
+- Version 1.3, section 2 (Robert, 28 December 2026, 08:42 UTC, card "Can a teacher get the badge before the school signs a contract?": "No, contract first"): nobody new gets the Teacher badge before the school has signed an agreement. People who have the badge keep it, because the decision is about new ones (Quinn and Laura), so the text says that the rule is for new badges. Not an important change under section 14: nobody loses anything they have (medium certainty). The badge lines of the Privacy notice stay as they are until the request form is closed (S1-E2-34), because until then a person can still send an address or a proof. The agreement with schools is not written yet; a lawyer reads it before the first school signs.
+- Version 1.3, sections 4 and 8 (Laura with Vera, PRIVACY, and Nora, SAFETY, 28 December 2026; S1-E10-40): a report keeps the text as it was. Section 4 allowed a longer copy only in two cases, so the third is written there. The terms must explain how moderation works (DSA art. 14(1)). Not an important change under section 14: readers never see the copy, it only helps to decide a report, and it covers only reports made after the switch goes on (medium certainty, on the lawyer list).
+- Version 1.2 was a draft and was never published. Its change went live as part of version 1.3 on 31 December 2026.
+- Version 1.2, section 12 (Robert, 28 December 2026, 07:38 UTC: "From the day plans open."; 07:41 UTC, card on the 24 invitation months: "Yes, start both when plans open"): free Pro starts when plans open, not on the day a person joins, because everyone has Premium free until then. "Plans open" is defined as the first day when anyone can buy a paid plan (Laura). Better for every member, so not an important change under section 14: no 30 days' notice and no new acceptance. It goes live only in the same release as the code that counts the months, because Settings shows the end date.
+- Version 1.1 and section 14 (Laura, 24 December 2026, on Vera's question): not treated as an important change, so it needs no 30 days' notice and no new acceptance. (1) The translation exception in section 4 takes no right away. The machine only helps our moderators understand a report that a person must decide on (DSA art. 16(6)). Readers never see the translation, and it is never used to train AI. It also protects people from harm, and section 14 lets a safety risk shorten the notice. (2) The rules on closed accounts now end the ban and give the copy without a request. The one stricter point is that a closed account's content is deleted after 12 months. It counts from the day this version goes live at the earliest, and we email 30 days before, so nobody loses anything without notice. (3) The other lines correct or explain what the site already does. Members are told on the site what changed. Confidence: fairly sure. Risk: a court could see (1) as important, because section 4 said "may not translate". Lawyer question: is that so, and must reports about works published before this version be read without a machine?
 - Version 1.1, sections 4 and 8 (Laura, 24 December 2026; S1-E18-04): a machine may translate reported work for the moderators. Section 4 said that we may never translate a work, so the exception is written there. Section 8 names the tool, because the terms must say which tools moderation uses (DSA art. 14(1)).
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.1, sections 7 and 10 (Laura, 23 December 2026): the short line on three strikes now matches the full rule (the next breach closes the account), and section 10 names "Because you read", the one shelf that uses finished stories (on for adults, off under 18, a switch in Settings).

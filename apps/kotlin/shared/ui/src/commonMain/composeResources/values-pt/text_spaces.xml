@@ -186,7 +186,7 @@
     <string name="spaces__form__previewNote">A cor do banner aparece como um pequeno quadrado até um logotipo passar na verificação.</string>
     <string name="spaces__form__previewName">Nome do espaço</string>
     <string name="spaces__form__createNote">Abre na hora, pronto para compartilhar ou convidar.</string>
-    <string name="spaces__form__kindClassNeedsBadge">É preciso ter o selo Docente.</string>
+    <string name="spaces__form__kindClassNeedsBadge">É preciso ter o selo Docente, que você pode receber depois que a escola assinar um acordo conosco.</string>
     <string name="spaces__newThread__eyebrow">Novo tópico</string>
     <string name="spaces__newThread__heading">Novo tópico</string>
     <string name="spaces__newThread__cannotPost">Entre no espaço para postar aqui.</string>
@@ -220,7 +220,7 @@
     <string name="spaces__failures__request_missing">Esse pedido não está mais esperando.</string>
     <string name="spaces__failures__reason_too_long">O motivo vai até 500 caracteres.</string>
     <string name="spaces__failures__class_only">Espaço de turma. Entre com o código do docente.</string>
-    <string name="spaces__failures__not_teacher">Só quem tem o selo Docente pode criar um espaço de turma.</string>
+    <string name="spaces__failures__not_teacher">Só quem tem o selo Docente pode criar um espaço de turma. Primeiro a escola assina um acordo conosco. Escreva para nós.</string>
     <string name="spaces__failures__welcome__too_long">As notas de boas-vindas vão até 500 caracteres.</string>
     <string name="spaces__failures__welcome__html">As notas de boas-vindas não podem ter HTML.</string>
     <string name="spaces__failures__join_note__too_long">As notas vão até 200 caracteres.</string>
@@ -561,8 +561,10 @@
     <string name="spaces__joinClass__noteAdsTitle">Sem anúncios</string>
     <string name="spaces__joinClass__noteAds">Os espaços de turma nunca mostram anúncios.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Você dá aula a uma turma?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Crie um espaço de turma com o selo Docente.</string>
+    <string name="spaces__joinClass__teacherBoxLine">Primeiro a escola assina um acordo conosco, e depois os docentes podem abrir espaços de turma.</string>
     <string name="spaces__joinClass__teacherBoxLink">Criar um espaço de turma</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Escreva para nós</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Abra um espaço privado para a turma.</string>
     <string name="spaces__classLock__eyebrow">Fim do ano letivo</string>
     <string name="spaces__classLock__title">Quando a turma é bloqueada</string>
     <string name="spaces__classLock__intro">O espaço é bloqueado no fim do ano letivo: não há mais posts. Os membros ainda podem ler enquanto tiverem uma conta.</string>
@@ -597,8 +599,8 @@
     <string name="spaces__classSpace__lockedTitle">Este espaço está bloqueado.</string>
     <string name="spaces__classSpace__lockedText">Os espaços de turma são bloqueados no fim do ano letivo: não há mais posts. Os membros ainda leem tudo enquanto tiverem uma conta, e mantêm suas histórias e rascunhos.</string>
     <string name="spaces__classSpace__howTitle">Como começa um espaço de turma</string>
-    <string name="spaces__classSpace__step1Title">O docente recebe o selo Docente</string>
-    <string name="spaces__classSpace__step1Text">O pedido é feito em Configurações, com um e-mail da escola ou uma carta. A nossa equipe verifica.</string>
+    <string name="spaces__classSpace__step1Title">A escola assina um acordo conosco</string>
+    <string name="spaces__classSpace__step1Text">Depois, cada docente pede o selo Docente. Ainda não podemos assinar acordos com escolas. Escreva para nós e avisaremos quando for possível.</string>
     <string name="spaces__classSpace__step2Title">O docente cria um espaço e escolhe “Espaço de turma”</string>
     <string name="spaces__classSpace__step2Text">É o formulário normal de espaços. Os espaços de turma são privados, com um código de convite.</string>
     <string name="spaces__classSpace__step3Title">Os estudantes entram com o código</string>

@@ -183,7 +183,7 @@
     <string name="spaces__form__previewNote">Die Bannerfarbe erscheint als kleines Feld, bis ein Logo die Prüfung besteht.</string>
     <string name="spaces__form__previewName">Name des Raums</string>
     <string name="spaces__form__createNote">Öffnet sofort, bereit zum Teilen und Einladen.</string>
-    <string name="spaces__form__kindClassNeedsBadge">Nur mit Lehrkraft-Abzeichen.</string>
+    <string name="spaces__form__kindClassNeedsBadge">Nur mit Lehrkraft-Abzeichen. Das gibt es, sobald die Schule eine Vereinbarung mit uns unterschrieben hat.</string>
     <string name="spaces__newThread__eyebrow">Neuer Thread</string>
     <string name="spaces__newThread__heading">Neuer Thread</string>
     <string name="spaces__newThread__cannotPost">Tritt dem Raum bei, um hier zu posten.</string>
@@ -217,7 +217,7 @@
     <string name="spaces__failures__request_missing">Diese Anfrage wartet nicht mehr.</string>
     <string name="spaces__failures__reason_too_long">Die Begründung hat höchstens 500 Zeichen.</string>
     <string name="spaces__failures__class_only">Das ist ein Klassenraum. Tritt mit dem Code der Lehrkraft bei.</string>
-    <string name="spaces__failures__not_teacher">Einen Klassenraum eröffnen kann nur, wer ein Lehrkraft-Abzeichen hat.</string>
+    <string name="spaces__failures__not_teacher">Einen Klassenraum eröffnen kann nur, wer ein Lehrkraft-Abzeichen hat. Zuerst unterschreibt die Schule eine Vereinbarung mit uns. Schreib uns.</string>
     <string name="spaces__failures__welcome__too_long">Ein Willkommensgruß hat höchstens 500 Zeichen.</string>
     <string name="spaces__failures__welcome__html">Kein HTML im Willkommensgruß.</string>
     <string name="spaces__failures__join_note__too_long">Eine Notiz hat höchstens 200 Zeichen.</string>
@@ -554,8 +554,10 @@
     <string name="spaces__joinClass__noteAdsTitle">Keine Werbung</string>
     <string name="spaces__joinClass__noteAds">In Klassenräumen gibt es nie Werbung.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Unterrichtest du eine Klasse?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Eröffne mit einem Lehrkraft-Abzeichen einen Klassenraum.</string>
+    <string name="spaces__joinClass__teacherBoxLine">Zuerst unterschreibt die Schule eine Vereinbarung mit uns, dann können Lehrkräfte Klassenräume eröffnen.</string>
     <string name="spaces__joinClass__teacherBoxLink">Klassenraum eröffnen</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Schreib uns</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Eröffne einen privaten Raum für die Klasse.</string>
     <string name="spaces__classLock__eyebrow">Ende des Schuljahres</string>
     <string name="spaces__classLock__title">Wann die Klasse gesperrt wird</string>
     <string name="spaces__classLock__intro">Am Ende des Schuljahres wird der Raum gesperrt: Es gibt keine neuen Beiträge mehr. Mitglieder können ihn weiter lesen, solange sie ein Konto haben.</string>
@@ -590,8 +592,8 @@
     <string name="spaces__classSpace__lockedTitle">Dieser Raum ist gesperrt.</string>
     <string name="spaces__classSpace__lockedText">Klassenräume werden am Ende des Schuljahres gesperrt: Es gibt keine neuen Beiträge mehr. Mitglieder können weiter alles lesen, solange sie ein Konto haben, und behalten ihre Geschichten und Entwürfe.</string>
     <string name="spaces__classSpace__howTitle">Wie ein Klassenraum entsteht</string>
-    <string name="spaces__classSpace__step1Title">Die Lehrkraft bekommt ein Lehrkraft-Abzeichen</string>
-    <string name="spaces__classSpace__step1Text">Beantrage es in den Einstellungen mit einer Schul-E-Mail oder einem Schreiben. Unser Team prüft den Antrag.</string>
+    <string name="spaces__classSpace__step1Title">Die Schule unterschreibt eine Vereinbarung mit uns</string>
+    <string name="spaces__classSpace__step1Text">Danach beantragt jede Lehrkraft ein Lehrkraft-Abzeichen. Wir können noch keine Vereinbarungen mit Schulen unterschreiben. Schreib uns, dann sagen wir Bescheid, sobald es geht.</string>
     <string name="spaces__classSpace__step2Title">Die Lehrkraft eröffnet einen Raum und wählt „Klassenraum“</string>
     <string name="spaces__classSpace__step2Text">Das normale Formular für Räume. Klassenräume sind privat und haben einen Einladungscode.</string>
     <string name="spaces__classSpace__step3Title">Lernende treten mit dem Code bei</string>

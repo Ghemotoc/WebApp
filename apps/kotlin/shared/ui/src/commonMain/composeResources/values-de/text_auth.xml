@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Mitglied werden · %1$s</string>
     <string name="auth__signUp__heading">Kostenlos Mitglied werden</string>
-    <string name="auth__signUp__earlyMemberOffer">Bis 31. Januar 2027 Mitglied werden: 12 Monate Pro kostenlos.</string>
+    <string name="auth__signUp__earlyMemberOffer">Bis 31. Januar 2027 Mitglied werden: 12 Monate Pro kostenlos, sobald die Tarife starten.</string>
     <string name="auth__signUp__subheading">Ein Konto zum Lesen und Schreiben. Dauert eine Minute.</string>
     <string name="auth__signUp__formLabel">Mit E-Mail Mitglied werden</string>
     <string name="auth__signUp__email__label">E-Mail-Adresse</string>
@@ -105,7 +105,7 @@
     <string name="auth__invite__checking">Einladung wird geprüft …</string>
     <string name="auth__invite__accepted">Einladung angenommen</string>
     <!-- %1 = code -->
-    <string name="auth__invite__acceptedPro">Dazu gehört Pro, 24 Monate kostenlos. Code %1$s.</string>
+    <string name="auth__invite__acceptedPro">Damit bekommst du Pro 24 Monate kostenlos, sobald die Tarife starten. Code %1$s.</string>
     <string name="auth__invite__ended">Diese Einladung ist abgelaufen. Bitte um eine neue.</string>
     <string name="auth__invite__unknown">Unbekannter Code. Prüfe ihn und versuche es noch einmal.</string>
     <string name="auth__invite__unreachable">Die Einladung konnte nicht geprüft werden. Versuche es noch einmal.</string>

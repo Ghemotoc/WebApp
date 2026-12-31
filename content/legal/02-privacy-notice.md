@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.4, 24 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.5, 31 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -51,7 +51,7 @@ What you give us:
 - Your account: your email address, your password and your date of birth. We store the password in a scrambled form nobody can read, not even us. We never ask for your legal name.
 - Pro, if you have it free: why you got it and the date it ends. The reason is either an invitation link or joining by 31 January 2027. Nobody else on ghemotoc sees it.
 - Your profile: your username, and your pen name and bio if you add them. We keep the drawn avatar you build as a list of the choices you made. It is never a photo, and nothing is uploaded.
-- Your settings: the interface language and how the site looks to you (theme, light or night, seasonal themes on or off). We also keep the categories and tags you like, and your county or region if you pick one.
+- Your settings: the interface language and how the site looks to you (theme, light or night). We also keep the categories and tags you like, and your county or region if you pick one.
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
 - What you do: likes, follows, your library and where you are in a story, and private downvotes (only our staff can see these). Reads are counted per day as totals, not as a list of who read what. There is one exception. In a class that uses points, we note which classmates’ chapters you opened, because you can give points only to a chapter you opened. Your teacher and classmates can’t see that note.
@@ -151,7 +151,7 @@ If you’re under your country’s age for consent, your parent or guardian must
 
 Legal basis: for adults, our legitimate interest in helping readers find writers. You can turn it off at any time. For members under 18, your consent, because you turn it on yourself. Below your country’s age for consent, your parent’s or guardian’s consent too.
 
-Keeping people safe. We read reports, moderate, warn, suspend, send statements of reasons and handle appeals. We also check pictures when they’re uploaded, while that check is on. Legal basis: our legal duties under EU platform law. It is also our legitimate interest in keeping ghemotoc safe, especially for young people.
+Keeping people safe. We read reports, moderate, warn, suspend, send statements of reasons and handle appeals. When someone reports something, or we open a case about it in another way, we save a copy of its text as it was at that moment. If the text is changed or deleted later, our staff can still see what was reported. For a story, we save the title, the blurb and the settings, not the chapters. We also check pictures when they’re uploaded, while that check is on. Legal basis: our legal duties under EU platform law. It is also our legitimate interest in keeping ghemotoc safe, especially for young people.
 
 Protecting someone in danger. If someone’s life or safety is at risk, we may share what’s needed with the police or emergency services. Legal basis: our legal duty to report threats to life or safety, and protecting someone’s vital interests.
 
@@ -214,7 +214,7 @@ Deleting accounts nobody uses. For this we keep a second date, apart from the on
 
 - we email a reminder once a year, and every 3 months in the fifth year;
 - after 5 years, we email you that the account closes in 30 days;
-- on the day it closes, we email a link for downloading a copy of your data. The link works for 14 days after you log in;
+- on the day it closes, we email a link for downloading a copy of your data. The link works for 14 days from that day, and you must log in to use it;
 - then we delete the account and everything in it, in the same way as when you delete it yourself.
 
 To keep the account, log in and use the site at any time before then. Downloading the copy alone does not keep it. Legal basis: we keep personal data only as long as it is needed (GDPR art. 5(1)(e)).
@@ -332,7 +332,7 @@ Ads. We don’t use your data to choose ads, for anyone.
 **In short**
 
 - Each kind of data has its own time limit, listed below. Reports are kept for 3 years after they close.
-- When you delete your account, we delete your data and your stories, apart from what the law says we must keep. Your forum posts stay, shown as “Deleted account”.
+- When you delete your account, we delete your data and your stories, apart from what the law says we must keep and the safety records listed below. Your forum posts stay, shown as “Deleted account”.
 - If nobody uses an account for 5 years, we email you and close it 30 days later. We delete it the same way 14 days after that. Its stories stay in a private archive for 5 more years.
 
 **Full text**
@@ -364,7 +364,7 @@ Parent or guardian consent
 
 What you make
 
-- Stories, chapters, comments and pictures: until you delete them, or until your account is deleted. Deleted items are removed from our systems within 30 days.
+- Stories, chapters, comments and pictures: until you delete them, or until your account is deleted. Deleted items are removed from our systems within 30 days. The copy of a reported text can stay longer (see Safety below).
 - Forum posts: they stay after your account is deleted, shown under “Deleted account”, until a moderator or the space removes them.
 - Points in a class, and the note of which chapters you opened there: deleted 30 days after the class is archived, or when you leave the class.
 - Private messages: deleted once both people have deleted the conversation.
@@ -374,6 +374,7 @@ Safety
 
 - Reports, including the name and email of the person who reported: 3 years after the report is closed, then deleted.
 - Moderation decisions, statements of reasons and appeals: 3 years after the case closes, then deleted.
+- The copy of a reported text, as it was when someone reported it or when the case opened: if we took action, 3 years after the case closes. If we took no action, 6 months after the case closes, or until we decide an appeal if that is later. Then we delete it. We keep the copy even if you change or delete the text or your account. Reported private messages, bans, child safety cases and terrorist content have their own time limits in this list.
 - Reported private messages, with up to 20 messages before each one: 3 years after we decide, then deleted.
 - Content removed after an order to remove terrorist content: kept for 6 months, as the law requires, unless an authority asks for longer.
 - Content under an open legal case: kept until the case ends.
@@ -497,6 +498,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
+- Version 1.5 (Laura with Vera, PRIVACY, 28 December 2026; S1-E10-40): a report keeps the text as it was (GDPR art. 13(1)(c), 13(2)(a) and 17(3)(e); DSA art. 17 and 20). The switch stays off until this version is live in ten languages and members have seen the short notice (GDPR art. 13(3)). Two old lines are corrected: the link to the data copy counts 14 days from the closing, and seasonal themes no longer exist. No new consent and no 30 days' notice.
 - Version 1.4, translating reports (Laura with Vera, PRIVACY, 24 December 2026; S1-E18-04): Cloudflare Workers AI is named for the Translate button on moderation cases (GDPR art. 13(1)(e)). The search line now speaks only about the search, because the two lines would contradict each other. The switch case_translation goes on only after this version is live. Lawyer question: which exception of GDPR art. 9(2) covers health or sexual details in a reported private message.
 - Version 1.4, lines that disagreed (Laura, 23 December 2026, Vera to confirm): "Suggesting writers" starts on for adults, so its legal basis is legitimate interest and not consent (GDPR art. 4(11), 6(1)(f), 21); "Because you read" is named; Didit is the one processor with a purpose of its own; the 30 days are about accounts we close, not about the 14 days for a parent's answer; the date for unused accounts is a second date.
 - Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.

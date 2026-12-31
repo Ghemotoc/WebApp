@@ -54,7 +54,9 @@
     "linkWaiting": "Öppna länken som skickades till adressen på {{domain}} senast {{date}}.",
     "rejected": "Den senaste ansökan godkändes inte. Teamet skrev: ”{{reason}}”",
     "tryAgain": "Försök igen med en annan skoladress eller ett annat bevis.",
-    "removed": "Lärarmärket är borttaget. Du kan ansöka om det igen när som helst."
+    "removed": "Lärarmärket är borttaget. Skriv till oss om du har frågor.",
+    "schoolSignsFirst": "Du kan få märket när skolan har skrivit under ett avtal med oss. Vi kan inte skriva avtal med skolor än.",
+    "writeToUs": "Skriv till oss, så hör vi av oss när det går"
   },
   "confirm": {
     "band": {
