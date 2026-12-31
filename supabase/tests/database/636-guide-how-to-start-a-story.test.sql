@@ -3,6 +3,8 @@
 -- What it proves: the earlier text shows until 2027-01-08 begins in Romania and the new one from then
 -- on, at the same address, with the same staff pick; the new text passes the checks Publish runs;
 -- and its related guides are live.
+-- Since S1-E11-124 the text is open from that release on. The days below still prove that a text with a
+-- later first day waits for it.
 -- How it reads two days: romania_today() is replaced inside this test and rolled back with it, so
 -- the test gives the same answer on any day it runs. The other guides start on the day a database
 -- is built, so step 0 moves them back first.
@@ -21,12 +23,9 @@ select versions.id, versions.show_from from public.cms_versions as versions
 where versions.content_kind = 'guide' and versions.entry_key = 'how-to-start-a-story'
   and versions.content -> 'steps' -> 0 ->> 'heading' = 'Take a famous opening apart: Jane Eyre';
 
-select is(
-  (select max(new_text.show_from) from new_text),
-  (select greatest(date '2027-01-08', max(versions.show_from)) from public.cms_versions as versions
-   where versions.content_kind = 'guide' and versions.entry_key = 'how-to-start-a-story'
-     and versions.id not in (select new_text.id from new_text)),
-  'the new text starts on 2027-01-08, or on the day a later database was built');
+select ok(
+  (select max(new_text.show_from) <= public.romania_today() from new_text),
+  'the new text is open: S1-E11-124 opened it before its Friday, 2027-01-08');
 
 update public.cms_versions as versions
 set show_from = case when versions.id in (select new_text.id from new_text)
