@@ -125,7 +125,7 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     // At 1280 px (Desktop Chrome) the thread opens in the panel column and takes focus (CALM-5).
     const panel = page.getByRole('complementary', { name: 'Reading tools' });
     const thread = panel.getByRole('region', { name: 'Comments on paragraph 2' });
-    await expect(thread).toContainText('No comments on this paragraph yet');
+    await expect(thread).toContainText('No notes on this paragraph yet');
     // Its head: the paragraph's opening words in quote marks, no title or count (board B03).
     await expect(thread.locator('blockquote')).toHaveText('“The lift stopped between floors.”');
     await expect(thread).toBeFocused();
@@ -188,7 +188,7 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     // The sheet is a modal dialog holding the thread; focus moves inside it.
     const sheet = page.getByRole('dialog', { name: 'Comments on this paragraph' });
     const thread = sheet.getByRole('region', { name: 'Comments on paragraph 1' });
-    await expect(thread).toContainText('No comments on this paragraph yet');
+    await expect(thread).toContainText('No notes on this paragraph yet');
     await expect(thread).toBeFocused();
     // Close gives focus back to the marker.
     await sheet.getByRole('button', { name: 'Close' }).click();
