@@ -7,12 +7,15 @@
  * The hint and the error are linked with aria-describedby so screen readers read them with the
  * field; an error also sets aria-invalid. Typed or pasted ş and ţ become ș and ț straight away
  * (CLAUDE.md rule 4; S1-E1-04), before the form's own onChange sees the value.
+ * On a page that edits a story, the field carries the story's language, for the spell-check and the
+ * direction of the words (S1-E3-29).
  * Who uses it: every form from S1-E2 on.
  */
 import type { ChangeEvent, InputHTMLAttributes } from 'react';
 
 import { normaliseTypedText } from '@/lib/romanian-text';
 import { cn } from '@/lib/utils';
+import { useWritingLanguageOf } from '@/lib/writing-language';
 
 /** A normal <input>'s attributes plus the label, hint and error text. */
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -42,6 +45,8 @@ export function TextInput({
   isLabelHidden = false,
   ...inputProps
 }: TextInputProps) {
+  // The story's language on a writer's page; the field's own lang, when given, wins.
+  const writingLanguage = useWritingLanguageOf(inputProps);
   // Ids for the hint and error, so the field can point at whichever exist.
   const hintId = hint === undefined ? undefined : `${id}-hint`;
   const errorId = errorMessage === undefined ? undefined : `${id}-error`;
@@ -71,6 +76,7 @@ export function TextInput({
         aria-describedby={describedBy}
         aria-invalid={errorMessage === undefined ? undefined : true}
         className={cn('field-box h-12 px-4 font-body type-body', className)}
+        {...writingLanguage}
         {...inputProps}
         onChange={handleChange}
       />

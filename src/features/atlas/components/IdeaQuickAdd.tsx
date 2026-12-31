@@ -22,6 +22,7 @@ import { freeLimitHint } from '@/features/premium/api/premium';
 import { FreeLimitRefusal } from '@/features/premium/components/FreeLimitRefusal';
 import { useMissingField } from '@/lib/forms/useMissingField';
 import { normaliseTypedText } from '@/lib/romanian-text';
+import { useWritingLanguage } from '@/lib/writing-language';
 
 import { refusalHintOf } from '../api/checkedAnswer';
 import { ideaKinds, type IdeaKind } from '../api/ideas';
@@ -49,6 +50,8 @@ function LineField({
   setLine: (line: string) => void;
   isMissingShown: boolean;
 }) {
+  // What is typed here is in the story's language (S1-E3-29).
+  const writingLanguage = useWritingLanguage();
   const { t } = useAtlasTranslation();
   const describedBy = isMissingShown ? `${lineId}-hint ${lineId}-error` : `${lineId}-hint`;
 
@@ -67,6 +70,7 @@ function LineField({
         <input
           id={lineId}
           type="text"
+          {...writingLanguage}
           maxLength={1000}
           placeholder={t('ideas.add.linePlaceholder')}
           value={line}
