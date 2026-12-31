@@ -54,7 +54,9 @@
     "linkWaiting": "Deschide linkul trimis la adresa {{domain}} până pe {{date}}.",
     "rejected": "Ultima cerere nu a fost aprobată. Echipa a spus: „{{reason}}”",
     "tryAgain": "Încearcă din nou cu altă adresă de școală sau o dovadă.",
-    "removed": "Insigna de Profesor a fost retrasă. O poți cere din nou."
+    "removed": "Insigna de Profesor a fost retrasă. Scrie-ne dacă ai întrebări.",
+    "schoolSignsFirst": "Primești insigna după ce școala a semnat un acord cu noi. Încă nu putem semna acorduri cu școlile.",
+    "writeToUs": "Scrie-ne și te anunțăm când se poate"
   },
   "confirm": {
     "band": {

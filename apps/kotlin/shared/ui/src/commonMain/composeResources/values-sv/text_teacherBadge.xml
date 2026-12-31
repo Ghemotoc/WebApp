@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">Den senaste ansökan godkändes inte. Teamet skrev: ”%1$s”</string>
     <string name="teacherBadge__settings__tryAgain">Försök igen med en annan skoladress eller ett annat bevis.</string>
-    <string name="teacherBadge__settings__removed">Lärarmärket är borttaget. Du kan ansöka om det igen när som helst.</string>
+    <string name="teacherBadge__settings__removed">Lärarmärket är borttaget. Skriv till oss om du har frågor.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">Du kan få märket när skolan har skrivit under ett avtal med oss. Vi kan inte skriva avtal med skolor än.</string>
+    <string name="teacherBadge__settings__writeToUs">Skriv till oss, så hör vi av oss när det går</string>
     <string name="teacherBadge__confirm__band__title1">Lärar-</string>
     <string name="teacherBadge__confirm__band__title2">märke.</string>
     <string name="teacherBadge__confirm__band__lead">Privata klassrum, inga annonser, bara klassen ser dem.</string>
