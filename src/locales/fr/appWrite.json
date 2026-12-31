@@ -78,5 +78,18 @@
     "removeQuestion": "Retirer cette langue ({{language}}) ?",
     "restoreWithin": "Tu peux la récupérer pendant 30 jours dans Supprimés récemment, sur la page Écrire."
   },
-  "restore": "Restaurer"
+  "restore": "Restaurer",
+  "format": {
+    "stanza": "Strophe",
+    "footnoteHint": "600 caractères au plus. Apparaît à la fin du chapitre."
+  },
+  "picture": {
+    "people": "Toutes les images, sauf celles d’une personne réelle.",
+    "offline": "Pas de connexion. L’image et le texte alternatif restent ici."
+  },
+  "layoutHint": {
+    "prose": "Des paragraphes, comme dans une histoire.",
+    "play": "Actes et scènes, noms des personnages, répliques et didascalies.",
+    "poem": "Entrée pour un nouveau vers, deux fois pour une nouvelle strophe. Les espaces en début de vers restent tels quels."
+  }
 }

@@ -69,6 +69,7 @@ import tech.ghemotoc.ui.write.EditorMenu
 import tech.ghemotoc.ui.write.EditorMenuLine
 import tech.ghemotoc.ui.write.EditorPageParts
 import tech.ghemotoc.ui.write.EditorShell
+import tech.ghemotoc.ui.write.EditorTools
 import tech.ghemotoc.ui.write.MarkdownText
 import tech.ghemotoc.ui.write.OpenSheet
 import tech.ghemotoc.ui.write.PageParts
@@ -123,7 +124,7 @@ private fun TranslationBody(
             if (asksForWords && page.translated == 0) {
                 ProblemLine(stringResource(Res.string.storyLanguages__editor__outcomes__empty))
             }
-            TranslatedChapter(page, source, style)
+            TranslatedChapter(page, source, editor.tools, style)
         }
     }
     OpenSheet(sheet, editor, onChanged = {}, parts)
@@ -148,7 +149,7 @@ private fun savedTranslation(page: TranslationSheet, save: SaveState, languageCo
 
 /** The title and the paragraphs. */
 @Composable
-private fun TranslatedChapter(page: TranslationSheet, source: TranslationSource, style: TextStyle) {
+private fun TranslatedChapter(page: TranslationSheet, source: TranslationSource, tools: EditorTools, style: TextStyle) {
     val language = languageNameHere(source.languageCode)
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         if (source.original.title.isNotBlank()) {
@@ -165,8 +166,8 @@ private fun TranslatedChapter(page: TranslationSheet, source: TranslationSource,
         // The fields have no label to see, so each one is read out by its place.
         val name = stringResource(Res.string.appWrite__languages__paragraphField, place + 1, page.paragraphs.size)
         ParagraphPair(
-            original = { MarkdownText(paragraph.original, page.isPoem, originalStyle(style, source), GhemotocTokens.colors.meta) },
-            field = paragraph.field?.let { field -> { TranslationField(page, field, name, style.inLanguage(source.languageCode)) } },
+            original = { MarkdownText(paragraph.original, page.layout, paragraph.notesBefore, originalStyle(style, source), GhemotocTokens.colors.meta) },
+            field = paragraph.field?.let { field -> { TranslationField(page, field, tools, name, style.inLanguage(source.languageCode)) } },
         )
     }
 }
@@ -210,7 +211,7 @@ private fun SideBySide(original: @Composable () -> Unit, field: @Composable () -
 
 /** Where one paragraph is translated. */
 @Composable
-private fun TranslationField(page: TranslationSheet, field: ChapterEditorState, name: String, style: TextStyle) {
+private fun TranslationField(page: TranslationSheet, field: ChapterEditorState, tools: EditorTools, name: String, style: TextStyle) {
     var isFocused by remember { mutableStateOf(false) }
     val words = remember { FocusRequester() }
     Box(
@@ -226,7 +227,7 @@ private fun TranslationField(page: TranslationSheet, field: ChapterEditorState, 
         propagateMinConstraints = true,
     ) {
         FieldFrame(hasProblem = false, isFocused, startsAtTop = true) {
-            Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(GhemotocSpace.medium)) { PageParts(field, style, name, prompt = null) }
+            Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(GhemotocSpace.medium)) { PageParts(field, tools, style, name, prompt = null) }
         }
     }
 }

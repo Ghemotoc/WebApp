@@ -44,9 +44,10 @@ import tech.ghemotoc.ui.resources.editor__history__now
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.write.CopyButton
-import tech.ghemotoc.ui.write.POEM_LAYOUT
+import tech.ghemotoc.ui.write.WritingLayout
+import tech.ghemotoc.ui.write.editorInk
+import tech.ghemotoc.ui.write.writingLayoutOf
 import tech.ghemotoc.ui.write.ReadableText
 import tech.ghemotoc.ui.write.paragraphsOf
 
@@ -89,11 +90,11 @@ private fun VersionWindow(open: OpenVersion, model: ChapterHistoryModel, onResto
     val reading by LocalGhemotocBackend.current.readingSettings.state.collectAsStateWithLifecycle()
     val sheet by model.saver.sheet.collectAsStateWithLifecycle()
     val style = readingTextStyle(reading.settings, windowSize())
-    val linkColour = GhemotocTokens.colors.link
-    val isPoem = (sheet as? ChapterSheet.Open)?.place?.layout == POEM_LAYOUT
+    val ink = editorInk(style.fontSize)
+    val layout = (sheet as? ChapterSheet.Open)?.place?.let { writingLayoutOf(it.layout) } ?: WritingLayout.Prose
     val words = (open.words as? ScreenState.Ready)?.value
-    val paragraphs = remember(words, isPoem, style.fontSize, linkColour) {
-        words?.let { paragraphsOf(it.body, isPoem, style.fontSize, linkColour) }.orEmpty()
+    val paragraphs = remember(words, layout, ink) {
+        words?.let { paragraphsOf(it.body, layout, ink) }.orEmpty()
     }
     val moment = versionMoment(open.version.createdAt)
     FullWindowPage(

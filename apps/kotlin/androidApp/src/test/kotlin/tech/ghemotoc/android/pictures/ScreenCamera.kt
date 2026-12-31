@@ -5,10 +5,12 @@
  */
 package tech.ghemotoc.android.pictures
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.net.Uri
 import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -54,8 +56,8 @@ import tech.ghemotoc.data.FileAddresses
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SessionRepository
 import tech.ghemotoc.data.SignInState
-import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.components.Fold
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
@@ -222,7 +224,7 @@ private class MeasuredWindow(private val real: WindowInfo) : WindowInfo by real 
 /** The running app, ready to be pictured or used. */
 class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     /** The front window: a sheet or a dialog when one is open, else the screen. */
-    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown }
+    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown && composeRootIn(it) != null }
 
     /** Everything a screen reader finds in the front window. */
     val nodes: Sequence<SemanticsNode> get() = everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode)
@@ -424,6 +426,14 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     /** What the app asked Android to open last, such as a book in another app. */
     fun startedActivity(): Intent? = shadowOf(controller.get()).nextStartedActivity
 
+    /** The member picks [file] in the window that the app opened last, such as the phone's photos. */
+    fun answerWithFile(file: File) {
+        val screen = shadowOf(controller.get())
+        val window = checkNotNull(screen.nextStartedActivityForResult) { "The app opened no window that gives a file back" }
+        screen.receiveResult(window.intent, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file.absoluteFile)))
+        letItSettle()
+    }
+
     /** Leaves the app. */
     fun close() {
         controller.pause().stop().destroy()
@@ -440,8 +450,8 @@ private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().la
 }
 
 /** Everything that can be pressed, the window on top last. */
-private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().flatMap { window ->
-    everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
+private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).flatMap { app ->
+    everythingIn(app.semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
 }
 
 /** What a control is called: its spoken name, or else the first words in it. */
@@ -456,8 +466,11 @@ private fun firstWordsOf(node: SemanticsNode): String? =
     everythingIn(node).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
 
 /** The view Compose draws the app in. */
-private fun composeRoot(view: View): RootForTest =
-    view as? RootForTest ?: (view as ViewGroup).children.firstNotNullOf { child -> runCatching { composeRoot(child) }.getOrNull() }
+private fun composeRoot(view: View): RootForTest = checkNotNull(composeRootIn(view)) { "Compose draws nothing in $view" }
+
+/** The same, or null for a window of Android's own, such as Cut and Copy over chosen words. */
+private fun composeRootIn(view: View): RootForTest? =
+    view as? RootForTest ?: (view as? ViewGroup)?.children?.firstNotNullOfOrNull(::composeRootIn)
 
 /** [node] and everything inside it, as a screen reader sees it. */
 private fun everythingIn(node: SemanticsNode): Sequence<SemanticsNode> =

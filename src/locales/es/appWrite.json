@@ -78,5 +78,18 @@
     "removeQuestion": "¿Quitar {{language}}?",
     "restoreWithin": "Durante 30 días se puede recuperar en Escribir, en Eliminadas hace poco."
   },
-  "restore": "Restaurar"
+  "restore": "Restaurar",
+  "format": {
+    "stanza": "Estrofa",
+    "footnoteHint": "Hasta 600 caracteres. Aparece al final del capítulo."
+  },
+  "picture": {
+    "people": "Cualquier imagen sin una persona real.",
+    "offline": "Sin conexión. La imagen y el texto alternativo se quedan aquí."
+  },
+  "layoutHint": {
+    "prose": "Párrafos, como en una historia.",
+    "play": "Actos y escenas, nombres de personajes, parlamentos y acotaciones.",
+    "poem": "Enter para un verso nuevo, dos veces para una estrofa nueva. Los espacios al principio se conservan."
+  }
 }

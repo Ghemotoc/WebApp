@@ -19,30 +19,35 @@ import tech.ghemotoc.core.rules.translationFields
 import tech.ghemotoc.data.ChapterWords
 import tech.ghemotoc.ui.write.ChapterEditorState
 import tech.ghemotoc.ui.write.ChapterSection
+import tech.ghemotoc.ui.write.FieldStart
+import tech.ghemotoc.ui.write.ParagraphKind
+import tech.ghemotoc.ui.write.WritingLayout
+import tech.ghemotoc.ui.write.notesIn
 import tech.ghemotoc.ui.write.chapterSections
 
 /**
  * One paragraph.
  *
  * @property original its words in the original.
- * @property field where the translation is typed, or null for a picture or a list, which the app
- *   shows and the website changes.
+ * @property notesBefore how many footnotes the original has before it.
+ * @property field where the translation is typed, or null for a picture, which stays as it is, and
+ *   for what the app only shows and the website changes.
  */
-class TranslatedParagraph(val original: String, val field: ChapterEditorState?)
+class TranslatedParagraph(val original: String, val notesBefore: Int, val field: ChapterEditorState?)
 
 /**
  * The page.
  *
  * @param originalBody the original chapter's text.
  * @param words the translation as it is stored.
- * @param isPoem whether each new line counts.
+ * @param layout what Enter and the buttons at the foot do.
  * @param onChange told the new words after each change; never for only opening the chapter.
  */
 @Stable
 class TranslationSheet(
     originalBody: String,
     words: ChapterWords,
-    val isPoem: Boolean,
+    val layout: WritingLayout,
     private val onChange: (ChapterWords) -> Unit,
 ) {
     private val originals = splitParagraphs(originalBody)
@@ -55,11 +60,7 @@ class TranslationSheet(
         private set
 
     /** The original's paragraphs in order, each with its field. */
-    val paragraphs: List<TranslatedParagraph> = originals.mapIndexed { place, original ->
-        val stored = ChapterWords("", texts[place])
-        val field = if (isWrittenInApp(original, isPoem)) ChapterEditorState(stored, isPoem) { write(place, it.body) } else null
-        TranslatedParagraph(original, field)
-    }
+    val paragraphs: List<TranslatedParagraph> = paragraphsWithFields()
 
     /** The field the buttons at the foot work on: the one touched last; null when there is none. */
     var active: ChapterEditorState? by mutableStateOf(paragraphs.firstNotNullOfOrNull { it.field })
@@ -81,6 +82,20 @@ class TranslationSheet(
         active = field
     }
 
+    private fun paragraphsWithFields(): List<TranslatedParagraph> {
+        var notesBefore = 0
+        return originals.mapIndexed { place, original ->
+            val sections = chapterSections(original, layout)
+            val field = if (sections.all { it is ChapterSection.Written }) {
+                val start = FieldStart(notesBefore, firstKindIn(sections))
+                ChapterEditorState(ChapterWords("", texts[place]), layout, start) { write(place, it.body) }
+            } else {
+                null
+            }
+            TranslatedParagraph(original, notesBefore, field).also { notesBefore += sections.sumOf { notesIn(it) } }
+        }
+    }
+
     /** The field at [place] holds [text] now. */
     private fun write(place: Int, text: String) {
         texts[place] = text
@@ -91,6 +106,6 @@ class TranslationSheet(
     private fun save() = onChange(ChapterWords(title, composeTranslation(originals, texts)))
 }
 
-/** Whether every part of [paragraph] can be typed in the app. */
-private fun isWrittenInApp(paragraph: String, isPoem: Boolean): Boolean =
-    chapterSections(paragraph, isPoem).none { it is ChapterSection.Kept }
+/** What the first words of a paragraph are, such as a name in a play, so its translation starts as the same. */
+private fun firstKindIn(sections: List<ChapterSection>): ParagraphKind? =
+    (sections.firstOrNull() as? ChapterSection.Written)?.text?.looks?.firstOrNull()?.kind

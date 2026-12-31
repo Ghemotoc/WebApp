@@ -82,4 +82,11 @@
         <item quantity="other">%1$s di %2$s paragrafi</item>
     </plurals>
     <string name="appWrite__restore">Ripristina</string>
+    <string name="appWrite__format__stanza">Strofa</string>
+    <string name="appWrite__format__footnoteHint">Fino a 600 caratteri. Appare alla fine del capitolo.</string>
+    <string name="appWrite__picture__people">Qualsiasi immagine, ma non di una persona reale.</string>
+    <string name="appWrite__picture__offline">Nessuna connessione. L’immagine e il testo alternativo restano qui.</string>
+    <string name="appWrite__layoutHint__prose">Paragrafi, come in una storia.</string>
+    <string name="appWrite__layoutHint__play">Atti e scene, nomi dei personaggi, battute e didascalie.</string>
+    <string name="appWrite__layoutHint__poem">Invio per un nuovo verso, due volte per una nuova strofa. Gli spazi iniziali restano come li scrivi.</string>
 </resources>

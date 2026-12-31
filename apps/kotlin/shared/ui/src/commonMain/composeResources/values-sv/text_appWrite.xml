@@ -79,4 +79,11 @@
         <item quantity="other">%1$s av %2$s stycken</item>
     </plurals>
     <string name="appWrite__restore">Återställ</string>
+    <string name="appWrite__format__stanza">Strof</string>
+    <string name="appWrite__format__footnoteHint">Högst 600 tecken. Visas i slutet av kapitlet.</string>
+    <string name="appWrite__picture__people">Vilken bild som helst utom på en verklig person.</string>
+    <string name="appWrite__picture__offline">Ingen anslutning. Bilden och alternativtexten finns kvar här.</string>
+    <string name="appWrite__layoutHint__prose">Stycken, som i en berättelse.</string>
+    <string name="appWrite__layoutHint__play">Akter och scener, karaktärernas namn, repliker och scenanvisningar.</string>
+    <string name="appWrite__layoutHint__poem">Enter för en ny rad, två gånger för en ny strof. Mellanslag i början av en rad blir kvar som du skrivit dem.</string>
 </resources>

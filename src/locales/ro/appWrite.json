@@ -75,5 +75,18 @@
     "removeQuestion": "Elimini {{language}}?",
     "restoreWithin": "O poți readuce în 30 de zile din Șterse recent, în Scrie."
   },
-  "restore": "Restaurează"
+  "restore": "Restaurează",
+  "format": {
+    "stanza": "Strofă",
+    "footnoteHint": "Cel mult 600 de caractere. Apare la sfârșitul capitolului."
+  },
+  "picture": {
+    "people": "Orice imagine, în afară de o persoană reală.",
+    "offline": "Fără conexiune. Imaginea și textul alternativ rămân aici."
+  },
+  "layoutHint": {
+    "prose": "Paragrafe, ca într-o poveste.",
+    "play": "Acte și scene, numele personajelor, replici și indicații de scenă.",
+    "poem": "Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân."
+  }
 }

@@ -79,4 +79,11 @@
         <item quantity="other">%1$s din %2$s de paragrafe</item>
     </plurals>
     <string name="appWrite__restore">Restaurează</string>
+    <string name="appWrite__format__stanza">Strofă</string>
+    <string name="appWrite__format__footnoteHint">Cel mult 600 de caractere. Apare la sfârșitul capitolului.</string>
+    <string name="appWrite__picture__people">Orice imagine, în afară de o persoană reală.</string>
+    <string name="appWrite__picture__offline">Fără conexiune. Imaginea și textul alternativ rămân aici.</string>
+    <string name="appWrite__layoutHint__prose">Paragrafe, ca într-o poveste.</string>
+    <string name="appWrite__layoutHint__play">Acte și scene, numele personajelor, replici și indicații de scenă.</string>
+    <string name="appWrite__layoutHint__poem">Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân.</string>
 </resources>

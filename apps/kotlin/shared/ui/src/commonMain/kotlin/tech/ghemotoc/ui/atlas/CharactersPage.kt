@@ -5,7 +5,6 @@
  */
 package tech.ghemotoc.ui.atlas
 
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

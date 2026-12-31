@@ -1,7 +1,7 @@
 /*
  * A stand-in for the account a chapter is saved in (S1-E16-13): it keeps one chapter and follows the
  * version rule of save_chapter_draft().
- * Who calls it: ChapterSaverTest and WritingDeskTest.
+ * Who calls it: ChapterSaverTest, ChapterPublisherTest and ChapterShaperTest.
  */
 package tech.ghemotoc.data
 
@@ -19,6 +19,7 @@ import kotlinx.serialization.json.int
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 
 /** One chapter in the account, and how the connection behaves. */
@@ -51,6 +52,16 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
     /** What bringing an earlier version back answers; "saved" puts [earlierBody] in the draft. */
     var restoreStatus = "saved"
     var earlierBody = "It snowed."
+    /** What the set_* functions answer, and what each was sent, in order (S1-E16-43). */
+    var changeAnswer = "ok"
+    val changes = mutableListOf<Pair<String, JsonObject>>()
+
+    /** What the chapter is. Three plain chapters come before it, so a prologue is number 1. */
+    var kind = "chapter"
+    var layout = "prose"
+
+    /** The play's cast as the account keeps it. */
+    var cast: String = "null"
 
     /** How often the chapter was read. */
     var reads = 0
@@ -58,6 +69,7 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
         if (name == "keep_unpicked_chapter_version") return keepInHistory(requireNotNull(args), result)
         if (name == "restore_chapter_version") return restore(requireNotNull(args), result)
+        if (name.startsWith("set_")) return change(name, requireNotNull(args), result)
         val text = requireNotNull(args).getValue("body").jsonPrimitive.content
         sent.add(text)
         delay(delayInMillis)
@@ -68,6 +80,13 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
             return DataResult.Failure(DataProblem.Offline)
         }
         return DataResult.Success(DataJson.decodeFromJsonElement(result, answer))
+    }
+
+    private fun <R> change(name: String, args: JsonObject, result: KSerializer<R>): DataResult<R> {
+        problem?.let { return DataResult.Failure(it) }
+        changes += name to args
+        if (changeAnswer == "ok") args["chapter_kind"]?.let { kind = it.jsonPrimitive.content }
+        return DataResult.Success(DataJson.decodeFromJsonElement(result, JsonPrimitive(changeAnswer)))
     }
 
     /** Without words it keeps the account's own text, as the database does. */
@@ -119,14 +138,21 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
         problem?.let { return DataResult.Failure(it) }
         val chapter = buildJsonArray {
             addJsonObject {
+                put("id", "row4")
                 put("code", "ch4")
                 put("position", 4)
+                put("kind", kind)
+                put("layout", layout)
                 put("draft_title", title)
                 put("draft_body", body)
                 put("draft_version", version)
                 putJsonObject("stories") {
                     put("slug", "under-the-lift")
                     put("title", "Under the Lift")
+                    put("play_cast", DataJson.parseToJsonElement(cast))
+                    putJsonArray("chapters") {
+                        for (position in 1..3) addJsonObject { put("position", position) }
+                    }
                 }
             }
         }

@@ -368,6 +368,10 @@
       "value": 48,
       "use": "The smallest area a finger can press."
     },
+    "barButton": {
+      "value": 44,
+      "use": "The least width of a button on the editor's format bar, so seven fit on the narrowest phone."
+    },
     "button": {
       "value": 44,
       "use": "The least height of a button."
@@ -477,6 +481,14 @@
     "pictureBox": {
       "value": 160,
       "use": "The place of a picture that is on its way."
+    },
+    "picturePreview": {
+      "value": 320,
+      "use": "The most width of a photo in the window that adds it, so its alt text stays near."
+    },
+    "tallestPreview": {
+      "value": 240,
+      "use": "The most height of a photo in the window that adds it, so its alt text shows without scrolling."
     },
     "tallestStepPhoto": {
       "value": 320,

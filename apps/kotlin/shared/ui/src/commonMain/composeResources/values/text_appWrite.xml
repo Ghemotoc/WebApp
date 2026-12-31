@@ -79,4 +79,11 @@
         <item quantity="other">%1$s of %2$s paragraphs</item>
     </plurals>
     <string name="appWrite__restore">Restore</string>
+    <string name="appWrite__format__stanza">Stanza</string>
+    <string name="appWrite__format__footnoteHint">Up to 600 characters. Shows at the end of the chapter.</string>
+    <string name="appWrite__picture__people">Any picture but a real person.</string>
+    <string name="appWrite__picture__offline">No connection. The picture and the alt text stay here.</string>
+    <string name="appWrite__layoutHint__prose">Paragraphs, as in a story.</string>
+    <string name="appWrite__layoutHint__play">Acts and scenes, character names, lines and stage directions.</string>
+    <string name="appWrite__layoutHint__poem">Enter for a new line, twice for a new stanza. Leading spaces stay as written.</string>
 </resources>

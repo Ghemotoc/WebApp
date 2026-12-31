@@ -58,11 +58,8 @@ internal const val PLAIN_CHAPTER = "chapter"
 /** The story category whose chapters are poems. */
 private const val POETRY_CATEGORY = "poetry"
 
-/** The layouts made of fields, which only the website's editor has. */
-private val fieldLayouts = setOf("recipe", "how_to")
-
-/** Whether a chapter in [layout] can be written in the app. */
-internal fun isWrittenHere(layout: String): Boolean = layout !in fieldLayouts
+/** Whether a chapter in [layout] can be written in the app; one this version doesn't know can't. */
+internal fun isWrittenHere(layout: String): Boolean = writingLayoutOf(layout) != null
 
 /** The website's address of the pages for a writer. */
 internal object WriterPages {
@@ -87,7 +84,7 @@ internal fun placeNameOf(chapter: MyChapter, story: MyStory): String =
 /** The same for the chapter that is open. */
 @Composable
 internal fun placeNameOf(place: ChapterPlace): String =
-    chapterTitle(place.kind, place.number, title = "", isPoetry = place.layout == POEM_LAYOUT)
+    chapterTitle(place.kind, place.number, title = "", isPoetry = place.layout == WritingLayout.Poem.code)
 
 /** "1,240 words". */
 @Composable

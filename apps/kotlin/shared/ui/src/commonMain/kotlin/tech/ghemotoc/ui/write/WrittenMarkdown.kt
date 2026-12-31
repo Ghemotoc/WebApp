@@ -31,12 +31,68 @@ private val writtenCharacter = Regex("&(?=#?[0-9A-Za-z]+;)")
 private const val KEPT_SPACE = '\u00A0'
 
 /**
- * The paragraphs of [text] as Markdown.
- *
- * @param isPoem a poem keeps the spaces at the start of a line; elsewhere they are dropped.
+ * The paragraphs of [text] as Markdown. A poem keeps the spaces at the start of a line; elsewhere
+ * they are dropped.
  */
-internal fun markdownOf(text: EditorText, isPoem: Boolean): String =
-    paragraphRanges(text.text).map { paragraphMarkdown(text, it, isPoem) }.filter { it.isNotEmpty() }.joinToString(PARAGRAPH_GAP)
+internal fun markdownOf(text: EditorText, layout: WritingLayout): String = when (layout) {
+    WritingLayout.Play -> playMarkdown(text)
+    WritingLayout.Poem -> written(paragraphRanges(text.text).map { paragraphMarkdown(text, it, layout) })
+    WritingLayout.Prose -> proseMarkdown(text)
+}
+
+private fun written(paragraphs: List<String>): String = paragraphs.filter { it.isNotEmpty() }.joinToString(PARAGRAPH_GAP)
+
+/** Prose with its lists. Two lists in a row are one, because Markdown can't tell them apart. */
+private fun proseMarkdown(text: EditorText): String {
+    val written = StringBuilder()
+    var isAfterList = false
+    for (range in paragraphRanges(text.text)) {
+        val isList = isList(text.text.substring(range))
+        val markdown = if (isList) listMarkdown(text, range) else paragraphMarkdown(text, range, WritingLayout.Prose)
+        if (markdown.isEmpty()) continue
+        if (written.isNotEmpty()) written.append(if (isList && isAfterList) "\n" else PARAGRAPH_GAP)
+        written.append(markdown)
+        isAfterList = isList
+    }
+    return written.toString()
+}
+
+/** The items at [range], without the ones that have no words yet. */
+private fun listMarkdown(text: EditorText, range: IntRange): String =
+    linesIn(text.text, range).map { line ->
+        val start = if (isItem(text.text, line.first)) line.first + BULLET.length else line.first
+        lineMarkdown(text, start..line.last, WritingLayout.Prose)
+    }.filter { it.isNotEmpty() }.joinToString("\n") { "- $it" }
+
+/** A play: "**ANA:** Is it down?" and "*She presses the button.*". */
+private fun playMarkdown(text: EditorText): String {
+    val ranges = paragraphRanges(text.text)
+    val paragraphs = mutableListOf<String>()
+    var index = 0
+    while (index < ranges.size) {
+        val range = ranges[index]
+        val name = text.text.substring(range).trim()
+        val next = ranges.getOrNull(index + 1)?.takeIf { isLineOf(text, range, it) }
+        if (isWritableName(text, range, name)) {
+            val line = next?.let { linesMarkdown(text, it, WritingLayout.Play).joinToString(LINE_BREAK) }.orEmpty()
+            paragraphs.add("**${escaped(name, startsLine = false)}:** $line".trim())
+            index += if (next == null) 1 else 2
+        } else {
+            paragraphs.add(paragraphMarkdown(text, range, WritingLayout.Play))
+            index += 1
+        }
+    }
+    return written(paragraphs)
+}
+
+/** Whether the paragraph at [line] is what the name at [name] says. */
+private fun isLineOf(text: EditorText, name: IntRange, line: IntRange): Boolean =
+    line.first == name.last + 1 + PARAGRAPH_GAP.length && text.looks[line.first].kind == ParagraphKind.Line
+
+/** A name that readers see as one; anything longer stays a paragraph, so no word is lost. */
+private fun isWritableName(text: EditorText, range: IntRange, name: String): Boolean =
+    text.looks[range.first].kind == ParagraphKind.Name && name.isNotEmpty() && name.length <= LONGEST_CHARACTER_NAME &&
+        name.none { it == '\n' || it == FOOTNOTE_SIGN }
 
 /** Where each paragraph is, without the empty lines between them. */
 internal fun paragraphRanges(text: String): List<IntRange> {
@@ -52,19 +108,28 @@ internal fun paragraphRanges(text: String): List<IntRange> {
 }
 
 /** One paragraph with the mark of its kind in front. */
-private fun paragraphMarkdown(text: EditorText, range: IntRange, isPoem: Boolean): String {
+private fun paragraphMarkdown(text: EditorText, range: IntRange, layout: WritingLayout): String {
     val words = text.text.substring(range)
     if (words.trim() == SCENE_BREAK) return SCENE_BREAK
-    val lines = linesIn(text.text, range).map { lineMarkdown(text, it, isPoem) }.filter { it.isNotEmpty() }
+    val kind = text.looks[range.first].kind
+    val lines = linesMarkdown(if (kind == ParagraphKind.Direction) inItalics(text, range) else text, range, layout)
     if (lines.isEmpty()) return ""
-    return when (text.looks[range.first].kind) {
-        ParagraphKind.Body -> lines.joinToString(LINE_BREAK)
+    return when (kind) {
+        ParagraphKind.Body, ParagraphKind.Name, ParagraphKind.Line, ParagraphKind.Direction -> lines.joinToString(LINE_BREAK)
         // A heading is one line in Markdown, so its line breaks become spaces.
         ParagraphKind.Heading -> "## " + lines.joinToString(" ")
         ParagraphKind.SmallHeading -> "### " + lines.joinToString(" ")
         ParagraphKind.Quote -> lines.joinToString(LINE_BREAK) { "> $it" }
     }
 }
+
+/** The lines at [range] that have words. */
+private fun linesMarkdown(text: EditorText, range: IntRange, layout: WritingLayout): List<String> =
+    linesIn(text.text, range).map { lineMarkdown(text, it, layout) }.filter { it.isNotEmpty() }
+
+/** A stage direction is in italics from start to end; that is how readers know it. */
+private fun inItalics(text: EditorText, range: IntRange): EditorText =
+    text.with(Emphasis.Italic, range.first, range.last + 1, isOn = true)
 
 /** Where each line of the paragraph at [range] is. */
 private fun linesIn(text: String, range: IntRange): List<IntRange> {
@@ -80,11 +145,11 @@ private fun linesIn(text: String, range: IntRange): List<IntRange> {
 }
 
 /** One line: its runs with their marks. */
-private fun lineMarkdown(text: EditorText, line: IntRange, isPoem: Boolean): String {
+private fun lineMarkdown(text: EditorText, line: IntRange, layout: WritingLayout): String {
     val words = line.filter { text.text[it] != '\n' }
     val first = words.firstOrNull { !text.text[it].isPlainSpace() } ?: return ""
     val last = words.last { !text.text[it].isPlainSpace() }
-    val indent = if (isPoem) KEPT_SPACE.toString().repeat(first - line.first) else ""
+    val indent = if (layout == WritingLayout.Poem) KEPT_SPACE.toString().repeat(first - line.first) else ""
     val shown = first..last
     val looks = writableLooks(text, shown)
     val written = StringBuilder(indent)

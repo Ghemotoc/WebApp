@@ -23,7 +23,6 @@ import kotlinx.serialization.json.put
 import tech.ghemotoc.core.database.AgeBand
 import tech.ghemotoc.core.database.AgeBandRpc
 import tech.ghemotoc.core.database.CoverKind
-import tech.ghemotoc.core.database.CoverStyle
 import tech.ghemotoc.core.database.CoverTitleFont
 import tech.ghemotoc.core.database.CreateStoryRpc
 import tech.ghemotoc.core.database.DeleteMyStoryRpc
@@ -217,7 +216,7 @@ class OwnStoryRepository(
         val path = if (picture == null) {
             DataResult.Success(null)
         } else {
-            pictures.send(PicturePlace.Cover, storyId, picture)
+            pictures.send(PicturePlace.Cover, storyId, picture).map { it.path }
         }
         return path
             .then { sent -> change(slug) { put("cover", coverJson(look, sent)) } }

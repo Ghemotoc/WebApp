@@ -82,4 +82,11 @@
         <item quantity="other">%1$s sur %2$s paragraphes</item>
     </plurals>
     <string name="appWrite__restore">Restaurer</string>
+    <string name="appWrite__format__stanza">Strophe</string>
+    <string name="appWrite__format__footnoteHint">600 caractères au plus. Apparaît à la fin du chapitre.</string>
+    <string name="appWrite__picture__people">Toutes les images, sauf celles d’une personne réelle.</string>
+    <string name="appWrite__picture__offline">Pas de connexion. L’image et le texte alternatif restent ici.</string>
+    <string name="appWrite__layoutHint__prose">Des paragraphes, comme dans une histoire.</string>
+    <string name="appWrite__layoutHint__play">Actes et scènes, noms des personnages, répliques et didascalies.</string>
+    <string name="appWrite__layoutHint__poem">Entrée pour un nouveau vers, deux fois pour une nouvelle strophe. Les espaces en début de vers restent tels quels.</string>
 </resources>

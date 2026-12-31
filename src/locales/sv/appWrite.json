@@ -75,5 +75,18 @@
     "removeQuestion": "Ta bort {{language}}?",
     "restoreWithin": "Du kan återställa språket inom 30 dagar från Nyligen raderat under Skriv."
   },
-  "restore": "Återställ"
+  "restore": "Återställ",
+  "format": {
+    "stanza": "Strof",
+    "footnoteHint": "Högst 600 tecken. Visas i slutet av kapitlet."
+  },
+  "picture": {
+    "people": "Vilken bild som helst utom på en verklig person.",
+    "offline": "Ingen anslutning. Bilden och alternativtexten finns kvar här."
+  },
+  "layoutHint": {
+    "prose": "Stycken, som i en berättelse.",
+    "play": "Akter och scener, karaktärernas namn, repliker och scenanvisningar.",
+    "poem": "Enter för en ny rad, två gånger för en ny strof. Mellanslag i början av en rad blir kvar som du skrivit dem."
+  }
 }

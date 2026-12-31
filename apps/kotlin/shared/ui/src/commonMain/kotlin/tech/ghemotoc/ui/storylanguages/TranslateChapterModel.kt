@@ -13,7 +13,8 @@ import tech.ghemotoc.data.ChapterSheet
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.TranslationSource
 import tech.ghemotoc.ui.library.LibraryPageLoader
-import tech.ghemotoc.ui.write.POEM_LAYOUT
+import tech.ghemotoc.ui.write.WritingLayout
+import tech.ghemotoc.ui.write.writingLayoutOf
 
 /** The original, and the page made of it. @param code the translated chapter. */
 class TranslateChapterModel(backend: GhemotocBackend, code: String) : ViewModel() {
@@ -28,7 +29,8 @@ class TranslateChapterModel(backend: GhemotocBackend, code: String) : ViewModel(
      */
     fun pageFor(sheet: ChapterSheet.Open, source: TranslationSource, saver: ChapterSaver): TranslationSheet {
         page?.let { (edition, state) -> if (edition == sheet.edition) return state }
-        val state = TranslationSheet(source.original.body, sheet.words, sheet.place.layout == POEM_LAYOUT) { words -> saver.type { words } }
+        val layout = writingLayoutOf(sheet.place.layout) ?: WritingLayout.Prose
+        val state = TranslationSheet(source.original.body, sheet.words, layout) { words -> saver.type { words } }
         page = sheet.edition to state
         return state
     }

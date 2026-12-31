@@ -127,6 +127,15 @@ object GhemotocIcons {
         ))
     }
 
+    val CenterLines: ImageVector by lazy {
+        lineIcon("centerLines", listOf(
+            Line("M4 6h16"),
+            Line("M7 10h10"),
+            Line("M4 14h16"),
+            Line("M7 18h10"),
+        ))
+    }
+
     val Chart: ImageVector by lazy {
         lineIcon("chart", listOf(
             Line("M4 20V10M10 20V4M16 20v-7M2 20h20"),
@@ -288,6 +297,15 @@ object GhemotocIcons {
         lineIcon("home", listOf(
             Line("M4 11 12 4l8 7"),
             Line("M6 10v10h12V10"),
+        ))
+    }
+
+    val IndentLine: ImageVector by lazy {
+        lineIcon("indentLine", listOf(
+            Line("M10 6h10"),
+            Line("M10 12h10"),
+            Line("M10 18h10"),
+            Line("M4 9l3 3-3 3"),
         ))
     }
 
@@ -489,6 +507,15 @@ object GhemotocIcons {
         lineIcon("openBook", listOf(
             Line("M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"),
             Line("M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"),
+        ))
+    }
+
+    val OutdentLine: ImageVector by lazy {
+        lineIcon("outdentLine", listOf(
+            Line("M10 6h10"),
+            Line("M10 12h10"),
+            Line("M10 18h10"),
+            Line("M7 9l-3 3 3 3"),
         ))
     }
 

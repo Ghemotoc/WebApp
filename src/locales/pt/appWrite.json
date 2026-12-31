@@ -78,5 +78,18 @@
     "removeQuestion": "Tirar {{language}}?",
     "restoreWithin": "Você pode restaurar em até 30 dias, em Excluídas recentemente, na página Escrever."
   },
-  "restore": "Restaurar"
+  "restore": "Restaurar",
+  "format": {
+    "stanza": "Estrofe",
+    "footnoteHint": "Até 600 caracteres. Aparece no fim do capítulo."
+  },
+  "picture": {
+    "people": "Qualquer imagem sem uma pessoa real.",
+    "offline": "Sem conexão. A imagem e o texto alternativo ficam aqui."
+  },
+  "layoutHint": {
+    "prose": "Parágrafos, como em uma história.",
+    "play": "Atos e cenas, nomes de personagens, falas e rubricas.",
+    "poem": "Enter para um novo verso, duas vezes para uma nova estrofe. Os espaços no começo ficam como foram escritos."
+  }
 }

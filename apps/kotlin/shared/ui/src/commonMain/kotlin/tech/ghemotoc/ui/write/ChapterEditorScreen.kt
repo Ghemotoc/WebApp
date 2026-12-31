@@ -4,7 +4,8 @@
  * where a chapter is translated (TranslateChapterScreen, S1-E16-40) uses the same frame: EditorShell
  * and OpenSheet, with its own parts.
  * What it calls next: ChapterEditorViewModel, which types into a ChapterSaver; EditorPaper for the
- * page, EditorFoot under it, PublishWindow, and CompareVersions after a change on another device.
+ * page, EditorFoot under it, EditorWindows, PublishWindow, and CompareVersions after a change on
+ * another device.
  *
  * There is no Save button: the text saves by itself and the foot of the page says where it is safe.
  */
@@ -48,6 +49,7 @@ import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.ChapterSheet
 import tech.ghemotoc.data.ChapterStage
+import tech.ghemotoc.data.POEM_CENTRED
 import tech.ghemotoc.data.PublishStep
 import tech.ghemotoc.data.PublishingPage
 import tech.ghemotoc.data.SaveState
@@ -65,9 +67,12 @@ import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.components.hasRoomForColumn
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.history.versionDate
+import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
+import tech.ghemotoc.ui.ownstory.StorySettings
+import tech.ghemotoc.ui.pictures.rememberPicturePicker
 import tech.ghemotoc.ui.reader.ReaderSkeleton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__note__conflictTitle
@@ -78,6 +83,9 @@ import tech.ghemotoc.ui.resources.editor__bodyLabel
 import tech.ghemotoc.ui.resources.editor__conflict__compare
 import tech.ghemotoc.ui.resources.editor__history__button
 import tech.ghemotoc.ui.resources.editor__history__restoredNotice
+import tech.ghemotoc.ui.resources.editor__kind__label
+import tech.ghemotoc.ui.resources.editor__layout__label
+import tech.ghemotoc.ui.resources.editor__play__cast__heading
 import tech.ghemotoc.ui.resources.writing__storyCard__chapters
 import tech.ghemotoc.ui.resources.writing__storyCard__settings
 import tech.ghemotoc.ui.state.CouldNotLoad
@@ -100,11 +108,13 @@ fun ChapterEditorScreen(code: String, modifier: Modifier = Modifier, onChanged: 
         val page = model.pageFor(sheet)
         // Beside the list another story takes the place of a deleted one.
         if (!hasRoomForColumn()) LeaveWhenDeleted(sheet.place.storySlug)
+        val pickPicture = rememberPicturePicker { photo -> model.tools.picked(photo, replaced = null, page) }
         val parts = EditorPageParts(
             active = page,
-            menu = { EditorMenu(chapterMenu(sheet.place)) },
+            menu = { EditorMenu(chapterMenu(sheet.place, page, model.tools)) },
             savedLine = { savedWords(page, sheet.save) },
-        ) { room, note -> EditorPaper(page, room, note) }
+            onAddPicture = { if (model.tools.canAddPicture(page)) pickPicture() },
+        ) { room, note -> EditorPaper(page, model.tools, room, isCentered = sheet.place.isCenteredPoem, note) }
         OpenSheet(sheet, model, onChanged, parts)
     }
 
@@ -119,8 +129,8 @@ internal fun EditorShell(
     modifier: Modifier,
     content: @Composable (ChapterSheet.Open, ChapterEditorViewModel) -> Unit,
 ) {
-    val desk = LocalGhemotocBackend.current.writingDesk
-    val model = viewModel(key = "write-$code") { ChapterEditorViewModel(desk, code) }
+    val backend = LocalGhemotocBackend.current
+    val model = viewModel(key = "write-$code") { ChapterEditorViewModel(backend.writingDesk, backend.chapterPictures, code) }
     val sheet by model.saver.sheet.collectAsStateWithLifecycle()
     // The phone may stop an app in the background without asking, so the text goes out at once.
     LifecycleResumeEffect(model) { onPauseOrDispose { model.saver.saveNow() } }
@@ -174,6 +184,7 @@ private fun WebsiteLayoutPage(place: ChapterPlace) {
  * @property canPublish asked when Publish is pressed; false keeps the window closed.
  * @property menu the three dots of the bar.
  * @property savedLine the line at the foot while nobody types.
+ * @property onAddPicture opens the photos, or null where the page takes no new picture.
  * @property hasLineOverFoot a thin line over the foot, for a page of fields.
  * @property paper the page, with the notes that stand over its title.
  */
@@ -182,6 +193,7 @@ internal class EditorPageParts(
     val canPublish: () -> Boolean = { true },
     val menu: @Composable () -> Unit,
     val savedLine: @Composable () -> String,
+    val onAddPicture: (() -> Unit)? = null,
     val hasLineOverFoot: Boolean = false,
     val paper: @Composable (Modifier, note: @Composable () -> Unit) -> Unit,
 )
@@ -194,7 +206,6 @@ internal fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel, 
     val chapter = (standing as? PublishingPage.Open)?.chapter
     var isComparing by rememberSaveable { mutableStateOf(false) }
     var isPublishing by rememberSaveable { mutableStateOf(false) }
-    var isWriting by remember { mutableStateOf(false) }
     StopWritingWithKeyboard()
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(title = placeNameOf(sheet.place), background = GhemotocTokens.colors.editorPaper) {
@@ -210,15 +221,17 @@ internal fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel, 
             parts.menu()
         }
         // The buttons at the foot count as part of the page, so a press on one doesn't hide them.
-        Column(Modifier.weight(1f).onFocusChanged { isWriting = it.hasFocus }) {
+        Column(Modifier.weight(1f).onFocusChanged { model.tools.isWriting = it.hasFocus }) {
             parts.paper(Modifier.weight(1f)) {
                 SaveNote(sheet.save, onCompare = { isComparing = true })
                 sheet.broughtBack?.let { StandingLine(stringResource(Res.string.editor__history__restoredNotice, versionDate(it))) }
                 lineOverTitle(chapter, sheet.place.isPublished)?.let { StandingLine(it) }
             }
-            EditorFoot(parts.active.takeIf { isWriting }, parts.savedLine, parts.hasLineOverFoot)
+            EditorNoticeLine(model.tools)
+            EditorFoot(sheet.place, model.tools, parts)
         }
     }
+    parts.active?.let { EditorWindows(sheet.place, it, model.tools, onKindChanged = onChanged) }
     if (isComparing && conflict != null) {
         CompareVersions(sheet, conflict, model.saver, onClose = { isComparing = false })
     }
@@ -226,6 +239,9 @@ internal fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel, 
     // Once a version is picked, the next conflict starts with the writer's own tap again.
     LaunchedEffect(conflict == null) { if (conflict == null) isComparing = false }
 }
+
+private val ChapterPlace.isCenteredPoem: Boolean
+    get() = layout == WritingLayout.Poem.code && poemAlignment == POEM_CENTRED
 
 /** Publish, Schedule or Update; the title beside it is cut first. */
 @Composable
@@ -276,19 +292,29 @@ private fun StopWritingWithKeyboard() {
     }
 }
 
-/** A line of the editor's menu. @property route the page it opens. */
-internal class EditorMenuLine(val name: StringResource, val route: AppRoute) {
+/** A line of the editor's menu. @property onPick what it does. */
+internal class EditorMenuLine(val name: StringResource, val onPick: (AppNavigator) -> Unit) {
+    constructor(name: StringResource, route: AppRoute) : this(name, { navigator -> navigator.open(route) })
+
     companion object {
         /** The earlier versions of the chapter at [place]. */
         fun history(place: ChapterPlace) = EditorMenuLine(Res.string.editor__history__button, AppRoute.ChapterHistory(place.code))
     }
 }
 
-/** The story's chapters, where a tap on the story opens its text instead, the earlier versions and the story's settings. */
+/**
+ * The layout, the kind and the cast; the story's chapters, where a tap on the story opens its text
+ * instead; the earlier versions and the story's settings.
+ */
 @Composable
-private fun chapterMenu(place: ChapterPlace): List<EditorMenuLine> {
-    val parts = if (place.layout == POEM_LAYOUT) Res.string.appWrite__poems else Res.string.writing__storyCard__chapters
+private fun chapterMenu(place: ChapterPlace, page: ChapterEditorState, tools: EditorTools): List<EditorMenuLine> {
+    val parts = if (place.layout == WritingLayout.Poem.code) Res.string.appWrite__poems else Res.string.writing__storyCard__chapters
     return listOfNotNull(
+        EditorMenuLine(Res.string.editor__layout__label) { tools.open(EditorWindow.Layout, page) },
+        // A translation follows the kind of its original.
+        EditorMenuLine(Res.string.editor__kind__label) { tools.open(EditorWindow.Kind, page) }.takeIf { !place.isTranslation },
+        EditorMenuLine(Res.string.editor__play__cast__heading) { tools.open(EditorWindow.Cast, page) }
+            .takeIf { page.layout == WritingLayout.Play },
         EditorMenuLine(parts, AppRoute.StoryChapters(place.storySlug)).takeIf { hasRoomForColumn() },
         EditorMenuLine.history(place),
         EditorMenuLine(Res.string.writing__storyCard__settings, AppRoute.StorySettings(place.storySlug)),
@@ -304,7 +330,7 @@ internal fun EditorMenu(lines: List<EditorMenuLine>) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
-            lines.forEach { line -> MenuLine(stringResource(line.name), close) { navigator.open(line.route) } }
+            lines.forEach { line -> MenuLine(stringResource(line.name), close) { line.onPick(navigator) } }
         }
     }
 }

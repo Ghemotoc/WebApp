@@ -271,6 +271,10 @@ object GhemotocSize {
     val touch: Dp
         @Composable get() = 48.dp
 
+    /** The least width of a button on the editor's format bar, so seven fit on the narrowest phone. */
+    val barButton: Dp
+        @Composable get() = 44.dp
+
     /** The least height of a button. */
     val button: Dp
         @Composable get() = 44.dp
@@ -374,6 +378,14 @@ object GhemotocSize {
     /** The place of a picture that is on its way. */
     val pictureBox: Dp
         @Composable get() = 160.dp
+
+    /** The most width of a photo in the window that adds it, so its alt text stays near. */
+    val picturePreview: Dp
+        @Composable get() = 320.dp
+
+    /** The most height of a photo in the window that adds it, so its alt text shows without scrolling. */
+    val tallestPreview: Dp
+        @Composable get() = 240.dp
 
     /** The most height of a photo under a step, so the next step stays near. */
     val tallestStepPhoto: Dp

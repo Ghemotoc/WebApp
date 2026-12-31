@@ -82,4 +82,11 @@
         <item quantity="other">%1$s de %2$s párrafos</item>
     </plurals>
     <string name="appWrite__restore">Restaurar</string>
+    <string name="appWrite__format__stanza">Estrofa</string>
+    <string name="appWrite__format__footnoteHint">Hasta 600 caracteres. Aparece al final del capítulo.</string>
+    <string name="appWrite__picture__people">Cualquier imagen sin una persona real.</string>
+    <string name="appWrite__picture__offline">Sin conexión. La imagen y el texto alternativo se quedan aquí.</string>
+    <string name="appWrite__layoutHint__prose">Párrafos, como en una historia.</string>
+    <string name="appWrite__layoutHint__play">Actos y escenas, nombres de personajes, parlamentos y acotaciones.</string>
+    <string name="appWrite__layoutHint__poem">Enter para un verso nuevo, dos veces para una estrofa nueva. Los espacios al principio se conservan.</string>
 </resources>

@@ -119,6 +119,14 @@ class ChapterSaver internal constructor(
         calls.trySend(Call.Typed)
     }
 
+    /**
+     * The writer changed something about the chapter besides its words (ChapterShaper).
+     * @param startsAgain the text must be read afresh, because its layout is another one.
+     */
+    internal fun changePlace(startsAgain: Boolean = false, change: (ChapterPlace) -> ChapterPlace) = updateOpen {
+        it.copy(place = change(it.place), edition = if (startsAgain) it.edition + 1 else it.edition)
+    }
+
     /** Saves without waiting: the app is going to the background and may be stopped there. */
     fun saveNow() {
         keepOnDevice()

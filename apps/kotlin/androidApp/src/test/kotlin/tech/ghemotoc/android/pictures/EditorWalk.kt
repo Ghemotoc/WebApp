@@ -137,8 +137,10 @@ internal fun OpenApp.type(words: String, name: String = TEXT_FIELD) {
 }
 
 internal fun OpenApp.press(name: String) {
-    val button = nodes.first { SemanticsActions.OnClick in it.config && it.saysAnywhere(name) }
-    button.config[SemanticsActions.OnClick].action?.invoke()
+    val button = { nodes.firstOrNull { SemanticsActions.OnClick in it.config && it.saysAnywhere(name) } }
+    // The buttons over the keyboard fit themselves to the page, so they come with its measuring.
+    if (button() == null) lookFor("the button $name") { button() != null }
+    checkNotNull(button()).config[SemanticsActions.OnClick].action?.invoke()
     letItSettle()
 }
 

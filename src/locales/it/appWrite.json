@@ -78,5 +78,18 @@
     "removeQuestion": "Togliere questa lingua ({{language}})?",
     "restoreWithin": "Puoi ripristinarla entro 30 giorni da Eliminati di recente, in Scrivi."
   },
-  "restore": "Ripristina"
+  "restore": "Ripristina",
+  "format": {
+    "stanza": "Strofa",
+    "footnoteHint": "Fino a 600 caratteri. Appare alla fine del capitolo."
+  },
+  "picture": {
+    "people": "Qualsiasi immagine, ma non di una persona reale.",
+    "offline": "Nessuna connessione. L’immagine e il testo alternativo restano qui."
+  },
+  "layoutHint": {
+    "prose": "Paragrafi, come in una storia.",
+    "play": "Atti e scene, nomi dei personaggi, battute e didascalie.",
+    "poem": "Invio per un nuovo verso, due volte per una nuova strofa. Gli spazi iniziali restano come li scrivi."
+  }
 }

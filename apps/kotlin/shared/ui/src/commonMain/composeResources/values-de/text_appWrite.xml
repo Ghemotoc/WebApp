@@ -79,4 +79,11 @@
         <item quantity="other">%1$s von %2$s Absätzen</item>
     </plurals>
     <string name="appWrite__restore">Wiederherstellen</string>
+    <string name="appWrite__format__stanza">Strophe</string>
+    <string name="appWrite__format__footnoteHint">Bis zu 600 Zeichen. Steht am Ende des Kapitels.</string>
+    <string name="appWrite__picture__people">Jedes Bild, nur keine echten Menschen.</string>
+    <string name="appWrite__picture__offline">Keine Verbindung. Bild und Alternativtext bleiben hier.</string>
+    <string name="appWrite__layoutHint__prose">Absätze, wie in einer Geschichte.</string>
+    <string name="appWrite__layoutHint__play">Akte und Szenen, Namen der Figuren, Text und Regieanweisungen.</string>
+    <string name="appWrite__layoutHint__poem">Enter für eine neue Zeile, zweimal Enter für eine neue Strophe. Leerzeichen am Anfang bleiben, wie du sie schreibst.</string>
 </resources>

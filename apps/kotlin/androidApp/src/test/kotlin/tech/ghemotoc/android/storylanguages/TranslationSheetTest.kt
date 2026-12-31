@@ -15,13 +15,14 @@ import tech.ghemotoc.ui.storylanguages.LanguagesPage
 import tech.ghemotoc.ui.storylanguages.TranslationSheet
 import tech.ghemotoc.ui.write.ChapterEditorState
 import tech.ghemotoc.ui.write.EditorPart
+import tech.ghemotoc.ui.write.WritingLayout
 
 private const val ORIGINAL = "The tide **turned**.\n\n- salt\n- rope\n\nNobody spoke."
 
 class TranslationSheetTest {
     private val saved = mutableListOf<ChapterWords>()
 
-    private fun sheet(body: String = "", title: String = "") = TranslationSheet(ORIGINAL, ChapterWords(title, body), isPoem = false) { saved += it }
+    private fun sheet(body: String = "", title: String = "") = TranslationSheet(ORIGINAL, ChapterWords(title, body), WritingLayout.Prose) { saved += it }
 
     /** Types [words] in the field, as a keyboard does. */
     private fun ChapterEditorState.write(words: String) {
@@ -69,7 +70,7 @@ class TranslationSheetTest {
         assertEquals(page.paragraphs.first().field, page.active)
         page.focus(last)
         assertEquals(last, page.active)
-        assertNull(TranslationSheet("", ChapterWords("", ""), isPoem = false) {}.active)
+        assertNull(TranslationSheet("", ChapterWords("", ""), WritingLayout.Prose) {}.active)
     }
 
     @Test

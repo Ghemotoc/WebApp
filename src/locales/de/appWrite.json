@@ -75,5 +75,18 @@
     "removeQuestion": "{{language}} entfernen?",
     "restoreWithin": "Unter Schreiben, „Vor Kurzem gelöscht“, lässt sich die Ausgabe 30 Tage lang wiederherstellen."
   },
-  "restore": "Wiederherstellen"
+  "restore": "Wiederherstellen",
+  "format": {
+    "stanza": "Strophe",
+    "footnoteHint": "Bis zu 600 Zeichen. Steht am Ende des Kapitels."
+  },
+  "picture": {
+    "people": "Jedes Bild, nur keine echten Menschen.",
+    "offline": "Keine Verbindung. Bild und Alternativtext bleiben hier."
+  },
+  "layoutHint": {
+    "prose": "Absätze, wie in einer Geschichte.",
+    "play": "Akte und Szenen, Namen der Figuren, Text und Regieanweisungen.",
+    "poem": "Enter für eine neue Zeile, zweimal Enter für eine neue Strophe. Leerzeichen am Anfang bleiben, wie du sie schreibst."
+  }
 }

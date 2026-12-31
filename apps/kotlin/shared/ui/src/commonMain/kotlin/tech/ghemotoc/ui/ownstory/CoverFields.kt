@@ -30,8 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,20 +39,14 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.CoverKind
 import tech.ghemotoc.core.database.CoverStyle
 import tech.ghemotoc.core.database.CoverTitleFont
-import tech.ghemotoc.data.ReadyPicture
 import tech.ghemotoc.data.StoryCoverLook
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.LinkButton
@@ -70,8 +62,8 @@ import tech.ghemotoc.ui.covers.CoverUpload
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.automaticPatterns
 import tech.ghemotoc.ui.covers.coverFor
-import tech.ghemotoc.ui.platform.PickedPhoto
-import tech.ghemotoc.ui.platform.rememberPhotoPicker
+import tech.ghemotoc.ui.pictures.PickedPicture
+import tech.ghemotoc.ui.pictures.rememberPicturePicker
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__onWebsite
 import tech.ghemotoc.ui.resources.appOwnStory__canva
@@ -104,11 +96,8 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  */
 internal data class CoverSubject(val storyId: String, val slug: String, val title: String, val writer: String)
 
-/** The photo picked a moment ago. @property file what is sent. @property image the same, to draw. */
-internal class PickedCover(val file: ReadyPicture, val image: ImageBitmap)
-
 /** A cover being changed. @property picked a new photo, or null for the one in the account, if any. */
-internal data class CoverDraft(val look: StoryCoverLook = StoryCoverLook(), val picked: PickedCover? = null)
+internal data class CoverDraft(val look: StoryCoverLook = StoryCoverLook(), val picked: PickedPicture? = null)
 
 /** True for the two looks made of the writer's own picture. */
 internal val CoverStyle.isPicture: Boolean get() = this == CoverStyle.PICTURE || this == CoverStyle.CUSTOM
@@ -188,28 +177,13 @@ internal fun CoverFields(
 
 /** Opens the photos for a style. @param onPicked gets null for a file the phone can't read. */
 @Composable
-private fun rememberCoverPicker(onPicked: (CoverStyle, PickedCover?) -> Unit): (CoverStyle) -> Unit {
+private fun rememberCoverPicker(onPicked: (CoverStyle, PickedPicture?) -> Unit): (CoverStyle) -> Unit {
     var wanted by rememberSaveable { mutableStateOf(CoverStyle.PICTURE) }
-    val scope = rememberCoroutineScope()
-    val tell by rememberUpdatedState(onPicked)
-    val open = rememberPhotoPicker { photo ->
-        scope.launch {
-            val picked = when (photo) {
-                PickedPhoto.NotReadable -> null
-                is PickedPhoto.Ready -> drawable(photo.picture)
-            }
-            tell(wanted, picked)
-        }
-    }
+    val open = rememberPicturePicker { picture -> onPicked(wanted, picture) }
     return { style ->
         wanted = style
         open()
     }
-}
-
-/** The photo with its drawing, or null when the file is damaged. */
-private suspend fun drawable(picture: ReadyPicture): PickedCover? = withContext(Dispatchers.Default) {
-    runCatching { PickedCover(picture, picture.jpeg.decodeToImageBitmap()) }.getOrNull()
 }
 
 /** The title font and Canva. */

@@ -4387,7 +4387,7 @@
         "liked": false,
         "like_count": 0
     },
-    "chapters?code,position,kind,layout,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,chapters(position,kind,deleted_at))&code=smp00507": [
+    "chapters?id,code,position,kind,layout,show_line_numbers,poem_alignment,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,edition_of_story_id,play_cast,chapters(position,kind,deleted_at))&code=smp00507": [
         {
             "code": "smp00507",
             "position": 7,
@@ -4438,11 +4438,16 @@
                         "position": 7,
                         "deleted_at": null
                     }
-                ]
-            }
+                ],
+                "edition_of_story_id": null,
+                "play_cast": []
+            },
+            "id": "00000000-0000-4000-8000-000000000507",
+            "show_line_numbers": false,
+            "poem_alignment": "left"
         }
     ],
-    "chapters?code,position,kind,layout,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,chapters(position,kind,deleted_at))&code=smp01007": [
+    "chapters?id,code,position,kind,layout,show_line_numbers,poem_alignment,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,edition_of_story_id,play_cast,chapters(position,kind,deleted_at))&code=smp01007": [
         {
             "code": "smp01007",
             "position": 7,
@@ -4493,8 +4498,13 @@
                         "position": 7,
                         "deleted_at": null
                     }
-                ]
-            }
+                ],
+                "edition_of_story_id": null,
+                "play_cast": []
+            },
+            "id": "00000000-0000-4000-8000-000000001007",
+            "show_line_numbers": false,
+            "poem_alignment": "left"
         }
     ],
     "chapters?status,layout,scheduled_for,last_published_at,unpublished_at,deleted_at,stories!inner(visibility)&code=smp00507": [

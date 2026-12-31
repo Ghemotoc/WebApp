@@ -79,4 +79,11 @@
         <item quantity="other">%1$s af %2$s afsnit</item>
     </plurals>
     <string name="appWrite__restore">Gendan</string>
+    <string name="appWrite__format__stanza">Strofe</string>
+    <string name="appWrite__format__footnoteHint">Op til 600 tegn. Vises i slutningen af kapitlet.</string>
+    <string name="appWrite__picture__people">Alle billeder uden et virkeligt menneske.</string>
+    <string name="appWrite__picture__offline">Ingen forbindelse. Billedet og alt-teksten bliver her.</string>
+    <string name="appWrite__layoutHint__prose">Afsnit som i en fortælling.</string>
+    <string name="appWrite__layoutHint__play">Akter og scener, karakterernes navne, replikker og regibemærkninger.</string>
+    <string name="appWrite__layoutHint__poem">Enter for en ny linje, to gange for en ny strofe. Mellemrum først i linjen bliver, som du skrev dem.</string>
 </resources>

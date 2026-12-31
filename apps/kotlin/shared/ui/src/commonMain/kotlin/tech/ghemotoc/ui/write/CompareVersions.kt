@@ -117,14 +117,14 @@ internal fun CompareVersions(mine: ChapterSheet.Open, conflict: SaveState.Confli
 /** This device's text and the other one, which is null while it could not be read. */
 @Composable
 private fun versionsOf(sheet: ChapterSheet.Open, other: SavedChapter?, saver: ChapterSaver, size: TextUnit): Pair<Version, Version?> {
-    val isPoem = sheet.place.layout == POEM_LAYOUT
-    val linkColour = GhemotocTokens.colors.link
+    val layout = writingLayoutOf(sheet.place.layout) ?: WritingLayout.Prose
+    val ink = editorInk(size)
     val unsaved = stringResource(Res.string.editor__compare__unsaved)
-    val myParagraphs = remember(sheet.words, linkColour, size) { paragraphsOf(sheet.words.body, isPoem, size, linkColour) }
+    val myParagraphs = remember(sheet.words, ink, layout) { paragraphsOf(sheet.words.body, layout, ink) }
     val mine = Version(unsaved, sheet.words, myParagraphs, saver::keepThisText)
     if (other == null) return mine to null
     val saved = timeAgo(other.savedAt)?.let { stringResource(Res.string.editor__compare__savedAt, it) }
-    val theirParagraphs = remember(other.words, linkColour, size) { paragraphsOf(other.words.body, isPoem, size, linkColour) }
+    val theirParagraphs = remember(other.words, ink, layout) { paragraphsOf(other.words.body, layout, ink) }
     return mine to Version(saved, other.words, theirParagraphs, saver::keepOtherText)
 }
 
@@ -158,14 +158,19 @@ private fun OtherTextMissing(onTryAgain: () -> Unit) {
     }
 }
 
-/** The styled paragraphs of a chapter. */
-internal fun paragraphsOf(body: String, isPoem: Boolean, size: TextUnit, linkColour: Color): List<AnnotatedString> =
-    chapterSections(body, isPoem).flatMap { section ->
+/** The styled paragraphs of a chapter, or of a part of one. @param noteBefore how many footnotes come before it. */
+internal fun paragraphsOf(body: String, layout: WritingLayout, ink: EditorInk, noteBefore: Int = 0): List<AnnotatedString> {
+    var firstNote = noteBefore + 1
+    return chapterSections(body, layout).flatMap { section ->
+        val note = firstNote
+        firstNote += notesIn(section)
         when (section) {
-            is ChapterSection.Written -> splitParagraphs(styledText(section.text, size, linkColour))
+            is ChapterSection.Written -> splitParagraphs(DrawnText(section.text, layout, ink, note).words)
+            is ChapterSection.Picture -> listOf(AnnotatedString(section.alt))
             is ChapterSection.Kept -> listOf(AnnotatedString(plainLinesOf(section.markdown)))
         }
     }.filter { it.isNotBlank() }
+}
 
 /** Cuts [text] at its empty lines; each piece keeps its bold and italic. */
 private fun splitParagraphs(text: AnnotatedString): List<AnnotatedString> {
@@ -235,11 +240,11 @@ internal fun CopyButton(title: String, paragraphs: List<AnnotatedString>) {
     )
 }
 
-/** Stored words as they read, without a title. @param color for words that stand back, such as the original beside a translation. */
+/** Stored words as they read, without a title. @param noteBefore how many footnotes come before them. @param color for words that stand back, such as the original beside a translation. */
 @Composable
-internal fun MarkdownText(markdown: String, isPoem: Boolean, style: TextStyle, color: Color) {
-    val linkColour = GhemotocTokens.colors.link
-    val paragraphs = remember(markdown, isPoem, style.fontSize, linkColour) { paragraphsOf(markdown, isPoem, style.fontSize, linkColour) }
+internal fun MarkdownText(markdown: String, layout: WritingLayout, noteBefore: Int, style: TextStyle, color: Color) {
+    val ink = editorInk(style.fontSize)
+    val paragraphs = remember(markdown, layout, ink) { paragraphsOf(markdown, layout, ink, noteBefore) }
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         paragraphs.forEach { Text(it, style = style, color = color) }
     }

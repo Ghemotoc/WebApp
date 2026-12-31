@@ -75,5 +75,18 @@
     "removeQuestion": "Fjerne {{language}}?",
     "restoreWithin": "Du kan gjenopprette utgaven innen 30 dager fra Nylig slettet i Skriv."
   },
-  "restore": "Gjenopprett"
+  "restore": "Gjenopprett",
+  "format": {
+    "stanza": "Strofe",
+    "footnoteHint": "Opptil 600 tegn. Vises på slutten av kapittelet."
+  },
+  "picture": {
+    "people": "Alle bilder, men ikke av virkelige personer.",
+    "offline": "Ingen forbindelse. Bildet og alt-teksten blir liggende her."
+  },
+  "layoutHint": {
+    "prose": "Avsnitt, som i en fortelling.",
+    "play": "Akter og scener, navn på personer, replikker og sceneanvisninger.",
+    "poem": "Enter for ny linje, to ganger for ny strofe. Mellomrom først på linjen blir stående."
+  }
 }

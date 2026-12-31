@@ -79,4 +79,11 @@
         <item quantity="other">%1$s av %2$s avsnitt</item>
     </plurals>
     <string name="appWrite__restore">Gjenopprett</string>
+    <string name="appWrite__format__stanza">Strofe</string>
+    <string name="appWrite__format__footnoteHint">Opptil 600 tegn. Vises på slutten av kapittelet.</string>
+    <string name="appWrite__picture__people">Alle bilder, men ikke av virkelige personer.</string>
+    <string name="appWrite__picture__offline">Ingen forbindelse. Bildet og alt-teksten blir liggende her.</string>
+    <string name="appWrite__layoutHint__prose">Avsnitt, som i en fortelling.</string>
+    <string name="appWrite__layoutHint__play">Akter og scener, navn på personer, replikker og sceneanvisninger.</string>
+    <string name="appWrite__layoutHint__poem">Enter for ny linje, to ganger for ny strofe. Mellomrom først på linjen blir stående.</string>
 </resources>

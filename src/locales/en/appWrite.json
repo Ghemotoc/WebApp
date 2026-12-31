@@ -75,5 +75,18 @@
     "removeQuestion": "Remove {{language}}?",
     "restoreWithin": "Restore it within 30 days from Recently deleted in Write."
   },
-  "restore": "Restore"
+  "restore": "Restore",
+  "format": {
+    "stanza": "Stanza",
+    "footnoteHint": "Up to 600 characters. Shows at the end of the chapter."
+  },
+  "picture": {
+    "people": "Any picture but a real person.",
+    "offline": "No connection. The picture and the alt text stay here."
+  },
+  "layoutHint": {
+    "prose": "Paragraphs, as in a story.",
+    "play": "Acts and scenes, character names, lines and stage directions.",
+    "poem": "Enter for a new line, twice for a new stanza. Leading spaces stay as written."
+  }
 }

@@ -150,6 +150,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Sends the member's own pictures. */
     val pictureUploads: PictureUploadRepository = PictureUploadRepository(services.uploads, calls, services.website)
 
+    /** The pictures of the member's own chapters. */
+    val chapterPictures: ChapterPictureRepository = ChapterPictureRepository(calls, pictureUploads)
+
     /** Starts, changes, deletes and restores the member's own stories. */
     val ownStories: OwnStoryRepository = OwnStoryRepository(calls, services.tables, pictureUploads, writing)
 
@@ -190,6 +193,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             session = session,
             publishing = PublishingRepository(calls, services.tables),
             history = chapterHistory,
+            calls = calls,
         )
     }
 

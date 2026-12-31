@@ -34,6 +34,7 @@ class ChapterPublisherTest {
             FakeWriterSession(),
             PublishingRepository(chapter, chapter),
             ChapterHistoryRepository(writing, writing),
+            chapter,
             backgroundScope,
         )
         saver = desk.open("ch4")

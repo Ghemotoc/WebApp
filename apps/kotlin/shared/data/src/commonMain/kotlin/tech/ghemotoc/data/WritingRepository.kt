@@ -9,6 +9,10 @@ package tech.ghemotoc.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import tech.ghemotoc.core.api.CastMember
 import tech.ghemotoc.core.database.CreateChapterRpc
 import tech.ghemotoc.core.database.KeepUnpickedChapterVersionRpc
 import tech.ghemotoc.core.database.SaveChapterDraftRpc
@@ -24,7 +28,8 @@ private const val STORY_COLUMNS =
 
 /** A chapter's columns for the editor. */
 private const val EDITOR_COLUMNS =
-    "code,position,kind,layout,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,chapters(position,kind,deleted_at))"
+    "id,code,position,kind,layout,show_line_numbers,poem_alignment,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at," +
+        "stories!inner(slug,title,edition_of_story_id,play_cast,chapters(position,kind,deleted_at))"
 
 /** What a chapter's status is called in the database. */
 private const val DRAFT = "draft"
@@ -141,6 +146,12 @@ internal fun String.withCommaLetters(): String =
  *
  * @property number its number among the chapters of its kind: a prologue in front doesn't make
  *   chapter 1 the second one.
+ * @property id its row, the folder its pictures go in; empty in a text kept by an older version of
+ *   the app.
+ * @property hasLineNumbers readers of a poem see a number at every fifth line.
+ * @property poemAlignment [POEM_LEFT] or [POEM_CENTRED].
+ * @property isTranslation its kind follows the original's.
+ * @property cast the characters of the play, in the writer's order.
  */
 @Serializable
 data class ChapterPlace(
@@ -152,6 +163,11 @@ data class ChapterPlace(
     val layout: String = "prose",
     val isPublished: Boolean = false,
     val number: Int = position,
+    val id: String = "",
+    val hasLineNumbers: Boolean = false,
+    val poemAlignment: String = POEM_LEFT,
+    val isTranslation: Boolean = false,
+    val cast: List<CastMember> = emptyList(),
 )
 
 /** A chapter as the account holds it. @property version goes up with each save. */
@@ -160,10 +176,13 @@ data class SavedChapter(val place: ChapterPlace, val words: ChapterWords, val ve
 /** A chapter's row for the editor. */
 @Serializable
 private data class EditorRow(
+    val id: String = "",
     val code: String,
     val position: Int = 0,
     val kind: String = "chapter",
     val layout: String = "prose",
+    @SerialName("show_line_numbers") val hasLineNumbers: Boolean = false,
+    @SerialName("poem_alignment") val poemAlignment: String = POEM_LEFT,
     val status: String = DRAFT,
     @SerialName("draft_title") val title: String? = null,
     @SerialName("draft_body") val body: String? = null,
@@ -182,6 +201,11 @@ private data class EditorRow(
             layout,
             isPublished = status == PUBLISHED,
             number = stories.chapters.count { it.deletedAt == null && it.kind == kind && it.position < position } + 1,
+            id = id,
+            hasLineNumbers = hasLineNumbers,
+            poemAlignment = poemAlignment,
+            isTranslation = stories.editionOf != null,
+            cast = castFrom(stories.playCast),
         ),
         words = ChapterWords(title.orEmpty(), body.orEmpty()),
         version = version,
@@ -191,7 +215,22 @@ private data class EditorRow(
 
 /** The story a chapter belongs to. */
 @Serializable
-private data class StoryName(val slug: String, val title: String, val chapters: List<ChapterSpot> = emptyList())
+private data class StoryName(
+    val slug: String,
+    val title: String,
+    @SerialName("edition_of_story_id") val editionOf: String? = null,
+    @SerialName("play_cast") val playCast: JsonElement? = null,
+    val chapters: List<ChapterSpot> = emptyList(),
+)
+
+/** Writes a play's cast. */
+internal val CastMembers = ListSerializer(CastMember.serializer())
+
+/** The characters in a stored cast; an entry that isn't one is left out, so the editor still opens. */
+private fun castFrom(stored: JsonElement?): List<CastMember> =
+    (stored as? JsonArray).orEmpty().mapNotNull { entry ->
+        readOrNull { DataJson.decodeFromJsonElement(CastMember.serializer(), entry) }
+    }
 
 /** One chapter beside the one being edited, for counting. */
 @Serializable

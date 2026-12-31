@@ -75,5 +75,18 @@
     "removeQuestion": "Vil du fjerne {{language}}?",
     "restoreWithin": "Du kan gendanne det inden for 30 dage under Slettet for nylig i Skriv."
   },
-  "restore": "Gendan"
+  "restore": "Gendan",
+  "format": {
+    "stanza": "Strofe",
+    "footnoteHint": "Op til 600 tegn. Vises i slutningen af kapitlet."
+  },
+  "picture": {
+    "people": "Alle billeder uden et virkeligt menneske.",
+    "offline": "Ingen forbindelse. Billedet og alt-teksten bliver her."
+  },
+  "layoutHint": {
+    "prose": "Afsnit som i en fortælling.",
+    "play": "Akter og scener, karakterernes navne, replikker og regibemærkninger.",
+    "poem": "Enter for en ny linje, to gange for en ny strofe. Mellemrum først i linjen bliver, som du skrev dem."
+  }
 }

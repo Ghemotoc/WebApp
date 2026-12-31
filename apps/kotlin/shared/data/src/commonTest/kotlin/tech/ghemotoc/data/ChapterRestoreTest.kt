@@ -27,6 +27,7 @@ class ChapterRestoreTest {
             FakeWriterSession(),
             PublishingRepository(account, account),
             ChapterHistoryRepository(account, account),
+            account,
             backgroundScope,
         )
         return desk.open("ch4").also { runCurrent() }
