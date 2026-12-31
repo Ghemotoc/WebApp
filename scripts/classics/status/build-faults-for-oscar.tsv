@@ -1,0 +1,2 @@
+date	tool	fault	what was done
+2026-12-31	dec-load/twin_check.py	the twin check took a book and its sequel for the same work (English Fairy Tales and More English Fairy Tales)	exception list DIFFERENT_WORKS added (approved pairs by id only; the title test is skipped for them, never a shared id, source or text)

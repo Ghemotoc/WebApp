@@ -1,17 +1,17 @@
-it-the-new-life	found	it.wikisource Vita nuova (chapter pages)
-it-the-life-of-vittorio-alfieri	found	it.wikisource Vita (Alfieri, 1804)
-it-poems-856	found	it.wikisource Versi editi ed inediti di Giuseppe Giusti, with its poem pages
+it-the-new-life	found	it.wikisource Vita nuova (chapter pages)	done: live page repaired, opening restored (decvitanuova)
+it-the-life-of-vittorio-alfieri	found	it.wikisource Vita (Alfieri, 1804)	later list: it.wikisource has only unproofread OCR of volume I (page headers, side years, OCR errors, chapters cut mid-sentence) and volume II is not transcluded; nothing usable today
+it-poems-856	found	it.wikisource Versi editi ed inediti di Giuseppe Giusti, with its poem pages	done: built as it-dec-versi-editi-ed-inediti (88 poems, Le Monnier 1852) in decmissingh
 it-poems-sonnets-and-odes	not found	only the same broken source
 Das Buch der Maehrchen für Kindheit und Jugend, Band 2	not found	only volume 2 exists on de.wikisource
 Windchen	not found	a picture book: the rhymes do not stand without the pictures in any source
 El Folk-lore filipino, tomo I	not found	only tomo I exists (Gutenberg 57550); no tomo II
 Fábulas y cuentos en verso (selección)	not found	no other edition without the 1968 preface
-খুকুমণির ছড়া	found	bn.wikisource খুকুমণির ছড়া, numbered rhyme pages
-en-dec-english-fairy-tales	found	Gutenberg 7439, in Jacobs's order with his preface
+খুকুমণির ছড়া	found	bn.wikisource খুকুমণির ছড়া, numbered rhyme pages	next: bn.wikisource has no main page, only 389 numbered rhyme pages; fetch them in batches and build on its own after decmissingh
+en-dec-english-fairy-tales	found	Gutenberg 7439, in Jacobs's order with his preface	done: decmissingg (twin exception approved)
 en-dec-the-chinese-fairy-book	found	Gutenberg 29939 (order to check)
 en-dec-fairy-tales-and-folk-lore-of-new-zealand-and-the-south-seas	found	en.wikisource has The Stolen Wife as its own page (opening to check)
-en-dec-the-children-of-the-new-forest	found	Gutenberg 6471 and 21558
-en-dec-cautionary-tales-for-children	found	Gutenberg 27424
+en-dec-the-children-of-the-new-forest	found	Gutenberg 6471 and 21558	done: decmissingf
+en-dec-cautionary-tales-for-children	found	Gutenberg 27424	done: decmissingf
 en-dec-original-stories-from-real-life	found	Gutenberg 64275 (preface and introduction to check)
 fr-dec-contes-populaires-de-la-gascogne	not found	the gap is in the only transcription (fr.wikisource)
 it-dec-le-fiabe-carlo-gozzi	found	it.wikisource has the fiabe as their own pages (Turandot, Il Corvo, La Donna Serpente and the rest)
@@ -22,13 +22,14 @@ ca-dec-lo-rondallayre-primera-i-segona-serie	not found	the second series is not 
 sv-dec-svenska-folkbocker-sagor-legender-och-afventyr-2-band	not found	the one unproofread tale has no other transcription
 en-28	found	Gutenberg 794 and 32466
 en-66	found	en.wikisource The New Treasure Seekers
-rom116	found	pt.wikisource Contos Populares Portuguezes (proofreading to check)
+rom116	found	pt.wikisource Contos Populares Portuguezes (proofreading to check)	done: built as pt-dec-contos-populares-portuguezes (preface and 75 tales, 1879) in decmissingh
 ru-dec-849ed24e3c	not found	the ru.wikisource page holds no text and there is no other copy
 zh-dec-460d040828	found	zh.wikisource 全唐詩 volume pages (the right pages to fetch)
-de-dec-dom-karlos	found	de.wikisource Dom Karlos, Teil 1 to 4 (the finished play)
-en-dec-the-canterbury-tales-and-other-poems	found	Gutenberg 22120, Skeat's text
+de-dec-dom-karlos	found	de.wikisource Dom Karlos, Teil 1 to 4 (the finished play)	later list: de.wikisource has only the Thalia instalments of 1785 to 1787 (Teil 1 to 4, unfinished); no "Don Karlos" or "Don Carlos" page there, and Gutenberg has only an English translation (6789); not loading the unfinished version
+en-dec-the-canterbury-tales-and-other-poems	found	Gutenberg 22120, Skeat's text	done: decmissingf
 pl-dec-sad-ozyrysa	found	pl.wikisource Sąd Ozyrysa (1912 and 1931)
-cs-dec-matka-capek	found	cs.wikisource Matka (Čapek), all acts
+cs-dec-matka-capek	found	cs.wikisource Matka (Čapek), all acts	later list: on cs.wikisource act 3 holds only its opening stage direction, so the play is incomplete
 uk-dec-725ad1a4b7	found	uk.wikisource Думи і мрії/Давня казка
-zh-dec-3b3fbb6eb3	found	zh.wikisource 李太白集注 (四庫全書本), the full collection with notes
+zh-dec-3b3fbb6eb3	found	zh.wikisource 李太白集注 (四庫全書本), the full collection with notes	closed: a full collection of his poems with notes, 分類補註李太白詩 (zh-dec-selected-works-200-1adb9372), is live; check it is complete when the word check reaches it
 ro-dec-liviu-rebreanu-altele	not found	no text for its one piece
+en-letters-of-emily-dickinson	not found	Letters of Emily Dickinson (1894, ed. Mabel Loomis Todd): no transcribed text on Wikisource or Gutenberg, only page scans	later list: needs a transcribed copy; then only her own letters, without Todd's matter
