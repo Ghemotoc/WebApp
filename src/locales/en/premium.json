@@ -23,6 +23,10 @@
       "invite_link": "Joined through an invitation · until {{date}}",
       "early_member": "Everyone who joins by 31 January 2027 · until {{date}}"
     },
+    "whyUntilPlansOpen": {
+      "invite_link": "Joined through an invitation · starts when plans open",
+      "early_member": "Joined by 31 January 2027 · starts when plans open"
+    },
     "openToAll": "Every Premium feature is free for everyone until payments start.",
     "compareTitle": "Compare the plans",
     "compareHint": "Free, Pro and Premium, each for readers, writers or both",

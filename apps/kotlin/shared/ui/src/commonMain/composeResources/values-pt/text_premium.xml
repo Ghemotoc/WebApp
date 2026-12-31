@@ -25,6 +25,8 @@
     <string name="premium__plan__why__invite_link">Conta criada com um convite · até %1$s</string>
     <!-- %1 = date -->
     <string name="premium__plan__why__early_member">Para quem cria uma conta até 31 de janeiro de 2027 · até %1$s</string>
+    <string name="premium__plan__whyUntilPlansOpen__invite_link">Conta criada com um convite · começa na abertura dos planos</string>
+    <string name="premium__plan__whyUntilPlansOpen__early_member">Conta criada até 31 de janeiro de 2027 · começa na abertura dos planos</string>
     <string name="premium__plan__openToAll">Todos os recursos Premium são grátis para todos até os pagamentos começarem.</string>
     <string name="premium__plan__compareTitle">Comparar os planos</string>
     <string name="premium__plan__compareHint">Grátis, Pro e Premium, cada um para quem lê, para quem escreve ou para os dois</string>
