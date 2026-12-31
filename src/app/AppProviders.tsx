@@ -13,7 +13,7 @@ import type { i18n as I18nInstance } from 'i18next';
 import { useState, type ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
 
-import { shouldRetryQuery } from '@/lib/query-retry';
+import { pauseBeforeRetry, shouldRetryQuery } from '@/lib/query-retry';
 import { UndoProvider } from '@/lib/undo/UndoProvider';
 
 import { useNamesInNewLanguage } from './useNamesInNewLanguage';
@@ -34,9 +34,13 @@ interface AppProvidersProps {
 export function AppProviders({ children, i18n }: AppProvidersProps) {
   // One data cache for the lifetime of the app. useState keeps the same cache across re-renders.
   // A refused read (401 or 403) fails at once instead of after about 7 seconds of retries
-  // (src/lib/query-retry.ts; Robert's staging check, 17 Oct 2026).
+  // (src/lib/query-retry.ts; Robert's staging check, 17 Oct 2026), and a read that took the
+  // database too long is asked only once more (S1-E5-41).
   const [queryClient] = useState(
-    () => new QueryClient({ defaultOptions: { queries: { retry: shouldRetryQuery } } }),
+    () =>
+      new QueryClient({
+        defaultOptions: { queries: { retry: shouldRetryQuery, retryDelay: pauseBeforeRetry } },
+      }),
   );
   // S1-E18-29: classics' descriptions ("Hindu scripture") follow the reader's language.
   useNamesInNewLanguage(queryClient, i18n);
