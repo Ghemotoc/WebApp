@@ -7,21 +7,20 @@
  * line with the area's name and the reading time ("Characters · 5 min"). The board's cards carry
  * no summary line, so neither do these.
  * Who shows it: GuidePage ("Next", two a row), GuideAuthorPage (four a row) and the empty Write
- * page's FirstStoryGuides (three a row, board D04). What it calls: WebsiteLink, GuideAreaIcon and
- * the guide addresses.
+ * page's FirstStoryGuides (three a row, board D04). What it calls: GuideLink and
+ * GuideAreaIcon.
  */
 import { GuideAreaIcon } from '@/components/icons/GuideAreaIcon';
-import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
 
-import { guidePath } from '../lib/guideAddresses';
-import type { GuideEntry } from '../lib/arrangeGuides';
+import type { GuideCardEntry } from '../lib/arrangeGuides';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
+import { GuideLink } from './GuideLink';
 
 /** What a card needs. */
 interface GuideCardProps {
-  guide: GuideEntry;
+  guide: GuideCardEntry;
   /** The area's name, shown first in the meta line. */
   areaTitle: string | undefined;
 }
@@ -41,21 +40,21 @@ export function GuideCard({ guide, areaTitle }: GuideCardProps) {
   const meta = area === '' ? minutes : `${area} · ${minutes}`;
   return (
     <li {...languageAttributes(guide.languageCode)} className="flex min-w-0">
-      <WebsiteLink
-        to={guidePath(guide.content.area, guide.entryKey)}
+      <GuideLink
+        guide={guide}
         className="flex w-full flex-col gap-2 rounded-card bg-surface p-5 text-ink-heading no-underline hover:underline"
       >
         <GuideAreaIcon name="page" />
         <span className="type-card-title text-ink-heading">{withBrand(guide.content.title)}</span>
         <span className="type-meta text-ink-muted">{meta}</span>
-      </WebsiteLink>
+      </GuideLink>
     </li>
   );
 }
 
 /** What a grid needs. */
 interface GuideCardGridProps {
-  guides: readonly GuideEntry[];
+  guides: readonly GuideCardEntry[];
   /** How many cards share a row on a desktop: 2 (board A13 .g2c), 3 (board D04 .g3) or 4 (A15 .g4). */
   columns: 2 | 3 | 4;
   /** The area names by area address, for each card's meta line. */

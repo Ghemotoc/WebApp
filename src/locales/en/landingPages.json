@@ -748,7 +748,16 @@
     "play": "Play",
     "meaningsLabel": "What the name means",
     "waysLabel": "Ways to help",
-    "sources": "Sources"
+    "sources": "Sources",
+    "numbers": {
+      "heading": "{{productName}} in numbers",
+      "countries": "Where most members are",
+      "members": "members",
+      "memberWorks": "works by members",
+      "languages": "languages to read",
+      "classicAuthors": "classic authors",
+      "classicWorks": "classic works, free to read"
+    }
   },
   "atlasAreas": "Parts of the Story Atlas",
   "planShare": {
