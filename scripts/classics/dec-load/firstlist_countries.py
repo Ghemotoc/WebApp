@@ -83,7 +83,29 @@ def load_rules():
 RULES = load_rules()
 
 
-def free_years(death, published):
+# Japan's wartime additions (Laura, 31 Dec 2026 19:05 UTC; Peace Treaty special law): a work that existed by
+# 28 April 1952 whose writer or translator was, in 1941 to 1952, a national of an Allied country gets these days
+# on top of the term. The term ran to 31 December of the death year + 50; if that end plus the days was still to
+# come on 30 December 2018, the work got life + 70 plus the days. So, for deaths by 1967, only the years below.
+JP_WAR_DAYS = {"US": 3794, "GB": 3794, "FR": 3794, "CA": 3794, "AU": 3794, "NZ": 3794, "PK": 3794, "LK": 3794, "LB": 3794,
+               "BR": 3816, "NL": 3844, "NO": 3846, "BE": 3910, "ZA": 3929, "GR": 4180}
+JP_WAR_DEATHS = {"GR": (1957, 1967), "LB": (1956, 1967)}  # every other country of JP_WAR_DAYS: 1958 to 1967
+
+
+def jp_free_year(death, nationality=None, written=None):
+    """First free year in Japan. nationality: the person's country in 1941 to 1952 (None = not an Allied
+    national, as before); written: the year the work existed (None = no date: counted as existing by 1952)."""
+    import datetime as _dt
+    days = JP_WAR_DAYS.get(nationality or "")
+    if not days or (written is not None and written > 1952):
+        return death + 51 if death <= 1967 else death + RULES["JP"] + 1
+    low, high = JP_WAR_DEATHS.get(nationality, (1958, 1967))
+    if death <= 1967 and not low <= death <= high:
+        return death + 51
+    return (_dt.date(death + 70, 12, 31) + _dt.timedelta(days=days)).year + 1
+
+
+def free_years(death, published, nationality=None, written=None):
     """{country: first free year} for one death year and first publication.
     The table's term for every country, with the rules Laura keeps in the script: France and its
     territories count life + 70 without war years (28 Dec 2026); the US and its territories count 95 years from a printing in
@@ -99,7 +121,7 @@ def free_years(death, published):
             # absorbed by the 70 years, so France and its territories count life + 70 like the rest.
             years[code] = death + term + 1
         elif code == "JP":
-            years[code] = death + 51 if death <= 1967 else death + term + 1
+            years[code] = jp_free_year(death, nationality, published if written is None else written)
         elif code == "KR":
             years[code] = death + 51 if death <= 1962 else death + term + 1
         elif code == "CA":
@@ -111,10 +133,12 @@ def free_years(death, published):
     return years
 
 
-def countries(deaths, published, gosh, today):
+def countries(deaths, published, gosh, today, nationalities=None):
+    """nationalities: one country code (1941 to 1952) per death, or None: Japan's war days (jp_free_year)."""
     years = {}
-    for death in deaths:
-        for code, year in free_years(death, published).items():
+    for k, death in enumerate(deaths):
+        nat = (nationalities or [None] * len(deaths))[k]
+        for code, year in free_years(death, published, nat).items():
             years[code] = max(years.get(code, 0), year)
     hidden = sorted(code for code, year in years.items() if year > today.year)
     hidden = sorted(set(hidden) | (set(GOSH) if gosh else set()))
