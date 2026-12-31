@@ -1,0 +1,8 @@
+{
+  "seeMore": "Arată încă {{count}}",
+  "showFewer": "Arată mai puține",
+  "moreStories_one": "Încă {{count}} poveste",
+  "moreStories_few": "Încă {{count}} povești",
+  "moreStories_other": "Încă {{count}} de povești",
+  "noStories": "Încă nicio poveste. Scrie-o pe prima."
+}

@@ -42,15 +42,21 @@ function nextOffset<Item>(last: FoundPage<Item>, pages: FoundPage<Item>[]): numb
  * @param group - the group's name, for the cache key
  * @param term - the search term
  * @param readPage - the api function for the group
+ * @param isReady - false while something more important is still being read (S1-E5-41)
  * @returns items so far, total (null while loading), hasMore, loadMore, isLoadingMore, isLoaded,
  *   loadFailed
  */
-function useFoundList<Item>(group: string, term: string, readPage: PageReader<Item>) {
+function useFoundList<Item>(
+  group: string,
+  term: string,
+  readPage: PageReader<Item>,
+  isReady = true,
+) {
   const { userId, isKnown } = useSession();
   const pages = useInfiniteQuery({
     // What each person sees differs (blocks, ratings), so the key names them.
     queryKey: ['search', group, 'all', term, userId],
-    enabled: isKnown && isSearchable(term),
+    enabled: isReady && isKnown && isSearchable(term),
     initialPageParam: 0,
     getNextPageParam: nextOffset<Item>,
     queryFn: async ({ pageParam }) =>
@@ -72,10 +78,11 @@ function useFoundList<Item>(group: string, term: string, readPage: PageReader<It
  * Every writer a search finds.
  *
  * @param term - the search term
+ * @param isReady - false while the search's stories load and another tab is open (S1-E5-41)
  * @returns as useFoundList()
  */
-export function useFoundWritersList(term: string) {
-  return useFoundList('writers', term, fetchFoundWriters);
+export function useFoundWritersList(term: string, isReady = true) {
+  return useFoundList('writers', term, fetchFoundWriters, isReady);
 }
 
 /**
