@@ -183,7 +183,7 @@
     <string name="spaces__form__previewNote">Bannerets farve vises som et lille felt, indtil et logo har bestået kontrollen.</string>
     <string name="spaces__form__previewName">Rummets navn</string>
     <string name="spaces__form__createNote">Åbner med det samme, klar til at dele eller invitere til.</string>
-    <string name="spaces__form__kindClassNeedsBadge">Kræver et Lærermærke.</string>
+    <string name="spaces__form__kindClassNeedsBadge">Kræver et Lærermærke, som du kan få, når skolen har underskrevet en aftale med os.</string>
     <string name="spaces__newThread__eyebrow">Ny tråd</string>
     <string name="spaces__newThread__heading">Ny tråd</string>
     <string name="spaces__newThread__cannotPost">Kom med i rummet for at skrive her.</string>
@@ -217,7 +217,7 @@
     <string name="spaces__failures__request_missing">Den anmodning venter ikke længere.</string>
     <string name="spaces__failures__reason_too_long">Begrundelsen kan højst have 500 tegn.</string>
     <string name="spaces__failures__class_only">Et klasserum. Kom med ved hjælp af lærerens kode.</string>
-    <string name="spaces__failures__not_teacher">Kun dem med et Lærermærke kan oprette et klasserum.</string>
+    <string name="spaces__failures__not_teacher">Kun dem med et Lærermærke kan oprette et klasserum. Først underskriver skolen en aftale med os. Skriv til os.</string>
     <string name="spaces__failures__welcome__too_long">En velkomsthilsen kan højst have 500 tegn.</string>
     <string name="spaces__failures__welcome__html">Ingen HTML i velkomsthilsner.</string>
     <string name="spaces__failures__join_note__too_long">En note kan højst have 200 tegn.</string>
@@ -554,8 +554,10 @@
     <string name="spaces__joinClass__noteAdsTitle">Ingen annoncer</string>
     <string name="spaces__joinClass__noteAds">Klasserum viser aldrig annoncer.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Underviser du en klasse?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Opret et klasserum med et Lærermærke.</string>
+    <string name="spaces__joinClass__teacherBoxLine">Først underskriver skolen en aftale med os, og så kan lærerne åbne klasserum.</string>
     <string name="spaces__joinClass__teacherBoxLink">Opret et klasserum</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Skriv til os</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Åbn et privat rum til klassen.</string>
     <string name="spaces__classLock__eyebrow">Når skoleåret slutter</string>
     <string name="spaces__classLock__title">Når klassen bliver låst</string>
     <string name="spaces__classLock__intro">Rummet bliver låst, når skoleåret slutter, og så kan ingen skrive mere. Medlemmerne kan stadig læse det, så længe de har en konto.</string>
@@ -590,8 +592,8 @@
     <string name="spaces__classSpace__lockedTitle">Dette rum er låst.</string>
     <string name="spaces__classSpace__lockedText">Klasserum bliver låst, når skoleåret slutter, og så kan ingen skrive mere. Medlemmerne kan stadig læse alt, så længe de har en konto, og de beholder deres fortællinger og kladder.</string>
     <string name="spaces__classSpace__howTitle">Sådan begynder et klasserum</string>
-    <string name="spaces__classSpace__step1Title">Læreren får et Lærermærke</string>
-    <string name="spaces__classSpace__step1Text">Søg om det under Indstillinger med en skolemail eller et brev. Vores team kontrollerer det.</string>
+    <string name="spaces__classSpace__step1Title">Skolen underskriver en aftale med os</string>
+    <string name="spaces__classSpace__step1Text">Så søger hver lærer om et Lærermærke. Vi kan ikke indgå aftaler med skoler endnu. Skriv til os, så siger vi til, når det kan lade sig gøre.</string>
     <string name="spaces__classSpace__step2Title">Læreren opretter et rum og vælger »Klasserum«</string>
     <string name="spaces__classSpace__step2Text">Den almindelige formular til rum. Klasserum er private og har en invitationskode.</string>
     <string name="spaces__classSpace__step3Title">Eleverne kommer med ved hjælp af koden</string>

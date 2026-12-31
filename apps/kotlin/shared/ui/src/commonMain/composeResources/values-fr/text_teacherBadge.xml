@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">La dernière demande n’a pas été acceptée. L’équipe a répondu : « %1$s »</string>
     <string name="teacherBadge__settings__tryAgain">Réessaie avec une autre adresse e-mail scolaire ou un autre justificatif.</string>
-    <string name="teacherBadge__settings__removed">Le badge Enseignement a été retiré. Tu peux le redemander quand tu veux.</string>
+    <string name="teacherBadge__settings__removed">Le badge Enseignement a été retiré. Écris-nous si tu as des questions.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">Le badge arrive une fois que l’école a signé un accord avec nous. Nous ne pouvons pas encore signer d’accords avec les écoles.</string>
+    <string name="teacherBadge__settings__writeToUs">Écris-nous et nous te préviendrons dès que ce sera possible</string>
     <string name="teacherBadge__confirm__band__title1">Badge</string>
     <string name="teacherBadge__confirm__band__title2">Enseignement.</string>
     <string name="teacherBadge__confirm__band__lead">Des espaces de classe privés, sans publicité, visibles seulement par la classe.</string>
