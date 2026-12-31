@@ -29,6 +29,7 @@ internal class BackendServices(
     val visitor: VisitorAnswers = VisitorAnswers(),
     val device: DeviceStore = MemoryDeviceStore(),
     val website: WebsiteCalls = UnavailableWebsiteCalls,
+    val uploads: FileUploads = UnavailableFileUploads,
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
@@ -146,6 +147,15 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The member's own stories, drafts and chapters. */
     val writing: WritingRepository = WritingRepository(calls, services.tables)
 
+    /** Sends the member's own pictures. */
+    val pictureUploads: PictureUploadRepository = PictureUploadRepository(services.uploads, calls, services.website)
+
+    /** Starts, changes, deletes and restores the member's own stories. */
+    val ownStories: OwnStoryRepository = OwnStoryRepository(calls, services.tables, pictureUploads, writing)
+
+    /** The tags people already use. */
+    val tags: TagsRepository = TagsRepository(services.tables)
+
     /** Moves, unpublishes and deletes the member's own chapters. */
     val chapterList: ChapterListRepository = ChapterListRepository(calls)
 
@@ -200,6 +210,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 visitor = visitor,
                 device = PhoneDeviceStore(),
                 website = SignedInWebsiteCalls(client),
+                uploads = SupabaseFileUploads(client),
             )
             // Text a member wrote without a connection goes to their account as soon as there is one.
             return GhemotocBackend(services).also { it.writingDesk.sendKeptDrafts() }
@@ -220,6 +231,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             files: FileAddresses = UnavailableFileAddresses,
             tables: TableReads = UnavailableTableReads,
             website: WebsiteCalls = UnavailableWebsiteCalls,
+            uploads: FileUploads = UnavailableFileUploads,
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
@@ -230,6 +242,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 leakedHashes = { null },
                 tables = tables,
                 website = website,
+                uploads = uploads,
             )
             return GhemotocBackend(services)
         }

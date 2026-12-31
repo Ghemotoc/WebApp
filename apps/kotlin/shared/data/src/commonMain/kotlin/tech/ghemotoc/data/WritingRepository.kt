@@ -12,10 +12,11 @@ import kotlinx.serialization.Serializable
 import tech.ghemotoc.core.database.CreateChapterRpc
 import tech.ghemotoc.core.database.KeepUnpickedChapterVersionRpc
 import tech.ghemotoc.core.database.SaveChapterDraftRpc
+import tech.ghemotoc.core.database.StoryRating
 
 /** The columns of a chapter that lists show; never its text, which can be long. */
 private const val LISTED_CHAPTER =
-    "code,position,kind,layout,draft_title,published_title,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at"
+    "code,position,kind,layout,draft_title,published_title,own_rating,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at"
 
 /** A story's columns, with its chapters inside. */
 private const val STORY_COLUMNS =
@@ -41,7 +42,7 @@ internal fun chapterStageOf(status: String, unpublishedAt: String?): ChapterStag
     else -> ChapterStage.Draft
 }
 
-/** One of the member's chapters, as lists show it. */
+/** One of the member's chapters, as lists show it. @property ownRating its own rating, or null for the book's. */
 @Serializable
 data class MyChapter(
     val code: String,
@@ -50,6 +51,7 @@ data class MyChapter(
     val layout: String = "prose",
     @SerialName("draft_title") private val draftTitle: String? = null,
     @SerialName("published_title") private val publishedTitle: String? = null,
+    @SerialName("own_rating") val ownRating: StoryRating? = null,
     private val status: String = DRAFT,
     @SerialName("word_count") val wordCount: Int = 0,
     @SerialName("draft_saved_at") private val draftSavedAt: String? = null,
@@ -88,6 +90,12 @@ data class MyStory(
     fun numberOf(chapter: MyChapter): Int = chapters.count { it.kind == chapter.kind && it.position < chapter.position } + 1
 }
 
+/** A deleted story that can still come back. @property deletedAt when it was deleted (ISO 8601). */
+data class DeletedStory(val slug: String, val title: String, val deletedAt: String)
+
+/** What the Write page lists. @property deleted the last one deleted first. */
+data class MyWriting(val stories: List<MyStory>, val deleted: List<DeletedStory> = emptyList())
+
 /** A story as the database sends it. */
 @Serializable
 private data class StoryRow(
@@ -125,7 +133,7 @@ data class ChapterWords(val title: String = "", val body: String = "") {
 }
 
 /** Cedilla letters from old keyboards become the right Romanian ones. */
-private fun String.withCommaLetters(): String =
+internal fun String.withCommaLetters(): String =
     replace('\u015F', '\u0219').replace('\u015E', '\u0218').replace('\u0163', '\u021B').replace('\u0162', '\u021A')
 
 /**
@@ -233,15 +241,22 @@ private data class NewChapterRow(val outcome: String, val code: String? = null)
 /** Reads and saves the member's own writing. */
 class WritingRepository(private val calls: DatabaseCalls, private val tables: TableReads) {
     /**
-     * The member's stories, the one worked on last first. A story's other languages stay on the
-     * website, where the original is beside them (TRANSLATE-1c).
+     * The member's stories, the one worked on last first, and the deleted ones that can still come
+     * back. A story's other languages stay on the website, where the original is beside them
+     * (TRANSLATE-1c).
      */
-    suspend fun stories(): DataResult<List<MyStory>> =
+    suspend fun everything(): DataResult<MyWriting> =
         tables.rows("stories", STORY_COLUMNS, StoryRow.serializer()).map { rows ->
-            rows.filter { it.deletedAt == null && it.editionOf == null }
-                .map { it.toStory() }
-                .sortedByDescending { it.editedAt }
+            val (deleted, kept) = rows.filter { it.editionOf == null }.partition { it.deletedAt != null }
+            MyWriting(
+                stories = kept.map { it.toStory() }.sortedByDescending { it.editedAt },
+                deleted = deleted.map { DeletedStory(it.slug, it.title, it.deletedAt.orEmpty()) }
+                    .sortedByDescending { it.deletedAt },
+            )
         }
+
+    /** The member's stories without the deleted ones. */
+    suspend fun stories(): DataResult<List<MyStory>> = everything().map { it.stories }
 
     /** One of the member's chapters with its text; NotFound for a deleted or unknown one. */
     suspend fun chapter(code: String): DataResult<SavedChapter> =

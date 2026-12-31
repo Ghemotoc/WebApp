@@ -426,6 +426,10 @@
       "value": 120,
       "use": "The width of the cover on a story's page."
     },
+    "coverTile": {
+      "value": 64,
+      "use": "The width of a cover in the row where a writer picks its look."
+    },
     "coverShelf": {
       "value": 96,
       "use": "The width of a cover on a shelf and a card."

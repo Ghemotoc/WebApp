@@ -43,6 +43,8 @@ import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
 import tech.ghemotoc.ui.library.ShelfScreen
+import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
+import tech.ghemotoc.ui.ownstory.StorySettingsScreen
 import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.prompts.PromptsScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
@@ -124,7 +126,11 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.Prompts -> PromptsScreen(route.promptId, modifier)
         AppRoute.Guides -> GuidesScreen(modifier)
         is AppRoute.Guide -> GuideScreen(route.guideKey, modifier)
-        is AppRoute.StoryChapters -> StoryChaptersScreen(route.storySlug, modifier)
+        is AppRoute.StoryChapters -> {
+            LeaveWhenDeleted(route.storySlug)
+            StoryChaptersScreen(route.storySlug, modifier)
+        }
+        is AppRoute.StorySettings -> StorySettingsScreen(route.storySlug, modifier)
         is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
         is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)

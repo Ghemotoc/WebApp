@@ -690,6 +690,28 @@ object CreateSeriesRpc {
     val result: KSerializer<String> = String.serializer()
 }
 
+/** The database function create_story(). */
+object CreateStoryRpc {
+    /** The name to call it by. */
+    const val NAME = "create_story"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("blurb") val blurb: String,
+        @SerialName("category_slug") val categorySlug: String,
+        @SerialName("cover") val cover: JsonElement,
+        @SerialName("labels") val labels: JsonElement? = null,
+        @SerialName("language_code") val languageCode: String,
+        @SerialName("story_id") val storyId: String? = null,
+        @SerialName("tag_names") val tagNames: List<String>,
+        @SerialName("title") val title: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function create_story_character(). */
 object CreateStoryCharacterRpc {
     /** The name to call it by. */
@@ -791,6 +813,21 @@ object DeleteForumPostRpc {
     @Serializable
     data class Args(
         @SerialName("post_id") val postId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function delete_my_story(). */
+object DeleteMyStoryRpc {
+    /** The name to call it by. */
+    const val NAME = "delete_my_story"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -2507,6 +2544,23 @@ object RecordSignInFailureRpc {
     val result: KSerializer<String> = String.serializer()
 }
 
+/** The database function register_picture(). */
+object RegisterPictureRpc {
+    /** The name to call it by. */
+    const val NAME = "register_picture"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("picture_kind") val pictureKind: PictureKind,
+        @SerialName("target_bucket") val targetBucket: String,
+        @SerialName("target_path") val targetPath: String,
+    )
+
+    /** Reads what it returns: String. */
+    val result: KSerializer<String> = String.serializer()
+}
+
 /** The database function remove_series_story(). */
 object RemoveSeriesStoryRpc {
     /** The name to call it by. */
@@ -2605,6 +2659,21 @@ object RestoreCommentRpc {
 
     /** Reads what it returns: Boolean. */
     val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
+/** The database function restore_my_story(). */
+object RestoreMyStoryRpc {
+    /** The name to call it by. */
+    const val NAME = "restore_my_story"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function retention_periods(). */
@@ -3069,6 +3138,22 @@ object SetChapterLastRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function set_chapter_rating(). */
+object SetChapterRatingRpc {
+    /** The name to call it by. */
+    const val NAME = "set_chapter_rating"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("chapter_code") val chapterCode: String,
+        @SerialName("new_rating") val newRating: StoryRating,
+    )
+
+    /** Reads what it returns: String. */
+    val result: KSerializer<String> = String.serializer()
+}
+
 /** The database function set_checks_personal_details(). */
 object SetChecksPersonalDetailsRpc {
     /** The name to call it by. */
@@ -3298,6 +3383,119 @@ object SetMyReadingLanguagesRpc {
 
     /** Reads what it returns: List<String>. */
     val result: KSerializer<List<String>> = ListSerializer(String.serializer())
+}
+
+/** The database function set_my_story_app_only(). */
+object SetMyStoryAppOnlyRpc {
+    /** The name to call it by. */
+    const val NAME = "set_my_story_app_only"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+        @SerialName("wanted") val wanted: Boolean,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function set_my_story_cover_look(). */
+object SetMyStoryCoverLookRpc {
+    /** The name to call it by. */
+    const val NAME = "set_my_story_cover_look"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+        @SerialName("style") val style: CoverStyle,
+        @SerialName("title_font") val titleFont: CoverTitleFont,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function set_my_story_genres(). */
+object SetMyStoryGenresRpc {
+    /** The name to call it by. */
+    const val NAME = "set_my_story_genres"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+        @SerialName("wanted_genres") val wantedGenres: List<String>,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function set_my_story_hidden_countries(). */
+object SetMyStoryHiddenCountriesRpc {
+    /** The name to call it by. */
+    const val NAME = "set_my_story_hidden_countries"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("countries") val countries: List<String>,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function set_my_story_moods(). */
+object SetMyStoryMoodsRpc {
+    /** The name to call it by. */
+    const val NAME = "set_my_story_moods"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+        @SerialName("wanted_moods") val wantedMoods: List<String>,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function set_my_story_set_in_countries(). */
+object SetMyStorySetInCountriesRpc {
+    /** The name to call it by. */
+    const val NAME = "set_my_story_set_in_countries"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("countries") val countries: List<String>,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function set_my_story_visibility(). */
+object SetMyStoryVisibilityRpc {
+    /** The name to call it by. */
+    const val NAME = "set_my_story_visibility"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+        @SerialName("wanted") val wanted: StoryVisibility,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function set_notification_email(). */
@@ -3692,6 +3890,21 @@ object StoryBibleRpc {
 object StoryCastRpc {
     /** The name to call it by. */
     const val NAME = "story_cast"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function story_class_share(). */
+object StoryClassShareRpc {
+    /** The name to call it by. */
+    const val NAME = "story_class_share"
 
     /** What it takes. */
     @Serializable
@@ -4116,6 +4329,22 @@ object UpdateBibleEntryRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function update_my_story(). */
+object UpdateMyStoryRpc {
+    /** The name to call it by. */
+    const val NAME = "update_my_story"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("changes") val changes: JsonElement,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function update_published_chapter(). */
 object UpdatePublishedChapterRpc {
     /** The name to call it by. */
@@ -4252,6 +4481,15 @@ object WhoIsOnlineRpc {
     data class Args(
         @SerialName("wanted_handles") val wantedHandles: List<String>,
     )
+
+    /** Reads what it returns: List<String>. */
+    val result: KSerializer<List<String>> = ListSerializer(String.serializer())
+}
+
+/** The database function world_language_codes(). */
+object WorldLanguageCodesRpc {
+    /** The name to call it by. */
+    const val NAME = "world_language_codes"
 
     /** Reads what it returns: List<String>. */
     val result: KSerializer<List<String>> = ListSerializer(String.serializer())

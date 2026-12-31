@@ -38,4 +38,7 @@ class CoverRepository(
             is DataResult.Success -> answer.value?.let { pictures.view(it) } ?: DataResult.Success(null)
         }
     }
+
+    /** The writer changed this story's picture, so the next question asks again. */
+    suspend fun forget(storySlug: String) = recentCovers.forget(storySlug)
 }

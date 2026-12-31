@@ -29,6 +29,11 @@ class SitePathTest {
     }
 
     @Test
+    fun `the settings of a story open in the app`() {
+        assertEquals(AppRoute.StorySettings("salt"), routeForSitePath("/write/s/salt/settings"))
+    }
+
+    @Test
     fun `a page the app doesn't have opens on the website`() {
         assertNull(routeForSitePath("/settings#teacher-badge"))
         assertNull(routeForSitePath("/spaces/class-7b/settings"))

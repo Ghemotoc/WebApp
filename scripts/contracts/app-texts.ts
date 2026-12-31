@@ -78,6 +78,7 @@ export const appFiles: readonly string[] = [
   'appInbox',
   'appLibrary',
   'appLinks',
+  'appOwnStory',
   'appProfile',
   'appReader',
   'appReporting',

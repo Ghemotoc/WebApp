@@ -220,6 +220,24 @@ enum class NotificationKind {
     @SerialName("series_new_book") SERIES_NEW_BOOK,
 }
 
+/** The database enum picture_kind. */
+@Serializable
+enum class PictureKind {
+    @SerialName("cover") COVER,
+    @SerialName("avatar") AVATAR,
+    @SerialName("chapter_picture") CHAPTER_PICTURE,
+    @SerialName("drawing") DRAWING,
+    @SerialName("quote_card") QUOTE_CARD,
+    @SerialName("space_banner") SPACE_BANNER,
+    @SerialName("atlas_image") ATLAS_IMAGE,
+    @SerialName("signature_picture") SIGNATURE_PICTURE,
+    @SerialName("landing_picture") LANDING_PICTURE,
+    @SerialName("sponsor_creative") SPONSOR_CREATIVE,
+    @SerialName("brand_asset") BRAND_ASSET,
+    @SerialName("space_logo") SPACE_LOGO,
+    @SerialName("certificate_crest") CERTIFICATE_CREST,
+}
+
 /** The database enum profile_audience. */
 @Serializable
 enum class ProfileAudience {

@@ -67,7 +67,7 @@ internal fun StoryColumn(model: WriteViewModel, open: AppRoute, onOpen: (AppRout
         Modifier,
         bar = {
             ColumnHead(stringResource(Res.string.common__nav__write)) {
-                if (canStart) NewStoryButton()
+                if (canStart) NewStoryButton(onOpen)
                 closeButton()
             }
         },
@@ -92,7 +92,7 @@ private fun StoryList(content: WriteContent, open: AppRoute, onOpen: (AppRoute) 
         item(key = "links") {
             Column(Modifier.padding(horizontal = GhemotocSpace.wide)) {
                 HorizontalDivider(Modifier.padding(top = GhemotocSpace.small), color = GhemotocTokens.colors.border)
-                WriterLinks()
+                WriterLinks(content.deleted)
                 PageFoot()
             }
         }

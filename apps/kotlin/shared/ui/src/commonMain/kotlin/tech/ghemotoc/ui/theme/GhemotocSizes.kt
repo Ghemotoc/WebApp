@@ -323,6 +323,10 @@ object GhemotocSize {
     val coverStory: Dp
         @Composable get() = 120.dp
 
+    /** The width of a cover in the row where a writer picks its look. */
+    val coverTile: Dp
+        @Composable get() = 64.dp
+
     /** The width of a cover on a shelf and a card. */
     val coverShelf: Dp
         @Composable get() = 96.dp

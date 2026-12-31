@@ -5,7 +5,7 @@
  * Every other prompt has its days, its words and a quiet button; a campaign also leads to its page
  * on the website while that page is open.
  * Who calls it: PromptsScreen.
- * What it calls next: ShelfCovers; the website for a new story, which the apps don't make yet.
+ * What it calls next: ShelfCovers, and the window for a new story.
  *
  * The team writes the prompts, so they have no Report button; every story has one on its own page.
  */
@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import kotlin.time.Clock
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
@@ -38,6 +39,7 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.openSitePage
+import tech.ghemotoc.ui.ownstory.rememberNewStory
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.hub__hub__campaign__openPage
 import tech.ghemotoc.ui.resources.hub__hub__campaign__until
@@ -54,10 +56,6 @@ import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-import kotlin.time.Clock
-
-/** A new story on the website with the prompt in sight; the prompt's ID follows. */
-private const val NEW_STORY_PAGE = "/write/new?prompt="
 
 /** A campaign's page on the website; its name follows. */
 private const val CAMPAIGN_PAGE = "/c/"
@@ -119,8 +117,8 @@ private fun Fact(words: String) {
 private fun writeFrom(prompt: PromptAnswer): () -> Unit {
     val signIn by LocalGhemotocBackend.current.session.signInState.collectAsState(SignInState.Checking)
     val navigator = LocalAppNavigator.current
-    val openSite = openSitePage()
-    return { if (signIn == SignInState.SignedOut) navigator.open(AppRoute.Join) else openSite(NEW_STORY_PAGE + prompt.promptId) }
+    val newStory = rememberNewStory(prompt.promptId)
+    return { if (signIn == SignInState.SignedOut) navigator.open(AppRoute.Join) else newStory.open() }
 }
 
 /** "3 stories", or an empty text for none: the page never says "0". */

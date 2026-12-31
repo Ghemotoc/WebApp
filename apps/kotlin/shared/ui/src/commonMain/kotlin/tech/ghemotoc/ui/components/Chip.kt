@@ -93,6 +93,15 @@ fun WordChip(words: String) {
     }
 }
 
+/** Something to add with one tap, such as a suggested tag. @param spokenName says so, such as "Add the tag Heist". */
+@Composable
+fun AddChip(words: String, spokenName: String, onAdd: () -> Unit) {
+    ChipBox(isOn = false, Modifier.clickable(role = Role.Button, onClick = onAdd), spokenName) {
+        Icon(GhemotocIcons.Plus, contentDescription = null, Modifier.size(GhemotocSize.iconSmall))
+        Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
+    }
+}
+
 /** A filter that is on; a tap takes it off. @param spokenName says so, such as "Remove filter Tense". */
 @Composable
 fun RemoveChip(words: String, spokenName: String, onRemove: () -> Unit) {

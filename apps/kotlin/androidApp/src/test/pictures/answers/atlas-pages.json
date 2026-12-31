@@ -1242,7 +1242,7 @@
       "deleted_at": null
     }
   ],
-  "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at)": [
+  "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,own_rating,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at)": [
     {
       "slug": "sample-5",
       "title": "Under the Lift",

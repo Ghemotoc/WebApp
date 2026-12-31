@@ -54,6 +54,7 @@ class ScreenPicturesTest {
         walkThroughTheEditor()
         walkBetweenStories()
         walkBetweenChats()
+        walkThroughOwnStories()
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()

@@ -23,6 +23,9 @@ private const val SPACE_PARTS = 3
 /** "/guides/start/how-to-start-a-story". */
 private const val GUIDE_PARTS = 3
 
+/** "/write/s/the-salt-mine-choir/settings". */
+private const val SETTINGS_PARTS = 4
+
 /** Stands where an area would in the address of a guide's author. */
 private const val GUIDE_AUTHORS = "authors"
 
@@ -57,6 +60,7 @@ fun routeForSitePath(path: String): AppRoute? {
         "my-reports" -> reportsRoute(place).takeIf { parts.size == 1 }
         "setup" -> AppRoute.FirstChoices.takeIf { parts.size == 1 }
         "finish-account" -> AppRoute.FinishAccount.takeIf { parts.size == 1 }
+        "write" -> writeRoute(parts)
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null
     }
@@ -85,6 +89,12 @@ private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (par
         AppRoute.Thread(number, post)
     }
     else -> null
+}
+
+/** A story's settings; the app opens the other pages for writers from Write. */
+private fun writeRoute(parts: List<String>): AppRoute? {
+    val isSettings = parts.size == SETTINGS_PARTS && parts[1] == "s" && parts.last() == "settings"
+    return if (isSettings) AppRoute.StorySettings(parts[2]) else null
 }
 
 /** The guides or one of them; an area's page and an author's are on the website. */

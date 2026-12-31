@@ -122,6 +122,7 @@ class PushedScreenTest {
         AppRoute.StoryWorld(storySlug = "salt"),
         AppRoute.StoryWorld(storySlug = "salt", itemId = "c-1"),
         AppRoute.StorySeries(storySlug = "salt"),
+        AppRoute.StorySettings(storySlug = "salt"),
     ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test

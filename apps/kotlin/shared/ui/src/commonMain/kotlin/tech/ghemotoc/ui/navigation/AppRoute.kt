@@ -254,6 +254,11 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_CHAPTERS/$storySlug"
     }
 
+    /** The settings of one of the member's own stories. @property storySlug the story. */
+    data class StorySettings(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_SETTINGS/$storySlug"
+    }
+
     /** The chapter editor. @property chapterCode the member's own chapter. */
     data class ChapterEditor(val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
@@ -354,6 +359,7 @@ sealed interface AppRoute {
         private const val GUIDES = "guides"
         private const val GUIDE = "guide"
         private const val STORY_CHAPTERS = "story-chapters"
+        private const val STORY_SETTINGS = "story-settings"
         private const val CHAPTER_EDITOR = "chapter-editor"
         private const val ATLAS = "atlas"
         private const val STORY_WORLD = "story-world"
@@ -433,6 +439,7 @@ sealed interface AppRoute {
             PROMPTS -> Prompts(promptId = value)
             GUIDE -> Guide(guideKey = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
+            STORY_SETTINGS -> StorySettings(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
             STORY_WORLD -> StoryWorld(storySlug = value)
             STORY_SERIES -> StorySeries(storySlug = value)

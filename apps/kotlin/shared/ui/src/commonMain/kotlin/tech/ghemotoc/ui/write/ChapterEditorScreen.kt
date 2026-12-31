@@ -63,12 +63,13 @@ import tech.ghemotoc.ui.components.hasRoomForColumn
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
 import tech.ghemotoc.ui.reader.ReaderSkeleton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__note__conflictTitle
 import tech.ghemotoc.ui.resources.appWrite__openEditor
-import tech.ghemotoc.ui.resources.appWrite__websiteLayout
 import tech.ghemotoc.ui.resources.appWrite__poems
+import tech.ghemotoc.ui.resources.appWrite__websiteLayout
 import tech.ghemotoc.ui.resources.editor__bodyLabel
 import tech.ghemotoc.ui.resources.editor__conflict__compare
 import tech.ghemotoc.ui.resources.writing__storyCard__chapters
@@ -142,6 +143,8 @@ private fun WebsiteLayoutPage(place: ChapterPlace) {
 @Composable
 private fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel, onChanged: () -> Unit) {
     val page = model.pageFor(sheet)
+    // Beside the list another story takes the place of a deleted one.
+    if (!hasRoomForColumn()) LeaveWhenDeleted(sheet.place.storySlug)
     val conflict = sheet.save as? SaveState.Conflict
     val standing by model.publisher.page.collectAsStateWithLifecycle()
     val chapter = (standing as? PublishingPage.Open)?.chapter
@@ -226,12 +229,11 @@ private fun StopWritingWithKeyboard() {
     }
 }
 
-/** The story's chapters, where a tap on the story opens its text instead, and what only the website does. */
+/** The story's chapters, where a tap on the story opens its text instead, and its settings. */
 @Composable
 private fun EditorMenu(place: ChapterPlace) {
     var isOpen by remember { mutableStateOf(false) }
     val close = { isOpen = false }
-    val browser = LocalUriHandler.current
     val navigator = LocalAppNavigator.current
     val parts = if (place.layout == POEM_LAYOUT) Res.string.appWrite__poems else Res.string.writing__storyCard__chapters
     val hasList = hasRoomForColumn()
@@ -240,7 +242,7 @@ private fun EditorMenu(place: ChapterPlace) {
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
             if (hasList) MenuLine(stringResource(parts), close) { navigator.open(AppRoute.StoryChapters(place.storySlug)) }
             MenuLine(stringResource(Res.string.writing__storyCard__settings), close) {
-                browser.openUri(WriterPages.settings(place.storySlug))
+                navigator.open(AppRoute.StorySettings(place.storySlug))
             }
         }
     }

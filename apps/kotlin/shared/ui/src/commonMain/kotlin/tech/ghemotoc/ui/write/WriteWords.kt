@@ -68,15 +68,10 @@ internal fun isWrittenHere(layout: String): Boolean = layout !in fieldLayouts
 internal object WriterPages {
     private const val WRITE = "${GhemotocBrand.siteUrl}/write"
 
-    /** A new story, with its cover and its settings. */
-    const val NEW_STORY: String = "$WRITE/new"
-
     /** How the stories are read. */
     const val STATS: String = "$WRITE/stats"
 
     fun stats(storySlug: String): String = "$STATS/$storySlug"
-
-    fun settings(storySlug: String): String = "$WRITE/s/$storySlug/settings"
 
     fun chapter(storySlug: String, chapterCode: String): String = "$WRITE/s/$storySlug/c/$chapterCode"
 
