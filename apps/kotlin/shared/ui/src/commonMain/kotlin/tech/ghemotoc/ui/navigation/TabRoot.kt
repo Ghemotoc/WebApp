@@ -1,8 +1,8 @@
 /*
  * The first screen of each tab, and of Search (APPS-ANDROID-1; agreed with APPS Apple, 17 Dec 2026).
  * Who calls it: the Android frame (PhoneFrame in androidApp) and the iPhone bridges in iosMain.
- * What it calls next: the first screen of each area. Write opens the website's editor until the app
- * has its own.
+ * What it calls next: the first screen of each area, with the Continue bar over its foot on a phone
+ * (S1-E16-48).
  *
  * The frames own the bars, safe areas and back gestures. A root screen fills the space it is
  * given and keeps its own content clear of the system bars through the modifier it receives.
@@ -12,6 +12,7 @@ package tech.ghemotoc.ui.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.account.AccountClosingGate
+import tech.ghemotoc.ui.continuing.WithContinueBar
 import tech.ghemotoc.ui.home.HomeScreen
 import tech.ghemotoc.ui.library.LibraryScreen
 import tech.ghemotoc.ui.profile.ProfileRoot
@@ -29,11 +30,13 @@ fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
     // A closing account sees one page, whichever tab is open.
     AccountClosingGate(modifier) {
         // Each branch is the entry point an area builder replaces with its screen.
-        when (destination) {
-            TopLevelDestination.Home -> HomeScreen(modifier)
-            TopLevelDestination.Library -> LibraryScreen(modifier)
-            TopLevelDestination.Write -> WriteRoot(modifier)
-            TopLevelDestination.Profile -> ProfileRoot(modifier)
+        WithContinueBar(destination, modifier) { room ->
+            when (destination) {
+                TopLevelDestination.Home -> HomeScreen(room)
+                TopLevelDestination.Library -> LibraryScreen(room)
+                TopLevelDestination.Write -> WriteRoot(room)
+                TopLevelDestination.Profile -> ProfileRoot(room)
+            }
         }
     }
 }

@@ -67,7 +67,6 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-import tech.ghemotoc.ui.theme.WithTextLimit
 
 /**
  * The window over the page that opened it.
@@ -123,13 +122,12 @@ fun WindowPage(
         },
         properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer && closesOnTapOutside),
     ) {
-        // A window is outside the page's theme on some phones, so the limit on large text is set again.
         val lastPart: (@Composable () -> Unit)? = when {
             buttons != null -> ({ WindowFoot(buttons, problem) })
             foot != null -> ({ Box(Modifier.padding(top = GhemotocSpace.medium)) { foot() } })
             else -> null
         }
-        WithTextLimit {
+        InWindow {
             val close = onClose.takeUnless { mustAnswer }
             if (isPhone) {
                 WindowBox(hasShadow = mustAnswer) { WindowContent(title, close, onBack, lastPart, contentKey, content) }

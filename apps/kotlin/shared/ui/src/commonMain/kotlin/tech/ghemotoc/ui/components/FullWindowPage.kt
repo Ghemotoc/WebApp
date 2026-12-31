@@ -54,7 +54,6 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-import tech.ghemotoc.ui.theme.WithTextLimit
 
 /**
  * The window.
@@ -90,7 +89,8 @@ internal fun FullWindowPage(
         Column(if (fillsScreen) Modifier.fillMaxSize() else Modifier) {
             StepBar(title, step, onBack, onClose, hasRoom = !fillsScreen, Modifier.background(barColor))
             if (head != null) {
-                Box(Modifier.fillMaxWidth().padding(horizontal = GhemotocSpace.sheetEdge).padding(top = GhemotocSpace.medium)) { head() }
+                val room = Modifier.padding(horizontal = GhemotocSpace.sheetEdge).padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.small)
+                Box(Modifier.fillMaxWidth().then(room)) { head() }
             }
             // fill = false: a short window ends under its content.
             Column(
@@ -99,7 +99,8 @@ internal fun FullWindowPage(
                     .then(if (scroll == null) Modifier else Modifier.verticalScroll(scroll))
                     .fillMaxWidth()
                     .padding(horizontal = GhemotocSpace.sheetEdge)
-                    .padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.large),
+                    // The head keeps its own room under it, so that text never touches it while it scrolls.
+                    .padding(top = if (head == null) GhemotocSpace.medium else GhemotocSpace.tiny, bottom = GhemotocSpace.large),
             ) { content() }
             if (buttons != null) BottomBar { WindowButtons(buttons, buttonNote) }
         }
@@ -130,8 +131,7 @@ private fun WindowFrame(onSystemBack: () -> Unit, onClose: () -> Unit, isSheet: 
         // Open or closed, never half: the buttons must stay above the keyboard.
         val state = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
         ModalBottomSheet(onClose, sheetState = state, containerColor = paper) {
-            // A window is outside the page's theme on some phones, so the limit on large text is set again.
-            WithTextLimit { Box(Modifier.imePadding()) { page() } }
+            InWindow { Box(Modifier.imePadding()) { page() } }
         }
         return
     }
@@ -144,7 +144,7 @@ private fun WindowFrame(onSystemBack: () -> Unit, onClose: () -> Unit, isSheet: 
     }
     // A tap beside a dialog and Back are one event here, so a window with steps only goes a step back.
     Dialog(onSystemBack, DialogProperties(usePlatformDefaultWidth = false)) {
-        WithTextLimit { Box(size.clip(shape).background(paper).imePadding()) { page() } }
+        InWindow { Box(size.clip(shape).background(paper).imePadding()) { page() } }
     }
 }
 

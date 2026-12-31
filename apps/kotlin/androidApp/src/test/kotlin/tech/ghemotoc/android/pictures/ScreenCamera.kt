@@ -70,7 +70,7 @@ private const val PHOTO_LOADS = 300L
 private const val PHOTO_DRAWINGS = 3
 
 /** Where the pictures go; git doesn't keep them. */
-private const val PICTURES_FOLDER = "build/screen-pictures"
+internal const val PICTURES_FOLDER = "build/screen-pictures"
 
 /** The file of PreferenceNotes, where the app keeps ticks, timers and the last searches. */
 private const val DEVICE_NOTES = "device-notes"

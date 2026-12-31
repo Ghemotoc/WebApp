@@ -172,7 +172,7 @@ private val SemanticsNode.name: String
     get() = config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
         ?: config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
 
-private fun SemanticsNode.saysAnywhere(words: String): Boolean = name == words || children.any { it.saysAnywhere(words) }
+internal fun SemanticsNode.saysAnywhere(words: String): Boolean = name == words || children.any { it.saysAnywhere(words) }
 
 /** The two texts in a dialog on a tablet, and on a small phone with very large text. */
 fun compareOnOtherScreens() {

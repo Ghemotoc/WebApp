@@ -59,6 +59,7 @@ class ScreenPicturesTest {
         walkBetweenStories()
         walkBetweenChats()
         walkThroughOwnStories()
+        walkWithTheContinueBar()
         openTheSampleOfAnExercise()
         walkThroughLanguages()
         walkThroughThePlan()

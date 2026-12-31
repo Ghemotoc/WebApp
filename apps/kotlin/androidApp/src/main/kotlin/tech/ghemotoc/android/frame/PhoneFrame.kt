@@ -51,6 +51,7 @@ import androidx.navigation.navArgument
 import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
+import tech.ghemotoc.ui.continuing.LocalContinueReading
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalSideMenu
@@ -84,7 +85,8 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
     val isPhone = !hasSideMenu(windowSize())
     val menu = if (showsSideMenu(screenRoute, routeKey)) sideMenuFor(windowSize(), memory.isClosed) else SideMenu.None
     val route = routeKey?.let(AppRoute::fromKey)
-    val menuState = rememberSideMenuState(route)
+    val continueReading = rememberContinueReading(route)
+    val menuState = rememberSideMenuState(continueReading)
 
     // Step 3: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
@@ -103,6 +105,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
             CompositionLocalProvider(
                 LocalAppNavigator provides appNavigator,
                 LocalSideMenu provides menu,
+                LocalContinueReading provides continueReading,
                 LocalWholeScreen provides onWholeScreen,
                 LocalFold provides fold,
             ) {
