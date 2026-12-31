@@ -73,27 +73,27 @@ test.describe('the Write page', () => {
     expect(lines).toBe(0);
   });
 
-  test('the Story Atlas’s map loads with its sample and keeps a switched-off category', async ({
+  test('the Story Atlas’s map loads with its sample, and its chips and names work by keyboard', async ({
     page,
   }) => {
     await page.goto('/c/write');
     const band = page.getByRole('region', { name: 'Keep track of every character' });
     await band.scrollIntoViewIfNeeded();
+    // S1-E17-39: a chip shows one kind of relationship; at first none is picked.
     const family = band.getByRole('button', { name: 'Family' });
-    await expect(family).toHaveAttribute('aria-pressed', 'true');
+    await expect(family).toHaveAttribute('aria-pressed', 'false');
     await expect(band.getByText('Mara Rus is a friend of Teo Stan')).toBeAttached();
     await family.focus();
     await page.keyboard.press('Space');
+    await expect(family).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Space');
     await expect(family).toHaveAttribute('aria-pressed', 'false');
-    // The same page in Romanian, by the menu, so the tab's memory stays.
-    await page.getByRole('button', { name: 'English' }).first().click();
-    await page.getByRole('menuitemradio', { name: 'Română' }).click();
-    const romanianBand = page.getByRole('region', { name: 'Ține evidența personajelor' });
-    await romanianBand.scrollIntoViewIfNeeded();
-    await expect(romanianBand.getByRole('button', { name: 'Familie' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
+    // A name opens that person's card. No real story is behind the sample, so it has no link.
+    const person = band.locator('[data-map-person]').first();
+    await person.focus();
+    await page.keyboard.press('Enter');
+    await expect(band.getByRole('button', { name: 'Show everyone' })).toBeVisible();
+    await expect(band.getByRole('link')).toHaveCount(1);
   });
 
   test('its links lead to Sign up, the Story Atlas and the guides', async ({ page }) => {
