@@ -19,18 +19,46 @@
  * - every Guides page passes axe and doesn't scroll sideways at 390, 768 and 1440 px, by day and
  *   at night, and keeps the look rules.
  * "How to start a story" shows its full text (S1-E11-65), open since S1-E11-124.
- * Test data: the launch guides, areas and author the migration guides6_launch_guides publishes;
- * nothing is added or removed here.
+ * Test data: the launch guides, areas and author the migration guides6_launch_guides publishes. The
+ * guide's book box shows only a book the reader can open, so one test adds a small "Jane Eyre" at
+ * the address the guide links to and removes it after.
  */
 import type { Locator, Page } from '@playwright/test';
 
 import { expect, test } from './support/test';
 
 import { checkScreen, screenWidths } from './support/accessibility';
+import { runSql } from './support/database';
 import { expectLookRules } from './support/lookCheck';
 
 const guideAddress = '/guides/start/how-to-start-a-story';
 const guidePages = [guideAddress, '/guides', '/guides/start', '/guides/authors/robert'];
+
+/** The book "How to start a story" links to, and the seed's adult writer, who owns the test's copy. */
+const bookSlug = 'jane-eyre-dyogyg';
+const adultWriterId = '00000000-0000-4000-8000-000000000001';
+
+/** Takes the test's book away. */
+function removeBook(): void {
+  runSql(`delete from public.chapters where story_id in
+      (select id from public.stories where slug = '${bookSlug}');
+    delete from public.stories where slug = '${bookSlug}';`);
+}
+
+/** Adds the book with one published chapter, so a visitor can open it. */
+function addBook(): void {
+  removeBook();
+  runSql(`with book as (
+      insert into public.stories (user_id, title, slug, language_code, category_id, rating,
+        first_published_at, last_chapter_published_at)
+      values ('${adultWriterId}', 'Jane Eyre', '${bookSlug}', 'en',
+        (select id from public.categories where slug = 'fiction'), 'all_ages', now(), now())
+      returning id)
+    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+      word_count, status, published_title, published_body, published_word_count, first_published_at)
+    select id, '${adultWriterId}', 'guidebk1', 1, 'One', 'Rain.', 1, 'published', 'One', 'Rain.', 1,
+      now() from book;`);
+}
 
 /**
  * The addresses of the page's links that match a pattern, each once.
@@ -81,12 +109,30 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'Take a famous opening apart: Jane Eyre' }),
     ).toBeVisible();
-    await expect(page.getByRole('complementary', { name: 'Classic example' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Join to try it' })).toBeVisible();
     await expect(
       page.getByRole('link', { name: 'How to come up with a story idea' }),
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Write the next chapter here' })).toBeVisible();
+  });
+
+  test('the book box shows a book the visitor can open, and nothing when it is not there (S1-E11-123)', async ({
+    page,
+  }) => {
+    const box = page.getByRole('complementary', { name: 'Classic example' });
+    // Step 1: with the book on the site, the box names it and its button opens it.
+    addBook();
+    try {
+      await page.goto(guideAddress);
+      await expect(box.getByRole('heading', { level: 2 })).toContainText('Jane Eyre');
+      await expect(box.getByRole('link')).toHaveAttribute('href', `/s/${bookSlug}`);
+    } finally {
+      removeBook();
+    }
+    // Step 2: without it there is no box, and the guide still ends with its exercise.
+    await page.goto(guideAddress);
+    await expect(page.getByRole('link', { name: 'Join to try it' })).toBeVisible();
+    await expect(box).toHaveCount(0);
   });
 
   test('the contents stay beside the steps, mark the one being read and leave with the last (S1-E11-123)', async ({
