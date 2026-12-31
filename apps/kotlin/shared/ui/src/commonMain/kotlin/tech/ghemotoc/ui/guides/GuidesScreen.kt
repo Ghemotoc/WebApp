@@ -25,6 +25,7 @@ import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
@@ -109,5 +110,5 @@ internal fun GuideRowView(guide: Guide, onOpen: () -> Unit) {
     val minutes = guide.content.minutes
     val spoken = pluralStringResource(Res.plurals.guides__guides__minutes, minutes, minutes)
     val end = RowEnd(pluralStringResource(Res.plurals.guides__guides__minutesShort, minutes, minutes), spoken)
-    ListRow(filled(guide.content.title), line = null, titleLook(), onOpen, end = end)
+    RowTo(AppRoute.Guide(guide.key)) { ListRow(filled(guide.content.title), line = null, titleLook(), onOpen, end = end) }
 }

@@ -13,5 +13,9 @@
   "cookView": "Matlagningsläge",
   "moreForComment": "Mer för kommentaren av {{name}}",
   "note": "Anteckning",
-  "selectedText": "Markerad text"
+  "selectedText": "Markerad text",
+  "quote": {
+    "words": "”{{words}}”",
+    "photos": "Ett citatkort sparas i Bilder när du väljer Spara bild."
+  }
 }

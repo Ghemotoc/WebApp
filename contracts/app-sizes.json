@@ -630,6 +630,10 @@
       "value": 60,
       "use": "The least height of a row in the closed menu."
     },
+    "quoteColor": {
+      "value": 32,
+      "use": "The circle of one of the colors for a quote card."
+    },
     "menuMarkWidth": {
       "value": 56,
       "use": "The colored mark behind the open page's icon in the closed menu."
@@ -679,6 +683,10 @@
     "sideMenuFromWidth": {
       "value": 600,
       "use": "From this width the pages of the bar at the foot stand in a menu at the left."
+    },
+    "bookSideFromWidth": {
+      "value": 340,
+      "use": "Each half of a foldable phone needs this width for a list and its page to stand on two sides."
     },
     "sideMenuFromHeight": {
       "value": 480,

@@ -12,7 +12,6 @@
     <string name="appSettings__suggestToOthers">Foreslå til andre lesere</string>
     <string name="appSettings__onProfile">På profilen</string>
     <string name="appSettings__reading">Lesing</string>
-    <string name="appSettings__fromFinished">Forslag ut fra fortellinger du har lest ferdig</string>
     <string name="appSettings__writingNow">Vis i «Skriver akkurat nå»</string>
     <string name="appSettings__storiesInSearch">Vis fortellinger i søkemotorer</string>
     <string name="appSettings__safety">Sikkerhet</string>

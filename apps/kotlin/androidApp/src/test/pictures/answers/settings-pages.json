@@ -1,5 +1,9 @@
 {
     "age_band {}": "18_plus",
+    "because_you_read {}": {
+        "source": null,
+        "stories": []
+    },
     "browse_stories {\"list_kind\":\"following\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"updated\"}": {
         "total": 23,
         "stories": [

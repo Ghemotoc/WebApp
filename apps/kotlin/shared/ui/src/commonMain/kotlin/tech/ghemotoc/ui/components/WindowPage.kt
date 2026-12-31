@@ -101,7 +101,8 @@ fun WindowPage(
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val isPhone = !hasSideMenu(windowSize())
+    // Beside a fold each side is as narrow as a phone, but a sheet would lie across both.
+    val isPhone = !hasSideMenu(windowSize()) && LocalWindowsStart.current == null
     ModalBottomSheet(
         onDismissRequest = onClose,
         // Open or closed, never half: the button must stay above the keyboard.
@@ -202,7 +203,7 @@ private fun MiddleWindow(hasShadow: Boolean, onTapOutside: (() -> Unit)?, conten
             .fillMaxSize()
             // Not a button to a screen reader: the window's own cross is.
             .pointerInput(Unit) { detectTapGestures { currentTap?.invoke() } }
-            .padding(start = LocalSideMenu.current.width)
+            .padding(start = LocalWindowsStart.current ?: LocalSideMenu.current.width)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(GhemotocSpace.section),
         contentAlignment = Alignment.Center,

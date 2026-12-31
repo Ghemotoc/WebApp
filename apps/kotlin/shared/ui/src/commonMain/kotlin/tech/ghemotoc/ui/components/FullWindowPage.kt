@@ -83,7 +83,7 @@ internal fun FullWindowPage(
     buttonNote: String? = null,
     content: @Composable () -> Unit,
 ) {
-    val fillsScreen = !hasSideMenu(windowSize())
+    val fillsScreen = !hasSideMenu(windowSize()) && LocalWindowsStart.current == null
     // The phone's own Back goes a step back too.
     WindowFrame(onBack ?: onClose, onClose, isSheet = fillsScreen && isApplePhone, fillsScreen) {
         val barColor = if (fillsScreen) GhemotocTokens.colors.navGlass else Color.Transparent
@@ -140,7 +140,7 @@ private fun WindowFrame(onSystemBack: () -> Unit, onClose: () -> Unit, isSheet: 
         Modifier.fillMaxSize()
     } else {
         // In the middle of the page, so the room of the menu beside it counts at the start.
-        Modifier.padding(start = LocalSideMenu.current.width).padding(GhemotocSpace.section).widthIn(max = GhemotocSize.widestForm)
+        Modifier.padding(start = LocalWindowsStart.current ?: LocalSideMenu.current.width).padding(GhemotocSpace.section).widthIn(max = GhemotocSize.widestForm)
     }
     // A tap beside a dialog and Back are one event here, so a window with steps only goes a step back.
     Dialog(onSystemBack, DialogProperties(usePlatformDefaultWidth = false)) {

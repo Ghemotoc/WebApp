@@ -1367,5 +1367,14 @@
         "shelf": "reading",
         "thanks_sent": false
     },
-    "unread_message_count {}": 0
+    "unread_message_count {}": 0,
+    "because_you_read {}": {
+        "source": null,
+        "stories": []
+    },
+    "story_like_state {\"story_slug\":\"sample-1\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_series_line {\"story_slug\":\"sample-1\"}": null
 }

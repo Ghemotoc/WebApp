@@ -2,7 +2,7 @@
  * The Android frame: the pages of the app, each with its own back stack, beside a menu on a tablet
  * and over the tabs on a phone (APPS-ANDROID-1; APPS-HUB-7; S1-E16-18g, board A01).
  * Who calls it: MainActivity.
- * What it calls next: PhoneBottomBar or SideMenuBar; MenuPageRoot() and RouteScreen() in :shared:ui,
+ * What it calls next: PhoneBottomBar or SideMenuBar; ScreenOrSides, then MenuPageRoot() and RouteScreen() in :shared:ui,
  * which draw each screen, with LocalAppNavigator set to this frame's back stack (NavHostAppNavigator).
  *
  * How it behaves (Material 3 and the canvas):
@@ -16,6 +16,7 @@
  *   - Back inside a page goes back one screen; back on another page's first screen goes to Home;
  *     back on Home leaves the app. The back swipe previews the screen underneath (predictive
  *     back, switched on in AndroidManifest.xml; the navigation library draws the preview).
+ *   - A foldable phone held half open like a book shows a list and its open page side by side (BookPosture.kt).
  *   - The app draws behind the status and navigation bars; the bar and every screen keep their
  *     content inside the safe area (camera cut-out included), never under it (Robert, 16 Dec 2026).
  *   - The status bar and the button bar are the lilac bar color on every screen (SystemBarBackdrop).
@@ -47,6 +48,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -54,17 +56,16 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.navigation.LocalWholeScreen
 import tech.ghemotoc.ui.navigation.MenuPage
-import tech.ghemotoc.ui.navigation.MenuPageRoot
-import tech.ghemotoc.ui.navigation.RouteScreen
 import tech.ghemotoc.ui.navigation.SideMenu
 
 /**
  * The whole Android app: the menu or the tabs, and the open screen.
  *
  * @param navController the back stack; tests and previews may pass their own.
+ * @param fold where the phone folds while it is half open like a book, or null; tests may pass their own.
  */
 @Composable
-fun PhoneFrame(navController: NavHostController = rememberNavController()) {
+fun PhoneFrame(navController: NavHostController = rememberNavController(), fold: Fold? = currentFold()) {
     // Step 1: read the screen on top of the back stack, so the menu knows which page is open.
     val backStackEntry by navController.currentBackStackEntryAsState()
     val screenRoute = backStackEntry?.destination?.route
@@ -103,7 +104,9 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
                 LocalAppNavigator provides appNavigator,
                 LocalSideMenu provides menu,
                 LocalWholeScreen provides onWholeScreen,
+                LocalFold provides fold,
             ) {
+                PutOpenPageBesideItsList(navController, backStackEntry)
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                     if (menu != SideMenu.None) SideMenuBar(menu, menuMarkFor(openPage, route), menuState, memory, onPageTapped)
                     // Always at this place in the tree, so closing the menu or turning the tablet keeps every screen.
@@ -129,7 +132,7 @@ private fun PageScreens(navController: NavHostController, modifier: Modifier) {
  */
 private fun NavGraphBuilder.pageGraph(page: MenuPage) {
     navigation(startDestination = page.rootRoute, route = page.route) {
-        composable(page.rootRoute) { MenuPageRoot(page, LocalSideMenu.current.hasEveryPage) }
+        composable(page.rootRoute) { entry -> ScreenOrSides(entry, page, route = null) }
         pushedScreens(page)
     }
 }
@@ -147,8 +150,7 @@ private fun NavGraphBuilder.pushedScreens(page: MenuPage) {
         val key = entry.arguments?.getString(ROUTE_KEY_ARGUMENT).orEmpty()
 
         // Step 2: an unknown key (from an older version of the app) shows the tab's first screen.
-        val appRoute = AppRoute.fromKey(key)
-        if (appRoute == null) MenuPageRoot(page, LocalSideMenu.current.hasEveryPage) else RouteScreen(appRoute)
+        ScreenOrSides(entry, page, AppRoute.fromKey(key))
     }
 }
 

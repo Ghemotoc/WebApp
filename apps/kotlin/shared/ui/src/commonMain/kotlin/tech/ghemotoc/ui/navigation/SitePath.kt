@@ -51,6 +51,7 @@ fun routeForSitePath(path: String): AppRoute? {
     return when (parts.first()) {
         "s" -> if (place.isEmpty()) storyRoute(parts) else commentRoute(parts, place)
         "u" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Writer(it) }
+        "series" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Series(it) }
         "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
         "forums" -> forumRoute(parts, path.substringBefore('#'))
         "spaces" -> spaceRoute(parts)

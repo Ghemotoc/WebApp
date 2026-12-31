@@ -27,13 +27,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.Path
 import okio.Path.Companion.toOkioPath
-import tech.ghemotoc.ui.bookfile.BookFile
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -41,29 +39,26 @@ import java.io.IOException
 /** The folder's name; res/xml/book_folder.xml in the app lends files from this folder only. */
 private const val FOLDER = "books"
 
-/** The end of the FileProvider's name in the app's manifest. */
-private const val PROVIDER = ".books"
-
 /** The quality of the cover's JPEG, out of 100. */
 private const val JPEG_QUALITY = 90
 
 /** Android's own windows. */
 private class AndroidBookWindows(
     private val context: Context,
-    private val askWhere: (BookFile) -> Unit,
+    private val askWhere: (PhoneFile) -> Unit,
 ) : BookWindows {
     override val hasSaveWindow = true
 
-    override fun open(file: BookFile): Boolean {
-        val address = FileProvider.getUriForFile(context, context.packageName + PROVIDER, file.path.toFile(), file.name)
+    override fun open(file: PhoneFile): Boolean {
+        val address = context.lentAddress(file)
         val view = Intent(Intent.ACTION_VIEW)
-            .setDataAndType(address, file.format.mediaType)
+            .setDataAndType(address, file.mediaType)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         view.clipData = ClipData.newRawUri(null, address)
         return startOrTell { context.startActivity(view) }
     }
 
-    override fun save(file: BookFile) {
+    override fun save(file: PhoneFile) {
         askWhere(file)
     }
 }
@@ -77,9 +72,9 @@ private fun startOrTell(start: () -> Unit): Boolean = try {
 }
 
 /** The request for Android's save window, which opens in Downloads. */
-private fun saveRequest(file: BookFile): Intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+private fun saveRequest(file: PhoneFile): Intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
     .addCategory(Intent.CATEGORY_OPENABLE)
-    .setType(file.format.mediaType)
+    .setType(file.mediaType)
     .putExtra(Intent.EXTRA_TITLE, file.name)
     .putExtra(DocumentsContract.EXTRA_INITIAL_URI, MediaStore.Downloads.EXTERNAL_CONTENT_URI)
 

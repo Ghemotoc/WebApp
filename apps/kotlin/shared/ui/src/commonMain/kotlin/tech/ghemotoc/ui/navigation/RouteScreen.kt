@@ -50,6 +50,7 @@ import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.prompts.PromptsScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.search.SearchScreen
+import tech.ghemotoc.ui.series.PublicSeriesScreen
 import tech.ghemotoc.ui.series.SeriesScreen
 import tech.ghemotoc.ui.settings.SettingsPartScreen
 import tech.ghemotoc.ui.settings.SettingsScreen
@@ -145,6 +146,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
         is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)
         is AppRoute.StorySeries -> SeriesScreen(route.storySlug, modifier)
+        is AppRoute.Series -> PublicSeriesScreen(route.seriesSlug, modifier)
         is AppRoute.HelpTopic -> HelpTopicScreen(route.topic, modifier)
         is AppRoute.HelpPage -> HelpPageScreen(route.entryKey, modifier)
         is AppRoute.SupportRequest -> SupportRequestScreen(route.number, modifier)

@@ -6,8 +6,6 @@
 package tech.ghemotoc.ui.atlas
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -22,8 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,7 +30,6 @@ import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.LastRow
-import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MainButton
@@ -43,12 +38,10 @@ import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
-import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
@@ -114,28 +107,6 @@ internal fun failureWords(failure: DataResult.Failure?, usual: StringResource): 
 
 /** The database's word for a plan that holds no more. */
 private const val FREE_LIMIT = "free_limit"
-
-/**
- * A heading with a link beside it, such as "Look and voice" and "Edit". At large text the link
- * stands under the heading.
- *
- * @param spoken what a screen reader says for the link when its words alone aren't enough.
- */
-@Composable
-internal fun HeadingWithLink(title: String, link: String, spoken: String = link, onOpen: () -> Unit) {
-    val button = @Composable { LinkButton(link, onOpen, Modifier.semantics { contentDescription = spoken }) }
-    if (hasLargeText()) {
-        Column {
-            SectionTitle(title)
-            button()
-        }
-    } else {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionTitle(title, Modifier.weight(1f))
-            button()
-        }
-    }
-}
 
 /** The words of a window that asks for one name. @property missing what it says while the field is empty. */
 internal class NameWords(val title: String, val label: String, val button: String, val missing: String)

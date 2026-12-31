@@ -24,6 +24,7 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.then
 import tech.ghemotoc.ui.atlas.moreOfSheet
+import tech.ghemotoc.ui.components.HeadingWithLink
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection

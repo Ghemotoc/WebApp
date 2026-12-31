@@ -8,10 +8,14 @@ package tech.ghemotoc.android.pictures
 
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import android.content.Intent
+import java.io.File
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import org.robolectric.RuntimeEnvironment
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
@@ -86,6 +90,25 @@ fun walkThroughStoryStats() {
     openStatsFromTheStory()
     comeBackOnline()
     pictureTheNumbers()
+    saveTheFile()
+}
+
+/** The last row writes the numbers on the page to a file and asks where to keep it. */
+private fun saveTheFile() {
+    val app = open(StatsAccount(freeNumbers), Shot("story-stats-file", route = AppRoute.StoryStats("harbor"), device = Device.TallPhone))
+    app.lookFor("the last row") { app.shows("Download CSV") }
+    app.tapOn("Download CSV")
+    var saving: Intent? = null
+    app.waitFor("the window to save") {
+        saving = saving ?: app.startedActivity()
+        saving != null
+    }
+    assertEquals("text/csv", saving?.type)
+    val name = checkNotNull(saving?.getStringExtra(Intent.EXTRA_TITLE))
+    assertTrue(Regex("$STORY stats \\d{4}-\\d\\d-\\d\\d to \\d{4}-\\d\\d-\\d\\d\\.csv").matches(name), name)
+    val file = File(RuntimeEnvironment.getApplication().cacheDir, "books/$name").readText()
+    assertTrue("Section,Item,Value" in file.lines().first(), file)
+    app.close()
 }
 
 /** The row on a story's page opens the numbers of that story. */

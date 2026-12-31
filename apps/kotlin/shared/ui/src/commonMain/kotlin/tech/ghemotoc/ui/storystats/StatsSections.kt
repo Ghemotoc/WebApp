@@ -16,6 +16,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryStats
 import tech.ghemotoc.core.rules.CalendarDay
 import tech.ghemotoc.data.PickedTime
+import tech.ghemotoc.data.StatsDays
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageSection
@@ -67,19 +68,27 @@ import tech.ghemotoc.ui.write.weekdayNames
 /**
  * What the numbers are drawn from.
  *
+ * @property storyTitle the title of the story, or "Every story", for the file's name.
  * @property isEveryStory true when chapters of several stories stand together, so each says whose it is.
  * @property showsEarlier true once the writer asked for the earlier chapters of a long book.
  */
 internal class StatsPageContent(
     val stats: StoryStats,
     val words: StatsWords,
+    val days: StatsDays,
+    val storyTitle: String,
     val isEveryStory: Boolean,
     val showsEarlier: Boolean,
     val onShowEarlier: (Boolean) -> Unit,
 )
 
-/** Every group this writer has. */
+/** Every group this writer has, and the file of them last. */
 internal fun LazyListScope.statsSections(page: StatsPageContent) {
+    numberGroups(page)
+    group("download") { StatsDownload(page.stats, page.words, statsFileName(page.storyTitle, page.days)) }
+}
+
+private fun LazyListScope.numberGroups(page: StatsPageContent) {
     val stats = page.stats
     if (!stats.deep) {
         group("totals") { FreeTotals(page) }

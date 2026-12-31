@@ -29,6 +29,8 @@ import tech.ghemotoc.ui.resources.appStory__reportStory
 import tech.ghemotoc.ui.resources.classicDownload__button
 import tech.ghemotoc.ui.resources.people__follow__followStory
 import tech.ghemotoc.ui.resources.people__follow__followingStory
+import tech.ghemotoc.ui.resources.reading__storyLikes__like
+import tech.ghemotoc.ui.resources.reading__storyLikes__liked
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
 import tech.ghemotoc.ui.resources.recipes__book__startCooking
 import tech.ghemotoc.ui.resources.sharing__button__button
@@ -108,7 +110,7 @@ internal fun StoryMenuButtons(content: StoryPageContent, actions: StoryActions) 
     if (!content.story.isOwner) MoreButton(content, actions)
 }
 
-/** Follow, Report and Block. */
+/** Like, Follow, Report and Block. */
 @Composable
 private fun MoreButton(content: StoryPageContent, actions: StoryActions) {
     var isOpen by remember { mutableStateOf(false) }
@@ -116,6 +118,10 @@ private fun MoreButton(content: StoryPageContent, actions: StoryActions) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
+            content.like?.let { like ->
+                val words = if (like.liked) Res.string.reading__storyLikes__liked else Res.string.reading__storyLikes__like
+                MenuLine(stringResource(words), close, isPicked = like.liked) { actions.like(!like.liked) }
+            }
             if (canFollowStory(content)) {
                 val isFollowing = content.follow?.following == true
                 val words = if (isFollowing) Res.string.people__follow__followingStory else Res.string.people__follow__followStory

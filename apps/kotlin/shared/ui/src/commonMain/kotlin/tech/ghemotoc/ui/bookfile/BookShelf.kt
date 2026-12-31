@@ -13,6 +13,7 @@ import okio.BufferedSink
 import okio.ByteString.Companion.encodeUtf8
 import okio.FileSystem
 import okio.Path
+import tech.ghemotoc.ui.platform.PhoneFile
 
 /** The longest name, in bytes, that phones keep, less the room for ".part". */
 private const val LONGEST_STORED_NAME = 240
@@ -29,7 +30,9 @@ enum class BookFormat(val ending: String, val mediaType: String) {
  * @property name what the reader sees ("Les Miserables.epub").
  * @property path where it stands on the phone.
  */
-data class BookFile(val name: String, val path: Path, val format: BookFormat)
+data class BookFile(override val name: String, override val path: Path, val format: BookFormat) : PhoneFile {
+    override val mediaType: String get() = format.mediaType
+}
 
 /** The folder of downloaded files. */
 internal class BookShelf(private val folder: Path, private val files: FileSystem) {

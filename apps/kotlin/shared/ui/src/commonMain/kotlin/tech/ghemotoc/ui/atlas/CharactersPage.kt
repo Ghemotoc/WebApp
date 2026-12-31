@@ -24,6 +24,7 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickRow
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.pageRows
@@ -75,7 +76,8 @@ internal fun CharactersPage(storySlug: String, modifier: Modifier) {
 @Composable
 private fun CharacterRow(character: AtlasCharacter, storySlug: String) {
     val navigator = LocalAppNavigator.current
-    PersonLine(character, characterLine(character)) { navigator.open(AppRoute.Atlas(storySlug, AtlasPage.Character, character.id)) }
+    val route = AppRoute.Atlas(storySlug, AtlasPage.Character, character.id)
+    RowTo(route) { PersonLine(character, characterLine(character)) { navigator.open(route) } }
 }
 
 /** A character in any list, for the writer and for readers. */

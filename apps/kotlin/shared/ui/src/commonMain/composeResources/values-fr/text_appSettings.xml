@@ -12,7 +12,6 @@
     <string name="appSettings__suggestToOthers">Suggérer aux autres membres</string>
     <string name="appSettings__onProfile">Sur le profil</string>
     <string name="appSettings__reading">Lecture</string>
-    <string name="appSettings__fromFinished">Suggestions selon les histoires terminées</string>
     <string name="appSettings__writingNow">Montrer dans En train d’écrire</string>
     <string name="appSettings__storiesInSearch">Montrer les histoires dans les moteurs de recherche</string>
     <string name="appSettings__safety">Sécurité</string>

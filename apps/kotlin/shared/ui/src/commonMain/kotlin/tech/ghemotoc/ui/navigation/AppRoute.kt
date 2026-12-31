@@ -313,6 +313,11 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_SERIES/$storySlug"
     }
 
+    /** A series as its readers see it. @property seriesSlug the series' address. */
+    data class Series(val seriesSlug: String) : AppRoute {
+        override val key: String get() = "$SERIES/$seriesSlug"
+    }
+
     /** The help pages about one thing. @property topic the name of the section, as the help pages have it. */
     data class HelpTopic(val topic: String) : AppRoute {
         override val key: String get() = "$HELP_TOPIC/${escaped(topic)}"
@@ -394,6 +399,7 @@ sealed interface AppRoute {
         private const val ATLAS = "atlas"
         private const val STORY_WORLD = "story-world"
         private const val STORY_SERIES = "story-series"
+        private const val SERIES = "series"
         private const val HELP_TOPIC = "help-topic"
         private const val HELP_PAGE = "help-page"
         private const val SUPPORT_REQUEST = "support-request"
@@ -478,6 +484,7 @@ sealed interface AppRoute {
             CHAPTER_HISTORY -> ChapterHistory(chapterCode = value)
             STORY_WORLD -> StoryWorld(storySlug = value)
             STORY_SERIES -> StorySeries(storySlug = value)
+            SERIES -> Series(seriesSlug = value)
             HELP_TOPIC -> HelpTopic(topic = unescaped(value))
             HELP_PAGE -> HelpPage(entryKey = unescaped(value))
             SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }

@@ -53,6 +53,8 @@ import tech.ghemotoc.ui.resources.classicDownload__saved
 import tech.ghemotoc.ui.resources.library__button__saveFailed
 import tech.ghemotoc.ui.resources.people__follow__failed
 import tech.ghemotoc.ui.resources.people__follow__readOnly
+import tech.ghemotoc.ui.resources.reading__likes__failed
+import tech.ghemotoc.ui.resources.reading__storyLikes__readOnly
 import tech.ghemotoc.ui.resources.reading__storyPage__unavailableTitle
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.rememberFailedTries
@@ -133,9 +135,11 @@ private fun storyActions(
         openContents = { navigator.open(AppRoute.StoryContents(storySlug)) },
         openEdition = onOpenEdition,
         openWriter = { content?.let { navigator.open(AppRoute.Writer(it.story.writer.handle)) } },
+        openSeries = { navigator.open(AppRoute.Series(it)) },
         pickShelf = story::pickShelf,
         download = { onOverlay(StoryOverlay.DOWNLOAD) },
         follow = story::follow,
+        like = story::like,
         share = { share("${GhemotocBrand.siteUrl}/s/$storySlug") },
         // A report from the app needs an account; without one the website's form takes it
         // (DSA art. 16: anyone can report).
@@ -266,5 +270,7 @@ private fun wordsFor(notice: StoryNotice): String = when (notice) {
     StoryNotice.ShelfNotSaved -> stringResource(Res.string.library__button__saveFailed)
     StoryNotice.FollowNotSaved -> stringResource(Res.string.people__follow__failed)
     StoryNotice.FollowNotAllowed -> stringResource(Res.string.people__follow__readOnly)
+    StoryNotice.LikeNotSaved -> stringResource(Res.string.reading__likes__failed)
+    StoryNotice.LikeNotAllowed -> stringResource(Res.string.reading__storyLikes__readOnly)
     is StoryNotice.FileSaved -> stringResource(Res.string.classicDownload__saved, notice.fileName)
 }

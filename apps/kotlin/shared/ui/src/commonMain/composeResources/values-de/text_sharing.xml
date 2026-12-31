@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Die Karte konnte nicht erstellt werden. Versuche es noch einmal.</string>
     <string name="sharing__quote__close">Schließen</string>
     <string name="sharing__limit__title">Eine Zitatkarte pro Kapitel</string>
-    <string name="sharing__limit__body">Eine Zitatkarte pro Kapitel, damit niemand ein Kapitel Stück für Stück teilt. Der Link funktioniert weiterhin.</string>
+    <string name="sharing__limit__body">So kann niemand ein Kapitel Stück für Stück teilen. Der Link funktioniert weiterhin.</string>
     <string name="sharing__limit__close">Schließen</string>
     <string name="sharing__limit__copyLink">Stattdessen Link kopieren</string>
     <string name="sharing__limit__copied">Link kopiert.</string>

@@ -39,7 +39,6 @@ import tech.ghemotoc.ui.resources.account__settings__groups__profile
 import tech.ghemotoc.ui.resources.appProfile__askParentOnWebsite
 import tech.ghemotoc.ui.resources.appProfile__contactDetailsHintUnder18
 import tech.ghemotoc.ui.resources.appSettings__askBeforeContact
-import tech.ghemotoc.ui.resources.appSettings__fromFinished
 import tech.ghemotoc.ui.resources.appSettings__neverShown
 import tech.ghemotoc.ui.resources.appSettings__onProfile
 import tech.ghemotoc.ui.resources.appSettings__peopleWithAccount
@@ -60,6 +59,7 @@ import tech.ghemotoc.ui.resources.privacy__library__legend
 import tech.ghemotoc.ui.resources.privacy__library__only_me
 import tech.ghemotoc.ui.resources.privacy__readerLevel__hidden
 import tech.ghemotoc.ui.resources.privacy__readerLevel__legend
+import tech.ghemotoc.ui.resources.privacy__readingSuggestions__label
 import tech.ghemotoc.ui.resources.privacy__settings__heading
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.resources.privacy__storiesInSearch__hint
@@ -216,7 +216,7 @@ fun profileSwitchesFor(settings: PrivacySettings): List<PrivacySwitch> = buildLi
 private fun switchName(switch: PrivacySwitch): StringResource = when (switch) {
     PrivacySwitch.OnlineStatus -> Res.string.appSettings__showOnline
     PrivacySwitch.SuggestMe -> Res.string.appSettings__suggestToOthers
-    PrivacySwitch.SuggestionsFromReading -> Res.string.appSettings__fromFinished
+    PrivacySwitch.SuggestionsFromReading -> Res.string.privacy__readingSuggestions__label
     PrivacySwitch.ReaderLevel -> Res.string.privacy__readerLevel__legend
     PrivacySwitch.WritingNow -> Res.string.appSettings__writingNow
     PrivacySwitch.StoriesInSearch -> Res.string.appSettings__storiesInSearch

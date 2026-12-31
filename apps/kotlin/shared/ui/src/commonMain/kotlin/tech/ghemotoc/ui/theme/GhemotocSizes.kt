@@ -527,6 +527,10 @@ object GhemotocSize {
     val menuNarrowRow: Dp
         @Composable get() = 60.dp
 
+    /** The circle of one of the colors for a quote card. */
+    val quoteColor: Dp
+        @Composable get() = 32.dp
+
     /** The colored mark behind the open page's icon in the closed menu. */
     val menuMarkWidth: Dp
         @Composable get() = 56.dp
@@ -572,6 +576,9 @@ object GhemotocFixed {
 
     /** From this width the pages of the bar at the foot stand in a menu at the left. */
     val sideMenuFromWidth = 600.dp
+
+    /** Each half of a foldable phone needs this width for a list and its page to stand on two sides. */
+    val bookSideFromWidth = 340.dp
 
     /** Lower than this, the side menu does not fit. */
     val sideMenuFromHeight = 480.dp

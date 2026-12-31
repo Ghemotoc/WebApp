@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -104,8 +105,11 @@ internal fun ListRow(
 ) {
     val isLarge = hasLargeText()
     val tap = if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen)
+    // Beside its open page the row is marked, and a screen reader says that it is selected.
+    val isOpen = LocalIsOpenRow.current
+    val mark = if (isOpen) Modifier.openRowMark().semantics { selected = true } else Modifier
     val height = if (line.isNullOrBlank() && !isNew) GhemotocSize.rowShort else GhemotocSize.row
-    Column(modifier.fillMaxWidth().then(tap)) {
+    Column(modifier.fillMaxWidth().then(mark).then(tap)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = height).padding(vertical = GhemotocSpace.rowEnds),
             horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
@@ -119,7 +123,7 @@ internal fun ListRow(
             if (!isLarge && end != null) EndFact(end)
             after()
         }
-        if (LocalHasLineUnder.current) HorizontalDivider(color = GhemotocTokens.colors.border)
+        if (LocalHasLineUnder.current && !isOpen) HorizontalDivider(color = GhemotocTokens.colors.border)
     }
 }
 

@@ -122,6 +122,7 @@ class PushedScreenTest {
         AppRoute.StoryWorld(storySlug = "salt"),
         AppRoute.StoryWorld(storySlug = "salt", itemId = "c-1"),
         AppRoute.StorySeries(storySlug = "salt"),
+        AppRoute.Series(seriesSlug = "under-slanic"),
         AppRoute.StorySettings(storySlug = "salt"),
         AppRoute.StoryLanguages(storySlug = "salt"),
         AppRoute.TranslationChapters(editionSlug = "sare"),

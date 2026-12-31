@@ -31,6 +31,12 @@ sealed interface StoryNotice {
     /** This account can't follow. */
     data object FollowNotAllowed : StoryNotice
 
+    /** The like didn't change. */
+    data object LikeNotSaved : StoryNotice
+
+    /** This account can't like. */
+    data object LikeNotAllowed : StoryNotice
+
     /** The reader saved a downloaded classic (board B29j). */
     data class FileSaved(val fileName: String) : StoryNotice
 }
@@ -94,6 +100,17 @@ class StoryPageLoader(
             is DataResult.Failure -> {
                 val isRefused = answer.problem == DataProblem.NotAllowed
                 currentNotice.value = if (isRefused) StoryNotice.FollowNotAllowed else StoryNotice.FollowNotSaved
+            }
+        }
+    }
+
+    /** Likes the story, or takes the like back. */
+    fun like(shouldLike: Boolean) = save {
+        when (val answer = repository.setLike(storySlug, shouldLike)) {
+            is DataResult.Success -> loader.change { it.copy(like = answer.value) }
+            is DataResult.Failure -> {
+                val isRefused = answer.problem == DataProblem.NotAllowed
+                currentNotice.value = if (isRefused) StoryNotice.LikeNotAllowed else StoryNotice.LikeNotSaved
             }
         }
     }

@@ -31,7 +31,6 @@ import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.storyStats__chapters__empty
-import tech.ghemotoc.ui.resources.storyStats__readThrough__endLabel
 import tech.ghemotoc.ui.resources.storyStats__readThrough__heading
 import tech.ghemotoc.ui.resources.storyStats__readThrough__note
 import tech.ghemotoc.ui.resources.storyStats__readThrough__oneStory
@@ -70,11 +69,11 @@ private fun Bars(chapters: List<StoryStats.ReadThrough.ChaptersItem>, words: Sta
     }
 }
 
-/** One chapter; screen readers hear "78% reached chapter 2". */
+/** One chapter; screen readers hear "Chapter 2, 78%". */
 @Composable
 private fun ChapterBar(chapter: StoryStats.ReadThrough.ChaptersItem, words: StatsWords) {
     val share = words.percent(chapter.percent)
-    val spoken = stringResource(Res.string.storyStats__readThrough__endLabel, share, chapter.position)
+    val spoken = "${chapterName(chapter.position)}, $share"
     val shape = RoundedCornerShape(topStart = GhemotocFixed.cornerChartBar, topEnd = GhemotocFixed.cornerChartBar)
     Column(
         // The room at each side keeps two chapters' names apart in the largest text.

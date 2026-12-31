@@ -12,7 +12,6 @@
     <string name="appSettings__suggestToOthers">Recomandă altor cititori</string>
     <string name="appSettings__onProfile">Pe profil</string>
     <string name="appSettings__reading">Citit</string>
-    <string name="appSettings__fromFinished">Sugestii din poveștile terminate</string>
     <string name="appSettings__writingNow">Arată în Scriu acum</string>
     <string name="appSettings__storiesInSearch">Arată poveștile în motoarele de căutare</string>
     <string name="appSettings__safety">Siguranță</string>

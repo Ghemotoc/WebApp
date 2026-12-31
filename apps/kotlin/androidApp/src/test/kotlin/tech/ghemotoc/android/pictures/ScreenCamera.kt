@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.core.view.children
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -54,6 +55,7 @@ import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SessionRepository
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
@@ -102,6 +104,11 @@ enum class Device(val qualifiers: String) {
     Tablet("w1024dp-h768dp-notnight-hdpi"),
     TabletNight("w1024dp-h768dp-night-hdpi"),
     UprightTablet("w800dp-h1280dp-notnight-mdpi"),
+
+    /** A foldable phone, open. */
+    Foldable("w802dp-h802dp-notnight-hdpi"),
+    FoldableNight("w802dp-h802dp-night-hdpi"),
+    SmallFoldable("w690dp-h829dp-notnight-hdpi"),
 }
 
 /**
@@ -118,6 +125,7 @@ enum class Device(val qualifiers: String) {
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
  * @property testPage a page of shared parts instead of the app.
  * @property hasPhoto waits for a photo, which is read once the page is drawn.
+ * @property isBent the foldable phone is half open like a book before the taps.
  */
 data class Shot(
     val name: String,
@@ -137,12 +145,14 @@ data class Shot(
     val isAfterAWait: Boolean = false,
     val testPage: TestPage? = null,
     val hasPhoto: Boolean = false,
+    val isBent: Boolean = false,
 )
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database, auth = FakeAuth())
     val app = openApp(shot, backend)
+    if (shot.isBent) app.bend(isHalfOpen = true)
     shot.searchFor?.let { app.typeAndSend(it) }
     shot.typed?.let { app.typeWords(it) }
     if (shot.isAtFoot || shot.taps.isNotEmpty()) app.measureParts()
@@ -169,6 +179,7 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     ShadowChoreographer.setFrameDelay(FRAME)
 
     pretendSize.value = null
+    pretendFold.value = null
 
     // Step 2: the app, as MainActivity starts it.
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
@@ -183,7 +194,7 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
                 when (shot.testPage) {
                     TestPage.Parts -> PartsPage()
                     TestPage.Covers -> CoversPage()
-                    null -> PhoneFrame(navigation)
+                    null -> PhoneFrame(navigation, pretendFold.value)
                 }
             }
         }
@@ -199,6 +210,9 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
 
 /** The window's size as the screens measure it, when a walk makes it narrower; null for its own. */
 private val pretendSize = mutableStateOf<IntSize?>(null)
+
+/** Where the phone folds, when a walk bends it; null while it lies flat. */
+private val pretendFold = mutableStateOf<Fold?>(null)
 
 /** The app's window with [pretendSize] in place of its own size. */
 private class MeasuredWindow(private val real: WindowInfo) : WindowInfo by real {
@@ -379,6 +393,22 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     fun measureWindowAs(widthInDp: Int?) {
         val screen = controller.get().resources.displayMetrics
         pretendSize.value = widthInDp?.let { IntSize((it * screen.density).toInt(), screen.heightPixels) }
+        letItSettle()
+        measureParts()
+    }
+
+    /** Bends a foldable phone in its middle, like a book, or opens it flat again. */
+    fun bend(isHalfOpen: Boolean) {
+        val screen = controller.get().resources.configuration
+        val middle = (screen.screenWidthDp / 2).dp
+        pretendFold.value = if (isHalfOpen) Fold(middle, middle) else null
+        letItSettle()
+        measureParts()
+    }
+
+    /** Presses the phone's own Back. */
+    fun pressBack() {
+        controller.get().onBackPressedDispatcher.onBackPressed()
         letItSettle()
         measureParts()
     }

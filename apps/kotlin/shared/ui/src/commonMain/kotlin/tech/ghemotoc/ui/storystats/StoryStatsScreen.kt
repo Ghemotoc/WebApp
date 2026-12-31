@@ -88,6 +88,7 @@ private fun StatsPage(stories: List<MyStory>, model: StoryStatsViewModel) {
     val isPremium by model.isPremium.collectAsStateWithLifecycle()
     var showsEarlier by rememberSaveable(choice.storySlug) { mutableStateOf(false) }
     val words = rememberStatsWords()
+    val storyTitle = stories.find { it.slug == choice.storySlug }?.title ?: stringResource(Res.string.storyStats__everyStory)
     PageList {
         item(key = "choice") {
             PageSection(top = GhemotocSpace.small) { ChoiceRows(stories, choice, isPremium, numbers == StatsNumbers.DatesInWrongOrder, model) }
@@ -105,7 +106,7 @@ private fun StatsPage(stories: List<MyStory>, model: StoryStatsViewModel) {
                 PageSection(top = GhemotocSpace.huge) { CouldNotLoad(shown.problem, failedTries = 0, model::tryAgain, wholePage = false) }
             }
             is StatsNumbers.Ready -> statsSections(
-                StatsPageContent(shown.stats, words, isEveryStory = choice.storySlug == null, showsEarlier) { showsEarlier = it },
+                StatsPageContent(shown.stats, words, shown.days, storyTitle, isEveryStory = choice.storySlug == null, showsEarlier) { showsEarlier = it },
             )
         }
     }
