@@ -27,5 +27,7 @@
   "viewProfile": "Vezi profilul",
   "copyText": "Copiază textul",
   "nameOrUsername": "Nume sau nume de utilizator",
-  "nobodyFound": "Nimeni cu acest nume"
+  "nobodyFound": "Nimeni cu acest nume",
+  "openChats": "Deschide lista de conversații",
+  "closeChats": "Închide lista de conversații"
 }

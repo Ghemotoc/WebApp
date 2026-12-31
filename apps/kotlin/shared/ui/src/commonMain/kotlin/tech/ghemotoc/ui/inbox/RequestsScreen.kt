@@ -1,6 +1,6 @@
 /*
  * First messages from people the member doesn't follow (S1-E16-23; board X27).
- * Who calls it: RouteScreen, for the route MessageRequests.
+ * Who calls it: InboxPage, alone on a phone and beside the chats on a tablet.
  * What it calls next: RequestsLoader for the answers, BlockDialog and ReportSheet.
  */
 package tech.ghemotoc.ui.inbox
@@ -63,9 +63,9 @@ import tech.ghemotoc.ui.resources.messages__request__deleted
 import tech.ghemotoc.ui.resources.messages__request__noThanks
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
-/** The page. @param modifier size and padding from the frame. */
+/** The page. @param modifier size and padding from the frame. @param onChanged a request was answered. */
 @Composable
-fun RequestsScreen(modifier: Modifier = Modifier) {
+internal fun RequestsScreen(modifier: Modifier = Modifier, onChanged: () -> Unit = {}) {
     val backend = LocalGhemotocBackend.current
     val navigator = LocalAppNavigator.current
     val requests = viewModel(key = "message-requests") { RequestsViewModel(backend) }.requests
@@ -76,6 +76,7 @@ fun RequestsScreen(modifier: Modifier = Modifier) {
         requests.loader.refreshQuietly()
         onPauseOrDispose { }
     }
+    LaunchedEffect(notice) { if (notice != null) onChanged() }
     // An accepted request is a chat, and the next thing is to answer it.
     LaunchedEffect(notice) {
         val (what, request) = notice ?: return@LaunchedEffect

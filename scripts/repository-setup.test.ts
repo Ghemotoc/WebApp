@@ -66,6 +66,15 @@ describe('repository setup', () => {
     expect(rules.at(-1)).toBe('/* /index.html 200');
   });
 
+  it('keeps the file Pinterest checks and answers it at its exact address', () => {
+    expect(readRepositoryFile('public/pinterest-d2b95.html')).toMatch(
+      /<meta content="[0-9a-f]{32}" name="p:domain_verify"\/>/,
+    );
+    expect(readRepositoryFile('public/_redirects')).toContain(
+      '\n/pinterest-d2b95.html /pinterest-d2b95 200\n',
+    );
+  });
+
   it('answers 404 for a missing script or style, never the app’s own page (S1-E1-12)', () => {
     // Cloudflare Pages uses the nearest 404.html: this one covers only /assets/, whose files
     // browsers keep for a year. Cloudflare sends every 404 with "no-store".

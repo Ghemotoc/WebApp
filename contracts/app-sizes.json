@@ -622,6 +622,14 @@
       "value": 27,
       "use": "Its height."
     },
+    "storyColumn": {
+      "value": 248,
+      "use": "The list of stories beside the editor, on a window of 1000 or wider."
+    },
+    "chatColumn": {
+      "value": 320,
+      "use": "The list of chats beside a message, on a window of 1000 or wider."
+    },
     "buttonBesideCover": {
       "value": 180,
       "use": "The usual width of a button beside a cover, on a wide window."

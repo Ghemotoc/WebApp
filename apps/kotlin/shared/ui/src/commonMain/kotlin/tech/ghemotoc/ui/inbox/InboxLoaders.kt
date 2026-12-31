@@ -105,6 +105,12 @@ class NotesLoader(private val scope: CoroutineScope, signInState: Flow<SignInSta
 class ChatsLoader(scope: CoroutineScope, signInState: Flow<SignInState>, repository: InboxRepository) {
     /** The page's loading rules and state. */
     val loader = PageLoader(scope, signInState) { isMember -> forMember(isMember) { repository.chats() } }
+
+    /** A chat changed beside the list. A read that began before it would bring the old one, so it is dropped first. */
+    fun reloadAfterChange() {
+        loader.change { it }
+        loader.refreshQuietly()
+    }
 }
 
 /** What the member can do with a request. */
