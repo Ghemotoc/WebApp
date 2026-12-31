@@ -465,7 +465,8 @@
       "forum": "A forum thread",
       "class_space": "A class space",
       "cover_wall": "A wall of story covers",
-      "tool": "Try box (the page’s first one)"
+      "tool": "Try box (the page’s first one)",
+      "words_card": "White card with a few words"
     },
     "buttonDirect": "The button opens the link for visitors too, without Sign up first",
     "tints": {

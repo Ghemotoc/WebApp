@@ -17,13 +17,15 @@
  *   tool         The product pages (S1-E11-92; Plays first): a tinted band with the title, the words
  *                and the button on top and the page's try box working under them (ToolHero, a lazy
  *                chunk). The page's first try box moves into it.
+ *   words_card   The Plans page (S1-E20-14): a tinted band with the words on the left and, when staff
+ *                wrote any, a white card with a few words on the right (WordsCardHero).
  *   plain        Any other page (contests, campaigns): the older open hero of board A10.
  * Who calls it: LandingPageView (to leave the moved block out of the list) and LandingHero (to
  * draw it). What it calls: nothing.
  */
 import type { LandingBlock, LandingBlockKind, LandingShowcaseKind } from '@/schemas/landingPages';
 
-/** The seven hero looks. */
+/** The eight hero looks. */
 export type HeroLook = LandingShowcaseKind | 'plain';
 
 /**

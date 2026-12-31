@@ -42,6 +42,8 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
   if (block.showcase === 'cover_wall') return field === 'showcase_alt';
   // A product page's try box (S1-E11-92) is a block of its own with its own words.
   if (block.showcase === 'tool') return false;
+  // The Plans page's card (S1-E20-14) is only words; without them the hero has no card.
+  if (block.showcase === 'words_card') return field === 'showcase_text';
   return block.showcase !== undefined;
 }
 

@@ -570,6 +570,8 @@ export const landingShowcaseKinds = [
   'cover_wall',
   // S1-E11-92 (product pages): no drawing, the page's own try box works inside the hero band.
   'tool',
+  // S1-E20-14 (Plans page): no drawing, a white card with a few words beside the title.
+  'words_card',
 ] as const;
 export type LandingShowcaseKind = (typeof landingShowcaseKinds)[number];
 

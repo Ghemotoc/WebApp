@@ -43976,7 +43976,18 @@ begin
   -- the About us wall of covers is one of them; its description names the wall.
   -- S1-E11-92: a product page's hero ("tool") draws the page's own try box, which is read as text
   -- and has its own words, so there is no picture to describe.
-  if showcase_kind not in ('', 'tool') then
+  -- S1-E20-14: the Plans page's hero ("words_card") is only text too: a white card with a few words
+  -- (showcase_text). A page without those words has no card, so both main languages may leave them
+  -- out, but not one of the two alone.
+  if showcase_kind = 'words_card' then
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_text'], '')) = ''
+        and btrim(coalesce(block #>> '{ro,showcase_text}', '') || coalesce(block #>> '{en,showcase_text}', '')) <> '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_text:empty');
+      end if;
+    end loop;
+  end if;
+  if showcase_kind not in ('', 'tool', 'words_card') then
     if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
@@ -44012,7 +44023,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture or card of words and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92, S1-E20-14).';
 
 
 

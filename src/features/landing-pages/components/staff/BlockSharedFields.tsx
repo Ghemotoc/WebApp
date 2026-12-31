@@ -250,8 +250,8 @@ function HeroFields(props: BlockSharedFieldsProps) {
         {t('editor.liveCount')}
       </label>
       <HeroShowcaseFields {...props} />
-      {/* Only a product page's hero is a tinted band (S1-E11-92). */}
-      {block.showcase === 'tool' && <TintField {...props} />}
+      {/* Only these heroes are a tinted band: a product page's (S1-E11-92) and Plans (S1-E20-14). */}
+      {(block.showcase === 'tool' || block.showcase === 'words_card') && <TintField {...props} />}
     </div>
   );
 }

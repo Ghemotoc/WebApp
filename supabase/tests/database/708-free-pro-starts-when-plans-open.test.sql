@@ -7,8 +7,8 @@
 -- - once plans open, the 12 and the 24 months count from that day; a member who joins later counts
 --   from the day of joining; no end is ever earlier than the one kept at sign-up; and free Pro ends;
 -- - the helpers are internal: a signed-in member can't call them;
--- - the public words in ten languages say that the months start when plans open, and the versions
---   from 1 February 2027 no longer name the offer;
+-- - the public words in ten languages say that the months start when plans open, and "Is it free?"
+--   no longer names the offer from 1 February 2027;
 -- - Terms 1.3 is there in ten languages, is not an important change and says the same.
 -- Who runs it: npx supabase test db. Personas: adult_writer and the admin. The words are read from the
 -- tables, not from today's page, so the test says the same on any later day.
@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(25);
+select plan(24);
 
 create function pg_temp.sign_in(user_id uuid) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', user_id, 'role', 'authenticated')::text, true);
@@ -137,16 +137,7 @@ select is(
      order by language_code, published_at desc) as later
    where later.answer !~ '(12|2027)'),
   10, 'from 1 February 2027 "Is it free?" names no offer, in ten languages');
-select is(
-  (select count(*)::integer from opening_words
-   cross join lateral (
-     select versions.content from public.landing_page_versions as versions
-     join public.landing_pages as pages on pages.id = versions.page_id
-     where pages.slug = 'plans' and versions.show_from = date '2027-02-01'
-     order by versions.published_at desc limit 1) as later
-   where later.content #>> array['blocks', '0', language_code, 'intro'] ~ '(12|2027)'
-     or later.content #>> array['blocks', '4', language_code, 'items', '1', 'answer'] ~ '(12|2027)'),
-  0, 'and neither does the plans page');
+-- The plans page has newer versions since S1-E20-14: test 732 checks when each one shows.
 
 /* ---------- 5. Terms 1.3 ---------- */
 

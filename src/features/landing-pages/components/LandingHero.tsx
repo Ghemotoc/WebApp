@@ -41,6 +41,7 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 import { EditorHero, ReaderHero, TintedHero } from './HeroLooks';
 import { HeroText } from './HeroText';
 import { LandingShowcase } from './showcase/LandingShowcase';
+import { WordsCardHero } from './WordsCardHero';
 
 /**
  * The About us hero (ABOUT-3), loaded only on a page whose hero has the cover wall, so its code
@@ -184,5 +185,6 @@ export function LandingHero(props: LandingHeroProps) {
   // Its chunk loads behind LandingPageView's one waiting place (SPEED-2).
   if (look === 'cover_wall') return <CoverWallHero {...props} />;
   if (look === 'tool') return <ToolHero {...props} />;
+  if (look === 'words_card') return <WordsCardHero {...props} />;
   return <OpenHero {...props} />;
 }
