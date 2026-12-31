@@ -1,0 +1,113 @@
+order	classic_id	title	author	language	problem	how many chapters	examples (chapter number, title, words)
+1	en-dec-faust	Faust	Johann Wolfgang von Goethe	en	play cut at a speaker instead of an act or scene	4	3 CHORUS OF ANGELS – MEPHISTOPHELES | 4 MEPHISTOPHELES | 5 MEPHISTOPHELES | 8 DOGMATIST – MEPHISTOPHELES
+2	en-dec-faust-part-1-translated-into-english-in-the-original-metres	Faust [part 1]. Translated Into English in the Original Metres	Johann Wolfgang von Goethe	en	play cut at a speaker instead of an act or scene	6	1 II – MEPHISTOPHELES | 3 CITIZEN’S DAUGHTER – MEPHISTOPHELES | 4 MEPHISTOPHELES | 5 MEPHISTOPHELES – MARTHA | 6 MEPHISTOPHELES
+3	es-dec-fausto-primera-parte	Fausto: Primera parte	Johann Wolfgang von Goethe	es	play cut at a speaker instead of an act or scene	5	1 DEDICATORIA – MEFISTÓFELES | 3 CAMPESINOS BAJO LOS TILOS – MEFISTÓ | 4 MEFISTÓFELES | 5 MEFISTÓFELES – MARGARITA | 6 MARGARITA
+4	nl-dec-faust-dramatisch-dichtstuk-van-goethe-deel-1	Faust: Dramatisch dichtstuk van Goethe [deel 1]	Johann Wolfgang von Goethe	nl	play cut at a speaker instead of an act or scene	5	2 DIRECTEUR. – MEPHISTOPHELES. | 4 DE OUDE BOER. – MEPHISTOPHELES. | 6 MEPHISTOPHELES. – MARGARETA. | 7 MARGARETA. – MEPHISTOPHELES. | 8 DWAALLICHT. – MEPHISTOPHELES.
+5	fi-dec-faust-i	Faust I	Johann Wolfgang von Goethe	fi	play cut at a speaker instead of an act or scene	4	2 MOLEMMAT. Ja entäs sie? – MEFISTOFE | 3 MEFISTOFELES. No, siihen vielä pitk | 4 UROSMARAKATTI. – MARGAREETA. Se lei | 6 MOLEMMAT KÖÖRIT. – MEFISTOFELES. Hä
+6	en-dec-crime-and-punishment	Crime and Punishment	Fyodor Dostoevsky	en	letter signature as chapter title (cut at the end of a letter)	1	
+7	en-dec-history-of-tom-jones-a-foundling	History of Tom Jones, a Foundling	Henry Fielding	en	letter signature as chapter title (cut at the end of a letter)	1	
+8	en-dec-north-and-south	North and South	Elizabeth Gaskell	en	letter signature as chapter title (cut at the end of a letter)	1	
+9	en-dec-villette	Villette	Charlotte Brontë	en	letter signature as chapter title (cut at the end of a letter)	1	
+10	en-dec-the-moonstone	The Moonstone	Wilkie Collins	en	letter signature as chapter title (cut at the end of a letter)	1	
+11	en-dec-daniel-deronda	Daniel Deronda	George Eliot	en	letter signature as chapter title (cut at the end of a letter)	1	
+12	en-dec-resurrection	Resurrection	Leo Tolstoy	en	letter signature as chapter title (cut at the end of a letter)	1	
+13	en-dec-the-professor	The Professor	Charlotte Brontë	en	letter signature as chapter title (cut at the end of a letter)	1	
+14	en-dec-the-life-of-charlotte-bronte	The Life of Charlotte Brontë	Elizabeth Gaskell	en	single stanzas cut into chapters (bare number, under 40 words)	7	43 I. (24 w) | 44 II. (24 w) | 45 III. (23 w) | 46 IV. (22 w) | 47 IV. (21 w) | 48 VI. (25 w) | 49 VII. (25 w)
+15	en-dec-four-plays-of-aeschylus	Four Plays of Aeschylus	Aeschylus	en	play cut at a speaker instead of an act or scene	9	1 DRAMATIS PERSONAE – CHORUS. What ma | 2 CHORUS. Thus speak, thus act, and r | 3 DRAMATIS PERSONAE – MESSENGER. In w | 4 MESSENGER. While her men live, her  | 5 CHORUS. But we will bring a host mo
+16	en-dec-the-lyrical-dramas-of-aeschylus-translated-into-english-vers	The Lyrical Dramas of Aeschylus Translated into English Verse	Aeschylus	en	play cut at a speaker instead of an act or scene	17	1 AGAMEMNON – CHORUS. Ofttimes we sor | 2 CHORUS. I could have used thy phras | 3 CLYTEMNESTRA. 'Tis even so: for onc | 4 CHORUS. Hush! what painful voice is | 5 CHOEPHORÆ – CHORUS. But how should 
+17	en-dec-specimens-of-greek-tragedy-aeschylus-and-sophocles	Specimens of Greek Tragedy — Aeschylus and Sophocles	Aeschylus	en	play cut at a speaker instead of an act or scene	7	1 1893: Preface. – CHORUS. | 2 LINES 928-1114.: Prometheus. – MESS | 3 CHORUS. | 4 CHORUS. – MESSENGER. | 5 MESSENGER.
+18	es-dec-obras-dramaticas-de-euripides-1-de-3	Obras dramáticas de Eurípides (1 de 3)	Euripides	es	play cut at a speaker instead of an act or scene	15	1 LA SOMBRA DE POLIDORO – LA ESCLAVA | 2 LA ESCLAVA | 3 LA ESCLAVA | 4 LA NODRIZA – LA ESCLAVA | 5 LA ESCLAVA
+19	es-dec-obras-dramaticas-de-euripides-2-de-3	Obras dramáticas de Eurípides (2 de 3)	Euripides	es	play cut at a speaker instead of an act or scene	10	2 CASANDRA – MENELAO | 3 MENELAO – MÉGARA | 7 CLITEMNESTRA – LOS DIOSCUROS | 8 IFIGENIA EN ÁULIDE: Argumento – MEN | 9 MENELAO – CLITEMNESTRA
+20	es-dec-obras-dramaticas-de-euripides-3-de-3	Obras dramáticas de Eurípides (3 de 3)	Euripides	es	play cut at a speaker instead of an act or scene	13	1 Preface – ION | 2 ION – CREÚSA | 3 CREÚSA | 4 CREÚSA – MENELAO | 5 MENELAO – LA NODRIZA
+21	sv-dec-orestes	Orestes	Euripides	sv	play cut at a speaker instead of an act or scene	4	1 L. B. S. – MENELAOS. | 2 MENELAOS. | 3 MENELAOS. | 4 MENELAOS.
+22	sv-dec-helena	Helena	Euripides	sv	play cut at a speaker instead of an act or scene	3	1 Preface – MENELAOS. | 2 MENELAOS. | 3 MENELAOS.
+23	sv-dec-iphigeneia-i-aulis	Iphigeneia i Aulis	Euripides	sv	play cut at a speaker instead of an act or scene	4	1 IPHIGENEIA I AULIS – IPHIGENEIA. Må | 2 IPHIGENEIA. Hur mjcken tid du borta | 3 KLYTAIMNESTRA. | 4 IPHIGENEIA. O du moder, som mig föd
+24	hu-dec-a-trachisi-nok	A trachisi nők	Sophocles	hu	play cut at a speaker instead of an act or scene	3	1 SZEMÉLYEK. – DEJANIRA. | 2 DEJANIRA. – DAJKA. | 3 DAJKA.
+25	fr-dec-aristophane-traduction-nouvelle-tome-premier	Aristophane; Traduction nouvelle, tome premier	Aristophanes	fr	play cut at a speaker instead of an act or scene	12	1 M DCCC XCVII – LE CHOEUR. | 2 DIKÆOPOLIS. | 3 LE SERVITEUR. – DÈMOSTHÉNÈS. | 4 LE CHOEUR. – LE MARCHAND D'ANDOUILL | 6 LE SERVITEUR. – LE CHOEUR.
+26	fr-dec-aristophane-traduction-nouvelle-tome-second	Aristophane; Traduction nouvelle, tome second	Aristophanes	fr	play cut at a speaker instead of an act or scene	13	1 LES OISEAUX: (L'An 415 Avant J.-C.) | 2 LA HUPPE. – LE PRÊTRE. | 4 LE TRIBALLE. – LE PROBOULOS. | 5 LE CHOEUR DES VIEILLARDS. – LE CHOE | 7 LE CHOEUR. – MNÈSILOKHOS.
+27	es-dec-comedias-tomo-1-de-3	Comedias, tomo 1 de 3	Aristophanes	es	play cut at a speaker instead of an act or scene	8	1 LOS ACARNIENSES.: Noticia Prelimina | 2 DICEÓPOLIS. | 4 DEMÓSTENES. – CORO. | 5 CORO. – CLEÓN. | 6 CLEÓN. – CORO.
+28	en-dec-what-is-art	What Is Art?	Leo Tolstoy	en	single stanzas cut into chapters (bare number, under 40 words)	7	28 1. (25 w) | 29 2. (23 w) | 30 3. (24 w) | 31 4. (24 w) | 32 1. (27 w) | 33 2. (28 w) | 34 3. (28 w)
+29	en-dec-the-kingdom-of-god-is-within-you-what-is-art	The Kingdom of God is Within You; What is Art?	Leo Tolstoy	en	single stanzas cut into chapters (bare number, under 40 words)	7	50 1 (25 w) | 51 2 (23 w) | 52 3 (24 w) | 53 4 (24 w) | 54 1 (27 w) | 55 2 (27 w) | 56 3 (28 w)
+30	en-dec-kants-prolegomena-to-any-future-metaphysics	Kant's Prolegomena to Any Future Metaphysics	Immanuel Kant	en	single stanzas cut into chapters (bare number, under 40 words)	3	7 1. (22 w) | 8 2. (20 w) | 9 3. (18 w)
+31	eo-dec-ifigenio-en-taurido	Ifigenio en Taŭrido	Johann Wolfgang von Goethe	eo	play cut at a speaker instead of an act or scene	3	1 IFIGENIO EN TAŬRIDO – IFIGENIO. | 2 IFIGENIO. | 3 IFIGENIO.
+32	de-dec-verstand-schafft-leiden-schauspiel-in-vier-akten	Verstand schafft Leiden: Schauspiel in vier Akten	Alexander Griboyedov	de	play cut at a speaker instead of an act or scene	4	1 Preface – LISETTE. | 3 DIENER. – MOLTSCHÁLIN. | 5 MADAME CHLESTOW. – DIE ALTE GRÄFIN. | 7 LISETTE.
+33	fi-dec-pimeyden-valta-eli-kun-kynsi-on-kiinni-niin-on-koko-lintu-hu	Pimeyden valta eli Kun kynsi on kiinni, niin on koko lintu hukassa: 5-näytöksinen näytelmä	Leo Tolstoy	fi	play cut at a speaker instead of an act or scene	3	4 XV KOHTAUS. – II KOHTAUS. | 5 III KOHTAUS. – I KOHTAUS. | 6 II KOHTAUS. – III KOHTAUS.
+34	en-dec-a-pair-of-blue-eyes	A pair of blue eyes	Thomas Hardy	en	letter signature as chapter title (cut at the end of a letter)	1	
+35	en-dec-plain-tales-from-the-hills	Plain Tales from the Hills	Rudyard Kipling	en	letter signature as chapter title (cut at the end of a letter)	1	
+36	en-dec-jos-boys	Jo's Boys	Louisa May Alcott	en	letter signature as chapter title (cut at the end of a letter)	1	
+37	en-dec-ruth	Ruth	Elizabeth Gaskell	en	letter signature as chapter title (cut at the end of a letter)	1	
+38	en-dec-the-food-of-the-gods-and-how-it-came-to-earth	The Food of the Gods and How It Came to Earth	H. G. Wells	en	letter signature as chapter title (cut at the end of a letter)	1	
+39	en-dec-memories-of-my-life	Memories of my life	Francis Galton	en	letter signature as chapter title (cut at the end of a letter)	1	
+40	en-dec-the-condition-of-the-working-class-in-england-in-1844	The Condition of the Working-Class in England in 1844	Friedrich Engels	en	letter signature as chapter title (cut at the end of a letter)	1	
+41	en-dec-an-old-mans-love	An Old Man's Love	Anthony Trollope	en	letter signature as chapter title (cut at the end of a letter)	1	
+42	en-dec-beautiful-joe	Beautiful Joe	Marshall Saunders	en	letter signature as chapter title (cut at the end of a letter)	1	
+43	en-dec-works-of-john-bunyan	Works of John Bunyan	John Bunyan	en	single stanzas cut into chapters (bare number, under 40 words)	3	491 1. (33 w) | 492 2. (35 w) | 493 3. (28 w)
+44	en-dec-proserpine-and-midas	Proserpine and Midas	Mary Shelley	en	play cut at a speaker instead of an act or scene	6	3 INO. Nor fear that I shall loiter i | 5 INO. My eyes were blind with tears. | 8 MIDAS. My name is Midas— | 9 MIDAS. You lie, & yet I care not— | 10 MIDAS. Bacchus, divine, how shall I
+45	fr-dec-gabriel	Gabriel	George Sand	fr	play cut at a speaker instead of an act or scene	6	5 MENRIQUE. – MARC. | 6 MARC. | 7 MARC, GABRIELLE. – MARC. | 8 CINQUIÈME PARTIE. – LE PRÉCEPTEUR. | 9 LE PRÉCEPTEUR.
+46	fr-dec-aldo-le-rimeur	Aldo le rimeur	George Sand	fr	play cut at a speaker instead of an act or scene	2	2 MEG. – LA REINE. | 3 LA REINE.
+47	fr-dec-la-coupe-lupo-liverani-le-toast-garnier-le-contrebandier-la	La Coupe; Lupo Liverani; Le Toast; Garnier; Le Contrebandier; La Rêverie à Paris	George Sand	fr	play cut at a speaker instead of an act or scene	3	5 DRAME EN TROIS ACTES: Préface – LUP | 6 LUPO. | 7 LUPO. – LE BERGER.
+48	fr-dec-pauvre-blaise	Pauvre Blaise	Comtesse de Ségur	fr	play cut at a speaker instead of an act or scene	5	6 LE CERF-VOLANT – LE COMTE | 7 LE COMTE | 8 LE COMTE | 9 LE COMTE | 10 LA COMTESSE
+49	fr-dec-jean-qui-grogne-et-jean-qui-rit	Jean qui grogne et Jean qui rit	Comtesse de Ségur	fr	play cut at a speaker instead of an act or scene	5	1 Preface – L'ÉTRANGER. | 4 LA PETITE. – M. ABEL. | 6 M. PONTOIS. – M. ABEL. | 7 M. ABEL. | 11 XXVI: Emplettes De Kersac – M. ABEL
+50	fr-dec-francois-le-bossu	François le Bossu	Comtesse de Ségur	fr	play cut at a speaker instead of an act or scene	10	1 COMTESSE DE SÉGUR: François Le Boss | 3 MADAME DE GUILBERT – M. DE NANCÉ | 4 M. DE NANCÉ – CHRISTINE | 5 MAURICE – M. DE NANCÉ | 6 CHRISTINE – M. DE NANCÉ
+51	en-dec-anathema-a-tragedy-in-seven-scenes	Anathema: A Tragedy in Seven Scenes	Leonid Andreyev	en	play cut at a speaker instead of an act or scene	4	2 ACT ONE – DAVID. | 3 DANCING-MASTER. – DAVID. | 4 DAVID. | 5 DAVID.
+52	en-dec-the-waltz-of-the-dogs	The waltz of the dogs	Leonid Andreyev	en	play cut at a speaker instead of an act or scene	3	2 CARL | 3 ACT III – CARL | 4 CARL
+53	en-dec-the-sorrows-of-belgium-a-play-in-six-scenes	The Sorrows of Belgium: A Play in Six Scenes	Leonid Andreyev	en	play cut at a speaker instead of an act or scene	3	1 LEONID ANDREYEV: Author Of "Anathem | 2 MAURICE | 4 VON STEIN – MAURICE
+54	en-dec-theocritus-translated-into-english-verse	Theocritus, translated into English Verse	Theocritus	en	play cut at a speaker instead of an act or scene	2	1 PREFACE. – CORYDON. --And by these  | 2 CORYDON. They're poor enough, I gra
+55	en-dec-the-botanic-garden	The Botanic Garden.	Erasmus Darwin	en	single stanzas cut into chapters (bare number, under 40 words)	3	8 I. (26 w) | 9 II. (25 w) | 10 III. (25 w)
+56	en-dec-the-hymn	The Hymn	Arthur Edwin Gregory	en	single stanzas cut into chapters (bare number, under 40 words)	4	28 1 (22 w) | 29 2 (23 w) | 30 3 (21 w) | 31 4 (23 w)
+57	en-dec-a-romance-of-two-worlds-a-novel	A Romance of Two Worlds: A Novel	Marie Corelli	en	letter signature as chapter title (cut at the end of a letter)	1	
+58	en-dec-a-trip-to-venus-a-novel	A Trip to Venus: A Novel	John Munro	en	letter signature as chapter title (cut at the end of a letter)	1	
+59	en-dec-ancient-faiths-and-modern	Ancient Faiths And Modern	Thomas Inman	en	letter signature as chapter title (cut at the end of a letter)	1	
+60	en-dec-annie-besant-an-autobiography	Annie Besant: An Autobiography	Annie Besant	en	letter signature as chapter title (cut at the end of a letter)	1	
+61	en-dec-antonia	Antonia	George Sand	en	letter signature as chapter title (cut at the end of a letter)	1	
+62	en-dec-ariadne-in-mantua-a-romance-in-five-acts	Ariadne in Mantua: A Romance in Five Acts	Vernon Lee	en	play cut at a speaker instead of an act or scene	2	2 DUKE – DIEGO | 3 DIEGO – DUKE
+63	en-dec-autobiographical-sketches	Autobiographical Sketches	Annie Besant	en	letter signature as chapter title (cut at the end of a letter)	1	
+64	en-dec-borgia-a-period-play	Borgia: A Period Play	Michael Field	en	play cut at a speaker instead of an act or scene	6	1 Preface – CARDINAL SEGOVIA. | 2 CARDINAL SEGOVIA. – LUCREZIA. | 3 CESARE. – MICHELOTTO. | 4 CESARE. – LUCREZIA. | 5 LUCREZIA. – MACCHIAVELLI.
+65	en-dec-boy-a-sketch	Boy: A Sketch	Marie Corelli	en	letter signature as chapter title (cut at the end of a letter)	1	
+66	en-dec-church-reform	Church Reform	Richard Carlile	en	letter signature as chapter title (cut at the end of a letter)	1	
+67	en-dec-circe	Circe	Isaac Flagg	en	play cut at a speaker instead of an act or scene	5	1 CIRCE – XENIAS | 2 XENIAS – CIRCE | 3 CIRCE – XENIAS | 4 CIRCE | 5 CIRCE – MERCURY
+68	en-dec-confessions-of-an-inquiring-spirit-and-some-miscellaneous-pi	Confessions of an Inquiring Spirit and Some Miscellaneous Pieces	Samuel Taylor Coleridge	en	letter signature as chapter title (cut at the end of a letter)	1	
+69	en-dec-csars-column-a-story-of-the-twentieth-century	Cæsar's Column: A Story of the Twentieth Century	Ignatius Donnelly	en	letter signature as chapter title (cut at the end of a letter)	1	
+70	en-dec-dialogues-on-the-supersensual-life	Dialogues on the Supersensual Life	Jakob Böhme	en	play cut at a speaker instead of an act or scene	5	1 1 – DISCIPLE | 2 MASTER | 3 DISCIPLE – MASTER | 4 DIALOGUE III – MASTER | 5 MASTER
+71	en-dec-experiments-and-considerations-touching-colours	Experiments and Considerations Touching Colours	Robert Boyle	en	letter signature as chapter title (cut at the end of a letter)	1	
+72	en-dec-fairy-legends-and-traditions-of-the-south-of-ireland	Fairy Legends and Traditions of the South of Ireland	Thomas Crofton Croker	en	letter signature as chapter title (cut at the end of a letter)	1	
+73	en-dec-first-love-and-other-stories	First love, and other stories	Ivan Turgenev	en	letter signature as chapter title (cut at the end of a letter)	1	
+74	en-dec-gladiator	Gladiator	Philip Wylie	en	letter signature as chapter title (cut at the end of a letter)	1	
+75	en-dec-gold-of-the-gods	Gold of the Gods	Arthur B. Reeve	en	letter signature as chapter title (cut at the end of a letter)	1	
+76	en-dec-gone-fishing	Gone Fishing	James H. Schmitz	en	letter signature as chapter title (cut at the end of a letter)	1	
+77	en-dec-in-the-name-of-time	In the name of Time	Michael Field	en	letter signature as chapter title (cut at the end of a letter)	1	
+78	en-dec-in-the-name-of-time	In the name of Time	Michael Field	en	play cut at a speaker instead of an act or scene	3	2 DAMIANI. – MARCOMIR. | 3 CARLOMAN. | 4 CARLOMAN.
+79	en-dec-innocent-her-fancy-and-his-fact	Innocent : her fancy and his fact	Marie Corelli	en	letter signature as chapter title (cut at the end of a letter)	1	
+80	en-dec-lay-sermons-addresses-and-reviews	Lay Sermons, Addresses and Reviews	Thomas Henry Huxley	en	letter signature as chapter title (cut at the end of a letter)	1	
+81	en-dec-lays-and-legends-of-the-english-lake-country	Lays and Legends of the English Lake Country	John Pagen White	en	letter signature as chapter title (cut at the end of a letter)	1	
+82	en-dec-life-and-public-services-of-martin-r-delany	Life and Public Services of Martin R. Delany	Frances Rollin Whipper	en	letter signature as chapter title (cut at the end of a letter)	1	
+83	en-dec-lives-and-exploits-of-the-most-noted-highwaymen-robbers-and	Lives and exploits of the most noted highwaymen, robbers and murderers of all nations	Charles Whitehead	en	letter signature as chapter title (cut at the end of a letter)	1	
+84	en-dec-new-witnesses-for-god	New Witnesses for God	Brigham Henry Roberts	en	letter signature as chapter title (cut at the end of a letter)	1	
+85	en-dec-passages-from-the-life-of-a-philosopher	Passages from the Life of a Philosopher	Charles Babbage	en	letter signature as chapter title (cut at the end of a letter)	1	
+86	en-dec-people-minus-x	People Minus X	Raymond Z. Gallun	en	letter signature as chapter title (cut at the end of a letter)	1	
+87	en-dec-reflections-on-the-decline-of-science-in-england-and-on-some	Reflections on the Decline of Science in England, and on Some of Its Causes	Charles Babbage	en	letter signature as chapter title (cut at the end of a letter)	1	
+88	en-dec-robert-orange	Robert Orange	John Oliver Hobbes	en	letter signature as chapter title (cut at the end of a letter)	1	
+89	en-dec-rudin-a-novel	Rudin: A Novel	Ivan Turgenev	en	letter signature as chapter title (cut at the end of a letter)	1	
+90	en-dec-sound	Sound	John Tyndall	en	letter signature as chapter title (cut at the end of a letter)	1	
+91	en-dec-the-exiles-of-florida	The Exiles of Florida	Joshua Reed Giddings	en	letter signature as chapter title (cut at the end of a letter)	1	
+92	en-dec-the-gateless-barrier	The Gateless Barrier	Lucas Malet	en	letter signature as chapter title (cut at the end of a letter)	1	
+93	en-dec-the-kings-men-a-tale-of-to-morrow	The King's Men: A Tale of To-morrow	Robert Grant	en	letter signature as chapter title (cut at the end of a letter)	1	
+94	en-dec-the-man-who-ended-war	The Man Who Ended War	Hollis Godfrey	en	letter signature as chapter title (cut at the end of a letter)	1	
+95	en-dec-the-massarenes	The Massarenes	Ouida	en	letter signature as chapter title (cut at the end of a letter)	1	
+96	en-dec-the-myths-of-the-north-american-indians	The Myths of the North American Indians	Lewis Spence	en	single stanzas cut into chapters (bare number, under 40 words)	4	5 I (35 w) | 6 II (22 w) | 7 III (34 w) | 8 IV (28 w)
+97	en-dec-the-rejuvenation-of-miss-semaphore-a-farcical-novel	The Rejuvenation of Miss Semaphore: A Farcical Novel	Charlotte O'Conor Eccles	en	letter signature as chapter title (cut at the end of a letter)	1	
+98	en-dec-the-sentinel-stars	The sentinel stars	Louis Charbonneau	en	letter signature as chapter title (cut at the end of a letter)	1	
+99	en-dec-the-soul-of-lilith	The soul of Lilith	Marie Corelli	en	letter signature as chapter title (cut at the end of a letter)	1	
+100	en-dec-the-woman-who-vowed-the-demetrian	The Woman Who Vowed (The Demetrian)	Ellison Harding	en	letter signature as chapter title (cut at the end of a letter)	1	
+101	en-dec-the-yellow-danger	The yellow danger	M. P. Shiel	en	letter signature as chapter title (cut at the end of a letter)	1	
+102	en-dec-there-is-confusion	There is confusion	Jessie Redmon Fauset	en	letter signature as chapter title (cut at the end of a letter)	1	
+103	en-dec-through-russia	Through Russia	Maxim Gorky	en	letter signature as chapter title (cut at the end of a letter)	1	
+104	en-dec-where-the-battle-was-fought	Where the battle was fought	Charles Egbert Craddock	en	letter signature as chapter title (cut at the end of a letter)	1	
+105	en-dec-wonderful-adventures-of-mrs-seacole-in-many-lands	Wonderful Adventures of Mrs. Seacole in Many Lands	Mary Seacole	en	letter signature as chapter title (cut at the end of a letter)	1	
+106	fr-dec-dante-et-goethe-dialogues	Dante et Goethe : dialogues	Daniel Stern	fr	play cut at a speaker instead of an act or scene	20	1 M DCCC LXVI: À Cosima – DIOTIME. | 2 DIOTIME. | 3 DIOTIME. – VIVIANE. | 4 DIOTIME. – MARCEL. | 5 DIOTIME. – MARCEL.
+107	fr-dec-isidora	Isidora	George Sand	fr	letter signature as chapter title (cut at the end of a letter)	1	
+108	fr-dec-leone-leoni	Leone Leoni	George Sand	fr	letter signature as chapter title (cut at the end of a letter)	1	
+109	fr-dec-les-enfants-des-tuileries	Les Enfants des Tuileries	Olga de Pitray	fr	play cut at a speaker instead of an act or scene	7	1 MME LA VICOMTESSE DE PITRAY NÉE DE  | 2 MADEMOISELLE HEIGER. – IRÈNE. | 3 IRÈNE. | 6 LE GARÇON. – M. DE MORVILLE. | 7 MANIÈRES DIFFÉRENTES DE RECEVOIR DE
+110	fr-dec-les-possedes	Les possédés	Fyodor Dostoevsky	fr	letter signature as chapter title (cut at the end of a letter)	1	
+111	fr-dec-valvedre	Valvèdre	George Sand	fr	letter signature as chapter title (cut at the end of a letter)	1	
+112	fr-the-capitan	Le Capitan	Michel Zévaco	fr	letter signature as chapter title (cut at the end of a letter)	1	
