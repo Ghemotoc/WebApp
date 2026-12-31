@@ -33,6 +33,7 @@ import {
   withSearchFields,
 } from '../src/lib/searchWords';
 import { languageNamesIn } from '../src/lib/language-names';
+import { isRestingLandingPage } from '../src/lib/restingPages';
 import { wholeNumberWords } from '../src/lib/whole-number';
 import { fallbackPlace, pathAtPlace } from '../src/lib/websitePlace';
 import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages';
@@ -303,8 +304,10 @@ async function landingLinks(host: LlmsHost): Promise<LlmsLink[]> {
   try {
     const slugs = await host.callFunction('llms_landing_slugs', {});
     if (!Array.isArray(slugs)) return [];
+    // A page that rests leads to the home page, so it isn't listed (S1-E20-19).
+    const listed = slugs.filter((slug: unknown) => !isRestingLandingPage(String(slug)));
     const pages = await Promise.all(
-      slugs.map(async (slug: unknown) => {
+      listed.map(async (slug: unknown) => {
         const page = (await host.callFunction('landing_page', { page_slug: slug })) as {
           content?: Record<string, unknown>;
         } | null;
