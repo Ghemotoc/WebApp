@@ -5,12 +5,15 @@
  * app). Both are the phone's real browser, so the camera belongs to Didit's page and the app
  * itself never asks for it.
  *
- * Afterwards the website sends the browser to tech.ghemotoc.app://age-check. The app takes that
- * only as "ask the database now" and reads nothing else in it (Quinn, 23 Dec 2026).
+ * Afterwards the browser goes to our website's /age-check/app-return, which a phone that checks our
+ * addresses opens in the app (S1-E16-12), and which otherwise sends it on to
+ * tech.ghemotoc.app://age-check. The app takes both only as "ask the database now" and reads nothing else in it (Quinn, 23 Dec 2026).
  */
 package tech.ghemotoc.ui.platform
 
 import androidx.compose.runtime.Composable
+import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.data.COMPANY_RETURN_SCHEME
 
 /**
  * What happens to the page.
@@ -21,7 +24,16 @@ import androidx.compose.runtime.Composable
 class AgeCheckPageEvents(val onOpened: () -> Unit, val onClosed: () -> Unit, val onFailed: () -> Unit)
 
 /** The last part of the address that brings a member back from the check. */
-const val AGE_CHECK_RETURN_HOST: String = "age-check"
+private const val AGE_CHECK_RETURN_HOST = "age-check"
+
+/** The website's page after the check; ageCheckReturnPath in src/config/appSigning.ts is the same. */
+private const val CHECKED_AGE_CHECK_RETURN = "${GhemotocBrand.siteUrl}/age-check/app-return"
+
+/** Whether [address], which opened the app, says "the member is back from the age check". */
+fun isAgeCheckReturn(address: String): Boolean {
+    val place = address.substringBefore('#').substringBefore('?').trimEnd('/')
+    return place == "$COMPANY_RETURN_SCHEME://$AGE_CHECK_RETURN_HOST" || place == CHECKED_AGE_CHECK_RETURN
+}
 
 /**
  * Opens [address] once each time it changes. Draws nothing.

@@ -21,6 +21,8 @@ import tech.ghemotoc.ui.certificates.CertificateScreen
 import tech.ghemotoc.ui.certificates.CertificatesScreen
 import tech.ghemotoc.ui.classes.ClassStoriesScreen
 import tech.ghemotoc.ui.classes.JoinClassScreen
+import tech.ghemotoc.ui.comments.CommentedChapter
+import tech.ghemotoc.ui.comments.CommentsScreen
 import tech.ghemotoc.ui.forums.ForumScreen
 import tech.ghemotoc.ui.forums.ForumSearchScreen
 import tech.ghemotoc.ui.forums.ThreadScreen
@@ -81,6 +83,8 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.Story -> StoryScreen(route.storySlug, modifier)
         is AppRoute.StoryContents -> ContentsScreen(route.storySlug, modifier)
         is AppRoute.Chapter -> ReaderScreen(route.storySlug, route.chapterCode, modifier)
+        is AppRoute.ChapterComments ->
+            CommentsScreen(CommentedChapter(route.storySlug, route.chapterCode), route.commentId, modifier)
         is AppRoute.Writer -> WriterScreen(route.handle, modifier)
         is AppRoute.WriterShelves -> WriterShelvesScreen(route.handle, modifier)
         is AppRoute.StoryList -> StoryListScreen(route.kind, route.listKey, route.language, modifier)

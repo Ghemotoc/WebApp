@@ -10,5 +10,8 @@
   "placeInBook": "{{number}} de {{total}}",
   "recipeDone": "Receita lida",
   "guideDone": "Guia lido",
-  "cookView": "Modo cozinha"
+  "cookView": "Modo cozinha",
+  "moreForComment": "Mais opções para o comentário de {{name}}",
+  "note": "Nota",
+  "selectedText": "Texto selecionado"
 }

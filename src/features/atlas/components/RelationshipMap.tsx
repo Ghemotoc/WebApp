@@ -6,16 +6,19 @@
  *   off hides its lines here and its rows in the list under the map, so the switches are held by
  *   the page (hiddenCategories) and shared with the list.
  * - The map: characters with at least one relationship, placed by family and circle
- *   (lib/relationshipMap.ts), in a tinted box that scrolls sideways inside its own focusable region
- *   on tablets and phones, so the page itself never does. The protagonist wears the focus ring.
+ *   (lib/relationshipMap.ts), in a tinted box that scrolls sideways while the map is wider than it,
+ *   with Previous and Next above it, so the page itself never does. The protagonist wears the
+ *   focus ring.
  * - The key under it: the line styles in words, and that the same relationships are listed below.
  * - "Category colours" (the writer's map only), where the writer picks each category's colour.
  * - The rest of the cast, "Not on the map yet".
  * Every card is a real link to the character's sheet (or, on a readers' page, their public page
  * while Characters is public). The drawing is hidden from screen readers: the list says it all.
  * Who uses it: ConnectionsPage and PublicConnections. What it calls: the layout helpers,
- * MapLines, MapCards, MapCategorySwitches and CategoryColoursFold.
+ * WideDrawing, MapLines, MapCards, MapCategorySwitches and CategoryColoursFold.
  */
+import { useRef } from 'react';
+
 import type { StoryCast } from '../api/characters';
 import type { RelationshipWords } from '../hooks/useRelationshipWords';
 import {
@@ -30,6 +33,7 @@ import { CategoryColoursFold } from './CategoryColoursFold';
 import { MapCards } from './MapCards';
 import { MapCategorySwitches } from './MapCategorySwitches';
 import { MapLines } from './MapLines';
+import { WideDrawing } from './WideDrawing';
 
 /** What the map needs. */
 export interface RelationshipMapProps {
@@ -68,6 +72,7 @@ export function RelationshipMap({
   onPickColour,
 }: RelationshipMapProps) {
   const { t } = useAtlasTranslation();
+  const regionRef = useRef<HTMLDivElement>(null);
   // Step 1: who is on the map (every relationship decides it, so cards don't come and go with the
   // switches) and the lines whose category is switched on.
   const { onMap, offMap } = splitMapCast(
@@ -88,23 +93,23 @@ export function RelationshipMap({
         colours={colours}
       />
       {onMap.length === 0 && <p className="m-0 text-ink-muted">{t('connections.map.none')}</p>}
-      {/* Step 2: the map scrolls sideways inside its own region, which can be focused and
-          scrolled by keyboard, with no scrollbar showing (Robert, 23 Nov 2026). The drawing has its
-          own room round the edge (margin in relationshipMap.ts), so the box adds none, and four
-          characters a row fit on a laptop (S1-E11-103). */}
+      {/* Step 2: the map scrolls sideways inside its own box, with Previous and Next above it while
+          it is wider than the box (WideDrawing). The drawing has its own room round the edge (margin
+          in relationshipMap.ts), so the box adds none, and four characters a row fit on a laptop
+          (S1-E11-103). */}
       {onMap.length > 0 && (
-        <div
-          role="region"
-          aria-label={t('connections.map.region')}
-          tabIndex={0}
-          className="max-w-full overflow-x-auto rounded-card bg-surface-solid"
-          data-testid="atlas-relationship-map"
+        <WideDrawing
+          regionRef={regionRef}
+          label={t('connections.map.region')}
+          name={t('readers.areas.names.relationship_map')}
+          drawingWidth={layout.width}
+          testId="atlas-relationship-map"
         >
           <div className="relative" style={{ width: layout.width, height: layout.height }}>
             <MapLines layout={layout} colours={colours} />
             <MapCards addressOf={addressOf} cast={cast} nodes={layout.nodes} />
           </div>
-        </div>
+        </WideDrawing>
       )}
       <p className="m-0 max-w-none type-meta text-ink-muted">
         {t(onPickColour === undefined ? 'connections.map.readerKey' : 'connections.map.key')}

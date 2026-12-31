@@ -88,6 +88,12 @@ describe('the answers the server sends along', () => {
       '{"page_slug":"about"}',
     );
     expect(data?.visitors[landing]).toEqual(['</script>']);
+    // About us ends with its live numbers, so they come with the page too (S1-E5-15).
+    const numbers = startRequestKey(
+      'https://database.example/rest/v1/rpc/about_page_numbers',
+      '{}',
+    );
+    expect(data?.visitors[numbers]).toEqual(['</script>']);
     expect(data?.country?.country).toBe('RO');
     for (const [, options] of database.mock.calls) {
       const headers = new Headers(options?.headers);

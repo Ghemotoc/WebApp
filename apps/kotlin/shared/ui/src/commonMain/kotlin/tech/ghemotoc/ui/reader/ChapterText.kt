@@ -30,9 +30,9 @@ private const val SMALL_HEADING = 1.05f
 
 /** Any part of a chapter, with its ordinary look. @param chapter holds its pictures and cards; null for a guide, which has none. */
 @Composable
-fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer?, look: TextLook) {
+fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer?, look: TextLook, marks: TextMarks = NoMarks) {
     when (part) {
-        is ChapterPart.Paragraph -> RunsText(part.runs, look, Modifier.fillMaxWidth())
+        is ChapterPart.Paragraph -> RunsText(part.runs, look, marks.modifier.fillMaxWidth(), marks = marks)
         is ChapterPart.Heading -> HeadingInText(part, look)
         is ChapterPart.Quote -> PartColumn(part.parts, chapter, look, Modifier.padding(start = GhemotocSpace.quoteIndent))
         is ChapterPart.ItemList -> ItemListView(part, chapter, look)

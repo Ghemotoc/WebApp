@@ -25,6 +25,11 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.comments.CommentCounter
+import tech.ghemotoc.ui.comments.CommentRepository
+import tech.ghemotoc.ui.comments.CommentedChapter
+import tech.ghemotoc.ui.notes.NoteCounter
+import tech.ghemotoc.ui.passage.PassageSharing
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.story.GateQuestion
 import tech.ghemotoc.ui.story.GateStep
@@ -190,4 +195,17 @@ class ReaderViewModel(backend: GhemotocBackend, address: ReaderAddress) : ViewMo
         gates = StoryPageRepository(backend.calls, VisitAnswers.current),
         readChapters = ReadChapters.shared,
     )
+
+    /** The number on the chip at the chapter's end. */
+    val comments = CommentCounter(
+        viewModelScope,
+        CommentRepository(backend.calls),
+        CommentedChapter(address.storySlug, address.chapterCode),
+    )
+
+    /** The numbers beside the paragraphs. */
+    val notes = NoteCounter(viewModelScope, backend.calls, CommentedChapter(address.storySlug, address.chapterCode))
+
+    /** Whether the chapter's passages may be shared, and the links to them. */
+    val sharing = PassageSharing(viewModelScope, backend.calls, CommentedChapter(address.storySlug, address.chapterCode))
 }

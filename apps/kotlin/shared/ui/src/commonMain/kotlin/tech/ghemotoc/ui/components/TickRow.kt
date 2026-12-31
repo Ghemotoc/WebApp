@@ -34,9 +34,17 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  *
  * @param line a small line under the words, or null.
  * @param style of the words; its color shows while the line isn't ticked.
+ * @param fadesWhenTicked true where a tick means done, false where it means chosen.
  */
 @Composable
-internal fun TickRow(words: AnnotatedString, isTicked: Boolean, onTick: (Boolean) -> Unit, style: TextStyle, line: String? = null) {
+internal fun TickRow(
+    words: AnnotatedString,
+    isTicked: Boolean,
+    onTick: (Boolean) -> Unit,
+    style: TextStyle,
+    line: String? = null,
+    fadesWhenTicked: Boolean = true,
+) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -48,7 +56,7 @@ internal fun TickRow(words: AnnotatedString, isTicked: Boolean, onTick: (Boolean
     ) {
         Checkbox(checked = isTicked, onCheckedChange = null)
         Column(Modifier.weight(1f)) {
-            Text(words, style = if (isTicked) style.copy(color = GhemotocTokens.colors.meta) else style)
+            Text(words, style = if (isTicked && fadesWhenTicked) style.copy(color = GhemotocTokens.colors.meta) else style)
             if (line != null) Text(line, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
         }
     }

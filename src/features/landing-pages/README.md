@@ -83,3 +83,7 @@ The About us page (ABOUT-3) has its own block kinds, drawn by `components/about/
 line formats are read by `lib/aboutLines.ts` and checked again by `landing_about_problems()`.
 Its journey moves with `hooks/useJourneyGlide.ts` and `hooks/useJourneyStops.ts`, and
 `lib/arrangeCoverWall.ts` keeps covers of one colour apart in the hero (ABOUT-5).
+- `components/about/AboutNumbers.tsx` (with `AboutCountries.tsx` and `CountingNumber.tsx`),
+  `hooks/useAboutNumbers.ts` and `api/aboutNumbers.ts`: the live numbers, the last section of
+  `/c/about` (S1-E5-15). It isn't a staff block: `LandingPageScreen` adds it, and the totals come
+  from `about_page_numbers()`, which a job counts every 10 minutes. No numbers, no section.
