@@ -16,7 +16,7 @@
     <string name="appAtlas__characterHint">Cititorii văd personajul cât timp Personaje, harta sau arborele sunt publice.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Actul %1$s. %2$s</string>
-    <string name="appAtlas__limit">O poveste nu poate avea mai multe pe planul Free.</string>
+    <string name="appAtlas__limit">O poveste nu poate avea mai multe pe planul Gratuit.</string>
     <string name="appAtlas__person">Persoană</string>
     <string name="appAtlas__titleMissing">Dă un titlu.</string>
     <string name="appAtlas__noText">Încă fără text.</string>

@@ -18,7 +18,7 @@
   "deleteEvent": "Slette «{{title}}»? Det kan ikke angres.",
   "characterHint": "Leserne ser karakteren så lenge Karakterer, kartet eller slektstreet er offentlig.",
   "actHeading": "Akt {{number}}. {{name}}",
-  "limit": "En fortelling har ikke plass til mer i Free.",
+  "limit": "En fortelling har ikke plass til mer i abonnementet Gratis.",
   "person": "Person",
   "titleMissing": "Gi siden en tittel.",
   "noText": "Ingen tekst ennå.",

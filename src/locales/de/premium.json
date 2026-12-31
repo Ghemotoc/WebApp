@@ -23,6 +23,10 @@
       "invite_link": "Mitglied über eine Einladung · bis {{date}}",
       "early_member": "Für alle, die bis zum 31. Januar 2027 Mitglied werden · bis {{date}}"
     },
+    "whyUntilPlansOpen": {
+      "invite_link": "Mitglied über eine Einladung · beginnt, sobald die Tarife starten",
+      "early_member": "Mitglied geworden bis zum 31. Januar 2027 · beginnt, sobald die Tarife starten"
+    },
     "openToAll": "Bis Zahlungen beginnen, ist jede Premium-Funktion für alle kostenlos.",
     "compareTitle": "Tarife vergleichen",
     "compareHint": "Kostenlos, Pro und Premium, jeweils zum Lesen, zum Schreiben oder für beides",

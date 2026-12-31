@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">S’inscrire · %1$s</string>
     <string name="auth__signUp__heading">S’inscrire gratuitement</string>
-    <string name="auth__signUp__earlyMemberOffer">Inscris-toi au plus tard le 31 janvier 2027 : Pro gratuit pendant 12 mois.</string>
+    <string name="auth__signUp__earlyMemberOffer">Inscris-toi au plus tard le 31 janvier 2027 : Pro gratuit pendant 12 mois dès l’ouverture des formules.</string>
     <string name="auth__signUp__subheading">Un seul compte pour lire et écrire. Cela prend une minute.</string>
     <string name="auth__signUp__formLabel">S’inscrire par e-mail</string>
     <string name="auth__signUp__email__label">E-mail</string>
@@ -105,7 +105,7 @@
     <string name="auth__invite__checking">Vérification de l’invitation…</string>
     <string name="auth__invite__accepted">Invitation acceptée</string>
     <!-- %1 = code -->
-    <string name="auth__invite__acceptedPro">Elle t’offre Pro gratuit pendant 24 mois. Code %1$s.</string>
+    <string name="auth__invite__acceptedPro">Elle t’offre Pro gratuit pendant 24 mois dès l’ouverture des formules. Code %1$s.</string>
     <string name="auth__invite__ended">Cette invitation a pris fin. Demandes-en une nouvelle.</string>
     <string name="auth__invite__unknown">Ce code n’existe pas. Vérifie-le et réessaie.</string>
     <string name="auth__invite__unreachable">Impossible de vérifier l’invitation. Réessaie.</string>

@@ -25,6 +25,8 @@
     <string name="premium__plan__why__invite_link">Inscription avec une invitation · jusqu’au %1$s</string>
     <!-- %1 = date -->
     <string name="premium__plan__why__early_member">Pour toute inscription jusqu’au 31 janvier 2027 inclus · jusqu’au %1$s</string>
+    <string name="premium__plan__whyUntilPlansOpen__invite_link">Inscription avec une invitation · commence à l’ouverture des formules</string>
+    <string name="premium__plan__whyUntilPlansOpen__early_member">Inscription au plus tard le 31 janvier 2027 · commence à l’ouverture des formules</string>
     <string name="premium__plan__openToAll">Toutes les fonctions Premium sont gratuites pour tout le monde jusqu’au début des paiements.</string>
     <string name="premium__plan__compareTitle">Comparer les formules</string>
     <string name="premium__plan__compareHint">Gratuit, Pro et Premium, chacune pour lire, pour écrire ou pour les deux</string>

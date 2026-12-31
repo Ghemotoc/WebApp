@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**Versión 1.4, 24 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.5, 31 de diciembre de 2026. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 
@@ -49,7 +49,7 @@ Lo que nos das tú:
 - Tu cuenta: tu correo electrónico, tu contraseña y tu fecha de nacimiento. Guardamos la contraseña en una forma ilegible que nadie puede leer, ni siquiera nosotros. Nunca te pedimos tu nombre legal.
 - Pro, si lo tienes gratis: por qué lo recibiste y la fecha en que termina. El motivo es un enlace de invitación o haberte registrado a más tardar el 31 de enero de 2027. Nadie más en ghemotoc lo ve.
 - Tu perfil: tu nombre de usuario, y tu seudónimo y tu biografía si los agregas. Guardamos el avatar dibujado que creas como una lista de las opciones que elegiste. Nunca es una foto, y no se sube nada.
-- Tu configuración: el idioma de la interfaz y el aspecto que tiene el sitio para ti (tema, claro o noche, temas de temporada activados o no). También guardamos las categorías y etiquetas que te gustan, y tu provincia o región si eliges una.
+- Tu configuración: el idioma de la interfaz y el aspecto que tiene el sitio para ti (tema, claro o noche). También guardamos las categorías y etiquetas que te gustan, y tu provincia o región si eliges una.
 - Tu mes de cumpleaños, si agregas uno: solo el mes, nunca el día ni el año. Solo lo ves tú, y lo usamos solo para desearte un feliz mes de cumpleaños. Puedes quitarlo en Configuración en cualquier momento.
 - Lo que creas: historias, capítulos, borradores, comentarios, mensajes en los foros, mensajes privados, imágenes y dibujos. También las clasificaciones y los avisos que pones a tus historias.
 - Lo que haces: los me gusta, a quién sigues, tu biblioteca y en qué punto de una historia estás, y los votos en contra, que son privados (solo nuestro equipo puede verlos). Las lecturas se cuentan por día como totales, no como una lista de quién leyó qué. Hay una excepción. En una clase que usa puntos, anotamos qué capítulos de la clase abriste, porque solo puedes dar puntos a un capítulo que abriste. Ni tu docente ni el resto de la clase pueden ver esa nota.
@@ -149,7 +149,7 @@ Si no llegas a la edad que tu país fija para dar el consentimiento, tu madre, p
 
 Base jurídica: para los adultos, nuestro interés legítimo en ayudar a los lectores a encontrar a quienes escriben. Puedes desactivarlo en cualquier momento. Para los miembros menores de 18 años, tu consentimiento, porque lo activas tú. Por debajo de la edad que tu país fija para dar el consentimiento, también el consentimiento de tu madre, padre o tutor legal.
 
-Proteger a las personas. Leemos denuncias, moderamos, advertimos, suspendemos, enviamos declaraciones de motivos y tratamos reclamaciones. También revisamos las imágenes cuando se suben, mientras esa revisión está activada. Base jurídica: nuestras obligaciones legales según el derecho de la UE sobre plataformas. También es nuestro interés legítimo en mantener ghemotoc seguro, sobre todo para los más jóvenes.
+Proteger a las personas. Leemos denuncias, moderamos, advertimos, suspendemos, enviamos declaraciones de motivos y tratamos reclamaciones. Cuando alguien denuncia algo, o cuando abrimos un caso sobre ello de otra manera, guardamos una copia del texto tal como estaba en ese momento. Si el texto se cambia o se elimina después, nuestro equipo todavía puede ver qué se denunció. De una historia guardamos el título, la sinopsis y la configuración, no los capítulos. También revisamos las imágenes cuando se suben, mientras esa revisión está activada. Base jurídica: nuestras obligaciones legales según el derecho de la UE sobre plataformas. También es nuestro interés legítimo en mantener ghemotoc seguro, sobre todo para los más jóvenes.
 
 Proteger a alguien en peligro. Si la vida o la seguridad de alguien está en riesgo, podemos compartir lo necesario con la policía o los servicios de emergencia. Base jurídica: nuestra obligación legal de comunicar amenazas para la vida o la seguridad, y la protección de los intereses vitales de una persona.
 
@@ -330,7 +330,7 @@ Publicidad. No usamos tus datos para elegir anuncios, para nadie.
 **En resumen**
 
 - Cada tipo de datos tiene su propio plazo, indicado abajo. Las denuncias se conservan 3 años después de cerrarlas.
-- Cuando eliminas tu cuenta, eliminamos tus datos y tus historias, salvo lo que la ley dice que tenemos que conservar. Tus mensajes en los foros se quedan, con el nombre “Cuenta eliminada”.
+- Cuando eliminas tu cuenta, eliminamos tus datos y tus historias, salvo lo que la ley dice que tenemos que conservar y los registros sobre la seguridad de las personas que aparecen más abajo. Tus mensajes en los foros se quedan, con el nombre “Cuenta eliminada”.
 - Si nadie usa una cuenta durante 5 años, te escribimos por correo y la cerramos 30 días después. La eliminamos de la misma forma 14 días después de eso. Sus historias se quedan en un archivo privado durante 5 años más.
 
 **Texto completo**
@@ -362,7 +362,7 @@ Consentimiento de la madre, el padre o el tutor legal
 
 Lo que creas
 
-- Historias, capítulos, comentarios e imágenes: hasta que los eliminas, o hasta que se elimina tu cuenta. Lo eliminado se quita de nuestros sistemas en 30 días.
+- Historias, capítulos, comentarios e imágenes: hasta que los eliminas, o hasta que se elimina tu cuenta. Lo eliminado se quita de nuestros sistemas en 30 días. La copia de un texto denunciado puede conservarse más tiempo (ver “Seguridad de las personas”, más abajo).
 - Mensajes en los foros: se quedan después de eliminar tu cuenta, con el nombre “Cuenta eliminada”, hasta que los retira el equipo de moderación o el espacio.
 - Los puntos en una clase, y la nota de qué capítulos abriste allí: se eliminan 30 días después de archivar la clase, o cuando sales de la clase.
 - Mensajes privados: se eliminan cuando las dos personas han eliminado la conversación.
@@ -372,6 +372,7 @@ Seguridad de las personas
 
 - Las denuncias, con el nombre y el correo electrónico de quien denunció: 3 años después de cerrar la denuncia, y después se eliminan.
 - Decisiones de moderación, declaraciones de motivos y reclamaciones: 3 años después de cerrar el caso, y después se eliminan.
+- La copia de un texto denunciado, tal como estaba cuando alguien lo denunció o cuando se abrió el caso: si tomamos una medida, 3 años después de cerrar el caso. Si no tomamos ninguna medida, 6 meses después de cerrar el caso, o hasta que decidamos sobre una reclamación si eso ocurre más tarde. Después la eliminamos. Conservamos la copia aunque cambies o elimines el texto o tu cuenta. Los mensajes privados denunciados, las expulsiones, los casos de protección de menores y el contenido terrorista tienen sus propios plazos en esta lista.
 - Mensajes privados denunciados, con hasta 20 mensajes anteriores a cada uno: 3 años después de que decidamos, y después se eliminan.
 - Contenido retirado tras una orden de retirar contenido terrorista: se conserva 6 meses, como exige la ley, a menos que una autoridad pida más tiempo.
 - Contenido de un procedimiento judicial abierto: se conserva hasta que termina el procedimiento.
