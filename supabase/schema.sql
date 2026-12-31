@@ -46664,26 +46664,29 @@ begin
                                  then version_row.content -> 'blocks' else '[]'::jsonb end) as block
   where block ->> 'kind' = 'hero'
   limit 1;
-  -- Step 4: the card's words. Romanian and English cards keep the details they had, so none of
-  -- them is drawn again; another language adds its own words to the hero.
+  -- Step 4: the card's words: the hero in Romanian and English (the page's own fallback) and in the
+  -- card's language. The headline is the title and, when the page has one, its colored end.
   return jsonb_build_object(
     'kind', 'landing',
     'language', card_language,
     'page_type', page_type,
     'theme', version_row.content -> 'theme',
-    'hero', jsonb_build_object(
-      'ro', jsonb_build_object('title', hero #> '{ro,title}', 'intro', hero #> '{ro,intro}'),
-      'en', jsonb_build_object('title', hero #> '{en,title}', 'intro', hero #> '{en,intro}'))
-      || case when card_language in ('ro', 'en') then '{}'::jsonb
-              else jsonb_build_object(card_language, jsonb_build_object(
-                'title', hero #> array[card_language, 'title'], 'intro', hero #> array[card_language, 'intro']))
-         end,
+    'hero', (
+      select jsonb_object_agg(wanted.code,
+        jsonb_build_object('title', hero #> array[wanted.code, 'title'], 'intro', hero #> array[wanted.code, 'intro'])
+        || case when coalesce(hero #>> array[wanted.code, 'title_accent'], '') = '' then '{}'::jsonb
+                else jsonb_build_object('title_accent', hero #> array[wanted.code, 'title_accent']) end)
+      from (select 'ro' as code union select 'en' union select card_language) as wanted),
     'search', version_row.content -> 'search');
 end;
 $$;
 
 
 ALTER FUNCTION "public"."link_card_landing_details"("subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_landing_details"("subject" "uuid") IS 'Internal: what the link picture of a landing page may show, with the colored end of its headline; null when the page isn''t live or waiting (NEWLOOK-13b, S1-E18-41).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_landing_languages"("content" "jsonb") RETURNS "text"[]
@@ -61537,6 +61540,34 @@ ALTER FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_
 
 
 COMMENT ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_changed" "text", "before_value" "jsonb", "after_value" "jsonb") IS 'Internal: one line of a support ticket''s history (S1-E11-13).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  due integer;
+begin
+  -- Step 1: too early.
+  if now() < not_before then
+    return 0;
+  end if;
+  -- Step 2: every picture of these kinds.
+  update public.link_cards set stale = true, drawn_version = null where link_cards.subject_kind = any(kinds);
+  get diagnostics due = row_count;
+  -- Step 3: once is enough.
+  perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'redraw-link-pictures-once';
+  return due;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) IS 'Internal: draws the link pictures of some kinds again, once, after a change of the drawing, then removes its own job (S1-E18-42); pg_cron.';
 
 
 
@@ -109878,6 +109909,10 @@ GRANT ALL ON FUNCTION "public"."record_sponsor_event"("ad_key" "text", "event_ki
 
 
 REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_changed" "text", "before_value" "jsonb", "after_value" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) FROM PUBLIC;
 
 
 
