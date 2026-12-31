@@ -1,7 +1,8 @@
 """decbengalirhymes: খুকুমণির ছড়া (Jogindranath Sarkar, compiler, d. 1937; first printed 1899), from the 13th edition's scan
 on bn.wikisource (City Book Society, year not printed): 410 rhymes in page order, ten chapters of 41 rhymes each (the last 41),
 each rhyme under its own title. Ramendrasundar Trivedi's introduction, the title page and the contents are left out.
-13 scan pages (most of them not yet proofread on Wikisource, but typed, not raw OCR) are used though the rhyme pages skip them."""
+13 scan pages are used though the rhyme pages skip them; 12 of them are marked not proofread on Wikisource: I read them
+myself (typed text, not raw OCR) and they stay; they are compared with the scan in the first group of the word check."""
 import sys, os, json, re, csv, datetime
 sys.path.insert(0, os.path.expanduser('~/Ghemotoc/classics-bulk-dec/scripts/classics/dec-load'))
 import firstlist_countries as fc
@@ -28,6 +29,10 @@ for i in range(0, 410, 41):
     chapters.append({'title': f'{part[0][0]} থেকে {part[-1][0]}', 'body': '\n\n'.join(f'**{t}**\n\n{verse(b)}' for t, b in part)})
 I = 'bn-dec-khukumanir-chhara'
 hidden, free_from = hide([1937], 1899)
+# Coordinator 31 Dec 2026 21:36 UTC: also hidden in the US and its territories, with no opening date: the 13th edition's year
+# is unknown and India's term still ran on 1 January 1996 (unclear means hidden). A question on laura-questions.tsv.
+us = sorted(fc.US_AND_TERRITORIES); hidden = sorted(set(hidden) | set(us))
+free_from += '; no date (the 13th edition\'s year is unknown; printed before 1931 = open): ' + ' '.join(us)
 w = dict(id=I, title='খুকুমণির ছড়া', author='যোগীন্দ্রনাথ সরকার', author_died=1937, language='bn', kind='poem', first_published=1899,
          group='Best-known writers', pack=PACK, source_title='উইকিসংকলন, CC BY-SA 4.0; বিন্যাস পরিবর্তিত',
          source_url='https://bn.wikisource.org/wiki/খুকুমণির_ছড়া', chapters=chapters, _cut_words=0, hidden_in_countries=hidden, free_from=free_from,
