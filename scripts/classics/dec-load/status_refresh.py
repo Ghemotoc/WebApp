@@ -5,7 +5,7 @@ REPO = os.path.expanduser("~/Ghemotoc/classics-bulk-dec"); S = f"{REPO}/scripts/
 LOG = os.path.expanduser("~/Ghemotoc/dec-raw/logs")
 rows = list(csv.DictReader(open(os.path.expanduser("~/Ghemotoc/dec-raw/status31/classics-status.csv"), encoding="utf-8")))
 cols = list(rows[0].keys())
-order = [l.strip() for l in open(f"{LOG}/loaded-packs.txt") if l.strip()]
+order = [p for l in open(f"{LOG}/loaded-packs.txt") for p in l.split()]
 # 1. pages deleted by a loaded pack
 for r in rows:
     m = re.search(r"was live; (deleted|withdrawn) by pack (\S+)", r["note"])

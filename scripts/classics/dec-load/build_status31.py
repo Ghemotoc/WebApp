@@ -9,7 +9,7 @@ PACKS = os.path.join(REPO, "content/classics/bulk-2026-11")
 OUT = os.path.expanduser("~/Ghemotoc/dec-raw/status31/classics-status.csv")
 SCR = "/private/tmp/claude-501/s/874525412880/scratchpad"
 
-loaded_order = [l.strip() for l in open(os.path.join(LOGS, "loaded-packs.txt")) if l.strip()]
+loaded_order = list(dict.fromkeys(p for l in open(os.path.join(LOGS, "loaded-packs.txt")) for p in l.split()))
 loaded = set(loaded_order)
 # The four mixed copies: hidden by mixedhide (run 51317511652), then deleted by mixeddelete
 # (run 51319820903), both 23 Dec 2026. mixeddelete and mixedunhide are retired (24 Dec 2026).
@@ -98,6 +98,12 @@ for p in order:
                 if f"repair waits in {p}" not in b["note"]:
                     b["note"] = (b["note"] + "; " if b["note"] else "") + f"repair waits in {p}"   # a book still loading or waiting keeps its status
                 continue
+            if b and is_loaded and p in REPAIR and b["status"].startswith("Live"):
+                # a loaded repair: the book keeps its first pack and date, the note says when it was repaired
+                b["status"] = "Live"
+                b["note"] = re.sub(r"(; )?(repair|details or labels) waits? in " + re.escape(p) + r"\b", "", b["note"]).strip("; ")
+                b["note"] = (b["note"] + "; " if b["note"] else "") + f"repaired by {p}" + (f" on {done_date[p]}" if p in done_date else "")
+                continue
             if b is None or is_loaded or not b["status"].startswith("Live"):
                 nb = base(w, p)
                 if b and b["status"].startswith("Live") and not is_loaded and p not in REPAIR:
@@ -118,7 +124,7 @@ for p in order:
                     nb["status"] = "Live, to be repaired"
                 else:
                     nb["status"] = "Waiting to load"
-                if b and b["status"].startswith("Live") and p in REPAIR:
+                if b and b["status"].startswith("Live") and p in REPAIR and not is_loaded:
                     b["status"] = "Live, to be repaired"; b["note"] = (b["note"] + "; " if b["note"] else "") + f"repair waits in {p}"
                     continue
                 books[wid] = nb
