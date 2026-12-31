@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Gå med · %1$s</string>
     <string name="auth__signUp__heading">Gå med gratis</string>
-    <string name="auth__signUp__earlyMemberOffer">Gå med senast 31 januari 2027: Pro gratis i 12 månader.</string>
+    <string name="auth__signUp__earlyMemberOffer">Gå med senast 31 januari 2027: Pro gratis i 12 månader när abonnemangen öppnar.</string>
     <string name="auth__signUp__subheading">Ett konto för att läsa och skriva. Det tar en minut.</string>
     <string name="auth__signUp__formLabel">Gå med via e-post</string>
     <string name="auth__signUp__email__label">E-post</string>
@@ -105,7 +105,7 @@
     <string name="auth__invite__checking">Kontrollerar inbjudan …</string>
     <string name="auth__invite__accepted">Inbjudan är godkänd</string>
     <!-- %1 = code -->
-    <string name="auth__invite__acceptedPro">Pro gratis i 24 månader ingår. Kod %1$s.</string>
+    <string name="auth__invite__acceptedPro">Den ger dig Pro gratis i 24 månader när abonnemangen öppnar. Kod %1$s.</string>
     <string name="auth__invite__ended">Inbjudan gäller inte längre. Be om en ny.</string>
     <string name="auth__invite__unknown">Okänd kod. Kontrollera den och försök igen.</string>
     <string name="auth__invite__unreachable">Det gick inte att kontrollera inbjudan. Försök igen.</string>

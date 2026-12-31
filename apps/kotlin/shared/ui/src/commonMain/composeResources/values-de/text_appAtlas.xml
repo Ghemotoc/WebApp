@@ -16,7 +16,7 @@
     <string name="appAtlas__characterHint">Lesende sehen diese Figur, solange Figuren, die Karte oder der Stammbaum öffentlich ist.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Akt %1$s. %2$s</string>
-    <string name="appAtlas__limit">Mehr passt mit Free nicht in eine Geschichte.</string>
+    <string name="appAtlas__limit">Im Tarif Kostenlos passt nicht mehr in eine Geschichte.</string>
     <string name="appAtlas__person">Person</string>
     <string name="appAtlas__titleMissing">Gib dem Eintrag einen Titel.</string>
     <string name="appAtlas__noText">Noch kein Text.</string>

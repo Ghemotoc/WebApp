@@ -54,7 +54,9 @@
     "linkWaiting": "Open the link sent to the {{domain}} address by {{date}}.",
     "rejected": "Last request not approved. The team said: “{{reason}}”",
     "tryAgain": "Try again with another school address or proof.",
-    "removed": "Teacher badge removed. Ask for it again any time."
+    "removed": "Teacher badge removed. Write to us with any questions.",
+    "schoolSignsFirst": "The badge comes after the school has signed an agreement with us. We can’t sign agreements with schools yet.",
+    "writeToUs": "Write to us and we’ll tell you when we can"
   },
   "confirm": {
     "band": {

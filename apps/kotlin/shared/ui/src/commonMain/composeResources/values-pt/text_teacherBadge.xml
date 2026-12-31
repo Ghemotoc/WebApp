@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">O último pedido não foi aprovado. A equipe disse: “%1$s”</string>
     <string name="teacherBadge__settings__tryAgain">Tente de novo com outro e-mail de escola ou outra prova.</string>
-    <string name="teacherBadge__settings__removed">Selo Docente removido. Você pode pedir de novo quando quiser.</string>
+    <string name="teacherBadge__settings__removed">Selo Docente removido. Escreva para nós se tiver perguntas.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">O selo vem depois que a escola assina um acordo conosco. Ainda não podemos assinar acordos com escolas.</string>
+    <string name="teacherBadge__settings__writeToUs">Escreva para nós e avisaremos quando for possível</string>
     <string name="teacherBadge__confirm__band__title1">Selo</string>
     <string name="teacherBadge__confirm__band__title2">Docente.</string>
     <string name="teacherBadge__confirm__band__lead">Espaços de turma privados, sem anúncios, que só a turma vê.</string>

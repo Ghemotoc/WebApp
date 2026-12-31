@@ -186,7 +186,7 @@
     <string name="spaces__form__previewNote">Il colore compare come un quadratino finché un logo non supera il controllo.</string>
     <string name="spaces__form__previewName">Nome dello spazio</string>
     <string name="spaces__form__createNote">Si apre subito, pronto per essere condiviso o per invitare.</string>
-    <string name="spaces__form__kindClassNeedsBadge">Serve il badge Docente.</string>
+    <string name="spaces__form__kindClassNeedsBadge">Serve il badge Docente, che puoi avere dopo che la scuola ha firmato un accordo con noi.</string>
     <string name="spaces__newThread__eyebrow">Nuova discussione</string>
     <string name="spaces__newThread__heading">Nuova discussione</string>
     <string name="spaces__newThread__cannotPost">Entra nello spazio per pubblicare qui.</string>
@@ -220,7 +220,7 @@
     <string name="spaces__failures__request_missing">Questa richiesta non è più in attesa.</string>
     <string name="spaces__failures__reason_too_long">Il motivo può avere al massimo 500 caratteri.</string>
     <string name="spaces__failures__class_only">È uno spazio classe. Entra con il codice del docente.</string>
-    <string name="spaces__failures__not_teacher">Solo chi ha il badge Docente può creare uno spazio classe.</string>
+    <string name="spaces__failures__not_teacher">Solo chi ha il badge Docente può creare uno spazio classe. Prima la scuola firma un accordo con noi. Scrivici.</string>
     <string name="spaces__failures__welcome__too_long">La nota di benvenuto può avere al massimo 500 caratteri.</string>
     <string name="spaces__failures__welcome__html">Niente HTML nella nota di benvenuto.</string>
     <string name="spaces__failures__join_note__too_long">La nota può avere al massimo 200 caratteri.</string>
@@ -561,8 +561,10 @@
     <string name="spaces__joinClass__noteAdsTitle">Niente pubblicità</string>
     <string name="spaces__joinClass__noteAds">Negli spazi classe non ce n’è mai.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Insegni in una classe?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Crea uno spazio classe con il badge Docente.</string>
+    <string name="spaces__joinClass__teacherBoxLine">Prima la scuola firma un accordo con noi, poi i docenti possono aprire gli spazi classe.</string>
     <string name="spaces__joinClass__teacherBoxLink">Crea uno spazio classe</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Scrivici</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Apri uno spazio privato per la classe.</string>
     <string name="spaces__classLock__eyebrow">Fine dell’anno scolastico</string>
     <string name="spaces__classLock__title">Quando si blocca la classe</string>
     <string name="spaces__classLock__intro">Alla fine dell’anno scolastico lo spazio si blocca: niente più post. I membri possono ancora leggerlo finché hanno un account.</string>
@@ -597,9 +599,9 @@
     <string name="spaces__classSpace__lockedTitle">Questo spazio è bloccato.</string>
     <string name="spaces__classSpace__lockedText">Gli spazi classe si bloccano alla fine dell’anno scolastico: niente più post. I membri leggono ancora tutto finché hanno un account, e tengono le proprie storie e bozze.</string>
     <string name="spaces__classSpace__howTitle">Come nasce uno spazio classe</string>
-    <string name="spaces__classSpace__step1Title">Il docente ottiene il badge Docente</string>
-    <string name="spaces__classSpace__step1Text">Si chiede nelle Impostazioni con un’email della scuola o una lettera. Il nostro team controlla.</string>
-    <string name="spaces__classSpace__step2Title">Crea uno spazio e sceglie “Spazio classe”</string>
+    <string name="spaces__classSpace__step1Title">La scuola firma un accordo con noi</string>
+    <string name="spaces__classSpace__step1Text">Poi ogni docente chiede il badge Docente. Per ora non possiamo firmare accordi con le scuole. Scrivici e ti avvisiamo appena si può.</string>
+    <string name="spaces__classSpace__step2Title">Il docente crea uno spazio e sceglie “Spazio classe”</string>
     <string name="spaces__classSpace__step2Text">È il solito modulo per gli spazi. Gli spazi classe sono privati, con un codice di invito.</string>
     <string name="spaces__classSpace__step3Title">Gli studenti entrano con il codice</string>
     <string name="spaces__classSpace__step3Text">Il docente condivide il codice o il link. Gli studenti lo scrivono in Insieme › Entra in una classe.</string>

@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Criar conta · %1$s</string>
     <string name="auth__signUp__heading">Criar conta grátis</string>
-    <string name="auth__signUp__earlyMemberOffer">Crie a conta até 31 de janeiro de 2027: Pro grátis por 12 meses.</string>
+    <string name="auth__signUp__earlyMemberOffer">Crie a conta até 31 de janeiro de 2027: Pro grátis por 12 meses a partir da abertura dos planos.</string>
     <string name="auth__signUp__subheading">Uma conta para ler e escrever. Leva um minuto.</string>
     <string name="auth__signUp__formLabel">Criar conta com e-mail</string>
     <string name="auth__signUp__email__label">E-mail</string>
@@ -105,7 +105,7 @@
     <string name="auth__invite__checking">Verificando o convite…</string>
     <string name="auth__invite__accepted">Convite aceito</string>
     <!-- %1 = code -->
-    <string name="auth__invite__acceptedPro">Vem com Pro grátis por 24 meses. Código %1$s.</string>
+    <string name="auth__invite__acceptedPro">Vem com Pro grátis por 24 meses a partir da abertura dos planos. Código %1$s.</string>
     <string name="auth__invite__ended">Este convite terminou. Peça um novo.</string>
     <string name="auth__invite__unknown">Código desconhecido. Confira e tente de novo.</string>
     <string name="auth__invite__unreachable">Não foi possível verificar o convite. Tente de novo.</string>

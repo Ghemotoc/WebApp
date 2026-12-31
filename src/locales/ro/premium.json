@@ -23,6 +23,10 @@
       "invite_link": "Intrat printr-o invitație · până la {{date}}",
       "early_member": "Oricine se alătură până la 31 ianuarie 2027 · până la {{date}}"
     },
+    "whyUntilPlansOpen": {
+      "invite_link": "Intrat printr-o invitație · începe când se deschid planurile",
+      "early_member": "Înscris până la 31 ianuarie 2027 · începe când se deschid planurile"
+    },
     "openToAll": "Toate funcțiile Premium sunt gratuite pentru toți până încep plățile.",
     "compareTitle": "Compară planurile",
     "compareHint": "Gratuit, Pro și Premium, fiecare pentru cititori, scriitori sau ambele",

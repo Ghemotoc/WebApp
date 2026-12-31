@@ -180,7 +180,7 @@
     "previewNote": "The banner color shows as a small tile until a logo passes the check.",
     "previewName": "Space name",
     "createNote": "Opens at once, ready to share or invite.",
-    "kindClassNeedsBadge": "Needs a Teacher badge."
+    "kindClassNeedsBadge": "Needs a Teacher badge, which comes after the school signs an agreement with us."
   },
   "newThread": {
     "eyebrow": "New thread",
@@ -227,7 +227,7 @@
     "request_missing": "That request isn’t waiting any more.",
     "reason_too_long": "Keep the reason to 500 characters.",
     "class_only": "Class space. Join with the teacher’s code.",
-    "not_teacher": "Only Teacher badge holders can start a class space.",
+    "not_teacher": "Only Teacher badge holders can start a class space. The school signs an agreement with us first. Write to us.",
     "welcome": {
       "too_long": "Welcome notes stop at 500 characters.",
       "html": "No HTML in welcome notes."
@@ -497,8 +497,10 @@
     "noteAdsTitle": "No adverts",
     "noteAds": "Class spaces never show any.",
     "teacherBoxTitle": "Teaching a class?",
-    "teacherBoxLine": "Create a class space with a Teacher badge.",
-    "teacherBoxLink": "Create a class space"
+    "teacherBoxLine": "The school signs an agreement with us first, then teachers can open class spaces.",
+    "teacherBoxLink": "Create a class space",
+    "teacherBoxWrite": "Write to us",
+    "teacherBoxLineWithBadge": "Open a private space for the class."
   },
   "classLock": {
     "eyebrow": "End of the school year",
@@ -540,9 +542,9 @@
     "lockedTitle": "This space is locked.",
     "lockedText": "Class spaces lock at the end of the school year: no more posts. Members still read everything while they have an account, and keep their stories and drafts.",
     "howTitle": "How a class space starts",
-    "step1Title": "The teacher gets a Teacher badge",
-    "step1Text": "Ask in Settings with a school email or letter. Our staff check it.",
-    "step2Title": "They create a space and pick “Class space”",
+    "step1Title": "The school signs an agreement with us",
+    "step1Text": "Then each teacher asks for a Teacher badge. We can’t sign agreements with schools yet. Write to us and we’ll tell you when we can.",
+    "step2Title": "The teacher creates a space and picks “Class space”",
     "step2Text": "The usual space form. Class spaces are private, with an invite code.",
     "step3Title": "Students join with the code",
     "step3Text": "The teacher shares the code or link. Students enter it in Together › Join a class.",

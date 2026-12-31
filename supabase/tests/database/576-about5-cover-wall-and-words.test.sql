@@ -6,7 +6,7 @@
 --   one story per member, so covers don't look alike;
 -- - the map pin is an icon Publish accepts and the sparkle no longer is;
 -- - the new words are live in both languages and pass Publish's checks;
--- - class spaces are for schools worldwide, with no list of countries left.
+-- - class spaces are for schools in any country, with no list of countries left.
 -- Personas: adult_writer (…01) writes two stories; teacher (…07) stands in for the classics
 -- account; moderator (…10) added the works. Everything is rolled back.
 begin;
@@ -94,9 +94,9 @@ select is(
   'the About us title is new in both languages');
 select ok((public.landing_page('about') -> 'content')::text !~ '(spark \||Reducerea inegalităților|investitori angel)',
   'the sparkle and the old Romanian words are gone from the live page');
-select ok((public.landing_page('teachers') -> 'content')::text ~* 'schools worldwide\..*școli din toată lumea\.'
+select ok((public.landing_page('teachers') -> 'content')::text ~* 'Schools in any country.*Școlile din orice țară'
     and (public.landing_page('teachers') -> 'content')::text !~ 'Moldova',
-  'the Classes page is for schools worldwide, with no list of countries');
+  'the Classes page is for schools in any country, with no list of countries');
 
 -- 3. Publish knows the new icon and refuses the old one.
 reset role;

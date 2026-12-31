@@ -59,7 +59,7 @@ select is(
      and versions.content ->> 'answer' not like '%31 January%'
      and versions.content ->> 'answer' not like '%31 ianuarie%'
      and versions.content ->> 'answer' like '%Premium%'),
-  2, '"Is it free?" has an English and a Romanian version from 1 Feb 2027 without the offer line, keeping the Premium line');
+  10, '"Is it free?" has a version in each of the ten languages from 1 Feb 2027 without the offer line, keeping the Premium line (English and Romanian since OFFER-1, the other eight since S1-E2-33)');
 
 -- 3. The stale-phrase guard: no live website copy makes a promise the legal pages dropped.
 select is(

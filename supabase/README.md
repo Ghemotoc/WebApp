@@ -270,6 +270,7 @@ While the `adults_only` flag is on (the March test), under-18s are `minor_not_ad
 
 ## The Teacher badge (S1-E2-11)
 
+- **Closed for new requests on the website (S1-E2-34, 28 Dec 2026):** the school signs an agreement first, so Settings offers no form (`openTeacherCheckWays.ts`). The functions below still answer, so staff keep looking at the waiting list and turn a new request down with that reason.
 - **Who may ask:** a live adult account (age band `18_plus`) that is active, has no badge and has nothing waiting for staff (`teacher_check_can_ask()`).
 - **School email:** our server makes the link's token and stores only its hash and the address's domain through `begin_teacher_email_check()`, signed with the Vault secret `teacher_check_secret` (the same value as Cloudflare's `TEACHER_CHECK_SECRET`; ADR 0011's pattern). Personal domains are refused (`is_personal_email_domain()`, the board's list). The link works for `teacher_link_hours` (48, a proposal). `confirm_teacher_email(token)` gives the badge at once for a `.edu.ro` domain; anything else waits for staff.
 - **Proof:** the private bucket `teacher-proofs` (10 MB, JPEG, PNG, WebP or PDF; a proposal). The person may upload only while they may ask, under a random name; only staff with Schools access can read or delete it. `submit_teacher_proof()` checks the file is theirs.

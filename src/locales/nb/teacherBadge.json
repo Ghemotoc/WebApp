@@ -54,7 +54,9 @@
     "linkWaiting": "Åpne lenken vi sendte til adressen på {{domain}}, innen {{date}}.",
     "rejected": "Den siste forespørselen ble ikke godkjent. Teamet skrev: «{{reason}}»",
     "tryAgain": "Prøv igjen med en annen skoleadresse eller et annet bevis.",
-    "removed": "Lærermerket er fjernet. Du kan be om det igjen når som helst."
+    "removed": "Lærermerket er fjernet. Skriv til oss hvis du har spørsmål.",
+    "schoolSignsFirst": "Du kan få merket når skolen har signert en avtale med oss. Vi kan ikke inngå avtaler med skoler ennå.",
+    "writeToUs": "Skriv til oss, så sier vi fra når det går"
   },
   "confirm": {
     "band": {
