@@ -968,6 +968,15 @@ object FinishOnboardingRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function finish_rules_walkthrough(). */
+object FinishRulesWalkthroughRpc {
+    /** The name to call it by. */
+    const val NAME = "finish_rules_walkthrough"
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
 /** The database function finish_social_sign_up(). */
 object FinishSocialSignUpRpc {
     /** The name to call it by. */
@@ -2033,6 +2042,15 @@ object MyWritingDaysRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function needs_rules_walkthrough(). */
+object NeedsRulesWalkthroughRpc {
+    /** The name to call it by. */
+    const val NAME = "needs_rules_walkthrough"
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
 }
 
 /** The database function new_chat_people(). */

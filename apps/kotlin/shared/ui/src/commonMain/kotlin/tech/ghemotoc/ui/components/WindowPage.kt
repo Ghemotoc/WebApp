@@ -76,6 +76,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param onClose it was closed; the screen stops drawing it.
  * @param onBack one step back inside the window, or null when it has one step.
  * @param buttons its buttons, the main one first; null when picking something closes it.
+ * @param foot something else than buttons that stays in sight at the foot, such as a field; null for none.
  * @param problem what keeps the buttons from working, right above them, so it is in sight however
  *   far a long window is scrolled; null while there is nothing to fix.
  * @param mustAnswer true for a question in front of a page that is closed: there is no cross and a
@@ -91,6 +92,7 @@ fun WindowPage(
     onClose: () -> Unit,
     onBack: (() -> Unit)? = null,
     buttons: (@Composable () -> Unit)? = null,
+    foot: (@Composable () -> Unit)? = null,
     problem: String? = null,
     mustAnswer: Boolean = false,
     darkensPage: Boolean = true,
@@ -119,14 +121,18 @@ fun WindowPage(
         properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
     ) {
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
-        val foot: (@Composable () -> Unit)? = if (buttons == null) null else ({ WindowFoot(buttons, problem) })
+        val lastPart: (@Composable () -> Unit)? = when {
+            buttons != null -> ({ WindowFoot(buttons, problem) })
+            foot != null -> ({ Box(Modifier.padding(top = GhemotocSpace.medium)) { foot() } })
+            else -> null
+        }
         WithTextLimit {
             val close = onClose.takeUnless { mustAnswer }
             if (isPhone) {
-                WindowBox(hasShadow = mustAnswer) { WindowContent(title, close, onBack, foot, contentKey, content) }
+                WindowBox(hasShadow = mustAnswer) { WindowContent(title, close, onBack, lastPart, contentKey, content) }
             } else {
                 MiddleWindow(hasShadow = mustAnswer, onTapOutside = close) {
-                    MiddleContent(title, close, onBack, foot, contentKey, content)
+                    MiddleContent(title, close, onBack, lastPart, contentKey, content)
                 }
             }
         }

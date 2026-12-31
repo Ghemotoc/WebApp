@@ -26,6 +26,9 @@ private const val GUIDE_PARTS = 3
 /** Stands where an area would in the address of a guide's author. */
 private const val GUIDE_AUTHORS = "authors"
 
+/** Stands before a comment's ID in a link to it. */
+private const val COMMENT_PLACE = "comment-"
+
 /** Pages of the website whose address looks like a space's. */
 private val SPACE_PAGES = setOf("new", "join")
 
@@ -40,8 +43,7 @@ fun routeForSitePath(path: String): AppRoute? {
     val place = path.substringAfter('#', missingDelimiterValue = "")
     val parts = page.trim('/').split('/')
     return when (parts.first()) {
-        // The app's reader has no comments yet, so a link to one goes to the website.
-        "s" -> if (place.isEmpty()) storyRoute(parts) else null
+        "s" -> if (place.isEmpty()) storyRoute(parts) else commentRoute(parts, place)
         "u" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Writer(it) }
         "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
         "forums" -> forumRoute(parts, path.substringBefore('#'))
@@ -61,6 +63,13 @@ private fun storyRoute(parts: List<String>): AppRoute? = when (parts.size) {
     STORY_PARTS -> AppRoute.Story(parts[1])
     CHAPTER_PARTS, PASSAGE_PARTS -> AppRoute.Chapter(parts[1], parts[2])
     else -> null
+}
+
+/** A chapter's comments at the one "#comment-<ID>" names. */
+private fun commentRoute(parts: List<String>, place: String): AppRoute? {
+    val commentId = place.removePrefix(COMMENT_PLACE)
+    if (parts.size != CHAPTER_PARTS || commentId == place || commentId.isEmpty()) return null
+    return AppRoute.ChapterComments(parts[1], parts[2], commentId)
 }
 
 /** Together, a forum, or a thread at the post its "?post=12" names. */

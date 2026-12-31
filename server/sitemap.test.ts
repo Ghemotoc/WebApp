@@ -85,6 +85,19 @@ describe('sitemapXml', () => {
     expect(forwards).toEqual([]);
   });
 
+  it('leaves out a page that rests, in every form of its address (S1-E20-19)', () => {
+    const xml = sitemapXml(
+      [
+        { path: '/c/apps', changed_on: null },
+        { path: '/ro/ro/c/apps', changed_on: '2026-12-31' },
+        { path: '/c/partners', changed_on: null },
+      ],
+      'https://example.test',
+    );
+    expect(xml).toContain('<loc>https://example.test/c/partners</loc>');
+    expect(xml).not.toContain('/c/apps');
+  });
+
   it('escapes what XML can’t hold as it is', () => {
     expect(sitemapXml([{ path: '/c/a&b', changed_on: null }], 'https://example.test')).toContain(
       '<loc>https://example.test/c/a&amp;b</loc>',

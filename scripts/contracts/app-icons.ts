@@ -5,7 +5,8 @@
  * Who runs it: scripts/contracts/app-theme.ts, which `npm run apps:theme` and
  * `npm run apps:theme:check` (CI, job "checks") call, so the apps never drift from the website.
  * What it reads: CrossIcon.tsx and the `drawings` of NavIcon.tsx, ActionIcon.tsx, MoodIcon.tsx and
- * appOnlyIcons.tsx (24 px grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is filled dots).
+ * appOnlyIcons.tsx (24 px grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is
+ * filled dots), and the six reactions of ReactionIcon.tsx (S1-E16-36), which are plain path data.
  * What it gives back: the Kotlin file `GhemotocIcons.kt` (one ImageVector per icon, drawn in the
  * colour Compose's Icon tints it with) and the iPhone tab bar's vector image sets
  * (`ghemotoc.<name>.imageset`, template rendering, so iOS colours them like system symbols).
@@ -31,6 +32,9 @@ export const iconSources: readonly string[] = [
 export const singleIconFiles: Readonly<Record<string, string>> = {
   close: 'src/components/icons/CrossIcon.tsx',
 };
+
+/** Where the website keeps the drawings of the reactions to a comment (S1-E6-02, S1-E16-36). */
+export const reactionIconFile = 'src/features/comments/components/ReactionIcon.tsx';
 
 /** App names for website icons, where the apps use another word (the Profile tab is a person). */
 export const iconAliases: Readonly<Record<string, string>> = { profile: 'person' };
@@ -183,6 +187,36 @@ export function iconsOfFile(source: string): Map<string, IconShape[]> {
 }
 
 /**
+ * Reads the reactions' icons: `reactionPaths` names one path for each kind, and the faces share an
+ * outline and the eyes through constants above it.
+ *
+ * @param source the text of ReactionIcon.tsx.
+ * @returns the icons as reactionHeart, reactionFire and so on, in file order.
+ * @throws Error when the file has no reaction the generator can read.
+ */
+export function reactionIconsOf(source: string): Map<string, IconShape[]> {
+  // Step 1: the parts several faces share, by the name of their constant.
+  const sharedParts = new Map<string, string>();
+  for (const [, name = '', pathData = ''] of source.matchAll(/^const (\w+) = '([^']+)';/gm)) {
+    sharedParts.set(name, pathData);
+  }
+  // Step 2: each kind's path, with the shared parts put in.
+  const start = source.indexOf('const reactionPaths');
+  const body = source.slice(start, source.indexOf('};', start));
+  const icons = new Map<string, IconShape[]>();
+  for (const [, kind = '', written = ''] of body.matchAll(/^ {2}(\w+):\s+['`]([^'`]+)['`],/gm)) {
+    const pathData = written.replace(/\$\{(\w+)\}/g, (_, name: string) => {
+      const part = sharedParts.get(name);
+      if (!part) throw new Error(`The reaction ${kind} uses ${name}, which isn't in the file.`);
+      return part;
+    });
+    icons.set(`reaction${kotlinIconName(kind)}`, [{ pathData, filled: false }]);
+  }
+  if (icons.size === 0) throw new Error(`No reaction could be read from ${reactionIconFile}.`);
+  return icons;
+}
+
+/**
  * Reads every app icon from the icon files, with the aliases added.
  *
  * @param root the repository root.
@@ -200,6 +234,11 @@ export function readAppIcons(root: string): Map<string, IconShape[]> {
     const source = readFileSync(join(root, file), 'utf8');
     const drawing = source.slice(source.indexOf('{...svgProps}'), source.indexOf('</svg>'));
     icons.set(name, drawingShapes(drawing));
+  }
+  for (const [name, shapes] of reactionIconsOf(
+    readFileSync(join(root, reactionIconFile), 'utf8'),
+  )) {
+    icons.set(name, shapes);
   }
   for (const [alias, original] of Object.entries(iconAliases)) {
     const shapes = icons.get(original);
