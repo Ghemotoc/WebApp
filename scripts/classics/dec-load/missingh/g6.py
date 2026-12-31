@@ -90,7 +90,7 @@ if have('rom116'):
     C['pt-dec-contos-populares-portuguezes'] = out
     B['pt-dec-contos-populares-portuguezes'] = ('Contos Populares Portuguezes', 'Adolfo Coelho', [1919], 1879, ('ws', r['host'], url, f'{D}/ws/rom116.txt', r['title']), 1879, 'fairy_tale', '13_plus',
         ['fairy_tales', 'folklore'], ['folk tradition', 'magic', 'animals', 'humour'],
-        'Setenta e cinco contos populares recolhidos por Adolfo Coelho em Coimbra, Ourilhe, Foz do Douro e outras terras de Portugal: a história da carochinha, Branca-flor, o príncipe sapo, a bicha de sete cabeças e muitos mais, com o prefácio do autor. Alguns contos usam as palavras e ideias racistas do seu tempo.', 'pt', WS['pt'])
+        'Setenta e cinco contos populares recolhidos por Adolfo Coelho em Coimbra, Ourilhe, Foz do Douro e outras terras de Portugal: a carochinha, Branca-flor, o príncipe sapo e muitos mais, com o prefácio do autor. Alguns contos usam as palavras e ideias racistas do seu tempo.', 'pt', WS['pt'])
 import unicodedata
 norm_letters = lambda x: ''.join(ch for ch in unicodedata.normalize('NFKD', x.lower()) if ch.isalpha())
 # Versi editi ed inediti (Giuseppe Giusti, Le Monnier 1852): his 88 poems as the edition orders them. The printer's notice, the
@@ -112,7 +112,7 @@ if have('it-poems-856'):
     C['it-dec-versi-editi-ed-inediti'] = out
     B['it-dec-versi-editi-ed-inediti'] = ('Versi editi ed inediti', 'Giuseppe Giusti', [1850], 1852, ('ws', r['host'], url, f'{D}/ws/it-poems-856.txt', r['title']), 1852, 'poem', '13_plus',
         ['political_poetry', 'humorous_poetry'], ['politics', 'humour', 'power', 'freedom', 'national identity', '19th century'],
-        "Le poesie satiriche di Giuseppe Giusti, il poeta toscano che rise dei granduchi, degli austriaci, dei voltagabbana e dei burocrati del suo tempo: Il Re Travicello, Sant'Ambrogio, Il Brindisi di Girella, Gingillino e le altre, con i versi giovanili e i sonetti, nell'ordine della prima raccolta completa del 1852. Alcuni versi usano le idee antisemite del suo tempo.", 'it', WS['it'])
+        "Le poesie satiriche di Giuseppe Giusti contro granduchi, austriaci, voltagabbana e burocrati del suo tempo: Il Re Travicello, Sant'Ambrogio, Il Brindisi di Girella, Gingillino e le altre, con i versi giovanili. Alcuni versi usano le idee antisemite del suo tempo.", 'it', WS['it'])
 for i, ch in C.items():
     print(i, len(ch), sum(len(b) for _, b in ch))
     for t, b in ch: print(f'  [{t[:60]}] {len(b)} | {b[:70]!r} ... {b[-70:]!r}')
