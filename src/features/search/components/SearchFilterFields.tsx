@@ -26,6 +26,8 @@ import { SearchRangeFilters } from './SearchRangeFilters';
 export interface SearchFilterFieldsProps {
   request: ListRequest;
   onChange: (next: ListRequest) => void;
+  /** True once the stories have answered; the language list is read only then (S1-E5-41). */
+  haveStoriesAnswered: boolean;
 }
 
 /** The value a radio group uses for "no filter". */
@@ -36,9 +38,14 @@ const both = 'both';
  *
  * @param props.request - the search list with its filters
  * @param props.onChange - applies a new set of filters
+ * @param props.haveStoriesAnswered - whether the language list may be read
  * @returns the fields
  */
-export function SearchFilterFields({ request, onChange }: SearchFilterFieldsProps) {
+export function SearchFilterFields({
+  request,
+  onChange,
+  haveStoriesAnswered,
+}: SearchFilterFieldsProps) {
   const { t } = useSearchTranslation();
   const { t: tWriting } = useTranslation('writing');
   return (
@@ -66,7 +73,7 @@ export function SearchFilterFields({ request, onChange }: SearchFilterFieldsProp
           onChange({ ...request, completion });
         }}
       />
-      <SearchLanguageFilter request={request} onChange={onChange} />
+      <SearchLanguageFilter request={request} onChange={onChange} isReady={haveStoriesAnswered} />
       <SearchRangeFilters request={request} onChange={onChange} />
       {filtersOn(request) > 0 && (
         <Button

@@ -23,6 +23,8 @@
  *   Follow (board A08);
  * - a search that finds nothing says so, with suggestions;
  * - before a search, Trending tags lists a tag read this week and opens its page (board A07);
+ * - the stories are asked before the writers and the languages, and a search the database stopped
+ *   is asked once more, not three times (S1-E5-41);
  * - the search pages pass axe at 390, 768 and 1440 px, light and night, ro and en.
  * Test data: 22 stories of the spec's own by teacher (one of them 16+), removed afterwards.
  */
@@ -284,6 +286,52 @@ test.describe('search (S1-E5-04)', () => {
     // One step Back is the search before, so typing left no steps of its own.
     await page.goBack();
     await expect(form.getByRole('searchbox')).toHaveValue(foldedWord);
+  });
+
+  test('the stories are asked first, the writers and the languages after them (S1-E5-41)', async ({
+    page,
+  }) => {
+    // Both smaller lists are heavy questions for the database, so they must not compete with the
+    // stories. The stories' answer is held back here, and nothing else may be asked meanwhile.
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const question = /rpc\/(search_writers|story_languages_written_in)/.exec(request.url());
+      if (question?.[1] !== undefined) asked.push(question[1]);
+    });
+    let answerStories = () => {};
+    const storiesMayAnswer = new Promise<void>((resolve) => {
+      answerStories = resolve;
+    });
+    await page.route('**/rpc/browse_stories', async (route) => {
+      await storiesMayAnswer;
+      await route.continue();
+    });
+    await page.goto(`/search?q=${foldedWord}`);
+    await expect(page.getByRole('radio', { name: 'Best match' })).toBeVisible();
+    // Long enough for the questions that used to leave together with the stories.
+    await page.waitForTimeout(1500);
+    expect(asked).toEqual([]);
+    answerStories();
+    await expect(page.getByRole('heading', { name: /^21 / })).toBeVisible();
+    await expect
+      .poll(() => [...new Set(asked)].sort())
+      .toEqual(['search_writers', 'story_languages_written_in']);
+  });
+
+  test('a story search the database stopped is asked once more, not three times (S1-E5-41)', async ({
+    page,
+  }) => {
+    let timesAsked = 0;
+    await page.route('**/rpc/browse_stories', async (route) => {
+      timesAsked += 1;
+      await route.fulfill({
+        status: 500,
+        json: { code: '57014', message: 'canceling statement due to statement timeout' },
+      });
+    });
+    await page.goto(`/search?q=${foldedWord}`);
+    await expect(page.getByRole('main').getByRole('alert')).toBeVisible();
+    expect(timesAsked).toBe(2);
   });
 
   test('before a search, the Spaces chip makes the search open on the Spaces tab', async ({

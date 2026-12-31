@@ -20,6 +20,8 @@ import { FilterRadios } from './FilterRadios';
 export interface SearchLanguageFilterProps {
   request: ListRequest;
   onChange: (next: ListRequest) => void;
+  /** False while the stories load: the languages are asked after them (S1-E5-41). */
+  isReady: boolean;
 }
 
 /** The value the group uses for "no filter". */
@@ -30,10 +32,10 @@ const noFilter = 'both';
  *
  * @returns the radio group
  */
-export function SearchLanguageFilter({ request, onChange }: SearchLanguageFilterProps) {
+export function SearchLanguageFilter({ request, onChange, isReady }: SearchLanguageFilterProps) {
   const { t } = useSearchTranslation();
   const chosen = request.languageCode;
-  const { languages } = useLanguagesWrittenIn(chosen === null ? [] : [chosen]);
+  const { languages } = useLanguagesWrittenIn(chosen === null ? [] : [chosen], isReady);
   // "Both" only reads right for two languages; otherwise "Any language".
   const noFilterLabel = languages.length === 2 ? t('filters.both') : t('filters.anyLanguage');
   return (
