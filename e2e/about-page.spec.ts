@@ -314,15 +314,32 @@ test.describe('the About us numbers', () => {
     }
   }
 
-  for (const width of [320, 768, 1440]) {
-    test(`a 0 has no card and leaves no hole at ${width} px (S1-E5-47)`, async ({ page }) => {
+  /** Numbers of which some are 0, with the cards that stay. */
+  const partlyEmpty = [
+    { zeros: { countries: [], member_works: 0 }, cardCount: 4 },
+    {
+      zeros: { countries: [], member_works: 0, languages: 0, classic_authors: 0 },
+      cardCount: 2,
+    },
+    {
+      zeros: { members: 0, countries: [], member_works: 0, languages: 0, classic_authors: 0 },
+      cardCount: 1,
+    },
+  ];
+  const casesByWidth = [320, 768, 1440].flatMap((width) =>
+    partlyEmpty.map((numbers) => ({ width, ...numbers })),
+  );
+  for (const { width, zeros, cardCount } of casesByWidth) {
+    test(`a 0 has no card and ${cardCount} cards leave no hole at ${width} px (S1-E5-47)`, async ({
+      page,
+    }) => {
       await page.route('**/rest/v1/rpc/about_page_numbers*', (route) =>
-        route.fulfill({ json: { ...liveNumbers, countries: [], member_works: 0 } }),
+        route.fulfill({ json: { ...liveNumbers, ...zeros } }),
       );
       await page.setViewportSize({ width, height: 900 });
       await openAbout(page);
       const cards = numbersOf(page).locator('ul > li');
-      await expect(cards).toHaveCount(4);
+      await expect(cards).toHaveCount(cardCount);
       await expect(numbersOf(page).getByText('works by members')).toHaveCount(0);
       // The last card of every row ends at the right edge of the list.
       const rights = await cards.evaluateAll((items) => {
