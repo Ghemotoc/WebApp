@@ -34,6 +34,11 @@ class SitePathTest {
     }
 
     @Test
+    fun `the languages of a story open in the app`() {
+        assertEquals(AppRoute.StoryLanguages("salt"), routeForSitePath("/write/s/salt/languages"))
+    }
+
+    @Test
     fun `story stats open in the app, for every story or for one`() {
         assertEquals(AppRoute.StoryStats(), routeForSitePath("/write/stats"))
         assertEquals(AppRoute.StoryStats("salt"), routeForSitePath("/write/stats/salt"))

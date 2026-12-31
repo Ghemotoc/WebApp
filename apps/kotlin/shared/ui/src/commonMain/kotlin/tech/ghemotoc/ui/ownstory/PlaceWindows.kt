@@ -118,16 +118,23 @@ private fun PlaceSearch(
 }
 
 /**
- * Picks the language of the story; a tap closes the window.
+ * Picks the language of a story or of a translation; a tap closes the window.
  *
  * @param codes every language a story can be in.
+ * @param title the window's name; a translation is one of the languages, not the story's own.
  */
 @Composable
-internal fun LanguageWindow(codes: List<String>, picked: String, onClose: () -> Unit, onPick: (String) -> Unit) {
+internal fun LanguageWindow(
+    codes: List<String>,
+    picked: String,
+    onClose: () -> Unit,
+    title: String = stringResource(Res.string.writing__newStory__language),
+    onPick: (String) -> Unit,
+) {
     val places = rememberPlaces(codes, ::languageName)
     // Before a search: the languages of the app, and the story's own.
     val usual = remember(places, picked) { places.filter { it.code == picked || it.code in AppLanguages.codes } }
-    WindowPage(stringResource(Res.string.writing__newStory__language), onClose) {
+    WindowPage(title, onClose) {
         PlaceSearch(
             places,
             usual,

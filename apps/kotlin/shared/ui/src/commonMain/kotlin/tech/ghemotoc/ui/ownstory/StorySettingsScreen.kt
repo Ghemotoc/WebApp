@@ -23,8 +23,8 @@ import tech.ghemotoc.ui.components.SettingsRows
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
-import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appOwnStory__ai
 import tech.ghemotoc.ui.resources.appOwnStory__hiddenIn
@@ -59,7 +59,7 @@ import tech.ghemotoc.ui.resources.writing__visibility__label
 import tech.ghemotoc.ui.resources.yourWriting__dashboard__totals__readers
 import tech.ghemotoc.ui.settings.SavedSettings
 import tech.ghemotoc.ui.settings.SettingsFrame
-import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.storylanguages.languageNameHere
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page. @param storySlug one of the member's stories. */
@@ -165,10 +165,17 @@ private fun labelNames(labels: StoryLabels): String {
     return names.map { stringResource(it) }.joinToString().ifEmpty { stringResource(Res.string.appOwnStory__noLabels) }
 }
 
-/** What the website does with the story, and the deletion. */
+/** The languages, the download and the deletion. */
 @Composable
 private fun LastRows(story: StoryDetails, open: (SettingWindow) -> Unit) = SettingsGroup {
-    opening(Res.string.storyLanguages__page__heading, SettingWindow.Languages, open) { languageName(story.languageCode, interfaceLanguage()) }
+    row {
+        val navigator = LocalAppNavigator.current
+        SettingRow(
+            stringResource(Res.string.storyLanguages__page__heading),
+            { navigator.open(AppRoute.StoryLanguages(story.slug)) },
+            value = languageNameHere(story.languageCode),
+        )
+    }
     opening(Res.string.manageChapters__download, SettingWindow.Download, open) { null }
     row {
         SettingRow(

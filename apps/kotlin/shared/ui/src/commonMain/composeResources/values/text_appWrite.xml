@@ -59,4 +59,24 @@
     <string name="appWrite__row__moveLater">Move later</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Hidden from readers at once. Deleted for good after 30 days. Restore it before then on %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Chapters without a translation open in the original.</string>
+    <string name="appWrite__languages__emptyParagraphs">Empty paragraphs show the original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Translation of paragraph %1$s of %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Remove %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Restore it within 30 days from Recently deleted in Write.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s of %2$s chapter</item>
+        <item quantity="few">%1$s of %2$s chapters</item>
+        <item quantity="other">%1$s of %2$s chapters</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s of %2$s paragraph</item>
+        <item quantity="few">%1$s of %2$s paragraphs</item>
+        <item quantity="other">%1$s of %2$s paragraphs</item>
+    </plurals>
+    <string name="appWrite__restore">Restore</string>
 </resources>

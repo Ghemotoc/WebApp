@@ -35,6 +35,7 @@ class ChapterSaverTest {
             kept,
             session,
             PublishingRepository(account, account),
+            ChapterHistoryRepository(account, account),
             backgroundScope,
         )
 

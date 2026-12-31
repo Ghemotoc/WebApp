@@ -6,6 +6,8 @@
  */
 package tech.ghemotoc.android.pictures
 
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -18,8 +20,6 @@ import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.TableReads
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.TopLevelDestination
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 
 private const val LARGEST = 2f
 private const val STORY = "Harbor lights"
@@ -80,12 +80,6 @@ private class StatsAccount(@Volatile var numbers: String, private val own: OwnSt
 
 private fun open(account: StatsAccount, shot: Shot): OpenApp =
     openApp(shot.copy(tab = TopLevelDestination.Write), GhemotocBackend.forTesting(FixedSession(isSignedIn = true), account, tables = account))
-
-/** Waits for [what] and measures the page again meanwhile, because numbers that came late have no size yet. */
-private fun OpenApp.lookFor(what: String, isThere: () -> Boolean) = waitFor(what) {
-    measureParts()
-    isThere()
-}
 
 /** Everything Story stats shows, in one go. */
 fun walkThroughStoryStats() {

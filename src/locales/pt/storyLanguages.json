@@ -75,9 +75,9 @@
     "seePage": "Ver a página da história"
   },
   "details": {
-    "heading": "Título e descrição",
+    "heading": "Título e sinopse",
     "title": "Título em {{language}}",
-    "blurb": "Descrição em {{language}}",
+    "blurb": "Sinopse em {{language}}",
     "save": "Salvar",
     "saving": "Salvando…",
     "saved": "Salvo.",

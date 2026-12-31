@@ -1687,6 +1687,21 @@ object MyChapterLastStateRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_chapter_versions(). */
+object MyChapterVersionsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_chapter_versions"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("chapter_code") val chapterCode: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function my_conversations(). */
 object MyConversationsRpc {
     /** The name to call it by. */
@@ -2641,6 +2656,22 @@ object ReportItemRpc {
 object RequestAccountDeletionRpc {
     /** The name to call it by. */
     const val NAME = "request_account_deletion"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function restore_chapter_version(). */
+object RestoreChapterVersionRpc {
+    /** The name to call it by. */
+    const val NAME = "restore_chapter_version"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("expected_version") val expectedVersion: Double,
+        @SerialName("version_id") val versionId: String,
+    )
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()

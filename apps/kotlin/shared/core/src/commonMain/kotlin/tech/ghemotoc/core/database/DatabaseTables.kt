@@ -20,6 +20,20 @@ data class CategoriesRow(
     @SerialName("updated_at") val updatedAt: String,
 )
 
+/** A row of the chapter_revisions table. */
+@Serializable
+data class ChapterRevisionsRow(
+    @SerialName("body") val body: String,
+    @SerialName("chapter_id") val chapterId: String,
+    @SerialName("created_at") val createdAt: String,
+    @SerialName("created_by_user_id") val createdByUserId: String,
+    @SerialName("id") val id: String,
+    @SerialName("layout_fields") val layoutFields: JsonElement? = null,
+    @SerialName("reason") val reason: RevisionReason,
+    @SerialName("title") val title: String,
+    @SerialName("user_id") val userId: String,
+)
+
 /** A row of the chapters table. */
 @Serializable
 data class ChaptersRow(

@@ -331,6 +331,15 @@ enum class ReportableType {
     @SerialName("story_series") STORY_SERIES,
 }
 
+/** The database enum revision_reason. */
+@Serializable
+enum class RevisionReason {
+    @SerialName("published") PUBLISHED,
+    @SerialName("edited") EDITED,
+    @SerialName("restored") RESTORED,
+    @SerialName("autosave") AUTOSAVE,
+}
+
 /** The database enum safety_contact_kind. */
 @Serializable
 enum class SafetyContactKind {

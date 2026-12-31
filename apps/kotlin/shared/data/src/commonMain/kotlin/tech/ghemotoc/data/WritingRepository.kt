@@ -242,12 +242,14 @@ private data class NewChapterRow(val outcome: String, val code: String? = null)
 class WritingRepository(private val calls: DatabaseCalls, private val tables: TableReads) {
     /**
      * The member's stories, the one worked on last first, and the deleted ones that can still come
-     * back. A story's other languages stay on the website, where the original is beside them
-     * (TRANSLATE-1c).
+     * back. A story's other languages open from its Languages page; a deleted one can come back
+     * from here, unless it went together with its story (S1-E16-40).
      */
     suspend fun everything(): DataResult<MyWriting> =
         tables.rows("stories", STORY_COLUMNS, StoryRow.serializer()).map { rows ->
-            val (deleted, kept) = rows.filter { it.editionOf == null }.partition { it.deletedAt != null }
+            val (deletedRows, kept) = rows.filter { it.editionOf == null || it.deletedAt != null }.partition { it.deletedAt != null }
+            val storiesDeletedAt = deletedRows.filter { it.editionOf == null }.mapTo(mutableSetOf()) { it.deletedAt }
+            val deleted = deletedRows.filter { it.editionOf == null || it.deletedAt !in storiesDeletedAt }
             MyWriting(
                 stories = kept.map { it.toStory() }.sortedByDescending { it.editedAt },
                 deleted = deleted.map { DeletedStory(it.slug, it.title, it.deletedAt.orEmpty()) }

@@ -5,6 +5,11 @@
  */
 package tech.ghemotoc.data
 
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonNull
@@ -20,11 +25,6 @@ import tech.ghemotoc.core.database.CoverTitleFont
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.core.database.StoryRatingReason
 import tech.ghemotoc.core.database.StoryVisibility
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertIs
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 private const val OK = """{"outcome":"ok"}"""
 
@@ -200,10 +200,12 @@ class OwnStoryTest {
         val rows = """[{"id":"s1","slug":"old","title":"Old","deleted_at":"2026-12-20T10:00:00Z"},
             {"id":"s2","slug":"new","title":"New","deleted_at":"2026-12-27T10:00:00Z"},
             {"id":"s3","slug":"here","title":"Here"},
-            {"id":"s4","slug":"other","title":"Other language","deleted_at":"2026-12-27T10:00:00Z","edition_of_story_id":"s3"}]"""
+            {"id":"s4","slug":"other","title":"Other language","deleted_at":"2026-12-24T10:00:00Z","edition_of_story_id":"s3"},
+            {"id":"s5","slug":"with-new","title":"Gone with New","deleted_at":"2026-12-27T10:00:00Z","edition_of_story_id":"s2"}]"""
         val writing = WritingRepository(StoryAccount(), PreparedTables(mapOf("stories" to rows)))
         val listed = assertIs<DataResult.Success<MyWriting>>(writing.everything()).value
-        assertEquals(listOf("new", "old"), listed.deleted.map { it.slug })
+        // A language removed alone can come back alone; one that went with its story comes back with it.
+        assertEquals(listOf("new", "other", "old"), listed.deleted.map { it.slug })
         assertEquals(listOf("here"), listed.stories.map { it.slug })
         val onlyDeleted = PreparedTables(mapOf("stories" to """[{"id":"s1","slug":"old","title":"Old","deleted_at":"x"}]"""))
         assertEquals(DataResult.Failure(DataProblem.NotFound), repository(StoryAccount(), onlyDeleted).details("old"))

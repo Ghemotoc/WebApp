@@ -62,5 +62,21 @@
     "moveEarlier": "Mover para antes",
     "moveLater": "Mover para depois",
     "deleteBody": "Oculto dos leitores na hora. Excluído definitivamente depois de 30 dias. Até lá, você pode restaurar em {{siteDomain}}."
-  }
+  },
+  "languages": {
+    "opensOriginal": "Os capítulos sem tradução abrem no idioma original.",
+    "emptyParagraphs": "Os parágrafos vazios mostram o original.",
+    "chapters_one": "{{done}} de {{count}} capítulo",
+    "chapters_few": "{{done}} de {{count}} capítulos",
+    "chapters_many": "{{done}} de {{count}} capítulos",
+    "chapters_other": "{{done}} de {{count}} capítulos",
+    "paragraphs_one": "{{done}} de {{count}} parágrafo",
+    "paragraphs_few": "{{done}} de {{count}} parágrafos",
+    "paragraphs_many": "{{done}} de {{count}} parágrafos",
+    "paragraphs_other": "{{done}} de {{count}} parágrafos",
+    "paragraphField": "Tradução do parágrafo {{number}} de {{total}}",
+    "removeQuestion": "Tirar {{language}}?",
+    "restoreWithin": "Você pode restaurar em até 30 dias, em Excluídas recentemente, na página Escrever."
+  },
+  "restore": "Restaurar"
 }

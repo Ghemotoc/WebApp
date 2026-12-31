@@ -61,5 +61,19 @@
     "moveEarlier": "Nach vorn verschieben",
     "moveLater": "Nach hinten verschieben",
     "deleteBody": "Für Lesende sofort ausgeblendet. Nach 30 Tagen endgültig gelöscht. Bis dahin kannst du es auf {{siteDomain}} wiederherstellen."
-  }
+  },
+  "languages": {
+    "opensOriginal": "Kapitel ohne Übersetzung öffnen sich im Original.",
+    "emptyParagraphs": "Leere Absätze zeigen das Original.",
+    "chapters_one": "{{done}} von {{count}} Kapitel",
+    "chapters_few": "{{done}} von {{count}} Kapiteln",
+    "chapters_other": "{{done}} von {{count}} Kapiteln",
+    "paragraphs_one": "{{done}} von {{count}} Absatz",
+    "paragraphs_few": "{{done}} von {{count}} Absätzen",
+    "paragraphs_other": "{{done}} von {{count}} Absätzen",
+    "paragraphField": "Übersetzung von Absatz {{number}} von {{total}}",
+    "removeQuestion": "{{language}} entfernen?",
+    "restoreWithin": "Unter Schreiben, „Vor Kurzem gelöscht“, lässt sich die Ausgabe 30 Tage lang wiederherstellen."
+  },
+  "restore": "Wiederherstellen"
 }

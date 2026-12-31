@@ -123,6 +123,10 @@ class PushedScreenTest {
         AppRoute.StoryWorld(storySlug = "salt", itemId = "c-1"),
         AppRoute.StorySeries(storySlug = "salt"),
         AppRoute.StorySettings(storySlug = "salt"),
+        AppRoute.StoryLanguages(storySlug = "salt"),
+        AppRoute.TranslationChapters(editionSlug = "sare"),
+        AppRoute.TranslateChapter(chapterCode = "c-1"),
+        AppRoute.ChapterHistory(chapterCode = "c-1"),
         AppRoute.StoryStats(),
         AppRoute.StoryStats(storySlug = "salt"),
     ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
@@ -160,7 +164,7 @@ class PushedScreenTest {
     @Test
     fun aTabletKeepsItsMenuBesideAChatAThreadAndTheEditorButNotBesideAChapterOrLogIn() {
         val pattern = MenuPage.Home.pushedScreenPattern
-        listOf(AppRoute.Chat("inkwolf"), AppRoute.Thread(12), AppRoute.ChapterEditor("c-1")).forEach { route ->
+        listOf(AppRoute.Chat("inkwolf"), AppRoute.Thread(12), AppRoute.ChapterEditor("c-1"), AppRoute.TranslateChapter("c-1")).forEach { route ->
             assertTrue(showsSideMenu(pattern, route.key))
             assertFalse(showsBottomBar(pattern, route.key))
         }

@@ -59,4 +59,24 @@
     <string name="appWrite__row__moveLater">Flytt senere</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Skjules for leserne med en gang. Slettes for godt etter 30 dager. Fram til da kan du gjenopprette det på %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Kapitler uten oversettelse åpnes på originalspråket.</string>
+    <string name="appWrite__languages__emptyParagraphs">Tomme avsnitt viser originalen.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Oversettelse av avsnitt %1$s av %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Fjerne %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Du kan gjenopprette utgaven innen 30 dager fra Nylig slettet i Skriv.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s av %2$s kapittel</item>
+        <item quantity="few">%1$s av %2$s kapitler</item>
+        <item quantity="other">%1$s av %2$s kapitler</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s av %2$s avsnitt</item>
+        <item quantity="few">%1$s av %2$s avsnitt</item>
+        <item quantity="other">%1$s av %2$s avsnitt</item>
+    </plurals>
+    <string name="appWrite__restore">Gjenopprett</string>
 </resources>

@@ -75,9 +75,9 @@
     "seePage": "Voir la page de l’histoire"
   },
   "details": {
-    "heading": "Titre et description",
+    "heading": "Titre et résumé",
     "title": "Titre en {{language}}",
-    "blurb": "Description en {{language}}",
+    "blurb": "Résumé en {{language}}",
     "save": "Enregistrer",
     "saving": "Enregistrement…",
     "saved": "C’est enregistré.",

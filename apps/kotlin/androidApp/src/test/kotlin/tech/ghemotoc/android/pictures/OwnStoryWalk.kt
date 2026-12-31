@@ -127,7 +127,7 @@ private fun changeDeleteAndRestoreIt() {
 private fun pictureWindows(app: OpenApp) {
     val windows = listOf(
         "Blurb", "Cover", "Category", "Tags", "Set in", "Status", "Read on", "Hidden in", "Share with a class",
-        "Who can comment", "Pause new comments", "Rating", "Labels", "AI", "Languages",
+        "Who can comment", "Pause new comments", "Rating", "Labels", "AI",
     )
     windows.forEach { name ->
         app.tapOn(name)

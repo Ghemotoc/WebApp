@@ -48,10 +48,10 @@ import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.rememberCopyText
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.components.centered
+import tech.ghemotoc.ui.components.rememberCopyText
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.reading.readingTextStyle
@@ -159,7 +159,7 @@ private fun OtherTextMissing(onTryAgain: () -> Unit) {
 }
 
 /** The styled paragraphs of a chapter. */
-private fun paragraphsOf(body: String, isPoem: Boolean, size: TextUnit, linkColour: Color): List<AnnotatedString> =
+internal fun paragraphsOf(body: String, isPoem: Boolean, size: TextUnit, linkColour: Color): List<AnnotatedString> =
     chapterSections(body, isPoem).flatMap { section ->
         when (section) {
             is ChapterSection.Written -> splitParagraphs(styledText(section.text, size, linkColour))
@@ -187,7 +187,6 @@ private fun firstDifference(mine: List<AnnotatedString>, other: List<AnnotatedSt
 /** The words. @param start the paragraph to open at. @param scroll the window's place in them. */
 @Composable
 private fun VersionText(version: Version, start: Int, scroll: ScrollState, style: TextStyle) {
-    val colors = GhemotocTokens.colors
     var startAt by rememberSaveable { mutableStateOf(0) }
     var isPlaced by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(startAt) {
@@ -197,13 +196,19 @@ private fun VersionText(version: Version, start: Int, scroll: ScrollState, style
             isPlaced = true
         }
     }
+    ReadableText(version.words.title, version.paragraphs, style) { index ->
+        if (index == start && start > 0) Modifier.onPlaced { startAt = it.positionInParent().y.toInt() } else Modifier
+    }
+}
+
+/** A title and its paragraphs, to read. @param placeOf what the paragraph with that number needs to know of its place. */
+@Composable
+internal fun ReadableText(title: String, paragraphs: List<AnnotatedString>, style: TextStyle, placeOf: (Int) -> Modifier = { Modifier }) {
+    val colors = GhemotocTokens.colors
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
-        if (version.words.title.isNotBlank()) Text(version.words.title, style = GhemotocText.titlePage, color = colors.heading)
-        version.paragraphs.forEachIndexed { index, words ->
-            val place = if (index == start && start > 0) Modifier.onPlaced { startAt = it.positionInParent().y.toInt() } else Modifier
-            Text(words, place, style = style, color = colors.storyInk)
-        }
-        if (version.paragraphs.isEmpty()) HintLine(stringResource(Res.string.appWrite__emptyText))
+        if (title.isNotBlank()) Text(title, style = GhemotocText.titlePage, color = colors.heading)
+        paragraphs.forEachIndexed { index, words -> Text(words, placeOf(index), style = style, color = colors.storyInk) }
+        if (paragraphs.isEmpty()) HintLine(stringResource(Res.string.appWrite__emptyText))
     }
 }
 
@@ -216,7 +221,7 @@ private fun VersionButtons(version: Version) {
 
 /** Puts the title and the words on the clipboard, and says so. */
 @Composable
-private fun CopyButton(title: String, paragraphs: List<AnnotatedString>) {
+internal fun CopyButton(title: String, paragraphs: List<AnnotatedString>) {
     val copy = rememberCopyText()
     var isCopied by remember(paragraphs) { mutableStateOf(false) }
     val words = if (isCopied) Res.string.editor__history__copied else Res.string.appWrite__compare__copy
@@ -228,4 +233,14 @@ private fun CopyButton(title: String, paragraphs: List<AnnotatedString>) {
         },
         Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
+}
+
+/** Stored words as they read, without a title. @param color for words that stand back, such as the original beside a translation. */
+@Composable
+internal fun MarkdownText(markdown: String, isPoem: Boolean, style: TextStyle, color: Color) {
+    val linkColour = GhemotocTokens.colors.link
+    val paragraphs = remember(markdown, isPoem, style.fontSize, linkColour) { paragraphsOf(markdown, isPoem, style.fontSize, linkColour) }
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
+        paragraphs.forEach { Text(it, style = style, color = color) }
+    }
 }

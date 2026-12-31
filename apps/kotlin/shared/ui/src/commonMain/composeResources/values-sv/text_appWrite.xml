@@ -59,4 +59,24 @@
     <string name="appWrite__row__moveLater">Flytta senare</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Döljs direkt för läsarna. Raderas för gott efter 30 dagar. Fram till dess kan du återställa det på %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Kapitel utan översättning öppnas på originalspråket.</string>
+    <string name="appWrite__languages__emptyParagraphs">Tomma stycken visar originalet.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Översättning av stycke %1$s av %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Ta bort %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Du kan återställa språket inom 30 dagar från Nyligen raderat under Skriv.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s av %2$s kapitel</item>
+        <item quantity="few">%1$s av %2$s kapitel</item>
+        <item quantity="other">%1$s av %2$s kapitel</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s av %2$s stycke</item>
+        <item quantity="few">%1$s av %2$s stycken</item>
+        <item quantity="other">%1$s av %2$s stycken</item>
+    </plurals>
+    <string name="appWrite__restore">Återställ</string>
 </resources>

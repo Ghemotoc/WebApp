@@ -61,5 +61,19 @@
     "moveEarlier": "Flytta tidigare",
     "moveLater": "Flytta senare",
     "deleteBody": "Döljs direkt för läsarna. Raderas för gott efter 30 dagar. Fram till dess kan du återställa det på {{siteDomain}}."
-  }
+  },
+  "languages": {
+    "opensOriginal": "Kapitel utan översättning öppnas på originalspråket.",
+    "emptyParagraphs": "Tomma stycken visar originalet.",
+    "chapters_one": "{{done}} av {{count}} kapitel",
+    "chapters_few": "{{done}} av {{count}} kapitel",
+    "chapters_other": "{{done}} av {{count}} kapitel",
+    "paragraphs_one": "{{done}} av {{count}} stycke",
+    "paragraphs_few": "{{done}} av {{count}} stycken",
+    "paragraphs_other": "{{done}} av {{count}} stycken",
+    "paragraphField": "Översättning av stycke {{number}} av {{total}}",
+    "removeQuestion": "Ta bort {{language}}?",
+    "restoreWithin": "Du kan återställa språket inom 30 dagar från Nyligen raderat under Skriv."
+  },
+  "restore": "Återställ"
 }

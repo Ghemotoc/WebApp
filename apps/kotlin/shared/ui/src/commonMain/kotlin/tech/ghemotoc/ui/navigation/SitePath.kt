@@ -94,11 +94,15 @@ private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (par
     else -> null
 }
 
-/** Story stats or a story's settings; the app opens the other pages for writers from Write. */
+/** Story stats, or a story's settings or languages; the app opens the other pages for writers from Write. */
 private fun writeRoute(parts: List<String>): AppRoute? {
     if (parts.getOrNull(1) == "stats" && parts.size <= STATS_PARTS) return AppRoute.StoryStats(parts.getOrNull(2))
-    val isSettings = parts.size == SETTINGS_PARTS && parts[1] == "s" && parts.last() == "settings"
-    return if (isSettings) AppRoute.StorySettings(parts[2]) else null
+    if (parts.size != SETTINGS_PARTS || parts[1] != "s") return null
+    return when (parts.last()) {
+        "settings" -> AppRoute.StorySettings(parts[2])
+        "languages" -> AppRoute.StoryLanguages(parts[2])
+        else -> null
+    }
 }
 
 /** The guides or one of them; an area's page and an author's are on the website. */

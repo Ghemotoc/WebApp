@@ -61,5 +61,19 @@
     "moveEarlier": "Move earlier",
     "moveLater": "Move later",
     "deleteBody": "Hidden from readers at once. Deleted for good after 30 days. Restore it before then on {{siteDomain}}."
-  }
+  },
+  "languages": {
+    "opensOriginal": "Chapters without a translation open in the original.",
+    "emptyParagraphs": "Empty paragraphs show the original.",
+    "chapters_one": "{{done}} of {{count}} chapter",
+    "chapters_few": "{{done}} of {{count}} chapters",
+    "chapters_other": "{{done}} of {{count}} chapters",
+    "paragraphs_one": "{{done}} of {{count}} paragraph",
+    "paragraphs_few": "{{done}} of {{count}} paragraphs",
+    "paragraphs_other": "{{done}} of {{count}} paragraphs",
+    "paragraphField": "Translation of paragraph {{number}} of {{total}}",
+    "removeQuestion": "Remove {{language}}?",
+    "restoreWithin": "Restore it within 30 days from Recently deleted in Write."
+  },
+  "restore": "Restore"
 }

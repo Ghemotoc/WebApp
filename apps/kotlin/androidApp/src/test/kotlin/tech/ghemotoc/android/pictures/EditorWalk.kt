@@ -142,8 +142,10 @@ internal fun OpenApp.press(name: String) {
     letItSettle()
 }
 
-/** Whether some words on screen contain [words]. */
-internal fun OpenApp.showsPart(words: String): Boolean = nodes.any { words in it.name }
+/** Whether some words on screen contain [words]; a row's own words count beside the spoken fact at its end. */
+internal fun OpenApp.showsPart(words: String): Boolean = nodes.any { node ->
+    words in node.name || node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
+}
 
 internal fun OpenApp.shows(words: String): Boolean = nodes.any { it.saysAnywhere(words) }
 
@@ -155,6 +157,12 @@ internal fun OpenApp.waitFor(what: String, isTrue: () -> Boolean) {
         letItSettle()
     }
     assertTrue(isTrue(), "Waited for $what; on screen: ${nodes.map { it.name }.filter { it.isNotEmpty() }.toList()}")
+}
+
+/** Waits for [what] and measures the page again meanwhile, because what came late has no size yet. */
+internal fun OpenApp.lookFor(what: String, isThere: () -> Boolean) = waitFor(what) {
+    measureParts()
+    isThere()
 }
 
 /** The accessible name, or the words shown. */

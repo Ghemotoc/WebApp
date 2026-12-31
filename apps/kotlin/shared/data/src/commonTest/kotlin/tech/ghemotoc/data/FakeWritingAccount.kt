@@ -14,6 +14,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.addJsonObject
+import kotlinx.serialization.json.double
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
@@ -47,11 +48,16 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
     /** What History answers. */
     var historyStatus = "kept"
 
+    /** What bringing an earlier version back answers; "saved" puts [earlierBody] in the draft. */
+    var restoreStatus = "saved"
+    var earlierBody = "It snowed."
+
     /** How often the chapter was read. */
     var reads = 0
 
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
         if (name == "keep_unpicked_chapter_version") return keepInHistory(requireNotNull(args), result)
+        if (name == "restore_chapter_version") return restore(requireNotNull(args), result)
         val text = requireNotNull(args).getValue("body").jsonPrimitive.content
         sent.add(text)
         delay(delayInMillis)
@@ -70,6 +76,21 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
         problem?.let { return DataResult.Failure(it) }
         if (historyStatus == "kept") history.add(args["unpicked_body"]?.jsonPrimitive?.contentOrNull ?: body)
         val answer = JsonObject(mapOf("status" to JsonPrimitive(historyStatus)))
+        return DataResult.Success(DataJson.decodeFromJsonElement(result, answer))
+    }
+
+    /** The version rule of restore_chapter_version(): the draft must be the one the writer saw. */
+    private fun <R> restore(args: JsonObject, result: KSerializer<R>): DataResult<R> {
+        problem?.let { return DataResult.Failure(it) }
+        val isNewest = args.getValue("expected_version").jsonPrimitive.double.toInt() == version
+        val outcome = if (restoreStatus == "saved" && !isNewest) "conflict" else restoreStatus
+        if (outcome == "saved") {
+            version += 1
+            body = earlierBody
+        }
+        val answer = JsonObject(
+            mapOf("status" to JsonPrimitive(outcome), "version" to JsonPrimitive(version), "body" to JsonPrimitive(body)),
+        )
         return DataResult.Success(DataJson.decodeFromJsonElement(result, answer))
     }
 

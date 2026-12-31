@@ -59,4 +59,24 @@
     <string name="appWrite__row__moveLater">Nach hinten verschieben</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Für Lesende sofort ausgeblendet. Nach 30 Tagen endgültig gelöscht. Bis dahin kannst du es auf %1$s wiederherstellen.</string>
+    <string name="appWrite__languages__opensOriginal">Kapitel ohne Übersetzung öffnen sich im Original.</string>
+    <string name="appWrite__languages__emptyParagraphs">Leere Absätze zeigen das Original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Übersetzung von Absatz %1$s von %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">%1$s entfernen?</string>
+    <string name="appWrite__languages__restoreWithin">Unter Schreiben, „Vor Kurzem gelöscht“, lässt sich die Ausgabe 30 Tage lang wiederherstellen.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s von %2$s Kapitel</item>
+        <item quantity="few">%1$s von %2$s Kapiteln</item>
+        <item quantity="other">%1$s von %2$s Kapiteln</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s von %2$s Absatz</item>
+        <item quantity="few">%1$s von %2$s Absätzen</item>
+        <item quantity="other">%1$s von %2$s Absätzen</item>
+    </plurals>
+    <string name="appWrite__restore">Wiederherstellen</string>
 </resources>

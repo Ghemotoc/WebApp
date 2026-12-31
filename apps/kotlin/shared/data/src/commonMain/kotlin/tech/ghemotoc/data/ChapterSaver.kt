@@ -2,7 +2,8 @@
  * Saves one chapter by itself while it is being written (S1-E16-13; the website's useAutosave.ts,
  * useDeviceKeep.ts and ADR 0005).
  * Who calls it: WritingDesk makes it; the editor types into it.
- * What it calls next: WritingRepository for the account, KeptDrafts for this phone.
+ * What it calls next: WritingRepository for the account, KeptDrafts for this phone,
+ * ChapterHistoryRepository to bring an earlier version back.
  *
  * The rules, the same as on the website:
  * - half a second after the typing stops, the text goes to this phone and then to the account;
@@ -11,13 +12,16 @@
  * - every save names the version it was written on. When another device saved a newer one, nothing
  *   is overwritten and saving stops until the writer picks one of the two texts;
  * - the text that isn't picked goes to the chapter's History first (S1-E3-16). If that fails, both
- *   texts stay.
+ *   texts stay;
+ * - an earlier version comes back only once the words on screen are in the account, where the
+ *   database keeps them as a version of their own (S1-E16-40).
  */
 package tech.ghemotoc.data
 
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,6 +54,9 @@ private enum class Call {
 /** Which of two texts the writer picked after a conflict. */
 private enum class Pick { This, Other }
 
+/** An earlier version to bring back, and whoever waits to hear how it went. */
+private class RestoreRequest(val version: ChapterVersion, val title: String, val answer: CompletableDeferred<RestoreAnswer>)
+
 /** Who has the chapter open, and whether the saver has stopped for good. */
 private data class Users(val count: Int = 0, val hasEnded: Boolean = false)
 
@@ -64,6 +71,7 @@ class ChapterSaver internal constructor(
     private val account: String,
     private val repository: WritingRepository,
     private val kept: KeptDrafts,
+    private val history: ChapterHistoryRepository,
 ) {
     private val current = MutableStateFlow<ChapterSheet>(ChapterSheet.Loading)
     private val users = MutableStateFlow(Users())
@@ -80,6 +88,10 @@ class ChapterSaver internal constructor(
     /** The writer's pick, until it is applied. Set from the screen's thread. */
     @Volatile
     private var picked: Pick? = null
+
+    /** The version to bring back, until it is done. Set from the screen's thread. */
+    @Volatile
+    private var toRestore: RestoreRequest? = null
 
     /** What was sent last, for telling our own lost answer from another device's save. */
     private var lastSent: ChapterWords? = null
@@ -102,7 +114,7 @@ class ChapterSaver internal constructor(
         updateOpen { sheet ->
             val isPaused = sheet.save is SaveState.Conflict || sheet.save == SaveState.Gone
             // A conflict stays on screen until the writer picks a text; typing goes on meanwhile.
-            sheet.copy(words = change(sheet.words), save = if (isPaused) sheet.save else SaveState.Unsaved)
+            sheet.copy(words = change(sheet.words), save = if (isPaused) sheet.save else SaveState.Unsaved, broughtBack = null)
         }
         calls.trySend(Call.Typed)
     }
@@ -126,6 +138,20 @@ class ChapterSaver internal constructor(
         saveNow()
         val sheet = withTimeoutOrNull(longestWaitForSave) { current.first { it.hasSettled } }
         return (sheet as? ChapterSheet.Open)?.takeIf { it.save.isSafe }?.words?.asStored()
+    }
+
+    /**
+     * Brings an earlier version back as the draft. Readers see it only after Publish.
+     *
+     * @param earlier which one.
+     * @param title its title; the database sends back only the text.
+     */
+    suspend fun restore(earlier: ChapterVersion, title: String): RestoreAnswer {
+        val request = RestoreRequest(earlier, title, CompletableDeferred())
+        toRestore = request
+        saveNow()
+        // Without an answer the page stays as it is, and the writer can press again.
+        return withTimeoutOrNull(longestWaitForSave) { request.answer.await() } ?: RestoreAnswer.Failed.also { toRestore = null }
     }
 
     /** True when no save is waiting or on its way. */
@@ -178,6 +204,7 @@ class ChapterSaver internal constructor(
         while (!canEnd()) {
             waitForWork()
             if (current.value == ChapterSheet.Loading) load() else save()
+            restoreRequested()
         }
     }
 
@@ -283,6 +310,28 @@ class ChapterSaver internal constructor(
             kept.forget(code)
             updateOpen { ChapterSheet.Open(other.place, other.words, SaveState.Saved, it.edition + 1) }
         }
+    }
+
+    /** Brings the asked version back, now that the words on screen had their turn to be saved. */
+    private suspend fun restoreRequested() {
+        val request = toRestore ?: return
+        toRestore = null
+        request.answer.complete(bringBack(request))
+    }
+
+    /** Asks the database, and puts the answer on the page. */
+    private suspend fun bringBack(request: RestoreRequest): RestoreAnswer {
+        val before = open ?: return RestoreAnswer.NotSaved
+        if (before.save is SaveState.Conflict) return RestoreAnswer.Conflict
+        if (before.words.asStored() != inAccount?.asStored()) return RestoreAnswer.NotSaved
+        val answer = history.restore(request.version.id, version)
+        if (answer !is RestoreAnswer.Restored) return answer
+        version = answer.version
+        val words = ChapterWords(request.title, answer.body)
+        inAccount = words
+        kept.forget(code)
+        updateOpen { it.copy(words = words, save = SaveState.Saved, edition = it.edition + 1, broughtBack = request.version.createdAt) }
+        return answer
     }
 
     /** Sends [stored] and says what became of it. */

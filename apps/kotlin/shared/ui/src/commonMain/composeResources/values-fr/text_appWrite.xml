@@ -60,4 +60,26 @@
     <string name="appWrite__row__moveLater">Reculer</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Masqué tout de suite pour le public. Supprimé définitivement après 30 jours. D’ici là, tu peux le restaurer sur %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Les chapitres sans traduction s’ouvrent dans la langue d’origine.</string>
+    <string name="appWrite__languages__emptyParagraphs">Les paragraphes vides montrent l’original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Traduction du paragraphe %1$s sur %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Retirer cette langue (%1$s) ?</string>
+    <string name="appWrite__languages__restoreWithin">Tu peux la récupérer pendant 30 jours dans Supprimés récemment, sur la page Écrire.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s sur %2$s chapitre</item>
+        <item quantity="few">%1$s sur %2$s chapitres</item>
+        <item quantity="many">%1$s sur %2$s chapitres</item>
+        <item quantity="other">%1$s sur %2$s chapitres</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s sur %2$s paragraphe</item>
+        <item quantity="few">%1$s sur %2$s paragraphes</item>
+        <item quantity="many">%1$s sur %2$s paragraphes</item>
+        <item quantity="other">%1$s sur %2$s paragraphes</item>
+    </plurals>
+    <string name="appWrite__restore">Restaurer</string>
 </resources>

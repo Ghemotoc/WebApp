@@ -38,7 +38,6 @@ import tech.ghemotoc.ui.resources.manageChapters__download
 import tech.ghemotoc.ui.resources.spaces__storyClass__intro
 import tech.ghemotoc.ui.resources.spaces__storyClass__legend
 import tech.ghemotoc.ui.resources.spaces__storyClass__sharedWithDeleted
-import tech.ghemotoc.ui.resources.storyLanguages__page__heading
 import tech.ghemotoc.ui.resources.writing__commentPause__label
 import tech.ghemotoc.ui.resources.writing__commentPause__lengths__24h
 import tech.ghemotoc.ui.resources.writing__commentPause__lengths__3d
@@ -73,7 +72,7 @@ internal fun OpenSettingWindow(settings: StorySettings, model: StorySettingsMode
         SettingWindow.SetIn, SettingWindow.HiddenIn -> CountryWindow(open, story, model)
         SettingWindow.SchoolClass -> ClassWindow(settings.classShare, model)
         SettingWindow.Rating, SettingWindow.Labels, SettingWindow.Ai -> LabelWindow(open, settings, model)
-        SettingWindow.Languages, SettingWindow.Download -> OnWebsite(open, story.slug, model::close)
+        SettingWindow.Download -> DownloadOnWebsite(story.slug, model::close)
         SettingWindow.Delete -> DeleteStoryWindow(story.title, model)
         else -> ChoiceWindow(open, story, model)
     }
@@ -293,14 +292,11 @@ private fun PauseRows(story: StoryDetails, model: StorySettingsModel) {
 /** The website's Story settings. */
 private fun websiteSettings(slug: String): String = "/write/s/$slug/settings"
 
-/** Translations and the download of a story are made on the website. */
+/** The download of a story is made on the website. */
 @Composable
-private fun OnWebsite(window: SettingWindow, slug: String, onClose: () -> Unit) {
-    val isLanguages = window == SettingWindow.Languages
-    WebsiteWindow(
-        stringResource(if (isLanguages) Res.string.storyLanguages__page__heading else Res.string.manageChapters__download),
-        stringResource(Res.string.appWrite__websitePart, GhemotocBrand.siteDomain),
-        if (isLanguages) "/write/s/$slug/languages" else websiteSettings(slug),
-        onClose,
-    )
-}
+private fun DownloadOnWebsite(slug: String, onClose: () -> Unit) = WebsiteWindow(
+    stringResource(Res.string.manageChapters__download),
+    stringResource(Res.string.appWrite__websitePart, GhemotocBrand.siteDomain),
+    websiteSettings(slug),
+    onClose,
+)

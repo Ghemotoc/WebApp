@@ -62,5 +62,21 @@
     "moveEarlier": "Avancer",
     "moveLater": "Reculer",
     "deleteBody": "Masqué tout de suite pour le public. Supprimé définitivement après 30 jours. D’ici là, tu peux le restaurer sur {{siteDomain}}."
-  }
+  },
+  "languages": {
+    "opensOriginal": "Les chapitres sans traduction s’ouvrent dans la langue d’origine.",
+    "emptyParagraphs": "Les paragraphes vides montrent l’original.",
+    "chapters_one": "{{done}} sur {{count}} chapitre",
+    "chapters_few": "{{done}} sur {{count}} chapitres",
+    "chapters_many": "{{done}} sur {{count}} chapitres",
+    "chapters_other": "{{done}} sur {{count}} chapitres",
+    "paragraphs_one": "{{done}} sur {{count}} paragraphe",
+    "paragraphs_few": "{{done}} sur {{count}} paragraphes",
+    "paragraphs_many": "{{done}} sur {{count}} paragraphes",
+    "paragraphs_other": "{{done}} sur {{count}} paragraphes",
+    "paragraphField": "Traduction du paragraphe {{number}} sur {{total}}",
+    "removeQuestion": "Retirer cette langue ({{language}}) ?",
+    "restoreWithin": "Tu peux la récupérer pendant 30 jours dans Supprimés récemment, sur la page Écrire."
+  },
+  "restore": "Restaurer"
 }

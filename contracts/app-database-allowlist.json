@@ -2,6 +2,7 @@
   "$comment": "The database tables and functions the apps may use (APPS-2a, ADR 0017). npm run apps:database turns these, and the enums and tables they point at, into Kotlin. Staff never reach an app (Robert, 1 Dec 2026): no admin_ or staff name may go here. Add a name when an app screen needs it, then run npm run apps:database.",
   "tables": [
     "categories",
+    "chapter_revisions",
     "chapters",
     "comment_nudge_words",
     "country_age_rules",
@@ -134,6 +135,7 @@
     "my_blocked_accounts",
     "my_certificates",
     "my_chapter_last_state",
+    "my_chapter_versions",
     "my_conversations",
     "my_discover_cards",
     "my_finish_account",
@@ -203,6 +205,7 @@
     "reply_to_forum_thread",
     "report_item",
     "request_account_deletion",
+    "restore_chapter_version",
     "restore_comment",
     "restore_my_story",
     "retention_periods",

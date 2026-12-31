@@ -29,7 +29,7 @@ sealed interface AppRoute {
      */
     val isFullScreen: Boolean
         get() = when (this) {
-            is Chapter, is ChapterComments, is Chat, is Thread, is Guide, is ChapterEditor -> true
+            is Chapter, is ChapterComments, is Chat, is Thread, is Guide, is ChapterEditor, is TranslateChapter -> true
             else -> this in formRoutes
         }
 
@@ -259,6 +259,26 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_SETTINGS/$storySlug"
     }
 
+    /** The languages of one of the member's own stories. @property storySlug the original's address. */
+    data class StoryLanguages(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_LANGUAGES/$storySlug"
+    }
+
+    /** The chapters of a story in one other language. @property editionSlug that language's own address. */
+    data class TranslationChapters(val editionSlug: String) : AppRoute {
+        override val key: String get() = "$TRANSLATION_CHAPTERS/$editionSlug"
+    }
+
+    /** A chapter being translated beside its original. @property chapterCode the translation's code. */
+    data class TranslateChapter(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$TRANSLATE_CHAPTER/$chapterCode"
+    }
+
+    /** The earlier versions of one of the member's own chapters. @property chapterCode the chapter. */
+    data class ChapterHistory(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$CHAPTER_HISTORY/$chapterCode"
+    }
+
     /** The numbers of the member's own stories. @property storySlug the story to open on, or null for every story. */
     data class StoryStats(val storySlug: String? = null) : AppRoute {
         override val key: String get() = listOfNotNull(STORY_STATS, storySlug).joinToString("/")
@@ -367,6 +387,10 @@ sealed interface AppRoute {
         private const val STORY_SETTINGS = "story-settings"
         private const val STORY_STATS = "story-stats"
         private const val CHAPTER_EDITOR = "chapter-editor"
+        private const val STORY_LANGUAGES = "story-languages"
+        private const val TRANSLATION_CHAPTERS = "translation-chapters"
+        private const val TRANSLATE_CHAPTER = "translate-chapter"
+        private const val CHAPTER_HISTORY = "chapter-history"
         private const val ATLAS = "atlas"
         private const val STORY_WORLD = "story-world"
         private const val STORY_SERIES = "story-series"
@@ -448,6 +472,10 @@ sealed interface AppRoute {
             STORY_SETTINGS -> StorySettings(storySlug = value)
             STORY_STATS -> StoryStats(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
+            STORY_LANGUAGES -> StoryLanguages(storySlug = value)
+            TRANSLATION_CHAPTERS -> TranslationChapters(editionSlug = value)
+            TRANSLATE_CHAPTER -> TranslateChapter(chapterCode = value)
+            CHAPTER_HISTORY -> ChapterHistory(chapterCode = value)
             STORY_WORLD -> StoryWorld(storySlug = value)
             STORY_SERIES -> StorySeries(storySlug = value)
             HELP_TOPIC -> HelpTopic(topic = unescaped(value))

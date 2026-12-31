@@ -158,6 +158,11 @@ class GhemotocBackend private constructor(services: BackendServices) {
 
     /** The tags people already use. */
     val tags: TagsRepository = TagsRepository(services.tables)
+    /** The earlier versions of the member's own chapters. */
+    val chapterHistory: ChapterHistoryRepository = ChapterHistoryRepository(calls, services.tables)
+
+    /** The languages of the member's own stories. */
+    val storyLanguages: StoryLanguagesRepository = StoryLanguagesRepository(calls)
 
     /** Moves, unpublishes and deletes the member's own chapters. */
     val chapterList: ChapterListRepository = ChapterListRepository(calls)
@@ -184,6 +189,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             kept = KeptDrafts(services.device),
             session = session,
             publishing = PublishingRepository(calls, services.tables),
+            history = chapterHistory,
         )
     }
 

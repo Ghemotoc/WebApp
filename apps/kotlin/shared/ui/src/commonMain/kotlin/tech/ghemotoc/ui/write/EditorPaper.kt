@@ -1,6 +1,6 @@
 /*
  * The page the writer types on: the title and the text (S1-E16-13; boards D05 and X23).
- * Who calls it: ChapterEditorScreen.
+ * Who calls it: ChapterEditorScreen; TranslateChapterScreen for its parts.
  * What it calls next: ChapterEditorState for each key; EditorLook for bold, italic and headings.
  */
 package tech.ghemotoc.ui.write
@@ -59,6 +59,7 @@ import tech.ghemotoc.ui.resources.appWrite__websitePart
 import tech.ghemotoc.ui.resources.editor__bodyLabel
 import tech.ghemotoc.ui.resources.editor__bodyPlaceholder
 import tech.ghemotoc.ui.resources.editor__titleLabel
+import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -70,11 +71,24 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param note what needs the writer, over the title, and where the chapter stands.
  */
 @Composable
-internal fun EditorPaper(page: ChapterEditorState, modifier: Modifier = Modifier, note: @Composable () -> Unit) {
+internal fun EditorPaper(page: ChapterEditorState, modifier: Modifier = Modifier, note: @Composable () -> Unit) =
+    EditorColumn(modifier) { style ->
+        note()
+        TitleField(page.title, stringResource(Res.string.editor__titleLabel), page::typeTitle)
+        PageParts(page, style, stringResource(Res.string.editor__bodyLabel), stringResource(Res.string.editor__bodyPlaceholder))
+    }
+
+/**
+ * The scrolling column a chapter is written in.
+ *
+ * @param isWide twice as wide, for a page with two texts side by side.
+ * @param content gets the font and size the member reads in, so long texts are as easy on the eyes here.
+ */
+@Composable
+internal fun EditorColumn(modifier: Modifier, isWide: Boolean = false, content: @Composable (TextStyle) -> Unit) {
     val reading by LocalGhemotocBackend.current.readingSettings.state.collectAsStateWithLifecycle()
     val colors = GhemotocTokens.colors
-    // The font and size the member reads in, so long texts are as easy on the eyes here.
-    val style = readingTextStyle(reading.settings, windowSize()).copy(color = colors.storyInk)
+    val columns = if (isWide) 2 else 1
     Box(
         modifier.fillMaxWidth()
             .background(colors.editorPaper)
@@ -83,46 +97,51 @@ internal fun EditorPaper(page: ChapterEditorState, modifier: Modifier = Modifier
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(
-            Modifier.widthIn(max = readingColumn(reading.settings) + GhemotocSpace.readerMargin * 2).fillMaxWidth()
+            Modifier.widthIn(max = readingColumn(reading.settings) * columns + GhemotocSpace.readerMargin * 2).fillMaxWidth()
                 .padding(horizontal = GhemotocSpace.readerMargin)
                 .padding(top = GhemotocSpace.small, bottom = GhemotocSpace.belowTyping),
             verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-        ) {
-            note()
-            TitleField(page)
-            val lastField = page.parts.last()
-            val isEmpty = page.body.isBlank()
-            page.parts.forEach { part ->
-                when (part) {
-                    is EditorPart.Field -> BodyField(page, part, style, hasPrompt = isEmpty && part === lastField)
-                    is EditorPart.Kept -> KeptPart(part, style)
-                }
-            }
+        ) { content(readingTextStyle(reading.settings, windowSize()).copy(color = colors.storyInk)) }
+    }
+}
+
+/**
+ * The text fields of [page], and what the app only shows between them.
+ *
+ * @param label the name of a field for screen readers.
+ * @param prompt the grey words of an empty page, or null.
+ */
+@Composable
+internal fun PageParts(page: ChapterEditorState, style: TextStyle, label: String, prompt: String?) {
+    val lastField = page.parts.last()
+    val isEmpty = page.body.isBlank()
+    page.parts.forEach { part ->
+        when (part) {
+            is EditorPart.Field -> BodyField(page, part, style, label, prompt.takeIf { isEmpty && part === lastField })
+            is EditorPart.Kept -> KeptPart(part.markdown, style)
         }
     }
 }
 
-/** The title, in the page's heading style. */
+/** The title, in the page's heading style. @param languageCode the language it is in, when it isn't the app's. */
 @Composable
-private fun TitleField(page: ChapterEditorState) {
-    val label = stringResource(Res.string.editor__titleLabel)
+internal fun TitleField(title: String, label: String, onType: (String) -> Unit, languageCode: String? = null) {
     val colors = GhemotocTokens.colors
-    val style = GhemotocText.titlePage
+    val style = GhemotocText.titlePage.inLanguage(languageCode)
     BasicTextField(
-        value = page.title,
-        onValueChange = page::typeTitle,
+        value = title,
+        onValueChange = onType,
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
         textStyle = style.copy(color = colors.heading),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
         cursorBrush = SolidColor(colors.link),
-        decorationBox = { field -> WithPrompt(label, page.title.isEmpty(), style, field) },
+        decorationBox = { field -> WithPrompt(label.takeIf { title.isEmpty() }, style, field) },
     )
 }
 
 /** One stretch of the text. */
 @Composable
-private fun BodyField(page: ChapterEditorState, part: EditorPart.Field, style: TextStyle, hasPrompt: Boolean) {
-    val label = stringResource(Res.string.editor__bodyLabel)
+private fun BodyField(page: ChapterEditorState, part: EditorPart.Field, style: TextStyle, label: String, prompt: String?) {
     val colors = GhemotocTokens.colors
     val look = remember(part.text, style.fontSize, colors.link) { EditorLook(part.text, style.fontSize, colors.link) }
     BasicTextField(
@@ -136,9 +155,7 @@ private fun BodyField(page: ChapterEditorState, part: EditorPart.Field, style: T
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         visualTransformation = look,
         cursorBrush = SolidColor(colors.link),
-        decorationBox = { field ->
-            WithPrompt(stringResource(Res.string.editor__bodyPlaceholder), hasPrompt, style, field)
-        },
+        decorationBox = { field -> WithPrompt(prompt, style, field) },
     )
 }
 
@@ -158,18 +175,18 @@ private fun takesShortcut(event: KeyEvent, page: ChapterEditorState): Boolean {
 
 /** The grey words in an empty field; the field's own name is read out, so these aren't. */
 @Composable
-private fun WithPrompt(prompt: String, isShown: Boolean, style: TextStyle, field: @Composable () -> Unit) {
+private fun WithPrompt(prompt: String?, style: TextStyle, field: @Composable () -> Unit) {
     Box {
-        if (isShown) Text(prompt, Modifier.clearAndSetSemantics { }, style = style, color = GhemotocTokens.colors.meta)
+        if (prompt != null) Text(prompt, Modifier.clearAndSetSemantics { }, style = style, color = GhemotocTokens.colors.meta)
         field()
     }
 }
 
 /** A list, a picture or anything else the app keeps as it is. */
 @Composable
-private fun KeptPart(part: EditorPart.Kept, style: TextStyle) {
+internal fun KeptPart(markdown: String, style: TextStyle) {
     val colors = GhemotocTokens.colors
-    val lines = remember(part) { plainLinesOf(part.markdown) }
+    val lines = remember(markdown) { plainLinesOf(markdown) }
     Column(
         Modifier.fillMaxWidth()
             .background(colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card))

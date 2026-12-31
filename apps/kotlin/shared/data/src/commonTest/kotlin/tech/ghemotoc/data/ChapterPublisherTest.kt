@@ -33,6 +33,7 @@ class ChapterPublisherTest {
             KeptDrafts(MemoryDeviceStore()),
             FakeWriterSession(),
             PublishingRepository(chapter, chapter),
+            ChapterHistoryRepository(writing, writing),
             backgroundScope,
         )
         saver = desk.open("ch4")

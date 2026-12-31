@@ -61,5 +61,19 @@
     "moveEarlier": "Mută mai devreme",
     "moveLater": "Mută mai târziu",
     "deleteBody": "Ascuns imediat de cititori. Șters definitiv după 30 de zile. Până atunci îl poți restaura pe {{siteDomain}}."
-  }
+  },
+  "languages": {
+    "opensOriginal": "Capitolele fără traducere se deschid în original.",
+    "emptyParagraphs": "Paragrafele goale arată originalul.",
+    "chapters_one": "{{done}} din {{count}} capitol",
+    "chapters_few": "{{done}} din {{count}} capitole",
+    "chapters_other": "{{done}} din {{count}} de capitole",
+    "paragraphs_one": "{{done}} din {{count}} paragraf",
+    "paragraphs_few": "{{done}} din {{count}} paragrafe",
+    "paragraphs_other": "{{done}} din {{count}} de paragrafe",
+    "paragraphField": "Traducerea paragrafului {{number}} din {{total}}",
+    "removeQuestion": "Elimini {{language}}?",
+    "restoreWithin": "O poți readuce în 30 de zile din Șterse recent, în Scrie."
+  },
+  "restore": "Restaurează"
 }

@@ -61,5 +61,19 @@
     "moveEarlier": "Flytt tidligere",
     "moveLater": "Flytt senere",
     "deleteBody": "Skjules for leserne med en gang. Slettes for godt etter 30 dager. Fram til da kan du gjenopprette det på {{siteDomain}}."
-  }
+  },
+  "languages": {
+    "opensOriginal": "Kapitler uten oversettelse åpnes på originalspråket.",
+    "emptyParagraphs": "Tomme avsnitt viser originalen.",
+    "chapters_one": "{{done}} av {{count}} kapittel",
+    "chapters_few": "{{done}} av {{count}} kapitler",
+    "chapters_other": "{{done}} av {{count}} kapitler",
+    "paragraphs_one": "{{done}} av {{count}} avsnitt",
+    "paragraphs_few": "{{done}} av {{count}} avsnitt",
+    "paragraphs_other": "{{done}} av {{count}} avsnitt",
+    "paragraphField": "Oversettelse av avsnitt {{number}} av {{total}}",
+    "removeQuestion": "Fjerne {{language}}?",
+    "restoreWithin": "Du kan gjenopprette utgaven innen 30 dager fra Nylig slettet i Skriv."
+  },
+  "restore": "Gjenopprett"
 }

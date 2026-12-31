@@ -55,6 +55,7 @@ class ScreenPicturesTest {
         walkBetweenStories()
         walkBetweenChats()
         walkThroughOwnStories()
+        walkThroughLanguages()
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()

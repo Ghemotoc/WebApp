@@ -55,7 +55,7 @@ internal enum class SettingWindow {
     Readers, ReadOn, HiddenIn, SchoolClass,
     Comments, Pause,
     Rating, Labels, Ai,
-    Languages, Download, Delete,
+    Download, Delete,
 }
 
 /** Where the button of a window stands. */

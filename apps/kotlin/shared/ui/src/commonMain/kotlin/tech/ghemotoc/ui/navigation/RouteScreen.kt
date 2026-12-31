@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.guides.GuidesScreen
 import tech.ghemotoc.ui.help.HelpPageScreen
 import tech.ghemotoc.ui.help.HelpTopicScreen
 import tech.ghemotoc.ui.help.SupportRequestScreen
+import tech.ghemotoc.ui.history.ChapterHistoryScreen
 import tech.ghemotoc.ui.inbox.InboxPage
 import tech.ghemotoc.ui.inbox.InboxScreen
 import tech.ghemotoc.ui.legal.LegalDocumentScreen
@@ -59,6 +60,9 @@ import tech.ghemotoc.ui.spaces.SpaceSearchScreen
 import tech.ghemotoc.ui.spaces.SpacesScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
+import tech.ghemotoc.ui.storylanguages.StoryLanguagesScreen
+import tech.ghemotoc.ui.storylanguages.TranslateChapterScreen
+import tech.ghemotoc.ui.storylanguages.TranslationChaptersScreen
 import tech.ghemotoc.ui.storystats.StoryStatsScreen
 import tech.ghemotoc.ui.storyworld.StoryWorldScreen
 import tech.ghemotoc.ui.write.ChapterEditorPage
@@ -134,6 +138,10 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.StorySettings -> StorySettingsScreen(route.storySlug, modifier)
         is AppRoute.StoryStats -> StoryStatsScreen(route.storySlug, modifier)
         is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
+        is AppRoute.StoryLanguages -> StoryLanguagesScreen(route.storySlug, modifier)
+        is AppRoute.TranslationChapters -> TranslationChaptersScreen(route.editionSlug, modifier)
+        is AppRoute.TranslateChapter -> TranslateChapterScreen(route.chapterCode, modifier)
+        is AppRoute.ChapterHistory -> ChapterHistoryScreen(route.chapterCode, modifier)
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
         is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)
         is AppRoute.StorySeries -> SeriesScreen(route.storySlug, modifier)

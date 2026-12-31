@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,11 +64,15 @@ private const val ITALIC_SIGN = "I"
  * The foot of the page: where the text is safe and how long it is, or the buttons for the words
  * while the writer is typing.
  *
- * @param isWriting whether the cursor is on the page.
+ * @param typed the text the cursor is in, or null while nobody types.
+ * @param savedLine the line without a cursor on the page.
+ * @param hasLineOver a thin line keeps the saved line apart from the words that scroll under it.
  */
 @Composable
-internal fun EditorFoot(page: ChapterEditorState, save: SaveState, isWriting: Boolean) {
+internal fun EditorFoot(typed: ChapterEditorState?, savedLine: @Composable () -> String, hasLineOver: Boolean = false) {
     val colors = GhemotocTokens.colors
+    val isWriting = typed != null
+    if (hasLineOver) HorizontalDivider(color = colors.border)
     Box(
         Modifier.fillMaxWidth()
             .background(if (isWriting) colors.navGlass else colors.editorPaper)
@@ -76,16 +81,20 @@ internal fun EditorFoot(page: ChapterEditorState, save: SaveState, isWriting: Bo
             .padding(horizontal = GhemotocSpace.pageMargin),
         contentAlignment = Alignment.Center,
     ) {
-        if (isWriting) WordButtons(page) else SavedLine(page, save)
+        if (typed != null) {
+            WordButtons(typed)
+        } else {
+            Text(savedLine(), Modifier.padding(vertical = GhemotocSpace.small), style = GhemotocText.meta.centered(), color = colors.meta)
+        }
     }
 }
 
 /** "Saved · 1,240 words". */
 @Composable
-private fun SavedLine(page: ChapterEditorState, save: SaveState) {
+internal fun savedWords(page: ChapterEditorState, save: SaveState): String {
     val count = remember(page.body) { wordCount(page.body) }
     val word = saveWord(save)?.let { stringResource(it) }
-    Text(metaLine(word, wordsText(count)), style = GhemotocText.meta.centered(), color = GhemotocTokens.colors.meta)
+    return metaLine(word, wordsText(count))
 }
 
 /** Bold, italic and a scene break. */
