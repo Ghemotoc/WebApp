@@ -1,8 +1,8 @@
 /*
  * One of the member's stories with its chapters, to write in (S1-E16-13; boards D03 and D18 of
  * 23 Dec 2026).
- * Who calls it: RouteScreen for AppRoute.StoryChapters; WriteRoot draws the same chapters beside the
- * stories on a wide window.
+ * Who calls it: RouteScreen for AppRoute.StoryChapters; WritePanes for a story without a chapter,
+ * beside the stories.
  * What it calls next: WriteViewModel; the route ChapterEditor; ChapterMenu; the website for stats and
  * settings.
  */
@@ -34,6 +34,7 @@ import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.LocalBarLead
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.Notice
@@ -91,7 +92,7 @@ fun StoryChaptersScreen(storySlug: String, modifier: Modifier = Modifier) {
     val canAdd = content?.off == null
     val bar: @Composable () -> Unit = {
         // On iPhone Apple's own bar has Back, so an empty bar here would only take room.
-        if (shown != null || LocalDrawsBackButton.current) {
+        if (shown != null || LocalDrawsBackButton.current || LocalBarLead.current != null) {
             ScreenTopBar(shown?.title, buttons = { if (shown != null && canAdd) NewChapterButton(shown, model) })
         }
     }

@@ -22,5 +22,7 @@
   "viewProfile": "Se profilen",
   "copyText": "Kopiér teksten",
   "nameOrUsername": "Navn eller brugernavn",
-  "nobodyFound": "Ingen med det navn"
+  "nobodyFound": "Ingen med det navn",
+  "openChats": "Åbn listen med chats",
+  "closeChats": "Luk listen med chats"
 }

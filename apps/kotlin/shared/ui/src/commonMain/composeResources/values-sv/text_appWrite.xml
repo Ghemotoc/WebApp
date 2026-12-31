@@ -4,6 +4,8 @@
     <string name="appWrite__keepWriting">Fortsätt</string>
     <!-- %1 = story -->
     <string name="appWrite__keepWritingLabel">Fortsätt med %1$s</string>
+    <string name="appWrite__openStories">Öppna listan med berättelser</string>
+    <string name="appWrite__closeStories">Stäng listan med berättelser</string>
     <string name="appWrite__start__title">Här börjar en berättelse, en diktsamling eller en pjäs.</string>
     <string name="appWrite__start__body">Utkast är privata tills ett kapitel publiceras.</string>
     <string name="appWrite__kept__heading">På den här enheten</string>
