@@ -17,8 +17,12 @@ import type { ReactNode, SVGProps } from 'react';
 
 import type { AboutLineIcon } from '@/features/landing-pages/lib/aboutLines';
 
-/** The About page's icons: the ones staff name in a line, plus the page's own controls. */
-export type AboutIconName = AboutLineIcon | 'pause' | 'play' | 'chevron' | 'link';
+/**
+ * The About page's icons: the ones staff name in a line, plus the page's own controls and the
+ * icons of its live numbers (members, authors), which staff don't place.
+ */
+export type AboutIconName =
+  AboutLineIcon | 'pause' | 'play' | 'chevron' | 'link' | 'members' | 'feather';
 
 /** The three sizes Robert allows (19 Dec 2026, 16:18 UTC). */
 export type AboutIconSize = 20 | 24 | 32;
@@ -203,6 +207,23 @@ const drawings: Record<AboutIconName, ReactNode> = {
       <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
       <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
       <path d="m9 15 6-6" />
+    </>
+  ),
+  // users
+  members: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <circle cx="9" cy="7" r="4" />
+    </>
+  ),
+  // feather
+  feather: (
+    <>
+      <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+      <path d="M16 8 2 22" />
+      <path d="M17.5 15H9" />
     </>
   ),
 };

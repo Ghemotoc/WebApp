@@ -246,14 +246,17 @@ function homeReads(page: StartPage): StartRead[] {
   ];
 }
 
-/** A landing page (LandingPageScreen); About us also shows a wall of covers. */
+/** A landing page (LandingPageScreen); About us also shows a wall of covers and its numbers. */
 function landingReads(slug: string, language: string): StartRead[] {
   const reads: StartRead[] = [
     websitePlaces,
     { target: 'rpc/landing_page', body: landingPageArguments(slug, language) },
     { target: 'rpc/landing_classics_count', body: {} },
   ];
-  if (slug === 'about') reads.push({ target: 'rpc/about_cover_wall', body: {} });
+  if (slug === 'about') {
+    reads.push({ target: 'rpc/about_cover_wall', body: {} });
+    reads.push({ target: 'rpc/about_page_numbers', body: {} });
+  }
   return reads;
 }
 

@@ -9,7 +9,8 @@
  * "Other areas" as a list in words with each one's guide count. An area with no live guide, or an
  * address that isn't an area, shows GuideMissing; the short address of a guide ("/guides/<guide>")
  * opens the guide at its full address.
- * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides, GuidesBreadcrumb.
+ * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides, GuideLink,
+ * GuidesBreadcrumb.
  */
 import { Navigate } from 'react-router';
 
@@ -22,9 +23,10 @@ import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
 
 import { useGuides } from '../hooks/useGuides';
-import type { GuideAreaEntry, GuideEntry } from '../lib/arrangeGuides';
+import type { GuideAreaEntry, GuideCardEntry } from '../lib/arrangeGuides';
 import { guideAreaPath, guidePath } from '../lib/guideAddresses';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
+import { GuideLink } from './GuideLink';
 import { GuideMissing } from './GuideMissing';
 import { GuidesBreadcrumb } from './GuidesBreadcrumb';
 
@@ -36,13 +38,13 @@ import { GuidesBreadcrumb } from './GuidesBreadcrumb';
  * @param props.number - its place in the area, from 1
  * @returns the list item
  */
-function GuideRow({ guide, number }: { guide: GuideEntry; number: number }) {
+function GuideRow({ guide, number }: { guide: GuideCardEntry; number: number }) {
   const { t } = useGuidesTranslation();
   const facts = `${t(`guides.levels.${guide.content.level}`)} · ${t('guides.minutesShort', { count: guide.content.minutes })}`;
   return (
     <li {...languageAttributes(guide.languageCode)}>
-      <WebsiteLink
-        to={guidePath(guide.content.area, guide.entryKey)}
+      <GuideLink
+        guide={guide}
         className="flex items-center gap-5 rounded-card bg-surface px-6 py-5 text-ink no-underline hover:underline"
       >
         {/* Step 1: the number, for the eye; the list itself is numbered for screen readers. */}
@@ -59,7 +61,7 @@ function GuideRow({ guide, number }: { guide: GuideEntry; number: number }) {
           <span className="type-meta text-ink-muted">{facts}</span>
         </span>
         <ChevronRightIcon size={18} className="ml-auto flex-none text-ink-muted" />
-      </WebsiteLink>
+      </GuideLink>
     </li>
   );
 }
@@ -126,7 +128,7 @@ function OtherAreas({ areas }: { areas: OtherArea[] }) {
  */
 function AreaContent(props: {
   area: GuideAreaEntry;
-  guides: GuideEntry[];
+  guides: GuideCardEntry[];
   otherAreas: OtherArea[];
 }) {
   const { t } = useGuidesTranslation();

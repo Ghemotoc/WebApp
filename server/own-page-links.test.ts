@@ -78,6 +78,7 @@ const guideRows = {
 function stubDatabase(answers: Record<string, unknown>) {
   vi.stubGlobal('fetch', async (address: string, options?: RequestInit) => {
     const name = address.split('/rpc/')[1] ?? '';
+    if (name === 'guide_cards') return Response.json(guideRows.guide);
     if (name !== 'website_content') return Response.json(answers[name] ?? null);
     const { wanted_kind: kind } = JSON.parse(String(options?.body)) as { wanted_kind: string };
     return Response.json(guideRows[kind as keyof typeof guideRows]);

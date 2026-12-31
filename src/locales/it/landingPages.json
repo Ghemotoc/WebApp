@@ -86,7 +86,16 @@
     "play": "Riproduci",
     "meaningsLabel": "Che cosa vuol dire il nome",
     "waysLabel": "Come dare una mano",
-    "sources": "Fonti"
+    "sources": "Fonti",
+    "numbers": {
+      "heading": "{{productName}} in numeri",
+      "countries": "Dove ci sono più membri",
+      "members": "membri",
+      "memberWorks": "opere dei membri",
+      "languages": "lingue in cui leggere",
+      "classicAuthors": "autori classici",
+      "classicWorks": "opere classiche da leggere gratis"
+    }
   },
   "atlasAreas": "Le parti dello Story Atlas",
   "planShare": {
