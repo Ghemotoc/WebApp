@@ -1,0 +1,10 @@
+{"en-dec-crime-and-punishment": [4, 18],
+ "en-dec-history-of-tom-jones-a-foundling": [24, 78, 178, 179, 180, 182, 184, 185, 208],
+ "en-dec-north-and-south": [44],
+ "en-dec-villette": [25],
+ "en-dec-the-moonstone": [45, 48],
+ "en-dec-daniel-deronda": [4, 31, 32, 55, 56, 59, 78],
+ "en-dec-resurrection": [4, 126],
+ "en-dec-the-professor": [3, 22, 25, 26],
+ "en-dec-the-life-of-charlotte-bronte": {"keep": "^CHAPTER |^FOOTNOTES:", "also_keep": []},
+ "en-dec-a-pair-of-blue-eyes": [6, 7, 11, 15, 20, 21, 22, 45, 46, 47]}
