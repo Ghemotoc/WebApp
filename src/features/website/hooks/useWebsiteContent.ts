@@ -11,16 +11,17 @@
  * src/schemas/websiteContent.ts and leaves out anything that doesn't fit (a draft can't reach
  * here, but an older shape could). A failed read falls back to the last copy this browser saw
  * (lib/lastKnownContent.ts); the query also keeps its last good answer while it reads again.
+ * useLiveContent() does the same for a question of its own, such as one guide by its address (S1-E5-42).
  */
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { ZodType } from 'zod';
 
 import { useVisitorCountry } from '@/features/safety/hooks/useVisitorCountry';
-import { getSupabaseClient } from '@/lib/supabase';
+import { getSupabaseClient, type AppSupabaseClient } from '@/lib/supabase';
 import type { WebsiteContentKind } from '@/schemas/websiteContent';
 
-import { appDatabaseReader, type LiveEntry } from '../api/websiteContentStore';
+import { appDatabaseReader, type LiveEntry, type Visitor } from '../api/websiteContentStore';
 import { recallContent, rememberContent } from '../lib/lastKnownContent';
 import { useWebsitePlace } from './useWebsitePlace';
 
@@ -54,16 +55,81 @@ function parseEntries<Content>(entries: unknown, schema: ZodType<Content>): Pars
  * English at a plain address, LANG-1) and from the interface everywhere else; the country is
  * always the visitor's, which only picks a country's own wording where one exists.
  *
- * @returns the country (upper case, or null when unknown), the language and whether both are known
+ * @returns the visitor (the country in upper case, or null when unknown, and the language) and
+ *   whether both are known
  */
-function useContentVisitor() {
+export function useContentVisitor(): { visitor: Visitor; isKnown: boolean } {
   const { i18n } = useTranslation();
   const place = useWebsitePlace();
-  const visitor = useVisitorCountry();
+  const { countryCode, isKnown } = useVisitorCountry();
+  const language = place?.language ?? i18n.resolvedLanguage ?? 'en';
+  return { visitor: { country: countryCode, language }, isKnown };
+}
+
+/** One question for live website content: its name in the caches and how to ask it. */
+export interface LiveQuestion {
+  /** The kind ("question"), or another name that says what is asked ("guide:finding-an-idea"). */
+  name: string;
+  /** Asks the database. */
+  read: (client: AppSupabaseClient, visitor: Visitor) => Promise<LiveEntry[]>;
+}
+
+/** The saved copy's name: the question, the country and the language. */
+function savedCopyKey(name: string, visitor: Visitor): string {
+  return `${name}:${visitor.country ?? 'none'}:${visitor.language}`;
+}
+
+/**
+ * The query behind one question, the same for a page that shows the answer and for a link that
+ * asks for it early (S1-E5-42, useGuideAhead).
+ *
+ * @param question - what to ask
+ * @param visitor - the country and the language
+ * @returns the query's key, how long it stays fresh and the read
+ */
+export function liveContentQuery(question: LiveQuestion, visitor: Visitor) {
   return {
-    countryCode: visitor.countryCode,
-    language: place?.language ?? i18n.resolvedLanguage ?? 'en',
-    isKnown: visitor.isKnown,
+    queryKey: ['website-content', question.name, visitor.country, visitor.language],
+    staleTime: contentFreshMilliseconds,
+    queryFn: async () => {
+      // Read, then keep a copy for a day the read fails.
+      const client = await getSupabaseClient();
+      if (client === null) throw new Error('The app is not connected to its database.');
+      const entries = await question.read(client, visitor);
+      rememberContent(savedCopyKey(question.name, visitor), entries);
+      return entries;
+    },
+  };
+}
+
+/**
+ * Reads the live entries one question asks for.
+ *
+ * @param question - what to ask
+ * @param schema - the zod schema of each entry's content
+ * @param options.enabled - false waits without reading; true when left out
+ * @returns entries (empty while loading), isLoaded and readFailed (true only when even the saved
+ *   copy is missing)
+ */
+export function useLiveContent<Content>(
+  question: LiveQuestion,
+  schema: ZodType<Content>,
+  options: { enabled?: boolean } = {},
+) {
+  const { visitor, isKnown } = useContentVisitor();
+  const content = useQuery<LiveEntry[]>({
+    ...liveContentQuery(question, visitor),
+    enabled: isKnown && options.enabled !== false,
+    refetchInterval: contentFreshMilliseconds,
+  });
+  // The read's answer, or the saved copy when the read failed before any answer came.
+  const savedCopy = () => recallContent(savedCopyKey(question.name, visitor));
+  const source = content.data ?? (content.isError ? savedCopy() : null);
+  const entries = parseEntries(source, schema);
+  return {
+    entries,
+    isLoaded: content.isSuccess || (content.isError && source !== null),
+    readFailed: content.isError && source === null,
   };
 }
 
@@ -74,39 +140,16 @@ function useContentVisitor() {
  * @param schema - the kind's zod schema
  * @param options.enabled - false waits without reading (the rules walkthrough reads its cards only
  *   for someone who will see them, MUST-1c); true when left out
- * @returns entries (empty while loading), isLoaded and readFailed (true only when even the saved
- *   copy is missing)
+ * @returns what useLiveContent() returns
  */
 export function useWebsiteContent<Content>(
   kind: WebsiteContentKind,
   schema: ZodType<Content>,
   options: { enabled?: boolean } = {},
 ) {
-  const { countryCode, language, isKnown } = useContentVisitor();
-  const cacheKey = `${kind}:${countryCode ?? 'none'}:${language}`;
-  const content = useQuery<LiveEntry[]>({
-    queryKey: ['website-content', kind, countryCode, language],
-    enabled: isKnown && options.enabled !== false,
-    staleTime: contentFreshMilliseconds,
-    refetchInterval: contentFreshMilliseconds,
-    queryFn: async () => {
-      // Step 1: read through the store, then keep a copy for a day the read fails.
-      const client = await getSupabaseClient();
-      if (client === null) throw new Error('The app is not connected to its database.');
-      const entries = await appDatabaseReader(client).readLive(kind, {
-        country: countryCode,
-        language,
-      });
-      rememberContent(cacheKey, entries);
-      return entries;
-    },
-  });
-  // Step 2: the read's answer, or the saved copy when the read failed before any answer came.
-  const source = content.data ?? (content.isError ? recallContent(cacheKey) : null);
-  const entries = parseEntries(source, schema);
-  return {
-    entries,
-    isLoaded: content.isSuccess || (content.isError && source !== null),
-    readFailed: content.isError && source === null,
+  const question: LiveQuestion = {
+    name: kind,
+    read: (client, visitor) => appDatabaseReader(client).readLive(kind, visitor),
   };
+  return useLiveContent(question, schema, options);
 }

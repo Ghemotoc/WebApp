@@ -14,6 +14,7 @@ import { Link } from 'react-router';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { useGuideAhead } from '@/features/guides/hooks/useGuide';
 import { usePickedGuides } from '@/features/guides/hooks/usePickedGuides';
 import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
@@ -40,10 +41,14 @@ interface GuideCard {
  * @returns the list item
  */
 function GuideCardItem({ guide }: { guide: GuideCard }) {
+  // The guide is asked for a moment before it opens, because this page holds only its card (S1-E5-42).
+  const askAhead = useGuideAhead(guide.key);
   return (
     <li {...languageAttributes(guide.lang)} className="flex">
       <Link
         to={guide.href}
+        onPointerEnter={askAhead}
+        onFocus={askAhead}
         className="box-surface flex w-full flex-col gap-2 rounded-card p-5 text-ink-heading no-underline hover:underline"
       >
         <ActionIcon name="book" size={20} />

@@ -5,17 +5,16 @@
  * its card line and "Read the guide" at the foot.
  *
  * The guides are the ones staff picked for the Guides home (Staff › Guides, "Also show on").
- * Who shows it: GuidesHomePage. What it calls: WebsiteLink, so each card opens at the visitor's
+ * Who shows it: GuidesHomePage. What it calls: GuideLink, so each card opens at the visitor's
  * country and language.
  */
-import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
-import type { GuideEntry } from '../lib/arrangeGuides';
-import { guidePath } from '../lib/guideAddresses';
+import type { GuideCardEntry } from '../lib/arrangeGuides';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
+import { GuideLink } from './GuideLink';
 
 /** The cards' colours in turn, as board A11 draws them (kit .cc-sky, .cc-yellow). */
 const cardColours = ['bg-card-sky', 'bg-card-yellow'] as const;
@@ -33,15 +32,15 @@ function StartCard({
   areaTitle,
   colourClass,
 }: {
-  guide: GuideEntry;
+  guide: GuideCardEntry;
   areaTitle: string;
   colourClass: string;
 }) {
   const { t } = useGuidesTranslation();
   return (
     <li className="flex">
-      <WebsiteLink
-        to={guidePath(guide.content.area, guide.entryKey)}
+      <GuideLink
+        guide={guide}
         {...languageAttributes(guide.languageCode)}
         className={cn(
           'flex min-h-56 w-full flex-col gap-3 rounded-card p-6 text-on-card no-underline sm:p-8',
@@ -61,7 +60,7 @@ function StartCard({
         <span className="font-semibold text-on-card underline underline-offset-3">
           {t('guides.readGuide')}
         </span>
-      </WebsiteLink>
+      </GuideLink>
     </li>
   );
 }
@@ -77,7 +76,7 @@ export function GuidesStartHere({
   guides,
   areaTitles,
 }: {
-  guides: GuideEntry[];
+  guides: GuideCardEntry[];
   areaTitles: Map<string, string>;
 }) {
   const { t } = useGuidesTranslation();

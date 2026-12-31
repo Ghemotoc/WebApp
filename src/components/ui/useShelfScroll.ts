@@ -13,7 +13,8 @@
  *   - Quick presses add up: a press during a smooth scroll counts from where the last press was
  *     heading, not from where the row has got to (CALM-4 break test, 20 Nov 2026: six quick
  *     presses of Next moved one screenful).
- * Who uses it: Shelf (src/components/ui/Shelf.tsx).
+ * Who uses it: Shelf (src/components/ui/Shelf.tsx), and the Story Atlas's wide drawings
+ * (src/features/atlas/components/WideDrawing.tsx).
  * Returns the state the Shelf draws, plus scrollByPage() for the arrow buttons.
  */
 import {
@@ -87,9 +88,11 @@ function useForgetTargetWhenSettled(
  * Watches the row the ref points at.
  *
  * @param rowRef - the scrolling element
+ * @param contentWidth - how wide the content is, when the caller knows it: the row is measured
+ *   again when it changes, because a wider drawing doesn't resize the box around it
  * @returns the current state and a function that scrolls one screenful back or forward
  */
-export function useShelfScroll(rowRef: RefObject<HTMLElement | null>) {
+export function useShelfScroll(rowRef: RefObject<HTMLElement | null>, contentWidth?: number) {
   const [state, setState] = useState<ShelfScrollState>({
     overflows: false,
     atStart: true,
@@ -121,7 +124,7 @@ export function useShelfScroll(rowRef: RefObject<HTMLElement | null>) {
       row.removeEventListener('scroll', measure);
       resizeObserver?.disconnect();
     };
-  }, [rowRef, measure]);
+  }, [rowRef, measure, contentWidth]);
 
   // Where the last press sent the row, while it is still on its way there (null: at rest).
   const headingTo = useRef<number | null>(null);

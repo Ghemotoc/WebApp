@@ -4,6 +4,8 @@
 -- the new one from then on, in the same area and with the places staff picked; every new text passes
 -- the checks Publish runs, its links included; its related guides are live; and the poems keep the
 -- two spaces that break their lines.
+-- Since S1-E11-124 the texts are open from that release on. The days below still prove that a text with
+-- a later first day waits for it.
 -- How it reads many days: romania_today() is replaced inside this test by a day the test sets, and
 -- rolled back with it, so the answer is the same on any day it runs. The guides start on the day a
 -- database is built, so step 0 moves the earlier texts back first.
@@ -55,15 +57,12 @@ select is((select count(*) from new_texts), 17::bigint, 'each of the seventeen n
 
 select is(
   (select count(*) from expected_guides where extract(isodow from first_day) <> 5),
-  0::bigint, 'every new text starts on a Friday');
+  0::bigint, 'every new text was planned for a Friday');
 
 select is(
   (select array_agg(new_texts.entry_key) from new_texts
-   where new_texts.show_from <> greatest(new_texts.first_day,
-     (select max(versions.show_from) from public.cms_versions as versions
-      where versions.content_kind = 'guide' and versions.entry_key = new_texts.entry_key
-        and versions.language_code = 'en' and versions.id <> new_texts.id))),
-  null, 'each new text starts on its own day, or on the day a later database was built');
+   where new_texts.show_from > public.romania_today()),
+  null, 'each new text is open: S1-E11-124 opened them before their Fridays');
 
 -- Every version of a new text gets that text's own day; every other guide text goes back to a day
 -- before the first Friday.

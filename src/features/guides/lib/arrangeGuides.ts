@@ -10,12 +10,15 @@ import { areasInOrder, guidesHomeAreaKey, guidesInOrder, guidesPickedFor } from 
 import type {
   GuideAreaContent,
   GuideAuthorContent,
+  GuideCardContent,
   GuideContent,
   GuidePickPlace,
 } from '@/schemas/guides';
 
-/** One live guide, area or author, as useWebsiteContent gives it. */
+/** One live guide in full, as its own page reads it (useGuide). */
 export type GuideEntry = ParsedEntry<GuideContent>;
+/** One live guide's card, area or author, as the lists read them (useGuides). */
+export type GuideCardEntry = ParsedEntry<GuideCardContent>;
 export type GuideAreaEntry = ParsedEntry<GuideAreaContent>;
 export type GuideAuthorEntry = ParsedEntry<GuideAuthorContent>;
 
@@ -25,8 +28,8 @@ export interface ArrangedGuides {
   areas: GuideAreaEntry[];
   /** The Guides home page's own title and line, when staff wrote them. */
   home: GuideAreaEntry | undefined;
-  /** The live guides whose area is live, area by area. */
-  guides: GuideEntry[];
+  /** The cards of the live guides whose area is live, area by area. */
+  guides: GuideCardEntry[];
   authors: GuideAuthorEntry[];
 }
 
@@ -37,7 +40,7 @@ export interface ArrangedGuides {
  * @returns the areas, the home entry, the guides and the authors, in the pages' order
  */
 export function arrangeGuides(lists: {
-  guides: GuideEntry[];
+  guides: GuideCardEntry[];
   areas: GuideAreaEntry[];
   authors: GuideAuthorEntry[];
 }): ArrangedGuides {
@@ -52,15 +55,15 @@ export function arrangeGuides(lists: {
  * them, else the guides after it in its area, then before it, two at most.
  *
  * @param guide - the guide being read
- * @param guides - every live guide, arranged
+ * @param guides - every live guide's card, arranged
  * @returns up to two other guides
  */
-export function nextGuidesFor(guide: GuideEntry, guides: GuideEntry[]): GuideEntry[] {
+export function nextGuidesFor(guide: GuideCardEntry, guides: GuideCardEntry[]): GuideCardEntry[] {
   const others = guides.filter((candidate) => candidate.entryKey !== guide.entryKey);
   // Step 1: staff's picks, in their order, when they are live.
   const picked = guide.content.related
     .map((key) => others.find((candidate) => candidate.entryKey === key))
-    .filter((candidate): candidate is GuideEntry => candidate !== undefined);
+    .filter((candidate): candidate is GuideCardEntry => candidate !== undefined);
   if (picked.length > 0) return picked.slice(0, 2);
   // Step 2: otherwise the area's next guides, wrapping round to its first ones.
   const sameArea = guides.filter((candidate) => candidate.content.area === guide.content.area);
@@ -79,9 +82,9 @@ export function nextGuidesFor(guide: GuideEntry, guides: GuideEntry[]): GuideEnt
  * @returns the picked guides, at most `count`
  */
 export function pickedGuides(
-  guides: GuideEntry[],
+  guides: GuideCardEntry[],
   place: GuidePickPlace,
   count: number,
-): GuideEntry[] {
+): GuideCardEntry[] {
   return guidesPickedFor(guides, place, count);
 }

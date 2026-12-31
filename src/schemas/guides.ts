@@ -114,6 +114,24 @@ export const guideContentSchema = z.object({
 export type GuideContent = z.infer<typeof guideContentSchema>;
 
 /**
+ * A guide's card: the fields guide_cards() returns for every live guide (S1-E5-42). The lists, the
+ * cards and the guides' order need no more, so the steps and the exercise stay in the database
+ * until a reader opens the guide.
+ */
+export const guideCardSchema = guideContentSchema.pick({
+  title: true,
+  summary: true,
+  area: true,
+  level: true,
+  order: true,
+  minutes: true,
+  picks: true,
+  related: true,
+  author: true,
+});
+export type GuideCardContent = z.infer<typeof guideCardSchema>;
+
+/**
  * The line icons an area card can show (NEWLOOK-4d, board A11); drawn by GuideAreaIcon. Staff pick
  * one in the area editor; an area saved before the pick existed falls back to areaIconOf().
  */
@@ -139,14 +157,3 @@ export const guideAuthorContentSchema = z.object({
   bio: z.string(),
 });
 export type GuideAuthorContent = z.infer<typeof guideAuthorContentSchema>;
-
-/** One live guide as published_guides() returns it, parsed. */
-export interface PublishedGuide {
-  /** The guide's address, such as "how-to-start-a-story". */
-  key: string;
-  /** The language shown: the wanted one, or English while a translation is missing. */
-  languageCode: string;
-  content: GuideContent;
-  /** The day the version shown went live ("updated 28 November 2026"). */
-  updatedOn: string;
-}
