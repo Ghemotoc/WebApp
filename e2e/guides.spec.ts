@@ -65,7 +65,7 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
       asked.push([name, body.guide_address ?? body.wanted_kind].filter(Boolean).join(' '));
     });
     await page.goto(guideAddress);
-    const nextGuide = page.getByRole('link', { name: 'Finding a story idea' });
+    const nextGuide = page.getByRole('link', { name: 'How to come up with a story idea' });
     await expect(nextGuide).toBeVisible();
     // Step 2: this guide and the cards, and no list of whole guides.
     expect(asked).toContain('guide_by_address how-to-start-a-story');
@@ -78,7 +78,7 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await expect.poll(() => asked).toContain(early);
     await nextGuide.press('Enter');
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Finding a story idea' }),
+      page.getByRole('heading', { level: 1, name: 'How to come up with a story idea' }),
     ).toBeVisible();
     expect(asked.filter((name) => name === early)).toHaveLength(1);
   });

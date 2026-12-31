@@ -8,13 +8,15 @@
  * it": sign-up remembers the same address (?next=), so the exercise waits for them in a new draft
  * once they are in (BOOKS-A10, rememberPathAfterSignUp). Pressing the button counts
  * guide_exercise_started for the guide (GUIDES-6; docs/analytics-events.md).
- * Who shows it: GuidePage. What it calls: useSession, trackEvent.
+ * The words are Markdown and look like the words of a step, with their lists, paragraphs and links.
+ * Who shows it: GuidePage. What it calls: CmsMarkdown, useSession, trackEvent.
  */
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { withBrand } from '@/features/website/lib/brandText';
 import { trackEvent } from '@/lib/analytics/track';
 import type { GuideTryIt as GuideTryItContent } from '@/schemas/guides';
@@ -26,6 +28,8 @@ import { useGuidesTranslation } from '../registerGuidesTranslations';
 interface GuideTryItProps {
   tryIt: GuideTryItContent;
   guideKey: string;
+  /** The guide's language, for the exercise's words. */
+  language: string;
 }
 
 /**
@@ -33,9 +37,10 @@ interface GuideTryItProps {
  *
  * @param props.tryIt - the exercise
  * @param props.guideKey - the guide's address, for the draft
+ * @param props.language - the guide's language, which screen readers need
  * @returns the section
  */
-export function GuideTryIt({ tryIt, guideKey }: GuideTryItProps) {
+export function GuideTryIt({ tryIt, guideKey, language }: GuideTryItProps) {
   const { t } = useGuidesTranslation();
   const { userId } = useSession();
   // Step 1: a member starts the draft; a visitor joins first and lands on the same draft.
@@ -53,7 +58,8 @@ export function GuideTryIt({ tryIt, guideKey }: GuideTryItProps) {
       <h2 id="guide-try-it" className="m-0 type-h2 text-on-card">
         {withBrand(tryIt.title)}
       </h2>
-      <p className="m-0 max-w-none type-body text-on-card">{withBrand(tryIt.text)}</p>
+      {/* The words, drawn as a step's words are: lists, paragraphs, links and italics. */}
+      <CmsMarkdown markdown={tryIt.text} language={language} isArticle />
       {/* Step 2: the button and the line that says what it does. */}
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
