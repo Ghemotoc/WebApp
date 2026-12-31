@@ -22,6 +22,19 @@ def split_long(t, body):
     out.append(cur)
     return [(t if j == 0 else f'{t} (part {j + 1})', '\n\n'.join(x)) for j, x in enumerate(out)]
 M = merged.merged(list(FOLD))
+# titles changed live by chapter_title_by_address packs: apply them first, so the rows match the live page
+BT = {}
+for p in merged.ORDER:
+    for line in gzip.open(f'{B}/works-{p}.jsonl.gz', 'rt', encoding='utf-8'):
+        if '"chapter_title_by_address"' in line[:40]:
+            r = json.loads(line)['chapter_title_by_address']
+            for c in r['chapters']: BT.setdefault((r['title'], r['language']), {})[c['number']] = (c['from'], c['to'])
+for i in M:
+    key = (M[i]['row']['title'], M[i]['row']['language'])
+    chs = [dict(c) for c in M[i]['chapters']]
+    for n, (fr, to) in BT.get(key, {}).items():
+        if 0 < n <= len(chs) and chs[n-1]['title'].strip() == fr.strip(): chs[n-1]['title'] = to
+    M[i]['chapters'] = chs
 os.makedirs(f'{R}/content/classics/rechapter-before', exist_ok=True)
 rows, before_rows, table = [], [], []
 norm = lambda s: re.sub(r'\s+', ' ', s).split()
