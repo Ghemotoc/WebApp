@@ -10,6 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkHandle } from '@/features/account/api/accountNames';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { useLegalVersions } from '@/features/legal/hooks/useLegalVersions';
+import { romanianDay } from '@/lib/birthDate';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { signUp } from '../api/signUp';
@@ -108,9 +109,12 @@ function typeBirthDate(day: string, month: string, year: string) {
   fireEvent.change(screen.getByLabelText('Year'), { target: { value: year } });
 }
 
-/** A 1 January that makes the person this old today (their birthday has passed this year). */
+/**
+ * A 1 January that makes the person this old today (their birthday has passed this year).
+ * The year is Romania's, like the age rule's: on 31 December it changes two hours before UTC.
+ */
 function bornYearsAgo(years: number) {
-  typeBirthDate('1', '1', String(new Date().getFullYear() - years));
+  typeBirthDate('1', '1', String(romanianDay().year - years));
 }
 
 /** Fills the whole form correctly. */
