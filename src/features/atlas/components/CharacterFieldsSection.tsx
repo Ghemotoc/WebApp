@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
+import { useWritingLanguage } from '@/lib/writing-language';
 
 import type { CharacterField } from '../api/characters';
 import { useStoryCast } from '../hooks/useStoryCast';
@@ -73,6 +74,8 @@ function FieldList({
  * @returns the flat section with the fields and the add box
  */
 export function CharacterFieldsSection({ slug }: { slug: string }) {
+  // What is typed here is in the story's language (S1-E3-29).
+  const writingLanguage = useWritingLanguage();
   const { t } = useAtlasTranslation();
   const { cast, addField, changeField } = useStoryCast(slug);
   const [newName, setNewName] = useState('');
@@ -114,6 +117,7 @@ export function CharacterFieldsSection({ slug }: { slug: string }) {
         <input
           id="atlas-new-field"
           type="text"
+          {...writingLanguage}
           maxLength={60}
           placeholder={t('fieldsSection.placeholder')}
           value={newName}

@@ -14,13 +14,16 @@
  * screen, because the other is display:none.
  * Who uses it: StoryAtlasPage, CharactersPage, ConnectionsPage, BiblePage, StorylinePage,
  * IdeasPage, MarketingPage, ReaderViewPage, PlanPreviewPage and AtlasSearchPage. What it calls:
- * PageContainer, AtlasTopBar, StorySwitcher, AtlasSectionNav and AtlasWordsCard; useRememberAtlasSection keeps
+ * PageContainer, useMyStories for the story's language (every box on the page carries it,
+ * S1-E3-29), AtlasTopBar, StorySwitcher, AtlasSectionNav and AtlasWordsCard; useRememberAtlasSection keeps
  * the open section for the story, so links into the Atlas come back to it (design books item 17).
  */
 import type { ReactNode } from 'react';
 
 import { PageContainer } from '@/components/ui/PageContainer';
 import { cn } from '@/lib/utils';
+import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { WritingLanguageContext } from '@/lib/writing-language';
 
 import { useRememberAtlasSection } from '../hooks/useLastAtlasSection';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
@@ -61,6 +64,9 @@ export function AtlasFrame({
 }: AtlasFrameProps) {
   // The writer's own Atlas: keep the open section for the next visit (design books item 17).
   useRememberAtlasSection(slug, showsChrome ? section : null);
+  // The language the plan is written in: the story's own (S1-E3-29).
+  const { stories } = useMyStories();
+  const language = stories.find((story) => story.slug === slug)?.languageCode ?? null;
   // Signed out: the content alone, which says the plan is only for its writer.
   if (!showsChrome) {
     return (
@@ -79,12 +85,14 @@ export function AtlasFrame({
         )}
       >
         <PlanColumn slug={slug} section={section} />
-        <AtlasPaper>{children}</AtlasPaper>
-        {hasAside && (
-          <div className="flex min-w-0 flex-col gap-4 min-[1024px]:col-start-2 min-[1440px]:col-start-3">
-            {aside}
-          </div>
-        )}
+        <WritingLanguageContext value={language}>
+          <AtlasPaper>{children}</AtlasPaper>
+          {hasAside && (
+            <div className="flex min-w-0 flex-col gap-4 min-[1024px]:col-start-2 min-[1440px]:col-start-3">
+              {aside}
+            </div>
+          )}
+        </WritingLanguageContext>
       </div>
     </div>
   );

@@ -34,6 +34,7 @@ import { StoryContestCard } from '@/features/contests/components/StoryContestCar
 import { StoryClassCard } from '@/features/spaces/components/StoryClassCard';
 import { RankBadgePicker } from '@/features/tags/components/RankBadgePicker';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
+import { WritingLanguageContext } from '@/lib/writing-language';
 
 import type { MyStory } from '../api/stories';
 import { useMyStories } from '../hooks/useMyStories';
@@ -103,7 +104,10 @@ function SettingsForm({ story, penName }: { story: MyStory; penName: string }) {
   return (
     <div className="grid grid-cols-1 items-start gap-8 min-[1024px]:grid-cols-[260px_minmax(0,860px)] min-[1024px]:gap-14">
       <StorySettingsSide story={story} answers={form.answers} penName={penName} />
-      <SettingsFields story={story} penName={penName} form={form} />
+      {/* The boxes follow the language chosen in the form, before it is saved (S1-E3-29). */}
+      <WritingLanguageContext value={form.answers.languageCode}>
+        <SettingsFields story={story} penName={penName} form={form} />
+      </WritingLanguageContext>
     </div>
   );
 }

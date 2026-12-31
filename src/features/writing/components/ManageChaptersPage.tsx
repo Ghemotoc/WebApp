@@ -32,6 +32,7 @@ import { atlasEntryAddress } from '@/features/atlas/lib/atlasSections';
 import { StoryDownloadDialog } from '@/features/data-export/components/StoryDownloadDialog';
 import { chapterHeading, unitContext } from '@/lib/chapter-kinds';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
+import { WritingLanguageContext } from '@/lib/writing-language';
 
 import type { ManagedChapter } from '../api/manageChapters';
 import type { MyStory } from '../api/stories';
@@ -219,16 +220,19 @@ function ManageChaptersBody({ story }: { story: MyStory }) {
         {chapters.loadFailed && <Notice tone="error">{t('errors.loadFailed')}</Notice>}
         {chapters.isKnown && !chapters.loadFailed && (
           <>
-            <ChapterList
-              slug={slug}
-              chapters={chapters.live}
-              dashboardChapters={dashboardChapters}
-              problem={chapters.problem}
-              isBusy={chapters.isBusy}
-              headingRef={questions.listHeadingRef}
-              onChange={questions.askOrChange}
-              onAskDelete={setToDelete}
-            />
+            {/* A new name is typed in the story's language (S1-E3-29). */}
+            <WritingLanguageContext value={story.languageCode}>
+              <ChapterList
+                slug={slug}
+                chapters={chapters.live}
+                dashboardChapters={dashboardChapters}
+                problem={chapters.problem}
+                isBusy={chapters.isBusy}
+                headingRef={questions.listHeadingRef}
+                onChange={questions.askOrChange}
+                onAskDelete={setToDelete}
+              />
+            </WritingLanguageContext>
             <RecentlyDeletedChapters
               chapters={chapters.deleted}
               isBusy={chapters.isBusy}
