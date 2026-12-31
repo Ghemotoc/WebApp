@@ -10,6 +10,7 @@ for 1 January 2027 (hidden only where still protected). Books whose US copyright
 Usage: python3 -I build_decjanuary.py
 Writes content/classics/bulk-2026-11/works-decjanuary.jsonl.gz and prints one line a book.
 """
+import csv
 import datetime
 import glob
 import gzip
@@ -92,6 +93,9 @@ def latest_records():
     return found
 
 
+CSV_RULES = {r['country_code']: r for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'country-rules.csv'), encoding='utf-8'))}
+
+
 def main():
     records = latest_records()
     rows = []
@@ -108,6 +112,16 @@ def main():
         for death in deaths:
             for code, year in fc.free_years(death, published).items():
                 years[code] = max(years.get(code, 0), year)
+        # The coordinator, 31 Dec 2026 17:02 UTC: test against country-rules.csv itself, because firstlist_countries
+        # still uses 50 years for some countries (Jamaica is life + 95). A country not free there stays hidden.
+        for code, rule in CSV_RULES.items():
+            if code in fc.US_AND_TERRITORIES:
+                continue
+            until = max(deaths) + int(rule["term_years"])
+            if until >= DAY.year:
+                if code not in hidden:
+                    hidden = sorted(set(hidden) | {code})
+                years[code] = max(years.get(code, 0), until + 1)
         by_year = {}
         for code in hidden:
             if code in EXTRA_HIDDEN.get(work_id, []) and years[code] <= DAY.year:
