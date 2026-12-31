@@ -10,6 +10,9 @@
  *   the new-story screen;
  * - "/prompts#<ID>" opens the page on that prompt, and "View more" on the Writers' hub leads there;
  * - the page is in the language of its address;
+ * - this week's stories stand inside the blue box: beside the prompt from 1280 px and under its
+ *   button below that; "See 9 more" opens the rest in a row under the box; a phone has every story
+ *   in one row inside the box; without a story the box has one line instead (S1-E11-121);
  * - nothing on it jumps while it loads;
  * - it follows the look rules, has no serious axe issue and fits 390, 768 and 1440 px.
  * Which stories a reader may see is in supabase/tests/database/689-prompts-page.test.sql.
@@ -37,7 +40,7 @@ const names = {
 
 /** Removes the story and the prompts, and brings the loaded prompts back. */
 function cleanUp() {
-  runSql(`delete from public.stories where title = '${storyTitle}';
+  runSql(`delete from public.stories where title like '%(e2e page)';
     delete from public.writing_prompts where prompt_en like '%(e2e page).';
     update public.writing_prompts set deleted_at = null where deleted_at = '2001-01-02';`);
 }
@@ -68,6 +71,23 @@ function addPrompts() {
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
       word_count, status, published_title, published_body, published_word_count, first_published_at)
     select id, user_id, 'promppg1', 1, 'One', 'Text.', 1, 'published', 'One', 'Text.', 1, now()
+    from made;`);
+}
+
+/** Adds more published stories from this week's prompt, one minute older each. */
+function addMoreStories(count: number) {
+  runSql(`with made as (
+      insert into public.stories (user_id, title, slug, blurb, category_id, language_code, rating,
+        first_published_at, writing_prompt_id)
+      select first_story.user_id, 'Story number ' || number || ' (e2e page)',
+        'story-number-' || number || '-e2e-page', 'A story.', first_story.category_id, 'en',
+        'all_ages', now() - number * interval '1 minute', first_story.writing_prompt_id
+      from public.stories as first_story, generate_series(2, ${count + 1}) as number
+      where first_story.title = '${storyTitle}' returning id, user_id, slug)
+    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+      word_count, status, published_title, published_body, published_word_count, first_published_at)
+    select id, user_id, 'prombx' || lpad(split_part(slug, '-', 3), 2, '0'), 1, 'One', 'Text.', 1,
+      'published', 'One', 'Text.', 1, now()
     from made;`);
 }
 
@@ -120,7 +140,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     // Step 3: the others have no story, which an invitation says instead of a "0".
     const campaign = sectionOf(page, names.campaign);
     await expect(campaign.getByText(/^Campaign · until /)).toBeVisible();
-    await expect(campaign.getByText('Nobody has written from this one yet.')).toBeVisible();
+    await expect(campaign.getByText('No stories yet. Be the first to write one.')).toBeVisible();
     await expect(sectionOf(page, names.earlier).getByText(/\b0\b/)).toHaveCount(0);
     await page.context().close();
   });
@@ -207,4 +227,84 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
       await checkScreen(page, view);
     });
   }
+
+  test('with one story the box shows it, and there is nothing to open', async ({ browser }) => {
+    const page = await openAsVisitor(browser, '/prompts');
+    const weekly = sectionOf(page, names.weekly);
+    await expect(weekly.getByText('1 story', { exact: true })).toBeVisible();
+    await expect(weekly.getByRole('button')).toHaveCount(0);
+    await page.context().close();
+  });
+
+  test('with twelve stories the box shows three and opens the other nine under it', async ({
+    browser,
+  }) => {
+    addMoreStories(11);
+    const page = await openAsVisitor(browser, '/prompts');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const weekly = sectionOf(page, names.weekly);
+    const covers = weekly.getByRole('link', { name: /\(e2e page\)/ });
+    // Step 1: closed, the newest three covers stand to the right of the prompt.
+    await expect(weekly.getByText('12 stories', { exact: true })).toBeVisible();
+    await expect(covers.filter({ visible: true })).toHaveCount(3);
+    const words = await weekly.getByText('Think of a first day').boundingBox();
+    const firstCover = await covers.first().boundingBox();
+    expect(firstCover?.x).toBeGreaterThan((words?.x ?? 0) + (words?.width ?? 0));
+    // Step 2: open by keyboard; the focus stays on the button and no cover shows twice.
+    const seeMore = weekly.getByRole('button', { name: 'See 9 more' });
+    await expect(seeMore).toHaveAttribute('aria-expanded', 'false');
+    await seeMore.focus();
+    await page.keyboard.press('Enter');
+    const showFewer = weekly.getByRole('button', { name: 'Show fewer' });
+    await expect(showFewer).toBeFocused();
+    await expect(showFewer).toHaveAttribute('aria-expanded', 'true');
+    await expect(weekly.getByText('9 more stories')).toBeVisible();
+    const openRow = weekly.getByRole('region');
+    await expect(openRow.getByRole('link')).toHaveCount(9);
+    await expect(openRow.getByRole('link').first()).toHaveAccessibleName(/Story number 4 /);
+    // Step 3: the arrows move the row, and the button closes it again.
+    await weekly.getByRole('button', { name: `Next in ${names.weekly}` }).click();
+    await expect.poll(() => openRow.evaluate((row) => row.scrollLeft)).toBeGreaterThan(0);
+    await expectNoOverlaps(page, '/prompts with the row open');
+    await showFewer.click();
+    await expect(openRow).toBeHidden();
+    await expect(seeMore).toBeFocused();
+    await page.context().close();
+  });
+
+  test('on a tablet the covers stand under the button, on a phone every story swipes in the box', async ({
+    browser,
+  }) => {
+    const page = await openAsVisitor(browser, '/prompts');
+    const weekly = sectionOf(page, names.weekly);
+    const covers = weekly.getByRole('link', { name: /\(e2e page\)/ });
+    // Step 1: a tablet: three covers below the main button, and the same way to the others.
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect(covers.filter({ visible: true })).toHaveCount(3);
+    const write = await weekly.getByRole('link', { name: /^Write from this prompt/ }).boundingBox();
+    expect((await covers.first().boundingBox())?.y).toBeGreaterThan(write?.y ?? Infinity);
+    await expect(weekly.getByRole('button', { name: 'See 9 more' })).toBeVisible();
+    await expectNoOverlaps(page, '/prompts with twelve stories at 768 px');
+    // Step 2: a phone: all twelve in one row that scrolls, no button, and the page itself doesn't.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(covers.filter({ visible: true })).toHaveCount(12);
+    await expect(weekly.getByRole('button')).toHaveCount(0);
+    const row = weekly.getByRole('list', { name: names.weekly });
+    expect(await row.evaluate((list) => list.scrollWidth > list.clientWidth)).toBe(true);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await expectNoOverlaps(page, '/prompts with twelve stories at 390 px');
+    await page.context().close();
+  });
+
+  test('without a story the box has the prompt, the button and one line', async ({ browser }) => {
+    runSql(`delete from public.stories where title like '%(e2e page)';`);
+    const page = await openAsVisitor(browser, '/prompts');
+    const weekly = sectionOf(page, names.weekly);
+    await expect(weekly.getByText('No stories yet. Be the first to write one.')).toBeVisible();
+    await expect(weekly.getByRole('list')).toHaveCount(0);
+    await expect(weekly.getByText(/\b0\b/)).toHaveCount(0);
+    await page.context().close();
+  });
 });

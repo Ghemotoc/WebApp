@@ -40,6 +40,10 @@ const britishSpellings: BritishSpelling[] = [
     american: 'the same word with -ize',
   },
   { pattern: /\banalys(?:e|ed|ing)\b/iu, american: 'analyze' },
+  // Food words of the recipe chapter's allergens (added 28 Dec 2026).
+  { pattern: /\bmollusc/iu, american: 'mollusk' },
+  { pattern: /\bsoya\b/iu, american: 'soy' },
+  { pattern: /\bsulphi/iu, american: 'sulfite' },
   // Double letters.
   { pattern: /\bcancell(?:ed|ing)\b/iu, american: 'canceled, canceling' },
   { pattern: /\blabell(?:ed|ing)\b/iu, american: 'labeled, labeling' },

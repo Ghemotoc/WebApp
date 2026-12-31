@@ -39,4 +39,6 @@
     <string name="appInbox__copyText">Kopiera texten</string>
     <string name="appInbox__nameOrUsername">Namn eller användarnamn</string>
     <string name="appInbox__nobodyFound">Ingen med det namnet</string>
+    <string name="appInbox__openChats">Öppna listan med chattar</string>
+    <string name="appInbox__closeChats">Stäng listan med chattar</string>
 </resources>

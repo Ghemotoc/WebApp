@@ -8,11 +8,13 @@ package tech.ghemotoc.ui.inbox
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -41,17 +43,23 @@ data class ChatWriting(
 /** The longest message (send_message() refuses more). */
 const val LONGEST_MESSAGE = 2000
 
-/** One chat. @param handle the other person's username. */
+/**
+ * One chat.
+ *
+ * @param handle the other person's username.
+ * @param draft keeps what is typed when the page closes.
+ */
 class ChatLoader(
     private val scope: CoroutineScope,
     signInState: Flow<SignInState>,
     private val repository: InboxRepository,
     private val handle: String,
+    private val draft: MessageDraft = MessageDraft(KeptMessages(), { null }, handle),
 ) {
     /** The chat's loading rules and state. */
     val loader = PageLoader(scope, signInState) { isMember -> forMember(isMember) { readChat() } }
 
-    private val currentWriting = MutableStateFlow(ChatWriting())
+    private val currentWriting = MutableStateFlow(ChatWriting(text = draft.read().orEmpty()))
     private var lastSeen: String? = null
 
     /** The field and what became of the last change. */
@@ -70,7 +78,14 @@ class ChatLoader(
 
     /** The member typed. */
     fun type(text: String) {
+        draft.keep(text)
         currentWriting.value = currentWriting.value.copy(text = text, failure = null)
+    }
+
+    /** The page is in front again: another page of the same chat may have changed or sent the words. */
+    fun comeBack() {
+        val kept = draft.read() ?: return
+        if (!currentWriting.value.isSaving) currentWriting.value = currentWriting.value.copy(text = kept)
     }
 
     /** Sends what is typed. It stays in the field until it has gone. */
@@ -85,9 +100,15 @@ class ChatLoader(
             currentWriting.value = currentWriting.value.copy(failure = SendFailure(problem))
             return
         }
+        val typed = currentWriting.value.text
         save {
+            // On its way: the chat opened again meanwhile must not offer to send it twice.
+            draft.keep("")
             when (val answer = repository.send(handle, text)) {
-                is DataResult.Failure -> currentWriting.value = currentWriting.value.copy(failure = failureFor(answer))
+                is DataResult.Failure -> {
+                    draft.keep(typed)
+                    currentWriting.value = currentWriting.value.copy(failure = failureFor(answer))
+                }
                 is DataResult.Success -> {
                     currentWriting.value = currentWriting.value.copy(text = "", failure = null)
                     readAgain()
@@ -132,7 +153,8 @@ class ChatLoader(
         if (currentWriting.value.isSaving) return
         currentWriting.value = currentWriting.value.copy(isSaving = true, hasAnswerFailed = false)
         scope.launch {
-            change()
+            // A page that closes meanwhile doesn't stop it, or nobody would know whether it was saved.
+            withContext(NonCancellable) { change() }
             currentWriting.value = currentWriting.value.copy(isSaving = false)
         }
     }
@@ -153,8 +175,10 @@ fun failureFor(failure: DataResult.Failure): SendFailure = when (failure.problem
 
 private const val MINUTES_IN_AN_HOUR = 60
 
-/** Keeps a chat and what is typed in it while the phone turns. */
+/** Keeps a chat while the phone turns; what is typed in it outlives the page. */
 class ChatViewModel(backend: GhemotocBackend, handle: String) : ViewModel() {
+    private val draft = MessageDraft(keptMessages, { backend.session.accountKey }, handle)
+
     /** The chat. */
-    val chat = ChatLoader(viewModelScope, backend.session.signInState, InboxRepository(backend.calls), handle)
+    val chat = ChatLoader(viewModelScope, backend.session.signInState, InboxRepository(backend.calls), handle, draft)
 }

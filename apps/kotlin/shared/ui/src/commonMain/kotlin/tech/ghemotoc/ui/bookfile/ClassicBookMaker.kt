@@ -5,14 +5,16 @@
  * Nothing is uploaded or written down about who downloaded what. One missing chapter, a changed
  * text or a stop means no file at all, never half a book.
  * Who calls it: the Download dialog on a classic's story page, through rememberClassicBookMaker().
- * What it calls next: ClassicDownloadRepository for the text, planBookFile(), writeBookEpub() and
- * BookShelf.
+ * What it calls next: ClassicDownloadRepository for the text, planBookFile(), writeBookEpub() or
+ * writeBookPdf(), and BookShelf.
  */
 package tech.ghemotoc.ui.bookfile
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.IOException
@@ -23,8 +25,17 @@ import tech.ghemotoc.data.ClassicDownloadRepository
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.WholeChapters
+import tech.ghemotoc.ui.bookfile.pdf.BookPdfResult
+import tech.ghemotoc.ui.bookfile.pdf.NoPdfReason
+import tech.ghemotoc.ui.bookfile.pdf.PAGE_HEIGHT
+import tech.ghemotoc.ui.bookfile.pdf.PAGE_WIDTH
+import tech.ghemotoc.ui.bookfile.pdf.PdfFonts
+import tech.ghemotoc.ui.bookfile.pdf.newPdfPaper
+import tech.ghemotoc.ui.bookfile.pdf.writeBookPdf
 import tech.ghemotoc.ui.platform.bookFolder
+import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.story.publishedChapters
+import tech.ghemotoc.ui.theme.GhemotocLightColors
 
 /**
  * What the reader picked.
@@ -49,6 +60,9 @@ sealed interface ClassicBookResult {
     /** The book may not be downloaded any more, or its text changed on the way. */
     data object Unavailable : ClassicBookResult
 
+    /** This phone can't print the book as a PDF; the EPUB is still there. */
+    data class NoPdf(val reason: NoPdfReason) : ClassicBookResult
+
     /**
      * The file could not be made.
      *
@@ -56,9 +70,6 @@ sealed interface ClassicBookResult {
      */
     data class NotMade(val problem: DataProblem?) : ClassicBookResult
 }
-
-/** The formats this phone can make for a book. */
-fun bookFormatsFor(@Suppress("UNUSED_PARAMETER") story: StoryPageAnswer): List<BookFormat> = listOf(BookFormat.EPUB)
 
 /** Makes the file of one classic. */
 class ClassicBookMaker internal constructor(
@@ -94,16 +105,16 @@ class ClassicBookMaker internal constructor(
         val printed = chapters.flatMap { listOf(it.title, it.body.orEmpty()) } + story.title
         if (namesUnnamedSource(facts, printed)) return ClassicBookResult.Unavailable
         // Step 3: the cover, then the file away from the screen's own thread.
-        val picture = cover.jpeg() ?: return ClassicBookResult.NotMade(problem = null)
+        val picture = cover.picture() ?: return ClassicBookResult.NotMade(problem = null)
         return withContext(Dispatchers.Default) { write(facts, chapters, choice, picture) }
     }
 
     /** Plans the pages and writes them down. */
-    private fun write(
+    private suspend fun write(
         facts: ClassicDownloadAnswer,
         chapters: List<ChapterAnswer>,
         choice: ClassicBookChoice,
-        picture: okio.ByteString,
+        picture: BookCoverPicture,
     ): ClassicBookResult {
         val sources = chapters.map { it.asSource(texts) }
         val book = bookFacts(story, facts, chapters, texts.author, choice.chapterCode, texts.language)
@@ -111,13 +122,34 @@ class ClassicBookMaker internal constructor(
         val chapterName = sources.first().place.takeIf { choice.chapterCode != null }
         val name = classicFileName(story.title, chapterName, choice.format.ending)
         return try {
-            ClassicBookResult.Made(shelf.put(name, choice.format) { sink -> writeBookEpub(plan, picture, sink) })
+            when (choice.format) {
+                BookFormat.EPUB -> ClassicBookResult.Made(shelf.put(name, BookFormat.EPUB) { writeBookEpub(plan, picture.jpeg, it) })
+                BookFormat.PDF -> writePdf(plan, picture, name)
+            }
         } catch (_: IOException) {
             // The phone is full, or its temporary folder is closed to the app.
             ClassicBookResult.NotMade(problem = null)
         }
     }
+
+    /** Draws the PDF. A long one takes seconds, so a stop is looked for before each paragraph. */
+    private suspend fun writePdf(plan: BookFilePlan, picture: BookCoverPicture, name: String): ClassicBookResult {
+        val paper = newPdfPaper(bookFonts(), PAGE_WIDTH, PAGE_HEIGHT)
+        val job = currentCoroutineContext()
+        val pdf = writeBookPdf(plan, picture, GhemotocLightColors.meta, paper) { job.ensureActive() }
+        return when (pdf) {
+            is BookPdfResult.NotPossible -> ClassicBookResult.NoPdf(pdf.reason)
+            is BookPdfResult.Made -> ClassicBookResult.Made(shelf.put(name, BookFormat.PDF) { it.write(pdf.bytes) })
+        }
+    }
 }
+
+/** The book's own font, from the app's files. */
+private suspend fun bookFonts() = PdfFonts(
+    regular = Res.readBytes("font/literata_regular.ttf"),
+    semibold = Res.readBytes("font/literata_semibold.ttf"),
+    italic = Res.readBytes("font/literata_italic.ttf"),
+)
 
 /**
  * The maker for one classic. It also places the cover on the screen without showing it, because a

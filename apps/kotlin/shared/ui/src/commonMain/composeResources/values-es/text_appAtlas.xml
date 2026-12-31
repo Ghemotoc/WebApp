@@ -16,7 +16,7 @@
     <string name="appAtlas__characterHint">Los lectores ven este personaje mientras Personajes, el mapa o el árbol sean públicos.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Acto %1$s. %2$s</string>
-    <string name="appAtlas__limit">En el plan Free, una historia no admite más.</string>
+    <string name="appAtlas__limit">En el plan Gratis, una historia no admite más.</string>
     <string name="appAtlas__person">Persona</string>
     <string name="appAtlas__titleMissing">Ponle un título a la entrada.</string>
     <string name="appAtlas__noText">Todavía no hay texto.</string>

@@ -1,6 +1,8 @@
 {
   "keepWriting": "Continuar",
   "keepWritingLabel": "Continuar {{story}}",
+  "openStories": "Abrir a lista de histórias",
+  "closeStories": "Fechar a lista de histórias",
   "start": {
     "title": "Aqui começa uma história, um livro de poemas ou uma peça de teatro.",
     "body": "Os rascunhos ficam privados até a publicação de um capítulo."

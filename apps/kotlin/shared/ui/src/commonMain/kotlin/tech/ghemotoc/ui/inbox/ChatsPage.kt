@@ -80,7 +80,7 @@ private fun ChatListRow(chat: ChatRow, onOpen: () -> Unit) = PersonRow(
 
 /** "You: …", the words themselves, or that they are gone. */
 @Composable
-private fun previewLine(chat: ChatRow): String {
+internal fun previewLine(chat: ChatRow): String {
     val words = chat.preview?.replace('\n', ' ') ?: return stringResource(Res.string.messages__list__removed)
     return if (chat.isFromMe) stringResource(Res.string.messages__list__you, words) else words
 }

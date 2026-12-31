@@ -1,6 +1,8 @@
 {
   "keepWriting": "Fortsett",
   "keepWritingLabel": "Fortsett på {{story}}",
+  "openStories": "Åpne listen med fortellinger",
+  "closeStories": "Lukk listen med fortellinger",
   "start": {
     "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
     "body": "Utkast er private til et kapittel publiseres."

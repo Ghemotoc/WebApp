@@ -7,6 +7,7 @@
 -- - a sign-up with a working invite link uses one of its places and gets 24 months (invite_link);
 -- - a code that ended is ignored: the sign-up goes on, gets 12 months and takes no place;
 -- - after 31 Jan 2027 a sign-up without a code gets no Pro, and an invite link still gets 24 months;
+-- - the end of free Pro counts from the day plans open: see 708 (S1-E2-33);
 -- - has_pro(), can_use_premium() (with premium no longer open to all) and my_premium() follow
 --   Pro; Pro never makes a reader ad-free (is_premium_reader() stays false);
 -- - profiles_select_own: a member reads their own Pro (allowed) and never another's (denied), and
@@ -142,8 +143,8 @@ select ok(public.has_pro(), 'a member with Pro has it');
 select ok(public.can_use_premium('atlas_series'), 'and may use every premium feature once premium closes');
 select ok(not public.is_premium_reader(), 'but still sees non-personalised ads: Pro isn''t ad-free');
 select is(public.my_premium() ->> 'proReason', 'early_member', 'my_premium() says why the member has Pro');
-select ok((public.my_premium() ->> 'proUntil')::timestamptz > now() + interval '11 months',
-  'and until when');
+select is(public.my_premium() -> 'proUntil', 'null'::jsonb,
+  'and names no end date, because plans are not open yet (S1-E2-33)');
 
 select pg_temp.sign_in_as((select user_id from people where name = 'late_no_code'));
 select ok(not public.has_pro(), 'a member without Pro doesn''t have it');

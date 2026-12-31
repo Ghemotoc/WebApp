@@ -1,6 +1,8 @@
 {
   "keepWriting": "Weiterschreiben",
   "keepWritingLabel": "{{story}} weiterschreiben",
+  "openStories": "Liste der Geschichten öffnen",
+  "closeStories": "Liste der Geschichten schließen",
   "start": {
     "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.",
     "body": "Entwürfe bleiben privat, bis ein Kapitel veröffentlicht ist."

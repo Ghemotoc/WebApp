@@ -1,6 +1,6 @@
 /*
  * The chapter editor (S1-E16-13; boards D05, X23 and X50 of 23 Dec 2026).
- * Who calls it: RouteScreen for AppRoute.ChapterEditor.
+ * Who calls it: WritePanes.kt, beside the stories on a wide window and alone on a phone.
  * What it calls next: ChapterEditorViewModel, which types into a ChapterSaver; EditorPaper for the
  * page, EditorFoot under it, PublishWindow, and CompareVersions after a change on another device.
  *
@@ -59,14 +59,19 @@ import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.components.centered
+import tech.ghemotoc.ui.components.hasRoomForColumn
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.reader.ReaderSkeleton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__note__conflictTitle
 import tech.ghemotoc.ui.resources.appWrite__openEditor
 import tech.ghemotoc.ui.resources.appWrite__websiteLayout
+import tech.ghemotoc.ui.resources.appWrite__poems
 import tech.ghemotoc.ui.resources.editor__bodyLabel
 import tech.ghemotoc.ui.resources.editor__conflict__compare
+import tech.ghemotoc.ui.resources.writing__storyCard__chapters
 import tech.ghemotoc.ui.resources.writing__storyCard__settings
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
@@ -80,9 +85,10 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  *
  * @param code the chapter.
  * @param modifier size and padding from the frame.
+ * @param onChanged the chapter was published, scheduled or taken back, so a list beside it is old.
  */
 @Composable
-fun ChapterEditorScreen(code: String, modifier: Modifier = Modifier) {
+fun ChapterEditorScreen(code: String, modifier: Modifier = Modifier, onChanged: () -> Unit = {}) {
     val desk = LocalGhemotocBackend.current.writingDesk
     val model = viewModel(key = "write-$code") { ChapterEditorViewModel(desk, code) }
     val sheet by model.saver.sheet.collectAsStateWithLifecycle()
@@ -93,7 +99,7 @@ fun ChapterEditorScreen(code: String, modifier: Modifier = Modifier) {
         StatusBarStrip(paper)
         when (val open = sheet) {
             is ChapterSheet.Open ->
-                if (isWrittenHere(open.place.layout)) OpenSheet(open, model) else WebsiteLayoutPage(open.place)
+                if (isWrittenHere(open.place.layout)) OpenSheet(open, model, onChanged) else WebsiteLayoutPage(open.place)
             else -> {
                 ScreenTopBar(background = paper)
                 UnopenedSheet(open, model.saver::tryAgain)
@@ -134,7 +140,7 @@ private fun WebsiteLayoutPage(place: ChapterPlace) {
 
 /** The bar, what needs the writer, the page and its foot, and the windows over them. */
 @Composable
-private fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel) {
+private fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel, onChanged: () -> Unit) {
     val page = model.pageFor(sheet)
     val conflict = sheet.save as? SaveState.Conflict
     val standing by model.publisher.page.collectAsStateWithLifecycle()
@@ -166,7 +172,7 @@ private fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel) {
     if (isComparing && conflict != null) {
         CompareVersions(sheet, conflict, model.saver, onClose = { isComparing = false })
     }
-    if (isPublishing && conflict == null) EditorPublishWindow(sheet.place, standing, model) { isPublishing = false }
+    if (isPublishing && conflict == null) EditorPublishWindow(sheet.place, standing, model, onChanged) { isPublishing = false }
     // Once a version is picked, the next conflict starts with the writer's own tap again.
     LaunchedEffect(conflict == null) { if (conflict == null) isComparing = false }
 }
@@ -182,9 +188,20 @@ private fun StandingLine(text: String) = HintLine(text, Modifier.semantics { liv
 
 /** The Publish window over this chapter; it stays open for the last-chapter switch, which saves at once. */
 @Composable
-private fun EditorPublishWindow(place: ChapterPlace, page: PublishingPage, model: ChapterEditorViewModel, onClose: () -> Unit) {
+private fun EditorPublishWindow(
+    place: ChapterPlace,
+    page: PublishingPage,
+    model: ChapterEditorViewModel,
+    onChanged: () -> Unit,
+    onClose: () -> Unit,
+) {
     val actions = PublishActions(
-        run = { step -> model.publish(step) { if (step !is PublishStep.MarkLast) onClose() } },
+        run = { step ->
+            model.publish(step) {
+                onChanged()
+                if (step !is PublishStep.MarkLast) onClose()
+            }
+        },
         saveDraft = {
             model.saver.saveNow()
             onClose()
@@ -209,15 +226,19 @@ private fun StopWritingWithKeyboard() {
     }
 }
 
-/** What only the website does with a story. */
+/** The story's chapters, where a tap on the story opens its text instead, and what only the website does. */
 @Composable
 private fun EditorMenu(place: ChapterPlace) {
     var isOpen by remember { mutableStateOf(false) }
     val close = { isOpen = false }
     val browser = LocalUriHandler.current
+    val navigator = LocalAppNavigator.current
+    val parts = if (place.layout == POEM_LAYOUT) Res.string.appWrite__poems else Res.string.writing__storyCard__chapters
+    val hasList = hasRoomForColumn()
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
+            if (hasList) MenuLine(stringResource(parts), close) { navigator.open(AppRoute.StoryChapters(place.storySlug)) }
             MenuLine(stringResource(Res.string.writing__storyCard__settings), close) {
                 browser.openUri(WriterPages.settings(place.storySlug))
             }
