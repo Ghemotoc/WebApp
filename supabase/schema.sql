@@ -28008,6 +28008,7 @@ declare
   shown_ids uuid[];
   works_total integer;
   best_id uuid;
+  page_language_code text := public.page_language();
 begin
   -- Step 1: the author by address, or the address it moved to.
   select * into author from public.classic_authors where classic_authors.slug = lower(btrim(author_slug));
@@ -28036,11 +28037,15 @@ begin
   if works_total < public.classic_author_page_minimum() then
     return null;
   end if;
-  -- Step 3: "Start with": staff's pick when this reader may open it, else the most read work.
+  -- Step 3: "Start with": a work in the page's language first, so the reader can read it (S1-E5-43).
+  -- Among those, or when there is none: staff's pick when this reader may open it, else the most read.
   select shown.id into best_id
   from public.stories as shown
   where shown.id = any (shown_ids)
-  order by (author.best_story_id in (shown.id, shown.edition_of_story_id)) is true desc,
+  order by (shown.language_code = page_language_code
+            -- The site's Norwegian is Bokmål; a book may only say "Norwegian" or Nynorsk.
+            or (page_language_code = 'nb' and shown.language_code in ('no', 'nn'))) is true desc,
+           (author.best_story_id in (shown.id, shown.edition_of_story_id)) is true desc,
            public.story_read_total(shown.id) desc, shown.title
   limit 1;
   -- Step 4: the page.
@@ -28098,7 +28103,7 @@ $$;
 ALTER FUNCTION "public"."classic_author_page"("author_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text") IS 'A classic writer''s page as this reader sees it; null under three works or for a collection, {moved_to} for an old address (AUTHOR-1a, S1-E5-17).';
+COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text") IS 'A classic writer''s page as this reader sees it, starting with a work in the page''s language; null under three works or for a collection, {moved_to} for an old address. Public (AUTHOR-1a, S1-E5-17, S1-E5-43).';
 
 
 
