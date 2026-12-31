@@ -111,7 +111,8 @@ export function guideMinutes(details: GuideCardDetails): number | null {
 
 /**
  * A landing page's title and line in the card's language: the hero's title (the English one when
- * the hero has none in that language, else the Romanian one, as the page itself does), then staff's search description or the
+ * the hero has none in that language, else the Romanian one, as the page itself does) with its
+ * colored end ("Every story starts" + "tangled.", S1-E18-41), then staff's search description or the
  * hero's introduction (landingPageWords()).
  *
  * @param details - the landing page's details
@@ -122,7 +123,8 @@ export function landingWords(details: LandingCardDetails): TitleAndLine {
   const heroWords = [hero[details.language], hero.en, hero.ro].find((words) => textOf(words?.title) !== '');
   const content = { blocks: [{ kind: 'hero', ...hero }], search: details.search ?? {} };
   const pageWords = landingPageWords(content, details.language);
-  return { title: textOf(heroWords?.title), line: shortenedAtWord(pageWords.description, CARD_LINE_LONGEST) };
+  const title = [textOf(heroWords?.title), textOf(heroWords?.title_accent)].filter((part) => part !== '').join(' ');
+  return { title, line: shortenedAtWord(pageWords.description, CARD_LINE_LONGEST) };
 }
 
 /**

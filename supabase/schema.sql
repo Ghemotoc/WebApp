@@ -36456,14 +36456,19 @@ declare
   pair record;
   spellings text[] := array[folded_text];
 begin
-  -- Step 1: each word that starts with a known pair, in one spelling and in the other. A "d" or
+  -- Step 1 (S1-E5-41): no word starts with any of the pairs, so there is nothing to change.
+  if folded_text !~ (select '\m(' || string_agg(pairs.british || '|' || pairs.american, '|') || ')'
+                     from public.english_spelling_pairs() as pairs) then
+    return spellings;
+  end if;
+  -- Step 2: each word that starts with a known pair, in one spelling and in the other. A "d" or
   -- "r" right after it makes another word ("programmer", "centred"), which stays; an "m" or a "u"
   -- means the word is British already ("programme", "catalogue").
   for pair in select * from public.english_spelling_pairs() loop
     american_text := regexp_replace(american_text, '\m' || pair.british || '(?![dr])', pair.american, 'g');
     british_text := regexp_replace(british_text, '\m' || pair.american || '(?![drmu])', pair.british, 'g');
   end loop;
-  -- Step 2: only the spellings that add something.
+  -- Step 3: only the spellings that add something.
   if american_text <> folded_text then
     spellings := spellings || american_text;
   end if;
@@ -48039,26 +48044,29 @@ begin
                                  then version_row.content -> 'blocks' else '[]'::jsonb end) as block
   where block ->> 'kind' = 'hero'
   limit 1;
-  -- Step 4: the card's words. Romanian and English cards keep the details they had, so none of
-  -- them is drawn again; another language adds its own words to the hero.
+  -- Step 4: the card's words: the hero in Romanian and English (the page's own fallback) and in the
+  -- card's language. The headline is the title and, when the page has one, its colored end.
   return jsonb_build_object(
     'kind', 'landing',
     'language', card_language,
     'page_type', page_type,
     'theme', version_row.content -> 'theme',
-    'hero', jsonb_build_object(
-      'ro', jsonb_build_object('title', hero #> '{ro,title}', 'intro', hero #> '{ro,intro}'),
-      'en', jsonb_build_object('title', hero #> '{en,title}', 'intro', hero #> '{en,intro}'))
-      || case when card_language in ('ro', 'en') then '{}'::jsonb
-              else jsonb_build_object(card_language, jsonb_build_object(
-                'title', hero #> array[card_language, 'title'], 'intro', hero #> array[card_language, 'intro']))
-         end,
+    'hero', (
+      select jsonb_object_agg(wanted.code,
+        jsonb_build_object('title', hero #> array[wanted.code, 'title'], 'intro', hero #> array[wanted.code, 'intro'])
+        || case when coalesce(hero #>> array[wanted.code, 'title_accent'], '') = '' then '{}'::jsonb
+                else jsonb_build_object('title_accent', hero #> array[wanted.code, 'title_accent']) end)
+      from (select 'ro' as code union select 'en' union select card_language) as wanted),
     'search', version_row.content -> 'search');
 end;
 $$;
 
 
 ALTER FUNCTION "public"."link_card_landing_details"("subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_landing_details"("subject" "uuid") IS 'Internal: what the link picture of a landing page may show, with the colored end of its headline; null when the page isn''t live or waiting (NEWLOOK-13b, S1-E18-41).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_landing_languages"("content" "jsonb") RETURNS "text"[]
@@ -49102,6 +49110,11 @@ declare
     days => coalesce(public.setting_value('rising_writer_days') #>> '{}', '90')::integer);
   search_terms tsquery;
   search_pattern text;
+  matched_ids uuid[];
+  original_ids uuid[];
+  -- The only stories to look at, or null for every story; and whether that list is long.
+  wanted_ids uuid[] := only_story_ids;
+  has_many_wanted boolean;
 begin
   -- Step 0 (S1-E5-27): nothing picked (a visitor never has), or no library this reader may see:
   -- the list is empty, and no story has to be read to know it.
@@ -49110,14 +49123,42 @@ begin
     return;
   end if;
 
-  -- Step 1: for a search, the stories that answer it, found through the two indexes.
+  -- Step 1: for a search, the stories that answer it, found through the indexes before any rule is
+  -- checked (S1-E5-41). From here on the list looks at those stories only.
   if is_search then
     if char_length(public.search_fold(list_key)) < 2 then
       return;
     end if;
-    search_terms := public.search_query(list_key);
+    search_terms := public.search_match_query(list_key);
     search_pattern := public.search_like_pattern(list_key);
+    matched_ids := array(
+      select documents.story_id from public.story_search_documents as documents
+      where documents.document @@ search_terms
+      union
+      select documents.story_id from public.story_search_documents as documents
+      where documents.search_text like search_pattern
+      union
+      -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the search
+      -- too; every rule below still decides whether this reader sees them.
+      select closest.story_id from unnest(meaning_story_ids) as closest (story_id));
+    -- TRANSLATE-1a: a match in any edition finds the story, whichever edition is shown.
+    -- The IDs travel as lists and not as joins, so the search stays quick while the database hasn't
+    -- counted a big book load yet.
+    original_ids := array(
+      select coalesce(matched.edition_of_story_id, matched.id)
+      from public.stories as matched where matched.id = any (matched_ids));
+    matched_ids := array(
+      select unnest(matched_ids)
+      union
+      select unnest(original_ids)
+      union
+      select related.id from public.stories as related
+      where related.edition_of_story_id = any (original_ids));
+    wanted_ids := case when only_story_ids is null then matched_ids else array(
+      select unnest(matched_ids) intersect select unnest(only_story_ids)) end;
   end if;
+
+  has_many_wanted := coalesce(cardinality(wanted_ids) > 200, false);
 
   -- Step 2: the list, with each rule as a join or a test on the whole set.
   return query
@@ -49125,8 +49166,11 @@ begin
   from public.stories
   join public.categories on categories.id = stories.category_id
   where stories.deleted_at is null
-    -- SPEED-1: only these stories, when the caller named them.
-    and (only_story_ids is null or stories.id = any (only_story_ids))
+    -- SPEED-1 and S1-E5-41: only the stories the caller named or the search found. A few are looked
+    -- up through the index. Many are tested while the stories are read once: "is true" keeps a long
+    -- list out of the index, where it would be searched again for every story after a big book load.
+    and (wanted_ids is null or has_many_wanted or stories.id = any (wanted_ids))
+    and (not has_many_wanted or (stories.id = any (wanted_ids)) is true)
     -- At least one published chapter that moderators haven't removed (story_has_readable_chapter()).
     and exists (
       select 1 from public.chapters
@@ -49220,19 +49264,7 @@ begin
             join public.chapters as shared on shared.id = chapter_shares.chapter_id
             where chapter_shares.shared_on > (now() at time zone 'Europe/Bucharest')::date - 7)
           and public.list_holds_story(stories, list_kind, list_key))
-      -- TRANSLATE-1a: a match in any edition finds the story, whichever edition is shown.
-      or (is_search and stories.id in (
-            select related.id
-            from public.story_search_documents as documents
-            join public.stories as matched on matched.id = documents.story_id
-            join public.stories as related
-              on related.id = matched.id
-              or related.id = matched.edition_of_story_id
-              or related.edition_of_story_id = coalesce(matched.edition_of_story_id, matched.id)
-            where documents.document @@ search_terms or documents.search_text like search_pattern
-              -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the
-              -- search too; every rule above still decides whether this reader sees them.
-              or documents.story_id = any (meaning_story_ids)))
+      or is_search
       -- S1-E5-27: a picked category or a picked topic, tested on the whole set.
       or (list_kind = 'picked' and (
             stories.category_id = any (picked_category_ids)
@@ -61807,14 +61839,14 @@ COMMENT ON FUNCTION "public"."readable_chapters_for_ranking"() IS 'Internal: the
 
 
 
-CREATE OR REPLACE FUNCTION "public"."readable_language_editions"() RETURNS TABLE("story_id" "uuid", "language_code" "text")
+CREATE OR REPLACE FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS TABLE("story_id" "uuid", "language_code" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
   -- Step 1: the stories this reader finds. A story in several languages is in this list once.
   with shown as materialized (
     select stories.id, stories.language_code, stories.edition_of_story_id
-    from public.listed_story_ids('popular', null, null, null, null) as listed
+    from public.listed_story_ids('popular', null, null, null, null, null, only_story_ids) as listed
     join public.stories on stories.id = listed.story_id
   ),
   -- Step 2: the other languages of those stories, through the index on edition_of_story_id. Few
@@ -61842,10 +61874,10 @@ CREATE OR REPLACE FUNCTION "public"."readable_language_editions"() RETURNS TABLE
 $$;
 
 
-ALTER FUNCTION "public"."readable_language_editions"() OWNER TO "postgres";
+ALTER FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."readable_language_editions"() IS 'Internal: every story this reader can find, once for each language it can be read in (S1-E5-18).';
+COMMENT ON FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[]) IS 'Internal: every story this reader can find, once for each language it can be read in; only_story_ids narrows it to some stories (S1-E5-18, S1-E5-41).';
 
 
 
@@ -63051,6 +63083,34 @@ ALTER FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_
 
 
 COMMENT ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_changed" "text", "before_value" "jsonb", "after_value" "jsonb") IS 'Internal: one line of a support ticket''s history (S1-E11-13).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  due integer;
+begin
+  -- Step 1: too early.
+  if now() < not_before then
+    return 0;
+  end if;
+  -- Step 2: every picture of these kinds.
+  update public.link_cards set stale = true, drawn_version = null where link_cards.subject_kind = any(kinds);
+  get diagnostics due = row_count;
+  -- Step 3: once is enough.
+  perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'redraw-link-pictures-once';
+  return due;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) IS 'Internal: draws the link pictures of some kinds again, once, after a change of the drawing, then removes its own job (S1-E18-42); pg_cron.';
 
 
 
@@ -70160,6 +70220,33 @@ COMMENT ON FUNCTION "public"."search_like_patterns"("term" "text") IS 'Internal:
 
 
 
+CREATE OR REPLACE FUNCTION "public"."search_match_query"("term" "text") RETURNS "tsquery"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  combined tsquery;
+  part tsquery;
+  seen tsquery[] := '{}';
+begin
+  foreach part in array public.search_query_parts(term) loop
+    if not (part = any (seen)) then
+      combined := coalesce(combined || part, part);
+      seen := seen || part;
+    end if;
+  end loop;
+  return combined;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."search_match_query"("term" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_match_query"("term" "text") IS 'Internal: a search term as a word query with each word form once, to find the matches (S1-E5-41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -70181,11 +70268,34 @@ CREATE OR REPLACE FUNCTION "public"."search_query"("term" "text") RETURNS "tsque
     SET "search_path" TO ''
     AS $$
 declare
+  combined tsquery;
+  part tsquery;
+begin
+  foreach part in array public.search_query_parts(term) loop
+    combined := coalesce(combined || part, part);
+  end loop;
+  return combined;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."search_query"("term" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_query"("term" "text") IS 'Internal: a search term in the word forms of every dictionary, Romanian and English first (S1-E5-04, SEARCH-2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."search_query_parts"("term" "text") RETURNS "tsquery"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
   -- S1-E18-19: the term as typed, then its American and British spelling when they differ, so
   -- "color" also finds a story that says "colour".
   spellings text[] := public.english_spellings(public.search_fold(term));
   spelling text;
-  combined tsquery := websearch_to_tsquery('pg_catalog.simple', spellings[1]);
+  parts tsquery[] := array[websearch_to_tsquery('pg_catalog.simple', spellings[1])];
   dictionary regconfig;
 begin
   -- Step 1: Romanian and English first, as before, then every other dictionary. A word that is
@@ -70199,22 +70309,22 @@ begin
     'pg_catalog.portuguese', 'pg_catalog.russian', 'pg_catalog.serbian', 'pg_catalog.spanish',
     'pg_catalog.swedish', 'pg_catalog.tamil', 'pg_catalog.turkish', 'pg_catalog.yiddish'
   ]::regconfig[] loop
-    combined := combined || websearch_to_tsquery(dictionary, spellings[1]);
+    parts := parts || websearch_to_tsquery(dictionary, spellings[1]);
   end loop;
   -- Step 2 (S1-E18-19): another English spelling only needs the plain and the English word forms.
   foreach spelling in array spellings[2:] loop
-    combined := combined || websearch_to_tsquery('pg_catalog.simple', spelling)
+    parts := parts || websearch_to_tsquery('pg_catalog.simple', spelling)
       || websearch_to_tsquery('pg_catalog.english', spelling);
   end loop;
-  return combined;
+  return parts;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."search_query"("term" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."search_query_parts"("term" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."search_query"("term" "text") IS 'Internal: a search term in the word forms of every dictionary, Romanian and English first (S1-E5-04, SEARCH-2b).';
+COMMENT ON FUNCTION "public"."search_query_parts"("term" "text") IS 'Internal: a search term read by every dictionary, one query for each (S1-E5-41).';
 
 
 
@@ -70459,6 +70569,9 @@ CREATE OR REPLACE FUNCTION "public"."search_writers"("term" "text", "page_size" 
 declare
   wanted_rows integer := least(greatest(coalesce(page_size, 21), 1), 60);
   folded text := public.search_fold(term);
+  name_pattern text := public.search_like_pattern(term);
+  named_writer_ids uuid[];
+  their_story_ids uuid[];
   total integer;
   page jsonb;
 begin
@@ -70469,24 +70582,39 @@ begin
   if char_length(folded) < 2 then
     return jsonb_build_object('total', 0, 'writers', '[]'::jsonb);
   end if;
-  -- Step 2: the writers of the stories this reader may see, whose names contain the term or are
-  -- a close spelling of it; then the count and one page, best match first.
-  with found_writers as (
-    select profiles.handle, public.display_name(profiles.handle, profiles.pen_name) as display_name,
-      public.bio_for_caller(profiles) as bio, count(*)::integer as story_count,
-      (public.search_fold(profiles.handle) like folded || '%'
-        or public.search_fold(profiles.pen_name) like folded || '%') as starts_with,
-      (public.search_fold(profiles.handle) like public.search_like_pattern(term)
-        or public.search_fold(profiles.pen_name) like public.search_like_pattern(term)) as contains
-    from public.listed_stories('popular', null, null, null, null) as visible
-    join public.profiles on profiles.id = visible.user_id
-    where not public.is_moderated_away('profile', profiles.id)
-      and (public.search_fold(profiles.handle) like public.search_like_pattern(term)
-        or public.search_fold(profiles.pen_name) like public.search_like_pattern(term)
+  -- Step 2 (S1-E5-41): the writers whose names contain the term or are a close spelling of it.
+  -- There are far fewer writers than stories, so the names come first.
+  named_writer_ids := array(
+    select profiles.id from public.profiles
+    where (public.search_fold(profiles.handle) like name_pattern
+        or public.search_fold(profiles.pen_name) like name_pattern
         -- SEARCH-2a: a close spelling ("arora" finds aurora.v).
         or public.search_name_is_close(folded, public.search_fold(profiles.handle))
         or public.search_name_is_close(folded, public.search_fold(profiles.pen_name)))
-    group by profiles.id
+      and not public.is_moderated_away('profile', profiles.id));
+  if cardinality(named_writer_ids) = 0 then
+    return jsonb_build_object('total', 0, 'writers', '[]'::jsonb);
+  end if;
+  -- Step 3: those writers' stories that this reader may see. Every rule is listed_story_ids()'s.
+  their_story_ids := array(
+    select stories.id from public.stories
+    where stories.user_id = any (named_writer_ids) and stories.deleted_at is null);
+  -- Step 4: the writers with at least one such story, the count and one page, best match first.
+  with story_counts as (
+    select stories.user_id, count(*)::integer as story_count
+    from public.listed_story_ids('popular', null, null, null, null, null, their_story_ids) as listed
+    join public.stories on stories.id = listed.story_id
+    group by stories.user_id
+  ),
+  found_writers as (
+    select profiles.handle, public.display_name(profiles.handle, profiles.pen_name) as display_name,
+      public.bio_for_caller(profiles) as bio, story_counts.story_count,
+      (public.search_fold(profiles.handle) like folded || '%'
+        or public.search_fold(profiles.pen_name) like folded || '%') as starts_with,
+      (public.search_fold(profiles.handle) like name_pattern
+        or public.search_fold(profiles.pen_name) like name_pattern) as contains
+    from story_counts
+    join public.profiles on profiles.id = story_counts.user_id
   ),
   ordered as (
     select found_writers.*, row_number() over (order by found_writers.contains desc,
@@ -80303,12 +80431,63 @@ COMMENT ON FUNCTION "public"."story_languages"("story_slug" "text") IS 'A writer
 
 
 CREATE OR REPLACE FUNCTION "public"."story_languages_written_in"() RETURNS SETOF "text"
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select distinct editions.language_code
-  from public.readable_language_editions() as editions
-  order by editions.language_code;
+declare
+  -- How many kept stories of each language are tried before all of its stories are read.
+  tries_per_language constant integer := 5;
+  allowed_ratings public.story_rating[] := array(
+    select rating from unnest(enum_range(null::public.story_rating)) as rating
+    where public.rating_allows(rating));
+  reader_country text := public.viewer_country();
+  tried_ids uuid[];
+  found_languages text[];
+  other_story_ids uuid[];
+  original_ids uuid[];
+begin
+  -- Step 1: a few stories of each language that this reader can probably open, from the rows kept
+  -- for Home. A story in one language only, because which edition of the others shows depends on
+  -- the reader.
+  tried_ids := array(
+    select tried.story_id
+    from (
+      select entries.story_id, row_number() over (partition by entries.language_code) as place
+      from public.story_row_entries as entries
+      where not entries.has_other_editions
+        and entries.rating = any (allowed_ratings)
+        and (reader_country is null or not (reader_country = any (entries.hidden_in_countries)))
+    ) as tried
+    where tried.place <= tries_per_language);
+  -- Step 2: the kept rows can be ten minutes old, so every rule is checked live. A language with
+  -- one story that opens is found.
+  found_languages := array(
+    select distinct stories.language_code
+    from public.listed_story_ids('popular', null, null, null, null, null, tried_ids) as listed
+    join public.stories on stories.id = listed.story_id);
+  -- Step 3: the languages not found yet: all their stories, with every edition of each. Most have
+  -- few, such as a language whose only story is a draft.
+  other_story_ids := array(
+    select stories.id from public.stories
+    where stories.deleted_at is null and not (stories.language_code = any (found_languages)));
+  -- As lists and not as joins, for the same reason as in listed_story_ids().
+  original_ids := array(
+    select coalesce(others.edition_of_story_id, others.id)
+    from public.stories as others where others.id = any (other_story_ids));
+  other_story_ids := array(
+    select unnest(other_story_ids)
+    union
+    select unnest(original_ids)
+    union
+    select editions.id from public.stories as editions
+    where editions.edition_of_story_id = any (original_ids));
+  -- Step 4: both together.
+  return query
+  select found.language_code from unnest(found_languages) as found (language_code)
+  union
+  select editions.language_code from public.readable_language_editions(other_story_ids) as editions
+  order by 1;
+end;
 $$;
 
 
@@ -84168,6 +84347,7 @@ declare
   taken_kinds text[] := '{}';
   parts jsonb := '[]'::jsonb;
   found_phrases jsonb;
+  same_title_ids uuid[];
 begin
   -- Step 1: nothing to read, or too long to be a request in plain words.
   if term is null or char_length(public.search_fold(term)) < 2 then
@@ -84179,9 +84359,18 @@ begin
   end if;
   -- Step 2: a title match wins: a story the reader may see that has exactly these words as its
   -- title is what they are looking for.
-  if exists (
-    select 1 from public.listed_stories('search', term, null, null, null) as listed
-    where public.search_fold(listed.title) = public.search_fold(term)
+  -- S1-E5-41: the stories with that title first, through their index, then the reader's rules on
+  -- those few. A title hidden by moderators shows its marker, so story_as_shown() has the last word.
+  same_title_ids := array(
+    select stories.id from public.stories
+    where stories.deleted_at is null
+      and public.search_fold(stories.title) = public.search_fold(term));
+  if cardinality(same_title_ids) > 0 and exists (
+    select 1
+    from public.listed_story_ids('search', term, null, null, null, null, same_title_ids) as listed
+    join public.stories on stories.id = listed.story_id
+    cross join lateral public.story_as_shown(stories) as shown
+    where public.search_fold(shown.title) = public.search_fold(term)
   ) then
     return null;
   end if;
@@ -96378,6 +96567,10 @@ CREATE INDEX "stories_completion_status_idx" ON "public"."stories" USING "btree"
 
 
 CREATE INDEX "stories_edition_of_story_id_idx" ON "public"."stories" USING "btree" ("edition_of_story_id") WHERE ("edition_of_story_id" IS NOT NULL);
+
+
+
+CREATE INDEX "stories_folded_title" ON "public"."stories" USING "btree" ("public"."search_fold"("title")) WHERE ("deleted_at" IS NULL);
 
 
 
@@ -111997,7 +112190,7 @@ REVOKE ALL ON FUNCTION "public"."readable_chapters_for_ranking"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."readable_language_editions"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[]) FROM PUBLIC;
 
 
 
@@ -112151,6 +112344,10 @@ GRANT ALL ON FUNCTION "public"."record_sponsor_event"("ad_key" "text", "event_ki
 
 
 REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_changed" "text", "before_value" "jsonb", "after_value" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) FROM PUBLIC;
 
 
 
@@ -113044,11 +113241,19 @@ REVOKE ALL ON FUNCTION "public"."search_like_patterns"("term" "text") FROM PUBLI
 
 
 
+REVOKE ALL ON FUNCTION "public"."search_match_query"("term" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."search_query"("term" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."search_query_parts"("term" "text") FROM PUBLIC;
 
 
 

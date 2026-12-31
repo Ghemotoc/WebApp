@@ -68,7 +68,7 @@ internal class SupabaseAuthCalls(private val client: SupabaseClient) : AuthCalls
             SignInCompany.Google -> Google
             SignInCompany.Apple -> Apple
         }
-        return client.auth.getOAuthUrl(provider, COMPANY_RETURN_ADDRESS) {
+        return client.auth.getOAuthUrl(provider, companyReturnAddress()) {
             queryParams["code_challenge"] = fingerprintOf(secret)
             queryParams["code_challenge_method"] = "s256"
         }

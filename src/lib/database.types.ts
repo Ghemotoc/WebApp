@@ -22145,7 +22145,7 @@ export type Database = {
         }[];
       };
       readable_language_editions: {
-        Args: Record<PropertyKey, never>;
+        Args: { only_story_ids?: string[] };
         Returns: {
           language_code: string;
           story_id: string;
@@ -22410,6 +22410,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      redraw_link_pictures_once: { Args: { kinds: string[]; not_before: string }; Returns: number };
       refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_row_entries: { Args: Record<PropertyKey, never>; Returns: number };
@@ -23138,11 +23139,13 @@ export type Database = {
       };
       search_like_pattern: { Args: { term: string }; Returns: string };
       search_like_patterns: { Args: { term: string }; Returns: string[] };
+      search_match_query: { Args: { term: string }; Returns: unknown };
       search_name_is_close: {
         Args: { folded_name: string; folded_term: string };
         Returns: boolean;
       };
       search_query: { Args: { term: string }; Returns: unknown };
+      search_query_parts: { Args: { term: string }; Returns: unknown[] };
       search_snippet_source: {
         Args: { haystack: string; title: string; wanted: string };
         Returns: string;

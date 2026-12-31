@@ -116,9 +116,9 @@ select ok(not pg_temp.offered('ga'), 'a reader the writer blocked isn''t offered
 select ok(pg_temp.agrees_with_old_rule(), 'and gets the same answers as before');
 
 -- Step 5: who may call the internal function.
-select ok(not has_function_privilege('anon', 'public.readable_language_editions()', 'execute'),
+select ok(not has_function_privilege('anon', 'public.readable_language_editions(uuid[])', 'execute'),
   'a visitor can''t call the internal function');
-select ok(not has_function_privilege('authenticated', 'public.readable_language_editions()', 'execute'),
+select ok(not has_function_privilege('authenticated', 'public.readable_language_editions(uuid[])', 'execute'),
   'nor can a member');
 
 select * from finish();
