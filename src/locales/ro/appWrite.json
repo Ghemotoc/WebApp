@@ -87,6 +87,14 @@
   "layoutHint": {
     "prose": "Paragrafe, ca într-o poveste.",
     "play": "Acte și scene, numele personajelor, replici și indicații de scenă.",
-    "poem": "Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân."
+    "poem": "Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân.",
+    "recipe": "Porții, timpi, ingrediente și pași, fiecare în căsuța lui. Cititorii pot ajusta cantitățile.",
+    "how_to": "Materiale, unelte, note de siguranță și pași."
+  },
+  "fields": {
+    "containsAndDiet": "Alergeni și dietă",
+    "addAnother": "Adaugă încă unul",
+    "timerLine": "Cronometru {{time}}",
+    "notANumber": "Scrie un număr, de exemplu 2, 1,5 sau 1 1/2."
   }
 }

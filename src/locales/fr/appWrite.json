@@ -90,6 +90,14 @@
   "layoutHint": {
     "prose": "Des paragraphes, comme dans une histoire.",
     "play": "Actes et scènes, noms des personnages, répliques et didascalies.",
-    "poem": "Entrée pour un nouveau vers, deux fois pour une nouvelle strophe. Les espaces en début de vers restent tels quels."
+    "poem": "Entrée pour un nouveau vers, deux fois pour une nouvelle strophe. Les espaces en début de vers restent tels quels.",
+    "recipe": "Portions, durées, ingrédients et étapes, chacun dans sa case. On peut adapter les quantités en lisant.",
+    "how_to": "Matériel, outils, consignes de sécurité et étapes."
+  },
+  "fields": {
+    "containsAndDiet": "Allergènes et régime",
+    "addAnother": "Ajouter un autre élément",
+    "timerLine": "Minuteur {{time}}",
+    "notANumber": "Écris un nombre, par exemple 2, 1,5 ou 1 1/2."
   }
 }

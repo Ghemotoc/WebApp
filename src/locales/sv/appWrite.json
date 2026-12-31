@@ -87,6 +87,14 @@
   "layoutHint": {
     "prose": "Stycken, som i en berättelse.",
     "play": "Akter och scener, karaktärernas namn, repliker och scenanvisningar.",
-    "poem": "Enter för en ny rad, två gånger för en ny strof. Mellanslag i början av en rad blir kvar som du skrivit dem."
+    "poem": "Enter för en ny rad, två gånger för en ny strof. Mellanslag i början av en rad blir kvar som du skrivit dem.",
+    "recipe": "Portioner, tider, ingredienser och steg, var och en i sin egen ruta. Läsarna kan räkna om mängderna.",
+    "how_to": "Material, verktyg, säkerhetsråd och steg."
+  },
+  "fields": {
+    "containsAndDiet": "Allergener och kost",
+    "addAnother": "Lägg till en till",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Skriv ett tal, till exempel 2, 1,5 eller 1 1/2."
   }
 }

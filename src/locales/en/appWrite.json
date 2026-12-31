@@ -87,6 +87,14 @@
   "layoutHint": {
     "prose": "Paragraphs, as in a story.",
     "play": "Acts and scenes, character names, lines and stage directions.",
-    "poem": "Enter for a new line, twice for a new stanza. Leading spaces stay as written."
+    "poem": "Enter for a new line, twice for a new stanza. Leading spaces stay as written.",
+    "recipe": "Serves, times, ingredients and steps, each in its own box. Readers can scale the amounts.",
+    "how_to": "Materials, tools, safety notes and steps."
+  },
+  "fields": {
+    "containsAndDiet": "Allergens and diet",
+    "addAnother": "Add another",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Write a number, such as 2, 1.5 or 1 1/2."
   }
 }

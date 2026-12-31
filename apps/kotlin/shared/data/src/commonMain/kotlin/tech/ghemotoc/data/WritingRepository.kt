@@ -3,7 +3,8 @@
  * on the website, src/features/writing/api/).
  * Who calls it: the Write tab, a story's chapters and ChapterSaver, through GhemotocBackend.writing.
  * What it calls next: the member's own rows of stories and chapters (row-level security gives nobody
- * else's), create_chapter() and save_chapter_draft(), which hold every rule about a chapter's text.
+ * else's), create_chapter(), save_chapter_draft() and save_chapter_layout_fields(), which hold every
+ * rule about a chapter's text and a recipe's fields.
  */
 package tech.ghemotoc.data
 
@@ -12,10 +13,13 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import tech.ghemotoc.core.api.CastMember
 import tech.ghemotoc.core.database.CreateChapterRpc
 import tech.ghemotoc.core.database.KeepUnpickedChapterVersionRpc
 import tech.ghemotoc.core.database.SaveChapterDraftRpc
+import tech.ghemotoc.core.database.SaveChapterLayoutFieldsRpc
 import tech.ghemotoc.core.database.StoryRating
 
 /** The columns of a chapter that lists show; never its text, which can be long. */
@@ -28,8 +32,12 @@ private const val STORY_COLUMNS =
 
 /** A chapter's columns for the editor. */
 private const val EDITOR_COLUMNS =
-    "id,code,position,kind,layout,show_line_numbers,poem_alignment,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at," +
-        "stories!inner(slug,title,edition_of_story_id,play_cast,chapters(position,kind,deleted_at))"
+    "id,code,position,kind,layout,show_line_numbers,poem_alignment,status,draft_title,draft_body,draft_layout_fields,draft_version,draft_saved_at," +
+        "deleted_at,stories!inner(slug,title,edition_of_story_id,play_cast,categories(slug),chapters(position,kind,deleted_at))"
+
+/** The category whose chapters can be recipes and how-tos, and the switch for them (COOK-1). */
+private const val RECIPE_CATEGORY = "nonfiction_essays"
+private const val RECIPE_FLAG = "recipe_templates"
 
 /** What a chapter's status is called in the database. */
 private const val DRAFT = "draft"
@@ -127,19 +135,40 @@ private data class StoryRow(
 @Serializable
 private data class CategoryRow(val slug: String)
 
-/** What a writer types: the title and the text, in the Markdown the website stores. */
+/**
+ * What a writer types: the title and the text, in the Markdown the website stores.
+ *
+ * @property fields a recipe's or a how-to's fields (fieldsOf()), whose words [body] writes out; null
+ *   for the other layouts.
+ */
 @Serializable
-data class ChapterWords(val title: String = "", val body: String = "") {
+data class ChapterWords(val title: String = "", val body: String = "", val fields: JsonObject? = null) {
     /**
      * The same words as the database keeps them: the title on one line, and the Romanian letters
      * with a comma below (CLAUDE.md rule 4), so two texts can be compared.
      */
-    fun asStored() = ChapterWords(title.trim().replace(Regex("\\s+"), " ").withCommaLetters(), body.withCommaLetters())
+    fun asStored() = ChapterWords(
+        title.trim().replace(Regex("\\s+"), " ").withCommaLetters(),
+        body.withCommaLetters(),
+        fields?.withCommaLetters(),
+    )
+
+    /** True when the title and the text are the same, whatever the fields hold. */
+    internal fun hasTextOf(other: ChapterWords?): Boolean = title == other?.title && body == other.body
 }
 
 /** Cedilla letters from old keyboards become the right Romanian ones. */
 internal fun String.withCommaLetters(): String =
     replace('\u015F', '\u0219').replace('\u015E', '\u0218').replace('\u0163', '\u021B').replace('\u0162', '\u021A')
+
+/** The same for every text in a recipe's fields. */
+private fun JsonObject.withCommaLetters(): JsonObject = commaLettersIn(this) as JsonObject
+
+private fun commaLettersIn(value: JsonElement): JsonElement = when (value) {
+    is JsonObject -> JsonObject(value.mapValues { commaLettersIn(it.value) })
+    is JsonArray -> JsonArray(value.map { commaLettersIn(it) })
+    is JsonPrimitive -> if (value.isString) JsonPrimitive(value.content.withCommaLetters()) else value
+}
 
 /**
  * What the editor shows about a chapter besides its words.
@@ -152,6 +181,9 @@ internal fun String.withCommaLetters(): String =
  * @property poemAlignment [POEM_LEFT] or [POEM_CENTRED].
  * @property isTranslation its kind follows the original's.
  * @property cast the characters of the play, in the writer's order.
+ * @property categorySlug the story's category: only one of them offers recipes and how-tos.
+ * @property needsWebsite its fields hold something this version of the app doesn't know, so the app
+ *   must not save them.
  */
 @Serializable
 data class ChapterPlace(
@@ -168,6 +200,8 @@ data class ChapterPlace(
     val poemAlignment: String = POEM_LEFT,
     val isTranslation: Boolean = false,
     val cast: List<CastMember> = emptyList(),
+    val categorySlug: String? = null,
+    val needsWebsite: Boolean = false,
 )
 
 /** A chapter as the account holds it. @property version goes up with each save. */
@@ -186,12 +220,15 @@ private data class EditorRow(
     val status: String = DRAFT,
     @SerialName("draft_title") val title: String? = null,
     @SerialName("draft_body") val body: String? = null,
+    @SerialName("draft_layout_fields") val fields: JsonElement? = null,
     @SerialName("draft_version") val version: Int = 0,
     @SerialName("draft_saved_at") val savedAt: String? = null,
     @SerialName("deleted_at") val deletedAt: String? = null,
     val stories: StoryName,
 ) {
-    fun toChapter() = SavedChapter(
+    fun toChapter() = toChapter(readStoredFields(layout, fields))
+
+    private fun toChapter(stored: StoredFields) = SavedChapter(
         place = ChapterPlace(
             code,
             stories.slug,
@@ -206,12 +243,18 @@ private data class EditorRow(
             poemAlignment = poemAlignment,
             isTranslation = stories.editionOf != null,
             cast = castFrom(stories.playCast),
+            categorySlug = stories.categories?.slug,
+            needsWebsite = !stored.isReadable,
         ),
-        words = ChapterWords(title.orEmpty(), body.orEmpty()),
+        words = ChapterWords(title.orEmpty(), body.orEmpty(), stored.fields),
         version = version,
         savedAt = savedAt,
     )
 }
+
+/** A chapter's fields alone. */
+@Serializable
+private data class FieldsRow(@SerialName("draft_layout_fields") val fields: JsonElement? = null)
 
 /** The story a chapter belongs to. */
 @Serializable
@@ -220,6 +263,7 @@ private data class StoryName(
     val title: String,
     @SerialName("edition_of_story_id") val editionOf: String? = null,
     @SerialName("play_cast") val playCast: JsonElement? = null,
+    val categories: CategoryRow? = null,
     val chapters: List<ChapterSpot> = emptyList(),
 )
 
@@ -261,6 +305,8 @@ private data class SaveRow(val status: String, val version: Int = 0, @SerialName
     fun toAnswer(): SaveAnswer = when (status) {
         "saved" -> SaveAnswer.Saved(version, wordCount)
         "conflict" -> SaveAnswer.Conflict(version)
+        // The layout was changed on another device: the writer picks, as after any other change there.
+        "wrong_layout" -> SaveAnswer.Conflict(version)
         "not_active" -> SaveAnswer.NotActive
         else -> SaveAnswer.Gone
     }
@@ -342,6 +388,33 @@ class WritingRepository(private val calls: DatabaseCalls, private val tables: Ta
         ).map { it.toAnswer() }
 
     /**
+     * Saves the fields of a recipe or a how-to, unless another device saved after [expectedVersion].
+     * They follow the text that writes them out (saveDraft()), and count as a save of their own.
+     */
+    suspend fun saveFields(code: String, fields: JsonObject, expectedVersion: Int): DataResult<SaveAnswer> =
+        calls.call(
+            SaveChapterLayoutFieldsRpc.NAME,
+            SaveChapterLayoutFieldsRpc.Args(code, expectedVersion.toDouble(), fields),
+            SaveChapterLayoutFieldsRpc.Args.serializer(),
+            SaveRow.serializer(),
+        ).map { it.toAnswer() }
+
+    /** The fields chapter [code] keeps for [layout], which can be another layout than it has now. */
+    internal suspend fun fieldsFor(code: String, layout: String): DataResult<StoredFields> =
+        tables.rowsWhere("chapters", "draft_layout_fields", "code", code, FieldsRow.serializer())
+            .map { rows -> readStoredFields(layout, rows.firstOrNull()?.fields) }
+
+    /**
+     * Whether a chapter of a story in [categorySlug] can become a recipe or a how-to. The database
+     * asks the same (set_chapter_layout()).
+     */
+    suspend fun offersRecipes(categorySlug: String?): Boolean {
+        if (categorySlug != RECIPE_CATEGORY) return false
+        val flags = tables.rowsWhere("feature_flags", "key,is_enabled", "key", RECIPE_FLAG, FlagRow.serializer())
+        return (flags as? DataResult.Success)?.value?.any { it.isEnabled } == true
+    }
+
+    /**
      * Puts the text the writer didn't pick in the chapter's History, before the pick is applied
      * (S1-E3-16).
      *
@@ -351,7 +424,7 @@ class WritingRepository(private val calls: DatabaseCalls, private val tables: Ta
     suspend fun keepUnpicked(code: String, unpicked: ChapterWords?): Boolean {
         val answer = calls.call(
             KeepUnpickedChapterVersionRpc.NAME,
-            KeepUnpickedChapterVersionRpc.Args(code, unpickedBody = unpicked?.body, unpickedTitle = unpicked?.title),
+            KeepUnpickedChapterVersionRpc.Args(code, unpicked?.body, unpicked?.fields, unpicked?.title),
             KeepUnpickedChapterVersionRpc.Args.serializer(),
             KeepRow.serializer(),
         )

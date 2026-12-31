@@ -33,15 +33,24 @@ class ChapterShaper internal constructor(
 
     /**
      * Gives the chapter another layout. Its words are saved first, because both layouts read the
-     * same text and a save on its way belongs to the old one.
+     * same text and a save on its way belongs to the old one. The fields a recipe or a how-to had
+     * before come back; without any, its page starts from the text.
      */
     suspend fun setLayout(layout: String): Boolean {
         val code = place?.code ?: return false
         if (saver.saveAndWait() == null) return false
+        // Read before anything changes, so a lost connection leaves the chapter as it was.
+        val fields = if (isFieldLayout(layout)) fieldsFor(code, layout) ?: return false else StoredFields(null)
         val isDone = change(SetChapterLayoutRpc.NAME, SetChapterLayoutRpc.Args(code, layout), SetChapterLayoutRpc.Args.serializer())
-        if (isDone) saver.changePlace(startsAgain = true) { it.copy(layout = layout) }
+        if (isDone) saver.startLayout(layout, fields)
         return isDone
     }
+
+    /** Whether the chapter can become a recipe or a how-to: the kind of story decides. */
+    suspend fun offersRecipes(): Boolean = writing.offersRecipes(place?.categorySlug)
+
+    private suspend fun fieldsFor(code: String, layout: String): StoredFields? =
+        (writing.fieldsFor(code, layout) as? DataResult.Success)?.value
 
     /** Makes the chapter a prologue, an epilogue or another kind. */
     suspend fun setKind(kind: String): Boolean {

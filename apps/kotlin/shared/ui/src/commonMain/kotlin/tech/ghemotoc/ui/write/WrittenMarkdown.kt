@@ -9,23 +9,10 @@
  */
 package tech.ghemotoc.ui.write
 
+import tech.ghemotoc.core.rules.escapedForMarkdown
+
 /** A line break inside a paragraph. */
 private const val LINE_BREAK = "  \n"
-
-/** Characters that would start a look or a link if they stood alone. */
-private const val SPECIAL = "\\*_`[]<>~"
-
-/** A line start Markdown reads as a heading, a quote or a bullet. */
-private val markAtStart = Regex("^[#>+-]+(?=\\s|$)")
-
-/** A line start Markdown reads as a numbered list. */
-private val numberAtStart = Regex("^([0-9]+)([.)])(?=\\s|$)")
-
-/** A line of only these underlines the line above it, which would make a heading. */
-private val underline = Regex("^=+\\s*$")
-
-/** "&amp;" typed as such must not come back as "&". */
-private val writtenCharacter = Regex("&(?=#?[0-9A-Za-z]+;)")
 
 /** A space that Markdown keeps at the start of a line, for a poem's indents. */
 private const val KEPT_SPACE = '\u00A0'
@@ -75,7 +62,7 @@ private fun playMarkdown(text: EditorText): String {
         val next = ranges.getOrNull(index + 1)?.takeIf { isLineOf(text, range, it) }
         if (isWritableName(text, range, name)) {
             val line = next?.let { linesMarkdown(text, it, WritingLayout.Play).joinToString(LINE_BREAK) }.orEmpty()
-            paragraphs.add("**${escaped(name, startsLine = false)}:** $line".trim())
+            paragraphs.add("**${escapedForMarkdown(name, startsLine = false)}:** $line".trim())
             index += if (next == null) 1 else 2
         } else {
             paragraphs.add(paragraphMarkdown(text, range, WritingLayout.Play))
@@ -217,7 +204,7 @@ private fun StringBuilder.appendPiece(words: String, looks: List<CharacterLook>,
     if (note != null) {
         // A "!" right before the note would make it a picture.
         if (endsWith('!')) insert(length - 1, '\\')
-        append('[').append(escaped(note, startsLine = false)).append("](footnote:)")
+        append('[').append(escapedForMarkdown(note, startsLine = false)).append("](footnote:)")
         return
     }
     val written = withMarks(words, looks, startsLine)
@@ -248,22 +235,7 @@ private fun withMarks(words: String, looks: List<CharacterLook>, startsLine: Boo
             }
         // Step 3: the words.
         val text = words.substring(run.first, run.last + 1).replace(FOOTNOTE_SIGN.toString(), "")
-        append(escaped(text, startsLine && run.first == 0))
+        append(escapedForMarkdown(text, startsLine && run.first == 0))
     }
     closeDownTo(0)
-}
-
-/** The words with a backslash before everything Markdown would read as a mark. */
-internal fun escaped(words: String, startsLine: Boolean): String {
-    val inside = buildString {
-        for (character in words) {
-            if (character in SPECIAL) append('\\')
-            append(character)
-        }
-    }.replace(writtenCharacter, "\\\\&")
-    if (!startsLine) return inside
-    return inside
-        .replace(markAtStart) { "\\" + it.value }
-        .replace(underline) { "\\" + it.value }
-        .replace(numberAtStart, "$1\\\\$2")
 }

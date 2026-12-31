@@ -86,4 +86,11 @@
     <string name="appWrite__layoutHint__prose">Stycken, som i en berättelse.</string>
     <string name="appWrite__layoutHint__play">Akter och scener, karaktärernas namn, repliker och scenanvisningar.</string>
     <string name="appWrite__layoutHint__poem">Enter för en ny rad, två gånger för en ny strof. Mellanslag i början av en rad blir kvar som du skrivit dem.</string>
+    <string name="appWrite__layoutHint__recipe">Portioner, tider, ingredienser och steg, var och en i sin egen ruta. Läsarna kan räkna om mängderna.</string>
+    <string name="appWrite__layoutHint__how_to">Material, verktyg, säkerhetsråd och steg.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergener och kost</string>
+    <string name="appWrite__fields__addAnother">Lägg till en till</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Skriv ett tal, till exempel 2, 1,5 eller 1 1/2.</string>
 </resources>

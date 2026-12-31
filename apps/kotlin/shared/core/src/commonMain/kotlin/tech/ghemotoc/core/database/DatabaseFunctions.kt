@@ -3102,6 +3102,23 @@ object SaveChapterDraftRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function save_chapter_layout_fields(). */
+object SaveChapterLayoutFieldsRpc {
+    /** The name to call it by. */
+    const val NAME = "save_chapter_layout_fields"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("chapter_code") val chapterCode: String,
+        @SerialName("expected_version") val expectedVersion: Double,
+        @SerialName("fields") val fields: JsonElement,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function save_my_preferences(). */
 object SaveMyPreferencesRpc {
     /** The name to call it by. */

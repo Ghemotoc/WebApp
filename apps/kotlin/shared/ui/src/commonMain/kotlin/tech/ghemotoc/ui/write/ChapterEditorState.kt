@@ -18,7 +18,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import tech.ghemotoc.data.ChapterWords
 
 /** The most pictures one chapter takes (chapter_max_pictures). */
-internal const val MOST_PICTURES = 30
+const val MOST_PICTURES = 30
 
 /** One part of the page. */
 sealed interface EditorPart {

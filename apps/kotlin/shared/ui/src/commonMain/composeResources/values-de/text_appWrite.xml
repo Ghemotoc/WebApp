@@ -86,4 +86,11 @@
     <string name="appWrite__layoutHint__prose">Absätze, wie in einer Geschichte.</string>
     <string name="appWrite__layoutHint__play">Akte und Szenen, Namen der Figuren, Text und Regieanweisungen.</string>
     <string name="appWrite__layoutHint__poem">Enter für eine neue Zeile, zweimal Enter für eine neue Strophe. Leerzeichen am Anfang bleiben, wie du sie schreibst.</string>
+    <string name="appWrite__layoutHint__recipe">Portionen, Zeiten, Zutaten und Schritte, jeweils in einem eigenen Feld. Lesende können die Mengen umrechnen.</string>
+    <string name="appWrite__layoutHint__how_to">Material, Werkzeug, Sicherheitshinweise und Schritte.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergene und Ernährungsform</string>
+    <string name="appWrite__fields__addAnother">Weitere hinzufügen</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Schreib eine Zahl, zum Beispiel 2, 1,5 oder 1 1/2.</string>
 </resources>

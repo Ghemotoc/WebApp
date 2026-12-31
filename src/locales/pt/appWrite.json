@@ -90,6 +90,14 @@
   "layoutHint": {
     "prose": "Parágrafos, como em uma história.",
     "play": "Atos e cenas, nomes de personagens, falas e rubricas.",
-    "poem": "Enter para um novo verso, duas vezes para uma nova estrofe. Os espaços no começo ficam como foram escritos."
+    "poem": "Enter para um novo verso, duas vezes para uma nova estrofe. Os espaços no começo ficam como foram escritos.",
+    "recipe": "Porções, tempos, ingredientes e passos, cada um no seu quadro. Os leitores podem ajustar as quantidades.",
+    "how_to": "Materiais, ferramentas, notas de segurança e passos."
+  },
+  "fields": {
+    "containsAndDiet": "Alérgenos e dieta",
+    "addAnother": "Adicionar outro",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Escreva um número, por exemplo 2, 1,5 ou 1 1/2."
   }
 }

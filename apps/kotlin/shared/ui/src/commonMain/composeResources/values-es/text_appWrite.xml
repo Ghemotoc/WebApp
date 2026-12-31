@@ -89,4 +89,11 @@
     <string name="appWrite__layoutHint__prose">Párrafos, como en una historia.</string>
     <string name="appWrite__layoutHint__play">Actos y escenas, nombres de personajes, parlamentos y acotaciones.</string>
     <string name="appWrite__layoutHint__poem">Enter para un verso nuevo, dos veces para una estrofa nueva. Los espacios al principio se conservan.</string>
+    <string name="appWrite__layoutHint__recipe">Porciones, tiempos, ingredientes y pasos, cada uno en su recuadro. Los lectores pueden ajustar las cantidades.</string>
+    <string name="appWrite__layoutHint__how_to">Materiales, herramientas, notas de seguridad y pasos.</string>
+    <string name="appWrite__fields__containsAndDiet">Alérgenos y dieta</string>
+    <string name="appWrite__fields__addAnother">Agregar otro</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Temporizador %1$s</string>
+    <string name="appWrite__fields__notANumber">Escribe un número, por ejemplo 2, 1.5 o 1 1/2.</string>
 </resources>

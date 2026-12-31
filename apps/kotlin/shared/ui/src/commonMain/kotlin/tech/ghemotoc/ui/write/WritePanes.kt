@@ -10,10 +10,12 @@
 package tech.ghemotoc.ui.write
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -22,6 +24,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BesideList
+import tech.ghemotoc.ui.components.ColumnShown
 import tech.ghemotoc.ui.components.ColumnWords
 import tech.ghemotoc.ui.components.OpenPage
 import tech.ghemotoc.ui.components.PageWithColumn
@@ -32,6 +35,7 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.recipes.LocalStoriesMakeRoom
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__closeStories
 import tech.ghemotoc.ui.resources.appWrite__openStories
@@ -69,16 +73,22 @@ fun ChapterEditorPage(code: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun WritePanes(model: WriteViewModel, route: AppRoute, page: OpenPage, modifier: Modifier, onEmpty: () -> Unit) {
     FollowStories(model, route, page, onEmpty)
+    // A panel beside a recipe takes the place of the stories for as long as it is open.
+    var hasPanel by remember { mutableStateOf(false) }
+    val makeRoom = remember { { isOpen: Boolean -> hasPanel = isOpen } }
     PageWithColumn(
         rememberSideColumnMemory(CLOSED_NOTE),
         GhemotocSize.storyColumn,
         ColumnWords(stringResource(Res.string.appWrite__openStories), stringResource(Res.string.appWrite__closeStories)),
         modifier,
+        if (hasPanel) ColumnShown.Never else ColumnShown.AsChosen,
         column = { closeButton -> StoryColumn(model, route, page::show, closeButton) },
     ) {
         // A chapter opened from here, such as one just added, takes this one's place.
         BesideList(route, page, "beside-stories", isBeside = { it is AppRoute.ChapterEditor }) {
-            BesidePage(route, Modifier, model.loader::reloadAfterChange)
+            CompositionLocalProvider(LocalStoriesMakeRoom provides makeRoom) {
+                BesidePage(route, Modifier, model.loader::reloadAfterChange)
+            }
         }
     }
 }

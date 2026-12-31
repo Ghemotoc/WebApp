@@ -27,6 +27,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlace
+import tech.ghemotoc.data.HOW_TO_LAYOUT
+import tech.ghemotoc.data.RECIPE_LAYOUT
+import tech.ghemotoc.data.isFieldLayout
 import tech.ghemotoc.ui.atlas.ChapterPlanWindow
 import tech.ghemotoc.ui.atlas.PlanOf
 import tech.ghemotoc.ui.atlas.planNumber
@@ -41,9 +44,11 @@ import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__format__footnoteHint
+import tech.ghemotoc.ui.resources.appWrite__layoutHint__how_to
 import tech.ghemotoc.ui.resources.appWrite__layoutHint__play
 import tech.ghemotoc.ui.resources.appWrite__layoutHint__poem
 import tech.ghemotoc.ui.resources.appWrite__layoutHint__prose
+import tech.ghemotoc.ui.resources.appWrite__layoutHint__recipe
 import tech.ghemotoc.ui.resources.common__pictures__failed__wrong_type
 import tech.ghemotoc.ui.resources.editor__errors__footnoteTooLong
 import tech.ghemotoc.ui.resources.editor__errors__tooManyPictures
@@ -53,9 +58,11 @@ import tech.ghemotoc.ui.resources.editor__footnote__remove
 import tech.ghemotoc.ui.resources.editor__footnote__textLabel
 import tech.ghemotoc.ui.resources.editor__kind__label
 import tech.ghemotoc.ui.resources.editor__layout__label
+import tech.ghemotoc.ui.resources.editor__layout__options__how_to
 import tech.ghemotoc.ui.resources.editor__layout__options__play
 import tech.ghemotoc.ui.resources.editor__layout__options__poem
 import tech.ghemotoc.ui.resources.editor__layout__options__prose
+import tech.ghemotoc.ui.resources.editor__layout__options__recipe
 import tech.ghemotoc.ui.resources.editor__link__add
 import tech.ghemotoc.ui.resources.editor__link__heading
 import tech.ghemotoc.ui.resources.editor__link__invalid
@@ -71,21 +78,40 @@ import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.stories.chapterKinds
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
-/** The window that is open now, if any. @param onKindChanged the list of chapters is old. */
+/**
+ * The window that is open now, if any.
+ *
+ * @param page the text it works on, or null on a page of fields, which has only the layout and the kind.
+ * @param onKindChanged the list of chapters is old.
+ */
 @Composable
-internal fun EditorWindows(place: ChapterPlace, page: ChapterEditorState, tools: EditorTools, onKindChanged: () -> Unit) {
-    val close = { tools.close(page) }
+internal fun EditorWindows(place: ChapterPlace, page: ChapterEditorState?, tools: EditorTools, onKindChanged: () -> Unit) {
     when (val open = tools.window) {
-        null -> Unit
-        is EditorWindow.Footnote -> FootnoteWindow(open, page, close)
-        is EditorWindow.Link -> LinkWindow(open.address, page, close)
-        is EditorWindow.NewPicture -> NewPictureWindow(open, place, page, tools)
-        is EditorWindow.AltText -> AltTextWindow(open.picture, page, close)
         EditorWindow.Layout -> LayoutWindow(place, page, tools)
         EditorWindow.Kind -> KindWindow(place, page, tools, onKindChanged)
-        EditorWindow.Plan -> ChapterPlanWindow(planOf(place), isInAtlas = false, close)
+        EditorWindow.Plan -> ChapterPlanWindow(planOf(place), isInAtlas = false) { tools.close(page) }
+        else -> if (page != null) TextWindows(open, place, page, tools)
+    }
+}
+
+/** The windows about the words of a text. */
+@Composable
+private fun TextWindows(open: EditorWindow?, place: ChapterPlace, page: ChapterEditorState, tools: EditorTools) {
+    val close = { tools.close(page) }
+    when (open) {
+        is EditorWindow.Footnote -> FootnoteWindow(open, page, close)
+        is EditorWindow.Link -> LinkWindow(open.address, page, close)
+        is EditorWindow.NewPicture -> {
+            val photo = PhotoToSend(open.picked, open.replaced?.alt.orEmpty(), isReplacing = open.replaced != null)
+            NewPictureWindow(photo, tools, close) { alt -> tools.sendPicture(place, page, alt) }
+        }
+        is EditorWindow.AltText -> AltTextWindow(open.picture.alt, close) { alt ->
+            page.changePicture(open.picture, alt = alt)
+            close()
+        }
         EditorWindow.Cast -> CastWindow(place, page, tools)
         is EditorWindow.Character -> CharacterWindow(open, place, page, tools)
+        EditorWindow.Layout, EditorWindow.Kind, EditorWindow.Plan, null -> Unit
     }
 }
 
@@ -190,21 +216,24 @@ private fun LinkWindow(now: String?, page: ChapterEditorState, onClose: () -> Un
     }
 }
 
-/** Prose, play or poem; for a poem also its line numbers. */
+/** The layouts, each with its name and what it is for; for a poem also its line numbers. */
 @Composable
-private fun LayoutWindow(place: ChapterPlace, page: ChapterEditorState, tools: EditorTools) {
+private fun LayoutWindow(place: ChapterPlace, page: ChapterEditorState?, tools: EditorTools) {
+    LaunchedEffect(tools) { tools.readLayouts() }
+    // The chapter's own layout is always there, also where a new recipe isn't offered any more.
+    val offered = layoutChoices.filter { !isFieldLayout(it.code) || tools.offersRecipes || it.code == place.layout }
     WindowPage(stringResource(Res.string.editor__layout__label), { tools.close(page) }) {
         Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
             // Right over the choices, so it is in sight and read out when it comes.
             FailureLine(tools)
             ChoiceRows(
-                WritingLayout.entries,
-                page.layout,
-                nameOf = { stringResource(it.nameWord) },
-                hintOf = { stringResource(it.hintWord) },
-                onPick = { tools.setLayout(it, page) },
+                offered,
+                offered.find { it.code == place.layout },
+                nameOf = { stringResource(it.name) },
+                hintOf = { stringResource(it.hint) },
+                onPick = { tools.setLayout(it.code, place.layout, page) },
             )
-            if (page.layout == WritingLayout.Poem) {
+            if (place.layout == WritingLayout.Poem.code) {
                 SwitchRow(
                     stringResource(Res.string.editor__poem__lineNumbers),
                     stringResource(Res.string.editor__poem__lineNumbersNote),
@@ -216,23 +245,20 @@ private fun LayoutWindow(place: ChapterPlace, page: ChapterEditorState, tools: E
     }
 }
 
-private val WritingLayout.nameWord: StringResource
-    get() = when (this) {
-        WritingLayout.Prose -> Res.string.editor__layout__options__prose
-        WritingLayout.Play -> Res.string.editor__layout__options__play
-        WritingLayout.Poem -> Res.string.editor__layout__options__poem
-    }
+/** A layout in the window. @property code what the database calls it. */
+private class LayoutChoice(val code: String, val name: StringResource, val hint: StringResource)
 
-private val WritingLayout.hintWord: StringResource
-    get() = when (this) {
-        WritingLayout.Prose -> Res.string.appWrite__layoutHint__prose
-        WritingLayout.Play -> Res.string.appWrite__layoutHint__play
-        WritingLayout.Poem -> Res.string.appWrite__layoutHint__poem
-    }
+private val layoutChoices = listOf(
+    LayoutChoice(WritingLayout.Prose.code, Res.string.editor__layout__options__prose, Res.string.appWrite__layoutHint__prose),
+    LayoutChoice(WritingLayout.Play.code, Res.string.editor__layout__options__play, Res.string.appWrite__layoutHint__play),
+    LayoutChoice(WritingLayout.Poem.code, Res.string.editor__layout__options__poem, Res.string.appWrite__layoutHint__poem),
+    LayoutChoice(RECIPE_LAYOUT, Res.string.editor__layout__options__recipe, Res.string.appWrite__layoutHint__recipe),
+    LayoutChoice(HOW_TO_LAYOUT, Res.string.editor__layout__options__how_to, Res.string.appWrite__layoutHint__how_to),
+)
 
 /** Chapter, prologue, epilogue and the rest. */
 @Composable
-private fun KindWindow(place: ChapterPlace, page: ChapterEditorState, tools: EditorTools, onChanged: () -> Unit) {
+private fun KindWindow(place: ChapterPlace, page: ChapterEditorState?, tools: EditorTools, onChanged: () -> Unit) {
     WindowPage(stringResource(Res.string.editor__kind__label), { tools.close(page) }) {
         FailureLine(tools)
         ChoiceRows(

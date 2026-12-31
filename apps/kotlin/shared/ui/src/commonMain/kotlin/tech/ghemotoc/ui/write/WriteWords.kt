@@ -22,6 +22,7 @@ import tech.ghemotoc.data.MyStory
 import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.TextProblem
 import tech.ghemotoc.data.dayOf
+import tech.ghemotoc.data.isFieldLayout
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.dayAndMonth
 import tech.ghemotoc.ui.components.longDate
@@ -58,8 +59,17 @@ internal const val PLAIN_CHAPTER = "chapter"
 /** The story category whose chapters are poems. */
 private const val POETRY_CATEGORY = "poetry"
 
-/** Whether a chapter in [layout] can be written in the app; one this version doesn't know can't. */
-internal fun isWrittenHere(layout: String): Boolean = writingLayoutOf(layout) != null
+/**
+ * Whether the chapter at [place] can be written in the app; one in a layout or with a field this
+ * version doesn't know can't.
+ *
+ * @param hasFields true where a recipe and a how-to have a page.
+ */
+internal fun isWrittenHere(place: ChapterPlace, hasFields: Boolean): Boolean = when {
+    place.needsWebsite -> false
+    isFieldLayout(place.layout) -> hasFields
+    else -> writingLayoutOf(place.layout) != null
+}
 
 /** The website's address of the pages for a writer. */
 internal object WriterPages {

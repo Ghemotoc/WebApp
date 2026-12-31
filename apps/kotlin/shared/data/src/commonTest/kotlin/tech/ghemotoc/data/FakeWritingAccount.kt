@@ -1,7 +1,7 @@
 /*
  * A stand-in for the account a chapter is saved in (S1-E16-13): it keeps one chapter and follows the
- * version rule of save_chapter_draft().
- * Who calls it: ChapterSaverTest, ChapterPublisherTest and ChapterShaperTest.
+ * version rule of save_chapter_draft() and save_chapter_layout_fields().
+ * Who calls it: ChapterSaverTest, ChapterPublisherTest, ChapterShaperTest and ChapterFieldsTest.
  */
 package tech.ghemotoc.data
 
@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
@@ -63,12 +65,25 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
     /** The play's cast as the account keeps it. */
     var cast: String = "null"
 
+    /** The recipe's or how-to's fields as the account keeps them, and those of an earlier version (S1-E16-44). */
+    var fields: JsonElement = JsonNull
+    var earlierFields: JsonElement = JsonNull
+
+    /** The fields sent, in order, and what happens to them on the way. */
+    val sentFields = mutableListOf<JsonElement>()
+    var fieldsProblem: DataProblem? = null
+
+    /** The story's category, and whether recipes are switched on. */
+    var category = "nonfiction_essays"
+    var hasRecipes = true
+
     /** How often the chapter was read. */
     var reads = 0
 
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
         if (name == "keep_unpicked_chapter_version") return keepInHistory(requireNotNull(args), result)
         if (name == "restore_chapter_version") return restore(requireNotNull(args), result)
+        if (name == "save_chapter_layout_fields") return saveFields(requireNotNull(args), result)
         if (name.startsWith("set_")) return change(name, requireNotNull(args), result)
         val text = requireNotNull(args).getValue("body").jsonPrimitive.content
         sent.add(text)
@@ -85,7 +100,10 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
     private fun <R> change(name: String, args: JsonObject, result: KSerializer<R>): DataResult<R> {
         problem?.let { return DataResult.Failure(it) }
         changes += name to args
-        if (changeAnswer == "ok") args["chapter_kind"]?.let { kind = it.jsonPrimitive.content }
+        if (changeAnswer == "ok") {
+            args["chapter_kind"]?.let { kind = it.jsonPrimitive.content }
+            args["chapter_layout"]?.let { layout = it.jsonPrimitive.content }
+        }
         return DataResult.Success(DataJson.decodeFromJsonElement(result, JsonPrimitive(changeAnswer)))
     }
 
@@ -106,10 +124,34 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
         if (outcome == "saved") {
             version += 1
             body = earlierBody
+            fields = earlierFields
         }
         val answer = JsonObject(
-            mapOf("status" to JsonPrimitive(outcome), "version" to JsonPrimitive(version), "body" to JsonPrimitive(body)),
+            mapOf(
+                "status" to JsonPrimitive(outcome),
+                "version" to JsonPrimitive(version),
+                "body" to JsonPrimitive(body),
+                "layout_fields" to fields,
+            ),
         )
+        return DataResult.Success(DataJson.decodeFromJsonElement(result, answer))
+    }
+
+    /** The rules of save_chapter_layout_fields(): the right layout, then the version. */
+    private fun <R> saveFields(args: JsonObject, result: KSerializer<R>): DataResult<R> {
+        (fieldsProblem ?: problem)?.let { return DataResult.Failure(it) }
+        val sent = args.getValue("fields")
+        val outcome = when {
+            layout != "recipe" && layout != "how_to" -> "wrong_layout"
+            args.getValue("expected_version").jsonPrimitive.int != version -> "conflict"
+            else -> "saved"
+        }
+        if (outcome == "saved") {
+            sentFields += sent
+            fields = sent
+            version += 1
+        }
+        val answer = JsonObject(mapOf("status" to JsonPrimitive(outcome), "version" to JsonPrimitive(version)))
         return DataResult.Success(DataJson.decodeFromJsonElement(result, answer))
     }
 
@@ -134,6 +176,7 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
         value: String,
         row: KSerializer<R>,
     ): DataResult<List<R>> {
+        if (table == "feature_flags") return flags(value, row)
         reads += 1
         problem?.let { return DataResult.Failure(it) }
         val chapter = buildJsonArray {
@@ -145,11 +188,13 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
                 put("layout", layout)
                 put("draft_title", title)
                 put("draft_body", body)
+                put("draft_layout_fields", fields)
                 put("draft_version", version)
                 putJsonObject("stories") {
                     put("slug", "under-the-lift")
                     put("title", "Under the Lift")
                     put("play_cast", DataJson.parseToJsonElement(cast))
+                    putJsonObject("categories") { put("slug", category) }
                     putJsonArray("chapters") {
                         for (position in 1..3) addJsonObject { put("position", position) }
                     }
@@ -157,6 +202,16 @@ class FakeWritingAccount : DatabaseCalls, TableReads {
             }
         }
         return DataResult.Success(DataJson.decodeFromJsonElement(ListSerializer(row), chapter))
+    }
+
+    private fun <R> flags(key: String, row: KSerializer<R>): DataResult<List<R>> {
+        val flags = buildJsonArray {
+            addJsonObject {
+                put("key", key)
+                put("is_enabled", hasRecipes)
+            }
+        }
+        return DataResult.Success(DataJson.decodeFromJsonElement(ListSerializer(row), flags))
     }
 }
 

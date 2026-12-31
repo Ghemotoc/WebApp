@@ -87,6 +87,14 @@
   "layoutHint": {
     "prose": "Absätze, wie in einer Geschichte.",
     "play": "Akte und Szenen, Namen der Figuren, Text und Regieanweisungen.",
-    "poem": "Enter für eine neue Zeile, zweimal Enter für eine neue Strophe. Leerzeichen am Anfang bleiben, wie du sie schreibst."
+    "poem": "Enter für eine neue Zeile, zweimal Enter für eine neue Strophe. Leerzeichen am Anfang bleiben, wie du sie schreibst.",
+    "recipe": "Portionen, Zeiten, Zutaten und Schritte, jeweils in einem eigenen Feld. Lesende können die Mengen umrechnen.",
+    "how_to": "Material, Werkzeug, Sicherheitshinweise und Schritte."
+  },
+  "fields": {
+    "containsAndDiet": "Allergene und Ernährungsform",
+    "addAnother": "Weitere hinzufügen",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Schreib eine Zahl, zum Beispiel 2, 1,5 oder 1 1/2."
   }
 }

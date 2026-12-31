@@ -1,6 +1,6 @@
 /*
  * A picture on the editor's page (S1-E16-43; board D25e of 28 Dec 2026).
- * Who calls it: EditorPaper.
+ * Who calls it: EditorPaper, and the photos of a recipe or a how-to.
  * What it calls next: ChapterPicture, which asks for the file; EditorTools for its words and for
  * another photo in its place.
  */
@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.unit.Dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.ownstory.part
@@ -56,34 +57,45 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** The picture; a tap marks it and opens its menu. */
 @Composable
 internal fun EditorPicture(part: EditorPart.Picture, page: ChapterEditorState, tools: EditorTools) {
-    var isOpen by remember { mutableStateOf(false) }
     val replace = rememberPicturePicker { photo -> tools.picked(photo, part, page) }
+    val actions = PictureActions(
+        onWords = { tools.open(EditorWindow.AltText(part), page) },
+        onReplace = {
+            page.holdPlace(tools.isWriting)
+            replace()
+        },
+        onRemove = { page.removePicture(part) },
+    )
+    PictureWithMenu(part.id, part.alt, tools, actions)
+}
+
+/**
+ * A picture of the chapter that its writer can change.
+ *
+ * @param id its ID in the account.
+ * @param tallest the most height it may take.
+ */
+@Composable
+internal fun PictureWithMenu(id: String, alt: String, tools: EditorTools, actions: PictureActions, tallest: Dp = Dp.Infinity) {
+    var isOpen by remember { mutableStateOf(false) }
     val mark = if (isOpen) Modifier.pictureMark(GhemotocTokens.colors.heading) else Modifier
     val hint = stringResource(Res.string.appStory__moreOptions)
-    LaunchedEffect(part.id) { tools.readPictures(listOf(part.id)) }
-    Box(mark.fillMaxWidth()) {
+    LaunchedEffect(id) { tools.readPictures(listOf(id)) }
+    // In the middle, where readers see it.
+    Box(mark.fillMaxWidth(), Alignment.Center) {
         Box(
             Modifier.clip(RoundedCornerShape(GhemotocRadii.card))
                 .clickable(role = Role.Button, onClickLabel = hint) { isOpen = true },
         ) {
-            PictureItself(part, tools)
+            PictureItself(id, alt, tools, tallest)
         }
         // The menu opens at the picture's end, under it.
-        Box(Modifier.align(Alignment.BottomEnd)) {
-            PictureMenu(isOpen, onClose = { isOpen = false }, PictureActions(
-                onWords = { tools.open(EditorWindow.AltText(part), page) },
-                onReplace = {
-                    page.holdPlace(tools.isWriting)
-                    replace()
-                },
-                onRemove = { page.removePicture(part) },
-            ))
-        }
+        Box(Modifier.align(Alignment.BottomEnd)) { PictureMenu(isOpen, onClose = { isOpen = false }, actions) }
     }
 }
 
 /** What the menu of a picture does. */
-private class PictureActions(val onWords: () -> Unit, val onReplace: () -> Unit, val onRemove: () -> Unit)
+internal class PictureActions(val onWords: () -> Unit, val onReplace: () -> Unit, val onRemove: () -> Unit)
 
 @Composable
 private fun PictureMenu(isOpen: Boolean, onClose: () -> Unit, actions: PictureActions) =
@@ -95,9 +107,11 @@ private fun PictureMenu(isOpen: Boolean, onClose: () -> Unit, actions: PictureAc
 
 /** The photo sent a moment ago, or the picture as the account has it. */
 @Composable
-private fun PictureItself(part: EditorPart.Picture, tools: EditorTools) {
-    val sent = tools.sentPictures[part.id]
-    if (sent != null) DrawnPicture(sent, part.alt) else ChapterPicture(tools.pictureStates[part.id], part.alt, onReport = null)
+private fun PictureItself(id: String, alt: String, tools: EditorTools, tallest: Dp) {
+    val sent = tools.sentPictures[id]
+    if (sent == null) return ChapterPicture(tools.pictureStates[id], alt, onReport = null, tallest = tallest)
+    val widest = widestFor(Size(sent.width.toFloat(), sent.height.toFloat()), tallest)
+    DrawnPicture(sent, alt, Modifier.widthIn(max = widest))
 }
 
 /** A photo from this device, whole. */

@@ -11,6 +11,7 @@
 package tech.ghemotoc.ui.write
 
 import tech.ghemotoc.core.rules.chapterBlocks
+import tech.ghemotoc.core.rules.pictureMarkdown
 import tech.ghemotoc.ui.reader.ChapterPart
 import tech.ghemotoc.ui.reader.LayoutRow
 import tech.ghemotoc.ui.reader.PlayPart
@@ -63,9 +64,6 @@ fun markdownOf(sections: List<ChapterSection>, layout: WritingLayout): String =
             is ChapterSection.Kept -> section.markdown
         }
     }.filter { it.isNotEmpty() }.joinToString(PARAGRAPH_GAP)
-
-/** A picture as the website stores it (src/features/writing/lib/chapterPictureNode.ts). */
-private fun pictureMarkdown(id: String, alt: String): String = "![${escaped(alt, startsLine = false)}](picture:$id)"
 
 /** One stored block as a picture, or null for anything else. */
 private fun pictureOrNull(markdown: String, layout: WritingLayout): ChapterSection.Picture? {

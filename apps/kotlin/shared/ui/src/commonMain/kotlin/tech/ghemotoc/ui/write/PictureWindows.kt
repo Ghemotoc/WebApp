@@ -1,8 +1,8 @@
 /*
  * The windows of a picture in a chapter: a new one with its alt text, and the alt text alone
  * (S1-E16-43; boards D25c, D25d and D25e of 28 Dec 2026).
- * Who calls it: EditorWindows.kt.
- * What it calls next: EditorTools, which sends the photo, and ChapterEditorState for the words.
+ * Who calls it: EditorWindows.kt, and LayoutPhotoWindows.kt for a recipe or a how-to.
+ * What it calls next: EditorTools, which knows whether the photo is on its way.
  */
 package tech.ghemotoc.ui.write
 
@@ -26,13 +26,13 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.pictures.PickedPicture
 import tech.ghemotoc.ui.pictures.widestFor
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStates__tryAgain
@@ -58,21 +58,28 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 /** The lines the alt text's field is high before anything is typed. */
 private const val ALT_LINES = 3
 
-/** The photo, its alt text and what may not be in a picture. When sending fails, both stay. */
+/** A photo that isn't in the chapter yet. @property alt the words it starts with. @property isReplacing it takes another one's place. */
+class PhotoToSend(val picked: PickedPicture, val alt: String, val isReplacing: Boolean)
+
+/**
+ * The photo, its alt text and what may not be in a picture. When sending fails, both stay.
+ *
+ * @param onSend sends it with its alt text.
+ */
 @Composable
-internal fun NewPictureWindow(open: EditorWindow.NewPicture, place: ChapterPlace, page: ChapterEditorState, tools: EditorTools) {
-    val alt = rememberAlt(open.replaced?.alt.orEmpty())
+internal fun NewPictureWindow(sending: PhotoToSend, tools: EditorTools, onClose: () -> Unit, onSend: (String) -> Unit) {
+    val alt = rememberAlt(sending.alt)
     val problem = tools.pictureProblem
-    val send = { alt.ifWritten { tools.sendPicture(place, page, it) } }
+    val send = { alt.ifWritten(onSend) }
     val word = when {
         tools.isBusy -> Res.string.editor__pictureDialog__uploading
         problem != null -> Res.string.appStates__tryAgain
-        open.replaced != null -> Res.string.editor__picture__replace
+        sending.isReplacing -> Res.string.editor__picture__replace
         else -> Res.string.editor__play__nameBar__add
     }
     WindowPage(
-        stringResource(if (open.replaced == null) Res.string.editor__pictureDialog__heading else Res.string.editor__picture__replace),
-        { tools.close(page) },
+        stringResource(if (sending.isReplacing) Res.string.editor__picture__replace else Res.string.editor__pictureDialog__heading),
+        onClose,
         closesOnTapOutside = false,
         problem = problem?.let { pictureProblemWords(it) },
         buttons = {
@@ -81,7 +88,7 @@ internal fun NewPictureWindow(open: EditorWindow.NewPicture, place: ChapterPlace
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide), horizontalAlignment = Alignment.CenterHorizontally) {
-            val photo = open.picked.image
+            val photo = sending.picked.image
             // A tall photo gets narrower, so that the field for its alt text shows without scrolling.
             val widest = widestFor(Size(photo.width.toFloat(), photo.height.toFloat()), GhemotocSize.tallestPreview)
             DrawnPicture(photo, alt = null, Modifier.widthIn(max = minOf(widest, GhemotocSize.picturePreview)))
@@ -94,21 +101,16 @@ internal fun NewPictureWindow(open: EditorWindow.NewPicture, place: ChapterPlace
     }
 }
 
-/** The alt text of a picture that is in the chapter. */
+/** The alt text of a picture that is in the chapter. @param words as it is now. */
 @Composable
-internal fun AltTextWindow(picture: EditorPart.Picture, page: ChapterEditorState, onClose: () -> Unit) {
-    val alt = rememberAlt(picture.alt)
+internal fun AltTextWindow(words: String, onClose: () -> Unit, onSave: (String) -> Unit) {
+    val alt = rememberAlt(words)
     WindowPage(
         stringResource(Res.string.editor__picture__label),
         onClose,
         closesOnTapOutside = false,
         buttons = {
-            MainButton(stringResource(Res.string.editor__play__cast__save), {
-                alt.ifWritten {
-                    page.changePicture(picture, alt = it)
-                    onClose()
-                }
-            })
+            MainButton(stringResource(Res.string.editor__play__cast__save), { alt.ifWritten(onSave) })
         },
     ) { AltField(alt, isLocked = false, rememberFirstField()) }
 }

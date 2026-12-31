@@ -86,4 +86,11 @@
     <string name="appWrite__layoutHint__prose">Avsnitt, som i en fortelling.</string>
     <string name="appWrite__layoutHint__play">Akter og scener, navn på personer, replikker og sceneanvisninger.</string>
     <string name="appWrite__layoutHint__poem">Enter for ny linje, to ganger for ny strofe. Mellomrom først på linjen blir stående.</string>
+    <string name="appWrite__layoutHint__recipe">Porsjoner, tider, ingredienser og steg, hver del i sin egen boks. Leserne kan endre antall porsjoner.</string>
+    <string name="appWrite__layoutHint__how_to">Materialer, verktøy, sikkerhetsråd og steg.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergener og kosthold</string>
+    <string name="appWrite__fields__addAnother">Legg til en til</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Tidtaker %1$s</string>
+    <string name="appWrite__fields__notANumber">Skriv et tall, for eksempel 2, 1,5 eller 1 1/2.</string>
 </resources>

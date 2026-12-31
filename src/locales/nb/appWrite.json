@@ -87,6 +87,14 @@
   "layoutHint": {
     "prose": "Avsnitt, som i en fortelling.",
     "play": "Akter og scener, navn på personer, replikker og sceneanvisninger.",
-    "poem": "Enter for ny linje, to ganger for ny strofe. Mellomrom først på linjen blir stående."
+    "poem": "Enter for ny linje, to ganger for ny strofe. Mellomrom først på linjen blir stående.",
+    "recipe": "Porsjoner, tider, ingredienser og steg, hver del i sin egen boks. Leserne kan endre antall porsjoner.",
+    "how_to": "Materialer, verktøy, sikkerhetsråd og steg."
+  },
+  "fields": {
+    "containsAndDiet": "Allergener og kosthold",
+    "addAnother": "Legg til en til",
+    "timerLine": "Tidtaker {{time}}",
+    "notANumber": "Skriv et tall, for eksempel 2, 1,5 eller 1 1/2."
   }
 }

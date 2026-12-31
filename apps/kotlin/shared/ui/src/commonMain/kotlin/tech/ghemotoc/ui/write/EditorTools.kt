@@ -53,7 +53,7 @@ sealed interface EditorWindow {
     /** The words of a picture that is in the chapter. */
     class AltText(val picture: EditorPart.Picture) : EditorWindow
 
-    /** Prose, play or poem. */
+    /** Prose, play, poem, recipe or how-to. */
     data object Layout : EditorWindow
 
     /** Chapter, prologue, epilogue and the rest. */
@@ -128,15 +128,19 @@ class EditorTools(
     /** The pictures of the chapter as the account has them, by ID. */
     val pictureStates = mutableStateMapOf<String, PictureStateAnswer>()
 
+    /** Whether the chapter can become a recipe or a how-to; read when the layouts open. */
+    var offersRecipes: Boolean by mutableStateOf(false)
+        private set
+
     /** The photos sent a moment ago, so they show without being downloaded. */
     val sentPictures = mutableStateMapOf<String, ImageBitmap>()
 
     /** The pictures already asked for. */
     private val askedFor = mutableSetOf<String>()
 
-    /** Opens [next] over [page], which keeps its place. */
-    fun open(next: EditorWindow, page: ChapterEditorState) {
-        if (window == null) page.holdPlace(isWriting)
+    /** Opens [next] over [page], which keeps its place; null for a page of fields, which has no cursor to keep. */
+    fun open(next: EditorWindow, page: ChapterEditorState?) {
+        if (window == null) page?.holdPlace(isWriting)
         show(next)
     }
 
@@ -147,16 +151,21 @@ class EditorTools(
     }
 
     /** Closes the window; the cursor goes back into the text. A character of the cast goes back to the cast. */
-    fun close(page: ChapterEditorState) {
+    fun close(page: ChapterEditorState?) {
         val closed = window
         if (closed is EditorWindow.Character && closed.goesToCast) return show(EditorWindow.Cast)
         show(null)
-        page.returnToText()
+        page?.returnToText()
     }
 
     private fun show(next: EditorWindow?) {
         window = next
         failure = null
+        pictureProblem = null
+    }
+
+    /** A photo's window opens or closes: what went wrong with the last one is over. */
+    fun forgetPictureProblem() {
         pictureProblem = null
     }
 
@@ -188,17 +197,22 @@ class EditorTools(
     /** Sends the photo in the window and puts it in the text with its words. */
     fun sendPicture(chapter: ChapterPlace, page: ChapterEditorState, alt: String) {
         val open = window as? EditorWindow.NewPicture ?: return
-        ask {
-            pictureProblem = null
-            when (val sent = pictures.send(chapter.id, open.picked.file)) {
-                is DataResult.Failure -> pictureProblem = PictureProblem(sent.problem, waitMinutes(sent.hint))
-                is DataResult.Success -> {
-                    sentPictures[sent.value] = open.picked.image
-                    // The place first: the picture goes under the paragraph the writer was in.
-                    page.takePlaceBack()
-                    if (open.replaced == null) page.addPicture(sent.value, alt) else page.changePicture(open.replaced, sent.value, alt)
-                    if (window === open) close(page)
-                }
+        sendPhoto(chapter, open.picked) { id ->
+            // The place first: the picture goes under the paragraph the writer was in.
+            page.takePlaceBack()
+            if (open.replaced == null) page.addPicture(id, alt) else page.changePicture(open.replaced, id, alt)
+            if (window === open) close(page)
+        }
+    }
+
+    /** Sends [picked] for [chapter]; goes on to [onSent] with its ID, else says why in [pictureProblem]. */
+    fun sendPhoto(chapter: ChapterPlace, picked: PickedPicture, onSent: (String) -> Unit) = ask {
+        pictureProblem = null
+        when (val sent = pictures.send(chapter.id, picked.file)) {
+            is DataResult.Failure -> pictureProblem = PictureProblem(sent.problem, waitMinutes(sent.hint))
+            is DataResult.Success -> {
+                sentPictures[sent.value] = picked.image
+                onSent(sent.value)
             }
         }
     }
@@ -216,14 +230,19 @@ class EditorTools(
         }
     }
 
-    /** Gives the chapter another layout and closes the window. */
-    fun setLayout(layout: WritingLayout, page: ChapterEditorState) {
-        if (layout == page.layout) return close(page)
-        change(Res.string.editor__layout__failed, { shaper.setLayout(layout.code) }) { show(null) }
+    /** Asks whether the chapter can become a recipe or a how-to. */
+    suspend fun readLayouts() {
+        offersRecipes = shaper.offersRecipes()
+    }
+
+    /** Gives the chapter in [now] another layout and closes the window. */
+    fun setLayout(layout: String, now: String, page: ChapterEditorState?) {
+        if (layout == now) return close(page)
+        change(Res.string.editor__layout__failed, { shaper.setLayout(layout) }) { show(null) }
     }
 
     /** Makes the chapter another kind and closes the window. @param onChanged the list beside it is old. */
-    fun setKind(kind: String, page: ChapterEditorState, onChanged: () -> Unit) = change(Res.string.editor__kind__failed, { shaper.setKind(kind) }) {
+    fun setKind(kind: String, page: ChapterEditorState?, onChanged: () -> Unit) = change(Res.string.editor__kind__failed, { shaper.setKind(kind) }) {
         onChanged()
         close(page)
     }

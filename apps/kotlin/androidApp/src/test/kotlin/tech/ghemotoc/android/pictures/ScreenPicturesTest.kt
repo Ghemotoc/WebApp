@@ -55,6 +55,7 @@ class ScreenPicturesTest {
         photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
         walkThroughTheEditor()
         walkThroughTheEditorsParts()
+        walkThroughRecipesAndHowTos()
         walkBetweenStories()
         walkBetweenChats()
         walkThroughOwnStories()

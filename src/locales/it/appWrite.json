@@ -90,6 +90,14 @@
   "layoutHint": {
     "prose": "Paragrafi, come in una storia.",
     "play": "Atti e scene, nomi dei personaggi, battute e didascalie.",
-    "poem": "Invio per un nuovo verso, due volte per una nuova strofa. Gli spazi iniziali restano come li scrivi."
+    "poem": "Invio per un nuovo verso, due volte per una nuova strofa. Gli spazi iniziali restano come li scrivi.",
+    "recipe": "Porzioni, tempi, ingredienti e passaggi, ognuno nel suo riquadro. Chi legge può adattare le quantità.",
+    "how_to": "Materiali, attrezzi, note di sicurezza e passaggi."
+  },
+  "fields": {
+    "containsAndDiet": "Allergeni e dieta",
+    "addAnother": "Aggiungi un altro",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Scrivi un numero, per esempio 2, 1,5 o 1 1/2."
   }
 }

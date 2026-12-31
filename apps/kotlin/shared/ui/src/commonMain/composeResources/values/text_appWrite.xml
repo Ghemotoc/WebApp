@@ -86,4 +86,11 @@
     <string name="appWrite__layoutHint__prose">Paragraphs, as in a story.</string>
     <string name="appWrite__layoutHint__play">Acts and scenes, character names, lines and stage directions.</string>
     <string name="appWrite__layoutHint__poem">Enter for a new line, twice for a new stanza. Leading spaces stay as written.</string>
+    <string name="appWrite__layoutHint__recipe">Serves, times, ingredients and steps, each in its own box. Readers can scale the amounts.</string>
+    <string name="appWrite__layoutHint__how_to">Materials, tools, safety notes and steps.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergens and diet</string>
+    <string name="appWrite__fields__addAnother">Add another</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Write a number, such as 2, 1.5 or 1 1/2.</string>
 </resources>

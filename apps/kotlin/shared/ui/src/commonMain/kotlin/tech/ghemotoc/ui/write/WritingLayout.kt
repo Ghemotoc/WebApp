@@ -6,7 +6,7 @@
  */
 package tech.ghemotoc.ui.write
 
-/** The layouts whose text is written here. A recipe and a how-to are made of fields instead. */
+/** The layouts written as one text. A recipe and a how-to are made of fields instead (ui/recipes). */
 enum class WritingLayout(internal val code: String) {
     /** Paragraphs; Enter starts the next one. */
     Prose("prose"),

@@ -134,8 +134,8 @@ internal fun wordsFor(problem: PublishProblem): StringResource = when (problem) 
     PublishProblem.OriginalNotPublished -> Res.string.editor__publish__problems__originalNotPublished
     PublishProblem.NotLast -> Res.string.editor__publish__problems__notLast
     PublishProblem.AdultNeeds18 -> Res.string.editor__publish__problems__adultNeeds18
-    // The editor never opens a chapter made of fields, so its window can't be reached.
-    PublishProblem.OnTheWebsite, PublishProblem.Failed -> Res.string.editor__publish__problems__failed
+    // The page says what is still empty before the window opens, and never opens what only the website can change.
+    PublishProblem.NotFilledIn, PublishProblem.OnTheWebsite, PublishProblem.Failed -> Res.string.editor__publish__problems__failed
 }
 
 /** Why the list of chapters didn't change, or null when it did. */

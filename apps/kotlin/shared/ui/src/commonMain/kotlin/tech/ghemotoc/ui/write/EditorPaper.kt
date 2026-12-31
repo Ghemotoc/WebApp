@@ -7,6 +7,7 @@
  */
 package tech.ghemotoc.ui.write
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +56,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
@@ -105,23 +107,31 @@ internal fun EditorPaper(
  * The scrolling column a chapter is written in.
  *
  * @param isWide twice as wide, for a page with two texts side by side.
+ * @param margin at both sides; a page of fields has the margin of other forms.
+ * @param scroll where the page is scrolled to, for a page that moves by itself.
  * @param content gets the font and size the member reads in, so long texts are as easy on the eyes here.
  */
 @Composable
-internal fun EditorColumn(modifier: Modifier, isWide: Boolean = false, content: @Composable (TextStyle) -> Unit) {
+internal fun EditorColumn(
+    modifier: Modifier,
+    isWide: Boolean = false,
+    scroll: ScrollState = rememberScrollState(),
+    margin: Dp = GhemotocSpace.readerMargin,
+    content: @Composable (TextStyle) -> Unit,
+) {
     val reading by LocalGhemotocBackend.current.readingSettings.state.collectAsStateWithLifecycle()
     val colors = GhemotocTokens.colors
     val columns = if (isWide) 2 else 1
     Box(
         modifier.fillMaxWidth()
             .background(colors.editorPaper)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(
-            Modifier.widthIn(max = readingColumn(reading.settings) * columns + GhemotocSpace.readerMargin * 2).fillMaxWidth()
-                .padding(horizontal = GhemotocSpace.readerMargin)
+            Modifier.widthIn(max = readingColumn(reading.settings) * columns + margin * 2).fillMaxWidth()
+                .padding(horizontal = margin)
                 .padding(top = GhemotocSpace.small, bottom = GhemotocSpace.belowTyping),
             verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) { content(readingTextStyle(reading.settings, windowSize()).copy(color = colors.storyInk)) }

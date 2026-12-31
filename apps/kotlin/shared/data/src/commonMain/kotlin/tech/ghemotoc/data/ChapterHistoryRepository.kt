@@ -10,6 +10,8 @@ package tech.ghemotoc.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 import tech.ghemotoc.core.database.MyChapterVersionsRpc
 import tech.ghemotoc.core.database.RestoreChapterVersionRpc
 
@@ -41,12 +43,23 @@ private data class VersionsAnswer(val outcome: String, val versions: List<Chapte
 private data class VersionWordsRow(val title: String? = null, val body: String? = null)
 
 @Serializable
-private data class RestoreRow(val status: String, val version: Int = 0, val body: String? = null)
+private data class RestoreRow(
+    val status: String,
+    val version: Int = 0,
+    val body: String? = null,
+    @SerialName("layout_fields") val fields: JsonElement? = null,
+)
 
 /** What became of bringing a version back. */
 sealed interface RestoreAnswer {
-    /** The draft has its words again. @property version the draft's new version. @property body what the draft holds now. */
-    data class Restored(val version: Int, val body: String) : RestoreAnswer
+    /**
+     * The draft has its words again.
+     *
+     * @property version the draft's new version.
+     * @property body what the draft holds now.
+     * @property fields the fields of a recipe or a how-to; null for another layout.
+     */
+    data class Restored(val version: Int, val body: String, val fields: JsonObject? = null) : RestoreAnswer
 
     /** Another device saved the chapter meanwhile. */
     data object Conflict : RestoreAnswer
@@ -93,8 +106,11 @@ class ChapterHistoryRepository(private val calls: DatabaseCalls, private val tab
                 ?: DataResult.Failure(DataProblem.NotFound)
         }
 
-    /** Puts version [id] back in the draft, unless another device saved after [expectedVersion]. */
-    internal suspend fun restore(id: String, expectedVersion: Int): RestoreAnswer {
+    /**
+     * Puts version [id] back in the draft, unless another device saved after [expectedVersion].
+     * @param layout the chapter's layout, which says how to read its fields.
+     */
+    internal suspend fun restore(id: String, expectedVersion: Int, layout: String): RestoreAnswer {
         val answer = calls.call(
             RestoreChapterVersionRpc.NAME,
             RestoreChapterVersionRpc.Args(expectedVersion.toDouble(), id),
@@ -103,7 +119,7 @@ class ChapterHistoryRepository(private val calls: DatabaseCalls, private val tab
         )
         val row = (answer as? DataResult.Success)?.value ?: return RestoreAnswer.Failed
         return when (row.status) {
-            "saved" -> RestoreAnswer.Restored(row.version, row.body.orEmpty())
+            "saved" -> RestoreAnswer.Restored(row.version, row.body.orEmpty(), readStoredFields(layout, row.fields).fields)
             "conflict" -> RestoreAnswer.Conflict
             "not_active" -> RestoreAnswer.NotActive
             "not_found" -> RestoreAnswer.NotFound

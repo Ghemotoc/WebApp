@@ -86,4 +86,11 @@
     <string name="appWrite__layoutHint__prose">Paragrafe, ca într-o poveste.</string>
     <string name="appWrite__layoutHint__play">Acte și scene, numele personajelor, replici și indicații de scenă.</string>
     <string name="appWrite__layoutHint__poem">Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân.</string>
+    <string name="appWrite__layoutHint__recipe">Porții, timpi, ingrediente și pași, fiecare în căsuța lui. Cititorii pot ajusta cantitățile.</string>
+    <string name="appWrite__layoutHint__how_to">Materiale, unelte, note de siguranță și pași.</string>
+    <string name="appWrite__fields__containsAndDiet">Alergeni și dietă</string>
+    <string name="appWrite__fields__addAnother">Adaugă încă unul</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Cronometru %1$s</string>
+    <string name="appWrite__fields__notANumber">Scrie un număr, de exemplu 2, 1,5 sau 1 1/2.</string>
 </resources>

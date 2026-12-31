@@ -23,6 +23,7 @@ fun walkThroughThePlan() {
     fillInThePlan()
     arrangeTheScenes()
     openItFromTheStoryline()
+    openItFromARecipe()
     pictureThePlanInOtherLooks()
 }
 
@@ -101,6 +102,22 @@ private fun openItFromTheStoryline() {
     assertFalse(app.shows("Story Atlas"))
     app.tapOn("Open the editor")
     app.lookFor("the text") { app.shows("Chapter text") }
+    app.close()
+}
+
+/** A recipe has no text to write in, and its plan opens from the same menu and saves the same way. */
+private fun openItFromARecipe() {
+    val account = PlanAccount()
+    val recipe = LayoutAccount(WHOLE_RECIPE, "recipe", "Rye bread from the sixth floor")
+    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn = true), account, files = SamplePhotos, tables = recipe)
+    val app = openApp(Shot("plan-recipe", tab = TopLevelDestination.Write, route = AppRoute.ChapterEditor("c4")), backend)
+    app.lookFor("the recipe") { app.shows("Ingredients") }
+    app.tapOn("More options")
+    app.tapOn("Plan")
+    app.lookFor("the plan") { app.showsPart("Plan for chapter") && app.showsPart("The night porter") }
+    app.savePicture("chapter-plan-recipe")
+    app.type("Everybody on the sixth floor bakes.", "What happens")
+    app.lookFor("the save") { account.plan.getValue("summary").toString() == "\"Everybody on the sixth floor bakes.\"" }
     app.close()
 }
 
