@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useTagCatalogue, type TagCatalogue } from '@/features/tags/hooks/useTagCatalogue';
 import { normaliseTypedText } from '@/lib/romanian-text';
+import { useWritingLanguage } from '@/lib/writing-language';
 
 import { addTag, MAXIMUM_TAG_LENGTH, MAXIMUM_TAGS, normaliseTag, splitTags } from '../lib/tags';
 
@@ -179,6 +180,8 @@ function TagBoxMessages({
  * @returns the labelled tag field
  */
 export function TagInput({ tags, onChange, errorMessage }: TagInputProps) {
+  // What is typed here is in the story's language (S1-E3-29).
+  const writingLanguage = useWritingLanguage();
   const { t } = useTranslation('writing');
   const id = useId();
   const catalogue = useTagCatalogue();
@@ -208,6 +211,7 @@ export function TagInput({ tags, onChange, errorMessage }: TagInputProps) {
         <input
           id={id}
           type="text"
+          {...writingLanguage}
           value={typing.typed}
           disabled={isFull}
           placeholder={t('newStory.tagPlaceholder')}
