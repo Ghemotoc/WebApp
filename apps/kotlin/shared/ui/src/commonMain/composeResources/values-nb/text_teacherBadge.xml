@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">Den siste forespørselen ble ikke godkjent. Teamet skrev: «%1$s»</string>
     <string name="teacherBadge__settings__tryAgain">Prøv igjen med en annen skoleadresse eller et annet bevis.</string>
-    <string name="teacherBadge__settings__removed">Lærermerket er fjernet. Du kan be om det igjen når som helst.</string>
+    <string name="teacherBadge__settings__removed">Lærermerket er fjernet. Skriv til oss hvis du har spørsmål.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">Du kan få merket når skolen har signert en avtale med oss. Vi kan ikke inngå avtaler med skoler ennå.</string>
+    <string name="teacherBadge__settings__writeToUs">Skriv til oss, så sier vi fra når det går</string>
     <string name="teacherBadge__confirm__band__title1">Lærer-</string>
     <string name="teacherBadge__confirm__band__title2">merke.</string>
     <string name="teacherBadge__confirm__band__lead">Private klasserom uten annonser, som bare klassen kan se.</string>

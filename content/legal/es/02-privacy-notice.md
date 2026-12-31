@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**Versión 1.5, 29 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.5, 31 de diciembre de 2026. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 

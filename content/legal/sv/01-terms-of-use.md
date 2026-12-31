@@ -1,6 +1,6 @@
 # Användarvillkor
 
-**Version 1.3, 29 december 2026. Texten är inte granskad av en jurist än.**
+**Version 1.3, 31 december 2026. Texten är inte granskad av en jurist än.**
 
 ## I korthet
 

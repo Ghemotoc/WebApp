@@ -8,11 +8,11 @@
 #     (./gradlew :shared:core:jvmTest :shared:data:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug), and
 #     the Google Play bundle, unsigned, so the shrunk release build is proven on every pull request
 #     (:androidApp:bundleRelease, APPS-ANDROID-5).
-#   - "app-changes" on Linux, on pull requests: says whether anything the iPhone app is built from
-#     has changed (scripts/ci/app-code-changed.sh; S1-E1-08, CI-5).
+#   - "app-changes" on Linux: says whether a pull request, or a merge to main, changed anything the
+#     iPhone app is built from (scripts/ci/app-code-changed.sh; S1-E1-08, CI-5; main: S1-E1-26).
 #   - "apps-ios" on an Apple-silicon Mac: the shared rules' tests on the iPhone simulator, then the
-#     iPhone app built with Xcode, unsigned (Robert's Apple developer account comes later). On a
-#     pull request that changes no app code it reports as skipped; on main it always runs (CI-5).
+#     iPhone app built with Xcode, unsigned (Robert's Apple developer account comes later). When
+#     no app code changed it reports as skipped, on a pull request and on main (S1-E1-26).
 # It also keeps a picture of every Android screen for a week, to look at (APPS-SHOTS-1).
 # What it never does: sign or publish an app, or read a secret.
 name: Apps
@@ -23,10 +23,12 @@ on:
   push:
     branches: [main]
 
-# The same rules as ci.yml: marking a draft ready doesn't repeat the run, a newer push to a pull
-# request cancels its old run, and on main the running one finishes (NOTICE-1).
+# Marking a draft ready doesn't repeat the run, and a newer push to a pull request cancels its old
+# run (NOTICE-1, as in ci.yml). On main each merge has a group of its own: GitHub keeps only one
+# waiting run in a group, so a website merge could otherwise push out the waiting check of an app
+# merge and then skip the iPhone job itself (S1-E1-26).
 concurrency:
-  group: apps-${{ github.ref }}
+  group: apps-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
@@ -69,8 +71,6 @@ jobs:
 
   app-changes:
     name: Is app code changed
-    # Only a pull request can skip the iPhone job; on main it always runs (S1-E1-08, CI-5).
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:
@@ -83,10 +83,17 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 2
-      - name: Compare the pull request with main
+      # On main the comparison starts at the commit main had before the push, so a push of several
+      # commits is read whole. If GitHub can't give that commit, this job fails and the check runs.
+      - name: Compare with main before the change
         id: compare
+        env:
+          MAIN_BEFORE_PUSH: ${{ github.event_name == 'push' && github.event.before || '' }}
         run: |
-          changed="$(scripts/ci/app-code-changed.sh)"
+          if [ -n "$MAIN_BEFORE_PUSH" ]; then
+            git fetch --no-tags --depth=1 origin "$MAIN_BEFORE_PUSH"
+          fi
+          changed="$(scripts/ci/app-code-changed.sh "${MAIN_BEFORE_PUSH:-HEAD^1}")"
           echo "App code changed: $changed"
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
@@ -94,8 +101,7 @@ jobs:
     name: iPhone app and shared rules
     needs: [app-changes]
     # Skipped only on a clear "false", so website work never waits for one of GitHub's few Macs.
-    # On main "app-changes" doesn't run, and if it ever fails nothing is known: in both cases the
-    # answer is empty and this job runs in full.
+    # If "app-changes" ever fails nothing is known: the answer is empty and this job runs in full.
     if: ${{ !cancelled() && needs.app-changes.outputs.changed != 'false' }}
     runs-on: macos-latest
     timeout-minutes: 60
@@ -115,6 +121,17 @@ jobs:
           xcodebuild -version
       - name: Shared rules tests (iPhone simulator)
         run: ./gradlew --stacktrace :shared:core:iosSimulatorArm64Test :shared:data:iosSimulatorArm64Test
+      # The PDFs of classics are made with Apple's own classes, which run nowhere else (S1-E16-32).
+      - name: A classic's PDF on the iPhone simulator
+        run: ./gradlew --stacktrace :shared:ui:iosSimulatorArm64Test
+      - name: Keep the PDFs for a person to look at
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-book-pdfs
+          path: apps/kotlin/shared/ui/build/book-pdfs/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Build the iPhone app (simulator, unsigned)
         run: >-
           xcodebuild -project iosApp/iosApp.xcodeproj -target iosApp

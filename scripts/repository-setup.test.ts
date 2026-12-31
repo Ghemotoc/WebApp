@@ -66,6 +66,15 @@ describe('repository setup', () => {
     expect(rules.at(-1)).toBe('/* /index.html 200');
   });
 
+  it('keeps the file Pinterest checks and answers it at its exact address', () => {
+    expect(readRepositoryFile('public/pinterest-d2b95.html')).toMatch(
+      /<meta content="[0-9a-f]{32}" name="p:domain_verify"\/>/,
+    );
+    expect(readRepositoryFile('public/_redirects')).toContain(
+      '\n/pinterest-d2b95.html /pinterest-d2b95 200\n',
+    );
+  });
+
   it('answers 404 for a missing script or style, never the app’s own page (S1-E1-12)', () => {
     // Cloudflare Pages uses the nearest 404.html: this one covers only /assets/, whose files
     // browsers keep for a year. Cloudflare sends every 404 with "no-store".
@@ -111,12 +120,20 @@ describe('repository setup', () => {
     }
   });
 
-  it('skips the iPhone job only when a pull request surely changes no app code (S1-E1-08, CI-5)', () => {
+  it('skips the iPhone job, on a pull request and on main, only when surely no app code changed (S1-E1-08, S1-E1-26)', () => {
     const appsWorkflow = readRepositoryFile('.github/workflows/apps.yml');
-    // On main, and when the comparison fails, the answer is empty and the iPhone job runs.
-    expect(appsWorkflow).toContain("if: github.event_name == 'pull_request'\n");
+    // The comparison runs for both. When it fails, the answer is empty and the iPhone job runs.
+    expect(appsWorkflow).not.toContain("if: github.event_name == 'pull_request'");
     expect(appsWorkflow).toContain(
       "if: ${{ !cancelled() && needs.app-changes.outputs.changed != 'false' }}",
+    );
+    // On main the comparison starts at the commit before the push, so no commit of it is missed.
+    expect(appsWorkflow).toContain(
+      "MAIN_BEFORE_PUSH: ${{ github.event_name == 'push' && github.event.before || '' }}",
+    );
+    // Each merge to main has its own group, so no merge pushes out another one's waiting check.
+    expect(appsWorkflow).toContain(
+      "group: apps-${{ github.event_name == 'push' && github.sha || github.ref }}",
     );
     // The workflow itself always starts, so its checks are never left waiting.
     expect(appsWorkflow).not.toMatch(/^\s*(paths|paths-ignore|branches-ignore):/m);

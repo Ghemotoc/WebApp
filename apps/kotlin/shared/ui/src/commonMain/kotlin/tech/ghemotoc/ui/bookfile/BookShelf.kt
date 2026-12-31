@@ -17,9 +17,10 @@ import okio.Path
 /** The longest name, in bytes, that phones keep, less the room for ".part". */
 private const val LONGEST_STORED_NAME = 240
 
-/** The formats a book can be downloaded in. The PDF comes with the second part of S1-E16-32. */
+/** The formats a book can be downloaded in. */
 enum class BookFormat(val ending: String, val mediaType: String) {
     EPUB("epub", "application/epub+zip"),
+    PDF("pdf", "application/pdf"),
 }
 
 /**

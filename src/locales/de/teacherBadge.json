@@ -54,7 +54,9 @@
     "linkWaiting": "Öffne bis {{date}} den Link, der an die Adresse bei {{domain}} ging.",
     "rejected": "Die letzte Anfrage wurde nicht genehmigt. Das Team schreibt: „{{reason}}“",
     "tryAgain": "Versuche es mit einer anderen Schuladresse oder einem anderen Nachweis noch einmal.",
-    "removed": "Das Lehrkraft-Abzeichen wurde entfernt. Du kannst es jederzeit wieder beantragen."
+    "removed": "Das Lehrkraft-Abzeichen wurde entfernt. Schreib uns, wenn du Fragen hast.",
+    "schoolSignsFirst": "Das Abzeichen gibt es, sobald die Schule eine Vereinbarung mit uns unterschrieben hat. Wir können noch keine Vereinbarungen mit Schulen unterschreiben.",
+    "writeToUs": "Schreib uns, dann sagen wir Bescheid, sobald es geht"
   },
   "confirm": {
     "band": {

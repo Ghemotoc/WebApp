@@ -184,7 +184,7 @@
     "previewNote": "Il colore compare come un quadratino finché un logo non supera il controllo.",
     "previewName": "Nome dello spazio",
     "createNote": "Si apre subito, pronto per essere condiviso o per invitare.",
-    "kindClassNeedsBadge": "Serve il badge Docente."
+    "kindClassNeedsBadge": "Serve il badge Docente, che puoi avere dopo che la scuola ha firmato un accordo con noi."
   },
   "newThread": {
     "eyebrow": "Nuova discussione",
@@ -232,7 +232,7 @@
     "request_missing": "Questa richiesta non è più in attesa.",
     "reason_too_long": "Il motivo può avere al massimo 500 caratteri.",
     "class_only": "È uno spazio classe. Entra con il codice del docente.",
-    "not_teacher": "Solo chi ha il badge Docente può creare uno spazio classe.",
+    "not_teacher": "Solo chi ha il badge Docente può creare uno spazio classe. Prima la scuola firma un accordo con noi. Scrivici.",
     "welcome": {
       "too_long": "La nota di benvenuto può avere al massimo 500 caratteri.",
       "html": "Niente HTML nella nota di benvenuto."
@@ -505,8 +505,10 @@
     "noteAdsTitle": "Niente pubblicità",
     "noteAds": "Negli spazi classe non ce n’è mai.",
     "teacherBoxTitle": "Insegni in una classe?",
-    "teacherBoxLine": "Crea uno spazio classe con il badge Docente.",
-    "teacherBoxLink": "Crea uno spazio classe"
+    "teacherBoxLine": "Prima la scuola firma un accordo con noi, poi i docenti possono aprire gli spazi classe.",
+    "teacherBoxLink": "Crea uno spazio classe",
+    "teacherBoxWrite": "Scrivici",
+    "teacherBoxLineWithBadge": "Apri uno spazio privato per la classe."
   },
   "classLock": {
     "eyebrow": "Fine dell’anno scolastico",
@@ -548,9 +550,9 @@
     "lockedTitle": "Questo spazio è bloccato.",
     "lockedText": "Gli spazi classe si bloccano alla fine dell’anno scolastico: niente più post. I membri leggono ancora tutto finché hanno un account, e tengono le proprie storie e bozze.",
     "howTitle": "Come nasce uno spazio classe",
-    "step1Title": "Il docente ottiene il badge Docente",
-    "step1Text": "Si chiede nelle Impostazioni con un’email della scuola o una lettera. Il nostro team controlla.",
-    "step2Title": "Crea uno spazio e sceglie “Spazio classe”",
+    "step1Title": "La scuola firma un accordo con noi",
+    "step1Text": "Poi ogni docente chiede il badge Docente. Per ora non possiamo firmare accordi con le scuole. Scrivici e ti avvisiamo appena si può.",
+    "step2Title": "Il docente crea uno spazio e sceglie “Spazio classe”",
     "step2Text": "È il solito modulo per gli spazi. Gli spazi classe sono privati, con un codice di invito.",
     "step3Title": "Gli studenti entrano con il codice",
     "step3Text": "Il docente condivide il codice o il link. Gli studenti lo scrivono in Insieme › Entra in una classe.",

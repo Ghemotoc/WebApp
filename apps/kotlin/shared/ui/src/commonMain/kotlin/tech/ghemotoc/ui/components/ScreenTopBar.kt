@@ -70,7 +70,11 @@ fun ScreenTopBar(
     // Two times its size would cut nearly every name after a word or two, and a button in words
     // such as Publish would be taller than the bar.
     val end: @Composable RowScope.() -> Unit = { WithTextLimit(LARGEST_BAR_TITLE_SCALE) { buttons() } }
-    CenteredBar(bar, start = { if (drawsBack) BackButton(onBack) }, end = end) {
+    CenteredBar(bar, start = {
+        if (drawsBack) BackButton(onBack)
+        // Beside a closed list: the button that opens it (S1-E16-33).
+        LocalBarLead.current?.invoke()
+    }, end = end) {
         if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleLanguage) }
     }
 }

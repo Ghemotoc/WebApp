@@ -29,3 +29,5 @@ scripts/classics/eu-download/live-additions/
 apps/kotlin/iosApp/**/*.xcassets/
 # Answers the app's picture test recorded from a local database, written by the recorder (APPS-SHOTS-1)
 apps/kotlin/androidApp/src/test/pictures/answers/
+# The file Pinterest made to check who owns the site: it must stay exactly as it came
+public/pinterest-d2b95.html

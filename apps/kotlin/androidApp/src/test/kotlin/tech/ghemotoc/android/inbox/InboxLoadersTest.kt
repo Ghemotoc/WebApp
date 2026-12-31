@@ -19,6 +19,8 @@ import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.inbox.ChatLoader
 import tech.ghemotoc.ui.inbox.InboxNotice
 import tech.ghemotoc.ui.inbox.InboxRepository
+import tech.ghemotoc.ui.inbox.KeptMessages
+import tech.ghemotoc.ui.inbox.MessageDraft
 import tech.ghemotoc.ui.inbox.NotesLoader
 import tech.ghemotoc.ui.inbox.RequestAnswer
 import tech.ghemotoc.ui.inbox.RequestsLoader
@@ -165,5 +167,40 @@ class InboxLoadersTest {
         database.answers["conversation_with"] = "null"
         val chat = ChatLoader(scope, signIn, repository, "nobody")
         assertEquals(ScreenState.Problem(DataProblem.NotFound), chat.loader.state.value)
+    }
+
+    @Test
+    fun `words not sent yet are there when the chat opens again and gone once they are sent`() {
+        val kept = KeptMessages()
+        ChatLoader(scope, signIn, repository, "mira", MessageDraft(kept, { "ana" }, "mira")).type("Good evening")
+        val again = ChatLoader(scope, signIn, repository, "mira", MessageDraft(kept, { "ana" }, "mira"))
+        assertEquals("Good evening", again.writing.value.text)
+        assertEquals("", ChatLoader(scope, signIn, repository, "teo", MessageDraft(kept, { "ana" }, "teo")).writing.value.text)
+
+        database.problems["send_message"] = DataProblem.Offline
+        again.send()
+        assertEquals("Good evening", kept.read("ana", "mira"))
+        database.problems.remove("send_message")
+        again.send()
+        assertEquals("", kept.read("ana", "mira"))
+    }
+
+    @Test
+    fun `a page behind another one of the same chat forgets the words that were sent there`() {
+        val kept = KeptMessages()
+        val behind = ChatLoader(scope, signIn, repository, "mira", MessageDraft(kept, { "ana" }, "mira"))
+        behind.type("Good evening")
+        ChatLoader(scope, signIn, repository, "mira", MessageDraft(kept, { "ana" }, "mira")).send()
+        behind.comeBack()
+        assertEquals("", behind.writing.value.text)
+    }
+
+    @Test
+    fun `another account never gets the words of the one before`() {
+        val kept = KeptMessages()
+        kept.keep("ana", "mira", "Good evening")
+        assertNull(kept.read("teo", "mira"))
+        kept.keep("teo", "mira", "Hi")
+        assertNull(kept.read("ana", "mira"))
     }
 }

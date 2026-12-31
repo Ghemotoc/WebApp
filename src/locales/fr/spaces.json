@@ -184,7 +184,7 @@
     "previewNote": "La couleur de la bannière s’affiche en petit carré jusqu’à ce qu’un logo passe la vérification.",
     "previewName": "Nom de l’espace",
     "createNote": "Il ouvre aussitôt. Tu peux le partager et inviter des membres.",
-    "kindClassNeedsBadge": "Il faut un badge Enseignement."
+    "kindClassNeedsBadge": "Il faut un badge Enseignement, que tu peux obtenir une fois que l’école a signé un accord avec nous."
   },
   "newThread": {
     "eyebrow": "Nouvelle discussion",
@@ -232,7 +232,7 @@
     "request_missing": "Cette demande n’attend plus.",
     "reason_too_long": "La raison a 500 caractères au plus.",
     "class_only": "C’est un espace de classe. On y entre avec le code de la personne qui enseigne.",
-    "not_teacher": "Il faut un badge Enseignement pour créer un espace de classe.",
+    "not_teacher": "Il faut un badge Enseignement pour créer un espace de classe. L’école signe d’abord un accord avec nous. Écris-nous.",
     "welcome": {
       "too_long": "Un mot de bienvenue a 500 caractères au plus.",
       "html": "Pas de HTML dans le mot de bienvenue."
@@ -505,8 +505,10 @@
     "noteAdsTitle": "Pas de publicité",
     "noteAds": "Un espace de classe n’en montre jamais.",
     "teacherBoxTitle": "Tu enseignes à une classe ?",
-    "teacherBoxLine": "Crée un espace de classe avec un badge Enseignement.",
-    "teacherBoxLink": "Créer un espace de classe"
+    "teacherBoxLine": "L’école signe d’abord un accord avec nous, puis on peut y ouvrir des espaces de classe.",
+    "teacherBoxLink": "Créer un espace de classe",
+    "teacherBoxWrite": "Écris-nous",
+    "teacherBoxLineWithBadge": "Ouvre un espace privé pour la classe."
   },
   "classLock": {
     "eyebrow": "Fin de l’année scolaire",
@@ -548,9 +550,9 @@
     "lockedTitle": "Cet espace est verrouillé.",
     "lockedText": "Un espace de classe est verrouillé à la fin de l’année scolaire : on ne peut plus écrire. Les membres peuvent toujours tout lire tant qu’ils ont un compte, et gardent leurs histoires et leurs brouillons.",
     "howTitle": "Comment commence un espace de classe",
-    "step1Title": "La personne qui enseigne obtient un badge Enseignement",
-    "step1Text": "La demande se fait dans les Paramètres, avec une adresse e-mail scolaire ou une lettre. Notre équipe la vérifie.",
-    "step2Title": "Cette personne crée un espace et choisit « Espace de classe »",
+    "step1Title": "L’école signe un accord avec nous",
+    "step1Text": "Ensuite, chaque personne qui enseigne demande un badge Enseignement. Nous ne pouvons pas encore signer d’accords avec les écoles. Écris-nous et nous te préviendrons dès que ce sera possible.",
+    "step2Title": "La personne qui enseigne crée un espace et choisit « Espace de classe »",
     "step2Text": "C’est le formulaire habituel. Un espace de classe est privé, avec un code d’invitation.",
     "step3Title": "Les élèves entrent avec le code",
     "step3Text": "La personne qui enseigne partage le code ou le lien. Les élèves le saisissent dans Ensemble › Rejoindre une classe.",

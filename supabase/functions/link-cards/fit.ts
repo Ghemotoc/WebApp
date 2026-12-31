@@ -230,6 +230,12 @@ const CUT_LEADING = 1.1;
 const NO_SPACE_STEP = 4;
 const NO_SPACE_SMALLEST = 56;
 
+/**
+ * The smaller sizes of a website page's words, tried before a word is cut or a sentence broken
+ * (S1-E18-41; Robert, 24 Dec 2026, on long titles: "then the text size just becomes smaller").
+ */
+const SMALLER_SIZES = [60, 56, 52, 48];
+
 /** Where a title's steps start: large (a writer's name), normal, or sentence (a thread, the site). */
 export type TitleStart = 'large' | 'normal' | 'sentence';
 
@@ -309,6 +315,31 @@ export function fitTitle(title: string, width: number, start: TitleStart = 'norm
   return { lines, fontSize, lineHeight: Math.round(fontSize * CUT_LEADING) };
 }
 
+/**
+ * A website page's title (S1-E18-41): fitted like any title, but it gets smaller, down to 48 px, before
+ * a word is cut.
+ *
+ * @param title - the title
+ * @param width - the room in pixels
+ * @param start - where its steps start
+ * @param maxLines - the most lines the card's height leaves it: 3 (the default), 2 or 1
+ * @returns the size and lines
+ */
+export function fitPageTitle(title: string, width: number, start: TitleStart = 'normal', maxLines = 3): FittedLines {
+  const text = title.trim().replace(/\s+/gu, ' ');
+  const fitted = fitTitle(text, width, start, maxLines);
+  // Step 1: every word fits at the usual sizes.
+  if (fitted.lines.join(' ') === text) return fitted;
+  // Step 2: the first smaller size that holds every word.
+  for (const fontSize of SMALLER_SIZES) {
+    const lines = wrapWords(text, titleStyle(fontSize), width);
+    const isWhole = lines.length <= maxLines && lines.every((line) => fitsOneLine(line, titleStyle(fontSize), width));
+    if (isWhole) return { lines, fontSize, lineHeight: Math.round(fontSize * CUT_LEADING) };
+  }
+  // Step 3: too long even then: cut at the usual size.
+  return fitted;
+}
+
 /** The most lines a headline may take ("Read more." / "Write more." / "Talk about it."). */
 const PAGE_LINES_MOST = 3;
 
@@ -318,10 +349,20 @@ const PAGE_LINES_MOST = 3;
  * @param lines - the lines
  * @param width - the room in pixels
  * @param start - where the steps start
- * @returns the size and lines, or null when they don't fit even at the smallest step
+ * @param mayBeSmaller - true to try the smaller sizes after the last step
+ * @returns the size and lines, or null when they don't fit even at the smallest size
  */
-function biggestStepForLines(lines: string[], width: number, start: TitleStart): FittedLines | null {
-  for (const step of titleStepsFor(start)) {
+function biggestStepForLines(
+  lines: string[],
+  width: number,
+  start: TitleStart,
+  mayBeSmaller = false,
+): FittedLines | null {
+  const smaller = [THREE_LINE_SIZE, ...SMALLER_SIZES].map((fontSize) => ({
+    fontSize,
+    lineHeight: Math.round(fontSize * ONE_LINE_LEADING),
+  }));
+  for (const step of [...titleStepsFor(start), ...(mayBeSmaller ? smaller : [])]) {
     if (lines.every((line) => fitsOneLine(line, titleStyle(step.fontSize), width))) return { lines, ...step };
   }
   return null;
@@ -330,7 +371,8 @@ function biggestStepForLines(lines: string[], width: number, start: TitleStart):
 /**
  * The home page's headline on a card: one sentence a line, as the home page's hero shows it
  * ("Read more." / "Write more." / "Talk about it.", Robert, 12 Dec 2026, replacing Version 57's one
- * line wherever it fitted); else the page's own lines; else the whole headline on one line; else
+ * line wherever it fitted), in smaller words when a sentence is long ("Converse sobre isso.",
+ * S1-E18-41); else the page's own lines; else the whole headline on one line; else
  * fitTitle(). Each choice takes the biggest step at which all its lines fit.
  *
  * @param pageLines - the page's lines, empty ones left out by the caller
@@ -345,7 +387,7 @@ export function fitTitleInLines(pageLines: string[], width: number, start: Title
   const sentenceLines = lines.flatMap((line) => line.split(/(?<=[.!?])\s+/u));
   for (const candidate of [sentenceLines, lines]) {
     if (candidate.length < 2 || candidate.length > PAGE_LINES_MOST) continue;
-    const fitted = biggestStepForLines(candidate, width, start);
+    const fitted = biggestStepForLines(candidate, width, start, candidate === sentenceLines);
     if (fitted !== null) return fitted;
   }
   // Step 2: a headline of one sentence (or more than three) on one line when it fits.

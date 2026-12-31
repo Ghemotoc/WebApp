@@ -186,7 +186,7 @@
     <string name="spaces__form__previewNote">La couleur de la bannière s’affiche en petit carré jusqu’à ce qu’un logo passe la vérification.</string>
     <string name="spaces__form__previewName">Nom de l’espace</string>
     <string name="spaces__form__createNote">Il ouvre aussitôt. Tu peux le partager et inviter des membres.</string>
-    <string name="spaces__form__kindClassNeedsBadge">Il faut un badge Enseignement.</string>
+    <string name="spaces__form__kindClassNeedsBadge">Il faut un badge Enseignement, que tu peux obtenir une fois que l’école a signé un accord avec nous.</string>
     <string name="spaces__newThread__eyebrow">Nouvelle discussion</string>
     <string name="spaces__newThread__heading">Nouvelle discussion</string>
     <string name="spaces__newThread__cannotPost">Rejoins l’espace pour écrire ici.</string>
@@ -220,7 +220,7 @@
     <string name="spaces__failures__request_missing">Cette demande n’attend plus.</string>
     <string name="spaces__failures__reason_too_long">La raison a 500 caractères au plus.</string>
     <string name="spaces__failures__class_only">C’est un espace de classe. On y entre avec le code de la personne qui enseigne.</string>
-    <string name="spaces__failures__not_teacher">Il faut un badge Enseignement pour créer un espace de classe.</string>
+    <string name="spaces__failures__not_teacher">Il faut un badge Enseignement pour créer un espace de classe. L’école signe d’abord un accord avec nous. Écris-nous.</string>
     <string name="spaces__failures__welcome__too_long">Un mot de bienvenue a 500 caractères au plus.</string>
     <string name="spaces__failures__welcome__html">Pas de HTML dans le mot de bienvenue.</string>
     <string name="spaces__failures__join_note__too_long">Un mot a 200 caractères au plus.</string>
@@ -561,8 +561,10 @@
     <string name="spaces__joinClass__noteAdsTitle">Pas de publicité</string>
     <string name="spaces__joinClass__noteAds">Un espace de classe n’en montre jamais.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Tu enseignes à une classe ?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Crée un espace de classe avec un badge Enseignement.</string>
+    <string name="spaces__joinClass__teacherBoxLine">L’école signe d’abord un accord avec nous, puis on peut y ouvrir des espaces de classe.</string>
     <string name="spaces__joinClass__teacherBoxLink">Créer un espace de classe</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Écris-nous</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Ouvre un espace privé pour la classe.</string>
     <string name="spaces__classLock__eyebrow">Fin de l’année scolaire</string>
     <string name="spaces__classLock__title">Quand la classe est verrouillée</string>
     <string name="spaces__classLock__intro">L’espace est verrouillé à la fin de l’année scolaire : on ne peut plus écrire. Les membres peuvent toujours le lire tant qu’ils ont un compte.</string>
@@ -597,9 +599,9 @@
     <string name="spaces__classSpace__lockedTitle">Cet espace est verrouillé.</string>
     <string name="spaces__classSpace__lockedText">Un espace de classe est verrouillé à la fin de l’année scolaire : on ne peut plus écrire. Les membres peuvent toujours tout lire tant qu’ils ont un compte, et gardent leurs histoires et leurs brouillons.</string>
     <string name="spaces__classSpace__howTitle">Comment commence un espace de classe</string>
-    <string name="spaces__classSpace__step1Title">La personne qui enseigne obtient un badge Enseignement</string>
-    <string name="spaces__classSpace__step1Text">La demande se fait dans les Paramètres, avec une adresse e-mail scolaire ou une lettre. Notre équipe la vérifie.</string>
-    <string name="spaces__classSpace__step2Title">Cette personne crée un espace et choisit « Espace de classe »</string>
+    <string name="spaces__classSpace__step1Title">L’école signe un accord avec nous</string>
+    <string name="spaces__classSpace__step1Text">Ensuite, chaque personne qui enseigne demande un badge Enseignement. Nous ne pouvons pas encore signer d’accords avec les écoles. Écris-nous et nous te préviendrons dès que ce sera possible.</string>
+    <string name="spaces__classSpace__step2Title">La personne qui enseigne crée un espace et choisit « Espace de classe »</string>
     <string name="spaces__classSpace__step2Text">C’est le formulaire habituel. Un espace de classe est privé, avec un code d’invitation.</string>
     <string name="spaces__classSpace__step3Title">Les élèves entrent avec le code</string>
     <string name="spaces__classSpace__step3Text">La personne qui enseigne partage le code ou le lien. Les élèves le saisissent dans Ensemble › Rejoindre une classe.</string>

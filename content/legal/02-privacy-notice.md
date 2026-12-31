@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.5, 29 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.5, 31 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 

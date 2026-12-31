@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Version 1.5, 29. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.5, 31. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 

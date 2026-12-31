@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">Den seneste ansøgning blev ikke godkendt. Teamet skrev: »%1$s«</string>
     <string name="teacherBadge__settings__tryAgain">Prøv igen med en anden skoleadresse eller et andet bevis.</string>
-    <string name="teacherBadge__settings__removed">Lærermærket er fjernet. Du kan søge om det igen, når du vil.</string>
+    <string name="teacherBadge__settings__removed">Lærermærket er fjernet. Skriv til os, hvis du har spørgsmål.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">Du kan få mærket, når skolen har underskrevet en aftale med os. Vi kan ikke indgå aftaler med skoler endnu.</string>
+    <string name="teacherBadge__settings__writeToUs">Skriv til os, så siger vi til, når det kan lade sig gøre</string>
     <string name="teacherBadge__confirm__band__title1">Lærer</string>
     <string name="teacherBadge__confirm__band__title2">mærke.</string>
     <string name="teacherBadge__confirm__band__lead">Private klasserum uden annoncer, som kun klassen ser.</string>

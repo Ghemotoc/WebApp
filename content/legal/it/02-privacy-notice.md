@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-**Versione 1.5, 29 dicembre 2026. Non ancora controllata da un avvocato.**
+**Versione 1.5, 31 dicembre 2026. Non ancora controllata da un avvocato.**
 
 ## In breve
 

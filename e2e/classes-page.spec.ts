@@ -81,7 +81,7 @@ test.describe('the Classes page', () => {
   }) => {
     await page.goto('/c/teachers');
     const main = page.getByRole('main');
-    for (const name of ['Start a class space', 'Write to us']) {
+    for (const name of ['Ask about class spaces', 'Write to us']) {
       await expect(main.getByRole('link', { name })).toHaveAttribute('href', '/contact');
     }
     await expect(

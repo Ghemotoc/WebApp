@@ -41,6 +41,8 @@ export interface SearchStoriesTabProps {
   term: string;
   request: ListRequest;
   list: ReturnType<typeof useStoryList>;
+  /** True once the stories are in or have failed: the smaller questions come after (S1-E5-41). */
+  haveStoriesAnswered: boolean;
   /** What to say about a misspelt search, or null (SEARCH-2a). */
   correction: SearchCorrectionInfo | null;
   /** True while an empty result waits for the suggestion: nothing shows yet. */
@@ -58,7 +60,11 @@ export interface SearchStoriesTabProps {
  * @param props - the list and how to change it
  * @returns the button and the sheet
  */
-function FilterSheet({ request, onChange }: Pick<SearchStoriesTabProps, 'request' | 'onChange'>) {
+function FilterSheet({
+  request,
+  onChange,
+  haveStoriesAnswered,
+}: Pick<SearchStoriesTabProps, 'request' | 'onChange' | 'haveStoriesAnswered'>) {
   const { t } = useSearchTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const count = filtersOn(request);
@@ -68,7 +74,11 @@ function FilterSheet({ request, onChange }: Pick<SearchStoriesTabProps, 'request
         {count > 0 ? t('filters.titleWithCount', { count }) : t('filters.title')}
       </Button>
       <Sheet isOpen={isOpen} onClose={() => setIsOpen(false)} title={t('filters.title')}>
-        <SearchFilterFields request={request} onChange={onChange} />
+        <SearchFilterFields
+          request={request}
+          onChange={onChange}
+          haveStoriesAnswered={haveStoriesAnswered}
+        />
         <ButtonRow>
           <Button variant="primary" onClick={() => setIsOpen(false)}>
             {t('filters.done')}
@@ -93,7 +103,7 @@ function NoStories({
   understood,
   onRemoveFilter,
   onChange,
-}: Omit<SearchStoriesTabProps, 'list' | 'isSettling'>) {
+}: Omit<SearchStoriesTabProps, 'list' | 'isSettling' | 'haveStoriesAnswered'>) {
   const { t } = useSearchTranslation();
   // S1-E5-16: with a filter on, stories for the words may well exist, so the line says that the
   // filters are part of the reason. Filters read from the words have their own line (SEARCH-2c).
@@ -222,12 +232,20 @@ export function SearchStoriesTab(props: SearchStoriesTabProps) {
         <h2 id="search-filters-heading" className="m-0 type-subheading text-ink-heading">
           {t('filters.title')}
         </h2>
-        <SearchFilterFields request={props.request} onChange={props.onChange} />
+        <SearchFilterFields
+          request={props.request}
+          onChange={props.onChange}
+          haveStoriesAnswered={props.haveStoriesAnswered}
+        />
         {/* The one advert box, under the filters (Robert, 20 Nov 2026, 17:42). */}
         <PageAdSlot pageKey="search" position={2} isSpaceReserved={false} />
       </aside>
       <div className="flex min-w-0 flex-col gap-6">
-        <FilterSheet request={props.request} onChange={props.onChange} />
+        <FilterSheet
+          request={props.request}
+          onChange={props.onChange}
+          haveStoriesAnswered={props.haveStoriesAnswered}
+        />
         <StoryRows {...props} />
       </div>
     </div>
