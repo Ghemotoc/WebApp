@@ -32,9 +32,13 @@ C['en-dec-mapp-and-lucia'] = [(f'Chapter {t}' if t.isdigit() else t, b) for t, b
 _t = C['en-dec-turnabout']
 _m = re.match(r'\*([^*\n]+)\*\n\n', _t[1][1]); assert _t[1][0] == 'CHAPTER I' and _m
 _t[1] = (f'CHAPTER I {_m.group(1)}', _t[1][1][_m.end():])
+# Thorne Smith's own pages after THE END, printed under his name: the author's own words stay (coordinator, 31 Dec 18:35 UTC).
+_B2 = blocks_of('pga:0600291'); _T2 = [flat(b) for b in _B2]
+_a = next(i for i, x in enumerate(_T2) if x.startswith('_Wherein the Author is permitted to speak_'))
+_t.append(('Wherein the Author is permitted to speak', '\n\n'.join(_sp.pg_text.block_markdown(b) for b in _B2[_a + 1:]) ))
 C['en-dec-turnabout'] = [(re.sub(r'^CHAPTER ([IVXL]+)\s+', r'CHAPTER \1 – ', t), b) for t, b in C['en-dec-turnabout']]
 for k in C:
     text = ' '.join(b for _, b in C[k])
-    C[k] = [({'General Scene of the Trilogy': 'General scene of the trilogy'}.get(t) or (t if t.startswith('To ') else sentence(t, text)), b) for t, b in C[k]]
+    C[k] = [(t if t == 'Wherein the Author is permitted to speak' else {'General Scene of the Trilogy': 'General scene of the trilogy'}.get(t) or (t if t.startswith('To ') else sentence(t, text)), b) for t, b in C[k]]
 for k in sys.argv[1:] or C: print(k, len(C[k])); outline(C[k])
 json.dump(C, open('g2.json', 'w'), ensure_ascii=False)

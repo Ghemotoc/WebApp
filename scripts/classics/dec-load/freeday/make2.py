@@ -1,8 +1,8 @@
-"""decfreeday31 (group 2: books first printed in 1931, free in the US from 1 Jan 2027): works, word check, countries (as of 1 Jan 2027), meta. Then pack.py packs them."""
+"""decfreedayus (group 2: books first printed in 1931, free in the US from 1 Jan 2027): works, word check, countries (as of 1 Jan 2027), meta. Then pack.py packs them."""
 import sys, os, json, re, csv, datetime
 sys.path.insert(0, os.path.expanduser('~/Ghemotoc/classics-bulk-dec/scripts/classics/dec-load'))
 import pg_text, firstlist_countries as fc
-W = os.path.expanduser('~/Ghemotoc/dec-raw/freeday/work2'); P = W + '/works/decfreeday31'; os.makedirs(P, exist_ok=True); os.makedirs(W + '/meta/decfreeday31', exist_ok=True)
+W = os.path.expanduser('~/Ghemotoc/dec-raw/freeday/work2'); P = W + '/works/decfreedayus'; os.makedirs(P, exist_ok=True); os.makedirs(W + '/meta/decfreedayus', exist_ok=True)
 C = json.load(open(os.path.expanduser('~/Ghemotoc/dec-raw/freeday/g2.json')))
 RULES = {r['country_code']: r for r in csv.DictReader(open(os.path.expanduser('~/Ghemotoc/classics-bulk-dec/scripts/classics/country-rules.csv'), encoding='utf-8'))}
 DAY = datetime.date(2027, 1, 1)
@@ -35,7 +35,7 @@ M = {  # kind, rating, genres, tags, blurb
  'en-dec-turnabout': ('novel', '16_plus', ['humorous_fiction', 'fantasy'], ['marriage', 'magic', 'humour', '20th century'],
    "Tim and Sally Willows bicker so much that an old Egyptian idol on their mantelpiece swaps their bodies, and each has to live the other's life, at the office, at home and at last in the maternity ward. Some passages use the racist language and pictures of its time."),
  'en-dec-mourning-becomes-electra': ('play', '16_plus', ['plays', 'historical_fiction'], ['family', 'revenge', 'death', 'war', '19th century'],
-   "O'Neill's trilogy of three plays sets the Greek story of Agamemnon's house in New England at the end of the Civil War: General Ezra Mannon comes home, his wife Christine and their daughter Lavinia turn on each other, and murder follows murder. Some lines use the racist language of its time, among them a slur."),
+   "O'Neill's trilogy of three plays sets the Greek story of Agamemnon's house in New England at the end of the Civil War. General Ezra Mannon comes home to a wife and a daughter who hate each other. Some passages use racist slurs of its time."),
  'en-dec-shadows-on-the-rock': ('novel', '13_plus', ['historical_fiction', 'literary_fiction'], ['family', 'faith', 'childhood', '17th century'],
    "Quebec in 1697: the apothecary Euclide Auclair and his young daughter Cécile live through a year on the rock above the river, waiting for the ships from France while the old Count Frontenac nears his end. The book calls the Native peoples \"savages\", as the settlers of its time did."),
 }
@@ -48,13 +48,13 @@ for i, ch in C.items():
     bw = re.findall(r'[^\W\d_]+', ' '.join(t + ' ' + b for t, b in ch).lower())
     added = sorted({w for w in bw if w not in src} - {'part', 'dedication', 'epigraph', 'to'})
     checks[i] = {'words': len(bw), 'source_words': len(bw), 'added': len(added), 'left_out': 0, 'sample': added[:8]}
-    w = dict(id=i, title=title, author=author, author_died=died, language='en', kind=kind, first_published=year, group='Best-known writers', pack='decfreeday31', _proof=proof,
+    w = dict(id=i, title=title, author=author, author_died=died, language='en', kind=kind, first_published=year, group='Best-known writers', pack='decfreedayus', _proof=proof,
              source_title=f'Source edition: {year}', source_url=f'https://gutenberg.net.au/ebooks{n[:2]}/{n}h.html', chapters=[{'title': t, 'body': b} for t, b in ch], _cut_words=0,
              hidden_in_countries=hidden, free_from=free_from, _source=[['pga', n]])
     json.dump(w, open(f'{P}/{i}.json', 'w'), ensure_ascii=False, indent=1)
     meta.append(dict(id=i, kind=kind, rating=rating, blurb=blurb, genres=genres, tags=tags, drop=[], ok=True, author_check='ok'))
     print(i, len(ch), 'hidden', len(hidden), free_from[:60], '| added', added[:6])
 json.dump(checks, open(P + '/_check.json', 'w'), ensure_ascii=False)
-with open(W + '/meta/decfreeday31/out-1.jsonl', 'w') as f:
+with open(W + '/meta/decfreedayus/out-1.jsonl', 'w') as f:
     for m in meta: f.write(json.dumps(m, ensure_ascii=False) + '\n')
 open(W + '/rows.jsonl', 'w').close()
