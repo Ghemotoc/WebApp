@@ -13,12 +13,15 @@
  * UTC): goal, journey, value and contact cards. Today's stop keeps its raspberry edge and the "?"
  * stop its dashed one, because those are not grey boxes. The rule is scoped to the article that
  * LandingPageView marks data-about-page, so other pages keep their edges after a visit here.
+ * The classic authors' card among the live numbers (S1-E5-15) has the box colour by day. At night a
+ * box is darker than the tinted cards beside it, so it looked switched off; there it takes their
+ * grey (Anna, 28 Dec 2026).
  *
  * Why a style element here, not in src/styles: only the About page uses it, so it travels in the
  * page's lazy chunk instead of every page's first load. React 19 hoists a <style> with an href and
  * a precedence into the head once, however many sections draw it (inline styles are allowed by
  * the security headers, server/security-headers.ts).
- * Who draws it: CoverWallHero, MissionValuesBlock and JourneyBlock. What it calls: nothing.
+ * Who draws it: CoverWallHero, MissionValuesBlock, JourneyBlock and AboutNumbers. What it calls: nothing.
  */
 
 /** The page's motion rules. */
@@ -42,6 +45,8 @@ const motionRules = `
 .about-value-fade[data-value-fade='blue'] { --fade: var(--value-fade-blue); --fade-deep: var(--value-fade-blue-deep); }
 .about-value-fade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--fade) 20%, transparent) 18%, color-mix(in srgb, var(--fade-deep) 80%, transparent) 42%, color-mix(in srgb, var(--fade-deep) 94%, transparent) 100%); }
 [data-about-page] .box-surface { border-color: transparent; }
+.about-sand-card { background: var(--surface); }
+[data-theme='night'] .about-sand-card { background: var(--card-sky); }
 @media (prefers-reduced-motion: reduce) {
   .about-wall-track, .about-now-ring, .about-dot-arrived { animation: none; }
   .about-fold, .about-fold[data-open='true'] { transition: none; }

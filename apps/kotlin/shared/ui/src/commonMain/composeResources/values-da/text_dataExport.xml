@@ -256,6 +256,7 @@
     <string name="dataExport__guide__tables__forum_thread_reads">Hvor langt hver tråd i forummerne er læst.</string>
     <string name="dataExport__guide__tables__forum_threads">De tråde i forummer, du har startet.</string>
     <string name="dataExport__guide__tables__held_about_you">Sanktioner, det moderatorerne har skjult eller fjernet, teamets ændringer af fortællinger med begrundelse, begrænsninger, notater om kopierede værker, anmodninger om data, den slørede adresse fra tilmeldingen og eventuelle roller i teamet. Navne på teamets medlemmer og interne noter er ikke med.</string>
+    <string name="dataExport__guide__tables__historical_document_acceptances">Teksten om et historisk dokument, som du accepterede, før du læste det: versionen og hvornår.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Kommentarer, som teamet har bedt om at vise på forsiden, og svaret.</string>
     <string name="dataExport__guide__tables__invites">Invitationer, du har lavet eller brugt.</string>
     <string name="dataExport__guide__tables__landing_page_reminders">Påmindelser, du har bedt om på sider for konkurrencer og kampagner.</string>

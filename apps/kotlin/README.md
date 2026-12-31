@@ -272,6 +272,28 @@ ignored). Once the Play account exists:
 Raise `versionCode` (and `versionName`) in `androidApp/build.gradle.kts` before every upload:
 Play refuses a number it has seen before.
 
+## Checked return links (S1-E16-12)
+
+Google's and Apple's sign-in and the age check come back to the app through an address. Today it is
+`tech.ghemotoc.app://…`. Once a store account exists, it becomes a page of our own website, which the
+phone opens only in the app that the website names. iPhone and Android are switched on separately:
+
+1. Fill in the value in `src/config/appSigning.ts`: Apple's Team ID, or the fingerprint from Google
+   Play (Play Console, App signing). Take the fingerprint of the key Google signs with, not of the
+   upload key. Both values are public.
+2. Run `npm run apps:theme` and commit the result. It switches the app over, and the website's next
+   build publishes `/.well-known/apple-app-site-association` or `/.well-known/assetlinks.json`.
+3. Add `https://<the site>/sign-in/app-return` to the redirect list in Supabase (Authentication, URL
+   configuration) before the release.
+4. Release the website first, because a phone reads the file when the app is installed. Before the
+   app goes to the store, open the file on the live site: it must answer 200 with JSON and our own
+   values. A missing file also answers 200, but with the website's page.
+5. Before the first app is public in a store, take `tech.ghemotoc.app://sign-in` off the list. Test
+   versions that still use it can't sign in with Google or Apple from that day.
+
+An Android app built on a computer has another fingerprint, so the phone can't check its address. It
+shows the website's page instead, whose button opens the app.
+
 ## Data (APPS-3)
 
 `shared/data/` is how every screen reads and changes data. It calls the same database functions as the

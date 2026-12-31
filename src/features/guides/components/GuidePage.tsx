@@ -11,8 +11,9 @@
  * side column holds "In this guide" (GuideContents). A guide address under the wrong area shows
  * GuideMissing; the server marks it noindex (server/guide-head.ts). Opening a guide counts
  * guide_opened for it, once per guide shown (GUIDES-6; docs/analytics-events.md).
- * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides, trackEvent and
- * the Guide* parts.
+ * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuide for
+ * this guide, useGuides for the cards under "Next", the area and the author (S1-E5-42), trackEvent
+ * and the Guide* parts.
  */
 import { useEffect } from 'react';
 
@@ -23,8 +24,9 @@ import { withBrand } from '@/features/website/lib/brandText';
 import { trackEvent } from '@/lib/analytics/track';
 import { languageAttributes } from '@/lib/text-direction';
 
+import { useGuide } from '../hooks/useGuide';
 import { useGuides, type GuidesState } from '../hooks/useGuides';
-import { nextGuidesFor, type GuideEntry } from '../lib/arrangeGuides';
+import { nextGuidesFor, type GuideCardEntry, type GuideEntry } from '../lib/arrangeGuides';
 import { guideAreaPath } from '../lib/guideAddresses';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
 import { GuideByline } from './GuideByline';
@@ -42,10 +44,10 @@ import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
  * something is wrong (board A13: the link sits under the cards, 12 px below).
  *
  * @param props.guides - the guides to show
- * @param props.state - every live guide and area, for the area names
+ * @param props.state - the live areas, for their names
  * @returns the section
  */
-function NextGuides({ guides, state }: { guides: GuideEntry[]; state: GuidesState }) {
+function NextGuides({ guides, state }: { guides: GuideCardEntry[]; state: GuidesState }) {
   const { t } = useGuidesTranslation();
   const areaTitles = new Map(state.areas.map((area) => [area.entryKey, area.content.title]));
   return (
@@ -74,7 +76,7 @@ function NextGuides({ guides, state }: { guides: GuideEntry[]; state: GuidesStat
  * The title block: breadcrumb, h1, answer line and byline (board A13 header.col-16).
  *
  * @param props.guide - the live guide
- * @param props.state - every live guide, area and author
+ * @param props.state - the live areas and authors
  * @returns the header
  */
 function GuideHeader({ guide, state }: { guide: GuideEntry; state: GuidesState }) {
@@ -105,7 +107,7 @@ function GuideHeader({ guide, state }: { guide: GuideEntry; state: GuidesState }
  * The guide itself once it is known: the article column and the side column.
  *
  * @param props.guide - the live guide
- * @param props.state - every live guide, area and author
+ * @param props.state - every live guide's card, the areas and the authors
  * @returns the two columns
  */
 function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState }) {
@@ -140,7 +142,7 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
             language={guide.languageCode}
           />
         </article>
-        <GuideTryIt tryIt={content.tryIt} guideKey={guide.entryKey} />
+        <GuideTryIt tryIt={content.tryIt} guideKey={guide.entryKey} language={guide.languageCode} />
         <NextGuides guides={nextGuidesFor(guide, state.guides)} state={state} />
         <GuideJoinBand guideKey={guide.entryKey} />
       </div>
@@ -165,17 +167,21 @@ interface GuidePageProps {
  * @returns the guide, GuideMissing, or nothing while it loads
  */
 export function GuidePage({ areaKey, guideKey }: GuidePageProps) {
+  // Step 1: this guide in full, and the cards, areas and authors around it, read side by side.
+  const { guide, ...read } = useGuide(guideKey);
   const state = useGuides();
-  // A guide shows only at its own area's address, so each guide has one address.
-  const guide = state.guides.find(
-    (candidate) => candidate.entryKey === guideKey && candidate.content.area === areaKey,
-  );
+  // Step 2: a guide shows only at its own area's address, so each guide has one address, and only
+  // while that area is live. It doesn't wait for the cards, which only "Next" needs.
+  const isAtItsAddress =
+    guide?.content.area === areaKey && state.areas.some((area) => area.entryKey === areaKey);
+  // Step 3: it isn't here once both reads have ended without it.
+  const hasEnded = (read.isLoaded || read.readFailed) && (state.isLoaded || state.readFailed);
   return (
     // Board A13 .art: the 760 px article and the 360 px side column, 96 px apart, from 1200 px.
     <PageContainer className="grid grid-cols-1 items-start gap-12 pt-12 pb-24 min-[1200px]:grid-cols-[minmax(0,760px)_360px] min-[1200px]:gap-24">
-      {guide !== undefined && <GuideArticle guide={guide} state={state} />}
-      {guide === undefined && (state.readFailed || state.isLoaded) && (
-        <GuideMissing readFailed={state.readFailed} />
+      {isAtItsAddress && <GuideArticle guide={guide} state={state} />}
+      {!isAtItsAddress && hasEnded && (
+        <GuideMissing readFailed={read.readFailed || state.readFailed} />
       )}
     </PageContainer>
   );

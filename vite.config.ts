@@ -19,6 +19,7 @@ import react from '@vitejs/plugin-react';
 import { loadEnv, minifySync, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
+import { associationFiles } from './server/app-return/association-files.ts';
 import { pagesFunctionsPlugin } from './server/pages-functions-plugin.ts';
 import { entryPreloadsPlugin } from './server/entry-preloads.ts';
 import { dropRedundantStoryFaces } from './server/script-font-faces.ts';
@@ -120,6 +121,23 @@ function preconnectDatabasePlugin(supabaseUrl: string): Plugin {
               injectTo: 'head-prepend',
             },
           ],
+  };
+}
+
+/**
+ * A small Vite plugin that writes the files in which the website names its own apps (S1-E16-12).
+ * It writes nothing while src/config/appSigning.ts is empty.
+ *
+ * @returns the plugin for Vite's plugin list
+ */
+function appAssociationPlugin(): Plugin {
+  return {
+    name: 'app-association',
+    generateBundle() {
+      for (const [path, source] of associationFiles()) {
+        this.emitFile({ type: 'asset', fileName: path.slice(1), source });
+      }
+    },
   };
 }
 
@@ -248,6 +266,7 @@ export default defineConfig(({ mode }) => {
       styleSheetAfterPlaceholderPlugin(),
       preconnectDatabasePlugin(environment.VITE_SUPABASE_URL ?? ''),
       // Before the functions plugin, so its answers (the /s/ link previews) get the headers too.
+      appAssociationPlugin(),
       securityHeadersPlugin(environment.VITE_SUPABASE_URL ?? ''),
       pagesFunctionsPlugin(),
       // Tells the browser at once which files the first page needs (SPEED-2).

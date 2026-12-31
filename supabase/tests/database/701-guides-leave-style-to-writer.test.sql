@@ -1173,16 +1173,16 @@ select is((select array_agg(shown.entry_key || ' (' || shown.language_code || ')
            where strpos(replace(shown.content::text, pg_temp.words_in_json(lines.new_words), ''),
              pg_temp.words_in_json(lines.old_words)) > 0), null,
   'no old line is left in a text that visitors read now or later');
--- A short text ends when the new one starts. In a database made after that day it is history.
+-- A line with an end day belongs to a short text. S1-E11-124 opened the full texts, so it is history.
 select is((select array_agg(lines.entry_key || ' (' || lines.language_code || '): ' || lines.new_words)
            from guide_lines as lines
-           where coalesce(lines.until, 'infinity') > public.romania_today() and not exists (
+           where lines.until is null and not exists (
              select 1 from shown
              where shown.content_kind = lines.content_kind and shown.entry_key = lines.entry_key
                and shown.language_code = lines.language_code
                and strpos(shown.content::text, pg_temp.words_in_json(lines.new_words)) > 0)), null,
   'every new line is there');
--- A database made after a guide's day opens that guide on the day it is made.
+-- S1-E11-124 opened every full guide, so none waits for its Friday any more.
 select is((select array_agg(days.entry_key || ' ' || days.first_day)
            from (values
              ('writing-dialogue', date '2027-01-01'),
@@ -1200,8 +1200,8 @@ select is((select array_agg(days.entry_key || ' ' || days.first_day)
              select 1 from public.cms_versions as versions
              where versions.content_kind = 'guide' and versions.entry_key = days.entry_key
                and versions.language_code = 'en' and versions.status = 'published'
-               and versions.show_from in (days.first_day, public.romania_today()))), null,
-  'and every new guide still opens on its own day');
+               and versions.show_from <= public.romania_today())), null,
+  'and every new guide is open');
 
 select * from finish();
 rollback;

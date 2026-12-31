@@ -3,6 +3,40 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      about_page_numbers_kept: {
+        Row: {
+          classic_authors: number;
+          classic_works: number;
+          counted_at: string;
+          countries: NonNullable<Json>;
+          is_only_line: boolean;
+          languages: number;
+          member_works: number;
+          members: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          classic_authors: number;
+          classic_works: number;
+          counted_at?: string;
+          countries: NonNullable<Json>;
+          is_only_line?: boolean;
+          languages: number;
+          member_works: number;
+          members: number;
+        };
+        Update: {
+          classic_authors?: number;
+          classic_works?: number;
+          counted_at?: string;
+          countries?: NonNullable<Json>;
+          is_only_line?: boolean;
+          languages?: number;
+          member_works?: number;
+          members?: number;
+        };
+        Relationships: [];
+      };
       abuse_image_addresses: {
         Row: {
           created_at: string;
@@ -6131,6 +6165,98 @@ export type Database = {
           words?: string;
         };
         Relationships: [];
+      };
+      joined_tag_stories: {
+        Row: {
+          created_at: string;
+          had_both: boolean;
+          joined_tag_id: string;
+          story_id: string;
+          tagged_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          had_both: boolean;
+          joined_tag_id: string;
+          story_id: string;
+          tagged_at: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          had_both?: boolean;
+          joined_tag_id?: string;
+          story_id?: string;
+          tagged_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'joined_tag_stories_joined_tag_id_fkey';
+            columns: ['joined_tag_id'];
+            isOneToOne: false;
+            referencedRelation: 'joined_tags';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'joined_tag_stories_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: false;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'joined_tag_stories_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      joined_tags: {
+        Row: {
+          created_at: string;
+          id: string;
+          kept_names: NonNullable<Json>;
+          name: string;
+          normalised_name: string;
+          old_names: NonNullable<Json>;
+          old_tag: NonNullable<Json>;
+          tag_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kept_names?: NonNullable<Json>;
+          name: string;
+          normalised_name: string;
+          old_names?: NonNullable<Json>;
+          old_tag: NonNullable<Json>;
+          tag_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kept_names?: NonNullable<Json>;
+          name?: string;
+          normalised_name?: string;
+          old_names?: NonNullable<Json>;
+          old_tag?: NonNullable<Json>;
+          tag_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'joined_tags_tag_id_fkey';
+            columns: ['tag_id'];
+            isOneToOne: false;
+            referencedRelation: 'tags';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       kept_sketches: {
         Row: {
@@ -13714,6 +13840,9 @@ export type Database = {
     };
     Functions: {
       about_cover_wall: { Args: Record<PropertyKey, never>; Returns: Json };
+      about_page_classic_works: { Args: Record<PropertyKey, never>; Returns: number };
+      about_page_countries: { Args: Record<PropertyKey, never>; Returns: Json };
+      about_page_numbers: { Args: Record<PropertyKey, never>; Returns: Json };
       abuse_image_address_keep_time: { Args: Record<PropertyKey, never>; Returns: string };
       abuse_image_addresses_held: {
         Args: {
@@ -17992,6 +18121,7 @@ export type Database = {
       cookbook_print: { Args: { story_slug: string }; Returns: Json };
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
+      count_about_page_numbers: { Args: Record<PropertyKey, never>; Returns: undefined };
       count_classic_downloads: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -18874,6 +19004,28 @@ export type Database = {
         };
         Returns: string;
       };
+      guide_by_address: {
+        Args: { guide_address: string; visitor_country?: string; wanted_language?: string };
+        Returns: {
+          content: Json;
+          entry_key: string;
+          language_code: string;
+          market_code: string;
+          show_from: string;
+          show_until: string;
+        }[];
+      };
+      guide_cards: {
+        Args: { visitor_country?: string; wanted_language?: string };
+        Returns: {
+          content: Json;
+          entry_key: string;
+          language_code: string;
+          market_code: string;
+          show_from: string;
+          show_until: string;
+        }[];
+      };
       has_chapter_out_after: {
         Args: { after_position: number; target_story_id: string };
         Returns: boolean;
@@ -19201,6 +19353,7 @@ export type Database = {
         Returns: Json[];
       };
       join_space: { Args: { note?: string; slug: string }; Returns: Json };
+      join_tags: { Args: { kept_id: string; old_id: string }; Returns: number };
       join_use_series_character: {
         Args: {
           book_id: string;
@@ -19223,6 +19376,7 @@ export type Database = {
         Args: { new_user_id: string; sign_up_data: Json };
         Returns: undefined;
       };
+      joined_tag_id: { Args: { typed_name: string }; Returns: string };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
       keep_abuse_image_addresses: { Args: { target_evidence_id: string }; Returns: undefined };
       keep_case_text: {
@@ -20138,6 +20292,10 @@ export type Database = {
       move_plan_item_to_series: { Args: { item_id: string; item_kind: string }; Returns: Json };
       move_series_book: {
         Args: { direction: string; series_slug: string; target_story_id: string };
+        Returns: undefined;
+      };
+      move_tag_links: {
+        Args: { kept_id: string; old_id: string; old_normalised: string };
         Returns: undefined;
       };
       my_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -21476,7 +21634,7 @@ export type Database = {
         }[];
       };
       readable_language_editions: {
-        Args: Record<PropertyKey, never>;
+        Args: { only_story_ids?: string[] };
         Returns: {
           language_code: string;
           story_id: string;
@@ -21741,6 +21899,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      redraw_link_pictures_once: { Args: { kinds: string[]; not_before: string }; Returns: number };
       refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_row_entries: { Args: Record<PropertyKey, never>; Returns: number };
@@ -22468,11 +22627,13 @@ export type Database = {
       };
       search_like_pattern: { Args: { term: string }; Returns: string };
       search_like_patterns: { Args: { term: string }; Returns: string[] };
+      search_match_query: { Args: { term: string }; Returns: unknown };
       search_name_is_close: {
         Args: { folded_name: string; folded_term: string };
         Returns: boolean;
       };
       search_query: { Args: { term: string }; Returns: unknown };
+      search_query_parts: { Args: { term: string }; Returns: unknown[] };
       search_snippet_source: {
         Args: { haystack: string; title: string; wanted: string };
         Returns: string;
@@ -24453,6 +24614,7 @@ export type Database = {
         Args: { wanted: Database['public']['Enums']['story_rating']; writer_id: string };
         Returns: boolean;
       };
+      writer_rank_refresh_is_skipped: { Args: Record<PropertyKey, never>; Returns: boolean };
       writer_reader_stops: {
         Args: { target_chapter_id: string; writer_id: string };
         Returns: Json;

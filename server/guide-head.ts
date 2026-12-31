@@ -8,8 +8,9 @@
  * FAQPage, because Google no longer shows those (spec "Guides", 28 Nov 2026).
  * Who calls it: server/website-head.ts (parseWebsiteAddress and fetchWebsiteHead) for any address
  * under "/guides" (English) or "/<language>/guides" (LANG-1).
- * What it calls: the Supabase REST endpoint /rest/v1/rpc/website_content with the public anon key,
- * which returns only live versions and never a guide's review date (GUIDES-1).
+ * What it calls: the Supabase REST endpoints /rest/v1/rpc/website_content and, for the one guide a page
+ * shows, guide_by_address (S1-E5-42), with the public anon key. Both return only live versions and
+ * never a guide's review date (GUIDES-1).
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).
  */
 import type { DatabaseSettings } from './link-preview.ts';
@@ -46,7 +47,7 @@ export interface GuideArticleData {
 /** Entry addresses: the same pattern as every CMS entry key (entryKeySchema). */
 const entryKeyPattern = /^[a-z0-9][a-z0-9-]{0,59}$/;
 
-/** One row of website_content() as the REST endpoint answers it. */
+/** One row of website_content() or guide_by_address() as the REST endpoint answers it. */
 interface LiveRow {
   entry_key: string;
   language_code: string;
@@ -75,22 +76,24 @@ export function parseGuideAddress(parts: readonly string[]): GuideAddress | null
 }
 
 /**
- * Reads the live entries of one guide kind at a place.
+ * Asks one database function for live entries at a place.
  *
  * @param settings - the Supabase address and public anon key
- * @param kind - "guide", "guide_area" or "guide_author"
+ * @param functionName - "website_content" or "guide_by_address"
+ * @param wanted - which entries: the kind, or the guide's address
  * @param place - the country and language
  * @returns the rows
  * Errors: throws when the database answers with an error or can't be reached.
  */
-async function readLive(
+async function askDatabase(
   settings: DatabaseSettings,
-  kind: string,
+  functionName: 'website_content' | 'guide_by_address',
+  wanted: Record<string, string>,
   place: WebsitePlace,
 ): Promise<LiveRow[]> {
   const response = await readForPage(
     settings,
-    `${settings.supabaseUrl}/rest/v1/rpc/website_content`,
+    `${settings.supabaseUrl}/rest/v1/rpc/${functionName}`,
     {
       method: 'POST',
       headers: {
@@ -99,14 +102,23 @@ async function readLive(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        wanted_kind: kind,
+        ...wanted,
         visitor_country: place.country.toUpperCase(),
         wanted_language: place.language,
       }),
     },
   );
-  if (!response.ok) throw new Error(`website_content answered ${response.status}`);
+  if (!response.ok) throw new Error(`${functionName} answered ${response.status}`);
   return (await response.json()) as LiveRow[];
+}
+
+/** The live guide areas or authors at a place. */
+function readLive(
+  settings: DatabaseSettings,
+  kind: 'guide_area' | 'guide_author',
+  place: WebsitePlace,
+): Promise<LiveRow[]> {
+  return askDatabase(settings, 'website_content', { wanted_kind: kind }, place);
 }
 
 /**
@@ -176,12 +188,11 @@ async function guideHead(
   place: WebsitePlace,
 ): Promise<WebsiteHead | null> {
   // Step 1: the guide, its area and its author, read together.
-  const [guides, areas, authors] = await Promise.all([
-    readLive(settings, 'guide', place),
+  const [[row], areas, authors] = await Promise.all([
+    askDatabase(settings, 'guide_by_address', { guide_address: address.entryKey }, place),
     readLive(settings, 'guide_area', place),
     readLive(settings, 'guide_author', place),
   ]);
-  const row = guides.find((candidate) => candidate.entry_key === address.entryKey);
   const area = areas.find((candidate) => candidate.entry_key === address.areaKey);
   // Step 2: a guide shows only under its own live area, as on the page itself.
   if (row === undefined || area === undefined || textOf(row.content.area) !== address.areaKey) {
