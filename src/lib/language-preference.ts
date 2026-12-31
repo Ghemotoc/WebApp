@@ -4,7 +4,8 @@
  * The rule, in order (LANG-3; Robert, 17 Dec 2026: "browser language first visit, menu choice
  * remembered", no language from the visitor's location; replaces the Romanian-first rule of
  * 17 Oct 2026, 11:48, and the country hint of MARKETS-2a):
- *   1. the language in the address the visit opened on ("/ro/help", "/sv"), when it is open, until
+ *   1. the language in the address the visit opened on ("/ro/help", "/sv", or "/class?open-in=ro",
+ *      where the server sends "/ro/class"; S1-E18-44), when it is open, until
  *      the page is closed or the person picks another from the menu. Nothing is saved
  *      (src/lib/visit-language.ts; S1-E18-25, Robert, 24 Dec 2026: before, only a first visit);
  *   2. otherwise a signed-in person's account language (profiles.locale), on every device;
@@ -26,6 +27,7 @@ import { interfaceLanguages } from '@/schemas/interfaceLanguages';
 
 import { firstVisitLanguageOf } from './browser-language';
 import { defaultLanguage, isSupportedLanguage, type SupportedLanguage } from './i18n';
+import { PAGE_LANGUAGE_PARAMETER } from './linkLanguage';
 import { olderAddressForward, placeOfPath } from './websitePlace';
 
 /** The localStorage key for the language chosen in this browser. */
@@ -81,21 +83,28 @@ const alwaysReadableLanguages: readonly SupportedLanguage[] = ['en', 'ro'];
 /**
  * The language an address names ("/ro/discover"). A plain address names none, it is just the English
  * page. An older "/<country>/<language>/…" address is read as the address it forwards to, so "/ro/en"
- * names none, not the "ro" its country happens to spell.
+ * names none, not the "ro" its country happens to spell. A page that lives only at a plain address
+ * gets the language in its query instead ("/class?open-in=ro"; S1-E18-44). The "?lang=ro" of a
+ * shared link doesn't count: it words the preview only (src/lib/linkLanguage.ts).
  *
- * @param pathname - the address
+ * @param address - the address after the site's name, with its query when there is one
  * @returns the language, open or not; null when the address names none
  */
-export function languageNamedBy(pathname: string): SupportedLanguage | null {
-  const language = placeOfPath(olderAddressForward(pathname) ?? pathname)?.language;
-  return isSupportedLanguage(language) ? language : null;
+export function languageNamedBy(address: string): SupportedLanguage | null {
+  // Step 1: the language in front of the path.
+  const [pathname = '', query = ''] = address.split('?');
+  const inPath = placeOfPath(olderAddressForward(pathname) ?? pathname)?.language;
+  if (isSupportedLanguage(inPath)) return inPath;
+  // Step 2: the language the server kept in the query when it forwarded such an address.
+  const inQuery = new URLSearchParams(query).get(PAGE_LANGUAGE_PARAMETER);
+  return isSupportedLanguage(inQuery) ? inQuery : null;
 }
 
 /**
  * The language the app starts in, before the first paint (the file header's rule, without the
  * account, which is not known yet).
  *
- * @param pathname - the address the visit opened on
+ * @param address - the address the visit opened on, with its query
  * @param browserLanguages - navigator.languages
  * @param openLanguages - the open languages the page brought, or null when it brought none: the
  *   address or the browser is then trusted, and useFirstVisitLanguage() checks it a moment later
@@ -103,12 +112,12 @@ export function languageNamedBy(pathname: string): SupportedLanguage | null {
  *   browser's first open language; else English
  */
 export function startingLanguageOf(
-  pathname: string,
+  address: string,
   browserLanguages: readonly string[],
   openLanguages: readonly string[] | null = null,
 ): SupportedLanguage {
   // Step 1: an address that names an open language shows what it promises (S1-E18-25).
-  const named = languageNamedBy(pathname);
+  const named = languageNamedBy(address);
   if (named !== null) {
     const isOpen = openLanguages?.includes(named) ?? true;
     if (isOpen || alwaysReadableLanguages.includes(named)) return named;

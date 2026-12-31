@@ -1,5 +1,6 @@
 /**
- * The language of a visit that opened on an address naming one, such as "/sv" or "/sv/help"
+ * The language of a visit that opened on an address naming one, such as "/sv", "/sv/help" or
+ * "/class?open-in=sv"
  * (S1-E18-25; Robert, 24 Dec 2026: the link for Svenska opened the English page).
  *
  * The rule: such a link shows what it promises. Its language wins over the one kept in this browser
@@ -19,12 +20,12 @@ let visitLanguage: SupportedLanguage | null = null;
 /**
  * Notes the visit's language as the app starts.
  *
- * @param pathname - the address the visit opened on
+ * @param address - the address the visit opened on, with its query
  * @param startingLanguage - the language the app starts in; another one than the address's means
  *   that one is closed or its text didn't load, so the visit has no language of its own
  */
-export function startVisitLanguage(pathname: string, startingLanguage: SupportedLanguage): void {
-  visitLanguage = languageNamedBy(pathname) === startingLanguage ? startingLanguage : null;
+export function startVisitLanguage(address: string, startingLanguage: SupportedLanguage): void {
+  visitLanguage = languageNamedBy(address) === startingLanguage ? startingLanguage : null;
 }
 
 /**

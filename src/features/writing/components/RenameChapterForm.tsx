@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
 import { TitleLimitLine } from '@/components/ui/TitleLimitLine';
+import { useWritingLanguage } from '@/lib/writing-language';
 import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What the form needs. */
@@ -36,6 +37,8 @@ export function RenameChapterForm({
   onSave,
   onCancel,
 }: RenameChapterFormProps) {
+  // What is typed here is in the story's language (S1-E3-29).
+  const writingLanguage = useWritingLanguage();
   const { t } = useManageChaptersTranslation();
   const [newTitle, setNewTitle] = useState(title);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -62,6 +65,7 @@ export function RenameChapterForm({
         ref={inputRef}
         id={inputId}
         type="text"
+        {...writingLanguage}
         value={newTitle}
         maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
         aria-describedby={`${inputId}-limit`}
