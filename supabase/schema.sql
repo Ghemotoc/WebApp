@@ -19669,7 +19669,7 @@ begin
   join public.profiles on profiles.id = stories.user_id
   where stories.user_id = target_user_id
     and stories.deleted_at = closed_at
-    and not public.is_moderated_away('story', stories.id)
+    and public.moderated_state_of('story', stories.id) is null
     and not public.content_is_held_for_moderation('story', stories.id)
     and not exists (select 1 from public.chapters
                     where chapters.story_id = stories.id
@@ -24411,6 +24411,9 @@ CREATE OR REPLACE FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") R
         where moderated_items.restored_at is null
           and ((moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id)
                or (moderated_items.item_type = 'story' and moderated_items.item_id = stories.id)))
+      -- S1-E5-50: nor is the story hidden in every country.
+      and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+           or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
       -- S1-E8-11: a story shared only with a class opens only for its writer and that class.
       -- SPEED-1: most stories are for everyone, so the function is asked only about the others.
       and (not stories.class_only
@@ -28201,6 +28204,8 @@ CREATE OR REPLACE FUNCTION "public"."classic_author_shows_every_book"("target_au
     where stories.classic_author_id = target_author_id
       and stories.deleted_at is null and stories.first_published_at is not null
       and (coalesce((select public.viewer_country()), '') = any (stories.hidden_in_countries)
+           -- S1-E5-50: a book nobody may read is missing for every reader.
+           or public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id)
            or not public.rating_allows(stories.rating)));
 $$;
 
@@ -28383,6 +28388,12 @@ CREATE OR REPLACE FUNCTION "public"."classic_author_total_candidates"() RETURNS 
     from public.classic_authors as authors
     join books on books.author_id = authors.id
     where authors.works_by_hand is not null and not authors.is_collection
+      -- S1-E5-50: a person counted the missing book too.
+      and not exists (
+        select 1 from public.stories as missing
+        where missing.classic_author_id = authors.id and missing.deleted_at is null
+          and cardinality(missing.hidden_in_countries) >= cardinality(public.site_country_codes())
+          and public.story_hidden_everywhere(missing.hidden_in_countries, missing.user_id))
     group by authors.id
     having count(*) >= public.classic_author_page_minimum()
   )
@@ -28541,7 +28552,7 @@ begin
   if not public.is_feature_enabled('classic_downloads') then
     return null;
   end if;
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found or story.classic_author_id is null or story.visibility <> 'public' then
     return null;
   end if;
@@ -29062,6 +29073,9 @@ CREATE OR REPLACE FUNCTION "public"."classic_works_count"("shown_story_ids" "uui
     where shown.id = any (shown_story_ids)
       and editions.deleted_at is null and editions.first_published_at is not null
       and not (coalesce((select public.viewer_country()), '') = any (editions.hidden_in_countries))
+      -- S1-E5-50: nor is the story hidden in every country.
+      and (cardinality(editions.hidden_in_countries) < cardinality(public.site_country_codes())
+           or not public.story_hidden_everywhere(editions.hidden_in_countries, editions.user_id))
     group by editions.language_code) as by_language;
 $$;
 
@@ -32707,7 +32721,7 @@ begin
   end if;
 
   -- Step 2: the story, if this caller may read it (age, blocks, deleted, moderated, country).
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found then
     return null;
   end if;
@@ -33234,6 +33248,25 @@ ALTER FUNCTION "public"."country_has_ranking"("country" "text") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."country_has_ranking"("country" "text") IS 'Internal: whether a country has enough ranked stories for its own "Popular in" ranking (MARKETS-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when cardinality(hidden_in_countries) = 0 then true
+    when writer_id = (select auth.uid()) then true
+    else public.viewer_country() is not null
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: whether the reader''s country is known, when the story needs it (S1-E5-51).';
 
 
 
@@ -40011,7 +40044,7 @@ declare
   mature_gate text;
 begin
   -- Step 1: the story, if this caller may read it (age, blocks, deleted, moderated).
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found then
     return null;
   end if;
@@ -40354,6 +40387,10 @@ begin
     return null;
   end if;
   select * into story from public.stories where stories.slug = story_slug and stories.deleted_at is null;
+  -- S1-E5-51: no passage from a story that isn't offered in every country.
+  if cardinality(story.hidden_in_countries) > 0 then
+    return null;
+  end if;
   select * into chapter from public.chapters where chapters.story_id = story.id and chapters.code = chapter_code;
   if not public.story_shares_content(public.chapter_rating_shown(story, chapter)) then
     return null;
@@ -42430,17 +42467,32 @@ COMMENT ON FUNCTION "public"."is_language_of_original"("text_language" "text", "
 
 
 CREATE OR REPLACE FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select public.moderated_state_of(item_type, item_id) is not null;
+begin
+  -- Step 1: staff hid or removed it.
+  if public.moderated_state_of(item_type, item_id) is not null then
+    return true;
+  end if;
+  -- Step 2: only a story can be hidden in countries.
+  if item_type <> 'story' then
+    return false;
+  end if;
+  -- Step 3 (S1-E5-50): the story is hidden in every country.
+  return exists (
+    select 1 from public.stories
+    where stories.id = is_moderated_away.item_id
+      and cardinality(stories.hidden_in_countries) >= cardinality(public.site_country_codes())
+      and public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id));
+end;
 $$;
 
 
 ALTER FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'True when staff hid or removed the item; every public read policy on user content asks it (S1-E10-06; architecture 1.7.11).';
+COMMENT ON FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'True when staff hid or removed the item, or when it is a story hidden in every country; every public read policy on user content asks it (S1-E10-06, S1-E5-50; architecture 1.7.11).';
 
 
 
@@ -44771,7 +44823,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_classics_count"() RETURNS bigint
     and not exists (
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
-        and moderated_items.restored_at is null);
+        and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id));
 $$;
 
 
@@ -47920,8 +47975,11 @@ begin
     -- start of its first published chapter goes along; the drawing finds the first sentence.
     -- HISTDOC-1 (board B25): a historical document's card quotes nothing; nor does an Adult classic's,
     -- nor one whose first chapter is 18+ by itself (ADULT-18b).
+    -- S1-E5-55: nor a book that isn't open in every country. A picture is the same file for
+    -- everybody, so it shows only what the book's page shows everywhere (as get_shared_passage()).
     'opening', case when story.classic_author_id is not null and story.context_note is null
-                         and story.rating <> '18_plus' then
+                         and story.rating <> '18_plus'
+                         and cardinality(story.hidden_in_countries) = 0 then
       (select case when public.chapter_rating_shown(story, chapters) <> '18_plus'
                    then left(chapters.published_body, 1200) end
        from public.chapters
@@ -47948,6 +48006,10 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_story_details"("story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_story_details"("story_id" "uuid") IS 'Internal: what a story''s link picture may show; a classic''s opening only when the book is open in every country (S1-E5-55).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_thread_details"("target_thread_id" "uuid") RETURNS "jsonb"
@@ -48572,6 +48634,9 @@ begin
          or stories.user_id = caller_id
          or reader_country is null
          or not (reader_country = any (stories.hidden_in_countries)))
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     -- GAPS-6: for a reading list, only the stories in it are looked at.
     and (list_kind <> 'reading_list' or stories.id in (
           select entries.story_id from public.reading_list_stories as entries
@@ -61044,7 +61109,7 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter"("story_slug" "text", "cha
     SET "search_path" TO ''
     AS $$
   select chapters.* from public.chapters
-  join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
+  join public.reader_open_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code
     and public.chapter_is_readable(chapters.id)
     and public.visitor_adult_gate(story, chapters) is null;
@@ -61063,7 +61128,7 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter_for"("story_slug" "text", 
     SET "search_path" TO ''
     AS $$
   select chapters.* from public.chapters
-  join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
+  join public.reader_open_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code and public.chapter_is_readable(chapters.id);
 $$;
 
@@ -61089,6 +61154,9 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter_ids"("target_story_id" "uu
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
         and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     and (not stories.class_only
          or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
     and (stories.visibility = 'public'
@@ -61132,6 +61200,9 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapters_for_ranking"() RETURNS TA
       where moderated_items.restored_at is null
         and ((moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id)
           or (moderated_items.item_type = 'story' and moderated_items.item_id = stories.id)))
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     -- The two rules about who may read; only class-only stories need the function.
     and (not stories.class_only
          or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
@@ -61234,6 +61305,22 @@ ALTER FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_fi
 
 
 COMMENT ON FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_finished" integer) IS 'The reader level for a number of chapters read and stories finished (G7a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reader_open_story"("story_slug" "text") RETURNS SETOF "public"."stories"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select story.* from public.reader_visible_story(story_slug) as story
+  where public.country_settles_story(story.hidden_in_countries, story.user_id);
+$$;
+
+
+ALTER FUNCTION "public"."reader_open_story"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reader_open_story"("story_slug" "text") IS 'Internal: the story behind an address when its text may be given to the caller (S1-E5-51).';
 
 
 
@@ -66290,7 +66377,7 @@ begin
     raise exception 'Only a story can be restricted.' using errcode = 'check_violation';
   end if;
   -- Step 2: a hidden or removed story is already out of sight, so restricting it changes nothing.
-  if public.is_moderated_away('story', target.item_id) then
+  if public.moderated_state_of('story', target.item_id) is not null then
     raise exception 'This story is hidden or removed, so it can''t be restricted.' using errcode = 'check_violation';
   end if;
   -- Step 3: one live restriction at a time (the index story_restrictions_one_live_per_story).
@@ -69884,6 +69971,9 @@ CREATE OR REPLACE FUNCTION "public"."searchable_stories_among"("candidate_ids" "
         select 1 from public.moderated_items
         where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
           and moderated_items.restored_at is null)
+      -- S1-E5-50: nor is the story hidden in every country.
+      and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+           or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
   ),
   -- Step 2: the writers who allow it, each asked once (INDEX-16: never under 16; from 16 the
   -- writer's switch decides; Robert, 3 and 16 Dec 2026).
@@ -73804,7 +73894,7 @@ CREATE OR REPLACE FUNCTION "public"."shareable_chapter"("story_slug" "text", "ch
     AS $$
   select chapters.id, story.user_id,
     story.quote_cards_enabled and public.story_shares_content(public.chapter_rating_shown(story, chapters))
-  from public.reader_visible_story(story_slug) as story
+  from public.reader_open_story(story_slug) as story
   join public.chapters on chapters.story_id = story.id and chapters.code = chapter_code
   where public.chapter_is_readable(chapters.id);
 $$;
@@ -74432,6 +74522,38 @@ ALTER FUNCTION "public"."signed_up_reader_count"("for_day" "date") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") IS 'Internal: members who count by the end of a day (S1-E15-02, GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."site_country_codes"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array[
+    'AD', 'AE', 'AF', 'AG', 'AI', 'AL', 'AM', 'AO', 'AR', 'AS', 'AT', 'AU', 'AW', 'AX', 'AZ', 'BA',
+    'BB', 'BD', 'BE', 'BF', 'BG', 'BH', 'BI', 'BJ', 'BL', 'BM', 'BN', 'BO', 'BQ', 'BR', 'BS', 'BT',
+    'BW', 'BY', 'BZ', 'CA', 'CC', 'CD', 'CF', 'CG', 'CH', 'CI', 'CK', 'CL', 'CM', 'CN', 'CO', 'CR',
+    'CU', 'CV', 'CW', 'CX', 'CY', 'CZ', 'DE', 'DJ', 'DK', 'DM', 'DO', 'DZ', 'EC', 'EE', 'EG', 'EH',
+    'ER', 'ES', 'ET', 'FI', 'FJ', 'FK', 'FM', 'FO', 'FR', 'GA', 'GB', 'GD', 'GE', 'GF', 'GG', 'GH',
+    'GI', 'GL', 'GM', 'GN', 'GP', 'GQ', 'GR', 'GT', 'GU', 'GW', 'GY', 'HK', 'HN', 'HR', 'HT', 'HU',
+    'ID', 'IE', 'IL', 'IM', 'IN', 'IQ', 'IR', 'IS', 'IT', 'JE', 'JM', 'JO', 'JP', 'KE', 'KG', 'KH',
+    'KI', 'KM', 'KN', 'KP', 'KR', 'KW', 'KY', 'KZ', 'LA', 'LB', 'LC', 'LI', 'LK', 'LR', 'LS', 'LT',
+    'LU', 'LV', 'LY', 'MA', 'MC', 'MD', 'ME', 'MF', 'MG', 'MH', 'MK', 'ML', 'MM', 'MN', 'MO', 'MP',
+    'MQ', 'MR', 'MS', 'MT', 'MU', 'MV', 'MW', 'MX', 'MY', 'MZ', 'NA', 'NC', 'NE', 'NF', 'NG', 'NI',
+    'NL', 'NO', 'NP', 'NR', 'NU', 'NZ', 'OM', 'PA', 'PE', 'PF', 'PG', 'PH', 'PK', 'PL', 'PM', 'PN',
+    'PR', 'PS', 'PT', 'PW', 'PY', 'QA', 'RE', 'RO', 'RS', 'RU', 'RW', 'SA', 'SB', 'SC', 'SD', 'SE',
+    'SG', 'SH', 'SI', 'SJ', 'SK', 'SL', 'SM', 'SN', 'SO', 'SR', 'SS', 'ST', 'SV', 'SX', 'SY', 'SZ',
+    'TC', 'TD', 'TG', 'TH', 'TJ', 'TK', 'TL', 'TM', 'TN', 'TO', 'TR', 'TT', 'TV', 'TW', 'TZ', 'UA',
+    'UG', 'US', 'UY', 'UZ', 'VA', 'VC', 'VE', 'VG', 'VI', 'VN', 'VU', 'WF', 'WS', 'XK', 'YE', 'YT',
+    'ZA', 'ZM', 'ZW'
+  ]::text[];
+$$;
+
+
+ALTER FUNCTION "public"."site_country_codes"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."site_country_codes"() IS 'Internal: every country the site knows, the same list as src/lib/country-codes.ts, for story_hidden_everywhere() (S1-E5-50).';
 
 
 
@@ -79340,6 +79462,33 @@ COMMENT ON FUNCTION "public"."story_has_readable_chapter"("target_story_id" "uui
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: most stories are hidden nowhere or in a few countries. Counting answers for them, so a
+  -- long list stays quick.
+  if cardinality(hidden_in_countries) < cardinality(public.site_country_codes()) then
+    return false;
+  end if;
+  -- Step 2: every country the site knows has to be on the list, not only as many of them.
+  if not hidden_in_countries @> public.site_country_codes() then
+    return false;
+  end if;
+  -- Step 3: the writer and staff are not "everybody".
+  return not coalesce(writer_id = (select auth.uid()), false) and not public.is_staff();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: true when a story is hidden in every country the site knows, also without a known country; never for its writer or staff (S1-E5-50).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -79353,7 +79502,11 @@ begin
   if writer_id = (select auth.uid()) then
     return false;
   end if;
-  -- Step 3: hidden when the reader's country is on the list; an unknown country isn't.
+  -- Step 3 (S1-E5-50): hidden in every country, so the reader's own country isn't needed.
+  if public.story_hidden_everywhere(hidden_in_countries, writer_id) then
+    return true;
+  end if;
+  -- Step 4: hidden when the reader's country is on the list; an unknown country isn't.
   return coalesce(public.viewer_country() = any (hidden_in_countries), false);
 end;
 $$;
@@ -79362,7 +79515,7 @@ $$;
 ALTER FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: true when the story is hidden in the reader''s country, never for its writer (COUNTRY-1).';
+COMMENT ON FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: true when the story is hidden in the reader''s country, or in every country; never for its writer (COUNTRY-1, S1-E5-50).';
 
 
 
@@ -80205,6 +80358,23 @@ COMMENT ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_needs_country"("story_slug" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.reader_visible_story(story_slug) as story
+    where not public.country_settles_story(story.hidden_in_countries, story.user_id));
+$$;
+
+
+ALTER FUNCTION "public"."story_needs_country"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_needs_country"("story_slug" "text") IS 'True when a story''s chapters wait for the reader''s country, for the reader''s "try again" (S1-E5-51).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_opening_edition"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -80582,7 +80752,10 @@ begin
     and not exists (
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = others.id
-        and moderated_items.restored_at is null);
+        and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(others.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(others.hidden_in_countries, others.user_id));
   if place > public.ranking_setting('ranking_place_show_up_to', 100) then
     return null;
   end if;
@@ -80764,6 +80937,9 @@ CREATE OR REPLACE FUNCTION "public"."story_row_candidates"() RETURNS TABLE("stor
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
         and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     -- S1-E11-08: no list promotes a restricted story, in any of its languages.
     and not exists (
       select 1 from public.story_restrictions
@@ -107089,6 +107265,10 @@ REVOKE ALL ON FUNCTION "public"."country_has_ranking"("country" "text") FROM PUB
 
 
 
+REVOKE ALL ON FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."counts_for_metrics"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -111013,6 +111193,10 @@ REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM P
 
 
 
+REVOKE ALL ON FUNCTION "public"."reader_open_story"("story_slug" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "anon";
@@ -112710,6 +112894,10 @@ REVOKE ALL ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") FROM 
 
 
 
+REVOKE ALL ON FUNCTION "public"."site_country_codes"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."sitemap_classic_slugs"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."sitemap_classic_slugs"() TO "anon";
 GRANT ALL ON FUNCTION "public"."sitemap_classic_slugs"() TO "authenticated";
@@ -113364,6 +113552,10 @@ REVOKE ALL ON FUNCTION "public"."story_has_readable_chapter"("target_story_id" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") FROM PUBLIC;
 
 
@@ -113489,6 +113681,12 @@ REVOKE ALL ON FUNCTION "public"."story_more_signals"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") TO "authenticated";
 
 
 

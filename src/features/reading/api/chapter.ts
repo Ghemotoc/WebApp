@@ -15,6 +15,8 @@
  * A story in several languages (TRANSLATE-1b): the answer lists the languages with each one's
  * address for this same chapter (`editions`), and a chapter the edition doesn't have yet comes
  * back as `missingTranslation` with no text (…_translate1_01_story_editions.sql).
+ * A story that isn't offered in every country answers nothing until the reader's country is known
+ * (S1-E5-51), so an empty answer is asked once more with a fresh country (askAgainWithCountry).
  * The answers' own shapes are chapterAnswerSchema and missingTranslationAnswerSchema in
  * src/schemas/readingAnswers.ts (APPS-3b), imported as types only; the apps' Kotlin classes come from them.
  */
@@ -25,6 +27,7 @@ import type { Json } from '@/lib/database.types';
 import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import { writerNameOnPage } from '@/lib/classicAuthorName';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import { freshViewerCountry } from '@/lib/viewerCountry';
 import { readStoredCast, type CastMember } from '@/schemas/playCast';
 import type {
   ChapterAnswer,
@@ -316,6 +319,24 @@ function missingChapterFrom(row: MissingTranslationAnswer): ReaderChapter {
 }
 
 /**
+ * Asks for an empty chapter once more, with a fresh country (S1-E5-51). The country of the
+ * connection can arrive after the first ask, or get too old while a page stays open.
+ *
+ * @param first - the first answer; anything but null is handed back as it is
+ * @param ask - sends the same question again
+ * @returns the second answer, or null when no country came within five seconds (ChapterMissing then
+ *   finds out which message fits)
+ * Errors: whatever `ask` throws.
+ */
+export async function askAgainWithCountry<Answer>(
+  first: Answer | null,
+  ask: () => Promise<Answer | null>,
+): Promise<Answer | null> {
+  if (first !== null) return first;
+  return (await freshViewerCountry()) ? ask() : null;
+}
+
+/**
  * Reads a chapter.
  *
  * @param client - the shared Supabase client
@@ -330,13 +351,17 @@ export async function fetchChapter(
   chapterCode: string,
 ): Promise<ReaderChapter | null> {
   // Step 1: ask get_chapter(), which decides whether this reader may see the chapter.
-  const { data, error } = await client.rpc('get_chapter', {
-    story_slug: storySlug,
-    chapter_code: chapterCode,
-  });
-  if (error !== null) throw new Error(`Could not read the chapter: ${error.message}`);
-  // Step 2: turn the answer into the reader's shape.
-  return chapterFromAnswer(data, () => Promise.resolve(client));
+  const ask = async () => {
+    const { data, error } = await client.rpc('get_chapter', {
+      story_slug: storySlug,
+      chapter_code: chapterCode,
+    });
+    if (error !== null) throw new Error(`Could not read the chapter: ${error.message}`);
+    // Step 2: turn the answer into the reader's shape.
+    return chapterFromAnswer(data, () => Promise.resolve(client));
+  };
+  // Step 3: an empty answer may only mean that the country wasn't known yet.
+  return askAgainWithCountry(await ask(), ask);
 }
 
 /**
