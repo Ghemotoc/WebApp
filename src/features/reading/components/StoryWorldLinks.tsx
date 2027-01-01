@@ -9,27 +9,20 @@
  * the area's name and a short line saying what it holds, and an arrow. The board's lines name the
  * characters ("Ana, Teo, Mrs Dobre and 6 more"); until the public plan sends names, each area has
  * a fixed line (docs/board-fixes.md, "B01 Shared by the writer").
+ * The same parts open from inside a chapter through ContentsWorldLinks (S1-E21-05).
  * Texts live in reading.json, so the story page doesn't load all of Story Atlas's texts.
  * Who uses it: StoryPage. What it calls: usePublicPlan (get_public_story_plan()) and
- * lib/publicPlanAreas.ts from src/features/atlas.
+ * lib/publicPlanAreas.ts from src/features/atlas, and sharedAreaIcons.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { ActionIcon, type ActionIconName } from '@/components/icons/ActionIcon';
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { usePublicPlan } from '@/features/atlas/hooks/usePublicPlan';
-import type { PlanArea } from '@/features/atlas/api/publicPlan';
 import { areaPaths, readerPlanBase } from '@/features/atlas/lib/publicPlanAreas';
 
-/** The line icon in each area's tile. */
-const areaIcons: Record<PlanArea, ActionIconName> = {
-  characters: 'people',
-  relationship_map: 'link',
-  family_tree: 'people',
-  bible: 'globe',
-  timeline: 'clock',
-};
+import { sharedAreaIcons } from '../lib/sharedAreaIcons';
 
 /**
  * Renders the cards, or nothing.
@@ -58,7 +51,7 @@ export function StoryWorldLinks({ storySlug }: { storySlug: string }) {
               className="flex items-center gap-4 rounded-card bg-surface px-4 py-3 text-ink no-underline hover:underline"
             >
               <span className="inline-flex size-10 flex-none items-center justify-center rounded-field bg-surface-inner">
-                <ActionIcon name={areaIcons[area]} size={20} />
+                <ActionIcon name={sharedAreaIcons[area]} size={20} />
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="type-label font-semibold text-ink">
