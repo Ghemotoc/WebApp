@@ -37,6 +37,7 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SendEmailResult
 import tech.ghemotoc.data.SignUpRepository
 import tech.ghemotoc.data.UsernameAnswer
+import tech.ghemotoc.data.WaitingLinkKeeper
 import tech.ghemotoc.data.with
 
 /** How long typing rests before the username is checked. */
@@ -105,6 +106,7 @@ data class JoinState(
  * @param language the app's language, kept as the account's language.
  * @param now the time, from the phone's clock.
  * @param isFinishing true for an account made with Google or Apple that hasn't joined yet.
+ * @param waitingLink remembers on the phone where the link went (S1-E16-66).
  * @param onFinished the account has joined, or was dropped: the screen can close.
  */
 class JoinFlow(
@@ -114,6 +116,7 @@ class JoinFlow(
     private val language: String,
     private val now: () -> Instant,
     val isFinishing: Boolean,
+    private val waitingLink: WaitingLinkKeeper,
     private val onFinished: () -> Unit,
 ) {
     // A Google or Apple account has chosen its way already, so it starts at the questions.
@@ -142,6 +145,7 @@ class JoinFlow(
     /** "Change email": the questions again, with the address in place to put right. */
     fun changeEmail() {
         val sent = current.value.step as? JoinStep.EmailSent ?: return
+        if (!current.value.isBusy) waitingLink.forget()
         moveTo(JoinStep.Form, JoinForm(email = sent.email))
     }
 
@@ -211,8 +215,9 @@ class JoinFlow(
         if (current.value.isBusy || isWaiting) return
         whileBusy {
             when (signUp.resendConfirmation(step.email)) {
-                SendEmailResult.Sent -> current.update {
-                    it.copy(message = JoinMessage.SentAgain, canSendAgainAt = now() + waitBetweenEmails)
+                SendEmailResult.Sent -> {
+                    waitingLink.linkSent(step.email)
+                    current.update { it.copy(message = JoinMessage.SentAgain, canSendAgainAt = now() + waitBetweenEmails) }
                 }
                 SendEmailResult.TooManyTries -> say(JoinMessage.TooManyTries)
                 is SendEmailResult.Failed -> say(JoinMessage.Unreachable)
@@ -314,12 +319,11 @@ class JoinFlow(
     /** Shows how joining ended. */
     private fun show(result: JoinResult, email: String) {
         when (result) {
-            JoinResult.EmailSent -> current.update {
-                JoinState(
-                    rules = it.rules,
-                    step = JoinStep.EmailSent(email),
-                    canSendAgainAt = now() + waitBetweenEmails,
-                )
+            JoinResult.EmailSent -> {
+                waitingLink.linkSent(email)
+                current.update {
+                    JoinState(rules = it.rules, step = JoinStep.EmailSent(email), canSendAgainAt = now() + waitBetweenEmails)
+                }
             }
             JoinResult.Joined -> onFinished()
             is JoinResult.RefusedBy -> showRefusal(result.rule)

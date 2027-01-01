@@ -1,7 +1,8 @@
 /*
  * Reads and changes the member's notifications and chats (S1-E16-23; the website's
  * src/features/notifications/api/ and src/features/messages/api/).
- * Who calls it: NotesLoader, ChatsLoader, RequestsLoader, ChatLoader and NewChatViewModel.
+ * Who calls it: NotesLoader, ChatsLoader, RequestsLoader, ChatLoader, NewChatViewModel and
+ * TeamMessageLoader.
  * What it calls next: the same database functions as the website. They decide who may write to
  * whom and what this member sees; nothing here is logged (CLAUDE.md rule 12).
  */
@@ -16,10 +17,12 @@ import kotlinx.serialization.json.JsonElement
 import tech.ghemotoc.core.database.AnswerMessageRequestRpc
 import tech.ghemotoc.core.database.ConversationWithRpc
 import tech.ghemotoc.core.database.DeleteConversationRpc
+import tech.ghemotoc.core.database.DeleteMyTeamMessageRpc
 import tech.ghemotoc.core.database.MarkConversationReadRpc
 import tech.ghemotoc.core.database.MarkNotificationsReadRpc
 import tech.ghemotoc.core.database.MyConversationsRpc
 import tech.ghemotoc.core.database.MyNotificationsRpc
+import tech.ghemotoc.core.database.MyTeamMessageRpc
 import tech.ghemotoc.core.database.NewChatPeopleRpc
 import tech.ghemotoc.core.database.SayNoThanksToRequestRpc
 import tech.ghemotoc.core.database.SendMessageRpc
@@ -49,6 +52,28 @@ class InboxRepository(private val calls: DatabaseCalls) {
         MarkNotificationsReadRpc.Args(ids),
         MarkNotificationsReadRpc.Args.serializer(),
         MarkNotificationsReadRpc.result,
+    )
+
+    /** The team's message that came with the note [noteId], or NotFound once it was deleted. */
+    suspend fun teamMessage(noteId: String): DataResult<TeamMessageAnswer> {
+        val answer = calls.call(
+            MyTeamMessageRpc.NAME,
+            MyTeamMessageRpc.Args(noteId),
+            MyTeamMessageRpc.Args.serializer(),
+            TeamMessageAnswer.serializer().nullable,
+        )
+        return when (answer) {
+            is DataResult.Failure -> answer
+            is DataResult.Success -> answer.value?.let { DataResult.Success(it) } ?: DataResult.Failure(DataProblem.NotFound)
+        }
+    }
+
+    /** Deletes the team's message and its note for good. */
+    suspend fun deleteTeamMessage(noteId: String): DataResult<Unit> = calls.call(
+        DeleteMyTeamMessageRpc.NAME,
+        DeleteMyTeamMessageRpc.Args(noteId),
+        DeleteMyTeamMessageRpc.Args.serializer(),
+        DeleteMyTeamMessageRpc.result,
     )
 
     // ---- Chats ----

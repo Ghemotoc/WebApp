@@ -12,5 +12,6 @@
   "addToShelf": "Føj til en hylde",
   "reportStory": "Rapportér fortællingen",
   "gone": "Den er fjernet eller gjort privat, eller også er linket forkert.",
+  "notInTheApp": "Denne fortælling kan ikke læses i appen.",
   "onlyIn": "Kapitel {{number}} findes kun på {{language}}"
 }

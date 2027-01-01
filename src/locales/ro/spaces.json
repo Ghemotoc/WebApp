@@ -855,5 +855,6 @@
     "join": "Intră te adaugă pe loc. Cere să intri trimite o cerere; butonul arată Cerere trimisă până la răspuns.",
     "ages": "Grupele de vârstă rămân separate: cei sub 16 ani văd doar spații sub 16 ani; adulții văd unul doar dacă proprietarul l-a deschis tuturor.",
     "classes": "Spațiile claselor nu apar aici; elevii și profesorii le găsesc la Te-ai alăturat."
-  }
+  },
+  "cardLine": "Un forum mic, pentru un club sau câțiva prieteni."
 }

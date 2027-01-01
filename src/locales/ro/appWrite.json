@@ -28,7 +28,10 @@
     "staffBody": "Scrie cu un cont personal.",
     "waitlistBody": "Îți scriem pe email când se eliberează un loc.",
     "suspendedTitle": "Cont suspendat",
-    "decision": "Vezi decizia"
+    "decision": "Vezi decizia",
+    "confirmBody": "Deschide linkul trimis la {{email}}, apoi începe să scrii.",
+    "confirmAnswer": "Dacă adresa așteaptă încă o confirmare, am trimis linkul.",
+    "otherEmail": "Folosește alt email"
   },
   "compare": {
     "copy": "Copiază textul",

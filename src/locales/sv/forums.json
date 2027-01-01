@@ -19,10 +19,10 @@
   "postedBy": "av {{name}}",
   "neverClose": "Senaste aktiviteten först. Trådar stängs aldrig av sig själva, så svara gärna i gamla trådar.",
   "rules": {
-    "title": "Forumreglerna i korthet",
+    "title": "Forumets regler",
     "first": "Kommentera texten, inte skribenten.",
-    "second": "Skriv inte till den som har bett dig låta bli.",
-    "third": "Varje inlägg har Anmäl. En människa läser varje anmälan.",
+    "second": "Ett nej är ett nej, även i meddelanden.",
+    "third": "Ser du något som är fel? Anmäl det.",
     "guidelines": "Riktlinjer för gemenskapen"
   },
   "forum": {
@@ -247,7 +247,7 @@
   },
   "newForYou": {
     "eyebrow": "sedan förra besöket",
-    "heading": "Nytt för dig",
+    "heading": "Nytt sedan förra besöket",
     "note": "Varje länk öppnas vid det första olästa inlägget.",
     "count_one": "{{count}} nytt",
     "count_few": "{{count}} nya",
@@ -483,5 +483,29 @@
     "tried_few": "{{count, number}} skribenter har provat",
     "tried_other": "{{count, number}} skribenter har provat",
     "talk": "Prata om skrivövningen"
+  },
+  "together": {
+    "titleNone": "Starta det första samtalet",
+    "titleSome": "Starta ett samtal",
+    "hello": {
+      "title": "Säg hej",
+      "line": "Vad skriver du?",
+      "button": "Presentera dig"
+    },
+    "swap": {
+      "title": "Byt ett första kapitel",
+      "line": "Läs ett, bli läst.",
+      "button": "Erbjud ett kapitel"
+    },
+    "reading": {
+      "title": "Vad läser du?",
+      "line": "Skriv titeln. Inga spoilers!",
+      "button": "Skriv titeln"
+    },
+    "noThreads": "Inga samtal än.",
+    "forums": "Forum",
+    "counts_one": "{{threads}} tråd i {{forums}} forum",
+    "counts_few": "{{threads}} trådar i {{forums}} forum",
+    "counts_other": "{{threads}} trådar i {{forums}} forum"
   }
 }

@@ -86,7 +86,7 @@ select throws_ok($$ update public.forum_names set name = 'x' $$, '42501', null,
 
 select is(
   (select name || ' / ' || description from public.forum_index('en') where slug = 'worldbuilding'),
-  'Worldbuilding / Maps, magic systems and invented places',
+  'Worldbuilding / Maps, magic and invented places',
   'forum_index gives the English name and description');
 -- French plays a language without forum names, so its real ones (S1-E18-09) go away for this test.
 reset role;

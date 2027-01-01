@@ -88,6 +88,7 @@ describe('the forum choices beside the results (board F02)', () => {
       latestActivityAt: null,
       latestPost: null,
       hasUnread: null,
+      icon: 'chats-circle',
     };
   }
   const entries = [

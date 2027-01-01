@@ -11,10 +11,10 @@
     <!-- %1 = name -->
     <string name="forums__postedBy">de %1$s</string>
     <string name="forums__neverClose">Atividade mais recente primeiro. Os tópicos nunca fecham sozinhos, por isso responda aos antigos quando quiser.</string>
-    <string name="forums__rules__title">Regras do fórum em resumo</string>
+    <string name="forums__rules__title">Regras do fórum</string>
     <string name="forums__rules__first">Comente o texto, não quem o escreveu.</string>
-    <string name="forums__rules__second">Não mande mensagens a quem pediu para não receber.</string>
-    <string name="forums__rules__third">Cada post tem Denunciar. Uma pessoa lê cada denúncia.</string>
+    <string name="forums__rules__second">Não é não, também nas mensagens.</string>
+    <string name="forums__rules__third">Viu algo errado? Denuncie.</string>
     <string name="forums__rules__guidelines">Ler as regras da comunidade</string>
     <string name="forums__forum__breadcrumb">Onde você está</string>
     <string name="forums__forum__inside">Subfóruns</string>
@@ -252,7 +252,7 @@
     <string name="forums__unread__markFailed">Não foi possível marcar como lido. Tente de novo.</string>
     <string name="forums__unread__newPosts">Posts novos</string>
     <string name="forums__newForYou__eyebrow">desde a última visita</string>
-    <string name="forums__newForYou__heading">Novidades para você</string>
+    <string name="forums__newForYou__heading">Novidades desde a última visita</string>
     <string name="forums__newForYou__note">Cada link abre no primeiro post não lido.</string>
     <string name="forums__newForYou__empty">Tudo em dia.</string>
     <string name="forums__newForYou__loadFailed">Não foi possível carregar as novidades. Tente de novo.</string>
@@ -488,6 +488,26 @@
         <item quantity="few">%1$s pessoas experimentaram</item>
         <item quantity="many">%1$s de pessoas experimentaram</item>
         <item quantity="other">%1$s pessoas experimentaram</item>
+    </plurals>
+    <string name="forums__together__titleNone">Comece a primeira conversa</string>
+    <string name="forums__together__titleSome">Comece uma conversa</string>
+    <string name="forums__together__hello__title">Diga oi</string>
+    <string name="forums__together__hello__line">O que você escreve?</string>
+    <string name="forums__together__hello__button">Apresentar-se</string>
+    <string name="forums__together__swap__title">Troque um primeiro capítulo</string>
+    <string name="forums__together__swap__line">Você lê, alguém lê você.</string>
+    <string name="forums__together__swap__button">Oferecer um capítulo</string>
+    <string name="forums__together__reading__title">O que você está lendo?</string>
+    <string name="forums__together__reading__line">Escreva o título. Sem spoilers!</string>
+    <string name="forums__together__reading__button">Escrever o título</string>
+    <string name="forums__together__noThreads">Ainda não há conversas.</string>
+    <string name="forums__together__forums">Fóruns</string>
+    <!-- %1 = threads, %2 = forums -->
+    <plurals name="forums__together__counts">
+        <item quantity="one">%1$s tópico em %2$s fóruns</item>
+        <item quantity="few">%1$s tópicos em %2$s fóruns</item>
+        <item quantity="other">%1$s tópicos em %2$s fóruns</item>
+        <item quantity="many">%1$s tópicos em %2$s fóruns</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="forums__forumCount">

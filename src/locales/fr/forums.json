@@ -22,10 +22,10 @@
   "postedBy": "par {{name}}",
   "neverClose": "Les discussions actives en premier. Une discussion ne ferme jamais toute seule : tu peux répondre aux anciennes quand tu veux.",
   "rules": {
-    "title": "Les règles du forum en bref",
+    "title": "Règles du forum",
     "first": "Commente le texte, pas la personne qui l’a écrit.",
-    "second": "N’écris pas aux personnes qui t’ont demandé d’arrêter.",
-    "third": "Chaque message a un bouton Signaler. Une personne lit chaque signalement.",
+    "second": "Non, c’est non, même en message.",
+    "third": "Quelque chose ne va pas ? Signale-le.",
     "guidelines": "Lire les règles de la communauté"
   },
   "forum": {
@@ -257,7 +257,7 @@
   },
   "newForYou": {
     "eyebrow": "depuis ta dernière visite",
-    "heading": "Du nouveau pour toi",
+    "heading": "Nouveau depuis ta dernière visite",
     "note": "Chaque lien s’ouvre au premier message non lu.",
     "count_one": "{{count}} nouveau",
     "count_few": "{{count}} nouveaux",
@@ -500,5 +500,30 @@
     "tried_many": "{{count, number}} de personnes l’ont essayée",
     "tried_other": "{{count, number}} personnes l’ont essayée",
     "talk": "Parler de cette idée"
+  },
+  "together": {
+    "titleNone": "Lance la première conversation",
+    "titleSome": "Lance une conversation",
+    "hello": {
+      "title": "Dis bonjour",
+      "line": "Tu écris quoi ?",
+      "button": "Se présenter"
+    },
+    "swap": {
+      "title": "Échange un premier chapitre",
+      "line": "Tu lis, on te lit.",
+      "button": "Proposer un chapitre"
+    },
+    "reading": {
+      "title": "Tu lis quoi ?",
+      "line": "Donne le titre. Sans spoiler !",
+      "button": "Donner le titre"
+    },
+    "noThreads": "Pas encore de conversations.",
+    "forums": "Forums",
+    "counts_one": "{{threads}} discussion dans {{forums}} forums",
+    "counts_few": "{{threads}} discussions dans {{forums}} forums",
+    "counts_other": "{{threads}} discussions dans {{forums}} forums",
+    "counts_many": "{{threads}} discussions dans {{forums}} forums"
   }
 }

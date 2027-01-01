@@ -176,6 +176,11 @@ sealed interface AppRoute {
         override val key: String get() = MESSAGE_REQUESTS
     }
 
+    /** A message from the team (S1-E16-69). @property noteId the notification it came with. */
+    data class TeamMessage(val noteId: String) : AppRoute {
+        override val key: String get() = "$TEAM_MESSAGE/$noteId"
+    }
+
     /** One chat. @property handle the other person's username. */
     data class Chat(val handle: String) : AppRoute {
         override val key: String get() = "$CHAT/$handle"
@@ -414,6 +419,7 @@ sealed interface AppRoute {
         private const val SUPPORT_REQUEST = "support-request"
         private const val DECISION = "decision"
         private const val SENT_REPORT = "sent-report"
+        private const val TEAM_MESSAGE = "team-message"
         private const val LEGAL_DOCUMENT = "legal"
 
         /** The routes that are one word. */
@@ -500,6 +506,7 @@ sealed interface AppRoute {
             SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }
             DECISION -> Decision(reference = value)
             SENT_REPORT -> SentReport(reference = value)
+            TEAM_MESSAGE -> TeamMessage(noteId = value)
             LEGAL_DOCUMENT -> LegalDocument(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null

@@ -25,6 +25,7 @@ function entry(slug: string, changes: Partial<ForumEntry> = {}): ForumEntry {
     latestActivityAt: null,
     latestPost: null,
     hasUnread: null,
+    icon: 'chats-circle',
     ...changes,
   };
 }

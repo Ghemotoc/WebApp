@@ -8,6 +8,7 @@
  * in order.
  */
 import type { Database } from '@/lib/database.types';
+import { defaultForumIcon } from '@/lib/forumIcons';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** A category's colour, generated from the database's enum. */
@@ -49,6 +50,8 @@ export interface ForumEntry {
    * visitor, who sees no dots.
    */
   hasUnread: boolean | null;
+  /** The icon beside its name, one of the 62 (S1-E20-28). */
+  icon: string;
 }
 
 /**
@@ -95,6 +98,7 @@ function toForumEntry(row: ForumIndexRow): ForumEntry {
     latestPost: toLatestPost(row.latest_post),
     // The generated type says boolean, but a visitor gets null.
     hasUnread: (row.has_unread as boolean | null) ?? null,
+    icon: row.icon || defaultForumIcon,
   };
 }
 

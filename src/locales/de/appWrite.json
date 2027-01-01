@@ -28,7 +28,10 @@
     "staffBody": "Schreibe mit einem privaten Konto.",
     "waitlistBody": "Wir schreiben dir eine E-Mail, sobald ein Platz frei ist.",
     "suspendedTitle": "Konto vorübergehend gesperrt",
-    "decision": "Entscheidung ansehen"
+    "decision": "Entscheidung ansehen",
+    "confirmBody": "Öffne den Link, den wir an {{email}} gesendet haben, und fang dann an zu schreiben.",
+    "confirmAnswer": "Wenn diese Adresse noch wartet, haben wir den Link gesendet.",
+    "otherEmail": "Andere E-Mail-Adresse verwenden"
   },
   "compare": {
     "copy": "Text kopieren",

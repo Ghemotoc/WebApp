@@ -15,6 +15,7 @@
 import { personFrom, type ForumPerson } from '@/features/forums/api/forumThreads';
 import { pictureFromJson, type StoredPicture } from '@/features/pictures/api/pictures';
 import type { Enums, Json } from '@/lib/database.types';
+import { defaultForumIcon } from '@/lib/forumIcons';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** Who a space is for (set from its starter's age, S1-E8-06 criteria 2 and 3). */
@@ -145,6 +146,8 @@ export interface Space {
   posting: SpacePosting;
   joining: SpaceJoining;
   banner: SpaceBanner;
+  /** The icon shown on the banner color while there is no logo (S1-E20-28). */
+  icon: string;
   /**
    * The uploaded banner picture (FORUMS-2c), or null for the drawn colour. Its file is named only
    * when the caller may read it: once it passed its check, or to its uploader and staff.
@@ -208,6 +211,8 @@ export interface SpaceSettings {
   /** Only an under-16 space uses it; a 16+ space is read by everybody. */
   readers: SpaceReaders;
   banner: SpaceBanner;
+  /** The icon beside the name, one of the 62 (S1-E20-28). */
+  icon: string;
 }
 
 /** Why the database refused a space change. */
@@ -455,6 +460,16 @@ function textOrNull(value: Json | undefined): string | null {
 }
 
 /**
+ * Reads the icon's name; an answer without one shows the default.
+ *
+ * @param value - the icon field
+ * @returns the name
+ */
+function iconFrom(value: Json | undefined): string {
+  return textOrNull(value) ?? defaultForumIcon;
+}
+
+/**
  * Reads one space.
  *
  * @param value - space_json()'s answer
@@ -479,6 +494,7 @@ export function spaceFrom(value: Json | undefined): Space {
     posting: row['posting'] === 'anyone' ? 'anyone' : 'members',
     joining: row['joining'] === 'open' ? 'open' : 'approve',
     banner: spaceBanners.find((banner) => banner === row['banner']) ?? 'plum',
+    icon: iconFrom(row['icon']),
     bannerPicture: pictureFromJson(row['banner_picture'] ?? null),
     logoPicture: pictureFromJson(row['logo_picture'] ?? null),
     owner: personFrom(row['owner']),

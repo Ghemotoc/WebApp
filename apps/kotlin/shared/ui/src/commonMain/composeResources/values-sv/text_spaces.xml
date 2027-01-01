@@ -910,6 +910,7 @@
     <string name="spaces__how__join">Gå med lägger till dig direkt. Be om att gå med skickar en förfrågan. Knappen visar Frågat tills du får svar.</string>
     <string name="spaces__how__ages">Åldersgrupperna hålls åtskilda: den som är under 16 år ser bara rum för under 16. Vuxna ser ett sådant rum bara om ägaren har öppnat det för alla.</string>
     <string name="spaces__how__classes">Klassrum visas aldrig här. Elever och lärare hittar dem under ”Medlem i”.</string>
+    <string name="spaces__cardLine">Ett litet forum för en klubb eller några vänner.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Se %1$s rum</item>

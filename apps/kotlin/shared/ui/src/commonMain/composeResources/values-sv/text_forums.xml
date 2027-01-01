@@ -11,10 +11,10 @@
     <!-- %1 = name -->
     <string name="forums__postedBy">av %1$s</string>
     <string name="forums__neverClose">Senaste aktiviteten först. Trådar stängs aldrig av sig själva, så svara gärna i gamla trådar.</string>
-    <string name="forums__rules__title">Forumreglerna i korthet</string>
+    <string name="forums__rules__title">Forumets regler</string>
     <string name="forums__rules__first">Kommentera texten, inte skribenten.</string>
-    <string name="forums__rules__second">Skriv inte till den som har bett dig låta bli.</string>
-    <string name="forums__rules__third">Varje inlägg har Anmäl. En människa läser varje anmälan.</string>
+    <string name="forums__rules__second">Ett nej är ett nej, även i meddelanden.</string>
+    <string name="forums__rules__third">Ser du något som är fel? Anmäl det.</string>
     <string name="forums__rules__guidelines">Riktlinjer för gemenskapen</string>
     <string name="forums__forum__breadcrumb">Var du är</string>
     <string name="forums__forum__inside">Underforum</string>
@@ -245,7 +245,7 @@
     <string name="forums__unread__markFailed">Det gick inte att markera som läst. Försök igen.</string>
     <string name="forums__unread__newPosts">Nya inlägg</string>
     <string name="forums__newForYou__eyebrow">sedan förra besöket</string>
-    <string name="forums__newForYou__heading">Nytt för dig</string>
+    <string name="forums__newForYou__heading">Nytt sedan förra besöket</string>
     <string name="forums__newForYou__note">Varje länk öppnas vid det första olästa inlägget.</string>
     <string name="forums__newForYou__empty">Du har läst allt nytt.</string>
     <string name="forums__newForYou__loadFailed">Det gick inte att ladda det nya. Försök igen.</string>
@@ -474,6 +474,25 @@
         <item quantity="one">%1$s skribent har provat</item>
         <item quantity="few">%1$s skribenter har provat</item>
         <item quantity="other">%1$s skribenter har provat</item>
+    </plurals>
+    <string name="forums__together__titleNone">Starta det första samtalet</string>
+    <string name="forums__together__titleSome">Starta ett samtal</string>
+    <string name="forums__together__hello__title">Säg hej</string>
+    <string name="forums__together__hello__line">Vad skriver du?</string>
+    <string name="forums__together__hello__button">Presentera dig</string>
+    <string name="forums__together__swap__title">Byt ett första kapitel</string>
+    <string name="forums__together__swap__line">Läs ett, bli läst.</string>
+    <string name="forums__together__swap__button">Erbjud ett kapitel</string>
+    <string name="forums__together__reading__title">Vad läser du?</string>
+    <string name="forums__together__reading__line">Skriv titeln. Inga spoilers!</string>
+    <string name="forums__together__reading__button">Skriv titeln</string>
+    <string name="forums__together__noThreads">Inga samtal än.</string>
+    <string name="forums__together__forums">Forum</string>
+    <!-- %1 = threads, %2 = forums -->
+    <plurals name="forums__together__counts">
+        <item quantity="one">%1$s tråd i %2$s forum</item>
+        <item quantity="few">%1$s trådar i %2$s forum</item>
+        <item quantity="other">%1$s trådar i %2$s forum</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="forums__forumCount">

@@ -11,10 +11,10 @@
     <!-- %1 = name -->
     <string name="forums__postedBy">av %1$s</string>
     <string name="forums__neverClose">Siste aktivitet først. Tråder stenges aldri av seg selv, så du kan svare på gamle når som helst.</string>
-    <string name="forums__rules__title">Forumreglene kort fortalt</string>
+    <string name="forums__rules__title">Forumregler</string>
     <string name="forums__rules__first">Kommenter teksten, ikke den som skrev den.</string>
-    <string name="forums__rules__second">Ikke send meldinger til folk som har bedt deg la være.</string>
-    <string name="forums__rules__third">Alle innlegg har Rapporter. Et menneske leser hver rapport.</string>
+    <string name="forums__rules__second">Nei betyr nei, også i meldinger.</string>
+    <string name="forums__rules__third">Ser du noe galt? Rapporter det.</string>
     <string name="forums__rules__guidelines">Retningslinjer for fellesskapet</string>
     <string name="forums__forum__breadcrumb">Du er her</string>
     <string name="forums__forum__inside">Underforum</string>
@@ -245,7 +245,7 @@
     <string name="forums__unread__markFailed">Kunne ikke merke som lest. Prøv igjen.</string>
     <string name="forums__unread__newPosts">Nye innlegg</string>
     <string name="forums__newForYou__eyebrow">siden sist</string>
-    <string name="forums__newForYou__heading">Nytt for deg</string>
+    <string name="forums__newForYou__heading">Nytt siden sist</string>
     <string name="forums__newForYou__note">Hver lenke åpnes på det første uleste innlegget.</string>
     <string name="forums__newForYou__empty">Du har sett alt.</string>
     <string name="forums__newForYou__loadFailed">Kunne ikke hente det nye. Prøv igjen.</string>
@@ -474,6 +474,25 @@
         <item quantity="one">%1$s skribent har prøvd den</item>
         <item quantity="few">%1$s skribenter har prøvd den</item>
         <item quantity="other">%1$s skribenter har prøvd den</item>
+    </plurals>
+    <string name="forums__together__titleNone">Start den første samtalen</string>
+    <string name="forums__together__titleSome">Start en samtale</string>
+    <string name="forums__together__hello__title">Si hei</string>
+    <string name="forums__together__hello__line">Hva skriver du?</string>
+    <string name="forums__together__hello__button">Presenter deg</string>
+    <string name="forums__together__swap__title">Bytt et første kapittel</string>
+    <string name="forums__together__swap__line">Les ett, bli lest.</string>
+    <string name="forums__together__swap__button">Tilby et kapittel</string>
+    <string name="forums__together__reading__title">Hva leser du?</string>
+    <string name="forums__together__reading__line">Skriv tittelen. Ingen spoilere!</string>
+    <string name="forums__together__reading__button">Skriv tittelen</string>
+    <string name="forums__together__noThreads">Ingen samtaler ennå.</string>
+    <string name="forums__together__forums">Forum</string>
+    <!-- %1 = threads, %2 = forums -->
+    <plurals name="forums__together__counts">
+        <item quantity="one">%1$s tråd i %2$s forum</item>
+        <item quantity="few">%1$s tråder i %2$s forum</item>
+        <item quantity="other">%1$s tråder i %2$s forum</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="forums__forumCount">

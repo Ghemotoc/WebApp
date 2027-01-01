@@ -295,7 +295,6 @@
         "newChapterRest": "a publicat un capitol nou"
       },
       "writing": {
-        "eyebrow": "Scris",
         "title": "{{story}}, capitolul {{number}}",
         "titleNamed": "{{story}}, {{kindInSentence}}",
         "words_one": "Ciornă · {{words}} cuvânt",

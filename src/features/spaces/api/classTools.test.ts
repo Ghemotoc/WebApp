@@ -56,6 +56,7 @@ describe('createClassSpace', () => {
       joining: 'open',
       readers: 'everybody',
       banner: 'plum',
+      icon: 'chats-circle',
     });
     expect(slug).toBe('class-9b');
     expect(rpc).toHaveBeenCalledWith('create_class_space', {

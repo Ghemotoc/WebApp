@@ -66,6 +66,7 @@ function settingsOf(space: Space): SpaceSettings {
     joining: space.joining,
     readers: space.readers,
     banner: space.banner,
+    icon: space.icon,
   };
 }
 

@@ -201,7 +201,7 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     ).toHaveAttribute('href', '/report');
   });
 
-  test('Help search narrows the topics and questions, and one question opens at a time', async ({
+  test('Help search narrows the groups and questions, and one question opens at a time', async ({
     browser,
   }) => {
     const page = await openAs(browser, null, '/help', 'en');

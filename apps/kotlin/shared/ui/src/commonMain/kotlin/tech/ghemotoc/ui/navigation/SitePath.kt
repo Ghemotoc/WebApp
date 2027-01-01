@@ -61,6 +61,7 @@ fun routeForSitePath(path: String): AppRoute? {
         // "/prompts#<ID>" names one prompt.
         "prompts" -> AppRoute.Prompts(place.ifEmpty { null }).takeIf { parts.size == 1 }
         "guides" -> guideRoute(parts)
+        "inbox" -> inboxRoute(path.substringBefore('#')).takeIf { parts.size == 1 }
         // "/my-reports#S-000123" names one decision.
         "my-reports" -> reportsRoute(place).takeIf { parts.size == 1 }
         // The reading reminder's page. The library itself is a tab, so its list of started stories opens.
@@ -131,6 +132,12 @@ private fun certificateRoute(parts: List<String>): AppRoute? = when (parts.size)
     1 -> AppRoute.Certificates
     2 -> AppRoute.Certificate(parts[1])
     else -> null
+}
+
+/** A message from the team when "?note=<ID>" names its notification (S1-E10-41); the Inbox for anything else. */
+private fun inboxRoute(path: String): AppRoute {
+    val noteId = path.substringAfter("?note=", "").substringBefore('&')
+    return if (noteId.isEmpty()) AppRoute.Inbox else AppRoute.TeamMessage(noteId)
 }
 
 /** One decision when the link names it ("S-000123"); the page with both lists for anything else. */

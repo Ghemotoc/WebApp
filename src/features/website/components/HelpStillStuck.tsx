@@ -1,19 +1,20 @@
 /**
  * HelpStillStuck: the "Still stuck?" box on the Help centre and beside a help page: the ways to
- * reach a person (G5b; since NEWLOOK-12b the kit's `.lbox.hlstuck`, boards J25 and J26).
+ * reach a person (G5b; a BoxCard since S1-E20-04, board R3-HelpRows).
  *
- * On the Help centre (board J25): the heading, "A person answers every request.", Ask for help as
- * the main button with Contact us and Report something as quiet ones under it, then a link to the
- * community guidelines. Beside a help page (board J26, `isCompact`): the heading, the line and a
+ * On the Help centre: the heading, "A person answers every request.", Ask for help with Contact us
+ * and Report something as quiet buttons beside it, then a link to the community guidelines. Ask for
+ * help is the one main button of the page, because the band above only holds the search. Beside a help page (board J26, `isCompact`): the heading, the line and a
  * quiet Ask for help only, because the article holds the page's main action. These are navigation
  * links, like the footer, so their words are interface text from the locale files rather than CMS
  * text.
  * Who shows it: HelpCentrePage and HelpPageView. What it calls: react-router's Link,
- * WebsiteLink (Contact us keeps the page's language) and buttonClassName.
+ * BoxCard, WebsiteLink (Contact us keeps the page's language) and buttonClassName.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { BoxCard } from '@/components/ui/BoxCard';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import { WebsiteLink } from './WebsiteLink';
@@ -27,19 +28,19 @@ export interface HelpStillStuckProps {
 /**
  * The buttons of the full box: Ask for help first and main, then the two quiet ones.
  *
- * @returns the column of buttons
+ * @returns the buttons, side by side where they fit
  */
 function StillStuckButtons() {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-2">
-      <Link to="/support/new" className={buttonClassName({ variant: 'primary' }, 'w-full')}>
+    <div className="flex flex-wrap gap-3">
+      <Link to="/support/new" className={buttonClassName({ variant: 'primary' })}>
         {t('website.help.stillStuck.askForHelp')}
       </Link>
-      <WebsiteLink to="/contact" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
+      <WebsiteLink to="/contact" className={buttonClassName({ variant: 'secondary' })}>
         {t('website.help.stillStuck.contact')}
       </WebsiteLink>
-      <Link to="/report" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
+      <Link to="/report" className={buttonClassName({ variant: 'secondary' })}>
         {t('website.help.stillStuck.report')}
       </Link>
     </div>
@@ -55,14 +56,8 @@ function StillStuckButtons() {
 export function HelpStillStuck({ isCompact = false }: HelpStillStuckProps) {
   const { t } = useTranslation();
   return (
-    <section
-      aria-labelledby="help-still-stuck"
-      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-paper p-6"
-    >
-      <h2 id="help-still-stuck" className="m-0 font-heading type-subheading text-ink-heading">
-        {t('website.help.stillStuck.heading')}
-      </h2>
-      <p className="m-0 type-meta text-ink-muted">{t('website.help.stillStuck.line')}</p>
+    <BoxCard title={t('website.help.stillStuck.heading')}>
+      <p className="m-0">{t('website.help.stillStuck.line')}</p>
       {isCompact ? (
         <Link to="/support/new" className={buttonClassName({ variant: 'secondary' }, 'w-fit')}>
           {t('website.help.stillStuck.askForHelp')}
@@ -75,6 +70,6 @@ export function HelpStillStuck({ isCompact = false }: HelpStillStuckProps) {
           </Link>
         </>
       )}
-    </section>
+    </BoxCard>
   );
 }

@@ -7,12 +7,13 @@
  * Who shows it: NewSpacePage, through SpaceForm's `side` (the preview follows the form).
  * What it calls: SettingsAnchorMenu, MetaLine and lib/spaceLook's bannerSwatch.
  */
+import { ForumIcon } from '@/components/icons/ForumIcon';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { SettingsAnchorMenu } from '@/components/ui/SettingsAnchorMenu';
 
 import type { SpaceSettings } from '../api/spaces';
 import { spaceFormBoxIds } from '../lib/spaceFormBoxIds';
-import { bannerSwatch } from '../lib/spaceLook';
+import { bannerSwatch, bannerTextColour } from '../lib/spaceLook';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 /**
@@ -38,9 +39,14 @@ function NewSpacePreview({ settings }: { settings: SpaceSettings }) {
         <span
           aria-hidden="true"
           data-testid="new-space-preview-tile"
-          className="size-16 flex-none rounded-card"
-          style={{ background: bannerSwatch(settings.banner) }}
-        />
+          className="inline-flex size-16 flex-none items-center justify-center rounded-card"
+          style={{
+            background: bannerSwatch(settings.banner),
+            color: bannerTextColour(settings.banner, false),
+          }}
+        >
+          <ForumIcon name={settings.icon} size={28} />
+        </span>
         <div className="flex min-w-0 flex-col gap-1">
           <p className="m-0 type-label font-semibold break-words text-ink-heading">{name}</p>
           <MetaLine facts={[{ text: t('space.members', { count: 1 }) }, { text: posting }]} />

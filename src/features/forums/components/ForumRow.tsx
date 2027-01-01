@@ -14,6 +14,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router';
 
+import { ForumIconTile } from '@/components/icons/ForumIconTile';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { cn } from '@/lib/utils';
 import { forumShowsCounts } from '@/lib/publicCounts';
@@ -114,20 +115,24 @@ export function ForumRow({ forum, subforums }: ForumRowProps) {
         'min-[1200px]:grid-cols-[minmax(0,1fr)_112px_260px] min-[1200px]:[&>*:nth-child(3)]:col-span-1',
       )}
     >
-      <div className="flex min-w-0 flex-col gap-1">
-        <h3 className="m-0 type-long leading-6 font-bold">
-          <Link
-            to={`/forums/${forum.slug}`}
-            className="inline-flex min-h-6 items-center text-ink-heading no-underline hover:underline"
-          >
-            {forum.name}
-          </Link>
-        </h3>
-        <ForumLine forum={forum} />
-        <SubforumLinks subforums={subforums} />
+      <div className="flex min-w-0 items-start gap-4">
+        {/* Only a forum has a tile: a subforum and a thread have none (S1-E20-28). */}
+        {forum.level === 1 && <ForumIconTile name={forum.icon} />}
+        <div className="flex min-w-0 flex-col gap-1">
+          <h3 className="m-0 type-long leading-6 font-bold">
+            <Link
+              to={`/forums/${forum.slug}`}
+              className="inline-flex min-h-6 items-center text-ink-heading no-underline hover:underline"
+            >
+              {forum.name}
+            </Link>
+          </h3>
+          <ForumLine forum={forum} />
+          <SubforumLinks subforums={subforums} />
+        </div>
       </div>
       <ForumNumbers forum={forum} />
-      <ForumLatestPost post={forum.latestPost} />
+      <ForumLatestPost post={forum.latestPost} isQuiet={!forumShowsCounts(forum.threadCount)} />
     </li>
   );
 }

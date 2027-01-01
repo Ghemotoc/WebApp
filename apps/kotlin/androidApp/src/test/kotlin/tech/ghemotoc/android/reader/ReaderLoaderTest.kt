@@ -21,6 +21,7 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.reader.ChapterLike
+import tech.ghemotoc.ui.reader.NextBook
 import tech.ghemotoc.ui.reader.ReadChapters
 import tech.ghemotoc.ui.reader.ReaderAddress
 import tech.ghemotoc.ui.reader.ReaderContent
@@ -192,6 +193,13 @@ class ReaderLoaderTest {
     }
 
     @Test
+    fun `a chapter that the apps don't show says so, and keeps nothing of the story`() {
+        database.answers["get_chapter"] = "null"
+        database.answers["story_is_closed_in_app"] = "true"
+        assertEquals(ScreenState.Problem(DataProblem.NotInTheApp), open().loader.state.value)
+    }
+
+    @Test
     fun `a chapter that waits for the country can be tried again`() {
         database.answers["get_chapter"] = "null"
         database.answers["story_needs_country"] = "true"
@@ -234,5 +242,48 @@ class ReaderLoaderTest {
             "original":{"slug":"salt","language_code":"ro","code":"c-4","title":"Patru"}}"""
         val page = assertIs<ReaderContent.NotTranslated>(open().loader.page)
         assertEquals("c-4", page.answer.original.code)
+    }
+
+    /** The last chapter of a finished book in a series. */
+    private fun finishABook() {
+        database.answers["get_chapter"] = chapterJson(more = ""","number":5,"last_chapter_number":5,"next_code":null""")
+        database.answers["story_series_line"] = """{"seriesSlug":"salt-mine","seriesName":"Salt Mine","bookNumber":1}"""
+        database.answers["public_series"] = """{"outcome":"ok","series":{"name":"Salt Mine"},"books":[
+            {"storyId":"1","slug":"salt","title":"The Salt Mine Choir","bookNumber":1,"firstChapterCode":"c-1"},
+            {"storyId":"2","slug":"lift","title":"The Lift Goes Down","bookNumber":2,"firstChapterCode":"l-1"}]}"""
+    }
+
+    @Test
+    fun `the end of a finished book offers the next one of its series, to members and visitors`() {
+        finishABook()
+        val next = NextBook("lift", "The Lift Goes Down", 2, isCompleted = false, seriesName = "Salt Mine", firstChapterCode = "l-1")
+        assertEquals(next, open().shown.nextBook)
+        signIn.value = SignInState.SignedOut
+        assertEquals(next, open().shown.nextBook)
+    }
+
+    @Test
+    fun `a chapter in the middle of a book asks for no series`() {
+        finishABook()
+        database.answers["get_chapter"] = chapterJson()
+        assertNull(open().shown.nextBook)
+        assertFalse("story_series_line" in database.askedNames)
+    }
+
+    @Test
+    fun `the last chapter still opens when the series can't be read`() {
+        finishABook()
+        database.problems["public_series"] = DataProblem.Offline
+        val chapter = open().shown
+        assertEquals(ReaderDoor.OPEN, doorOf(chapter.answer))
+        assertNull(chapter.nextBook)
+    }
+
+    @Test
+    fun `a story in no series offers no next book`() {
+        finishABook()
+        database.answers["story_series_line"] = "null"
+        assertNull(open().shown.nextBook)
+        assertFalse("public_series" in database.askedNames)
     }
 }

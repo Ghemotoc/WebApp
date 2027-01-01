@@ -3,10 +3,11 @@
  * Romanian, English and World, translated, and which list filter each one means.
  *
  * Who calls it: components/ClassicsPage.tsx (the chosen chip, kept in ?language= so a shared
- * address opens on the same shelves) and ClassicsShelves.tsx (the filter). What it calls next:
- * nothing; the filter goes to browse_stories() through the usual list request.
+ * address opens on the same shelves), ClassicsShelves.tsx (the filter) and server/start-data.ts, which
+ * sends the shelves of the first chip along with the page. The server can't read "@/" paths, so this
+ * file has none. What it calls next: nothing; the filter goes to browse_stories() through the usual list request.
  */
-import { everyLanguage } from '@/lib/storyListQuestion';
+import { everyLanguage } from '../../../lib/storyListQuestion';
 
 /** The three chips, in the board's order. */
 export const classicsLanguageChoices = ['ro', 'en', 'world'] as const;

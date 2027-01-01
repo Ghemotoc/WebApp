@@ -51,9 +51,13 @@ export const websiteOnlyFiles: readonly string[] = [
   // First readers, on the website first (S1-E3-24); they move to appFiles when the apps get it.
   'firstReaders',
   'firstReading',
+  // The names of the icons of forums and spaces, on the website's forms only (S1-E20-28).
+  'forumIcons',
   'footerPages',
   // The contents bar of a writing guide, on the website's guide page only (S1-E11-123).
   'guidePage',
+  // The yellow note on the website's Help page; the apps don't draw it (S1-E20-04).
+  'helpPage',
   'landingPages',
   'llms',
   // The manuscript import; the apps have none (S1-E3-31).
@@ -70,8 +74,6 @@ export const websiteOnlyFiles: readonly string[] = [
   'promptLinks',
   'searchPages',
   'seo',
-  // The panel of a message from the team, on the website first (S1-E10-41); the apps show its row.
-  'teamMessage',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
   'translationCredit',
   // The chapter editor's timer, on the website first; it moves to appFiles when the apps get it (S1-E3-30).
@@ -165,6 +167,7 @@ export const appFiles: readonly string[] = [
   'storyStats',
   'support',
   'teacherBadge',
+  'teamMessage',
   'tips',
   'trial',
   'writing',

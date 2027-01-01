@@ -19,10 +19,10 @@
   "postedBy": "by {{name}}",
   "neverClose": "Latest activity first. Threads never close on their own, so reply to old ones any time.",
   "rules": {
-    "title": "Forum rules in short",
-    "first": "Comment on the writing, not the writer.",
-    "second": "Don’t message people who asked you not to.",
-    "third": "Every post has Report. A person reads every report.",
+    "title": "Forum rules",
+    "first": "Talk about the writing, not the writer.",
+    "second": "No means no, in messages too.",
+    "third": "See something wrong? Report it.",
     "guidelines": "Community guidelines"
   },
   "forum": {
@@ -247,7 +247,7 @@
   },
   "newForYou": {
     "eyebrow": "since the last visit",
-    "heading": "New for you",
+    "heading": "New since the last visit",
     "note": "Each link opens at the first unread post.",
     "count_one": "{{count}} new",
     "count_few": "{{count}} new",
@@ -494,5 +494,29 @@
     "tried_few": "{{count, number}} writers tried it",
     "tried_other": "{{count, number}} writers tried it",
     "talk": "Talk about the prompt"
+  },
+  "together": {
+    "titleNone": "Start the first conversation",
+    "titleSome": "Start a conversation",
+    "hello": {
+      "title": "Say hello",
+      "line": "What do you write?",
+      "button": "Introduce yourself"
+    },
+    "swap": {
+      "title": "Swap a first chapter",
+      "line": "Read one, get one read.",
+      "button": "Offer a chapter"
+    },
+    "reading": {
+      "title": "What are you reading?",
+      "line": "Name the book. No spoilers!",
+      "button": "Name the book"
+    },
+    "noThreads": "No conversations yet.",
+    "forums": "Forums",
+    "counts_one": "{{threads}} thread in {{forums}} forums",
+    "counts_few": "{{threads}} threads in {{forums}} forums",
+    "counts_other": "{{threads}} threads in {{forums}} forums"
   }
 }

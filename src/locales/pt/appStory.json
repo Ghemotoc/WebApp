@@ -12,5 +12,6 @@
   "addToShelf": "Pôr em uma estante",
   "reportStory": "Denunciar história",
   "gone": "Foi removida ou ficou privada, ou o link está errado.",
+  "notInTheApp": "Esta história não pode ser lida no aplicativo.",
   "onlyIn": "O capítulo {{number}} só existe em {{language}}"
 }

@@ -125,12 +125,13 @@ private fun HeroWords(story: StoryPageAnswer, onOpenWriter: () -> Unit, align: T
 }
 
 /**
- * "Lia · 15 chapters · All ages". The writer's name is underlined and the whole line opens their
+ * "Lia · 15 chapters · All ages · In 21 libraries". The writer's name is underlined and the whole line opens their
  * page, because a name alone is too low to tap (48 dp). A classic's author has no page here.
  */
 @Composable
 private fun HeroFacts(story: StoryPageAnswer, onOpenWriter: () -> Unit, align: TextAlign) {
-    val facts = metaLine(chapterCountLine(story), stringResource(ratingName(story.labels.rating)).keptTogether())
+    val rating = stringResource(ratingName(story.labels.rating)).keptTogether()
+    val facts = metaLine(chapterCountLine(story), rating, libraryCountLine(story)?.keptTogether())
     val line = buildAnnotatedString {
         if (story.isClassic) append(story.shownWriter) else withStyle(WriterName) { append(story.shownWriter) }
         append(FACT_DOT + facts)

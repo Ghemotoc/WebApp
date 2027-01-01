@@ -71,28 +71,21 @@ test.describe('forum categories and subforums (FORUMS-1a, S1-E8-01)', () => {
     // The visitor's top bar has no Together link since TRIAL-WALL, so they open the address.
     const page = await openAs(browser, null, '/forums');
     await expect(page.getByRole('heading', { level: 1, name: 'Together' })).toBeVisible();
+    // A young community (no forum with five threads yet) sees the short page (S1-E20-03): three
+    // ways to start, the newest threads and the forums by name.
+    await expect(page.getByRole('heading', { name: 'Start the first conversation' })).toBeVisible();
+    await expect(page.getByText('No conversations yet.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Introduce yourself' })).toHaveAttribute(
+      'href',
+      '/forums/introductions/new',
+    );
     // The starting categories, pinned in the board's order (Q45).
-    const categories = page.getByRole('heading', { level: 2 });
-    await expect(categories.first()).toHaveText('Writing craft');
-    const firstFour = (await categories.allInnerTexts()).slice(0, 4);
-    expect(firstFour).toEqual(['Writing craft', 'Reading', 'Essays and true stories', 'Community']);
-    // A forum row: name, description, subforums, numbers and the latest post.
-    const craft = page.getByRole('region', { name: 'Writing craft' });
-    await expect(craft.getByText('4 forums')).toBeVisible();
-    const firstChapters = craft.getByRole('listitem').filter({ hasText: 'First chapters' });
-    await expect(
-      firstChapters.getByText('Openings and the first 1,000 words of a story'),
-    ).toBeVisible();
-    await expect(
-      firstChapters.getByRole('link', { name: 'School and everyday life' }),
-    ).toBeVisible();
-    // A forum says how many threads it has from five on (S1-E20-02).
-    await expect(firstChapters.getByText('0 threads')).toHaveCount(0);
-    await expect(firstChapters.getByText('No posts yet')).toBeVisible();
-    await expect(
-      page.getByText('Threads never close on their own', { exact: false }),
-    ).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Forum rules in short' })).toBeVisible();
+    const categories = page.getByRole('heading', { level: 3 });
+    await expect(categories.filter({ hasText: 'Writing craft' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'First chapters', exact: true })).toBeVisible();
+    await expect(page.getByText('0 threads')).toHaveCount(0);
+    await expect(page.getByText('No posts yet')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Forum rules' })).toBeVisible();
     await page.context().close();
   });
 
@@ -140,8 +133,10 @@ test.describe('forum categories and subforums (FORUMS-1a, S1-E8-01)', () => {
     await expect(page.getByText('Saved. The forum index shows it now.')).toBeVisible();
     // Step 3: the index shows them first, in English.
     await page.goto('/forums');
-    await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText('Poets e2e');
-    await expect(page.getByText('Fourteen lines')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 3 }).filter({ hasText: 'Poets e2e' }),
+    ).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Sonnets e2e' })).toBeVisible();
     // Step 4: the category can't go while the forum is inside it; the forum can.
     await page.goto('/staff/forums');
     await page.getByRole('button', { name: 'Remove Poets e2e' }).click();

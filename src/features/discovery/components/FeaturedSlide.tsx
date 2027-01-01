@@ -2,12 +2,12 @@
  * FeaturedSlide: one story in Featured this week, the sky block at the top of the Read page
  * (story S1-E5-10; redrawn in NEWLOOK-4 to board A04 of the website new look, kit `.newch.feat`).
  *
- * Board values: the 140 px cover on the left with the staff-pick ribbon; beside it the eyebrow
+ * Board values: the 140 px cover on the left with the staff-pick ribbon; beside it the title and a facts line
  * "Featured this week · staff pick", the title (Literata 32/38), one meta line "writer · category
  * · rating · 18k reads · 15 chapters", the blurb in two lines at most, then "Read the story" (the
  * page's one main button) and "Add to library" (quiet, with a plus). The reads total shows only
  * when the list carries it. The cover is decorative here (the title is the heading beside it), so
- * it is hidden from screen readers; the ribbon's "Staff pick" is said by the eyebrow.
+ * it is hidden from screen readers; the ribbon's "Staff pick" is said by the facts line.
  * Who shows it: FeaturedBand. What it calls: StoryCoverArt and DrawnCover (the cover every shelf
  * draws), StaffPickRibbon, buttonClassName and FeaturedLibraryButton.
  */
@@ -108,9 +108,12 @@ export function FeaturedSlide({ story, position, count }: FeaturedSlideProps) {
     >
       <SlideCover story={story} ribbonLabel={t('featured.staffPick')} />
       <div className="flex min-w-0 flex-1 flex-col items-start">
-        <p className="m-0 eyebrow-type">{t('featured.eyebrowPick')}</p>
-        <h2 className="mt-2 mb-1 type-title break-words">{story.title}</h2>
-        <p className="m-0 type-body">{slideLine(story, t, i18n.language)}</p>
+        <h2 className="mt-0 mb-1 type-title break-words">{story.title}</h2>
+        {/* No small label above the title (S1-E20-10): "Staff pick" opens the facts line. */}
+        <p className="m-0 type-body">
+          <strong className="font-semibold">{t('featured.staffPick')}</strong>
+          {` · ${slideLine(story, t, i18n.language)}`}
+        </p>
         {story.blurb !== '' && (
           <p className="mt-3 mb-0 line-clamp-2 max-w-[56ch] type-body">{story.blurb}</p>
         )}

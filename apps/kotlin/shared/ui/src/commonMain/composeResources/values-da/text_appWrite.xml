@@ -27,6 +27,10 @@
     <string name="appWrite__off__waitlistBody">Vi sender en e-mail, når der er en plads.</string>
     <string name="appWrite__off__suspendedTitle">Kontoen er midlertidigt lukket</string>
     <string name="appWrite__off__decision">Se afgørelsen</string>
+    <!-- %1 = email -->
+    <string name="appWrite__off__confirmBody">Åbn det link, vi sendte til %1$s, og begynd så at skrive.</string>
+    <string name="appWrite__off__confirmAnswer">Hvis adressen stadig venter, har vi sendt linket.</string>
+    <string name="appWrite__off__otherEmail">Brug en anden e-mail</string>
     <string name="appWrite__compare__copy">Kopiér teksten</string>
     <string name="appWrite__compare__other">Anden enhed</string>
     <string name="appWrite__compare__failedTitle">Versionen kunne ikke hentes</string>

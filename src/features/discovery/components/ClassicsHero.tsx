@@ -3,18 +3,17 @@
  * approved by Robert, 31 Dec 2026; it replaces the dark band of NEWLOOK-4e).
  *
  * On the left: the title, which says in plain words what is here, one line with how many classics
- * this reader can open and what each book names, and the link down to "How a classic gets here".
+ * the site has and what each book names, and the link down to "How a classic gets here".
  * On the right, from 1200 px, the passage card; under that width the card follows the words.
  * The small "Classics" label and the number inside the title are gone.
- * Who shows it: ClassicsPage. What it calls: PageHeader (its band), useStoryShelf (the classics
- * list in every language, for its total) and ClassicsPassageCard.
+ * Who shows it: ClassicsPage. What it calls: PageHeader (its band), useLandingClassicsCount
+ * (the same number as on the home page, S1-E20-12; it used to read a whole list of books only for
+ * its total) and ClassicsPassageCard.
  */
 import { PageHeader } from '@/components/ui/PageHeader';
 import { headerLinkClassName } from '@/components/ui/pageHeaderStyles';
-import { everyLanguage } from '@/lib/storyListQuestion';
+import { useLandingClassicsCount } from '@/features/landing-pages/hooks/useLandingClassicsCount';
 
-import { useStoryShelf } from '../hooks/useStoryShelf';
-import { plainList } from '../lib/listAddresses';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { ClassicsPassageCard } from './ClassicsPassageCard';
@@ -29,12 +28,12 @@ export const classicsStepsAnchor = 'classics-steps';
  */
 function useClassicsLine(): string {
   const { t, i18n } = useDiscoveryTranslation();
-  // Every language, so the count is the whole collection, not one chip's share of it.
-  const { shelf } = useStoryShelf({ ...plainList('classics'), languageCode: everyLanguage });
-  if (shelf === null || shelf.total === 0) return t('classicsPage.leadNoCount');
+  // The whole collection in every language, not one chip's share of it.
+  const total = useLandingClassicsCount();
+  if (total === null) return t('classicsPage.leadNoCount');
   return t('classicsPage.lead', {
-    count: shelf.total,
-    formatted: new Intl.NumberFormat(i18n.language).format(shelf.total),
+    count: total,
+    formatted: new Intl.NumberFormat(i18n.language).format(total),
   });
 }
 

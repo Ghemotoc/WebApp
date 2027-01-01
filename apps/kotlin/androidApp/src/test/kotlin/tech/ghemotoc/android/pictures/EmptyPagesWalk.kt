@@ -11,11 +11,16 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.MemoryDeviceStore
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.settings.LanguageViewModel
 
 private const val LARGEST = 2f
 private const val SHELF = "00000000-0000-4000-9200-000000000001"
@@ -46,8 +51,12 @@ private fun OpenApp.buttons(words: String): List<SemanticsNode> =
 /** Everything about the empty pages, in one go. */
 internal fun walkThroughTheEmptyPages() {
     aVisitorIsAskedToJoinOnce()
+    writeWaitsForTheEmail()
     onlyTheLogInTabHasBothButtons()
     buttonsStandUnderEachOther()
+    aVisitorReachesSettingsFromLogIn()
+    aVisitorSeesOnlyWhatWorks()
+    aVisitorsLanguageStaysOnThePhone()
     picturesOfMembersEmptyPages()
 }
 
@@ -71,6 +80,41 @@ private fun aVisitorIsAskedToJoinOnce() {
     }
 }
 
+/** Somebody who joined here and hasn't opened the link yet (S1-E16-66). */
+private fun writeWaitsForTheEmail() {
+    looks.forEach { (look, device) ->
+        val app = openWaiting(Shot("visitor-pages", TopLevelDestination.Write, device = device))
+        app.lookFor("the button that sends again") { app.buttons("Send the link again").size == 1 }
+        assertTrue(app.buttons("Join free").isEmpty(), "Write doesn't ask somebody who joined to join again.")
+        app.savePicture("empty-confirm-email$look")
+        app.close()
+    }
+    val large = openWaiting(Shot("visitor-pages", TopLevelDestination.Write, device = Device.SmallPhone, textSize = LARGEST, language = "de"))
+    large.savePicture("empty-confirm-email-largest")
+    large.scrollToFoot()
+    large.savePicture("empty-confirm-email-largest-foot")
+    large.close()
+    val app = openWaiting(Shot("visitor-pages", TopLevelDestination.Write))
+    app.lookFor("the way to another email") { app.buttons("Use another email").size == 1 }
+    app.tapOn("Send the link again")
+    // The pretend service fails, and the person reads the same words as after a sent link.
+    app.lookFor("the one answer") { app.controls.none { it.words() == "Send the link again" } }
+    app.savePicture("empty-confirm-email-sent")
+    app.tapOn("Use another email")
+    app.lookFor("the page to join") { app.buttons("Use another email").isEmpty() }
+    app.savePicture("empty-confirm-email-other")
+    app.close()
+}
+
+/** The app opened again on a phone that kept an address today. */
+private fun openWaiting(shot: Shot): OpenApp {
+    val database = SampleDatabase("visitor", live = null, instead = nothingYet)
+    val today = Clock.System.now().epochSeconds / 1.days.inWholeSeconds
+    val phone = MemoryDeviceStore().apply { write("waiting-link", "$today lia.writes@example.com") }
+    val session = FixedSession(isSignedIn = false)
+    return openApp(shot, GhemotocBackend.forTesting(session, database, files = SamplePhotos, tables = database, neverBackedUp = phone))
+}
+
 private fun onlyTheLogInTabHasBothButtons() = looks.forEach { (look, device) ->
     val app = open(Shot("visitor-pages", TopLevelDestination.Profile, device = device), "visitor")
     app.lookFor("both buttons") { app.buttons("Join free").size == 1 }
@@ -86,6 +130,47 @@ private fun buttonsStandUnderEachOther() {
     assertEquals(join.positionInRoot.x, logIn.positionInRoot.x)
     assertTrue(logIn.positionInRoot.y > join.positionInRoot.y, "Log in stands under Join free.")
     app.close()
+}
+
+/** The gear on Log in leads to the pages that need no account, and Back returns to Log in (S1-E16-75). */
+private fun aVisitorReachesSettingsFromLogIn() {
+    val app = open(Shot("visitor-pages", TopLevelDestination.Profile), "visitor")
+    app.lookFor("the page to log in") { app.buttons("Join free").size == 1 }
+    listOf("Appearance", "Language", "Help and support", "Legal").forEach { page ->
+        app.tapOn("Settings")
+        app.lookFor("the list of settings") { app.buttons("Join free").isEmpty() }
+        app.savePicture("visitor-settings")
+        app.tapOn(page)
+        app.savePicture("visitor-settings-${page.substringBefore(" ").lowercase()}")
+        assertTrue(app.buttons("Try again").isEmpty(), "$page opens without an account.")
+        app.pressBack()
+        app.pressBack()
+        app.lookFor("Log in again after $page") { app.buttons("Join free").size == 1 }
+    }
+    app.close()
+    val large = open(Shot("visitor-pages", TopLevelDestination.Profile, device = Device.SmallPhone, textSize = LARGEST, language = "de"), "visitor")
+    large.savePicture("empty-visitor-log-in-largest")
+    large.close()
+}
+
+/** What needs an account isn't offered to a visitor: requests, bug reports, languages of stories (S1-E16-75). */
+private fun aVisitorSeesOnlyWhatWorks() {
+    val memberRows = listOf("Ask for help", "Support requests", "Report a bug", "Languages", "Try again")
+    listOf(SettingsPage.Help, SettingsPage.HelpCenter, SettingsPage.ContactUs, SettingsPage.Language).forEach { page ->
+        val app = open(Shot("visitor-pages", TopLevelDestination.Profile, AppRoute.SettingsPart(page)), "visitor")
+        app.lookFor("$page without the members' rows") { memberRows.all { app.buttons(it).isEmpty() } }
+        app.savePicture("visitor-${page.pageName}")
+        app.close()
+    }
+}
+
+/** Without an account there is nothing to save to, so no "Try again to save it to the account" (S1-E16-75). */
+private fun aVisitorsLanguageStaysOnThePhone() {
+    val database = SampleDatabase("visitor", live = null, instead = nothingYet)
+    val visitor = LanguageViewModel(GhemotocBackend.forTesting(FixedSession(isSignedIn = false), database, tables = database))
+    visitor.save("sv")
+    letItSettle()
+    assertFalse(visitor.hasFailed.value, "A visitor's language is kept on the phone, and nothing failed.")
 }
 
 private fun picturesOfMembersEmptyPages() {

@@ -1,4 +1,294 @@
 {
+  "website_content {\"wanted_kind\":\"question\",\"wanted_language\":\"en\"}": [
+    {
+      "entry_key": "q1",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": null,
+      "show_until": null,
+      "content": {
+        "question": "Can a story be private?",
+        "answer": "Yes. Open **Library** to see it.",
+        "showOn": "help"
+      }
+    },
+    {
+      "entry_key": "q2",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": null,
+      "show_until": null,
+      "content": {
+        "question": "How do I change the username?",
+        "answer": "Yes. Open **Library** to see it.",
+        "showOn": "help"
+      }
+    }
+  ],
+  "website_content {\"wanted_kind\":\"question\",\"wanted_language\":\"ro\"}": [
+    {
+      "entry_key": "q1",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": null,
+      "show_until": null,
+      "content": {
+        "question": "Can a story be private?",
+        "answer": "Yes. Open **Library** to see it.",
+        "showOn": "help"
+      }
+    },
+    {
+      "entry_key": "q2",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": null,
+      "show_until": null,
+      "content": {
+        "question": "How do I change the username?",
+        "answer": "Yes. Open **Library** to see it.",
+        "showOn": "help"
+      }
+    }
+  ],
+  "legal_document_versions?version_label, language, title, body_markdown, published_at, legal_documents!inner(slug)&legal_documents.slug=guidelines": [
+    {
+      "version_label": "1.0",
+      "language": "en",
+      "title": "Community guidelines",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "guidelines"
+      },
+      "body_markdown": "## In short\n\n- Write freely and treat people with care.\n- A story can show anything a good story needs. It can’t be used to harm real people.\n- Keep everyone safe, especially anyone under 18.\n- Post your own work, rate it honestly and label fan fiction, parody and AI help.\n- Report what’s wrong. A person reads every report.\n\n## Why we have rules\n\nghemotoc is a place to write, and dark, strange and painful stories are welcome too. People only post and say what they think when they feel safe. That is why these guidelines give your stories wide freedom and ask you to treat other people with care.\n\nThey apply everywhere: stories, chapters, comments, forums, spaces, profiles, usernames, pictures and private messages. They apply in the same way to anything you made yourself and anything made with AI. They apply to our own accounts too.\n\n## 1. Fiction is free, people are real\n\n**In short**\n\n- Stories may explore violence, cruelty, grief, abuse and crime.\n- A story can’t sexualise children, teach real harm or target real people.\n\n**Full text**\n\nCharacters can hate, and narrators can do terrible things. A poem can be about despair and offer no comfort. All of this is welcome here when you rate and label it honestly.\n\nPolitical ideas of every kind are welcome too. You can discuss them, criticise them or show them in a story, including through characters who believe them. The same rule applies to every side. You can’t use a story, a poem or a post to spread hate or push people towards it.\n\nWe ask one question of dark content. Is it there to tell a story, or to harm? Content is not allowed, whatever its rating, when it:\n\n- sexualises anyone under 18, in any way (section 3);\n- gives real, usable instructions for serious harm. Examples are making weapons or explosives, suicide or self-harm methods, or hiding abuse;\n- praises or recruits for terrorist or violent extremist groups or real attacks;\n- promotes extremism for its own sake, from any side;\n- encourages hatred, discrimination or violence against people for who they are, hate crimes included;\n- attacks, threatens or sexualises a real person, or shares their private information;\n- exists only to shock or degrade, with no story around it.\n\n## 2. Be kind to people\n\n**In short**\n\n- Talk about the writing, not the writer.\n- No harassment, threats or hate.\n\n**Full text**\n\nHonest feedback helps writers grow. Say what worked and what didn’t, and be specific. Don’t attack the person.\n\nNot allowed:\n\n- bullying, harassment, insults or getting others to pile on someone;\n- threats of any kind, including “jokes” that sound like threats;\n- hate, which means attacking or demeaning people because of race, ethnicity, nationality, religion, disability, sex, gender identity, sexual orientation, age or any similar trait;\n- following someone around ghemotoc after they blocked you, or using another account to reach them;\n- usernames, pen names or avatars that are hateful, sexual or pretend to be our team or ghemotoc.\n\n## 3. Keep people safe\n\n**In short**\n\n- No sexual content involving anyone under 18, real or fictional.\n- No grooming. Adults never message under-16s.\n- No one’s private information without their permission.\n\n**Full text**\n\nghemotoc has young readers and writers as well as adults. Keeping young people safe comes first. We never allow the things below, and we report them to the authorities where the law says so:\n\n- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people. Characters aged 16 or 17 can have relationships, feelings and kisses. The story can say that something happened between them. But no story may describe sexual activity involving anyone under 18 in an explicit or eroticised way. Rate a story Young Adult or Adult if it is about abuse or coercion, or says something sexual happened. Add a content note too.\n- Grooming: an adult trying to build a private relationship with someone under 18. For example, the adult asks for pictures, personal details or secrecy, or asks them to move to another app.\n- Sharing or threatening to share anyone’s intimate images.\n- Real threats to hurt someone, or plans to.\n\nPictures. You can upload any picture that shows no real person and is never nude or sexual. This applies to Adult stories and to drawings too.\n\nPrivate information. Don’t share anyone’s address, phone number, email, school, real name or photos without their permission. If you’re under 18, keep your own off your profile and public posts.\n\nMessages. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on. Nobody on ghemotoc can see how old you are.\n\nSpaces. Spaces made by under-16s are only for under-16s. Spaces made by people 16 or over are only for people 16 or over. Class spaces are by invitation, with the teacher and pupils together.\n\nSelf-harm and suicide. Stories can explore them with care and the right rating. Nothing may encourage them or show how. If someone tells you they’re in danger, report it and we’ll help. If it’s urgent, call your local emergency number (112 across the EU).\n\nScams and illegal goods. Don’t try to get money, passwords or personal details from people. Don’t sell or promote anything illegal, such as drugs or weapons.\n\n## 4. Your own work, honestly labelled\n\n**In short**\n\n- Don’t copy other people’s writing.\n- Fan fiction, parody and real-person fiction have their own rules.\n- Rate by the strongest part. A rating never makes banned content allowed.\n\n**Full text**\n\nPost your own work. Don’t copy other people’s writing or pictures and pass them off as yours. Short quotes are fine if you name the author and source. If a story copies a published work, readers can report it as “Copied from a published work”. If we confirm it, we add a note or remove the story.\n\nFan fiction and parody are welcome when they are your own writing, aren’t sold and don’t copy long passages of the original. Label them and don’t pretend they’re official.\n\nReal-person fiction about public figures is allowed when clearly marked as fiction. It may never be sexual, share private information or target private people.\n\nAI. Say whether AI helped: “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”.\n\nRatings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours.\n\n- **Everyone.** Who can read it: anyone old enough to join, and fine for class. Can include: mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.\n- **Young Adult.** Who can read and publish it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.\n- **Adult.** Who can read and publish it: 18 and over. Can include: explicit sex between adults, graphic violence, the Erotica genre (which always sets Adult).\n- **Never, in any rating:** sexual content involving anyone under 18, real instructions for harm, hate or harassment of real people, nude or sexual pictures.\n\n## 5. Play fair\n\nDon’t fake popularity or cheat. We don’t allow:\n\n- bots or extra accounts;\n- read, like or follow swaps;\n- buying or selling reads, follows or accounts;\n- spam, chain messages or bulk follows;\n- posting the same story many times;\n- tags that don’t fit a story;\n- stories or posts made only to send people to another site.\n\n## 6. If you see something wrong\n\n**In short**\n\n- Use Report. A person reads every report.\n- Block anyone, any time.\n\n**Full text**\n\nEvery story, chapter, comment, profile, space, thread, post, picture and message has a Report button. No account? Use the public report form. It takes every kind of report, including copyright and a child’s safety. We confirm we got your report and tell you what we decided.\n\nYou can block anyone from their profile or a conversation. They can’t message, mention or follow you. We don’t tell them.\n\nWe never tell the person you report who reported them. You can report a child’s safety without giving your name.\n\nIf you think someone broke the rules, report it. Don’t name them, shame them or get others to pile on. Report honestly. Reporting the same person again and again without reason also breaks the rules, and we may pause your reporting for a while.\n\n## 7. If you break the rules\n\n**In short**\n\n- Breaking the rules can close an account straight away, without a warning.\n- Breaking the law or the safety rules always does.\n- For everything else we usually warn first, and after three strikes the account closes.\n- We always tell you why, and you can appeal.\n\n**Full text**\n\nClosed at once. These close the account straight away, with no warning:\n\n- sexual content involving a child, or grooming;\n- terrorist content;\n- real threats;\n- sharing intimate images;\n- a false date of birth;\n- hiding where you are when you join, for example with a VPN;\n- getting round an age check, a parent’s or guardian’s consent or a ban;\n- using someone else’s account or identity;\n- buying or selling accounts.\n\nWe may tell the police.\n\nWarnings first. For the rest of these guidelines we first try to understand what happened. We look at how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing.\n\nIf it breaks the rules, we may add a label or a note, raise the rating or limit who sees it. We may also remove it, or the exact part that breaks the rules. Each breach is also a strike, and a strike stays on the account for 12 months:\n\n1. First strike: a warning, and we explain what to change.\n1. Second strike: a warning and a limit for 7 days, for example no comments or messages.\n1. Third strike: a warning and a suspension for 30 days. You can still sign in, read, appeal and download your data, but can’t post, comment or message.\n1. After three strikes, the next breach closes the account. You may not open another one.\n\nA serious breach can skip steps.\n\nWe always tell you what we did, why, and whether an automatic tool was involved. You can ask us to look again within six months. Where possible, a different moderator decides. Sections 8 and 9 of the Terms have every detail."
+    },
+    {
+      "version_label": "1.0",
+      "language": "ro",
+      "title": "Community guidelines",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "guidelines"
+      },
+      "body_markdown": "## In short\n\n- Write freely and treat people with care.\n- A story can show anything a good story needs. It can’t be used to harm real people.\n- Keep everyone safe, especially anyone under 18.\n- Post your own work, rate it honestly and label fan fiction, parody and AI help.\n- Report what’s wrong. A person reads every report.\n\n## Why we have rules\n\nghemotoc is a place to write, and dark, strange and painful stories are welcome too. People only post and say what they think when they feel safe. That is why these guidelines give your stories wide freedom and ask you to treat other people with care.\n\nThey apply everywhere: stories, chapters, comments, forums, spaces, profiles, usernames, pictures and private messages. They apply in the same way to anything you made yourself and anything made with AI. They apply to our own accounts too.\n\n## 1. Fiction is free, people are real\n\n**In short**\n\n- Stories may explore violence, cruelty, grief, abuse and crime.\n- A story can’t sexualise children, teach real harm or target real people.\n\n**Full text**\n\nCharacters can hate, and narrators can do terrible things. A poem can be about despair and offer no comfort. All of this is welcome here when you rate and label it honestly.\n\nPolitical ideas of every kind are welcome too. You can discuss them, criticise them or show them in a story, including through characters who believe them. The same rule applies to every side. You can’t use a story, a poem or a post to spread hate or push people towards it.\n\nWe ask one question of dark content. Is it there to tell a story, or to harm? Content is not allowed, whatever its rating, when it:\n\n- sexualises anyone under 18, in any way (section 3);\n- gives real, usable instructions for serious harm. Examples are making weapons or explosives, suicide or self-harm methods, or hiding abuse;\n- praises or recruits for terrorist or violent extremist groups or real attacks;\n- promotes extremism for its own sake, from any side;\n- encourages hatred, discrimination or violence against people for who they are, hate crimes included;\n- attacks, threatens or sexualises a real person, or shares their private information;\n- exists only to shock or degrade, with no story around it.\n\n## 2. Be kind to people\n\n**In short**\n\n- Talk about the writing, not the writer.\n- No harassment, threats or hate.\n\n**Full text**\n\nHonest feedback helps writers grow. Say what worked and what didn’t, and be specific. Don’t attack the person.\n\nNot allowed:\n\n- bullying, harassment, insults or getting others to pile on someone;\n- threats of any kind, including “jokes” that sound like threats;\n- hate, which means attacking or demeaning people because of race, ethnicity, nationality, religion, disability, sex, gender identity, sexual orientation, age or any similar trait;\n- following someone around ghemotoc after they blocked you, or using another account to reach them;\n- usernames, pen names or avatars that are hateful, sexual or pretend to be our team or ghemotoc.\n\n## 3. Keep people safe\n\n**In short**\n\n- No sexual content involving anyone under 18, real or fictional.\n- No grooming. Adults never message under-16s.\n- No one’s private information without their permission.\n\n**Full text**\n\nghemotoc has young readers and writers as well as adults. Keeping young people safe comes first. We never allow the things below, and we report them to the authorities where the law says so:\n\n- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people. Characters aged 16 or 17 can have relationships, feelings and kisses. The story can say that something happened between them. But no story may describe sexual activity involving anyone under 18 in an explicit or eroticised way. Rate a story Young Adult or Adult if it is about abuse or coercion, or says something sexual happened. Add a content note too.\n- Grooming: an adult trying to build a private relationship with someone under 18. For example, the adult asks for pictures, personal details or secrecy, or asks them to move to another app.\n- Sharing or threatening to share anyone’s intimate images.\n- Real threats to hurt someone, or plans to.\n\nPictures. You can upload any picture that shows no real person and is never nude or sexual. This applies to Adult stories and to drawings too.\n\nPrivate information. Don’t share anyone’s address, phone number, email, school, real name or photos without their permission. If you’re under 18, keep your own off your profile and public posts.\n\nMessages. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on. Nobody on ghemotoc can see how old you are.\n\nSpaces. Spaces made by under-16s are only for under-16s. Spaces made by people 16 or over are only for people 16 or over. Class spaces are by invitation, with the teacher and pupils together.\n\nSelf-harm and suicide. Stories can explore them with care and the right rating. Nothing may encourage them or show how. If someone tells you they’re in danger, report it and we’ll help. If it’s urgent, call your local emergency number (112 across the EU).\n\nScams and illegal goods. Don’t try to get money, passwords or personal details from people. Don’t sell or promote anything illegal, such as drugs or weapons.\n\n## 4. Your own work, honestly labelled\n\n**In short**\n\n- Don’t copy other people’s writing.\n- Fan fiction, parody and real-person fiction have their own rules.\n- Rate by the strongest part. A rating never makes banned content allowed.\n\n**Full text**\n\nPost your own work. Don’t copy other people’s writing or pictures and pass them off as yours. Short quotes are fine if you name the author and source. If a story copies a published work, readers can report it as “Copied from a published work”. If we confirm it, we add a note or remove the story.\n\nFan fiction and parody are welcome when they are your own writing, aren’t sold and don’t copy long passages of the original. Label them and don’t pretend they’re official.\n\nReal-person fiction about public figures is allowed when clearly marked as fiction. It may never be sexual, share private information or target private people.\n\nAI. Say whether AI helped: “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”.\n\nRatings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours.\n\n- **Everyone.** Who can read it: anyone old enough to join, and fine for class. Can include: mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.\n- **Young Adult.** Who can read and publish it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.\n- **Adult.** Who can read and publish it: 18 and over. Can include: explicit sex between adults, graphic violence, the Erotica genre (which always sets Adult).\n- **Never, in any rating:** sexual content involving anyone under 18, real instructions for harm, hate or harassment of real people, nude or sexual pictures.\n\n## 5. Play fair\n\nDon’t fake popularity or cheat. We don’t allow:\n\n- bots or extra accounts;\n- read, like or follow swaps;\n- buying or selling reads, follows or accounts;\n- spam, chain messages or bulk follows;\n- posting the same story many times;\n- tags that don’t fit a story;\n- stories or posts made only to send people to another site.\n\n## 6. If you see something wrong\n\n**In short**\n\n- Use Report. A person reads every report.\n- Block anyone, any time.\n\n**Full text**\n\nEvery story, chapter, comment, profile, space, thread, post, picture and message has a Report button. No account? Use the public report form. It takes every kind of report, including copyright and a child’s safety. We confirm we got your report and tell you what we decided.\n\nYou can block anyone from their profile or a conversation. They can’t message, mention or follow you. We don’t tell them.\n\nWe never tell the person you report who reported them. You can report a child’s safety without giving your name.\n\nIf you think someone broke the rules, report it. Don’t name them, shame them or get others to pile on. Report honestly. Reporting the same person again and again without reason also breaks the rules, and we may pause your reporting for a while.\n\n## 7. If you break the rules\n\n**In short**\n\n- Breaking the rules can close an account straight away, without a warning.\n- Breaking the law or the safety rules always does.\n- For everything else we usually warn first, and after three strikes the account closes.\n- We always tell you why, and you can appeal.\n\n**Full text**\n\nClosed at once. These close the account straight away, with no warning:\n\n- sexual content involving a child, or grooming;\n- terrorist content;\n- real threats;\n- sharing intimate images;\n- a false date of birth;\n- hiding where you are when you join, for example with a VPN;\n- getting round an age check, a parent’s or guardian’s consent or a ban;\n- using someone else’s account or identity;\n- buying or selling accounts.\n\nWe may tell the police.\n\nWarnings first. For the rest of these guidelines we first try to understand what happened. We look at how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing.\n\nIf it breaks the rules, we may add a label or a note, raise the rating or limit who sees it. We may also remove it, or the exact part that breaks the rules. Each breach is also a strike, and a strike stays on the account for 12 months:\n\n1. First strike: a warning, and we explain what to change.\n1. Second strike: a warning and a limit for 7 days, for example no comments or messages.\n1. Third strike: a warning and a suspension for 30 days. You can still sign in, read, appeal and download your data, but can’t post, comment or message.\n1. After three strikes, the next breach closes the account. You may not open another one.\n\nA serious breach can skip steps.\n\nWe always tell you what we did, why, and whether an automatic tool was involved. You can ask us to look again within six months. Where possible, a different moderator decides. Sections 8 and 9 of the Terms have every detail."
+    }
+  ],
+  "legal_document_versions?version_label, language, title, published_at, legal_documents!inner(slug)": [
+    {
+      "version_label": "1.6",
+      "language": "en",
+      "title": "Terms of use",
+      "published_at": "2026-12-22T10:00:00+00:00",
+      "legal_documents": {
+        "slug": "terms"
+      }
+    },
+    {
+      "version_label": "1.6",
+      "language": "ro",
+      "title": "Terms of use",
+      "published_at": "2026-12-22T10:00:00+00:00",
+      "legal_documents": {
+        "slug": "terms"
+      }
+    },
+    {
+      "version_label": "1.6",
+      "language": "en",
+      "title": "Privacy notice",
+      "published_at": "2026-12-22T10:00:00+00:00",
+      "legal_documents": {
+        "slug": "privacy"
+      }
+    },
+    {
+      "version_label": "1.6",
+      "language": "ro",
+      "title": "Privacy notice",
+      "published_at": "2026-12-22T10:00:00+00:00",
+      "legal_documents": {
+        "slug": "privacy"
+      }
+    },
+    {
+      "version_label": "1.0",
+      "language": "en",
+      "title": "Community guidelines",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "guidelines"
+      }
+    },
+    {
+      "version_label": "1.0",
+      "language": "ro",
+      "title": "Community guidelines",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "guidelines"
+      }
+    },
+    {
+      "version_label": "1.0",
+      "language": "en",
+      "title": "Contact and company details",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "contact"
+      }
+    },
+    {
+      "version_label": "1.0",
+      "language": "ro",
+      "title": "Contact and company details",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "contact"
+      }
+    },
+    {
+      "version_label": "1.0",
+      "language": "en",
+      "title": "Accessibility statement",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "accessibility"
+      }
+    },
+    {
+      "version_label": "1.0",
+      "language": "ro",
+      "title": "Accessibility statement",
+      "published_at": "2026-12-12T09:00:00+00:00",
+      "legal_documents": {
+        "slug": "accessibility"
+      }
+    }
+  ],
+  "website_content {\"wanted_kind\":\"help_page\",\"wanted_language\":\"en\"}": [
+    {
+      "entry_key": "schedule-a-chapter",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Schedule a chapter",
+        "section": "Writing",
+        "body": "Pick a day and an hour, and the chapter goes out by itself.\n\n1. Open the chapter in Write.\n2. Tap **Publish**, then **Schedule**.\n3. Pick the day and the time.\n\n## Change the time\n\nOpen the chapter again and pick another time. Until then only the writer sees it.\n\nMore about this on [the rights page](/help/rights)."
+      }
+    },
+    {
+      "entry_key": "covers",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Make a cover",
+        "section": "Writing",
+        "body": "Pick a look."
+      }
+    },
+    {
+      "entry_key": "rights",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Who owns a story",
+        "section": "Writing",
+        "body": "The writer."
+      }
+    },
+    {
+      "entry_key": "text-size",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Change the text size",
+        "section": "Reading",
+        "body": "Open the text menu."
+      }
+    },
+    {
+      "entry_key": "report",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Report something",
+        "section": "Safety",
+        "body": "Open the menu."
+      }
+    }
+  ],
+  "website_content {\"wanted_kind\":\"help_page\",\"wanted_language\":\"ro\"}": [
+    {
+      "entry_key": "schedule-a-chapter",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Schedule a chapter",
+        "section": "Writing",
+        "body": "Pick a day and an hour, and the chapter goes out by itself.\n\n1. Open the chapter in Write.\n2. Tap **Publish**, then **Schedule**.\n3. Pick the day and the time.\n\n## Change the time\n\nOpen the chapter again and pick another time. Until then only the writer sees it.\n\nMore about this on [the rights page](/help/rights)."
+      }
+    },
+    {
+      "entry_key": "covers",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Make a cover",
+        "section": "Writing",
+        "body": "Pick a look."
+      }
+    },
+    {
+      "entry_key": "rights",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Who owns a story",
+        "section": "Writing",
+        "body": "The writer."
+      }
+    },
+    {
+      "entry_key": "text-size",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Change the text size",
+        "section": "Reading",
+        "body": "Open the text menu."
+      }
+    },
+    {
+      "entry_key": "report",
+      "language_code": "en",
+      "market_code": null,
+      "show_from": "2026-12-19T00:00:00+00:00",
+      "show_until": null,
+      "content": {
+        "title": "Report something",
+        "section": "Safety",
+        "body": "Open the menu."
+      }
+    }
+  ],
     "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "total": 5,
         "stories": [

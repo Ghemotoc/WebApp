@@ -28,7 +28,10 @@
     "staffBody": "Escreva com uma conta pessoal.",
     "waitlistBody": "Mandamos um e-mail quando houver uma vaga.",
     "suspendedTitle": "Conta suspensa",
-    "decision": "Ver a decisão"
+    "decision": "Ver a decisão",
+    "confirmBody": "Abra o link que enviamos para {{email}} e comece a escrever.",
+    "confirmAnswer": "Se este endereço ainda estiver aguardando, enviamos o link.",
+    "otherEmail": "Usar outro e-mail"
   },
   "compare": {
     "copy": "Copiar texto",

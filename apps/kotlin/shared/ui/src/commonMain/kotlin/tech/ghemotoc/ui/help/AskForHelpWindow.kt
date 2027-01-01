@@ -52,9 +52,10 @@ import tech.ghemotoc.ui.resources.support__new__subject
 import tech.ghemotoc.ui.resources.support__new__title
 import tech.ghemotoc.ui.resources.support__reply__missing
 
-/** The quiet button at the foot of a page of Help, with the window it opens. */
+/** The quiet button at the foot of a page of Help, with the window it opens. A visitor gets none. */
 @Composable
 internal fun AskForHelpButton() {
+    if (isVisitor()) return
     var isOpen by rememberSaveable { mutableStateOf(false) }
     ButtonGroup { QuietButton(stringResource(Res.string.support__list__write), onClick = { isOpen = true }) }
     if (isOpen) AskForHelpWindow(onClose = { isOpen = false })

@@ -6,9 +6,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import tech.ghemotoc.android.pictures.FixedSession
 import tech.ghemotoc.core.rules.AgeRule
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.JoinRules
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignUpConnection
@@ -40,6 +42,7 @@ class JoinFlowTest {
         "finish_social_sign_up" to """{"outcome":"ok"}""",
     )
     private var isFinished = false
+    private val waitingLink = GhemotocBackend.forTesting(FixedSession(isSignedIn = false), database).waitingLink
 
     /** Romania: from 13, with a parent's consent below 16. */
     private val rules = JoinRules(
@@ -69,6 +72,7 @@ class JoinFlowTest {
         language = "ro",
         now = { now },
         isFinishing = isFinishing,
+        waitingLink = waitingLink,
         onFinished = { isFinished = true },
     )
 
@@ -92,6 +96,17 @@ class JoinFlowTest {
         assertEquals(JoinStep.EmailSent("lia@example.com"), flow.shown.step)
         assertEquals(JoinForm(), flow.shown.form)
         assertTrue("sign up" in auth.made)
+    }
+
+    @Test
+    fun thePhoneRemembersWhereTheLinkWentUntilTheEmailChanges() {
+        val flow = flowWith()
+        flow.fill()
+        assertNull(waitingLink.link.value)
+        flow.submit()
+        assertEquals("l•••@example.com", waitingLink.link.value?.hiddenAddress)
+        flow.changeEmail()
+        assertNull(waitingLink.link.value)
     }
 
     @Test

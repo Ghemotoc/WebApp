@@ -1,9 +1,9 @@
 /**
- * The names of the icons that stand beside a topic or a row on the public pages (S1-E20-25).
+ * The names of the icons that stand beside a row on the public pages (S1-E20-25).
  *
  * The drawings are in src/components/icons/phosphor/placeDrawings.ts. landing_row_icon_problems() in
  * the database holds the same list, so a page can't be published with a name that draws nothing.
- * Who uses it: PlaceIcon, HelpTopicTiles and the landing pages' blocks with rows.
+ * Who uses it: PlaceIcon and the landing pages' blocks with rows.
  */
 export const placeIconNames = [
   'plant',

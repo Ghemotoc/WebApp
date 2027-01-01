@@ -955,6 +955,21 @@ object DeleteMyStoryRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function delete_my_team_message(). */
+object DeleteMyTeamMessageRpc {
+    /** The name to call it by. */
+    const val NAME = "delete_my_team_message"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_notification_id") val targetNotificationId: String,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
 /** The database function delete_reading_list(). */
 object DeleteReadingListRpc {
     /** The name to call it by. */
@@ -1262,6 +1277,7 @@ object ForumIndexRpc {
         @SerialName("accent") val accent: ForumAccent? = null,
         @SerialName("description") val description: String? = null,
         @SerialName("has_unread") val hasUnread: Boolean? = null,
+        @SerialName("icon") val icon: String? = null,
         @SerialName("id") val id: String? = null,
         @SerialName("is_pinned") val isPinned: Boolean? = null,
         @SerialName("latest_activity_at") val latestActivityAt: String? = null,
@@ -2272,6 +2288,21 @@ object MySupportTicketsRpc {
 
     /** Reads what it returns: List<Row>. */
     val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
+/** The database function my_team_message(). */
+object MyTeamMessageRpc {
+    /** The name to call it by. */
+    const val NAME = "my_team_message"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_notification_id") val targetNotificationId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function my_unread_notification_count(). */
@@ -4453,6 +4484,22 @@ object StoryIdeasRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function story_is_closed_in_app(). */
+object StoryIsClosedInAppRpc {
+    /** The name to call it by. */
+    const val NAME = "story_is_closed_in_app"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("chapter_code") val chapterCode: String? = null,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
 }
 
 /** The database function story_language_choices(). */

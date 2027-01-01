@@ -189,7 +189,6 @@
     <string name="discovery__featured__addToLibrary">Add to library</string>
     <string name="discovery__featured__inLibrary">In library</string>
     <string name="discovery__featured__addFailed">That didn’t save. Try again.</string>
-    <string name="discovery__featured__eyebrowPick">Featured this week · staff pick</string>
     <!-- %1 = position, %2 = count -->
     <string name="discovery__featured__position">%1$s of %2$s</string>
     <string name="discovery__featured__staffPick">Staff pick</string>

@@ -77,6 +77,17 @@ class SitePathTest {
     }
 
     @Test
+    fun `a message from the team opens in the app`() {
+        val message = AppRoute.TeamMessage("note-9")
+        assertEquals(message, routeForSitePath("/inbox?note=note-9"))
+        assertEquals(message, routeForSitePath("/inbox?note=note-9&from=email"))
+        assertEquals(message, AppRoute.fromKey(message.key))
+        assertEquals(AppRoute.Inbox, routeForSitePath("/inbox"))
+        assertEquals(AppRoute.Inbox, routeForSitePath("/inbox?note="))
+        assertNull(routeForSitePath("/inbox/old"))
+    }
+
+    @Test
     fun `the Inbox's screens come back after the phone closed the app`() {
         for (route in listOf(AppRoute.Inbox, AppRoute.MessageRequests, AppRoute.Chat("inkwolf"))) {
             assertEquals(route, AppRoute.fromKey(route.key))
@@ -111,6 +122,15 @@ class SitePathTest {
         assertEquals(AppRoute.Prompts(), routeForSitePath("/prompts"))
         assertEquals(AppRoute.Prompts("p-1"), routeForSitePath("/prompts#p-1"))
         for (route in listOf(AppRoute.Prompts(), AppRoute.Prompts("p-1"))) assertEquals(route, AppRoute.fromKey(route.key))
+    }
+
+    @Test
+    fun `the library of prompts and the names for characters open on the website`() {
+        val pages = listOf(
+            "/prompts/fantasy", "/prompts/fantasy/the-quiet-dragon-2", "/character-names", "/character-names/swedish/a/2",
+            "/character-last-names/romanian", "/ro/prompts", "/ro/prompts/fantasy", "/sv/character-names",
+        )
+        for (page in pages) assertNull(routeForSitePath(page), page)
     }
 
     @Test

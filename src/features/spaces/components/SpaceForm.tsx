@@ -14,6 +14,7 @@
  * "Save changes". What it calls: SpaceNameField, SpaceBannerChoice, SpaceRadioGroup.
  */
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { IconChoice } from '@/components/ui/IconChoice';
 import { Link } from 'react-router';
 
 import { ButtonRow } from '@/components/ui/ButtonRow';
@@ -198,6 +199,7 @@ function SpaceFormBoxes({
         heading={t('form.lookTitle')}
         hint={t('form.lookHint')}
       >
+        <IconChoice value={settings.icon} onChange={(icon) => change({ icon })} />
         <SpaceBannerChoice value={settings.banner} onChange={(banner) => change({ banner })} />
       </SettingsBox>
       {/* A class space has no choices: only the class reads and posts (spaces_class_is_private). */}

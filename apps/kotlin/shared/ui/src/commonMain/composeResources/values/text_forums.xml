@@ -11,10 +11,10 @@
     <!-- %1 = name -->
     <string name="forums__postedBy">by %1$s</string>
     <string name="forums__neverClose">Latest activity first. Threads never close on their own, so reply to old ones any time.</string>
-    <string name="forums__rules__title">Forum rules in short</string>
-    <string name="forums__rules__first">Comment on the writing, not the writer.</string>
-    <string name="forums__rules__second">Don’t message people who asked you not to.</string>
-    <string name="forums__rules__third">Every post has Report. A person reads every report.</string>
+    <string name="forums__rules__title">Forum rules</string>
+    <string name="forums__rules__first">Talk about the writing, not the writer.</string>
+    <string name="forums__rules__second">No means no, in messages too.</string>
+    <string name="forums__rules__third">See something wrong? Report it.</string>
     <string name="forums__rules__guidelines">Community guidelines</string>
     <string name="forums__forum__breadcrumb">Where you are</string>
     <string name="forums__forum__inside">Subforums</string>
@@ -245,7 +245,7 @@
     <string name="forums__unread__markFailed">Couldn’t mark as read. Try again.</string>
     <string name="forums__unread__newPosts">New posts</string>
     <string name="forums__newForYou__eyebrow">since the last visit</string>
-    <string name="forums__newForYou__heading">New for you</string>
+    <string name="forums__newForYou__heading">New since the last visit</string>
     <string name="forums__newForYou__note">Each link opens at the first unread post.</string>
     <string name="forums__newForYou__empty">You’re up to date.</string>
     <string name="forums__newForYou__loadFailed">Couldn’t load what’s new. Try again.</string>
@@ -474,6 +474,25 @@
         <item quantity="one">%1$s writer tried it</item>
         <item quantity="few">%1$s writers tried it</item>
         <item quantity="other">%1$s writers tried it</item>
+    </plurals>
+    <string name="forums__together__titleNone">Start the first conversation</string>
+    <string name="forums__together__titleSome">Start a conversation</string>
+    <string name="forums__together__hello__title">Say hello</string>
+    <string name="forums__together__hello__line">What do you write?</string>
+    <string name="forums__together__hello__button">Introduce yourself</string>
+    <string name="forums__together__swap__title">Swap a first chapter</string>
+    <string name="forums__together__swap__line">Read one, get one read.</string>
+    <string name="forums__together__swap__button">Offer a chapter</string>
+    <string name="forums__together__reading__title">What are you reading?</string>
+    <string name="forums__together__reading__line">Name the book. No spoilers!</string>
+    <string name="forums__together__reading__button">Name the book</string>
+    <string name="forums__together__noThreads">No conversations yet.</string>
+    <string name="forums__together__forums">Forums</string>
+    <!-- %1 = threads, %2 = forums -->
+    <plurals name="forums__together__counts">
+        <item quantity="one">%1$s thread in %2$s forums</item>
+        <item quantity="few">%1$s threads in %2$s forums</item>
+        <item quantity="other">%1$s threads in %2$s forums</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="forums__forumCount">

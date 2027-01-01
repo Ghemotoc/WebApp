@@ -2,7 +2,7 @@
  * useLandingClassicsCount: how many classics a visitor can open, for {{classicsCount}} in the
  * home page's copy ("4,475 classics, free and complete."; LANDING-FIX-1a).
  *
- * Who calls it: LandingStay on the home page. Landing pages read the count with the page itself
+ * Who calls it: LandingStay on the home page and the Classics page's ClassicsHero. Landing pages read the count with the page itself
  * (fetchPublicLandingPage), so they need no hook.
  * What it calls: fetchLandingClassicsCount() in api/landingPages.ts.
  */

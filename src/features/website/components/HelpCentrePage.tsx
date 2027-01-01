@@ -1,18 +1,18 @@
 /**
- * HelpCentrePage: /help, the help pages by section and the questions marked for Help (story
- * S1-E11-12 criteria 2, 8 and 9; the glass look in G5b, board Help).
+ * HelpCentrePage: /help, the help pages in six groups and the questions marked for Help (story
+ * S1-E11-12 criteria 2, 8 and 9; the look of S1-E20-04, board R3-HelpRows).
  *
- * Top to bottom, as on board J25 (NEWLOOK-12b): the shared lilac band (PageHeader,
- * S1-E20-01) with the title and the search field, the sections as Isabelline tiles, then Popular questions beside the
- * "Still stuck?" box with the Plans box under it. The search narrows the tiles and the
- * questions in the browser once the visitor presses Search or Enter (helpSearch; S1-E5-28, Robert,
+ * Top to bottom: the shared lilac band (PageHeader, S1-E20-01) with the title, the search field and
+ * the yellow note with three pages, the six groups with a row for each page, then Popular questions
+ * beside the "Still stuck?" box. The plans have a row of their own in "Start here". The search
+ * narrows the groups and the questions in the browser once the visitor presses Search or Enter (helpSearch; S1-E5-28, Robert,
  * 25 Dec 2026), and emptying the field brings every one back; a line read by screen readers says
  * how many match. The pages and questions are the published CMS content for the visitor's market
  * and language; the page's own title, labels and the "Still stuck?" links are interface text. One
  * h1, real headings, the content's `lang`. The questions carry FAQPage data for search engines.
  * Who shows it: the router for "/help". What it calls: useWebsiteContent for help pages and
- * questions, matchingHelpPages and matchingQuestions, HelpTopicTiles, QuestionList,
- * QuestionsStructuredData, HelpStillStuck and HelpPlansBox (the plans, Robert, 13 Dec 2026).
+ * questions, matchingHelpPages and matchingQuestions, HelpNote, HelpGroups, QuestionList,
+ * QuestionsStructuredData and HelpStillStuck.
  */
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,29 +27,41 @@ import { useSearchTitle } from '@/lib/useSearchTitle';
 import {
   helpPageContentSchema,
   questionContentSchema,
+  type HelpPageContent,
   type QuestionContent,
 } from '@/schemas/websiteContent';
 
 import { useWebsiteContent, type ParsedEntry } from '../hooks/useWebsiteContent';
+import { inHelpOrder, pagesInNote } from '../lib/helpOrder';
 import { matchingHelpPages, matchingQuestions } from '../lib/helpSearch';
 
-import { HelpPlansBox } from './HelpPlansBox';
+import { HelpGroups } from './HelpGroups';
+import { HelpNote } from './HelpNote';
 import { HelpStillStuck } from './HelpStillStuck';
-import { HelpTopicTiles } from './HelpTopicTiles';
 import { QuestionList } from './QuestionList';
 import { QuestionsStructuredData } from './QuestionsStructuredData';
 
+/** What the band needs. */
+interface HelpHeaderProps {
+  /** The live help pages; the band shows the three that staff put in the note. */
+  pages: ParsedEntry<HelpPageContent>[];
+  /** Called with the words to search for, or '' to bring the whole page back. */
+  onSearch: (words: string) => void;
+}
+
 /**
- * The lilac band with the title, the search field and Search (S1-E20-01, board R3-HelpRows). Its
- * place at the right is kept for the note with three help pages that staff pick (S1-E20-04).
+ * The lilac band with the title, the search field and Search, and the note at the right (S1-E20-01
+ * and S1-E20-04, board R3-HelpRows).
  *
+ * @param props.pages - the live help pages
  * @param props.onSearch - called with the words when the visitor presses Search or Enter, and with
  * '' as soon as the field is empty, so the whole page comes back
  * @returns the page header
  */
-function HelpHeader({ onSearch }: { onSearch: (words: string) => void }) {
+function HelpHeader({ pages, onSearch }: HelpHeaderProps) {
   const { t } = useTranslation();
   const [typed, setTyped] = useState('');
+  const notePages = pagesInNote(pages);
 
   /** Keeps what is typed; only an empty field changes the page before Search is pressed. */
   function handleTyping(words: string) {
@@ -64,7 +76,11 @@ function HelpHeader({ onSearch }: { onSearch: (words: string) => void }) {
   }
 
   return (
-    <PageHeader kind="band" title={t('website.help.heading')}>
+    <PageHeader
+      kind="band"
+      title={t('website.help.heading')}
+      card={notePages.length === 0 ? undefined : <HelpNote pages={notePages} />}
+    >
       {/* role="search" names the landmark; the search runs on this page, so the form is never sent
           anywhere. */}
       <form
@@ -124,7 +140,9 @@ export function HelpCentrePage() {
   const questions = useWebsiteContent('question', questionContentSchema);
   // A country's own legal section ("legal-your-country", MARKETS-1) shows under the privacy
   // notice and the terms, not in the Help list.
-  const helpPages = pages.entries.filter((page) => !page.entryKey.startsWith('legal-'));
+  const helpPages = inHelpOrder(
+    pages.entries.filter((page) => !page.entryKey.startsWith('legal-')),
+  );
   const helpQuestions = questions.entries.filter((entry) => entry.content.showOn !== 'home');
   // Step 1: narrow both lists to what matches the search (everything while it is blank).
   const shownPages = matchingHelpPages(helpPages, query);
@@ -136,7 +154,7 @@ export function HelpCentrePage() {
     <>
       {/* SEO-FIX-4: "Help · Accounts, writing, reading and safety · SiteName", as the server. */}
       <title>{searchTitle}</title>
-      <HelpHeader onSearch={setQuery} />
+      <HelpHeader pages={helpPages} onSearch={setQuery} />
       <PageContainer className="flex flex-col gap-12 pt-12 pb-16 lg:gap-14">
         {(pages.readFailed || questions.readFailed) && (
           <Notice tone="error">{t('website.readFailed')}</Notice>
@@ -153,13 +171,10 @@ export function HelpCentrePage() {
           <PagePlaceholder />
         ) : (
           <>
-            <HelpTopicTiles pages={shownPages} />
+            <HelpGroups pages={shownPages} />
             <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_400px]">
               <PopularQuestions questions={shownQuestions} />
-              <div className="flex min-w-0 flex-col gap-6">
-                <HelpStillStuck />
-                <HelpPlansBox />
-              </div>
+              <HelpStillStuck />
             </div>
           </>
         )}

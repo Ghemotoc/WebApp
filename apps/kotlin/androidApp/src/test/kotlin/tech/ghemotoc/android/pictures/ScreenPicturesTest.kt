@@ -175,6 +175,9 @@ class ScreenPicturesTest {
             ends.copy(name = "reader-end-ro-large", language = "ro", textSize = LARGEST_TEXT),
             ends.copy(name = "reader-end-night", device = Device.PhoneNight),
             Shot("reader-story-end", route = chapterOf("last")),
+            Shot("reader-next-book", route = chapterOf("choir-one")),
+            Shot("reader-next-book-night", route = chapterOf("choir-one"), device = Device.PhoneNight),
+            Shot("reader-next-book-large", route = chapterOf("choir-one"), isAtFoot = true, language = "fr", textSize = LARGEST_TEXT, device = Device.SmallPhone),
             Shot("reader-latest", route = chapterOf("latest")),
             translated,
             translated.copy(name = "window-read-in", taps = listOf("More options", "Read in")),
@@ -424,6 +427,7 @@ class ScreenPicturesTest {
         val chats = Shot("inbox-chats", route = AppRoute.Inbox, taps = listOf("Messages"))
         val requests = Shot("inbox-requests", route = AppRoute.MessageRequests)
         val chat = Shot("chat", route = AppRoute.Chat("inkwolf"))
+        val fromTheTeam = Shot("team-message", route = AppRoute.TeamMessage("note-team"))
         // An open menu is a window that the pictures don't show.
         return listOf(
             notes,
@@ -448,6 +452,12 @@ class ScreenPicturesTest {
             chat.copy(name = "chat-night", device = Device.PhoneNight),
             chat.copy(name = "chat-large", textSize = LARGEST_TEXT),
             chat.copy(name = "chat-delete", taps = listOf("More options", "Delete chat")),
+            fromTheTeam,
+            fromTheTeam.copy(name = "team-message-night", device = Device.PhoneNight),
+            fromTheTeam.copy(name = "team-message-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            fromTheTeam.copy(name = "team-message-tablet", device = Device.Tablet),
+            fromTheTeam.copy(name = "team-message-delete", taps = listOf("Delete message")),
+            fromTheTeam.copy(name = "team-message-gone", route = AppRoute.TeamMessage("note-gone")),
         ) + listOf("mircea.p", "poppy", "moth", "mira", "adult_writer", "nobody").map {
             Shot("chat-with-$it", route = AppRoute.Chat(it))
         }

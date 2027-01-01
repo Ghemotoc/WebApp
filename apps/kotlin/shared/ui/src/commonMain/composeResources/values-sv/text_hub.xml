@@ -350,7 +350,6 @@
         <item quantity="few">%1$s nya följare</item>
         <item quantity="other">%1$s nya följare</item>
     </plurals>
-    <string name="hub__hub__home__writing__eyebrow">Skriva</string>
     <!-- %1 = story, %2 = number -->
     <string name="hub__hub__home__writing__title">%1$s, kapitel %2$s</string>
     <!-- %1 = story, %2 = kindInSentence -->
