@@ -1,0 +1,24 @@
+{
+  "updatesOn": {
+    "0": "Updates on Sundays",
+    "1": "Updates on Mondays",
+    "2": "Updates on Tuesdays",
+    "3": "Updates on Wednesdays",
+    "4": "Updates on Thursdays",
+    "5": "Updates on Fridays",
+    "6": "Updates on Saturdays"
+  },
+  "show": "Show {{what}}",
+  "atlas": {
+    "heading": "From the Story Atlas",
+    "line": "{{name}} plans the story in Story Atlas and shares these parts with readers.",
+    "more": "{{value}} more",
+    "open": {
+      "characters": "Meet the characters",
+      "relationship_map": "Open the map",
+      "family_tree": "Open the family tree",
+      "bible": "See the world",
+      "timeline": "Open the timeline"
+    }
+  }
+}

@@ -2,11 +2,14 @@
  * KindBand: the box with five prompts of one kind on /prompts: stories, poems or plays (S1-E11-129).
  *
  * Wider windows show the heading and the cards in one grid, the heading in the first place. Under
- * 600 px the whole box folds into a row, and so does each prompt.
- * Who shows it: PromptLibraryPage. What it calls: PromptTile and PhoneFold.
+ * 600 px the whole box folds into a row, and so does each prompt. One icon for each kind shows at
+ * once which box is for whom (S1-E20-25, chosen by DESIGN on 1 Jan 2027).
+ * Who shows it: PromptLibraryPage. What it calls: PromptTile, PhoneFold and PhosphorIcon.
  */
 import { Link } from 'react-router';
 
+import { PhosphorIcon } from '@/components/icons/PhosphorIcon';
+import { promptsDrawings } from '@/components/icons/phosphor/promptsDrawings';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { PhoneFold } from '@/components/ui/PhoneFold';
 import { useIsPhoneWidth } from '@/components/ui/useIsPhoneWidth';
@@ -26,6 +29,20 @@ interface KindBandProps {
   prompts: LibraryPrompt[];
   /** On a phone, whether the box starts open; the first one does. */
   startsOpen: boolean;
+}
+
+/**
+ * The icon of a kind of writing, on a white tile. It says nothing to a screen reader, because the
+ * heading says it.
+ *
+ * @returns the tile
+ */
+function KindPicture({ kind }: { kind: WritingKind }) {
+  return (
+    <span className="grid size-9 flex-none place-items-center rounded-field bg-surface-inner text-ink min-[600px]:size-14">
+      <PhosphorIcon drawing={promptsDrawings[kind]} size={24} />
+    </span>
+  );
 }
 
 /**
@@ -70,6 +87,7 @@ export function KindBand({ kind, prompts, startsOpen }: KindBandProps) {
       <PhoneFold
         level={2}
         heading={heading}
+        picture={<KindPicture kind={kind} />}
         startsOpen={startsOpen}
         className={cn('rounded-card px-4 py-1', kindTints[kind])}
       >
@@ -86,9 +104,10 @@ export function KindBand({ kind, prompts, startsOpen }: KindBandProps) {
       className={cn('grid grid-cols-2 gap-4 rounded-card p-10 lg:grid-cols-3', kindTints[kind])}
     >
       <div className="col-span-full min-w-0 lg:col-span-1 lg:pt-6 lg:pr-4">
+        <KindPicture kind={kind} />
         <h2
           id={`prompts-${kind}`}
-          className="m-0 type-title wrap-break-word text-on-card"
+          className="m-0 mt-3 type-title wrap-break-word text-on-card"
         >
           {heading}
         </h2>

@@ -1,0 +1,24 @@
+{
+  "updatesOn": {
+    "0": "Atualizada aos domingos",
+    "1": "Atualizada às segundas",
+    "2": "Atualizada às terças",
+    "3": "Atualizada às quartas",
+    "4": "Atualizada às quintas",
+    "5": "Atualizada às sextas",
+    "6": "Atualizada aos sábados"
+  },
+  "show": "Mostrar {{what}}",
+  "atlas": {
+    "heading": "Do Story Atlas",
+    "line": "{{name}} prepara a história no Story Atlas e partilha estas partes.",
+    "more": "mais {{value}}",
+    "open": {
+      "characters": "Conhecer as personagens",
+      "relationship_map": "Abrir o mapa",
+      "family_tree": "Abrir a árvore",
+      "bible": "Ver o mundo",
+      "timeline": "Abrir a linha do tempo"
+    }
+  }
+}

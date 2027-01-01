@@ -1,0 +1,24 @@
+{
+  "updatesOn": {
+    "0": "Mise à jour le dimanche",
+    "1": "Mise à jour le lundi",
+    "2": "Mise à jour le mardi",
+    "3": "Mise à jour le mercredi",
+    "4": "Mise à jour le jeudi",
+    "5": "Mise à jour le vendredi",
+    "6": "Mise à jour le samedi"
+  },
+  "show": "Afficher {{what}}",
+  "atlas": {
+    "heading": "Dans le Story Atlas",
+    "line": "{{name}} prépare l’histoire dans Story Atlas et en partage ces parties.",
+    "more": "{{value}} autres",
+    "open": {
+      "characters": "Découvrir les personnages",
+      "relationship_map": "Ouvrir la carte",
+      "family_tree": "Ouvrir l’arbre",
+      "bible": "Découvrir l’univers",
+      "timeline": "Ouvrir la chronologie"
+    }
+  }
+}

@@ -104,10 +104,12 @@ function WriterCard({ writer }: { writer: RisingWriter }) {
  * @returns the section or null
  */
 export function RisingWritersCards() {
-  const { t } = useDiscoveryTranslation();
+  const { t, i18n } = useDiscoveryTranslation();
   const headingId = useId();
   const { writers } = useRisingWriters();
   if (writers.length === 0) return null;
+  // The number the way the page's language writes it: "View 1,200", "1.200 ansehen".
+  const writtenCount = new Intl.NumberFormat(i18n.language).format(writers.length);
   return (
     <section aria-labelledby={headingId}>
       <div className="mb-4 flex items-center justify-between gap-4">
@@ -119,7 +121,7 @@ export function RisingWritersCards() {
           className="whitespace-nowrap type-label font-semibold text-link underline underline-offset-[3px]"
         >
           {/* "View 18": how many writers are rising; it opens the list of their stories. */}
-          {t('shelf.viewCount', { ns: 'common', count: writers.length })}
+          {t('shelf.viewCount', { ns: 'common', count: writtenCount })}
           <span className="sr-only"> {t('risingWriters.title')}</span>
         </Link>
       </div>

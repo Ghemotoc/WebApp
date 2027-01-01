@@ -1,6 +1,6 @@
 /**
- * SeriesAtGlance: the series page's left column (NEWLOOK-5b; board B20 `.srows .left`), the same
- * column as the story page's StoryAtGlance: the numbers as a label and value list (Books,
+ * SeriesAtGlance: the series page's left column (NEWLOOK-5b; board B20 `.srows .left`): the
+ * numbers as a label and value list (Books,
  * Chapters), then three small links, Share in the link colour and Report and Block in the meta
  * colour.
  *

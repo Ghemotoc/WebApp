@@ -1,21 +1,25 @@
 /**
- * StoryChapterList: the chapters on the story page (story S1-E3-03; redrawn to board B01 in
- * NEWLOOK-5a, the aside of `.scols`).
+ * StoryChapterList: the chapters on the story page (story S1-E3-03; redrawn to board R8-StoryPage
+ * in S1-E20-13).
  *
- * A heading row, "Chapters" with "View 15" at its right (it opens every folded row), a meta line
+ * The heading "Chapters", a meta line
  * only when there is something to say about what comes ("4 of 6 in English" while a later
  * language edition is behind, TRANSLATE-1b; "Next chapter Thursday", CALM-6), then one row per
  * chapter (StoryChapterRow): the number, the title and, on the right, a tick for a chapter read,
- * how far in for the reader's chapter, or "New". Long stories fold to the first two and the last
- * three chapters, with one fold row between ("Chapters 3 to 12 · Read · Show 10";
- * lib/chapterFolding.ts); the reader's own chapter always stays in sight. Readers see only
+ * how far in for the reader's chapter, or "New". A long list folds (lib/chapterFolding.ts): a
+ * reader with a place sees the first two and the last three chapters, with one fold row between
+ * ("Chapters 3 to 12 · Read · Show 10"), and their own chapter always stays in sight; anyone else
+ * sees the first eight and the button "Show 21 chapters" under them. Open, the button under the
+ * list says "Show fewer chapters". Every chapter's link stays in the page while it is folded, for
+ * search engines and for the browser's own search. Readers see only
  * published chapters; the owner's preview also lists drafts and scheduled chapters, in words.
- * Who uses it: StoryPage. What it calls: useStoryLibraryState → story_library_state(), the same
+ * Who uses it: StoryChapters. What it calls: useStoryLibraryState → story_library_state(), the same
  * place "Continue chapter n" uses.
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Button } from '@/components/ui/Button';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import type { StoryPlace } from '@/features/library/api/library';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
@@ -28,6 +32,7 @@ import type { StoryPageChapter } from '../api/storyPage';
 import { chapterFolds, type ChapterFold } from '../lib/chapterFolding';
 import { nextChapterText } from '../lib/chapterPlace';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
+import { useStoryPageTranslation } from '../registerStoryPageTranslations';
 
 import { ChapterFoldRow, StoryChapterRow, type ChapterRowState } from './StoryChapterRow';
 
@@ -102,54 +107,87 @@ function foldStartingAt(folds: ChapterFold[], index: number): ChapterFold | unde
   return folds.find((fold) => fold.fromIndex === index);
 }
 
-/**
- * The heading row (kit `.h2row`): "Chapters", and "View 15" opening the folded rows (or "Show
- * fewer chapters" closing them again).
- *
- * @returns the row
- */
-function ChapterListHeading(props: {
-  chapterCount: number;
-  unit: ChapterUnit;
+/** The list's id, which its buttons name as what they open. */
+const LIST_ID = 'story-chapter-rows';
+
+/** The folding of one list: what is hidden, and how it opens and closes. */
+interface ChapterFolding {
+  /** What is hidden now; empty while the list is open. */
+  folds: ChapterFold[];
+  /** True when the list is long enough to fold. */
   hasFolds: boolean;
+  /** True for a reader with a place, whose folds have a row of their own in the list. */
+  hasFoldRow: boolean;
   isOpen: boolean;
-  onToggle: () => void;
-}) {
-  const { t } = useTranslation('reading');
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <h2 id="story-chapters-heading" className="m-0 type-h2 text-ink-heading">
-        {t('storyPage.chaptersHeading', unitContext(props.unit))}
-      </h2>
-      {props.hasFolds && (
-        <button
-          type="button"
-          aria-expanded={props.isOpen}
-          aria-controls="story-chapter-rows"
-          onClick={props.onToggle}
-          className="hit-target type-meta font-semibold text-link underline underline-offset-[3px]"
-        >
-          {props.isOpen
-            ? t('storyPage.showFewerChapters')
-            : t('storyPage.viewChapters', { value: props.chapterCount })}
-        </button>
-      )}
-    </div>
-  );
+  /** Opens or closes the whole list. */
+  toggle: () => void;
+  /** Opens the list from a fold row and moves the focus to the first chapter that appears. */
+  openAt: (index: number) => void;
+  listRef: RefObject<HTMLOListElement | null>;
 }
 
 /**
- * What folds while the list is closed, whether anything can fold at all, and the open state.
+ * Keeps the list's folds and its open state.
  *
- * @returns the folds, hasFolds, isOpen and the setter
+ * @param chapters - the listed chapters
+ * @param place - the reader's place, or null
+ * @returns the folding
  */
-function useChapterFolds(chapters: StoryPageChapter[], place: StoryPlace | null) {
+function useChapterFolds(chapters: StoryPageChapter[], place: StoryPlace | null): ChapterFolding {
   const [isOpen, setIsOpen] = useState(false);
+  const [openedAt, setOpenedAt] = useState<number | null>(null);
+  const listRef = useRef<HTMLOListElement>(null);
   const codes = chapters.map((chapter) => chapter.code);
-  // The toggle shows whenever the story is long enough to fold, wherever the reader is.
-  const hasFolds = chapterFolds(codes, null).length > 0;
-  const folds = isOpen ? [] : chapterFolds(codes, place?.chapterCode ?? null);
-  return { folds, hasFolds, isOpen, setIsOpen };
+  const closedFolds = chapterFolds(codes, place?.chapterCode ?? null);
+  // The fold row goes away when it is pressed, so the focus moves on to the chapter in its place
+  // (WCAG 2.2, 2.4.3); otherwise a keyboard would start again at the top of the page.
+  useEffect(() => {
+    if (openedAt === null) return;
+    listRef.current?.children[openedAt]?.querySelector('a')?.focus();
+  }, [openedAt]);
+  return {
+    folds: isOpen ? [] : closedFolds,
+    hasFolds: closedFolds.length > 0,
+    hasFoldRow: place !== null && codes.includes(place.chapterCode),
+    isOpen,
+    toggle: () => {
+      setIsOpen((wasOpen) => !wasOpen);
+      setOpenedAt(null);
+    },
+    openAt: (index) => {
+      setIsOpen(true);
+      setOpenedAt(index);
+    },
+    listRef,
+  };
+}
+
+/**
+ * The button under the list: "Show 21 chapters" for a reader without a place, and "Show fewer
+ * chapters" once the list is open. A reader with a place opens the list at its fold row instead.
+ *
+ * @returns the button, or nothing while the fold row is there
+ */
+function ListToggle(props: { chapterCount: number; unit: ChapterUnit; folding: ChapterFolding }) {
+  const { chapterCount, unit, folding } = props;
+  const { t } = useTranslation('reading');
+  const { t: pageText } = useStoryPageTranslation();
+  if (folding.hasFoldRow && !folding.isOpen) return null;
+  const countKey = unit === 'poem' ? 'storyPage.poemCountFact' : 'storyPage.chapterCount';
+  return (
+    <div className="pt-4">
+      <Button
+        variant="secondary"
+        aria-expanded={folding.isOpen}
+        aria-controls={LIST_ID}
+        onClick={folding.toggle}
+      >
+        {folding.isOpen
+          ? t('storyPage.showFewerChapters')
+          : pageText('show', { what: t(countKey, { count: chapterCount }) })}
+      </Button>
+    </div>
+  );
 }
 
 /**
@@ -177,47 +215,72 @@ export function StoryChapterList({
   // Step 1: the reader's latest place in the story; null signed out or before they read.
   const place = useStoryLibraryState(storySlug).state?.place ?? null;
   const headingFacts = useHeadingFacts(edition, nextChapter);
-  // Step 2: what folds while the list is closed, and where each row stands.
-  const { folds, hasFolds, isOpen, setIsOpen } = useChapterFolds(chapters, place);
-  const states = rowStates(chapters, place);
-  const currentCode = currentChapterCode(chapters, place);
-  const originalLanguage = edition?.facts.originalLanguage ?? null;
+  // Step 2: what folds while the list is closed.
+  const folding = useChapterFolds(chapters, place);
   return (
     <section aria-labelledby="story-chapters-heading" className="flex flex-col gap-1">
-      <ChapterListHeading
-        chapterCount={chapters.length}
-        unit={unit}
-        hasFolds={hasFolds}
-        isOpen={isOpen}
-        onToggle={() => setIsOpen((wasOpen) => !wasOpen)}
-      />
+      <h2 id="story-chapters-heading" className="m-0 type-h2 text-ink-heading">
+        {t('storyPage.chaptersHeading', unitContext(unit))}
+      </h2>
       <MetaLine facts={headingFacts} />
       {chapters.length === 0 && isOwner && (
         <p className="m-0 type-body text-ink-muted">{t('storyPage.noChaptersOwner')}</p>
       )}
-      {/* Step 3: the rows; a folded row stays in the page (hidden) so the list keeps its order. */}
-      <ol id="story-chapter-rows" className="m-0 list-none p-0">
-        {chapters.map((chapter, index) => (
-          <ChapterWithFold
-            key={chapter.code}
-            fold={foldStartingAt(folds, index)}
-            chapters={chapters}
-            states={states}
-            onOpen={() => setIsOpen(true)}
-            unit={unit}
-            row={{
-              chapter,
-              storySlug,
-              place,
-              state: states[index] ?? 'unread',
-              isCurrent: chapter.code === currentCode,
-              originalLanguage,
-              isFolded: folds.some((each) => index >= each.fromIndex && index <= each.toIndex),
-            }}
-          />
-        ))}
-      </ol>
+      {/* Step 3: the rows, and the button under them. */}
+      <ChapterRows
+        chapters={chapters}
+        storySlug={storySlug}
+        place={place}
+        edition={edition}
+        folding={folding}
+        unit={unit}
+      />
+      {folding.hasFolds && (
+        <ListToggle chapterCount={chapters.length} unit={unit} folding={folding} />
+      )}
     </section>
+  );
+}
+
+/**
+ * The rows. A folded row stays in the page (hidden), so the list keeps its order.
+ *
+ * @returns the list
+ */
+function ChapterRows(props: {
+  chapters: StoryPageChapter[];
+  storySlug: string;
+  place: StoryPlace | null;
+  edition: ChapterListEdition | null;
+  folding: ChapterFolding;
+  unit: ChapterUnit;
+}) {
+  const { chapters, storySlug, place, edition, folding, unit } = props;
+  const { folds, hasFoldRow, listRef, openAt } = folding;
+  const states = rowStates(chapters, place);
+  const currentCode = currentChapterCode(chapters, place);
+  return (
+    <ol id={LIST_ID} ref={listRef} className="m-0 list-none p-0">
+      {chapters.map((chapter, index) => (
+        <ChapterWithFold
+          key={chapter.code}
+          fold={hasFoldRow ? foldStartingAt(folds, index) : undefined}
+          chapters={chapters}
+          states={states}
+          onOpen={() => openAt(index)}
+          unit={unit}
+          row={{
+            chapter,
+            storySlug,
+            place,
+            state: states[index] ?? 'unread',
+            isCurrent: chapter.code === currentCode,
+            originalLanguage: edition?.facts.originalLanguage ?? null,
+            isFolded: folds.some((each) => index >= each.fromIndex && index <= each.toIndex),
+          }}
+        />
+      ))}
+    </ol>
   );
 }
 

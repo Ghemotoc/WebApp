@@ -1,13 +1,18 @@
 /**
  * chapterFolding: which rows of a story's chapter list fold away until the reader opens them
- * (CALM-9; redrawn for board B01 in NEWLOOK-5a).
+ * (CALM-9; NEWLOOK-5a; two kinds of fold since S1-E20-13, board R8-StoryPage).
  *
- * Board B01 lists the first two chapters, one fold row ("Chapters 3 to 12 · Read · Show 10") and
- * the last three, at every width. The reader's own chapter (where "Continue chapter n" leads)
- * always stays in sight, so a fold can split in two around it. A run of one chapter never folds:
- * a "Show 1" row would take as much room as the chapter itself.
+ * A reader with a place sees the first two chapters, one fold row ("Chapters 3 to 12 · Read ·
+ * Show 10") and the last three. Their own chapter (where "Continue chapter n" leads) always stays
+ * in sight, so a fold can split in two around it.
+ * Anyone else, a new reader or a visitor, sees the first eight chapters, and the rest folds away
+ * behind one button under the list ("Show 21 chapters").
+ * A run of one chapter never folds: its button would take as much room as the chapter itself.
  * Who calls it: StoryChapterList. What it calls: nothing; tested in chapterFolding.test.ts.
  */
+
+/** How many chapters a reader without a place sees before the button. */
+const CHAPTERS_SHOWN_TO_NEW_READERS = 8;
 
 /** How many chapters stay in sight at the top of the list (board B01: 1 and 2). */
 const CHAPTERS_KEPT_FIRST = 2;
@@ -25,15 +30,26 @@ export interface ChapterFold {
 }
 
 /**
- * The positions that always show: the first two, the last three and the reader's place.
+ * The positions that always show a reader with a place: the first two, the last three and theirs.
  *
  * @param count - how many chapters the list has
- * @param placeIndex - the reader's chapter's position, or -1 when they have none here
+ * @param placeIndex - the reader's chapter's position, never -1
  * @returns a check for one position
  */
 function keptPositions(count: number, placeIndex: number): (index: number) => boolean {
   return (index) =>
     index < CHAPTERS_KEPT_FIRST || index >= count - CHAPTERS_KEPT_LAST || index === placeIndex;
+}
+
+/**
+ * The one fold of a reader without a place: everything after the first eight.
+ *
+ * @param count - how many chapters the list has
+ * @returns the fold, or none when it would hide a single chapter
+ */
+function foldAfterTheFirst(count: number): ChapterFold[] {
+  if (count - CHAPTERS_SHOWN_TO_NEW_READERS < SMALLEST_FOLD) return [];
+  return [{ fromIndex: CHAPTERS_SHOWN_TO_NEW_READERS, toIndex: count - 1 }];
 }
 
 /**
@@ -44,7 +60,9 @@ function keptPositions(count: number, placeIndex: number): (index: number) => bo
  * @returns every run of two or more hidden chapters; empty when the list is short
  */
 export function chapterFolds(chapterCodes: string[], placeCode: string | null): ChapterFold[] {
-  const isKept = keptPositions(chapterCodes.length, chapterCodes.indexOf(placeCode ?? ''));
+  const placeIndex = chapterCodes.indexOf(placeCode ?? '');
+  if (placeIndex < 0) return foldAfterTheFirst(chapterCodes.length);
+  const isKept = keptPositions(chapterCodes.length, placeIndex);
   const folds: ChapterFold[] = [];
   let runStart: number | null = null;
   // Step 1: walk the list one past its end, so a run that reaches the end still closes.

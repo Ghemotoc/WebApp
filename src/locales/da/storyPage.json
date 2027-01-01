@@ -1,0 +1,24 @@
+{
+  "updatesOn": {
+    "0": "Opdateres om søndagen",
+    "1": "Opdateres om mandagen",
+    "2": "Opdateres om tirsdagen",
+    "3": "Opdateres om onsdagen",
+    "4": "Opdateres om torsdagen",
+    "5": "Opdateres om fredagen",
+    "6": "Opdateres om lørdagen"
+  },
+  "show": "Vis {{what}}",
+  "atlas": {
+    "heading": "Fra Story Atlas",
+    "line": "{{name}} planlægger fortællingen i Story Atlas og deler disse dele med læserne.",
+    "more": "{{value}} mere",
+    "open": {
+      "characters": "Mød karaktererne",
+      "relationship_map": "Åbn kortet",
+      "family_tree": "Åbn stamtræet",
+      "bible": "Se verdenen",
+      "timeline": "Åbn tidslinjen"
+    }
+  }
+}

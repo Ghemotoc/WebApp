@@ -30,7 +30,7 @@ export function StoryLikeButton({ storySlug }: { storySlug: string }) {
   if (like.state === null) return null;
   const isLiked = like.state.liked;
   return (
-    <span className="inline-flex flex-col items-start gap-2">
+    <span className="inline-flex flex-col items-stretch gap-2">
       <button
         type="button"
         aria-pressed={isLiked}

@@ -5,7 +5,7 @@
  * A row is the chapter's number in the meta type, its title (a link to the reader once it is
  * published) with its words under it in the 13/18 meta type ("2,140 words"; V85, Robert,
  * 12 Dec 2026, board B01's `.chl small`), and on the right what the reader needs to know: a tick
- * for a chapter read, how far in for the chapter they stopped in, "New" for one out this week,
+ * and "Read" for a chapter read, how far in for the chapter they stopped in, "New" for one out this week,
  * "Draft" or "Scheduled" in the owner's preview and "<language> only for now" for a chapter not
  * translated yet. The chapter to
  * read next sits on the hero fill (`.cur`). A fold row says "Chapters 3 to 12", "Read" under it
@@ -130,7 +130,7 @@ function ChapterRowEnd(props: {
       {state === 'read' && (
         <>
           <CheckIcon size={16} aria-hidden="true" />
-          <span className="sr-only">{t('storyPage.chapterRead')}</span>
+          {t('storyPage.chapterRead')}
         </>
       )}
       {state === 'place' && percent !== null && t('storyPage.placePercent', { percent })}

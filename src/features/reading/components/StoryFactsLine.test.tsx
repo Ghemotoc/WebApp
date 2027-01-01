@@ -1,8 +1,8 @@
 /**
- * Tests for the story page's line of facts and its numbers (S1-E20-02, board R4-SmallNumbers):
- * a reader never sees a zero, and the writer sees the exact totals.
+ * Tests for the story page's two lines of facts (S1-E20-02, board R4-SmallNumbers; S1-E20-13,
+ * board R8-StoryPage): a reader never sees a zero, and the writer sees the exact totals.
  *
- * Who runs it: `npm test`. What it calls: StoryFactsLine and StoryAtGlance.
+ * Who runs it: `npm test`. What it calls: StoryFactsLine.
  */
 import { screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -12,7 +12,6 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { StoryPageData } from '../api/storyPage';
 
-import { StoryAtGlance } from './StoryAtGlance';
 import { StoryFactsLine } from './StoryFactsLine';
 
 const missing = vi.hoisted(() => ({ parts: [] as string[] }));
@@ -58,82 +57,94 @@ function draw(part: React.ReactElement) {
   renderWithProviders(<MemoryRouter>{part}</MemoryRouter>, 'en');
 }
 
-/** The words of each fact, in order, without the rating's "i". */
-function facts(): string[] {
-  const list = screen.getByRole('list', { name: 'About this story' });
-  return within(list)
+/**
+ * The words of each fact in one of the two lines, in order, without the rating's "i".
+ *
+ * @param name - the line's name for a screen reader
+ * @returns the words
+ */
+function factsIn(name: 'About this story' | 'Story numbers'): string[] {
+  return within(screen.getByRole('list', { name }))
     .getAllByRole('listitem')
     .map((item) => item.firstChild?.textContent ?? '');
 }
 
-describe('the line of facts under the writer', () => {
-  it('says what the story is, how long it is and who keeps it', () => {
+/** Three Fridays in a row, at noon in Romania. */
+const fridays = ['2026-12-04', '2026-12-11', '2026-12-18'].map((day) => ({
+  ...chapter(1000),
+  publishedAt: `${day}T10:00:00Z`,
+}));
+
+describe('the two lines of facts under the writer', () => {
+  it('say what the story is, then how long it is and how many found it', () => {
     draw(
       <StoryFactsLine
         story={storyWith({ stats: { reads: 9, likes: 2, comments: 0, libraries: 1021 } })}
       />,
     );
-    expect(facts()).toEqual([
-      'Plays',
-      'Ongoing',
+    expect(factsIn('About this story')).toEqual(['Plays', 'Ongoing', 'Everyone']);
+    expect(factsIn('Story numbers')).toEqual([
       '2 chapters',
       '2,000 words',
-      'Everyone',
+      '9 reads',
+      '2 likes',
       'In 1,021 libraries',
     ]);
   });
 
-  it('says "1 library" for one reader and nothing for none', () => {
+  it('name the weekday the chapters come out on', () => {
+    draw(<StoryFactsLine story={storyWith({ chapters: fridays })} />);
+    expect(factsIn('About this story')).toEqual([
+      'Plays',
+      'Ongoing',
+      'Updates on Fridays',
+      'Everyone',
+    ]);
+  });
+
+  it('say when the last chapter came out where no weekday repeats', () => {
+    draw(<StoryFactsLine story={storyWith({ lastChapterPublishedAt: '2026-12-18T10:00:00Z' })} />);
+    expect(factsIn('About this story')[2]).toMatch(/^Updated .*18/);
+  });
+
+  it('say "1 library" for one reader', () => {
     draw(
       <StoryFactsLine
         story={storyWith({ stats: { reads: 0, likes: 0, comments: 0, libraries: 1 } })}
       />,
     );
-    expect(facts()).toContain('In 1 library');
+    expect(factsIn('Story numbers')).toContain('In 1 library');
   });
 
-  it('leaves out every count that is zero', () => {
+  it('leave out every count that is zero, and the whole second line with no count', () => {
     draw(<StoryFactsLine story={storyWith({ chapters: [] })} />);
-    expect(facts()).toEqual(['Plays', 'Ongoing', 'Everyone']);
+    expect(factsIn('About this story')).toEqual(['Plays', 'Ongoing', 'Everyone']);
+    expect(screen.queryByRole('list', { name: 'Story numbers' })).not.toBeInTheDocument();
   });
 
-  it('counts poems in a poetry story', () => {
+  it('show the writer the exact reads and likes, zero included', () => {
+    draw(<StoryFactsLine story={storyWith({ isOwner: true })} />);
+    expect(factsIn('Story numbers')).toEqual(['2 chapters', '2,000 words', '0 reads', '0 likes']);
+  });
+
+  it('count poems in a poetry story', () => {
     draw(<StoryFactsLine story={storyWith({ categorySlug: 'poetry' })} />);
-    expect(facts()).toContain('2 poems');
+    expect(factsIn('Story numbers')).toContain('2 poems');
   });
 
-  it('counts the parts of a classic that is not whole', () => {
+  it('count the parts of a classic that is not whole, and give it no update day', () => {
     missing.parts = ['three'];
     const classicAuthor = { sourceTitle: 'Hamlet', sourceUrl: '', anthemKind: null };
     draw(
       <StoryFactsLine
-        story={storyWith({ writer: { displayName: 'A', handle: 'a', classicAuthor } })}
+        story={storyWith({
+          lastChapterPublishedAt: '2026-12-18T10:00:00Z',
+          writer: { displayName: 'A', handle: 'a', classicAuthor },
+        })}
       />,
     );
     missing.parts = [];
-    expect(facts().slice(1, 3)).toEqual(['Classic', '2 of 3 parts']);
-  });
-});
-
-describe('the numbers under the cover', () => {
-  it('are not drawn for a reader while they are zero', () => {
-    draw(<StoryAtGlance story={storyWith()} />);
-    expect(screen.queryByRole('group', { name: 'Story numbers' })).not.toBeInTheDocument();
-  });
-
-  it('show a reader only the totals that exist', () => {
-    draw(
-      <StoryAtGlance
-        story={storyWith({ stats: { reads: 1, likes: 0, comments: 0, libraries: 0 } })}
-      />,
-    );
-    expect(screen.getByText('Reads')).toBeInTheDocument();
-    expect(screen.queryByText('Likes')).not.toBeInTheDocument();
-  });
-
-  it('show the writer the exact totals, zero included', () => {
-    draw(<StoryAtGlance story={storyWith({ isOwner: true })} />);
-    expect(screen.getByText('Reads').nextSibling).toHaveTextContent('0');
-    expect(screen.getByText('Likes').nextSibling).toHaveTextContent('0');
+    expect(factsIn('About this story')).toEqual(['Plays', 'Classic', 'Everyone']);
+    expect(factsIn('Story numbers')[0]).toBe('2 of 3 parts');
   });
 });
