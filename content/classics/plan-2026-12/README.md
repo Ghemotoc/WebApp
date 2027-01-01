@@ -63,7 +63,15 @@ and TAGS2.
   8 books and 4 title rows held back from decbatchrepairs. Its builders are build_batchplays, build_batchgapchapters,
   build_batchletterheads, build_batchpoemcuts, build_batchpartnames and build_decbatchtitles.
 
+## decbatchrepairsc: the checked part two
+
+- `works-decbatchrepairsc` is what loads of part two: the 46 rows of decbatchrepairsb that Quinn read (commit
+  0d94bcd0f), byte for byte, without the whole rows of Equiano and A Modern Mephistopheles (they go with the
+  headings), plus the Little Saint Elizabeth title row held back from decbatchrepairs (twin check dc345d1d4).
+
 ## Packs that must not load
+
+- `works-decbatchrepairsb`: replaced by works-decbatchrepairsc.
 
 - `works-decrecutlettersc`: built from rows without the loaded patches, so it would undo them. Its books are in
   `works-decbatchrepairs`, built from the live state (1 Jan 2027).
