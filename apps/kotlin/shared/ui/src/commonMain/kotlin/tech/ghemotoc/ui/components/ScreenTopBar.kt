@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.AppleBarTitle
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -102,6 +103,14 @@ internal fun BandTopBar(color: Color, buttons: @Composable RowScope.() -> Unit) 
     StatusBarStrip(color)
     ScreenTopBar(background = color, buttons = buttons)
 }
+
+/**
+ * The room over the first thing in a colored head. Under [BandTopBar] the color starts at the top of the
+ * screen, so the bar is that room. Apple's bar has no color of ours: the head begins under it, and
+ * without this a cover would touch its edge.
+ */
+@Composable
+fun headTop(): Dp = if (LocalAppleBar.current == null) GhemotocSpace.none else GhemotocSpace.headFoot
 
 /** Android's Back; on iPhone Apple's bar has it. */
 @Composable
