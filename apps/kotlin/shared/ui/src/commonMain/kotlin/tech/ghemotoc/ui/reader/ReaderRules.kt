@@ -63,6 +63,12 @@ private fun weightOf(part: ChapterPart): Int = when (part) {
     ChapterPart.SceneBreak, is ChapterPart.Picture, is ChapterPart.Card -> CHARACTERS_WITHOUT_WORDS
 }
 
+/** Words a reader gets through in a minute, as get_chapter() and the website count them (chapterEndLine.ts). */
+private const val WORDS_PER_MINUTE = 200.0
+
+/** The minutes a chapter of [words] words takes, at least 1. */
+fun minutesForWords(words: Int): Int = ceil(words / WORDS_PER_MINUTE).toInt().coerceAtLeast(1)
+
 /** The minutes left at [percent], at least 1; null once the chapter is read. */
 fun minutesLeft(minutesToRead: Int, percent: Double): Int? {
     if (percent >= FULLY_READ) return null

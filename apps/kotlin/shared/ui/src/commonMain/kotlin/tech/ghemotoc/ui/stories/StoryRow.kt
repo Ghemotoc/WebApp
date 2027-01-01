@@ -28,7 +28,7 @@ fun metaLine(vararg facts: String?): String = facts.filterNot { it.isNullOrBlank
 /** Words that stay on one line together, such as "All ages": the spaces between them don't break. */
 fun String.keptTogether(): String = replace(' ', NO_BREAK_SPACE)
 
-private const val NO_BREAK_SPACE = '\u00A0'
+internal const val NO_BREAK_SPACE = '\u00A0'
 
 /**
  * A row that opens a story; the whole row is one button.
