@@ -36,11 +36,15 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import tech.ghemotoc.ui.stories.withoutLastWordAlone
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/** How long the last two words of the line may be together, so that no short word stands alone under it. */
+private const val LONGEST_PAIR_IN_LINE = 12
 
 /**
  * The message.
@@ -78,7 +82,7 @@ fun StartMessage(
         )
         if (line != null) {
             Text(
-                line,
+                line.withoutLastWordAlone(LONGEST_PAIR_IN_LINE),
                 Modifier.padding(top = GhemotocSpace.small).widthIn(max = widest),
                 style = GhemotocText.body.centered(),
                 color = colors.body,
