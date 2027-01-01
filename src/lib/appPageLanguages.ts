@@ -44,7 +44,7 @@ export function isAppPageLanguage(language: string): language is AppPageLanguage
  * the pages of classic writers (S1-E5-17).
  */
 const appPagePathPattern =
-  /^\/(?:discover(?:\/[cgmt]\/[^/]+|\/all\/(?:popular|rising|shared|updated|new|completed|classics|cookbooks))?|forums|contact|authors\/[^/]+|legal\/[^/]+)\/?$/;
+  /^\/(?:discover(?:\/[cgmt]\/[^/]+|\/all\/(?:popular|rising|shared|updated|new|completed|classics|cookbooks))?|forums|contact|authors\/[^/]+|character-names(?:\/[^/]+){0,3}|legal\/[^/]+)\/?$/;
 
 /**
  * Says whether a plain (English) path is an app page with a copy in every open language.

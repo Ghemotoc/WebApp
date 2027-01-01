@@ -122,6 +122,11 @@ select results_eq(
        ('chapter_scenes', 0::bigint),
        ('chapter_shares', 0::bigint),
        ('chapters', 0::bigint),
+       -- Names for characters (S1-E3-28): everybody may read them, and a new database has none.
+       ('character_name_languages', 0::bigint),
+       ('character_name_meanings', 0::bigint),
+       ('character_name_pages', 0::bigint),
+       ('character_names', 0::bigint),
        -- Which classmates' chapters a pupil opened, so points follow reading: own rows only (S1-E8-13).
        ('class_chapter_opens', 0::bigint),
        -- Flags about class points for our moderators: moderation staff only (S1-E8-16).
@@ -262,6 +267,8 @@ select results_eq(
        ('moderator_mail_threads', 0::bigint),
        -- The twelve moods a writer can tick, for story settings and the filters (MOODS-1).
        ('moods', (select count(*) from public.moods)),
+       ('name_languages', 0::bigint),
+       ('name_meaning_words', 0::bigint),
        ('notification_email_settings', 0::bigint),
        ('notifications', 0::bigint),
        ('on_call_alerts', 0::bigint),

@@ -1,0 +1,91 @@
+{
+  "card": {
+    "label": "Who’s this?",
+    "surprise": "Surprise me",
+    "announced": "New name: {{name}}"
+  },
+  "helper": {
+    "title": "Help me pick",
+    "step": "{{n}} of {{m}}",
+    "language": "What do they speak at home?",
+    "letter": "Which letter does it start with?",
+    "anyLetter": "Any letter",
+    "back": "Back",
+    "again": "Start again"
+  },
+  "list": {
+    "title": "Names and meanings",
+    "titlePlain": "First names",
+    "languageLabel": "Which language? {{language}}",
+    "anyLanguage": "Any language",
+    "findLanguage": "Find a language",
+    "noLanguage": "That language isn’t on the list.",
+    "uncertain": "The origin isn’t certain",
+    "noMeaningNote": "If there’s nothing under a name, we haven’t found the meaning yet.",
+    "showNew": "Show new names",
+    "byLanguage": "Names by language",
+    "notSure": "We’re not sure",
+    "notSureLabel": "We’re not sure: first names without a language",
+    "firstName": "First name",
+    "languagesFound_one": "{{count}} language",
+    "languagesFound_few": "{{count}} languages",
+    "languagesFound_other": "{{count}} languages"
+  },
+  "letters": {
+    "title": "{{first_many}} by letter",
+    "label": "First names that start with {{letter}}",
+    "more": "More names"
+  },
+  "tips": {
+    "title": "How to name a character",
+    "loud": {
+      "title": "Say it out loud",
+      "body": "Say it with the other names in the story. If two sound alike, readers can mix them up."
+    },
+    "year": {
+      "title": "Think of the year",
+      "body": "Names go out of fashion, so a grandmother’s name can tell readers how old she is."
+    },
+    "meaning": {
+      "title": "Look at the meaning",
+      "body": "You could give the shy girl a name that means she-wolf, and let readers find out why."
+    },
+    "nickname": {
+      "title": "Find the nickname",
+      "body": "A teacher says the whole name and a best friend says half of it, so readers can hear who’s talking."
+    },
+    "atlas": {
+      "title": "Found one?",
+      "body": "Put it in the Story Atlas. It keeps the notes on characters and places next to the draft.",
+      "link": "About the Story Atlas"
+    }
+  },
+  "questions": {
+    "title": "Questions",
+    "real": {
+      "question": "Are these real names?",
+      "answer": "Yes. They come from Wikidata, a free public database."
+    },
+    "uncertain": {
+      "question": "Why does it say “The origin isn’t certain”?",
+      "answer": "Because the sources disagree, or nobody knows where the name comes from, and we’d rather say so than guess."
+    },
+    "ai": {
+      "question": "Does AI make up the names?",
+      "answer": "No, the names come from Wikidata, a free public database. AI helps us write the short meanings from the sources we find.",
+      "answerPlain": "No, the names come from Wikidata, a free public database."
+    },
+    "use": {
+      "question": "Can I use a name in my story?",
+      "answer": "Yes, any of them."
+    },
+    "saved": {
+      "question": "Do you save the names I look at?",
+      "answer": "No, so write down the ones you like."
+    }
+  },
+  "closing": {
+    "title": "Give the name a story",
+    "body": "Write one line tonight. If the name doesn’t fit tomorrow, change it."
+  }
+}

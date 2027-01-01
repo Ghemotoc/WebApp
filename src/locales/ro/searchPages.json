@@ -129,6 +129,31 @@
       "descriptionLiving": "Cine este {{name}}? Citește o scurtă biografie cu surse, apoi {{works}} gratuit online, fără descărcare.",
       "descriptionWorks": "Citește {{works}} de {{name}} gratuit online, fără descărcare, fiecare de la prima pagină.",
       "startWith": "Începe cu {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Generator de nume de personaje",
+      "mainTitle": "Generator de nume de personaje, cu semnificații",
+      "languageHeading": "{{names}} și semnificații",
+      "languageTitle": "{{names}} și semnificații pentru personaje",
+      "languageDescription": "{{first_many}} reale, cu semnificația lor când o știm, pentru personajele din povestea ta. Vezi zece, apoi alte zece.",
+      "letterHeading": "{{names}} care încep cu {{letter}}",
+      "letterTitle": "{{names}} care încep cu {{letter}}, cu semnificații",
+      "letterTitlePlain": "{{names}} care încep cu {{letter}}",
+      "letterDescription": "{{first_many}} care încep cu {{letter}}, pentru personajele din povestea ta, cu semnificația lor când o știm. Gratuit, fără cont.",
+      "pageTitle": "{{title}}, pagina {{page}}",
+      "notKnownHeading": "Nume din limbi de care nu suntem siguri",
+      "notKnownTitle": "Prenume reale pentru personaje, de la A la Z",
+      "mainDescriptionOne": "Prenume reale din {{count}} de limbi, cu semnificația lor când o știm. Alege o limbă și vezi zece nume pentru personajul din povestea ta.",
+      "mainDescriptionFew": "Prenume reale din {{count}} limbi, cu semnificația lor când o știm. Alege o limbă și vezi zece nume pentru personajul din povestea ta.",
+      "mainDescriptionMany": "Prenume reale din {{count}} de limbi, cu semnificația lor când o știm. Alege o limbă și vezi zece nume pentru personajul din povestea ta.",
+      "mainTitlePlain": "Generator de nume de personaje: prenume reale",
+      "mainDescriptionPlainOne": "Prenume reale din {{count}} de limbi. Alege o limbă și vezi zece nume pentru personajul din povestea ta.",
+      "mainDescriptionPlainFew": "Prenume reale din {{count}} limbi. Alege o limbă și vezi zece nume pentru personajul din povestea ta.",
+      "mainDescriptionPlainMany": "Prenume reale din {{count}} de limbi. Alege o limbă și vezi zece nume pentru personajul din povestea ta.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} pentru personaje",
+      "languageDescriptionPlain": "{{first_many}} reale pentru personajele din povestea ta. Vezi zece, apoi alte zece.",
+      "letterDescriptionPlain": "{{first_many}} care încep cu {{letter}}, pentru personajele din povestea ta. Gratuit, fără cont."
     }
   }
 }

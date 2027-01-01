@@ -1,0 +1,27 @@
+# Names for characters
+
+The names on the page "Character names" (S1-E3-28). The database holds them. These files are where they come from.
+
+| File | What it holds |
+|---|---|
+| `first-names.csv` | `name`; `languages`, English labels with `;` between them, empty when nobody knows; `never_random`, `yes` for a name that no random choice shows |
+| `languages.jsonl` | One language a line: its label, its address (`slug`), its letters in order, its own letters, and its words in the ten languages of the website |
+| `first-name-meanings.csv` | `name`; `meaning`, English words from `meaning-words.jsonl` with `;` between them; `is_uncertain`, `yes` when good sources disagree, and then no meaning; `source`, one link |
+| `meaning-words.jsonl` | One short meaning a line, in the languages of the website: `{"en": "star", "ro": "stea"}`. English has to be there |
+| `wrong-languages.csv` | `name` and `language`: a language that the source gave and that is wrong, such as Arabic for the Finnish name Juhani. `check-names.py` stops when one comes back |
+
+## Where the names come from
+
+Wikidata, which gives its entries away free of rights (CC0), cleaned by hand and by script. LEGAL said yes to this list on 1 January 2027. Never add a list that came from people's accounts. A first name and a last name never stand in one row, so nobody can find a person here.
+
+A meaning is written in our own words, from one good source. Nobody guesses: a name without a source has no meaning yet.
+
+## How a change reaches the site
+
+1. Change the files in a pull request. `scripts/names/add-meanings.py` puts a new list of meanings into the two files.
+2. Check them: `python3 scripts/names/check-names.py`. It names each line with a problem and writes nothing.
+3. After the merge, a person runs the workflow "Load names" from main and types `LOAD NAMES`.
+
+The load adds and corrects. It never takes a name out, and a language only when `wrong-languages.csv` says so. Running it twice changes nothing. A name leaves the page only through a migration of its own. Run it between two loads of classics and outside a release.
+
+To fill a local database: `psql "$DATABASE" --file scripts/names/load-names.sql`, from the repository's root.

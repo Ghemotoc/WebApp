@@ -195,6 +195,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [What readers see of a series (PREMIUM-2d)](#what-readers-see-of-a-series-premium-2d)
 - [Download the Atlas (PREMIUM-3)](#download-the-atlas-premium-3)
 - [Right-to-left stories (RTL-1)](#right-to-left-stories-rtl-1)
+- [Names for characters (S1-E3-28)](#names-for-characters-s1-e3-28)
 
 </details>
 
@@ -4235,3 +4236,9 @@ The new look reaches the live site in one release with the legal 1.0 texts. `sup
 - Tests: `e2e/writing-quality.spec.ts`, `e2e/atlas-quality.spec.ts` and the unit tests beside each file.
 - The design repairs (S1-E3-23): an empty Story Atlas page draws one dashed box, `AtlasEmptyBox` (an icon, a sentence and a line that says what to do next). The story world's sections form has an address of its own, `/plan/s/<slug>/world?sections=1`, so a phone can go to it and back. The three way-back lines (`WritingBreadcrumb`, `ForumBreadcrumb`, `SpaceBreadcrumb`) draw through `src/components/ui/Breadcrumb.tsx`. The category cards of a new story are a radio group moved through with the arrow keys (`CategoryPickCards`). A label above a field is semibold in the heading colour in every form (`TextInput`, `Textarea`, `Select`, `LanguagePicker`). Tests: `e2e/quality-check-design.spec.ts`, `CategoryPickCards.test.tsx` and `Breadcrumb.test.tsx`.
 - Quote cards in the apps (S1-E16-39): `ui/quotes/` in `apps/kotlin/shared/ui`. Chosen words in the reader → `QuoteCardWindow` → `QuoteCard`, which draws the card and keeps a copy in a graphics layer; the copy becomes the JPEG on the phone and never reaches us. The first Share or Save calls `make_quote_card()`, because each chapter gives one card. `platform/PhoneFile.kt` lends a file the app made to another app; books and quote cards both use it. The sentence iOS shows before a picture is saved comes from `appReader.json` through `InfoPlist.xcstrings`.
+
+## Names for characters (S1-E3-28)
+
+- `/character-names`, a page for each language and a list for each letter: real first names with their meaning when we know it. Everybody may read them, and nothing about the reader is kept. The feature's own note, with who decides what, is `src/features/names/README.md`.
+- The way of one answer: `functions/character-names/[[path]].ts` → `server/names-head.ts` (title, names and links in the first HTML) → `character_names_page()` or `character_names_list()` in the database. The screen asks the same function with the same words (`namesReadOf()` in `src/lib/characterNames.ts`), so `server/start-data.ts` can bring the answer with the page.
+- The names are files in `content/names/`, loaded by the workflow "Load names" (`.github/workflows/load-names.yml`), never by a migration. `content/names/README.md` says how to add names and meanings.

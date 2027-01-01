@@ -2617,6 +2617,195 @@ export type Database = {
           },
         ];
       };
+      character_name_languages: {
+        Row: {
+          created_at: string;
+          has_meaning: boolean;
+          kind: string;
+          language_slug: string;
+          letter: string;
+          name_id: number;
+          never_random: boolean;
+          place: number;
+          spot: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          has_meaning?: boolean;
+          kind: string;
+          language_slug: string;
+          letter?: string;
+          name_id: number;
+          never_random?: boolean;
+          place?: number;
+          spot?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          has_meaning?: boolean;
+          kind?: string;
+          language_slug?: string;
+          letter?: string;
+          name_id?: number;
+          never_random?: boolean;
+          place?: number;
+          spot?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'character_name_languages_language_slug_fkey';
+            columns: ['language_slug'];
+            isOneToOne: false;
+            referencedRelation: 'name_languages';
+            referencedColumns: ['slug'];
+          },
+          {
+            foreignKeyName: 'character_name_languages_name_id_fkey';
+            columns: ['name_id'];
+            isOneToOne: false;
+            referencedRelation: 'character_names';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      character_name_meanings: {
+        Row: {
+          created_at: string;
+          name_id: number;
+          position: number;
+          updated_at: string;
+          word_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          name_id: number;
+          position?: number;
+          updated_at?: string;
+          word_id: number;
+        };
+        Update: {
+          created_at?: string;
+          name_id?: number;
+          position?: number;
+          updated_at?: string;
+          word_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'character_name_meanings_name_id_fkey';
+            columns: ['name_id'];
+            isOneToOne: false;
+            referencedRelation: 'character_names';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'character_name_meanings_word_id_fkey';
+            columns: ['word_id'];
+            isOneToOne: false;
+            referencedRelation: 'name_meaning_words';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      character_name_pages: {
+        Row: {
+          created_at: string;
+          kind: string;
+          language_slug: string;
+          letter: string;
+          letter_order: number;
+          meanings: NonNullable<Json>;
+          names: number;
+          page: number;
+          starts_with: string;
+          uncertain_names: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          kind: string;
+          language_slug: string;
+          letter: string;
+          letter_order: number;
+          meanings?: NonNullable<Json>;
+          names: number;
+          page: number;
+          starts_with: string;
+          uncertain_names: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          kind?: string;
+          language_slug?: string;
+          letter?: string;
+          letter_order?: number;
+          meanings?: NonNullable<Json>;
+          names?: number;
+          page?: number;
+          starts_with?: string;
+          uncertain_names?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'character_name_pages_language_slug_fkey';
+            columns: ['language_slug'];
+            isOneToOne: false;
+            referencedRelation: 'name_languages';
+            referencedColumns: ['slug'];
+          },
+        ];
+      };
+      character_names: {
+        Row: {
+          created_at: string;
+          has_meaning: boolean;
+          id: number;
+          is_origin_uncertain: boolean;
+          kind: string;
+          letter: string;
+          meaning_source: string | null;
+          name: string;
+          never_random: boolean;
+          spot: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          has_meaning?: boolean;
+          id?: never;
+          is_origin_uncertain?: boolean;
+          kind: string;
+          letter?: string;
+          meaning_source?: string | null;
+          name: string;
+          never_random?: boolean;
+          spot?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          has_meaning?: boolean;
+          id?: never;
+          is_origin_uncertain?: boolean;
+          kind?: string;
+          letter?: string;
+          meaning_source?: string | null;
+          name?: string;
+          never_random?: boolean;
+          spot?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       class_chapter_opens: {
         Row: {
           chapter_id: string;
@@ -7638,6 +7827,74 @@ export type Database = {
           names?: NonNullable<Json>;
           position?: number;
           slug?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      name_languages: {
+        Row: {
+          alphabet: string[];
+          code: string | null;
+          created_at: string;
+          first_names: number;
+          has_letter_pages: boolean;
+          label: string;
+          last_names: number;
+          own_letters: NonNullable<Json>;
+          site_language: string | null;
+          slug: string;
+          updated_at: string;
+          words: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          alphabet?: string[];
+          code?: string | null;
+          created_at?: string;
+          first_names?: number;
+          has_letter_pages?: never;
+          label: string;
+          last_names?: number;
+          own_letters?: NonNullable<Json>;
+          site_language?: string | null;
+          slug: string;
+          updated_at?: string;
+          words?: NonNullable<Json>;
+        };
+        Update: {
+          alphabet?: string[];
+          code?: string | null;
+          created_at?: string;
+          first_names?: number;
+          has_letter_pages?: never;
+          label?: string;
+          last_names?: number;
+          own_letters?: NonNullable<Json>;
+          site_language?: string | null;
+          slug?: string;
+          updated_at?: string;
+          words?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
+      name_meaning_words: {
+        Row: {
+          created_at: string;
+          id: number;
+          texts: NonNullable<Json>;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: never;
+          texts: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: never;
+          texts?: NonNullable<Json>;
           updated_at?: string;
         };
         Relationships: [];
@@ -17450,6 +17707,30 @@ export type Database = {
         Returns: string[];
       };
       character_mentions: { Args: { character_id: string; in_story_slug?: string }; Returns: Json };
+      character_name_card: { Args: { wanted_id: number; wanted_language: string }; Returns: Json };
+      character_name_letter: { Args: { name: string; own_letters: Json }; Returns: string };
+      character_name_sitemap_paths: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          changed_on: string;
+          path: string;
+        }[];
+      };
+      character_names_list: {
+        Args: {
+          name_language: string;
+          name_letter?: string;
+          page_number?: number;
+          wanted_kind: string;
+          wanted_language: string;
+        };
+        Returns: Json;
+      };
+      character_names_page: {
+        Args: { name_language?: string; wanted_kind: string; wanted_language: string };
+        Returns: Json;
+      };
+      character_names_page_size: { Args: Record<PropertyKey, never>; Returns: number };
       character_of_story: {
         Args: { character_id: string; target_story_id: string };
         Returns: string;
@@ -21331,7 +21612,38 @@ export type Database = {
         Args: { name: string; name_kind: string; target_user_id: string };
         Returns: boolean;
       };
+      name_language_is_open: {
+        Args: {
+          spoken: Omit<
+            Database['public']['Tables']['name_languages']['Row'],
+            Database['public']['Tables']['name_languages']['ComputedFields']
+          >;
+          wanted_kind: string;
+        };
+        Returns: boolean;
+      };
+      name_language_minimum: { Args: Record<PropertyKey, never>; Returns: number };
+      name_language_words: {
+        Args: {
+          spoken: Omit<
+            Database['public']['Tables']['name_languages']['Row'],
+            Database['public']['Tables']['name_languages']['ComputedFields']
+          >;
+          wanted_language: string;
+        };
+        Returns: Json;
+      };
       name_matching_words: { Args: { name: string }; Returns: string[] };
+      name_page_is_worth_listing: {
+        Args: {
+          listed: Omit<
+            Database['public']['Tables']['character_name_pages']['Row'],
+            Database['public']['Tables']['character_name_pages']['ComputedFields']
+          >;
+          wanted_language: string;
+        };
+        Returns: boolean;
+      };
       name_public_domain_tag: { Args: Record<PropertyKey, never>; Returns: number };
       name_reserved_reason: { Args: { name: string }; Returns: string };
       name_slug: { Args: { name: string }; Returns: string };
@@ -21502,6 +21814,7 @@ export type Database = {
         Returns: string;
       };
       open_story_languages: { Args: Record<PropertyKey, never>; Returns: string[] };
+      order_character_names: { Args: { wanted_slug: string }; Returns: undefined };
       order_timeline_json: {
         Args: {
           target: Omit<
@@ -21672,6 +21985,16 @@ export type Database = {
         Returns: Database['public']['Enums']['age_band'];
       };
       person_time_zone: { Args: { person_id: string }; Returns: string };
+      pick_character_names: {
+        Args: {
+          how_many: number;
+          wanted_kind: string;
+          wanted_letter: string;
+          wanted_slug: string;
+          with_meaning: boolean;
+        };
+        Returns: number[];
+      };
       pick_classic_passage: {
         Args: { opening_only: boolean; skip_slug: string; wanted_language: string };
         Returns: Json;
@@ -22137,6 +22460,16 @@ export type Database = {
           reason_given: string;
         };
         Returns: undefined;
+      };
+      random_character_names: {
+        Args: {
+          how_many?: number;
+          name_language?: string;
+          name_letter?: string;
+          wanted_kind: string;
+          wanted_language: string;
+        };
+        Returns: Json;
       };
       random_initials_colour: { Args: Record<PropertyKey, never>; Returns: string };
       rank_for: {
@@ -22604,6 +22937,7 @@ export type Database = {
         Returns: undefined;
       };
       redraw_link_pictures_once: { Args: { kinds: string[]; not_before: string }; Returns: number };
+      refresh_character_names: { Args: Record<PropertyKey, never>; Returns: undefined };
       refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_row_entries: { Args: Record<PropertyKey, never>; Returns: number };
@@ -25273,6 +25607,7 @@ export type Database = {
       working_days_after: { Args: { day_count: number; start_moment: string }; Returns: string };
       workspace_sign_in_holds: { Args: Record<PropertyKey, never>; Returns: boolean };
       world_language_codes: { Args: Record<PropertyKey, never>; Returns: string[] };
+      write_character_name_pages: { Args: Record<PropertyKey, never>; Returns: undefined };
       write_class_certificate: {
         Args: {
           clean_programme: string;

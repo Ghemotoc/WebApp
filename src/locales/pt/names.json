@@ -1,0 +1,91 @@
+{
+  "card": {
+    "label": "Quem é?",
+    "surprise": "Surpresa",
+    "announced": "Nome novo: {{name}}"
+  },
+  "helper": {
+    "title": "Me ajude a escolher",
+    "step": "{{n}} de {{m}}",
+    "language": "Que idioma se fala em casa?",
+    "letter": "Com que letra começa?",
+    "anyLetter": "Qualquer letra",
+    "back": "Voltar",
+    "again": "Começar de novo"
+  },
+  "list": {
+    "title": "Nomes e significados",
+    "titlePlain": "Nomes",
+    "languageLabel": "Qual idioma? {{language}}",
+    "anyLanguage": "Qualquer idioma",
+    "findLanguage": "Encontrar um idioma",
+    "noLanguage": "Esse idioma não está na lista.",
+    "uncertain": "A origem não é certa",
+    "noMeaningNote": "Se não há nada embaixo de um nome, ainda não encontramos o significado.",
+    "showNew": "Ver outros nomes",
+    "byLanguage": "Nomes por idioma",
+    "notSure": "Idioma incerto",
+    "notSureLabel": "Idioma incerto: nomes sem idioma",
+    "firstName": "Nome",
+    "languagesFound_one": "{{count}} idioma",
+    "languagesFound_many": "{{count}} de idiomas",
+    "languagesFound_other": "{{count}} idiomas"
+  },
+  "letters": {
+    "title": "{{first_many}} por letra",
+    "label": "Nomes que começam com {{letter}}",
+    "more": "Mais nomes"
+  },
+  "tips": {
+    "title": "Como dar nome a um personagem",
+    "loud": {
+      "title": "Diga em voz alta",
+      "body": "Diga junto com os outros nomes da história. Se dois soam parecidos, é fácil confundi-los na leitura."
+    },
+    "year": {
+      "title": "Pense no ano",
+      "body": "Nomes saem de moda, então o nome de uma avó pode mostrar a idade dela."
+    },
+    "meaning": {
+      "title": "Veja o significado",
+      "body": "Você pode dar à menina tímida um nome que significa loba e deixar os leitores descobrirem por quê."
+    },
+    "nickname": {
+      "title": "Encontre o apelido",
+      "body": "Na escola falam o nome inteiro, e entre amigos só a metade, então quem lê percebe quem está falando."
+    },
+    "atlas": {
+      "title": "Encontrou um?",
+      "body": "Coloque no Story Atlas. Ele guarda as notas sobre personagens e lugares ao lado do rascunho.",
+      "link": "Sobre o Story Atlas"
+    }
+  },
+  "questions": {
+    "title": "Perguntas",
+    "real": {
+      "question": "São nomes reais?",
+      "answer": "Sim. Eles vêm do Wikidata, um banco de dados público e gratuito."
+    },
+    "uncertain": {
+      "question": "Por que aparece “A origem não é certa”?",
+      "answer": "Porque as fontes discordam, ou ninguém sabe de onde vem o nome, e preferimos dizer isso a adivinhar."
+    },
+    "ai": {
+      "question": "A IA inventa os nomes?",
+      "answer": "Não, os nomes vêm do Wikidata, um banco de dados público e gratuito. A IA nos ajuda a escrever os significados curtos a partir das fontes que encontramos.",
+      "answerPlain": "Não, os nomes vêm do Wikidata, um banco de dados público e gratuito."
+    },
+    "use": {
+      "question": "Posso usar um nome na minha história?",
+      "answer": "Sim, qualquer um."
+    },
+    "saved": {
+      "question": "Vocês guardam os nomes que eu vejo?",
+      "answer": "Não, então anote os que você gostar."
+    }
+  },
+  "closing": {
+    "title": "Dê uma história ao nome",
+    "body": "Escreva uma linha hoje à noite. Se amanhã o nome não combinar, troque."
+  }
+}

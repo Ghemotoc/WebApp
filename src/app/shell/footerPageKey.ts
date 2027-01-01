@@ -100,6 +100,8 @@ const exactPages: Readonly<Record<string, FooterPageKey>> = {
   '/spaces': 'spaces',
   // The prompts are a way to start writing (S1-E11-107).
   '/prompts': 'write',
+  // So are the names for characters (S1-E3-28); the pages under it are in the patterns below.
+  '/character-names': 'write',
   '/spaces/new': 'newSpace',
   '/search': 'search',
   '/help': 'help',
@@ -125,6 +127,7 @@ const pagePatterns: ReadonlyArray<readonly [RegExp, FooterPageKey]> = [
   [/^\/hub\//, 'hub'],
   // The page of a classic writer (S1-E5-17).
   [/^\/authors\/[^/]+/, 'classics'],
+  [/^\/character-names\/[^/]+/, 'write'],
   [/^\/discover\/(c|t|g|m|all)\/[^/]+$/, 'list'],
   [/^\/discover\/[^/]+\/[^/]+(\/[^/]+)?$/, 'savedSearch'],
   [/^\/guides\/.+/, 'guide'],

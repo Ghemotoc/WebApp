@@ -1,0 +1,147 @@
+"""Check the files of names for characters before anything reaches the database (S1-E3-28).
+
+What it is for: the workflow "Load names" adds these files to the live database, so a damaged file
+has to stop here, with a message a person understands (Quinn, 31 Dec 2026).
+Who calls it: .github/workflows/load-names.yml, scripts/names/check-names.test.ts, or a person:
+python3 scripts/names/check-names.py [<folder>]. The folder is content/names when none is given.
+What it calls next: nothing. scripts/names/load-names.sql does the loading.
+What can go wrong: any problem ends the run with exit code 1 and one line for each problem, at most
+twenty. Nothing is ever written.
+
+The files, described in content/names/README.md: first-names.csv, languages.jsonl,
+first-name-meanings.csv, meaning-words.jsonl and wrong-languages.csv.
+"""
+import csv
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_FOLDER = os.path.join(HERE, "..", "..", "content", "names")
+# The languages of the website, as in src/schemas/interfaceLanguages.ts.
+SITE_LANGUAGES = {"en", "ro", "sv", "nb", "da", "de", "fr", "es", "it", "pt"}
+# What LANGUAGES writes for each language of names, in each language of the website.
+LANGUAGE_WORDS = {"label", "names", "first_one", "first_many", "last_one", "last_many"}
+# The longest name in the list of 1 January 2027 has 21 letters; the table takes 60.
+LONGEST_NAME = 60
+LONGEST_MEANING_WORD = 60
+# Fewer names than this means that the file was cut off on its way.
+FEWEST_NAMES = 50_000
+MOST_MESSAGES = 20
+
+
+def read_table(folder, file_name, columns, problems):
+    """Read a CSV file and check its columns. Returns its rows, or none when the columns are wrong."""
+    with open(os.path.join(folder, file_name), encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file)
+        if reader.fieldnames != columns:
+            problems.append(f"{file_name}: the columns must be {', '.join(columns)}.")
+            return []
+        return list(reader)
+
+
+def read_lines(folder, file_name, problems):
+    """Read a file with one JSON object a line. Returns the objects that could be read."""
+    objects = []
+    with open(os.path.join(folder, file_name), encoding="utf-8") as file:
+        for number, line in enumerate(file, 1):
+            try:
+                objects.append(json.loads(line))
+            except json.JSONDecodeError:
+                problems.append(f"{file_name}, line {number}: not a JSON object.")
+    return objects
+
+
+def check_names(rows, fewest, problems):
+    """Check every name: one row each, not too long, no spaces around it, no unknown mark."""
+    if len(rows) < fewest:
+        problems.append(f"first-names.csv: {len(rows)} names, expected at least {fewest}.")
+    seen = set()
+    for number, row in enumerate(rows, 2):
+        name = row["name"]
+        if not name or name != name.strip() or len(name) > LONGEST_NAME:
+            problems.append(f"first-names.csv, line {number}: a name has 1 to {LONGEST_NAME} signs and no space around it.")
+        # A small first letter or the ending "-sdotter" means a word or a last name (Sasha, 1 Jan 2027).
+        if name[:1].islower() or re.search(r"s(dotter|datter|dóttir)$", name):
+            problems.append(f"first-names.csv, line {number}: {name} is no first name.")
+        if name in seen:
+            problems.append(f"first-names.csv, line {number}: {name} is in the list twice.")
+        if row["never_random"] not in ("", "yes"):
+            problems.append(f"first-names.csv, line {number}: never_random is empty or yes.")
+        seen.add(name)
+    return seen
+
+
+def check_wrong_languages(rows, wrong, problems):
+    """Check that a language that we found to be wrong didn't come back with a newer list."""
+    used = {row["name"]: row["languages"].split(";") for row in rows}
+    for row in wrong:
+        if row["language"] in used.get(row["name"], []):
+            problems.append(f"first-names.csv: {row['name']} is not {row['language']} (wrong-languages.csv).")
+
+
+def check_languages(languages, problems):
+    """Check every language: an address of its own and its words in every language of the website."""
+    slugs = set()
+    for language in languages:
+        label = language.get("label", "?")
+        if not re.fullmatch(r"[a-z]+(-[a-z]+)*", language.get("slug", "")) or language["slug"] in slugs:
+            problems.append(f"languages.jsonl, {label}: the slug is missing, wrong or used twice.")
+        slugs.add(language.get("slug"))
+        words = language.get("words", {})
+        complete = set(words) == SITE_LANGUAGES and all(
+            set(texts) == LANGUAGE_WORDS and all(texts.values()) for texts in words.values())
+        if not complete:
+            problems.append(f"languages.jsonl, {label}: the words of a language of the website are missing.")
+        if not set(language.get("own_letters", {}).values()) <= set(language.get("alphabet", [])):
+            problems.append(f"languages.jsonl, {label}: a letter of its own is missing from the alphabet.")
+
+
+def check_meanings(rows, words, names, problems):
+    """Check every meaning: a name on the list, known words and one source, or 'uncertain'."""
+    known = {word.get("en") for word in words}
+    if len(known) < len(words) or None in known:
+        problems.append("meaning-words.jsonl: an English word is missing or there twice.")
+    if any(len(text) > LONGEST_MEANING_WORD for word in words for text in word.values()):
+        problems.append(f"meaning-words.jsonl: a text is longer than {LONGEST_MEANING_WORD} signs.")
+    seen = set()
+    for number, row in enumerate(rows, 2):
+        where = f"first-name-meanings.csv, line {number}"
+        parts = [part for part in row["meaning"].split(";") if part]
+        if row["name"] not in names or row["name"] in seen:
+            problems.append(f"{where}: {row['name']} is not in the list of names, or is here twice.")
+        if not set(parts) <= known:
+            problems.append(f"{where}: a word is missing from meaning-words.jsonl.")
+        # Sources that disagree give no meaning, and a meaning always has its source (Laura).
+        if row["is_uncertain"] not in ("", "yes") or (row["is_uncertain"] == "yes") == bool(parts):
+            problems.append(f"{where}: give a meaning, or yes under is_uncertain, never both.")
+        if not row["source"].startswith("https://"):
+            problems.append(f"{where}: the source must be a link that starts with https://.")
+        seen.add(row["name"])
+
+
+def main():
+    """Check the five files and say what is wrong, or how many names are ready."""
+    folder = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_FOLDER
+    fewest = int(sys.argv[2]) if len(sys.argv) > 2 else FEWEST_NAMES
+    problems = []
+    rows = read_table(folder, "first-names.csv", ["name", "languages", "never_random"], problems)
+    names = check_names(rows, fewest, problems)
+    wrong = read_table(folder, "wrong-languages.csv", ["name", "language"], problems)
+    check_wrong_languages(rows, wrong, problems)
+    languages = read_lines(folder, "languages.jsonl", problems)
+    check_languages(languages, problems)
+    words = read_lines(folder, "meaning-words.jsonl", problems)
+    meanings = read_table(folder, "first-name-meanings.csv",
+                          ["name", "meaning", "is_uncertain", "source"], problems)
+    check_meanings(meanings, words, names, problems)
+    if problems:
+        print("\n".join(problems[:MOST_MESSAGES]), file=sys.stderr)
+        print(f"{len(problems)} problems. Nothing was loaded.", file=sys.stderr)
+        sys.exit(1)
+    print(f"{len(names)} names, {len(languages)} languages and {len(meanings)} meanings are ready.")
+
+
+if __name__ == "__main__":
+    main()

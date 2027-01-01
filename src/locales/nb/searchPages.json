@@ -129,6 +129,31 @@
       "descriptionLiving": "Hvem er {{name}}? Les en kort biografi med kilder, og så {{works}} gratis på nett uten nedlasting.",
       "descriptionWorks": "Les {{works}} av {{name}} gratis på nett uten nedlasting, fra første side.",
       "startWith": "Begynn med {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Navnegenerator for karakterer",
+      "mainTitle": "Navnegenerator for karakterer: ekte navn og betydninger",
+      "languageHeading": "{{names}} og betydninger",
+      "languageTitle": "{{names}} og betydninger, til karakterer",
+      "languageDescription": "{{first_many}} som finnes på ekte, med betydningen når vi kjenner den, til karakterene i fortellingen din. Se ti, og så ti nye.",
+      "letterHeading": "{{names}} som begynner på {{letter}}",
+      "letterTitle": "{{names}} som begynner på {{letter}}, med betydninger",
+      "letterTitlePlain": "{{names}} som begynner på {{letter}}",
+      "letterDescription": "{{first_many}} som begynner på {{letter}}, til karakterene i fortellingen din, med betydningen når vi kjenner den. Gratis å lese, uten konto.",
+      "pageTitle": "{{title}}, side {{page}}",
+      "notKnownHeading": "Navn fra språk vi ikke er sikre på",
+      "notKnownTitle": "Ekte fornavn til karakterer, A til Å",
+      "mainDescriptionOne": "Ekte fornavn fra {{count}} språk, med betydningen når vi kjenner den. Velg et språk og se ti navn til karakteren i fortellingen din.",
+      "mainDescriptionFew": "Ekte fornavn fra {{count}} språk, med betydningen når vi kjenner den. Velg et språk og se ti navn til karakteren i fortellingen din.",
+      "mainDescriptionMany": "Ekte fornavn fra {{count}} språk, med betydningen når vi kjenner den. Velg et språk og se ti navn til karakteren i fortellingen din.",
+      "mainTitlePlain": "Navnegenerator for karakterer: ekte fornavn",
+      "mainDescriptionPlainOne": "Ekte fornavn fra {{count}} språk. Velg et språk og se ti navn til karakteren i fortellingen din.",
+      "mainDescriptionPlainFew": "Ekte fornavn fra {{count}} språk. Velg et språk og se ti navn til karakteren i fortellingen din.",
+      "mainDescriptionPlainMany": "Ekte fornavn fra {{count}} språk. Velg et språk og se ti navn til karakteren i fortellingen din.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} til karakterer",
+      "languageDescriptionPlain": "{{first_many}} som finnes på ekte, til karakterene i fortellingen din. Se ti, og så ti nye.",
+      "letterDescriptionPlain": "{{first_many}} som begynner på {{letter}}, til karakterene i fortellingen din. Gratis å lese, uten konto."
     }
   }
 }

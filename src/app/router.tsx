@@ -756,6 +756,21 @@ const appPageRoutes: RouteObject[] = [
           return { Component: PromptsPage };
         },
       },
+      // The names for characters: the generator, a page for each language and the lists by letter
+      // (S1-E3-28). Anyone can read them.
+      ...[
+        '/character-names',
+        '/character-names/:languageSlug',
+        '/character-names/:languageSlug/:letter',
+        '/character-names/:languageSlug/:letter/:page',
+      ].map((path): RouteObject => ({
+        path,
+        HydrateFallback: PageFallback,
+        lazy: async () => {
+          const { NamesRoute } = await import('@/features/names/components/NamesRoute');
+          return { Component: NamesRoute };
+        },
+      })),
       // The page of a classic writer with three works or more (S1-E5-17). Anyone can read it.
       {
         path: '/authors/:authorSlug',

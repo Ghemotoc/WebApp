@@ -1,0 +1,90 @@
+{
+  "card": {
+    "label": "Hvem er det?",
+    "surprise": "Overrask mig",
+    "announced": "Nyt navn: {{name}}"
+  },
+  "helper": {
+    "title": "Hjælp mig med at vælge",
+    "step": "{{n}} af {{m}}",
+    "language": "Hvilket sprog taler de derhjemme?",
+    "letter": "Hvilket bogstav begynder det med?",
+    "anyLetter": "Lige meget hvilket",
+    "back": "Tilbage",
+    "again": "Begynd igen"
+  },
+  "list": {
+    "title": "Navne og betydninger",
+    "titlePlain": "Fornavne",
+    "languageLabel": "Hvilket sprog? {{language}}",
+    "anyLanguage": "Alle sprog",
+    "findLanguage": "Find et sprog",
+    "noLanguage": "Det sprog står ikke på listen.",
+    "uncertain": "Oprindelsen er usikker",
+    "noMeaningNote": "Hvis der ikke står noget under et navn, har vi ikke fundet betydningen endnu.",
+    "showNew": "Vis nye navne",
+    "byLanguage": "Navne efter sprog",
+    "notSure": "Vi er ikke sikre",
+    "notSureLabel": "Vi er ikke sikre: fornavne uden sprog",
+    "firstName": "Fornavn",
+    "languagesFound_one": "{{count}} sprog",
+    "languagesFound_other": "{{count}} sprog"
+  },
+  "letters": {
+    "title": "{{first_many}} efter bogstav",
+    "label": "Fornavne med {{letter}}",
+    "more": "Flere navne"
+  },
+  "tips": {
+    "title": "Sådan giver du en karakter et navn",
+    "loud": {
+      "title": "Sig det højt",
+      "body": "Sig det sammen med de andre navne i fortællingen. Hvis to lyder ens, kan læserne blande dem sammen."
+    },
+    "year": {
+      "title": "Tænk på årstallet",
+      "body": "Navne går af mode, så en bedstemors navn kan vise læserne, hvor gammel hun er."
+    },
+    "meaning": {
+      "title": "Se på betydningen",
+      "body": "Du kan give den generte pige et navn, der betyder hunulv, og lade læserne finde ud af hvorfor."
+    },
+    "nickname": {
+      "title": "Find kælenavnet",
+      "body": "En lærer siger hele navnet, og bedstevennen siger kun det halve, så læserne kan høre, hvem der taler."
+    },
+    "atlas": {
+      "title": "Fandt du et?",
+      "body": "Læg det i Story Atlas. Der ligger noterne om karakterer og steder ved siden af kladden.",
+      "link": "Om Story Atlas"
+    }
+  },
+  "questions": {
+    "title": "Spørgsmål",
+    "real": {
+      "question": "Er det rigtige navne?",
+      "answer": "Ja. De kommer fra Wikidata, en fri og offentlig database."
+    },
+    "uncertain": {
+      "question": "Hvorfor står der »Oprindelsen er usikker«?",
+      "answer": "Fordi kilderne er uenige, eller fordi ingen ved, hvor navnet kommer fra, og så siger vi det hellere end at gætte."
+    },
+    "ai": {
+      "question": "Er det AI, der finder på navnene?",
+      "answer": "Nej, navnene kommer fra Wikidata, en fri og offentlig database. AI hjælper os med at skrive de korte betydninger ud fra de kilder, vi finder.",
+      "answerPlain": "Nej, navnene kommer fra Wikidata, en fri og offentlig database."
+    },
+    "use": {
+      "question": "Må jeg bruge et navn i min fortælling?",
+      "answer": "Ja, lige det, du vil."
+    },
+    "saved": {
+      "question": "Gemmer I de navne, jeg kigger på?",
+      "answer": "Nej, så skriv dem ned, du kan lide."
+    }
+  },
+  "closing": {
+    "title": "Giv navnet en fortælling",
+    "body": "Skriv en linje i aften. Hvis navnet ikke passer i morgen, så skift det."
+  }
+}

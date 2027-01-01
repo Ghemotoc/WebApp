@@ -272,5 +272,15 @@
       "tool": ["wrench", "regular"],
       "home": ["house", "regular"]
     }
+  },
+  "names": {
+    "about": "The tips of the page with names for characters.",
+    "forApps": false,
+    "icons": {
+      "loud": ["speaker-high", "regular"],
+      "year": ["calendar-blank", "regular"],
+      "meaning": ["book-open", "regular"],
+      "nickname": ["identification-badge", "regular"]
+    }
   }
 }

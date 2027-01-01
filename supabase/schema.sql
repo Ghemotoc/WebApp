@@ -25561,6 +25561,239 @@ COMMENT ON FUNCTION "public"."character_mentions"("character_id" "uuid", "in_sto
 
 
 
+CREATE OR REPLACE FUNCTION "public"."character_name_card"("wanted_id" bigint, "wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'name', names.name,
+    -- The words are stored as in a dictionary, so only the line's first letter becomes a capital:
+    -- "Bear, brave" (LANGUAGES, 1 Jan 2027).
+    'meaning', upper(left(meant.line, 1)) || substr(meant.line, 2),
+    'meaning_language', case when meant.is_translated then wanted_language else 'en' end,
+    'is_uncertain', names.is_origin_uncertain,
+    'languages', coalesce((
+      select jsonb_agg(public.name_language_words(spoken, wanted_language)
+                       order by spoken.site_language is null, spoken.label)
+      from (
+        select languages.* from public.character_name_languages as links
+        join public.name_languages as languages on languages.slug = links.language_slug
+        where links.name_id = names.id and languages.words ? 'en'
+        order by languages.site_language is null, languages.label
+        limit 2) as spoken), '[]'::jsonb))
+  from public.character_names as names
+  cross join lateral (
+    -- All of a meaning in one language, so two languages never mix in one line.
+    select coalesce(bool_and(words.texts ? wanted_language), false) as is_translated,
+      case when bool_and(words.texts ? wanted_language)
+        then string_agg(words.texts ->> wanted_language, ', ' order by meanings.position, words.id)
+        else string_agg(words.texts ->> 'en', ', ' order by meanings.position, words.id) end as line
+    from public.character_name_meanings as meanings
+    join public.name_meaning_words as words on words.id = meanings.word_id
+    where meanings.name_id = names.id) as meant
+  where names.id = wanted_id;
+$$;
+
+
+ALTER FUNCTION "public"."character_name_card"("wanted_id" bigint, "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."character_name_card"("wanted_id" bigint, "wanted_language" "text") IS 'One name as the page shows it: its meaning in the page''s language, else in English, and up to two languages it is used in (S1-E3-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."character_name_letter"("name" "text", "own_letters" "jsonb") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  -- Step 1: the first letter, past signs such as the apostrophe that starts some names.
+  with first_letter as (
+    select upper(left(regexp_replace(normalize(name, nfc), '^[^[:alpha:]]+|^[ʻʼʾʿ]+', ''), 1)) as sign)
+  select coalesce(
+    -- Step 2: a letter of the language's own.
+    own_letters ->> sign,
+    -- Step 3: the plain letter under the accent, or the nearest one for letters without a parent.
+    lower(substring(translate(left(normalize(sign, nfd), 1), 'ÆØŁĐÐŒĦ', 'AOLDDOH') from '^[A-Z]$')),
+    'other')
+  from first_letter;
+$_$;
+
+
+ALTER FUNCTION "public"."character_name_letter"("name" "text", "own_letters" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."character_name_letter"("name" "text", "own_letters" "jsonb") IS 'Internal: the letter page a name belongs to, by the alphabet of its language (S1-E3-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."character_name_sitemap_paths"() RETURNS TABLE("path" "text", "changed_on" "date")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  with site as (
+    select languages.code, case when languages.code = 'en' then '' else '/' || languages.code end as prefix
+    from public.languages where public.is_open_interface_language(languages.code)),
+  listed as (
+    select pages.*, spoken.has_letter_pages from public.character_name_pages as pages
+    join public.name_languages as spoken on spoken.slug = pages.language_slug
+    where pages.kind = 'first' and public.name_language_is_open(spoken, 'first'))
+  -- Step 1: the main page, as soon as there are names.
+  select '/character-names', max(listed.updated_at)::date from listed having count(*) > 0
+  union all
+  -- Step 2: the page of each language with ten names that say something in this language.
+  select site.prefix || '/character-names/' || listed.language_slug, max(listed.updated_at)::date
+  from listed cross join site
+  group by site.prefix, site.code, listed.language_slug
+  having sum(coalesce((listed.meanings ->> site.code)::integer, 0) + listed.uncertain_names) >= 10
+  union all
+  -- Step 3: each page of a letter, and each later page of a list without letters.
+  select site.prefix || '/character-names/' || listed.language_slug
+      || case when listed.letter = '' then '' else '/' || listed.letter end
+      || case when listed.page = 1 then '' else '/' || listed.page end,
+    listed.updated_at::date
+  from listed cross join site
+  where (listed.letter <> '' or listed.page > 1)
+    and public.name_page_is_worth_listing(
+      (select pages from public.character_name_pages as pages
+       where (pages.kind, pages.language_slug, pages.letter, pages.page)
+         = (listed.kind, listed.language_slug, listed.letter, listed.page)), site.code);
+$$;
+
+
+ALTER FUNCTION "public"."character_name_sitemap_paths"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."character_name_sitemap_paths"() IS 'The addresses of the names for characters that search engines may list, per language of the website (S1-E3-28; Leo, 31 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."character_names_list"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text" DEFAULT ''::"text", "page_number" integer DEFAULT 1) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'language', public.name_language_words(spoken, wanted_language),
+    'letters', (
+      select coalesce(jsonb_agg(first_pages.letter order by first_pages.letter_order, first_pages.letter), '[]'::jsonb)
+      from public.character_name_pages as first_pages
+      where first_pages.kind = here.kind and first_pages.language_slug = here.language_slug
+        and first_pages.page = 1 and first_pages.letter <> ''),
+    'letter', here.letter,
+    'page', here.page,
+    'pages', (
+      select jsonb_agg(jsonb_build_object('page', other.page, 'starts_with', other.starts_with) order by other.page)
+      from public.character_name_pages as other
+      where other.kind = here.kind and other.language_slug = here.language_slug and other.letter = here.letter),
+    'names', (
+      select jsonb_agg(public.character_name_card(links.name_id, wanted_language) - 'languages' order by links.place)
+      from public.character_name_languages as links
+      where links.language_slug = here.language_slug and links.kind = here.kind and links.letter = here.letter
+        and links.place > (here.page - 1) * public.character_names_page_size()
+        and links.place <= here.page * public.character_names_page_size()),
+    'is_worth_listing', public.name_page_is_worth_listing(here, wanted_language),
+    'has_meanings', here.meanings ? 'en')
+  from public.character_name_pages as here
+  join public.name_languages as spoken on spoken.slug = here.language_slug
+  where here.kind = wanted_kind and here.language_slug = name_language and here.letter = name_letter
+    and here.page = page_number and public.name_language_is_open(spoken, wanted_kind);
+$$;
+
+
+ALTER FUNCTION "public"."character_names_list"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "page_number" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."character_names_list"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "page_number" integer) IS 'One page of 200 names from A to Z with the links to its other pages, for everybody; null when there is no such page (S1-E3-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."character_names_page"("wanted_kind" "text", "wanted_language" "text", "name_language" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  here public.name_languages;
+  open_languages jsonb;
+  ten_names jsonb;
+  list jsonb;
+begin
+  -- Step 1: every language with a page. None at all means that nothing was loaded yet.
+  -- A language with a page for each letter says which letters it has, for "Help me pick".
+  select jsonb_agg(jsonb_build_object('slug', spoken.slug, 'code', spoken.code,
+      'label', public.name_language_words(spoken, wanted_language) -> 'label',
+      'letters', (
+        select coalesce(jsonb_agg(pages.letter order by pages.letter_order, pages.letter), '[]'::jsonb)
+        from public.character_name_pages as pages
+        where pages.kind = wanted_kind and pages.language_slug = spoken.slug
+          and pages.page = 1 and pages.letter <> ''))
+    -- A to Z as the page's own language sorts: Ö is the last letter in Swedish, Ø comes after Z in
+    -- Danish and Norwegian. The names without a language ("We're not sure") have no label: last.
+    order by case when wanted_language = 'sv' then here_called.label end collate pg_catalog."sv-x-icu",
+      case when wanted_language in ('da', 'nb') then here_called.label end collate pg_catalog."da-x-icu",
+      here_called.label collate pg_catalog."und-x-icu")
+  into open_languages
+  from public.name_languages as spoken
+  cross join lateral (select public.name_language_words(spoken, wanted_language) ->> 'label' as label) as here_called
+  where public.name_language_is_open(spoken, wanted_kind);
+  if open_languages is null then return null; end if;
+  -- Step 2: the language of the page, when there is one.
+  if name_language is not null then
+    select * into here from public.name_languages as spoken
+    where spoken.slug = name_language and public.name_language_is_open(spoken, wanted_kind);
+    if not found then return null; end if;
+    -- Step 3: its list: the names themselves, or for letter pages only the letters that exist.
+    select public.character_names_list(wanted_kind, wanted_language, here.slug, first_page.letter, 1)
+      - case when here.has_letter_pages then array['names', 'pages'] else '{}'::text[] end
+    into list
+    from public.character_name_pages as first_page
+    where first_page.kind = wanted_kind and first_page.language_slug = here.slug and first_page.page = 1
+    order by first_page.letter_order, first_page.letter limit 1;
+  end if;
+  -- Step 4: ten names by chance, and one for the card: a name that says something, where there is one.
+  ten_names := public.random_character_names(wanted_kind, wanted_language, name_language);
+  return jsonb_build_object(
+    'language', case when here.slug is not null then public.name_language_words(here, wanted_language) end,
+    'languages', open_languages,
+    'language_count', (select count(*) from jsonb_array_elements(open_languages) as listed
+                       where listed ->> 'slug' <> 'not-known'),
+    'has_last_names', exists (select 1 from public.name_languages as spoken
+                              where public.name_language_is_open(spoken, 'last')),
+    'card', public.random_character_names(wanted_kind, wanted_language, name_language, null, 1) -> 0,
+    'names', ten_names,
+    'list', list,
+    'is_worth_listing', here.slug is null or (
+      select coalesce(sum(coalesce((pages.meanings ->> wanted_language)::integer, 0) + pages.uncertain_names), 0) >= 10
+      from public.character_name_pages as pages
+      where pages.kind = wanted_kind and pages.language_slug = here.slug))
+    || (select jsonb_build_object('has_meanings', coalesce(bool_or(pages.meanings ? 'en'), false),
+                                  'has_uncertain', coalesce(bool_or(pages.uncertain_names > 0), false))
+        from public.character_name_pages as pages
+        where pages.kind = wanted_kind and (here.slug is null or pages.language_slug = here.slug));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."character_names_page"("wanted_kind" "text", "wanted_language" "text", "name_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."character_names_page"("wanted_kind" "text", "wanted_language" "text", "name_language" "text") IS 'Everything the main page of names or the page of one language shows, for everybody; null before the names are loaded (S1-E3-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."character_names_page_size"() RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 200;
+$$;
+
+
+ALTER FUNCTION "public"."character_names_page_size"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."character_names_page_size"() IS 'How many names one page of a list holds (S1-E3-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."character_of_story"("target_story_id" "uuid", "character_id" "text") RETURNS "uuid"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -55452,6 +55685,84 @@ COMMENT ON FUNCTION "public"."name_is_approved"("target_user_id" "uuid", "name_k
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."name_languages" (
+    "slug" "text" NOT NULL,
+    "label" "text" NOT NULL,
+    "words" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "code" "text",
+    "site_language" "text",
+    "alphabet" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "has_letter_pages" boolean GENERATED ALWAYS AS (("cardinality"("alphabet") > 0)) STORED NOT NULL,
+    "own_letters" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "first_names" integer DEFAULT 0 NOT NULL,
+    "last_names" integer DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "name_languages_own_letters_object" CHECK (("jsonb_typeof"("own_letters") = 'object'::"text")),
+    CONSTRAINT "name_languages_slug_shape" CHECK (("slug" ~ '^[a-z]+(-[a-z]+)*$'::"text")),
+    CONSTRAINT "name_languages_words_object" CHECK (("jsonb_typeof"("words") = 'object'::"text"))
+);
+
+
+ALTER TABLE "public"."name_languages" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."name_languages" IS 'kind: platform. The languages the names for characters come from, with "not-known" for names without one (S1-E3-28).';
+
+
+
+COMMENT ON COLUMN "public"."name_languages"."own_letters" IS 'Letters after A to Z that have a page of their own, with their part of the address: {"Å": "a-ring"}.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."name_language_is_open"("spoken" "public"."name_languages", "wanted_kind" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case wanted_kind when 'first' then spoken.first_names when 'last' then spoken.last_names else 0 end
+    >= case when spoken.slug = 'not-known' then 1 else public.name_language_minimum() end
+    and (spoken.slug = 'not-known' or spoken.words ? 'en');
+$$;
+
+
+ALTER FUNCTION "public"."name_language_is_open"("spoken" "public"."name_languages", "wanted_kind" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."name_language_is_open"("spoken" "public"."name_languages", "wanted_kind" "text") IS 'Whether a language has enough names of this kind for a page of its own (S1-E3-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."name_language_minimum"() RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 20;
+$$;
+
+
+ALTER FUNCTION "public"."name_language_minimum"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."name_language_minimum"() IS 'How many names a language needs for a page of its own (S1-E3-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."name_language_words"("spoken" "public"."name_languages", "wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('slug', spoken.slug, 'code', spoken.code)
+    || coalesce(spoken.words -> wanted_language, spoken.words -> 'en', '{}'::jsonb);
+$$;
+
+
+ALTER FUNCTION "public"."name_language_words"("spoken" "public"."name_languages", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."name_language_words"("spoken" "public"."name_languages", "wanted_language" "text") IS 'What a page calls a language of names, in the language of the page (S1-E3-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."name_matching_words"("name" "text") RETURNS "text"[]
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -55476,6 +55787,44 @@ ALTER FUNCTION "public"."name_matching_words"("name" "text") OWNER TO "postgres"
 
 
 COMMENT ON FUNCTION "public"."name_matching_words"("name" "text") IS 'The whole name and its words, folded for matching against reserved names and swearwords (S1-E2-04).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."character_name_pages" (
+    "kind" "text" NOT NULL,
+    "language_slug" "text" NOT NULL,
+    "letter" "text" NOT NULL,
+    "page" integer NOT NULL,
+    "letter_order" integer NOT NULL,
+    "starts_with" "text" NOT NULL,
+    "names" integer NOT NULL,
+    "uncertain_names" integer NOT NULL,
+    "meanings" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."character_name_pages" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."character_name_pages" IS 'kind: platform. Every page of 200 names that exists, so a link never leads to an empty page and the sitemap knows which pages say something (S1-E3-28; Leo, 31 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."name_page_is_worth_listing"("listed" "public"."character_name_pages", "wanted_language" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce((listed.meanings ->> wanted_language)::integer, 0) + listed.uncertain_names
+    >= least(20, listed.names);
+$$;
+
+
+ALTER FUNCTION "public"."name_page_is_worth_listing"("listed" "public"."character_name_pages", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."name_page_is_worth_listing"("listed" "public"."character_name_pages", "wanted_language" "text") IS 'Whether a page of names says enough for search engines in one language of the website (S1-E3-28; Leo, 31 Dec 2026).';
 
 
 
@@ -57553,6 +57902,47 @@ COMMENT ON FUNCTION "public"."open_story_languages"() IS 'The open languages of 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."order_character_names"("wanted_slug" "text") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $_$
+declare
+  spoken public.name_languages;
+  alphabet text;
+begin
+  select * into spoken from public.name_languages where slug = wanted_slug;
+  -- Step 1: the order of the language ("ro-x-icu" puts Ș after S), else the general one.
+  select pg_collation.collname into alphabet from pg_catalog.pg_collation
+    where pg_collation.collname = coalesce(spoken.site_language, spoken.code) || '-x-icu';
+  -- Step 2: each name's letter, and its place under that letter. Only changed rows are written.
+  execute format($order$
+    update public.character_name_languages as listed
+    set letter = ordered.letter, place = ordered.place
+    from (
+      select lettered.name_id, lettered.letter, row_number() over (
+          partition by lettered.kind, lettered.letter
+          order by lettered.name collate pg_catalog.%I, lettered.name) as place
+      from (
+        select links.name_id, links.kind, names.name,
+          case when $2 then public.character_name_letter(names.name, $3) else '' end as letter
+        from public.character_name_languages as links
+        join public.character_names as names on names.id = links.name_id
+        where links.language_slug = $1) as lettered) as ordered
+    where listed.name_id = ordered.name_id and listed.language_slug = $1
+      and (listed.letter, listed.place) is distinct from (ordered.letter, ordered.place::integer)
+  $order$, coalesce(alphabet, 'und-x-icu'))
+  using wanted_slug, spoken.has_letter_pages, spoken.own_letters;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."order_character_names"("wanted_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."order_character_names"("wanted_slug" "text") IS 'Internal: puts the names of one language in the order of its alphabet, letter by letter (S1-E3-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."order_timeline_json"("target" "public"."cases") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -58424,6 +58814,53 @@ ALTER FUNCTION "public"."person_time_zone"("person_id" "uuid") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."person_time_zone"("person_id" "uuid") IS 'Internal: the time zone that counts for a member''s quiet hours and reminders (S1-E7-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) RETURNS SETOF bigint
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  start_at double precision := random();
+begin
+  if wanted_slug is null then
+    return query
+    select near.id from (
+      (select names.id from public.character_names as names
+       where names.kind = wanted_kind and names.has_meaning = with_meaning and not names.never_random
+         and names.spot >= start_at and (wanted_letter is null or names.letter = wanted_letter)
+       order by names.spot limit 200)
+      union all
+      (select names.id from public.character_names as names
+       where names.kind = wanted_kind and names.has_meaning = with_meaning and not names.never_random
+         and names.spot < start_at and (wanted_letter is null or names.letter = wanted_letter)
+       order by names.spot limit 200)) as near
+    order by random() limit how_many;
+    return;
+  end if;
+  return query
+  select near.name_id from (
+    (select links.name_id from public.character_name_languages as links
+     where links.language_slug = wanted_slug and links.kind = wanted_kind
+       and links.has_meaning = with_meaning and not links.never_random
+       and links.spot >= start_at and (wanted_letter is null or links.letter = wanted_letter)
+     order by links.spot limit 200)
+    union all
+    (select links.name_id from public.character_name_languages as links
+     where links.language_slug = wanted_slug and links.kind = wanted_kind
+       and links.has_meaning = with_meaning and not links.never_random
+       and links.spot < start_at and (wanted_letter is null or links.letter = wanted_letter)
+     order by links.spot limit 200)) as near
+  order by random() limit how_many;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) IS 'Internal: a few names by chance, with or without a meaning; never one marked never_random (S1-E3-28).';
 
 
 
@@ -62530,6 +62967,34 @@ COMMENT ON FUNCTION "public"."raise_rating_for_picture"("picture" "public"."pict
 
 
 
+CREATE OR REPLACE FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text" DEFAULT NULL::"text", "name_letter" "text" DEFAULT NULL::"text", "how_many" integer DEFAULT 10) RETURNS "jsonb"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  asked integer := least(greatest(coalesce(how_many, 10), 1), 10);
+  picked bigint[];
+begin
+  -- Step 1: names that say something.
+  picked := array(select public.pick_character_names(wanted_kind, name_language, name_letter, true, asked));
+  -- Step 2: the rest without a meaning.
+  if cardinality(picked) < asked then
+    picked := picked || array(select public.pick_character_names(
+      wanted_kind, name_language, name_letter, false, asked - cardinality(picked)));
+  end if;
+  return coalesce((select jsonb_agg(public.character_name_card(chosen.id, wanted_language) order by chosen.position)
+                   from unnest(picked) with ordinality as chosen (id, position)), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) IS 'Names by chance for everybody, those with a meaning first; never one marked never_random and never a first name with a last name (S1-E3-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."rank_for"("chapter_count" integer, "word_count" integer) RETURNS "public"."writer_rank"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -64175,6 +64640,53 @@ ALTER FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_befor
 
 
 COMMENT ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) IS 'Internal: draws the link pictures of some kinds again, once, after a change of the drawing, then removes its own job (S1-E18-42); pg_cron.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."refresh_character_names"() RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: which names say something: a meaning, or that nobody is certain.
+  update public.character_names as names
+  set letter = fresh.letter, has_meaning = fresh.has_meaning
+  from (
+    select every_name.id, public.character_name_letter(every_name.name, '{}') as letter,
+      every_name.is_origin_uncertain
+        or exists (select 1 from public.character_name_meanings where name_id = every_name.id) as has_meaning
+    from public.character_names as every_name) as fresh
+  where names.id = fresh.id
+    and (names.letter, names.has_meaning) is distinct from (fresh.letter, fresh.has_meaning);
+  -- Step 2: the same facts in each language's list.
+  update public.character_name_languages as listed
+  set kind = names.kind, has_meaning = names.has_meaning, never_random = names.never_random
+  from public.character_names as names
+  where names.id = listed.name_id
+    and (listed.kind, listed.has_meaning, listed.never_random)
+      is distinct from (names.kind, names.has_meaning, names.never_random);
+  -- Step 3: how many names each language has.
+  update public.name_languages as spoken
+  set first_names = counted.first_names, last_names = counted.last_names
+  from (
+    select every_language.slug, count(*) filter (where links.kind = 'first')::integer as first_names,
+      count(*) filter (where links.kind = 'last')::integer as last_names
+    from public.name_languages as every_language
+    left join public.character_name_languages as links on links.language_slug = every_language.slug
+    group by every_language.slug) as counted
+  where spoken.slug = counted.slug
+    and (spoken.first_names, spoken.last_names) is distinct from (counted.first_names, counted.last_names);
+  -- Step 4: each list in its own alphabet, then the pages.
+  perform public.order_character_names(slug) from public.name_languages;
+  perform public.write_character_name_pages();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refresh_character_names"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refresh_character_names"() IS 'Internal: puts the names in order, counts them and writes down the pages that exist; the last step of every load (S1-E3-28).';
 
 
 
@@ -76629,6 +77141,9 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
         select 1 from public.classic_author_totals as american
         where american.author_id = kept.author_id and american.country_code = 'US'
           and (american.lowest_rating is null or american.lowest_rating not in ('all_ages', '13_plus')))
+    union all
+    -- Step 19 (S1-E3-28): the names for characters, each page in the languages it says enough in.
+    select names.path, names.changed_on from public.character_name_sitemap_paths() as names
   );
 $$;
 
@@ -88486,6 +89001,89 @@ COMMENT ON FUNCTION "public"."world_language_codes"() IS 'Internal: every ISO 63
 
 
 
+CREATE OR REPLACE FUNCTION "public"."write_character_name_pages"() RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  create temporary table fresh_name_pages on commit drop as
+  with placed as (
+    -- Step 1: each name with its page and the name before it in the list.
+    select links.kind, links.language_slug, links.letter, links.place, names.id as name_id, names.name,
+      names.is_origin_uncertain,
+      (links.place - 1) / public.character_names_page_size() + 1 as page,
+      lag(names.name) over (partition by links.kind, links.language_slug, links.letter
+                            order by links.place) as name_before
+    from public.character_name_languages as links
+    join public.character_names as names on names.id = links.name_id),
+  meant as (
+    -- Step 2: the languages a name's whole meaning is written in.
+    select meanings.name_id, languages.code
+    from public.character_name_meanings as meanings
+    join public.name_meaning_words as words on words.id = meanings.word_id
+    cross join lateral jsonb_object_keys(words.texts) as languages (code)
+    group by meanings.name_id, languages.code
+    having count(*) = (select count(*) from public.character_name_meanings as every_word
+                       where every_word.name_id = meanings.name_id)),
+  meant_on_page as (
+    select links.kind, links.language_slug, links.letter,
+      (links.place - 1) / public.character_names_page_size() + 1 as page, meant.code, count(*) as names
+    from meant join public.character_name_languages as links on links.name_id = meant.name_id
+    group by 1, 2, 3, 4, 5),
+  page_meanings as (
+    -- Each page's numbers in one value, worked out once. Asked again for every page, this step took
+    -- many minutes with 94,000 names.
+    select counted.kind, counted.language_slug, counted.letter, counted.page,
+      jsonb_object_agg(counted.code, counted.names) as meanings
+    from meant_on_page as counted
+    group by counted.kind, counted.language_slug, counted.letter, counted.page),
+  pages as (
+    -- Step 3: the page's first name, cut after the letter that tells it from the name before it.
+    select placed.kind, placed.language_slug, placed.letter, placed.page,
+      count(*)::integer as names,
+      (count(*) filter (where placed.is_origin_uncertain))::integer as uncertain_names,
+      (array_agg(placed.name order by placed.place))[1] as first_name,
+      (array_agg(placed.name_before order by placed.place))[1] as name_before
+    from placed
+    group by placed.kind, placed.language_slug, placed.letter, placed.page)
+  select pages.*, coalesce(page_meanings.meanings, '{}'::jsonb) as meanings
+  from pages left join page_meanings using (kind, language_slug, letter, page);
+
+  -- Step 4: pages that no longer exist go; the others change only when they say something new.
+  delete from public.character_name_pages as pages
+  where not exists (select 1 from fresh_name_pages as fresh
+                    where (fresh.kind, fresh.language_slug, fresh.letter, fresh.page)
+                        = (pages.kind, pages.language_slug, pages.letter, pages.page));
+  insert into public.character_name_pages as pages
+    (kind, language_slug, letter, page, letter_order, starts_with, names, uncertain_names, meanings)
+  select fresh.kind, fresh.language_slug, fresh.letter, fresh.page,
+    -- The letter's place in the alphabet of the language; names in another alphabet come last.
+    coalesce(array_position(spoken.alphabet, fresh.letter), 1000),
+    left(fresh.first_name, greatest(2, (
+      select coalesce(min(cut.letters), char_length(fresh.first_name))
+      from generate_series(1, char_length(fresh.first_name)) as cut (letters)
+      where lower(left(fresh.first_name, cut.letters)) is distinct from lower(left(fresh.name_before, cut.letters))))::integer),
+    fresh.names, fresh.uncertain_names, fresh.meanings
+  from fresh_name_pages as fresh
+  join public.name_languages as spoken on spoken.slug = fresh.language_slug
+  on conflict (kind, language_slug, letter, page) do update
+    set letter_order = excluded.letter_order, starts_with = excluded.starts_with, names = excluded.names,
+      uncertain_names = excluded.uncertain_names, meanings = excluded.meanings
+    where (pages.letter_order, pages.starts_with, pages.names, pages.uncertain_names, pages.meanings)
+      is distinct from (excluded.letter_order, excluded.starts_with, excluded.names,
+                        excluded.uncertain_names, excluded.meanings);
+  drop table fresh_name_pages;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."write_character_name_pages"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."write_character_name_pages"() IS 'Internal: writes down every page of names that exists, what its link says and how many of its names have a meaning (S1-E3-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."write_class_certificate"("space" "public"."spaces", "student_id" "uuid", "clean_programme" "text", "wanted_result" "public"."certificate_result", "teacher_display" "text", "wanted_look" "text"[]) RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -90675,6 +91273,83 @@ COMMENT ON TABLE "public"."chapter_shares" IS 'kind: platform. How many times ea
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."character_name_languages" (
+    "name_id" bigint NOT NULL,
+    "language_slug" "text" NOT NULL,
+    "kind" "text" NOT NULL,
+    "letter" "text" DEFAULT ''::"text" NOT NULL,
+    "place" integer DEFAULT 0 NOT NULL,
+    "has_meaning" boolean DEFAULT false NOT NULL,
+    "never_random" boolean DEFAULT false NOT NULL,
+    "spot" double precision DEFAULT "random"() NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."character_name_languages" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."character_name_languages" IS 'kind: platform. Which languages a name is used in, with its place in each list (S1-E3-28). refresh_character_names() writes the places.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."character_name_meanings" (
+    "name_id" bigint NOT NULL,
+    "word_id" bigint NOT NULL,
+    "position" smallint DEFAULT 1 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."character_name_meanings" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."character_name_meanings" IS 'kind: platform. What a name means, as one or more shared words (S1-E3-28).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."character_names" (
+    "id" bigint NOT NULL,
+    "kind" "text" NOT NULL,
+    "name" "text" NOT NULL,
+    "never_random" boolean DEFAULT false NOT NULL,
+    "is_origin_uncertain" boolean DEFAULT false NOT NULL,
+    "meaning_source" "text",
+    "letter" "text" DEFAULT 'other'::"text" NOT NULL,
+    "has_meaning" boolean DEFAULT false NOT NULL,
+    "spot" double precision DEFAULT "random"() NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "character_names_kind_known" CHECK (("kind" = ANY (ARRAY['first'::"text", 'last'::"text"]))),
+    CONSTRAINT "character_names_name_length" CHECK (((("char_length"("name") >= 1) AND ("char_length"("name") <= 60)) AND ("name" = "btrim"("name")))),
+    CONSTRAINT "character_names_source_is_link" CHECK (("meaning_source" ~ '^https://'::"text"))
+);
+
+
+ALTER TABLE "public"."character_names" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."character_names" IS 'kind: platform. Real first and last names for characters, spelling only: no person, no place, no number of bearers (S1-E3-28; Laura and Vera, 31 Dec 2026). Written only by the loader.';
+
+
+
+COMMENT ON COLUMN "public"."character_names"."never_random" IS 'Stays in the lists, never among the names shown by chance (Laura, 31 Dec 2026).';
+
+
+
+ALTER TABLE "public"."character_names" ALTER COLUMN "id" ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME "public"."character_names_id_seq"
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."class_chapter_opens" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -92467,6 +93142,33 @@ The twelve moods a writer can tick on a story, at most two, with English and Rom
 
 
 COMMENT ON COLUMN "public"."moods"."names" IS 'The names in the interface languages beyond English and Romanian: {"sv": "Sorglig"} (S1-E18-16).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."name_meaning_words" (
+    "id" bigint NOT NULL,
+    "texts" "jsonb" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "name_meaning_words_has_english" CHECK ((COALESCE("btrim"(("texts" ->> 'en'::"text")), ''::"text") <> ''::"text"))
+);
+
+
+ALTER TABLE "public"."name_meaning_words" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."name_meaning_words" IS 'kind: platform. The short words meanings are put together from, translated once each (S1-E3-28; Oscar, 31 Dec 2026).';
+
+
+
+ALTER TABLE "public"."name_meaning_words" ALTER COLUMN "id" ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME "public"."name_meaning_words_id_seq"
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
 
 
 
@@ -94831,6 +95533,31 @@ ALTER TABLE ONLY "public"."chapters"
 
 
 
+ALTER TABLE ONLY "public"."character_name_languages"
+    ADD CONSTRAINT "character_name_languages_pkey" PRIMARY KEY ("name_id", "language_slug");
+
+
+
+ALTER TABLE ONLY "public"."character_name_meanings"
+    ADD CONSTRAINT "character_name_meanings_pkey" PRIMARY KEY ("name_id", "word_id");
+
+
+
+ALTER TABLE ONLY "public"."character_name_pages"
+    ADD CONSTRAINT "character_name_pages_pkey" PRIMARY KEY ("kind", "language_slug", "letter", "page");
+
+
+
+ALTER TABLE ONLY "public"."character_names"
+    ADD CONSTRAINT "character_names_once" UNIQUE ("kind", "name");
+
+
+
+ALTER TABLE ONLY "public"."character_names"
+    ADD CONSTRAINT "character_names_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."class_chapter_opens"
     ADD CONSTRAINT "class_chapter_opens_once" UNIQUE ("user_id", "chapter_id");
 
@@ -95598,6 +96325,21 @@ ALTER TABLE ONLY "public"."moods"
 
 ALTER TABLE ONLY "public"."moods"
     ADD CONSTRAINT "moods_slug_key" UNIQUE ("slug");
+
+
+
+ALTER TABLE ONLY "public"."name_languages"
+    ADD CONSTRAINT "name_languages_pkey" PRIMARY KEY ("slug");
+
+
+
+ALTER TABLE ONLY "public"."name_languages"
+    ADD CONSTRAINT "name_languages_site_language_key" UNIQUE ("site_language");
+
+
+
+ALTER TABLE ONLY "public"."name_meaning_words"
+    ADD CONSTRAINT "name_meaning_words_pkey" PRIMARY KEY ("id");
 
 
 
@@ -96743,6 +97485,22 @@ CREATE INDEX "chapters_user_id_fk_idx" ON "public"."chapters" USING "btree" ("us
 
 
 
+CREATE INDEX "character_name_languages_by_chance" ON "public"."character_name_languages" USING "btree" ("language_slug", "kind", "has_meaning", "spot") WHERE (NOT "never_random");
+
+
+
+CREATE INDEX "character_name_languages_in_order" ON "public"."character_name_languages" USING "btree" ("language_slug", "kind", "letter", "place");
+
+
+
+CREATE INDEX "character_name_meanings_word" ON "public"."character_name_meanings" USING "btree" ("word_id");
+
+
+
+CREATE INDEX "character_names_by_chance" ON "public"."character_names" USING "btree" ("kind", "has_meaning", "spot") WHERE (NOT "never_random");
+
+
+
 CREATE INDEX "class_chapter_opens_space" ON "public"."class_chapter_opens" USING "btree" ("space_id");
 
 
@@ -97360,6 +98118,10 @@ CREATE INDEX "moderator_mail_threads_status_idx" ON "public"."moderator_mail_thr
 
 
 CREATE INDEX "moderator_mail_threads_user_id_idx" ON "public"."moderator_mail_threads" USING "btree" ("user_id", "last_message_at" DESC);
+
+
+
+CREATE UNIQUE INDEX "name_meaning_words_once" ON "public"."name_meaning_words" USING "btree" ((("texts" ->> 'en'::"text")));
 
 
 
@@ -98459,6 +99221,22 @@ CREATE OR REPLACE TRIGGER "chapters_user_id_matches_story" BEFORE INSERT OR UPDA
 
 
 
+CREATE OR REPLACE TRIGGER "character_name_languages_set_updated_at" BEFORE UPDATE ON "public"."character_name_languages" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "character_name_meanings_set_updated_at" BEFORE UPDATE ON "public"."character_name_meanings" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "character_name_pages_set_updated_at" BEFORE UPDATE ON "public"."character_name_pages" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "character_names_set_updated_at" BEFORE UPDATE ON "public"."character_names" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "class_competition_scores_set_updated_at" BEFORE UPDATE ON "public"."class_competition_scores" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -99052,6 +99830,14 @@ CREATE OR REPLACE TRIGGER "moderator_mail_threads_set_updated_at" BEFORE UPDATE 
 
 
 CREATE OR REPLACE TRIGGER "moods_set_updated_at" BEFORE UPDATE ON "public"."moods" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "name_languages_set_updated_at" BEFORE UPDATE ON "public"."name_languages" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "name_meaning_words_set_updated_at" BEFORE UPDATE ON "public"."name_meaning_words" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -100337,6 +101123,31 @@ ALTER TABLE ONLY "public"."chapters"
 
 ALTER TABLE ONLY "public"."chapters"
     ADD CONSTRAINT "chapters_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."character_name_languages"
+    ADD CONSTRAINT "character_name_languages_language_slug_fkey" FOREIGN KEY ("language_slug") REFERENCES "public"."name_languages"("slug") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."character_name_languages"
+    ADD CONSTRAINT "character_name_languages_name_id_fkey" FOREIGN KEY ("name_id") REFERENCES "public"."character_names"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."character_name_meanings"
+    ADD CONSTRAINT "character_name_meanings_name_id_fkey" FOREIGN KEY ("name_id") REFERENCES "public"."character_names"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."character_name_meanings"
+    ADD CONSTRAINT "character_name_meanings_word_id_fkey" FOREIGN KEY ("word_id") REFERENCES "public"."name_meaning_words"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."character_name_pages"
+    ADD CONSTRAINT "character_name_pages_language_slug_fkey" FOREIGN KEY ("language_slug") REFERENCES "public"."name_languages"("slug") ON DELETE CASCADE;
 
 
 
@@ -102864,6 +103675,50 @@ COMMENT ON POLICY "chapters_select_own" ON "public"."chapters" IS 'Allows a writ
 
 
 
+ALTER TABLE "public"."character_name_languages" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "character_name_languages_select_everyone" ON "public"."character_name_languages" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "character_name_languages_select_everyone" ON "public"."character_name_languages" IS 'Allows everybody to read the names for characters: they are public words and belong to nobody (S1-E3-28).';
+
+
+
+ALTER TABLE "public"."character_name_meanings" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "character_name_meanings_select_everyone" ON "public"."character_name_meanings" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "character_name_meanings_select_everyone" ON "public"."character_name_meanings" IS 'Allows everybody to read the names for characters: they are public words and belong to nobody (S1-E3-28).';
+
+
+
+ALTER TABLE "public"."character_name_pages" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "character_name_pages_select_everyone" ON "public"."character_name_pages" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "character_name_pages_select_everyone" ON "public"."character_name_pages" IS 'Allows everybody to read the names for characters: they are public words and belong to nobody (S1-E3-28).';
+
+
+
+ALTER TABLE "public"."character_names" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "character_names_select_everyone" ON "public"."character_names" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "character_names_select_everyone" ON "public"."character_names" IS 'Allows everybody to read the names for characters: they are public words and belong to nobody (S1-E3-28).';
+
+
+
 ALTER TABLE "public"."class_chapter_opens" ENABLE ROW LEVEL SECURITY;
 
 
@@ -103891,6 +104746,28 @@ CREATE POLICY "moods_select_public" ON "public"."moods" FOR SELECT TO "authentic
 
 
 COMMENT ON POLICY "moods_select_public" ON "public"."moods" IS 'Allows anyone to read the moods: a fixed list that describes stories, never people.';
+
+
+
+ALTER TABLE "public"."name_languages" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "name_languages_select_everyone" ON "public"."name_languages" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "name_languages_select_everyone" ON "public"."name_languages" IS 'Allows everybody to read the names for characters: they are public words and belong to nobody (S1-E3-28).';
+
+
+
+ALTER TABLE "public"."name_meaning_words" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "name_meaning_words_select_everyone" ON "public"."name_meaning_words" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "name_meaning_words_select_everyone" ON "public"."name_meaning_words" IS 'Allows everybody to read the names for characters: they are public words and belong to nobody (S1-E3-28).';
 
 
 
@@ -108336,6 +109213,38 @@ GRANT ALL ON FUNCTION "public"."character_mentions"("character_id" "uuid", "in_s
 
 
 
+REVOKE ALL ON FUNCTION "public"."character_name_card"("wanted_id" bigint, "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."character_name_card"("wanted_id" bigint, "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."character_name_card"("wanted_id" bigint, "wanted_language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."character_name_letter"("name" "text", "own_letters" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."character_name_sitemap_paths"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."character_names_list"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "page_number" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."character_names_list"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "page_number" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."character_names_list"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "page_number" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."character_names_page"("wanted_kind" "text", "wanted_language" "text", "name_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."character_names_page"("wanted_kind" "text", "wanted_language" "text", "name_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."character_names_page"("wanted_kind" "text", "wanted_language" "text", "name_language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."character_names_page_size"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."character_names_page_size"() TO "anon";
+GRANT ALL ON FUNCTION "public"."character_names_page_size"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."character_of_story"("target_story_id" "uuid", "character_id" "text") FROM PUBLIC;
 
 
@@ -112531,6 +113440,42 @@ REVOKE ALL ON FUNCTION "public"."name_is_approved"("target_user_id" "uuid", "nam
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."name_languages" TO "service_role";
+GRANT SELECT ON TABLE "public"."name_languages" TO "anon";
+GRANT SELECT ON TABLE "public"."name_languages" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."name_language_is_open"("spoken" "public"."name_languages", "wanted_kind" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."name_language_is_open"("spoken" "public"."name_languages", "wanted_kind" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."name_language_is_open"("spoken" "public"."name_languages", "wanted_kind" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."name_language_minimum"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."name_language_minimum"() TO "anon";
+GRANT ALL ON FUNCTION "public"."name_language_minimum"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."name_language_words"("spoken" "public"."name_languages", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."name_language_words"("spoken" "public"."name_languages", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."name_language_words"("spoken" "public"."name_languages", "wanted_language" "text") TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."character_name_pages" TO "service_role";
+GRANT SELECT ON TABLE "public"."character_name_pages" TO "anon";
+GRANT SELECT ON TABLE "public"."character_name_pages" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."name_page_is_worth_listing"("listed" "public"."character_name_pages", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."name_page_is_worth_listing"("listed" "public"."character_name_pages", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."name_page_is_worth_listing"("listed" "public"."character_name_pages", "wanted_language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."name_public_domain_tag"() FROM PUBLIC;
 
 
@@ -112790,6 +113735,10 @@ GRANT ALL ON FUNCTION "public"."open_story_languages"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."order_character_names"("wanted_slug" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."order_timeline_json"("target" "public"."cases") FROM PUBLIC;
 
 
@@ -112921,6 +113870,12 @@ REVOKE ALL ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_ye
 
 
 REVOKE ALL ON FUNCTION "public"."person_time_zone"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) TO "authenticated";
 
 
 
@@ -113504,6 +114459,12 @@ REVOKE ALL ON FUNCTION "public"."raise_rating_for_picture"("picture" "public"."p
 
 
 
+REVOKE ALL ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) TO "authenticated";
+
+
+
 GRANT ALL ON FUNCTION "public"."rank_for"("chapter_count" integer, "word_count" integer) TO "anon";
 GRANT ALL ON FUNCTION "public"."rank_for"("chapter_count" integer, "word_count" integer) TO "authenticated";
 
@@ -113723,6 +114684,10 @@ REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid"
 
 
 REVOKE ALL ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."refresh_character_names"() FROM PUBLIC;
 
 
 
@@ -116815,6 +117780,10 @@ REVOKE ALL ON FUNCTION "public"."world_language_codes"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."write_character_name_pages"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."write_class_certificate"("space" "public"."spaces", "student_id" "uuid", "clean_programme" "text", "wanted_result" "public"."certificate_result", "teacher_display" "text", "wanted_look" "text"[]) FROM PUBLIC;
 
 
@@ -117239,6 +118208,28 @@ GRANT SELECT("layout_fields") ON TABLE "public"."chapter_revisions" TO "authenti
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapter_shares" TO "service_role";
 GRANT SELECT ON TABLE "public"."chapter_shares" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."character_name_languages" TO "service_role";
+GRANT SELECT ON TABLE "public"."character_name_languages" TO "anon";
+GRANT SELECT ON TABLE "public"."character_name_languages" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."character_name_meanings" TO "service_role";
+GRANT SELECT ON TABLE "public"."character_name_meanings" TO "anon";
+GRANT SELECT ON TABLE "public"."character_name_meanings" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."character_names" TO "service_role";
+GRANT SELECT ON TABLE "public"."character_names" TO "anon";
+GRANT SELECT ON TABLE "public"."character_names" TO "authenticated";
+
+
+
+GRANT UPDATE ON SEQUENCE "public"."character_names_id_seq" TO "service_role";
 
 
 
@@ -117763,6 +118754,16 @@ GRANT UPDATE ON SEQUENCE "public"."moderator_mail_reference_seq" TO "service_rol
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."moods" TO "service_role";
 GRANT SELECT ON TABLE "public"."moods" TO "anon";
 GRANT SELECT ON TABLE "public"."moods" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."name_meaning_words" TO "service_role";
+GRANT SELECT ON TABLE "public"."name_meaning_words" TO "anon";
+GRANT SELECT ON TABLE "public"."name_meaning_words" TO "authenticated";
+
+
+
+GRANT UPDATE ON SEQUENCE "public"."name_meaning_words_id_seq" TO "service_role";
 
 
 
