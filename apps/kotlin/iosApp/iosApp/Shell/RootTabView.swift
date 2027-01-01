@@ -1,15 +1,16 @@
 // The iPhone and iPad app's frame: Apple's own tab bar and menu (APPS-IOS-1, APPS Apple).
-// iPhone: Home, Library, Write, Profile and Search as icons in one bar (S1-E16-60). iPad: the same places with their names in Apple's menu at the left, in pairs, with Inbox
-// and Together, the shelves opened last and a foot (S1-E16-53, 57). The member can close the menu; iOS
-// remembers that, and then the places stand at the top (S1-E16-18g; Robert, 23 Dec 2026).
+// iPhone: Home, Library, Write and Profile as icons, with Search apart (S1-E16-60). iPad: the same
+// places with their names in Apple's menu at the left, in pairs, with Inbox and Together, the shelves
+// opened last and a foot (S1-E16-53, 57). The member can close the menu; iOS remembers that, and then
+// the places stand at the top (S1-E16-18g; Robert, 23 Dec 2026).
 // Who calls it: ContentView.swift.
 // What it calls next: PhoneShellBridgeKt and MenuBridgeKt in the SharedUi framework for the places, what
 // the menu knows and the Compose screens; NavigationHost for each place's stack of screens;
 // PlaceLabels.swift and PadMenuParts.swift for what the menu shows.
 //
 // Sources: Robert, 1 Dec 2026 (ADR 0017): Apple's own tab bar and navigation (Liquid Glass) on
-// iPhone. Robert, 1 Jan 2027: icons only on phones, Search in the same bar (before that it stood
-// apart), and the menu of design picture 107.
+// iPhone. Robert, 1 Jan 2027: icons only on phones, Search stays apart, and the
+// menu of design picture 107.
 import SwiftUI
 import UIKit
 import SharedUi
@@ -77,7 +78,7 @@ struct RootTabView: View {
 // MARK: - The places
 
 private extension RootTabView {
-    /// The five tabs of an iPhone, as icons: Home, Library, Write, Profile and Search.
+    /// The four tabs of an iPhone, as icons, and Search as Apple's own button apart.
     @TabContentBuilder<String> var phonePlaces: some TabContent<String> {
         ForEach(PhoneShellBridgeKt.phoneTabs(), id: \.route) { destination in
             Tab(value: destination.route) {
@@ -87,9 +88,9 @@ private extension RootTabView {
             }
             .accessibilityLabel(Text(LocalizedStringKey(place(of: destination).titleKey)))
         }
-        // Without Apple's search role, which could set it apart as a round button: Robert wants the five in
-        // one bar (1 Jan 2027).
-        Tab(value: Place.search.route) { searchScreen } label: { PhoneTabLabel(place: .search) }
+        // Apple's search role sets it apart from the four tabs as a button of its own (Robert, 1 Jan 2027).
+        // The empty word is as in the other tabs; without it Apple writes "Search".
+        Tab(value: Place.search.route, role: .search) { searchScreen } label: { PhoneTabLabel(place: .search) }
             .accessibilityLabel(Text(LocalizedStringKey(Place.search.titleKey)))
     }
 
