@@ -10,6 +10,8 @@
 #   DATABASE_URL   the database to load into (required; never printed)
 #   SITE_URL       the live site, for the home page check (required)
 #   START_PART     the first part to run, to carry on from a stopped run (1)
+#   END_PART       the last part to run; 0 or empty runs to the last part (0). A run that ends early
+#                  says which part to start from next (the coordinator, 1 Jan 2027)
 #   PART_MINUTES   how long one part may take, in minutes (5)
 #   PAUSE_SECONDS  the rest between two parts: 20, or 10 while the Read page is quick (20)
 #   SIZE_EVERY     log the database's size after every this many parts; 0 never (0). Only the
@@ -25,6 +27,7 @@ parts_folder="${1:?Give the folder with the SQL parts.}"
 : "${DATABASE_URL:?DATABASE_URL is missing.}"
 : "${SITE_URL:?SITE_URL is missing.}"
 start_part="${START_PART:-1}"
+end_part="${END_PART:-0}"
 part_minutes="${PART_MINUTES:-5}"
 pause_seconds="${PAUSE_SECONDS:-20}"
 site_wait_seconds="${SITE_WAIT_SECONDS:-300}"
@@ -290,6 +293,7 @@ vacuum_chapters() {
 
 # Step 1: check the settings before anything touches the database.
 require_whole_number START_PART "$start_part" 1
+require_whole_number END_PART "$end_part" 0
 require_whole_number PART_MINUTES "$part_minutes" 1
 require_whole_number PAUSE_SECONDS "$pause_seconds" 0
 require_whole_number SITE_WAIT_SECONDS "$site_wait_seconds" 0
@@ -303,9 +307,17 @@ if [ "$start_part" -gt "$count" ]; then
   echo "start_part is $start_part, but there are only $count parts." >&2
   exit 64
 fi
+last_part=$count
+if [ "$end_part" -gt 0 ]; then
+  if [ "$end_part" -lt "$start_part" ] || [ "$end_part" -gt "$count" ]; then
+    echo "end_part is $end_part, but it must be between start_part $start_part and the last part $count." >&2
+    exit 64
+  fi
+  last_part=$end_part
+fi
 
 # Step 3: run them one at a time, with a rest in between.
-for ((number = start_part; number <= count; number++)); do
+for ((number = start_part; number <= last_part; number++)); do
   part="${parts[number - 1]}"
   echo "Part $number of $count: $(basename "$part")"
   if part_keeps_no_revision "$part"; then
@@ -321,6 +333,10 @@ for ((number = start_part; number <= count; number++)); do
   if [ "$size_every" -gt 0 ] && [ $(( (number - start_part + 1) % size_every )) -eq 0 ]; then
     echo "Database size after part $number: $(psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())')"
   fi
-  if [ "$number" -lt "$count" ]; then sleep "$pause_seconds"; fi
+  if [ "$number" -lt "$last_part" ]; then sleep "$pause_seconds"; fi
 done
-echo "Finished: parts $start_part to $count are in."
+if [ "$last_part" -lt "$count" ]; then
+  echo "Finished: parts $start_part to $last_part of $count are in; carry on with start_part $(( last_part + 1 ))."
+else
+  echo "Finished: parts $start_part to $count are in."
+fi

@@ -105,6 +105,27 @@ describe.skipIf(bashMajor < 4)('run-sql-parts', () => {
     expect(result.status).toBe(0);
     expect(result.psql).not.toMatch(/vacuum/);
   });
+  it('stops after end_part and says where to carry on', () => {
+    // Three small parts written by hand, so the count does not hang on the builder's part size.
+    const folder = join(work, 'sql-ends');
+    mkdirSync(folder);
+    for (const n of ['001', '002', '003']) writeFileSync(join(folder, `part-${n}.sql`), 'begin;\ncommit;\n');
+    const result = run(folder, { END_PART: '1' });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/Part 1 of /);
+    expect(result.stdout).not.toMatch(/Part 2 of /);
+    expect(result.stdout).toMatch(/parts 1 to 1 of 3 are in; carry on with start_part 2/);
+  });
+  it('refuses an end_part before start_part or past the last part', () => {
+    const folder = parts('endbad', [plainRow]);
+    expect(run(folder, { START_PART: '1', END_PART: '5' }).status).toBe(64);
+    expect(run(folder, { END_PART: 'x' }).status).toBe(64);
+  });
+  it('runs to the last part when end_part is 0', () => {
+    const result = run(parts('endzero', [plainRow]), { END_PART: '0' });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/Finished: parts 1 to 1 are in\./);
+  });
   it('stops when the vacuum is skipped', () => {
     const result = run(parts('skip', [noRevisionRow]), { FAKE_VACUUM_SKIPS: '1' });
     expect(result.status).toBe(70);

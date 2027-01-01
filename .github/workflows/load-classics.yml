@@ -50,6 +50,10 @@ on:
         description: 'LOAD only: the part to start from, to carry on after a stopped run with the same mode and packs (the log says which)'
         required: false
         default: '1'
+      end_part:
+        description: 'LOAD only: the last part to run, to load one part or a few alone; 0 runs to the end'
+        required: false
+        default: '0'
       part_minutes:
         description: 'LOAD only: how many minutes one part may take. Raise it only for a part known to need more'
         required: false
@@ -151,6 +155,7 @@ jobs:
           # The site's origin, when it isn't https:// plus the brand's site domain.
           SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
           START_PART: ${{ inputs.start_part }}
+          END_PART: ${{ inputs.end_part || '0' }}
           PART_MINUTES: ${{ inputs.part_minutes }}
           PAUSE_SECONDS: ${{ inputs.rest_seconds || '20' }}
           # The database's size after every 25 parts, so a repair's real growth is known (24 Dec 2026).
