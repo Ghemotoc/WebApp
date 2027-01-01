@@ -13,12 +13,14 @@
  * - the first HTML holds the title, the description and every text in the address's language;
  * - the page follows the look rules and passes axe at 390, 768 and 1440 px, light and night, ro
  *   and en, and nothing overlaps or leaves the screen at 320 px in German.
- * Test data: none of its own; the page comes from the migration, so the spec only reads.
+ * Test data: none of its own; the page comes from the migration. The spec changes one thing: the
+ * language of adult_writer's account, back to Romanian as the seed has it.
  */
 import { THEME_STORAGE_KEY } from '../src/lib/theme';
 import writing from '../src/locales/en/writing.json' with { type: 'json' };
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { runSql } from './support/database';
 import { expectLookRules } from './support/lookCheck';
 import { expectNoDoodles } from './support/noDoodles';
 import { expectNoOverlaps } from './support/noOverlap';
@@ -48,11 +50,13 @@ test.describe('the page on where to post', () => {
     const inFooter = page.getByRole('contentinfo').getByRole('link', { name: 'Where to post' });
     await expect(inFooter).toHaveAttribute('href', address);
     // Step 2: a member finds it under the calls for submissions on the hub.
+    // The account's language is set here, because an earlier spec may have left it in English.
+    runSql("update public.profiles set locale = 'ro' where handle = 'adult_writer';");
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await useSessionInBrowser(context, (await signInPersona('adult_writer')).session);
     const hub = await context.newPage();
     await hub.goto('/hub');
-    // The persona's account is in Romanian, so its words are too.
+    // The member's account is in Romanian, so the words are too.
     await expect(hub.getByRole('main').getByRole('link', { name: 'Unde publici' })).toHaveAttribute(
       'href',
       address,
