@@ -24,6 +24,7 @@ import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 import { editorSaveStatus, openPublishSheet } from './support/chapterEditor';
+import { dayToSchedule } from './support/scheduleDay';
 
 const storyId = '00000000-0000-4000-9000-000000000001';
 const slug = 'statia-meteo-seed01';
@@ -244,17 +245,19 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     await panel.getByRole('button', { name: 'Schedule chapter' }).click();
     await expect(panel.getByRole('alert')).toHaveText('Pick a future time, within a year.');
 
-    // 1 January next year at 09:30 on the writer's clock in Stockholm (UTC+1 in winter).
-    const nextYear = new Date().getUTCFullYear() + 1;
-    await panel.getByLabel('Day', { exact: true }).fill(`${nextYear}-01-01`);
+    // A winter day at 09:30 on the writer's clock in Stockholm (UTC+1 in winter).
+    const { isoDay, dayAndMonth } = dayToSchedule();
+    await panel.getByLabel('Day', { exact: true }).fill(isoDay);
     await panel.getByLabel('Time, your local time').fill('09:30');
     await panel.getByRole('button', { name: 'Schedule chapter' }).click();
-    await expect(panel.getByText(/^Scheduled for .*1 January.*09:30, local time\.$/)).toBeVisible();
+    await expect(
+      panel.getByText(new RegExp(`^Scheduled for .*${dayAndMonth}.*09:30, local time\\.$`)),
+    ).toBeVisible();
     expect(
       runSql(
         `select to_char(scheduled_for at time zone 'UTC', 'YYYY-MM-DD HH24:MI') from public.chapters where code = 'publish1'`,
       ),
-    ).toBe(`${nextYear}-01-01 08:30`);
+    ).toBe(`${isoDay} 08:30`);
     await expectAccessibleAt(page, [390, 1440]);
 
     await panel.getByRole('button', { name: 'Cancel schedule' }).click();
