@@ -8,7 +8,7 @@
  *   centre in Romanian and in English;
  * - visiting the main pages, signed out and signed in, sets no cookie at all, and stores nothing
  *   in the browser outside the reviewed keys (light or night, the colour theme, the language, the session, and the
- *   per-tab sort order, read counter and closed notices, and the last website content seen);
+ *   per-tab sort order and read counter, the closed notices, and the last website content seen);
  * - the statement passes axe at 390, 768 and 1440 px.
  * Test data: seed personas only.
  */
@@ -28,7 +28,7 @@ const reviewedStorageKeys = [
   'auth-session',
   'story-list-sort',
   'reader-counted-chapters',
-  // The website's notices a visitor closed this tab (CMS-1b, S1-E11-10).
+  // The website's notices that were closed on this device (CMS-1b, S1-E11-10).
   'closed-notices',
 ];
 

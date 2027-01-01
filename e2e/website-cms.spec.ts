@@ -8,8 +8,8 @@
  * - an admin changes the English line under the headline, sees the counter, publishes, and a
  *   visitor reading in English sees it; the publish is in the audit log (S1-E11-06);
  * - an empty field stops the publish with the field named (criterion 5);
- * - an admin publishes a notice; it shows on every page, and closing it hides it for the visit
- *   (S1-E11-10);
+ * - an admin publishes a notice; it shows on every page, and closing it hides it on that
+ *   device, in a new tab too (S1-E11-10);
  * - a notice for members shows to a signed-in member only, across the whole page (NOTICE-1);
  * - Help lists the seeded pages and opens one (S1-E11-12);
  * - a moderator who types the address is told the page isn't theirs;
@@ -126,6 +126,12 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await visitor.goto('/contact');
     await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(visitor.getByRole('region', { name: 'Notice', exact: true })).toHaveCount(0);
+    // A new tab is how people come back later: the notice stays closed there too.
+    const newTab = await visitor.context().newPage();
+    await newTab.goto('/contact');
+    await newTab.waitForLoadState('networkidle');
+    await expect(newTab.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(newTab.getByRole('region', { name: 'Notice', exact: true })).toHaveCount(0);
   });
 
   test('a notice for members shows to a member only, across the whole page', async ({

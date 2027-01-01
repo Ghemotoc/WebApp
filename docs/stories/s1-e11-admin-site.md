@@ -189,7 +189,7 @@ As an admin, I want to put a short notice at the top of the website and the app 
   - Given a published notice, when the website or the app loads, then both show it, read from the same table (decided 17 Oct 2026, 12:44), for the visitor's market and language with the same fallback as pages (the Romanian market's English notice for a country with no page of its own).
   - Given two notices for the same page, market and time, when the website or the app loads, then only one shows: the one with the latest "show from" date.
   - Given the type, when the notice is shown, then its colours come from the design tokens and meet 4.5:1 contrast; it doesn't move focus, doesn't animate and is a labelled region that screen readers can find.
-  - Given a visitor closes a notice, when they keep browsing, then it stays closed for that visit only (session storage, so no consent is needed).
+  - Given a visitor closes a notice, when they keep browsing, then it stays closed on that device (local storage with the notice's name and start date only, listed in the Privacy notice). A later notice shows again. Changed by Robert, 1 Jan 2027: it used to come back in every new tab.
   - Given a publish or a change, when it is saved, then the audit log stores who, when, the market and language and the before and after; earlier versions can be restored as drafts.
   - Given anyone without the admin role (the owner excepted), when they try to save or publish a notice, then the server refuses (decided 17 Oct 2026, 19:19).
   - Given anything a sponsor pays for, when staff try to put it in a notice, then they can't: notices carry no sponsor names or logos, and paid content goes through Sponsors (S1-E12).
