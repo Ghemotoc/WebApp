@@ -126,3 +126,16 @@ describe('rows that move text (load-classic.sql Step 3m)', () => {
     expect(build('moves-md5-alone', [whole('b', 'Book B', { moves_md5: a })])).not.toBe(0);
   });
 });
+
+describe('the prose paragraph rule (dec-load/build_decproselines.py)', () => {
+  const folder = join(process.cwd(), 'scripts/classics/dec-load');
+  function prose(lines: string[]): boolean {
+    const result = spawnSync('python3', ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); from build_decproselines import prose_paragraph; print(json.dumps(prose_paragraph(json.loads(sys.argv[2]))))', folder, JSON.stringify(lines)], { encoding: 'utf8' });
+    expect(result.status, result.stderr).toBe(0);
+    return JSON.parse(result.stdout) as boolean;
+  }
+  it('joins wrapped prose and keeps verse in a script without capitals', () => {
+    expect(prose(['The road ran on past the old mill and the small house by the  ', 'river, where nobody had lived for many a long year, and  ', 'then into the wood.'])).toBe(true);
+    expect(prose(['שִׁיר הַשִּׁירִים אֲשֶׁר לִשְׁלֹמֹה יִשָּׁקֵנִי מִנְּשִׁיקוֹת פִּיהוּ כִּי  ', 'טוֹבִים דֹּדֶיךָ מִיָּיִן לְרֵיחַ שְׁמָנֶיךָ טוֹבִים שֶׁמֶן תּוּרַק  ', 'שְׁמֶךָ עַל כֵּן עֲלָמוֹת אֲהֵבוּךָ'])).toBe(false);
+  });
+});

@@ -17,7 +17,9 @@ quote, picture, table or divider: counted, never joined), poems, songs and plays
 fixed settings, languages written without spaces between words, and books written mostly in a script without
 capital letters (Persian, Arabic, Hebrew, Hindi, Georgian...: there the small-letter check passes by itself;
 Quinn, 1 Jan 2027), which become a pack of their own later.
-Usage: python3 build_decproselines.py <live rows .jsonl.gz> <out pack .jsonl.gz> <counts .tsv>"""
+Two packs (Quinn, 1 Jan 2027): decproselines without Latin, Italian, Spanish and Greek, and decproselinesb with
+only those, whose places are read first.
+Usage: python3 build_decproselines.py <live rows .jsonl.gz> <out pack .jsonl.gz> <counts .tsv> [main|second]"""
 import gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,6 +28,7 @@ from line_ends import may_join  # noqa: E402
 
 # Books with fixed settings take no text change here (build-load-sql.py refuses them).
 KEEP = {l.split()[0] for l in open(os.path.join(HERE, "..", "keep-hidden-ids.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")}
+SECOND = {"la", "it", "es", "el"}
 NO_SPACES = {"zh", "ja", "th", "lo", "km", "my"}
 VERSE = {"poem", "poetry", "song", "songs", "play", "drama", "hymn", "verse"}
 MARK = re.compile(r"^([-*+][ \t]|[0-9]+[.)][ \t]|#|>|!\[)")
@@ -52,7 +55,9 @@ def prose_paragraph(lines):
     if inside * 2 < len(inner):
         return False
     firsts = [ch for ch in (first_letter(l) for l in lines[1:]) if ch]
-    return not firsts or sum(ch.islower() for ch in firsts) * 5 >= len(firsts) * 2
+    # A paragraph whose lines start with no letter that has a capital form (Arabic, Hebrew or Persian verse
+    # inside an English book) stays as it is (Quinn, 1 Jan 2027).
+    return bool(firsts) and sum(ch.islower() for ch in firsts) * 5 >= len(firsts) * 2
 
 
 def first_letter(line):
@@ -104,12 +109,16 @@ def join(body, count):
 
 def main():
     rows_file, out_file, counts_file = sys.argv[1:4]
+    which = sys.argv[4] if len(sys.argv) > 4 else "main"
+    assert which in ("main", "second")
     pack, table = [], []
     total = {"books": 0, "chapters": 0, "joined": 0, "paragraphs": 0, "kept": 0, "skipped_books": 0}
     for line in gzip.open(rows_file, "rt", encoding="utf-8"):
         r = json.loads(line)
         lang = (r.get("language") or "").split("-")[0].lower()
         kind = {(r.get("kind") or "").lower(), (r.get("category") or "").lower()}
+        if (lang in SECOND) != (which == "second"):
+            continue
         if r["id"] in KEEP:
             total["skipped_books"] += 1; table.append([r["id"], "fixed settings", lang, "", 0, 0, 0]); continue
         if mostly_caseless(r):
