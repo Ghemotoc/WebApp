@@ -95,10 +95,12 @@ test.describe('staff Classics (S1-E11-16)', () => {
     await expect(card.getByText('Published', { exact: true })).toBeVisible();
     const slug = runSql(`select slug from public.stories where title = '${workTitle}';`);
     const reader = await openAs(browser, 'adult_writer', `/s/${slug}`);
-    // Board B21: the author in the hero, the source in the numbers and under the blurb.
+    // Board B21: the author in the hero. The source stands once, under the blurb, and not in the
+    // numbers (S1-E5-44); the link below is found only when there is exactly one.
     await expect(reader.getByText(authorName, { exact: true }).first()).toBeVisible();
     const numbers = reader.getByRole('group', { name: 'Story numbers' });
-    await expect(numbers).toContainText('Wikisource');
+    await expect(numbers).toContainText('In the library');
+    await expect(numbers).not.toContainText('Wikisource');
     await expect(reader.getByRole('link', { name: 'Wikisource, ediția 1892' })).toHaveAttribute(
       'href',
       'https://ro.wikisource.org/wiki/Test',
