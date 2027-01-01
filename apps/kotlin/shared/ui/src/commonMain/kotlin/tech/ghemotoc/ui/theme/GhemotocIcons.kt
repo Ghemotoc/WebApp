@@ -38,6 +38,16 @@ private fun lineIcon(name: String, shapes: List<IconShape>): ImageVector {
     return builder.build()
 }
 
+/**
+ * Builds one 24 dp icon from Phosphor's own shapes: filled, on a 256 grid (S1-E16-63). A bold icon
+ * is another drawing, not a thicker line.
+ */
+private fun phosphorIcon(name: String, paths: List<String>): ImageVector {
+    val builder = ImageVector.Builder(name, 24.dp, 24.dp, 256f, 256f)
+    for (pathData in paths) builder.addPath(addPathNodes(pathData), fill = SolidColor(Color.Black))
+    return builder.build()
+}
+
 /** The website's line icons for the apps: Icon(GhemotocIcons.Home, contentDescription = …). */
 object GhemotocIcons {
     val ArrowLeft: ImageVector by lazy {

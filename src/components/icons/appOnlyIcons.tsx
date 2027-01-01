@@ -3,8 +3,10 @@
  *
  * Why a file of its own: whatever stands in ActionIcon.tsx travels with the website's pages, and the
  * chapter reader has a script budget (e2e/reader-performance.spec.ts). No page imports this file, so
- * these drawings never reach a browser. Same drawing rules as ActionIcon: a 24 px grid and a 1.8 px
- * stroke.
+ * these drawings never reach a browser. An icon here wins over the website's icon with the same name.
+ * Two kinds of drawing: our lines on a 24 px grid, 1.8 px wide, or Phosphor's own filled shapes
+ * (S1-E16-63). For Phosphor's, copy the file to ./phosphor/, write `// Phosphor: house` on the line
+ * above the icon and copy the file's paths unchanged. npm run apps:theme stops if they differ.
  * Who reads it: scripts/contracts/app-icons.ts, for `npm run apps:theme`.
  */
 export const drawings = {
