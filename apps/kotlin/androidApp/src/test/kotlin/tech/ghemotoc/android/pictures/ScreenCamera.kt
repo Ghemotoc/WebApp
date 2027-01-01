@@ -16,6 +16,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
+import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -93,6 +94,9 @@ private const val PAUSE_MILLIS = 50L
 
 /** Long enough for a press to count as a long one. */
 private const val PRESS_PAUSES = 14
+
+/** In how many pieces a finger's way is told. */
+private const val SWIPE_STEPS = 12
 private val STEP: Duration = Duration.ofMillis(100)
 
 /** Longer than any page waits before it says that an answer takes long. */
@@ -247,6 +251,9 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
     /** Everything a screen reader finds in the front window. */
     val nodes: Sequence<SemanticsNode> get() = everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode)
 
+    /** Everything that can be pressed, also under a window in front. */
+    val controls: List<SemanticsNode> get() = controlsOnScreen()
+
     /** Takes the cursor out of a text field, as closing the keyboard does. */
     fun leaveTheField() {
         window.clearFocus()
@@ -345,6 +352,45 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
     }
 
+    /** Keeps a finger on the control called [words], and runs [meanwhile] before it lets go. */
+    fun hold(words: String, meanwhile: () -> Unit) {
+        val control = checkNotNull(controlCalled(words)) { "No control called \"$words\"" }
+        val finger = control.boundsInWindow.center
+        val start = SystemClock.uptimeMillis()
+        val page = window
+        page.touch(MotionEvent.ACTION_DOWN, start, finger)
+        repeat(PRESS_PAUSES) {
+            Thread.sleep(PAUSE_MILLIS)
+            letItSettle()
+        }
+        meanwhile()
+        page.touch(MotionEvent.ACTION_UP, start, finger)
+        letItSettle()
+    }
+
+    /**
+     * Moves a finger up over the middle of the screen, or down when [dp] is negative.
+     *
+     * @param beforeItLetsGo runs while the finger is still there.
+     */
+    fun swipeUp(dp: Int, beforeItLetsGo: () -> Unit = {}) {
+        measureParts()
+        val page = window
+        val way = dp * page.resources.displayMetrics.density
+        val from = Offset(page.width / 2f, page.height / 2f + way / 2)
+        val start = SystemClock.uptimeMillis()
+        page.touch(MotionEvent.ACTION_DOWN, start, from)
+        for (step in 1..SWIPE_STEPS) {
+            shadowOf(Looper.getMainLooper()).idleFor(FRAME)
+            page.touch(MotionEvent.ACTION_MOVE, start, from - Offset(0f, way * step / SWIPE_STEPS))
+        }
+        letItSettle()
+        beforeItLetsGo()
+        page.touch(MotionEvent.ACTION_UP, start, from - Offset(0f, way))
+        letItSettle()
+        measureParts()
+    }
+
     /** Where [words] stand on the screen. */
     private fun SemanticsNode.middleOf(words: String): Offset {
         val layouts = mutableListOf<TextLayoutResult>()
@@ -354,7 +400,13 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
     }
 
     private fun View.touch(action: Int, start: Long, finger: Offset) {
-        val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, finger.x, finger.y, 0)
+        // The short way to make an event doesn't say that it is a finger, and Material asks for that.
+        val who = MotionEvent.PointerProperties().apply { toolType = MotionEvent.TOOL_TYPE_FINGER }
+        val where = MotionEvent.PointerCoords().apply { x = finger.x; y = finger.y; pressure = 1f; size = 1f }
+        val event = MotionEvent.obtain(
+            start, SystemClock.uptimeMillis(), action, 1, arrayOf(who), arrayOf(where),
+            0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0,
+        )
         dispatchTouchEvent(event)
         event.recycle()
     }

@@ -12,11 +12,12 @@
  */
 package tech.ghemotoc.android.frame
 
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.resources.Res
@@ -24,10 +25,12 @@ import tech.ghemotoc.ui.resources.account__settings__groups__profile
 import tech.ghemotoc.ui.resources.common__nav__home
 import tech.ghemotoc.ui.resources.common__nav__inbox
 import tech.ghemotoc.ui.resources.common__nav__library
+import tech.ghemotoc.ui.resources.common__nav__logIn
 import tech.ghemotoc.ui.resources.common__nav__search
 import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.common__nav__write
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
 
 /**
  * The generated text resource for a tab's name.
@@ -51,16 +54,19 @@ fun tabLabelResource(destination: TopLevelDestination): StringResource = when (d
 @Composable
 fun tabLabel(destination: TopLevelDestination): String = stringResource(tabLabelResource(destination))
 
+/** The same name on a phone, where a visitor's fourth tab is "Log in" (S1-E16-60; Sasha's rule 21). */
+@Composable
+internal fun tabLabel(destination: TopLevelDestination, isVisitor: Boolean): String =
+    if (isVisitor && destination == TopLevelDestination.Profile) stringResource(Res.string.common__nav__logIn) else tabLabel(destination)
+
 /**
- * The tab's icon: filled while the tab is open. Decorative: the label beside it names the tab for TalkBack.
+ * The tab's icon: filled while the tab is open. Decorative: the tab itself has the name that TalkBack reads.
  *
  * @param destination the tab.
  */
 @Composable
-fun TabIcon(destination: TopLevelDestination, isOpen: Boolean) {
-    // contentDescription is null on purpose: TalkBack reads the label, not the picture.
-    Icon(if (isOpen) filledTabIcon(destination) else tabIconVector(destination), contentDescription = null)
-}
+internal fun TabIcon(destination: TopLevelDestination, isOpen: Boolean, tint: Color) =
+    AppIcon(if (isOpen) filledTabIcon(destination) else tabIconVector(destination), spokenName = null, size = GhemotocSize.iconLarge, tint = tint)
 
 /**
  * The generated line icon for a tab (the one named by TopLevelDestination.iconName).

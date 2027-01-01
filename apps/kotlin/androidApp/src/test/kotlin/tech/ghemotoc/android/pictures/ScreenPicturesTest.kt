@@ -60,6 +60,7 @@ class ScreenPicturesTest {
         walkBetweenChats()
         walkThroughOwnStories()
         walkWithTheContinueBar()
+        walkThroughTheTabs()
         walkWithTheKeyboard()
         openTheSampleOfAnExercise()
         walkThroughLanguages()

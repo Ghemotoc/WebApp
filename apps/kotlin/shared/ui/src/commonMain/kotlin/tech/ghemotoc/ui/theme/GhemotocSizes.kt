@@ -547,6 +547,18 @@ object GhemotocSize {
     val quoteColor: Dp
         @Composable get() = 32.dp
 
+    /** The tabs of an Android phone while they show icons only. */
+    val phoneTabs: Dp
+        @Composable get() = 56.dp
+
+    /** The same tabs with their words. */
+    val phoneTabsWithWords: Dp
+        @Composable get() = 64.dp
+
+    /** The height of the chip behind the open tab's icon. */
+    val phoneTabMark: Dp
+        @Composable get() = 32.dp
+
     /** The colored mark behind the open page's icon in the closed menu. */
     val menuMarkWidth: Dp
         @Composable get() = 56.dp

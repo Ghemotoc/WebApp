@@ -650,6 +650,18 @@
       "value": 32,
       "use": "The circle of one of the colors for a quote card."
     },
+    "phoneTabs": {
+      "value": 56,
+      "use": "The tabs of an Android phone while they show icons only."
+    },
+    "phoneTabsWithWords": {
+      "value": 64,
+      "use": "The same tabs with their words."
+    },
+    "phoneTabMark": {
+      "value": 32,
+      "use": "The height of the chip behind the open tab's icon."
+    },
     "menuMarkWidth": {
       "value": 56,
       "use": "The colored mark behind the open page's icon in the closed menu."

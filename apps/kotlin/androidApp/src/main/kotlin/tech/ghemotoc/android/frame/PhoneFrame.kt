@@ -6,7 +6,8 @@
  * which draw each screen, with LocalAppNavigator set to this frame's back stack (NavHostAppNavigator).
  *
  * How it behaves (Material 3 and the canvas):
- *   - A phone has four tabs at the foot: Home, Library, Write, Profile (TopLevelDestination).
+ *   - A phone has four tabs at the foot: Home, Library, Write, Profile (TopLevelDestination), shown as
+ *     icons. Pulling past a page's end brings their words (S1-E16-60).
  *   - A tablet or an open foldable has a menu at the left, by the window's size. From 1000 dp it stands
  *     open until the person closes it, and the app remembers that (Robert, 23 Dec 2026); closed, and on
  *     a narrower window, it is a rail with the same pages.
@@ -36,11 +37,13 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -51,10 +54,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.continuing.LocalContinueReading
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.ClockStrip
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -63,6 +68,8 @@ import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.navigation.LocalWholeScreen
 import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.SideMenu
+import tech.ghemotoc.ui.navigation.TabWords
+import tech.ghemotoc.ui.navigation.showsTabWords
 
 /**
  * The whole Android app: the menu or the tabs, and the open screen.
@@ -99,6 +106,11 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
     val continueReading = rememberContinueReading(route)
     val menuState = rememberSideMenuState(continueReading)
 
+    // A phone's tabs show icons; their words come when the finger pulls past the page's end (S1-E16-60).
+    val tabWords = remember { TabWords() }
+    LaunchedEffect(screenRoute, routeKey) { tabWords.hide() }
+    val isVisitor = isVisitor()
+
     // Step 3: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
     // the system bars themselves in the page's color (APPS-ANDROID-3).
@@ -107,7 +119,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
                 if (isPhone && showsBottomBar(screenRoute, routeKey, wholeScreenKey, WindowInsets.isImeVisible)) {
-                    PhoneBottomBar(barTabFor(openPage)) { onPageTapped(MenuPage.of(it)) }
+                    PhoneBottomBar(barTabFor(openPage), isVisitor, tabWords) { onPageTapped(MenuPage.of(it)) }
                 }
             },
         ) { innerPadding ->
@@ -125,7 +137,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                     if (menu != SideMenu.None) SideMenuBar(menu, menuMarkFor(openPage, route), menuState, memory, onPageTapped)
                     // Always at this place in the tree, so closing the menu or turning the tablet keeps every screen.
-                    PageScreens(navController, Modifier.weight(1f).fillMaxHeight())
+                    PageScreens(navController, Modifier.weight(1f).fillMaxHeight().then(if (isPhone) Modifier.showsTabWords(tabWords) else Modifier))
                 }
             }
         }
@@ -188,4 +200,11 @@ private fun NavHostController.openPage(tapped: MenuPage, current: MenuPage?) {
             restoreState = true
         }
     }
+}
+
+/** True once the app knows that nobody is signed in. */
+@Composable
+private fun isVisitor(): Boolean {
+    val signInState by LocalGhemotocBackend.current.session.signInState.collectAsStateWithLifecycle(SignInState.Checking)
+    return signInState == SignInState.SignedOut
 }
