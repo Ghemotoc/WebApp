@@ -89,8 +89,10 @@ select public.mark_link_cards_with_rare_signs(1);
 select is(public.setting_value('link_card_rare_signs_walk') ->> 'looked', '1', 'a group of one looks at one card');
 select pg_temp.start_again();
 update public.link_cards set stale = false;
--- The test data holds more than two hundred cards, so this group is large enough for all of them.
-select is(public.mark_link_cards_with_rare_signs(10000), 1, 'it makes one card due');
+-- The test data holds more than two hundred cards, so this group is large enough for all of them. The home
+-- page's pictures, in English and Romanian, show the newest books, so they hold the sign too.
+select is(public.mark_link_cards_with_rare_signs(10000), 3,
+  'it makes three cards due: the book and the two home page pictures that show it');
 select is(pg_temp.due_stories(), 't743-heights',
   'the book with the sign, not one without it and not one that has no picture');
 select is((select count(*)::integer from public.link_cards where stale and file_path is null), 0,
