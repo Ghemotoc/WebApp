@@ -5,7 +5,7 @@
     "talk": "Prat om det."
   },
   "paused": {
-    "heading": "Innloggingen er satt på pause",
+    "heading": "Innloggingen er satt på pause",
     "body_one": "For mange feil på rad. Prøv igjen om {{count}} minutt, eller lag et nytt passord nå.",
     "body_few": "For mange feil på rad. Prøv igjen om {{count}} minutter, eller lag et nytt passord nå.",
     "body_other": "For mange feil på rad. Prøv igjen om {{count}} minutter, eller lag et nytt passord nå."
@@ -21,7 +21,7 @@
     "signedInAs": "Logget inn som {{email}}."
   },
   "logInAfter": "Har du åpnet lenken? Logg inn her.",
-  "joinWithEmail": "Bli med via e-post",
+  "joinWithEmail": "Bli med via e-post",
   "continueWithEmail": "Fortsett med e-post",
   "openEmailApp": "Åpne e-postappen",
   "changeEmail": "Endre e-postadressen",
@@ -30,7 +30,7 @@
   "available": "Ledig",
   "discord": "Ble du med via Discord? Logg inn med en kode.",
   "ageCheck": {
-    "stillHeading": "Kontrollen pågår fortsatt",
+    "stillHeading": "Kontrollen pågår fortsatt",
     "stillBody": "Det kan ta noen minutter før resultatet er klart.",
     "checkAgain": "Sjekk igjen",
     "manualReply": "Et menneske svarer innen 5 virkedager og kan be om aldersbevis."
@@ -48,5 +48,11 @@
     "october": "oktober",
     "november": "november",
     "december": "desember"
+  },
+  "firstChoices": {
+    "likesIntro": "Velg så mange du vil. De fyller «Valgt for deg» under Bla gjennom. Du kan endre dem i Innstillinger.",
+    "noticeBody": "Velg språk og hva du vil lese og skrive. Det tar ett minutt, og alle trinnene er valgfrie.",
+    "settingsIntro": "Valgene bak «Valgt for deg» under Bla gjennom. Bare du ser dem.",
+    "goToBrowse": "Gå til Bla gjennom"
   }
 }

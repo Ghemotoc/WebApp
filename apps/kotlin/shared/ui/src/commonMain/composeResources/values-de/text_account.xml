@@ -235,7 +235,7 @@
     <string name="account__onboarding__name__languageHint">Menüs und Schaltflächen, auf jedem Gerät. Du kannst sie hier oder im Sprachmenü ändern.</string>
     <string name="account__onboarding__name__regionLabel">Region (optional)</string>
     <string name="account__onboarding__name__regionNone">Möchte ich nicht sagen</string>
-    <string name="account__onboarding__name__regionHint">Freiwillig. Nur für das Regal „Beliebt in deiner Gegend“. Kein Tracking.</string>
+    <string name="account__onboarding__name__regionHint">Nur für das Regal „Beliebt in deiner Gegend“. Kein Tracking.</string>
     <string name="account__onboarding__name__headingLanguage">Sprache</string>
     <string name="account__onboarding__likes__heading">Was gefällt dir?</string>
     <string name="account__onboarding__likes__intro">Wähle, was dir gefällt. Danach richtet sich „Für dich ausgesucht“ unter Lesen. Ändern kannst du es in den Einstellungen.</string>
@@ -259,7 +259,7 @@
     <string name="account__onboarding__safety__messagesHeading">Wer dir schreiben kann</string>
     <string name="account__onboarding__safety__messagesUnder16">Erwachsene können Mitgliedern unter 16 nie schreiben.</string>
     <string name="account__onboarding__safety__messagesSwitch">Erwachsene dürfen mir schreiben</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Mit 16 oder 17 sind Nachrichten von Erwachsenen aus, bis du sie in den Einstellungen einschaltest.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">Aus, bis du es einschaltest. In den Einstellungen kannst du es wieder ausschalten.</string>
     <string name="account__onboarding__safety__guidelinesHeading">Die Community-Richtlinien in Kürze</string>
     <string name="account__onboarding__safety__guidelineKind">Sei freundlich. Kein Mobbing, keine Drohungen, kein Hass.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Poste nur eigene Werke. Du bist dafür verantwortlich.</string>

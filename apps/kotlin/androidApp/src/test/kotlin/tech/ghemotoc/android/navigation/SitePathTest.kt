@@ -29,11 +29,37 @@ class SitePathTest {
     }
 
     @Test
+    fun `the settings of a story open in the app`() {
+        assertEquals(AppRoute.StorySettings("salt"), routeForSitePath("/write/s/salt/settings"))
+    }
+
+    @Test
+    fun `the languages of a story open in the app`() {
+        assertEquals(AppRoute.StoryLanguages("salt"), routeForSitePath("/write/s/salt/languages"))
+    }
+
+    @Test
+    fun `story stats open in the app, for every story or for one`() {
+        assertEquals(AppRoute.StoryStats(), routeForSitePath("/write/stats"))
+        assertEquals(AppRoute.StoryStats("salt"), routeForSitePath("/write/stats/salt"))
+    }
+
+    @Test
     fun `a page the app doesn't have opens on the website`() {
         assertNull(routeForSitePath("/settings#teacher-badge"))
         assertNull(routeForSitePath("/spaces/class-7b/settings"))
         assertNull(routeForSitePath("/spaces/new"))
-        assertNull(routeForSitePath("/my-reports#SR-1"))
+        assertNull(routeForSitePath("/my-reports/old"))
+    }
+
+    @Test
+    fun `reports and one decision open in the app`() {
+        val page = AppRoute.SettingsPart(SettingsPage.ReportsAndDecisions)
+        val decision = AppRoute.Decision("S-000123")
+        assertEquals(page, routeForSitePath("/my-reports"))
+        assertEquals(page, routeForSitePath("/my-reports#R-000009"))
+        assertEquals(decision, routeForSitePath("/my-reports#S-000123"))
+        for (route in listOf(page, decision, AppRoute.SentReport("R-000009"))) assertEquals(route, AppRoute.fromKey(route.key))
     }
 
     @Test
@@ -47,6 +73,7 @@ class SitePathTest {
     fun `forums, threads and spaces open in the app`() {
         assertEquals(AppRoute.Together, routeForSitePath("/forums"))
         assertEquals(AppRoute.Forum("writing-help"), routeForSitePath("/forums/writing-help"))
+        assertEquals(AppRoute.Series("under-slanic"), routeForSitePath("/series/under-slanic"))
         assertEquals(AppRoute.Thread(12), routeForSitePath("/forums/writing-help/12"))
         assertEquals(AppRoute.Thread(12, post = 30), routeForSitePath("/forums/writing-help/12?post=30"))
         assertEquals(AppRoute.Spaces, routeForSitePath("/spaces"))

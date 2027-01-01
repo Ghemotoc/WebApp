@@ -1,0 +1,12 @@
+{
+  "writingPrompts": "Idées d’écriture",
+  "writersHub": "Coin écriture",
+  "whereToPost": "Où publier",
+  "noIdea": "Pas encore d’idée ?",
+  "pickPrompt": "Choisis une idée d’écriture.",
+  "forVisitors": {
+    "hub": "Des concours, des guides et des outils d’écriture pour les membres.",
+    "contests": "Les membres voient ici les concours ouverts.",
+    "path": "Les membres peuvent suivre ici les sept jours."
+  }
+}

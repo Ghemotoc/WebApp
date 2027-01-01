@@ -1,6 +1,6 @@
 /*
  * The story page's buttons: read, the library shelf, Share and the three dots (APPS-HUB-2;
- * S1-E16-18c; boards B01 and B01b).
+ * S1-E16-18c; S1-E16-32; boards B01, B01b and B29).
  * Who calls it: StoryPage and the story page's top bar.
  * What it calls next: StoryActions.
  */
@@ -26,19 +26,22 @@ import tech.ghemotoc.ui.resources.appStory__addToShelf
 import tech.ghemotoc.ui.resources.appStory__onShelf
 import tech.ghemotoc.ui.resources.appStory__removeFromLibrary
 import tech.ghemotoc.ui.resources.appStory__reportStory
+import tech.ghemotoc.ui.resources.classicDownload__button
 import tech.ghemotoc.ui.resources.people__follow__followStory
 import tech.ghemotoc.ui.resources.people__follow__followingStory
+import tech.ghemotoc.ui.resources.reading__storyLikes__like
+import tech.ghemotoc.ui.resources.reading__storyLikes__liked
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
 import tech.ghemotoc.ui.resources.recipes__book__startCooking
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The main button and, for a member, the shelf button beside it. @param isBesideCover on a wide window's head. */
+/** The main button, a member's shelf button beside it and Download for a classic that has a file. @param isBesideCover on a wide window's head. */
 @Composable
 internal fun StoryButtons(content: StoryPageContent, actions: StoryActions, isBesideCover: Boolean = false) {
     val step = readingStep(content.story, content.library)
-    ButtonGroup(isBesideCover = isBesideCover) {
+    ButtonGroup(isBesideCover = isBesideCover, pairsFirst = true, fillsColumn = true) {
         if (step != null) {
             // A cookbook starts at its first recipe, not at an introduction before it.
             val firstRecipe = if (step is ReadingStep.Start) content.story.firstRecipe else null
@@ -50,6 +53,9 @@ internal fun StoryButtons(content: StoryPageContent, actions: StoryActions, isBe
             MainButton(words, onClick = { actions.openChapter(firstRecipe ?: step.opens) })
         }
         if (content.isMember && content.story.isPublic) ShelfButton(content.library?.shelf, actions.pickShelf)
+        if (content.download != null) {
+            QuietButton(stringResource(Res.string.classicDownload__button), actions.download, icon = GhemotocIcons.Download)
+        }
     }
 }
 
@@ -104,7 +110,7 @@ internal fun StoryMenuButtons(content: StoryPageContent, actions: StoryActions) 
     if (!content.story.isOwner) MoreButton(content, actions)
 }
 
-/** Follow, Report and Block. */
+/** Like, Follow, Report and Block. */
 @Composable
 private fun MoreButton(content: StoryPageContent, actions: StoryActions) {
     var isOpen by remember { mutableStateOf(false) }
@@ -112,6 +118,10 @@ private fun MoreButton(content: StoryPageContent, actions: StoryActions) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
+            content.like?.let { like ->
+                val words = if (like.liked) Res.string.reading__storyLikes__liked else Res.string.reading__storyLikes__like
+                MenuLine(stringResource(words), close, isPicked = like.liked) { actions.like(!like.liked) }
+            }
             if (canFollowStory(content)) {
                 val isFollowing = content.follow?.following == true
                 val words = if (isFollowing) Res.string.people__follow__followingStory else Res.string.people__follow__followStory

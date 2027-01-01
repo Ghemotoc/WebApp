@@ -2,10 +2,10 @@
   "welcome": {
     "readMore": "Read more.",
     "writeMore": "Write more.",
-    "talk": "Talk about it."
+    "talk": "Talk about it."
   },
   "paused": {
-    "heading": "Logging in is paused",
+    "heading": "Logging in is paused",
     "body_one": "Too many wrong tries in a row. Try again in {{count}} minute, or reset the password now.",
     "body_few": "Too many wrong tries in a row. Try again in {{count}} minutes, or reset the password now.",
     "body_other": "Too many wrong tries in a row. Try again in {{count}} minutes, or reset the password now."
@@ -21,16 +21,16 @@
     "signedInAs": "Signed in as {{email}}."
   },
   "logInAfter": "Link opened? Log in here.",
-  "joinWithEmail": "Join with email",
+  "joinWithEmail": "Join with email",
   "continueWithEmail": "Continue with email",
   "openEmailApp": "Open the email app",
   "changeEmail": "Change email",
-  "confirmHelp": "Not there? Check spam. The link works for an hour. Not confirmed in 30 days, the account is deleted.",
+  "confirmHelp": "Not there? Check spam. The link works for an hour. If the email isn’t confirmed in 30 days, we delete the account.",
   "linkHour": "The link works for an hour.",
   "available": "Available",
   "discord": "Joined with Discord? Log in with a code.",
   "ageCheck": {
-    "stillHeading": "The check is still running",
+    "stillHeading": "The check is still running",
     "stillBody": "The result can take a few minutes.",
     "checkAgain": "Check again",
     "manualReply": "A person replies within 5 working days and may ask for proof of age."
@@ -48,5 +48,11 @@
     "october": "October",
     "november": "November",
     "december": "December"
+  },
+  "firstChoices": {
+    "likesIntro": "Pick any. They fill “Picked for you” in Browse. Change them in Settings.",
+    "noticeBody": "Pick a language, and what to read and write. One minute, every step optional.",
+    "settingsIntro": "Picks behind “Picked for you” in Browse. Only you see them.",
+    "goToBrowse": "Go to Browse"
   }
 }

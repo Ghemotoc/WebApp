@@ -1,6 +1,6 @@
 /*
- * What Together shows: what is new for the member, the forums and their spaces (S1-E16-24; boards
- * F01 and F01b).
+ * What Together shows: the threads the member follows, the forums and their spaces, with how much is
+ * new in each (S1-E16-24 and S1-E16-39; boards F01 and F01b).
  * Who calls it: TogetherViewModel.
  * What it calls next: ForumRepository and SpaceRepository, side by side.
  */
@@ -17,30 +17,38 @@ import tech.ghemotoc.ui.spaces.SpaceAnswer
 import tech.ghemotoc.ui.spaces.SpaceRepository
 import tech.ghemotoc.ui.state.PageLoader
 
-/** The page. @property joined the member's spaces, their classes too; empty for a visitor. */
+/**
+ * The page. A visitor gets only the forums.
+ *
+ * @property joined the member's spaces, their classes too.
+ * @property newCounts how many threads are new in each forum, by its address; a space's too.
+ */
 data class TogetherContent(
-    val newForYou: List<NewThreadAnswer>,
+    val followed: List<FollowedThreadAnswer>,
     val forums: List<ForumRow>,
     val joined: List<SpaceAnswer>,
+    val newCounts: Map<String, Int>,
 )
 
-/** How many threads with new posts the page shows. */
-private const val NEW_THREADS = 5
+/** How many followed threads the page reads: the most the database sends. */
+private const val MOST_FOLLOWED = 50
 
 /**
- * Reads the three parts at once. Without the forums there is no page; what is new and the spaces
- * are only left out when they don't come, and the next visit asks again.
+ * Reads the parts at once. Without the forums there is no page; the followed threads, the spaces and
+ * the counts are only left out when they don't come, and the next visit asks again.
  */
 suspend fun readTogether(forums: ForumRepository, spaces: SpaceRepository, isMember: Boolean): DataResult<TogetherContent> =
     coroutineScope {
-        val new = async { if (isMember) forums.newForYou(NEW_THREADS) else null }
+        val followed = async { if (isMember) forums.followed(MOST_FOLLOWED) else null }
+        val newCounts = async { if (isMember) forums.newCounts() else emptyMap() }
         val joined = async { if (isMember) spaces.joined() else null }
-        forums.forums().map { rows ->
+        forums.forums(newCounts.await()).map { rows ->
             TogetherContent(
-                newForYou = (new.await() as? DataResult.Success)?.value.orEmpty(),
+                followed = (followed.await() as? DataResult.Success)?.value.orEmpty(),
                 // A category only groups forums, so it isn't a row.
                 forums = rows.filterNot { it.isCategory },
                 joined = (joined.await() as? DataResult.Success)?.value.orEmpty(),
+                newCounts = newCounts.await(),
             )
         }
     }

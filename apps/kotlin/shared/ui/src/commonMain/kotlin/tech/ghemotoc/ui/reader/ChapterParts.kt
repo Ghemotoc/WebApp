@@ -13,12 +13,14 @@ sealed interface TextRun {
      * Words that look the same.
      *
      * @property link the address they open, or null.
+     * @property isCrossedOut true for a line a writing guide warns about; a word before it says so too.
      */
     data class Words(
         val text: String,
         val isBold: Boolean = false,
         val isItalic: Boolean = false,
         val link: String? = null,
+        val isCrossedOut: Boolean = false,
     ) : TextRun
 
     /** The writer's own new line inside a paragraph. */

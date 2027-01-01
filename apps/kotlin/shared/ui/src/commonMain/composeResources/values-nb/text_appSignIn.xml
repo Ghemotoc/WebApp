@@ -4,7 +4,7 @@
     <string name="appSignIn__welcome__readMore">Les mer.</string>
     <string name="appSignIn__welcome__writeMore">Skriv mer.</string>
     <string name="appSignIn__welcome__talk">Prat om det.</string>
-    <string name="appSignIn__paused__heading">Innloggingen er satt på pause</string>
+    <string name="appSignIn__paused__heading">Innloggingen er satt på pause</string>
     <!-- %1 = count -->
     <plurals name="appSignIn__paused__body">
         <item quantity="one">For mange feil på rad. Prøv igjen om %1$s minutt, eller lag et nytt passord nå.</item>
@@ -19,7 +19,7 @@
     <!-- %1 = email -->
     <string name="appSignIn__finish__signedInAs">Logget inn som %1$s.</string>
     <string name="appSignIn__logInAfter">Har du åpnet lenken? Logg inn her.</string>
-    <string name="appSignIn__joinWithEmail">Bli med via e-post</string>
+    <string name="appSignIn__joinWithEmail">Bli med via e-post</string>
     <string name="appSignIn__continueWithEmail">Fortsett med e-post</string>
     <string name="appSignIn__openEmailApp">Åpne e-postappen</string>
     <string name="appSignIn__changeEmail">Endre e-postadressen</string>
@@ -27,7 +27,7 @@
     <string name="appSignIn__linkHour">Lenken virker i én time.</string>
     <string name="appSignIn__available">Ledig</string>
     <string name="appSignIn__discord">Ble du med via Discord? Logg inn med en kode.</string>
-    <string name="appSignIn__ageCheck__stillHeading">Kontrollen pågår fortsatt</string>
+    <string name="appSignIn__ageCheck__stillHeading">Kontrollen pågår fortsatt</string>
     <string name="appSignIn__ageCheck__stillBody">Det kan ta noen minutter før resultatet er klart.</string>
     <string name="appSignIn__ageCheck__checkAgain">Sjekk igjen</string>
     <string name="appSignIn__ageCheck__manualReply">Et menneske svarer innen 5 virkedager og kan be om aldersbevis.</string>
@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">oktober</string>
     <string name="appSignIn__months__november">november</string>
     <string name="appSignIn__months__december">desember</string>
+    <string name="appSignIn__firstChoices__likesIntro">Velg så mange du vil. De fyller «Valgt for deg» under Bla gjennom. Du kan endre dem i Innstillinger.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Velg språk og hva du vil lese og skrive. Det tar ett minutt, og alle trinnene er valgfrie.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Valgene bak «Valgt for deg» under Bla gjennom. Bare du ser dem.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Gå til Bla gjennom</string>
 </resources>

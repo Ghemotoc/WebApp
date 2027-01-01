@@ -1,0 +1,42 @@
+{
+  "$comment": "Shared cases for src/features/story-languages/lib/paragraphs.ts and its Kotlin port (S1-E16-40).",
+  "split": [
+    { "body": "One.\n\nTwo.", "expected": ["One.", "Two."] },
+    { "body": "\n\n  One.\nSame one.  \n \t\n\n\nTwo.\n", "expected": ["One.\nSame one.", "Two."] },
+    { "body": "  \n\n ", "expected": [] },
+    { "body": "", "expected": [] }
+  ],
+  "fields": [
+    {
+      "originals": ["One.", "Two.", "Three."],
+      "draft": "Unu.\n\nTwo.\n\nTrei.",
+      "expected": ["Unu.", "", "Trei."]
+    },
+    { "originals": ["One.", "Two."], "draft": "", "expected": ["", ""] },
+    { "originals": ["One.", "Two."], "draft": "One.\n\nTwo.", "expected": ["", ""] },
+    {
+      "originals": ["One.", "Two."],
+      "draft": "Unu.\n\nDoi.\n\nÎn plus.",
+      "expected": ["Unu.", "Doi.\n\nÎn plus."]
+    },
+    { "originals": [], "draft": "Ceva.", "expected": [] }
+  ],
+  "compose": [
+    {
+      "originals": ["One.", "Two.", "Three."],
+      "fields": ["Unu.", "  ", "Trei."],
+      "expected": "Unu.\n\nTwo.\n\nTrei."
+    },
+    {
+      "originals": ["One.", "Two."],
+      "fields": ["Unu,\n\n \nîncă unu.", "Doi.\n\nÎn plus."],
+      "expected": "Unu,\nîncă unu.\n\nDoi.\n\nÎn plus."
+    },
+    { "originals": ["One.", "Two."], "fields": [], "expected": "One.\n\nTwo." },
+    { "originals": [], "fields": [], "expected": "" }
+  ],
+  "count": [
+    { "fields": ["Unu.", " ", "", "Doi."], "expected": 2 },
+    { "fields": [], "expected": 0 }
+  ]
+}

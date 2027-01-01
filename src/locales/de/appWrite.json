@@ -4,7 +4,7 @@
   "openStories": "Liste der Geschichten öffnen",
   "closeStories": "Liste der Geschichten schließen",
   "start": {
-    "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.",
+    "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.",
     "body": "Entwürfe bleiben privat, bis ein Kapitel veröffentlicht ist."
   },
   "kept": {
@@ -17,35 +17,35 @@
     "notActive": "Schreiben ist für dieses Konto ausgeschaltet. Der Text bleibt auf diesem Gerät.",
     "gone": "Dieses Kapitel wurde gelöscht. Kopiere den Text, um ihn zu behalten.",
     "published": "Änderungen werden als Entwurf gespeichert. Lesende sehen sie, wenn du „Aktualisieren“ drückst.",
-    "conflictTitle": "Auf einem anderen Gerät geändert"
+    "conflictTitle": "Auf einem anderen Gerät geändert"
   },
-  "websitePart": "Dieser Teil lässt sich auf {{siteDomain}} ändern.",
-  "websiteLayout": "Rezepte und Anleitungen öffnen sich auf {{siteDomain}}.",
+  "websitePart": "Dieser Teil lässt sich auf {{siteDomain}} ändern.",
+  "websiteLayout": "Rezepte und Anleitungen öffnen sich auf {{siteDomain}}.",
   "openEditor": "Editor öffnen",
   "emptyText": "Noch kein Text",
   "off": {
-    "staffTitle": "Teamkonten können nur lesen",
+    "staffTitle": "Teamkonten können nur lesen",
     "staffBody": "Schreibe mit einem privaten Konto.",
-    "waitlistBody": "Schreiben kannst du, sobald du auf der Warteliste an der Reihe bist. Dann bekommst du eine E-Mail.",
+    "waitlistBody": "Wir schreiben dir eine E-Mail, sobald ein Platz frei ist.",
     "suspendedTitle": "Konto vorübergehend gesperrt",
     "decision": "Entscheidung ansehen"
   },
   "compare": {
     "copy": "Text kopieren",
     "other": "Anderes Gerät",
-    "failedTitle": "Diese Version wurde nicht geladen",
+    "failedTitle": "Diese Version wurde nicht geladen",
     "failedBody": "Prüfe die Verbindung und versuche es noch einmal."
   },
   "notPublished": "Nicht veröffentlicht",
   "empty": {
-    "title": "Noch keine Geschichten",
+    "title": "Noch keine Geschichten",
     "body": "Privat, bis das erste Kapitel veröffentlicht ist."
   },
   "dayAndMonth": "{{day}}. {{month}}",
   "earlierChapters": "Frühere Kapitel",
   "earlierPoems": "Frühere Gedichte",
   "poems": "Gedichte",
-  "noPoems": "Noch keine Gedichte",
+  "noPoems": "Noch keine Gedichte",
   "publishing": {
     "time": "Uhrzeit",
     "lastChapter": "Letztes Kapitel",
@@ -61,5 +61,40 @@
     "moveEarlier": "Nach vorn verschieben",
     "moveLater": "Nach hinten verschieben",
     "deleteBody": "Für Lesende sofort ausgeblendet. Nach 30 Tagen endgültig gelöscht. Bis dahin kannst du es auf {{siteDomain}} wiederherstellen."
+  },
+  "languages": {
+    "opensOriginal": "Kapitel ohne Übersetzung öffnen sich im Original.",
+    "emptyParagraphs": "Leere Absätze zeigen das Original.",
+    "chapters_one": "{{done}} von {{count}} Kapitel",
+    "chapters_few": "{{done}} von {{count}} Kapiteln",
+    "chapters_other": "{{done}} von {{count}} Kapiteln",
+    "paragraphs_one": "{{done}} von {{count}} Absatz",
+    "paragraphs_few": "{{done}} von {{count}} Absätzen",
+    "paragraphs_other": "{{done}} von {{count}} Absätzen",
+    "paragraphField": "Übersetzung von Absatz {{number}} von {{total}}",
+    "removeQuestion": "{{language}} entfernen?",
+    "restoreWithin": "Unter Schreiben, „Vor Kurzem gelöscht“, lässt sich die Ausgabe 30 Tage lang wiederherstellen."
+  },
+  "restore": "Wiederherstellen",
+  "format": {
+    "stanza": "Strophe",
+    "footnoteHint": "Bis zu 600 Zeichen. Steht am Ende des Kapitels."
+  },
+  "picture": {
+    "people": "Jedes Bild, nur keine echten Menschen.",
+    "offline": "Keine Verbindung. Bild und Alternativtext bleiben hier."
+  },
+  "layoutHint": {
+    "prose": "Absätze, wie in einer Geschichte.",
+    "play": "Akte und Szenen, Namen der Figuren, Text und Regieanweisungen.",
+    "poem": "Enter für eine neue Zeile, zweimal Enter für eine neue Strophe. Leerzeichen am Anfang bleiben, wie du sie schreibst.",
+    "recipe": "Portionen, Zeiten, Zutaten und Schritte, jeweils in einem eigenen Feld. Lesende können die Mengen umrechnen.",
+    "how_to": "Material, Werkzeug, Sicherheitshinweise und Schritte."
+  },
+  "fields": {
+    "containsAndDiet": "Allergene und Ernährungsform",
+    "addAnother": "Weitere hinzufügen",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Schreib eine Zahl, zum Beispiel 2, 1,5 oder 1 1/2."
   }
 }

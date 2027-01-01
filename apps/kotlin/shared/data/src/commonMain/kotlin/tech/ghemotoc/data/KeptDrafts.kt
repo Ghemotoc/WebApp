@@ -72,12 +72,12 @@ class KeptDrafts(private val device: DeviceStore) {
             device.write(LIST_KEY, DataJson.encodeToString(codes, written.toList()))
         } while (written != keptCodes.value)
     }
-
-    /** What [read] gives, or null for a text another version of the app wrote. */
-    private fun <T> readOrNull(read: () -> T): T? =
-        try {
-            read()
-        } catch (_: SerializationException) {
-            null
-        }
 }
+
+/** What [read] gives, or null for a stored text this version of the app can't read. */
+internal fun <T> readOrNull(read: () -> T): T? =
+    try {
+        read()
+    } catch (_: SerializationException) {
+        null
+    }

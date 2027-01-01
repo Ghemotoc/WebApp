@@ -5,6 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
@@ -13,6 +14,7 @@ import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.home.ContinueTarget
 import tech.ghemotoc.ui.home.HomeContent
 import tech.ghemotoc.ui.home.HomeRepository
+import tech.ghemotoc.ui.home.HomeShelves
 import tech.ghemotoc.ui.home.MemberHintAnswer
 import tech.ghemotoc.ui.home.MemberHintsAnswer
 import tech.ghemotoc.ui.home.ReadingPlaceAnswer
@@ -38,7 +40,7 @@ class HomeRepositoryTest {
         val home = memberHome(database)
         assertNull(home.continueReading)
         assertEquals("ferry", home.shelves?.trending?.stories?.first()?.slug)
-        assertEquals("ward", home.shelves?.completed?.stories?.first()?.slug)
+        assertTrue("ward" in home.shelves?.completed?.stories.orEmpty().map { it.slug })
         assertEquals("ro,en", database.languages["trending"])
     }
 
@@ -65,6 +67,31 @@ class HomeRepositoryTest {
     }
 
     @Test
+    fun `Completed is mixed anew each time the app opens, and Trending keeps its order`() {
+        val books = Array(12) { "book-$it" }
+        val database = memberDatabase()
+        database.answers["trending"] = listJson(*books)
+        database.answers["completed"] = listJson(*books)
+        val first = visitorShelves(HomeRepository(database, mix = 1))
+        assertEquals(books.toList(), first.trending.stories.map { it.slug })
+        val mixed = first.completed.stories.map { it.slug }
+        assertEquals(books.toSet(), mixed.toSet(), "the same books, none lost")
+        assertNotEquals(books.toList(), mixed)
+        assertNotEquals(mixed, visitorShelves(HomeRepository(database, mix = 2)).completed.stories.map { it.slug })
+        // Read again, such as after signing in, the covers stay where they were.
+        assertEquals(mixed, visitorShelves(HomeRepository(database, mix = 1)).completed.stories.map { it.slug })
+    }
+
+    @Test
+    fun `Completed filled up with other languages keeps the reader's own in front`() {
+        val database = memberDatabase()
+        // Four are too few for a shelf, so it asks for every language.
+        database.answers["completed"] = listJson("own", "b", "c", "d")
+        val shelves = visitorShelves(HomeRepository(database, mix = 1))
+        assertEquals(listOf("own", "b", "c", "d"), shelves.completed.stories.map { it.slug })
+    }
+
+    @Test
     fun `one failed list is a problem, not a page with a part missing`() {
         for (failing in listOf("my_discover_cards", "following")) {
             val database = memberDatabase()
@@ -80,7 +107,7 @@ class HomeRepositoryTest {
         val answer = runBlocking { HomeRepository(database).visitorHome("ro") }
         val home = assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(answer).value)
         assertEquals("ferry", home.shelves.trending.stories.first().slug)
-        assertEquals("ward", home.shelves.completed.stories.first().slug)
+        assertTrue("ward" in home.shelves.completed.stories.map { it.slug })
         assertEquals(setOf("landing_passage", "trending", "completed"), database.asked.toSet())
         assertEquals("ro", database.languages["trending"])
     }
@@ -107,6 +134,18 @@ class HomeRepositoryTest {
     }
 
     @Test
+    fun `Home suggests stories from a finished one, and is whole without them`() {
+        val database = memberDatabase()
+        assertNull(memberHome(database).becauseYouRead)
+        database.answers["because_you_read"] = """{"source":${storyJson("eyre")},"stories":[${storyJson("moor")}]}"""
+        val row = memberHome(database).becauseYouRead
+        assertEquals("eyre", row?.source?.slug)
+        assertEquals(listOf("moor"), row?.stories?.map { it.slug })
+        database.problems["because_you_read"] = DataProblem.Offline
+        assertNull(memberHome(database).becauseYouRead)
+    }
+
+    @Test
     fun `a list never holds more than 20 stories`() {
         val database = memberDatabase()
         database.answers["following"] = listJson(*Array(21) { "story-$it" })
@@ -128,6 +167,12 @@ class HomeRepositoryTest {
     fun `a chapter only just opened shows no percentage`() {
         assertNull(continueTarget(ReadingPlaceAnswer(chapterCode = "c-1", percent = 0.4)).percentRead)
         assertEquals(60, continueTarget(ReadingPlaceAnswer(chapterCode = "c-1", percent = 60.9)).percentRead)
+    }
+
+    /** A visitor's two shelves. */
+    private fun visitorShelves(repository: HomeRepository): HomeShelves {
+        val answer = runBlocking { repository.visitorHome("en") }
+        return assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(answer).value).shelves
     }
 
     /** Reads a member's Home in Romanian. */

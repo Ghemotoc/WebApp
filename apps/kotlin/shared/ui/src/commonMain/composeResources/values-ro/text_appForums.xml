@@ -10,7 +10,7 @@
     <string name="appForums__saidLine">%1$s: „%2$s”</string>
     <string name="appForums__forumRules">Regulile forumului</string>
     <string name="appForums__searchThisForum">Caută în acest forum</string>
-    <string name="appForums__noThreads">Nicio discuție aici deocamdată</string>
+    <string name="appForums__noThreads">Nicio discuție aici deocamdată</string>
     <string name="appForums__threadTitle">Titlu</string>
     <string name="appForums__titleExample">Despre ce e discuția</string>
     <string name="appForums__bodyExample">Scrie prima postare</string>
@@ -42,7 +42,8 @@
     <string name="appForums__otherAgeGroup">Doar grupa de vârstă din %1$s poate răspunde aici.</string>
     <string name="appForums__age__16_plus">16 ani și peste</string>
     <string name="appForums__age__under_16">Sub 16 ani</string>
-    <string name="appForums__spacesToJoin">Spații la care te poți alătura</string>
+    <string name="appForums__followedThreads">Discuții urmărite</string>
+    <string name="appForums__spacesToJoin">Spații la care te poți alătura</string>
     <string name="appForums__noSpaces">Niciun spațiu nou acum</string>
     <string name="appForums__onWebsite">Pe site</string>
     <string name="appForums__spacesOnWebsite">Spațiile se creează și se administrează pe site.</string>

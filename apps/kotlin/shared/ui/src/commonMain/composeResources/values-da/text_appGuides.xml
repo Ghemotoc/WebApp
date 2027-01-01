@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">Prøv selv</string>
     <string name="appGuides__hubOnWebsite">Skribenthubben er på webstedet.</string>
+    <string name="appGuides__showSample">Se, hvordan jeg gjorde</string>
+    <string name="appGuides__slip">Smutter</string>
 </resources>

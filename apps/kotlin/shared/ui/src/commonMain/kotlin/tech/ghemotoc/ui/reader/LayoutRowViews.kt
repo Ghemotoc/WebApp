@@ -229,10 +229,10 @@ private fun StepPhoto(photo: ChapterPart.Picture?, chapter: ChapterAnswer, look:
     )
 }
 
-/** What can go wrong, on the yellow box. */
+/** What can go wrong, in a box. */
 @Composable
 private fun SafetyCard(words: String, look: TextLook) {
-    ContentCard(Modifier.padding(top = GhemotocSpace.section), color = GhemotocTokens.colors.cardYellow) {
+    ContentCard(Modifier.padding(top = GhemotocSpace.section)) {
         Text(
             stringResource(Res.string.recipes__howTo__safetyNotes),
             Modifier.fillMaxWidth().semantics { heading() },

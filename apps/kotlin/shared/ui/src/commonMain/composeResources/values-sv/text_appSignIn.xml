@@ -4,7 +4,7 @@
     <string name="appSignIn__welcome__readMore">Läs mer.</string>
     <string name="appSignIn__welcome__writeMore">Skriv mer.</string>
     <string name="appSignIn__welcome__talk">Prata om det.</string>
-    <string name="appSignIn__paused__heading">Inloggningen är pausad</string>
+    <string name="appSignIn__paused__heading">Inloggningen är pausad</string>
     <!-- %1 = count -->
     <plurals name="appSignIn__paused__body">
         <item quantity="one">För många fel i rad. Försök igen om %1$s minut, eller återställ lösenordet nu.</item>
@@ -19,7 +19,7 @@
     <!-- %1 = email -->
     <string name="appSignIn__finish__signedInAs">Inloggad som %1$s.</string>
     <string name="appSignIn__logInAfter">Har du öppnat länken? Logga in här.</string>
-    <string name="appSignIn__joinWithEmail">Gå med via e-post</string>
+    <string name="appSignIn__joinWithEmail">Gå med via e-post</string>
     <string name="appSignIn__continueWithEmail">Fortsätt med e-post</string>
     <string name="appSignIn__openEmailApp">Öppna e-postappen</string>
     <string name="appSignIn__changeEmail">Byt e-post</string>
@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">oktober</string>
     <string name="appSignIn__months__november">november</string>
     <string name="appSignIn__months__december">december</string>
+    <string name="appSignIn__firstChoices__likesIntro">Välj så många du vill. De fyller ”Valt för dig” under Bläddra. Ändra dem i Inställningar.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Välj språk och vad du vill läsa och skriva. En minut, och alla steg är valfria.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Valen bakom ”Valt för dig” under Bläddra. Bara du ser dem.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Gå till Bläddra</string>
 </resources>

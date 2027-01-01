@@ -3,8 +3,8 @@
 <resources>
     <string name="appSignIn__welcome__readMore">Citește mai mult.</string>
     <string name="appSignIn__welcome__writeMore">Scrie mai mult.</string>
-    <string name="appSignIn__welcome__talk">Discută cu lumea.</string>
-    <string name="appSignIn__paused__heading">Conectarea e oprită</string>
+    <string name="appSignIn__welcome__talk">Discută cu lumea.</string>
+    <string name="appSignIn__paused__heading">Conectarea e oprită</string>
     <!-- %1 = count -->
     <plurals name="appSignIn__paused__body">
         <item quantity="one">Prea multe încercări greșite la rând. Încearcă din nou peste %1$s minut sau resetează parola acum.</item>
@@ -19,15 +19,15 @@
     <!-- %1 = email -->
     <string name="appSignIn__finish__signedInAs">Ești în cont ca %1$s.</string>
     <string name="appSignIn__logInAfter">Ai deschis linkul? Conectează-te aici.</string>
-    <string name="appSignIn__joinWithEmail">Înscriere cu email</string>
+    <string name="appSignIn__joinWithEmail">Înscriere cu email</string>
     <string name="appSignIn__continueWithEmail">Continuă cu emailul</string>
     <string name="appSignIn__openEmailApp">Deschide aplicația de email</string>
     <string name="appSignIn__changeEmail">Schimbă emailul</string>
-    <string name="appSignIn__confirmHelp">Nu e acolo? Uită-te în spam. Linkul merge o oră. Neconfirmat în 30 de zile, contul se șterge.</string>
+    <string name="appSignIn__confirmHelp">Nu e acolo? Uită-te în spam. Linkul merge o oră. Dacă emailul nu e confirmat în 30 de zile, ștergem contul.</string>
     <string name="appSignIn__linkHour">Linkul merge o oră.</string>
     <string name="appSignIn__available">Disponibil</string>
     <string name="appSignIn__discord">Te-ai înscris cu Discord? Conectează-te cu un cod.</string>
-    <string name="appSignIn__ageCheck__stillHeading">Verificarea e încă în curs</string>
+    <string name="appSignIn__ageCheck__stillHeading">Verificarea e încă în curs</string>
     <string name="appSignIn__ageCheck__stillBody">Rezultatul poate dura câteva minute.</string>
     <string name="appSignIn__ageCheck__checkAgain">Verifică din nou</string>
     <string name="appSignIn__ageCheck__manualReply">Un om răspunde în 5 zile lucrătoare și poate cere o dovadă a vârstei.</string>
@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">octombrie</string>
     <string name="appSignIn__months__november">noiembrie</string>
     <string name="appSignIn__months__december">decembrie</string>
+    <string name="appSignIn__firstChoices__likesIntro">Alege oricâte. Umplu raftul „Alese pentru tine” din Răsfoiește. Le schimbi din Setări.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Alege limba și ce vrei să citești și să scrii. Un minut, orice pas e opțional.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Alegerile din spatele raftului „Alese pentru tine” din Răsfoiește. Doar tu le vezi.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Mergi la Răsfoiește</string>
 </resources>

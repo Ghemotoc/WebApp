@@ -1,7 +1,7 @@
 {
   "typeCode": "Escribe el código que te dio el docente.",
   "codeExample": "K4TQ-72BX-9MNA",
-  "invited": "Tienes una invitación a {{name}}",
+  "invited": "Tienes una invitación a {{name}}",
   "madeOnWebsite": "Los espacios de clase se crean en el sitio web con el distintivo Docente.",
   "leaveNote": "Tus mensajes se quedan. Para volver necesitas un código del docente.",
   "leaveClass": "Salir de la clase",
@@ -12,7 +12,7 @@
   "closesToday": "Cierra hoy, {{time}}",
   "shared": "Historias compartidas",
   "sharedNote": "Solo {{name}} puede leerlas, hasta que quien las escribió las haga públicas.",
-  "noStories": "Todavía no hay historias compartidas",
+  "noStories": "Todavía no hay historias compartidas",
   "noStoriesNote": "Comparte una o espera las tareas.",
   "publicQuestion": "¿Hacerla pública?",
   "publicNote": "Entonces cualquiera podrá leer {{title}}, según su clasificación.",
@@ -28,7 +28,7 @@
   "noNames": "Los mensajes llegan sin nombre.",
   "reportNote": "Denunciar este mensaje",
   "certificatesNote": "Cualquiera puede comprobar un diploma con su código.",
-  "noCertificates": "Todavía no hay diplomas",
+  "noCertificates": "Todavía no hay diplomas",
   "shareCertificate": "Compartir el diploma",
   "partMissing": "No se pudo cargar una parte de la clase."
 }

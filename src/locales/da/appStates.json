@@ -1,7 +1,7 @@
 {
   "loading": "Henter {{page}}",
-  "headingPage": "Kunne ikke hente denne side",
-  "headingPart": "Kunne ikke hente denne del",
+  "headingPage": "Kunne ikke hente denne side",
+  "headingPart": "Kunne ikke hente denne del",
   "pictureNotLoaded": "Kunne ikke hente billedet",
   "problems": {
     "offline": "Ingen forbindelse. Intet af det, du har skrevet, er gået tabt.",

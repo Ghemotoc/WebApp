@@ -102,6 +102,21 @@ enum class EmailDelivery {
     @SerialName("off") OFF,
 }
 
+/** The database enum export_kind. */
+@Serializable
+enum class ExportKind {
+    @SerialName("all_my_data") ALL_MY_DATA,
+    @SerialName("my_stories") MY_STORIES,
+    @SerialName("data_request") DATA_REQUEST,
+}
+
+/** The database enum export_state. */
+@Serializable
+enum class ExportState {
+    @SerialName("building") BUILDING,
+    @SerialName("ready") READY,
+}
+
 /** The database enum forum_accent. */
 @Serializable
 enum class ForumAccent {
@@ -222,6 +237,24 @@ enum class NotificationKind {
     @SerialName("first_reader_answered") FIRST_READER_ANSWERED,
 }
 
+/** The database enum picture_kind. */
+@Serializable
+enum class PictureKind {
+    @SerialName("cover") COVER,
+    @SerialName("avatar") AVATAR,
+    @SerialName("chapter_picture") CHAPTER_PICTURE,
+    @SerialName("drawing") DRAWING,
+    @SerialName("quote_card") QUOTE_CARD,
+    @SerialName("space_banner") SPACE_BANNER,
+    @SerialName("atlas_image") ATLAS_IMAGE,
+    @SerialName("signature_picture") SIGNATURE_PICTURE,
+    @SerialName("landing_picture") LANDING_PICTURE,
+    @SerialName("sponsor_creative") SPONSOR_CREATIVE,
+    @SerialName("brand_asset") BRAND_ASSET,
+    @SerialName("space_logo") SPACE_LOGO,
+    @SerialName("certificate_crest") CERTIFICATE_CREST,
+}
+
 /** The database enum profile_audience. */
 @Serializable
 enum class ProfileAudience {
@@ -315,6 +348,15 @@ enum class ReportableType {
     @SerialName("story_series") STORY_SERIES,
     @SerialName("shared_draft") SHARED_DRAFT,
     @SerialName("first_reader_answer") FIRST_READER_ANSWER,
+}
+
+/** The database enum revision_reason. */
+@Serializable
+enum class RevisionReason {
+    @SerialName("published") PUBLISHED,
+    @SerialName("edited") EDITED,
+    @SerialName("restored") RESTORED,
+    @SerialName("autosave") AUTOSAVE,
 }
 
 /** The database enum safety_contact_kind. */

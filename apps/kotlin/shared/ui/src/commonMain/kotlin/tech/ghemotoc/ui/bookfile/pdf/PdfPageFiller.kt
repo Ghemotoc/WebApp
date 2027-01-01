@@ -6,17 +6,15 @@
  */
 package tech.ghemotoc.ui.bookfile.pdf
 
-/** An A5 page, in points, and its margin. */
-internal const val PAGE_WIDTH = 419.53f
-internal const val PAGE_HEIGHT = 595.28f
-internal const val PAGE_MARGIN = 50f
-
-/** The room for text: from side to side, and from the top margin to the bottom one. */
-internal const val TEXT_WIDTH = PAGE_WIDTH - 2 * PAGE_MARGIN
-private const val TEXT_BOTTOM = PAGE_HEIGHT - PAGE_MARGIN
+import androidx.compose.ui.graphics.Color
+import okio.ByteString
+import tech.ghemotoc.ui.theme.GhemotocLightColors
 
 /** Rounding never pushes a last line to the next page. */
 private const val SPARE_ROOM = 0.5f
+
+/** The colour behind a character's initials, as on the character's page in the app. */
+private val faceColor = GhemotocLightColors.heading
 
 /** A piece whose lines are known. */
 private sealed interface LaidPiece {
@@ -29,14 +27,23 @@ private sealed interface LaidPiece {
     class Rule(val piece: PdfPiece.Rule) : LaidPiece {
         override val height = 2 * piece.space
     }
+
+    class Picture(val piece: PdfPiece.Picture) : LaidPiece {
+        override val height = piece.height + piece.after
+    }
+
+    class Face(val piece: PdfPiece.Face, val name: PdfLines, val initials: PdfLines) : LaidPiece {
+        override val height = piece.before + maxOf(FACE_SIDE, name.topOf(name.lineCount)) + piece.after
+    }
 }
 
 /**
  * Fills pages.
  *
  * @param paper the phone's paper, or a [CountingPaper] when only the numbers are wanted.
+ * @param sheet the size of the paper's pages.
  */
-internal class PdfPageFiller(private val paper: PdfPaper) {
+internal class PdfPageFiller(private val paper: PdfPaper, private val sheet: PdfSheet) {
     /** How many pages there are, the open one included. */
     var pageCount = 0
         private set
@@ -49,7 +56,7 @@ internal class PdfPageFiller(private val paper: PdfPaper) {
     private var footer: (Int) -> PdfPiece.Words? = { null }
 
     /** How far down the open page is filled, and whether something stands on it. */
-    private var top = PAGE_MARGIN
+    private var top = sheet.margin
     private var isEmpty = true
 
     /** Starts a new page for a new part of the book. */
@@ -69,7 +76,7 @@ internal class PdfPageFiller(private val paper: PdfPaper) {
                 val laid = piece.pieces.map(::laid)
                 val height = laid.fold(0f) { sum, each -> sum + each.height }
                 // A group taller than a page is broken like any other text.
-                if (!fits(height + piece.roomAfter) && height + piece.roomAfter <= TEXT_BOTTOM - PAGE_MARGIN) nextPage()
+                if (!fits(height + piece.roomAfter) && height + piece.roomAfter <= sheet.textBottom - sheet.margin) nextPage()
                 laid.forEach(::place)
             }
             else -> place(laid(piece))
@@ -80,14 +87,14 @@ internal class PdfPageFiller(private val paper: PdfPaper) {
     fun placeAtFoot(pieces: List<PdfPiece>) {
         val laid = pieces.map(::laid)
         val height = laid.fold(0f) { sum, each -> sum + each.height }
-        top = maxOf(PAGE_MARGIN, TEXT_BOTTOM - height)
+        top = maxOf(sheet.margin, sheet.textBottom - height)
         laid.forEach(::place)
     }
 
     private fun startPage() {
         paper.startPage()
         pageCount++
-        top = PAGE_MARGIN
+        top = sheet.margin
         isEmpty = true
     }
 
@@ -95,7 +102,7 @@ internal class PdfPageFiller(private val paper: PdfPaper) {
         if (pageCount == 0) return
         footer(pageCount)?.let { words ->
             val lines = paper.linesOf(words.text)
-            paper.draw(lines, 0, lines.lineCount, PAGE_MARGIN + words.left, TEXT_BOTTOM + words.before)
+            paper.draw(lines, 0, lines.lineCount, sheet.margin + words.left, sheet.textBottom + words.before)
         }
         paper.endPage()
     }
@@ -106,23 +113,57 @@ internal class PdfPageFiller(private val paper: PdfPaper) {
         startPage()
     }
 
-    private fun fits(height: Float): Boolean = top + height <= TEXT_BOTTOM + SPARE_ROOM
+    private fun fits(height: Float): Boolean = top + height <= sheet.textBottom + SPARE_ROOM
 
     /** Breaks a piece into lines. A group inside a group doesn't exist. */
     private fun laid(piece: PdfPiece): LaidPiece = when (piece) {
         is PdfPiece.Words -> LaidPiece.Words(piece, paper.linesOf(piece.text), piece.aside?.let { paper.linesOf(it.text) })
         is PdfPiece.Rule -> LaidPiece.Rule(piece)
+        is PdfPiece.Picture -> LaidPiece.Picture(piece)
+        is PdfPiece.Face -> LaidPiece.Face(piece, paper.linesOf(piece.name), paper.linesOf(piece.initials))
         is PdfPiece.Together -> error("A group can't hold a group.")
     }
 
     private fun place(laid: LaidPiece) = when (laid) {
         is LaidPiece.Words -> placeWords(laid)
         is LaidPiece.Rule -> placeRule(laid)
+        is LaidPiece.Picture -> placeWhole(laid.height) { drawPicture(laid.piece) }
+        is LaidPiece.Face -> placeWhole(laid.height) { drawFace(laid) }
+    }
+
+    /** Something that is never broken between two pages. */
+    private fun placeWhole(height: Float, draw: () -> Unit) {
+        if (!fits(height)) nextPage()
+        draw()
+        top += height
+        isEmpty = false
+    }
+
+    private fun drawPicture(piece: PdfPiece.Picture) =
+        paper.drawPicture(piece.jpeg, sheet.margin + piece.left, top, piece.width, piece.height)
+
+    /** The picture or the initials, and the name beside its middle. */
+    private fun drawFace(laid: LaidPiece.Face) {
+        val piece = laid.piece
+        val left = sheet.margin + piece.left
+        val faceTop = top + piece.before
+        if (piece.jpeg != null) {
+            paper.drawPicture(piece.jpeg, left, faceTop, FACE_SIDE, FACE_SIDE)
+        } else {
+            paper.drawSquare(left, faceTop, FACE_SIDE, faceColor)
+            drawBesideMiddle(laid.initials, left, faceTop)
+        }
+        drawBesideMiddle(laid.name, sheet.margin + piece.nameLeft, faceTop)
+    }
+
+    private fun drawBesideMiddle(lines: PdfLines, left: Float, faceTop: Float) {
+        val room = maxOf(0f, FACE_SIDE - lines.topOf(lines.lineCount))
+        paper.draw(lines, 0, lines.lineCount, left, faceTop + room / 2)
     }
 
     private fun placeRule(laid: LaidPiece.Rule) {
         if (!fits(laid.height)) nextPage()
-        paper.drawRule(PAGE_MARGIN + laid.piece.left, top + laid.piece.space, laid.piece.width)
+        paper.drawRule(sheet.margin + laid.piece.left, top + laid.piece.space, laid.piece.width)
         top += laid.height
         isEmpty = false
     }
@@ -151,18 +192,18 @@ internal class PdfPageFiller(private val paper: PdfPaper) {
     /** Draws some lines of a paragraph and notes what can be pressed there. */
     private fun drawWords(laid: LaidPiece.Words, from: Int, until: Int) {
         val piece = laid.piece
-        val left = PAGE_MARGIN + piece.left
+        val left = sheet.margin + piece.left
         paper.draw(laid.lines, from, until, left, top)
         if (from == 0) {
             if (laid.aside != null && piece.aside != null) {
-                paper.draw(laid.aside, 0, laid.aside.lineCount, PAGE_MARGIN + piece.aside.left, top)
+                paper.draw(laid.aside, 0, laid.aside.lineCount, sheet.margin + piece.aside.left, top)
             }
             if (piece.startsChapter != null) chapterPlaces += placeOf(left, top, left + piece.text.width, top)
         }
         if (piece.opensChapter != null) {
             // The whole row opens the chapter, its page number too.
             val bottom = top + laid.lines.topOf(until) - laid.lines.topOf(from)
-            links += PdfLink(placeOf(PAGE_MARGIN, top, PAGE_WIDTH - PAGE_MARGIN, bottom), chapter = piece.opensChapter)
+            links += PdfLink(placeOf(sheet.margin, top, sheet.width - sheet.margin, bottom), chapter = piece.opensChapter)
         }
         if (piece.text.runs.any { it.link != null }) noteAddresses(laid.lines, from, until, left)
     }
@@ -183,5 +224,7 @@ internal class CountingPaper(private val real: PdfPaper) : PdfPaper by real {
     override fun startPage() = Unit
     override fun draw(lines: PdfLines, from: Int, until: Int, left: Float, top: Float) = Unit
     override fun drawRule(left: Float, top: Float, width: Float) = Unit
+    override fun drawPicture(jpeg: ByteString, left: Float, top: Float, width: Float, height: Float) = Unit
+    override fun drawSquare(left: Float, top: Float, side: Float, color: Color) = Unit
     override fun endPage() = Unit
 }

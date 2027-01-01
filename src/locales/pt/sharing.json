@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Um cartão com citação por capítulo",
-    "body": "Um cartão com citação por capítulo, para que ninguém compartilhe um capítulo aos poucos. O link continua funcionando.",
+    "body": "Assim ninguém pode compartilhar um capítulo aos poucos. O link continua funcionando.",
     "close": "Fechar",
     "copyLink": "Copiar o link",
     "copied": "Link copiado."

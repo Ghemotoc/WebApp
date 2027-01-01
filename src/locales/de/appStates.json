@@ -1,7 +1,7 @@
 {
   "loading": "{{page}} wird geladen",
-  "headingPage": "Diese Seite konnte nicht geladen werden",
-  "headingPart": "Dieser Teil konnte nicht geladen werden",
+  "headingPage": "Diese Seite konnte nicht geladen werden",
+  "headingPart": "Dieser Teil konnte nicht geladen werden",
   "pictureNotLoaded": "Dieses Bild konnte nicht geladen werden",
   "problems": {
     "offline": "Keine Verbindung. Was du geschrieben hast, geht nicht verloren.",

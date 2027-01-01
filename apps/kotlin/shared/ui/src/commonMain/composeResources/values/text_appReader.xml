@@ -8,7 +8,7 @@
     <!-- %1 = number -->
     <string name="appReader__endOfChapter">End of chapter %1$s</string>
     <string name="appReader__font">Font</string>
-    <string name="appReader__joinToRead">Join free to read on</string>
+    <string name="appReader__joinToRead">Join free to read on</string>
     <!-- %1 = language -->
     <string name="appReader__readItIn">Read it in %1$s</string>
     <!-- %1 = number, %2 = total -->
@@ -20,4 +20,7 @@
     <string name="appReader__moreForComment">More for the comment by %1$s</string>
     <string name="appReader__note">Note</string>
     <string name="appReader__selectedText">Selected text</string>
+    <!-- %1 = words -->
+    <string name="appReader__quote__words">“%1$s”</string>
+    <string name="appReader__quote__photos">A quote card is saved to Photos when you choose Save Image.</string>
 </resources>

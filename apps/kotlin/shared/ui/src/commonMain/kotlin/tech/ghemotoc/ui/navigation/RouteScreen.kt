@@ -23,6 +23,10 @@ import tech.ghemotoc.ui.classes.ClassStoriesScreen
 import tech.ghemotoc.ui.classes.JoinClassScreen
 import tech.ghemotoc.ui.comments.CommentedChapter
 import tech.ghemotoc.ui.comments.CommentsScreen
+import tech.ghemotoc.ui.decisions.DecisionScreen
+import tech.ghemotoc.ui.decisions.SentReportScreen
+import tech.ghemotoc.ui.finishaccount.FinishAccountScreen
+import tech.ghemotoc.ui.firstchoices.FirstChoicesScreen
 import tech.ghemotoc.ui.forums.ForumScreen
 import tech.ghemotoc.ui.forums.ForumSearchScreen
 import tech.ghemotoc.ui.forums.ThreadScreen
@@ -32,6 +36,7 @@ import tech.ghemotoc.ui.guides.GuidesScreen
 import tech.ghemotoc.ui.help.HelpPageScreen
 import tech.ghemotoc.ui.help.HelpTopicScreen
 import tech.ghemotoc.ui.help.SupportRequestScreen
+import tech.ghemotoc.ui.history.ChapterHistoryScreen
 import tech.ghemotoc.ui.inbox.InboxPage
 import tech.ghemotoc.ui.inbox.InboxScreen
 import tech.ghemotoc.ui.legal.LegalDocumentScreen
@@ -39,10 +44,13 @@ import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
 import tech.ghemotoc.ui.library.ShelfScreen
+import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
+import tech.ghemotoc.ui.ownstory.StorySettingsScreen
 import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.prompts.PromptsScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.search.SearchScreen
+import tech.ghemotoc.ui.series.PublicSeriesScreen
 import tech.ghemotoc.ui.series.SeriesScreen
 import tech.ghemotoc.ui.settings.SettingsPartScreen
 import tech.ghemotoc.ui.settings.SettingsScreen
@@ -53,6 +61,10 @@ import tech.ghemotoc.ui.spaces.SpaceSearchScreen
 import tech.ghemotoc.ui.spaces.SpacesScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
+import tech.ghemotoc.ui.storylanguages.StoryLanguagesScreen
+import tech.ghemotoc.ui.storylanguages.TranslateChapterScreen
+import tech.ghemotoc.ui.storylanguages.TranslationChaptersScreen
+import tech.ghemotoc.ui.storystats.StoryStatsScreen
 import tech.ghemotoc.ui.storyworld.StoryWorldScreen
 import tech.ghemotoc.ui.write.ChapterEditorPage
 import tech.ghemotoc.ui.write.StoryChaptersScreen
@@ -96,6 +108,8 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.LogIn -> SignInScreen(SignInPage.LogIn, modifier)
         AppRoute.Join -> SignInScreen(SignInPage.Join, modifier)
         AppRoute.FinishJoining -> SignInScreen(SignInPage.Finish, modifier)
+        AppRoute.FinishAccount -> FinishAccountScreen(modifier)
+        AppRoute.FirstChoices -> FirstChoicesScreen(modifier)
         AppRoute.AgeCheck -> AgeCheckScreen(modifier)
         AppRoute.AskParent -> ParentConsentScreen(modifier)
         is AppRoute.Shelf -> ShelfScreen(route.shelfId, modifier)
@@ -118,14 +132,26 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.Prompts -> PromptsScreen(route.promptId, modifier)
         AppRoute.Guides -> GuidesScreen(modifier)
         is AppRoute.Guide -> GuideScreen(route.guideKey, modifier)
-        is AppRoute.StoryChapters -> StoryChaptersScreen(route.storySlug, modifier)
+        is AppRoute.StoryChapters -> {
+            LeaveWhenDeleted(route.storySlug)
+            StoryChaptersScreen(route.storySlug, modifier)
+        }
+        is AppRoute.StorySettings -> StorySettingsScreen(route.storySlug, modifier)
+        is AppRoute.StoryStats -> StoryStatsScreen(route.storySlug, modifier)
         is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
+        is AppRoute.StoryLanguages -> StoryLanguagesScreen(route.storySlug, modifier)
+        is AppRoute.TranslationChapters -> TranslationChaptersScreen(route.editionSlug, modifier)
+        is AppRoute.TranslateChapter -> TranslateChapterScreen(route.chapterCode, modifier)
+        is AppRoute.ChapterHistory -> ChapterHistoryScreen(route.chapterCode, modifier)
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
         is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)
         is AppRoute.StorySeries -> SeriesScreen(route.storySlug, modifier)
+        is AppRoute.Series -> PublicSeriesScreen(route.seriesSlug, modifier)
         is AppRoute.HelpTopic -> HelpTopicScreen(route.topic, modifier)
         is AppRoute.HelpPage -> HelpPageScreen(route.entryKey, modifier)
         is AppRoute.SupportRequest -> SupportRequestScreen(route.number, modifier)
+        is AppRoute.Decision -> DecisionScreen(route.reference, modifier)
+        is AppRoute.SentReport -> SentReportScreen(route.reference, modifier)
         is AppRoute.LegalDocument -> LegalDocumentScreen(route.slug, modifier)
     }
 }

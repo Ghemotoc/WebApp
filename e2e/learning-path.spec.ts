@@ -8,7 +8,7 @@
  *   says "Continue day 2" with day 2 marked as the current step; the tick comes off again;
  * - a bad day in the address falls back to the first day still open;
  * - an admin changes a day's title at /staff/hub and writers see the new words;
- * - signed out, the page says to log in;
+ * - signed out, the page offers the two ways in and shows no lesson (S1-E21-01);
  * - the hub card, the lesson page and the staff page have no serious axe issue at phone and
  *   desktop width, and nothing scrolls sideways.
  * The database rules (who reads what, ticks, staff changes, the seven days) are in
@@ -121,13 +121,13 @@ test.describe('the learning path (GAPS-12g)', () => {
     await page.context().close();
   });
 
-  test('signed out, the page says to log in', async ({ page }) => {
+  test('signed out, the page offers Join free and Log in, and no lesson', async ({ page }) => {
     await page.goto('/hub/path');
     const main = page.getByRole('main');
-    await expect(main.getByText('Intră în cont ca să urmezi traseul de învățare.')).toBeVisible();
-    await expect(main.getByRole('link', { name: 'Intră în cont' })).toHaveAttribute(
+    await expect(main.getByText('Membrii pot urma aici cele șapte zile.')).toBeVisible();
+    await expect(main.getByRole('link', { name: 'Conectează-te' })).toHaveAttribute(
       'href',
-      '/sign-in',
+      '/sign-in?next=%2Fhub%2Fpath',
     );
     await expect(page.getByRole('article')).toHaveCount(0);
   });

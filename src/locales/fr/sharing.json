@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Une seule carte de citation par chapitre",
-    "body": "Une seule carte de citation par chapitre, pour que personne ne partage un chapitre morceau par morceau. Le lien fonctionne toujours.",
+    "body": "Ainsi, personne ne peut partager un chapitre morceau par morceau. Le lien fonctionne toujours.",
     "close": "Fermer",
     "copyLink": "Copier plutôt le lien",
     "copied": "Le lien est copié."

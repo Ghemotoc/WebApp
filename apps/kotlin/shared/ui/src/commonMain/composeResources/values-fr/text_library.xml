@@ -264,7 +264,7 @@
     <string name="library__tabs__following">Suivis</string>
     <string name="library__tabs__history">Historique</string>
     <string name="library__start__heading">Aucune étagère pour l’instant</string>
-    <string name="library__start__body">Ajoute des histoires à une étagère.</string>
+    <string name="library__start__body">Crée-en une, puis ajoute des histoires.</string>
     <string name="library__start__findStory">Trouver une histoire</string>
     <string name="library__start__makeBookshelf">Créer une étagère</string>
     <string name="library__start__writersToTry">Auteurs à découvrir</string>

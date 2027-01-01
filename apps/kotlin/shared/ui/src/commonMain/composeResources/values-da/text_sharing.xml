@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Kunne ikke lave kortet. Prøv igen.</string>
     <string name="sharing__quote__close">Luk</string>
     <string name="sharing__limit__title">Ét citatkort pr. kapitel</string>
-    <string name="sharing__limit__body">Ét citatkort pr. kapitel, så ingen deler et kapitel bid for bid. Linket virker stadig.</string>
+    <string name="sharing__limit__body">Sådan kan ingen dele et kapitel bid for bid. Linket virker stadig.</string>
     <string name="sharing__limit__close">Luk</string>
     <string name="sharing__limit__copyLink">Kopiér linket i stedet</string>
     <string name="sharing__limit__copied">Linket er kopieret.</string>

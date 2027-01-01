@@ -1,6 +1,6 @@
 /*
  * What the story screens share: loading, could not load, the question in front of a work for
- * adults, the windows (Details, Report, Block) and the lines at the foot (APPS-HUB-2; S1-E16-18c;
+ * adults, the windows (Details, Download, Report, Block) and the lines at the foot (APPS-HUB-2; S1-E16-18c;
  * boards B01, B11, B23, B25, X39, X40).
  * Who calls it: StoryScreen and ContentsScreen.
  * What it calls next: StoryScreenViewModel for the story; the reader and other screens through
@@ -32,11 +32,12 @@ import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.classicdownload.ClassicDownloadWindow
+import tech.ghemotoc.ui.classicdownload.DownloadableBook
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
-import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -47,9 +48,12 @@ import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__gone
+import tech.ghemotoc.ui.resources.classicDownload__saved
 import tech.ghemotoc.ui.resources.library__button__saveFailed
 import tech.ghemotoc.ui.resources.people__follow__failed
 import tech.ghemotoc.ui.resources.people__follow__readOnly
+import tech.ghemotoc.ui.resources.reading__likes__failed
+import tech.ghemotoc.ui.resources.reading__storyLikes__readOnly
 import tech.ghemotoc.ui.resources.reading__storyPage__unavailableTitle
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.rememberFailedTries
@@ -64,14 +68,15 @@ private val GateBlur = GhemotocFixed.gateBlur
 private const val FROST = 0.55f
 
 /** What is open over the page. */
-private enum class StoryOverlay { DETAILS, REPORT, BLOCK }
+private enum class StoryOverlay { DETAILS, REPORT, BLOCK, DOWNLOAD }
 
 /**
  * Loads the story and draws one of its screens.
  *
  * @param storySlug the story.
  * @param modifier size and padding from the frame.
- * @param bar the top bar; it gets null until the story is there.
+ * @param bar the top bar with the strip behind the clock, because each page has its own color there; it gets
+ *   null until the story is there.
  * @param loading the skeleton in the shape of the page.
  * @param page the page of a story that can be read here.
  * @param onOpenEdition shows the story in another language; only the story page offers it.
@@ -102,14 +107,13 @@ internal fun StoryFrame(
     }
     Box(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         Column(Modifier.fillMaxSize().frosted(content?.gate != null)) {
-            StatusBarStrip()
             bar(content, actions)
             StoryBody(state, actions, onTryAgain = story.loader::tryAgain, loading) { page(it, actions) }
         }
         StoryNoticeLine(story, Modifier.align(Alignment.BottomCenter))
     }
     if (content?.gate != null) GateOver(story, content, content.gate)
-    if (content != null) Overlay(overlay, content, onClose = { overlayName = null })
+    if (content != null) Overlay(overlay, content, story, onClose = { overlayName = null })
 }
 
 /** Ties each action to the loader, the navigator, the share menu or an overlay. */
@@ -130,8 +134,11 @@ private fun storyActions(
         openContents = { navigator.open(AppRoute.StoryContents(storySlug)) },
         openEdition = onOpenEdition,
         openWriter = { content?.let { navigator.open(AppRoute.Writer(it.story.writer.handle)) } },
+        openSeries = { navigator.open(AppRoute.Series(it)) },
         pickShelf = story::pickShelf,
+        download = { onOverlay(StoryOverlay.DOWNLOAD) },
         follow = story::follow,
+        like = story::like,
         share = { share("${GhemotocBrand.siteUrl}/s/$storySlug") },
         // A report from the app needs an account; without one the website's form takes it
         // (DSA art. 16: anyone can report).
@@ -147,7 +154,7 @@ private fun storyActions(
 private fun Modifier.frosted(isClosed: Boolean): Modifier {
     if (!isClosed) return this
     val paper = GhemotocTokens.colors.paper
-    val plain = GhemotocTokens.colors.navGlass
+    val plain = GhemotocTokens.colors.surfaceBox
     val closed = if (canBlurPages) {
         // The page's own color over the blur, so that the window stands out from it.
         drawWithContent {
@@ -214,7 +221,7 @@ private fun GateOver(loader: StoryPageLoader, content: StoryPageContent, questio
 
 /** The window that is open, if any. */
 @Composable
-private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, onClose: () -> Unit) {
+private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, loader: StoryPageLoader, onClose: () -> Unit) {
     val navigator = LocalAppNavigator.current
     val story = content.story
     when (overlay) {
@@ -231,6 +238,12 @@ private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, onClose: 
             },
             onClose = onClose,
         )
+        StoryOverlay.DOWNLOAD -> content.download?.let { facts ->
+            ClassicDownloadWindow(content, DownloadableBook(story, facts, loader.downloads), onClose) { fileName ->
+                loader.fileSaved(fileName)
+                onClose()
+            }
+        }
         StoryOverlay.REPORT -> ReportSheet(ReportedItem(ReportableType.STORY, story.id, story.title), onClose)
         StoryOverlay.BLOCK -> BlockDialog(
             handle = story.writer.handle,
@@ -243,16 +256,20 @@ private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, onClose: 
     }
 }
 
-/** One line at the foot when a change didn't go through; screen readers read it out. */
+/** One line at the foot: a change that didn't go through, or a saved file; screen readers read it out. */
 @Composable
 private fun StoryNoticeLine(story: StoryPageLoader, modifier: Modifier) {
     val notice by story.notice.collectAsStateWithLifecycle()
-    Notice(notice?.let { stringResource(wordsFor(it)) }, story::noticeShown, modifier)
+    Notice(notice?.let { wordsFor(it) }, story::noticeShown, modifier)
 }
 
 /** The line for each notice. */
-private fun wordsFor(notice: StoryNotice): StringResource = when (notice) {
-    StoryNotice.ShelfNotSaved -> Res.string.library__button__saveFailed
-    StoryNotice.FollowNotSaved -> Res.string.people__follow__failed
-    StoryNotice.FollowNotAllowed -> Res.string.people__follow__readOnly
+@Composable
+private fun wordsFor(notice: StoryNotice): String = when (notice) {
+    StoryNotice.ShelfNotSaved -> stringResource(Res.string.library__button__saveFailed)
+    StoryNotice.FollowNotSaved -> stringResource(Res.string.people__follow__failed)
+    StoryNotice.FollowNotAllowed -> stringResource(Res.string.people__follow__readOnly)
+    StoryNotice.LikeNotSaved -> stringResource(Res.string.reading__likes__failed)
+    StoryNotice.LikeNotAllowed -> stringResource(Res.string.reading__storyLikes__readOnly)
+    is StoryNotice.FileSaved -> stringResource(Res.string.classicDownload__saved, notice.fileName)
 }

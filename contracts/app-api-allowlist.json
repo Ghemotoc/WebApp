@@ -35,6 +35,7 @@
     ],
     "report": ["reportSchema"],
     "signUp": ["signUpSchema"],
-    "story": ["storyCoverSchema", "newStorySchema", "storySettingsSchema"]
+    "story": ["storyCoverSchema", "newStorySchema", "storySettingsSchema"],
+    "storyStats": ["storyStatsSchema"]
   }
 }

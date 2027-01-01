@@ -5,7 +5,7 @@
   "newerApp": "Denne siden har noe som denne versjonen av appen ikke kan vise. Oppdater appen for å lese den.",
   "endOfChapter": "Slutt på kapittel {{number}}",
   "font": "Skrift",
-  "joinToRead": "Bli med gratis for å lese videre",
+  "joinToRead": "Bli med gratis for å lese videre",
   "readItIn": "Les på {{language}}",
   "placeInBook": "{{number}} av {{total}}",
   "recipeDone": "Oppskriften er lest",
@@ -13,5 +13,9 @@
   "cookView": "Matlagingsmodus",
   "moreForComment": "Flere valg for kommentaren fra {{name}}",
   "note": "Notat",
-  "selectedText": "Markert tekst"
+  "selectedText": "Markert tekst",
+  "quote": {
+    "words": "«{{words}}»",
+    "photos": "Et sitatkort lagres i Bilder når du velger Arkiver bilde."
+  }
 }

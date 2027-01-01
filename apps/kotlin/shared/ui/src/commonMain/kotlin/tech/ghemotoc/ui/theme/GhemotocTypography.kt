@@ -18,6 +18,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -40,7 +41,27 @@ fun GhemotocTextStyle.toTextStyle(fonts: GhemotocFonts): TextStyle = TextStyle(
         alignment = LineHeightStyle.Alignment.Center,
         trim = LineHeightStyle.Trim.None,
     ),
+    lineBreak = lineBreak,
 )
+
+/** The regular text of a page; labels and buttons are heavier. */
+private const val REGULAR = 400
+
+/**
+ * Where a line ends (S1-E16-47; the website's text-wrap-style, S1-E20-20): a heading gets lines of
+ * about the same length, and a paragraph doesn't end on one short word. Labels, buttons and the
+ * story's own text stay as they are. Only Android follows this: Compose Multiplatform 1.13.0 ignores it
+ * on iPhone, where the non-breaking spaces in the texts do the work.
+ */
+private val GhemotocTextStyle.lineBreak: LineBreak
+    get() = when {
+        role == GhemotocFontRole.Heading -> LineBreak.Heading
+        role == GhemotocFontRole.Body && weight == REGULAR -> LineBreak.Paragraph
+        else -> LineBreak.Unspecified
+    }
+
+/** For text that somebody types: its lines must not jump while a word is added. */
+internal fun TextStyle.whileTyping(): TextStyle = copy(lineBreak = LineBreak.Simple)
 
 /** The same inside a screen, in the theme's fonts: GhemotocTypeScale.title.toTextStyle(). */
 @Composable

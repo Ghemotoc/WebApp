@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">Try it</string>
     <string name="appGuides__hubOnWebsite">The Writers’ hub is on the website.</string>
+    <string name="appGuides__showSample">See how I did it</string>
+    <string name="appGuides__slip">Slip</string>
 </resources>

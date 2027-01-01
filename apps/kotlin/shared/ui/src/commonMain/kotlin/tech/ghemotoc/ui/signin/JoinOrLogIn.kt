@@ -1,6 +1,6 @@
 /*
  * The ways into Log in and Join free from other screens (APPS-3f).
- * Who calls it: Home and the Profile tab for a visitor; Home for the check at start.
+ * Who calls it: the Log in tab, Library and Write for a visitor; Home for the check at start.
  * What it calls next: the routes Join, LogIn and FinishJoining.
  */
 package tech.ghemotoc.ui.signin
@@ -38,6 +38,13 @@ fun JoinOrLogIn(modifier: Modifier = Modifier, isStacked: Boolean = false) {
         MainButton(stringResource(Res.string.joinPrompt__dialog__join), onClick = { navigator.open(AppRoute.Join) })
         QuietButton(stringResource(Res.string.joinPrompt__dialog__logIn), onClick = { navigator.open(AppRoute.LogIn) })
     }
+}
+
+/** Join free alone, on a page whose place a visitor can't use yet; Log in is one of the tabs (S1-E16-54). */
+@Composable
+internal fun JoinFree() {
+    val navigator = LocalAppNavigator.current
+    ButtonGroup { MainButton(stringResource(Res.string.joinPrompt__dialog__join), onClick = { navigator.open(AppRoute.Join) }) }
 }
 
 /** The session saved from last time, checked once while the app is open (again after no answer). */

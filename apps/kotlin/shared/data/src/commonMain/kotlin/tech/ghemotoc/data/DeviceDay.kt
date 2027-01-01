@@ -35,7 +35,7 @@ fun daysUntil(lastDay: CalendarDay, now: Instant): Int {
 }
 
 /** Where the platform's own calendar is kept. */
-private val romania = TimeZone.of("Europe/Bucharest")
+internal val romania = TimeZone.of("Europe/Bucharest")
 
 /** Hours and minutes on this phone's clock, with 24 hours as on the website. @param zone the phone's own unless a test says so. */
 fun clockTime(moment: Instant, zone: TimeZone = TimeZone.currentSystemDefault()): String {

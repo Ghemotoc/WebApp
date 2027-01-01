@@ -4,7 +4,7 @@
     <string name="appSignIn__welcome__readMore">Læs mere.</string>
     <string name="appSignIn__welcome__writeMore">Skriv mere.</string>
     <string name="appSignIn__welcome__talk">Tal om det.</string>
-    <string name="appSignIn__paused__heading">Login er sat på pause</string>
+    <string name="appSignIn__paused__heading">Login er sat på pause</string>
     <!-- %1 = count -->
     <plurals name="appSignIn__paused__body">
         <item quantity="one">For mange forkerte forsøg i træk. Prøv igen om %1$s minut, eller lav en ny adgangskode nu.</item>
@@ -19,7 +19,7 @@
     <!-- %1 = email -->
     <string name="appSignIn__finish__signedInAs">Logget ind som %1$s.</string>
     <string name="appSignIn__logInAfter">Har du åbnet linket? Log ind her.</string>
-    <string name="appSignIn__joinWithEmail">Bliv medlem med e-mail</string>
+    <string name="appSignIn__joinWithEmail">Bliv medlem med e-mail</string>
     <string name="appSignIn__continueWithEmail">Fortsæt med e-mail</string>
     <string name="appSignIn__openEmailApp">Åbn mailappen</string>
     <string name="appSignIn__changeEmail">Skift e-mail</string>
@@ -27,7 +27,7 @@
     <string name="appSignIn__linkHour">Linket virker i en time.</string>
     <string name="appSignIn__available">Ledigt</string>
     <string name="appSignIn__discord">Blev du medlem med Discord? Log ind med en kode.</string>
-    <string name="appSignIn__ageCheck__stillHeading">Kontrollen er stadig i gang</string>
+    <string name="appSignIn__ageCheck__stillHeading">Kontrollen er stadig i gang</string>
     <string name="appSignIn__ageCheck__stillBody">Det kan tage et par minutter, før resultatet er klar.</string>
     <string name="appSignIn__ageCheck__checkAgain">Tjek igen</string>
     <string name="appSignIn__ageCheck__manualReply">Et menneske svarer inden for 5 arbejdsdage og kan bede om aldersbevis.</string>
@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">oktober</string>
     <string name="appSignIn__months__november">november</string>
     <string name="appSignIn__months__december">december</string>
+    <string name="appSignIn__firstChoices__likesIntro">Vælg så mange, du vil. De fylder »Udvalgt til dig« under Gå på opdagelse. Du kan ændre dem i Indstillinger.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Vælg sprog, og hvad du vil læse og skrive. Det tager et minut, og alle trin er valgfrie.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">De valg, der ligger bag »Udvalgt til dig« under Gå på opdagelse. Kun du ser dem.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Åbn Gå på opdagelse</string>
 </resources>

@@ -5,7 +5,7 @@
     "talk": "Converse."
   },
   "paused": {
-    "heading": "O acesso está em pausa",
+    "heading": "O acesso está em pausa",
     "body_one": "Erros demais seguidos. Tente de novo em {{count}} minuto, ou redefina a senha agora.",
     "body_few": "Erros demais seguidos. Tente de novo em {{count}} minutos, ou redefina a senha agora.",
     "body_many": "Erros demais seguidos. Tente de novo em {{count}} de minutos, ou redefina a senha agora.",
@@ -22,7 +22,7 @@
     "signedInAs": "Você entrou como {{email}}."
   },
   "logInAfter": "Já abriu o link? Entre aqui.",
-  "joinWithEmail": "Criar conta com e-mail",
+  "joinWithEmail": "Criar conta com e-mail",
   "continueWithEmail": "Continuar com e-mail",
   "openEmailApp": "Abrir o app de e-mail",
   "changeEmail": "Mudar e-mail",
@@ -31,7 +31,7 @@
   "available": "Disponível",
   "discord": "Criou a conta com Discord? Entre com um código.",
   "ageCheck": {
-    "stillHeading": "A verificação ainda está em andamento",
+    "stillHeading": "A verificação ainda está em andamento",
     "stillBody": "O resultado pode levar alguns minutos.",
     "checkAgain": "Verificar de novo",
     "manualReply": "Uma pessoa responde em até 5 dias úteis e pode pedir uma prova de idade."
@@ -49,5 +49,11 @@
     "october": "Outubro",
     "november": "Novembro",
     "december": "Dezembro"
+  },
+  "firstChoices": {
+    "likesIntro": "Escolha quantos temas quiser. Eles preenchem “Escolhidas para você” em Explorar. Mude em Configurações.",
+    "noticeBody": "Escolha um idioma e o que você quer ler e escrever. Um minuto, e cada passo é opcional.",
+    "settingsIntro": "As escolhas por trás de “Escolhidas para você” em Explorar. Só você vê.",
+    "goToBrowse": "Ir para Explorar"
   }
 }

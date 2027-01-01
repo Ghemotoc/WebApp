@@ -75,9 +75,9 @@
     "seePage": "See story page"
   },
   "details": {
-    "heading": "Title and description",
+    "heading": "Title and blurb",
     "title": "Title in {{language}}",
-    "blurb": "Description in {{language}}",
+    "blurb": "Blurb in {{language}}",
     "save": "Save",
     "saving": "Saving…",
     "saved": "Saved.",

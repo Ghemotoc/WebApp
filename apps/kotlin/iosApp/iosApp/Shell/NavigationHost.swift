@@ -54,6 +54,9 @@ struct NavigationHost: View {
         .onChange(of: stack.routeKeys) { savedStack = stack.savedForm }
     }
 
+    /// True on an iPad, also in a small window.
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+
     /// The root screen. It draws its own heading, so the navigation bar stays hidden here.
     private var rootScreen: some View {
         let routeStack = stack
@@ -63,11 +66,16 @@ struct NavigationHost: View {
         .sharedScreenLayout()
         .navigationTitle(Text(LocalizedStringKey(titleKey)))
         .toolbar(.hidden, for: .navigationBar)
+        // A tab's first page always has the tabs or the iPad's menu, also when the member comes from
+        // the reader in another tab, which hides them.
+        // An iPhone only while it is the page shown: under an open chapter it would keep the tabs there
+        // too. An iPad always: a chapter left open in one place would hide the bar in the others.
+        .toolbar(stack.routeKeys.isEmpty || isPad ? .visible : .automatic, for: .tabBar)
     }
 }
 
-/// A screen pushed onto a stack: Apple's navigation bar in the lilac top bar colour with the back
-/// button, above the shared Compose screen for the route.
+/// A screen pushed onto a stack: Apple's own navigation bar, above the shared Compose screen for the
+/// route. The bar holds the Back button, the page's title and the page's buttons (S1-E16-56).
 private struct PushedScreen: View {
     let routeKey: String
     let stack: RouteStack
@@ -75,24 +83,46 @@ private struct PushedScreen: View {
     /// True while the screen itself asks for the whole phone, such as a new series (S1-E16-28).
     @State private var asksForWholeScreen = false
 
+    /// The reader's own paper while a text is open; nil for every other screen, where the bar is clear.
+    @State private var paper: BarPaper?
+
+    /// What the page puts into the bar. Kotlin fills it in; a press goes back through it.
+    @State private var appleBar = AppleBar()
+
+    /// The title and the buttons as the page has them now.
+    @State private var shownBar: AppleBarShown?
+
     var body: some View {
         ComposeScreen {
             PhoneShellBridgeKt.RouteViewController(
                 routeKey: routeKey,
                 openRouteKey: { stack.open(routeKey: $0) },
                 goBack: { stack.back() },
-                onWholeScreen: { asksForWholeScreen = $0.boolValue }
+                onWholeScreen: { asksForWholeScreen = $0.boolValue },
+                onClockStrip: { paper = $0 },
+                appleBar: appleBar,
+                onBar: { shownBar = $0 }
             )
         }
         .sharedScreenLayout()
-        // The light plum bar of the design canvas ("pushed screens: light plum bar with the status
-        // area"), generated from tokens.css (--nav-glass, APPS-2c): #F6F1FB by day, #141416 at night.
+        // The page's name also goes to the Back button of the next screen and to VoiceOver.
+        .navigationTitle(Text(verbatim: shownBar?.title?.text ?? ""))
+        .toolbar { PageBarContent(shown: shownBar, press: { appleBar.press(place: $0) }) }
         .toolbar(.visible, for: .navigationBar)
-        .toolbarBackground(Color("ghemotoc.topBar"), for: .navigationBar)
-        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+        // The bar is Apple's own, without a painted color, so the page shows through (S1-E16-51). Only a
+        // text to read has its own paper there, and the clock turns dark or light with it (board B05).
+        .toolbarBackground(barColor, for: .navigationBar)
+        .toolbarColorScheme(paper.map { $0.isDark ? .dark : .light }, for: .navigationBar)
+        .toolbarBackgroundVisibility(paper == nil ? .automatic : .visible, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         // The reader takes the whole phone, so its own line of progress sits at the foot (board B02).
         .toolbar(isFullScreen || (asksForWholeScreen && !isPad) ? .hidden : .automatic, for: .tabBar)
+    }
+
+    /// What Apple paints behind the clock and the Back button.
+    private var barColor: Color {
+        guard let paper else { return .clear }
+        return Color(red: paper.red, green: paper.green, blue: paper.blue)
     }
 
     /// True for a screen that has no tab bar under it; Kotlin decides, so both phones agree.

@@ -268,7 +268,7 @@
       "languageHint": "Menuer og knapper, på alle enheder. Du kan ændre det her eller i sprogmenuen.",
       "regionLabel": "Område (valgfrit)",
       "regionNone": "Det vil jeg helst ikke sige",
-      "regionHint": "Valgfrit. Bruges kun til hylden »Populært i dit område«. Spores aldrig.",
+      "regionHint": "Bruges kun til hylden »Populært i dit område«. Spores aldrig.",
       "headingLanguage": "Sprog"
     },
     "likes": {
@@ -292,7 +292,7 @@
       "messagesHeading": "Hvem kan skrive til dig",
       "messagesUnder16": "Voksne kan aldrig skrive til nogen under 16.",
       "messagesSwitch": "Lad voksne skrive til mig",
-      "messagesTeenBody": "Er du 16 eller 17, er beskeder fra voksne slået fra, indtil du slår dem til i Indstillinger.",
+      "messagesTeenBody": "Slået fra, indtil du slår det til. Du kan slå det fra igen i Indstillinger.",
       "guidelinesHeading": "Retningslinjer for fællesskabet, kort fortalt",
       "guidelineKind": "Vær venlig. Ingen mobning, trusler eller had.",
       "guidelineOwnWork": "Læg kun dit eget arbejde op. Du har selv ansvaret for det.",

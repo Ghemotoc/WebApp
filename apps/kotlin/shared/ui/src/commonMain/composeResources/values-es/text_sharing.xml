@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">No se pudo crear la tarjeta. Inténtalo de nuevo.</string>
     <string name="sharing__quote__close">Cerrar</string>
     <string name="sharing__limit__title">Una tarjeta de cita por capítulo</string>
-    <string name="sharing__limit__body">Una tarjeta de cita por capítulo, para que nadie comparta un capítulo trozo a trozo. El enlace sigue funcionando.</string>
+    <string name="sharing__limit__body">Así nadie puede compartir un capítulo trozo a trozo. El enlace sigue funcionando.</string>
     <string name="sharing__limit__close">Cerrar</string>
     <string name="sharing__limit__copyLink">Copiar el enlace</string>
     <string name="sharing__limit__copied">Enlace copiado.</string>

@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Ett sitatkort per kapittel",
-    "body": "Du kan lage ett sitatkort per kapittel, så ingen deler et helt kapittel bit for bit. Lenken virker fortsatt.",
+    "body": "Slik kan ingen dele et kapittel bit for bit. Lenken virker fortsatt.",
     "close": "Lukk",
     "copyLink": "Kopier lenken i stedet",
     "copied": "Lenken er kopiert."

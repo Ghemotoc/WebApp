@@ -5,7 +5,7 @@
   "newerApp": "Sidan har detaljer som den här versionen av appen inte kan visa. Uppdatera appen för att läsa den.",
   "endOfChapter": "Slut på kapitel {{number}}",
   "font": "Typsnitt",
-  "joinToRead": "Gå med gratis för att läsa vidare",
+  "joinToRead": "Gå med gratis för att läsa vidare",
   "readItIn": "Läs på {{language}}",
   "placeInBook": "{{number}} av {{total}}",
   "recipeDone": "Receptet är läst",
@@ -13,5 +13,9 @@
   "cookView": "Matlagningsläge",
   "moreForComment": "Mer för kommentaren av {{name}}",
   "note": "Anteckning",
-  "selectedText": "Markerad text"
+  "selectedText": "Markerad text",
+  "quote": {
+    "words": "”{{words}}”",
+    "photos": "Ett citatkort sparas i Bilder när du väljer Spara bild."
+  }
 }

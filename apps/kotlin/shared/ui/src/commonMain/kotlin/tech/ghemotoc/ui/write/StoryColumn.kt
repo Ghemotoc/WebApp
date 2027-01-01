@@ -32,6 +32,7 @@ import tech.ghemotoc.data.ChapterStage
 import tech.ghemotoc.data.MyStory
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ColumnHead
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.PageFoot
@@ -67,7 +68,7 @@ internal fun StoryColumn(model: WriteViewModel, open: AppRoute, onOpen: (AppRout
         Modifier,
         bar = {
             ColumnHead(stringResource(Res.string.common__nav__write)) {
-                if (canStart) NewStoryButton()
+                if (canStart) NewStoryButton(onOpen)
                 closeButton()
             }
         },
@@ -92,7 +93,7 @@ private fun StoryList(content: WriteContent, open: AppRoute, onOpen: (AppRoute) 
         item(key = "links") {
             Column(Modifier.padding(horizontal = GhemotocSpace.wide)) {
                 HorizontalDivider(Modifier.padding(top = GhemotocSpace.small), color = GhemotocTokens.colors.border)
-                WriterLinks()
+                WriterLinks(content.deleted)
                 PageFoot()
             }
         }
@@ -109,7 +110,7 @@ private fun StoryLine(story: MyStory, open: AppRoute?, onTap: () -> Unit) {
             .padding(start = GhemotocSpace.small, end = GhemotocSpace.small, bottom = GhemotocSpace.tiny)
             .fillMaxWidth()
             .clip(RoundedCornerShape(GhemotocRadii.field))
-            .background(if (open != null) colors.cardPink else Color.Transparent)
+            .background(if (open != null) colors.surfaceBox else Color.Transparent)
             .selectable(selected = open != null, onClick = onTap)
             .heightIn(min = GhemotocSize.touch)
             .padding(horizontal = GhemotocSpace.medium, vertical = GhemotocSpace.small),
@@ -117,7 +118,7 @@ private fun StoryLine(story: MyStory, open: AppRoute?, onTap: () -> Unit) {
     ) {
         Text(story.title, style = GhemotocText.titleRow, color = colors.heading, maxLines = lines, overflow = TextOverflow.Ellipsis)
         val facts = if (open == null) factsInList(story) else openFacts(story, open)
-        if (facts.isNotEmpty()) Text(facts, style = GhemotocText.meta, color = colors.meta)
+        if (facts.isNotEmpty()) FactsText(facts, style = GhemotocText.meta, color = colors.meta)
     }
 }
 

@@ -6,7 +6,8 @@
  * description of the page for SEO"), Revolver by day and #141416 at night, 40 px above and below,
  * no hairlines, every word on it white (Robert, 27 Nov 2026: size and weight set the order, never a
  * faded tint):
- * - first line: the name as the wordmark (a "<brand name>, Home" link) with the App Store and
+ * - first line: the emblem alone, 32 px tall and white, without the name beside it (Robert, 1 Jan
+ *   2027, S1-E20-24; a screen reader still hears "<brand name>, Home"), with the App Store and
  *   Google Play badges beside it once their links are set (StoreBadges; Robert, 19:39 UTC); at the
  *   right the two small controls, Night (or Day) and Language (Robert, 19:41 UTC: the button says
  *   only Language; its menu names each language in itself);
@@ -20,7 +21,7 @@
  * top, then the columns three by three, two by two under 768 px.
  * Decisions: no company line ("An app by …" was taken out everywhere, Robert, 27 Nov 2026); the
  * full Device / Light / Night choice stays in Settings › Appearance.
- * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, useWebsiteLink, StoreBadges, FooterSocialLinks, FooterLinkColumn,
+ * Who uses it: PageFooter (for AppLayout). What it calls: FooterEmblem, useHomeAddress, useWebsiteLink, StoreBadges, FooterSocialLinks, FooterLinkColumn,
  * NightModeButton and the end slot AppLayout passes (LanguageMenu).
  */
 import { lazy, type ReactNode, Suspense, useRef } from 'react';
@@ -28,8 +29,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { type FooterColumn, footerColumns, linksFor } from '@/app/navigation';
+import { usePromptLinksTranslation } from '@/app/registerPromptLinksTranslations';
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { FooterEmblem } from '@/features/branding/components/FooterEmblem';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 import { NightModeButton } from '@/features/theme/components/NightModeButton';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
@@ -58,6 +61,8 @@ export interface FooterProps {
  */
 function FooterLinkColumn({ column }: { column: FooterColumn }) {
   const { t } = useTranslation();
+  // "Writing prompts" in the Write column comes from a text file of its own (S1-E21-01).
+  usePromptLinksTranslation();
   // On a page at "/ro/…" the links open the Romanian copy, where there is one (S1-E11-86).
   const linkTo = useWebsiteLink();
   // A member's Story Atlas is the planner itself; a visitor's is the page about it (S1-E11-100).
@@ -85,24 +90,27 @@ function FooterLinkColumn({ column }: { column: FooterColumn }) {
 }
 
 /**
- * The first line: the name and the store badges at the left, the two small controls at the right.
+ * The first line: the emblem and the store badges at the left, the two small controls at the right.
  *
  * @param props.endSlot - the controls after the Night button
  * @returns the line
  */
 function FooterTopLine({ endSlot }: { endSlot?: ReactNode }) {
   const { t } = useTranslation();
-  // The name goes where the top bar's logo goes: Home, at "/" (user story 1.1).
+  // The emblem goes where the top bar's logo goes: Home, at "/" (user story 1.1).
   const homeAddress = useHomeAddress();
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div className="flex min-w-0 flex-wrap items-center gap-6">
+        {/* A press area of 45 by 48 px around a cat of 29 by 32: the negative margins pull it out,
+            so the cat still lines up with the words below and the line stays 32 px tall. The focus
+            ring is white, as in the social row. */}
         <Link
           to={homeAddress}
           aria-label={t('shell.home', { productName: brand.productName })}
-          className="wordmark inline-flex min-h-8 items-center text-on-footer no-underline"
+          className="-m-2 inline-flex shrink-0 p-2 rounded-field no-underline [--focus-halo:var(--footer-band)] [--focus-ring:var(--on-footer)] hover:bg-on-footer/12"
         >
-          {brand.productName}
+          <FooterEmblem />
         </Link>
         <StoreBadges />
       </div>

@@ -25,6 +25,7 @@ import tech.ghemotoc.core.database.SetAdultsMayMessageRpc
 import tech.ghemotoc.core.database.SetChecksPersonalDetailsRpc
 import tech.ghemotoc.core.database.SetLibraryAudienceRpc
 import tech.ghemotoc.core.database.SetMessageAudienceRpc
+import tech.ghemotoc.core.database.SetMessageEmailsRpc
 import tech.ghemotoc.core.database.SetMyLocaleRpc
 import tech.ghemotoc.core.database.SetNotificationEmailRpc
 import tech.ghemotoc.core.database.SetProfileAudienceRpc
@@ -105,12 +106,13 @@ enum class MessageAgeGroup {
     @SerialName("child") Child,
 }
 
-/** Who may start a chat with the member; the defaults are the most private choices. */
+/** Who may start a chat with the member, and the emails about it; the defaults are the most private choices. */
 @Serializable
 data class MessageSettings(
     val audience: MessageAudience = MessageAudience.NOBODY,
     @SerialName("age_group") val ageGroup: MessageAgeGroup = MessageAgeGroup.Child,
     @SerialName("adults_may_message") val adultsMayMessage: Boolean = false,
+    @SerialName("email") val emails: MessageEmails = MessageEmails(),
 )
 
 /** How one kind of notification reaches the member's email. */
@@ -185,6 +187,14 @@ class MemberSettingsRepository(private val calls: DatabaseCalls) {
     suspend fun setAdultsMayMessage(isAllowed: Boolean): DataResult<Unit> = send(
         SetAdultsMayMessageRpc.NAME, SetAdultsMayMessageRpc.Args(isAllowed), SetAdultsMayMessageRpc.Args.serializer(),
     )
+
+    /** Saves the emails about messages; under 18 the database refuses quiet hours that end early. */
+    suspend fun setMessageEmails(emails: MessageEmails): DataResult<Unit> = calls.call(
+        SetMessageEmailsRpc.NAME,
+        SetMessageEmailsRpc.Args(emails.areOn, emails.quietFrom, emails.showsHours, emails.quietUntil),
+        SetMessageEmailsRpc.Args.serializer(),
+        SetMessageEmailsRpc.result,
+    ).map { }
 
     /** How each kind of notification reaches the email. */
     suspend fun emails(): DataResult<List<EmailChoice>> =

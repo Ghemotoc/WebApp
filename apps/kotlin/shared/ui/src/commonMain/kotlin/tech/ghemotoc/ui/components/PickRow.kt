@@ -39,17 +39,20 @@ class PickChoice<out Value>(val value: Value, val name: String)
  * The row; all of it is one button.
  *
  * @param name what is chosen, such as "Sort by".
- * @param picked the choice in use; it has a tick in the menu.
+ * @param picked the choice in use; it has a tick in the menu. A long one, such as a story's title,
+ *   stands under the name.
  */
 @Composable
 internal fun <Value> PickRow(name: String, choices: List<PickChoice<Value>>, picked: Value, onPick: (Value) -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
+    val current = nameOf(choices, picked)
+    val isLong = current.length > LONGEST_VALUE
     ListRow(
         name,
-        line = null,
+        line = current.takeIf { isLong },
         look = RowLook(GhemotocText.body, GhemotocTokens.colors.heading, GhemotocText.meta),
         onOpen = { isOpen = true },
-        end = RowEnd(nameOf(choices, picked)),
+        end = if (isLong) null else RowEnd(current),
         after = {
             Box {
                 DownChevron(GhemotocTokens.colors.heading)

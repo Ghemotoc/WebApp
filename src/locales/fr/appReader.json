@@ -5,7 +5,7 @@
   "newerApp": "Cette page contient des éléments que cette version de l’appli ne peut pas afficher. Mets l’appli à jour pour la lire.",
   "endOfChapter": "Fin du chapitre {{number}}",
   "font": "Police",
-  "joinToRead": "Inscris-toi gratuitement pour lire la suite",
+  "joinToRead": "Inscris-toi gratuitement pour lire la suite",
   "readItIn": "Lire en {{language}}",
   "placeInBook": "{{number}} sur {{total}}",
   "recipeDone": "Recette lue",
@@ -13,5 +13,9 @@
   "cookView": "Mode cuisine",
   "moreForComment": "Plus d’actions pour le commentaire de {{name}}",
   "note": "Commentaire",
-  "selectedText": "Texte sélectionné"
+  "selectedText": "Texte sélectionné",
+  "quote": {
+    "words": "« {{words}} »",
+    "photos": "Une carte de citation est enregistrée dans Photos quand tu choisis Enregistrer l’image."
+  }
 }

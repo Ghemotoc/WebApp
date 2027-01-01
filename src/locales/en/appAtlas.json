@@ -10,14 +10,14 @@
   "open_other": "{{count}} open",
   "readersSee": "Readers see {{things}}.",
   "readersSeeCounts": "Readers see {{characters}} and {{entries}}.",
-  "onWebsite": "On the website",
+  "onWebsite": "On the website",
   "newAct": "New act",
   "newEvent": "New event",
   "upToChapter": "Up to chapter {{number}}",
   "eventFailed": "The event wasn’t deleted. Try again.",
   "deleteEvent": "Delete “{{title}}”? This can’t be undone.",
   "characterHint": "Readers see this character while Characters, the map or tree is public.",
-  "actHeading": "Act {{number}}. {{name}}",
+  "actHeading": "Act {{number}}. {{name}}",
   "limit": "One story can’t hold more on the Free plan.",
   "person": "Person",
   "titleMissing": "Give the entry a title.",
@@ -39,7 +39,11 @@
     "earlier": "Earlier",
     "later": "Later",
     "bookRow": "{{number}}. {{title}}",
-    "inSeries": "In the series",
+    "inSeries": "In the series",
     "line": "{{name}}: {{value}}"
+  },
+  "plan": {
+    "title": "Plan for chapter {{number}}",
+    "whatHappens": "What happens"
   }
 }

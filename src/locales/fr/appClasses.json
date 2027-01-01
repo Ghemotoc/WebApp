@@ -1,7 +1,7 @@
 {
   "typeCode": "Saisis le code donné par la personne qui enseigne.",
   "codeExample": "K4TQ-72BX-9MNA",
-  "invited": "Une invitation pour {{name}}",
+  "invited": "Une invitation pour {{name}}",
   "madeOnWebsite": "Les espaces de classe se créent sur le site web, avec le badge Enseignement.",
   "leaveNote": "Tes messages restent. Pour revenir, il faut un code de la personne qui enseigne.",
   "leaveClass": "Quitter la classe",
@@ -12,9 +12,9 @@
   "closesToday": "Ferme aujourd’hui, {{time}}",
   "shared": "Histoires partagées",
   "sharedNote": "Seule la classe {{name}} peut les lire, jusqu’à ce que l’élève les rende publiques.",
-  "noStories": "Aucune histoire partagée pour l’instant",
+  "noStories": "Aucune histoire partagée pour l’instant",
   "noStoriesNote": "Partages-en une, ou attends un devoir.",
-  "publicQuestion": "La rendre publique ?",
+  "publicQuestion": "La rendre publique ?",
   "publicNote": "Tout le monde pourra alors lire {{title}}, dans la limite de sa classification.",
   "shareStoryNote": "Seule la classe {{class}} pourra alors lire {{title}}. L’histoire quitte les listes publiques jusqu’à ce qu’elle redevienne publique.",
   "giveNote": "Jusqu’à {{cap}} points par chapitre. La personne qui l’a écrit voit les points et le mot, jamais qui les a donnés.",
@@ -28,7 +28,7 @@
   "noNames": "Les mots arrivent sans nom.",
   "reportNote": "Signaler ce mot",
   "certificatesNote": "Tout le monde peut vérifier un diplôme avec son code.",
-  "noCertificates": "Aucun diplôme pour l’instant",
+  "noCertificates": "Aucun diplôme pour l’instant",
   "shareCertificate": "Partager le diplôme",
   "partMissing": "Une partie de la classe n’a pas pu être chargée."
 }

@@ -6,15 +6,18 @@
 package tech.ghemotoc.ui.settings
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BlockedAccount
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.library.PushedPage
 import tech.ghemotoc.ui.people.PersonRow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__settings__blockedEmpty
@@ -22,7 +25,8 @@ import tech.ghemotoc.ui.resources.people__settings__blockedHeading
 import tech.ghemotoc.ui.resources.people__settings__unblock
 import tech.ghemotoc.ui.resources.people__settings__unblockLabel
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
-import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable
@@ -30,14 +34,10 @@ internal fun BlockedAccountsScreen(modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "blocked-accounts") { BlockedAccountsViewModel(backend) }.model
     val title = stringResource(Res.string.people__settings__blockedHeading)
+    val state by model.state.collectAsStateWithLifecycle()
+    if ((state as? ScreenState.Ready)?.value?.isEmpty() == true) return NobodyBlocked(title, modifier)
     SettingsFrame(title, modifier) {
         SavedSettings(model, title, stringResource(Res.string.privacy__settings__saveFailed)) { accounts ->
-            if (accounts.isEmpty()) {
-                StartMessage(
-                    stringResource(Res.string.people__settings__blockedEmpty),
-                    modifier = Modifier.padding(top = GhemotocSpace.section),
-                )
-            }
             Column {
                 accounts.forEach { account ->
                     AccountRow(account) {
@@ -49,6 +49,14 @@ internal fun BlockedAccountsScreen(modifier: Modifier) {
                 }
             }
         }
+    }
+}
+
+/** Nobody is blocked: one message in the middle of the page (board X56b). */
+@Composable
+private fun NobodyBlocked(title: String, modifier: Modifier) = PushedPage(modifier, title) {
+    StartPage(isInMargins = true) {
+        StartMessage(stringResource(Res.string.people__settings__blockedEmpty), tile = GhemotocIcons.Settings)
     }
 }
 

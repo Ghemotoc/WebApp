@@ -73,8 +73,9 @@ class ForumViewModel(backend: GhemotocBackend, language: String, slug: String) :
     private val forums = ForumRepository(backend.calls, language)
 
     /** The forum's name, description and subforums. */
-    val page = PageLoader(viewModelScope, backend.session.signInState) {
-        forums.forums().map { forumPage(it, slug) }.orNotFound()
+    val page = PageLoader(viewModelScope, backend.session.signInState) { isMember ->
+        val newCounts = if (isMember) forums.newCounts() else emptyMap()
+        forums.forums(newCounts).map { forumPage(it, slug) }.orNotFound()
     }
 
     /** Its threads. */

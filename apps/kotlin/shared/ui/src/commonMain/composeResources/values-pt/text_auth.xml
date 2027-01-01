@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Diga oi.</string>
     <string name="auth__signUp__band__title2">Durma mais tarde.</string>
     <string name="auth__signUp__band__title3">Leia mais.</string>
-    <string name="auth__signUp__band__lead">Grátis. Siga quem escreve, monte estantes, comente qualquer frase e publique quando quiser.</string>
+    <string name="auth__signUp__band__lead">É grátis. Siga alguém que escreve, deixe um comentário em uma frase de que você gostou e publique um capítulo quando estiver pronto.</string>
     <string name="auth__signUp__band__freeTitle">Ler e escrever é grátis</string>
     <string name="auth__signUp__band__free">Ninguém paga para ler nem para escrever.</string>
     <string name="auth__signUp__band__personTitle">Uma pessoa lê cada denúncia</string>
@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Redefinir senha · %1$s</string>
     <string name="auth__forgot__heading">Redefinir senha</string>
-    <string name="auth__forgot__body">Digite o e-mail da conta para receber um link e criar uma senha nova.</string>
+    <string name="auth__forgot__body">Digite o e-mail usado para criar a conta, e enviamos um link para uma senha nova.</string>
     <string name="auth__forgot__email">E-mail</string>
     <string name="auth__forgot__submit">Enviar link</string>
     <string name="auth__forgot__submitting">Enviando…</string>

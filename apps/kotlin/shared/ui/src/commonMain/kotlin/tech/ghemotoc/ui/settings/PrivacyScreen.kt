@@ -30,15 +30,15 @@ import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.decisions.MODERATOR_MAIL_PATH
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__settings__groups__profile
-import tech.ghemotoc.ui.resources.appLinks__decisions
 import tech.ghemotoc.ui.resources.appProfile__askParentOnWebsite
 import tech.ghemotoc.ui.resources.appProfile__contactDetailsHintUnder18
 import tech.ghemotoc.ui.resources.appSettings__askBeforeContact
-import tech.ghemotoc.ui.resources.appSettings__fromFinished
 import tech.ghemotoc.ui.resources.appSettings__neverShown
 import tech.ghemotoc.ui.resources.appSettings__onProfile
 import tech.ghemotoc.ui.resources.appSettings__peopleWithAccount
@@ -59,6 +59,7 @@ import tech.ghemotoc.ui.resources.privacy__library__legend
 import tech.ghemotoc.ui.resources.privacy__library__only_me
 import tech.ghemotoc.ui.resources.privacy__readerLevel__hidden
 import tech.ghemotoc.ui.resources.privacy__readerLevel__legend
+import tech.ghemotoc.ui.resources.privacy__readingSuggestions__label
 import tech.ghemotoc.ui.resources.privacy__settings__heading
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.resources.privacy__storiesInSearch__hint
@@ -146,14 +147,18 @@ private fun ReadingGroup(settings: PrivacySettings, actions: PrivacyActions) {
 /** What keeps the member safe, and the ways to what moderators decided. */
 @Composable
 private fun SafetyGroup(settings: PrivacySettings, actions: PrivacyActions) {
-    var opened by remember { mutableStateOf<WebsitePart?>(null) }
+    var isMailOpen by remember { mutableStateOf(false) }
     val navigator = LocalAppNavigator.current
     SettingsGroup(stringResource(Res.string.appSettings__safety)) {
         row { ContactDetailsRow(settings, actions) }
         row { BlockedAccountsRow() }
-        WebsitePart.entries.forEach { part ->
-            row { SettingRow(stringResource(part.title), onOpen = { opened = part }) }
+        row {
+            SettingRow(
+                stringResource(Res.string.appSettings__reportsAndDecisions),
+                onOpen = { navigator.open(AppRoute.SettingsPart(SettingsPage.ReportsAndDecisions)) },
+            )
         }
+        row { SettingRow(stringResource(Res.string.mail__list__title), onOpen = { isMailOpen = true }) }
         row {
             SettingRow(
                 stringResource(Res.string.legal__documents__privacy__name),
@@ -161,18 +166,15 @@ private fun SafetyGroup(settings: PrivacySettings, actions: PrivacyActions) {
             )
         }
     }
-    opened?.let { part ->
-        WebsiteWindow(stringResource(part.title), stringResource(part.line), part.address, onClose = { opened = null })
+    // The apps have no page for letters to the moderators.
+    if (isMailOpen) {
+        WebsiteWindow(
+            stringResource(Res.string.mail__list__title),
+            stringResource(Res.string.mail__list__intro),
+            MODERATOR_MAIL_PATH,
+            onClose = { isMailOpen = false },
+        )
     }
-}
-
-/** The two safety pages the website has and the apps don't. */
-private enum class WebsitePart(val title: StringResource, val line: StringResource, path: String) {
-    Reports(Res.string.appSettings__reportsAndDecisions, Res.string.appLinks__decisions, "/my-reports"),
-    ModeratorMail(Res.string.mail__list__title, Res.string.mail__list__intro, "/moderator-mail"),
-    ;
-
-    val address: String = GhemotocBrand.siteUrl + path
 }
 
 /** The check for contact details: a switch from 18, and always on under 18 (story S1-E13-01). */
@@ -214,7 +216,7 @@ fun profileSwitchesFor(settings: PrivacySettings): List<PrivacySwitch> = buildLi
 private fun switchName(switch: PrivacySwitch): StringResource = when (switch) {
     PrivacySwitch.OnlineStatus -> Res.string.appSettings__showOnline
     PrivacySwitch.SuggestMe -> Res.string.appSettings__suggestToOthers
-    PrivacySwitch.SuggestionsFromReading -> Res.string.appSettings__fromFinished
+    PrivacySwitch.SuggestionsFromReading -> Res.string.privacy__readingSuggestions__label
     PrivacySwitch.ReaderLevel -> Res.string.privacy__readerLevel__legend
     PrivacySwitch.WritingNow -> Res.string.appSettings__writingNow
     PrivacySwitch.StoriesInSearch -> Res.string.appSettings__storiesInSearch

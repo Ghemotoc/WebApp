@@ -10,6 +10,7 @@
 package tech.ghemotoc.ui.home
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -21,9 +22,9 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.rules.appLanguageFor
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.PullToRefresh
+import tech.ghemotoc.ui.continuing.LocalContinueReading
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.inbox.InboxCountViewModel
 import tech.ghemotoc.ui.inbox.KeepInboxCounted
@@ -34,7 +35,6 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__visitorTitle
 import tech.ghemotoc.ui.resources.common__nav__home
 import tech.ghemotoc.ui.signin.CheckSavedSession
-import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.StoryListRequest
 
 /** What a tap on Home can do. @property openSearch null where Search has its own tab. */
@@ -48,6 +48,7 @@ class HomeActions(
     val tips: HomeTipActions,
     val tryAgain: () -> Unit,
     val openStep: (AppRoute) -> Unit = {},
+    val termsAccepted: () -> Unit = {},
 )
 
 /** The app's language for a page drawn in [pageLanguage]; English for a language the app doesn't have (S1-E18-15). */
@@ -82,6 +83,10 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         loader.refreshQuietly()
         onPauseOrDispose { }
     }
+    // Home loaded, so the connection is back: the bar and the menu get their story too.
+    val keeper = LocalContinueReading.current
+    val hasLoaded = state is ScreenState.Ready
+    LaunchedEffect(keeper, hasLoaded) { if (hasLoaded) keeper?.catchUp() }
     val actions = HomeActions(
         openStory = { navigator.open(AppRoute.Story(it)) },
         openChapter = { slug, code -> navigator.open(AppRoute.Chapter(slug, code)) },
@@ -95,11 +100,12 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             openGenres = { navigator.open(AppRoute.Browse) },
             // Writing is on the website until the app has its own pages.
             openStorySettings = { browser.openUri("${GhemotocBrand.siteUrl}/write") },
-            openStats = { browser.openUri("${GhemotocBrand.siteUrl}/write/stats") },
+            openStats = { navigator.open(AppRoute.StoryStats()) },
             hide = model::hideTips,
         ),
         tryAgain = loader::tryAgain,
         openStep = navigator::open,
+        termsAccepted = model::termsAccepted,
     )
     HomePage(state, isRefreshing, inboxCount, onRefresh = loader::refresh, actions, modifier)
 }
@@ -124,6 +130,5 @@ fun HomePage(
         modifier,
         bar = { HomeBar(title, inboxCount, actions) },
         pull = PullToRefresh(isRefreshing, onRefresh),
-        foot = if (isVisitor) ({ BottomBar { JoinOrLogIn() } }) else null,
     ) { HomeList(state, title, actions) }
 }

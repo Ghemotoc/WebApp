@@ -3,10 +3,11 @@
  * and X51e of 23 Dec 2026). On a window of 1000 or wider the stories stand beside the editor (S1-E16-33).
  * Who calls it: TabRoot.
  * What it calls next: WriteViewModel; WritePanes on a wide window; StoryList.kt for the card and the rows; the routes
- * StoryChapters, ChapterEditor, Prompts and Guides. A new story, its cover and its settings are made on the website.
+ * StoryChapters, ChapterEditor, Prompts and Guides; the window for a new story and the deleted ones (ownstory).
  */
 package tech.ghemotoc.ui.write
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
@@ -18,12 +19,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.data.DeletedStory
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -37,6 +39,7 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.PullToRefresh
+import tech.ghemotoc.ui.components.RowsUnderMessage
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
@@ -47,6 +50,10 @@ import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalIsMenuPage
+import tech.ghemotoc.ui.ownstory.DeletedNotice
+import tech.ghemotoc.ui.ownstory.NewStoryStarter
+import tech.ghemotoc.ui.ownstory.RecentlyDeletedRow
+import tech.ghemotoc.ui.ownstory.rememberNewStory
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__empty__body
 import tech.ghemotoc.ui.resources.appWrite__empty__title
@@ -57,6 +64,7 @@ import tech.ghemotoc.ui.resources.common__nav__write
 import tech.ghemotoc.ui.resources.hub__promptsPage__pageTitle
 import tech.ghemotoc.ui.resources.storyStats__title
 import tech.ghemotoc.ui.resources.yourWriting__newStory
+import tech.ghemotoc.ui.signin.JoinFree
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -67,35 +75,46 @@ fun WriteRoot(modifier: Modifier = Modifier) {
     val signInState by LocalGhemotocBackend.current.session.signInState.collectAsState(SignInState.Checking)
     when (signInState) {
         // The saved session is read in a moment; nothing flashes meanwhile.
-        SignInState.Checking -> ListPage(modifier, bar = { WriteTitle(canStart = false) }) {}
-        SignInState.SignedOut -> ListPage(modifier, bar = { WriteTitle(canStart = false) }) { VisitorMessage() }
+        SignInState.Checking -> ListPage(modifier, bar = { WriteTitle(newStory = null) }) {}
+        SignInState.SignedOut -> ListPage(modifier, bar = { WriteTitle(newStory = null) }) { VisitorMessage() }
         SignInState.SignedIn -> WriterPage(modifier)
     }
 }
 
-/** The plus that starts a story on the website. */
+/** The plus that starts a story. @param onOpen where the new story opens. */
 @Composable
-internal fun NewStoryButton() {
-    val browser = LocalUriHandler.current
+internal fun NewStoryButton(onOpen: (AppRoute) -> Unit = LocalAppNavigator.current::open) {
+    PlusButton(rememberNewStory(onOpen = onOpen))
+}
+
+@Composable
+private fun PlusButton(newStory: NewStoryStarter) {
     IconButton(
         GhemotocIcons.Plus,
         stringResource(Res.string.yourWriting__newStory),
-        onClick = { browser.openUri(WriterPages.NEW_STORY) },
+        onClick = newStory.open,
     )
 }
 
-/** The tab's name, with a plus for a new story. @param canStart false while there is nothing to add one to, or writing is off. */
+/** The tab's name, with a plus for a new story. @param newStory null while there is nothing to add one to, or writing is off. */
 @Composable
-private fun WriteTitle(canStart: Boolean) {
-    val plus: @Composable RowScope.() -> Unit = { NewStoryButton() }
-    PageTitle(stringResource(Res.string.common__nav__write), buttons = plus.takeIf { canStart })
+private fun WriteTitle(newStory: NewStoryStarter?) {
+    val plus: @Composable RowScope.() -> Unit = { newStory?.let { PlusButton(it) } }
+    PageTitle(stringResource(Res.string.common__nav__write), buttons = plus.takeIf { newStory != null })
 }
 
-/** What the tab is for, and the ways in. */
+/** What the tab is for, the way in, and what is open to everybody. */
 @Composable
 private fun VisitorMessage() {
-    StartPage(foot = { Column { PromptsAndGuides() } }) {
-        StartMessage(stringResource(Res.string.appWrite__start__title), stringResource(Res.string.appWrite__start__body)) { JoinOrLogIn() }
+    StartPage {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            StartMessage(
+                stringResource(Res.string.appWrite__start__title),
+                stringResource(Res.string.appWrite__start__body),
+                tile = GhemotocIcons.Write,
+            ) { JoinFree() }
+            RowsUnderMessage { PromptsAndGuides() }
+        }
     }
 }
 
@@ -111,27 +130,32 @@ private fun WriterPage(modifier: Modifier) {
     // Once a chapter is open it stays, whatever a later reading of the list answers.
     val route = page.route ?: (state as? ScreenState.Ready)?.value?.let(::firstPageOf)
     OpenAloneWhenNarrow(hasRoom, page)
-    if (hasRoom && route != null) {
-        LaunchedEffect(route) { page.show(route) }
-        // The tab's own page has nothing behind it, so its bar has no Back.
-        CompositionLocalProvider(LocalIsMenuPage provides true) {
-            WritePanes(model, route, page, modifier, onEmpty = { page.show(null) })
+    // Kept here, because the page under the window changes as soon as the first story is there.
+    val newStory = rememberNewStory()
+    Box(modifier) {
+        if (hasRoom && route != null) {
+            LaunchedEffect(route) { page.show(route) }
+            // The tab's own page has nothing behind it, so its bar has no Back.
+            CompositionLocalProvider(LocalIsMenuPage provides true) {
+                WritePanes(model, route, page, Modifier, onEmpty = { page.show(null) })
+            }
+        } else {
+            StoriesAlone(model, state, newStory)
         }
-    } else {
-        StoriesAlone(model, state, modifier)
+        DeletedNotice(Modifier.align(Alignment.BottomCenter))
     }
 }
 
 /** The page without a list beside it, as on a phone. */
 @Composable
-private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>, modifier: Modifier) {
+private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>, newStory: NewStoryStarter) {
     val backend = LocalGhemotocBackend.current
     val isRefreshing by model.loader.isRefreshing.collectAsStateWithLifecycle()
     val content = (state as? ScreenState.Ready)?.value
-    WithChapterNotice(model, modifier) {
+    WithChapterNotice(model, Modifier) {
         ListPage(
             Modifier,
-            bar = { WriteTitle(canStart = content != null && content.off == null && content.stories.isNotEmpty()) },
+            bar = { WriteTitle(newStory.takeIf { content != null && content.off == null && content.stories.isNotEmpty() }) },
             pull = PullToRefresh(isRefreshing, model.loader::refresh),
         ) {
             val name = stringResource(Res.string.common__nav__write)
@@ -141,66 +165,73 @@ private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>
             if (problem != null && problem != DataProblem.SignedOut && kept.isNotEmpty()) {
                 KeptTextsPage(kept, problem, model.loader::tryAgain)
             } else {
-                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { JoinOrLogIn() }) { ReadyPage(it) }
+                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { JoinOrLogIn() }) { ReadyPage(it, newStory, model.loader::reloadAfterChange) }
             }
         }
     }
 }
 
-/** What fits the member: a first story, or the list. */
+/** What fits the member: a first story, or the list. @param onSolved writing is on again. */
 @Composable
-private fun ReadyPage(content: WriteContent) {
+private fun ReadyPage(content: WriteContent, newStory: NewStoryStarter, onSolved: () -> Unit) {
     when {
-        content.stories.isEmpty() -> StartPage(foot = { Column { PromptsAndGuides() } }) {
-            if (content.off != null) WritingOffMessage(content.off) else NoStoriesYet()
+        content.stories.isEmpty() -> StartPage {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (content.off != null) WritingOffMessage(content.off, tile = GhemotocIcons.Write, onSolved = onSolved) else NoStoriesYet(newStory)
+                RowsUnderMessage {
+                    RecentlyDeletedRow(content.deleted)
+                    PromptsAndGuides()
+                }
+            }
         }
-        else -> StoriesPage(content)
+        else -> StoriesPage(content, onSolved)
     }
 }
 
-/** Nothing written so far, and the button that starts a story on the website. */
+/** Nothing written so far, and the button that starts a story. */
 @Composable
-private fun NoStoriesYet() {
-    val browser = LocalUriHandler.current
-    StartMessage(stringResource(Res.string.appWrite__empty__title), stringResource(Res.string.appWrite__empty__body)) {
+private fun NoStoriesYet(newStory: NewStoryStarter) {
+    StartMessage(
+        stringResource(Res.string.appWrite__empty__title),
+        stringResource(Res.string.appWrite__empty__body),
+        tile = GhemotocIcons.Write,
+    ) {
         ButtonGroup {
-            MainButton(
-                stringResource(Res.string.yourWriting__newStory),
-                onClick = { browser.openUri(WriterPages.NEW_STORY) },
-            )
+            MainButton(stringResource(Res.string.yourWriting__newStory), newStory.open)
         }
     }
 }
 
 /** The member's stories, one column on every device. */
 @Composable
-private fun StoriesPage(content: WriteContent) {
+private fun StoriesPage(content: WriteContent, onSolved: () -> Unit) {
     val navigator = LocalAppNavigator.current
     PageList {
-        topOfPage(content)
+        topOfPage(content, onSolved)
         storyRows(content) { navigator.open(AppRoute.StoryChapters(it)) }
-        item(key = "links") { PageSection(top = GhemotocSpace.section) { WriterLinks() } }
+        item(key = "links") { PageSection(top = GhemotocSpace.section) { WriterLinks(content.deleted) } }
     }
 }
 
 /** Why writing is off, or the draft to go on with; nothing when neither is so. */
-private fun LazyListScope.topOfPage(content: WriteContent) {
+private fun LazyListScope.topOfPage(content: WriteContent, onSolved: () -> Unit) {
     val draft = content.lastDraft
     if (content.off != null) {
         item(key = "off") {
-            PageSection(top = GhemotocSpace.huge) { WritingOffMessage(content.off, Modifier.padding(bottom = GhemotocSpace.small)) }
+            PageSection(top = GhemotocSpace.huge) { WritingOffMessage(content.off, Modifier.padding(bottom = GhemotocSpace.small), onSolved = onSolved) }
         }
     } else if (draft != null) {
         item(key = "draft") { PageSection { LastDraftCard(draft.first, draft.second) } }
     }
 }
 
-/** The website's pages for a writer. */
+/** How the stories are read (on the website), the deleted ones, the prompts and the guides. */
 @Composable
-internal fun WriterLinks() {
-    val browser = LocalUriHandler.current
+internal fun WriterLinks(deleted: List<DeletedStory>) {
+    val navigator = LocalAppNavigator.current
     Column {
-        SettingRow(stringResource(Res.string.storyStats__title), onOpen = { browser.openUri(WriterPages.STATS) })
+        SettingRow(stringResource(Res.string.storyStats__title), onOpen = { navigator.open(AppRoute.StoryStats()) })
+        RecentlyDeletedRow(deleted)
         PromptsAndGuides()
     }
 }

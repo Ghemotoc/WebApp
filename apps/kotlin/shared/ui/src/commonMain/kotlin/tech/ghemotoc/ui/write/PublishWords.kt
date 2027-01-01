@@ -21,6 +21,7 @@ import tech.ghemotoc.data.PublishProblem
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.data.pickedTimeOf
 import tech.ghemotoc.data.weekdayOf
+import tech.ghemotoc.ui.components.keepingTogether
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__day__fri
@@ -55,7 +56,7 @@ import tech.ghemotoc.ui.signin.monthNames
 import tech.ghemotoc.ui.story.interfaceLanguage
 
 /** The days of a week, Monday first, as weekdayOf() counts them. */
-private val weekdayNames = listOf(
+internal val weekdayNames = listOf(
     Res.string.appLibrary__day__mon,
     Res.string.appLibrary__day__tue,
     Res.string.appLibrary__day__wed,
@@ -72,6 +73,7 @@ internal fun pickedDayText(day: CalendarDay): String {
     val isThisYear = day.year == dayOf(Clock.System.now()).year
     val weekday = weekdayOf(day)?.let { stringResource(weekdayNames[it]) }.orEmpty()
     return stringResource(Res.string.appWrite__publishing__weekday, weekday, day.day.toString(), if (isThisYear) month else "$month ${day.year}")
+        .keepingTogether(day, month)
 }
 
 /** "18:05"; Romanian and English both write a day with 24 hours here. */
@@ -134,8 +136,8 @@ internal fun wordsFor(problem: PublishProblem): StringResource = when (problem) 
     PublishProblem.OriginalNotPublished -> Res.string.editor__publish__problems__originalNotPublished
     PublishProblem.NotLast -> Res.string.editor__publish__problems__notLast
     PublishProblem.AdultNeeds18 -> Res.string.editor__publish__problems__adultNeeds18
-    // The editor never opens a chapter made of fields, so its window can't be reached.
-    PublishProblem.OnTheWebsite, PublishProblem.Failed -> Res.string.editor__publish__problems__failed
+    // The page says what is still empty before the window opens, and never opens what only the website can change.
+    PublishProblem.NotFilledIn, PublishProblem.OnTheWebsite, PublishProblem.Failed -> Res.string.editor__publish__problems__failed
 }
 
 /** Why the list of chapters didn't change, or null when it did. */

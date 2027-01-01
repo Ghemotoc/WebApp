@@ -5,7 +5,7 @@
     "talk": "Parlane."
   },
   "paused": {
-    "heading": "L’accesso è in pausa",
+    "heading": "L’accesso è in pausa",
     "body_one": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} minuto, o reimposta subito la password.",
     "body_few": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} minuti, o reimposta subito la password.",
     "body_many": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} di minuti, o reimposta subito la password.",
@@ -22,7 +22,7 @@
     "signedInAs": "Accesso come {{email}}."
   },
   "logInAfter": "Hai aperto il link? Accedi qui.",
-  "joinWithEmail": "Iscriviti con l’email",
+  "joinWithEmail": "Iscriviti con l’email",
   "continueWithEmail": "Continua con l’email",
   "openEmailApp": "Apri l’app email",
   "changeEmail": "Cambia email",
@@ -31,7 +31,7 @@
   "available": "Disponibile",
   "discord": "Iscrizione fatta con Discord? Accedi con un codice.",
   "ageCheck": {
-    "stillHeading": "Il controllo è ancora in corso",
+    "stillHeading": "Il controllo è ancora in corso",
     "stillBody": "Il risultato può richiedere qualche minuto.",
     "checkAgain": "Controlla di nuovo",
     "manualReply": "Una persona risponde entro 5 giorni lavorativi e può chiedere una prova dell’età."
@@ -49,5 +49,11 @@
     "october": "ottobre",
     "november": "novembre",
     "december": "dicembre"
+  },
+  "firstChoices": {
+    "likesIntro": "Scegli gli argomenti che vuoi. Riempiono “Scelte per te” in Sfoglia. Puoi cambiarli nelle Impostazioni.",
+    "noticeBody": "Scegli una lingua e che cosa leggere e scrivere. Un minuto, ogni passaggio è facoltativo.",
+    "settingsIntro": "Le scelte dietro “Scelte per te” in Sfoglia. Le vedi solo tu.",
+    "goToBrowse": "Vai a Sfoglia"
   }
 }

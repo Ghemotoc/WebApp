@@ -42,7 +42,7 @@ class OpenPage internal constructor(private val savedKey: MutableState<String?>)
 
 /** The open page. @param first the one to begin with, or null for none yet. */
 @Composable
-internal fun rememberOpenPage(first: AppRoute?): OpenPage {
+fun rememberOpenPage(first: AppRoute?): OpenPage {
     val savedKey = rememberSaveable { mutableStateOf(first?.key) }
     return remember(savedKey) { OpenPage(savedKey) }
 }
