@@ -8,7 +8,8 @@
  * Later (DateTimeField, as the DoD asks, not the board's two selects), "This is the last chapter",
  * "Tell followers" with how many hear (TellFollowersSwitch), what happens to the story when an
  * earlier chapter holds the mark, then the main button ("Publish chapter 16" or "Schedule chapter
- * 16"), Save draft and, under 1024 px where the bar has none, Preview. A draft has nothing to
+ * 16"), Save draft and, under 1024 px where the bar has none, Preview; under them "Share with a few
+ * people first" while the first_readers switch is on (S1-E3-24). A draft has nothing to
  * unpublish, so its dialog ends there (the board draws no Unpublish).
  * A scheduled chapter shows "Scheduled for …, local time." with "Cancel schedule"; a published
  * one "Published …" with "Update chapter" (Q10) and a link to the chapter as readers see it
@@ -51,6 +52,8 @@ export interface PublishPanelProps {
   onPreview: () => void;
   /** Board D06: "Save draft" saves now and closes the dialog. */
   onSaveDraft: () => void;
+  /** S1-E3-24: saves and opens the First readers page; missing while it isn't possible. */
+  onShareFirst?: () => void;
   /** The chapter's public address, for "See the chapter" once it is out (S1-E3-19). */
   readerPath: string;
   /** "poem" in a book of poems, so the dialog says poem and not chapter. */
@@ -211,6 +214,11 @@ function DraftControls(props: Omit<PublishPanelProps, 'state' | 'problem'>) {
           {t('publish.preview')}
         </Button>
       </ButtonRow>
+      {props.onShareFirst !== undefined && (
+        <Button variant="text" onClick={props.onShareFirst} className="self-start">
+          {t('publish.firstReaders')}
+        </Button>
+      )}
       {/* Readers are on the web until the apps exist (S1-E4-06a; Q9: "makes copying harder"). */}
       <p className="m-0 type-meta leading-normal text-ink-muted">{t('publish.webReadingNote')}</p>
     </div>

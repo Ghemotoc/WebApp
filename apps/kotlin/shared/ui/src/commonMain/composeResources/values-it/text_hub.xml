@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="hub__hub__documentTitle">Laboratorio · %1$s</string>
     <string name="hub__hub__heading">Tutto per il prossimo capitolo.</string>
-    <string name="hub__hub__signedOut">Accedi per vedere concorsi, guide e strumenti di scrittura.</string>
     <string name="hub__hub__logIn">Accedi</string>
     <string name="hub__hub__contests__closesToday">Chiude oggi</string>
     <!-- %1 = prize -->
@@ -456,7 +455,6 @@
     <string name="hub__hub__contestsPage__documentTitle">Concorsi e risultati · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Torna all’Angolo della scrittura</string>
     <string name="hub__hub__contestsPage__intro">Concorsi aperti, concorsi di classe e risultati, ognuno con le sue regole e i piazzamenti completi.</string>
-    <string name="hub__hub__contestsPage__signedOut">Accedi per vedere i concorsi aperti.</string>
     <string name="hub__hub__contestsPage__openHeading">Aperti adesso</string>
     <string name="hub__hub__contestsPage__classesHeading">Nelle classi</string>
     <string name="hub__hub__contestsPage__resultsHeading">Risultati</string>
@@ -518,5 +516,4 @@
     <string name="hub__path__markFailed">Impossibile salvare. Riprova.</string>
     <string name="hub__path__loading">Caricamento…</string>
     <string name="hub__path__daysLabel">I giorni del percorso di scrittura</string>
-    <string name="hub__path__signedOut">Accedi per seguire il percorso di scrittura.</string>
 </resources>

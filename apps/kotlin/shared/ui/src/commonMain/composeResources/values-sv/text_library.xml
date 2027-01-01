@@ -260,7 +260,7 @@
     <string name="library__tabs__following">Följer</string>
     <string name="library__tabs__history">Historik</string>
     <string name="library__start__heading">Inga bokhyllor än</string>
-    <string name="library__start__body">Lägg till berättelser på en hylla.</string>
+    <string name="library__start__body">Skapa en och lägg sedan till berättelser.</string>
     <string name="library__start__findStory">Hitta en berättelse</string>
     <string name="library__start__makeBookshelf">Skapa en bokhylla</string>
     <string name="library__start__writersToTry">Skribenter att prova</string>

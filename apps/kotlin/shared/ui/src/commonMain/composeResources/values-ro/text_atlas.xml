@@ -12,7 +12,7 @@
     <string name="atlas__switcher__write">Scrie</string>
     <string name="atlas__switcher__storyPage">Pagina poveștii</string>
     <string name="atlas__empty__title">Plănuiește prima poveste</string>
-    <string name="atlas__empty__description">Atlasul poveștii ține planul fiecărei povești lângă capitole: ideea, lungimea dorită și progresul. Doar tu îl vezi.</string>
+    <string name="atlas__empty__description">Atlasul poveștii ține planul fiecărei povești lângă capitole: ideea, lungimea dorită și progresul. Cititorii nu văd nimic de aici până nu le arăți o parte.</string>
     <string name="atlas__empty__action">Poveste nouă</string>
     <string name="atlas__home__heading">Atlasul poveștii</string>
     <string name="atlas__home__lead">Personaje, locuri, legături și ordine, lângă fiecare poveste. Private până arăți o parte cititorilor.</string>
@@ -326,12 +326,12 @@
     <string name="atlas__connections__openCharacters">Deschide personajele</string>
     <string name="atlas__connections__kinds__parent_of">Părinte pentru</string>
     <string name="atlas__connections__kinds__sibling_of">Frate sau soră cu</string>
-    <string name="atlas__connections__kinds__partner_of">Partener(ă) sau soț(ie) pentru</string>
+    <string name="atlas__connections__kinds__partner_of">În cuplu cu</string>
     <string name="atlas__connections__kinds__cousin_of">Văr sau vară cu</string>
-    <string name="atlas__connections__kinds__loves">Îndrăgostit(ă) de</string>
+    <string name="atlas__connections__kinds__loves">Simte dragoste pentru</string>
     <string name="atlas__connections__kinds__made">A transformat sau a creat</string>
-    <string name="atlas__connections__kinds__friend_of">Prieten(ă) cu</string>
-    <string name="atlas__connections__kinds__ally_of">Aliat(ă) cu</string>
+    <string name="atlas__connections__kinds__friend_of">Prietenie cu</string>
+    <string name="atlas__connections__kinds__ally_of">În alianță cu</string>
     <string name="atlas__connections__kinds__mentors">Mentor pentru</string>
     <string name="atlas__connections__kinds__works_for">Lucrează pentru</string>
     <string name="atlas__connections__kinds__enemy_of">În dușmănie cu</string>
@@ -357,17 +357,17 @@
     <!-- %1 = from, %2 = to -->
     <string name="atlas__connections__sentences__sibling_of_he">%1$s e fratele lui %2$s</string>
     <!-- %1 = from, %2 = to -->
-    <string name="atlas__connections__sentences__partner_of">%1$s e partener(ă) sau soț(ie) pentru %2$s</string>
+    <string name="atlas__connections__sentences__partner_of">%1$s și %2$s formează un cuplu</string>
     <!-- %1 = from, %2 = which, %3 = to -->
     <string name="atlas__connections__sentences__cousin_of">%1$s și %3$s sunt %2$s</string>
     <!-- %1 = from, %2 = to -->
-    <string name="atlas__connections__sentences__loves">%1$s e îndrăgostit(ă) de %2$s</string>
+    <string name="atlas__connections__sentences__loves">%1$s simte dragoste pentru %2$s</string>
     <!-- %1 = from, %2 = to -->
-    <string name="atlas__connections__sentences__made">%2$s a fost transformat(ă) sau creat(ă) de %1$s</string>
+    <string name="atlas__connections__sentences__made">Personajul %2$s a fost transformat sau creat de %1$s</string>
     <!-- %1 = from, %2 = to -->
-    <string name="atlas__connections__sentences__friend_of">%1$s e prieten(ă) cu %2$s</string>
+    <string name="atlas__connections__sentences__friend_of">Între %1$s și %2$s e o prietenie</string>
     <!-- %1 = from, %2 = to -->
-    <string name="atlas__connections__sentences__ally_of">%1$s e aliat(ă) cu %2$s</string>
+    <string name="atlas__connections__sentences__ally_of">%1$s e în alianță cu %2$s</string>
     <!-- %1 = from, %2 = to -->
     <string name="atlas__connections__sentences__mentors">%1$s e mentor pentru %2$s</string>
     <!-- %1 = from, %2 = to -->
@@ -377,7 +377,7 @@
     <!-- %1 = from, %2 = to -->
     <string name="atlas__connections__sentences__resents">%1$s are resentimente față de %2$s</string>
     <!-- %1 = from, %2 = to -->
-    <string name="atlas__connections__sentences__killed">%2$s a fost ucis(ă) de %1$s</string>
+    <string name="atlas__connections__sentences__killed">Personajul %2$s a fost ucis de %1$s</string>
     <!-- %1 = from, %2 = label, %3 = to -->
     <string name="atlas__connections__sentences__custom">%1$s: %2$s %3$s</string>
     <string name="atlas__connections__cousin__degree1">veri primari</string>
@@ -466,11 +466,11 @@
     <string name="atlas__connections__map__swatches__green">Verde</string>
     <string name="atlas__connections__map__swatches__red">Roșu</string>
     <string name="atlas__connections__tree__heading">Arborele familiei</string>
-    <string name="atlas__connections__tree__hint">Făcut din „Părinte pentru”, „Partener(ă) sau soț(ie) pentru” și „Frate sau soră cu”. Cei mai vechi sus.</string>
+    <string name="atlas__connections__tree__hint">Făcut din „Părinte pentru”, „În cuplu cu” și „Frate sau soră cu”. Cei mai vechi sus.</string>
     <string name="atlas__connections__tree__includeMade">Include și transformările sau creațiile</string>
     <string name="atlas__connections__tree__region">Arborele familiei; pe ecrane mici se derulează în lateral</string>
     <string name="atlas__connections__tree__swipe">Glisează lateral pentru tot arborele.</string>
-    <string name="atlas__connections__tree__none">Încă nu sunt legături de familie. Adaugă „Părinte pentru” sau „Partener(ă) sau soț(ie) pentru” ca să apară arborele.</string>
+    <string name="atlas__connections__tree__none">Încă nu sunt legături de familie. Adaugă „Părinte pentru” sau „În cuplu cu” ca să apară arborele.</string>
     <string name="atlas__connections__tree__generationsLabel">Generații</string>
     <!-- %1 = number, %2 = names -->
     <string name="atlas__connections__tree__generation">Generația %1$s: %2$s</string>

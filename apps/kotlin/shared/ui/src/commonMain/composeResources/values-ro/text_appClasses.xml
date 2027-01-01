@@ -19,7 +19,7 @@
     <string name="appClasses__shared">Povești împărtășite</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Doar %1$s le citește, până când autorul le face publice.</string>
-    <string name="appClasses__noStories">Nicio poveste împărtășită încă</string>
+    <string name="appClasses__noStories">Nicio poveste împărtășită încă</string>
     <string name="appClasses__noStoriesNote">Împărtășește una sau așteaptă tema.</string>
     <string name="appClasses__publicQuestion">O faci publică?</string>
     <!-- %1 = title -->
@@ -42,7 +42,7 @@
     <string name="appClasses__noNames">Notele vin fără nume.</string>
     <string name="appClasses__reportNote">Raportează nota</string>
     <string name="appClasses__certificatesNote">Oricine poate verifica o diplomă după cod.</string>
-    <string name="appClasses__noCertificates">Nicio diplomă încă</string>
+    <string name="appClasses__noCertificates">Nicio diplomă încă</string>
     <string name="appClasses__shareCertificate">Trimite diploma</string>
     <string name="appClasses__partMissing">O parte din clasă nu s-a încărcat.</string>
 </resources>

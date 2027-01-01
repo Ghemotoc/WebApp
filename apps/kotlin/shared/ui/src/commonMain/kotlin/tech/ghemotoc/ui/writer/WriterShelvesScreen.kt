@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -30,7 +31,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -144,17 +144,9 @@ private fun LazyListScope.shelfBands(
             }
         }
     }
-    itemsIndexed(shelves, key = { _, shelf -> shelf.id }) { index, shelf ->
-        PageSection(top = GhemotocSpace.section) { ShelfBand(shelf, bandColour(index), onOpenShelf, onOpen) }
+    items(shelves, key = { shelf -> shelf.id }) { shelf ->
+        PageSection(top = GhemotocSpace.section) { ShelfBand(shelf, onOpenShelf, onOpen) }
     }
-}
-
-/** Lilac, sky and yellow in turn, as in the Library. */
-@Composable
-private fun bandColour(index: Int): Color {
-    val colors = GhemotocTokens.colors
-    val turn = listOf(colors.cardLilac, colors.cardSky, colors.cardYellow)
-    return turn[index % turn.size]
 }
 
 /** The name, which opens the bookshelf with every story, Share and Report; how many stories, and the covers. */
@@ -162,7 +154,6 @@ private fun bandColour(index: Int): Color {
 @Composable
 private fun ShelfBand(
     shelf: PublicShelfAnswer,
-    colour: Color,
     onOpenShelf: (String) -> Unit,
     onOpen: (String) -> Unit,
 ) {
@@ -187,17 +178,17 @@ private fun ShelfBand(
             )
         }
         // An empty bookshelf has no band: a coloured strip with nothing in it says nothing.
-        if (shelf.covers.isNotEmpty()) ShelfCovers(shelf, colour, onOpen)
+        if (shelf.covers.isNotEmpty()) ShelfCovers(shelf, onOpen)
     }
 }
 
 /** The covers in one line that scrolls sideways; each names its story for screen readers. */
 @Composable
-private fun ShelfCovers(shelf: PublicShelfAnswer, colour: Color, onOpen: (String) -> Unit) {
+private fun ShelfCovers(shelf: PublicShelfAnswer, onOpen: (String) -> Unit) {
     // Chosen together, so two neighbours never share a pattern.
     val covers = remember(shelf) { coversForRow(shelf.covers.map { it.coverSource }) }
     LazyRow(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocRadii.card)).background(colour),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocRadii.card)).background(GhemotocTokens.colors.surfaceBox),
         contentPadding = PaddingValues(GhemotocSpace.medium),
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {

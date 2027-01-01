@@ -10,7 +10,7 @@
     <string name="appForums__saidLine">%1$s: »%2$s«</string>
     <string name="appForums__forumRules">Forumregler</string>
     <string name="appForums__searchThisForum">Søg i dette forum</string>
-    <string name="appForums__noThreads">Ingen tråde her endnu</string>
+    <string name="appForums__noThreads">Ingen tråde her endnu</string>
     <string name="appForums__threadTitle">Titel</string>
     <string name="appForums__titleExample">Hvad tråden handler om</string>
     <string name="appForums__bodyExample">Skriv det første indlæg</string>
@@ -27,7 +27,7 @@
     <!-- %1 = name, %2 = number -->
     <string name="appForums__replyTo">Svar %1$s, indlæg %2$s</string>
     <string name="appForums__takeBackDownvote">Tag stemmen ned tilbage</string>
-    <string name="appForums__deletePost">Vil du slette dette indlæg?</string>
+    <string name="appForums__deletePost">Vil du slette dette indlæg?</string>
     <string name="appForums__deletePostNote">Nummeret bliver stående, mærket »Indlæg slettet«.</string>
     <string name="appForums__editPost">Rediger indlægget</string>
     <!-- %1 = name, %2 = words -->
@@ -43,13 +43,13 @@
     <string name="appForums__age__16_plus">16 og derover</string>
     <string name="appForums__age__under_16">Under 16</string>
     <string name="appForums__followedThreads">Fulgte tråde</string>
-    <string name="appForums__spacesToJoin">Rum, du kan komme med i</string>
+    <string name="appForums__spacesToJoin">Rum, du kan komme med i</string>
     <string name="appForums__noSpaces">Ingen rum at komme med i lige nu</string>
     <string name="appForums__onWebsite">På webstedet</string>
     <string name="appForums__spacesOnWebsite">Rum oprettes og styres på webstedet.</string>
     <string name="appForums__openInBrowser">Åbn i browseren</string>
     <string name="appForums__shareLink">Del linket</string>
-    <string name="appForums__rulesAndPeople">Regler og medlemmer</string>
+    <string name="appForums__rulesAndPeople">Regler og medlemmer</string>
     <string name="appForums__guidelinesApply">Retningslinjerne for fællesskabet gælder også her.</string>
     <string name="appForums__moderator">Moderator</string>
     <string name="appForums__reportSpace">Rapportér rummet</string>

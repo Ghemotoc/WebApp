@@ -12,6 +12,7 @@ import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.OwnDataRepository
 import tech.ghemotoc.ui.bookfile.BookPicture
 import tech.ghemotoc.ui.bookfile.BookShelf
+import tech.ghemotoc.ui.stories.NO_BREAK_SPACE
 
 /** The database's word for "this account can't download an Atlas at the moment". */
 private const val NOT_OPEN_HINT = "premium"
@@ -64,6 +65,6 @@ internal class AtlasDownloadMaker(
     }
 }
 
-/** "The lift Atlas 28 December 2026.pdf". */
+/** "The lift Atlas 28 December 2026.pdf", with plain spaces: a search on a computer misses the unbroken ones of a date. */
 fun atlasFileName(title: String, atlasWord: String, today: String): String =
-    "${fileNameFrom("$title $atlasWord $today")}.${OwnFormat.PDF.ending}"
+    "${fileNameFrom("$title $atlasWord ${today.replace(NO_BREAK_SPACE, ' ')}")}.${OwnFormat.PDF.ending}"

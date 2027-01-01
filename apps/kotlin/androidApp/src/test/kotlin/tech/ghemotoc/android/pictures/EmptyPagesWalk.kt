@@ -1,0 +1,109 @@
+/*
+ * Empty pages and the pages of a visitor (S1-E16-54): one shape, its buttons under each other with one
+ * width, and a visitor asked to join once. It takes the pictures too.
+ * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
+ * What it calls next: openApp() over the sample answers, some of them made empty.
+ */
+package tech.ghemotoc.android.pictures
+
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.SettingsPage
+import tech.ghemotoc.ui.navigation.TopLevelDestination
+
+private const val LARGEST = 2f
+private const val SHELF = "00000000-0000-4000-9200-000000000001"
+private val looks = listOf("" to Device.Phone, "-night" to Device.PhoneNight, "-tablet" to Device.Tablet)
+
+/** What a member with nothing on the shelves gets from the database. */
+private val nothingYet = mapOf(
+    "my_reading_lists {}" to "[]",
+    "my_follows {}" to """{"tags":[],"genres":[],"stories":[],"writers":[]}""",
+    """reading_list {"list_id":"$SHELF"}""" to
+        """{"id":"$SHELF","name":"Rainy days","owner":{"handle":"teacher","pen_name":null},"covers":[],"is_own":true,"entries":[],"is_public":false,"story_count":0}""",
+    """browse_stories {"list_key":"$SHELF","list_kind":"reading_list"}""" to """{"total":0,"stories":[],"popular_in":null}""",
+)
+
+private fun open(shot: Shot, person: String): OpenApp {
+    val database = SampleDatabase(person, live = null, instead = nothingYet)
+    return openApp(shot, GhemotocBackend.forTesting(FixedSession(isSignedIn = person != "visitor"), database, files = SamplePhotos, tables = database))
+}
+
+private fun SemanticsNode.words(): String = config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text }
+
+private fun SemanticsNode.width(): Int = (size.width / layoutInfo.density.density + 0.5f).toInt()
+
+/** The controls with exactly these words. */
+private fun OpenApp.buttons(words: String): List<SemanticsNode> =
+    controls.filter { it.words() == words && SemanticsActions.OnClick in it.config }
+
+/** Everything about the empty pages, in one go. */
+internal fun walkThroughTheEmptyPages() {
+    aVisitorIsAskedToJoinOnce()
+    onlyTheLogInTabHasBothButtons()
+    buttonsStandUnderEachOther()
+    picturesOfMembersEmptyPages()
+}
+
+private fun aVisitorIsAskedToJoinOnce() {
+    val home = open(Shot("visitor-pages"), "visitor")
+    assertTrue(home.buttons("Join free").isEmpty(), "Home has no bar with Join free.")
+    home.close()
+    listOf(TopLevelDestination.Library, TopLevelDestination.Write).forEach { tab ->
+        looks.forEach { (look, device) ->
+            val app = open(Shot("visitor-pages", tab, device = device), "visitor")
+            app.lookFor("the button on $tab") { app.buttons("Join free").size == 1 }
+            assertEquals(240, app.buttons("Join free").single().width())
+            app.savePicture("empty-visitor-${tab.route}$look")
+            app.close()
+        }
+        val large = open(Shot("visitor-pages", tab, device = Device.SmallPhone, textSize = LARGEST, language = "de"), "visitor")
+        large.savePicture("empty-visitor-${tab.route}-largest")
+        large.scrollToFoot()
+        large.savePicture("empty-visitor-${tab.route}-largest-foot")
+        large.close()
+    }
+}
+
+private fun onlyTheLogInTabHasBothButtons() = looks.forEach { (look, device) ->
+    val app = open(Shot("visitor-pages", TopLevelDestination.Profile, device = device), "visitor")
+    app.lookFor("both buttons") { app.buttons("Join free").size == 1 }
+    app.savePicture("empty-visitor-log-in$look")
+    app.close()
+}
+
+private fun buttonsStandUnderEachOther() {
+    val app = open(Shot("visitor-pages", TopLevelDestination.Profile), "visitor")
+    app.lookFor("both buttons") { app.buttons("Join free").size == 1 }
+    val join = app.buttons("Join free").single()
+    val logIn = app.buttons("Log in").first { it.width() == join.width() }
+    assertEquals(join.positionInRoot.x, logIn.positionInRoot.x)
+    assertTrue(logIn.positionInRoot.y > join.positionInRoot.y, "Log in stands under Join free.")
+    app.close()
+}
+
+private fun picturesOfMembersEmptyPages() {
+    val pages = listOf(
+        "teacher" to Shot("empty-shelves", TopLevelDestination.Library),
+        "teacher" to Shot("empty-shelf", route = AppRoute.Shelf(SHELF)),
+        "teacher" to Shot("empty-following", route = AppRoute.Following),
+        "teacher" to Shot("empty-blocked", route = AppRoute.SettingsPart(SettingsPage.BlockedAccounts)),
+        "blocker" to Shot("empty-write", TopLevelDestination.Write),
+        "forums" to Shot("empty-forum", route = AppRoute.Forum("playwrights")),
+        "classes" to Shot("empty-class", route = AppRoute.ClassStories("class-7a")),
+    )
+    pages.forEach { (person, shot) ->
+        (looks + ("-largest" to Device.SmallPhone)).forEach { (look, device) ->
+            val isLargest = look == "-largest"
+            val app = open(shot.copy(device = device, textSize = if (isLargest) LARGEST else 1f), person)
+            app.savePicture("${shot.name}$look")
+            app.close()
+        }
+    }
+}

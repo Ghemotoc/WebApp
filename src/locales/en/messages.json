@@ -86,7 +86,7 @@
     "open": "Block {{name}}",
     "eyebrow": "Block",
     "title": "Block {{name}}?",
-    "body": "Neither of you can message, mention or follow the other. {{name}} isn’t told.",
+    "body": "Neither of you can message or follow the other. {{name}} isn’t told.",
     "confirm": "Block {{name}}",
     "saving": "Blocking…",
     "cancel": "Don’t block",

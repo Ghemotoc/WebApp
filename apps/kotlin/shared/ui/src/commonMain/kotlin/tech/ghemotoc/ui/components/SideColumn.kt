@@ -52,6 +52,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import tech.ghemotoc.ui.platform.DeviceNotes
 import tech.ghemotoc.ui.platform.appWindowSize
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
+import tech.ghemotoc.ui.navigation.LocalAppleBar
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -161,7 +162,8 @@ internal fun PageWithColumn(
         }
         val room = if (isOpen) Modifier.consumeWindowInsets(start) else Modifier
         Box(room.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
-            CompositionLocalProvider(LocalBarLead provides button.takeIf { !isOpen }, content = page)
+            // The list and the page can't share Apple's one bar, so the page keeps its own, with the list's button.
+            CompositionLocalProvider(LocalBarLead provides button.takeIf { !isOpen }, LocalAppleBar provides null, content = page)
         }
     }
 }

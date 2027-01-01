@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}} kostenlos online lesen auf {{productName}}, Kapitel für Kapitel, ohne Download.",
     "mood": "{{name}}: {{forms}} kostenlos online lesen auf {{productName}}, Kapitel für Kapitel.",
     "newest": "Neu: {{titles}}.",
+    "wordBeforeLast": "und",
     "storiesHeading": "Neu",
     "formWords": {
       "fiction": "Geschichten, Kurzgeschichten, Novellen, Romane und Bücher",

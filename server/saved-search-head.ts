@@ -43,7 +43,7 @@ interface SavedSearchRow {
   mood_names?: unknown;
   story_count?: unknown;
   is_listed?: unknown;
-  stories?: { title?: unknown; slug?: unknown }[];
+  stories?: { title?: unknown; slug?: unknown; language_code?: unknown }[];
 }
 
 /** What a saved-search page's head carries beyond its key. */
@@ -57,7 +57,7 @@ export interface SavedSearchAnswer {
   form: ListPageForm;
   storyCount: number;
   isListed: boolean;
-  stories: { title: string; slug: string }[];
+  stories: { title: string; slug: string; languageCode?: string }[];
 }
 
 /**
@@ -164,7 +164,14 @@ export async function fetchSavedSearchAnswer(
     isListed: row.is_listed === true,
     stories: (row.stories ?? []).flatMap((story) =>
       typeof story.title === 'string' && typeof story.slug === 'string'
-        ? [{ title: story.title, slug: story.slug }]
+        ? [
+            {
+              title: story.title,
+              slug: story.slug,
+              // S1-E18-53: a summary names only stories in its own language.
+              languageCode: textOrNull(story.language_code) ?? undefined,
+            },
+          ]
         : [],
     ),
   };

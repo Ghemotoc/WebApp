@@ -17,7 +17,9 @@
       "class_point_note": "Segnala questo messaggio",
       "class_teacher_note": "Segnala questo messaggio",
       "class_competition": "Segnala questo concorso",
-      "story_series": "Segnala questa serie"
+      "story_series": "Segnala questa serie",
+      "shared_draft": "Segnala questo capitolo",
+      "first_reader_answer": "Segnala questa risposta"
     },
     "anonymous": "{{item}}. L’altra persona non saprà chi ha inviato la segnalazione.",
     "whatIsWrong": "Perché?",

@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}} de citit gratuit pe {{productName}}, capitol cu capitol.",
     "mood": "{{name}}: {{forms}}, de citit gratuit pe {{productName}}, capitol cu capitol.",
     "newest": "Cele mai noi: {{titles}}.",
+    "wordBeforeLast": "și",
     "storiesHeading": "Cele mai noi",
     "formWords": {
       "fiction": "povești, proză scurtă, nuvele, romane și cărți",

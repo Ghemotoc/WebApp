@@ -1,5 +1,7 @@
 {
   "newShelf": "Nueva estantería",
+  "visitorBody": "Guarda historias y sigue donde te quedaste, en cualquier dispositivo.",
+  "emptyShelf": "Elige “Agregar a una estantería” en cualquier historia.",
   "editShelf": "Editar la estantería",
   "edit": "Editar",
   "done": "Listo",
@@ -47,7 +49,7 @@
   "newShelfHint": "Hasta 60 caracteres. Solo tú la ves.",
   "tooManyShelves": "No caben más estanterías. Primero elimina una.",
   "openStory": "Abrir la historia",
-  "moveToAnother": "Pasar a otra estantería",
+  "moveToAnother": "Pasar a otra estantería",
   "noOtherShelf": "Todavía no hay otra estantería. Crea una en Biblioteca.",
   "removeFrom": "Quitar de {{name}}",
   "removeStory": "Quitar {{title}}",

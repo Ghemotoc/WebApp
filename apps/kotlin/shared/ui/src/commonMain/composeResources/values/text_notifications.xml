@@ -67,6 +67,12 @@
     <string name="notifications__what__dataExportReady">the data copy is ready to download.</string>
     <string name="notifications__what__storiesExportReady">your stories are ready to download.</string>
     <string name="notifications__what__readingReminder">a few minutes of reading today?</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderAsked">asked you to read a chapter of %1$s before it’s published.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderShared">shared a chapter of %1$s with you before it’s published.</string>
+    <!-- %1 = where -->
+    <string name="notifications__what__firstReaderAnswered">answered the questions about %1$s.</string>
     <!-- %1 = space -->
     <string name="notifications__what__spaceJoinApproved">you’re in %1$s. Post there now.</string>
     <string name="notifications__what__signatureChangeRequested">change the forum signature within 24 hours, or it’s removed.</string>
@@ -213,6 +219,8 @@
     <string name="notifications__items__class_teacher_note">your note on a student’s work</string>
     <string name="notifications__items__class_competition">your class competition</string>
     <string name="notifications__items__story_series">your series name</string>
+    <string name="notifications__items__shared_draft">the chapter you shared with first readers</string>
+    <string name="notifications__items__first_reader_answer">your answer to a writer’s question</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">a moderator checked a report about %1$s and took no action.</string>
     <!-- %1 = item -->
@@ -249,6 +257,8 @@
     <string name="notifications__actions__openLibrary">Open the library</string>
     <string name="notifications__actions__openStory">Open the story</string>
     <string name="notifications__actions__seeRequests">See the requests</string>
+    <string name="notifications__actions__openRequest">Open the request</string>
+    <string name="notifications__actions__openAnswers">Open the answers</string>
     <string name="notifications__actions__openSpace">Open the space</string>
     <string name="notifications__actions__changeIt">Change it</string>
     <string name="notifications__actions__openCertificates">Open certificates</string>

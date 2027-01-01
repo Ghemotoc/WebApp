@@ -28,6 +28,7 @@ import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickLink
 import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -97,6 +98,9 @@ fun ForumSearchScreen(forumSlug: String?, modifier: Modifier = Modifier) {
     val failedTries = rememberFailedTries(state)
     ListPage(modifier.imePadding(), bar = { TypedSearchBar(model.search, words) }) {
         val searched = request ?: return@ListPage
+        if ((state as? ScreenState.Ready)?.value?.items?.isEmpty() == true) {
+            return@ListPage StartPage { NothingFound(searched.words, Modifier) }
+        }
         PageList {
             (state as? ScreenState.Ready)?.value?.total?.takeIf { it > 0 }?.let { total ->
                 item(key = "head") { FoundHead(total, searched.order, model::sort) }

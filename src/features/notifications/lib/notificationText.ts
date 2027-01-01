@@ -18,6 +18,7 @@ import { commentsResumedText } from './commentsResumedText';
 import { dataRequestNoticeText } from './dataRequestNoticeText';
 import { landingEntriesOpenText } from './landingEntriesOpenText';
 import { assignmentDueText } from './assignmentDueText';
+import { firstReaderAnsweredText, firstReaderInvitedText } from './firstReaderText';
 import { forumReplyText } from './forumReplyText';
 import { homeCommentInvitedText } from './homeCommentInvitedText';
 import { liveSessionSoonText } from './liveSessionSoonText';
@@ -761,6 +762,8 @@ const teamTextFor: Partial<
   account_unused_nudge: accountUnusedText,
   account_unused_closed: accountUnusedClosedText,
   comments_resumed: commentsResumedText,
+  first_reader_invited: firstReaderInvitedText,
+  first_reader_answered: firstReaderAnsweredText,
 };
 
 /**

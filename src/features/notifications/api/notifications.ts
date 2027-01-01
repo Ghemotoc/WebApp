@@ -68,7 +68,9 @@ export type NotificationKind =
   | 'account_unused_closed'
   | 'comments_resumed'
   | 'story_completed'
-  | 'series_new_book';
+  | 'series_new_book'
+  | 'first_reader_invited'
+  | 'first_reader_answered';
 
 /** The board's filter chips (All is every category). */
 export type NotificationCategory = 'replies' | 'follows' | 'stories' | 'staff';
@@ -157,6 +159,16 @@ export interface NotificationForumThread {
   title: string;
 }
 
+/** A chapter shared before it is published, or the answers to it (S1-E3-24). */
+export interface NotificationFirstReader {
+  /** The reader's own item for an invitation, the answers for the writer: the page behind the row. */
+  id: string;
+  /** True while the person still has to say Read or No thanks. */
+  isAsked: boolean;
+  /** For the writer: which chapter the answers are about. */
+  chapter: ChapterKindPlace | null;
+}
+
 /** One notification as the page draws it. */
 export interface AppNotification {
   id: string;
@@ -233,6 +245,8 @@ export interface AppNotification {
    */
   writerRank: Enums<'writer_rank'> | null;
   ownHandle: string | null;
+  /** For first_reader_invited and first_reader_answered (S1-E3-24); missing in older tests. */
+  firstReader?: NotificationFirstReader | null;
   /** A moderation decision can't be switched off (criterion 4). */
   isRequired: boolean;
   isRead: boolean;
@@ -300,6 +314,11 @@ interface NotificationRow {
   forum_thread?: { number: number; forum_slug: string; title: string } | null;
   writer_rank?: Enums<'writer_rank'> | null;
   own_handle?: string | null;
+  first_reader?: {
+    id: string;
+    is_asked: boolean;
+    chapter: { kind?: string | null; kind_number?: number | null; position?: number } | null;
+  } | null;
   is_required: boolean;
   is_read: boolean;
   at: string;
@@ -419,6 +438,28 @@ function appealOf(row: NotificationRow): NotificationAppeal | null {
 }
 
 /**
+ * The part about first readers in the page's shape (S1-E3-24).
+ *
+ * @param row - the database's row
+ * @returns the part, or null for other kinds
+ */
+function firstReaderOf(row: NotificationRow): NotificationFirstReader | null {
+  const part = row.first_reader;
+  if (part === null || part === undefined) return null;
+  return {
+    id: part.id,
+    isAsked: part.is_asked,
+    chapter:
+      part.chapter === null
+        ? null
+        : kindPlaceFromRow(part.chapter, {
+            number: part.chapter.position ?? 1,
+            lastChapterNumber: null,
+          }),
+  };
+}
+
+/**
  * A decision's statement of reasons in the page's shape.
  *
  * @param row - the notification as the database answered it
@@ -500,6 +541,7 @@ function toNotification(row: NotificationRow): AppNotification {
     forumThread: forumThreadOf(row),
     writerRank: row.writer_rank ?? null,
     ownHandle: row.own_handle ?? null,
+    firstReader: firstReaderOf(row),
     isRequired: row.is_required,
     isRead: row.is_read,
     at: row.at,

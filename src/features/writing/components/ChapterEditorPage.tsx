@@ -64,6 +64,7 @@ import { usePoemAlignment } from '../hooks/usePoemAlignment';
 import { usePoemSettings } from '../hooks/usePoemSettings';
 import { usePlayCaret } from '../hooks/usePlayCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
+import { useShareFirst } from '../hooks/useShareFirst';
 import { useFieldLayouts } from '../hooks/useFieldLayouts';
 import type { DeviceDraft } from '../lib/draftStore';
 import { useEditorTranslation } from '../registerEditorTranslations';
@@ -655,6 +656,12 @@ function EditorSheets(props: {
 }) {
   const { chapter, loaded, panels, publishing } = props;
   const { publishHeading, publishLine } = usePublishHeading(props);
+  const shareFirst = useShareFirst(
+    chapter,
+    loaded.layout.layout,
+    loaded.autosave,
+    panels.closePublish,
+  );
   return (
     <>
       <EditorDialogs chapterCode={chapter.code} loaded={loaded} conflict={props.conflict} />
@@ -687,6 +694,7 @@ function EditorSheets(props: {
             void loaded.autosave.saveNow();
             panels.closePublish();
           }}
+          onShareFirst={shareFirst}
           startsLater={panels.startsLater}
           readerPath={`/s/${chapter.story.slug}/${chapter.code}`}
           unit={props.unit}

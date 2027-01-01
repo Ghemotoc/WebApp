@@ -1453,5 +1453,19 @@
                 "showOn": "help"
             }
         }
+    ],
+    "my_reading_lists {}": [
+        {
+            "id": "00000000-0000-4000-9200-000000000001",
+            "name": "For a rainy Sunday",
+            "owner": {
+                "handle": "teacher",
+                "pen_name": null
+            },
+            "covers": [],
+            "is_own": true,
+            "is_public": false,
+            "story_count": 4
+        }
     ]
 }

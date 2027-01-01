@@ -86,7 +86,7 @@
     "open": "{{name}} blockieren",
     "eyebrow": "Blockieren",
     "title": "{{name}} blockieren?",
-    "body": "Ihr könnt einander nicht mehr schreiben, erwähnen oder folgen. {{name}} erfährt es nicht.",
+    "body": "Ihr könnt einander nicht mehr schreiben oder folgen. {{name}} erfährt es nicht.",
     "confirm": "{{name}} blockieren",
     "saving": "Wird blockiert …",
     "cancel": "Nicht blockieren",

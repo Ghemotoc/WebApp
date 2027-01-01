@@ -23,5 +23,5 @@ internal val LocalBarRoom = compositionLocalOf { Dp.Hairline }
  */
 @Composable
 internal fun InWindow(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalBarRoom provides GhemotocSpace.none) { WithTextLimit(content = content) }
+    CompositionLocalProvider(LocalBarRoom provides GhemotocSpace.none) { WithOwnBar { WithTextLimit(content = content) } }
 }

@@ -7,7 +7,7 @@
  * opens the link the teacher shared at /class/<code>. The page lives under /class/ rather than
  * /spaces/ so a code can never clash with a space's address.
  * What it shows (NEWLOOK-10): the lilac band (JoinBand) with the title, its line and the two notes
- * (Private, No adverts) at the left. With no code, the card "Find the class" holds the code form
+ * (Private, No ads) at the left. With no code, the card "Find the class" holds the code form
  * (ClassCodeForm), the privacy line and the box for teachers (board G01). With a code, the left
  * column names the class and the card holds the invite (ClassInvitePanel, board G02).
  * What it calls: JoinBand, JoinNotes, ClassCodeForm, ClassInvitePanel, ClassInviteTitle,
@@ -30,7 +30,7 @@ import { ClassJoinTeacherLine } from './ClassJoinTeacherLine';
 /**
  * The two notes every class joining page shows (boards G01 and G02).
  *
- * @returns Private and No adverts
+ * @returns Private and No ads
  */
 function ClassNotes() {
   const { t } = useSpacesTranslation();

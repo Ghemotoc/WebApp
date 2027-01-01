@@ -117,6 +117,7 @@
     "staysCompleted": "Lesende sehen „Kapitel {{number}} von {{number}}“; die Geschichte bleibt abgeschlossen.",
     "backToOngoing": "Die Geschichte wird wieder fortgesetzt; Lesende sehen „Kapitel {{number}}“.",
     "saveDraft": "Entwurf speichern",
+    "firstReaders": "Erst mit ein paar Leuten teilen",
     "lastHintOngoing": "Lesende sehen Kapitel {{number}} einer Geschichte, die fortgesetzt wird.",
     "headingNumbered": "Kapitel {{number}} veröffentlichen",
     "heading_poem": "Gedicht veröffentlichen",

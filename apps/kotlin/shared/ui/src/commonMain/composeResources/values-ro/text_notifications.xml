@@ -67,6 +67,12 @@
     <string name="notifications__what__dataExportReady">copia datelor e gata de descărcat.</string>
     <string name="notifications__what__storiesExportReady">poveștile tale sunt gata de descărcat.</string>
     <string name="notifications__what__readingReminder">câteva minute de citit azi?</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderAsked">te-a rugat să citești un capitol din %1$s înainte de publicare.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderShared">ți-a trimis un capitol din %1$s înainte de publicare.</string>
+    <!-- %1 = where -->
+    <string name="notifications__what__firstReaderAnswered">a răspuns la întrebările despre %1$s.</string>
     <!-- %1 = space -->
     <string name="notifications__what__spaceJoinApproved">ai intrat în %1$s. Poți posta acolo.</string>
     <string name="notifications__what__signatureChangeRequested">schimbă semnătura de pe forum în 24 de ore, altfel se șterge.</string>
@@ -213,6 +219,8 @@
     <string name="notifications__items__class_teacher_note">notița ta de pe lucrarea unui elev</string>
     <string name="notifications__items__class_competition">concursul clasei tale</string>
     <string name="notifications__items__story_series">numele seriei tale</string>
+    <string name="notifications__items__shared_draft">capitolul trimis primilor cititori</string>
+    <string name="notifications__items__first_reader_answer">răspunsul tău la întrebarea unui autor</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">un moderator a verificat o raportare despre %1$s și nu a luat nicio măsură.</string>
     <!-- %1 = item -->
@@ -249,6 +257,8 @@
     <string name="notifications__actions__openLibrary">Deschide biblioteca</string>
     <string name="notifications__actions__openStory">Deschide povestea</string>
     <string name="notifications__actions__seeRequests">Vezi cererile</string>
+    <string name="notifications__actions__openRequest">Deschide cererea</string>
+    <string name="notifications__actions__openAnswers">Deschide răspunsurile</string>
     <string name="notifications__actions__openSpace">Deschide spațiul</string>
     <string name="notifications__actions__changeIt">Modifică</string>
     <string name="notifications__actions__openCertificates">Deschide diplomele</string>

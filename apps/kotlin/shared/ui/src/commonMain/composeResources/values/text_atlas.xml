@@ -12,7 +12,7 @@
     <string name="atlas__switcher__write">Write</string>
     <string name="atlas__switcher__storyPage">Story page</string>
     <string name="atlas__empty__title">Plan your first story</string>
-    <string name="atlas__empty__description">Story Atlas keeps each story’s plan beside its chapters: the idea, target length and progress. Only you see it.</string>
+    <string name="atlas__empty__description">Story Atlas keeps each story’s plan beside its chapters: the idea, target length and progress. Readers see nothing from it until you share a part with them.</string>
     <string name="atlas__empty__action">New story</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Characters, places, connections and order, kept beside each story. Private until an area is shared with readers.</string>

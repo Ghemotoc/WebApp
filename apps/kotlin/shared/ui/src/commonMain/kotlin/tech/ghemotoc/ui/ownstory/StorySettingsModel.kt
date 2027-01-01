@@ -8,6 +8,8 @@
  */
 package tech.ghemotoc.ui.ownstory
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlin.time.Clock
@@ -81,6 +83,7 @@ internal class StorySettingsModel(private val backend: GhemotocBackend, private 
     private val openWindow = MutableStateFlow<SettingWindow?>(null)
     private val stage = MutableStateFlow(WindowSaving.NotYet)
     private val isGone = MutableStateFlow(false)
+    private val drafts = mutableMapOf<String, MutableState<*>>()
 
     /** The settings, and the choices that save with a tap. */
     val page = SettingsPageModel(viewModelScope, backend.session.signInState) { read() }
@@ -97,8 +100,21 @@ internal class StorySettingsModel(private val backend: GhemotocBackend, private 
     /** Opens a window. */
     fun open(window: SettingWindow) {
         stage.value = WindowSaving.NotYet
+        drafts.clear()
         openWindow.value = window
     }
+
+    /**
+     * Something the open window changes and hasn't saved. It lives here and not in the window, because
+     * Android builds the window again when the phone turns, and a picked photo is too large for
+     * rememberSaveable (S1-E16-56). The next window starts afresh.
+     *
+     * @param name one for each thing the window keeps.
+     * @param first what it is when the window opens.
+     */
+    @Suppress("UNCHECKED_CAST") // One name always keeps one kind of value.
+    fun <T> draft(name: String, first: () -> T): MutableState<T> =
+        drafts.getOrPut(name) { mutableStateOf(first()) } as MutableState<T>
 
     /** Closes the window; what is on its way is still saved. */
     fun close() {

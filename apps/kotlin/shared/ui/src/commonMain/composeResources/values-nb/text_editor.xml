@@ -113,6 +113,7 @@
     <!-- %1 = number -->
     <string name="editor__publish__backToOngoing">Fortellingen går tilbake til Pågår. Leserne ser «Kapittel %1$s».</string>
     <string name="editor__publish__saveDraft">Lagre utkastet</string>
+    <string name="editor__publish__firstReaders">Del med noen få først</string>
     <!-- %1 = number -->
     <string name="editor__publish__lastHintOngoing">Leserne ser kapittel %1$s av en fortelling som pågår.</string>
     <!-- %1 = number -->

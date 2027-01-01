@@ -46,20 +46,20 @@ export interface InfoTooltipProps {
   opensFromRow?: boolean;
 }
 
-/** The 32 px "i" beside a field. */
+/** The 32 px press area of the "i" beside a field. The circle belongs to the icon. */
 const buttonClassName =
-  'inline-flex size-8 items-center justify-center rounded-full border border-control-border bg-surface text-ink-heading';
+  'inline-flex size-8 items-center justify-center rounded-full text-ink-heading';
 
 /** The 20 px "i" inside a fact box; the ::after layer widens the touch area to 28 px. */
 const smallButtonClassName =
-  "relative inline-flex size-5 items-center justify-center rounded-full border border-control-border bg-field text-ink-heading after:absolute after:-inset-1 after:content-['']";
+  "relative inline-flex size-5 items-center justify-center rounded-full text-ink-heading after:absolute after:-inset-1 after:content-['']";
 
 /**
- * The 24 px "i" after a short fact (kit .hjtip: 1 px control edge). The "i" is drawn (InfoIcon,
- * canvas V80), so no font, kicker capitals or letter spacing can move it off centre.
+ * The 24 px press area of the "i" after a short fact. The "i" and its circle are one drawing
+ * (InfoIcon), so no font, capitals or letter spacing can move it off center.
  */
 const factButtonClassName =
-  'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-control-border bg-field text-ink';
+  'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-ink';
 
 /** The dark tooltip beside a field or in a fact box. */
 const darkBoxClassName =
@@ -120,7 +120,7 @@ export function InfoTooltip({
         onClick={() => setIsOpen((current) => !current)}
         className={buttonClassFor(isSmall, isFact)}
       >
-        <InfoIcon size={isSmall ? 12 : 16} />
+        <InfoIcon size={isSmall ? 16 : 20} />
       </button>
       {/* The tooltip listens for the pointer only so it stays open while the pointer is over it
           (WCAG 2.2, 1.4.13 "hoverable"); it takes no clicks or keys, so this is not a hidden control. */}

@@ -146,7 +146,8 @@ internal fun OpenApp.press(name: String) {
 
 /** Whether some words on screen contain [words]; a row's own words count beside the spoken fact at its end. */
 internal fun OpenApp.showsPart(words: String): Boolean = nodes.any { node ->
-    words in node.name || node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
+    val wanted = words.withPlainSpaces()
+    wanted in node.name || node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { wanted in it.text.withPlainSpaces() }
 }
 
 internal fun OpenApp.shows(words: String): Boolean = nodes.any { it.saysAnywhere(words) }
@@ -169,10 +170,11 @@ internal fun OpenApp.lookFor(what: String, isThere: () -> Boolean) = waitFor(wha
 
 /** The accessible name, or the words shown. */
 private val SemanticsNode.name: String
-    get() = config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
-        ?: config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
+    get() = config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")?.withPlainSpaces()
+        ?: config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }?.withPlainSpaces().orEmpty()
 
-internal fun SemanticsNode.saysAnywhere(words: String): Boolean = name == words || children.any { it.saysAnywhere(words) }
+internal fun SemanticsNode.saysAnywhere(words: String): Boolean =
+    name == words.withPlainSpaces() || children.any { it.saysAnywhere(words) }
 
 /** The two texts in a dialog on a tablet, and on a small phone with very large text. */
 fun compareOnOtherScreens() {

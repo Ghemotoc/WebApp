@@ -17,7 +17,9 @@
       "class_point_note": "Denunciar este recado",
       "class_teacher_note": "Denunciar este recado",
       "class_competition": "Denunciar este concurso",
-      "story_series": "Denunciar esta série"
+      "story_series": "Denunciar esta série",
+      "shared_draft": "Denunciar este capítulo",
+      "first_reader_answer": "Denunciar esta resposta"
     },
     "anonymous": "{{item}}. A outra pessoa não vai ver quem denunciou.",
     "whatIsWrong": "Por quê?",

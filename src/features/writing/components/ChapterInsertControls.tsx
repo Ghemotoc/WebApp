@@ -55,7 +55,7 @@ function useInsertItems(editor: Editor, openers: InsertOpeners) {
     key: 'sceneBreak',
     label: t('insert.sceneBreak'),
     note: t('insert.sceneBreakNote'),
-    icon: 'spark',
+    icon: 'sceneBreak',
     onPick: () => editor.chain().focus().setHorizontalRule().run(),
   };
   const picture: InsertMenuItem = {

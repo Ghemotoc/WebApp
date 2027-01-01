@@ -50,9 +50,13 @@ internal fun LazyListScope.storyChapters(
         PageSection { ChaptersHeading(stringResource(heading), onOpenContents = actions.openContents) }
     }
     val rows = chapterListRows(story.chapters, content.currentChapterCode, isOpen)
+    val minutesLeft = content.minutesLeftHere
     pageRows(rows, key = ::rowKey) { row ->
         when (row) {
-            is ChapterListRow.One -> ChapterRow(row.chapter, story, placeOf(row), onOpen = { actions.openChapter(row.chapter.code) })
+            is ChapterListRow.One -> {
+                val place = content.placeOf(row)
+                ChapterRow(row.chapter, story, place, onOpen = { actions.openChapter(row.chapter.code) }, minutesLeft)
+            }
             is ChapterListRow.Fold -> FoldRow(row, story.isPoetry, onUnfold)
         }
     }
@@ -63,9 +67,6 @@ private fun rowKey(row: ChapterListRow): String = when (row) {
     is ChapterListRow.One -> row.chapter.code
     is ChapterListRow.Fold -> "fold-${row.from}"
 }
-
-/** The page says which chapters are read; the button above already names the one to go on with. */
-private fun placeOf(row: ChapterListRow.One): ChapterPlace = if (row.isRead) ChapterPlace.READ else ChapterPlace.AHEAD
 
 /** "Chapters", "Poems" or "Recipes" beside the link to the whole list. */
 @Composable

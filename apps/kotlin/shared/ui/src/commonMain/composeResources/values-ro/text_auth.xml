@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Spune salut.</string>
     <string name="auth__signUp__band__title2">Stai până târziu.</string>
     <string name="auth__signUp__band__title3">Citește mai departe.</string>
-    <string name="auth__signUp__band__lead">Gratuit. Urmărește autori, păstrează rafturi, notează orice rând, publică când ești gata.</string>
+    <string name="auth__signUp__band__lead">E gratuit. Urmărește un autor, lasă un comentariu la un rând care îți place și publică un capitol când e gata.</string>
     <string name="auth__signUp__band__freeTitle">Gratuit pentru cititori și scriitori</string>
     <string name="auth__signUp__band__free">Fără plată, nici pentru cine citește, nici pentru cine scrie.</string>
     <string name="auth__signUp__band__personTitle">Un om citește fiecare raportare</string>
@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Resetează parola · %1$s</string>
     <string name="auth__forgot__heading">Resetează parola</string>
-    <string name="auth__forgot__body">Scrie emailul de înscriere și primești un link pentru o parolă nouă.</string>
+    <string name="auth__forgot__body">Scrie emailul cu care te-ai înscris și îți trimitem un link pentru o parolă nouă.</string>
     <string name="auth__forgot__email">Email</string>
     <string name="auth__forgot__submit">Trimite linkul de resetare</string>
     <string name="auth__forgot__submitting">Se trimite…</string>

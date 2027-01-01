@@ -12,7 +12,7 @@
   },
   "empty": {
     "title": "Planera din första berättelse",
-    "description": "I Story Atlas finns planen för varje berättelse bredvid dess kapitel: idén, målet för längden och hur långt du har kommit. Bara du ser den.",
+    "description": "I Story Atlas finns planen för varje berättelse bredvid dess kapitel: idén, målet för längden och hur långt du har kommit. Läsarna ser inget här förrän du visar dem en del.",
     "action": "Ny berättelse"
   },
   "home": {

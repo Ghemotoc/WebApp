@@ -11,6 +11,7 @@ import kotlin.test.assertTrue
 import tech.ghemotoc.ui.reader.ChapterLength
 import tech.ghemotoc.ui.reader.chapterParts
 import tech.ghemotoc.ui.reader.isWorthGoingBackTo
+import tech.ghemotoc.ui.reader.minutesForWords
 import tech.ghemotoc.ui.reader.minutesLeft
 
 class ReaderRulesTest {
@@ -38,6 +39,13 @@ class ReaderRulesTest {
         assertEquals(10, minutesLeft(10, 0.0))
         assertEquals(1, minutesLeft(10, 99.0))
         assertNull(minutesLeft(10, 100.0))
+    }
+
+    @Test
+    fun `a chapter's minutes are counted as the database counts them`() {
+        assertEquals(1, minutesForWords(0))
+        assertEquals(1, minutesForWords(200))
+        assertEquals(2, minutesForWords(201))
     }
 
     @Test

@@ -26,6 +26,7 @@
 import { useContext, useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { StoryIcon } from '@/components/icons/StoryIcon';
 import { runningPauseEnd } from '@/lib/comment-pause';
 import { cn } from '@/lib/utils';
 
@@ -40,11 +41,7 @@ const OPENING_WORD_COUNT = 14;
 
 /** The plus on a paragraph without comments, 12 px. */
 function PlusIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none">
-      <path d="M6 2v8M2 6h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
+  return <StoryIcon name="plus" size={12} />;
 }
 
 /**
