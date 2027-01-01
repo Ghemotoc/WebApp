@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Name the authority sending the order.</string>
     <string name="notices__form__kindPlaceholder">Pick one</string>
     <string name="notices__order__heading">Removal order</string>
-    <string name="notices__order__intro">For competent authorities sending a removal order under Regulation (EU) 2021/784. It reaches the person on call at once; we act within one hour of receipt.</string>
+    <string name="notices__order__intro">For competent authorities sending a removal order under Regulation (EU) 2021/784. It goes to our team at once. We act within one hour of receipt.</string>
     <string name="notices__order__authority">Issuing authority</string>
     <string name="notices__order__orderReference">The order’s reference</string>
     <string name="notices__order__orderText">The order, or a summary of it</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">Report saved, but the receipt didn’t send. Keep the reference above. To add something, email %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Reference %1$s. Received: %2$s. The person on call is alerted.</string>
+    <string name="notices__received__orderBody">Reference %1$s. Received: %2$s. Our team has been alerted.</string>
     <string name="notices__received__again">Send another report</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Back to %1$s</string>

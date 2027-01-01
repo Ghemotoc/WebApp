@@ -27,7 +27,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Select } from '@/components/ui/Select';
 import { Sheet } from '@/components/ui/Sheet';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
-import { isForEveryone } from '@/schemas/story';
+import { isForEveryone } from '@/schemas/storyRatings';
 import { everyLanguage, followsReadingLanguages } from '@/lib/storyListQuestion';
 
 import { type CompletionStatus, type ListRequest, type SortOrder } from '../api/storyLists';

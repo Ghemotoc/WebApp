@@ -70,7 +70,7 @@
     "logOut": "Logga ut",
     "keepFailed": "Det gick inte att behålla kontot. Försök igen om en minut.",
     "kept": "Välkommen tillbaka. Kontot är öppet igen.",
-    "unusedChoices": "Att ladda ner en kopia av uppgifterna här nedanför räcker inte för att behålla kontot. Välj Behåll kontot eller öppna en annan sida för att behålla det. Efter raderingen ligger berättelserna och deras Story Atlas i ett privat arkiv i 5 år. Ett nytt konto med samma e-post kan återställa dem från Inställningar.",
+    "unusedChoices": "Att ladda ner en kopia av uppgifterna här nedanför räcker inte för att behålla kontot. Välj Behåll kontot eller öppna en annan sida för att behålla det. Efter raderingen ligger berättelserna och deras Story Atlas kvar i ett arkiv i 5 år. Andra medlemmar kan inte se det. Ett nytt konto med samma e-post kan återställa dem från Inställningar.",
     "keeping": "Öppnar kontot igen …",
     "title": "Stängs.",
     "lead": "Kontot är stängt. Logga in före {{date}} för att behålla det.",

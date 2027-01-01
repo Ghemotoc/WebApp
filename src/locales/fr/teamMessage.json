@@ -1,0 +1,21 @@
+{
+  "heading": "Message de l’équipe",
+  "sent": "Envoyé le {{date}}",
+  "kept": "Nous supprimons ce message après 90 jours. Tu peux le supprimer avant.",
+  "delete": "Supprimer le message",
+  "question": "Supprimer ce message ? Tu ne pourras pas le récupérer.",
+  "confirm": "Supprimer",
+  "keep": "Le garder",
+  "deleteFailed": "Impossible de supprimer le message. Réessaie.",
+  "loadFailed": "Impossible de charger le message. Recharge la page pour réessayer.",
+  "gone": "Ce message n’est plus ici.",
+  "ready": {
+    "worried": "Nous avons lu ce que tu as écrit et nous nous inquiétons pour toi.",
+    "nothingWrong": "Tu n’as rien fait de mal.",
+    "emergency": "Si tu risques de te faire du mal aujourd’hui, appelle le {{emergencyNumber}} maintenant.",
+    "emergencyUnknown": "Si tu risques de te faire du mal aujourd’hui, appelle le numéro d’urgence là où tu es.",
+    "helpline": "Si tu veux parler à quelqu’un, appelle ce numéro : {{helplineName}}, {{helplineNumber}}.",
+    "directory": "Ici, tu trouveras quelqu’un à qui parler : {{directoryLink}}.",
+    "trustedAdult": "S’il y a un adulte en qui tu as confiance, montre-lui ce message."
+  }
+}

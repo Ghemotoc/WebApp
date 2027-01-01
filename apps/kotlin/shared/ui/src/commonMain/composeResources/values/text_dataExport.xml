@@ -220,6 +220,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Each age check: result and date, never a photo.</string>
     <string name="dataExport__guide__tables__appeals">Appeals against moderation decisions.</string>
     <string name="dataExport__guide__tables__blocks">The accounts you blocked.</string>
+    <string name="dataExport__guide__tables__case_messages">Messages from the team. Deleted after 90 days.</string>
     <string name="dataExport__guide__tables__certificates">Writing certificates.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">Classmates’ chapters opened in a class with points, so points follow reading.</string>
     <string name="dataExport__guide__tables__class_point_gifts">Class points given to classmates’ chapters, with notes.</string>

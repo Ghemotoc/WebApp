@@ -6,11 +6,12 @@
  * time below 1024 px).
  * Who shows it: InboxPage. What it calls: InboxChatPanel, InboxNotePanel, InboxDecisionPanel (a
  * decision about the reader's post, board E17), InboxFirstReaderRequest and
- * InboxFirstReaderAnswers (S1-E3-24, boards D21c and D21e) and InboxSettingsPanel (board E15).
+ * InboxFirstReaderAnswers (S1-E3-24, boards D21c and D21e), TeamMessagePanel (S1-E10-41) and InboxSettingsPanel (board E15).
  */
 import { Link } from 'react-router';
 
 import type { AppNotification } from '@/features/notifications/api/notifications';
+import { TeamMessagePanel } from '@/features/team-messages/components/TeamMessagePanel';
 import { cn } from '@/lib/utils';
 
 import { inboxHref, isPanelInUse, type InboxFilter } from '../lib/inboxItems';
@@ -41,11 +42,21 @@ export interface InboxPanelProps {
 /**
  * A note open in the panel, drawn by the component for its kind.
  *
- * @returns the decision, the request to read a chapter, or the note on a chapter
+ * @returns the decision, the message from the team, the request to read a chapter, or the note on a chapter
  */
 function NoteInside({ note, ...props }: InboxPanelProps & { note: AppNotification }) {
   if (note.kind === 'moderation_decision') {
     return <InboxDecisionPanel key={note.id} notification={note} onOpen={props.onOpenNote} />;
+  }
+  if (note.kind === 'team_message') {
+    return (
+      <TeamMessagePanel
+        key={note.id}
+        notification={note}
+        onOpen={props.onOpenNote}
+        afterDeleteTo={inboxHref({ filter: props.filter })}
+      />
+    );
   }
   if (note.kind === 'first_reader_invited') {
     return <InboxFirstReaderRequest key={note.id} notification={note} onOpen={props.onOpenNote} />;

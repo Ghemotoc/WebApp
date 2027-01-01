@@ -218,6 +218,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Hver alderskontrol: resultat og dato, aldrig et billede.</string>
     <string name="dataExport__guide__tables__appeals">Klager over moderatorernes afgørelser.</string>
     <string name="dataExport__guide__tables__blocks">De konti, du har blokeret.</string>
+    <string name="dataExport__guide__tables__case_messages">Beskeder fra teamet. Slettes efter 90 dage.</string>
     <string name="dataExport__guide__tables__certificates">Diplomer for skrivning.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">Klassekammeraters kapitler, som du har åbnet i en klasse med point, så pointene følger læsningen.</string>
     <string name="dataExport__guide__tables__class_point_gifts">Klassepoint, du har givet til klassekammeraters kapitler, med hilsener.</string>

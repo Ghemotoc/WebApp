@@ -218,6 +218,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Jede Altersprüfung: Ergebnis und Datum, nie ein Foto.</string>
     <string name="dataExport__guide__tables__appeals">Beschwerden gegen Entscheidungen des Moderationsteams.</string>
     <string name="dataExport__guide__tables__blocks">Die Konten, die du blockiert hast.</string>
+    <string name="dataExport__guide__tables__case_messages">Nachrichten vom Team. Werden nach 90 Tagen gelöscht.</string>
     <string name="dataExport__guide__tables__certificates">Urkunden fürs Schreiben.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">Kapitel aus der Klasse, die in einem Klassenraum mit Punkten geöffnet wurden, damit Punkte erst nach dem Lesen vergeben werden.</string>
     <string name="dataExport__guide__tables__class_point_gifts">Klassenpunkte für Kapitel von anderen in der Klasse, mit Notizen.</string>

@@ -28,7 +28,7 @@ import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import { writerNameOnPage } from '@/lib/classicAuthorName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { freshViewerCountry } from '@/lib/viewerCountry';
-import { readStoredCast, type CastMember } from '@/schemas/playCast';
+import type { CastMember } from '@/schemas/playCast';
 import type {
   ChapterAnswer,
   MissingTranslationAnswer,
@@ -36,6 +36,7 @@ import type {
 } from '@/schemas/readingAnswers';
 
 import type { ReadSource } from '../lib/readSource';
+import { readStoredCast } from '../lib/readStoredCast';
 
 import {
   editionFactsFrom,

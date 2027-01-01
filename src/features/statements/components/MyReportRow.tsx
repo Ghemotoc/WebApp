@@ -5,9 +5,13 @@
  * Board J04: what was reported in bold, then one meta line (the state first and bold, the reason,
  * "Sent …" and "Decided …"), then one plain sentence. Rows sit straight on the page with a fine
  * line between them, not in a box. The outcome never names a sanction on someone else (the
- * database gives only removed, acted or no_action).
+ * database gives only removed, acted or no_action). Under a decided report stands how to disagree
+ * (S1-E10-42; Terms, section 9; DSA art. 20).
  * Who shows it: MyReportsPage. What it calls: MetaLine, readableDate.
  */
+import { Trans } from 'react-i18next';
+import { Link } from 'react-router';
+
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 
 import type { MyReport } from '../api/statements';
@@ -39,6 +43,27 @@ function useReportFacts(report: MyReport): MetaFact[] {
 }
 
 /**
+ * How to disagree with the decision: write through Contact us within six months and name the
+ * reference, as the email to a reporter without an account says it (S1-E10-42).
+ *
+ * @param props.reference - the report's reference, which the moderators find it by
+ * @returns the line, its first words a link to the contact form
+ */
+function AppealLine({ reference }: { reference: string }) {
+  const { t } = useStatementsTranslation();
+  return (
+    <p className="m-0 type-meta text-ink-muted">
+      <Trans
+        t={t}
+        i18nKey="reports.appeal"
+        values={{ reference }}
+        components={{ contact: <Link to="/contact" className="text-link underline" /> }}
+      />
+    </p>
+  );
+}
+
+/**
  * Renders one report.
  *
  * @param props.report - the report
@@ -55,6 +80,8 @@ export function MyReportRow({ report }: { report: MyReport }) {
       </p>
       <MetaLine facts={facts} />
       <p className="m-0 text-ink">{t(`reports.explain.${state}`)}</p>
+      {/* A report that still waits has no decision to disagree with. */}
+      {state !== 'waiting' && <AppealLine reference={report.reference} />}
     </li>
   );
 }

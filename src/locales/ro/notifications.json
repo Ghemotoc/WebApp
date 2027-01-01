@@ -131,7 +131,8 @@
     "forumReply_few": "au răspuns în „{{title}}”.",
     "forumReply_other": "au răspuns în „{{title}}”.",
     "assignmentDue": "„{{title}}” are termen în mai puțin de o zi.",
-    "staffChangedProfile": "am schimbat {{detail}} contului."
+    "staffChangedProfile": "am schimbat {{detail}} contului.",
+    "teamMessage": "Ai un mesaj de la echipă."
   },
   "grouped": {
     "reactions_one": "{{count}} reacție",
@@ -209,7 +210,8 @@
     "seePrivacy": "Vezi setările de confidențialitate",
     "startExploring": "Începe să explorezi",
     "openThread": "Deschide discuția",
-    "openSettings": "Deschide Setările"
+    "openSettings": "Deschide Setările",
+    "openMessage": "Deschide mesajul"
   },
   "unread": "Necitită",
   "empty": {

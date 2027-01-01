@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Di qué autoridad envía la orden.</string>
     <string name="notices__form__kindPlaceholder">Elige uno</string>
     <string name="notices__order__heading">Orden de retirada</string>
-    <string name="notices__order__intro">Para las autoridades competentes que envían una orden de retirada conforme al Reglamento (UE) 2021/784. Llega de inmediato a la persona de guardia; actuamos en el plazo de una hora desde su recepción.</string>
+    <string name="notices__order__intro">Para las autoridades competentes que envían una orden de retirada conforme al Reglamento (UE) 2021/784. Llega de inmediato a nuestro equipo. Actuamos en el plazo de una hora desde su recepción.</string>
     <string name="notices__order__authority">Autoridad emisora</string>
     <string name="notices__order__orderReference">Referencia de la orden</string>
     <string name="notices__order__orderText">La orden o un resumen de ella</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">La denuncia está guardada, pero el acuse de recibo no se envió. Conserva la referencia de arriba. Para agregar algo, escribe a %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Referencia %1$s. Recibida: %2$s. Se avisó a la persona de guardia.</string>
+    <string name="notices__received__orderBody">Referencia %1$s. Recibida: %2$s. Se avisó a nuestro equipo.</string>
     <string name="notices__received__again">Enviar otra denuncia</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Volver a %1$s</string>

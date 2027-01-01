@@ -113,7 +113,7 @@
     "waitlistSignIn": "Connecte-toi pour commencer : {{link}}",
     "accountUnusedNudge": "Personne ne s’est connecté à ce compte {{productName}} depuis longtemps. Pour le garder, connecte-toi. Un compte inutilisé pendant 5 ans ferme, puis est supprimé avec ses histoires, ses commentaires et ses messages.",
     "accountUnusedMonth": "Personne ne s’est connecté à ce compte {{productName}} depuis 5 ans. Il ferme donc dans 30 jours. Pour le garder, connecte-toi avant. Le jour de la fermeture, nous envoyons par e-mail un lien pour télécharger les histoires et les autres données. Il fonctionne pendant 14 jours et demande une connexion.",
-    "accountUnusedClosed": "Nous avons fermé ce compte {{productName}} aujourd’hui : personne ne s’y est connecté pendant 5 ans. Pendant 14 jours, tu peux te connecter et télécharger les histoires et les autres données. Le téléchargement ne garde pas le compte : après 14 jours, il est supprimé définitivement. Pour le garder, connecte-toi et ouvre une autre page, ou choisis Garder le compte. S’il est supprimé, les histoires et leur Story Atlas restent 5 ans dans une archive privée : ouvre un nouveau compte avec cette adresse e-mail et récupère-les depuis les Paramètres.",
+    "accountUnusedClosed": "Nous avons fermé ce compte {{productName}} aujourd’hui : personne ne s’y est connecté pendant 5 ans. Pendant 14 jours, tu peux te connecter et télécharger les histoires et les autres données. Le téléchargement ne garde pas le compte : après 14 jours, il est supprimé définitivement. Pour le garder, connecte-toi et ouvre une autre page, ou choisis Garder le compte. S’il est supprimé, les histoires et leur Story Atlas restent 5 ans dans une archive. Les autres membres ne peuvent pas la voir. Un nouveau compte avec cette adresse e-mail peut les récupérer depuis les Paramètres.",
     "subjectAccountUnusedNudge": "Le compte {{productName}} n’a pas servi depuis longtemps",
     "subjectAccountUnusedMonth": "Le compte {{productName}} ferme dans 30 jours",
     "subjectAccountUnusedClosed": "Le compte {{productName}} est fermé : télécharge les données dans les 14 jours",
@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Ce compte a été fermé à cause des règles sur l’âge. Son contenu est gardé pendant {{days}} jours. Ce délai se termine le {{date}}.",
     "accountDeletionWaitsFully": "Une réclamation contre la fermeture du compte est en cours. Rien n’est supprimé avant la décision.",
     "accountDeletionKeptUntil": "Ce que nous gardons : l’exclusion et une forme illisible de l’adresse e-mail. Nous les gardons jusqu’au {{date}}. Ces données empêchent une personne exclue de revenir.",
-    "accountDeletionBanToo": "L’exclusion et la forme illisible de l’adresse e-mail sont supprimées le même jour."
+    "accountDeletionBanToo": "L’exclusion et la forme illisible de l’adresse e-mail sont supprimées le même jour.",
+    "subjectTeamMessage": "Tu as un message de l’équipe",
+    "teamMessage": "Tu as un message de l’équipe. Ouvre les notifications pour le lire."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} vous demande votre accord pour son compte {{productName}}",
@@ -217,7 +219,7 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Demande reçue [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Merci pour ton message. Ta demande porte le numéro #{{number}} : « {{subject}} ».\n\nUne personne lit chaque demande. Nous répondons en général en un jour ouvré, et toujours en un mois au plus.\n\nPour ajouter quelque chose, réponds et garde [#{{number}}] dans l’objet.",
+    "acknowledgementBody": "Merci pour ton message. Ta demande porte le numéro #{{number}} : « {{subject}} ».\n\nUne personne lit chaque demande. Nous répondons dans un délai d’un mois, et en général bien plus vite.\n\nPour ajouter quelque chose, réponds et garde [#{{number}}] dans l’objet.",
     "acknowledgementInApp": "Tu peux aussi la lire et y répondre dans Demandes d’aide : {{link}}",
     "replySubject": "Re : {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Pour nous répondre, réponds à cet e-mail et garde [#{{number}}] dans l’objet.",
@@ -263,7 +265,7 @@
   "noticeReceived": {
     "subject": "Nous avons bien reçu ton signalement ({{reference}}) · {{productName}}",
     "notice": "Merci pour ton signalement.\n\nTa référence est {{reference}}. Nous l’avons reçu le {{time}} (heure de Roumanie).\n\nUne personne de notre équipe de modération vérifie chaque signalement. Nous t’écrirons de nouveau pour te donner notre décision.",
-    "order": "Nous accusons réception de votre injonction de retrait.\n\nNotre référence : {{reference}}\nDate et heure de réception : {{time}} (heure de Roumanie)\n\nL’injonction a été transmise à la personne d’astreinte. Nous donnons suite aux injonctions de retrait dans l’heure qui suit leur réception, comme l’exige le règlement (UE) 2021/784, et nous vous confirmerons ce que nous avons fait."
+    "order": "Nous accusons réception de votre injonction de retrait.\n\nNotre référence : {{reference}}\nDate et heure de réception : {{time}} (heure de Roumanie)\n\nL’injonction a été transmise à notre équipe. Nous donnons suite aux injonctions de retrait dans l’heure qui suit leur réception, comme l’exige le règlement (UE) 2021/784, et nous vous confirmerons ce que nous avons fait."
   },
   "noticeDecision": {
     "subject": "Notre décision sur ton signalement ({{reference}}) · {{productName}}",

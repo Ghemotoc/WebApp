@@ -80,9 +80,10 @@ select ok(
    where live.entry_key = 'how-to-start-a-story' and live.language_code = 'en'),
   'the new text keeps its link to /forums/first-chapters');
 
--- S1-E11-116 changed some lines, as a second version of the same day.
+-- S1-E11-116 changed some lines, as a second version of the same day, and S1-E21-04 added the link
+-- to the Story Atlas page as a third.
 select ok(
-  (select count(*) from new_text) between 1 and 2, 'the new text was added once, and its lines changed at most once');
+  (select count(*) from new_text) between 1 and 3, 'the new text was added once, and its lines changed at most twice');
 
 select is(
   public.cms_link_problems('[a](/forums) [b](/forums/first-chapters) [c](/hub) [d](/nowhere)', null, 'body'),

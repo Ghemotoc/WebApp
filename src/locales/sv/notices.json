@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Avlägsnandeorder",
-    "intro": "För behöriga myndigheter som skickar en avlägsnandeorder enligt förordning (EU) 2021/784. Den når den som har jour direkt; vi agerar inom en timme från mottagandet.",
+    "intro": "För behöriga myndigheter som skickar en avlägsnandeorder enligt förordning (EU) 2021/784. Den når vårt team direkt. Vi agerar inom en timme från mottagandet.",
     "authority": "Utfärdande myndighet",
     "orderReference": "Orderns referens",
     "orderText": "Ordern, eller en sammanfattning av den",
@@ -56,7 +56,7 @@
     "emailed": "Kvittot är skickat till {{email}}. En människa läser anmälan och mejlar vårt beslut.",
     "noEmail": "En människa läser anmälan. Du angav ingen e-post, så vi kan inte svara dig.",
     "unsent": "Anmälan är sparad, men kvittot gick inte att skicka. Spara referensen ovan. Vill du lägga till något, mejla {{supportEmail}}.",
-    "orderBody": "Referens {{reference}}. Mottaget: {{time}}. Den som har jour är larmad.",
+    "orderBody": "Referens {{reference}}. Mottaget: {{time}}. Vårt team har larmats.",
     "again": "Skicka en till anmälan",
     "home": "Tillbaka till {{productName}}"
   },

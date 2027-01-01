@@ -17,7 +17,7 @@
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Figuren, Orte, Verbindungen und Reihenfolge, direkt neben jeder Geschichte. Privat, bis du einen Bereich mit Lesenden teilst.",
+    "lead": "Figuren, Orte, Verbindungen und Reihenfolge, direkt neben jeder Geschichte. Andere Mitglieder sehen sie nicht, bevor du einen Bereich mit Lesenden teilst.",
     "privateNote": "Andere Mitglieder können einen Plan nicht sehen, es sei denn, du teilst Teile davon.",
     "loadFailed": "Die Pläne konnten nicht geladen werden. Versuche es noch einmal.",
     "wordsOnly_one": "{{formatted}} Wort",
@@ -55,7 +55,7 @@
   "signedOut": "Logge dich ein, um Geschichten zu planen.",
   "notFound": "Die Geschichte wurde in diesem Konto nicht gefunden. Vielleicht wurde sie gelöscht.",
   "loadFailed": "Der Plan konnte nicht geladen werden. Versuche es noch einmal.",
-  "privateNote": "Privat, bis du einen Bereich mit Lesenden teilst.",
+  "privateNote": "Andere Mitglieder sehen ihn nicht, bevor du einen Bereich mit Lesenden teilst.",
   "save": {
     "saving": "Wird gespeichert …",
     "saved": "Gespeichert",
@@ -64,7 +64,7 @@
   },
   "details": {
     "heading": "Angaben zur Geschichte",
-    "sharedHint": "Titel, Genre und Altersfreigabe ändern sich auch auf der Seite der Geschichte. Der Rest bleibt privat.",
+    "sharedHint": "Titel, Genre und Altersfreigabe ändern sich auch auf der Seite der Geschichte. Den Rest sehen andere Mitglieder nicht.",
     "title": "Titel",
     "titleRequired": "Gib der Geschichte einen Titel.",
     "genre": "Kategorie",
@@ -987,7 +987,7 @@
   "readers": {
     "documentTitle": "Was Lesende von {{title}} sehen: Story Atlas",
     "heading": "Was Lesende sehen",
-    "intro": "Der Plan bleibt privat, bis du einen Bereich einschaltest. Einzelne Figuren, Beziehungen oder Einträge hältst du mit „Privat halten“ auf ihrer Seite zurück.",
+    "intro": "Andere Mitglieder sehen den Plan nicht, bevor du einen Bereich einschaltest. Einzelne Figuren, Beziehungen oder Einträge hältst du mit „Privat halten“ auf ihrer Seite zurück.",
     "notPublished": "Noch nicht veröffentlicht, deshalb sehen Lesende nichts davon.",
     "previewLink": "Vorschau aus Lesesicht",
     "areas": {
@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} Bereiche sind auf der Seite des Buches zu sehen. Ändern kannst du das unter „Lesende“.",
       "some_other": "{{count}} Bereiche sind auf der Seite des Buches zu sehen. Ändern kannst du das unter „Lesende“."
     }
+  },
+  "learn": {
+    "help": "So funktioniert der Story Atlas",
+    "characterGuide": "Wie du eine Figur entwickelst"
   }
 }

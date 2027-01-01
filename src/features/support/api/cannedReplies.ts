@@ -17,6 +17,8 @@ export interface CannedReply {
   title: string;
   bodyRo: string;
   bodyEn: string;
+  /** The words in the other languages, by code (S1-E18-55); gone when staff change the English. */
+  otherLanguages: Partial<Record<string, string>>;
   updatedAt: string;
 }
 
@@ -39,7 +41,7 @@ export const cannedReplyLimits = { title: 80, body: 4000 } as const;
 export async function fetchCannedReplies(client: AppSupabaseClient): Promise<CannedReply[]> {
   const { data, error } = await client
     .from('support_canned_replies')
-    .select('id, title, body_ro, body_en, updated_at')
+    .select('id, title, body_ro, body_en, other_languages, updated_at')
     .order('title');
   if (error !== null) throw supportErrorFrom(error);
   return data.map((row) => ({
@@ -47,6 +49,8 @@ export async function fetchCannedReplies(client: AppSupabaseClient): Promise<Can
     title: row.title,
     bodyRo: row.body_ro,
     bodyEn: row.body_en,
+    // The database takes only known language codes with a text (support_canned_replies_other_languages_known).
+    otherLanguages: row.other_languages as Partial<Record<string, string>>,
     updatedAt: row.updated_at,
   }));
 }

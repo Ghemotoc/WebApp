@@ -99,6 +99,7 @@ select results_eq(
        ('case_account_links', 0::bigint),
        -- The text kept with a case: nobody, only through the case functions (S1-E10-40).
        ('case_kept_texts', 0::bigint),
+       ('case_messages', 0::bigint),
        ('cases', 0::bigint),
        ('categories', (select count(*) from public.categories)),
        -- Music and video cards reach readers only through get_chapter() (S1-E3-10).

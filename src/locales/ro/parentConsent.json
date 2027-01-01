@@ -80,7 +80,7 @@
     "goneBody": "Înlocuit de un email mai nou sau contul a fost șters. E o greșeală? Scrie-ne.",
     "loading": "Se încarcă…",
     "spotlightBox": "Opțional: recomandați copilul meu și poveștile sale altor cititori.",
-    "spotlightHint": "De pildă în Scriitori noi în ascensiune. Nebifat, nu se schimbă nimic. Puteți spune da mai târziu sau retrage oricând."
+    "spotlightHint": "De pildă în Scriitori noi și în ascensiune. Nebifat, nu se schimbă nimic. Poți spune da mai târziu sau îți poți retrage acordul oricând."
   },
   "summary": {
     "heading": "La ce și-a dat acordul părintele sau tutorele tău",
@@ -104,14 +104,14 @@
       "lead": "Recomandările arată numele de utilizator sau pseudonimul, avatarul și poveștile publicate. Niciodată emailul sau vârsta."
     },
     "documentTitle": "Recomandări către alți cititori",
-    "heading": "Putem recomanda contul copilului dvs. altor cititori?",
+    "heading": "Putem recomanda contul copilului tău altor cititori?",
     "intro": "@{{handle}} vrea să fie recomandat altor cititori. O facem doar cu acordul tău.",
-    "whereShown": "Unde: liste ca Scriitori noi în ascensiune și Scriitori de urmărit.",
+    "whereShown": "Unde: liste ca Scriitori noi și în ascensiune și Scriitori de urmărit.",
     "whatShown": "Ce văd cititorii: numele de utilizator sau pseudonimul, avatarul și poveștile publicate.",
     "whatNot": "Niciodată emailul, vârsta sau ceva privat. Un nu nu schimbă nimic altceva.",
     "agree": "Da, puteți recomanda contul",
     "withdraw": "Nu mai recomandați contul",
-    "agreedNow": "Ați spus da. Cititorii pot vedea @{{handle}} în recomandări.",
-    "noAnswer": "Vă puteți răzgândi oricând, de aici."
+    "agreedNow": "Ai spus da. Cititorii pot vedea @{{handle}} în recomandări.",
+    "noAnswer": "Te poți răzgândi oricând, de aici."
   }
 }

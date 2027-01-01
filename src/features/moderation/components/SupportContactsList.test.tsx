@@ -41,6 +41,7 @@ describe('the support contacts on a safeguarding case', () => {
     show({
       countryCode: 'IE',
       isFallback: false,
+      language: null,
       contacts: [contact('emergency', 'Irish emergency', '999')],
     });
     expect(screen.getByText('Support contacts for the person (IE)')).toBeInTheDocument();
@@ -48,7 +49,7 @@ describe('the support contacts on a safeguarding case', () => {
   });
 
   it('says to find the local emergency number when the country has no contacts', () => {
-    show({ countryCode: 'IS', isFallback: true, contacts: directories });
+    show({ countryCode: 'IS', isFallback: true, language: null, contacts: directories });
     expect(screen.getByText('Support contacts for the person (IS)')).toBeInTheDocument();
     expect(screen.getByText(findNumber)).toBeInTheDocument();
     expect(screen.getByText(/No contacts for this country yet/)).toBeInTheDocument();
@@ -56,7 +57,7 @@ describe('the support contacts on a safeguarding case', () => {
   });
 
   it('says that the country isn’t known when the account has none', () => {
-    show({ countryCode: null, isFallback: true, contacts: directories });
+    show({ countryCode: null, isFallback: true, language: null, contacts: directories });
     expect(screen.getByText(/country not known/)).toBeInTheDocument();
     expect(screen.getByText(/The account has no country/)).toBeInTheDocument();
     expect(screen.getByText(findNumber)).toBeInTheDocument();

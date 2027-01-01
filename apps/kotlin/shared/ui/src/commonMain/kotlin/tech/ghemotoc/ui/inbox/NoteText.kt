@@ -78,6 +78,7 @@ import tech.ghemotoc.ui.resources.notifications__what__storyFinished
 import tech.ghemotoc.ui.resources.notifications__what__tagRejected
 import tech.ghemotoc.ui.resources.notifications__what__teacherBadgeRemoved
 import tech.ghemotoc.ui.resources.notifications__what__teacherCheckDecided
+import tech.ghemotoc.ui.resources.notifications__what__teamMessage
 import tech.ghemotoc.ui.resources.notifications__what__waitlistAdmitted
 import tech.ghemotoc.ui.resources.notifications__who__many
 import tech.ghemotoc.ui.resources.notifications__who__moderationTeam
@@ -232,6 +233,8 @@ private fun aboutStory(note: NoteAnswer, what: PluralStringResource) = NoteText(
 /** Decisions, reports, appeals and what the team changed. */
 private fun moderationNote(note: NoteAnswer): NoteText? = when (note.kind) {
     "moderation_decision" -> decisionNote(note)
+    // The row never holds the words of the message; they show after opening it (S1-E10-41).
+    "team_message" -> fromUs(words(Res.string.notifications__what__teamMessage), "/inbox?note=${note.id}")
     "report_outcome" -> fromModerators(words(reportOutcomeWords(note.outcome), plain(note.reportReference)), "/my-reports")
     "appeal_decided" -> fromModerators(
         words(appealOutcomeWords(note.appeal?.outcome), plain(note.appeal?.reference)),

@@ -80,6 +80,8 @@ export interface CaseAction {
   note: string;
   staffHandle: string | null;
   createdAt: string;
+  /** A message from the team went to the person; its words are never here (S1-E10-41). */
+  hasSentMessage: boolean;
 }
 
 /** Who has claimed a case, as the queue's filter reads it (S1-E10-03b). */
@@ -376,6 +378,7 @@ export async function listCaseActions(
     note: row.note,
     staffHandle: row.staff_handle,
     createdAt: row.created_at,
+    hasSentMessage: row.sent_message,
   }));
 }
 

@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Entfernungsanordnung",
-    "intro": "Für zuständige Behörden, die eine Entfernungsanordnung nach der Verordnung (EU) 2021/784 senden. Sie erreicht sofort die Person in Bereitschaft. Wir handeln innerhalb einer Stunde nach Erhalt.",
+    "intro": "Für zuständige Behörden, die eine Entfernungsanordnung nach der Verordnung (EU) 2021/784 senden. Sie erreicht sofort unser Team. Wir handeln innerhalb einer Stunde nach Erhalt.",
     "authority": "Ausstellende Behörde",
     "orderReference": "Aktenzeichen der Anordnung",
     "orderText": "Die Anordnung oder eine Zusammenfassung",
@@ -56,7 +56,7 @@
     "emailed": "Die Empfangsbestätigung ging an {{email}}. Ein Mensch liest die Meldung und sendet unsere Entscheidung per E-Mail.",
     "noEmail": "Ein Mensch liest die Meldung. Ohne E-Mail-Adresse können wir nicht antworten.",
     "unsent": "Die Meldung ist gespeichert, aber die Empfangsbestätigung wurde nicht gesendet. Bewahre die Referenznummer oben auf. Wenn du etwas ergänzen möchtest, schreibe an {{supportEmail}}.",
-    "orderBody": "Referenznummer {{reference}}. Eingegangen: {{time}}. Die Person in Bereitschaft ist benachrichtigt.",
+    "orderBody": "Referenznummer {{reference}}. Eingegangen: {{time}}. Unser Team ist benachrichtigt.",
     "again": "Weitere Meldung senden",
     "home": "Zurück zu {{productName}}"
   },

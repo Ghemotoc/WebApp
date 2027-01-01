@@ -12,6 +12,9 @@
  * two is ever drawn). On a tablet it stays 620 px wide in the middle, as on the DiscoverTablet
  * board, rather than stretching across. It is fixed to the bottom and keeps clear of a phone's home bar
  * (env(safe-area-inset-bottom)); AppLayout pads the page so nothing hides under it.
+ * On the narrowest phones, under 380 px, the bar takes the whole width and its letters stand a
+ * little closer, so the longest words (German, Portuguese) keep room between them (S1-E4-17).
+ * Under 340 px the search button is 44 px too, because some phones draw the same letters wider.
  * A signed-out visitor sees only Read and Write, without Search (TRIAL-WALL, 23 Nov 2026).
  * Who uses it: AppLayout, below 1024 px, on header B pages only (never while typing or reading).
  * What it calls: React Router's NavLink, NavIcon, useFocusClearOfTabBar (keeps the focused
@@ -52,7 +55,7 @@ const tabs: readonly Tab[] = [
  */
 function tabClasses({ isActive }: { isActive: boolean }): string {
   const base =
-    'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full type-meta leading-tight no-underline hover:bg-ink/5';
+    'flex h-14 min-w-0 flex-auto flex-col items-center justify-center gap-1 rounded-full type-meta leading-tight no-underline hover:bg-ink/5 max-[380px]:tracking-tight';
   if (isActive) return `${base} font-semibold text-ink-heading`;
   return `${base} font-normal text-ink-muted`;
 }
@@ -65,7 +68,7 @@ function tabClasses({ isActive }: { isActive: boolean }): string {
  */
 function searchButtonClasses({ isActive }: { isActive: boolean }): string {
   const base =
-    'inline-flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-full text-ink-heading';
+    'inline-flex size-16 max-[380px]:size-12 max-[340px]:size-11 shrink-0 flex-col items-center justify-center gap-1 rounded-full text-ink-heading';
   if (isActive) return `${base} bg-surface shadow-card`;
   return `${base} glass-float`;
 }
@@ -110,11 +113,13 @@ export function TabBar() {
     <nav
       ref={barRef}
       aria-label={t('shell.mainNavigation')}
-      className="fixed inset-x-3.5 bottom-[calc(14px+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-[620px] items-center gap-3"
+      className="fixed inset-x-3.5 bottom-[calc(14px+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-[620px] items-center gap-3 max-[380px]:inset-x-1 max-[380px]:gap-1"
     >
-      <ul className="glass-float m-0 flex h-16 min-w-0 flex-1 list-none items-center rounded-full p-1">
+      <ul className="glass-float m-0 flex h-16 min-w-0 flex-1 list-none items-center rounded-full p-1 max-[380px]:rounded-card">
         {linksFor(tabs, isSignedIn).map((tab) => (
-          <li key={tab.href} className="flex min-w-0 flex-1">
+          // On a phone a long word takes more room than a short one, so no two words touch and none
+          // reaches the edge of the bar (S1-E4-17).
+          <li key={tab.href} className="flex min-w-0 flex-1 max-sm:flex-auto">
             <NavLink to={tab.href} className={tabClasses}>
               {({ isActive }) => (
                 <>

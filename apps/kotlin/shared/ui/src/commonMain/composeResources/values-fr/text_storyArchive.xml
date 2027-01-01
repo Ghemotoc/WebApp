@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Histoires archivées</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">Un compte fermé avec cette adresse e-mail a des histoires dans les archives jusqu’au %1$s. Saisis ses informations pour les retrouver en brouillons privés.</string>
+    <string name="storyArchive__intro">Un compte fermé avec cette adresse e-mail a des histoires dans les archives jusqu’au %1$s. Saisis ses informations pour les retrouver en brouillons. Les autres membres ne peuvent pas voir un brouillon.</string>
     <string name="storyArchive__pictures">Les images ne sont pas archivées : ajoute de nouveau les couvertures et les images des personnages.</string>
     <string name="storyArchive__birthYear">Année de naissance</string>
     <string name="storyArchive__birthYearHint">L’année donnée à la création de ce compte.</string>
@@ -21,10 +21,10 @@
     <string name="storyArchive__nameMissing">Saisis un nom de plume, un nom d’utilisateur ou le titre d’une histoire.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s histoire est revenue en brouillon privé.</item>
-        <item quantity="few">%1$s histoires sont revenues en brouillons privés.</item>
-        <item quantity="many">%1$s d’histoires sont revenues en brouillons privés.</item>
-        <item quantity="other">%1$s histoires sont revenues en brouillons privés.</item>
+        <item quantity="one">%1$s histoire est revenue en brouillon.</item>
+        <item quantity="few">%1$s histoires sont revenues en brouillons.</item>
+        <item quantity="many">%1$s d’histoires sont revenues en brouillons.</item>
+        <item quantity="other">%1$s histoires sont revenues en brouillons.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

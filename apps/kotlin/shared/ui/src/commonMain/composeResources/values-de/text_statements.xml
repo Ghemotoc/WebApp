@@ -99,6 +99,8 @@
     <string name="statements__reports__explain__removed">Es hat gegen unsere Regeln oder das Gesetz verstoßen, deshalb haben wir es entfernt.</string>
     <string name="statements__reports__explain__acted">Wir haben eine Maßnahme ergriffen.</string>
     <string name="statements__reports__explain__no_action">Geprüft: Es verstößt gegen keine Regel und kein Gesetz, deshalb bleibt es online.</string>
+    <!-- %1 = reference -->
+    <string name="statements__reports__appeal">Nicht einverstanden? &lt;contact&gt;Schreib dem Moderationsteam&lt;/contact&gt; innerhalb von sechs Monaten und nenne %1$s.</string>
     <string name="statements__reports__unknownItem">Etwas, das du gemeldet hast</string>
     <string name="statements__reports__reasons__illegal_content">Rechtswidrige Inhalte</string>
     <string name="statements__reports__reasons__harassment">Belästigung</string>

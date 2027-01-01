@@ -14,11 +14,10 @@ import { useTranslation } from 'react-i18next';
 import { MoodIcon } from '@/components/icons/MoodIcon';
 import { Chip } from '@/components/ui/Chip';
 import { FieldProblem } from '@/components/ui/FieldProblem';
-import { MAXIMUM_STORY_MOODS } from '@/schemas/story';
 
 import { moodName } from '../api/moods';
 import { useMoods } from '../hooks/useMoods';
-import { toggledMoods } from '../lib/moodChoices';
+import { MAXIMUM_STORY_MOODS, toggledMoods } from '../lib/moodChoices';
 
 /** What the field needs. */
 interface MoodPickerFieldProps {

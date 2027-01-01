@@ -8,8 +8,7 @@
  * …_newlook_a16_member_hints.sql. The database keeps a key and dates only, never what the member
  * read; nobody else can read the rows.
  */
-import { z } from 'zod';
-
+import { hasFields, isOneOf, isText, isTextOrNull } from '@/lib/plainChecks';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** The Home box and the seven hints of the brief (H1 to H7), as the database names them. */
@@ -54,21 +53,55 @@ export interface MemberHints {
   hints: Partial<Record<HintKey, HintState>>;
 }
 
-/** What my_member_hints() answers. */
-const memberHintsSchema = z.object({
-  is_shown: z.boolean(),
-  is_staff: z.boolean(),
-  joined_on: z.string().nullable(),
-  today: z.string(),
-  hints: z.array(
-    z.object({
-      key: z.enum(hintKeys),
-      times_shown: z.number().int().min(0).max(3),
-      last_shown_on: z.string().nullable(),
-      is_closed: z.boolean(),
-    }),
-  ),
-});
+/** The most days a hint shows without an answer (the database counts no further). */
+const mostDaysShown = 3;
+
+/**
+ * Says whether a value is how many days a hint showed: a whole number from 0 to 3.
+ *
+ * @param value - the answer's times_shown
+ * @returns true when it fits
+ */
+function isDaysShown(value: unknown): value is number {
+  return Number.isInteger(value) && Number(value) >= 0 && Number(value) <= mostDaysShown;
+}
+
+/**
+ * Reads one tip of the answer. Read and other first pages ask for the tips, so the check stays
+ * free of zod (src/lib/plainChecks.ts says why, S1-E1-29).
+ *
+ * @param item - one item of the answer's "hints"
+ * @returns the tip's key and its state
+ * @throws Error when it has an unexpected shape
+ */
+function hintFrom(item: unknown): [HintKey, HintState] {
+  if (hasFields(item) && isOneOf(hintKeys, item.key)) {
+    const { key, times_shown: timesShown, last_shown_on: lastShownOn, is_closed: isClosed } = item;
+    if (isDaysShown(timesShown) && isTextOrNull(lastShownOn) && typeof isClosed === 'boolean') {
+      return [key, { timesShown, lastShownOn, isClosed }];
+    }
+  }
+  throw new Error('A tip has an unexpected shape.');
+}
+
+/**
+ * Reads my_member_hints()'s answer, so a change in the function fails here and not on a page.
+ *
+ * @param answer - what the database answered
+ * @returns the switch, the days and each tip's state
+ * @throws Error when it has an unexpected shape
+ */
+function memberHintsFrom(answer: unknown): MemberHints {
+  if (hasFields(answer) && Array.isArray(answer.hints)) {
+    const { is_shown: isShown, is_staff: isStaff, joined_on: joinedOn, today } = answer;
+    const hasSwitches = typeof isShown === 'boolean' && typeof isStaff === 'boolean';
+    if (hasSwitches && isTextOrNull(joinedOn) && isText(today)) {
+      const hints = Object.fromEntries(answer.hints.map(hintFrom));
+      return { isShown, isStaff, joinedOn, today, hints };
+    }
+  }
+  throw new Error('The tips have an unexpected shape.');
+}
 
 /**
  * Reads the signed-in member's tips.
@@ -81,24 +114,8 @@ export async function fetchMemberHints(client: AppSupabaseClient): Promise<Membe
   // Step 1: ask the database; it works out who is asking from the session.
   const { data, error } = await client.rpc('my_member_hints');
   if (error !== null) throw new Error(`Could not read the tips: ${error.message}`);
-  // Step 2: check the shape, so a change in the function fails here and not on a page.
-  const answer = memberHintsSchema.parse(data);
-  // Step 3: one entry per key, in the shape the pages use.
-  const hints: Partial<Record<HintKey, HintState>> = {};
-  for (const hint of answer.hints) {
-    hints[hint.key] = {
-      timesShown: hint.times_shown,
-      lastShownOn: hint.last_shown_on,
-      isClosed: hint.is_closed,
-    };
-  }
-  return {
-    isShown: answer.is_shown,
-    isStaff: answer.is_staff,
-    joinedOn: answer.joined_on,
-    today: answer.today,
-    hints,
-  };
+  // Step 2: check the shape and name the parts as the pages use them.
+  return memberHintsFrom(data);
 }
 
 /**

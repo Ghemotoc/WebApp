@@ -1,5 +1,5 @@
 -- Database test: the page about retelling The Wizard of Oz (S1-E11-101), with
--- the book's full title (S1-E11-109).
+-- the book's full title (S1-E11-109) and a link to the prompts (S1-E21-04).
 -- What it proves: the page waits for 1 January 2027 (S1-E11-111), passes Publish, is a campaign page in the plum
 -- theme and has every text in every language of the site; Prompt picks is off; and the page, its
 -- prompt and the guide on story structure name the book, never the film alone.
@@ -8,19 +8,21 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(12);
+select plan(14);
 
 /* ---------- 1. The page ---------- */
 
 create temporary table oz_page on commit drop as
-  select pages.id, pages.page_type, versions.content, versions.show_from, versions.status
+  select pages.id, pages.page_type, live.content, live.status,
+    (select min(versions.show_from) from public.landing_page_versions as versions
+     where versions.page_id = pages.id) as show_from
   from public.landing_pages as pages
-  join public.landing_page_versions as versions on versions.page_id = pages.id
+  cross join lateral public.landing_page_live_version(pages.id) as live
   where pages.slug = 'retell-the-wonderful-wizard-of-oz';
 
 select is((select row(page_type, status, show_from, content ->> 'theme')::text from oz_page),
   row('campaign', 'published', date '2027-01-01', 'plum')::text,
-  'the page is one published campaign version in plum that shows from 1 January 2027');
+  'the page is a published campaign page in plum that shows from 1 January 2027');
 select is((select public.landing_page_problems(page_type, content) from oz_page), '{}'::text[],
   'it passes Publish in the editor');
 select is((select array_agg(blocks.block ->> 'kind' order by blocks.place)
@@ -70,6 +72,18 @@ select is((select array[versions.content::text like '%The Wizard of Oz%',
              and versions.entry_key = 'story-structure-in-three-parts' and versions.status = 'published'
            order by versions.show_from desc, versions.published_at desc limit 1),
   array[false, true], 'the newest English guide on story structure has the full title everywhere');
+
+/* ---------- 4. The way on to the prompts (S1-E21-04) ---------- */
+
+select is((select array_agg(languages.code)
+           from oz_page, unnest(public.interface_language_codes()) as languages (code)
+           where not exists (
+             select 1 from jsonb_array_elements(content -> 'blocks') as blocks (block)
+             where regexp_count(blocks.block -> languages.code ->> 'body', '\]\(/prompts\)') = 1)), null,
+  'in every language one sentence leads to the prompts');
+select is((select count(*)::integer from oz_page, jsonb_array_elements(content -> 'blocks') as blocks (block)
+           where blocks.block -> 'en' ->> 'body' like '%(/guides/start/how-to-start-a-story)%(/prompts)%'), 1,
+  'after the link to the guide, which is still there');
 
 select * from finish();
 rollback;

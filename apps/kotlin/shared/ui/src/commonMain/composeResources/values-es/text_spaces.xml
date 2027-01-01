@@ -641,7 +641,7 @@
     <string name="spaces__storyClass__pick">Clase</string>
     <string name="spaces__storyClass__share">Compartir solo con esta clase</string>
     <!-- %1 = name -->
-    <string name="spaces__storyClass__sharedWith">Ahora solo %1$s puede leerla.</string>
+    <string name="spaces__storyClass__sharedWith">Ahora solo pueden leerla %1$s y nuestro equipo de moderación.</string>
     <string name="spaces__storyClass__sharedWithDeleted">Su clase se eliminó, así que los demás miembros no pueden leerla.</string>
     <string name="spaces__storyClass__makePublic">Hacerla pública</string>
     <string name="spaces__storyClass__saved">Guardado.</string>

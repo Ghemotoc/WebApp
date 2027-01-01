@@ -70,7 +70,7 @@
     "logOut": "Logg ut",
     "keepFailed": "Kunne ikke beholde kontoen. Prøv igjen om et minutt.",
     "kept": "Velkommen tilbake. Kontoen er åpen igjen.",
-    "unusedChoices": "Kontoen beholdes ikke selv om du laster ned en kopi av dataene nedenfor. Vil du beholde den, velger du Behold kontoen eller åpner en hvilken som helst annen side. Etter slettingen ligger fortellingene og deres Story Atlas i et privat arkiv i 5 år. En ny konto med samme e-postadresse kan hente dem tilbake fra Innstillinger.",
+    "unusedChoices": "Kontoen beholdes ikke selv om du laster ned en kopi av dataene nedenfor. Vil du beholde den, velger du Behold kontoen eller åpner en hvilken som helst annen side. Etter slettingen ligger fortellingene og deres Story Atlas i et arkiv i 5 år. Andre medlemmer kan ikke se det. En ny konto med samme e-postadresse kan hente dem tilbake fra Innstillinger.",
     "keeping": "Åpner kontoen igjen …",
     "title": "Stenges.",
     "lead": "Kontoen er stengt. Logg inn før {{date}} for å beholde den.",

@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Removal order",
-    "intro": "For competent authorities sending a removal order under Regulation (EU) 2021/784. It reaches the person on call at once; we act within one hour of receipt.",
+    "intro": "For competent authorities sending a removal order under Regulation (EU) 2021/784. It goes to our team at once. We act within one hour of receipt.",
     "authority": "Issuing authority",
     "orderReference": "The order’s reference",
     "orderText": "The order, or a summary of it",
@@ -56,7 +56,7 @@
     "emailed": "Receipt sent to {{email}}. A person will read the report and email our decision.",
     "noEmail": "A person will read the report. No email given, so we can’t write back.",
     "unsent": "Report saved, but the receipt didn’t send. Keep the reference above. To add something, email {{supportEmail}}.",
-    "orderBody": "Reference {{reference}}. Received: {{time}}. The person on call is alerted.",
+    "orderBody": "Reference {{reference}}. Received: {{time}}. Our team has been alerted.",
     "again": "Send another report",
     "home": "Back to {{productName}}"
   },

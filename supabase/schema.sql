@@ -790,7 +790,8 @@ CREATE TYPE "public"."notification_kind" AS ENUM (
     'profile_changed_by_staff',
     'series_new_book',
     'first_reader_invited',
-    'first_reader_answered'
+    'first_reader_answered',
+    'team_message'
 );
 
 
@@ -2094,6 +2095,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('moderator_mail_messages', 'kept', 0, 'a moderation record, purged a year after the thread was last updated (docs/retention.md)'),
     ('moderator_mail_threads', 'kept', 0, 'a moderation record, purged a year after it was last updated (docs/retention.md)'),
     ('notification_email_settings', 'delete', 1, null),
+    ('case_messages', 'delete', 1, null),
     ('notifications', 'delete', 1, null),
     ('parental_consents', 'delete', 1, null),
     ('picture_checks', 'own_step', 0, 'deleted unless a case or an authority''s order keeps the picture'),
@@ -5592,7 +5594,7 @@ COMMENT ON FUNCTION "public"."admin_case_account_links"("target_case_id" "uuid")
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_case_actions"("target_case_id" "uuid") RETURNS TABLE("action" "public"."moderation_action", "note" "text", "staff_handle" "text", "created_at" timestamp with time zone)
+CREATE OR REPLACE FUNCTION "public"."admin_case_actions"("target_case_id" "uuid") RETURNS TABLE("action" "public"."moderation_action", "note" "text", "staff_handle" "text", "created_at" timestamp with time zone, "sent_message" boolean)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -5601,7 +5603,7 @@ begin
     raise exception 'You can''t see this case.' using errcode = 'insufficient_privilege';
   end if;
   return query
-    select case_actions.action, case_actions.note, staff.handle, case_actions.created_at
+    select case_actions.action, case_actions.note, staff.handle, case_actions.created_at, case_actions.sent_message
     from public.case_actions
     join public.profiles as staff on staff.id = case_actions.user_id
     where case_actions.case_id = target_case_id
@@ -5613,7 +5615,7 @@ $$;
 ALTER FUNCTION "public"."admin_case_actions"("target_case_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_case_actions"("target_case_id" "uuid") IS 'The decisions of one case, for its page (S1-E10-03a).';
+COMMENT ON FUNCTION "public"."admin_case_actions"("target_case_id" "uuid") IS 'Staff who may see the case: its decisions, who took them and whether a message went to the person (S1-E10-03a, S1-E10-41).';
 
 
 
@@ -5956,6 +5958,8 @@ begin
   -- Step 3: the contacts, in the order of the list.
   return jsonb_build_object(
     'country_code', person_country,
+    -- S1-E10-41: the ready message is written in the person's own language.
+    'language', (select profiles.locale from public.profiles where profiles.id = target.user_id),
     'is_fallback', shown_country = 'ZZ',
     'contacts', coalesce((
       select jsonb_agg(jsonb_build_object('kind', safety_contacts.kind, 'label', safety_contacts.label,
@@ -7371,16 +7375,27 @@ CREATE OR REPLACE FUNCTION "public"."admin_data_request_export"("target_request_
     AS $$
 declare
   request public.data_requests := public.admin_data_request_copy_target(target_request_id);
+  tables jsonb;
 begin
   perform public.log_staff_action('data_request.copy_read', 'data_requests', request.id::text,
     request.user_id, null, null, null);
+  -- Step 2 (S1-E10-41): a parent's copy leaves a message from the team out, and so does a copy that
+  -- somebody without the safeguarding permission makes. What was left out is logged for that staff only.
+  tables := public.export_tables_of(request.user_id);
+  if request.goes_to_parent or not public.staff_may('safeguarding', 'act') then
+    if jsonb_array_length(tables -> 'case_messages') > 0 then
+      perform public.log_staff_action('data_request.message_left_out', 'data_requests', request.id::text,
+        request.user_id, case when request.goes_to_parent then 'goes_to_parent' else 'made_without_permission' end);
+    end if;
+    tables := public.export_without_team_messages(tables);
+  end if;
   return jsonb_build_object(
     'format', 'data-export/1',
     'made_at', now(),
     'user_id', request.user_id,
     'account', public.export_account_of(request.user_id),
     'library', public.export_library_of(request.user_id),
-    'tables', public.export_tables_of(request.user_id));
+    'tables', tables);
 end;
 $$;
 
@@ -7388,7 +7403,27 @@ $$;
 ALTER FUNCTION "public"."admin_data_request_export"("target_request_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_data_request_export"("target_request_id" "uuid") IS 'Staff read a data request''s person''s data, as my_data_export() gives it, logged (S1-E11-09).';
+COMMENT ON FUNCTION "public"."admin_data_request_export"("target_request_id" "uuid") IS 'Staff read a data request''s person''s data, as my_data_export() gives it, logged. A parent''s copy leaves out a message from the team (S1-E11-09, S1-E10-41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_data_request_left_out"("target_request_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select audit_log.reason from public.audit_log
+  where audit_log.action = 'data_request.message_left_out'
+    and audit_log.target_type = 'data_requests' and audit_log.target_id = target_request_id::text
+    and public.staff_may('data_requests', 'act') and public.staff_may('safeguarding', 'view')
+  order by audit_log.created_at desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."admin_data_request_left_out"("target_request_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_data_request_left_out"("target_request_id" "uuid") IS 'Staff with the safeguarding permission, on a data request: why a message from the team was left out of its copy (goes_to_parent, made_without_permission). Null for everybody else, and when nothing was left out (PRIVACY, 1 January 2027; S1-E10-41).';
 
 
 
@@ -7564,6 +7599,16 @@ begin
   -- Any other decision ends that suspension, so it can't outlive the question.
   if chosen_action <> 'ban' then
     perform public.end_ban_hold(target);
+  end if;
+  -- Step 4b (S1-E10-41): a kind message on a safeguarding case that ends without action. Saved first,
+  -- so the decision below tells the person about the message and not about a decision.
+  if chosen_action = 'no_action' and target.is_safeguarding and btrim(coalesce(message_to_person, '')) <> '' then
+    -- Never beside a record of a suspected abuse image: its own step decides when the person hears (S1-E10-18).
+    if exists (select 1 from public.abuse_image_evidence where abuse_image_evidence.case_id = target.id) then
+      raise exception 'This case sends no message here.' using errcode = 'check_violation',
+        hint = 'use_abuse_image_step';
+    end if;
+    perform public.save_case_message(target, message_to_person);
   end if;
   -- Step 5: the shared steps, with the statement of reasons.
   perform public.decide_case(target, chosen_action, note_text, message_to_person, suspension_days, true);
@@ -20600,6 +20645,8 @@ CREATE OR REPLACE FUNCTION "public"."audit_log_rows"("action_prefix" "text", "st
     and (target_user_id is null or log.target_user_id = target_user_id)
     and (from_date is null or log.created_at >= from_date::timestamptz)
     and (to_date is null or log.created_at < (to_date + 1)::timestamptz)
+    -- S1-E10-41: only safeguarding staff see that a person got a message, or what a copy left out.
+    and (log.action <> all (public.safeguarding_log_actions()) or public.staff_may('safeguarding', 'view'))
   order by log.created_at desc, log.id desc
   limit row_limit offset row_offset;
 $$;
@@ -31509,7 +31556,7 @@ CREATE OR REPLACE FUNCTION "public"."cms_link_problems"("markdown" "text", "mark
         and versions.entry_key = substring(links.address from '^/guides/[a-z0-9-]+/([a-z0-9-]+)')
     )
     -- Otherwise the path must start with one of the app's public addresses.
-    else links.address !~ '^/(help|guides(/[a-z0-9-]+)?|legal(/[a-z-]+)?|discover|hub|forums(/[a-z0-9-]+)?|sign-up|sign-in|contact|report|write|settings|moderator-mail|my-reports|s/[a-z0-9-]+|u/[A-Za-z0-9._-]+)?/?(#[a-z0-9-]+)?$'
+    else links.address !~ '^/(help|guides(/[a-z0-9-]+)?|legal(/[a-z-]+)?|discover|hub|forums(/[a-z0-9-]+)?|sign-up|sign-in|contact|report|write|prompts|settings|moderator-mail|my-reports|s/[a-z0-9-]+|u/[A-Za-z0-9._-]+)?/?(#[a-z0-9-]+)?$'
   end;
 $_$;
 
@@ -34649,6 +34696,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('appeals', true, null),
     ('blocks', true, null),
     ('canva_connections', false, 'holds the keys to the person''s own Canva account, which must never leave the server'),
+    ('case_messages', true, null),
     ('certificates', true, null),
     ('chapter_embeds', true, null),
     ('chapter_likes', true, null),
@@ -35116,8 +35164,10 @@ declare
   case_ground record;
 begin
   -- Step 1: the decision row.
-  insert into public.case_actions (case_id, user_id, action, note)
-  values (target.id, (select auth.uid()), chosen_action, btrim(note_text));
+  insert into public.case_actions (case_id, user_id, action, note, sent_message)
+  values (target.id, (select auth.uid()), chosen_action, btrim(note_text),
+    -- S1-E10-41: that a message went, never its words.
+    exists (select 1 from public.case_messages where case_messages.case_id = target.id));
   -- Step 2: carry the action out (S1-E10-06, S1-E10-08, QA-9). A sanction from a case gets no
   -- statement of its own: the case's statement covers it.
   if chosen_action in ('warn', 'suspend', 'ban') then
@@ -36086,6 +36136,32 @@ COMMENT ON FUNCTION "public"."delete_my_story"("story_slug" "text") IS 'Soft-del
 
 
 
+CREATE OR REPLACE FUNCTION "public"."delete_my_team_message"("target_notification_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  deleted_case_id uuid;
+begin
+  -- Step 1: the notification, only the person's own.
+  delete from public.notifications
+  where notifications.id = target_notification_id and notifications.kind = 'team_message'
+    and notifications.user_id = (select auth.uid())
+  returning notifications.case_id into deleted_case_id;
+  -- Step 2: the words, for good.
+  delete from public.case_messages
+  where case_messages.case_id = deleted_case_id and case_messages.user_id = (select auth.uid());
+end;
+$$;
+
+
+ALTER FUNCTION "public"."delete_my_team_message"("target_notification_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."delete_my_team_message"("target_notification_id" "uuid") IS 'The signed-in person deletes a message from the team, words and notification. Nothing happens for somebody else''s (S1-E10-41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."delete_plan_act"("story_slug" "text", "act_id" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -36702,7 +36778,7 @@ CREATE OR REPLACE FUNCTION "public"."email_delivery_for"("target_user_id" "uuid"
     SET "search_path" TO ''
     AS $$
   select case
-    when kind in ('moderation_decision', 'login_method_added', 'login_method_removed', 'class_archived',
+    when kind in ('moderation_decision', 'team_message', 'login_method_added', 'login_method_removed', 'class_archived',
                   'data_request_confirm', 'data_request_extended', 'data_request_copy_ready',
                   'picture_opened_by_staff', 'waitlist_admitted',
                   'account_unused_month', 'account_unused_week',
@@ -38146,6 +38222,25 @@ ALTER FUNCTION "public"."export_without_left_out"("document" "jsonb", "target_us
 
 
 COMMENT ON FUNCTION "public"."export_without_left_out"("document" "jsonb", "target_user_id" "uuid") IS 'Internal: the data file without the items that are illegal to share (S1-E13-10).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."export_without_team_messages"("tables" "jsonb") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select (tables - 'case_messages') || jsonb_build_object(
+    'notifications', coalesce((
+      select jsonb_agg(listed.entry order by listed.position)
+      from jsonb_array_elements(tables -> 'notifications') with ordinality as listed(entry, position)
+      where listed.entry ->> 'kind' is distinct from 'team_message'), '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."export_without_team_messages"("tables" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."export_without_team_messages"("tables" "jsonb") IS 'Internal: the tables of a data copy without the messages from the team and their notifications. The whole group goes, because an empty one would say that there was no message (S1-E10-41).';
 
 
 
@@ -55367,6 +55462,26 @@ COMMENT ON FUNCTION "public"."my_teacher_check"() IS 'The signed-in person''s Te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_team_message"("target_notification_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('words', case_messages.words, 'sent_at', case_messages.created_at)
+  from public.notifications
+  join public.case_messages on case_messages.case_id = notifications.case_id
+    and case_messages.user_id = notifications.user_id
+  where notifications.id = target_notification_id and notifications.kind = 'team_message'
+    and notifications.user_id = (select auth.uid());
+$$;
+
+
+ALTER FUNCTION "public"."my_team_message"("target_notification_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_team_message"("target_notification_id" "uuid") IS 'The signed-in person''s own message from the team, by its notification, or null once it is gone (S1-E10-41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_unread_notification_count"() RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -56763,6 +56878,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_category"("kind" "public"."not
     when 'new_chapter' then 'stories'
     when 'new_follower' then 'follows'
     when 'moderation_decision' then 'staff'
+    when 'team_message' then 'staff'
     when 'report_outcome' then 'staff'
     when 'appeal_decided' then 'staff'
     when 'moderator_mail_reply' then 'staff'
@@ -57163,7 +57279,7 @@ begin
     (about ->> 'story_revision_id')::uuid, (about ->> 'data_request_id')::uuid,
     (about ->> 'landing_page_id')::uuid, (about ->> 'live_session_id')::uuid,
     (about ->> 'forum_thread_id')::uuid, (about ->> 'first_reader_item_id')::uuid, notify.group_key,
-    notification_kind in ('moderation_decision', 'appeal_decided', 'customisation_change_requested',
+    notification_kind in ('moderation_decision', 'team_message', 'appeal_decided', 'customisation_change_requested',
                           'story_changed_by_staff', 'data_request_confirm',
                           'data_request_extended', 'data_request_copy_ready', 'picture_opened_by_staff'));
 end;
@@ -57184,15 +57300,21 @@ CREATE OR REPLACE FUNCTION "public"."notify_case_decided"() RETURNS "trigger"
 declare
   reporter_id uuid;
   statement_id uuid;
+  has_message boolean;
 begin
   if new.status = 'decided' and old.status is distinct from 'decided' then
+    -- Step 0 (S1-E10-41): a message from the team takes the place of the notice about a decision.
+    has_message := exists (select 1 from public.case_messages where case_messages.case_id = new.id);
+    if has_message then
+      perform public.notify(new.user_id, 'team_message', null, jsonb_build_object('case_id', new.id));
+    end if;
     -- Step 1: the owner, with the newest statement stored with the case. A removal order that
     -- forbids telling the uploader (TCO art. 11(3); S1-E10-09) leaves them with no statement and
     -- no notification. A picture removed as a sexual image of a minor tells them later: the notice
     -- waits for the police report (abuse_image_notices, S1-E10-18).
     select statements_of_reasons.id into statement_id from public.statements_of_reasons
     where statements_of_reasons.case_id = new.id order by statements_of_reasons.issued_at desc limit 1;
-    if not (new.source = 'authority_order' and new.decision <> 'no_action' and statement_id is null)
+    if not has_message and not (new.source = 'authority_order' and new.decision <> 'no_action' and statement_id is null)
        and not exists (select 1 from public.abuse_image_notices
                        where abuse_image_notices.case_id = new.id and abuse_image_notices.picture_message is not null) then
       perform public.notify(new.user_id, 'moderation_decision', null,
@@ -62185,6 +62307,32 @@ ALTER FUNCTION "public"."purge_old_call_log"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_old_call_log"() IS 'Deletes call log rows older than call_log_keep_days (30); run nightly by pg_cron (LOGS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_old_case_messages"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed integer;
+begin
+  -- Step 1: the notifications, which would open nothing any more.
+  delete from public.notifications using public.case_messages
+  where notifications.kind = 'team_message' and notifications.case_id = case_messages.case_id
+    and case_messages.created_at < now() - interval '90 days';
+  -- Step 2: the words.
+  delete from public.case_messages where case_messages.created_at < now() - interval '90 days';
+  get diagnostics removed = row_count;
+  return removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_case_messages"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_case_messages"() IS 'Internal, nightly (pg_cron): deletes the messages from the team that are older than 90 days, with their notifications (PRIVACY, 1 January 2027; S1-E10-41).';
 
 
 
@@ -70325,6 +70473,21 @@ $$;
 ALTER FUNCTION "public"."safeguarding_evidence_target"("evidence_id" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."safeguarding_log_actions"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array['case.message_sent', 'data_request.message_left_out'];
+$$;
+
+
+ALTER FUNCTION "public"."safeguarding_log_actions"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."safeguarding_log_actions"() IS 'The actions in the staff log that only staff with the safeguarding permission see, because they tell about one person''s safety (PRIVACY, 1 January 2027; S1-E10-41).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."safety_contacts" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "country_code" "text" NOT NULL,
@@ -70575,6 +70738,28 @@ ALTER FUNCTION "public"."save_canva_connection"("access_ciphertext" "text", "ref
 
 
 COMMENT ON FUNCTION "public"."save_canva_connection"("access_ciphertext" "text", "refresh_ciphertext" "text", "access_expires" timestamp with time zone) IS 'Stores the caller''s encrypted Canva tokens; called by /api/canva (S1-E3-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."save_case_message"("target" "public"."cases", "message_words" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: the safeguarding permission to act, more than seeing the case.
+  perform public.require_safeguarding();
+  -- Step 2: the words, in this one place.
+  insert into public.case_messages (user_id, case_id, words) values (target.user_id, target.id, btrim(message_words));
+  -- Step 3: the staff log says that a message went, and holds no word of it.
+  perform public.log_staff_action('case.message_sent', 'cases', target.id::text, target.user_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_case_message"("target" "public"."cases", "message_words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_case_message"("target" "public"."cases", "message_words" "text") IS 'Internal: saves the message of a safeguarding case and logs that it went, without its words. Refuses staff without the safeguarding permission (S1-E10-41).';
 
 
 
@@ -91260,6 +91445,7 @@ CREATE TABLE IF NOT EXISTS "public"."case_actions" (
     "action" "public"."moderation_action" NOT NULL,
     "note" "text" NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "sent_message" boolean DEFAULT false NOT NULL,
     CONSTRAINT "case_actions_note_is_written" CHECK ((("btrim"("note") <> ''::"text") AND ("char_length"("note") <= 4000)))
 );
 
@@ -91269,6 +91455,27 @@ ALTER TABLE "public"."case_actions" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."case_actions" IS 'kind: staff
 Decisions on cases: the action and the required note, by which staff member; append-only (S1-E10-03a).';
+
+
+
+COMMENT ON COLUMN "public"."case_actions"."sent_message" IS 'Whether the person got a message with this decision, never its words (S1-E10-41).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."case_messages" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "case_id" "uuid" NOT NULL,
+    "words" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "case_messages_words_check" CHECK ((("char_length"("btrim"("words")) >= 1) AND ("char_length"("btrim"("words")) <= 4000)))
+);
+
+
+ALTER TABLE "public"."case_messages" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."case_messages" IS 'kind: user_action; the words of a message from the team to a person, for 90 days (S1-E10-41). user_id is the person who gets it. The person reads them through my_team_message(), nobody else.';
 
 
 
@@ -95610,6 +95817,16 @@ ALTER TABLE ONLY "public"."case_kept_texts"
 
 
 
+ALTER TABLE ONLY "public"."case_messages"
+    ADD CONSTRAINT "case_messages_case_id_key" UNIQUE ("case_id");
+
+
+
+ALTER TABLE ONLY "public"."case_messages"
+    ADD CONSTRAINT "case_messages_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."cases"
     ADD CONSTRAINT "cases_pkey" PRIMARY KEY ("id");
 
@@ -97535,6 +97752,14 @@ CREATE INDEX "case_actions_case_id_idx" ON "public"."case_actions" USING "btree"
 
 
 CREATE INDEX "case_kept_texts_user_id_idx" ON "public"."case_kept_texts" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "case_messages_created_at_idx" ON "public"."case_messages" USING "btree" ("created_at");
+
+
+
+CREATE INDEX "case_messages_user_id_idx" ON "public"."case_messages" USING "btree" ("user_id");
 
 
 
@@ -101117,6 +101342,16 @@ ALTER TABLE ONLY "public"."case_kept_texts"
 
 
 
+ALTER TABLE ONLY "public"."case_messages"
+    ADD CONSTRAINT "case_messages_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."case_messages"
+    ADD CONSTRAINT "case_messages_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."cases"
     ADD CONSTRAINT "cases_ban_asked_by_user_id_fkey" FOREIGN KEY ("ban_asked_by_user_id") REFERENCES "public"."profiles"("id");
 
@@ -103595,11 +103830,11 @@ ALTER TABLE "public"."assignment_reminders" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."audit_log" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "audit_log_select_admin" ON "public"."audit_log" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('audit_log'::"text", 'view'::"text") AS "staff_may"));
+CREATE POLICY "audit_log_select_admin" ON "public"."audit_log" FOR SELECT TO "authenticated" USING ((( SELECT "public"."staff_may"('audit_log'::"text", 'view'::"text") AS "staff_may") AND (("action" <> ALL ("public"."safeguarding_log_actions"())) OR ( SELECT "public"."staff_may"('safeguarding'::"text", 'view'::"text") AS "staff_may"))));
 
 
 
-COMMENT ON POLICY "audit_log_select_admin" ON "public"."audit_log" IS 'Allows owner and admin, in a staff session, to read the audit log; nobody else (architecture 1.8.3).';
+COMMENT ON POLICY "audit_log_select_admin" ON "public"."audit_log" IS 'Allows owner and admin, in a staff session, to read the audit log; nobody else (architecture 1.8.3). Rows about one person''s safety need the safeguarding permission too (S1-E10-41).';
 
 
 
@@ -103706,6 +103941,17 @@ CREATE POLICY "case_kept_texts_no_client" ON "public"."case_kept_texts" FOR SELE
 
 
 COMMENT ON POLICY "case_kept_texts_no_client" ON "public"."case_kept_texts" IS 'Allows nobody: every look goes through a function that checks who may see the case (S1-E10-40).';
+
+
+
+ALTER TABLE "public"."case_messages" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "case_messages_no_client" ON "public"."case_messages" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "case_messages_no_client" ON "public"."case_messages" IS 'Nobody reads the table itself: the person reads their message through my_team_message() (S1-E10-41).';
 
 
 
@@ -106958,6 +107204,11 @@ REVOKE ALL ON FUNCTION "public"."admin_data_request_copy_target"("target_request
 
 REVOKE ALL ON FUNCTION "public"."admin_data_request_export"("target_request_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_data_request_export"("target_request_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_data_request_left_out"("target_request_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_data_request_left_out"("target_request_id" "uuid") TO "authenticated";
 
 
 
@@ -110846,6 +111097,11 @@ GRANT ALL ON FUNCTION "public"."delete_my_story"("story_slug" "text") TO "authen
 
 
 
+REVOKE ALL ON FUNCTION "public"."delete_my_team_message"("target_notification_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."delete_my_team_message"("target_notification_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."delete_plan_act"("story_slug" "text", "act_id" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."delete_plan_act"("story_slug" "text", "act_id" "text") TO "authenticated";
 
@@ -111150,6 +111406,10 @@ GRANT ALL ON FUNCTION "public"."export_upload_allowed"("object_name" "text") TO 
 
 
 REVOKE ALL ON FUNCTION "public"."export_without_left_out"("document" "jsonb", "target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."export_without_team_messages"("tables" "jsonb") FROM PUBLIC;
 
 
 
@@ -113603,6 +113863,11 @@ GRANT ALL ON FUNCTION "public"."my_teacher_check"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_team_message"("target_notification_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_team_message"("target_notification_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_unread_notification_count"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_unread_notification_count"() TO "authenticated";
 
@@ -114544,6 +114809,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_audit_log"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."purge_old_call_log"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_old_case_messages"() FROM PUBLIC;
 
 
 
@@ -115673,6 +115942,10 @@ REVOKE ALL ON FUNCTION "public"."save_book_details"("book_id" "uuid", "item_kind
 
 REVOKE ALL ON FUNCTION "public"."save_canva_connection"("access_ciphertext" "text", "refresh_ciphertext" "text", "access_expires" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_canva_connection"("access_ciphertext" "text", "refresh_ciphertext" "text", "access_expires" timestamp with time zone) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_case_message"("target" "public"."cases", "message_words" "text") FROM PUBLIC;
 
 
 
@@ -118350,6 +118623,15 @@ GRANT SELECT ON TABLE "public"."case_account_links" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."case_actions" TO "service_role";
 GRANT SELECT ON TABLE "public"."case_actions" TO "authenticated";
+
+
+
+GRANT SELECT("sent_message") ON TABLE "public"."case_actions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."case_messages" TO "service_role";
+GRANT SELECT ON TABLE "public"."case_messages" TO "authenticated";
 
 
 

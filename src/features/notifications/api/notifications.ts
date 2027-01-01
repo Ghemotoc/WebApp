@@ -20,6 +20,7 @@ export type NotificationKind =
   | 'comment_reactions'
   | 'new_follower'
   | 'moderation_decision'
+  | 'team_message'
   | 'report_outcome'
   | 'appeal_decided'
   | 'moderator_mail_reply'

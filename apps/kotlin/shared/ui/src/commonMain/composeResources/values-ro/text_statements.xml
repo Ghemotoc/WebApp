@@ -99,6 +99,8 @@
     <string name="statements__reports__explain__removed">Încălca regulile noastre sau legea, deci am eliminat-o.</string>
     <string name="statements__reports__explain__acted">Am luat măsuri.</string>
     <string name="statements__reports__explain__no_action">Verificat: nu încalcă regulile sau legea, deci rămâne.</string>
+    <!-- %1 = reference -->
+    <string name="statements__reports__appeal">Nu ești de acord? &lt;contact&gt;Scrie moderatorilor&lt;/contact&gt; în cel mult șase luni și menționează %1$s.</string>
     <string name="statements__reports__unknownItem">Ceva ce ai raportat</string>
     <string name="statements__reports__reasons__illegal_content">Conținut ilegal</string>
     <string name="statements__reports__reasons__harassment">Hărțuire</string>

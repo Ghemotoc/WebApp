@@ -103,6 +103,7 @@
       "acted": "Vi har åtgärdat det.",
       "no_action": "Kontrollerat: det bryter inte mot några regler eller någon lag, så det ligger kvar."
     },
+    "appeal": "Håller du inte med? <contact>Skriv till moderatorerna</contact> inom sex månader och ange {{reference}}.",
     "unknownItem": "Något du har anmält",
     "reasons": {
       "illegal_content": "Olagligt innehåll",

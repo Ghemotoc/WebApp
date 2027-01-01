@@ -103,6 +103,7 @@
       "acted": "Tomamos uma medida.",
       "no_action": "Verificado: não viola nenhuma regra nem lei, por isso continua no ar."
     },
+    "appeal": "Não concorda? <contact>Escreva à equipe de moderação</contact> em até seis meses e informe {{reference}}.",
     "unknownItem": "Algo que você denunciou",
     "reasons": {
       "illegal_content": "Conteúdo ilegal",

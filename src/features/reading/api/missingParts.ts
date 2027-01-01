@@ -6,8 +6,7 @@
  * Who calls it: useMissingParts. What it calls: story_missing_parts(), which answers only for a
  * story the caller may open, with the same checks as the story page.
  */
-import { z } from 'zod';
-
+import { hasFields, isText } from '@/lib/plainChecks';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** One missing part: the position of the chapter it follows (0 = before the first) and its title. */
@@ -16,10 +15,22 @@ export interface MissingPart {
   title: string;
 }
 
-/** The database's answer: a list of {after_position, title}, in the work's order. */
-const missingPartsSchema = z.array(
-  z.object({ after_position: z.number().int().min(0), title: z.string() }),
-);
+/**
+ * Reads one item of the database's answer, {after_position, title}. Every story page asks for the
+ * parts, so the check stays free of zod (src/lib/plainChecks.ts says why, S1-E1-29).
+ *
+ * @param item - one item of the list
+ * @returns the part in the app's own names
+ * @throws Error when it has an unexpected shape
+ */
+function missingPartFrom(item: unknown): MissingPart {
+  if (hasFields(item) && isText(item.title)) {
+    const { after_position: afterPosition, title } = item;
+    const isPosition = typeof afterPosition === 'number' && Number.isInteger(afterPosition);
+    if (isPosition && afterPosition >= 0) return { afterPosition, title };
+  }
+  throw new Error('A missing part has an unexpected shape.');
+}
 
 /**
  * Reads a story's missing parts.
@@ -35,8 +46,8 @@ export async function fetchMissingParts(
 ): Promise<MissingPart[]> {
   const { data, error } = await client.rpc('story_missing_parts', { story_slug: slug });
   if (error !== null) throw new Error(`Could not read the missing parts: ${error.message}`);
-  // Step 1: check the shape, then turn the database's names into the app's.
-  return missingPartsSchema
-    .parse(data)
-    .map((part) => ({ afterPosition: part.after_position, title: part.title }));
+  // The list in the work's order, each part checked and turned into the app's names.
+  const answer: unknown = data;
+  if (!Array.isArray(answer)) throw new Error('The missing parts have an unexpected shape.');
+  return answer.map(missingPartFrom);
 }

@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Archived stories</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">A closed account with this email has stories in the archive until %1$s. Enter its details to bring them back as private drafts.</string>
+    <string name="storyArchive__intro">A closed account with this email has stories in the archive until %1$s. Enter its details to bring them back as drafts. Other members can't see a draft.</string>
     <string name="storyArchive__pictures">Pictures aren’t archived: add covers and character pictures again.</string>
     <string name="storyArchive__birthYear">Year of birth</string>
     <string name="storyArchive__birthYearHint">The year given when that account was made.</string>
@@ -21,9 +21,9 @@
     <string name="storyArchive__nameMissing">Enter a pen name, a username or a story’s title.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s story is back as a private draft.</item>
-        <item quantity="few">%1$s stories are back as private drafts.</item>
-        <item quantity="other">%1$s stories are back as private drafts.</item>
+        <item quantity="one">%1$s story is back as a draft.</item>
+        <item quantity="few">%1$s stories are back as drafts.</item>
+        <item quantity="other">%1$s stories are back as drafts.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

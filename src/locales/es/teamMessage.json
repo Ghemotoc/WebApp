@@ -1,0 +1,21 @@
+{
+  "heading": "Mensaje del equipo",
+  "sent": "Enviado el {{date}}",
+  "kept": "Borramos este mensaje después de 90 días. Puedes borrarlo antes.",
+  "delete": "Borrar el mensaje",
+  "question": "¿Borrar este mensaje? No lo podrás recuperar.",
+  "confirm": "Borrar",
+  "keep": "Conservarlo",
+  "deleteFailed": "No se pudo borrar el mensaje. Inténtalo de nuevo.",
+  "loadFailed": "No se pudo cargar el mensaje. Recarga la página para intentarlo de nuevo.",
+  "gone": "Este mensaje ya no está aquí.",
+  "ready": {
+    "worried": "Leímos lo que escribiste y nos preocupas.",
+    "nothingWrong": "No hiciste nada malo.",
+    "emergency": "Si crees que hoy podrías hacerte daño, llama ahora al {{emergencyNumber}}.",
+    "emergencyUnknown": "Si crees que hoy podrías hacerte daño, llama al número de emergencias del lugar donde estás.",
+    "helpline": "Si quieres hablar con alguien, llama a {{helplineName}}: {{helplineNumber}}.",
+    "directory": "Aquí puedes encontrar a alguien con quien hablar: {{directoryLink}}.",
+    "trustedAdult": "Si hay una persona adulta en quien confías, enséñale este mensaje."
+  }
+}

@@ -60,6 +60,28 @@ export async function fetchDataRequestExport(
   return data as unknown as DataExportDocument;
 }
 
+/** Why a message from the team isn't in a copy (S1-E10-41). */
+export type LeftOutReason = 'goes_to_parent' | 'made_without_permission';
+
+/**
+ * Asks whether the request's copy leaves out a message from the team, and why (story S1-E10-41). The
+ * database answers staff with the safeguarding permission only; everybody else gets null.
+ *
+ * @param requestId - the request
+ * @returns the reason, or null
+ * Errors: throws DataRequestError('unreachable') when the database can't be reached.
+ */
+export async function fetchLeftOutReason(
+  client: AppSupabaseClient,
+  requestId: string,
+): Promise<LeftOutReason | null> {
+  const { data, error } = await client.rpc('admin_data_request_left_out', {
+    target_request_id: requestId,
+  });
+  if (error !== null) throw dataRequestErrorFrom(error);
+  return data === 'goes_to_parent' || data === 'made_without_permission' ? data : null;
+}
+
 /**
  * Opens one export per file, each under a random name, owned by the person.
  *

@@ -136,6 +136,7 @@
     <string name="notifications__what__assignmentDue">“%1$s” is due within a day.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">we changed the %1$s on this account.</string>
+    <string name="notifications__what__teamMessage">You have a message from the team.</string>
     <!-- %1 = where -->
     <plurals name="notifications__what__newChapter">
         <item quantity="one">published %1$s.</item>
@@ -276,6 +277,7 @@
     <string name="notifications__actions__startExploring">Start exploring</string>
     <string name="notifications__actions__openThread">Open the thread</string>
     <string name="notifications__actions__openSettings">Open Settings</string>
+    <string name="notifications__actions__openMessage">Open the message</string>
     <string name="notifications__unread">Unread</string>
     <string name="notifications__empty__body">Nothing new. Story, reply and follow notifications show here.</string>
     <string name="notifications__decisionsCard__heading">Decisions about posts</string>

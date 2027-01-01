@@ -74,7 +74,8 @@ function ForumsHeader({ entries }: { entries: ForumEntry[] | null }) {
       )}
       {/* SEO-FIX-4: the tab's title, as the server writes it for /forums. */}
       <title>{searchTitle}</title>
-      <h1 className="m-0 type-display">{t('title')}</h1>
+      {/* One step smaller on the smallest phones, where the Swedish word is wider than the screen. */}
+      <h1 className="m-0 type-display max-[340px]:type-title">{t('title')}</h1>
       <p className="m-0 type-lead">{t('intro')}</p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <NewThreadLink />

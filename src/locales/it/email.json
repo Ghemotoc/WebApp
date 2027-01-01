@@ -113,7 +113,7 @@
     "waitlistSignIn": "Accedi per cominciare: {{link}}",
     "accountUnusedNudge": "Da molto tempo nessuno accede a questo account {{productName}}. Per tenerlo, accedi. Gli account inutilizzati per 5 anni vengono chiusi e poi eliminati, con storie, commenti e post.",
     "accountUnusedMonth": "Da 5 anni nessuno accede a questo account {{productName}}, quindi si chiude tra 30 giorni. Per tenerlo, accedi prima di quel giorno. Il giorno della chiusura inviamo per email un link per scaricare le storie e gli altri dati; funziona per 14 giorni e bisogna accedere.",
-    "accountUnusedClosed": "Oggi abbiamo chiuso questo account {{productName}}: nessuno ha fatto l’accesso per 5 anni. Per 14 giorni puoi accedere e scaricare le storie e gli altri dati. Scaricare non basta a tenere l’account; dopo 14 giorni viene eliminato definitivamente. Per tenerlo, accedi e apri un’altra pagina qualsiasi, o scegli Tieni l’account. Se viene eliminato, le storie e il loro Story Atlas restano in un archivio privato per 5 anni: apri un nuovo account con questa email e recuperale dalle Impostazioni.",
+    "accountUnusedClosed": "Oggi abbiamo chiuso questo account {{productName}}: nessuno ha fatto l’accesso per 5 anni. Per 14 giorni puoi accedere e scaricare le storie e gli altri dati. Scaricare non basta a tenere l’account; dopo 14 giorni viene eliminato definitivamente. Per tenerlo, accedi e apri un’altra pagina qualsiasi, o scegli Tieni l’account. Se viene eliminato, le storie e il loro Story Atlas restano in un archivio per 5 anni. Gli altri membri non possono vederlo. Un nuovo account con questa email può recuperarli dalle Impostazioni.",
     "subjectAccountUnusedNudge": "L’account {{productName}} non viene usato da un po’",
     "subjectAccountUnusedMonth": "L’account {{productName}} si chiude tra 30 giorni",
     "subjectAccountUnusedClosed": "L’account {{productName}} è chiuso: scarica i dati entro 14 giorni",
@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Questo account è stato chiuso per le regole sull’età. I suoi contenuti restano conservati per {{days}} giorni. Questo periodo finisce il {{date}}.",
     "accountDeletionWaitsFully": "C’è un reclamo in corso contro la chiusura dell’account. Non viene eliminato niente prima della decisione.",
     "accountDeletionKeptUntil": "Che cosa conserviamo: l’espulsione e una forma illeggibile dell’indirizzo email. Li conserviamo fino al {{date}}. Servono a impedire che una persona espulsa si iscriva di nuovo.",
-    "accountDeletionBanToo": "L’espulsione e la forma illeggibile dell’indirizzo email vengono eliminate lo stesso giorno."
+    "accountDeletionBanToo": "L’espulsione e la forma illeggibile dell’indirizzo email vengono eliminate lo stesso giorno.",
+    "subjectTeamMessage": "Hai un messaggio dal team",
+    "teamMessage": "Hai un messaggio dal team. Apri le notifiche per leggerlo."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} Le chiede il consenso per avere un account su {{productName}}",
@@ -217,7 +219,7 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Richiesta ricevuta [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Grazie per averci scritto. La richiesta è la n. {{number}}: “{{subject}}”.\n\nUna persona legge ogni richiesta. Di solito rispondiamo entro un giorno lavorativo, sempre entro un mese.\n\nPer aggiungere qualcosa, rispondi e lascia [#{{number}}] nell’oggetto.",
+    "acknowledgementBody": "Grazie per averci scritto. La richiesta è la n. {{number}}: “{{subject}}”.\n\nUna persona legge ogni richiesta. Rispondiamo entro un mese, di solito molto prima.\n\nPer aggiungere qualcosa, rispondi e lascia [#{{number}}] nell’oggetto.",
     "acknowledgementInApp": "Puoi anche leggerla e rispondere in Richieste di assistenza: {{link}}",
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Rispondi a questa email e lascia [#{{number}}] nell’oggetto.",
@@ -263,7 +265,7 @@
   "noticeReceived": {
     "subject": "Abbiamo ricevuto la tua segnalazione ({{reference}}) · {{productName}}",
     "notice": "Grazie per la segnalazione.\n\nIl tuo numero di riferimento è {{reference}}. L’abbiamo ricevuta il {{time}} (ora della Romania).\n\nUna persona del nostro team di moderazione controlla ogni segnalazione. Ti scriveremo di nuovo per comunicarti la nostra decisione.",
-    "order": "Confermiamo di aver ricevuto il vostro ordine di rimozione.\n\nIl nostro riferimento: {{reference}}\nData e ora di ricezione: {{time}} (ora della Romania)\n\nL’ordine è stato trasmesso alla persona reperibile. Diamo seguito agli ordini di rimozione entro un’ora dalla ricezione, come prevede il regolamento (UE) 2021/784, e vi confermeremo che cosa abbiamo fatto."
+    "order": "Confermiamo di aver ricevuto il vostro ordine di rimozione.\n\nIl nostro riferimento: {{reference}}\nData e ora di ricezione: {{time}} (ora della Romania)\n\nL’ordine è stato trasmesso al nostro team. Diamo seguito agli ordini di rimozione entro un’ora dalla ricezione, come prevede il regolamento (UE) 2021/784, e vi confermeremo che cosa abbiamo fatto."
   },
   "noticeDecision": {
     "subject": "La nostra decisione sulla tua segnalazione ({{reference}}) · {{productName}}",

@@ -136,6 +136,7 @@
     <string name="notifications__what__assignmentDue">„%1$s” are termen în mai puțin de o zi.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">am schimbat %1$s contului.</string>
+    <string name="notifications__what__teamMessage">Ai un mesaj de la echipă.</string>
     <!-- %1 = where -->
     <plurals name="notifications__what__newChapter">
         <item quantity="one">a publicat %1$s.</item>
@@ -276,6 +277,7 @@
     <string name="notifications__actions__startExploring">Începe să explorezi</string>
     <string name="notifications__actions__openThread">Deschide discuția</string>
     <string name="notifications__actions__openSettings">Deschide Setările</string>
+    <string name="notifications__actions__openMessage">Deschide mesajul</string>
     <string name="notifications__unread">Necitită</string>
     <string name="notifications__empty__body">Nimic nou. Notificările despre povești, răspunsuri și urmăriri apar aici.</string>
     <string name="notifications__decisionsCard__heading">Decizii despre postări</string>

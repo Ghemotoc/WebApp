@@ -114,7 +114,7 @@
     "waitlistSignIn": "Log in to start: {{link}}",
     "accountUnusedNudge": "Nobody has logged in to this {{productName}} account for a long while. To keep it, log in. Accounts unused for 5 years close and are then deleted, with their stories, comments and posts.",
     "accountUnusedMonth": "Nobody has logged in to this {{productName}} account for 5 years, so it closes in 30 days. To keep it, log in before then. On closing day we email a download link for the stories and other data; it works for 14 days and needs a log-in.",
-    "accountUnusedClosed": "We closed this {{productName}} account today: nobody logged in for 5 years. For 14 days you can log in and download the stories and other data. Downloading doesn’t keep the account; after 14 days it’s deleted for good. To keep it, log in and open any other page, or choose Keep the account. If deleted, the stories and their Story Atlas stay in a private archive for 5 years: open a new account with this email and restore them from Settings.",
+    "accountUnusedClosed": "We closed this {{productName}} account today: nobody logged in for 5 years. For 14 days you can log in and download the stories and other data. Downloading doesn’t keep the account; after 14 days it’s deleted for good. To keep it, log in and open any other page, or choose Keep the account. If deleted, the stories and their Story Atlas stay in an archive for 5 years. Other members can't see it. A new account with this email can restore them from Settings.",
     "subjectAccountUnusedNudge": "The {{productName}} account hasn’t been used for a while",
     "subjectAccountUnusedMonth": "The {{productName}} account closes in 30 days",
     "subjectAccountUnusedClosed": "The {{productName}} account is closed: download the data within 14 days",
@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "This account was closed because of the age rules. Its content is kept for {{days}} days. That time ends on {{date}}.",
     "accountDeletionWaitsFully": "There is an open appeal against the closing of the account. Nothing is deleted until it is decided.",
     "accountDeletionKeptUntil": "What we keep: the ban and a scrambled form of the email address. We keep them until {{date}}. They keep a banned person from joining again.",
-    "accountDeletionBanToo": "The ban and the scrambled form of the email address are deleted on the same day."
+    "accountDeletionBanToo": "The ban and the scrambled form of the email address are deleted on the same day.",
+    "subjectTeamMessage": "You have a message from the team",
+    "teamMessage": "You have a message from the team. Open notifications to read it."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} asked you to agree to their {{productName}} account",
@@ -237,12 +239,12 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Request received [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Thanks for writing. Your request is #{{number}}: “{{subject}}”.\n\nA person reads every request. We usually answer within one working day, always within a month.\n\nTo add something, reply and keep [#{{number}}] in the subject.",
+    "acknowledgementBody": "Thanks for writing. Your request is #{{number}}: “{{subject}}”.\n\nA person reads every request. We reply within one month, usually much sooner.\n\nTo add something, reply and keep [#{{number}}] in the subject.",
     "acknowledgementInApp": "Also read and answer it under Support requests: {{link}}",
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "To answer, reply and keep [#{{number}}] in the subject.",
     "replyInApp": "Read the whole conversation under Support requests: {{link}}",
-    "safetyLine": "Anyone in danger? Call the local emergency number (112 in the EU). To report something on {{productName}}, use Report on it, not this email.",
+    "safetyLine": "Anyone in danger? Call the local emergency number (112 in the EU). To report something on {{productName}}, go to it and choose Report, instead of answering this email.",
     "signOff": "The support team at {{productName}}",
     "autoSolvedSubject": "Request closed [#{{number}}] · {{productName}}",
     "autoSolvedBody": "No reply about #{{number}}: “{{subject}}”, so we closed it.\n\nStill need help? Reply and keep [#{{number}}] in the subject; the request opens again.",
@@ -274,7 +276,7 @@
   "noticeReceived": {
     "subject": "We've received your report ({{reference}}) · {{productName}}",
     "notice": "Thank you for your report.\n\nYour reference is {{reference}}. We received it on {{time}} (Romania time).\n\nA person on our moderation team checks every report. We'll write to you again with our decision.",
-    "order": "We confirm receipt of your removal order.\n\nOur reference: {{reference}}\nTime of receipt: {{time}} (Romania time)\n\nThe order has been passed to the person on call. We act on removal orders within one hour of receipt, as Regulation (EU) 2021/784 requires, and will confirm what we did."
+    "order": "We confirm receipt of your removal order.\n\nOur reference: {{reference}}\nTime of receipt: {{time}} (Romania time)\n\nThe order has been passed to our team. We act on removal orders within one hour of receipt, as Regulation (EU) 2021/784 requires, and will confirm what we did."
   },
   "noticeDecision": {
     "subject": "Our decision on your report ({{reference}}) · {{productName}}",

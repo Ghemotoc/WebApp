@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Påbud om fjernelse",
-    "intro": "For kompetente myndigheder, der sender et påbud om fjernelse efter forordning (EU) 2021/784. Det når straks frem til den person, der har vagt. Vi handler inden for en time efter modtagelsen.",
+    "intro": "For kompetente myndigheder, der sender et påbud om fjernelse efter forordning (EU) 2021/784. Det når straks frem til vores team. Vi handler inden for en time efter modtagelsen.",
     "authority": "Udstedende myndighed",
     "orderReference": "Påbuddets reference",
     "orderText": "Påbuddet eller et sammendrag af det",
@@ -56,7 +56,7 @@
     "emailed": "Kvitteringen er sendt til {{email}}. Et menneske læser rapporten og sender vores afgørelse på e-mail.",
     "noEmail": "Et menneske læser rapporten. Du har ikke skrevet nogen e-mail, så vi kan ikke svare.",
     "unsent": "Rapporten er gemt, men kvitteringen blev ikke sendt. Gem referencen ovenfor. Vil du tilføje noget, så skriv til {{supportEmail}}.",
-    "orderBody": "Reference {{reference}}. Modtaget: {{time}}. Den person, der har vagt, har fået besked.",
+    "orderBody": "Reference {{reference}}. Modtaget: {{time}}. Vores team har fået besked.",
     "again": "Send en rapport til",
     "home": "Tilbage til {{productName}}"
   },

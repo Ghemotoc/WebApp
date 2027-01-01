@@ -588,7 +588,7 @@
     "publicNow": "Tout le monde peut la lire maintenant, dans la limite de sa classification.",
     "pick": "Classe",
     "share": "Montrer à cette seule classe",
-    "sharedWith": "Seule la classe {{name}} peut la lire maintenant.",
+    "sharedWith": "Seules la classe {{name}} et notre équipe de modération peuvent la lire maintenant.",
     "sharedWithDeleted": "Sa classe a été supprimée. Les autres membres ne peuvent donc pas la lire.",
     "makePublic": "La rendre publique",
     "saved": "C’est enregistré.",

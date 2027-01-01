@@ -150,6 +150,16 @@ describe('the app shell', () => {
     );
     expect(within(footer).queryByRole('img', { name: /App Store|Google Play/ })).toBeNull();
   });
+
+  it('opens the writing prompts in the language of the page on screen (S1-E18-54)', () => {
+    renderApp('/ro/discover');
+
+    const promptLinks = within(screen.getByRole('contentinfo'))
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'))
+      .filter((href) => href?.endsWith('/prompts'));
+    expect(promptLinks).toEqual(['/ro/prompts']);
+  });
 });
 
 describe('the shell on a wide window (NEWLOOK-2, boards A01 and A02)', () => {

@@ -579,7 +579,7 @@
     "publicNow": "Acum o citește oricine, în limita clasificării.",
     "pick": "Clasa",
     "share": "Trimite doar acestei clase",
-    "sharedWith": "Acum doar {{name}} o poate citi.",
+    "sharedWith": "Acum o pot citi doar {{name}} și moderatorii noștri.",
     "sharedWithDeleted": "Clasa a fost ștearsă, deci ceilalți membri nu o pot citi.",
     "makePublic": "Fă-o publică",
     "saved": "Salvat.",

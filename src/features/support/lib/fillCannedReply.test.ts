@@ -8,6 +8,7 @@ import { fillCannedReply, withInsertedText } from './fillCannedReply';
 const reply = {
   bodyRo: 'Bună, {{name}}! Cererea #{{number}}.',
   bodyEn: 'Hi {{ name }}! Request #{{number}}.',
+  otherLanguages: { sv: 'Hej {{name}}! Ärende #{{number}}.' },
 };
 
 describe('filling a canned reply', () => {
@@ -19,6 +20,15 @@ describe('filling a canned reply', () => {
 
   it('uses the English words for an English ticket', () => {
     expect(fillCannedReply(reply, { number: 7, language: 'en', displayName: 'inkwolf' })).toBe(
+      'Hi inkwolf! Request #7.',
+    );
+  });
+
+  it('uses the Swedish words for a Swedish ticket, and English where a language is missing', () => {
+    expect(fillCannedReply(reply, { number: 7, language: 'sv', displayName: 'inkwolf' })).toBe(
+      'Hej inkwolf! Ärende #7.',
+    );
+    expect(fillCannedReply(reply, { number: 7, language: 'fr', displayName: 'inkwolf' })).toBe(
       'Hi inkwolf! Request #7.',
     );
   });
@@ -35,7 +45,7 @@ describe('filling a canned reply', () => {
   it('leaves an unknown placeholder for staff to see', () => {
     expect(
       fillCannedReply(
-        { bodyRo: '{{date}}', bodyEn: '{{date}}' },
+        { bodyRo: '{{date}}', bodyEn: '{{date}}', otherLanguages: {} },
         { number: 1, language: 'en', displayName: 'A' },
       ),
     ).toBe('{{date}}');

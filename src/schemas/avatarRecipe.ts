@@ -5,7 +5,8 @@
  * The database checks the same shape (avatar_recipe_valid(), …_avatar1_01_micah_art.sql):
  * colours are six hex digits and parts are short plain words, so nothing but a look reaches the
  * SVG. Which values the builder offers is up to src/features/avatars/lib/avatarOptions.ts.
- * Who uses it: src/features/avatars/ (api, lib).
+ * Who uses it: src/features/avatars/ (api, lib). A stored recipe is read by readAvatarRecipe()
+ * there, the same shape without zod (S1-E1-29).
  */
 import { z } from 'zod';
 

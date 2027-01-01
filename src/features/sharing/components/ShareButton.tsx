@@ -78,7 +78,6 @@ export function ShareButton({ chapter }: { chapter: SharedChapter }) {
     <>
       <Button
         variant="secondary"
-        size="tiny"
         aria-haspopup="dialog"
         aria-label={chapterPhrase(t, chapter.place, {
           numbered: 'button.buttonLabel',

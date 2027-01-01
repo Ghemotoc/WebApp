@@ -60,7 +60,10 @@ function Signature({ name, role }: { name: string; role: string }) {
   return (
     <div className="flex flex-col items-center">
       <span className={`font-heading type-subheading font-bold ${ink.heading}`}>{name}</span>
-      <span className={`border-t ${ink.line} pt-1 type-meta ${ink.muted}`}>{role}</span>
+      {/* The line is as wide as the wider of the two, so it never looks cut under the name (S1-E11-133). */}
+      <span className={`self-stretch border-t ${ink.line} pt-1 type-meta ${ink.muted}`}>
+        {role}
+      </span>
     </div>
   );
 }

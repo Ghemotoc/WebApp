@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Injonction de retrait",
-    "intro": "Pour les autorités compétentes qui envoient une injonction de retrait au titre du règlement (UE) 2021/784. Elle arrive aussitôt à la personne d’astreinte. Nous agissons dans l’heure qui suit la réception.",
+    "intro": "Pour les autorités compétentes qui envoient une injonction de retrait au titre du règlement (UE) 2021/784. Elle arrive aussitôt à notre équipe. Nous agissons dans l’heure qui suit la réception.",
     "authority": "Autorité d’émission",
     "orderReference": "Référence de l’injonction",
     "orderText": "L’injonction ou son résumé",
@@ -56,7 +56,7 @@
     "emailed": "L’accusé de réception a été envoyé à {{email}}. Une personne lira le signalement et enverra notre décision par e-mail.",
     "noEmail": "Une personne lira le signalement. Sans adresse e-mail, nous ne pouvons pas te répondre.",
     "unsent": "Le signalement est enregistré, mais l’accusé de réception n’est pas parti. Garde la référence ci-dessus. Pour ajouter quelque chose, écris à {{supportEmail}}.",
-    "orderBody": "Référence {{reference}}. Réception : {{time}}. La personne d’astreinte est prévenue.",
+    "orderBody": "Référence {{reference}}. Réception : {{time}}. Notre équipe est prévenue.",
     "again": "Envoyer un autre signalement",
     "home": "Retour à {{productName}}"
   },

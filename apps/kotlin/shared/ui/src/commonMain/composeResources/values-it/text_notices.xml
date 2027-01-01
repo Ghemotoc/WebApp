@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Indica l’autorità che invia l’ordine.</string>
     <string name="notices__form__kindPlaceholder">Scegli</string>
     <string name="notices__order__heading">Ordine di rimozione</string>
-    <string name="notices__order__intro">Per le autorità competenti che inviano un ordine di rimozione ai sensi del Regolamento (UE) 2021/784. Arriva subito alla persona di turno; agiamo entro un’ora dalla ricezione.</string>
+    <string name="notices__order__intro">Per le autorità competenti che inviano un ordine di rimozione ai sensi del Regolamento (UE) 2021/784. Arriva subito al nostro team. Agiamo entro un’ora dalla ricezione.</string>
     <string name="notices__order__authority">Autorità di emissione</string>
     <string name="notices__order__orderReference">Riferimento dell’ordine</string>
     <string name="notices__order__orderText">L’ordine o una sua sintesi</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">La segnalazione è salvata, ma la conferma di ricezione non è partita. Conserva il riferimento qui sopra. Per aggiungere qualcosa, scrivi a %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Riferimento %1$s. Ricevuto: %2$s. La persona di turno è stata avvisata.</string>
+    <string name="notices__received__orderBody">Riferimento %1$s. Ricevuto: %2$s. Il nostro team è stato avvisato.</string>
     <string name="notices__received__again">Invia un’altra segnalazione</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Torna a %1$s</string>

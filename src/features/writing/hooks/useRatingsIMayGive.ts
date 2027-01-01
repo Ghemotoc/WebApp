@@ -9,7 +9,7 @@
  * Who calls it: StoryLabelsSection and PoemPanel. What it calls: useMyAgeBand.
  */
 import { useMyAgeBand } from '@/features/account/hooks/useMyAgeBand';
-import { storyRatings, type StoryRating } from '@/schemas/story';
+import { storyRatings, type StoryRating } from '@/schemas/storyRatings';
 
 /** The ratings a writer under 16 may give. */
 const ratingsUnderSixteen: readonly StoryRating[] = ['all_ages', '13_plus'];

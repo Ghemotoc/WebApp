@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Historias archivadas</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">Una cuenta cerrada con este correo tiene historias en el archivo hasta el %1$s. Escribe sus datos para recuperarlas como borradores privados.</string>
+    <string name="storyArchive__intro">Una cuenta cerrada con este correo tiene historias en el archivo hasta el %1$s. Escribe sus datos para recuperarlas como borradores. Los demás miembros no pueden ver un borrador.</string>
     <string name="storyArchive__pictures">Las imágenes no se archivan: agrega de nuevo las portadas y las imágenes de los personajes.</string>
     <string name="storyArchive__birthYear">Año de nacimiento</string>
     <string name="storyArchive__birthYearHint">El año que se dio al crear aquella cuenta.</string>
@@ -21,10 +21,10 @@
     <string name="storyArchive__nameMissing">Escribe un seudónimo, un nombre de usuario o el título de una historia.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s historia vuelve a estar aquí como borrador privado.</item>
-        <item quantity="few">%1$s historias vuelven a estar aquí como borradores privados.</item>
-        <item quantity="many">%1$s de historias vuelven a estar aquí como borradores privados.</item>
-        <item quantity="other">%1$s historias vuelven a estar aquí como borradores privados.</item>
+        <item quantity="one">%1$s historia vuelve a estar aquí como borrador.</item>
+        <item quantity="few">%1$s historias vuelven a estar aquí como borradores.</item>
+        <item quantity="many">%1$s de historias vuelven a estar aquí como borradores.</item>
+        <item quantity="other">%1$s historias vuelven a estar aquí como borradores.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

@@ -87,7 +87,7 @@
     "newFollowerMany": "{{who}} au început să te urmărească.",
     "moderationDecision": "S-a luat o decizie despre ceva postat de tine. Deschide notificările pentru motive și cum contești.",
     "seeAll": "Vezi totul pe {{productName}}: {{link}}",
-    "why": "Primești emailul din cauza alegerilor din Setări › Notificări: {{link}}",
+    "why": "Alegi ce emailuri primești în Setări › Notificări: {{link}}",
     "unsubscribe": "Oprește aceste emailuri cu un clic: {{link}}",
     "required": "Despre siguranța contului, deci se trimite mereu.",
     "subjectLoginMethod": "O schimbare la felul în care intri pe {{productName}}",
@@ -108,13 +108,13 @@
     "newMessageRequest": "{{who}} ți-a trimis o cerere de mesaj.",
     "messageIntro": "Ceva nou în Mesaje pe {{productName}}. Emailurile nu includ niciodată textul mesajelor:",
     "messageOpen": "Deschide conversația: {{link}}",
-    "messageWhy": "Primești emailul din cauza alegerilor din Setări › Mesaje, unde setezi și orele de liniște: {{link}}",
+    "messageWhy": "Alegi ce emailuri primești despre mesaje în Setări › Mesaje, unde setezi și orele de liniște: {{link}}",
     "waitlistAdmitted": "Ți-a venit rândul: contul tău {{productName}} e deschis. Acum poți scrie, citi, comenta și posta.",
     "subjectWaitlistAdmitted": "Ai intrat: contul {{productName}} e deschis",
     "waitlistSignIn": "Conectează-te ca să începi: {{link}}",
     "accountUnusedNudge": "Nimeni nu s-a mai conectat de mult la acest cont {{productName}}. Ca să-l păstrezi, conectează-te. Conturile nefolosite 5 ani se închid și apoi se șterg, cu povești, comentarii și postări.",
     "accountUnusedMonth": "Nimeni nu s-a conectat la acest cont {{productName}} de 5 ani, deci se închide în 30 de zile. Ca să-l păstrezi, conectează-te până atunci. În ziua închiderii trimitem un link de descărcare pentru povești și celelalte date; merge 14 zile și cere conectare.",
-    "accountUnusedClosed": "Am închis azi acest cont {{productName}}: nimeni nu s-a conectat de 5 ani. Timp de 14 zile te poți conecta ca să descarci poveștile și celelalte date. Descărcarea nu păstrează contul; după 14 zile se șterge definitiv. Ca să-l păstrezi, conectează-te și deschide orice altă pagină sau alege Păstrez contul. Dacă e șters, poveștile și Atlasul lor rămân 5 ani într-o arhivă privată: deschide un cont nou cu acest email și adu-le înapoi din Setări.",
+    "accountUnusedClosed": "Am închis azi acest cont {{productName}}: nimeni nu s-a conectat de 5 ani. Timp de 14 zile te poți conecta ca să descarci poveștile și celelalte date. Descărcarea nu păstrează contul; după 14 zile se șterge definitiv. Ca să-l păstrezi, conectează-te și deschide orice altă pagină sau alege Păstrez contul. Dacă e șters, poveștile și Atlasul lor rămân 5 ani într-o arhivă. Ceilalți membri nu o pot vedea. Un cont nou cu acest email le poate aduce înapoi din Setări.",
     "subjectAccountUnusedNudge": "Contul {{productName}} n-a mai fost folosit de ceva vreme",
     "subjectAccountUnusedMonth": "Contul {{productName}} se închide peste 30 de zile",
     "subjectAccountUnusedClosed": "Contul {{productName}} s-a închis: descarcă datele în 14 zile",
@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Acest cont a fost închis din cauza regulilor despre vârstă. Conținutul lui se păstrează {{days}} de zile. Acest termen se încheie pe {{date}}.",
     "accountDeletionWaitsFully": "Există o contestație deschisă despre închiderea contului. Nimic nu se șterge până la decizia despre ea.",
     "accountDeletionKeptUntil": "Ce păstrăm: interdicția și o formă amestecată a adresei de email. Le păstrăm până pe {{date}}. Ele împiedică o persoană cu interdicție să se înscrie din nou.",
-    "accountDeletionBanToo": "Interdicția și forma amestecată a adresei de email se șterg în aceeași zi."
+    "accountDeletionBanToo": "Interdicția și forma amestecată a adresei de email se șterg în aceeași zi.",
+    "subjectTeamMessage": "Ai un mesaj de la echipă",
+    "teamMessage": "Ai un mesaj de la echipă. Deschide notificările ca să îl citești."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",
@@ -181,16 +183,16 @@
     "withdrawnBody": "Contul lui @{{handle}} poate acum doar citi: fără publicare, comentarii, postări sau mesaje. Întrebări? Răspunde la acest email.",
     "refusedSubject": "Contul nu va fi activat",
     "refusedBody": "Părintele sau tutorele nu a fost de acord, deci am șters contul {{productName}} și datele lui. Te poți înscrie din nou mai târziu și poți cere acordul altui părinte sau tutore.",
-    "agreedSpotlight": "Ați fost de acord și să recomandăm contul @{{handle}} și poveștile lui altor cititori, de exemplu în Scriitori noi în ascensiune. Ca să retrageți doar acest acord: {{spotlightLink}}",
+    "agreedSpotlight": "Ai fost de acord și să le recomandăm altor cititori contul @{{handle}} și poveștile lui, de exemplu în Scriitori noi și în ascensiune. Ca să retragi doar acest acord: {{spotlightLink}}",
     "spotlightRequestSubject": "Putem recomanda contul @{{handle}} altor cititori?",
-    "spotlightRequestBody": "@{{handle}} ar vrea ca {{productName}} să-i recomande contul și poveștile altor cititori, de exemplu în Scriitori noi în ascensiune. La vârsta lui, o facem doar dacă spui da. Un nu nu schimbă nimic altceva.",
-    "spotlightRequestAction": "Citiți ce înseamnă și răspundeți aici: {{link}}",
-    "spotlightRequestNoAnswer": "Fără răspuns, nu recomandăm contul. Vă puteți răzgândi oricând, de pe aceeași pagină.",
-    "spotlightAgreedSubject": "Ați fost de acord să recomandăm contul @{{handle}}",
-    "spotlightAgreedBody": "Vă mulțumim. Ați fost de acord pe {{date}}; alți cititori pot vedea acum contul @{{handle}} și poveștile lui printre recomandări.",
-    "spotlightAgreedWithdraw": "Puteți retrage acordul oricând, de pe aceeași pagină: {{link}}",
+    "spotlightRequestBody": "@{{handle}} ar vrea ca {{productName}} să-i recomande contul și poveștile altor cititori, de exemplu în Scriitori noi și în ascensiune. La vârsta asta, o facem doar dacă spui da. Un nu nu schimbă nimic altceva.",
+    "spotlightRequestAction": "Citește ce înseamnă și răspunde aici: {{link}}",
+    "spotlightRequestNoAnswer": "Dacă nu răspunzi, nu recomandăm contul. Te poți răzgândi oricând, de pe aceeași pagină.",
+    "spotlightAgreedSubject": "Ai fost de acord să recomandăm contul @{{handle}}",
+    "spotlightAgreedBody": "Îți mulțumim. Ai fost de acord pe {{date}}; alți cititori pot vedea acum contul @{{handle}} și poveștile lui printre recomandări.",
+    "spotlightAgreedWithdraw": "Poți retrage acordul oricând, de pe aceeași pagină: {{link}}",
     "spotlightWithdrawnSubject": "Nu mai recomandăm contul @{{handle}}",
-    "spotlightWithdrawnBody": "Ați retras acordul pe {{date}}. Nu mai recomandăm contul @{{handle}} sau poveștile lui. Contul și poveștile rămân la fel."
+    "spotlightWithdrawnBody": "Ai retras acordul pe {{date}}. Nu mai recomandăm nici contul @{{handle}}, nici poveștile lui. Contul și poveștile rămân la fel."
   },
   "dataRequestParent": {
     "askSubject": "Ai cerut datele contului @{{handle}}?",
@@ -237,12 +239,12 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Cerere primită [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Mulțumim că ne-ai scris. Cererea ta este #{{number}}: „{{subject}}”.\n\nUn om citește fiecare cerere. De obicei răspundem într-o zi lucrătoare, mereu în cel mult o lună.\n\nCa să adaugi ceva, răspunde și păstrează [#{{number}}] în subiect.",
+    "acknowledgementBody": "Mulțumim că ne-ai scris. Cererea ta este #{{number}}: „{{subject}}”.\n\nUn om citește fiecare cerere. Răspundem în cel mult o lună, de obicei mult mai repede.\n\nCa să adaugi ceva, răspunde și păstrează [#{{number}}] în subiect.",
     "acknowledgementInApp": "O poți citi și răspunde și la Cereri de ajutor: {{link}}",
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Ca să răspunzi, răspunde la email și păstrează [#{{number}}] în subiect.",
     "replyInApp": "Citește toată conversația la Cereri de ajutor: {{link}}",
-    "safetyLine": "Cineva e în pericol? Sună la numărul local de urgență (112 în UE). Ca să raportezi ceva pe {{productName}}, folosește Raportează pe el, nu acest email.",
+    "safetyLine": "Cineva e în pericol? Sună la numărul local de urgență (112 în UE). Ca să raportezi ceva pe {{productName}}, deschide pagina unde se află și alege Raportează, în loc să răspunzi la acest email.",
     "signOff": "Echipa de asistență {{productName}}",
     "autoSolvedSubject": "Cerere închisă [#{{number}}] · {{productName}}",
     "autoSolvedBody": "Nu am primit răspuns despre #{{number}}: „{{subject}}”, așa că am închis-o.\n\nMai ai nevoie de ajutor? Răspunde și păstrează [#{{number}}] în subiect; cererea se redeschide.",
@@ -274,7 +276,7 @@
   "noticeReceived": {
     "subject": "Am primit raportarea ta ({{reference}}) · {{productName}}",
     "notice": "Îți mulțumim pentru raportare.\n\nReferința ta este {{reference}}. Am primit-o pe {{time}} (ora României).\n\nO persoană din echipa noastră de moderare verifică fiecare raportare. Îți vom scrie din nou cu decizia noastră.",
-    "order": "Confirmăm primirea ordinului de eliminare.\n\nReferința noastră: {{reference}}\nOra primirii: {{time}} (ora României)\n\nOrdinul a fost transmis persoanei de serviciu. Acționăm în cel mult o oră de la primire, așa cum cere Regulamentul (UE) 2021/784, și vom confirma ce am făcut."
+    "order": "Confirmăm primirea ordinului de eliminare.\n\nReferința noastră: {{reference}}\nOra primirii: {{time}} (ora României)\n\nOrdinul a fost transmis echipei noastre. Acționăm în cel mult o oră de la primire, așa cum cere Regulamentul (UE) 2021/784, și vom confirma ce am făcut."
   },
   "noticeDecision": {
     "subject": "Decizia noastră privind raportarea ta ({{reference}}) · {{productName}}",

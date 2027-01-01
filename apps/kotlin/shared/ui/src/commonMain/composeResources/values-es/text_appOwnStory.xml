@@ -6,14 +6,14 @@
     <string name="appOwnStory__canvaLine">Las portadas de Canva se hacen en el sitio web.</string>
     <string name="appOwnStory__hintPublic">Cualquiera puede encontrarla.</string>
     <string name="appOwnStory__hintUnlisted">Solo puede leerla quien tenga el enlace.</string>
-    <string name="appOwnStory__hintPrivate">Solo puedes leerla tú.</string>
+    <string name="appOwnStory__hintPrivate">Los demás miembros no pueden leerla.</string>
     <string name="appOwnStory__readOn">Se lee</string>
     <string name="appOwnStory__hiddenIn">Oculta en</string>
     <string name="appOwnStory__noCountries">Ningún país</string>
     <!-- %1 = text -->
     <string name="appOwnStory__noCountryMatch">Ningún país coincide con “%1$s”.</string>
     <string name="appOwnStory__otherPicture">Elegir otra imagen</string>
-    <string name="appOwnStory__privatePoems">Privado hasta que se publique el primer poema.</string>
+    <string name="appOwnStory__privatePoems">Los demás miembros no lo ven hasta que se publique el primer poema.</string>
     <string name="appOwnStory__savedTitle">Historia guardada</string>
     <string name="appOwnStory__savedBody">Un ajuste no se guardó. Revísalo en la configuración de la historia.</string>
     <!-- %1 = chapter -->

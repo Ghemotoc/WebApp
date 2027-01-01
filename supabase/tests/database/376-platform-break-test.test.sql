@@ -6,7 +6,7 @@
 -- - an ordinary member can't change or delete a single row that isn't theirs, in any table;
 -- - every admin_*, staff_*, moderator_* and owner_* function refuses a visitor;
 -- - every one of them refuses an ordinary member too, before saying anything about its target
---   (so "no such report" can't be told from "not allowed"); the four that answer without an
+--   (so "no such report" can't be told from "not allowed"); the five that answer without an
 --   error are named below and answer nothing (null, 0 or false).
 -- How it works: each call is made with empty arguments (null), inside its own block, with the
 -- visitor's or the member's rights; what was not refused is collected and compared with the lists.
@@ -128,8 +128,8 @@ select is((select string_agg(name || ':' || detail, ' ' order by name) from find
   'denied: every staff function refuses a visitor');
 select is(
   (select string_agg(name || ':' || detail, ' ' order by name) from findings where kind = 'member_calls'),
-  'admin_recent_picture_openings:answered admin_waiting_decision_email_count:answered staff_may:answered staff_signed_in_recently:answered',
-  'denied: every staff function refuses a member before anything else; the four that answer say nothing (null, 0, false)');
+  'admin_data_request_left_out:answered admin_recent_picture_openings:answered admin_waiting_decision_email_count:answered staff_may:answered staff_signed_in_recently:answered',
+  'denied: every staff function refuses a member before anything else; the five that answer say nothing (null, 0, false)');
 
 select * from finish();
 rollback;

@@ -142,10 +142,14 @@ async function packCopy(
     const bytes = await buildExportZip(document, files, guide);
     return [{ fileName: `${options.reference}-copy.zip`, bytes }];
   }
-  // Each file on its own: the data file first, then the others without their folder.
+  // Each file on its own: the data file first, then the others without their folder. There is no guide
+  // here, so the data file itself says what no copy holds, in the same words for everybody (S1-E10-41).
+  const { leftOut } = options.guideWords(document.made_at);
   const dataFile: ZipEntry = {
     fileName: DATA_FILE_NAME,
-    bytes: new TextEncoder().encode(JSON.stringify(document, null, 2)),
+    bytes: new TextEncoder().encode(
+      JSON.stringify({ about_this_copy: leftOut, ...document }, null, 2),
+    ),
   };
   const separate = files.map((file) => ({ ...file, fileName: separateFileName(file.fileName) }));
   return [dataFile, ...separate];

@@ -1,0 +1,21 @@
+{
+  "heading": "Message from the team",
+  "sent": "Sent {{date}}",
+  "kept": "We delete this message after 90 days. You can delete it sooner.",
+  "delete": "Delete message",
+  "question": "Delete this message? You can't get it back.",
+  "confirm": "Delete",
+  "keep": "Keep it",
+  "deleteFailed": "The message couldn't be deleted. Try again.",
+  "loadFailed": "The message couldn't load. Refresh the page to try again.",
+  "gone": "This message is no longer here.",
+  "ready": {
+    "worried": "We read what you wrote, and we are worried about you.",
+    "nothingWrong": "You did nothing wrong.",
+    "emergency": "If you may hurt yourself today, call {{emergencyNumber}} now.",
+    "emergencyUnknown": "If you may hurt yourself today, call the emergency number where you are.",
+    "helpline": "If you want to talk to somebody, call {{helplineName}}: {{helplineNumber}}.",
+    "directory": "You can find somebody to talk to here: {{directoryLink}}.",
+    "trustedAdult": "If there is an adult you trust, show them this message."
+  }
+}

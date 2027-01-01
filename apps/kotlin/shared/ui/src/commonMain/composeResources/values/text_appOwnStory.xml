@@ -6,14 +6,14 @@
     <string name="appOwnStory__canvaLine">Canva covers are made on the website.</string>
     <string name="appOwnStory__hintPublic">Anyone can find it.</string>
     <string name="appOwnStory__hintUnlisted">Only people with the link can read it.</string>
-    <string name="appOwnStory__hintPrivate">Only you can read it.</string>
+    <string name="appOwnStory__hintPrivate">Other members can't read it.</string>
     <string name="appOwnStory__readOn">Read on</string>
     <string name="appOwnStory__hiddenIn">Hidden in</string>
     <string name="appOwnStory__noCountries">No countries</string>
     <!-- %1 = text -->
     <string name="appOwnStory__noCountryMatch">No country matches “%1$s”.</string>
     <string name="appOwnStory__otherPicture">Choose another picture</string>
-    <string name="appOwnStory__privatePoems">Private until the first poem is published.</string>
+    <string name="appOwnStory__privatePoems">Other members can't see it until the first poem is published.</string>
     <string name="appOwnStory__savedTitle">Story saved</string>
     <string name="appOwnStory__savedBody">One setting didn’t save. Check it in Story settings.</string>
     <!-- %1 = chapter -->

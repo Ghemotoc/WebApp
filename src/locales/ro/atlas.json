@@ -17,7 +17,7 @@
   },
   "home": {
     "heading": "Atlasul poveștii",
-    "lead": "Personaje, locuri, legături și ordine, lângă fiecare poveste. Private până arăți o parte cititorilor.",
+    "lead": "Personaje, locuri, legături și ordine, lângă fiecare poveste. Ceilalți membri nu le văd până arăți o parte cititorilor.",
     "privateNote": "Ceilalți membri nu văd planul, dacă nu arăți anumite părți.",
     "loadFailed": "Planurile nu s-au încărcat. Încearcă din nou.",
     "wordsOnly_one": "{{formatted}} cuvânt",
@@ -55,7 +55,7 @@
   "signedOut": "Intră în cont ca să plănuiești povești.",
   "notFound": "Povestea nu e în cont. Poate a fost ștearsă.",
   "loadFailed": "Planul nu s-a încărcat. Încearcă din nou.",
-  "privateNote": "Privat până arăți o parte cititorilor.",
+  "privateNote": "Ceilalți membri nu îl văd până arăți o parte cititorilor.",
   "save": {
     "saving": "Se salvează…",
     "saved": "Salvat",
@@ -64,7 +64,7 @@
   },
   "details": {
     "heading": "Detaliile poveștii",
-    "sharedHint": "Titlul, genul și clasificarea se schimbă și pe pagina poveștii. Restul rămâne privat.",
+    "sharedHint": "Titlul, genul și clasificarea se schimbă și pe pagina poveștii. Ceilalți membri nu văd restul.",
     "title": "Titlu",
     "titleRequired": "Dă-i poveștii un titlu.",
     "genre": "Categorie",
@@ -987,7 +987,7 @@
   "readers": {
     "documentTitle": "Ce văd cititorii în {{title}}: Story Atlas",
     "heading": "Ce văd cititorii",
-    "intro": "Planul rămâne privat până pornești o zonă. Ține deoparte un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.",
+    "intro": "Ceilalți membri nu văd planul până pornești o zonă. Ține deoparte un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.",
     "notPublished": "Nepublicată încă, deci cititorii nu văd nimic din toate acestea.",
     "previewLink": "Vezi ca un cititor",
     "areas": {
@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} zone apar pe pagina cărții. Schimbă-le la Cititori.",
       "some_other": "{{count}} de zone apar pe pagina cărții. Schimbă-le la Cititori."
     }
+  },
+  "learn": {
+    "help": "Cum funcționează Atlasul poveștii",
+    "characterGuide": "Cum construiești un personaj"
   }
 }

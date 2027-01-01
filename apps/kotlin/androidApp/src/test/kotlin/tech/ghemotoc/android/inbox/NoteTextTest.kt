@@ -105,7 +105,7 @@ class NoteTextTest {
     fun `a kind still has words when what it was about is gone`() {
         val kinds = listOf(
             "comment_reply", "comment_reactions", "new_follower", "forum_reply", "space_join_request", "story_finished",
-            "story_completed", "series_new_book", "story_featured", "comments_resumed", "moderation_decision", "report_outcome",
+            "story_completed", "series_new_book", "story_featured", "comments_resumed", "moderation_decision", "team_message", "report_outcome",
             "appeal_decided", "moderator_mail_reply", "tag_rejected", "story_changed_by_staff", "profile_changed_by_staff",
             "customisation_change_requested", "data_export_ready", "rank_reached", "space_join_approved", "class_archived",
             "landing_entries_open", "live_session_soon", "reading_reminder", "certificate_issued",
@@ -117,6 +117,8 @@ class NoteTextTest {
 
 /** What these are about has no page in the app, so they open the website. A new kind needs a page, or a line here. */
 private val KINDS_ON_THE_WEBSITE = setOf(
+    // The words of a message from the team show on the website only, after opening it (S1-E10-41).
+    "team_message",
     "moderator_mail_reply",
     "teacher_check_decided",
     "teacher_badge_removed",

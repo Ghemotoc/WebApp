@@ -15,6 +15,9 @@
  * person gets these words by email (S1-E13-14).
  * When the text was changed or deleted after the report, the form also asks which text the decision is
  * about (KeptTextQuoteField, S1-E10-40).
+ * "No action" on a safeguarding case offers a kind message to the person (PersonMessageField,
+ * S1-E10-41). Left empty, the form asks once and then sends the decision without a message. A case
+ * with a record of a suspected abuse image offers none: its own step decides when the person hears.
  * Who shows it: CasePage and OpenPictureDecision. What it calls: the decide() it is given (useCase).
  */
 import { useTranslation } from 'react-i18next';
@@ -35,6 +38,7 @@ import {
 import type { QuotableText } from '../lib/keptText';
 
 import { KeptTextQuoteField } from './KeptTextQuoteField';
+import { PersonMessageField, type MessagePerson } from './PersonMessageField';
 
 /** What the form needs. */
 export interface DecisionFormProps {
@@ -47,6 +51,8 @@ export interface DecisionFormProps {
   failure: ModerationFailure | null;
   /** The kept texts, when the text changed after the report (S1-E10-40); null asks nothing. */
   quotable?: QuotableText | null;
+  /** The person of a safeguarding case: "No action" then offers a message to them (S1-E10-41). */
+  messageTo?: MessagePerson | null;
 }
 
 /**
@@ -288,6 +294,35 @@ function StatementFields({
 }
 
 /**
+ * The button that sends, and above it the question about an empty message (S1-E10-41) or what failed.
+ *
+ * @returns the button with its notices
+ */
+function SendDecision({
+  isQuestion,
+  isDeciding,
+  failure,
+}: {
+  isQuestion: boolean;
+  isDeciding: boolean;
+  failure: ModerationFailure | null;
+}) {
+  const { t } = useTranslation('moderation');
+  const label = isQuestion ? 'case.form.sendWithoutMessage' : 'case.form.send';
+  return (
+    <>
+      {isQuestion && <Notice tone="info">{t('case.form.noMessageQuestion')}</Notice>}
+      {failure !== null && <Notice tone="error">{t(`failures.${failure}`)}</Notice>}
+      <div>
+        <Button type="submit" disabled={isDeciding}>
+          {t(isDeciding ? 'case.form.sending' : label)}
+        </Button>
+      </div>
+    </>
+  );
+}
+
+/**
  * Renders the form.
  *
  * @returns the Decision panel
@@ -300,9 +335,13 @@ export function DecisionForm(props: DecisionFormProps) {
     isDeciding,
     failure,
     quotable = null,
+    messageTo = null,
   } = props;
   const { t } = useTranslation('moderation');
-  const { draft, change, problem, submit } = useDecisionDraft(quotable, onDecide);
+  // Who a message with "No action" may go to, or null when none may go.
+  const person = hasAbuseRecord ? null : messageTo;
+  const canMessage = person !== null;
+  const { draft, change, problem, submit } = useDecisionDraft(quotable, canMessage, onDecide);
 
   return (
     <form
@@ -328,13 +367,25 @@ export function DecisionForm(props: DecisionFormProps) {
       )}
       <NoteField note={draft.note} onChange={(note) => change({ note })} problem={problem} />
       <StatementFields draft={draft} change={change} problem={problem} quotable={quotable} />
-      {failure !== null && <Notice tone="error">{t(`failures.${failure}`)}</Notice>}
-      <div>
-        <Button type="submit" disabled={isDeciding}>
-          {t(isDeciding ? 'case.form.sending' : 'case.form.send')}
-        </Button>
-      </div>
-      <p className="m-0 type-body text-ink-muted">{t('case.form.nextSteps')}</p>
+      {person !== null && draft.action === 'no_action' && (
+        <PersonMessageField
+          person={person}
+          message={draft.personMessage}
+          onChange={(personMessage) => change({ personMessage })}
+        />
+      )}
+      <SendDecision
+        isQuestion={problem === 'person_message_empty'}
+        isDeciding={isDeciding}
+        failure={failure}
+      />
+      <p className="m-0 type-body text-ink-muted">
+        {t(
+          draft.action === 'no_action' && canMessage
+            ? 'case.form.nextStepsNoAction'
+            : 'case.form.nextSteps',
+        )}
+      </p>
     </form>
   );
 }

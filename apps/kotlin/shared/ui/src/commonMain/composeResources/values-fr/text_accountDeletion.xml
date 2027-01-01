@@ -95,7 +95,7 @@
     <string name="accountDeletion__closing__logOut">Se déconnecter</string>
     <string name="accountDeletion__closing__keepFailed">Impossible de garder le compte. Réessaie dans une minute.</string>
     <string name="accountDeletion__closing__kept">Contents de te revoir. Le compte est de nouveau ouvert.</string>
-    <string name="accountDeletion__closing__unusedChoices">Télécharger une copie des données plus bas ne garde pas le compte. Pour le garder, choisis Garder le compte ou ouvre une autre page. Après la suppression, les histoires et leur Story Atlas restent 5 ans dans une archive privée. Un nouveau compte avec la même adresse e-mail peut les récupérer depuis les Paramètres.</string>
+    <string name="accountDeletion__closing__unusedChoices">Télécharger une copie des données plus bas ne garde pas le compte. Pour le garder, choisis Garder le compte ou ouvre une autre page. Après la suppression, les histoires et leur Story Atlas restent 5 ans dans une archive. Les autres membres ne peuvent pas la voir. Un nouveau compte avec la même adresse e-mail peut les récupérer depuis les Paramètres.</string>
     <string name="accountDeletion__closing__keeping">Réouverture du compte…</string>
     <string name="accountDeletion__closing__title">Fermeture.</string>
     <!-- %1 = date -->

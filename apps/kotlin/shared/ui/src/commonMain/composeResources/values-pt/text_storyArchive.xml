@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Histórias arquivadas</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">Uma conta encerrada com este e-mail tem histórias no arquivo até %1$s. Digite os dados dela para trazê-las de volta como rascunhos privados.</string>
+    <string name="storyArchive__intro">Uma conta encerrada com este e-mail tem histórias no arquivo até %1$s. Digite os dados dela para trazê-las de volta como rascunhos. Os outros membros não podem ver um rascunho.</string>
     <string name="storyArchive__pictures">As imagens não ficam no arquivo: adicione de novo as capas e as imagens dos personagens.</string>
     <string name="storyArchive__birthYear">Ano de nascimento</string>
     <string name="storyArchive__birthYearHint">O ano informado quando essa conta foi criada.</string>
@@ -21,10 +21,10 @@
     <string name="storyArchive__nameMissing">Digite um pseudônimo, um nome de usuário ou o título de uma história.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s história voltou como rascunho privado.</item>
-        <item quantity="few">%1$s histórias voltaram como rascunhos privados.</item>
-        <item quantity="many">%1$s de histórias voltaram como rascunhos privados.</item>
-        <item quantity="other">%1$s histórias voltaram como rascunhos privados.</item>
+        <item quantity="one">%1$s história voltou como rascunho.</item>
+        <item quantity="few">%1$s histórias voltaram como rascunhos.</item>
+        <item quantity="many">%1$s de histórias voltaram como rascunhos.</item>
+        <item quantity="other">%1$s histórias voltaram como rascunhos.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

@@ -136,6 +136,7 @@
     <string name="notifications__what__firstReaderShared">har delt et kapitel af %1$s med dig, før det bliver publiceret.</string>
     <!-- %1 = where -->
     <string name="notifications__what__firstReaderAnswered">har svaret på spørgsmålene om %1$s.</string>
+    <string name="notifications__what__teamMessage">Du har en besked fra teamet.</string>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">vil gerne med i %1$s.</item>
@@ -276,6 +277,7 @@
     <string name="notifications__actions__startExploring">Gå på opdagelse</string>
     <string name="notifications__actions__openThread">Åbn tråden</string>
     <string name="notifications__actions__openSettings">Åbn Indstillinger</string>
+    <string name="notifications__actions__openMessage">Åbn beskeden</string>
     <string name="notifications__unread">Ulæst</string>
     <string name="notifications__empty__body">Intet nyt. Notifikationer om fortællinger, svar og følgere vises her.</string>
     <string name="notifications__decisionsCard__heading">Afgørelser om det, du har lagt op</string>

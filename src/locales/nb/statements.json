@@ -103,6 +103,7 @@
       "acted": "Vi har grepet inn mot det.",
       "no_action": "Vi har vurdert det. Det bryter verken regler eller lover, så det blir værende."
     },
+    "appeal": "Er du uenig? <contact>Skriv til moderatorene</contact> innen seks måneder og oppgi {{reference}}.",
     "unknownItem": "Noe du rapporterte",
     "reasons": {
       "illegal_content": "Ulovlig innhold",

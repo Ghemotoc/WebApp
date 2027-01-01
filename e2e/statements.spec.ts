@@ -104,6 +104,10 @@ test.describe('statements of reasons (S1-E10-04)', () => {
     await reporterPage.getByRole('radio', { name: /^Reports you sent/ }).check({ force: true });
     await expect(reporterPage.getByText('Decided: action taken').first()).toBeVisible();
     await expect(reporterPage.getByText('Account warned')).toHaveCount(0);
+    // S1-E10-42: and how to disagree with it.
+    await expect(
+      reporterPage.getByRole('link', { name: 'Write to the moderators' }).first(),
+    ).toHaveAttribute('href', '/contact');
   });
 
   for (const view of everyView(['/my-reports'])) {

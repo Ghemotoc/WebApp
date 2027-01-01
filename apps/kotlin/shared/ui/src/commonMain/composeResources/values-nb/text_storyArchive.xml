@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Arkiverte fortellinger</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">En lukket konto med denne e-postadressen har fortellinger i arkivet til %1$s. Oppgi opplysningene fra kontoen for å hente dem tilbake som private utkast.</string>
+    <string name="storyArchive__intro">En lukket konto med denne e-postadressen har fortellinger i arkivet til %1$s. Oppgi opplysningene fra kontoen for å hente dem tilbake som utkast. Andre medlemmer kan ikke se et utkast.</string>
     <string name="storyArchive__pictures">Bilder blir ikke arkivert. Legg til omslag og bilder av karakterer på nytt.</string>
     <string name="storyArchive__birthYear">Fødselsår</string>
     <string name="storyArchive__birthYearHint">Året som ble oppgitt da den kontoen ble opprettet.</string>
@@ -21,9 +21,9 @@
     <string name="storyArchive__nameMissing">Oppgi et pseudonym, et brukernavn eller tittelen på en fortelling.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s fortelling er tilbake som privat utkast.</item>
-        <item quantity="few">%1$s fortellinger er tilbake som private utkast.</item>
-        <item quantity="other">%1$s fortellinger er tilbake som private utkast.</item>
+        <item quantity="one">%1$s fortelling er tilbake som utkast.</item>
+        <item quantity="few">%1$s fortellinger er tilbake som utkast.</item>
+        <item quantity="other">%1$s fortellinger er tilbake som utkast.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

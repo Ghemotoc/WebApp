@@ -4,10 +4,11 @@
  * Who calls them: NamesPage, NamesListPage, NameCard, TenNames and HelpMePick. What they call:
  * api/characterNames.ts. A visitor's first answer arrives with the page (server/start-data.ts).
  */
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
+import { useAnswerOnPress } from '@/lib/useAnswerOnPress';
 
 import {
   fetchNamesList,
@@ -48,15 +49,13 @@ export function useNamesList(place: { languageSlug: string; letter: string; page
 }
 
 /**
- * Picks new random names when asked.
+ * Picks new random names when asked. The last ones stay until the next ones are here.
  *
- * @returns the mutation; `mutate` takes the language, the letter and how many, and its answer is
- *   in `data`
+ * @returns the last answer in `data`; `mutate` takes the language, the letter and how many
  */
 export function useRandomNames() {
   const { i18n } = useTranslation();
-  return useMutation({
-    mutationFn: async (choice: Omit<RandomNamesChoice, 'language'>) =>
-      fetchRandomNames(await requireClient(), { ...choice, language: i18n.language }),
-  });
+  return useAnswerOnPress(async (choice: Omit<RandomNamesChoice, 'language'>) =>
+    fetchRandomNames(await requireClient(), { ...choice, language: i18n.language }),
+  );
 }
