@@ -65,6 +65,7 @@ export function ChapterBarMenu({ chapter, reportLabel, characters }: ChapterBarM
         isLabelTheButtonName
         items={items}
         align="end"
+        fitsItsWords
         triggerClassName={buttonClassName({ variant: 'secondary', size: 'md' }, 'size-11 px-0')}
       >
         <StoryIcon name="more" size={20} />

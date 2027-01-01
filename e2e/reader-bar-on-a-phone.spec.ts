@@ -110,6 +110,10 @@ test.describe("the reader's bar on a phone", () => {
     await dots(page).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('menuitem', { name: 'Characters' })).toBeFocused();
+    // The menu is as wide as its words need, 160 px at least, so it covers little of the page.
+    const menu = await page.getByRole('menu').boundingBox();
+    expect(menu?.width).toBeGreaterThanOrEqual(160);
+    expect(menu?.width).toBeLessThan(200);
     await page.keyboard.press('ArrowDown');
     await expect(page.getByRole('menuitem', { name: 'Report' })).toBeFocused();
     await page.keyboard.press('Enter');
