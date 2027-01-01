@@ -1,6 +1,8 @@
 {
   "keepWriting": "Fortsett",
   "keepWritingLabel": "Fortsett på {{story}}",
+  "openStories": "Åpne listen med fortellinger",
+  "closeStories": "Lukk listen med fortellinger",
   "start": {
     "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
     "body": "Utkast er private til et kapittel publiseres."
@@ -59,5 +61,40 @@
     "moveEarlier": "Flytt tidligere",
     "moveLater": "Flytt senere",
     "deleteBody": "Skjules for leserne med en gang. Slettes for godt etter 30 dager. Fram til da kan du gjenopprette det på {{siteDomain}}."
+  },
+  "languages": {
+    "opensOriginal": "Kapitler uten oversettelse åpnes på originalspråket.",
+    "emptyParagraphs": "Tomme avsnitt viser originalen.",
+    "chapters_one": "{{done}} av {{count}} kapittel",
+    "chapters_few": "{{done}} av {{count}} kapitler",
+    "chapters_other": "{{done}} av {{count}} kapitler",
+    "paragraphs_one": "{{done}} av {{count}} avsnitt",
+    "paragraphs_few": "{{done}} av {{count}} avsnitt",
+    "paragraphs_other": "{{done}} av {{count}} avsnitt",
+    "paragraphField": "Oversettelse av avsnitt {{number}} av {{total}}",
+    "removeQuestion": "Fjerne {{language}}?",
+    "restoreWithin": "Du kan gjenopprette utgaven innen 30 dager fra Nylig slettet i Skriv."
+  },
+  "restore": "Gjenopprett",
+  "format": {
+    "stanza": "Strofe",
+    "footnoteHint": "Opptil 600 tegn. Vises på slutten av kapittelet."
+  },
+  "picture": {
+    "people": "Alle bilder, men ikke av virkelige personer.",
+    "offline": "Ingen forbindelse. Bildet og alt-teksten blir liggende her."
+  },
+  "layoutHint": {
+    "prose": "Avsnitt, som i en fortelling.",
+    "play": "Akter og scener, navn på personer, replikker og sceneanvisninger.",
+    "poem": "Enter for ny linje, to ganger for ny strofe. Mellomrom først på linjen blir stående.",
+    "recipe": "Porsjoner, tider, ingredienser og steg, hver del i sin egen boks. Leserne kan endre antall porsjoner.",
+    "how_to": "Materialer, verktøy, sikkerhetsråd og steg."
+  },
+  "fields": {
+    "containsAndDiet": "Allergener og kosthold",
+    "addAnother": "Legg til en til",
+    "timerLine": "Tidtaker {{time}}",
+    "notANumber": "Skriv et tall, for eksempel 2, 1,5 eller 1 1/2."
   }
 }

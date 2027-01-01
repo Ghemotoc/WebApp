@@ -1,10 +1,9 @@
 /*
  * One of the member's stories with its chapters, to write in (S1-E16-13; boards D03 and D18 of
  * 23 Dec 2026).
- * Who calls it: RouteScreen for AppRoute.StoryChapters; WriteRoot draws the same chapters beside the
- * stories on a wide window.
- * What it calls next: WriteViewModel; the route ChapterEditor; ChapterMenu; the website for stats and
- * settings.
+ * Who calls it: RouteScreen for AppRoute.StoryChapters; WritePanes for a story without a chapter,
+ * beside the stories.
+ * What it calls next: WriteViewModel; the routes ChapterEditor, StorySettings and StoryStats; ChapterMenu.
  */
 package tech.ghemotoc.ui.write
 
@@ -21,7 +20,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -35,6 +33,7 @@ import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.LocalBarLead
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageList
@@ -51,6 +50,7 @@ import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.ownstory.word
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__series__title
 import tech.ghemotoc.ui.resources.appWrite__earlierChapters
@@ -91,7 +91,7 @@ fun StoryChaptersScreen(storySlug: String, modifier: Modifier = Modifier) {
     val canAdd = content?.off == null
     val bar: @Composable () -> Unit = {
         // On iPhone Apple's own bar has Back, so an empty bar here would only take room.
-        if (shown != null || LocalDrawsBackButton.current) {
+        if (shown != null || LocalDrawsBackButton.current || LocalBarLead.current != null) {
             ScreenTopBar(shown?.title, buttons = { if (shown != null && canAdd) NewChapterButton(shown, model) })
         }
     }
@@ -131,7 +131,11 @@ private fun ChaptersPage(story: MyStory, off: WritingOff?, model: WriteViewModel
     val chapters = rememberChapterList(story, model, canWrite = off == null)
     PageList {
         if (off != null) {
-            item(key = "off") { PageSection(top = GhemotocSpace.huge) { WritingOffMessage(off, Modifier.padding(bottom = GhemotocSpace.small)) } }
+            item(key = "off") { 
+                PageSection(top = GhemotocSpace.huge) {
+                    WritingOffMessage(off, Modifier.padding(bottom = GhemotocSpace.small), model.loader::reloadAfterChange)
+                }
+            }
         }
         chaptersOf(chapters)
     }
@@ -217,13 +221,13 @@ private fun EarlierRow(list: ChapterList) {
     SettingRow(stringResource(name), onOpen = list.onShowEarlier, value = count.toString(), hasArrow = false)
 }
 
-/** One chapter, with "Draft" or the day it went out, and its menu while writing is on. */
+/** One chapter, with a rating of its own, "Draft" or the day it went out, and its menu while writing is on. */
 @Composable
 private fun ChapterRow(chapter: MyChapter, list: ChapterList) {
     val navigator = LocalAppNavigator.current
     TitleRow(
         nameOf(chapter, list.story),
-        meta = "",
+        meta = chapter.ownRating?.let { stringResource(it.word) }.orEmpty(),
         onOpen = { navigator.open(AppRoute.ChapterEditor(chapter.code)) },
         end = chapterStage(chapter),
         after = { if (list.canWrite) ChapterMenu(chapter, list.story, list.menu) },
@@ -252,21 +256,20 @@ private fun NoChaptersYet(list: ChapterList) {
     StartMessage(stringResource(title), buttons = button.takeIf { list.canWrite })
 }
 
-/** The Atlas and the series of a story, then what only the website does with it. */
+/** The Atlas, the series, the numbers (on the website) and the settings of a story. */
 @Composable
 private fun StoryLinks(story: MyStory) {
-    val browser = LocalUriHandler.current
     val navigator = LocalAppNavigator.current
     Column {
         SettingRow(stringResource(Res.string.atlas__home__heading), onOpen = { navigator.open(AppRoute.Atlas(story.slug)) })
         SettingRow(stringResource(Res.string.appAtlas__series__title), onOpen = { navigator.open(AppRoute.StorySeries(story.slug)) })
         if (story.chapters.isNotEmpty()) {
-            SettingRow(stringResource(Res.string.storyStats__title), onOpen = { browser.openUri(WriterPages.stats(story.slug)) })
+            SettingRow(stringResource(Res.string.storyStats__title), onOpen = { navigator.open(AppRoute.StoryStats(story.slug)) })
         }
         LastRow {
             SettingRow(
                 stringResource(Res.string.writing__storyCard__settings),
-                onOpen = { browser.openUri(WriterPages.settings(story.slug)) },
+                onOpen = { navigator.open(AppRoute.StorySettings(story.slug)) },
             )
         }
     }

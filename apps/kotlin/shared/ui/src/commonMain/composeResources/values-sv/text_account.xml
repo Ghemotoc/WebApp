@@ -235,10 +235,10 @@
     <string name="account__onboarding__name__languageHint">Menyer och knappar, på alla enheter. Ändra det här eller i språkmenyn.</string>
     <string name="account__onboarding__name__regionLabel">Region (valfritt)</string>
     <string name="account__onboarding__name__regionNone">Jag vill inte svara</string>
-    <string name="account__onboarding__name__regionHint">Valfritt. Används bara för hyllan ”Populärt nära dig”. Spåras aldrig.</string>
+    <string name="account__onboarding__name__regionHint">Används bara för hyllan ”Populärt nära dig”. Spåras aldrig.</string>
     <string name="account__onboarding__name__headingLanguage">Språk</string>
     <string name="account__onboarding__likes__heading">Vad gillar du?</string>
-    <string name="account__onboarding__likes__intro">Välj så många du vill. De fyller ”Utvalt för dig” på Läs. Ändra dem i Inställningar.</string>
+    <string name="account__onboarding__likes__intro">Välj så många du vill. De fyller ”Valt för dig” på Läs. Ändra dem i Inställningar.</string>
     <string name="account__onboarding__likes__read">Jag gillar att läsa</string>
     <string name="account__onboarding__likes__write">Jag vill skriva</string>
     <string name="account__onboarding__likes__topics">Ämnen</string>
@@ -259,7 +259,7 @@
     <string name="account__onboarding__safety__messagesHeading">Vem som kan skicka meddelanden till dig</string>
     <string name="account__onboarding__safety__messagesUnder16">Vuxna kan aldrig skicka meddelanden till någon under 16 år.</string>
     <string name="account__onboarding__safety__messagesSwitch">Låt vuxna skicka meddelanden till mig</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Är du 16 eller 17 år är meddelanden från vuxna avstängda tills du slår på dem i Inställningar.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">Av tills du slår på det. Du kan stänga av det igen i Inställningar.</string>
     <string name="account__onboarding__safety__guidelinesHeading">Riktlinjerna för gemenskapen i korthet</string>
     <string name="account__onboarding__safety__guidelineKind">Var snäll. Ingen mobbning, inga hot och inget hat.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Publicera bara det du själv har gjort. Du ansvarar för det.</string>

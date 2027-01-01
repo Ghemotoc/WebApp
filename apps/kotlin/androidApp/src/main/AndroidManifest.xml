@@ -11,6 +11,9 @@
   CompanyReturnActivity is where the browser hands over after Google's or Apple's sign-in page
   (APPS-SOCIAL-1). Its address starts with the app's own ID, and its host is the one in
   COMPANY_RETURN_ADDRESS (CompanySignIn.kt); CompanyReturnActivityTest keeps the two the same.
+  CheckedReturn is the same way back through our own website, which Android checks against the
+  website's /.well-known/assetlinks.json, so no other app can take it (S1-E16-12). It is off until
+  src/config/appSigning.ts has the app's fingerprint (res/values/ghemotoc_brand.xml).
   queries lets the app find the phone's email app, which "Open the email app" opens (S1-E16-21).
   FileProvider lends a downloaded classic to the reading app the reader picks, one file at a time
   and nothing else (res/xml/book_folder.xml; S1-E16-32).
@@ -73,6 +76,21 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/book_folder" />
         </provider>
+        <activity-alias
+            android:name=".signin.CheckedReturn"
+            android:enabled="@bool/ghemotoc_is_return_checked"
+            android:exported="true"
+            android:targetActivity=".signin.CompanyReturnActivity">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="@string/ghemotoc_site_domain" />
+                <data android:path="/sign-in/app-return" />
+                <data android:path="/age-check/app-return" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
 </manifest>

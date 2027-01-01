@@ -16,7 +16,7 @@
     <string name="appAtlas__characterHint">Leserne ser karakteren så lenge Karakterer, kartet eller slektstreet er offentlig.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Akt %1$s. %2$s</string>
-    <string name="appAtlas__limit">En fortelling har ikke plass til mer i Free.</string>
+    <string name="appAtlas__limit">En fortelling har ikke plass til mer i abonnementet Gratis.</string>
     <string name="appAtlas__person">Person</string>
     <string name="appAtlas__titleMissing">Gi siden en tittel.</string>
     <string name="appAtlas__noText">Ingen tekst ennå.</string>
@@ -42,6 +42,9 @@
     <string name="appAtlas__series__inSeries">I serien</string>
     <!-- %1 = name, %2 = value -->
     <string name="appAtlas__series__line">%1$s: %2$s</string>
+    <!-- %1 = number -->
+    <string name="appAtlas__plan__title">Plan for kapittel %1$s</string>
+    <string name="appAtlas__plan__whatHappens">Hva som skjer</string>
     <!-- %1 = count -->
     <plurals name="appAtlas__events">
         <item quantity="one">%1$s hendelse</item>

@@ -18,7 +18,7 @@
   "deleteEvent": "Radera ”{{title}}”? Det går inte att ångra.",
   "characterHint": "Läsarna ser karaktären så länge Karaktärer, kartan eller släktträdet är offentligt.",
   "actHeading": "Akt {{number}}. {{name}}",
-  "limit": "En berättelse rymmer inte mer i Free.",
+  "limit": "En berättelse rymmer inte mer i abonnemanget Gratis.",
   "person": "Person",
   "titleMissing": "Ge posten en titel.",
   "noText": "Ingen text än.",
@@ -41,5 +41,9 @@
     "bookRow": "{{number}}. {{title}}",
     "inSeries": "I serien",
     "line": "{{name}}: {{value}}"
+  },
+  "plan": {
+    "title": "Plan för kapitel {{number}}",
+    "whatHappens": "Vad som händer"
   }
 }

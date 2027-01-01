@@ -16,7 +16,7 @@
     <string name="appAtlas__characterHint">Os leitores veem este personagem enquanto Personagens, o mapa ou a árvore forem públicos.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Ato %1$s. %2$s</string>
-    <string name="appAtlas__limit">No plano Free, uma história não comporta mais.</string>
+    <string name="appAtlas__limit">No plano Grátis, uma história não comporta mais.</string>
     <string name="appAtlas__person">Pessoa</string>
     <string name="appAtlas__titleMissing">Dê um título à ficha.</string>
     <string name="appAtlas__noText">Ainda não há texto.</string>
@@ -42,6 +42,9 @@
     <string name="appAtlas__series__inSeries">Na série</string>
     <!-- %1 = name, %2 = value -->
     <string name="appAtlas__series__line">%1$s: %2$s</string>
+    <!-- %1 = number -->
+    <string name="appAtlas__plan__title">Plano do capítulo %1$s</string>
+    <string name="appAtlas__plan__whatHappens">O que acontece</string>
     <!-- %1 = count -->
     <plurals name="appAtlas__events">
         <item quantity="one">%1$s evento</item>

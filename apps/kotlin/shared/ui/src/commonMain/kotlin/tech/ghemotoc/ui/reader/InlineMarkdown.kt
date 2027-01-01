@@ -27,6 +27,9 @@ private val characterNames = mapOf("amp" to "&", "lt" to "<", "gt" to ">", "quot
 /** Characters a backslash can make ordinary. */
 private const val PUNCTUATION = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
 
+/** Characters that can start something; every other one is a plain letter. */
+private const val STARTERS = "\\\n`&![*_"
+
 /** Counts a chapter's footnotes in the order they are read. */
 class FootnoteCounter {
     private var last = 0
@@ -85,7 +88,7 @@ private class InlineReader(private val source: String, private val footnotes: Fo
         return pieces
     }
 
-    /** Reads one thing: an escape, a break, marks, a link or a single character. */
+    /** Reads one thing: an escape, a break, marks, a link or a stretch of plain letters. */
     private fun readNext() {
         val isRead = when (source[at]) {
             '\\' -> readEscape()
@@ -97,7 +100,22 @@ private class InlineReader(private val source: String, private val footnotes: Fo
             '*', '_' -> readMarks()
             else -> false
         }
-        if (!isRead) addWords(source[at++].toString())
+        if (!isRead) readPlainLetters()
+    }
+
+    /** Takes the letters up to the next starter in one go: some classics have a whole chapter in one paragraph. */
+    private fun readPlainLetters() {
+        var end = at + 1
+        while (end < source.length && source[end] !in STARTERS) end++
+        addWords(source.substring(at, end))
+        at = end
+    }
+
+    /** The row of equal characters that starts at [at]: "**" or "```". */
+    private fun rowOfMarks(): String {
+        var end = at
+        while (end < source.length && source[end] == source[at]) end++
+        return source.substring(at, end)
     }
 
     /** Adds plain words, onto the plain words before them when there are any. */
@@ -132,7 +150,7 @@ private class InlineReader(private val source: String, private val footnotes: Fo
 
     /** `Code` has no look of its own here: its words stay. */
     private fun readCode(): Boolean {
-        val fence = source.substring(at).takeWhile { it == '`' }
+        val fence = rowOfMarks()
         val end = source.indexOf(fence, at + fence.length)
         if (end < 0) {
             addWords(fence)
@@ -211,7 +229,7 @@ private class InlineReader(private val source: String, private val footnotes: Fo
     /** A row of * or _, with whether it can start or end a look. */
     private fun readMarks(): Boolean {
         val mark = source[at]
-        val row = source.substring(at).takeWhile { it == mark }
+        val row = rowOfMarks()
         val before = source.getOrNull(at - 1) ?: ' '
         val after = source.getOrNull(at + row.length) ?: ' '
         val leansRight = !after.isGap() && (!after.isSign() || before.isGap() || before.isSign())

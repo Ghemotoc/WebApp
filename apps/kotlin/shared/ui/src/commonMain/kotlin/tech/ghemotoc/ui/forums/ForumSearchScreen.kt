@@ -26,6 +26,7 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickLink
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
@@ -70,7 +71,7 @@ class ForumSearchViewModel(backend: GhemotocBackend, language: String, forumSlug
     val found = PagedLoader<ForumSearchRequest, FoundPostAnswer>(
         viewModelScope,
         backend.session.signInState,
-        idOf = { "${it.threadNumber}-${it.postNumber}-${it.kind}" },
+        idOf = { it.id },
     ) { request, _, offset -> forums.search(request.words, forumSlug, request.order, offset) }
 
     /** The field. */
@@ -133,7 +134,7 @@ private fun LazyListScope.group(key: String, title: StringResource, items: List<
 
 /** A thread with its forum and replies, or a post with its writer and words. */
 @Composable
-private fun FoundRow(found: FoundPostAnswer, words: String) {
+internal fun FoundRow(found: FoundPostAnswer, words: String) {
     val navigator = LocalAppNavigator.current
     val snippet = found.snippet?.let { plainWords(it) }
     val line = when {
@@ -141,12 +142,8 @@ private fun FoundRow(found: FoundPostAnswer, words: String) {
         snippet != null -> stringResource(Res.string.appForums__saidLine, personName(found.author), snippet)
         else -> personName(found.author)
     }
-    ListRow(
-        found.threadTitle,
-        line,
-        titleLook(),
-        onOpen = { navigator.open(AppRoute.Thread(found.threadNumber, found.postNumber.takeUnless { found.isThread })) },
-        end = timeAtEnd(found.createdAt),
-        marked = words,
-    )
+    val route = AppRoute.Thread(found.threadNumber, found.postNumber.takeUnless { found.isThread })
+    RowTo(route) {
+        ListRow(found.threadTitle, line, titleLook(), onOpen = { navigator.open(route) }, end = timeAtEnd(found.createdAt), marked = words)
+    }
 }

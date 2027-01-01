@@ -174,8 +174,8 @@ export interface WebsiteContentEditor {
  */
 export type WebsiteContentStore = WebsiteContentReader & WebsiteContentEditor;
 
-/** A website_content() row as the database gives it. */
-interface LiveRow {
+/** A website_content() row as the database gives it; the guides' own reads have the same columns. */
+export interface LiveRow {
   entry_key: string;
   /** Null for the shared page (LOCALISE-1). */
   market_code: string | null;
@@ -191,7 +191,7 @@ interface LiveRow {
  * @param row - the row website_content() returned
  * @returns the entry, its content not yet parsed
  */
-function liveEntryFromRow(row: LiveRow): LiveEntry {
+export function liveEntryFromRow(row: LiveRow): LiveEntry {
   return {
     entryKey: row.entry_key,
     marketCode: row.market_code ?? everyCountry,

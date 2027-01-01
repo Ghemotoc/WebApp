@@ -48,6 +48,8 @@ $$;
 select results_eq(
   $$ select table_name, visible_rows from pg_temp.rows_visible_to_anon() order by table_name $$,
   $$ select * from (values
+       -- The stored totals of About us: visitors get them only through about_page_numbers() (S1-E5-15).
+       ('about_page_numbers_kept', 0::bigint),
        -- The addresses kept with that evidence: nobody, only through logged functions (S1-E10-23).
        ('abuse_image_addresses', 0::bigint),
        -- Evidence about suspected child abuse images: safeguarding staff only (ADMIN-2e2b).
@@ -218,6 +220,9 @@ select results_eq(
        ('invites', 0::bigint),
        ('jobs', 0::bigint),
        ('join_prompt_promotions', 0::bigint),
+       -- Which tags were joined, and on which stories they were: staff only (S1-E18-39).
+       ('joined_tag_stories', 0::bigint),
+       ('joined_tags', 0::bigint),
        -- A sketch kept from the home page is its writer's only (KEEPIT-1).
        ('kept_sketches', 0::bigint),
        -- Landing pages: staff only; visitors read the live page through landing_page() (S1-E11-14).

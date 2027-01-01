@@ -25,6 +25,8 @@
     <string name="premium__plan__why__invite_link">Registro con una invitación · hasta el %1$s</string>
     <!-- %1 = date -->
     <string name="premium__plan__why__early_member">Para quien se registre antes del 1 de febrero de 2027 · hasta el %1$s</string>
+    <string name="premium__plan__whyUntilPlansOpen__invite_link">Registro con una invitación · empieza cuando abran los planes</string>
+    <string name="premium__plan__whyUntilPlansOpen__early_member">Registro antes del 1 de febrero de 2027 · empieza cuando abran los planes</string>
     <string name="premium__plan__openToAll">Todas las funciones Premium son gratis para todos hasta que empiecen los pagos.</string>
     <string name="premium__plan__compareTitle">Compara los planes</string>
     <string name="premium__plan__compareHint">Gratis, Pro y Premium, cada uno para leer, para escribir o para las dos cosas</string>

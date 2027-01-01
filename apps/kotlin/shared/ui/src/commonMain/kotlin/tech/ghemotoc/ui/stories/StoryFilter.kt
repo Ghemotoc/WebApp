@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.components.PickRow
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.RemoveChip
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSearch__any
@@ -68,12 +69,13 @@ internal class StoryFilterState(
 /**
  * How many stories there are and the way to the filters; under it the filters that are on.
  *
- * @param total null while the list is read. An empty list has no count: the message below says it.
+ * @param words "24 stories", or null while the list is read. An empty list has no count: the message
+ *   below says it.
  */
 @Composable
-internal fun StoryListHead(filter: StoryFilterState, total: Int?, onOpenFilter: () -> Unit) {
+internal fun StoryListHead(filter: StoryFilterState, words: String?, onOpenFilter: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
-        CountLine(total?.takeIf { it > 0 }?.let { storyCount(it) }) {
+        CountLine(words) {
             LinkButton(stringResource(Res.string.appSearch__filter), onOpenFilter)
         }
         val filtersOn = filtersOn(filter)
@@ -88,9 +90,21 @@ internal fun StoryListHead(filter: StoryFilterState, total: Int?, onOpenFilter: 
     }
 }
 
-/** "24 stories" and, at the end of the line, the way to change the list. @param count null while the list is read. */
+/**
+ * "24 stories" and, at the end of the line, the way to change the list. With large text the two
+ * stand under each other, so that the count is never cut into letters.
+ *
+ * @param count null while the list is read.
+ */
 @Composable
 internal fun CountLine(count: String?, action: @Composable () -> Unit) {
+    if (hasLargeText()) {
+        Column(Modifier.fillMaxWidth()) {
+            if (count != null) Text(count, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+            action()
+        }
+        return
+    }
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),

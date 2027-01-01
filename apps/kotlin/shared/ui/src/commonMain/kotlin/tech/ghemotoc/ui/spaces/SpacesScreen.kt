@@ -20,10 +20,13 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.IconButton
@@ -39,6 +42,7 @@ import tech.ghemotoc.ui.components.WebsiteWindow
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.forums.newCountWords
 import tech.ghemotoc.ui.forums.resultCount
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -63,13 +67,22 @@ import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
+/** A space the member is in. @property newCount how many of its threads hold something new. */
+class JoinedRow(val space: SpaceAnswer, val newCount: Int)
+
+/** Reads the member's spaces and what is new in them side by side. */
+suspend fun readJoined(spaces: SpaceRepository): DataResult<List<JoinedRow>> = coroutineScope {
+    val newCounts = async { spaces.newCounts() }
+    spaces.joined().map { joined -> joined.map { JoinedRow(it, newCounts.await()[it.forumSlug] ?: 0) } }
+}
+
 /** Keeps the lists while a space is open on top or the phone turns. */
 class SpacesViewModel(backend: GhemotocBackend) : ViewModel() {
     private val spaces = SpaceRepository(backend.calls)
 
     /** The spaces this member is in; none for a visitor. */
     val joined = PageLoader(viewModelScope, backend.session.signInState) { isMember ->
-        if (isMember) spaces.joined() else DataResult.Success(emptyList())
+        if (isMember) readJoined(spaces) else DataResult.Success(emptyList())
     }
 
     /** The other open spaces. */
@@ -139,10 +152,12 @@ fun SpacesScreen(modifier: Modifier = Modifier) {
 }
 
 /** The spaces the member is in. */
-private fun LazyListScope.joinedSpaces(joined: List<SpaceAnswer>, open: (SpaceAnswer) -> Unit) {
+private fun LazyListScope.joinedSpaces(joined: List<JoinedRow>, open: (SpaceAnswer) -> Unit) {
     if (joined.isEmpty()) return
     item(key = "joined-title") { PageSection { SectionTitle(stringResource(Res.string.spaces__list__joined)) } }
-    pageRows(joined, key = { "joined-${it.slug}" }) { SettingRow(it.name, { open(it) }) }
+    pageRows(joined, key = { "joined-${it.space.slug}" }) {
+        SettingRow(it.space.name, { open(it.space) }, value = newCountWords(it.newCount))
+    }
 }
 
 @Composable

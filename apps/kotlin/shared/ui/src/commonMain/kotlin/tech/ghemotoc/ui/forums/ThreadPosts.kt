@@ -34,7 +34,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import kotlin.time.Instant
-
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
@@ -62,6 +61,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__copyLink
 import tech.ghemotoc.ui.resources.appForums__lockedOn
 import tech.ghemotoc.ui.resources.appForums__morePost
+import tech.ghemotoc.ui.resources.appForums__reply
 import tech.ghemotoc.ui.resources.appForums__replyTo
 import tech.ghemotoc.ui.resources.appForums__reportPost
 import tech.ghemotoc.ui.resources.appForums__saidLine
@@ -87,7 +87,6 @@ import tech.ghemotoc.ui.resources.forums__post__reportLabel
 import tech.ghemotoc.ui.resources.forums__quote__deleted
 import tech.ghemotoc.ui.resources.forums__quote__removed
 import tech.ghemotoc.ui.resources.forums__quote__unavailable
-import tech.ghemotoc.ui.resources.appForums__reply
 import tech.ghemotoc.ui.resources.forums__thread__hiddenNote
 import tech.ghemotoc.ui.resources.forums__thread__membersOnlyBody
 import tech.ghemotoc.ui.resources.forums__thread__membersOnlyTitle
@@ -308,7 +307,7 @@ private fun PostMenu(post: PostAnswer, name: String, page: ThreadPage, loader: T
     val label = stringResource(Res.string.forums__post__reportLabel, post.number, name)
     BarMenu(stringResource(Res.string.appForums__morePost, post.number)) { close ->
         if (page.thread.canReply) MenuLine(stringResource(Res.string.forums__post__quote), close) { loader.quote(post, name) }
-        if (post.canEdit) MenuLine(stringResource(Res.string.forums__post__edit), close) { open(ThreadWindow.Edit(post)) }
+        if (post.canEdit) MenuLine(stringResource(Res.string.forums__post__edit), close) { open(ThreadWindow.Edit(post, page.titleWith(post))) }
         if (post.votes?.canVote == true) {
             val isDown = post.votes.mine == VOTE_DOWN
             val words = if (isDown) Res.string.appForums__takeBackDownvote else Res.string.forums__votes__downvote

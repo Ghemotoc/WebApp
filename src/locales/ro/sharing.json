@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Un singur card cu citat pe capitol",
-    "body": "Un card cu citat pe capitol, ca nimeni să nu distribuie un capitol bucată cu bucată. Linkul merge în continuare.",
+    "body": "Așa nu poate nimeni să distribuie un capitol bucată cu bucată. Linkul merge în continuare.",
     "close": "Închide",
     "copyLink": "Copiază linkul în schimb",
     "copied": "Linkul a fost copiat."

@@ -10,7 +10,7 @@
  * (architecture 1.6, `chapter_reads`), so the row says Reads (docs/board-fixes.md, "B01 numbers").
  * Updates names the weekday the chapters come out on (lib/updateRhythm.ts), or the last chapter's
  * date when there is no rhythm. A classic says "In the library 43 of 495" in place of Chapters and
- * "Source Gutenberg" in place of Updates (board B21). Block is the writer's, for a signed-in reader of someone else's
+ * has no Updates row; its source stands once, under the blurb (ClassicCredit; S1-E5-44). Block is the writer's, for a signed-in reader of someone else's
  * story; a classic's author has no account to block.
  * Who shows it: StoryPage. What it calls: StoryShareButton, ReportButton, BlockDialog and
  * publishedWordTotal (lib/storyPageNumbers.ts).
@@ -27,7 +27,6 @@ import { formatLocalShortDate } from '@/lib/local-time';
 
 import type { StoryPageData } from '../api/storyPage';
 import { useMissingParts } from '../hooks/useMissingParts';
-import { classicSourceShortName } from '../lib/classicCredit';
 import { sharedStoryOf } from '../lib/sharedStoryOf';
 import { publishedWordTotal } from '../lib/storyPageNumbers';
 import { updateWeekday } from '../lib/updateRhythm';
@@ -62,28 +61,19 @@ function useUpdatesRow(story: StoryPageData): { label: string; value: string } |
   return { label: t('storyPage.lastUpdateLabel'), value: date };
 }
 
-/** A label and value of the list. */
-interface GlanceFact {
-  label: string;
-  value: string;
-}
-
 /**
- * A classic's rows (board B21): "In the library 43 of 495" in place of Chapters, and "Source
- * Gutenberg" after Likes; a classic is finished, so it has no Updates row.
+ * A classic's first row (board B21): "In the library 43 of 495" in place of Chapters.
  *
  * @param story - the story the page shows
- * @returns the first row and the last row, or null for a writer's own story
+ * @returns the label and value, or null for a writer's own story
  */
-function useClassicRows(
-  story: StoryPageData,
-): { first: GlanceFact; last: GlanceFact | null } | null {
+function useInLibraryRow(story: StoryPageData): { label: string; value: string } | null {
   const { t, i18n } = useTranslation('reading');
   const author = story.writer.classicAuthor;
   // Same cached read as the contents list; an empty list for a writer's own story.
   const missing = useMissingParts(story.slug, author !== null);
   if (author === null) return null;
-  // Step 1: the parts in the library, out of the whole work when some are missing.
+  // The parts in the library, out of the whole work when some are missing.
   const whole = new Intl.NumberFormat(i18n.language);
   const have = story.chapters.filter((chapter) => chapter.status === 'published').length;
   const inLibrary =
@@ -93,15 +83,7 @@ function useClassicRows(
           have: whole.format(have),
           count: whole.format(have + missing.length),
         });
-  // Step 2: the source's short name, for the three sources we load classics from.
-  const source = classicSourceShortName(author.sourceUrl);
-  return {
-    first: { label: t('storyPage.inLibraryLabel'), value: inLibrary },
-    last:
-      source === null
-        ? null
-        : { label: t('storyPage.sourceLabel'), value: t(`classicCredit.sourceName.${source}`) },
-  };
+  return { label: t('storyPage.inLibraryLabel'), value: inLibrary };
 }
 
 /**
@@ -114,14 +96,14 @@ function GlanceNumbers({ story }: { story: StoryPageData }) {
   const whole = new Intl.NumberFormat(i18n.language);
   const published = story.chapters.filter((chapter) => chapter.status === 'published').length;
   const updates = useUpdatesRow(story);
-  const classic = useClassicRows(story);
+  const inLibrary = useInLibraryRow(story);
   // A writer's story: Chapters, Words, Reads, Likes and Updates; a classic: In the library,
-  // Words, Reads, Likes and Source (boards B01 and B21).
-  const first = classic?.first ?? {
+  // Words, Reads and Likes (boards B01 and B21), because it is finished.
+  const first = inLibrary ?? {
     label: t('storyPage.chaptersHeading', unitContext(chapterUnitOf(story.categorySlug))),
     value: whole.format(published),
   };
-  const last = classic === null ? updates : classic.last;
+  const last = inLibrary === null ? updates : null;
   // V85 (board B01): Words after Chapters, a classic's counted from its loaded text too.
   const words = publishedWordTotal(story);
   return (

@@ -1,7 +1,8 @@
 /**
  * TeacherBadgeStatus: where the person's Teacher badge stands (story S1-E2-11, criteria 5 to 8):
  * granted, a link waiting to be opened, a request with our team ("Teacher badge · pending"), or
- * the last request turned down with the team's reason and how to try again.
+ * the last request turned down with the team's reason and, while a form is open
+ * (openTeacherCheckWays, S1-E2-34), how to try again.
  *
  * Who shows it: TeacherBadgeSection (Settings), above the form.
  * Nothing shows before the first request.
@@ -10,6 +11,7 @@
 import { formatLocalDate } from '@/lib/local-time';
 
 import type { MyTeacherCheck } from '../api/teacherBadge';
+import { openTeacherCheckWays } from '../openTeacherCheckWays';
 
 import { TeacherBadgePill } from './TeacherBadgePill';
 
@@ -47,7 +49,8 @@ function useStatusLine(teacherCheck: MyTeacherCheck): StatusLine | null {
   }
   if (latest.status === 'rejected') {
     const rejected = t('settings.rejected', { reason: latest.reason ?? '' });
-    return { pill: null, text: `${rejected} ${t('settings.tryAgain')}` };
+    const canTryAgain = openTeacherCheckWays.length > 0;
+    return { pill: null, text: canTryAgain ? `${rejected} ${t('settings.tryAgain')}` : rejected };
   }
   // Approved once, no badge now: staff removed it (criterion 8).
   return { pill: null, text: t('settings.removed') };

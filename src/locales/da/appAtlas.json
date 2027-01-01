@@ -18,7 +18,7 @@
   "deleteEvent": "Vil du slette »{{title}}«? Det kan ikke fortrydes.",
   "characterHint": "Læserne ser karakteren, så længe Karakterer, kortet eller stamtræet er offentligt.",
   "actHeading": "Akt {{number}}. {{name}}",
-  "limit": "En fortælling kan ikke rumme mere i Free.",
+  "limit": "En fortælling kan ikke rumme mere i abonnementet Gratis.",
   "person": "Person",
   "titleMissing": "Giv opslaget en titel.",
   "noText": "Ingen tekst endnu.",
@@ -41,5 +41,9 @@
     "bookRow": "{{number}}. {{title}}",
     "inSeries": "I serien",
     "line": "{{name}}: {{value}}"
+  },
+  "plan": {
+    "title": "Plan for kapitel {{number}}",
+    "whatHappens": "Hvad der sker"
   }
 }

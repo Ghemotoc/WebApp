@@ -54,7 +54,9 @@
     "linkWaiting": "Ouvre le lien envoyé à l’adresse {{domain}} au plus tard le {{date}}.",
     "rejected": "La dernière demande n’a pas été acceptée. L’équipe a répondu : « {{reason}} »",
     "tryAgain": "Réessaie avec une autre adresse e-mail scolaire ou un autre justificatif.",
-    "removed": "Le badge Enseignement a été retiré. Tu peux le redemander quand tu veux."
+    "removed": "Le badge Enseignement a été retiré. Écris-nous si tu as des questions.",
+    "schoolSignsFirst": "Le badge arrive une fois que l’école a signé un accord avec nous. Nous ne pouvons pas encore signer d’accords avec les écoles.",
+    "writeToUs": "Écris-nous et nous te préviendrons dès que ce sera possible"
   },
   "confirm": {
     "band": {

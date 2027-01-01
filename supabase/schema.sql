@@ -1507,6 +1507,78 @@ COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."about_page_classic_works"() RETURNS bigint
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select count(distinct entries.first_edition_id)
+  from public.story_row_entries as entries
+  left join public.classic_works as works on works.story_id = entries.story_id
+  where entries.is_classic
+    and works.translator_name is null
+    -- A classic without details yet is taken as an original.
+    and (works.story_id is null
+         or public.is_language_of_original(entries.language_code, works.original_language));
+$$;
+
+
+ALTER FUNCTION "public"."about_page_classic_works"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_page_classic_works"() IS 'Internal: classic works open to read, each once, without translations (S1-E5-15).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."about_page_countries"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('country', largest.country_code, 'members', largest.total)
+                            order by largest.total desc, largest.country_code), '[]'::jsonb)
+  from (
+    select profiles.country_code, count(*) as total
+    from public.counted_members() as members
+    join public.profiles on profiles.id = members.member_id
+    where profiles.country_code is not null
+    group by profiles.country_code
+    -- The lower limit: from 5 members up.
+    having count(*) >= 5
+    order by count(*) desc, profiles.country_code
+    limit 5
+  ) as largest;
+$$;
+
+
+ALTER FUNCTION "public"."about_page_countries"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_page_countries"() IS 'Internal: the 5 countries with most members, only those with 5 members or more, totals only (S1-E5-15).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."about_page_numbers"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'members', kept.members,
+    'countries', kept.countries,
+    'member_works', kept.member_works,
+    'languages', kept.languages,
+    'classic_authors', kept.classic_authors,
+    'classic_works', kept.classic_works)
+  from public.about_page_numbers_kept as kept
+  where kept.counted_at > now() - interval '1 day';
+$$;
+
+
+ALTER FUNCTION "public"."about_page_numbers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; a 0 is passed on and the page leaves its card out; null when the count is missing or older than a day (S1-E5-15, S1-E5-47).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."abuse_image_address_keep_time"() RETURNS interval
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -2003,6 +2075,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('home_comment_picks', 'delete', 1, null),
     ('identity_link_requests', 'delete', 1, null),
     ('invites', 'kept', 0, 'invites staff made; purged 90 days after they expire (docs/retention.md)'),
+    ('joined_tag_stories', 'own_step', 0, 'deleted with their story, unless the story is kept for a case'),
     ('kept_sketches', 'delete', 1, null),
     ('landing_page_reminders', 'delete', 1, null),
     ('learning_path_progress', 'delete', 1, null),
@@ -17970,7 +18043,7 @@ COMMENT ON COLUMN "public"."profiles"."is_staff_account" IS 'True for an account
 
 
 
-COMMENT ON COLUMN "public"."profiles"."pro_until" IS 'When this member''s free Pro ends; null for no Pro. Pro is every premium feature, with ads (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+COMMENT ON COLUMN "public"."profiles"."pro_until" IS 'The earliest end of this member''s free Pro: the day of joining plus the free months; null for no Pro. The real end counts from the day plans open: free_pro_end() (OPEN-SIGNUP, S1-E2-33; Robert, 2 and 28 Dec 2026).';
 
 
 
@@ -19596,7 +19669,7 @@ begin
   join public.profiles on profiles.id = stories.user_id
   where stories.user_id = target_user_id
     and stories.deleted_at = closed_at
-    and not public.is_moderated_away('story', stories.id)
+    and public.moderated_state_of('story', stories.id) is null
     and not public.content_is_held_for_moderation('story', stories.id)
     and not exists (select 1 from public.chapters
                     where chapters.story_id = stories.id
@@ -24021,6 +24094,83 @@ COMMENT ON FUNCTION "public"."certificate_student_id"("space" "public"."spaces",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text" DEFAULT ''::"text", "cousin_degree" integer DEFAULT NULL::integer, "cousin_removed" integer DEFAULT NULL::integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  link public.story_character_relationships;
+  second_character_id uuid;
+  is_custom boolean := relationship_kind = 'custom';
+  is_cousin boolean := relationship_kind = 'cousin_of';
+  -- The types that say the same thing from both sides, as add_character_relationship() has them.
+  reads_both_ways boolean := relationship_kind in
+    ('sibling_of', 'partner_of', 'cousin_of', 'friend_of', 'ally_of', 'enemy_of');
+begin
+  -- Step 1: a signed-in writer and their own relationship, between two characters still theirs.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to change your characters.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into link from public.story_character_relationships as links
+  where links.id = relationship_id and links.user_id = (select auth.uid());
+  if link.id is null
+     or (public.my_story_character(link.from_character_id)).id is null
+     or (public.my_story_character(link.to_character_id)).id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: the direction. The sentence starts with one of the same two characters.
+  if first_character_id = link.from_character_id then
+    second_character_id := link.to_character_id;
+  elsif first_character_id = link.to_character_id then
+    second_character_id := link.from_character_id;
+  else
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 3: the same lock and the same "recorded once" rule as add_character_relationship(). The
+  -- relationship being changed doesn't count as its own double.
+  perform pg_advisory_xact_lock(hashtext('story_character_relationships:' || link.story_id));
+  if not is_custom and exists (
+    select 1 from public.story_character_relationships as existing
+    where existing.kind = relationship_kind
+      and existing.id <> link.id
+      and ((existing.from_character_id = first_character_id and existing.to_character_id = second_character_id)
+        or (reads_both_ways
+            and existing.from_character_id = second_character_id and existing.to_character_id = first_character_id))
+  ) then
+    raise exception 'That relationship is already there.'
+      using errcode = 'check_violation', hint = 'already_there';
+  end if;
+  -- Step 4: the change; values that don't belong to the type are dropped, and the table's checks
+  -- refuse the rest. The columns that aren't named here stay as they were.
+  update public.story_character_relationships as links set
+    from_character_id = first_character_id,
+    to_character_id = second_character_id,
+    kind = relationship_kind,
+    custom_label = case when is_custom
+      then btrim(coalesce(change_character_relationship.custom_label, '')) else '' end,
+    reverse_label = case when is_custom
+      then btrim(coalesce(change_character_relationship.reverse_label, '')) else '' end,
+    note = btrim(coalesce(change_character_relationship.note, '')),
+    cousin_degree = case when is_cousin then change_character_relationship.cousin_degree end,
+    cousin_removed = case when is_cousin
+      then coalesce(change_character_relationship.cousin_removed, 0) end
+  where links.id = link.id;
+  -- Step 5: deleted in another tab between step 1 and here: say so instead of "ok".
+  if not found then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  return jsonb_build_object('outcome', 'ok');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) IS 'Changes the type, direction, labels and note of one of the caller''s relationships between characters, and nothing else about it, so a writer need not delete it and type it again. Only its writer may; the same relationship a second time is refused (S1-E17-41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."change_is_too_soon"("last_changed_at" timestamp with time zone, "setting_key" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -24261,6 +24411,9 @@ CREATE OR REPLACE FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") R
         where moderated_items.restored_at is null
           and ((moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id)
                or (moderated_items.item_type = 'story' and moderated_items.item_id = stories.id)))
+      -- S1-E5-50: nor is the story hidden in every country.
+      and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+           or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
       -- S1-E8-11: a story shared only with a class opens only for its writer and that class.
       -- SPEED-1: most stories are for everyone, so the function is asked only about the others.
       and (not stories.class_only
@@ -24920,18 +25073,25 @@ CREATE OR REPLACE FUNCTION "public"."chapters_refresh_writer_rank"() RETURNS "tr
     SET "search_path" TO ''
     AS $$
 begin
-  -- Step 1: the classics bulk load asked to skip the refresh for its transaction (S1-E11-16).
-  -- A session from the API (members and staff) can't use the switch: its rank is always refreshed.
-  if coalesce(current_setting('classics.skip_writer_rank', true), '') = 'on'
-     and session_user not in ('authenticator', 'anon', 'authenticated', 'service_role') then
+  -- Step 1: the classics loader works the rank out itself, once, at the end (S1-E11-16).
+  if public.writer_rank_refresh_is_skipped() then
     return null;
   end if;
-  -- Step 2: everyone else, as before: the writer's rank is worked out again (S1-E8-09).
-  if tg_op = 'DELETE' then
-    perform public.refresh_writer_rank(old.user_id);
-  else
+  if tg_op <> 'DELETE' then
     perform public.refresh_writer_rank(new.user_id);
+    return null;
   end if;
+  -- Step 2: an erased chapter that didn't count takes nothing away: it was deleted before, or a draft.
+  if old.deleted_at is not null or old.status <> 'published' then
+    return null;
+  end if;
+  -- Step 3: nor does one whose story is deleted. When the story's row is erased with it, that row is gone
+  -- already; only deleted stories are erased (purge_deleted_stories(), delete_account_stories()).
+  if not exists (select 1 from public.stories
+                 where stories.id = old.story_id and stories.deleted_at is null) then
+    return null;
+  end if;
+  perform public.refresh_writer_rank(old.user_id);
   return null;
 end;
 $$;
@@ -24940,7 +25100,7 @@ $$;
 ALTER FUNCTION "public"."chapters_refresh_writer_rank"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). The classics bulk load may skip it for its own transaction with classics.skip_writer_rank (S1-E11-16).';
+COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). Not when an erased chapter didn''t count (S1-E1-25), and not while the classics loader does it itself (S1-E11-16).';
 
 
 
@@ -27926,6 +28086,7 @@ declare
   shown_ids uuid[];
   works_total integer;
   best_id uuid;
+  page_language_code text := public.page_language();
 begin
   -- Step 1: the author by address, or the address it moved to.
   select * into author from public.classic_authors where classic_authors.slug = lower(btrim(author_slug));
@@ -27954,11 +28115,15 @@ begin
   if works_total < public.classic_author_page_minimum() then
     return null;
   end if;
-  -- Step 3: "Start with": staff's pick when this reader may open it, else the most read work.
+  -- Step 3: "Start with": a work in the page's language first, so the reader can read it (S1-E5-43).
+  -- Among those, or when there is none: staff's pick when this reader may open it, else the most read.
   select shown.id into best_id
   from public.stories as shown
   where shown.id = any (shown_ids)
-  order by (author.best_story_id in (shown.id, shown.edition_of_story_id)) is true desc,
+  order by (shown.language_code = page_language_code
+            -- The site's Norwegian is Bokmål; a book may only say "Norwegian" or Nynorsk.
+            or (page_language_code = 'nb' and shown.language_code in ('no', 'nn'))) is true desc,
+           (author.best_story_id in (shown.id, shown.edition_of_story_id)) is true desc,
            public.story_read_total(shown.id) desc, shown.title
   limit 1;
   -- Step 4: the page.
@@ -28016,7 +28181,7 @@ $$;
 ALTER FUNCTION "public"."classic_author_page"("author_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text") IS 'A classic writer''s page as this reader sees it; null under three works or for a collection, {moved_to} for an old address (AUTHOR-1a, S1-E5-17).';
+COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text") IS 'A classic writer''s page as this reader sees it, starting with a work in the page''s language; null under three works or for a collection, {moved_to} for an old address. Public (AUTHOR-1a, S1-E5-17, S1-E5-43).';
 
 
 
@@ -28044,6 +28209,8 @@ CREATE OR REPLACE FUNCTION "public"."classic_author_shows_every_book"("target_au
     where stories.classic_author_id = target_author_id
       and stories.deleted_at is null and stories.first_published_at is not null
       and (coalesce((select public.viewer_country()), '') = any (stories.hidden_in_countries)
+           -- S1-E5-50: a book nobody may read is missing for every reader.
+           or public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id)
            or not public.rating_allows(stories.rating)));
 $$;
 
@@ -28226,6 +28393,12 @@ CREATE OR REPLACE FUNCTION "public"."classic_author_total_candidates"() RETURNS 
     from public.classic_authors as authors
     join books on books.author_id = authors.id
     where authors.works_by_hand is not null and not authors.is_collection
+      -- S1-E5-50: a person counted the missing book too.
+      and not exists (
+        select 1 from public.stories as missing
+        where missing.classic_author_id = authors.id and missing.deleted_at is null
+          and cardinality(missing.hidden_in_countries) >= cardinality(public.site_country_codes())
+          and public.story_hidden_everywhere(missing.hidden_in_countries, missing.user_id))
     group by authors.id
     having count(*) >= public.classic_author_page_minimum()
   )
@@ -28384,7 +28557,7 @@ begin
   if not public.is_feature_enabled('classic_downloads') then
     return null;
   end if;
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found or story.classic_author_id is null or story.visibility <> 'public' then
     return null;
   end if;
@@ -28905,6 +29078,9 @@ CREATE OR REPLACE FUNCTION "public"."classic_works_count"("shown_story_ids" "uui
     where shown.id = any (shown_story_ids)
       and editions.deleted_at is null and editions.first_published_at is not null
       and not (coalesce((select public.viewer_country()), '') = any (editions.hidden_in_countries))
+      -- S1-E5-50: nor is the story hidden in every country.
+      and (cardinality(editions.hidden_in_countries) < cardinality(public.site_country_codes())
+           or not public.story_hidden_everywhere(editions.hidden_in_countries, editions.user_id))
     group by editions.language_code) as by_language;
 $$;
 
@@ -29859,6 +30035,20 @@ begin
     ) then
     problems := array(select problem from unnest(problems) as listed (problem) where problem not like '%:empty');
   end if;
+  -- S1-E11-125: a guide in another language has the blocks and every word of the English guide that is
+  -- live on the day it goes live, so both can be scheduled for the same day. Each missing word is
+  -- named, because a guide that lacks one would show in English.
+  if version_row.content_kind = 'guide' and version_row.language_code <> 'en' then
+    problems := problems || public.cms_guide_translation_problems(body, (
+      select case when not english.is_removal then english.content end
+      from public.cms_versions as english
+      where english.content_kind = 'guide' and english.entry_key = version_row.entry_key
+        and english.language_code = 'en' and english.market_code is null and english.status = 'published'
+        and english.show_from <= greatest(coalesce(version_row.show_from, public.romania_today()), public.romania_today())
+      order by english.show_from desc, english.published_at desc
+      limit 1
+    ));
+  end if;
   return problems;
 end;
 $$;
@@ -29951,6 +30141,51 @@ COMMENT ON FUNCTION "public"."cms_fill_empty"("wanted" "jsonb", "fallback" "json
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := array[]::text[];
+  block jsonb;
+  block_place text;
+  block_number integer := 0;
+begin
+  -- Step 1: a step without blocks is a step as it always was.
+  if coalesce(jsonb_typeof(blocks), 'null') = 'null' then return problems; end if;
+  if jsonb_typeof(blocks) <> 'array' then return array[place || ':invalid']; end if;
+  for block in select value from jsonb_array_elements(blocks) loop
+    block_number := block_number + 1;
+    block_place := place || '.' || block_number || '.';
+    -- Step 2: where the block stands: after a paragraph, 0 for before the text, or left out.
+    if coalesce(block ->> 'afterParagraph', '0') !~ '^[0-9]{1,3}$' then
+      problems := problems || (block_place || 'afterParagraph:invalid');
+    end if;
+    -- Step 3: the fields of its type.
+    problems := problems || case coalesce(block ->> 'type', '')
+      when 'pictureWithMarks' then public.cms_guide_picture_block_problems(block, block_place)
+      when 'scenes' then public.cms_guide_scenes_problems(block, block_place)
+      when 'markedScene' then public.cms_guide_word_problems(block, block_place, array['scene'])
+        || public.cms_guide_phrase_problems(block ->> 'scene', block -> 'marks', block_place || 'marks', 1)
+      when 'filledCard' then public.cms_guide_word_problems(block, block_place, array['name'])
+        || public.cms_guide_list_problems(block -> 'rows', block_place || 'rows', 2, array['label', 'text'])
+      when 'lineInTime' then public.cms_guide_time_point_problems(block -> 'timePoints', block_place || 'timePoints', 2)
+      when 'checklist' then public.cms_guide_text_list_problems(block -> 'questions', block_place || 'questions', true)
+      else array[block_place || 'type:unknown']
+    end;
+  end loop;
+  return array_remove(problems, null);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") IS 'Internal: what is missing or wrong in the visual blocks of a guide step (S1-E11-125).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -29961,16 +30196,17 @@ begin
   -- Step 1: a classic example, when there is one: the book, its author and the lines about it.
   if body ? 'example' and jsonb_typeof(body -> 'example') = 'object' then
     problems := problems
-      || public.cms_text_problem(body -> 'example' ->> 'title', 'example.title', 120)
-      || public.cms_text_problem(body -> 'example' ->> 'author', 'example.author', 80)
-      || public.cms_text_problem(body -> 'example' ->> 'text', 'example.text', 600);
+      || public.cms_guide_word_problems(body -> 'example', 'example.', array['title', 'author', 'text'])
+      || public.cms_guide_picture_problems(body -> 'example', 'example.', 'pictureAlt', false);
   end if;
-  -- Step 2: "Try it" is required: a short exercise with its minutes (the board A13).
+  -- Step 2: "Try it" is required, with or without the parts of a challenge (rules, points in time).
+  -- The apps can't read a guide without tryIt.text, so that text is always needed (S1-E11-125).
   problems := problems
-    || public.cms_text_problem(body -> 'tryIt' ->> 'title', 'tryIt.title', 80)
-    || public.cms_text_problem(body -> 'tryIt' ->> 'text', 'tryIt.text', 800);
+    || public.cms_guide_word_problems(body -> 'tryIt', 'tryIt.', array['title', 'text'])
+    || public.cms_guide_text_list_problems(body -> 'tryIt' -> 'rules', 'tryIt.rules', false)
+    || public.cms_guide_time_point_problems(body -> 'tryIt' -> 'timePoints', 'tryIt.timePoints', 0);
   if coalesce(body -> 'tryIt' ->> 'minutes', '') !~ '^[0-9]{1,2}$'
-    or (body -> 'tryIt' ->> 'minutes')::integer not between 1 and 60 then
+    or (body -> 'tryIt' ->> 'minutes')::integer not between 1 and 99 then
     problems := problems || 'tryIt.minutes:invalid'::text;
   end if;
   -- Step 3: up to three related guides, by address.
@@ -30027,6 +30263,181 @@ COMMENT ON FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text", "b
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  item jsonb;
+  item_number integer := 0;
+begin
+  -- Step 1: a list with enough items.
+  if coalesce(jsonb_typeof(items), 'null') <> 'array' then
+    if fewest = 0 and coalesce(jsonb_typeof(items), 'null') = 'null' then return problems; end if;
+    return array[place || ':too_few'];
+  end if;
+  if jsonb_array_length(items) < fewest then
+    problems := problems || (place || ':too_few');
+  end if;
+  -- Step 2: each item's words.
+  for item in select value from jsonb_array_elements(items) loop
+    item_number := item_number + 1;
+    problems := problems || public.cms_guide_word_problems(item, place || '.' || item_number || '.', needed_words);
+  end loop;
+  return problems;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) IS 'Internal: a list inside a guide has enough items, each with its needed texts (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  parts_without_words constant text[] := array['search', 'footerNote', 'picks', 'related', 'reviewBy'];
+  prefix text := case when place = '' then '' else place || '.' end;
+begin
+  -- Step 1: one text.
+  if jsonb_typeof(english) = 'string' then
+    if btrim(english #>> '{}') = '' or (jsonb_typeof(translation) = 'string' and btrim(translation #>> '{}') <> '') then
+      return array[]::text[];
+    end if;
+    return array[place || ':empty'];
+  end if;
+  -- Step 2: an object, field by field.
+  if jsonb_typeof(english) = 'object' then
+    return array(
+      select missing
+      from jsonb_each(english) with ordinality as fields (name, english_value, field_number)
+      cross join lateral unnest(public.cms_guide_missing_words(
+        case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
+        fields.english_value, prefix || fields.name)) with ordinality as found (missing, missing_number)
+      where fields.name <> all (parts_without_words)
+      order by fields.field_number, found.missing_number
+    );
+  end if;
+  -- Step 3: a list, item by item, counted from 1.
+  if jsonb_typeof(english) = 'array' then
+    return array(
+      select missing
+      from jsonb_array_elements(english) with ordinality as items (english_value, item_number)
+      cross join lateral unnest(public.cms_guide_missing_words(
+        case when jsonb_typeof(translation) = 'array' then translation -> (items.item_number - 1)::integer end,
+        items.english_value, prefix || items.item_number)) with ordinality as found (missing, missing_number)
+      order by items.item_number, found.missing_number
+    );
+  end if;
+  -- Step 4: numbers and switches are settings, not words.
+  return array[]::text[];
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") IS 'Internal: the words a guide has in English and lacks in a translation, by place (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := public.cms_guide_list_problems(marks, place, fewest, array['phrase', 'note']);
+  phrase text;
+  mark_number integer := 0;
+  times_found integer;
+begin
+  if coalesce(jsonb_typeof(marks), 'null') <> 'array' then return problems; end if;
+  for phrase in select value ->> 'phrase' from jsonb_array_elements(marks) loop
+    mark_number := mark_number + 1;
+    -- An empty phrase is already named above.
+    continue when phrase is null or btrim(phrase) = '';
+    times_found := (length(coalesce(scene, '')) - length(replace(coalesce(scene, ''), phrase, ''))) / length(phrase);
+    problems := problems || case
+      when phrase ~ '[*_]' then place || '.' || mark_number || '.phrase:phrase_signs'
+      when times_found = 0 then place || '.' || mark_number || '.phrase:phrase_not_found'
+      when times_found > 1 then place || '.' || mark_number || '.phrase:phrase_twice'
+    end;
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) IS 'Internal: every marked phrase stands in its scene exactly once (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.cms_guide_picture_problems(block, place, 'altText', true)
+    || public.cms_guide_word_problems(block, place, array['caption'])
+    || public.cms_guide_list_problems(block -> 'marks', place || 'marks', 0, array['title', 'note'])
+    || array(
+      select place || 'marks.' || marks.mark_number || '.' || sides.side || ':invalid'
+      from jsonb_array_elements(
+        case when jsonb_typeof(block -> 'marks') = 'array' then block -> 'marks' else '[]'::jsonb end
+      ) with ordinality as marks (mark, mark_number)
+      cross join (values ('x'), ('y')) as sides (side)
+      where case when jsonb_typeof(marks.mark -> sides.side) = 'number'
+        then (marks.mark ->> sides.side)::numeric not between 0 and 100 else true end
+      order by marks.mark_number, sides.side
+    );
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") IS 'Internal: the block "pictureWithMarks" of a guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  picture jsonb := holder -> 'picture';
+begin
+  if coalesce(jsonb_typeof(picture), 'null') = 'null' then
+    if not is_needed then return array[]::text[]; end if;
+    return array_remove(array[place || 'picture:empty', public.cms_text_problem(holder ->> alt_name, place || alt_name, null)], null);
+  end if;
+  return array_remove(array[
+    case when coalesce(picture ->> 'file', '') !~ '^[a-z0-9][a-z0-9-]*\.(webp|avif|png|jpg|svg)$'
+      then place || 'picture.file:invalid' end,
+    case when coalesce(picture ->> 'width', '') !~ '^[1-9][0-9]{0,4}$' then place || 'picture.width:invalid' end,
+    case when coalesce(picture ->> 'height', '') !~ '^[1-9][0-9]{0,4}$' then place || 'picture.height:invalid' end,
+    public.cms_text_problem(holder ->> alt_name, place || alt_name, null)
+  ], null);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) IS 'Internal: a guide picture has a file, a size and a description (S1-E11-125).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_guide_problems"("body" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -30034,15 +30445,13 @@ CREATE OR REPLACE FUNCTION "public"."cms_guide_problems"("body" "jsonb") RETURNS
 declare
   problems text[] := array[]::text[];
 begin
-  -- Step 1: the words: title, card line, the line under the title (optional) and the intro.
+  -- Step 1: the words: title, card line and intro. Only the title and the card line have a longest
+  -- length, because cards, link pictures and search results cut them (S1-E11-125).
   problems := problems
     || public.cms_text_problem(body ->> 'title', 'title', 80)
     || public.cms_text_problem(body ->> 'summary', 'summary', 140)
-    || public.cms_text_problem(body ->> 'intro', 'intro', 1500)
+    || public.cms_text_problem(body ->> 'intro', 'intro', null)
     || public.cms_link_problems(body ->> 'intro', null, 'intro');
-  if char_length(coalesce(body ->> 'subtitle', '')) > 200 then
-    problems := problems || 'subtitle:too_long'::text;
-  end if;
   -- Step 2: where it sits: a live area, a level, its place in the area and its reading minutes.
   if not exists (
     select 1 from public.cms_live_versions('guide_area') as areas
@@ -30056,7 +30465,7 @@ begin
   if coalesce(body ->> 'order', '') !~ '^[0-9]{1,3}$' then
     problems := problems || 'order:invalid'::text;
   end if;
-  if coalesce(body ->> 'minutes', '') !~ '^[0-9]{1,2}$' or (body ->> 'minutes')::integer not between 1 and 30 then
+  if coalesce(body ->> 'minutes', '') !~ '^[0-9]{1,2}$' or (body ->> 'minutes')::integer not between 1 and 99 then
     problems := problems || 'minutes:invalid'::text;
   end if;
   -- Step 3: a live author (a real person, never a made-up one; spec, search research).
@@ -30066,8 +30475,9 @@ begin
   ) then
     problems := problems || 'author:unknown'::text;
   end if;
-  -- Step 4: the steps, the optional parts and the search fields.
-  problems := problems || public.cms_guide_steps_problems(body -> 'steps')
+  -- Step 4: the picture at the top (optional), the steps, the optional parts and the search fields.
+  problems := problems || public.cms_guide_picture_problems(body, '', 'pictureAlt', false)
+    || public.cms_guide_steps_problems(body -> 'steps')
     || public.cms_guide_extra_problems(body)
     || public.cms_search_problems(body -> 'search');
   return array_remove(problems, null);
@@ -30082,6 +30492,37 @@ COMMENT ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") IS 'Internal: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := public.cms_guide_word_problems(block, place, array[]::text[])
+    || public.cms_guide_list_problems(block -> 'cards', place || 'cards', 2, array['title', 'scene']);
+  card jsonb;
+  card_place text;
+  card_number integer := 0;
+begin
+  if coalesce(jsonb_typeof(block -> 'cards'), 'null') <> 'array' then return problems; end if;
+  for card in select value from jsonb_array_elements(block -> 'cards') loop
+    card_number := card_number + 1;
+    card_place := place || 'cards.' || card_number || '.';
+    problems := problems
+      || public.cms_guide_time_point_problems(card -> 'timePoints', card_place || 'timePoints', 0)
+      || public.cms_guide_phrase_problems(card ->> 'scene', card -> 'marks', card_place || 'marks', 0);
+  end loop;
+  return problems;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") IS 'Internal: the block "scenes" of a guide and its cards (S1-E11-125).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -30091,20 +30532,18 @@ declare
   step jsonb;
   place integer := 0;
 begin
-  -- Step 1: a list of one to ten steps.
+  -- Step 1: a list of one or more steps.
   if steps is null or jsonb_typeof(steps) <> 'array' or jsonb_array_length(steps) = 0 then
     return array['steps:empty'];
   end if;
-  if jsonb_array_length(steps) > 10 then
-    problems := problems || 'steps:too_many'::text;
-  end if;
-  -- Step 2: each step's heading and body.
+  -- Step 2: each step's heading, body and blocks, of any length.
   for step in select value from jsonb_array_elements(steps) loop
     place := place + 1;
     problems := problems
-      || public.cms_text_problem(step ->> 'heading', 'steps.' || place || '.heading', 120)
-      || public.cms_text_problem(step ->> 'body', 'steps.' || place || '.body', 2000)
-      || public.cms_link_problems(step ->> 'body', null, 'steps.' || place || '.body');
+      || public.cms_text_problem(step ->> 'heading', 'steps.' || place || '.heading', null)
+      || public.cms_text_problem(step ->> 'body', 'steps.' || place || '.body', null)
+      || public.cms_link_problems(step ->> 'body', null, 'steps.' || place || '.body')
+      || public.cms_guide_block_problems(step -> 'blocks', 'steps.' || place || '.blocks');
   end loop;
   return array_remove(problems, null);
 end;
@@ -30114,7 +30553,133 @@ $$;
 ALTER FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Internal: a guide''s numbered steps, one to ten, each with a heading and a body (GUIDES-1).';
+COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Internal: a guide''s numbered steps, each with a heading, a body and its visual blocks (GUIDES-1, S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  one_text jsonb;
+  text_number integer := 0;
+begin
+  if not is_needed and coalesce(jsonb_typeof(texts), 'null') = 'null' then return problems; end if;
+  if coalesce(jsonb_typeof(texts), 'null') <> 'array' then return array[place || ':too_few']; end if;
+  if jsonb_array_length(texts) < 2 then problems := problems || (place || ':too_few'); end if;
+  for one_text in select value from jsonb_array_elements(texts) loop
+    text_number := text_number + 1;
+    problems := problems
+      || public.cms_text_problem(one_text #>> '{}', place || '.' || text_number, null)
+      || public.cms_link_problems(one_text #>> '{}', null, place || '.' || text_number);
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) IS 'Internal: a list of two or more plain texts inside a guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := public.cms_guide_list_problems(time_points, place, fewest, array['line']);
+  point jsonb;
+  point_number integer := 0;
+begin
+  if coalesce(jsonb_typeof(time_points), 'null') <> 'array' then return problems; end if;
+  for point in select value from jsonb_array_elements(time_points) loop
+    point_number := point_number + 1;
+    if point -> 'standsOut' = 'true'::jsonb then
+      problems := problems || public.cms_text_problem(point ->> 'title', place || '.' || point_number || '.title', null);
+    end if;
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) IS 'Internal: the points of a line in time inside a guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[];
+begin
+  -- Step 1: nothing to compare with.
+  if english is null then return array[]::text[]; end if;
+  -- Step 2: the types of the blocks of each step, side by side.
+  select coalesce(array_agg('steps.' || step_number || '.blocks:not_like_english' order by step_number), array[]::text[])
+  into problems
+  from generate_series(1, greatest(
+    jsonb_array_length(jsonb_path_query_array(translation, '$.steps[*]')),
+    jsonb_array_length(jsonb_path_query_array(english, '$.steps[*]')))) as steps (step_number)
+  -- A step that is missing on one side has no blocks there, the same as a step without any.
+  where coalesce(jsonb_path_query_array(translation -> 'steps' -> (step_number - 1), '$.blocks[*].type'), '[]'::jsonb)
+    <> coalesce(jsonb_path_query_array(english -> 'steps' -> (step_number - 1), '$.blocks[*].type'), '[]'::jsonb);
+  if cardinality(problems) > 0 then return problems; end if;
+  -- Step 3: the same blocks: every word that English has.
+  return public.cms_guide_missing_words(translation, english, '');
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") IS 'Internal: a translated guide has the blocks and the words of the live English guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  word_name text;
+  word_value jsonb;
+begin
+  -- Step 1: each needed text is there. There is no longest length (null).
+  foreach word_name in array needed_words loop
+    problems := problems || public.cms_text_problem(item ->> word_name, place || word_name, null);
+    if coalesce(jsonb_typeof(item -> word_name), 'null') not in ('string', 'null') then
+      problems := problems || (place || word_name || ':invalid');
+    end if;
+  end loop;
+  -- Step 2: a link to one of our own pages must lead somewhere, in needed and optional texts alike.
+  if jsonb_typeof(item) = 'object' then
+    for word_name, word_value in select key, value from jsonb_each(item) loop
+      if jsonb_typeof(word_value) = 'string' then
+        problems := problems || public.cms_link_problems(word_value #>> '{}', null, place || word_name);
+      end if;
+    end loop;
+  end if;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) IS 'Internal: the needed texts and the links of one part of a guide (S1-E11-125).';
 
 
 
@@ -32161,7 +32726,7 @@ begin
   end if;
 
   -- Step 2: the story, if this caller may read it (age, blocks, deleted, moderated, country).
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found then
     return null;
   end if;
@@ -32301,6 +32866,42 @@ ALTER FUNCTION "public"."corrected_search_word"("typed_word" "text") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."corrected_search_word"("typed_word" "text") IS 'Internal: a typed word, or the closest known spelling of it (SEARCH-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."count_about_page_numbers"() RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  insert into public.about_page_numbers_kept as kept
+    (is_only_line, members, countries, member_works, languages, classic_authors, classic_works, counted_at)
+  values (
+    true,
+    (select count(*) from public.counted_members()),
+    public.about_page_countries(),
+    (select count(*) from public.counted_member_works()),
+    -- "pt-BR" is Portuguese: the part before the hyphen counts, so a language counts once.
+    (select count(distinct split_part(lower(entries.language_code), '-', 1))
+     from public.story_row_entries as entries),
+    -- "Anonymous" and other collections are no author.
+    (select count(distinct stories.classic_author_id)
+     from public.story_row_entries as entries
+     join public.stories on stories.id = entries.story_id
+     join public.classic_authors as authors on authors.id = stories.classic_author_id
+     where entries.is_classic and not authors.is_collection),
+    public.about_page_classic_works(),
+    now())
+  on conflict (is_only_line) do update set
+    members = excluded.members, countries = excluded.countries, member_works = excluded.member_works,
+    languages = excluded.languages, classic_authors = excluded.classic_authors,
+    classic_works = excluded.classic_works, counted_at = excluded.counted_at;
+$$;
+
+
+ALTER FUNCTION "public"."count_about_page_numbers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."count_about_page_numbers"() IS 'Internal: counts the About us numbers and replaces the stored line; pg_cron runs it every 10 minutes (S1-E5-15).';
 
 
 
@@ -32652,6 +33253,25 @@ ALTER FUNCTION "public"."country_has_ranking"("country" "text") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."country_has_ranking"("country" "text") IS 'Internal: whether a country has enough ranked stories for its own "Popular in" ranking (MARKETS-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when cardinality(hidden_in_countries) = 0 then true
+    when writer_id = (select auth.uid()) then true
+    else public.viewer_country() is not null
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: whether the reader''s country is known, when the story needs it (S1-E5-51).';
 
 
 
@@ -33541,6 +34161,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('home_comment_picks', true, null),
     ('identity_link_requests', false, 'a ten-minute step while connecting a way to log in; the ways to log in are in the account part'),
     ('invites', true, null),
+    ('joined_tag_stories', false, 'which stories had a tag before it was joined into another one; the file lists the tags each story has now'),
     ('kept_sketches', true, null),
     ('landing_page_reminders', true, null),
     ('learning_path_progress', true, null),
@@ -36104,14 +36725,19 @@ declare
   pair record;
   spellings text[] := array[folded_text];
 begin
-  -- Step 1: each word that starts with a known pair, in one spelling and in the other. A "d" or
+  -- Step 1 (S1-E5-41): no word starts with any of the pairs, so there is nothing to change.
+  if folded_text !~ (select '\m(' || string_agg(pairs.british || '|' || pairs.american, '|') || ')'
+                     from public.english_spelling_pairs() as pairs) then
+    return spellings;
+  end if;
+  -- Step 2: each word that starts with a known pair, in one spelling and in the other. A "d" or
   -- "r" right after it makes another word ("programmer", "centred"), which stays; an "m" or a "u"
   -- means the word is British already ("programme", "catalogue").
   for pair in select * from public.english_spelling_pairs() loop
     american_text := regexp_replace(american_text, '\m' || pair.british || '(?![dr])', pair.american, 'g');
     british_text := regexp_replace(british_text, '\m' || pair.american || '(?![drmu])', pair.british, 'g');
   end loop;
-  -- Step 2: only the spellings that add something.
+  -- Step 3: only the spellings that add something.
   if american_text <> folded_text then
     spellings := spellings || american_text;
   end if;
@@ -38279,6 +38905,47 @@ COMMENT ON FUNCTION "public"."forum_new_for_you"("how_many" integer, "language_c
 
 
 
+CREATE OR REPLACE FUNCTION "public"."forum_new_thread_counts"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with recursive new_threads as (
+    -- Step 1: every thread the caller may see with a post they haven't read; the same rules as
+    -- forum_has_unread(). A visitor has no read marks, so nothing passes.
+    select forum_threads.id as thread_id, forum_threads.forum_id
+    from public.forum_threads
+    where (select auth.uid()) is not null
+      and forum_threads.last_post_at > public.forum_read_since(forum_threads.forum_id)
+      and public.forum_thread_is_shown(forum_threads)
+      and public.forum_first_unread_post(forum_threads) is not null
+  ), counted_in as (
+    -- Step 2: each of them counts in its own forum and in every forum above that one.
+    select new_threads.thread_id, new_threads.forum_id from new_threads
+    union
+    select counted_in.thread_id, forums.parent_id
+    from counted_in
+    join public.forums on forums.id = counted_in.forum_id
+    where forums.parent_id is not null
+  ), counts as (
+    -- Step 3: one row a forum.
+    select forums.slug, count(*)::integer as new_count
+    from counted_in
+    join public.forums on forums.id = counted_in.forum_id and forums.deleted_at is null
+    group by forums.slug
+  )
+  select coalesce(jsonb_agg(
+    jsonb_build_object('forum_slug', counts.slug, 'new_count', counts.new_count) order by counts.slug), '[]'::jsonb)
+  from counts;
+$$;
+
+
+ALTER FUNCTION "public"."forum_new_thread_counts"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forum_new_thread_counts"() IS 'How many threads of each forum, the forums inside it included, hold something the caller has not read; spaces by their forum (S1-E16-39, boards F01 and F06).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."forum_person_json"("person_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -39230,6 +39897,37 @@ COMMENT ON FUNCTION "public"."free_limit_reached"("limit_name" "text", "current_
 
 
 
+CREATE OR REPLACE FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") RETURNS timestamp with time zone
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  opened_at timestamptz := public.plans_open_since();
+  free_months integer;
+begin
+  -- Step 1: no free Pro, or plans are not open: there is no end to show.
+  if opened_at is null or reason is null then
+    return null;
+  end if;
+  -- Step 2: 24 months after an invitation, else 12 (the two settings grant_sign_up_pro() reads).
+  if reason = 'invite_link' then
+    free_months := coalesce(public.setting_value('pro_months_invite_link') #>> '{}', '24')::integer;
+  else
+    free_months := coalesce(public.setting_value('pro_months_early_member') #>> '{}', '12')::integer;
+  end if;
+  -- Step 3: the later of the two ends.
+  return greatest(end_from_joining, opened_at + make_interval(months => free_months));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") IS 'Internal: when free Pro ends: null until plans open, then the later of the end kept at sign-up and the opening day plus the free months (S1-E2-33; Robert, 28 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."free_story_slug"("wanted_slug" "text") RETURNS "text"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -39351,7 +40049,7 @@ declare
   mature_gate text;
 begin
   -- Step 1: the story, if this caller may read it (age, blocks, deleted, moderated).
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found then
     return null;
   end if;
@@ -39694,6 +40392,10 @@ begin
     return null;
   end if;
   select * into story from public.stories where stories.slug = story_slug and stories.deleted_at is null;
+  -- S1-E5-51: no passage from a story that isn't offered in every country.
+  if cardinality(story.hidden_in_countries) > 0 then
+    return null;
+  end if;
   select * into chapter from public.chapters where chapters.story_id = story.id and chapters.code = chapter_code;
   if not public.story_shares_content(public.chapter_rating_shown(story, chapter)) then
     return null;
@@ -40061,7 +40763,7 @@ $$;
 ALTER FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") IS 'Internal: 24 months of Pro after an invite link, else 12 months for a sign-up by 31 Dec 2026 (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+COMMENT ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") IS 'Internal: free Pro at sign-up: 24 months after an invite link, else 12 for a sign-up before pro_early_member_until. The months start when plans open: free_pro_end() (OPEN-SIGNUP, S1-E2-33; Robert, 2 and 28 Dec 2026).';
 
 
 
@@ -40377,6 +41079,45 @@ COMMENT ON FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_gu
 
 
 
+CREATE OR REPLACE FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text" DEFAULT NULL::"text", "wanted_language" "text" DEFAULT NULL::"text") RETURNS TABLE("entry_key" "text", "market_code" "text", "language_code" "text", "content" "jsonb", "show_from" "date", "show_until" "date")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select live.entry_key, live.market_code, live.language_code, live.content, live.show_from, live.show_until
+  from public.website_content('guide', visitor_country, wanted_language) as live
+  where live.entry_key = guide_address;
+$$;
+
+
+ALTER FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") IS 'One live writing guide by its address, English when its translation is missing (S1-E5-42).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."guide_cards"("visitor_country" "text" DEFAULT NULL::"text", "wanted_language" "text" DEFAULT NULL::"text") RETURNS TABLE("entry_key" "text", "market_code" "text", "language_code" "text", "content" "jsonb", "show_from" "date", "show_until" "date")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  -- The card's fields are named one by one, so a field added to guides later stays out until it is needed.
+  select live.entry_key, live.market_code, live.language_code,
+    (select jsonb_object_agg(fields.name, fields.value)
+     from jsonb_each(live.content) as fields (name, value)
+     where fields.name in ('title', 'summary', 'area', 'level', 'order', 'minutes', 'picks', 'related', 'author')),
+    live.show_from, live.show_until
+  from public.website_content('guide', visitor_country, wanted_language) as live
+  order by live.entry_key;
+$$;
+
+
+ALTER FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") IS 'The live writing guides with only their card fields, English when a translation is missing (S1-E5-42).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."handle_new_auth_user"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -40548,7 +41289,9 @@ CREATE OR REPLACE FUNCTION "public"."has_pro"() RETURNS boolean
     AS $$
   select exists (
     select 1 from public.profiles
-    where profiles.id = (select auth.uid()) and profiles.pro_until > now()
+    where profiles.id = (select auth.uid())
+      and profiles.pro_reason is not null
+      and coalesce(public.free_pro_end(profiles.pro_until, profiles.pro_reason) > now(), true)
   );
 $$;
 
@@ -40556,7 +41299,7 @@ $$;
 ALTER FUNCTION "public"."has_pro"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."has_pro"() IS 'Internal: true while the signed-in member''s free Pro lasts (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+COMMENT ON FUNCTION "public"."has_pro"() IS 'Internal: true while the signed-in member''s free Pro lasts; it has no end until plans open (OPEN-SIGNUP, S1-E2-33; Robert, 2 and 28 Dec 2026).';
 
 
 
@@ -41729,17 +42472,32 @@ COMMENT ON FUNCTION "public"."is_language_of_original"("text_language" "text", "
 
 
 CREATE OR REPLACE FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select public.moderated_state_of(item_type, item_id) is not null;
+begin
+  -- Step 1: staff hid or removed it.
+  if public.moderated_state_of(item_type, item_id) is not null then
+    return true;
+  end if;
+  -- Step 2: only a story can be hidden in countries.
+  if item_type <> 'story' then
+    return false;
+  end if;
+  -- Step 3 (S1-E5-50): the story is hidden in every country.
+  return exists (
+    select 1 from public.stories
+    where stories.id = is_moderated_away.item_id
+      and cardinality(stories.hidden_in_countries) >= cardinality(public.site_country_codes())
+      and public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id));
+end;
 $$;
 
 
 ALTER FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'True when staff hid or removed the item; every public read policy on user content asks it (S1-E10-06; architecture 1.7.11).';
+COMMENT ON FUNCTION "public"."is_moderated_away"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'True when staff hid or removed the item, or when it is a story hidden in every country; every public read policy on user content asks it (S1-E10-06, S1-E5-50; architecture 1.7.11).';
 
 
 
@@ -42782,6 +43540,70 @@ COMMENT ON FUNCTION "public"."join_space"("slug" "text", "note" "text") IS 'Join
 
 
 
+CREATE OR REPLACE FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") RETURNS integer
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_tag public.tags;
+  joined_id uuid;
+  story_count integer;
+begin
+  -- Step 1: two different tags.
+  if kept_id = old_id then
+    raise exception 'A tag can''t be joined with itself.' using errcode = 'check_violation';
+  end if;
+  select * into old_tag from public.tags where tags.id = old_id for update;
+  if old_tag.id is null or not exists (select 1 from public.tags where tags.id = kept_id) then
+    raise exception 'Both tags must exist to be joined.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: write down the old tag and its stories. Tags joined into the old one earlier move along.
+  update public.joined_tags set tag_id = kept_id where joined_tags.tag_id = old_id;
+  insert into public.joined_tags (name, normalised_name, tag_id, old_tag, old_names, kept_names)
+  values (old_tag.name, old_tag.normalised_name, kept_id, to_jsonb(old_tag),
+    coalesce((select jsonb_object_agg(tag_names.language_code, tag_names.name)
+      from public.tag_names where tag_names.tag_id = old_id), '{}'::jsonb),
+    coalesce((select jsonb_object_agg(tag_names.language_code, tag_names.name)
+      from public.tag_names where tag_names.tag_id = kept_id), '{}'::jsonb))
+  returning joined_tags.id into joined_id;
+  insert into public.joined_tag_stories (joined_tag_id, story_id, user_id, had_both, tagged_at)
+  select joined_id, story_tags.story_id, story_tags.user_id,
+    exists (select 1 from public.story_tags as same
+      where same.story_id = story_tags.story_id and same.tag_id = kept_id),
+    story_tags.created_at
+  from public.story_tags where story_tags.tag_id = old_id;
+  get diagnostics story_count = row_count;
+  -- Step 3: the stories. A story with both only loses the old tag.
+  delete from public.story_tags using public.joined_tag_stories as noted
+  where noted.joined_tag_id = joined_id and noted.had_both
+    and story_tags.story_id = noted.story_id and story_tags.tag_id = old_id;
+  update public.story_tags set tag_id = kept_id where story_tags.tag_id = old_id;
+  -- Step 4: everything else, then the old tag and its names go.
+  perform public.move_tag_links(kept_id, old_id, old_tag.normalised_name);
+  delete from public.tags where tags.id = old_id;
+  -- Step 5: the tag that stays takes what only the old one had.
+  update public.tags
+  set genre_slug = coalesce(tags.genre_slug, old_tag.genre_slug),
+      mood_slug = coalesce(tags.mood_slug, old_tag.mood_slug),
+      is_recommended = tags.is_recommended or old_tag.is_recommended,
+      status = case when old_tag.status = 'approved' then 'approved' else tags.status end
+  where tags.id = kept_id;
+  -- Step 6: search writes these stories' words again within minutes (the job of S1-E18-16).
+  insert into public.story_search_waiting (story_id)
+  select story_tags.story_id from public.story_tags where story_tags.tag_id = kept_id
+  on conflict (story_id) do nothing;
+  return story_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") IS 'Internal: joins two tags that mean the same, moves what points at the old one and remembers it in joined_tags (S1-E18-39).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -42878,6 +43700,22 @@ ALTER FUNCTION "public"."joined_case_keep_text"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."joined_case_keep_text"() IS 'Trigger: a report or notice that joins a case keeps the words of its item, when they changed (S1-E10-40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."joined_tag_id"("typed_name" "text") RETURNS "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select joined_tags.tag_id from public.joined_tags
+  where joined_tags.normalised_name = public.normalise_tag(typed_name);
+$$;
+
+
+ALTER FUNCTION "public"."joined_tag_id"("typed_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."joined_tag_id"("typed_name" "text") IS 'Internal: the tag that an old tag was joined into, by the old name, or null (S1-E18-39).';
 
 
 
@@ -43701,12 +44539,26 @@ begin
   -- S1-E11-92: a product page's hero ("tool") draws the page's own try box, which is read as text
   -- and has its own words, so there is no picture to describe.
   if showcase_kind not in ('', 'tool') then
-    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall', 'who_can_read') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
     foreach language_code in array array['ro', 'en'] loop
       if btrim(coalesce(block #>> array[language_code, 'showcase_alt'], '')) = '' then
         problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
+      end if;
+    end loop;
+  end if;
+  -- S1-E20-22: the card with a writer's choice has its own words: a title, one to three choices, one
+  -- a line, and what the first one means.
+  if showcase_kind = 'who_can_read' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'showcase_lines', 1, 3,
+      '^[^|]*[^| ][^|]*$');
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_title'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_title:empty');
+      end if;
+      if btrim(coalesce(block #>> array[language_code, 'showcase_text'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_text:empty');
       end if;
     end loop;
   end if;
@@ -43736,7 +44588,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92, S1-E20-22).';
 
 
 
@@ -43990,7 +44842,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_classics_count"() RETURNS bigint
     and not exists (
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
-        and moderated_items.restored_at is null);
+        and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id));
 $$;
 
 
@@ -44220,6 +45075,27 @@ ALTER FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "u
 
 
 COMMENT ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) IS 'Internal: the next house ad for one of our landing pages not yet on the page (S1-E12-04, S1-E12-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case when block ->> 'kind' = 'icon_cards' then
+    public.landing_about_lines_problems(block, block_path, 'icon_lines', 2, 4,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(key|eye|chat|tag|text_lines|members) *'
+      || '(\| *(lilac|sky|yellow|pink|green)? *'
+      || '(\| *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *'
+      || '(; *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *)*)?)?$')
+  else '{}'::text[] end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards (S1-E20-22).';
 
 
 
@@ -45168,7 +46044,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     -- S1-E11-98: a space to name and color.
     ('try_space', 'heading', 60, true), ('try_space', 'owner_name', 40, true),
     ('try_space', 'body', 300, true), ('try_space', 'thread_lines', 600, true),
-    ('try_space', 'space_rules', 400, true);
+    ('try_space', 'space_rules', 400, true),
+    -- S1-E20-22: two to four cards with an icon.
+    ('icon_cards', 'heading', 80, true), ('icon_cards', 'body', 200, false),
+    ('icon_cards', 'icon_lines', 2000, true);
 $$;
 
 
@@ -45196,9 +46075,9 @@ begin
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline|link|search|series|tags|clock|lock|flag) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
-  -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
+  -- Step 1b (S1-E11-100; up to four since S1-E20-22): the links to other pages, all our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
-    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 3,
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 4,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)? *$');
   end if;
   -- Step 1c (S1-E11-93): the Story Atlas's sample story.
@@ -45253,6 +46132,8 @@ begin
   end if;
   -- Step 1i (S1-E11-98): the threads and the rules of a space.
   problems := problems || public.landing_space_problems(block, block_path);
+  -- Step 1j (S1-E20-22): the cards with an icon.
+  problems := problems || public.landing_icon_card_problems(block, block_path);
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
     problems := problems || (block_path || '.tint:unknown');
@@ -46624,26 +47505,29 @@ begin
                                  then version_row.content -> 'blocks' else '[]'::jsonb end) as block
   where block ->> 'kind' = 'hero'
   limit 1;
-  -- Step 4: the card's words. Romanian and English cards keep the details they had, so none of
-  -- them is drawn again; another language adds its own words to the hero.
+  -- Step 4: the card's words: the hero in Romanian and English (the page's own fallback) and in the
+  -- card's language. The headline is the title and, when the page has one, its colored end.
   return jsonb_build_object(
     'kind', 'landing',
     'language', card_language,
     'page_type', page_type,
     'theme', version_row.content -> 'theme',
-    'hero', jsonb_build_object(
-      'ro', jsonb_build_object('title', hero #> '{ro,title}', 'intro', hero #> '{ro,intro}'),
-      'en', jsonb_build_object('title', hero #> '{en,title}', 'intro', hero #> '{en,intro}'))
-      || case when card_language in ('ro', 'en') then '{}'::jsonb
-              else jsonb_build_object(card_language, jsonb_build_object(
-                'title', hero #> array[card_language, 'title'], 'intro', hero #> array[card_language, 'intro']))
-         end,
+    'hero', (
+      select jsonb_object_agg(wanted.code,
+        jsonb_build_object('title', hero #> array[wanted.code, 'title'], 'intro', hero #> array[wanted.code, 'intro'])
+        || case when coalesce(hero #>> array[wanted.code, 'title_accent'], '') = '' then '{}'::jsonb
+                else jsonb_build_object('title_accent', hero #> array[wanted.code, 'title_accent']) end)
+      from (select 'ro' as code union select 'en' union select card_language) as wanted),
     'search', version_row.content -> 'search');
 end;
 $$;
 
 
 ALTER FUNCTION "public"."link_card_landing_details"("subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_landing_details"("subject" "uuid") IS 'Internal: what the link picture of a landing page may show, with the colored end of its headline; null when the page isn''t live or waiting (NEWLOOK-13b, S1-E18-41).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_landing_languages"("content" "jsonb") RETURNS "text"[]
@@ -47136,8 +48020,11 @@ begin
     -- start of its first published chapter goes along; the drawing finds the first sentence.
     -- HISTDOC-1 (board B25): a historical document's card quotes nothing; nor does an Adult classic's,
     -- nor one whose first chapter is 18+ by itself (ADULT-18b).
+    -- S1-E5-55: nor a book that isn't open in every country. A picture is the same file for
+    -- everybody, so it shows only what the book's page shows everywhere (as get_shared_passage()).
     'opening', case when story.classic_author_id is not null and story.context_note is null
-                         and story.rating <> '18_plus' then
+                         and story.rating <> '18_plus'
+                         and cardinality(story.hidden_in_countries) = 0 then
       (select case when public.chapter_rating_shown(story, chapters) <> '18_plus'
                    then left(chapters.published_body, 1200) end
        from public.chapters
@@ -47164,6 +48051,10 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_story_details"("story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_story_details"("story_id" "uuid") IS 'Internal: what a story''s link picture may show; a classic''s opening only when the book is open in every country (S1-E5-55).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_thread_details"("target_thread_id" "uuid") RETURNS "jsonb"
@@ -47687,6 +48578,11 @@ declare
     days => coalesce(public.setting_value('rising_writer_days') #>> '{}', '90')::integer);
   search_terms tsquery;
   search_pattern text;
+  matched_ids uuid[];
+  original_ids uuid[];
+  -- The only stories to look at, or null for every story; and whether that list is long.
+  wanted_ids uuid[] := only_story_ids;
+  has_many_wanted boolean;
 begin
   -- Step 0 (S1-E5-27): nothing picked (a visitor never has), or no library this reader may see:
   -- the list is empty, and no story has to be read to know it.
@@ -47695,14 +48591,42 @@ begin
     return;
   end if;
 
-  -- Step 1: for a search, the stories that answer it, found through the two indexes.
+  -- Step 1: for a search, the stories that answer it, found through the indexes before any rule is
+  -- checked (S1-E5-41). From here on the list looks at those stories only.
   if is_search then
     if char_length(public.search_fold(list_key)) < 2 then
       return;
     end if;
-    search_terms := public.search_query(list_key);
+    search_terms := public.search_match_query(list_key);
     search_pattern := public.search_like_pattern(list_key);
+    matched_ids := array(
+      select documents.story_id from public.story_search_documents as documents
+      where documents.document @@ search_terms
+      union
+      select documents.story_id from public.story_search_documents as documents
+      where documents.search_text like search_pattern
+      union
+      -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the search
+      -- too; every rule below still decides whether this reader sees them.
+      select closest.story_id from unnest(meaning_story_ids) as closest (story_id));
+    -- TRANSLATE-1a: a match in any edition finds the story, whichever edition is shown.
+    -- The IDs travel as lists and not as joins, so the search stays quick while the database hasn't
+    -- counted a big book load yet.
+    original_ids := array(
+      select coalesce(matched.edition_of_story_id, matched.id)
+      from public.stories as matched where matched.id = any (matched_ids));
+    matched_ids := array(
+      select unnest(matched_ids)
+      union
+      select unnest(original_ids)
+      union
+      select related.id from public.stories as related
+      where related.edition_of_story_id = any (original_ids));
+    wanted_ids := case when only_story_ids is null then matched_ids else array(
+      select unnest(matched_ids) intersect select unnest(only_story_ids)) end;
   end if;
+
+  has_many_wanted := coalesce(cardinality(wanted_ids) > 200, false);
 
   -- Step 2: the list, with each rule as a join or a test on the whole set.
   return query
@@ -47710,8 +48634,11 @@ begin
   from public.stories
   join public.categories on categories.id = stories.category_id
   where stories.deleted_at is null
-    -- SPEED-1: only these stories, when the caller named them.
-    and (only_story_ids is null or stories.id = any (only_story_ids))
+    -- SPEED-1 and S1-E5-41: only the stories the caller named or the search found. A few are looked
+    -- up through the index. Many are tested while the stories are read once: "is true" keeps a long
+    -- list out of the index, where it would be searched again for every story after a big book load.
+    and (wanted_ids is null or has_many_wanted or stories.id = any (wanted_ids))
+    and (not has_many_wanted or (stories.id = any (wanted_ids)) is true)
     -- At least one published chapter that moderators haven't removed (story_has_readable_chapter()).
     and exists (
       select 1 from public.chapters
@@ -47752,6 +48679,9 @@ begin
          or stories.user_id = caller_id
          or reader_country is null
          or not (reader_country = any (stories.hidden_in_countries)))
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     -- GAPS-6: for a reading list, only the stories in it are looked at.
     and (list_kind <> 'reading_list' or stories.id in (
           select entries.story_id from public.reading_list_stories as entries
@@ -47805,19 +48735,7 @@ begin
             join public.chapters as shared on shared.id = chapter_shares.chapter_id
             where chapter_shares.shared_on > (now() at time zone 'Europe/Bucharest')::date - 7)
           and public.list_holds_story(stories, list_kind, list_key))
-      -- TRANSLATE-1a: a match in any edition finds the story, whichever edition is shown.
-      or (is_search and stories.id in (
-            select related.id
-            from public.story_search_documents as documents
-            join public.stories as matched on matched.id = documents.story_id
-            join public.stories as related
-              on related.id = matched.id
-              or related.id = matched.edition_of_story_id
-              or related.edition_of_story_id = coalesce(matched.edition_of_story_id, matched.id)
-            where documents.document @@ search_terms or documents.search_text like search_pattern
-              -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the
-              -- search too; every rule above still decides whether this reader sees them.
-              or documents.story_id = any (meaning_story_ids)))
+      or is_search
       -- S1-E5-27: a picked category or a picked topic, tested on the whole set.
       or (list_kind = 'picked' and (
             stories.category_id = any (picked_category_ids)
@@ -49907,37 +50825,58 @@ CREATE OR REPLACE FUNCTION "public"."more_by_writer"("story_slug" "text") RETURN
   -- Step 1: the story the row sits beside, only when the caller may see it, with its real author
   -- (null for a writer's own story).
   with shown_beside as (
-    select visible.story_id, visible.writer_id, stories.classic_author_id
+    select visible.writer_id, stories.classic_author_id,
+      -- One ID for the story and its other languages.
+      coalesce(stories.edition_of_story_id, stories.id) as first_edition_id,
+      public.normalise_tag(stories.title) as title_key,
+      -- Beside a classic, the works in its language; "no" and "nn" are Norwegian like "nb".
+      case when stories.classic_author_id is null then null
+           when stories.language_code in ('nb', 'nn', 'no') then 'nb,nn,no'
+           else stories.language_code end as wanted_languages
     from public.visible_story_by_slug(story_slug) as visible
     join public.stories on stories.id = visible.story_id
   ),
   -- Step 2: the other stories with the same byline (SPEED-1: found through the author's or the
   -- writer's index, so the rest of the library stays unread).
   same_byline as (
-    -- A classic: the same real author, whichever account published it.
+    -- A classic: the same real author, whichever account published it, but not the same book.
     select other_story.id
     from shown_beside
     join public.stories as other_story on other_story.classic_author_id = shown_beside.classic_author_id
-    where other_story.id <> shown_beside.story_id
+    where coalesce(other_story.edition_of_story_id, other_story.id) <> shown_beside.first_edition_id
+      and public.normalise_tag(other_story.title) <> shown_beside.title_key
     union all
     -- A writer's own story: the same writer's own stories, never a classic.
     select other_story.id
     from shown_beside
     join public.stories as other_story on other_story.user_id = shown_beside.writer_id
     where shown_beside.classic_author_id is null and other_story.classic_author_id is null
-      and other_story.id <> shown_beside.story_id
+      and coalesce(other_story.edition_of_story_id, other_story.id) <> shown_beside.first_edition_id
   ),
-  -- Step 2b: those the caller may see, most popular first.
-  others as (
-    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at
-    from public.listed_story_ids('popular', null, null, null, null, null,
+  -- Step 3: those the caller may see. For a classic, copies with the same title are counted from
+  -- the most popular down; a member may give two stories the same title, so theirs all count as 1.
+  visible_others as (
+    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at,
+      case when stories.classic_author_id is null then 1
+           else row_number() over (
+             partition by stories.classic_author_id, public.normalise_tag(stories.title)
+             order by coalesce(scores.score, 0) desc, stories.first_published_at desc nulls last,
+                      stories.id) end as copy_number
+    from public.listed_story_ids('popular', null, null, null,
+           (select shown_beside.wanted_languages from shown_beside), null,
            array(select same_byline.id from same_byline)) as listed
     join public.stories on stories.id = listed.story_id
     left join public.story_scores as scores on scores.story_id = stories.id
-    order by score desc, stories.first_published_at desc nulls last
+  ),
+  -- Step 4: the first copy of each, most popular first.
+  others as (
+    select visible_others.id, visible_others.score, visible_others.first_published_at
+    from visible_others
+    where visible_others.copy_number = 1
+    order by visible_others.score desc, visible_others.first_published_at desc nulls last
     limit public.suggestion_row_size()
   )
-  -- Step 3: the cards, in the same order.
+  -- Step 5: the cards, in the same order.
   select jsonb_build_object('stories', coalesce(
     (select jsonb_agg(public.story_card_json(others.id) order by others.score desc,
                       others.first_published_at desc nulls last) from others), '[]'::jsonb));
@@ -49947,7 +50886,7 @@ $$;
 ALTER FUNCTION "public"."more_by_writer"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."more_by_writer"("story_slug" "text") IS 'More by: the other stories with the same byline the caller may see (a classic''s real author, or the writer), most popular first (S1-E15-06; BUGS, 26 Nov 2026).';
+COMMENT ON FUNCTION "public"."more_by_writer"("story_slug" "text") IS 'More by: the other stories with the same byline the caller may see, most popular first (S1-E15-06). Beside a classic: the author''s works in the book''s language, each title once, never the book itself in another edition or copy (S1-E5-44). Beside a member''s story: the member''s other stories. For visitors and members.';
 
 
 
@@ -50183,6 +51122,58 @@ ALTER FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_i
 
 
 COMMENT ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") IS 'Moves a book one place earlier or later in the writer''s series (PREMIUM-2a, board E40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept_normalised text := (select tags.normalised_name from public.tags where tags.id = kept_id);
+begin
+  -- Step 1: members who follow the old tag or picked it follow the joined one, once.
+  update public.topic_follows set tag_id = kept_id
+  where topic_follows.tag_id = old_id and not exists (
+    select 1 from public.topic_follows as same
+    where same.tag_id = kept_id and same.user_id = topic_follows.user_id);
+  update public.reading_preferences set tag_id = kept_id
+  where reading_preferences.tag_id = old_id and not exists (
+    select 1 from public.reading_preferences as same
+    where same.tag_id = kept_id and same.user_id = reading_preferences.user_id
+      and same.preference_kind = reading_preferences.preference_kind);
+  -- Step 2: the background and the line staff chose for the tag's page.
+  update public.list_page_backgrounds set tag_id = kept_id
+  where list_page_backgrounds.tag_id = old_id and not exists (
+    select 1 from public.list_page_backgrounds as same
+    where same.tag_id = kept_id
+      and same.market_country is not distinct from list_page_backgrounds.market_country);
+  update public.list_page_lines set tag_id = kept_id
+  where list_page_lines.tag_id = old_id and not exists (
+    select 1 from public.list_page_lines as same
+    where same.tag_id = kept_id and same.language = list_page_lines.language);
+  -- Step 3: the badges a writer picked keep their order, each tag once.
+  update public.stories set rank_badge_tag_ids = array(
+    select picked.tag_id
+    from unnest(array_replace(stories.rank_badge_tag_ids, old_id, kept_id))
+      with ordinality as picked (tag_id, place)
+    group by picked.tag_id order by min(picked.place))
+  where stories.rank_badge_tag_ids @> array[old_id];
+  -- Step 4: sponsors choose tags by name.
+  update public.ad_bookings set target_tags = array(
+    select distinct unnest(array_replace(ad_bookings.target_tags, old_normalised, kept_normalised)))
+  where ad_bookings.target_tags @> array[old_normalised];
+  update public.sponsor_campaigns set target_tags = array(
+    select distinct unnest(array_replace(sponsor_campaigns.target_tags, old_normalised, kept_normalised)))
+  where sponsor_campaigns.target_tags @> array[old_normalised];
+end;
+$$;
+
+
+ALTER FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") IS 'Internal: moves follows, picked topics, page looks, rank badges and sponsor choices from one tag to another, for join_tags() (S1-E18-39).';
 
 
 
@@ -51039,6 +52030,39 @@ COMMENT ON FUNCTION "public"."my_finish_account"() IS 'What the Finish account p
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_followed_threads"("how_many" integer DEFAULT 20) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 2: the facts of each row, for the page of threads step 1 picked.
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'number', followed.thread_number,
+      'title', followed.title,
+      'first_unread_post', public.forum_first_unread_post(followed),
+      'new_count', public.forum_unread_post_count(followed),
+      'last_post_at', followed.last_post_at)
+    order by followed.last_post_at desc, followed.thread_number desc), '[]'::jsonb)
+  from (
+    -- Step 1: the caller's own follows, without the threads they can't see (any more).
+    select forum_threads.*
+    from public.forum_thread_follows as follows
+    join public.forum_threads on forum_threads.id = follows.thread_id
+    where follows.user_id = (select auth.uid())
+      and public.forum_thread_is_shown(forum_threads)
+    order by forum_threads.last_post_at desc, forum_threads.thread_number desc
+    limit least(greatest(coalesce(how_many, 20), 1), 50)
+  ) as followed;
+$$;
+
+
+ALTER FUNCTION "public"."my_followed_threads"("how_many" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_followed_threads"("how_many" integer) IS 'The forum threads the caller follows and may still see, the latest post first, with what is new in each (S1-E16-39, board F01).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_followers"() RETURNS TABLE("handle" "text", "display_name" "text", "followed_at" timestamp with time zone)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -51745,9 +52769,11 @@ begin
   if auth.uid() is null then
     raise exception 'Sign in to see premium.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: the member's Pro, while it lasts.
-  select profiles.pro_until, profiles.pro_reason into pro
-  from public.profiles where profiles.id = (select auth.uid()) and profiles.pro_until > now();
+  -- Step 2: the member's free Pro, while it lasts, and its end once plans are open.
+  select profiles.pro_reason as reason,
+    public.free_pro_end(profiles.pro_until, profiles.pro_reason) as ends_at
+  into pro
+  from public.profiles where profiles.id = (select auth.uid()) and public.has_pro();
   -- Step 3: the answer.
   return jsonb_build_object(
     'openToAll', coalesce((public.setting_value('premium_open_to_all'))::boolean, false),
@@ -51757,8 +52783,8 @@ begin
       'story_stats_deep', public.can_use_premium('story_stats_deep'),
       'atlas_unlimited', public.can_use_premium('atlas_unlimited')),
     'freeLimits', public.setting_value('premium_free_limits'),
-    'proUntil', pro.pro_until,
-    'proReason', pro.pro_reason);
+    'proUntil', pro.ends_at,
+    'proReason', pro.reason);
 end;
 $$;
 
@@ -56666,6 +57692,23 @@ COMMENT ON FUNCTION "public"."plan_text"("raw_text" "text") IS 'Internal: a plan
 
 
 
+CREATE OR REPLACE FUNCTION "public"."plans_open_since"() RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select opening.opens_at
+  from (select (public.setting_value('plans_open_at') #>> '{}')::timestamptz as opens_at) as opening
+  where opening.opens_at <= now();
+$$;
+
+
+ALTER FUNCTION "public"."plans_open_since"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."plans_open_since"() IS 'Internal: the moment plans opened, or null while they are not open (S1-E2-33; Robert, 28 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."platform_total_database_size"() RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -60143,7 +61186,7 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter"("story_slug" "text", "cha
     SET "search_path" TO ''
     AS $$
   select chapters.* from public.chapters
-  join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
+  join public.reader_open_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code
     and public.chapter_is_readable(chapters.id)
     and public.visitor_adult_gate(story, chapters) is null;
@@ -60162,7 +61205,7 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter_for"("story_slug" "text", 
     SET "search_path" TO ''
     AS $$
   select chapters.* from public.chapters
-  join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
+  join public.reader_open_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code and public.chapter_is_readable(chapters.id);
 $$;
 
@@ -60188,6 +61231,9 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter_ids"("target_story_id" "uu
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
         and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     and (not stories.class_only
          or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
     and (stories.visibility = 'public'
@@ -60231,6 +61277,9 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapters_for_ranking"() RETURNS TA
       where moderated_items.restored_at is null
         and ((moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id)
           or (moderated_items.item_type = 'story' and moderated_items.item_id = stories.id)))
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     -- The two rules about who may read; only class-only stories need the function.
     and (not stories.class_only
          or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
@@ -60245,14 +61294,14 @@ COMMENT ON FUNCTION "public"."readable_chapters_for_ranking"() IS 'Internal: the
 
 
 
-CREATE OR REPLACE FUNCTION "public"."readable_language_editions"() RETURNS TABLE("story_id" "uuid", "language_code" "text")
+CREATE OR REPLACE FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS TABLE("story_id" "uuid", "language_code" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
   -- Step 1: the stories this reader finds. A story in several languages is in this list once.
   with shown as materialized (
     select stories.id, stories.language_code, stories.edition_of_story_id
-    from public.listed_story_ids('popular', null, null, null, null) as listed
+    from public.listed_story_ids('popular', null, null, null, null, null, only_story_ids) as listed
     join public.stories on stories.id = listed.story_id
   ),
   -- Step 2: the other languages of those stories, through the index on edition_of_story_id. Few
@@ -60280,10 +61329,10 @@ CREATE OR REPLACE FUNCTION "public"."readable_language_editions"() RETURNS TABLE
 $$;
 
 
-ALTER FUNCTION "public"."readable_language_editions"() OWNER TO "postgres";
+ALTER FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."readable_language_editions"() IS 'Internal: every story this reader can find, once for each language it can be read in (S1-E5-18).';
+COMMENT ON FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[]) IS 'Internal: every story this reader can find, once for each language it can be read in; only_story_ids narrows it to some stories (S1-E5-18, S1-E5-41).';
 
 
 
@@ -60333,6 +61382,22 @@ ALTER FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_fi
 
 
 COMMENT ON FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_finished" integer) IS 'The reader level for a number of chapters read and stories finished (G7a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reader_open_story"("story_slug" "text") RETURNS SETOF "public"."stories"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select story.* from public.reader_visible_story(story_slug) as story
+  where public.country_settles_story(story.hidden_in_countries, story.user_id);
+$$;
+
+
+ALTER FUNCTION "public"."reader_open_story"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reader_open_story"("story_slug" "text") IS 'Internal: the story behind an address when its text may be given to the caller (S1-E5-51).';
 
 
 
@@ -61489,6 +62554,34 @@ ALTER FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_
 
 
 COMMENT ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_changed" "text", "before_value" "jsonb", "after_value" "jsonb") IS 'Internal: one line of a support ticket''s history (S1-E11-13).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  due integer;
+begin
+  -- Step 1: too early.
+  if now() < not_before then
+    return 0;
+  end if;
+  -- Step 2: every picture of these kinds.
+  update public.link_cards set stale = true, drawn_version = null where link_cards.subject_kind = any(kinds);
+  get diagnostics due = row_count;
+  -- Step 3: once is enough.
+  perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'redraw-link-pictures-once';
+  return due;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) IS 'Internal: draws the link pictures of some kinds again, once, after a change of the drawing, then removes its own job (S1-E18-42); pg_cron.';
 
 
 
@@ -65361,7 +66454,7 @@ begin
     raise exception 'Only a story can be restricted.' using errcode = 'check_violation';
   end if;
   -- Step 2: a hidden or removed story is already out of sight, so restricting it changes nothing.
-  if public.is_moderated_away('story', target.item_id) then
+  if public.moderated_state_of('story', target.item_id) is not null then
     raise exception 'This story is hidden or removed, so it can''t be restricted.' using errcode = 'check_violation';
   end if;
   -- Step 3: one live restriction at a time (the index story_restrictions_one_live_per_story).
@@ -68518,6 +69611,33 @@ COMMENT ON FUNCTION "public"."search_like_patterns"("term" "text") IS 'Internal:
 
 
 
+CREATE OR REPLACE FUNCTION "public"."search_match_query"("term" "text") RETURNS "tsquery"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  combined tsquery;
+  part tsquery;
+  seen tsquery[] := '{}';
+begin
+  foreach part in array public.search_query_parts(term) loop
+    if not (part = any (seen)) then
+      combined := coalesce(combined || part, part);
+      seen := seen || part;
+    end if;
+  end loop;
+  return combined;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."search_match_query"("term" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_match_query"("term" "text") IS 'Internal: a search term as a word query with each word form once, to find the matches (S1-E5-41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -68539,11 +69659,34 @@ CREATE OR REPLACE FUNCTION "public"."search_query"("term" "text") RETURNS "tsque
     SET "search_path" TO ''
     AS $$
 declare
+  combined tsquery;
+  part tsquery;
+begin
+  foreach part in array public.search_query_parts(term) loop
+    combined := coalesce(combined || part, part);
+  end loop;
+  return combined;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."search_query"("term" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_query"("term" "text") IS 'Internal: a search term in the word forms of every dictionary, Romanian and English first (S1-E5-04, SEARCH-2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."search_query_parts"("term" "text") RETURNS "tsquery"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
   -- S1-E18-19: the term as typed, then its American and British spelling when they differ, so
   -- "color" also finds a story that says "colour".
   spellings text[] := public.english_spellings(public.search_fold(term));
   spelling text;
-  combined tsquery := websearch_to_tsquery('pg_catalog.simple', spellings[1]);
+  parts tsquery[] := array[websearch_to_tsquery('pg_catalog.simple', spellings[1])];
   dictionary regconfig;
 begin
   -- Step 1: Romanian and English first, as before, then every other dictionary. A word that is
@@ -68557,22 +69700,22 @@ begin
     'pg_catalog.portuguese', 'pg_catalog.russian', 'pg_catalog.serbian', 'pg_catalog.spanish',
     'pg_catalog.swedish', 'pg_catalog.tamil', 'pg_catalog.turkish', 'pg_catalog.yiddish'
   ]::regconfig[] loop
-    combined := combined || websearch_to_tsquery(dictionary, spellings[1]);
+    parts := parts || websearch_to_tsquery(dictionary, spellings[1]);
   end loop;
   -- Step 2 (S1-E18-19): another English spelling only needs the plain and the English word forms.
   foreach spelling in array spellings[2:] loop
-    combined := combined || websearch_to_tsquery('pg_catalog.simple', spelling)
+    parts := parts || websearch_to_tsquery('pg_catalog.simple', spelling)
       || websearch_to_tsquery('pg_catalog.english', spelling);
   end loop;
-  return combined;
+  return parts;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."search_query"("term" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."search_query_parts"("term" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."search_query"("term" "text") IS 'Internal: a search term in the word forms of every dictionary, Romanian and English first (S1-E5-04, SEARCH-2b).';
+COMMENT ON FUNCTION "public"."search_query_parts"("term" "text") IS 'Internal: a search term read by every dictionary, one query for each (S1-E5-41).';
 
 
 
@@ -68817,6 +69960,9 @@ CREATE OR REPLACE FUNCTION "public"."search_writers"("term" "text", "page_size" 
 declare
   wanted_rows integer := least(greatest(coalesce(page_size, 21), 1), 60);
   folded text := public.search_fold(term);
+  name_pattern text := public.search_like_pattern(term);
+  named_writer_ids uuid[];
+  their_story_ids uuid[];
   total integer;
   page jsonb;
 begin
@@ -68827,24 +69973,39 @@ begin
   if char_length(folded) < 2 then
     return jsonb_build_object('total', 0, 'writers', '[]'::jsonb);
   end if;
-  -- Step 2: the writers of the stories this reader may see, whose names contain the term or are
-  -- a close spelling of it; then the count and one page, best match first.
-  with found_writers as (
-    select profiles.handle, public.display_name(profiles.handle, profiles.pen_name) as display_name,
-      public.bio_for_caller(profiles) as bio, count(*)::integer as story_count,
-      (public.search_fold(profiles.handle) like folded || '%'
-        or public.search_fold(profiles.pen_name) like folded || '%') as starts_with,
-      (public.search_fold(profiles.handle) like public.search_like_pattern(term)
-        or public.search_fold(profiles.pen_name) like public.search_like_pattern(term)) as contains
-    from public.listed_stories('popular', null, null, null, null) as visible
-    join public.profiles on profiles.id = visible.user_id
-    where not public.is_moderated_away('profile', profiles.id)
-      and (public.search_fold(profiles.handle) like public.search_like_pattern(term)
-        or public.search_fold(profiles.pen_name) like public.search_like_pattern(term)
+  -- Step 2 (S1-E5-41): the writers whose names contain the term or are a close spelling of it.
+  -- There are far fewer writers than stories, so the names come first.
+  named_writer_ids := array(
+    select profiles.id from public.profiles
+    where (public.search_fold(profiles.handle) like name_pattern
+        or public.search_fold(profiles.pen_name) like name_pattern
         -- SEARCH-2a: a close spelling ("arora" finds aurora.v).
         or public.search_name_is_close(folded, public.search_fold(profiles.handle))
         or public.search_name_is_close(folded, public.search_fold(profiles.pen_name)))
-    group by profiles.id
+      and not public.is_moderated_away('profile', profiles.id));
+  if cardinality(named_writer_ids) = 0 then
+    return jsonb_build_object('total', 0, 'writers', '[]'::jsonb);
+  end if;
+  -- Step 3: those writers' stories that this reader may see. Every rule is listed_story_ids()'s.
+  their_story_ids := array(
+    select stories.id from public.stories
+    where stories.user_id = any (named_writer_ids) and stories.deleted_at is null);
+  -- Step 4: the writers with at least one such story, the count and one page, best match first.
+  with story_counts as (
+    select stories.user_id, count(*)::integer as story_count
+    from public.listed_story_ids('popular', null, null, null, null, null, their_story_ids) as listed
+    join public.stories on stories.id = listed.story_id
+    group by stories.user_id
+  ),
+  found_writers as (
+    select profiles.handle, public.display_name(profiles.handle, profiles.pen_name) as display_name,
+      public.bio_for_caller(profiles) as bio, story_counts.story_count,
+      (public.search_fold(profiles.handle) like folded || '%'
+        or public.search_fold(profiles.pen_name) like folded || '%') as starts_with,
+      (public.search_fold(profiles.handle) like name_pattern
+        or public.search_fold(profiles.pen_name) like name_pattern) as contains
+    from story_counts
+    join public.profiles on profiles.id = story_counts.user_id
   ),
   ordered as (
     select found_writers.*, row_number() over (order by found_writers.contains desc,
@@ -68887,6 +70048,9 @@ CREATE OR REPLACE FUNCTION "public"."searchable_stories_among"("candidate_ids" "
         select 1 from public.moderated_items
         where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
           and moderated_items.restored_at is null)
+      -- S1-E5-50: nor is the story hidden in every country.
+      and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+           or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
   ),
   -- Step 2: the writers who allow it, each asked once (INDEX-16: never under 16; from 16 the
   -- writer's switch decides; Robert, 3 and 16 Dec 2026).
@@ -72807,7 +73971,7 @@ CREATE OR REPLACE FUNCTION "public"."shareable_chapter"("story_slug" "text", "ch
     AS $$
   select chapters.id, story.user_id,
     story.quote_cards_enabled and public.story_shares_content(public.chapter_rating_shown(story, chapters))
-  from public.reader_visible_story(story_slug) as story
+  from public.reader_open_story(story_slug) as story
   join public.chapters on chapters.story_id = story.id and chapters.code = chapter_code
   where public.chapter_is_readable(chapters.id);
 $$;
@@ -73435,6 +74599,38 @@ ALTER FUNCTION "public"."signed_up_reader_count"("for_day" "date") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") IS 'Internal: members who count by the end of a day (S1-E15-02, GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."site_country_codes"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array[
+    'AD', 'AE', 'AF', 'AG', 'AI', 'AL', 'AM', 'AO', 'AR', 'AS', 'AT', 'AU', 'AW', 'AX', 'AZ', 'BA',
+    'BB', 'BD', 'BE', 'BF', 'BG', 'BH', 'BI', 'BJ', 'BL', 'BM', 'BN', 'BO', 'BQ', 'BR', 'BS', 'BT',
+    'BW', 'BY', 'BZ', 'CA', 'CC', 'CD', 'CF', 'CG', 'CH', 'CI', 'CK', 'CL', 'CM', 'CN', 'CO', 'CR',
+    'CU', 'CV', 'CW', 'CX', 'CY', 'CZ', 'DE', 'DJ', 'DK', 'DM', 'DO', 'DZ', 'EC', 'EE', 'EG', 'EH',
+    'ER', 'ES', 'ET', 'FI', 'FJ', 'FK', 'FM', 'FO', 'FR', 'GA', 'GB', 'GD', 'GE', 'GF', 'GG', 'GH',
+    'GI', 'GL', 'GM', 'GN', 'GP', 'GQ', 'GR', 'GT', 'GU', 'GW', 'GY', 'HK', 'HN', 'HR', 'HT', 'HU',
+    'ID', 'IE', 'IL', 'IM', 'IN', 'IQ', 'IR', 'IS', 'IT', 'JE', 'JM', 'JO', 'JP', 'KE', 'KG', 'KH',
+    'KI', 'KM', 'KN', 'KP', 'KR', 'KW', 'KY', 'KZ', 'LA', 'LB', 'LC', 'LI', 'LK', 'LR', 'LS', 'LT',
+    'LU', 'LV', 'LY', 'MA', 'MC', 'MD', 'ME', 'MF', 'MG', 'MH', 'MK', 'ML', 'MM', 'MN', 'MO', 'MP',
+    'MQ', 'MR', 'MS', 'MT', 'MU', 'MV', 'MW', 'MX', 'MY', 'MZ', 'NA', 'NC', 'NE', 'NF', 'NG', 'NI',
+    'NL', 'NO', 'NP', 'NR', 'NU', 'NZ', 'OM', 'PA', 'PE', 'PF', 'PG', 'PH', 'PK', 'PL', 'PM', 'PN',
+    'PR', 'PS', 'PT', 'PW', 'PY', 'QA', 'RE', 'RO', 'RS', 'RU', 'RW', 'SA', 'SB', 'SC', 'SD', 'SE',
+    'SG', 'SH', 'SI', 'SJ', 'SK', 'SL', 'SM', 'SN', 'SO', 'SR', 'SS', 'ST', 'SV', 'SX', 'SY', 'SZ',
+    'TC', 'TD', 'TG', 'TH', 'TJ', 'TK', 'TL', 'TM', 'TN', 'TO', 'TR', 'TT', 'TV', 'TW', 'TZ', 'UA',
+    'UG', 'US', 'UY', 'UZ', 'VA', 'VC', 'VE', 'VG', 'VI', 'VN', 'VU', 'WF', 'WS', 'XK', 'YE', 'YT',
+    'ZA', 'ZM', 'ZW'
+  ]::text[];
+$$;
+
+
+ALTER FUNCTION "public"."site_country_codes"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."site_country_codes"() IS 'Internal: every country the site knows, the same list as src/lib/country-codes.ts, for story_hidden_everywhere() (S1-E5-50).';
 
 
 
@@ -77466,6 +78662,10 @@ CREATE OR REPLACE FUNCTION "public"."stories_refresh_writer_rank"() RETURNS "tri
     SET "search_path" TO ''
     AS $$
 begin
+  -- The classics loader works the rank out itself, once, at the end (S1-E1-25).
+  if public.writer_rank_refresh_is_skipped() then
+    return null;
+  end if;
   perform public.refresh_writer_rank(new.user_id);
   return null;
 end;
@@ -77475,7 +78675,7 @@ $$;
 ALTER FUNCTION "public"."stories_refresh_writer_rank"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."stories_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a story is deleted or restored (S1-E8-09).';
+COMMENT ON FUNCTION "public"."stories_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a story is deleted or restored (S1-E8-09). Not while the classics loader does it itself (S1-E1-25).';
 
 
 
@@ -78339,6 +79539,33 @@ COMMENT ON FUNCTION "public"."story_has_readable_chapter"("target_story_id" "uui
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: most stories are hidden nowhere or in a few countries. Counting answers for them, so a
+  -- long list stays quick.
+  if cardinality(hidden_in_countries) < cardinality(public.site_country_codes()) then
+    return false;
+  end if;
+  -- Step 2: every country the site knows has to be on the list, not only as many of them.
+  if not hidden_in_countries @> public.site_country_codes() then
+    return false;
+  end if;
+  -- Step 3: the writer and staff are not "everybody".
+  return not coalesce(writer_id = (select auth.uid()), false) and not public.is_staff();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: true when a story is hidden in every country the site knows, also without a known country; never for its writer or staff (S1-E5-50).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -78352,7 +79579,11 @@ begin
   if writer_id = (select auth.uid()) then
     return false;
   end if;
-  -- Step 3: hidden when the reader's country is on the list; an unknown country isn't.
+  -- Step 3 (S1-E5-50): hidden in every country, so the reader's own country isn't needed.
+  if public.story_hidden_everywhere(hidden_in_countries, writer_id) then
+    return true;
+  end if;
+  -- Step 4: hidden when the reader's country is on the list; an unknown country isn't.
   return coalesce(public.viewer_country() = any (hidden_in_countries), false);
 end;
 $$;
@@ -78361,7 +79592,7 @@ $$;
 ALTER FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: true when the story is hidden in the reader''s country, never for its writer (COUNTRY-1).';
+COMMENT ON FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: true when the story is hidden in the reader''s country, or in every country; never for its writer (COUNTRY-1, S1-E5-50).';
 
 
 
@@ -78486,12 +79717,63 @@ COMMENT ON FUNCTION "public"."story_languages"("story_slug" "text") IS 'A writer
 
 
 CREATE OR REPLACE FUNCTION "public"."story_languages_written_in"() RETURNS SETOF "text"
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select distinct editions.language_code
-  from public.readable_language_editions() as editions
-  order by editions.language_code;
+declare
+  -- How many kept stories of each language are tried before all of its stories are read.
+  tries_per_language constant integer := 5;
+  allowed_ratings public.story_rating[] := array(
+    select rating from unnest(enum_range(null::public.story_rating)) as rating
+    where public.rating_allows(rating));
+  reader_country text := public.viewer_country();
+  tried_ids uuid[];
+  found_languages text[];
+  other_story_ids uuid[];
+  original_ids uuid[];
+begin
+  -- Step 1: a few stories of each language that this reader can probably open, from the rows kept
+  -- for Home. A story in one language only, because which edition of the others shows depends on
+  -- the reader.
+  tried_ids := array(
+    select tried.story_id
+    from (
+      select entries.story_id, row_number() over (partition by entries.language_code) as place
+      from public.story_row_entries as entries
+      where not entries.has_other_editions
+        and entries.rating = any (allowed_ratings)
+        and (reader_country is null or not (reader_country = any (entries.hidden_in_countries)))
+    ) as tried
+    where tried.place <= tries_per_language);
+  -- Step 2: the kept rows can be ten minutes old, so every rule is checked live. A language with
+  -- one story that opens is found.
+  found_languages := array(
+    select distinct stories.language_code
+    from public.listed_story_ids('popular', null, null, null, null, null, tried_ids) as listed
+    join public.stories on stories.id = listed.story_id);
+  -- Step 3: the languages not found yet: all their stories, with every edition of each. Most have
+  -- few, such as a language whose only story is a draft.
+  other_story_ids := array(
+    select stories.id from public.stories
+    where stories.deleted_at is null and not (stories.language_code = any (found_languages)));
+  -- As lists and not as joins, for the same reason as in listed_story_ids().
+  original_ids := array(
+    select coalesce(others.edition_of_story_id, others.id)
+    from public.stories as others where others.id = any (other_story_ids));
+  other_story_ids := array(
+    select unnest(other_story_ids)
+    union
+    select unnest(original_ids)
+    union
+    select editions.id from public.stories as editions
+    where editions.edition_of_story_id = any (original_ids));
+  -- Step 4: both together.
+  return query
+  select found.language_code from unnest(found_languages) as found (language_code)
+  union
+  select editions.language_code from public.readable_language_editions(other_story_ids) as editions
+  order by 1;
+end;
 $$;
 
 
@@ -78871,9 +80153,12 @@ begin
     -- (CMS-1e).
     -- S1-E18-19: an address with the other English spelling finds the tag too; the name in the
     -- answer is the tag's own, so the server forwards "/discover/t/Humour" to it.
-    where tags.normalised_name = any (public.english_spellings(public.normalise_tag(list_key)))
+    -- S1-E18-39: so does the address of a tag that was joined into this one ("/discover/t/iarnă").
+    where (tags.normalised_name = any (public.english_spellings(public.normalise_tag(list_key)))
+        or tags.id = public.joined_tag_id(list_key))
       and tags.status = 'approved'
-    order by tags.normalised_name = public.normalise_tag(list_key) desc
+    order by tags.normalised_name = public.normalise_tag(list_key) desc,
+      tags.normalised_name = any (public.english_spellings(public.normalise_tag(list_key))) desc
     limit 1;
     if found_tag_id is null then return null; end if;
     listed_ids := public.searchable_stories_among(array(
@@ -79147,6 +80432,23 @@ ALTER FUNCTION "public"."story_names_in_romanian"("story_language" "text") OWNER
 
 
 COMMENT ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") IS 'STORYLABELS-1: true when a story''s genres and moods are named in Romanian (its language is Romanian).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_needs_country"("story_slug" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.reader_visible_story(story_slug) as story
+    where not public.country_settles_story(story.hidden_in_countries, story.user_id));
+$$;
+
+
+ALTER FUNCTION "public"."story_needs_country"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_needs_country"("story_slug" "text") IS 'True when a story''s chapters wait for the reader''s country, for the reader''s "try again" (S1-E5-51).';
 
 
 
@@ -79527,7 +80829,10 @@ begin
     and not exists (
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = others.id
-        and moderated_items.restored_at is null);
+        and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(others.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(others.hidden_in_countries, others.user_id));
   if place > public.ranking_setting('ranking_place_show_up_to', 100) then
     return null;
   end if;
@@ -79709,6 +81014,9 @@ CREATE OR REPLACE FUNCTION "public"."story_row_candidates"() RETURNS TABLE("stor
       select 1 from public.moderated_items
       where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
         and moderated_items.restored_at is null)
+    -- S1-E5-50: nor is the story hidden in every country.
+    and (cardinality(stories.hidden_in_countries) < cardinality(public.site_country_codes())
+         or not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id))
     -- S1-E11-08: no list promotes a restricted story, in any of its languages.
     and not exists (
       select 1 from public.story_restrictions
@@ -81458,14 +82766,30 @@ CREATE OR REPLACE FUNCTION "public"."tag_for_name"("typed_name" "text", "preferr
     from public.tags, wanted
     where tags.normalised_name = wanted.normalised
     union all
+    -- S1-E18-39: the stored form of a tag that was joined into another one counts as that one's own,
+    -- so an old word or address finds what it always found.
+    select joined_tags.tag_id, 1, wanted.place
+    from public.joined_tags, wanted
+    where joined_tags.normalised_name = wanted.normalised
+    union all
     -- Its name in any language; the preferred language first.
-    select tag_names.tag_id, case when tag_names.language_code = preferred_language then 1 else 2 end, wanted.place
+    select tag_names.tag_id, case when tag_names.language_code = preferred_language then 2 else 3 end, wanted.place
     from public.tag_names, wanted
     where tag_names.normalised_name = wanted.normalised
+    union all
+    -- S1-E18-39: last, a name either tag had in some language before the two were joined.
+    select joined_tags.tag_id, 4, wanted.place
+    from public.joined_tags
+    cross join lateral (
+      select value from jsonb_each_text(joined_tags.old_names)
+      union all
+      select value from jsonb_each_text(joined_tags.kept_names)
+    ) as earlier_name
+    join wanted on wanted.normalised = public.normalise_tag(earlier_name.value)
   ) as found
   join public.tags on tags.id = found.tag_id
   where tags.status = 'approved' or (include_waiting and tags.status = 'waiting')
-  order by (tags.status = 'approved') desc, found.spelling_place, found.rank_order
+  order by (tags.status = 'approved') desc, found.rank_order = 4, found.spelling_place, found.rank_order
   limit 1;
 $$;
 
@@ -82170,9 +83494,12 @@ begin
   if topic_kind = 'tag' then
     return query select null::uuid, tags.id from public.tags
       -- S1-E18-19: in either English spelling, the one as typed first.
-      where tags.normalised_name = any (public.english_spellings(public.normalise_tag(topic_key)))
+      where (tags.normalised_name = any (public.english_spellings(public.normalise_tag(topic_key)))
+          -- S1-E18-39: or by the name of a tag that was joined into it.
+          or tags.id = public.joined_tag_id(topic_key))
         and tags.status = 'approved'
-      order by tags.normalised_name = public.normalise_tag(topic_key) desc
+      order by tags.normalised_name = public.normalise_tag(topic_key) desc,
+        tags.normalised_name = any (public.english_spellings(public.normalise_tag(topic_key))) desc
       limit 1;
     return;
   end if;
@@ -82329,6 +83656,7 @@ declare
   taken_kinds text[] := '{}';
   parts jsonb := '[]'::jsonb;
   found_phrases jsonb;
+  same_title_ids uuid[];
 begin
   -- Step 1: nothing to read, or too long to be a request in plain words.
   if term is null or char_length(public.search_fold(term)) < 2 then
@@ -82340,9 +83668,18 @@ begin
   end if;
   -- Step 2: a title match wins: a story the reader may see that has exactly these words as its
   -- title is what they are looking for.
-  if exists (
-    select 1 from public.listed_stories('search', term, null, null, null) as listed
-    where public.search_fold(listed.title) = public.search_fold(term)
+  -- S1-E5-41: the stories with that title first, through their index, then the reader's rules on
+  -- those few. A title hidden by moderators shows its marker, so story_as_shown() has the last word.
+  same_title_ids := array(
+    select stories.id from public.stories
+    where stories.deleted_at is null
+      and public.search_fold(stories.title) = public.search_fold(term));
+  if cardinality(same_title_ids) > 0 and exists (
+    select 1
+    from public.listed_story_ids('search', term, null, null, null, null, same_title_ids) as listed
+    join public.stories on stories.id = listed.story_id
+    cross join lateral public.story_as_shown(stories) as shown
+    where public.search_fold(shown.title) = public.search_fold(term)
   ) then
     return null;
   end if;
@@ -83896,19 +85233,20 @@ CREATE OR REPLACE FUNCTION "public"."visible_story_by_slug"("story_slug" "text")
     SET "search_path" TO ''
     AS $$
   -- SPEED-1: the one story with this address, then the list's rules for that story alone.
-  select stories.id, stories.user_id
-  from public.stories
-  join public.listed_story_ids('popular', null, null, null, null, null,
-         array(select addressed.id from public.stories as addressed where addressed.slug = story_slug))
-    as listed on listed.story_id = stories.id
-  where stories.slug = story_slug;
+  -- S1-E5-44: asked in the story's own language. A list shows a story once, in the edition that fits
+  -- the page, so without this an English book had no rows on a German page.
+  select addressed.id, addressed.user_id
+  from public.stories as addressed
+  cross join lateral public.listed_story_ids('popular', null, null, null, addressed.language_code,
+    null, array[addressed.id]) as listed
+  where addressed.slug = story_slug;
 $$;
 
 
 ALTER FUNCTION "public"."visible_story_by_slug"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'Internal: a story the caller may find in a list, by its slug (S1-E15-06).';
+COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'Internal: a story the caller may find in a list, by its slug, in its own language so that the edition on screen counts (S1-E15-06; S1-E5-44).';
 
 
 
@@ -85915,6 +87253,22 @@ COMMENT ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wante
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writer_rank_refresh_is_skipped"() RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(current_setting('classics.skip_writer_rank', true), '') = 'on'
+    and session_user not in ('authenticator', 'anon', 'authenticated', 'service_role');
+$$;
+
+
+ALTER FUNCTION "public"."writer_rank_refresh_is_skipped"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_rank_refresh_is_skipped"() IS 'Internal: true while the classics loader works the writer''s rank out itself (classics.skip_writer_rank); never for a session from the API (S1-E11-16, S1-E1-25).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writer_reader_stops"("target_chapter_id" "uuid", "writer_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -86703,6 +88057,26 @@ ALTER FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integ
 
 
 COMMENT ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") IS 'The youngest age someone born in a year (and month) can be on a date (MARKETS-1).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."about_page_numbers_kept" (
+    "is_only_line" boolean DEFAULT true NOT NULL,
+    "members" bigint NOT NULL,
+    "countries" "jsonb" NOT NULL,
+    "member_works" bigint NOT NULL,
+    "languages" bigint NOT NULL,
+    "classic_authors" bigint NOT NULL,
+    "classic_works" bigint NOT NULL,
+    "counted_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "about_page_numbers_kept_one_line" CHECK ("is_only_line")
+);
+
+
+ALTER TABLE "public"."about_page_numbers_kept" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."about_page_numbers_kept" IS 'kind: platform. The totals of the About us page, one line, written again every 10 minutes; never about a person (S1-E5-15).';
 
 
 
@@ -88673,6 +90047,45 @@ COMMENT ON COLUMN "public"."join_prompt_promotions"."ends_at" IS 'When it stops 
 
 
 COMMENT ON COLUMN "public"."join_prompt_promotions"."placement" IS 'Where the line shows: join_prompt (the line in the join prompt for visitors, board A19) or offer_banner (the slim strip above the top bar for visitors, board A10c).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."joined_tag_stories" (
+    "joined_tag_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "had_both" boolean NOT NULL,
+    "tagged_at" timestamp with time zone NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."joined_tag_stories" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."joined_tag_stories" IS 'kind: user_action
+The stories that had a tag when it was joined into another one, so a wrong join can be undone (S1-E18-39).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."joined_tags" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "name" "text" NOT NULL,
+    "normalised_name" "text" NOT NULL,
+    "tag_id" "uuid" NOT NULL,
+    "old_tag" "jsonb" NOT NULL,
+    "old_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "kept_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "joined_tags_normalised_name_matches" CHECK (("normalised_name" = "public"."normalise_tag"("name")))
+);
+
+
+ALTER TABLE "public"."joined_tags" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."joined_tags" IS 'kind: platform
+Tags that were joined into another tag because both meant the same: an old name or address leads to the tag that stayed (S1-E18-39).';
 
 
 
@@ -91170,6 +92583,11 @@ COMMENT ON COLUMN "public"."writing_habits"."shows_streak" IS 'Whether the membe
 
 
 
+ALTER TABLE ONLY "public"."about_page_numbers_kept"
+    ADD CONSTRAINT "about_page_numbers_kept_pkey" PRIMARY KEY ("is_only_line");
+
+
+
 ALTER TABLE ONLY "public"."abuse_image_addresses"
     ADD CONSTRAINT "abuse_image_addresses_pkey" PRIMARY KEY ("evidence_id");
 
@@ -92042,6 +93460,21 @@ ALTER TABLE ONLY "public"."jobs"
 
 ALTER TABLE ONLY "public"."join_prompt_promotions"
     ADD CONSTRAINT "join_prompt_promotions_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_pkey" PRIMARY KEY ("joined_tag_id", "story_id");
+
+
+
+ALTER TABLE ONLY "public"."joined_tags"
+    ADD CONSTRAINT "joined_tags_normalised_name_key" UNIQUE ("normalised_name");
+
+
+
+ALTER TABLE ONLY "public"."joined_tags"
+    ADD CONSTRAINT "joined_tags_pkey" PRIMARY KEY ("id");
 
 
 
@@ -93820,6 +95253,18 @@ CREATE INDEX "join_prompt_promotions_place_language_idx" ON "public"."join_promp
 
 
 
+CREATE INDEX "joined_tag_stories_story_id_idx" ON "public"."joined_tag_stories" USING "btree" ("story_id");
+
+
+
+CREATE INDEX "joined_tag_stories_user_id_idx" ON "public"."joined_tag_stories" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "joined_tags_tag_id_idx" ON "public"."joined_tags" USING "btree" ("tag_id");
+
+
+
 CREATE INDEX "landing_page_reminders_page_id_fk_idx" ON "public"."landing_page_reminders" USING "btree" ("page_id");
 
 
@@ -94393,6 +95838,10 @@ CREATE INDEX "stories_completion_status_idx" ON "public"."stories" USING "btree"
 
 
 CREATE INDEX "stories_edition_of_story_id_idx" ON "public"."stories" USING "btree" ("edition_of_story_id") WHERE ("edition_of_story_id" IS NOT NULL);
+
+
+
+CREATE INDEX "stories_folded_title" ON "public"."stories" USING "btree" ("public"."search_fold"("title")) WHERE ("deleted_at" IS NULL);
 
 
 
@@ -97534,6 +98983,26 @@ ALTER TABLE ONLY "public"."invites"
 
 
 
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_joined_tag_id_fkey" FOREIGN KEY ("joined_tag_id") REFERENCES "public"."joined_tags"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."joined_tag_stories"
+    ADD CONSTRAINT "joined_tag_stories_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."joined_tags"
+    ADD CONSTRAINT "joined_tags_tag_id_fkey" FOREIGN KEY ("tag_id") REFERENCES "public"."tags"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."kept_sketches"
     ADD CONSTRAINT "kept_sketches_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -98898,6 +100367,17 @@ CREATE POLICY "a student reads their own assignment reminders" ON "public"."assi
 
 
 
+ALTER TABLE "public"."about_page_numbers_kept" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "about_page_numbers_kept_no_client" ON "public"."about_page_numbers_kept" FOR SELECT TO "service_role" USING (false);
+
+
+
+COMMENT ON POLICY "about_page_numbers_kept_no_client" ON "public"."about_page_numbers_kept" IS 'Allows nobody: the numbers leave only through about_page_numbers() (S1-E5-15).';
+
+
+
 ALTER TABLE "public"."abuse_image_addresses" ENABLE ROW LEVEL SECURITY;
 
 
@@ -100063,6 +101543,28 @@ CREATE POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_pro
 
 
 COMMENT ON POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_promotions" IS 'Staff with the website area read every promotion line (board A19). Visitors read only the live line through join_prompt_now(); changes go through the admin_ functions.';
+
+
+
+ALTER TABLE "public"."joined_tag_stories" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "joined_tag_stories_select_staff" ON "public"."joined_tag_stories" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('moderation'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "joined_tag_stories_select_staff" ON "public"."joined_tag_stories" IS 'Allows staff who may view moderation to read which stories had a joined tag; only join_tags() writes (S1-E18-39).';
+
+
+
+ALTER TABLE "public"."joined_tags" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "joined_tags_select_staff" ON "public"."joined_tags" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('moderation'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "joined_tags_select_staff" ON "public"."joined_tags" IS 'Allows staff who may view moderation to read which tags were joined; only join_tags() writes (S1-E18-39).';
 
 
 
@@ -101556,6 +103058,20 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 REVOKE ALL ON FUNCTION "public"."about_cover_wall"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "anon";
 GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."about_page_classic_works"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."about_page_countries"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."about_page_numbers"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."about_page_numbers"() TO "anon";
+GRANT ALL ON FUNCTION "public"."about_page_numbers"() TO "authenticated";
 
 
 
@@ -104542,6 +106058,11 @@ REVOKE ALL ON FUNCTION "public"."certificate_student_id"("space" "public"."space
 
 
 
+REVOKE ALL ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."change_is_too_soon"("last_changed_at" timestamp with time zone, "setting_key" "text") FROM PUBLIC;
 
 
@@ -105365,6 +106886,10 @@ REVOKE ALL ON FUNCTION "public"."cms_fill_empty"("wanted" "jsonb", "fallback" "j
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") FROM PUBLIC;
 
 
@@ -105373,11 +106898,51 @@ REVOKE ALL ON FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) FROM PUBLIC;
 
 
 
@@ -105719,6 +107284,10 @@ REVOKE ALL ON FUNCTION "public"."corrected_search_word"("typed_word" "text") FRO
 
 
 
+REVOKE ALL ON FUNCTION "public"."count_about_page_numbers"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."count_classic_downloads"() FROM PUBLIC;
 
 
@@ -105771,6 +107340,10 @@ REVOKE ALL ON FUNCTION "public"."country_asks_for_age_check"("person" "public"."
 
 
 REVOKE ALL ON FUNCTION "public"."country_has_ranking"("country" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -106604,6 +108177,11 @@ GRANT ALL ON FUNCTION "public"."forum_new_for_you"("how_many" integer, "language
 
 
 
+REVOKE ALL ON FUNCTION "public"."forum_new_thread_counts"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."forum_new_thread_counts"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."forum_person_json"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -106717,6 +108295,10 @@ REVOKE ALL ON FUNCTION "public"."free_limit_reached"("limit_name" "text", "curre
 
 
 
+REVOKE ALL ON FUNCTION "public"."free_pro_end"("end_from_joining" timestamp with time zone, "reason" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."free_story_slug"("wanted_slug" "text") FROM PUBLIC;
 
 
@@ -106824,6 +108406,18 @@ REVOKE ALL ON FUNCTION "public"."guardian_link_by_token"("raw_token" "text") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_guardian_links") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."guide_by_address"("guide_address" "text", "visitor_country" "text", "wanted_language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_language" "text") TO "authenticated";
 
 
 
@@ -107209,6 +108803,10 @@ GRANT ALL ON FUNCTION "public"."join_space"("slug" "text", "note" "text") TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."join_tags"("kept_id" "uuid", "old_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") FROM PUBLIC;
 
 
@@ -107222,6 +108820,10 @@ REVOKE ALL ON FUNCTION "public"."join_waitlist_at_sign_up"("new_user_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."joined_case_keep_text"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."joined_tag_id"("typed_name" "text") FROM PUBLIC;
 
 
 
@@ -107363,6 +108965,10 @@ REVOKE ALL ON FUNCTION "public"."landing_featured_problems"("block" "jsonb", "bl
 
 
 REVOKE ALL ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 
@@ -108216,6 +109822,10 @@ GRANT ALL ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_
 
 
 
+REVOKE ALL ON FUNCTION "public"."move_tag_links"("kept_id" "uuid", "old_id" "uuid", "old_normalised" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_account_deletion"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_account_deletion"() TO "authenticated";
 
@@ -108336,6 +109946,11 @@ GRANT ALL ON FUNCTION "public"."my_embeds"("embed_ids" "uuid"[]) TO "authenticat
 
 REVOKE ALL ON FUNCTION "public"."my_finish_account"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_finish_account"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_followed_threads"("how_many" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_followed_threads"("how_many" integer) TO "authenticated";
 
 
 
@@ -109129,6 +110744,10 @@ REVOKE ALL ON FUNCTION "public"."plan_text"("raw_text" "text") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."plans_open_since"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."platform_total_database_size"() FROM PUBLIC;
 
 
@@ -109648,11 +111267,15 @@ REVOKE ALL ON FUNCTION "public"."readable_chapters_for_ranking"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."readable_language_editions"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."readable_language_editions"("only_story_ids" "uuid"[]) FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reader_open_story"("story_slug" "text") FROM PUBLIC;
 
 
 
@@ -109802,6 +111425,10 @@ GRANT ALL ON FUNCTION "public"."record_sponsor_event"("ad_key" "text", "event_ki
 
 
 REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_changed" "text", "before_value" "jsonb", "after_value" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) FROM PUBLIC;
 
 
 
@@ -110686,11 +112313,19 @@ REVOKE ALL ON FUNCTION "public"."search_like_patterns"("term" "text") FROM PUBLI
 
 
 
+REVOKE ALL ON FUNCTION "public"."search_match_query"("term" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."search_query"("term" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."search_query_parts"("term" "text") FROM PUBLIC;
 
 
 
@@ -111338,6 +112973,10 @@ REVOKE ALL ON FUNCTION "public"."signed_abuse_image_hash"("target_picture_id" "u
 
 
 REVOKE ALL ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."site_country_codes"() FROM PUBLIC;
 
 
 
@@ -111995,6 +113634,10 @@ REVOKE ALL ON FUNCTION "public"."story_has_readable_chapter"("target_story_id" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_hidden_everywhere"("hidden_in_countries" "text"[], "writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_hidden_here"("hidden_in_countries" "text"[], "writer_id" "uuid") FROM PUBLIC;
 
 
@@ -112120,6 +113763,12 @@ REVOKE ALL ON FUNCTION "public"."story_more_signals"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") TO "authenticated";
 
 
 
@@ -112906,6 +114555,10 @@ REVOKE ALL ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wa
 
 
 
+REVOKE ALL ON FUNCTION "public"."writer_rank_refresh_is_skipped"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."writer_reader_stops"("target_chapter_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
 
 
@@ -113050,6 +114703,10 @@ GRANT ALL ON FUNCTION "public"."written_language_for"("code" "text") TO "authent
 REVOKE ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "anon";
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."about_page_numbers_kept" TO "service_role";
 
 
 
@@ -113620,6 +115277,16 @@ GRANT SELECT ON TABLE "public"."jobs" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."join_prompt_promotions" TO "service_role";
 GRANT SELECT ON TABLE "public"."join_prompt_promotions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."joined_tag_stories" TO "service_role";
+GRANT SELECT ON TABLE "public"."joined_tag_stories" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."joined_tags" TO "service_role";
+GRANT SELECT ON TABLE "public"."joined_tags" TO "authenticated";
 
 
 

@@ -403,6 +403,12 @@
       "secondStandIn": "den anden karakter",
       "open": "Tilføj en relation"
     },
+    "change": {
+      "open": "Ret",
+      "heading": "Ret en relation",
+      "save": "Gem",
+      "changedUndo": "Relationen er rettet."
+    },
     "list": {
       "heading": "Relationer",
       "sheetHeading": "Relationer",

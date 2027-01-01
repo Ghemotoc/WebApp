@@ -27,5 +27,7 @@
   "viewProfile": "Ver el perfil",
   "copyText": "Copiar el texto",
   "nameOrUsername": "Nombre o nombre de usuario",
-  "nobodyFound": "Nadie con ese nombre"
+  "nobodyFound": "Nadie con ese nombre",
+  "openChats": "Abrir la lista de chats",
+  "closeChats": "Cerrar la lista de chats"
 }

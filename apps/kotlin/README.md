@@ -218,7 +218,7 @@ the cases into `RuleCases.kt` (the phone test runs can't read repository files).
 
 ## Downloaded classics (S1-E16-32)
 
-`shared/ui/.../ui/bookfile/` makes the EPUB of a classic on the phone, the same file as the website's
+`shared/ui/.../ui/bookfile/` makes the EPUB or the PDF of a classic on the phone, as the website's
 `src/lib/book-file` and `src/features/classic-download`. The way through it:
 
 1. `mayHaveDownload` says whether the page asks at all, and `backend.classicDownloads.facts()` asks
@@ -226,15 +226,30 @@ the cases into `RuleCases.kt` (the phone test runs can't read repository files).
 2. `rememberClassicBookMaker()` stands inside the open dialog. It reads the words and draws the cover
    where nobody sees it.
 3. `ClassicBookMaker.make()` reads the chapters, asks the database again, plans the pages
-   (`planBookFile()`) and writes the file (`writeBookEpub()`). Cancel its coroutine to stop it. It
-   ends as `Made`, `StoppedAt`, `Unavailable` or `NotMade`, and only `Made` leaves a file.
+   (`planBookFile()`) and writes the file (`writeBookEpub()` or `writeBookPdf()`). Cancel its
+   coroutine to stop it. It ends as `Made`, `StoppedAt`, `Unavailable`, `NoPdf` or `NotMade`, and only
+   `Made` leaves a file.
 4. `rememberBookWindows()` opens the finished file or asks where to keep it. An iPhone has one window
    for both.
 
 `contracts/rule-cases/book-file.json` holds whole books with the pages they must give. The website
 (`bookFileCases.test.ts`) and the apps (`BookFileCasesTest.kt`) both run it, so change the two makers
 together. The words of the publisher's page are LEGAL's: change one only with a new yes from LEGAL.
-The PDF comes in a second part.
+
+The PDF is in `bookfile/pdf/`. The phone breaks the lines and draws the letters (`PdfPaper`), so every
+script its screens can show works there too; everything else is shared:
+
+- `PdfBookPages` and `PdfPieces` turn the plan into pieces with their sizes, `PdfPageFiller` puts them
+  on A5 pages. `writeBookPdf()` does it twice, first only counting, because the contents name pages.
+- `finishPdf()` adds what no phone writes by itself: the cover, links, the list of chapters and the
+  language. It also empties the phone's own notes about the file, because the day of the download must
+  not be in it (Vera, PRIVACY).
+- `noPdfReasonFor()` says when a book is too long or has a letter the phone lacks.
+
+`BookPdfTest` checks the pages with a paper of its own. Android's PDF classes run only on a phone or an
+emulator, so look at a real file there after a change in `PdfPaper.android.kt`, on Android 8 too: its text
+classes differ from newer ones. `ApplePdfPaperTest` makes real files on the iPhone simulator, and GitHub
+keeps them with the run as `iphone-book-pdfs`.
 
 ## Google Play build (APPS-ANDROID-5)
 
@@ -256,6 +271,28 @@ ignored). Once the Play account exists:
 
 Raise `versionCode` (and `versionName`) in `androidApp/build.gradle.kts` before every upload:
 Play refuses a number it has seen before.
+
+## Checked return links (S1-E16-12)
+
+Google's and Apple's sign-in and the age check come back to the app through an address. Today it is
+`tech.ghemotoc.app://…`. Once a store account exists, it becomes a page of our own website, which the
+phone opens only in the app that the website names. iPhone and Android are switched on separately:
+
+1. Fill in the value in `src/config/appSigning.ts`: Apple's Team ID, or the fingerprint from Google
+   Play (Play Console, App signing). Take the fingerprint of the key Google signs with, not of the
+   upload key. Both values are public.
+2. Run `npm run apps:theme` and commit the result. It switches the app over, and the website's next
+   build publishes `/.well-known/apple-app-site-association` or `/.well-known/assetlinks.json`.
+3. Add `https://<the site>/sign-in/app-return` to the redirect list in Supabase (Authentication, URL
+   configuration) before the release.
+4. Release the website first, because a phone reads the file when the app is installed. Before the
+   app goes to the store, open the file on the live site: it must answer 200 with JSON and our own
+   values. A missing file also answers 200, but with the website's page.
+5. Before the first app is public in a store, take `tech.ghemotoc.app://sign-in` off the list. Test
+   versions that still use it can't sign in with Google or Apple from that day.
+
+An Android app built on a computer has another fingerprint, so the phone can't check its address. It
+shows the website's page instead, whose button opens the app.
 
 ## Data (APPS-3)
 

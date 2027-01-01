@@ -27,8 +27,6 @@ import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RowsSkeleton
-import tech.ghemotoc.ui.navigation.AppRoute
-import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.people.PersonRow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appInbox__nameOrUsername
@@ -40,17 +38,16 @@ import tech.ghemotoc.ui.resources.messages__newChat__empty
 import tech.ghemotoc.ui.resources.messages__newChat__loadFailed
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 
-/** The window. */
+/** The window. @param onOpen called with the username of the person chosen. */
 @Composable
-internal fun NewChatWindow(onClose: () -> Unit) {
+internal fun NewChatWindow(onClose: () -> Unit, onOpen: (String) -> Unit) {
     val backend = LocalGhemotocBackend.current
-    val navigator = LocalAppNavigator.current
     val loader = viewModel(key = "new-chat") { NewChatViewModel(backend) }.people
     val state by loader.state.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
     val open = { handle: String ->
         onClose()
-        navigator.open(AppRoute.Chat(handle))
+        onOpen(handle)
     }
     WindowPage(stringResource(Res.string.messages__chat__newChat), onClose) {
         FieldBox(

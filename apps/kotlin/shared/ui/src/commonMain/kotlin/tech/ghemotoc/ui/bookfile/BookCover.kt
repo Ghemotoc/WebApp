@@ -44,6 +44,9 @@ private val coverWidth = (pictureSize.width / PIXELS_PER_DP).dp
 /** How long to wait for the screen to draw the cover: a page in the background draws nothing. */
 private const val LONGEST_WAIT = 5_000L
 
+/** A picture for a file, such as the finished cover: a JPEG in full color and its size in pixels. */
+data class BookPicture(val jpeg: ByteString, val width: Int, val height: Int)
+
 /** The cover while it waits to become a picture. */
 internal class BookCover(private val layer: GraphicsLayer) {
     private val isDrawn = CompletableDeferred<Unit>()
@@ -53,10 +56,11 @@ internal class BookCover(private val layer: GraphicsLayer) {
         isDrawn.complete(Unit)
     }
 
-    /** The cover as a JPEG, or null when the screen never drew it. */
-    suspend fun jpeg(): ByteString? {
+    /** The cover as a picture, or null when the screen never drew it. */
+    suspend fun picture(): BookPicture? {
         withTimeoutOrNull(LONGEST_WAIT) { isDrawn.await() } ?: return null
-        return layer.toImageBitmap().toJpeg()?.toByteString()
+        val jpeg = layer.toImageBitmap().toJpeg() ?: return null
+        return BookPicture(jpeg.toByteString(), pictureSize.width, pictureSize.height)
     }
 }
 

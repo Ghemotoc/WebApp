@@ -183,7 +183,7 @@
     <string name="spaces__form__previewNote">Bannerns färg visas som en liten ruta tills en logotyp är godkänd i kontrollen.</string>
     <string name="spaces__form__previewName">Rummets namn</string>
     <string name="spaces__form__createNote">Öppnas direkt, redo att delas eller bjuda in till.</string>
-    <string name="spaces__form__kindClassNeedsBadge">Kräver ett Lärarmärke.</string>
+    <string name="spaces__form__kindClassNeedsBadge">Kräver ett Lärarmärke, som du kan få när skolan har skrivit under ett avtal med oss.</string>
     <string name="spaces__newThread__eyebrow">Ny tråd</string>
     <string name="spaces__newThread__heading">Ny tråd</string>
     <string name="spaces__newThread__cannotPost">Gå med i rummet för att skriva här.</string>
@@ -217,7 +217,7 @@
     <string name="spaces__failures__request_missing">Den förfrågan väntar inte längre.</string>
     <string name="spaces__failures__reason_too_long">Skälet får ha högst 500 tecken.</string>
     <string name="spaces__failures__class_only">Klassrum. Gå med genom lärarens kod.</string>
-    <string name="spaces__failures__not_teacher">Bara den som har ett Lärarmärke kan starta ett klassrum.</string>
+    <string name="spaces__failures__not_teacher">Bara den som har ett Lärarmärke kan starta ett klassrum. Först skriver skolan under ett avtal med oss. Skriv till oss.</string>
     <string name="spaces__failures__welcome__too_long">En välkomsttext får ha högst 500 tecken.</string>
     <string name="spaces__failures__welcome__html">Ingen HTML i välkomsttexter.</string>
     <string name="spaces__failures__join_note__too_long">Ett meddelande får ha högst 200 tecken.</string>
@@ -554,8 +554,10 @@
     <string name="spaces__joinClass__noteAdsTitle">Inga annonser</string>
     <string name="spaces__joinClass__noteAds">Klassrum visar aldrig några.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Undervisar du en klass?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Skapa ett klassrum med ett Lärarmärke.</string>
+    <string name="spaces__joinClass__teacherBoxLine">Först skriver skolan under ett avtal med oss, sedan kan lärarna öppna klassrum.</string>
     <string name="spaces__joinClass__teacherBoxLink">Skapa ett klassrum</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Skriv till oss</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Öppna ett privat rum för klassen.</string>
     <string name="spaces__classLock__eyebrow">När läsåret slutar</string>
     <string name="spaces__classLock__title">När klassen låses</string>
     <string name="spaces__classLock__intro">Rummet låses när läsåret slutar: inga fler inlägg. Medlemmar kan fortfarande läsa så länge de har ett konto.</string>
@@ -590,8 +592,8 @@
     <string name="spaces__classSpace__lockedTitle">Rummet är låst.</string>
     <string name="spaces__classSpace__lockedText">Klassrum låses när läsåret slutar: inga fler inlägg. Medlemmarna kan fortfarande läsa allt så länge de har ett konto, och de har kvar sina berättelser och utkast.</string>
     <string name="spaces__classSpace__howTitle">Så startar ett klassrum</string>
-    <string name="spaces__classSpace__step1Title">Läraren får ett Lärarmärke</string>
-    <string name="spaces__classSpace__step1Text">Ansök i Inställningar med skolans e-post eller ett brev. Vårt team kontrollerar det.</string>
+    <string name="spaces__classSpace__step1Title">Skolan skriver under ett avtal med oss</string>
+    <string name="spaces__classSpace__step1Text">Sedan ansöker varje lärare om ett Lärarmärke. Vi kan inte skriva avtal med skolor än. Skriv till oss, så hör vi av oss när det går.</string>
     <string name="spaces__classSpace__step2Title">Läraren skapar ett rum och väljer ”Klassrum”</string>
     <string name="spaces__classSpace__step2Text">Samma formulär som för andra rum. Klassrum är privata och har en inbjudningskod.</string>
     <string name="spaces__classSpace__step3Title">Eleverna går med genom koden</string>

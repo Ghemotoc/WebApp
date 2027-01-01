@@ -66,7 +66,8 @@ const keptFunctions: Record<string, (answer: unknown, body: string) => number | 
     if (answer === null) return null;
     return isClassic(answer as KeptStory) ? CLASSICS_SECONDS : OTHER_SECONDS;
   },
-  // The guides, 300 KB in one answer.
+  // The guides' cards and their areas (S1-E5-42).
+  guide_cards: (answer) => (Array.isArray(answer) && answer.length > 0 ? OTHER_SECONDS : null),
   website_content: (answer) => (Array.isArray(answer) && answer.length > 0 ? OTHER_SECONDS : null),
 };
 

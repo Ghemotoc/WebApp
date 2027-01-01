@@ -1,6 +1,8 @@
 {
   "keepWriting": "Continuă",
   "keepWritingLabel": "Continuă {{story}}",
+  "openStories": "Deschide lista de povești",
+  "closeStories": "Închide lista de povești",
   "start": {
     "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru.",
     "body": "Ciornele rămân private până la publicarea unui capitol."
@@ -59,5 +61,40 @@
     "moveEarlier": "Mută mai devreme",
     "moveLater": "Mută mai târziu",
     "deleteBody": "Ascuns imediat de cititori. Șters definitiv după 30 de zile. Până atunci îl poți restaura pe {{siteDomain}}."
+  },
+  "languages": {
+    "opensOriginal": "Capitolele fără traducere se deschid în original.",
+    "emptyParagraphs": "Paragrafele goale arată originalul.",
+    "chapters_one": "{{done}} din {{count}} capitol",
+    "chapters_few": "{{done}} din {{count}} capitole",
+    "chapters_other": "{{done}} din {{count}} de capitole",
+    "paragraphs_one": "{{done}} din {{count}} paragraf",
+    "paragraphs_few": "{{done}} din {{count}} paragrafe",
+    "paragraphs_other": "{{done}} din {{count}} de paragrafe",
+    "paragraphField": "Traducerea paragrafului {{number}} din {{total}}",
+    "removeQuestion": "Elimini {{language}}?",
+    "restoreWithin": "O poți readuce în 30 de zile din Șterse recent, în Scrie."
+  },
+  "restore": "Restaurează",
+  "format": {
+    "stanza": "Strofă",
+    "footnoteHint": "Cel mult 600 de caractere. Apare la sfârșitul capitolului."
+  },
+  "picture": {
+    "people": "Orice imagine, în afară de o persoană reală.",
+    "offline": "Fără conexiune. Imaginea și textul alternativ rămân aici."
+  },
+  "layoutHint": {
+    "prose": "Paragrafe, ca într-o poveste.",
+    "play": "Acte și scene, numele personajelor, replici și indicații de scenă.",
+    "poem": "Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân.",
+    "recipe": "Porții, timpi, ingrediente și pași, fiecare în căsuța lui. Cititorii pot ajusta cantitățile.",
+    "how_to": "Materiale, unelte, note de siguranță și pași."
+  },
+  "fields": {
+    "containsAndDiet": "Alergeni și dietă",
+    "addAnother": "Adaugă încă unul",
+    "timerLine": "Cronometru {{time}}",
+    "notANumber": "Scrie un număr, de exemplu 2, 1,5 sau 1 1/2."
   }
 }

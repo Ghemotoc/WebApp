@@ -184,7 +184,7 @@
     "previewNote": "El color de la cabecera se ve como un cuadro pequeño hasta que un logotipo pase la revisión.",
     "previewName": "Nombre del espacio",
     "createNote": "Se abre al momento, listo para compartir o invitar.",
-    "kindClassNeedsBadge": "Necesita el distintivo Docente."
+    "kindClassNeedsBadge": "Necesita el distintivo Docente, que puedes recibir cuando la escuela haya firmado un acuerdo con nosotros."
   },
   "newThread": {
     "eyebrow": "Hilo nuevo",
@@ -232,7 +232,7 @@
     "request_missing": "Esa solicitud ya no está pendiente.",
     "reason_too_long": "El motivo admite 500 caracteres como máximo.",
     "class_only": "Es un espacio de clase. Entra con el código del docente.",
-    "not_teacher": "Solo quien tiene el distintivo Docente puede crear un espacio de clase.",
+    "not_teacher": "Solo quien tiene el distintivo Docente puede crear un espacio de clase. Primero la escuela firma un acuerdo con nosotros. Escríbenos.",
     "welcome": {
       "too_long": "La nota de bienvenida admite 500 caracteres como máximo.",
       "html": "La nota de bienvenida no puede llevar HTML."
@@ -505,8 +505,10 @@
     "noteAdsTitle": "Sin publicidad",
     "noteAds": "Los espacios de clase nunca la muestran.",
     "teacherBoxTitle": "¿Das clase?",
-    "teacherBoxLine": "Crea un espacio de clase con el distintivo Docente.",
-    "teacherBoxLink": "Crear un espacio de clase"
+    "teacherBoxLine": "Primero la escuela firma un acuerdo con nosotros y después sus docentes pueden abrir espacios de clase.",
+    "teacherBoxLink": "Crear un espacio de clase",
+    "teacherBoxWrite": "Escríbenos",
+    "teacherBoxLineWithBadge": "Abre un espacio privado para la clase."
   },
   "classLock": {
     "eyebrow": "Fin del año escolar",
@@ -548,9 +550,9 @@
     "lockedTitle": "Este espacio está bloqueado.",
     "lockedText": "Los espacios de clase se bloquean al final del año escolar: no se puede publicar más. Los miembros siguen leyéndolo todo mientras tengan una cuenta y conservan sus historias y borradores.",
     "howTitle": "Cómo empieza un espacio de clase",
-    "step1Title": "El docente consigue el distintivo Docente",
-    "step1Text": "Se pide en Configuración con un correo o una carta de la escuela. Nuestro equipo lo comprueba.",
-    "step2Title": "Crea un espacio y elige “Espacio de clase”",
+    "step1Title": "La escuela firma un acuerdo con nosotros",
+    "step1Text": "Después, cada docente pide el distintivo Docente. Todavía no podemos firmar acuerdos con escuelas. Escríbenos y te avisaremos cuando sea posible.",
+    "step2Title": "Cada docente crea un espacio y elige “Espacio de clase”",
     "step2Text": "El formulario de siempre. Los espacios de clase son privados y tienen un código de invitación.",
     "step3Title": "Los estudiantes entran con el código",
     "step3Text": "El docente comparte el código o el enlace. Los estudiantes lo escriben en Comunidad › Unirse a una clase.",

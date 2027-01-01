@@ -4,6 +4,8 @@
     <string name="appWrite__keepWriting">Continuă</string>
     <!-- %1 = story -->
     <string name="appWrite__keepWritingLabel">Continuă %1$s</string>
+    <string name="appWrite__openStories">Deschide lista de povești</string>
+    <string name="appWrite__closeStories">Închide lista de povești</string>
     <string name="appWrite__start__title">Aici începe o poveste, o carte de poezii sau o piesă de teatru.</string>
     <string name="appWrite__start__body">Ciornele rămân private până la publicarea unui capitol.</string>
     <string name="appWrite__kept__heading">Pe acest dispozitiv</string>
@@ -57,4 +59,38 @@
     <string name="appWrite__row__moveLater">Mută mai târziu</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Ascuns imediat de cititori. Șters definitiv după 30 de zile. Până atunci îl poți restaura pe %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Capitolele fără traducere se deschid în original.</string>
+    <string name="appWrite__languages__emptyParagraphs">Paragrafele goale arată originalul.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Traducerea paragrafului %1$s din %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Elimini %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">O poți readuce în 30 de zile din Șterse recent, în Scrie.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s din %2$s capitol</item>
+        <item quantity="few">%1$s din %2$s capitole</item>
+        <item quantity="other">%1$s din %2$s de capitole</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s din %2$s paragraf</item>
+        <item quantity="few">%1$s din %2$s paragrafe</item>
+        <item quantity="other">%1$s din %2$s de paragrafe</item>
+    </plurals>
+    <string name="appWrite__restore">Restaurează</string>
+    <string name="appWrite__format__stanza">Strofă</string>
+    <string name="appWrite__format__footnoteHint">Cel mult 600 de caractere. Apare la sfârșitul capitolului.</string>
+    <string name="appWrite__picture__people">Orice imagine, în afară de o persoană reală.</string>
+    <string name="appWrite__picture__offline">Fără conexiune. Imaginea și textul alternativ rămân aici.</string>
+    <string name="appWrite__layoutHint__prose">Paragrafe, ca într-o poveste.</string>
+    <string name="appWrite__layoutHint__play">Acte și scene, numele personajelor, replici și indicații de scenă.</string>
+    <string name="appWrite__layoutHint__poem">Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân.</string>
+    <string name="appWrite__layoutHint__recipe">Porții, timpi, ingrediente și pași, fiecare în căsuța lui. Cititorii pot ajusta cantitățile.</string>
+    <string name="appWrite__layoutHint__how_to">Materiale, unelte, note de siguranță și pași.</string>
+    <string name="appWrite__fields__containsAndDiet">Alergeni și dietă</string>
+    <string name="appWrite__fields__addAnother">Adaugă încă unul</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Cronometru %1$s</string>
+    <string name="appWrite__fields__notANumber">Scrie un număr, de exemplu 2, 1,5 sau 1 1/2.</string>
 </resources>

@@ -107,6 +107,18 @@ class HomeRepositoryTest {
     }
 
     @Test
+    fun `Home suggests stories from a finished one, and is whole without them`() {
+        val database = memberDatabase()
+        assertNull(memberHome(database).becauseYouRead)
+        database.answers["because_you_read"] = """{"source":${storyJson("eyre")},"stories":[${storyJson("moor")}]}"""
+        val row = memberHome(database).becauseYouRead
+        assertEquals("eyre", row?.source?.slug)
+        assertEquals(listOf("moor"), row?.stories?.map { it.slug })
+        database.problems["because_you_read"] = DataProblem.Offline
+        assertNull(memberHome(database).becauseYouRead)
+    }
+
+    @Test
     fun `a list never holds more than 20 stories`() {
         val database = memberDatabase()
         database.answers["following"] = listJson(*Array(21) { "story-$it" })

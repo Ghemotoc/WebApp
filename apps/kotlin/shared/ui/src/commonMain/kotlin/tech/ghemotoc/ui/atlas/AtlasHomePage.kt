@@ -36,12 +36,13 @@ import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.SettingsRows
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.WindowText
+import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
-import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.ownfiles.AtlasDownloadWindow
 import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__acts
@@ -96,6 +97,7 @@ internal fun AtlasHomePage(storySlug: String, modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "atlas-home-$storySlug") { AtlasPageModel(backend) { backend.atlas.overview(storySlug) } }
     var showsWebsite by rememberSaveable { mutableStateOf(false) }
+    var isDownloading by rememberSaveable { mutableStateOf(false) }
     val title = stringResource(Res.string.atlas__home__heading)
     AtlasFrame(model, title, title, modifier) { overview ->
         val isPoetry = overview.counts.categorySlug == POETRY
@@ -108,7 +110,13 @@ internal fun AtlasHomePage(storySlug: String, modifier: Modifier) {
                 }
             }
             recentChanges(overview, storySlug)
+            item(key = "download") {
+                PageSection(top = GhemotocSpace.section) {
+                    SettingRow(stringResource(Res.string.atlas__download__title), { isDownloading = true })
+                }
+            }
         }
+        if (isDownloading) AtlasDownloadWindow(storySlug, overview.cast.story.title) { isDownloading = false }
         if (showsWebsite) OnWebsiteWindow(storySlug, overview.counts.areas, onClose = { showsWebsite = false })
     }
 }
@@ -152,6 +160,7 @@ private fun PartsOfAtlas(overview: AtlasOverview, storySlug: String, isPoetry: B
             val count = pluralStringResource(Res.plurals.appAtlas__open, overview.counts.ideas, overview.counts.ideas)
             SettingRow(stringResource(Res.string.atlas__ideas__heading), { open(AtlasPage.Notes, null) }, value = count)
         }
+        row { SettingRow(stringResource(Res.string.atlas__nav__marketing), { open(AtlasPage.Marketing, null) }) }
         row { SettingRow(stringResource(Res.string.appAtlas__onWebsite), onWebsite) }
     }
 }
@@ -269,14 +278,12 @@ internal object AtlasAddress {
     fun series(seriesSlug: String): String = "$PLAN/series/$seriesSlug"
 }
 
-/** The lines that fit this story; the Atlas' own page has the button that downloads it. */
+/** The lines that fit this story. */
 private fun websiteLines(address: String, areas: List<String>): List<Pair<StringResource, String>> = buildList {
     if (AtlasArea.RELATIONSHIPS in areas) {
         add(Res.string.atlas__readers__areas__names__relationship_map to "$address/connections")
         add(Res.string.atlas__readers__areas__names__family_tree to "$address/connections")
     }
     if (AtlasArea.STORYLINE in areas) add(Res.string.atlas__storyline__views__lanes to "$address/storyline")
-    add(Res.string.atlas__nav__marketing to "$address/marketing")
     add(Res.string.atlas__readers__heading to "$address/readers")
-    add(Res.string.atlas__download__title to address)
 }

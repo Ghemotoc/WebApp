@@ -5,18 +5,17 @@
  * December" under it, and a chevron at the end.
  *
  * Which guides: newThisMonth() (lib/guidesHome.ts). Nothing shows in a month with no new guide.
- * Who shows it: GuidesHomePage. What it calls: WebsiteLink and Intl.DateTimeFormat for the day (British order in English,
+ * Who shows it: GuidesHomePage. What it calls: GuideLink and Intl.DateTimeFormat for the day (British order in English,
  * dateLocaleFor).
  */
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
-import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
 import { dateLocaleFor } from '@/lib/romania-time';
 import { languageAttributes } from '@/lib/text-direction';
 
-import type { GuideEntry } from '../lib/arrangeGuides';
-import { guidePath } from '../lib/guideAddresses';
+import type { GuideCardEntry } from '../lib/arrangeGuides';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
+import { GuideLink } from './GuideLink';
 
 /**
  * "2 December" in the interface language, from the "YYYY-MM-DD" the CMS stores.
@@ -40,7 +39,7 @@ function dayInWords(showFrom: string, language: string): string {
  * @param props.areaTitle - its area's name
  * @returns the list item
  */
-function NewGuideRow({ guide, areaTitle }: { guide: GuideEntry; areaTitle: string }) {
+function NewGuideRow({ guide, areaTitle }: { guide: GuideCardEntry; areaTitle: string }) {
   const { t, i18n } = useGuidesTranslation();
   // Step 1: "Start · 6 min · added 2 December".
   const facts = [
@@ -50,8 +49,8 @@ function NewGuideRow({ guide, areaTitle }: { guide: GuideEntry; areaTitle: strin
   ].join(' · ');
   return (
     <li className="border-b border-border">
-      <WebsiteLink
-        to={guidePath(guide.content.area, guide.entryKey)}
+      <GuideLink
+        guide={guide}
         {...languageAttributes(guide.languageCode)}
         className="flex min-h-14 items-center gap-3 px-1 py-3 text-ink no-underline hover:underline"
       >
@@ -62,7 +61,7 @@ function NewGuideRow({ guide, areaTitle }: { guide: GuideEntry; areaTitle: strin
           <span className="type-meta text-ink-muted">{facts}</span>
         </span>
         <ChevronRightIcon size={18} />
-      </WebsiteLink>
+      </GuideLink>
     </li>
   );
 }
@@ -78,7 +77,7 @@ export function GuidesNewThisMonth({
   guides,
   areaTitles,
 }: {
-  guides: GuideEntry[];
+  guides: GuideCardEntry[];
   areaTitles: Map<string, string>;
 }) {
   const { t } = useGuidesTranslation();

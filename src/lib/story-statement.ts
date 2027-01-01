@@ -241,12 +241,27 @@ export interface ClosingLinePlace {
   isClassic: boolean;
   /** The chapter's heading ("Chapter 3") in the reader; null on the story page. */
   chapterName: string | null;
+  /** True on the story's own page, where a classic's source and license already show. */
+  isStoryPage: boolean;
+}
+
+/**
+ * A closing line's first sentence. In every language a classic's line has two: what the site
+ * offers, then where the source and license are named.
+ *
+ * @param line - the line with its {{places}} still in it, so a full stop in a title can't end it
+ * @returns the first sentence, or the whole line when it has only one
+ */
+function firstSentence(line: string): string {
+  const end = line.indexOf('. ');
+  return end === -1 ? line : line.slice(0, end + 1);
 }
 
 /**
  * The footer's closing line for a story's page or the reader (FOOTER-SEO-1): a classic's line on
  * a classic, the reader's line in the reader, else the story page's line. A line the words don't
- * have falls back to the story page's line.
+ * have falls back to the story page's line. A classic's own page leaves out "The source and
+ * license are named on the book's page", because that page names them already (S1-E5-44).
  *
  * @param words - the words in the interface language
  * @param facts - the story's title and the writer's name
@@ -262,8 +277,9 @@ export function statementClosingLine(
 ): string {
   // Step 1: pick the line for this page.
   let line = words.site;
-  if (place.isClassic && words.siteClassic !== undefined) line = words.siteClassic;
-  else if (place.chapterName !== null && words.siteReader !== undefined) line = words.siteReader;
+  if (place.isClassic && words.siteClassic !== undefined) {
+    line = place.isStoryPage ? firstSentence(words.siteClassic) : words.siteClassic;
+  } else if (place.chapterName !== null && words.siteReader !== undefined) line = words.siteReader;
   // Step 2: put the story's words in their places.
   return line
     .replaceAll('{{chapter}}', place.chapterName ?? '')

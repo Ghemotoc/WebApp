@@ -85,7 +85,16 @@
     "play": "Spill av",
     "meaningsLabel": "Hva navnet betyr",
     "waysLabel": "Måter å hjelpe på",
-    "sources": "Kilder"
+    "sources": "Kilder",
+    "numbers": {
+      "heading": "{{productName}} i tall",
+      "countries": "Her er det flest medlemmer",
+      "members": "medlemmer",
+      "memberWorks": "verk av medlemmer",
+      "languages": "språk å lese på",
+      "classicAuthors": "klassiske forfattere",
+      "classicWorks": "klassiske verk, gratis å lese"
+    }
   },
   "atlasAreas": "Deler av Story Atlas",
   "planShare": {

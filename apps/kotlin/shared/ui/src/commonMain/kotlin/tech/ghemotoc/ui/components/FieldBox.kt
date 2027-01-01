@@ -141,6 +141,7 @@ internal fun FieldBox(
  * The edge, the fill and the places before and after the words. PickField draws the same.
  *
  * @param isFocused the edge is thicker while someone types.
+ * @param startsAtTop the words stand at the top of a field taller than they are, not in its middle.
  */
 @Composable
 internal fun FieldFrame(
@@ -148,6 +149,7 @@ internal fun FieldFrame(
     isFocused: Boolean,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    startsAtTop: Boolean = false,
     words: @Composable BoxScope.() -> Unit,
 ) {
     val colors = GhemotocTokens.colors
@@ -163,7 +165,7 @@ internal fun FieldFrame(
             .heightIn(min = GhemotocSize.field)
             .background(colors.field, shape)
             .border(if (isFocused) GhemotocFixed.lineThick else GhemotocFixed.line, edge, shape),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = if (startsAtTop) Alignment.Top else Alignment.CenterVertically,
     ) {
         if (leading != null) FieldEnd(leading)
         Box(

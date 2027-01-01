@@ -1,6 +1,8 @@
 {
   "keepWriting": "Continuer",
   "keepWritingLabel": "Continuer {{story}}",
+  "openStories": "Ouvrir la liste des histoires",
+  "closeStories": "Fermer la liste des histoires",
   "start": {
     "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.",
     "body": "Les brouillons restent privés jusqu’à la publication d’un chapitre."
@@ -60,5 +62,42 @@
     "moveEarlier": "Avancer",
     "moveLater": "Reculer",
     "deleteBody": "Masqué tout de suite pour le public. Supprimé définitivement après 30 jours. D’ici là, tu peux le restaurer sur {{siteDomain}}."
+  },
+  "languages": {
+    "opensOriginal": "Les chapitres sans traduction s’ouvrent dans la langue d’origine.",
+    "emptyParagraphs": "Les paragraphes vides montrent l’original.",
+    "chapters_one": "{{done}} sur {{count}} chapitre",
+    "chapters_few": "{{done}} sur {{count}} chapitres",
+    "chapters_many": "{{done}} sur {{count}} chapitres",
+    "chapters_other": "{{done}} sur {{count}} chapitres",
+    "paragraphs_one": "{{done}} sur {{count}} paragraphe",
+    "paragraphs_few": "{{done}} sur {{count}} paragraphes",
+    "paragraphs_many": "{{done}} sur {{count}} paragraphes",
+    "paragraphs_other": "{{done}} sur {{count}} paragraphes",
+    "paragraphField": "Traduction du paragraphe {{number}} sur {{total}}",
+    "removeQuestion": "Retirer cette langue ({{language}}) ?",
+    "restoreWithin": "Tu peux la récupérer pendant 30 jours dans Supprimés récemment, sur la page Écrire."
+  },
+  "restore": "Restaurer",
+  "format": {
+    "stanza": "Strophe",
+    "footnoteHint": "600 caractères au plus. Apparaît à la fin du chapitre."
+  },
+  "picture": {
+    "people": "Toutes les images, sauf celles d’une personne réelle.",
+    "offline": "Pas de connexion. L’image et le texte alternatif restent ici."
+  },
+  "layoutHint": {
+    "prose": "Des paragraphes, comme dans une histoire.",
+    "play": "Actes et scènes, noms des personnages, répliques et didascalies.",
+    "poem": "Entrée pour un nouveau vers, deux fois pour une nouvelle strophe. Les espaces en début de vers restent tels quels.",
+    "recipe": "Portions, durées, ingrédients et étapes, chacun dans sa case. On peut adapter les quantités en lisant.",
+    "how_to": "Matériel, outils, consignes de sécurité et étapes."
+  },
+  "fields": {
+    "containsAndDiet": "Allergènes et régime",
+    "addAnother": "Ajouter un autre élément",
+    "timerLine": "Minuteur {{time}}",
+    "notANumber": "Écris un nombre, par exemple 2, 1,5 ou 1 1/2."
   }
 }

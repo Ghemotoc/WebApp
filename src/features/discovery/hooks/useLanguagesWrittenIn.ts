@@ -37,10 +37,15 @@ export function filterLanguageCodes(
  * Reads the languages stories are written in.
  *
  * @param alreadyChosen - codes to keep in the list whatever the stories (empty by default)
+ * @param isReady - false while something more important is still being read, such as the stories
+ *   of a search (S1-E5-41); the list then holds only the chosen codes
  * @returns the choices (only the chosen ones while loading or when the read failed: the filter
  *   still works) and whether the read failed
  */
-export function useLanguagesWrittenIn(alreadyChosen: readonly string[] = []): {
+export function useLanguagesWrittenIn(
+  alreadyChosen: readonly string[] = [],
+  isReady = true,
+): {
   languages: LanguageChoice[];
   hasFailed: boolean;
 } {
@@ -49,7 +54,7 @@ export function useLanguagesWrittenIn(alreadyChosen: readonly string[] = []): {
   const { userId, isKnown } = useSession();
   const writtenIn = useQuery({
     queryKey: ['story-languages-written-in', userId],
-    enabled: isKnown,
+    enabled: isKnown && isReady,
     queryFn: fetchLanguagesWrittenIn,
     staleTime: 5 * 60 * 1000,
   });

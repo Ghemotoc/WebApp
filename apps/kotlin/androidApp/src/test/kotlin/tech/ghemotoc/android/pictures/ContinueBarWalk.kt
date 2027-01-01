@@ -1,0 +1,199 @@
+/*
+ * The bar above a phone's tabs that goes on with a story (S1-E16-48): where it shows, what it opens,
+ * and that the page's last row and an Undo stand clear of it. It takes the pictures too.
+ * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
+ * What it calls next: openApp() over the recorded answers of a member who is in a story.
+ */
+package tech.ghemotoc.android.pictures
+
+import android.graphics.BitmapFactory
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import java.io.File
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.JsonObject
+import tech.ghemotoc.data.DataJson
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.DatabaseCalls
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.TableReads
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.theme.GhemotocLightColors
+
+private const val LARGEST = 2f
+private const val STORY = "The Salt Mine Choir"
+private const val BAR = "Continue $STORY, Chapter 3, 6 min left"
+private const val CARDS = "my_discover_cards {}"
+private const val LONG_TITLE = "The Unabridged Chronicle of the Forty Singing Miners of Slănic"
+
+private val withBar = listOf(TopLevelDestination.Library, TopLevelDestination.Write, TopLevelDestination.Profile)
+
+/** The story as my_discover_cards() sends it. */
+private fun cards(title: String = STORY): String =
+    """{"continue_reading":{"story":{"id":"s1","slug":"sample-1","title":"$title","language_code":"en","chapter_count":6,
+    "writer":{"handle":"adult_writer","display_name":"Lia Scrie","rank":null},"cover":{"kind":"automatic"}},
+    "place":{"chapter_code":"smp00103","percent":40,"kind":"chapter","kind_number":3,"next_code":"smp00104"}},"draft":null,"may_write":true}"""
+
+/** The app of [person], the pictures' reader unless another is named; [cards] in place of their own story to continue. */
+private fun open(shot: Shot, cards: String? = null, person: String = "teacher"): OpenApp {
+    val database = SampleDatabase(person, live = null, instead = cards?.let { mapOf(CARDS to it) }.orEmpty())
+    return openApp(shot, GhemotocBackend.forTesting(FixedSession(isSignedIn = true), database, files = SamplePhotos, tables = database))
+}
+
+/** Everything about the bar, in one go. */
+internal fun walkWithTheContinueBar() {
+    itShowsOnThreeFirstPages()
+    itOpensTheChapter()
+    itStaysAwayElsewhere()
+    theLastRowStandsClearOfIt()
+    anUndoStandsAboveIt()
+    aLongTitleTakesTwoLinesOnlyInLargeText()
+    pictureIt()
+}
+
+private fun itShowsOnThreeFirstPages() = withBar.forEach { tab ->
+    val app = open(Shot("continue-bar", tab))
+    app.lookFor("the bar on $tab") { app.bar(BAR) != null }
+    assertEquals(1, app.nodes.count { it.saysContinue() }, "A screen reader finds one control on $tab.")
+    app.savePicture("continue-bar-${tab.route}")
+    app.close()
+}
+
+private fun itOpensTheChapter() {
+    val app = open(Shot("continue-bar", TopLevelDestination.Library))
+    app.tapOn(BAR)
+    app.lookFor("the chapter") { app.shows("Contents") || app.showsPart("Chapter 3") }
+    assertEquals(0, app.nodes.count { it.saysContinue() }, "The reader has no bar.")
+    app.close()
+}
+
+private fun itStaysAwayElsewhere() {
+    val nothingBegun = """{"continue_reading":null,"draft":null,"may_write":true}"""
+    val away = mapOf(
+        "Home, which has a card" to open(Shot("away")),
+        "a page behind the first one" to open(Shot("away", TopLevelDestination.Library, AppRoute.Following)),
+        "a tablet" to open(Shot("away", TopLevelDestination.Library, device = Device.Tablet)),
+        "a member who is in no story" to open(Shot("away", TopLevelDestination.Library), nothingBegun),
+    )
+    away.forEach { (place, app) ->
+        app.measureParts()
+        assertEquals(null, app.bar(BAR), "No bar on $place.")
+        app.close()
+    }
+    // Who may not write can still read, so the bar stays.
+    val off = open(Shot("continue-bar", TopLevelDestination.Write), cards(), person = "kid_14_waiting")
+    off.lookFor("the bar while writing is off") { off.nodes.any { it.saysContinue() } }
+    off.close()
+}
+
+private fun theLastRowStandsClearOfIt() = listOf(1f, LARGEST).forEach { size ->
+    withBar.forEach { tab ->
+        val app = open(Shot("continue-bar", tab, textSize = size))
+        app.lookFor("the bar on $tab") { app.nodes.any { it.saysContinue() } }
+        // The page's end moves once the bar is measured, so it is looked for again.
+        repeat(2) {
+            app.scrollToFoot()
+            app.measureParts()
+        }
+        app.savePicture("continue-bar-${tab.route}-foot-$size")
+        val bar = app.nodes.first { it.saysContinue() }
+        // A list keeps rows that left the screen for later; those aren't placed.
+        val rows = app.nodes.filter { SemanticsActions.OnClick in it.config && it.id != bar.id && it.isInAPage() && it.layoutInfo.isPlaced }
+        val last = rows.maxBy { it.boundsInWindow.bottom }
+        val lowest = last.boundsInWindow.bottom
+        assertTrue(lowest <= bar.boundsInWindow.top, "The last row on $tab at $size, ${last.config.getOrNull(SemanticsProperties.Text)}, ends at $lowest, the bar starts at ${bar.boundsInWindow.top}.")
+        app.close()
+    }
+}
+
+/** A writer who is also in a story. */
+private class WriterInAStory(private val own: OwnStoryAccount) : DatabaseCalls, TableReads by own {
+    override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> =
+        if (name == "my_discover_cards") DataResult.Success(DataJson.decodeFromString(result, cards())) else own.call(name, args, result)
+}
+
+private fun anUndoStandsAboveIt() = listOf(1f to "continue-bar-undo", LARGEST to "continue-bar-undo-largest").forEach { (size, name) ->
+    val account = WriterInAStory(OwnStoryAccount(storyRow("Harbor lights")))
+    val shot = Shot("continue-bar", TopLevelDestination.Write, AppRoute.StorySettings("harbor"), textSize = size)
+    val app = openApp(shot, GhemotocBackend.forTesting(FixedSession(isSignedIn = true), account, tables = account))
+    app.tapOn("Delete story")
+    app.lookFor("the question") { app.shows("Keep the story") }
+    app.type("Harbor lights", "Type the title to delete it")
+    app.tapOn("Delete the story")
+    app.lookFor("Undo over the bar") { app.shows("Undo") && app.nodes.any { it.saysContinue() } }
+    app.savePicture(name)
+    val undo = app.nodes.last { it.saysAnywhere("Undo") }.boundsInWindow
+    val bar = app.nodes.first { it.saysContinue() }.boundsInWindow
+    assertTrue(undo.bottom <= bar.top, "Undo ends at ${undo.bottom}, the bar starts at ${bar.top}.")
+    app.close()
+}
+
+/** At normal size a long title ends in "…"; in large text it gets a second line and the bar grows. */
+private fun aLongTitleTakesTwoLinesOnlyInLargeText() {
+    fun barHeight(title: String, size: Float): Float {
+        val app = open(Shot("continue-bar", TopLevelDestination.Library, textSize = size), cards(title))
+        app.lookFor("the bar for $title") { app.nodes.any { it.isBarFor(title) } }
+        val height = app.nodes.first { it.isBarFor(title) }.boundsInWindow.height
+        app.close()
+        return height
+    }
+    assertEquals(barHeight("Poppy", 1f), barHeight(LONG_TITLE, 1f), "One line at normal size.")
+    assertTrue(barHeight(LONG_TITLE, LARGEST) > barHeight("Poppy", LARGEST), "Two lines in large text.")
+}
+
+/** The looks the designers check. */
+private fun pictureIt() {
+    val library = Shot("continue-bar", TopLevelDestination.Library)
+    listOf(
+        library.copy(name = "continue-bar-night", device = Device.PhoneNight),
+        library.copy(name = "continue-bar-small", device = Device.SmallPhone),
+        library.copy(name = "continue-bar-largest", textSize = LARGEST),
+        library.copy(name = "continue-bar-largest-small", textSize = LARGEST, device = Device.SmallPhone),
+        library.copy(name = "continue-bar-de-largest", language = "de", textSize = LARGEST),
+        library.copy(name = "continue-bar-ro", language = "ro"),
+        library.copy(name = "continue-bar-right-to-left", language = "ar"),
+    ).forEach { shot ->
+        val app = open(shot, cards(LONG_TITLE))
+        app.lookFor("the bar in ${shot.name}") { app.nodes.any { it.isBarFor(LONG_TITLE) } }
+        app.savePicture(shot.name)
+        if (shot.name == "continue-bar-small") theOtherLibraryTabs(app)
+        if (shot.language == "ar") assertContinueAtTheLeft(app, File(PICTURES_FOLDER, "${shot.name}.png"))
+        app.close()
+    }
+}
+
+/** In a right-to-left language the words change sides (criterion 8). Only "Continue" has the link color. */
+private fun assertContinueAtTheLeft(app: OpenApp, picture: File) {
+    val bar = app.nodes.first { it.isBarFor(LONG_TITLE) }.boundsInWindow
+    val drawn = BitmapFactory.decodeFile(picture.path)
+    val link = GhemotocLightColors.link.toArgb()
+    val columns = (bar.left.toInt() until bar.right.toInt()).filter { x ->
+        (bar.top.toInt() until bar.bottom.toInt()).any { y -> drawn.getPixel(x, y) == link }
+    }
+    assertTrue(columns.isNotEmpty() && columns.max() < bar.center.x, "Continue stands at the left, but its color is at $columns.")
+}
+
+private fun OpenApp.bar(name: String): SemanticsNode? = nodes.firstOrNull { name in it.spokenNames() }
+
+private fun SemanticsNode.spokenNames(): List<String> = config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
+
+private fun SemanticsNode.isBarFor(title: String): Boolean = spokenNames().any { title in it } && SemanticsActions.OnClick in config
+
+private fun SemanticsNode.saysContinue(): Boolean = spokenNames().any { it.startsWith("Continue $STORY") } && SemanticsActions.OnClick in config
+
+/** Part of what scrolls, unlike the tabs and the buttons of a bar. */
+private fun SemanticsNode.isInAPage(): Boolean =
+    generateSequence(parent) { it.parent }.any { SemanticsProperties.VerticalScrollAxisRange in it.config }
+
+/** Lists and History have the bar too. */
+private fun theOtherLibraryTabs(app: OpenApp) = listOf("Lists", "History").forEach { name ->
+    app.tapOn(name)
+    assertTrue(app.nodes.any { it.isBarFor(LONG_TITLE) }, "$name has no bar.")
+    app.savePicture("continue-bar-${name.lowercase()}")
+}

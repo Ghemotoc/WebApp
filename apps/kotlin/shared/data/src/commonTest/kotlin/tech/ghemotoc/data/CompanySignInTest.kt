@@ -11,6 +11,8 @@ import io.ktor.http.Url
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
+import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.core.PlatformKind
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -71,6 +73,23 @@ class CompanySignInTest {
     }
 
     @Test
+    fun theWebsitesOwnReturnAddressReadsTheSame() {
+        assertEquals(CompanyReturn.Code("abc"), companyReturnFrom("$CHECKED_RETURN_ADDRESS?code=abc"))
+        assertEquals(CompanyReturn.Cancelled, companyReturnFrom("$CHECKED_RETURN_ADDRESS?error=access_denied"))
+        // An address that only starts the same is somebody else's.
+        assertEquals(CompanyReturn.Failed, companyReturnFrom("$CHECKED_RETURN_ADDRESS/more?code=abc"))
+        assertEquals(CompanyReturn.Failed, companyReturnFrom("${GhemotocBrand.siteUrl}.example.com$CHECKED_RETURN_PATH?code=abc"))
+    }
+
+    @Test
+    fun thePageEndsAtTheWebsiteOnlyOnAPhoneThatChecksIt() {
+        assertEquals("${GhemotocBrand.siteUrl}/sign-in/app-return", companyReturnAddress(isChecked = true))
+        assertEquals(COMPANY_RETURN_ADDRESS, companyReturnAddress(isChecked = false))
+        assertEquals(GhemotocBrand.isAndroidReturnChecked, isReturnChecked(PlatformKind.Android))
+        assertEquals(GhemotocBrand.isAppleReturnChecked, isReturnChecked(PlatformKind.Ios))
+    }
+
+    @Test
     fun aClosedPageSignsNobodyInAndAsksNothing() = runTest {
         val auth = FakeAuthCalls()
         val repository = SignInRepository(auth, DatabaseByName(emptyMap()))
@@ -113,7 +132,7 @@ class CompanySignInTest {
         val first = Url(calls.companyPage(SignInCompany.Google))
         val firstSecret = assertNotNull(secrets.loadCodeVerifier())
         assertEquals("google", first.parameters["provider"])
-        assertEquals(COMPANY_RETURN_ADDRESS, first.parameters["redirect_to"])
+        assertEquals(companyReturnAddress(), first.parameters["redirect_to"])
         assertEquals("s256", first.parameters["code_challenge_method"])
         assertEquals(fingerprintOf(firstSecret), first.parameters["code_challenge"])
         assertFalse(firstSecret in first.toString())

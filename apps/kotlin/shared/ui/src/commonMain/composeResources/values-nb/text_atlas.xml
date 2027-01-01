@@ -427,6 +427,10 @@
     <string name="atlas__connections__add__firstStandIn">den første karakteren</string>
     <string name="atlas__connections__add__secondStandIn">den andre karakteren</string>
     <string name="atlas__connections__add__open">Legg til en relasjon</string>
+    <string name="atlas__connections__change__open">Endre</string>
+    <string name="atlas__connections__change__heading">Endre en relasjon</string>
+    <string name="atlas__connections__change__save">Lagre</string>
+    <string name="atlas__connections__change__changedUndo">Relasjonen er endret.</string>
     <string name="atlas__connections__list__heading">Relasjoner</string>
     <string name="atlas__connections__list__sheetHeading">Relasjoner</string>
     <string name="atlas__connections__list__none">Ingen relasjoner ennå.</string>

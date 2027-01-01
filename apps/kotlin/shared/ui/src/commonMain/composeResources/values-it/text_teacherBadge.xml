@@ -45,7 +45,9 @@
     <!-- %1 = reason -->
     <string name="teacherBadge__settings__rejected">L’ultima richiesta non è stata approvata. Il team ha scritto: “%1$s”</string>
     <string name="teacherBadge__settings__tryAgain">Riprova con un altro indirizzo email della scuola o un’altra prova.</string>
-    <string name="teacherBadge__settings__removed">Badge Docente tolto. Puoi chiederlo di nuovo quando vuoi.</string>
+    <string name="teacherBadge__settings__removed">Badge Docente tolto. Scrivici se hai domande.</string>
+    <string name="teacherBadge__settings__schoolSignsFirst">Il badge arriva dopo che la scuola ha firmato un accordo con noi. Per ora non possiamo firmare accordi con le scuole.</string>
+    <string name="teacherBadge__settings__writeToUs">Scrivici e ti avvisiamo appena si può</string>
     <string name="teacherBadge__confirm__band__title1">Badge</string>
     <string name="teacherBadge__confirm__band__title2">Docente.</string>
     <string name="teacherBadge__confirm__band__lead">Spazi classe privati, senza pubblicità, visibili solo alla classe.</string>

@@ -16,6 +16,7 @@ import { ClassicsLanguagesBlock } from './ClassicsLanguagesBlock';
 import { ClosingBlock } from './ClosingBlock';
 import { CookViewBlock } from './CookViewBlock';
 import { GuideCardBlock } from './GuideCardBlock';
+import { IconCardsBlock } from './IconCardsBlock';
 import { MoreLinksBlock } from './MoreLinksBlock';
 import { PictureCardsBlock } from './PictureCardsBlock';
 import { RenameCastBlock } from './RenameCastBlock';
@@ -40,6 +41,7 @@ interface ToolBlockProps {
 /** The component that draws each kind. */
 const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>>> = {
   picture_cards: PictureCardsBlock,
+  icon_cards: IconCardsBlock,
   closing: ClosingBlock,
   try_play: TryPlayBlock,
   rename_cast: RenameCastBlock,

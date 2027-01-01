@@ -18,6 +18,8 @@
  *    signed in (the account's language), keeps the one on screen: the address moves to their language when the
  *    market offers it, so the language menu changes the address too. When the market doesn't
  *    offer their language the page stays as addressed.
+ *    The address never moves while another page is opening: right after a log-in the account's
+ *    language can arrive late, and the move would cancel the page the person has just opened.
  * 3. Shows the page (the router's child route).
  * Who shows it: the router, around the home page, the help centre, help pages and landing pages.
  * What it calls: useWebsiteMarkets, useSession, src/lib/websitePlace.ts and
@@ -25,7 +27,7 @@
  */
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router';
 
 import { NotFoundPage } from '@/app/shell/NotFoundPage';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
@@ -114,6 +116,8 @@ function useSameLanguage(markets: WebsiteMarket[], place: WebsitePlace | null): 
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  // True while a page the person opened is still loading; this layout stays on screen until then.
+  const isOpeningPage = useNavigation().state !== 'idle';
   const { userId, isKnown: isSessionKnown } = useSession();
   const { languages: openLanguages, isKnown: areLanguagesKnown } = useOpenInterfaceLanguagesState();
   // Kept between renders: the interface takes an address's language once, on arrival, never
@@ -122,7 +126,8 @@ function useSameLanguage(markets: WebsiteMarket[], place: WebsitePlace | null): 
   const interfaceLanguage = i18n.resolvedLanguage ?? '';
   const country = place?.country ?? null;
   const language = place?.language ?? null;
-  const isReady = isSessionKnown && areLanguagesKnown;
+  // Waiting for an opening page is safe: this runs again when it has opened or was cancelled.
+  const isReady = isSessionKnown && areLanguagesKnown && !isOpeningPage;
   useEffect(() => {
     if (country === null || language === null || !isReady) return;
     const hasNoChoice = userId === null && !hasDeviceLanguage();

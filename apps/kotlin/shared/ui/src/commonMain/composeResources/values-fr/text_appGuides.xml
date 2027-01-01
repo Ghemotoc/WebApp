@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">À toi d’essayer</string>
     <string name="appGuides__hubOnWebsite">Le Coin écriture est sur le site web.</string>
+    <string name="appGuides__showSample">Voir comment j’ai fait</string>
+    <string name="appGuides__slip">Erreur</string>
 </resources>

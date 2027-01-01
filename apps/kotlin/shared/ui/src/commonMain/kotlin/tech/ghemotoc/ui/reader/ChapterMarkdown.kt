@@ -31,6 +31,13 @@ private const val DEEPEST = 8
 fun chapterParts(markdown: String): List<ChapterPart> =
     BlockReader(FootnoteCounter()).read(markdown.replace("\r\n", "\n").split('\n'), depth = 0)
 
+/** The line each of chapterParts()'s parts starts on, from 0, so that a note finds its paragraph. */
+fun partStartLines(markdown: String): List<Int> {
+    val starts = mutableListOf<Int>()
+    BlockReader(FootnoteCounter(), starts::add).read(markdown.split('\n'), depth = 0)
+    return starts
+}
+
 /** Whether a line has no words; a poem's non-breaking spaces count as words, as in CommonMark. */
 private fun String.isBlankLine(): Boolean = all { it == ' ' || it == '\t' }
 
@@ -47,14 +54,16 @@ private fun String.endsParagraph(): Boolean {
     return isFirst && !substring(mark.range.last + 1).isBlankLine()
 }
 
-/** Reads blocks line by line. */
-private class BlockReader(private val footnotes: FootnoteCounter) {
+/** Reads blocks line by line. @param onPart told the line each part of the chapter itself starts on. */
+private class BlockReader(private val footnotes: FootnoteCounter, private val onPart: (Int) -> Unit = {}) {
     /** Reads [lines]; a quote or a list item comes back here with its own lines. */
     fun read(lines: List<String>, depth: Int): List<ChapterPart> {
         val parts = mutableListOf<ChapterPart>()
         var at = 0
         while (at < lines.size) {
             val line = lines[at]
+            val start = at
+            val partsBefore = parts.size
             at = when {
                 line.isBlankLine() -> at + 1
                 sceneBreakLine.matches(line) -> {
@@ -70,6 +79,7 @@ private class BlockReader(private val footnotes: FootnoteCounter) {
                 depth < DEEPEST && listMark.containsMatchIn(line) -> readList(lines, at, depth, parts)
                 else -> readParagraph(lines, at, parts)
             }
+            if (depth == 0 && parts.size > partsBefore) onPart(start)
         }
         return parts
     }

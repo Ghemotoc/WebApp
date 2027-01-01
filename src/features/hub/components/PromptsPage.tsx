@@ -8,7 +8,8 @@
  * the campaign and the earlier ones, newest first; "Help with writing" beside them. Anyone can
  * read it. "/prompts#<ID>" opens it on one prompt: the tag on a story and "View more" on the
  * Writers' hub lead there.
- * Who shows it: the router. What it calls: usePromptsPage → prompts_page(), and PromptSection.
+ * Who shows it: the router. What it calls: usePromptsPage → prompts_page(), WeekPromptSection for
+ * this week's prompt and PromptSection for the others.
  */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +26,7 @@ import { useHubTranslation } from '../registerHubTranslations';
 
 import { PromptsHelpBox } from './PromptsHelpBox';
 import { PromptSection } from './PromptSection';
+import { WeekPromptSection } from './WeekPromptSection';
 
 /**
  * The breadcrumb, the title and the line under it.
@@ -42,7 +44,7 @@ function PromptsHeader() {
     <header className="flex flex-col gap-3">
       <Breadcrumb label={tCommon('website.help.breadcrumb')} steps={steps} />
       <h1 className="page-title m-0">{t('promptsPage.pageTitle')}</h1>
-      <p className="m-0 type-long text-balance min-[600px]:type-lead">{t('promptsPage.intro')}</p>
+      <p className="m-0 type-long min-[600px]:type-lead">{t('promptsPage.intro')}</p>
     </header>
   );
 }
@@ -73,14 +75,13 @@ function PromptList({ prompts }: { prompts: PromptOnPage[] }) {
   if (prompts.length === 0) return <p className="m-0 text-ink-muted">{t('hub.prompt.empty')}</p>;
   // One prompt a view has the main button: the newest weekly one that still runs.
   const thisWeek = prompts.find((prompt) => prompt.isCurrent && prompt.kind === 'weekly');
-  return prompts.map((prompt) => (
-    <PromptSection
-      key={prompt.promptId}
-      prompt={prompt}
-      isThisWeek={prompt === thisWeek}
-      now={now}
-    />
-  ));
+  return prompts.map((prompt) => {
+    const Section = prompt === thisWeek ? WeekPromptSection : PromptSection;
+    // A prompt from before the short names (S1-E11-105) is called by what it is.
+    const name =
+      prompt.tagName ?? t(prompt.isCurrent ? 'hub.prompt.eyebrow' : 'hub.prompt.earlierEyebrow');
+    return <Section key={prompt.promptId} prompt={prompt} name={name} now={now} />;
+  });
 }
 
 /**

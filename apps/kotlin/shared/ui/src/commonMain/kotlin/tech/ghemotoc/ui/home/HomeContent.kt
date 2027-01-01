@@ -75,7 +75,8 @@ sealed interface HomeContent {
      * @property shelves only while [newChapters] is empty, so a new member finds something to
      *   read; null otherwise.
      * @property hasTips true for the first two weeks, until the member hides the tips.
-     * @property notice the step that still stands before writing, or null.
+     * @property becauseYouRead suggestions from a finished story, or null.
+     * @property notice the one box at the top: new terms, or else the step that stands before writing.
      */
     data class Member(
         val continueReading: ContinueReadingAnswer?,
@@ -83,6 +84,7 @@ sealed interface HomeContent {
         val shelves: HomeShelves?,
         val hasTips: Boolean = false,
         val notice: HomeNotice? = null,
+        val becauseYouRead: BecauseYouRead? = null,
     ) : HomeContent
 
     /** Someone looking around before joining (X06). @property passage null when none could be read. */

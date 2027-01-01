@@ -54,7 +54,9 @@
     "linkWaiting": "Abre antes del final del {{date}} el enlace enviado a la dirección de {{domain}}.",
     "rejected": "La última solicitud no se aprobó. El equipo dijo: “{{reason}}”",
     "tryAgain": "Inténtalo de nuevo con otro correo de la escuela u otra prueba.",
-    "removed": "Se quitó el distintivo Docente. Puedes volver a pedirlo cuando quieras."
+    "removed": "Se quitó el distintivo Docente. Escríbenos si tienes preguntas.",
+    "schoolSignsFirst": "El distintivo llega cuando la escuela ha firmado un acuerdo con nosotros. Todavía no podemos firmar acuerdos con escuelas.",
+    "writeToUs": "Escríbenos y te avisaremos cuando sea posible"
   },
   "confirm": {
     "band": {

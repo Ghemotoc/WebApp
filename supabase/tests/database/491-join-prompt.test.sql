@@ -56,7 +56,7 @@ select is(
 select is(
   (select words from public.join_prompt_promotions
    where language_code = 'ro' and placement = 'join_prompt'),
-  'Intră până pe 31 ianuarie 2027: Pro gratuit 12 luni.',
+  'Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni de la deschiderea planurilor.',
   'and has its Romanian line');
 
 -- From here the test writes its own lines, so it passes after the seeded one ends too.

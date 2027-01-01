@@ -1,16 +1,22 @@
 /**
  * The Teacher badge in a real browser (story S1-E2-11; Settings › Teacher badge and board
  * AdminSchools 8.9, "Verify teachers"). Setup no longer asks "Are you a teacher?" (BUGS, Robert,
- * 12 Dec 2026), so every way in starts from Settings.
+ * 12 Dec 2026).
+ *
+ * Since S1-E2-34 (Robert, 28 Dec 2026: "No, contract first") Settings shows no form: the school
+ * signs an agreement first. The forms, our server and the staff page stay, so the tests make their
+ * requests the way the forms do (askByEmail, askByProof), and what follows a request stays tested.
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first). Emails
  * go to the local mail catcher (Mailpit); nothing reaches a real inbox.
  * What it proves, with throwaway adult accounts:
- * - from Settings, a personal address is refused, a .edu.ro address gets a link by email, and
- *   opening it gives the badge, which the profile shows (criteria 2 and 3);
+ * - without a badge, Settings says that the school signs first, with a link to Contact us and no
+ *   field, file or button (S1-E2-34);
+ * - our server refuses a personal address and emails a .edu.ro address a link; opening it gives the
+ *   badge, which the profile and Settings show (criteria 2 and 3);
  * - another school address waits for staff; a moderator with the teacher checks permission says
  *   "Not yet" with a reason, which the person reads in Settings (criteria 4 and 5);
- * - a proof is uploaded from Settings; the moderator opens it (logged), approves, and the file is
+ * - a proof is sent; Settings says it waits; the moderator opens it (logged), approves, and the file is
  *   gone (criteria 4 to 6);
  * - the moderator removes a badge with a reason, and Settings says so (criterion 7);
  * - Settings › Teacher badge and Verify teachers pass axe at 390, 768 and 1440 px, light and night, Romanian and
@@ -19,7 +25,7 @@
  * signing secret in Vault and a 1 by 1 pixel PNG. Accounts the audit log names keep their profile
  * (audit rows are never deleted).
  */
-import { type Browser, type Page } from '@playwright/test';
+import { type APIRequestContext, type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
@@ -64,16 +70,65 @@ function createAdult(account: Account, isNew: boolean) {
 }
 
 /**
+ * Signs an account in, for the test itself.
+ *
+ * @returns the client acting as the account, and its session
+ */
+async function signIn(account: Account) {
+  const client = makeTestClient();
+  const { data, error } = await client.auth.signInWithPassword({ email: account.email, password });
+  if (error !== null || data.session === null) throw new Error('Could not sign the account in');
+  return { client, session: data.session };
+}
+
+/**
+ * Asks for a link to a school address, as SchoolEmailWay does while it is open.
+ *
+ * @returns our server's answer
+ */
+async function askByEmail(request: APIRequestContext, account: Account, schoolEmail: string) {
+  const { session } = await signIn(account);
+  return request.post('/api/teacher-check/link', {
+    headers: { Authorization: `Bearer ${session.access_token}` },
+    data: { schoolEmail, language: 'en' },
+  });
+}
+
+/**
+ * Sends a proof, as ProofWay does while it is open: the file into the private bucket under a random
+ * name, then the request for staff.
+ */
+async function askByProof(account: Account) {
+  const { client } = await signIn(account);
+  const proofPath = `${crypto.randomUUID()}.png`;
+  const stored = await client.storage
+    .from('teacher-proofs')
+    .upload(proofPath, tinyPng, { contentType: 'image/png' });
+  expect(stored.error).toBeNull();
+  const { error } = await client.rpc('submit_teacher_proof', { proof_path: proofPath });
+  expect(error).toBeNull();
+}
+
+/** Expects Settings › Teacher badge to say that the school signs first, and to ask for nothing. */
+async function expectSchoolSignsFirst(page: Page) {
+  const section = page.getByRole('region', { name: 'Teacher badge' });
+  await expect(section.getByText(/after the school has signed an agreement with us/)).toBeVisible();
+  await expect(section.getByRole('link', { name: /^Write to us/ })).toHaveAttribute(
+    'href',
+    '/contact',
+  );
+  await expect(section.locator('input, button')).toHaveCount(0);
+}
+
+/**
  * Opens an address in a new browser signed in as an account, in English.
  *
  * @returns the page
  */
 async function openAs(browser: Browser, account: Account, address: string): Promise<Page> {
-  const client = makeTestClient();
-  const { data, error } = await client.auth.signInWithPassword({ email: account.email, password });
-  if (error !== null || data.session === null) throw new Error('Could not sign the account in');
+  const { session } = await signIn(account);
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-  await useSessionInBrowser(context, data.session);
+  await useSessionInBrowser(context, session);
   const page = await context.newPage();
   await page.goto(address);
   return page;
@@ -136,20 +191,19 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
 
   test.afterAll(cleanUp);
 
-  test('an adult confirms a .edu.ro address from Settings and gets the badge', async ({
+  test('without a badge, Settings says the school signs first and shows no form', async ({
     browser,
   }) => {
-    const page = await openAs(browser, accounts.school, '/settings#teacher-badge');
-    const section = page.getByRole('region', { name: 'Teacher badge' });
+    const page = await openAs(browser, accounts.axe, '/settings#teacher-badge');
+    await expectSchoolSignsFirst(page);
+  });
 
+  test('a confirmed .edu.ro address gives the badge', async ({ browser, request }) => {
     // A personal address is refused before anything is sent (criterion 2).
-    const field = section.getByRole('textbox', { name: 'School email address' });
-    await field.fill('ana.pop@gmail.com');
-    await expect(section.getByText(/Personal address/).first()).toBeVisible();
-    await field.fill(trustedAddress);
-    await expect(section.getByText('Looks like a school address.')).toBeVisible();
-    await section.getByRole('button', { name: 'Send link' }).click();
-    await expect(section.getByText(`Link sent to ${trustedAddress}`)).toBeVisible();
+    const refused = await askByEmail(request, accounts.school, 'ana.pop@gmail.com');
+    expect(refused.ok()).toBe(false);
+    expect((await askByEmail(request, accounts.school, trustedAddress)).ok()).toBe(true);
+    const page = await openAs(browser, accounts.school, '/settings#teacher-badge');
 
     // The emailed link gives the badge at once for .edu.ro (criterion 3); only the domain is kept.
     const email = await waitForEmail(trustedAddress, 15_000);
@@ -165,16 +219,19 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     ).toBe(`liceul-${stamp}.edu.ro`);
     await page.goto(`/u/${accounts.school.handle}`);
     await expect(page.getByText('Teacher', { exact: true })).toBeVisible();
+
+    // With the badge, Settings says since when, and nothing about an agreement (S1-E2-34).
+    await page.goto('/settings#teacher-badge');
+    await expect(page.getByText(/You’ve had the Teacher badge since/)).toBeVisible();
+    await expect(page.getByText(/after the school has signed an agreement/)).toHaveCount(0);
   });
 
   test('another school address waits for staff, and "Not yet" shows its reason', async ({
     browser,
+    request,
   }) => {
+    expect((await askByEmail(request, accounts.other, otherAddress)).ok()).toBe(true);
     const page = await openAs(browser, accounts.other, '/settings#teacher-badge');
-    const section = page.getByRole('region', { name: 'Teacher badge' });
-    await section.getByRole('textbox', { name: 'School email address' }).fill(otherAddress);
-    await expect(section.getByText('We’ll check it belongs to a school.')).toBeVisible();
-    await section.getByRole('button', { name: 'Send link' }).click();
     const email = await waitForEmail(otherAddress, 15_000);
     const path = /\/teacher-check\/confirm#[A-Za-z0-9_-]+/.exec(email.Text)?.[0] ?? '';
     await page.goto(path);
@@ -188,24 +245,24 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     await card.getByRole('button', { name: 'Not yet' }).click();
     await card
       .getByRole('textbox', { name: 'Why not yet (they will read it)' })
-      .fill('We couldn’t find this school. Please upload a letter instead.');
+      .fill('The school signs an agreement with us first.');
     await card.getByRole('button', { name: 'Send “Not yet”' }).click();
     await expect(card).toHaveCount(0);
 
     await page.goto('/settings#teacher-badge');
-    await expect(page.getByText(/We couldn’t find this school/)).toBeVisible();
-    await expect(page.getByText('Try again with another school address')).toBeVisible();
+    await expect(page.getByText(/The school signs an agreement with us first/)).toBeVisible();
+    // No form is open, so nothing says "Try again" (S1-E2-34).
+    await expect(page.getByText(/Try again/)).toHaveCount(0);
+    await expectSchoolSignsFirst(page);
   });
 
   test('a proof is opened by staff, approved, and then deleted', async ({ browser }) => {
+    await askByProof(accounts.proof);
     const page = await openAs(browser, accounts.proof, '/settings#teacher-badge');
+    // A waiting request still shows as waiting, and asks for nothing more.
     const section = page.getByRole('region', { name: 'Teacher badge' });
-    await section.getByRole('radio', { name: /Upload proof that you teach/ }).check();
-    await section
-      .getByLabel('Proof that you teach', { exact: true })
-      .setInputFiles({ name: 'staff-card.png', mimeType: 'image/png', buffer: tinyPng });
-    await section.getByRole('button', { name: 'Send proof' }).click();
-    await expect(section.getByText('Received.', { exact: false })).toBeVisible();
+    await expect(section.getByText('Teacher badge · pending')).toBeVisible();
+    await expect(section.locator('input, button')).toHaveCount(0);
 
     const staff = await openAsModerator(browser);
     const card = requestCard(staff, accounts.proof);
@@ -251,7 +308,8 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     await expect(row).toHaveCount(0);
 
     const page = await openAs(browser, accounts.proof, '/settings#teacher-badge');
-    await expect(page.getByText('Teacher badge removed.')).toBeVisible();
+    await expect(page.getByText(/^Teacher badge removed\./)).toBeVisible();
+    await expectSchoolSignsFirst(page);
     await page.goto(`/u/${accounts.proof.handle}`);
     await expect(page.getByText('Teacher', { exact: true })).toHaveCount(0);
   });

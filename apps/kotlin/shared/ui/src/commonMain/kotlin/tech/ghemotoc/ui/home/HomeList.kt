@@ -23,6 +23,7 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.LocalPageBeside
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
@@ -30,7 +31,9 @@ import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.pageRows
+import tech.ghemotoc.ui.continuing.ContinueBox
 import tech.ghemotoc.ui.inbox.InboxButton
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.resources.Res
@@ -97,6 +100,9 @@ private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
     PageList(list) {
         memberCards(content, menu, actions)
         if (shelves != null) homeShelves(shelves, actions) else newChapters(content.newChapters, actions)
+        content.becauseYouRead?.let { row ->
+            item(key = "because-you-read") { BecauseYouReadShelf(row, onOpen = { actions.openStory(it.slug) }) }
+        }
     }
 }
 
@@ -107,10 +113,21 @@ private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
  * @param menu what the menu beside the page shows already is left out here.
  */
 private fun LazyListScope.memberCards(content: HomeContent.Member, menu: SideMenu, actions: HomeActions) {
-    content.notice?.let { notice -> item(key = "notice") { PageSection { HomeNoticeCard(notice, actions.openStep) } } }
+    content.notice?.let { notice ->
+        item(key = "notice") { PageSection { HomeNoticeCard(notice, actions.openStep, actions.termsAccepted) } }
+    }
     if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
     content.continueReading?.takeUnless { menu.hasContinue }?.let { reading ->
-        item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
+        item(key = "continue") {
+            PageSection {
+                // The page beside the list has the one main button, so here the menu's box stands.
+                if (LocalPageBeside.current == null) {
+                    ContinueReadingCard(reading, actions.openChapter)
+                } else {
+                    ContinueBox(reading, LocalAppNavigator.current)
+                }
+            }
+        }
     }
     if (!menu.hasEveryPage) item(key = "together") {
         PageSection { LastRow { SettingRow(stringResource(Res.string.common__nav__together), actions.openTogether) } }

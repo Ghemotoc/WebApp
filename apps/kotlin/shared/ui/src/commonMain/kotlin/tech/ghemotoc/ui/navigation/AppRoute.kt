@@ -29,7 +29,7 @@ sealed interface AppRoute {
      */
     val isFullScreen: Boolean
         get() = when (this) {
-            is Chapter, is Chat, is Thread, is Guide, is ChapterEditor -> true
+            is Chapter, is ChapterComments, is Chat, is Thread, is Guide, is ChapterEditor, is TranslateChapter -> true
             else -> this in formRoutes
         }
 
@@ -52,6 +52,11 @@ sealed interface AppRoute {
     /** One chapter in the reader. @property storySlug the story; @property chapterCode the chapter's code. */
     data class Chapter(val storySlug: String, val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER/$storySlug/$chapterCode"
+    }
+
+    /** A chapter's comments. @property commentId the comment to open at, or null for the top. */
+    data class ChapterComments(val storySlug: String, val chapterCode: String, val commentId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(CHAPTER_COMMENTS, storySlug, chapterCode, commentId).joinToString("/")
     }
 
     /** A writer's public profile. @property handle the writer's username, never their user ID. */
@@ -113,6 +118,16 @@ sealed interface AppRoute {
     /** The username and date of birth a Google or Apple account still owes. */
     data object FinishJoining : AppRoute {
         override val key: String get() = FINISH_JOINING
+    }
+
+    /** The date of birth or the confirmed email that is missing before posting (layout of H04). */
+    data object FinishAccount : AppRoute {
+        override val key: String get() = FINISH_ACCOUNT
+    }
+
+    /** The first choices after joining: language, likes and, under 18, staying safe. */
+    data object FirstChoices : AppRoute {
+        override val key: String get() = FIRST_CHOICES
     }
 
     /** The age check, for the countries whose law asks for one (H09). */
@@ -239,6 +254,36 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_CHAPTERS/$storySlug"
     }
 
+    /** The settings of one of the member's own stories. @property storySlug the story. */
+    data class StorySettings(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_SETTINGS/$storySlug"
+    }
+
+    /** The languages of one of the member's own stories. @property storySlug the original's address. */
+    data class StoryLanguages(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_LANGUAGES/$storySlug"
+    }
+
+    /** The chapters of a story in one other language. @property editionSlug that language's own address. */
+    data class TranslationChapters(val editionSlug: String) : AppRoute {
+        override val key: String get() = "$TRANSLATION_CHAPTERS/$editionSlug"
+    }
+
+    /** A chapter being translated beside its original. @property chapterCode the translation's code. */
+    data class TranslateChapter(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$TRANSLATE_CHAPTER/$chapterCode"
+    }
+
+    /** The earlier versions of one of the member's own chapters. @property chapterCode the chapter. */
+    data class ChapterHistory(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$CHAPTER_HISTORY/$chapterCode"
+    }
+
+    /** The numbers of the member's own stories. @property storySlug the story to open on, or null for every story. */
+    data class StoryStats(val storySlug: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(STORY_STATS, storySlug).joinToString("/")
+    }
+
     /** The chapter editor. @property chapterCode the member's own chapter. */
     data class ChapterEditor(val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
@@ -268,6 +313,11 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_SERIES/$storySlug"
     }
 
+    /** A series as its readers see it. @property seriesSlug the series' address. */
+    data class Series(val seriesSlug: String) : AppRoute {
+        override val key: String get() = "$SERIES/$seriesSlug"
+    }
+
     /** The help pages about one thing. @property topic the name of the section, as the help pages have it. */
     data class HelpTopic(val topic: String) : AppRoute {
         override val key: String get() = "$HELP_TOPIC/${escaped(topic)}"
@@ -281,6 +331,16 @@ sealed interface AppRoute {
     /** One request to support, with its messages. @property number the number the member sees. */
     data class SupportRequest(val number: Int) : AppRoute {
         override val key: String get() = "$SUPPORT_REQUEST/$number"
+    }
+
+    /** One decision of the moderators about the member. @property reference its name, such as "S-000123". */
+    data class Decision(val reference: String) : AppRoute {
+        override val key: String get() = "$DECISION/$reference"
+    }
+
+    /** One report the member sent. @property reference its name, such as "R-000031". */
+    data class SentReport(val reference: String) : AppRoute {
+        override val key: String get() = "$SENT_REPORT/$reference"
     }
 
     /** A legal page. @property slug which one, such as "terms". */
@@ -302,6 +362,8 @@ sealed interface AppRoute {
         private const val LOG_IN = "log-in"
         private const val JOIN = "join"
         private const val FINISH_JOINING = "finish-joining"
+        private const val FINISH_ACCOUNT = "finish-account"
+        private const val FIRST_CHOICES = "first-choices"
         private const val AGE_CHECK = "age-check"
         private const val ASK_PARENT = "ask-parent"
         private const val SHELF = "shelf"
@@ -314,6 +376,7 @@ sealed interface AppRoute {
         private const val TOGETHER = "together"
         private const val FORUM_SEARCH = "forum-search"
         private const val FORUM = "forum"
+        private const val CHAPTER_COMMENTS = "chapter-comments"
         private const val THREAD = "thread"
         private const val SPACES = "spaces"
         private const val SPACE_SEARCH = "space-search"
@@ -326,25 +389,34 @@ sealed interface AppRoute {
         private const val GUIDES = "guides"
         private const val GUIDE = "guide"
         private const val STORY_CHAPTERS = "story-chapters"
+        private const val STORY_SETTINGS = "story-settings"
+        private const val STORY_STATS = "story-stats"
         private const val CHAPTER_EDITOR = "chapter-editor"
+        private const val STORY_LANGUAGES = "story-languages"
+        private const val TRANSLATION_CHAPTERS = "translation-chapters"
+        private const val TRANSLATE_CHAPTER = "translate-chapter"
+        private const val CHAPTER_HISTORY = "chapter-history"
         private const val ATLAS = "atlas"
         private const val STORY_WORLD = "story-world"
         private const val STORY_SERIES = "story-series"
+        private const val SERIES = "series"
         private const val HELP_TOPIC = "help-topic"
         private const val HELP_PAGE = "help-page"
         private const val SUPPORT_REQUEST = "support-request"
+        private const val DECISION = "decision"
+        private const val SENT_REPORT = "sent-report"
         private const val LEGAL_DOCUMENT = "legal"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
-                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides,
+                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides, StoryStats(),
             ).plus(formRoutes).associateBy { it.key }
         }
 
         /** The short forms around an account; nothing else is on screen beside them. */
-        private val formRoutes: Set<AppRoute> by lazy { setOf(LogIn, Join, FinishJoining, AgeCheck, AskParent) }
+        private val formRoutes: Set<AppRoute> by lazy { setOf(LogIn, Join, FinishJoining, FinishAccount, FirstChoices, AgeCheck, AskParent) }
 
         /** Stands where a list's language would, when it has none. */
         private const val NO_LANGUAGE = "-"
@@ -374,6 +446,7 @@ sealed interface AppRoute {
                 values.isEmpty() -> plainRoutes[kind]
                 values.size == 1 -> routeWithOnePart(kind, values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
+                kind == CHAPTER_COMMENTS && values.size in 2..3 -> ChapterComments(values[0], values[1], values.getOrNull(2))
                 kind == THREAD && values.size == 2 -> thread(values[0], values[1])
                 kind == ATLAS && values.size in 2..3 -> atlasPage(values)
                 kind == STORY_WORLD && values.size == 2 -> StoryWorld(storySlug = values[0], itemId = values[1])
@@ -402,12 +475,21 @@ sealed interface AppRoute {
             PROMPTS -> Prompts(promptId = value)
             GUIDE -> Guide(guideKey = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
+            STORY_SETTINGS -> StorySettings(storySlug = value)
+            STORY_STATS -> StoryStats(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
+            STORY_LANGUAGES -> StoryLanguages(storySlug = value)
+            TRANSLATION_CHAPTERS -> TranslationChapters(editionSlug = value)
+            TRANSLATE_CHAPTER -> TranslateChapter(chapterCode = value)
+            CHAPTER_HISTORY -> ChapterHistory(chapterCode = value)
             STORY_WORLD -> StoryWorld(storySlug = value)
             STORY_SERIES -> StorySeries(storySlug = value)
+            SERIES -> Series(seriesSlug = value)
             HELP_TOPIC -> HelpTopic(topic = unescaped(value))
             HELP_PAGE -> HelpPage(entryKey = unescaped(value))
             SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }
+            DECISION -> Decision(reference = value)
+            SENT_REPORT -> SentReport(reference = value)
             LEGAL_DOCUMENT -> LegalDocument(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null

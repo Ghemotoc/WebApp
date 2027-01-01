@@ -102,10 +102,7 @@ export function AtlasMapBlock({
     >
       {/* Step 1: the words and the link to the Story Atlas page. */}
       <div className="flex flex-col items-start gap-4 px-2 sm:px-0 lg:px-6 lg:pt-6">
-        <h2
-          id={headingId}
-          className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
-        >
+        <h2 id={headingId} className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display">
           {wordsOf(block, language, 'heading')}
         </h2>
         {body !== '' && <p className="m-0 type-lead text-ink">{body}</p>}
@@ -128,7 +125,6 @@ export function AtlasMapBlock({
           {isNear ? (
             <Suspense fallback={placeHolder}>
               <AtlasMapSample
-                sampleKey={block.id}
                 people={wordsOf(block, language, 'people')}
                 ties={wordsOf(block, language, 'ties')}
               />

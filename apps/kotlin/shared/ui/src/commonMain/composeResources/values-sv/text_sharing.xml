@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Det gick inte att skapa kortet. Försök igen.</string>
     <string name="sharing__quote__close">Stäng</string>
     <string name="sharing__limit__title">Ett citatkort per kapitel</string>
-    <string name="sharing__limit__body">Ett citatkort per kapitel, så att ingen delar ett kapitel bit för bit. Länken fungerar fortfarande.</string>
+    <string name="sharing__limit__body">Så kan ingen dela ett kapitel bit för bit. Länken fungerar fortfarande.</string>
     <string name="sharing__limit__close">Stäng</string>
     <string name="sharing__limit__copyLink">Kopiera länken i stället</string>
     <string name="sharing__limit__copied">Länken är kopierad.</string>

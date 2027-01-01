@@ -54,7 +54,9 @@
     "linkWaiting": "Abra o link enviado para o endereço {{domain}} até {{date}}.",
     "rejected": "O último pedido não foi aprovado. A equipe disse: “{{reason}}”",
     "tryAgain": "Tente de novo com outro e-mail de escola ou outra prova.",
-    "removed": "Selo Docente removido. Você pode pedir de novo quando quiser."
+    "removed": "Selo Docente removido. Escreva para nós se tiver perguntas.",
+    "schoolSignsFirst": "O selo vem depois que a escola assina um acordo conosco. Ainda não podemos assinar acordos com escolas.",
+    "writeToUs": "Escreva para nós e avisaremos quando for possível"
   },
   "confirm": {
     "band": {

@@ -248,9 +248,11 @@ update public.stories set hidden_in_countries = array['MX'] where id = pg_temp.b
 update public.profiles set country_code = 'MX' where id = '00000000-0000-4000-8000-000000000010';
 select pg_temp.sign_in('10');
 select is(pg_temp.answer(1), null, 'a book hidden in the reader''s country has no download there');
-select pg_temp.sign_out();
+-- S1-E5-51: a member who lives in another country; 734 tests a visitor, whose country must be known.
+select pg_temp.sign_in('07');
 select isnt(pg_temp.answer(1), null, 'and has one elsewhere');
 select pg_temp.as_loader();
+update public.stories set hidden_in_countries = '{}' where id = pg_temp.book(1);
 update public.stories set visibility = 'unlisted' where id = pg_temp.book(1);
 select is(pg_temp.answer(1), null, 'only a public book has a download');
 update public.stories set visibility = 'public', deleted_at = now() where id = pg_temp.book(1);

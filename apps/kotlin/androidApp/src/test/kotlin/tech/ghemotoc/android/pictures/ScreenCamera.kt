@@ -5,10 +5,15 @@
  */
 package tech.ghemotoc.android.pictures
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.net.Uri
 import android.os.Looper
+import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inspector.WindowInspector
@@ -16,12 +21,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.core.view.children
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -43,6 +56,7 @@ import tech.ghemotoc.data.FileAddresses
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SessionRepository
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.MenuPage
@@ -56,7 +70,7 @@ private const val PHOTO_LOADS = 300L
 private const val PHOTO_DRAWINGS = 3
 
 /** Where the pictures go; git doesn't keep them. */
-private const val PICTURES_FOLDER = "build/screen-pictures"
+internal const val PICTURES_FOLDER = "build/screen-pictures"
 
 /** The file of PreferenceNotes, where the app keeps ticks, timers and the last searches. */
 private const val DEVICE_NOTES = "device-notes"
@@ -70,6 +84,9 @@ private const val LONG_WAY = 100_000f
 /** How often, and how many milliseconds apart, a control that isn't there yet is looked for. */
 private const val TRIES = 40
 private const val PAUSE_MILLIS = 50L
+
+/** Long enough for a press to count as a long one. */
+private const val PRESS_PAUSES = 14
 private val STEP: Duration = Duration.ofMillis(100)
 
 /** Longer than any page waits before it says that an answer takes long. */
@@ -82,10 +99,18 @@ private val FRAME: Duration = Duration.ofMillis(16)
 enum class Device(val qualifiers: String) {
     Phone("w390dp-h844dp-notnight-xhdpi"),
     PhoneNight("w390dp-h844dp-night-xhdpi"),
+
+    /** A whole long page in one picture. */
+    TallPhone("w390dp-h2600dp-notnight-xhdpi"),
     SmallPhone("w320dp-h640dp-notnight-xhdpi"),
     Tablet("w1024dp-h768dp-notnight-hdpi"),
     TabletNight("w1024dp-h768dp-night-hdpi"),
     UprightTablet("w800dp-h1280dp-notnight-mdpi"),
+
+    /** A foldable phone, open. */
+    Foldable("w802dp-h802dp-notnight-hdpi"),
+    FoldableNight("w802dp-h802dp-night-hdpi"),
+    SmallFoldable("w690dp-h829dp-notnight-hdpi"),
 }
 
 /**
@@ -95,10 +120,14 @@ enum class Device(val qualifiers: String) {
  * @property typed typed into the screen's field and not sent.
  * @property isAtFoot the page scrolled to its end before the taps.
  * @property taps the names of the controls to press before the picture, in order.
+ * @property heldOn the words in a text to press for long, after the taps.
+ * @property heldUntil where the finger goes next, so that everything between is selected.
+ * @property tapsOnWords the controls to press once those words are selected.
  * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
  * @property testPage a page of shared parts instead of the app.
  * @property hasPhoto waits for a photo, which is read once the page is drawn.
+ * @property isBent the foldable phone is half open like a book before the taps.
  */
 data class Shot(
     val name: String,
@@ -111,22 +140,29 @@ data class Shot(
     val typed: String? = null,
     val isAtFoot: Boolean = false,
     val taps: List<String> = emptyList(),
+    val heldOn: String? = null,
+    val heldUntil: String? = null,
+    val tapsOnWords: List<String> = emptyList(),
     val scrolledTo: String? = null,
     val isAfterAWait: Boolean = false,
     val testPage: TestPage? = null,
     val hasPhoto: Boolean = false,
+    val isBent: Boolean = false,
 )
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database, auth = FakeAuth())
     val app = openApp(shot, backend)
+    if (shot.isBent) app.bend(isHalfOpen = true)
     shot.searchFor?.let { app.typeAndSend(it) }
     shot.typed?.let { app.typeWords(it) }
     if (shot.isAtFoot || shot.taps.isNotEmpty()) app.measureParts()
     if (shot.isAtFoot) app.scrollToFoot()
     // What came late made the page longer, so its foot is looked for again.
     shot.taps.forEach { words -> app.tapOn(words, whileWaiting = { if (shot.isAtFoot) app.scrollToFoot() }) }
+    shot.heldOn?.let { app.holdOn(it, shot.heldUntil) }
+    shot.tapsOnWords.forEach { app.tapOn(it) }
     shot.scrolledTo?.let { app.scrollTo(it) }
     if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
     if (shot.hasPhoto) app.waitForPhotos()
@@ -144,6 +180,9 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     ShadowChoreographer.setPaused(true)
     ShadowChoreographer.setFrameDelay(FRAME)
 
+    pretendSize.value = null
+    pretendFold.value = null
+
     // Step 2: the app, as MainActivity starts it.
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
     // Each picture is of a phone that remembers nothing, whatever the pictures before it did.
@@ -151,12 +190,13 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     lateinit var navigation: NavHostController
     controller.get().setContent {
         navigation = rememberNavController()
-        CompositionLocalProvider(LocalGhemotocBackend provides backend) {
+        val window = LocalWindowInfo.current
+        CompositionLocalProvider(LocalGhemotocBackend provides backend, LocalWindowInfo provides remember(window) { MeasuredWindow(window) }) {
             GhemotocTheme {
                 when (shot.testPage) {
                     TestPage.Parts -> PartsPage()
                     TestPage.Covers -> CoversPage()
-                    null -> PhoneFrame(navigation)
+                    null -> PhoneFrame(navigation, pretendFold.value)
                 }
             }
         }
@@ -170,10 +210,21 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     return OpenApp(controller)
 }
 
+/** The window's size as the screens measure it, when a walk makes it narrower; null for its own. */
+private val pretendSize = mutableStateOf<IntSize?>(null)
+
+/** Where the phone folds, when a walk bends it; null while it lies flat. */
+private val pretendFold = mutableStateOf<Fold?>(null)
+
+/** The app's window with [pretendSize] in place of its own size. */
+private class MeasuredWindow(private val real: WindowInfo) : WindowInfo by real {
+    override val containerSize: IntSize get() = pretendSize.value ?: real.containerSize
+}
+
 /** The running app, ready to be pictured or used. */
 class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     /** The front window: a sheet or a dialog when one is open, else the screen. */
-    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown }
+    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown && composeRootIn(it) != null }
 
     /** Everything a screen reader finds in the front window. */
     val nodes: Sequence<SemanticsNode> get() = everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode)
@@ -199,6 +250,7 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         measureParts()
         val picture = emptyPicture()
         WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
+        WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).forEach { LinesOfFacts.lookAt(it.semanticsOwner.unmergedRootSemanticsNode, name) }
         val file = File(PICTURES_FOLDER, "$name.png").apply { parentFile.mkdirs() }
         file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -237,6 +289,53 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         letItSettle()
         // What the tap brought is measured, and asks for its answers, only once it is drawn.
         measureParts()
+    }
+
+    /**
+     * Keeps a finger on [words] in a text until the word is selected.
+     *
+     * @param until words in the same text that the finger then moves to, or null.
+     */
+    fun holdOn(words: String, until: String?) {
+        measureParts()
+        waitFor({ textWith(words) != null })
+        // A page that sizes itself by its bars stands where it should only the second time.
+        measureParts()
+        val text = checkNotNull(textWith(words)) { "No text with \"$words\"" }
+        val start = SystemClock.uptimeMillis()
+        val page = window
+        page.touch(MotionEvent.ACTION_DOWN, start, text.middleOf(words))
+        // Compose times a press in real time, which the app's own clock doesn't move.
+        repeat(PRESS_PAUSES) {
+            Thread.sleep(PAUSE_MILLIS)
+            letItSettle()
+        }
+        if (until != null) page.touch(MotionEvent.ACTION_MOVE, start, text.middleOf(until))
+        page.touch(MotionEvent.ACTION_UP, start, text.middleOf(until ?: words))
+        letItSettle()
+        measureParts()
+        check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
+    }
+
+    /** Where [words] stand on the screen. */
+    private fun SemanticsNode.middleOf(words: String): Offset {
+        val layouts = mutableListOf<TextLayoutResult>()
+        config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        val layout = layouts.first()
+        return layout.getBoundingBox(layout.layoutInput.text.indexOf(words)).center + positionInWindow
+    }
+
+    private fun View.touch(action: Int, start: Long, finger: Offset) {
+        val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, finger.x, finger.y, 0)
+        dispatchTouchEvent(event)
+        event.recycle()
+    }
+
+    /** The text with [words], once it, or the poem it is a line of, has more to offer than reading. */
+    private fun textWith(words: String): SemanticsNode? = nodes.firstOrNull { node ->
+        generateSequence(node) { it.parent }.any { SemanticsActions.CustomActions in it.config } &&
+            SemanticsActions.GetTextLayoutResult in node.config &&
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
     }
 
     /** Scrolls the page to its end, as a screen reader would. */
@@ -293,6 +392,49 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         letItSettle()
     }
 
+    /** Makes the screens believe that the window is [widthInDp] wide, as beside another app; null for its own width. */
+    fun measureWindowAs(widthInDp: Int?) {
+        val screen = controller.get().resources.displayMetrics
+        pretendSize.value = widthInDp?.let { IntSize((it * screen.density).toInt(), screen.heightPixels) }
+        letItSettle()
+        measureParts()
+    }
+
+    /** Bends a foldable phone in its middle, like a book, or opens it flat again. */
+    fun bend(isHalfOpen: Boolean) {
+        val screen = controller.get().resources.configuration
+        val middle = (screen.screenWidthDp / 2).dp
+        pretendFold.value = if (isHalfOpen) Fold(middle, middle) else null
+        letItSettle()
+        measureParts()
+    }
+
+    /** Presses the phone's own Back. */
+    fun pressBack() {
+        controller.get().onBackPressedDispatcher.onBackPressed()
+        letItSettle()
+        measureParts()
+    }
+
+    /** Puts another app in front for a moment. */
+    fun pauseAndReturn() {
+        controller.pause()
+        letItSettle()
+        controller.resume()
+        letItSettle()
+    }
+
+    /** What the app asked Android to open last, such as a book in another app. */
+    fun startedActivity(): Intent? = shadowOf(controller.get()).nextStartedActivity
+
+    /** The member picks [file] in the window that the app opened last, such as the phone's photos. */
+    fun answerWithFile(file: File) {
+        val screen = shadowOf(controller.get())
+        val window = checkNotNull(screen.nextStartedActivityForResult) { "The app opened no window that gives a file back" }
+        screen.receiveResult(window.intent, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file.absoluteFile)))
+        letItSettle()
+    }
+
     /** Leaves the app. */
     fun close() {
         controller.pause().stop().destroy()
@@ -309,8 +451,8 @@ private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().la
 }
 
 /** Everything that can be pressed, the window on top last. */
-private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().flatMap { window ->
-    everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
+private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).flatMap { app ->
+    everythingIn(app.semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
 }
 
 /** What a control is called: its spoken name, or else the first words in it. */
@@ -325,8 +467,11 @@ private fun firstWordsOf(node: SemanticsNode): String? =
     everythingIn(node).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
 
 /** The view Compose draws the app in. */
-private fun composeRoot(view: View): RootForTest =
-    view as? RootForTest ?: (view as ViewGroup).children.firstNotNullOf { child -> runCatching { composeRoot(child) }.getOrNull() }
+private fun composeRoot(view: View): RootForTest = checkNotNull(composeRootIn(view)) { "Compose draws nothing in $view" }
+
+/** The same, or null for a window of Android's own, such as Cut and Copy over chosen words. */
+private fun composeRootIn(view: View): RootForTest? =
+    view as? RootForTest ?: (view as? ViewGroup)?.children?.firstNotNullOfOrNull(::composeRootIn)
 
 /** [node] and everything inside it, as a screen reader sees it. */
 private fun everythingIn(node: SemanticsNode): Sequence<SemanticsNode> =

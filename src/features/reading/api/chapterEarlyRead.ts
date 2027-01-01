@@ -15,14 +15,15 @@
  * What it calls: PostgREST's /rest/v1/rpc/get_chapter through fetchWithViewerCountry
  * (src/lib/viewerCountry.ts), fetchWithVisitorAdult (src/lib/visitorAdult.ts) and
  * fetchWithPageLanguage (src/lib/supabase.ts), the same chain the shared client uses; then
- * chapterFromAnswer() in api/chapter.ts.
+ * chapterFromAnswer() in api/chapter.ts. An empty answer goes once more with a fresh country
+ * (askAgainWithCountry in api/chapter.ts, S1-E5-51).
  */
 import { AUTH_SESSION_STORAGE_KEY } from '@/lib/auth-session-key';
 import { fetchWithPageLanguage, getSupabaseClient } from '@/lib/supabase';
 import { fetchWithViewerCountry, startViewerCountry } from '@/lib/viewerCountry';
 import { fetchWithVisitorAdult } from '@/lib/visitorAdult';
 
-import { chapterFromAnswer, type ReaderChapter } from './chapter';
+import { askAgainWithCountry, chapterFromAnswer, type ReaderChapter } from './chapter';
 
 /**
  * A stored session this close to its end (in seconds) is left to the library, which refreshes
@@ -86,7 +87,7 @@ export async function readChapterEarly(
   const bearer = token.kind === 'signed-in' ? token.accessToken : anonKey;
   // Step 3: the connection's country travels with it, as with every request (COUNTRY-1).
   startViewerCountry();
-  try {
+  const ask = async () => {
     const response = await fetchWithViewerCountry(
       `${supabaseUrl}/rest/v1/rpc/get_chapter`,
       {
@@ -100,10 +101,14 @@ export async function readChapterEarly(
       },
       (input, init) => fetchWithVisitorAdult(input, init, fetchWithPageLanguage),
     );
-    // Step 4: a refused request goes again through the library, whose error the reader sees.
-    if (!response.ok) return undefined;
-    // Step 5: the same shaping as the library's path; pictures alone wait for the library.
-    return await chapterFromAnswer(await response.json(), getSupabaseClient);
+    if (!response.ok) throw new Error(`The early chapter read answered ${response.status}`);
+    // Step 4: the same shaping as the library's path; pictures alone wait for the library.
+    return chapterFromAnswer(await response.json(), getSupabaseClient);
+  };
+  // Step 5: an empty answer goes once more with a fresh country. A refused request goes again
+  // through the library, whose error the reader sees.
+  try {
+    return await askAgainWithCountry(await ask(), ask);
   } catch {
     return undefined;
   }

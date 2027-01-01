@@ -1,6 +1,6 @@
 # Vilkår
 
-**Version 1.1, 24. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
+**Version 1.3, 31. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
 
 ## Kort fortalt
 
@@ -86,7 +86,7 @@ Medlemmer, der kom til før 12. december 2026. Næste gang du logger ind, beder 
 
 Log ind med Google, Microsoft eller Discord. Disse tjenester fortæller os ikke, hvor gammel du er, så fødselsdatoen og, hvor den gælder, alderskontrollen gælder stadig.
 
-Lærere. Voksne kan bede om et Lærermærke ved at bekræfte en skole-e-mail eller sende et bevis på, at de underviser. Vores medarbejdere kontrollerer beviset og sletter det derefter. Mærket giver dig mulighed for at oprette klasserum. Det er ikke en baggrundskontrol.
+Lærere. Voksne kan få et Lærermærke, når deres skole har underskrevet en aftale med os. Vores medarbejdere kontrollerer, at de underviser der, og sletter alle beviser, som de sender. Reglen gælder for nye mærker. Mærket giver dig mulighed for at oprette klasserum. Det er ikke en baggrundskontrol.
 
 ## 3. Din konto
 
@@ -125,7 +125,7 @@ Den tilladelse, du giver os. Når du gemmer eller publicerer noget på ghemotoc,
 - Hvad den aldrig dækker. Vi må ikke sælge dit værk, trykke det eller lave en e-bog af det. Vi må ikke oversætte, bearbejde eller redigere det. Der er én undtagelse. Hvis dit værk bliver rapporteret, og vores moderatorer ikke kan læse sproget, må vi lade en maskine oversætte det for dem, kun så de kan træffe afgørelse om rapporten. Vi må ikke bruge det i reklamer uden for ghemotoc. Vi må ikke give det til nogen, så de kan bruge det til deres egne formål. Vi må ikke bruge det, eller lade nogen bruge det, til at træne eller forbedre AI. Hvis vi nogensinde ønsker noget af dette, spørger vi dig først, særskilt og skriftligt.
 - Ikke eksklusiv, verdensomspændende og gratis. Ikke eksklusiv betyder, at du kan udgive dit værk alle andre steder. Verdensomspændende betyder, at læsere kan se det overalt, hvor ghemotoc er åben. Gratis betyder, at ingen af os betaler den anden for licensen.
 - Virksomheder, der hjælper os. Nogle virksomheder hoster og driver ghemotoc for os, og privatlivspolitikken viser en liste over dem. De må kun behandle dit værk for at udføre det arbejde for os.
-- Hvor længe den varer. Den ophører, når du sletter værket, eller når værket bliver slettet sammen med din konto. Kopier kan blive i cacher i op til 7 dage og i sikkerhedskopier i op til 30 dage. Vi beholder kun en kopi længere i to tilfælde. Enten kræver loven det, eller også har vi brug for den til en åben rapport, en retssag eller et påbud fra en myndighed. Så beholder vi den kun, så længe det varer.
+- Hvor længe den varer. Den ophører, når du sletter værket, eller når værket bliver slettet sammen med din konto. Kopier kan blive i cacher i op til 7 dage og i sikkerhedskopier i op til 30 dage. Vi beholder kun en kopi længere i tre tilfælde. Loven kræver det. Vi har brug for den til en åben rapport, en retssag eller et påbud fra en myndighed. Eller det er kopien af en rapporteret tekst (afsnit 8). I de to første tilfælde beholder vi den kun, så længe det varer. Privatlivspolitikken siger, hvor længe vi beholder kopien af en rapporteret tekst.
 - Hvem der har den: den ansvarlige, der er nævnt på siden Kontakt. Hvis et selskab senere overtager ghemotoc, går licensen over til selskabet på de samme vilkår.
 
 AI og scraping. Vi tager forbehold for rettighederne til medlemmernes tekster over for tekst- og datamining. Tekst- og datamining betyder at bruge software til at analysere store mængder tekst. Vi angiver det i den maskinlæsbare form, som EU-retten anerkender, så software også kan læse det.
@@ -236,7 +236,7 @@ Hvert bekræftet brud på ophavsretten er en anmærkning. En anmærkning varer 1
 
 **Hele teksten**
 
-Vores eget team modererer ghemotoc på rumænsk og engelsk. Vi bruger ikke eksterne modereringsfirmaer. Vi scanner ikke dine tekster automatisk. Vi handler på rapporter. Hvis vores moderatorer ikke kan læse sproget i en rapport, må vi lade en maskine oversætte den for dem. Det er altid et menneske, der træffer afgørelsen. Alle kan rapportere en fortælling, et kapitel, en kommentar, en profil, et rum, en tråd, et indlæg, et billede eller en besked, med eller uden en konto. Vi behandler først alt, der kan bringe et barn i fare.
+Vores eget team modererer ghemotoc på rumænsk og engelsk. Vi bruger ikke eksterne modereringsfirmaer. Vi scanner ikke dine tekster automatisk. Vi handler på rapporter. Når nogen rapporterer noget, eller når vi åbner en sag om det på en anden måde, gemmer vi en kopi af teksten, som den var i det øjeblik, så en senere ændring ikke skjuler den. Kun de medarbejdere, der må åbne sagen, kan se kopien. Hvis vores moderatorer ikke kan læse sproget i en rapport, må vi lade en maskine oversætte den for dem. Det er altid et menneske, der træffer afgørelsen. Alle kan rapportere en fortælling, et kapitel, en kommentar, en profil, et rum, en tråd, et indlæg, et billede eller en besked, med eller uden en konto. Vi behandler først alt, der kan bringe et barn i fare.
 
 Det kan vi gøre. Hvis noget bryder loven, disse vilkår eller Retningslinjer for fællesskabet, kan vi:
 
@@ -351,9 +351,11 @@ Sponsorer får aldrig noget at sige om, hvad vi publicerer, rangerer eller fjern
 
 Hvor længe du får Pro gratis, afhænger af, hvordan du blev medlem:
 
-- hvis du blev medlem via et invitationslink, 24 måneder fra den dag, du blev medlem;
+- hvis du blev medlem via et invitationslink, 24 måneder;
 - hvis du bliver medlem senest 31. januar 2027 (rumænsk tid), 12 måneder;
 - hvis begge dele gælder, den længste af dem.
+
+Disse måneder begynder den dag, abonnementerne åbner. Det er den første dag, hvor nogen kan købe et betalt abonnement på ghemotoc. Vi har ikke fastsat den dag endnu, og vi fortæller dig det, når vi gør det. Hvis du bliver medlem via et invitationslink efter den dag, begynder månederne den dag, du bliver medlem. Den samme regel gælder, hvis du blev medlem før denne version af vilkårene.
 
 Gratis Pro koster intet, og vi beder aldrig om dit kort. Det bliver aldrig til et betalt abonnement af sig selv. Når det slutter, går din konto tilbage til gratisabonnementet, medmindre du selv vælger et betalt abonnement. Vi viser på ghemotoc, hvad Pro indeholder. Vi fortæller dig det mindst 30 dage, før din gratis Pro slutter.
 

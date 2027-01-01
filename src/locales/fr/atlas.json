@@ -415,6 +415,12 @@
       "secondStandIn": "l’autre personnage",
       "open": "Ajouter une relation"
     },
+    "change": {
+      "open": "Modifier",
+      "heading": "Modifier une relation",
+      "save": "Enregistrer",
+      "changedUndo": "La relation est modifiée."
+    },
     "list": {
       "heading": "Relations",
       "sheetHeading": "Relations",

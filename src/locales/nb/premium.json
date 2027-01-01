@@ -23,6 +23,10 @@
       "invite_link": "Ble med via en invitasjon · til {{date}}",
       "early_member": "Alle som blir med senest 31. januar 2027 · til {{date}}"
     },
+    "whyUntilPlansOpen": {
+      "invite_link": "Ble med via en invitasjon · starter når abonnementene åpner",
+      "early_member": "Ble med senest 31. januar 2027 · starter når abonnementene åpner"
+    },
     "openToAll": "Alle funksjonene i Premium er gratis for alle til betalingen starter.",
     "compareTitle": "Sammenlign abonnementene",
     "compareHint": "Gratis, Pro og Premium, hvert av dem for lesere, skribenter eller begge deler",

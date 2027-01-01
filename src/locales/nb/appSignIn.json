@@ -48,5 +48,11 @@
     "october": "oktober",
     "november": "november",
     "december": "desember"
+  },
+  "firstChoices": {
+    "likesIntro": "Velg så mange du vil. De fyller «Valgt for deg» under Bla gjennom. Du kan endre dem i Innstillinger.",
+    "noticeBody": "Velg språk og hva du vil lese og skrive. Det tar ett minutt, og alle trinnene er valgfrie.",
+    "settingsIntro": "Valgene bak «Valgt for deg» under Bla gjennom. Bare du ser dem.",
+    "goToBrowse": "Gå til Bla gjennom"
   }
 }

@@ -10,5 +10,12 @@
   "placeInBook": "{{number}} af {{total}}",
   "recipeDone": "Opskriften er læst",
   "guideDone": "Vejledningen er læst",
-  "cookView": "Køkkenvisning"
+  "cookView": "Køkkenvisning",
+  "moreForComment": "Mere for kommentaren fra {{name}}",
+  "note": "Kommentar",
+  "selectedText": "Markeret tekst",
+  "quote": {
+    "words": "»{{words}}«",
+    "photos": "Et citatkort gemmes i Fotos, når du vælger Arkiver billede."
+  }
 }

@@ -42,6 +42,7 @@
     "icon_tiles": "Plăci cu pictograme",
     "help_band": "Bandă de ajutor",
     "picture_cards": "Carduri cu imagine",
+    "icon_cards": "Carduri cu pictogramă",
     "closing": "Bandă de încheiere",
     "try_play": "Încearcă un text de teatru",
     "rename_cast": "Redenumește un personaj",
@@ -236,6 +237,7 @@
       "tiles": "Plăci",
       "ways": "Moduri de a ajuta",
       "cards": "Carduri",
+      "icon_lines": "Carduri",
       "second_label": "Textul celui de-al doilea link",
       "typed_label": "Partea de scris: titlu",
       "readers_label": "Partea cititorilor: titlu",
@@ -430,8 +432,9 @@
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, checks (o listă cu bife), link (o propoziție cu [[un nume]], apoi cum a fost scrisă), search (ce s-a scris, apoi fiecare rezultat ; unde se află), series (până la trei titluri de cărți), tags (cuvinte scurte, alăturate), clock (o oră, apoi cuvintele de sub ea), lock (un cuvânt lângă un lacăt), flag (un cuvânt lângă steagul de raportare), pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
+      "icon_lines": "Câte un card pe rând: „Titlu | cuvinte | pictogramă | culoare | link > /adresă ; link > /adresă”. Pictograme: key, eye, chat, tag, text_lines, members. Culoare: lilac, sky, yellow, pink sau green; las-o goală pentru caseta simplă. Linkurile pot lipsi. Între 2 și 4 rânduri, același număr în ambele limbi.",
       "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze.",
-      "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și trei rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi.",
+      "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și patru rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi.",
       "areas": "Câte o parte pe rând: „Nume | număr”. Între 2 și 8 rânduri, același număr în ambele limbi. Pagina o arată deschisă pe a doua.",
       "people": "Câte un personaj pe rând: „Nume | cine este”; adaugă „| protagonist” la cel principal. Între 2 și 12 rânduri, același număr în ambele limbi.",
       "ties": "Câte o relație pe rând: „Nume | fel | Nume”, cu nume din Personaje. Feluri: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed sau custom, cu propriile cuvinte la final: „Nume | custom | Nume | cuvinte”. Între 1 și 20 de rânduri, același număr în ambele limbi.",
@@ -465,7 +468,8 @@
       "forum": "O discuție pe forum",
       "class_space": "Un spațiu de clasă",
       "cover_wall": "Un perete de coperți",
-      "tool": "Caseta de încercat (prima de pe pagină)"
+      "tool": "Caseta de încercat (prima de pe pagină)",
+      "who_can_read": "Cine poate citi o poveste (alegerea autorului)"
     },
     "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte",
     "tints": {
@@ -476,6 +480,7 @@
       "green": "Verde"
     },
     "offerLine": "Arată oferta pentru primii membri până în ultima ei zi",
+    "headingHidden": "Ascunde titlul (cititoarele de ecran îl citesc în continuare)",
     "closingPictures": {
       "unravel": "Fir care se deșiră",
       "paper": "Foaie de hârtie",
@@ -571,7 +576,8 @@
     "class_room": "O clasă cu o temă și cine a predat-o.",
     "class_points": "Capitole cărora un vizitator le dă puncte, 10 pe săptămână și cel mult 3 pentru fiecare.",
     "try_certificate": "Diploma reală, cu nume, rezultat și aspect de schimbat.",
-    "try_space": "Un spațiu căruia îi dai nume și culoare, cu discuții și reguli."
+    "try_space": "Un spațiu căruia îi dai nume și culoare, cu discuții și reguli.",
+    "icon_cards": "Două până la patru carduri scurte, fiecare cu o pictogramă, câteva cuvinte și linkuri către pagini."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -748,7 +754,16 @@
     "play": "Pornește",
     "meaningsLabel": "Ce înseamnă numele",
     "waysLabel": "Moduri de a ajuta",
-    "sources": "Surse"
+    "sources": "Surse",
+    "numbers": {
+      "heading": "{{productName}} în cifre",
+      "countries": "Țările cu cei mai mulți membri",
+      "members": "membri",
+      "memberWorks": "scrieri ale membrilor",
+      "languages": "limbi în care poți citi",
+      "classicAuthors": "autori clasici",
+      "classicWorks": "opere clasice de citit gratuit"
+    }
   },
   "atlasAreas": "Părțile Atlasului poveștii",
   "planShare": {

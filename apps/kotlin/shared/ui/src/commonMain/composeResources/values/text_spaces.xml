@@ -183,7 +183,7 @@
     <string name="spaces__form__previewNote">The banner color shows as a small tile until a logo passes the check.</string>
     <string name="spaces__form__previewName">Space name</string>
     <string name="spaces__form__createNote">Opens at once, ready to share or invite.</string>
-    <string name="spaces__form__kindClassNeedsBadge">Needs a Teacher badge.</string>
+    <string name="spaces__form__kindClassNeedsBadge">Needs a Teacher badge, which comes after the school signs an agreement with us.</string>
     <string name="spaces__newThread__eyebrow">New thread</string>
     <string name="spaces__newThread__heading">New thread</string>
     <string name="spaces__newThread__cannotPost">Join the space to post here.</string>
@@ -217,7 +217,7 @@
     <string name="spaces__failures__request_missing">That request isn’t waiting any more.</string>
     <string name="spaces__failures__reason_too_long">Keep the reason to 500 characters.</string>
     <string name="spaces__failures__class_only">Class space. Join with the teacher’s code.</string>
-    <string name="spaces__failures__not_teacher">Only Teacher badge holders can start a class space.</string>
+    <string name="spaces__failures__not_teacher">Only Teacher badge holders can start a class space. The school signs an agreement with us first. Write to us.</string>
     <string name="spaces__failures__welcome__too_long">Welcome notes stop at 500 characters.</string>
     <string name="spaces__failures__welcome__html">No HTML in welcome notes.</string>
     <string name="spaces__failures__join_note__too_long">Notes stop at 200 characters.</string>
@@ -554,8 +554,10 @@
     <string name="spaces__joinClass__noteAdsTitle">No adverts</string>
     <string name="spaces__joinClass__noteAds">Class spaces never show any.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Teaching a class?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Create a class space with a Teacher badge.</string>
+    <string name="spaces__joinClass__teacherBoxLine">The school signs an agreement with us first, then teachers can open class spaces.</string>
     <string name="spaces__joinClass__teacherBoxLink">Create a class space</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Write to us</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Open a private space for the class.</string>
     <string name="spaces__classLock__eyebrow">End of the school year</string>
     <string name="spaces__classLock__title">When the class locks</string>
     <string name="spaces__classLock__intro">The space locks at the end of the school year: no more posts. Members can still read it while they have an account.</string>
@@ -590,9 +592,9 @@
     <string name="spaces__classSpace__lockedTitle">This space is locked.</string>
     <string name="spaces__classSpace__lockedText">Class spaces lock at the end of the school year: no more posts. Members still read everything while they have an account, and keep their stories and drafts.</string>
     <string name="spaces__classSpace__howTitle">How a class space starts</string>
-    <string name="spaces__classSpace__step1Title">The teacher gets a Teacher badge</string>
-    <string name="spaces__classSpace__step1Text">Ask in Settings with a school email or letter. Our staff check it.</string>
-    <string name="spaces__classSpace__step2Title">They create a space and pick “Class space”</string>
+    <string name="spaces__classSpace__step1Title">The school signs an agreement with us</string>
+    <string name="spaces__classSpace__step1Text">Then each teacher asks for a Teacher badge. We can’t sign agreements with schools yet. Write to us and we’ll tell you when we can.</string>
+    <string name="spaces__classSpace__step2Title">The teacher creates a space and picks “Class space”</string>
     <string name="spaces__classSpace__step2Text">The usual space form. Class spaces are private, with an invite code.</string>
     <string name="spaces__classSpace__step3Title">Students join with the code</string>
     <string name="spaces__classSpace__step3Text">The teacher shares the code or link. Students enter it in Together › Join a class.</string>

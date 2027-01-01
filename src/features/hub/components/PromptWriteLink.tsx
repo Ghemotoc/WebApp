@@ -10,6 +10,7 @@ import { Link } from 'react-router';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { cn } from '@/lib/utils';
 
 import { promptWritePath } from '../lib/promptAddresses';
 import { useHubTranslation } from '../registerHubTranslations';
@@ -34,7 +35,11 @@ export function PromptWriteLink({ promptId, promptName, isMain }: PromptWriteLin
   return (
     <Link
       to={promptWritePath(promptId, userId !== null)}
-      className={buttonClassName({ variant: isMain ? 'primary' : 'secondary' })}
+      // The pen keeps its size where the button is as narrow as its words (the box at 1280 px).
+      className={cn(
+        buttonClassName({ variant: isMain ? 'primary' : 'secondary' }),
+        '[&>svg]:flex-none',
+      )}
     >
       <ActionIcon name="pen" size={20} />
       <span>

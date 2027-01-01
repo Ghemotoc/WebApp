@@ -77,7 +77,7 @@ export function ClosingBand({
         <h2
           id={headingId}
           className={cn(
-            'm-0 type-title text-balance text-on-card',
+            'm-0 type-title text-on-card',
             isBelow ? 'lg:max-w-[720px] lg:type-display-2' : 'lg:type-display',
           )}
         >

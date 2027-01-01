@@ -2,7 +2,8 @@
  * The reader's own paper behind a text: its colour by day, at night and by the clock, and the
  * settings that go with it (APPS-HUB-3; its own file since S1-E16-27).
  * Who calls it: ReaderScreen for a chapter and GuideScreen for a writing guide.
- * What it calls next: the shared reading settings of the account.
+ * What it calls next: the shared reading settings of the account, and ClockStrip for the color
+ * behind the clock.
  */
 package tech.ghemotoc.ui.reader
 
@@ -31,6 +32,7 @@ import tech.ghemotoc.data.chapterPaper
 import tech.ghemotoc.data.minutesIntoTheDay
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.TakesClockStrip
 import tech.ghemotoc.ui.reading.paperColours
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
@@ -66,10 +68,11 @@ internal fun ReadingPaperPage(modifier: Modifier, content: @Composable BoxScope.
     val paper = chapterPaper(reading.settings, openedAt, ReadingPaper.entries.firstOrNull { it.name == pickedPaper })
     val isPhoneDark = isSystemInDarkTheme()
     Column(modifier.fillMaxSize()) {
-        // The strip behind the clock keeps the phone's own colors, so the clock can always be read.
-        StatusBarStrip()
         GhemotocTheme(night = isPhoneDark || paper == ReadingPaper.BLACK) {
             val pageColour = paperColours(paper).page
+            // The paper goes up behind the clock too, and the clock turns dark or light with it (board B05).
+            TakesClockStrip(pageColour)
+            StatusBarStrip(pageColour)
             val look = PaperLook(reading.settings.copy(paper = paper), pageColour, reading.couldNotSave) { pickedPaper = it.name }
             Box(Modifier.fillMaxSize().background(pageColour)) { content(look) }
         }

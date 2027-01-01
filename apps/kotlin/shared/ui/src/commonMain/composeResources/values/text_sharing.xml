@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Couldn’t make the card. Try again.</string>
     <string name="sharing__quote__close">Close</string>
     <string name="sharing__limit__title">One quote card per chapter</string>
-    <string name="sharing__limit__body">One quote card per chapter, so nobody shares a chapter bit by bit. The link still works.</string>
+    <string name="sharing__limit__body">Nobody can share a chapter bit by bit this way. The link still works.</string>
     <string name="sharing__limit__close">Close</string>
     <string name="sharing__limit__copyLink">Copy the link instead</string>
     <string name="sharing__limit__copied">Link copied.</string>

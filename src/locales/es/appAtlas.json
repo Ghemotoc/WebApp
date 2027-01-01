@@ -21,7 +21,7 @@
   "deleteEvent": "¿Eliminar “{{title}}”? No se puede deshacer.",
   "characterHint": "Los lectores ven este personaje mientras Personajes, el mapa o el árbol sean públicos.",
   "actHeading": "Acto {{number}}. {{name}}",
-  "limit": "En el plan Free, una historia no admite más.",
+  "limit": "En el plan Gratis, una historia no admite más.",
   "person": "Persona",
   "titleMissing": "Ponle un título a la entrada.",
   "noText": "Todavía no hay texto.",
@@ -44,5 +44,9 @@
     "bookRow": "{{number}}. {{title}}",
     "inSeries": "En la serie",
     "line": "{{name}}: {{value}}"
+  },
+  "plan": {
+    "title": "Plan del capítulo {{number}}",
+    "whatHappens": "Qué pasa"
   }
 }

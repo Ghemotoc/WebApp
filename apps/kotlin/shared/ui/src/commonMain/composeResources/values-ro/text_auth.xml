@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Înscrie-te · %1$s</string>
     <string name="auth__signUp__heading">Înscrie-te gratuit</string>
-    <string name="auth__signUp__earlyMemberOffer">Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni.</string>
+    <string name="auth__signUp__earlyMemberOffer">Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni de la deschiderea planurilor.</string>
     <string name="auth__signUp__subheading">Un cont pentru citit și scris. Durează un minut.</string>
     <string name="auth__signUp__formLabel">Înscriere cu email</string>
     <string name="auth__signUp__email__label">Email</string>
@@ -105,7 +105,7 @@
     <string name="auth__invite__checking">Verificăm invitația…</string>
     <string name="auth__invite__accepted">Invitație acceptată</string>
     <!-- %1 = code -->
-    <string name="auth__invite__acceptedPro">Vine cu Pro gratuit 24 de luni. Cod %1$s.</string>
+    <string name="auth__invite__acceptedPro">Îți dă Pro gratuit 24 de luni de la deschiderea planurilor. Cod %1$s.</string>
     <string name="auth__invite__ended">Invitația a expirat. Cere una nouă.</string>
     <string name="auth__invite__unknown">Cod necunoscut. Verifică-l și încearcă din nou.</string>
     <string name="auth__invite__unreachable">Nu am putut verifica invitația. Încearcă din nou.</string>

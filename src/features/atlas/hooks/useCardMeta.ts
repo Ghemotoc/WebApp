@@ -1,12 +1,11 @@
 /**
- * useCardMeta: the short line under a character's name on the relationship map and the family
- * tree (user stories bundle 6, stories 6.6 and 6.7, boards E25 and E26: "b. 1948 · ex-miner").
+ * useCardMeta: the short line under a character's name in the family tree and on the card of
+ * the relationship map (user stories bundle 6, story 6.7, board E26: "b. 1948 · ex-miner"; S1-E17-39).
  *
  * The line is the year born ("b. 1951") or what the writer wrote there ("13", "1956–1974"), then
- * the occupation, else the character in a line. On the map the protagonist says "protagonist"
- * instead, beside their ring (board E25); the tree's ring marks whose tree it is, so it leaves the
- * role out (board E26).
- * Who uses it: MapCards and FamilyTreeDrawing. What it calls: the Atlas translations.
+ * the occupation, else the character in a line. The tree's ring marks whose tree it is, so the
+ * line leaves the role out (board E26).
+ * Who uses it: CastCard and FamilyTreeDrawing. What it calls: the Atlas translations.
  */
 import type { StoryCharacter } from '../api/characters';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
@@ -20,10 +19,9 @@ const factSeparator = ' · ';
 /**
  * Gives a function that writes a character's card line.
  *
- * @param showsProtagonist - true on the map, where the protagonist's line says so
  * @returns a function from a character to their line, or an empty string when nothing is known
  */
-export function useCardMeta(showsProtagonist: boolean) {
+export function useCardMeta() {
   const { t } = useAtlasTranslation();
   return (character: StoryCharacter): string => {
     const facts: string[] = [];
@@ -32,12 +30,10 @@ export function useCardMeta(showsProtagonist: boolean) {
     if (born !== '') {
       facts.push(yearOnly.test(born) ? t('connections.map.born', { year: born }) : born);
     }
-    // Step 2: the protagonist on the map; otherwise their work, else their line.
+    // Step 2: their work, else their line.
     const occupation = (character.sheet.occupation ?? '').trim();
     const summary = (character.sheet.summary ?? '').trim();
-    if (showsProtagonist && character.role === 'protagonist') {
-      facts.push(t('characters.role.protagonist').toLowerCase());
-    } else if (occupation !== '') {
+    if (occupation !== '') {
       facts.push(occupation);
     } else if (summary !== '') {
       facts.push(summary);

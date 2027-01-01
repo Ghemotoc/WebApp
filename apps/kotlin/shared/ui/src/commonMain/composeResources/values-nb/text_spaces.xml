@@ -183,7 +183,7 @@
     <string name="spaces__form__previewNote">Bannerfargen vises som en liten rute til en logo er godkjent i kontrollen.</string>
     <string name="spaces__form__previewName">Navnet på rommet</string>
     <string name="spaces__form__createNote">Åpnes med en gang, klart til å deles eller til å invitere noen.</string>
-    <string name="spaces__form__kindClassNeedsBadge">Krever et Lærermerke.</string>
+    <string name="spaces__form__kindClassNeedsBadge">Krever et Lærermerke, som du kan få når skolen har signert en avtale med oss.</string>
     <string name="spaces__newThread__eyebrow">Ny tråd</string>
     <string name="spaces__newThread__heading">Ny tråd</string>
     <string name="spaces__newThread__cannotPost">Bli med i rommet for å skrive innlegg her.</string>
@@ -217,7 +217,7 @@
     <string name="spaces__failures__request_missing">Den forespørselen venter ikke lenger.</string>
     <string name="spaces__failures__reason_too_long">Hold begrunnelsen under 500 tegn.</string>
     <string name="spaces__failures__class_only">Et klasserom. Bli med ved hjelp av koden fra læreren.</string>
-    <string name="spaces__failures__not_teacher">Bare de som har et Lærermerke, kan lage et klasserom.</string>
+    <string name="spaces__failures__not_teacher">Bare de som har et Lærermerke, kan lage et klasserom. Først signerer skolen en avtale med oss. Skriv til oss.</string>
     <string name="spaces__failures__welcome__too_long">Velkomsthilsener kan ha høyst 500 tegn.</string>
     <string name="spaces__failures__welcome__html">Ingen HTML i velkomsthilsener.</string>
     <string name="spaces__failures__join_note__too_long">Beskjeder kan ha høyst 200 tegn.</string>
@@ -554,8 +554,10 @@
     <string name="spaces__joinClass__noteAdsTitle">Ingen annonser</string>
     <string name="spaces__joinClass__noteAds">Klasserom viser aldri noen.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Er du lærer for en klasse?</string>
-    <string name="spaces__joinClass__teacherBoxLine">Lag et klasserom med et Lærermerke.</string>
+    <string name="spaces__joinClass__teacherBoxLine">Først signerer skolen en avtale med oss, så kan lærerne åpne klasserom.</string>
     <string name="spaces__joinClass__teacherBoxLink">Lag et klasserom</string>
+    <string name="spaces__joinClass__teacherBoxWrite">Skriv til oss</string>
+    <string name="spaces__joinClass__teacherBoxLineWithBadge">Åpne et privat rom for klassen.</string>
     <string name="spaces__classLock__eyebrow">Slutten av skoleåret</string>
     <string name="spaces__classLock__title">Når klassen låses</string>
     <string name="spaces__classLock__intro">Rommet låses når skoleåret er slutt: Da kan ingen skrive flere innlegg. Medlemmene kan fortsatt lese det så lenge de har en konto.</string>
@@ -590,8 +592,8 @@
     <string name="spaces__classSpace__lockedTitle">Dette rommet er låst.</string>
     <string name="spaces__classSpace__lockedText">Klasserom låses når skoleåret er slutt: Da kan ingen skrive flere innlegg. Medlemmene kan fortsatt lese alt så lenge de har en konto, og de beholder fortellingene og utkastene sine.</string>
     <string name="spaces__classSpace__howTitle">Slik kommer et klasserom i gang</string>
-    <string name="spaces__classSpace__step1Title">Læreren får et Lærermerke</string>
-    <string name="spaces__classSpace__step1Text">Søk i Innstillinger med en skoleadresse på e-post eller et brev fra skolen. Teamet vårt kontrollerer det.</string>
+    <string name="spaces__classSpace__step1Title">Skolen signerer en avtale med oss</string>
+    <string name="spaces__classSpace__step1Text">Så søker hver lærer om et Lærermerke. Vi kan ikke inngå avtaler med skoler ennå. Skriv til oss, så sier vi fra når det går.</string>
     <string name="spaces__classSpace__step2Title">Læreren lager et rom og velger «Klasserom»</string>
     <string name="spaces__classSpace__step2Text">Det vanlige skjemaet for rom. Klasserom er private og har en invitasjonskode.</string>
     <string name="spaces__classSpace__step3Title">Elevene blir med ved hjelp av koden</string>

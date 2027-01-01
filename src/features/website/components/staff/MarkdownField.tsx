@@ -4,7 +4,7 @@
  *
  * The preview uses the same CmsMarkdown the public pages use, so what staff see is what visitors
  * get. On narrow screens the preview sits under the field.
- * Who shows it: HelpPageForm and QuestionForm.
+ * Who shows it: HelpPageForm, QuestionForm and GuideStepsFields.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -18,7 +18,8 @@ export interface MarkdownFieldProps {
   id: string;
   label: string;
   value: string;
-  limit: number;
+  /** Left out, the text may have any length (the writing guides, S1-E11-125). */
+  limit?: number;
   rows: number;
   language: string;
   serverProblem: string | null;

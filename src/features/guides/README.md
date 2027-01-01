@@ -3,8 +3,9 @@
 Writing guides: short craft guides for writers, written by staff (bundle GUIDES; Robert approved the
 designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
 
-- `api/publishedGuides.ts` (GUIDES-1): reads the live guides through `published_guides()` and parses
-  them with `src/schemas/guides.ts`.
+- `api/liveGuides.ts` (S1-E5-42): reads the guides' cards (`guide_cards()`) or one guide in full
+  (`guide_by_address()`); `src/schemas/guides.ts` parses both. No page reads every guide in full. The
+  apps read `published_guides()`.
 
 - `components/` (GUIDES-2, GUIDES-3): `GuidesRoutes` (the one router entry, `guides/*`, picking the
   page with `lib/guidesSplat.ts`) and the public pages, `GuidesHomePage`, `GuideAreaPage`,
@@ -13,7 +14,8 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
   Guides home `GuidesStartHere`, `GuideAreaCards` and `GuidesNewThisMonth`; redrawn to the new look
   in NEWLOOK-4d), and `GuideExerciseNote` for the new-story screen.
 - `lib/guidesHome.ts` (NEWLOOK-4d): each area's icon on the Guides home.
-- `hooks/useGuides.ts`: the live guides, areas and authors for the visitor's place;
+- `hooks/useGuides.ts`: the guides' cards, areas and authors for the visitor's place;
+  `hooks/useGuide.ts`: one guide, read when it opens or, through `GuideLink`, a moment before;
   `hooks/usePickedGuides.ts`: the guides staff picked for Home, the Writers' hub (GUIDES-5) and the
   empty Write page (GUIDES-6).
 - `lib/movedHelpPages.ts`: the first-story help pages that became Start guides and where their old
@@ -26,6 +28,10 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
   values, field ids and labels) and `components/staff/` (`GuidesStaffPage`, `GuideEntryList`,
   `GuideEditorPanel`, the three forms, `GuideActions` and `GuideReviewBox`), with the
   `guidesAdmin` namespace (`registerGuidesAdminTranslations.ts`).
+- Visual blocks and the challenge (S1-E11-125): `lib/guideParts.ts` lists the fields of each block,
+  `lib/guideTranslation.ts` lays a translation over the English guide, and in `components/staff/`
+  `GuideBlocksFields`, `GuidePictureFields`, `GuidePartFields`, `GuidePartList`, `GuidePictureField`
+  and `GuideSettingField` draw them. The shapes are in `src/schemas/guideBlocks.ts`.
 
 The guides are website content, stored in `cms_versions` beside the help pages; the server draws
 their search head in `server/guide-head.ts`. Home and the Writers' hub list staff's picks (GUIDES-5). See `docs/code-tour.md`, "Writing guides (GUIDES)".

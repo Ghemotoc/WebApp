@@ -30,8 +30,9 @@ import { languageMenuName } from '@/lib/language-names';
 import { cn } from '@/lib/utils';
 import { guidesHomeAreaKey, type GuideContentKind } from '@/schemas/guides';
 
-import { useGuideEditor } from '../../hooks/useGuideEditor';
+import { useGuideEditor, useGuideVersions } from '../../hooks/useGuideEditor';
 import {
+  englishContentOf,
   entriesOfTab,
   guideEditorEntries,
   guideEditorTabs,
@@ -42,7 +43,7 @@ import {
 } from '../../lib/guideEditorLists';
 import { registerGuidesAdminTranslations } from '../../registerGuidesAdminTranslations';
 
-import { GuideEditorPanel } from './GuideEditorPanel';
+import { GuideEditorPanel, type GuideEditorPanelProps } from './GuideEditorPanel';
 import { GuideEntryList } from './GuideEntryList';
 import type { GuideChoices } from './guideFieldsProps';
 
@@ -144,6 +145,28 @@ function GuideLanguagePicker({
 }
 
 /**
+ * The open entry. A translation follows the English guide, so the English versions are read before
+ * the form is drawn (S1-E11-125).
+ *
+ * @returns the editor, or the loading and problem messages of the English versions
+ */
+function OpenEntry(props: Omit<GuideEditorPanelProps, 'englishContent' | 'myUserId'>) {
+  const { t } = useTranslation('guidesAdmin');
+  const { userId } = useSession();
+  const english = useGuideVersions(mainContentLanguage);
+  const { entry, today } = props;
+  if (english.isPending) return <p className="m-0 text-ink-muted">{t('loading')}</p>;
+  if (english.isError) return <Notice tone="error">{t('loadFailed')}</Notice>;
+  return (
+    <GuideEditorPanel
+      {...props}
+      englishContent={englishContentOf(english.data.versions, entry?.entryKey ?? null, today)}
+      myUserId={userId}
+    />
+  );
+}
+
+/**
  * The language picker, the tabs and the list or the open entry.
  *
  * @returns the working area
@@ -153,7 +176,6 @@ function GuidesWorkspace({ tab, mayPublish }: { tab: GuideEditorTab; mayPublish:
   const [language, setLanguage] = useState(mainContentLanguage);
   const [editing, setEditing] = useState<Editing | null>(null);
   const state = useGuideEditor(language);
-  const { userId } = useSession();
   const today = romaniaDateOf(new Date());
   const entries = guideEditorEntries(state.versions, state.reviews, today);
   /** Opens an entry, or a new one, with the last message cleared. */
@@ -185,7 +207,7 @@ function GuidesWorkspace({ tab, mayPublish }: { tab: GuideEditorTab; mayPublish:
         />
       )}
       {!state.isLoading && editing !== null && (
-        <GuideEditorPanel
+        <OpenEntry
           kind={editing.kind}
           entry={editedEntry}
           language={language}
@@ -193,7 +215,6 @@ function GuidesWorkspace({ tab, mayPublish }: { tab: GuideEditorTab; mayPublish:
           state={state}
           mayPublish={mayPublish}
           choices={choicesOf(entries)}
-          myUserId={userId}
           onAddressUsed={(entryKey) => setEditing({ kind: editing.kind, entryKey })}
           onBack={() => open(null)}
         />

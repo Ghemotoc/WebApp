@@ -7,11 +7,14 @@
  * page when there is no page to show (none, archived or not live yet).
  * A contest's page also says "Sponsored by" when a sponsor's campaign credits the contest (bundle
  * SPONSORS-b3; S1-E12-02 criterion 3).
- * Who shows it: the router. What it calls: usePublicLandingPage, LandingPageView and
- * SponsoredByLine.
+ * A page that rests (src/lib/restingPages.ts, S1-E20-19) leads to the home page instead.
+ * The About us page ends with its live numbers (S1-E5-15), which no other page has.
+ * Who shows it: the router. What it calls: usePublicLandingPage, LandingPageView, SponsoredByLine
+ * and AboutNumbers.
  */
+import { lazy, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
+import { Navigate, useLocation, useParams } from 'react-router';
 
 import { NotFoundPage } from '@/app/shell/NotFoundPage';
 import { Notice } from '@/components/ui/Notice';
@@ -20,6 +23,8 @@ import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SponsoredByLine } from '@/features/ads/components/SponsoredByLine';
 import { landingLanguageShown } from '@/lib/landingPageRead';
+import { homePathFor, isRestingLandingPage } from '@/lib/restingPages';
+import type { LandingLanguage } from '@/schemas/landingPages';
 
 import { usePublicLandingPage } from '../hooks/usePublicLandingPage';
 import { wordsOf } from '../lib/blocks';
@@ -27,13 +32,38 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { LandingPageView } from './LandingPageView';
 
+/** The About us page's live numbers, loaded only there (S1-E5-15). */
+const AboutNumbers = lazy(() => import('./about/AboutNumbers'));
+
+/**
+ * The section a page ends with that staff don't write: the numbers, on the About us page only.
+ *
+ * @returns the section, or undefined on every other page
+ */
+function lastSectionOf(slug: string, language: LandingLanguage): ReactNode {
+  return slug === 'about' ? <AboutNumbers language={language} /> : undefined;
+}
+
 /**
  * Renders the screen.
  *
- * @returns the page, a loading line, an error or Not found
+ * @returns the page, or the way to the home page while this page rests
  */
 export function LandingPageScreen() {
   const { slug = '' } = useParams();
+  const { pathname } = useLocation();
+  // The server forwards an opened address; this is for a link followed inside the app (S1-E20-19).
+  if (isRestingLandingPage(slug)) return <Navigate replace to={homePathFor(pathname)} />;
+  return <PublishedPage slug={slug} />;
+}
+
+/**
+ * Renders the published version of one page.
+ *
+ * @param props - the page's name
+ * @returns the page, a loading line, an error or Not found
+ */
+function PublishedPage({ slug }: { slug: string }) {
   const { i18n } = useTranslation();
   const { t } = useLandingPageTranslation();
   const page = usePublicLandingPage(slug, i18n.language);
@@ -73,6 +103,7 @@ export function LandingPageScreen() {
         takeDownOn={published.take_down_on}
         pageType={published.type}
         extras={extras}
+        lastSection={lastSectionOf(slug, language)}
       />
     </PageContainer>
   );

@@ -13,10 +13,12 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.LocalIsOpenRow
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
@@ -52,15 +54,20 @@ internal fun ChatsPage(state: ScreenState<List<ChatRow>>, onTryAgain: () -> Unit
                 if (requests.isNotEmpty()) {
                     item(key = "requests") {
                         PageSection(top = GhemotocSpace.none) {
-                            SettingRow(
-                                stringResource(Res.string.inbox__filters__requests),
-                                onOpen = { navigator.open(AppRoute.MessageRequests) },
-                                value = requests.size.toString(),
-                            )
+                            RowTo(AppRoute.MessageRequests) {
+                                SettingRow(
+                                    stringResource(Res.string.inbox__filters__requests),
+                                    onOpen = { navigator.open(AppRoute.MessageRequests) },
+                                    value = requests.size.toString(),
+                                )
+                            }
                         }
                     }
                 }
-                pageRows(chats, key = { it.handle }) { chat -> ChatListRow(chat) { navigator.open(AppRoute.Chat(chat.handle)) } }
+                pageRows(chats, key = { it.handle }) { chat ->
+                    val route = AppRoute.Chat(chat.handle)
+                    RowTo(route) { ChatListRow(chat) { navigator.open(route) } }
+                }
             }
         }
     }
@@ -74,13 +81,14 @@ private fun ChatListRow(chat: ChatRow, onOpen: () -> Unit) = PersonRow(
     line = previewLine(chat),
     onOpen = onOpen,
     end = chatTime(chat.lastMessageAt),
-    isNew = chat.isNew,
+    // The chat open beside the list is being read.
+    isNew = chat.isNew && !LocalIsOpenRow.current,
     linesUnder = 1,
 )
 
 /** "You: …", the words themselves, or that they are gone. */
 @Composable
-private fun previewLine(chat: ChatRow): String {
+internal fun previewLine(chat: ChatRow): String {
     val words = chat.preview?.replace('\n', ' ') ?: return stringResource(Res.string.messages__list__removed)
     return if (chat.isFromMe) stringResource(Res.string.messages__list__you, words) else words
 }

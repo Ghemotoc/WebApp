@@ -1,6 +1,7 @@
 /*
- * The story a tablet's menu offers to continue, kept once for the whole app (APPS-HUB-9; S1-E16-18g).
- * Who calls it: each system's frame makes one, and ContinueBox draws what it knows.
+ * The story a phone's bar and a tablet's menu offer to continue, kept once for the whole app
+ * (APPS-HUB-9; S1-E16-18g; S1-E16-48).
+ * Who calls it: each system's frame makes one; ContinueBar and ContinueBox draw what it knows.
  * What it calls next: my_discover_cards(), the same answer as Home's Continue reading card, so the
  * two never offer different stories. It leaves out stories the reader may not open.
  */
@@ -44,10 +45,13 @@ class ContinueReadingKeeper(
         }
     },
 ) {
+    /** How long the chapter takes, for the bar. */
+    internal val chapterMinutes = ChapterMinutes(calls)
+
     /** The keeper for the app's one backend. */
     constructor(scope: CoroutineScope, backend: GhemotocBackend) : this(scope, backend.session.signInState, backend.calls)
 
-    /** A chapter was closed: the box moves on to the new place. */
+    /** A chapter was closed: the bar and the box move on to the new place. */
     fun readingEnded() {
         scope.launch {
             delay(TIME_TO_SAVE_THE_PLACE)

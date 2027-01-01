@@ -16,7 +16,7 @@ import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A value with more letters than this would leave no room for the name beside it. */
-private const val LONGEST_VALUE = 24
+internal const val LONGEST_VALUE = 24
 
 /**
  * The row; all of it is one button.

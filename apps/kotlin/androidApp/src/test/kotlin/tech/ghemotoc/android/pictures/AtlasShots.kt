@@ -48,7 +48,7 @@ private fun writerShots(): List<Shot> {
         home.copy(name = "atlas-home-ro-large", language = "ro", textSize = LARGEST),
         atlas(AtlasPage.Characters),
         character,
-        character.copy(name = "atlas-character-foot", scrolledTo = "Add a relationship"),
+        character.copy(name = "atlas-character-foot", isAtFoot = true),
         character.copy(name = "atlas-character-ro-large", language = "ro", textSize = LARGEST),
         atlas(AtlasPage.World),
         atlas(AtlasPage.Entry, BLOCK),
@@ -62,7 +62,7 @@ private fun writerShots(): List<Shot> {
 
 private fun windowsOfTheAtlas(): List<Shot> = listOf(
     atlas(AtlasPage.Characters).copy(name = "window-new-character", taps = listOf("New character")),
-    atlas(AtlasPage.Character, MIRA).copy(name = "window-relationship", taps = listOf("Add a relationship")),
+    atlas(AtlasPage.Character, MIRA).copy(name = "window-relationship", isAtFoot = true, taps = listOf("Add a relationship")),
     atlas(AtlasPage.Entry, BLOCK).copy(name = "window-entry", taps = listOf("More for The block on Strada Fabricii", "Edit")),
     atlas(AtlasPage.Entry, BLOCK).copy(name = "window-entry-delete", taps = listOf("More for The block on Strada Fabricii", "Delete entry")),
     atlas(AtlasPage.Storyline).copy(name = "window-new-act", taps = listOf("New act")),

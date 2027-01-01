@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.story
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import tech.ghemotoc.core.api.ClassicDownloadAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.home.ReadingPlaceAnswer
@@ -28,6 +29,17 @@ data class StoryFollow(
     @SerialName("follower_count") val followerCount: Int = 0,
 )
 
+/** The answer of story_like_state() and like_story(). */
+@Serializable
+data class StoryLike(
+    val liked: Boolean = false,
+    @SerialName("like_count") val likeCount: Int = 0,
+)
+
+/** The answer of story_series_line(): "Book 2 of Under Slănic". */
+@Serializable
+data class StorySeriesLine(val seriesSlug: String, val seriesName: String, val bookNumber: Int)
+
 /** The question in front of a work for adults. */
 enum class GateQuestion {
     /** The reader says they are 18 or over, or accepts the historical-document words. */
@@ -45,6 +57,11 @@ enum class GateQuestion {
  *
  * @property library null for a visitor.
  * @property follow null for a visitor.
+ * @property like null for a visitor, and when it couldn't be read: the page works without it.
+ * @property download what a file of this classic says about it, or null when this reader can't
+ *   download the story.
+ * @property series the series it is a book of, or null for none, and when it couldn't be read.
+ * @property missing the parts of a classic the library doesn't have; none when they couldn't be read.
  * @property gate what to ask before the page can be read, or null when it is open.
  */
 data class StoryPageContent(
@@ -53,6 +70,10 @@ data class StoryPageContent(
     val library: StoryLibrary?,
     val follow: StoryFollow?,
     val gate: GateQuestion?,
+    val download: ClassicDownloadAnswer? = null,
+    val like: StoryLike? = null,
+    val series: StorySeriesLine? = null,
+    val missing: List<MissingPart> = emptyList(),
 )
 
 /**

@@ -1,4 +1,8 @@
 {
+  "because_you_read {}": {
+    "source": null,
+    "stories": []
+  },
   "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
     "total": 5,
     "stories": [
@@ -741,6 +745,7 @@
     "stories": [],
     "popular_in": null
   },
+  "feature_flags?key,is_enabled": [],
   "my_account_deletion {}": {
     "state": "open",
     "deletion_days": 14,
@@ -780,11 +785,18 @@
     "email_sent_at": null,
     "needs_birth_date": false
   },
+  "my_legal_documents_to_accept {}": [],
   "my_member_hints {}": {
     "is_shown": false,
     "joined_on": "2026-12-01",
     "today": "2026-12-23",
     "hints": []
+  },
+  "my_onboarding {}": {
+    "outcome": "ok",
+    "is_due": false,
+    "has_handle": true,
+    "age_band": "18_plus"
   },
   "my_parental_consent {}": {
     "status": null,
@@ -809,6 +821,6 @@
       "handle": "blocker"
     }
   ],
-  "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at)": [],
+  "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,own_rating,status,word_count,draft_saved_at,updated_at,first_published_at,unpublished_at,deleted_at)": [],
   "unread_message_count {}": 0
 }

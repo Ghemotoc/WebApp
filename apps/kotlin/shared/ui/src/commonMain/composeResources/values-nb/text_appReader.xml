@@ -16,4 +16,11 @@
     <string name="appReader__recipeDone">Oppskriften er lest</string>
     <string name="appReader__guideDone">Veiledningen er lest</string>
     <string name="appReader__cookView">Matlagingsmodus</string>
+    <!-- %1 = name -->
+    <string name="appReader__moreForComment">Flere valg for kommentaren fra %1$s</string>
+    <string name="appReader__note">Notat</string>
+    <string name="appReader__selectedText">Markert tekst</string>
+    <!-- %1 = words -->
+    <string name="appReader__quote__words">«%1$s»</string>
+    <string name="appReader__quote__photos">Et sitatkort lagres i Bilder når du velger Arkiver bilde.</string>
 </resources>

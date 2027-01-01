@@ -1,6 +1,8 @@
 {
   "keepWriting": "Fortsæt",
   "keepWritingLabel": "Fortsæt med {{story}}",
+  "openStories": "Åbn listen med fortællinger",
+  "closeStories": "Luk listen med fortællinger",
   "start": {
     "title": "Her begynder en fortælling, en digtsamling eller et skuespil.",
     "body": "Kladder er private, indtil et kapitel bliver publiceret."
@@ -59,5 +61,40 @@
     "moveEarlier": "Flyt tidligere",
     "moveLater": "Flyt senere",
     "deleteBody": "Skjules for læserne med det samme. Slettes for altid efter 30 dage. Indtil da kan du gendanne det på {{siteDomain}}."
+  },
+  "languages": {
+    "opensOriginal": "Kapitler uden oversættelse åbnes på originalsproget.",
+    "emptyParagraphs": "Tomme afsnit viser originalen.",
+    "chapters_one": "{{done}} af {{count}} kapitel",
+    "chapters_few": "{{done}} af {{count}} kapitler",
+    "chapters_other": "{{done}} af {{count}} kapitler",
+    "paragraphs_one": "{{done}} af {{count}} afsnit",
+    "paragraphs_few": "{{done}} af {{count}} afsnit",
+    "paragraphs_other": "{{done}} af {{count}} afsnit",
+    "paragraphField": "Oversættelse af afsnit {{number}} af {{total}}",
+    "removeQuestion": "Vil du fjerne {{language}}?",
+    "restoreWithin": "Du kan gendanne det inden for 30 dage under Slettet for nylig i Skriv."
+  },
+  "restore": "Gendan",
+  "format": {
+    "stanza": "Strofe",
+    "footnoteHint": "Op til 600 tegn. Vises i slutningen af kapitlet."
+  },
+  "picture": {
+    "people": "Alle billeder uden et virkeligt menneske.",
+    "offline": "Ingen forbindelse. Billedet og alt-teksten bliver her."
+  },
+  "layoutHint": {
+    "prose": "Afsnit som i en fortælling.",
+    "play": "Akter og scener, karakterernes navne, replikker og regibemærkninger.",
+    "poem": "Enter for en ny linje, to gange for en ny strofe. Mellemrum først i linjen bliver, som du skrev dem.",
+    "recipe": "Personer, tider, ingredienser og trin i hvert sit felt. Læserne kan regne mængderne om.",
+    "how_to": "Materialer, værktøj, sikkerhed og trin."
+  },
+  "fields": {
+    "containsAndDiet": "Allergener og kost",
+    "addAnother": "Tilføj en til",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Skriv et tal, for eksempel 2, 1,5 eller 1 1/2."
   }
 }

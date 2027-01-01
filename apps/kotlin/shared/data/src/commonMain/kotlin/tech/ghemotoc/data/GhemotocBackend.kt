@@ -29,6 +29,8 @@ internal class BackendServices(
     val visitor: VisitorAnswers = VisitorAnswers(),
     val device: DeviceStore = MemoryDeviceStore(),
     val website: WebsiteCalls = UnavailableWebsiteCalls,
+    val uploads: FileUploads = UnavailableFileUploads,
+    val accountFiles: AccountFiles = UnavailableAccountFiles,
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
@@ -102,11 +104,26 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The help pages and questions. */
     val help: HelpRepository = HelpRepository(calls, services.connection)
 
+    /** What is checked before a member's words go out. */
+    val postingRules: PostingRulesRepository = PostingRulesRepository(calls, services.tables)
+
     /** The member's own support requests. */
     val support: SupportRepository = SupportRepository(calls)
 
+    /** What moderators decided about the member's posts, their own reports and appeals. */
+    val statements: StatementRepository = StatementRepository(calls)
+
     /** The legal pages. */
     val legal: LegalRepository = LegalRepository(services.tables)
+
+    /** New versions of the terms, waiting for the member's yes. */
+    val legalUpdates: LegalUpdateRepository = LegalUpdateRepository(calls)
+
+    /** The date of birth and the confirmed email an account still owes. */
+    val finishAccount: FinishAccountRepository = FinishAccountRepository(calls)
+
+    /** The first choices after joining, and what the member likes. */
+    val firstChoices: FirstChoicesRepository = FirstChoicesRepository(calls, services.tables)
 
     /** Bug reports. */
     val bugReports: BugReportRepository = BugReportRepository(services.website, services.auth, services.tables)
@@ -125,14 +142,52 @@ class GhemotocBackend private constructor(services: BackendServices) {
         AccountDeletionKeeper(AccountDeletionRepository(calls), session)
     }
 
+    /** Tells the account which clock the phone follows. Made on first use, like [accountDeletion]. */
+    val timeZone: TimeZoneKeeper by lazy { TimeZoneKeeper(calls, services.tables, session) }
+
     /** The member's own stories, drafts and chapters. */
     val writing: WritingRepository = WritingRepository(calls, services.tables)
+
+    /** Sends the member's own pictures. */
+    val pictureUploads: PictureUploadRepository = PictureUploadRepository(services.uploads, calls, services.website)
+
+    /** The pictures of the member's own chapters. */
+    val chapterPictures: ChapterPictureRepository = ChapterPictureRepository(calls, pictureUploads)
+
+    /** Starts, changes, deletes and restores the member's own stories. */
+    val ownStories: OwnStoryRepository = OwnStoryRepository(calls, services.tables, pictureUploads, writing)
+
+    /** The numbers of the member's own stories. */
+    val storyStats: StoryStatsRepository = StoryStatsRepository(calls)
+
+    /** The tags people already use. */
+    val tags: TagsRepository = TagsRepository(services.tables)
+    /** The earlier versions of the member's own chapters. */
+    val chapterHistory: ChapterHistoryRepository = ChapterHistoryRepository(calls, services.tables)
+
+    /** The languages of the member's own stories. */
+    val storyLanguages: StoryLanguagesRepository = StoryLanguagesRepository(calls)
 
     /** Moves, unpublishes and deletes the member's own chapters. */
     val chapterList: ChapterListRepository = ChapterListRepository(calls)
 
     /** The Story Atlas of the member's own stories. */
     val atlas: AtlasRepository = AtlasRepository(calls)
+
+    /** The plan beside each chapter (S1-E16-41). */
+    val chapterPlans: ChapterPlanRepository = ChapterPlanRepository(calls)
+
+    /** The writer's own details and the pictures on character sheets (S1-E16-41). */
+    val characterDetails: CharacterDetailsRepository = CharacterDetailsRepository(calls, pictureUploads)
+
+    /** The marketing notes of a story (S1-E16-41). */
+    val marketing: MarketingRepository = MarketingRepository(calls)
+
+    /** The member's own words, for files made on this phone (S1-E16-41). */
+    val ownData: OwnDataRepository = OwnDataRepository(calls, services.accountFiles)
+
+    /** The copies of the whole account (S1-E16-41). */
+    val dataCopies: DataCopyRepository = DataCopyRepository(calls, services.tables, services.accountFiles)
 
     /** What writers share of an Atlas with readers. */
     val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)
@@ -141,7 +196,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
     val series: SeriesRepository = SeriesRepository(calls, services.tables)
 
     /** Whether the member can write now, and if not, why. */
-    val writeAccess: WriteAccessRepository = WriteAccessRepository(calls, services.tables)
+    val writeAccess: WriteAccessRepository = WriteAccessRepository(calls, services.tables, legalUpdates, finishAccount)
 
     /**
      * Saves the chapters being written, for as long as the app runs: a save must not stop because
@@ -153,6 +208,8 @@ class GhemotocBackend private constructor(services: BackendServices) {
             kept = KeptDrafts(services.device),
             session = session,
             publishing = PublishingRepository(calls, services.tables),
+            history = chapterHistory,
+            calls = calls,
         )
     }
 
@@ -182,6 +239,8 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 visitor = visitor,
                 device = PhoneDeviceStore(),
                 website = SignedInWebsiteCalls(client),
+                uploads = SupabaseFileUploads(client),
+                accountFiles = SupabaseAccountFiles(client),
             )
             // Text a member wrote without a connection goes to their account as soon as there is one.
             return GhemotocBackend(services).also { it.writingDesk.sendKeptDrafts() }
@@ -202,6 +261,8 @@ class GhemotocBackend private constructor(services: BackendServices) {
             files: FileAddresses = UnavailableFileAddresses,
             tables: TableReads = UnavailableTableReads,
             website: WebsiteCalls = UnavailableWebsiteCalls,
+            uploads: FileUploads = UnavailableFileUploads,
+            accountFiles: AccountFiles = UnavailableAccountFiles,
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
@@ -212,6 +273,8 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 leakedHashes = { null },
                 tables = tables,
                 website = website,
+                uploads = uploads,
+                accountFiles = accountFiles,
             )
             return GhemotocBackend(services)
         }

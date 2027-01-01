@@ -22,5 +22,8 @@ the moderation team approves, renames or rejects the tags writers add (CMS-1e; R
   `TagDecisionRow.tsx` (a name per language, Approve or Save the names, Reject) and
   `RejectTagForm.tsx`.
 
+- Joined tags (S1-E18-39): no code here. The database's `join_tags()` makes two tags one, and an old name or
+  address leads to the tag that stayed (`joined_tags`).
+
 The database half is `supabase/migrations/…_cms_1e_tags.sql`: a new name makes a waiting tag that
 only its writer sees; readers, story pages and tag pages see approved tags only.

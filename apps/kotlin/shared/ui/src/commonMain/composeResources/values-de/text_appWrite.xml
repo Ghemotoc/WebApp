@@ -4,6 +4,8 @@
     <string name="appWrite__keepWriting">Weiterschreiben</string>
     <!-- %1 = story -->
     <string name="appWrite__keepWritingLabel">%1$s weiterschreiben</string>
+    <string name="appWrite__openStories">Liste der Geschichten öffnen</string>
+    <string name="appWrite__closeStories">Liste der Geschichten schließen</string>
     <string name="appWrite__start__title">Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.</string>
     <string name="appWrite__start__body">Entwürfe bleiben privat, bis ein Kapitel veröffentlicht ist.</string>
     <string name="appWrite__kept__heading">Auf diesem Gerät</string>
@@ -57,4 +59,38 @@
     <string name="appWrite__row__moveLater">Nach hinten verschieben</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Für Lesende sofort ausgeblendet. Nach 30 Tagen endgültig gelöscht. Bis dahin kannst du es auf %1$s wiederherstellen.</string>
+    <string name="appWrite__languages__opensOriginal">Kapitel ohne Übersetzung öffnen sich im Original.</string>
+    <string name="appWrite__languages__emptyParagraphs">Leere Absätze zeigen das Original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Übersetzung von Absatz %1$s von %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">%1$s entfernen?</string>
+    <string name="appWrite__languages__restoreWithin">Unter Schreiben, „Vor Kurzem gelöscht“, lässt sich die Ausgabe 30 Tage lang wiederherstellen.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s von %2$s Kapitel</item>
+        <item quantity="few">%1$s von %2$s Kapiteln</item>
+        <item quantity="other">%1$s von %2$s Kapiteln</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s von %2$s Absatz</item>
+        <item quantity="few">%1$s von %2$s Absätzen</item>
+        <item quantity="other">%1$s von %2$s Absätzen</item>
+    </plurals>
+    <string name="appWrite__restore">Wiederherstellen</string>
+    <string name="appWrite__format__stanza">Strophe</string>
+    <string name="appWrite__format__footnoteHint">Bis zu 600 Zeichen. Steht am Ende des Kapitels.</string>
+    <string name="appWrite__picture__people">Jedes Bild, nur keine echten Menschen.</string>
+    <string name="appWrite__picture__offline">Keine Verbindung. Bild und Alternativtext bleiben hier.</string>
+    <string name="appWrite__layoutHint__prose">Absätze, wie in einer Geschichte.</string>
+    <string name="appWrite__layoutHint__play">Akte und Szenen, Namen der Figuren, Text und Regieanweisungen.</string>
+    <string name="appWrite__layoutHint__poem">Enter für eine neue Zeile, zweimal Enter für eine neue Strophe. Leerzeichen am Anfang bleiben, wie du sie schreibst.</string>
+    <string name="appWrite__layoutHint__recipe">Portionen, Zeiten, Zutaten und Schritte, jeweils in einem eigenen Feld. Lesende können die Mengen umrechnen.</string>
+    <string name="appWrite__layoutHint__how_to">Material, Werkzeug, Sicherheitshinweise und Schritte.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergene und Ernährungsform</string>
+    <string name="appWrite__fields__addAnother">Weitere hinzufügen</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Schreib eine Zahl, zum Beispiel 2, 1,5 oder 1 1/2.</string>
 </resources>

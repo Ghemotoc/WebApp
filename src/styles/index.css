@@ -954,6 +954,67 @@
     max-width: 66ch;
   }
 
+  /*
+   * Where a line ends (S1-E20-20a; Robert, 31 Dec 2026, 19:33 UTC: "all pages throughout the whole
+   * platform"). Headings get lines of about the same length, and running text doesn't end on one
+   * short word. It is said once, here, so no component has a line rule of its own. A
+   * browser that is too old for it breaks the lines as before.
+   *
+   * The long name text-wrap-style is on purpose: the short text-wrap also switches line breaking on
+   * again, and a text that must stay on one line would break (Quinn, 31 Dec 2026).
+   */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap-style: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap-style: pretty;
+  }
+
+  /*
+   * What keeps its own lines: story text in the reader and the editor with its poems and plays
+   * (.tmc-chapter-text), recipes and how-to guides (data-own-lines, and the two print sheets), words
+   * quoted from a story, the words on a cover, the wordmark, what somebody types in, and the short
+   * words of buttons and table cells. The value is inherited, so the parts inside are named too.
+   */
+  :is(
+    .tmc-chapter-text,
+    [data-own-lines],
+    .recipe-print-sheet,
+    .recipe-print-book,
+    .cover-book,
+    .wordmark,
+    [contenteditable='true'],
+    blockquote,
+    button,
+    input,
+    select,
+    textarea,
+    th,
+    td
+  ),
+  :is(
+      .tmc-chapter-text,
+      [data-own-lines],
+      .recipe-print-sheet,
+      .recipe-print-book,
+      .cover-book,
+      [contenteditable='true'],
+      blockquote,
+      button,
+      th,
+      td
+    )
+    :is(h1, h2, h3, h4, p, li, dd, figcaption) {
+    text-wrap-style: auto;
+  }
+
   /* Disabled controls (boards: button:disabled{opacity:0.55}). */
   button:disabled {
     cursor: not-allowed;
@@ -3376,5 +3437,124 @@ html[data-comment-bar] .tmc-quote-share-bar {
   .tmc-chapter-text--editor .tmc-poem-gutter-number {
     width: 24px;
     margin-inline: -32px 8px;
+  }
+}
+
+/*
+ * The relationship map with faces (S1-E17-39; src/features/atlas/components/CastDrawing.tsx and its
+ * parts). The colors are the --cast-* tokens in tokens.css. Fading only changes colors and
+ * opacity, so nobody moves.
+ */
+.cast-map,
+.cast-map-card {
+  background-color: var(--cast-ground);
+  border-color: var(--cast-edge);
+}
+
+/* The card as a sheet at the bottom of the screen stands on the page's own color. */
+.cast-map-card.is-sheet {
+  background-color: var(--paper);
+}
+
+/* The room the map will take, while the places are being worked out. */
+.cast-map-wait {
+  min-height: 420px;
+}
+
+.cast-map-line {
+  stroke: var(--cast-line);
+  stroke-width: 1.5px;
+}
+
+.cast-map-line.is-faded {
+  opacity: 0.28;
+}
+
+/* A face: the family's color, or white with an edge for somebody without family on the map. */
+.cast-map-face {
+  background-color: var(--cast-face);
+  color: var(--cast-letters);
+}
+
+.cast-map-face[data-family='none'] {
+  --cast-face: var(--cast-plain-face);
+  box-shadow: inset 0 0 0 1px var(--cast-plain-edge);
+  color: var(--cast-plain-letters);
+}
+
+.cast-map-face[data-family='0'] {
+  --cast-face: var(--cast-family-0);
+}
+
+.cast-map-face[data-family='1'] {
+  --cast-face: var(--cast-family-1);
+}
+
+.cast-map-face[data-family='2'] {
+  --cast-face: var(--cast-family-2);
+}
+
+.cast-map-face[data-family='3'] {
+  --cast-face: var(--cast-family-3);
+}
+
+.cast-map-face[data-family='4'] {
+  --cast-face: var(--cast-family-4);
+}
+
+/* The map's color behind the face and the name, so a line stops just before them. */
+.cast-map-ring {
+  background-color: var(--cast-ground);
+  box-shadow: 0 0 0 3px var(--cast-ground);
+}
+
+.cast-map-name {
+  position: relative;
+  background-color: var(--cast-ground);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A faded face keeps 30% of its color, and its letters stay readable at 4.5:1. */
+.cast-map-person.is-faded .cast-map-face {
+  background-color: color-mix(in srgb, var(--cast-face) 30%, var(--cast-ground));
+  color: var(--cast-faded-letters);
+}
+
+.cast-map-person.is-faded .cast-map-face[data-family='none'] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cast-plain-edge) 30%, var(--cast-ground));
+  color: var(--cast-faded-name);
+}
+
+.cast-map-person.is-faded .cast-map-face img {
+  opacity: 0.3;
+}
+
+.cast-map-person.is-faded .cast-map-name {
+  color: var(--cast-faded-name);
+  font-weight: 400;
+}
+
+/* The picked person: a ring round the face with a gap, and the name on the selected color. */
+.cast-map-person.is-picked .cast-map-ring {
+  box-shadow:
+    0 0 0 3px var(--cast-ground),
+    0 0 0 6px var(--heading);
+}
+
+.cast-map-person.is-picked .cast-map-name {
+  background-color: var(--chip-on);
+  color: var(--chip-on-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cast-map-line {
+    transition: opacity 0.15s;
+  }
+
+  .cast-map-face {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
   }
 }

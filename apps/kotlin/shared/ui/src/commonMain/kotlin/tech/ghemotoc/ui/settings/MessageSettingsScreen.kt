@@ -1,8 +1,8 @@
 /*
  * Settings › Messages: who may start a chat (APPS-ME-1; as groups since S1-E16-22; board J09, story
- * S1-E9-04 on the website).
+ * S1-E9-04 on the website), and the emails about messages (S1-E16-37).
  * Who calls it: SettingsPartScreen.
- * What it calls next: MessageSettingsViewModel.
+ * What it calls next: MessageSettingsViewModel and MessageEmailGroup.
  */
 package tech.ghemotoc.ui.settings
 
@@ -63,6 +63,9 @@ internal fun MessageSettingsScreen(modifier: Modifier) {
             }
             SafetyGroup(settings) { mayWrite ->
                 model.change({ it.copy(adultsMayMessage = mayWrite) }, { repository.setAdultsMayMessage(mayWrite) })
+            }
+            MessageEmailGroup(settings.emails) { emails ->
+                model.change({ it.copy(emails = emails) }, { repository.setMessageEmails(emails) })
             }
         }
     }

@@ -16,4 +16,11 @@
     <string name="appReader__recipeDone">Ricetta finita</string>
     <string name="appReader__guideDone">Guida finita</string>
     <string name="appReader__cookView">Modalità cucina</string>
+    <!-- %1 = name -->
+    <string name="appReader__moreForComment">Altre opzioni per il commento di %1$s</string>
+    <string name="appReader__note">Nota</string>
+    <string name="appReader__selectedText">Testo selezionato</string>
+    <!-- %1 = words -->
+    <string name="appReader__quote__words">“%1$s”</string>
+    <string name="appReader__quote__photos">Una citazione illustrata viene salvata in Foto quando scegli Salva immagine.</string>
 </resources>

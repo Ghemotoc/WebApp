@@ -258,6 +258,7 @@
     <string name="dataExport__guide__tables__forum_thread_reads">Cât ai citit din fiecare discuție.</string>
     <string name="dataExport__guide__tables__forum_threads">Discuțiile din forum începute de tine.</string>
     <string name="dataExport__guide__tables__held_about_you">Sancțiuni, ce au ascuns sau eliminat moderatorii, schimbările echipei la povești cu motivele, restricții, note despre texte copiate, cereri privind datele, adresa amestecată de la înscriere și eventualele roluri în echipă. Fără numele echipei și notele interne.</string>
+    <string name="dataExport__guide__tables__historical_document_acceptances">Textul despre un document istoric pe care l-ai acceptat înainte să îl citești: versiunea și când.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Comentariile cerute de echipă pentru prima pagină și răspunsul dat.</string>
     <string name="dataExport__guide__tables__invites">Invitațiile create sau folosite de tine.</string>
     <string name="dataExport__guide__tables__landing_page_reminders">Mementourile de pe paginile de concurs și campanie.</string>

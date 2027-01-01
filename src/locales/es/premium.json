@@ -23,6 +23,10 @@
       "invite_link": "Registro con una invitación · hasta el {{date}}",
       "early_member": "Para quien se registre antes del 1 de febrero de 2027 · hasta el {{date}}"
     },
+    "whyUntilPlansOpen": {
+      "invite_link": "Registro con una invitación · empieza cuando abran los planes",
+      "early_member": "Registro antes del 1 de febrero de 2027 · empieza cuando abran los planes"
+    },
     "openToAll": "Todas las funciones Premium son gratis para todos hasta que empiecen los pagos.",
     "compareTitle": "Compara los planes",
     "compareHint": "Gratis, Pro y Premium, cada uno para leer, para escribir o para las dos cosas",
