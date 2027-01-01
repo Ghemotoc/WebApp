@@ -12,8 +12,8 @@
  * navigation (Liquid Glass, back swipe) on iPhone (ADR 0017; 1 Dec 2026). So SwiftUI draws the bars and
  * keeps each tab's stack of screens, and every screen in a stack hosts one Compose screen made here.
  * A shared screen opens another through LocalAppNavigator; on iPhone that hands the route's key to
- * Swift, which pushes it onto the tab's NavigationStack. Search sits apart from the four tabs, at the
- * bar's trailing end, as on the native design canvas (Robert, 4 Dec 2026).
+ * Swift, which pushes it onto the tab's NavigationStack. Search is the fifth tab of the same bar
+ * (Robert, 1 Jan 2027).
  */
 package tech.ghemotoc.ui.navigation
 

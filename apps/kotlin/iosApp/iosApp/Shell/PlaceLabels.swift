@@ -1,7 +1,7 @@
 // The name and the line icon of each place in the iPhone's tab bar and the iPad's menu.
 // Who calls it: RootTabView.
-// What it calls next: the generated Localizable.xcstrings for the names (npm run apps:texts) and the
-// generated "ghemotoc.<icon>" images for the website's own line icons (npm run apps:theme).
+// What it calls next: the generated Localizable.xcstrings for the names (npm run apps:texts) and
+// AppIcon for the pictures: Apple's own symbols.
 import SwiftUI
 import SharedUi
 
@@ -48,7 +48,7 @@ struct PhoneTabLabel: View {
         Label {
             Text(verbatim: "")
         } icon: {
-            Image("ghemotoc.\(place.icon)", label: Text(LocalizedStringKey(place.titleKey)))
+            AppIcon.image(place.icon)
         }
     }
 }
@@ -61,7 +61,7 @@ struct PadPlaceLabel: View {
         Label {
             Text(LocalizedStringKey(place.titleKey))
         } icon: {
-            Image("ghemotoc.\(place.icon)")
+            AppIcon.image(place.icon)
         }
     }
 }
