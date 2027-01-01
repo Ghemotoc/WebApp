@@ -15,12 +15,14 @@
  * card-parts.ts, the words in website-words.ts and the shared helpers in cards.ts.
  */
 import {
+  BUTTON_ON_RASPBERRY,
   bigCat,
   cardFoot,
   cardFrame,
   coverStack,
   FACE_SIZE,
   iconCircle,
+  MAIN_BUTTON,
   RASPBERRY,
   stackWidthOf,
   storyCover,
@@ -88,7 +90,7 @@ export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: 
   const leftWidth = covers === null ? 0 : covers.width;
   const headline: TopPart = { kind: 'headline', lines: homeHeadlineLines(details.home), colour: cardColours.ink, start: 'sentence' };
   const top = fittedTop([headline], wordsWidthBeside(leftWidth), true);
-  const foot = cardFoot(cardWords.card.joinFree, '', false, wordsWidthBeside(leftWidth));
+  const foot = cardFoot(cardWords.card.joinFree, '', MAIN_BUTTON, wordsWidthBeside(leftWidth));
   const column = wordsColumn(top, foot, leftWidth);
   const parts = covers === null ? [column] : [covers.stack, column];
   return cardFrame(cardColours.white, cardColours.ink, parts, bigCat(brand, false));
@@ -118,8 +120,8 @@ function iconCard(
   ];
   if (parts.line !== '') wanted.push({ kind: 'line', text: parts.line, colour: lineColour });
   const top = fittedTop(wanted, wordsWidthBeside(FACE_SIZE), true);
-  const isOnRaspberry = parts.background.toUpperCase() === RASPBERRY;
-  const foot = cardFoot(parts.action, '', isOnRaspberry, wordsWidthBeside(FACE_SIZE));
+  const button = parts.background.toUpperCase() === RASPBERRY ? BUTTON_ON_RASPBERRY : MAIN_BUTTON;
+  const foot = cardFoot(parts.action, '', button, wordsWidthBeside(FACE_SIZE));
   return cardFrame(
     parts.background,
     textColour,
@@ -202,7 +204,7 @@ export function landingCard(details: LandingCardDetails, cardWords: CardWords, b
 export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const headline: TopPart = { kind: 'headline', lines: homeHeadlineLines(details.home), colour: cardColours.white, start: 'sentence' };
   const top = fittedTop([headline], wordsWidthBeside(0), true);
-  const foot = cardFoot(cardWords.card.joinFree, '', true, wordsWidthBeside(0));
+  const foot = cardFoot(cardWords.card.joinFree, '', BUTTON_ON_RASPBERRY, wordsWidthBeside(0));
   return cardFrame(RASPBERRY, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));
 }
 

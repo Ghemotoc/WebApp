@@ -28,8 +28,18 @@ import {
 } from './cards';
 import { cardAltText, cardTreeFor } from './drawings';
 
+/** A data: address of an SVG, as index.ts makes it. */
+function svgAddress(svg: string): string {
+  return `data:image/svg+xml;base64,${btoa(svg)}`;
+}
+
+/** The stand-in cat in one color. */
+function catIn(colour: string): string {
+  return svgAddress(`<svg fill="${colour}"/>`);
+}
+
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
-const brand: CardBrand = { name: 'Example', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
+const brand: CardBrand = { name: 'Example', mark: 'data:image/svg+xml;base64,AC==', markOnDark: svgAddress('<svg fill="#F6F0F8"/>') };
 const english: CardWords = englishWords;
 const romanian: CardWords = romanianWords;
 
@@ -86,25 +96,24 @@ function nodesOf(node: CardChild): CardNode[] {
 }
 
 describe('the story card (board P02)', () => {
-  it('shows the genre and state, the title, by the writer on its own line and Start reading (Version 95, 96)', () => {
+  it('shows the title, by the writer on its own line, the genre and state under it, and Start reading', () => {
     const texts = textsOf(cardTreeFor(story(), english, brand));
     // The first words are the title on the cover's paper label; the card's title takes two
-    // balanced lines beside the cover. "15 chapters" doesn't fit beside Start reading in the
-    // 522 px column, so it drops (Version 96, rule 8: the button never shrinks; board P02 shows
-    // the story card with the button alone).
-    expect(texts).toEqual(['The Lantern Keeper', 'Fantasy · Ongoing', 'The', 'Lantern Keeper', 'by Mara Ilie', 'Start reading']);
+    // balanced lines beside the cover. Nothing stands above the title, and the button stands alone
+    // (Robert, 1 Jan 2027).
+    expect(texts).toEqual(['The Lantern Keeper', 'The', 'Lantern Keeper', 'by Mara Ilie', 'Fantasy · Ongoing', 'Start reading']);
   });
 
   it('leaves the blurb to the page description, and names the category when there is no genre', () => {
     const texts = textsOf(cardTreeFor(story({ genre: null }), english, brand));
     expect(texts.join(' ')).not.toContain('last lantern');
-    expect(texts[1]).toBe('Fiction · Ongoing');
+    expect(texts).toContain('Fiction · Ongoing');
   });
 
-  it('draws Start reading as the raspberry main button with white words, 88 px tall with 36 px words (Version 88)', () => {
+  it('draws Start reading in the cover’s color, 88 px tall with 36 px words', () => {
     const card = cardTreeFor(story(), english, brand);
     const button = nodesOf(card).find((node) => node.props.children === 'Start reading');
-    expect(button?.props.style).toMatchObject({ background: '#CA064B', color: cardColours.white, height: 88, fontSize: 36, borderRadius: 16 });
+    expect(button?.props.style).toMatchObject({ background: linkPreviewPalette.violet, color: '#FFE98A', height: 88, fontSize: 36, borderRadius: 16 });
   });
 
   it('draws an Everyone story’s drawn cover in its own colour', () => {
@@ -153,23 +162,27 @@ describe('the story card (board P02)', () => {
 
   it('says "For mature readers" on an Adult story and sits it on the box colour', () => {
     const card = cardTreeFor(story({ rating: '18_plus' }), english, brand);
-    // "Fantasy · For mature readers" is wider than the column, so the kind drops and the
-    // safety words stay (Version 50: a kicker keeps one line and drops its second part first,
-    // but safety words never drop).
-    expect(textsOf(card)[1]).toBe('For mature readers');
+    expect(textsOf(card)).toContain('Fantasy · For mature readers');
     expect(card.props.style?.background).toBe(cardColours.box);
   });
 
-  it('keeps a Young Adult story on lilac without the mature line', () => {
+  it('keeps "For mature readers" when the genre is too long for the line, or the title for the card', () => {
+    const long = { rating: '18_plus' as const, genre: 'Historical fiction and family sagas' };
+    expect(textsOf(cardTreeFor(story(long), english, brand))).toContain('For mature readers');
+    const title = 'The very long and winding account of everything that happened to the keeper’s daughter '.repeat(3);
+    expect(textsOf(cardTreeFor(story({ ...long, title }), english, brand))).toContain('For mature readers');
+  });
+
+  it('gives a Young Adult story the card that goes with its cover, without the mature line', () => {
     const card = cardTreeFor(story({ rating: '13_plus' }), english, brand);
     expect(textsOf(card).join(' ')).not.toContain('For mature readers');
-    expect(card.props.style?.background).toBe(cardColours.lilac);
+    expect(card.props.style?.background).toBe('#FFE98A');
   });
 
   it('carries one big cat cropped by the bottom-right corner, never a typed product name (Version 47, 48)', () => {
     const card = cardTreeFor(story(), english, brand);
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
-    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.mark]);
+    expect(pictures.map((picture) => picture.props.src)).toEqual([catIn(linkPreviewPalette.violet)]);
     const cat = pictures[0];
     expect(cat?.props.width).toBe(300);
     expect(cat?.props.style).toMatchObject({ position: 'absolute', right: -48, bottom: -84 });
@@ -195,25 +208,25 @@ describe('the story card (board P02)', () => {
 describe('the classic card (board P03, Version 49)', () => {
   const opening = 'Omul să fie mulțumit cu sărăcia sa, căci, dacă e vorba, nu bogăția, ci liniștea colibei tale te face fericit.';
 
-  it('is deep plum with the opening line as a big quote, then the title, "by Author" and Read free', () => {
+  it('takes its cover’s color: the opening line as a big quote, then "Title by Author", its kind and Read free', () => {
     const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881, opening });
     const card = cardTreeFor(classic, english, brand);
     const texts = textsOf(card).join(' ');
-    expect(card.props.style?.background).toBe(cardColours.ink);
+    expect(card.props.style?.background).toBe(linkPreviewPalette.violet);
     expect(texts).toContain('\u201C');
     expect(texts).toContain('Omul să fie mulțumit');
     expect(texts).toContain('Moara cu noroc by Ioan Slavici');
-    expect(texts).not.toContain('·');
+    expect(texts).toContain('Fantasy · Classic');
     expect(texts).toContain('Read free');
     expect(texts).not.toContain('Public domain');
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
-    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.markOnDark]);
+    expect(pictures.map((picture) => picture.props.src)).toEqual([catIn('#FFE98A')]);
   });
 
-  it('falls back to "Classic", the title and the author when there is no opening line', () => {
+  it('falls back to the title, the author and "Classic" when there is no opening line', () => {
     const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881 });
     const texts = textsOf(cardTreeFor(classic, english, brand)).join(' ');
-    expect(texts).toContain('Classic');
+    expect(texts).toContain('by Ioan Slavici Fantasy · Classic Read free');
     expect(texts).toContain('Moara cu noroc');
     expect(texts).toContain('by Ioan Slavici');
   });

@@ -65644,6 +65644,62 @@ COMMENT ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."redraw_link_cards_in_cover_colors"("group_size" integer DEFAULT 200) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  walk jsonb := public.setting_value('link_card_cover_colors_walk');
+  marked integer;
+  last_card uuid;
+begin
+  -- Step 1: wait for the first half hour, while other cards are due, and while books are being loaded.
+  if now() < (walk ->> 'starts_at')::timestamptz
+     or exists (select 1 from public.link_cards where link_cards.stale)
+     or exists (select 1 from public.classic_works where classic_works.created_at > now() - interval '30 minutes') then
+    return 0;
+  end if;
+  -- Step 2: the next cards with a picture, in the order of their IDs. One that was drawn after the job
+  -- began has the new look already.
+  with next_cards as (
+    select link_cards.id
+    from public.link_cards
+    where link_cards.subject_kind in ('story', 'chapter', 'thread')
+      and link_cards.file_path is not null
+      and (link_cards.drawn_at is null or link_cards.drawn_at < (walk ->> 'starts_at')::timestamptz)
+      and (walk ->> 'after' is null or link_cards.id > (walk ->> 'after')::uuid)
+    order by link_cards.id
+    limit greatest(group_size, 1)
+  ), marked_cards as (
+    -- Step 3: the words haven't changed, so only an empty version makes the worker draw the card again.
+    update public.link_cards set stale = true, drawn_version = null
+    from next_cards
+    where link_cards.id = next_cards.id
+    returning link_cards.id
+  )
+  select (select count(*) from marked_cards),
+    (select next_cards.id from next_cards order by next_cards.id desc limit 1)
+  into marked, last_card;
+  -- Step 4: remember the place; nothing left to take ends the job.
+  update public.settings set value = walk || jsonb_build_object(
+    'after', coalesce(last_card::text, walk ->> 'after'),
+    'marked', (walk ->> 'marked')::integer + marked, 'is_done', marked = 0)
+  where settings.key = 'link_card_cover_colors_walk';
+  if marked = 0 then
+    perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'redraw-link-cards-in-cover-colors';
+  end if;
+  return marked;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."redraw_link_cards_in_cover_colors"("group_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."redraw_link_cards_in_cover_colors"("group_size" integer) IS 'Internal: has the link pictures of stories, chapters and threads drawn again in the colors of their cover, in small groups, then removes its own job (S1-E18-60); pg_cron every 5 minutes.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -116154,6 +116210,10 @@ GRANT ALL ON FUNCTION "public"."record_sponsor_event"("ad_key" "text", "event_ki
 
 
 REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "what_changed" "text", "before_value" "jsonb", "after_value" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."redraw_link_cards_in_cover_colors"("group_size" integer) FROM PUBLIC;
 
 
 

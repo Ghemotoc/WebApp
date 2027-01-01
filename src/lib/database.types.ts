@@ -23182,6 +23182,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      redraw_link_cards_in_cover_colors: { Args: { group_size?: number }; Returns: number };
       redraw_link_pictures_once: { Args: { kinds: string[]; not_before: string }; Returns: number };
       refresh_character_names: { Args: Record<PropertyKey, never>; Returns: undefined };
       refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };

@@ -93,7 +93,7 @@ export interface WriterCardDetails {
   chapter_count: number;
 }
 
-/** A chapter's details as link_card_chapter_details() gives them (13b-2, board P02 sky). */
+/** A chapter's details as link_card_chapter_details() gives them (13b-2, board P02). */
 export interface ChapterCardDetails {
   kind: 'chapter';
   language: CardLanguage;
@@ -110,6 +110,7 @@ export interface ChapterCardDetails {
   last_kind_number: number | null;
   is_poem: boolean;
   title: string | null;
+  /** The reading time. The card doesn't show it since S1-E18-60. */
   minutes: number;
 }
 

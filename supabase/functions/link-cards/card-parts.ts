@@ -1,6 +1,6 @@
 /**
  * The pieces every link preview card is built from (boards P02 to P05, kit .lpc and .lp-*): the
- * frame, a cover, the round icon or face, the words column, chips, the title, two lines of
+ * frame, a cover, the round icon or face, the words column, the title, two lines of
  * words, the foot and the big cat in the corner. Sizes, colours and fonts are the board kit's
  * (design/boards/newlook/kit/ag.css).
  *
@@ -22,7 +22,6 @@ import {
 } from './cards.ts';
 import {
   fitFacts,
-  fitsOneLine,
   textWidth,
   type TextStyle,
   wrapWords,
@@ -275,21 +274,49 @@ export function bigCat(brand: CardBrand, onDark: boolean): CardNode {
   };
 }
 
+/** The cream that the dark cards' cat is drawn in (brand/cat-cream.svg). */
+const CAT_CREAM = '#F6F0F8';
+/** How a data: address of an SVG file starts. */
+const SVG_ADDRESS = 'data:image/svg+xml;base64,';
+
+/**
+ * The same cat in a color of its own, for a card in a work's colors (Robert, 1 Jan 2027).
+ *
+ * @param brand - the brand
+ * @param colour - the cat's color as #RRGGBB
+ * @returns the cat, placed by the frame
+ */
+export function bigCatIn(brand: CardBrand, colour: string): CardNode {
+  // The cream cat is one flat shape, so changing its one color gives a cat in any color.
+  const picture = atob(brand.markOnDark.slice(SVG_ADDRESS.length)).replaceAll(CAT_CREAM, colour);
+  return bigCat({ ...brand, markOnDark: `${SVG_ADDRESS}${btoa(picture)}` }, true);
+}
+
 /** The raspberry of the main button and of the sign-up card (board .lp-cta, .lpc.rasp). */
 export const RASPBERRY = '#CA064B';
 
+/** A button's two colors, as #RRGGBB. */
+export interface ButtonLook {
+  background: string;
+  words: string;
+}
+/** The site's main button: raspberry with white words. */
+export const MAIN_BUTTON: ButtonLook = { background: RASPBERRY, words: cardColours.white };
+/** The same button on a raspberry card: white with raspberry words. */
+export const BUTTON_ON_RASPBERRY: ButtonLook = { background: cardColours.white, words: RASPBERRY };
+
 /**
  * The card's one call to action, drawn like the site's main button (board .lp-cta, canvas
- * Version 48, Robert, 11 Dec 2026): raspberry with white words, or white with raspberry words on
- * a raspberry card. A picture, not a link: the whole card is the link in a chat. Version 88: 88 px
- * tall, 36 px words, 44 px each side.
+ * Version 48, Robert, 11 Dec 2026). A work's card gives it a color of its own (card-look.ts). A
+ * picture, not a link: the whole card is the link in a chat. Version 88: 88 px tall, 36 px words,
+ * 44 px each side.
  *
  * @param label - its words
- * @param isOnRaspberry - true on a raspberry card
+ * @param look - its colors
  * @param fontSize - the words' size (buttonFontSize())
  * @returns the button
  */
-export function actionButton(label: string, isOnRaspberry: boolean, fontSize = BUTTON_STYLE.fontSize): CardNode {
+export function actionButton(label: string, look: ButtonLook, fontSize = BUTTON_STYLE.fontSize): CardNode {
   return box(
     {
       alignItems: 'center',
@@ -297,8 +324,8 @@ export function actionButton(label: string, isOnRaspberry: boolean, fontSize = B
       height: 88,
       padding: `0 ${BUTTON_SIDE}px`,
       borderRadius: 16,
-      background: isOnRaspberry ? cardColours.white : RASPBERRY,
-      color: isOnRaspberry ? RASPBERRY : cardColours.white,
+      background: look.background,
+      color: look.words,
       fontWeight: 600,
       fontSize,
       lineHeight: 1,
@@ -316,18 +343,18 @@ export function actionButton(label: string, isOnRaspberry: boolean, fontSize = B
  *
  * @param label - the call to action's words
  * @param factsLine - the facts joined by " · ", or an empty text for none
- * @param isOnRaspberry - true on a raspberry card
+ * @param look - the button's colors
  * @param columnWidth - the room beside the cat (wordsWidthBeside())
  * @returns the foot
  */
 export function cardFoot(
   label: string,
   factsLine: string,
-  isOnRaspberry = false,
+  look: ButtonLook = MAIN_BUTTON,
   columnWidth = NARROWEST_WORDS_WIDTH,
 ): CardNode {
   const fontSize = buttonFontSize(label, columnWidth);
-  const button = actionButton(label, isOnRaspberry, fontSize);
+  const button = actionButton(label, look, fontSize);
   const facts = fitFacts(factsLine, FACTS_STYLE, roomBesideButton(label, columnWidth, fontSize));
   if (facts === '') return box({ alignItems: 'center' }, [button]);
   return box({ alignItems: 'center', gap: FOOT_GAP }, [button, factsWords(facts)]);
@@ -468,20 +495,16 @@ function isTitle(part: CardNode): boolean {
   return typeof part === 'object' && part !== null && titleNodes.has(part);
 }
 
-/** The pink of the quote mark on a deep plum card (board .lp-qm, canvas Version 49). */
-export const QUOTE_PINK = '#FF8FBF';
-
 /**
  * The quotation mark of a quote card, large and faint behind the words, so the words sit higher
  * (board .lp-bq, canvas Version 96, Robert, 12 Dec 2026, P02 comment): 720 px Literata, 36 px in
- * from the left and 150 px above the top, pink at 20 % on deep plum. The frame cuts what runs past
- * its edge; satori paints in order, so it goes before the words.
+ * from the left and 150 px above the top, in the words' color at 10 %. The frame cuts what runs
+ * past its edge; satori paints in order, so it goes before the words.
  *
- * @param colour - the mark's colour
- * @param opacity - how strong it is drawn
+ * @param colour - the mark's color
  * @returns the mark, placed by the frame
  */
-export function backgroundQuoteMark(colour = QUOTE_PINK, opacity = 0.2): CardNode {
+export function backgroundQuoteMark(colour: string): CardNode {
   return words(
     {
       position: 'absolute',
@@ -492,7 +515,7 @@ export function backgroundQuoteMark(colour = QUOTE_PINK, opacity = 0.2): CardNod
       fontSize: 720,
       lineHeight: 1,
       color: colour,
-      opacity,
+      opacity: 0.1,
     },
     '\u201C',
   );
@@ -541,39 +564,4 @@ export function iconCircle(iconShapes: string): CardNode {
     },
     [{ type: 'img', props: { src: source, width: 104, height: 104 } }],
   );
-}
-
-/**
- * The small capitals line above a card's title (board .lp-k, Version 88: 36/42).
- *
- * @param text - the words
- * @returns the line
- */
-export function kicker(text: string): CardNode {
-  return words(
-    {
-      fontWeight: 600,
-      fontSize: KICKER_STYLE.fontSize,
-      lineHeight: `${KICKER_LINE_HEIGHT}px`,
-      letterSpacing: KICKER_STYLE.letterSpacing ?? 0,
-      textTransform: 'uppercase',
-    },
-    text,
-  );
-}
-
-/** The kicker's type (board .lp-k, Version 88): Inter 600 at 36/42 in capitals, 0.16 em apart. */
-const KICKER_STYLE: TextStyle = { font: 'inter-600', fontSize: 36, letterSpacing: 0.16 * 36 };
-export const KICKER_LINE_HEIGHT = 42;
-
-/**
- * Whether a kicker fits on one line of a column, measured in capitals with the font's widths, so
- * a card can drop the kicker's second part before it wraps (P07, Version 50).
- *
- * @param text - the kicker's words
- * @param columnWidth - the words' width
- * @returns true when it fits
- */
-export function kickerFits(text: string, columnWidth: number): boolean {
-  return fitsOneLine(text.trim().toLocaleUpperCase(), KICKER_STYLE, columnWidth);
 }
