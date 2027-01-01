@@ -61,6 +61,10 @@ import chapter_titles  # noqa: E402  the chapter-title check (dec-load/chapter_t
 
 # The Supabase SQL Editor takes about 0.5 MB per run, so each part stays under 450 KB.
 PART_LIMIT_BYTES = 450_000
+# A part holds at most this many patch changes (load-classic.sql Step 1b3): one chapter with 1,717
+# changes took about 2.3 s, so a part stays far under the 120 s a part may take (coordinator, 1 Jan 2027).
+PATCH_CHANGES_PER_PART = 10_000
+PATCH_CHANGE = re.compile(r'\[\d+, "')
 # Room left in a part for the loader function and the comments around the calls.
 LOADER_ROOM_BYTES = 20_000
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -417,21 +421,24 @@ def removal_pack(path):
 def group_into_parts(calls):
     """Pack (title, sql call) pairs into parts under the size limit, keeping their order.
     A PART_BREAK closes the part before it."""
-    parts, current, size = [], [], 0
+    parts, current, size, changes = [], [], 0, 0
     for title, call in calls:
         if (title, call) == PART_BREAK:
             if current:
                 parts.append(current)
-            current, size = [], 0
+            current, size, changes = [], 0, 0
             continue
         call_size = len(call.encode())
+        call_changes = len(PATCH_CHANGE.findall(call)) if '"patch"' in call else 0
         title_lines = sum(1 for t, _ in current if t.startswith("TITLES "))
         if current and (size + call_size > PART_LIMIT_BYTES - LOADER_ROOM_BYTES
-                        or (title.startswith("TITLES ") and title_lines >= 200)):
+                        or (title.startswith("TITLES ") and title_lines >= 200)
+                        or changes + call_changes > PATCH_CHANGES_PER_PART):
             parts.append(current)
-            current, size = [], 0
+            current, size, changes = [], 0, 0
         current.append((title, call))
         size += call_size
+        changes += call_changes
     if current:
         parts.append(current)
     return parts
