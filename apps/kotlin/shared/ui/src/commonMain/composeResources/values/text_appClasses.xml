@@ -19,9 +19,9 @@
     <string name="appClasses__shared">Shared stories</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Only %1$s reads these until the writer makes them public.</string>
-    <string name="appClasses__noStories">No stories shared yet</string>
+    <string name="appClasses__noStories">No stories shared yet</string>
     <string name="appClasses__noStoriesNote">Share one, or wait for homework.</string>
-    <string name="appClasses__publicQuestion">Make it public?</string>
+    <string name="appClasses__publicQuestion">Make it public?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Anyone can read %1$s then, within its rating.</string>
     <!-- %1 = class, %2 = title -->

@@ -22,6 +22,7 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -34,6 +35,7 @@ import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.chapterWords
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -62,10 +64,8 @@ fun LibraryListScreen(listName: String, modifier: Modifier = Modifier) {
 @Composable
 private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> Unit) {
     val navigator = LocalAppNavigator.current
+    if (content.pile.stories.isEmpty()) return StartPage { StartMessage(emptyLine, tile = GhemotocIcons.Library) }
     PageList {
-        if (content.pile.stories.isEmpty()) {
-            item(key = "empty") { PageSection(top = GhemotocSpace.section) { StartMessage(emptyLine) } }
-        }
         pageRows(content.pile.stories, key = { it.id }) { story ->
             StoryRow(
                 story,

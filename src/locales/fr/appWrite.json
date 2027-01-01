@@ -4,7 +4,7 @@
   "openStories": "Ouvrir la liste des histoires",
   "closeStories": "Fermer la liste des histoires",
   "start": {
-    "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.",
+    "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.",
     "body": "Les brouillons restent privés jusqu’à la publication d’un chapitre."
   },
   "kept": {
@@ -17,35 +17,35 @@
     "notActive": "L’écriture est désactivée pour ce compte. Le texte reste sur cet appareil.",
     "gone": "Ce chapitre a été supprimé. Copie le texte pour le garder.",
     "published": "Les modifications restent en brouillon. Le public les voit après Mettre à jour.",
-    "conflictTitle": "Modifié sur un autre appareil"
+    "conflictTitle": "Modifié sur un autre appareil"
   },
-  "websitePart": "Cette partie se modifie sur {{siteDomain}}.",
-  "websiteLayout": "Les recettes et les guides pratiques s’ouvrent sur {{siteDomain}}.",
+  "websitePart": "Cette partie se modifie sur {{siteDomain}}.",
+  "websiteLayout": "Les recettes et les guides pratiques s’ouvrent sur {{siteDomain}}.",
   "openEditor": "Ouvrir l’éditeur",
   "emptyText": "Pas encore de texte",
   "off": {
-    "staffTitle": "Les comptes de l’équipe peuvent seulement lire",
+    "staffTitle": "Les comptes de l’équipe peuvent seulement lire",
     "staffBody": "Écris avec un compte personnel.",
-    "waitlistBody": "Tu pourras écrire quand ce sera ton tour sur la liste d’attente. Un e-mail te préviendra.",
+    "waitlistBody": "Nous t’enverrons un e-mail dès qu’il y aura une place.",
     "suspendedTitle": "Compte suspendu temporairement",
     "decision": "Voir la décision"
   },
   "compare": {
     "copy": "Copier le texte",
     "other": "Autre appareil",
-    "failedTitle": "Impossible de charger cette version",
+    "failedTitle": "Impossible de charger cette version",
     "failedBody": "Vérifie la connexion et réessaie."
   },
   "notPublished": "Pas encore publié",
   "empty": {
-    "title": "Aucune histoire pour l’instant",
+    "title": "Aucune histoire pour l’instant",
     "body": "Privée jusqu’à la publication du premier chapitre."
   },
   "dayAndMonth": "{{day}} {{month}}",
   "earlierChapters": "Chapitres précédents",
   "earlierPoems": "Poèmes précédents",
   "poems": "Poèmes",
-  "noPoems": "Pas encore de poèmes",
+  "noPoems": "Pas encore de poèmes",
   "publishing": {
     "time": "Heure",
     "lastChapter": "Dernier chapitre",

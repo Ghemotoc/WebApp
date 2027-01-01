@@ -155,7 +155,7 @@ private fun storyActions(
 private fun Modifier.frosted(isClosed: Boolean): Modifier {
     if (!isClosed) return this
     val paper = GhemotocTokens.colors.paper
-    val plain = GhemotocTokens.colors.navGlass
+    val plain = GhemotocTokens.colors.surfaceBox
     val closed = if (canBlurPages) {
         // The page's own color over the blur, so that the window stands out from it.
         drawWithContent {

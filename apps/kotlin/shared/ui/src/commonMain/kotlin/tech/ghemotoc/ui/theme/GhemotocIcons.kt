@@ -152,8 +152,8 @@ object GhemotocIcons {
         ))
     }
 
-    val BookmarkFill: ImageVector by lazy {
-        phosphorIcon("bookmarkFill", listOf(
+    val BookmarkFilled: ImageVector by lazy {
+        phosphorIcon("bookmarkFilled", listOf(
             "M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z",
         ))
     }
@@ -305,8 +305,8 @@ object GhemotocIcons {
         ))
     }
 
-    val DiscoverFill: ImageVector by lazy {
-        phosphorIcon("discoverFill", listOf(
+    val DiscoverFilled: ImageVector by lazy {
+        phosphorIcon("discoverFilled", listOf(
             "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm51.58,57.79-32,64a4.08,4.08,0,0,1-1.79,1.79l-64,32a4,4,0,0,1-5.37-5.37l32-64a4.08,4.08,0,0,1,1.79-1.79l64-32A4,4,0,0,1,179.58,81.79Z",
         ))
     }
@@ -401,8 +401,8 @@ object GhemotocIcons {
         ))
     }
 
-    val ForumsFill: ImageVector by lazy {
-        phosphorIcon("forumsFill", listOf(
+    val ForumsFilled: ImageVector by lazy {
+        phosphorIcon("forumsFilled", listOf(
             "M232.07,186.76a80,80,0,0,0-62.5-114.17A80,80,0,1,0,23.93,138.76l-7.27,24.71a16,16,0,0,0,19.87,19.87l24.71-7.27a80.39,80.39,0,0,0,25.18,7.35,80,80,0,0,0,108.34,40.65l24.71,7.27a16,16,0,0,0,19.87-19.86Zm-16.25,1.47L224,216l-27.76-8.17a8,8,0,0,0-6,.63,64.05,64.05,0,0,1-85.87-24.88A79.93,79.93,0,0,0,174.7,89.71a64,64,0,0,1,41.75,92.48A8,8,0,0,0,215.82,188.23Z",
         ))
     }
@@ -455,8 +455,8 @@ object GhemotocIcons {
         ))
     }
 
-    val HeartFill: ImageVector by lazy {
-        phosphorIcon("heartFill", listOf(
+    val HeartFilled: ImageVector by lazy {
+        phosphorIcon("heartFilled", listOf(
             "M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z",
         ))
     }
@@ -470,6 +470,12 @@ object GhemotocIcons {
     val Home: ImageVector by lazy {
         phosphorIcon("home", listOf(
             "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z",
+        ))
+    }
+
+    val HomeFilled: ImageVector by lazy {
+        phosphorIcon("homeFilled", listOf(
+            "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z",
         ))
     }
 
@@ -500,8 +506,8 @@ object GhemotocIcons {
         ))
     }
 
-    val LibraryFill: ImageVector by lazy {
-        phosphorIcon("libraryFill", listOf(
+    val LibraryFilled: ImageVector by lazy {
+        phosphorIcon("libraryFilled", listOf(
             "M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm10,47.38-3.35-15.9,46.82-10.06,3.34,15.9Zm70,100.41-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm48,160H56V192h48v16Z",
         ))
     }
@@ -542,6 +548,24 @@ object GhemotocIcons {
         ))
     }
 
+    val LogIn: ImageVector by lazy {
+        phosphorIcon("logIn", listOf(
+            "M141.66,133.66l-40,40a8,8,0,0,1-11.32-11.32L116.69,136H24a8,8,0,0,1,0-16h92.69L90.34,93.66a8,8,0,0,1,11.32-11.32l40,40A8,8,0,0,1,141.66,133.66ZM200,32H136a8,8,0,0,0,0,16h56V208H136a8,8,0,0,0,0,16h64a8,8,0,0,0,8-8V40A8,8,0,0,0,200,32Z",
+        ))
+    }
+
+    val LogOut: ImageVector by lazy {
+        phosphorIcon("logOut", listOf(
+            "M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z",
+        ))
+    }
+
+    val LogOutBold: ImageVector by lazy {
+        phosphorIcon("logOutBold", listOf(
+            "M124,216a12,12,0,0,1-12,12H48a12,12,0,0,1-12-12V40A12,12,0,0,1,48,28h64a12,12,0,0,1,0,24H60V204h52A12,12,0,0,1,124,216Zm108.49-96.49-40-40a12,12,0,0,0-17,17L195,116H112a12,12,0,0,0,0,24h83l-19.52,19.51a12,12,0,0,0,17,17l40-40A12,12,0,0,0,232.49,119.51Z",
+        ))
+    }
+
     val Mail: ImageVector by lazy {
         phosphorIcon("mail", listOf(
             "M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z",
@@ -569,6 +593,12 @@ object GhemotocIcons {
     val MessagesBold: ImageVector by lazy {
         phosphorIcon("messagesBold", listOf(
             "M128,20A108,108,0,0,0,31.85,177.23L21,209.66A20,20,0,0,0,46.34,235l32.43-10.81A108,108,0,1,0,128,20Zm0,192a84,84,0,0,1-42.06-11.27,12,12,0,0,0-6-1.62,12.1,12.1,0,0,0-3.8.62l-29.79,9.93,9.93-29.79a12,12,0,0,0-1-9.81A84,84,0,1,1,128,212Z",
+        ))
+    }
+
+    val MessagesFilled: ImageVector by lazy {
+        phosphorIcon("messagesFilled", listOf(
+            "M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z",
         ))
     }
 
@@ -827,6 +857,12 @@ object GhemotocIcons {
         ))
     }
 
+    val PeopleFilled: ImageVector by lazy {
+        phosphorIcon("peopleFilled", listOf(
+            "M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z",
+        ))
+    }
+
     val Person: ImageVector by lazy {
         phosphorIcon("person", listOf(
             "M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z",
@@ -836,6 +872,12 @@ object GhemotocIcons {
     val PersonBold: ImageVector by lazy {
         phosphorIcon("personBold", listOf(
             "M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z",
+        ))
+    }
+
+    val PersonFilled: ImageVector by lazy {
+        phosphorIcon("personFilled", listOf(
+            "M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z",
         ))
     }
 
@@ -1031,8 +1073,8 @@ object GhemotocIcons {
         ))
     }
 
-    val SearchFill: ImageVector by lazy {
-        phosphorIcon("searchFill", listOf(
+    val SearchFilled: ImageVector by lazy {
+        phosphorIcon("searchFilled", listOf(
             "M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z",
         ))
     }
@@ -1187,8 +1229,8 @@ object GhemotocIcons {
         ))
     }
 
-    val WriteFill: ImageVector by lazy {
-        phosphorIcon("writeFill", listOf(
+    val WriteFilled: ImageVector by lazy {
+        phosphorIcon("writeFilled", listOf(
             "M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM192,108.68,147.31,64l24-24L216,84.68Z",
         ))
     }

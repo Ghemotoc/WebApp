@@ -4,7 +4,7 @@
     <string name="appClasses__typeCode">Digite o código do docente.</string>
     <string name="appClasses__codeExample">K4TQ-72BX-9MNA</string>
     <!-- %1 = name -->
-    <string name="appClasses__invited">Você recebeu um convite para %1$s</string>
+    <string name="appClasses__invited">Você recebeu um convite para %1$s</string>
     <string name="appClasses__madeOnWebsite">Os espaços de turma são criados no site, com o selo Docente.</string>
     <string name="appClasses__leaveNote">Os posts ficam. Para voltar, é preciso um código do docente.</string>
     <string name="appClasses__leaveClass">Sair da turma</string>
@@ -19,7 +19,7 @@
     <string name="appClasses__shared">Histórias compartilhadas</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Só %1$s pode ler, até quem escreveu tornar as histórias públicas.</string>
-    <string name="appClasses__noStories">Ainda não há histórias compartilhadas</string>
+    <string name="appClasses__noStories">Ainda não há histórias compartilhadas</string>
     <string name="appClasses__noStoriesNote">Compartilhe uma ou espere a tarefa.</string>
     <string name="appClasses__publicQuestion">Tornar pública?</string>
     <!-- %1 = title -->
@@ -42,7 +42,7 @@
     <string name="appClasses__noNames">Os recados vêm sem nome.</string>
     <string name="appClasses__reportNote">Denunciar este recado</string>
     <string name="appClasses__certificatesNote">Qualquer pessoa pode conferir um certificado com o código.</string>
-    <string name="appClasses__noCertificates">Ainda não há certificados</string>
+    <string name="appClasses__noCertificates">Ainda não há certificados</string>
     <string name="appClasses__shareCertificate">Compartilhar certificado</string>
     <string name="appClasses__partMissing">Não foi possível carregar uma parte da turma.</string>
 </resources>

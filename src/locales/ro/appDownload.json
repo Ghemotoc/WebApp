@@ -1,5 +1,5 @@
 {
-  "ready": "{{fileName}} este gata",
+  "ready": "{{fileName}} este gata",
   "readyHint": "Deschide-l într-o aplicație sau salvează-l pe acest dispozitiv.",
   "open": "Deschide",
   "save": "Salvează",

@@ -33,12 +33,13 @@ import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.library__signedOut__body
+import tech.ghemotoc.ui.resources.appLibrary__visitorBody
 import tech.ghemotoc.ui.resources.library__signedOut__title
-import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.signin.JoinFree
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -115,14 +116,14 @@ internal fun <T> LibraryPage(
     }
 }
 
-/** What a library is for, and the ways in. */
+/** What a library is for, and the way in. */
 @Composable
 internal fun LibrarySignedOut() {
     StartMessage(
         stringResource(Res.string.library__signedOut__title),
-        stringResource(Res.string.library__signedOut__body),
-        isWholePage = true,
-    ) { JoinOrLogIn() }
+        stringResource(Res.string.appLibrary__visitorBody),
+        tile = GhemotocIcons.Library,
+    ) { JoinFree() }
 }
 
 /** A quiet line of facts. */

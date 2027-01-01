@@ -11,14 +11,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
@@ -34,6 +31,7 @@ import tech.ghemotoc.ui.help.HelpCenterScreen
 import tech.ghemotoc.ui.help.HelpScreen
 import tech.ghemotoc.ui.help.SupportRequestsScreen
 import tech.ghemotoc.ui.legal.LegalListScreen
+import tech.ghemotoc.ui.menu.rememberLogOut
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
@@ -62,11 +60,20 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     val session = LocalGhemotocBackend.current.session
     val navigator = LocalAppNavigator.current
     val signInState by session.signInState.collectAsState(SignInState.Checking)
-    // Nothing here is for a visitor: after logging out the Profile tab shows the ways in.
-    LaunchedEffect(signInState) { if (signInState == SignInState.SignedOut) navigator.back() }
+    // After logging out, the page under this one shows the ways in.
+    var wasMember by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(signInState) {
+        if (signInState == SignInState.SignedIn) wasMember = true
+        if (signInState == SignInState.SignedOut && wasMember) navigator.back()
+    }
     SettingsFrame(stringResource(Res.string.account__settings__heading), modifier) {
-        PageList()
-        LogOut()
+        if (signInState == SignInState.SignedOut) {
+            // A tablet's menu opens this page for a visitor too (S1-E16-53).
+            PageList(pagesForVisitors)
+        } else {
+            PageList(listedPages)
+            LogOut()
+        }
     }
 }
 
@@ -115,16 +122,21 @@ private val listedPages: List<Pair<SettingsPage, StringResource>> = listOf(
     SettingsPage.Legal to Res.string.legal__sideHeading,
 )
 
-/** The rows, some with what is set now. */
+/** The pages that need no account. */
+private val pagesForVisitors: List<Pair<SettingsPage, StringResource>> = listedPages.filter { (page, _) ->
+    page in setOf(SettingsPage.Appearance, SettingsPage.Reading, SettingsPage.Language, SettingsPage.Help, SettingsPage.Legal)
+}
+
+/** The rows of [pages], some with what is set now. */
 @Composable
-private fun PageList() {
+private fun PageList(pages: List<Pair<SettingsPage, StringResource>>) {
     val navigator = LocalAppNavigator.current
     val backend = LocalGhemotocBackend.current
     val look = stringResource(lookName(rememberAppChoices().look))
     val language = appLanguageName(interfaceLanguage())
     val audience = rememberAnswer { backend.memberSettings.messages() }?.let { stringResource(messageAudienceName(it.audience)) }
     SettingsGroup {
-        listedPages.forEach { (page, title) ->
+        pages.forEach { (page, title) ->
             row {
                 RowTo(AppRoute.SettingsPart(page)) {
                     SettingRow(
@@ -146,22 +158,13 @@ private fun PageList() {
 /** Log out, and what to do when it didn't work. */
 @Composable
 private fun LogOut() {
-    val session = LocalGhemotocBackend.current.session
-    val scope = rememberCoroutineScope()
-    var isLeaving by remember { mutableStateOf(false) }
-    var hasFailed by remember { mutableStateOf(false) }
-    if (hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))
+    val action = rememberLogOut()
+    if (action.hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))
     ButtonGroup(Modifier.padding(top = GhemotocSpace.large)) {
         QuietButton(
             stringResource(Res.string.common__nav__logOut),
-            onClick = {
-                isLeaving = true
-                scope.launch {
-                    hasFailed = session.signOut() is DataResult.Failure
-                    isLeaving = false
-                }
-            },
-            isResting = isLeaving,
+            onClick = action::logOut,
+            isResting = action.isBusy,
         )
     }
 }

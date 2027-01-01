@@ -1,7 +1,7 @@
 {
   "typeCode": "Digite o código do docente.",
   "codeExample": "K4TQ-72BX-9MNA",
-  "invited": "Você recebeu um convite para {{name}}",
+  "invited": "Você recebeu um convite para {{name}}",
   "madeOnWebsite": "Os espaços de turma são criados no site, com o selo Docente.",
   "leaveNote": "Os posts ficam. Para voltar, é preciso um código do docente.",
   "leaveClass": "Sair da turma",
@@ -12,7 +12,7 @@
   "closesToday": "Fecha hoje, {{time}}",
   "shared": "Histórias compartilhadas",
   "sharedNote": "Só {{name}} pode ler, até quem escreveu tornar as histórias públicas.",
-  "noStories": "Ainda não há histórias compartilhadas",
+  "noStories": "Ainda não há histórias compartilhadas",
   "noStoriesNote": "Compartilhe uma ou espere a tarefa.",
   "publicQuestion": "Tornar pública?",
   "publicNote": "Qualquer pessoa vai poder ler {{title}}, dentro da classificação.",
@@ -28,7 +28,7 @@
   "noNames": "Os recados vêm sem nome.",
   "reportNote": "Denunciar este recado",
   "certificatesNote": "Qualquer pessoa pode conferir um certificado com o código.",
-  "noCertificates": "Ainda não há certificados",
+  "noCertificates": "Ainda não há certificados",
   "shareCertificate": "Compartilhar certificado",
   "partMissing": "Não foi possível carregar uma parte da turma."
 }

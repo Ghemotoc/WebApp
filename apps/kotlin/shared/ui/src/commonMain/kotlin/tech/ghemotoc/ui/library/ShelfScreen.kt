@@ -31,11 +31,15 @@ import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.BarLink
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.NoticeAction
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.platform.rememberShareText
@@ -43,6 +47,7 @@ import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__edit
+import tech.ghemotoc.ui.resources.appLibrary__emptyShelf
 import tech.ghemotoc.ui.resources.appLibrary__moveToAnother
 import tech.ghemotoc.ui.resources.appLibrary__moved
 import tech.ghemotoc.ui.resources.appLibrary__openStory
@@ -52,6 +57,7 @@ import tech.ghemotoc.ui.resources.appLibrary__undo
 import tech.ghemotoc.ui.resources.library__lists__page__emptyTitle
 import tech.ghemotoc.ui.resources.library__lists__page__reportLabel
 import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
+import tech.ghemotoc.ui.resources.library__start__findStory
 import tech.ghemotoc.ui.resources.library__title
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
@@ -80,9 +86,17 @@ fun ShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
 
     // Back from Edit shelf, the name or the stories may have changed, or the shelf is deleted.
     RefreshOnReturn(model.loader)
-    LaunchedEffect(isGone) { if (isGone) navigator.back() }
     // The bar gets its name and buttons once the shelf is there.
     val shelfNow = (state as? ScreenState.Ready)?.value?.shelf
+    // A tablet's menu has the shelves opened last.
+    val menu = LocalMenuShelves.current
+    LaunchedEffect(isGone) {
+        if (isGone) {
+            menu?.gone(shelfId)
+            navigator.back()
+        }
+    }
+    LaunchedEffect(menu, shelfNow) { if (menu != null && shelfNow != null) menu.opened(shelfNow) }
     PushedPage(
         modifier,
         title = shelfNow?.name,
@@ -136,6 +150,9 @@ private fun ShelfPage(
 ) {
     val navigator = LocalAppNavigator.current
     val shelf = content.shelf
+    if (shelf.storyCount == 0) {
+        return StartPage(isInMargins = true) { NoStories(shelf, onFind = { navigator.open(AppRoute.Browse) }) }
+    }
     val openStory: (StoryCardAnswer) -> Unit = { navigator.open(AppRoute.Story(it.slug)) }
     val openWords = stringResource(Res.string.appLibrary__openStory)
     val moveWords = stringResource(Res.string.appLibrary__moveToAnother)
@@ -173,18 +190,21 @@ private fun ShelfButtons(actions: ShelfActions) {
     actions.edit?.let { BarLink(stringResource(Res.string.appLibrary__edit), it) }
 }
 
-/** The facts, and a line when nothing is on it. */
+/** The facts. */
 @Composable
 private fun ShelfHeader(shelf: ShelfAnswer) {
     Column(Modifier.padding(top = GhemotocSpace.large)) {
         val onlyYou = if (shelf.isPublic) null else stringResource(Res.string.library__lists__seenBy__onlyYou)
         MetaText(metaLine(shelfFacts(shelf), onlyYou))
-        if (shelf.storyCount == 0) {
-            StartMessage(
-                stringResource(Res.string.library__lists__page__emptyTitle),
-                modifier = Modifier.padding(top = GhemotocSpace.section),
-            )
-        }
+    }
+}
+
+/** No story on it: how one gets here, on the member's own shelf, and where to find one (board C02d). */
+@Composable
+private fun NoStories(shelf: ShelfAnswer, onFind: () -> Unit) {
+    val line = if (shelf.isOwn) stringResource(Res.string.appLibrary__emptyShelf) else null
+    StartMessage(stringResource(Res.string.library__lists__page__emptyTitle), line, tile = GhemotocIcons.Library) {
+        ButtonGroup { MainButton(stringResource(Res.string.library__start__findStory), onFind) }
     }
 }
 

@@ -53,6 +53,7 @@ import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.completionName
 import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -139,6 +140,7 @@ private fun NoStories() {
         stringResource(Res.string.people__profile__noStoriesTitle),
         stringResource(Res.string.people__profile__noStoriesMine),
         Modifier.padding(top = GhemotocSpace.wide),
+        tile = GhemotocIcons.Profile,
     )
 }
 

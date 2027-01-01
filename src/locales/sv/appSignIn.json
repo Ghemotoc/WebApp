@@ -5,7 +5,7 @@
     "talk": "Prata om det."
   },
   "paused": {
-    "heading": "Inloggningen är pausad",
+    "heading": "Inloggningen är pausad",
     "body_one": "För många fel i rad. Försök igen om {{count}} minut, eller återställ lösenordet nu.",
     "body_few": "För många fel i rad. Försök igen om {{count}} minuter, eller återställ lösenordet nu.",
     "body_other": "För många fel i rad. Försök igen om {{count}} minuter, eller återställ lösenordet nu."
@@ -21,7 +21,7 @@
     "signedInAs": "Inloggad som {{email}}."
   },
   "logInAfter": "Har du öppnat länken? Logga in här.",
-  "joinWithEmail": "Gå med via e-post",
+  "joinWithEmail": "Gå med via e-post",
   "continueWithEmail": "Fortsätt med e-post",
   "openEmailApp": "Öppna e-postappen",
   "changeEmail": "Byt e-post",

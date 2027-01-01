@@ -21,7 +21,6 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.rules.appLanguageFor
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.PullToRefresh
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -34,7 +33,6 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__visitorTitle
 import tech.ghemotoc.ui.resources.common__nav__home
 import tech.ghemotoc.ui.signin.CheckSavedSession
-import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.StoryListRequest
 
 /** What a tap on Home can do. @property openSearch null where Search has its own tab. */
@@ -126,6 +124,5 @@ fun HomePage(
         modifier,
         bar = { HomeBar(title, inboxCount, actions) },
         pull = PullToRefresh(isRefreshing, onRefresh),
-        foot = if (isVisitor) ({ BottomBar { JoinOrLogIn() } }) else null,
     ) { HomeList(state, title, actions) }
 }

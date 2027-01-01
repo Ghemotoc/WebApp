@@ -44,7 +44,7 @@ class HomeNoticeTest {
 
     @Test
     fun `Home carries the step to its page`() {
-        val repository = HomeRepository(memberDatabase()) { HomeNotice.AgeCheck }
+        val repository = HomeRepository(memberDatabase(), readNotice = { HomeNotice.AgeCheck })
         val home = assertIs<DataResult.Success<HomeContent>>(runBlocking { repository.memberHome("en") }).value
         assertEquals(HomeNotice.AgeCheck, assertIs<HomeContent.Member>(home).notice)
     }

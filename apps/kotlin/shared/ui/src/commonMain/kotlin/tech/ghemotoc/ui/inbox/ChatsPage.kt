@@ -12,6 +12,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.data.dayOf
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.LocalIsOpenRow
 import tech.ghemotoc.ui.components.MainButton
@@ -35,6 +36,7 @@ import tech.ghemotoc.ui.resources.messages__chat__newChat
 import tech.ghemotoc.ui.resources.messages__list__removed
 import tech.ghemotoc.ui.resources.messages__list__you
 import tech.ghemotoc.ui.stories.timeAtEnd
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The list, with the requests above it while one waits. */
@@ -45,8 +47,8 @@ internal fun ChatsPage(state: ScreenState<List<ChatRow>>, onTryAgain: () -> Unit
         val (requests, chats) = rows.partition { it.isRequestToMe }
         if (rows.isEmpty()) {
             StartPage {
-                StartMessage(stringResource(Res.string.appInbox__noMessages)) {
-                    MainButton(stringResource(Res.string.messages__chat__newChat), onNewChat)
+                StartMessage(stringResource(Res.string.appInbox__noMessages), tile = GhemotocIcons.Messages) {
+                    ButtonGroup { MainButton(stringResource(Res.string.messages__chat__newChat), onNewChat) }
                 }
             }
         } else {

@@ -1,5 +1,7 @@
 {
   "newShelf": "Ny hylla",
+  "visitorBody": "Spara berättelser och fortsätt där du slutade, på vilken enhet som helst.",
+  "emptyShelf": "Välj ”Lägg till på en hylla” på valfri berättelse.",
   "editShelf": "Redigera hyllan",
   "edit": "Redigera",
   "done": "Klar",
@@ -46,7 +48,7 @@
   "newShelfHint": "Högst 60 tecken. Bara du ser den.",
   "tooManyShelves": "Det finns inte plats för en hylla till. Ta bort en först.",
   "openStory": "Öppna berättelsen",
-  "moveToAnother": "Flytta till en annan hylla",
+  "moveToAnother": "Flytta till en annan hylla",
   "noOtherShelf": "Ingen annan hylla än. Gör en i Bibliotek.",
   "removeFrom": "Ta bort från {{name}}",
   "removeStory": "Ta bort {{title}}",

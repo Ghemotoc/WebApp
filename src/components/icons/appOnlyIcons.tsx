@@ -1,5 +1,5 @@
 /**
- * Line icons that only the apps draw (S1-E16-33, S1-E16-43).
+ * Icons that only the apps draw (S1-E16-33, S1-E16-43, S1-E16-51).
  *
  * Why a file of its own: whatever stands in a set of icon-sets.json travels with the website's pages, and the
  * chapter reader has a script budget (e2e/reader-performance.spec.ts). No page imports this file, so
@@ -80,6 +80,51 @@ export const drawings = {
       <path d="M7 10h10" />
       <path d="M4 14h16" />
       <path d="M7 18h10" />
+    </>
+  ),
+  // Drawings of icons above or of the website's sets that only the apps show, for a phone's tabs, a
+  // tablet's menu and the top bars (S1-E16-63). "Filled" marks the open place; "Bold" is for an icon
+  // under 20 wide, whose lines would be too thin.
+  // Phosphor: house-fill
+  homeFilled: (
+    <>
+      <path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z" />
+    </>
+  ),
+  // Phosphor: user-fill
+  personFilled: (
+    <>
+      <path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z" />
+    </>
+  ),
+  // Phosphor: chat-circle-fill
+  messagesFilled: (
+    <>
+      <path d="M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z" />
+    </>
+  ),
+  // Phosphor: users-fill
+  peopleFilled: (
+    <>
+      <path d="M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z" />
+    </>
+  ),
+  // Phosphor: sign-out
+  logOut: (
+    <>
+      <path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z" />
+    </>
+  ),
+  // Phosphor: sign-out-bold
+  logOutBold: (
+    <>
+      <path d="M124,216a12,12,0,0,1-12,12H48a12,12,0,0,1-12-12V40A12,12,0,0,1,48,28h64a12,12,0,0,1,0,24H60V204h52A12,12,0,0,1,124,216Zm108.49-96.49-40-40a12,12,0,0,0-17,17L195,116H112a12,12,0,0,0,0,24h83l-19.52,19.51a12,12,0,0,0,17,17l40-40A12,12,0,0,0,232.49,119.51Z" />
+    </>
+  ),
+  // Phosphor: sign-in
+  logIn: (
+    <>
+      <path d="M141.66,133.66l-40,40a8,8,0,0,1-11.32-11.32L116.69,136H24a8,8,0,0,1,0-16h92.69L90.34,93.66a8,8,0,0,1,11.32-11.32l40,40A8,8,0,0,1,141.66,133.66ZM200,32H136a8,8,0,0,0,0,16h56V208H136a8,8,0,0,0,0,16h64a8,8,0,0,0,8-8V40A8,8,0,0,0,200,32Z" />
     </>
   ),
 } as const;

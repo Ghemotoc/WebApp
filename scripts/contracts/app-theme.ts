@@ -18,7 +18,7 @@
  * - tech/ghemotoc/core/GhemotocBrand.kt in shared/core: the product name, site and addresses.
  * - The app name under the icon: Android values/ghemotoc_brand.xml, iPhone Brand.xcconfig (APPS-2g).
  * - GhemotocIcons.kt and the iPhone tab image sets (app-icons.ts).
- * - The iPhone shell's colour sets (AccentColor, ghemotoc.topBar, ghemotoc.page) with day and night.
+ * - The iPhone shell's colour sets (AccentColor, ghemotoc.page) with day and night.
  * - The Android launcher icon layers and launch colours (app-launcher.ts).
  * Staff stay on the website (Robert, 1 Dec 2026): the staff and high-contrast blocks are never
  * read, and a token whose name mentions staff is dropped.
@@ -50,8 +50,9 @@ export const brandFile =
  */
 export const iosColourSets: Readonly<Record<string, string>> = {
   AccentColor: 'link',
-  'ghemotoc.topBar': 'nav-glass',
   'ghemotoc.page': 'paper',
+  // The cat and the name at the top of the iPad's menu (S1-E16-53).
+  'ghemotoc.heading': 'heading',
 };
 
 /** Where the iPhone shell's asset catalogue lives. */

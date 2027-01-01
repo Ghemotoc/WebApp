@@ -119,7 +119,7 @@ describe('app icons', () => {
     // The cross that closes a window comes from the website's small set (S1-E16-17c).
     expect(icons.has('close')).toBe(true);
     // The bold and filled drawings have the weight in their name.
-    expect(icons.has('libraryFill')).toBe(true);
+    expect(icons.has('libraryFilled')).toBe(true);
   });
 
   it("keeps a company logo's own colours, and refuses a file it can't draw whole", () => {

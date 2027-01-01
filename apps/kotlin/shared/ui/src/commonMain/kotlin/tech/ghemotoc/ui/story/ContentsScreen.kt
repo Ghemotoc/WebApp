@@ -22,6 +22,7 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.pageRows
+import tech.ghemotoc.ui.home.continueTarget
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__contents__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
@@ -89,9 +90,9 @@ internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: Strin
             return@PageList
         }
         pageRows(content.partRows(), key = { it.chapter.code }) { row ->
-            val place = placeInContents(row, content.currentChapterCode)
+            val place = content.placeOf(row)
             if (story.cookbook == null) {
-                ChapterRow(row.chapter, story, place, onOpen = { onOpen(row.chapter.code) })
+                ChapterRow(row.chapter, story, place, onOpen = { onOpen(row.chapter.code) }, content.minutesLeftHere)
             } else {
                 CookbookRow(row.chapter, content, place == ChapterPlace.HERE, hasLine = false, onOpen = { onOpen(row.chapter.code) })
             }
@@ -99,9 +100,19 @@ internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: Strin
     }
 }
 
-/** The reader's own chapter is marked here, so that they find it in a long list. */
-internal fun placeInContents(row: ChapterListRow.One, currentCode: String?): ChapterPlace = when {
-    row.chapter.code == currentCode -> ChapterPlace.HERE
-    row.isRead -> ChapterPlace.READ
-    else -> ChapterPlace.AHEAD
+/**
+ * Where a chapter stands for the reader, whose own chapter is marked, so that they find it in a long
+ * list. Once the newest chapter is read to its end it is a read chapter like the others.
+ */
+fun StoryPageContent.placeOf(row: ChapterListRow.One): ChapterPlace {
+    val current = library?.place?.let { continueTarget(it) }
+    val isHere = row.chapter.code == current?.chapterCode
+    return when {
+        isHere && current?.percentRead != ALL_READ -> ChapterPlace.HERE
+        isHere || row.isRead -> ChapterPlace.READ
+        else -> ChapterPlace.AHEAD
+    }
 }
+
+/** The percent of a chapter read to its end. */
+private const val ALL_READ = 100

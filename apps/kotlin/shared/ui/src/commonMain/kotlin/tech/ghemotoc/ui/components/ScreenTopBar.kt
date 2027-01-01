@@ -2,7 +2,8 @@
  * The bar at the top of a pushed screen: Back, the title and the screen's buttons (APPS-HUB-2; the
  * canvas's .tb bar, boards B01 and B26b).
  * Who calls it: the story screens, and later every screen opened on top of a tab.
- * What it calls next: CenteredBar, LocalAppNavigator for Back; on iPhone Apple's bar has Back already.
+ * What it calls next: CenteredBar, LocalAppNavigator for Back. On iPhone and iPad InAppleBar, which hands
+ * the title and the buttons to Apple's own bar, where Back is already (S1-E16-56).
  */
 package tech.ghemotoc.ui.components
 
@@ -28,9 +29,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.navigation.AppleBarTitle
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalAppleBar
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.navigation.LocalIsMenuPage
+import tech.ghemotoc.ui.navigation.TakesClockStrip
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.appStory__moreOptions
@@ -48,8 +52,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param title the screen's name, or null when the page below starts with it.
  * @param subtitle a small line under the title, such as the story it belongs to.
  * @param titleLanguage the language [title] is in, or null for the app's own.
- * @param background the bar's colour; the lilac of the status bar (white beside a side menu) unless the
- *   page has its own.
+ * @param background a page's own color for its bar; null for the quiet bar most pages have.
  * @param titleStyle how the title is set; a chapter's name is in the letters of the buttons (board B05).
  * @param onBack goes back one step inside the screen; null for leaving the screen.
  * @param buttons icon buttons at the end of the bar.
@@ -59,16 +62,22 @@ fun ScreenTopBar(
     title: String? = null,
     subtitle: String? = null,
     titleLanguage: String? = null,
-    background: Color = plainBarColour(),
+    background: Color? = null,
     titleStyle: TextStyle = if (subtitle == null) GhemotocText.titleBar else GhemotocText.titleBarWithLine,
     onBack: (() -> Unit)? = null,
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
+    val appleBar = LocalAppleBar.current
+    if (appleBar != null) {
+        val isInButtonLetters = titleStyle == GhemotocText.label
+        InAppleBar(appleBar, title?.let { AppleBarTitle(it, subtitle, titleLanguage, isInButtonLetters) }, buttons)
+        return
+    }
     // A page of the side menu has nothing behind it to go back to.
     val drawsBack = LocalDrawsBackButton.current && !LocalIsMenuPage.current
     val bar = Modifier
         .fillMaxWidth()
-        .background(background)
+        .then(if (background == null) Modifier.plainBar() else Modifier.background(background))
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
     // Two times its size would cut nearly every name after a word or two, and a button in words
     // such as Publish would be taller than the bar.
@@ -80,6 +89,18 @@ fun ScreenTopBar(
     }, end = end) {
         if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleStyle.inLanguage(titleLanguage)) }
     }
+}
+
+/**
+ * The bar on a page whose colored head begins at the top of the screen: a story, a writer, a series.
+ * On an Android phone the clock stands on the same color (boards B01 and G01). Beside a menu the clock
+ * is over the menu too, and on iPhone Apple draws that part.
+ */
+@Composable
+internal fun BandTopBar(color: Color, buttons: @Composable RowScope.() -> Unit) {
+    if (LocalDrawsBackButton.current && !hasSideMenu(windowSize())) TakesClockStrip(color, reachesTheFoot = false)
+    StatusBarStrip(color)
+    ScreenTopBar(background = color, buttons = buttons)
 }
 
 /** Android's Back; on iPhone Apple's bar has it. */
@@ -122,9 +143,17 @@ private fun BarTitle(title: String, subtitle: String?, style: TextStyle) {
 /** A bar's button in words, such as "Save"; the words end on the page's margin. */
 @Composable
 fun BarLink(text: String, onClick: () -> Unit) {
+    LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon = null, text, onClick) }
     // The gap before it keeps a long title off the words. The bar already keeps a tiny one at its edge.
     val room = Modifier.padding(start = GhemotocSpace.small, end = GhemotocSpace.medium - GhemotocSpace.tiny)
     LinkButton(text, onClick, room)
+}
+
+/** The one main button of a page, in its bar, such as "Publish". */
+@Composable
+internal fun BarMainButton(text: String, onClick: () -> Unit) {
+    LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon = null, text, onClick, isMain = true) }
+    MainButton(text, onClick, Modifier.padding(start = GhemotocSpace.small), isSmall = true)
 }
 
 /**

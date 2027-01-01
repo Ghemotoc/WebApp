@@ -29,7 +29,10 @@ export const reactionIconFile = 'src/features/comments/components/ReactionIcon.t
 /** App names for website icons, where the apps use another word (the Profile tab is a person). */
 export const iconAliases: Readonly<Record<string, string>> = { profile: 'person' };
 
-/** The icons SwiftUI draws itself in the iPhone's tab bar and the iPad's menu, written as image sets (board X38). */
+/**
+ * The icons SwiftUI draws itself, written as image sets: the iPhone's tab bar and the iPad's menu
+ * (board X38), then the buttons a page puts into Apple's own bar (S1-E16-56).
+ */
 export const iosTabIcons: readonly string[] = [
   'home',
   'library',
@@ -38,6 +41,10 @@ export const iosTabIcons: readonly string[] = [
   'search',
   'messages',
   'people',
+  'share',
+  'more',
+  'plus',
+  'flag',
 ];
 
 /** Where the iPhone shell's asset catalogue lives. */
@@ -232,7 +239,7 @@ function oneShape(root: string, fileName: string): IconShape[] {
  *
  * The apps get the line drawing of each icon under its own name, also where the website shows only the
  * bold one. The bold and filled drawings follow with the weight in the name: "heartBold" for a small
- * icon, "heartFill" for one that is on. An icon that exists only filled, such as Play, stays filled.
+ * icon, "heartFilled" for one that is on. An icon that exists only filled, such as Play, stays filled.
  *
  * @param root the repository root.
  * @returns each icon's name and shapes. On a name clash the first set wins (the nav set).
@@ -248,7 +255,7 @@ function websiteIcons(root: string): Map<string, IconShape[]> {
     if (isOnlyFilled) continue;
     for (const weight of weights.filter((each) => each !== 'regular')) {
       icons.set(
-        `${name}${kotlinIconName(weight)}`,
+        `${name}${weight === 'fill' ? 'Filled' : 'Bold'}`,
         oneShape(root, phosphorFileName(original, weight)),
       );
     }
