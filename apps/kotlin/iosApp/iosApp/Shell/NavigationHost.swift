@@ -63,6 +63,9 @@ struct NavigationHost: View {
         .sharedScreenLayout()
         .navigationTitle(Text(LocalizedStringKey(titleKey)))
         .toolbar(.hidden, for: .navigationBar)
+        // A tab's first page always has the tabs or the iPad's menu, also when the member comes from
+        // the reader in another tab, which hides them.
+        .toolbar(.visible, for: .tabBar)
     }
 }
 
@@ -75,24 +78,36 @@ private struct PushedScreen: View {
     /// True while the screen itself asks for the whole phone, such as a new series (S1-E16-28).
     @State private var asksForWholeScreen = false
 
+    /// The reader's own paper while a text is open; nil for the lilac bar of every other screen.
+    @State private var paper: BarPaper?
+
     var body: some View {
         ComposeScreen {
             PhoneShellBridgeKt.RouteViewController(
                 routeKey: routeKey,
                 openRouteKey: { stack.open(routeKey: $0) },
                 goBack: { stack.back() },
-                onWholeScreen: { asksForWholeScreen = $0.boolValue }
+                onWholeScreen: { asksForWholeScreen = $0.boolValue },
+                onClockStrip: { paper = $0 }
             )
         }
         .sharedScreenLayout()
         // The light plum bar of the design canvas ("pushed screens: light plum bar with the status
         // area"), generated from tokens.css (--nav-glass, APPS-2c): #F6F1FB by day, #141416 at night.
         .toolbar(.visible, for: .navigationBar)
-        .toolbarBackground(Color("ghemotoc.topBar"), for: .navigationBar)
+        // A text to read has its own paper there, and the clock turns dark or light with it (board B05).
+        .toolbarBackground(barColor, for: .navigationBar)
+        .toolbarColorScheme(paper.map { $0.isDark ? .dark : .light }, for: .navigationBar)
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         // The reader takes the whole phone, so its own line of progress sits at the foot (board B02).
         .toolbar(isFullScreen || (asksForWholeScreen && !isPad) ? .hidden : .automatic, for: .tabBar)
+    }
+
+    /// What Apple paints behind the clock and the Back button.
+    private var barColor: Color {
+        guard let paper else { return Color("ghemotoc.topBar") }
+        return Color(red: paper.red, green: paper.green, blue: paper.blue)
     }
 
     /// True for a screen that has no tab bar under it; Kotlin decides, so both phones agree.

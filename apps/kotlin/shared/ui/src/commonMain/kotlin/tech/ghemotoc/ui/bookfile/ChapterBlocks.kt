@@ -5,8 +5,9 @@
  *
  * It reads the text with the reader's own code, so the file says what the screen says. A picture
  * leaves its description in italics, because the rights of a picture inside a classic aren't always
- * clear (Laura, LEGAL, 26 Dec 2026), and a music or video card is left out.
- * Who calls it: planBookFile().
+ * clear (Laura, LEGAL, 26 Dec 2026), and a music or video card is left out. A file of a writer's own
+ * story has both (S1-E16-41): it hands over a ChapterMedia.
+ * Who calls it: planBookFile(), and StoryFile.kt and PlanEntries.kt in ui/ownfiles.
  * What it calls next: chapterParts(), playParts() and poemParts() in ui/reader/.
  */
 package tech.ghemotoc.ui.bookfile
@@ -23,11 +24,27 @@ import tech.ghemotoc.ui.reader.poemParts
 /** A new line inside words is only a space, as on a web page. */
 private val newLineInWords = Regex("""\s*\n\s*""")
 
-/** A chapter's text as pieces, in reading order, with the footnotes last. */
-internal fun chapterBlocks(chapter: BookChapterSource): List<BookBlock> = ChapterBlockMaker().blocksOf(chapter)
+/**
+ * What a writer's own file puts in place of a chapter's pictures and its music and video cards.
+ *
+ * @property picture makes the piece of a picture from its ID and its description.
+ * @property card makes the line of a card from its ID.
+ */
+internal class ChapterMedia(
+    val picture: (pictureId: String, description: String) -> BookBlock,
+    val card: (cardId: String) -> BookBlock,
+)
+
+/**
+ * A chapter's text as pieces, in reading order, with the footnotes last.
+ *
+ * @param media null for a classic, whose file has neither pictures nor cards.
+ */
+internal fun chapterBlocks(chapter: BookChapterSource, media: ChapterMedia? = null): List<BookBlock> =
+    ChapterBlockMaker(media).blocksOf(chapter)
 
 /** Makes the pieces of one chapter and keeps its footnotes for the end. */
-private class ChapterBlockMaker {
+private class ChapterBlockMaker(private val media: ChapterMedia?) {
     private val notes = mutableMapOf<Int, String>()
 
     fun blocksOf(chapter: BookChapterSource): List<BookBlock> {
@@ -50,8 +67,13 @@ private class ChapterBlockMaker {
         is ChapterPart.Quote -> BookBlock.Quote(part.parts.mapNotNull(::proseBlock))
         is ChapterPart.ItemList -> BookBlock.ItemList(part.firstNumber, part.items.map { it.mapNotNull(::proseBlock) })
         ChapterPart.SceneBreak -> BookBlock.SceneBreak
-        is ChapterPart.Picture -> paragraph(listOf(BookRun(part.description, isItalic = true)))
-        is ChapterPart.Card -> null
+        is ChapterPart.Picture ->
+            if (media == null) {
+                paragraph(listOf(BookRun(part.description, isItalic = true)))
+            } else {
+                media.picture(part.pictureId, part.description)
+            }
+        is ChapterPart.Card -> media?.card?.invoke(part.cardId)
         // The rows of a guide or a recipe: such a classic has no download (mayHaveDownload).
         is LayoutRow -> null
     }

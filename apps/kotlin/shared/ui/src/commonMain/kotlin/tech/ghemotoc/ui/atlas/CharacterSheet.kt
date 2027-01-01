@@ -1,6 +1,6 @@
 /*
  * What a character's sheet holds, for the writer and for readers (S1-E16-28; boards E23 and E37).
- * Who calls it: CharacterPage and SharedCharacterPage.
+ * Who calls it: SharedCharacterPage; CharacterPage for the face; CharacterGroups for the lines.
  * What it calls next: the shared rows and text styles.
  */
 package tech.ghemotoc.ui.atlas
@@ -12,29 +12,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.HintLine
-import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
-import tech.ghemotoc.ui.components.TextField
-import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.centered
-import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.MetaText
-import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.atlas__characters__fields__age_or_born
 import tech.ghemotoc.ui.resources.atlas__characters__fields__also_known_as
@@ -59,11 +49,8 @@ import tech.ghemotoc.ui.resources.atlas__characters__fields__voice
 import tech.ghemotoc.ui.resources.atlas__characters__fields__wants
 import tech.ghemotoc.ui.resources.atlas__characters__groups__inTheStory
 import tech.ghemotoc.ui.resources.atlas__characters__groups__inside
-import tech.ghemotoc.ui.resources.atlas__characters__groups__lookAndVoice
 import tech.ghemotoc.ui.resources.atlas__readers__characters__fromChapter
-import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__noLines
-import tech.ghemotoc.ui.resources.manageChapters__save
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -72,7 +59,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** One line of the sheet. @property field its name in the database. */
 internal class SheetField(val field: String, val name: StringResource)
 
-/** Look and voice, which the app can edit. */
+/** How they look and speak; readers and the writer both know these lines without their names. */
 internal val lookAndVoice = listOf(
     SheetField("appearance", Res.string.atlas__characters__fields__appearance),
     SheetField("distinguishing_marks", Res.string.atlas__characters__fields__distinguishing_marks),
@@ -80,10 +67,10 @@ internal val lookAndVoice = listOf(
 )
 
 /** Shown under the name, so only the join pages name it. */
-private val summaryLine = SheetField(AtlasCharacter.SUMMARY, Res.string.atlas__characters__fields__summary)
+internal val summaryLine = SheetField(AtlasCharacter.SUMMARY, Res.string.atlas__characters__fields__summary)
 
 /** The short facts, each on one row. */
-private val basics = listOf(
+internal val basics = listOf(
     SheetField("also_known_as", Res.string.atlas__characters__fields__also_known_as),
     SheetField("species", Res.string.atlas__characters__fields__species),
     SheetField("pronouns", Res.string.atlas__characters__fields__pronouns),
@@ -93,7 +80,7 @@ private val basics = listOf(
     SheetField("occupation", Res.string.atlas__characters__fields__occupation),
 )
 
-private val inside = listOf(
+internal val inside = listOf(
     SheetField("personality", Res.string.atlas__characters__fields__personality),
     SheetField("wants", Res.string.atlas__characters__fields__wants),
     SheetField("needs", Res.string.atlas__characters__fields__needs),
@@ -102,7 +89,7 @@ private val inside = listOf(
     SheetField("values_and_code", Res.string.atlas__characters__fields__values_and_code),
 )
 
-private val inTheStory = listOf(
+internal val inTheStory = listOf(
     SheetField("backstory", Res.string.atlas__characters__fields__backstory),
     SheetField("arc", Res.string.atlas__characters__fields__arc),
     SheetField("key_lines", Res.string.atlas__characters__fields__key_lines),
@@ -121,7 +108,7 @@ internal fun CharacterHead(character: AtlasCharacter, firstChapter: Int?) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
-        PersonCircle(character.name, character.id, storedColour = null, GhemotocSize.portraitLarge)
+        CharacterFace(character, GhemotocSize.portraitLarge, character.pictureAlt.ifEmpty { null })
         val line = characterLine(character)
         if (line.isNotEmpty()) {
             Text(
@@ -176,33 +163,6 @@ internal fun LazyListScope.moreOfSheet(character: AtlasCharacter) {
                     SheetText(character, fields, hasNames = true)
                 }
             }
-        }
-    }
-}
-
-/** Edits how a character looks and speaks. */
-@Composable
-internal fun LookAndVoiceWindow(character: AtlasCharacter, model: AtlasPageModel<CharacterContent>, onClose: () -> Unit) {
-    val atlas = LocalGhemotocBackend.current.atlas
-    val saving by model.saving.collectAsStateWithLifecycle()
-    var typed by rememberSaveable { mutableStateOf(lookAndVoice.map { character.detail(it.field).orEmpty() }) }
-    val save: () -> Unit = {
-        val lines = lookAndVoice.mapIndexed { place, line -> line.field to typed[place].trim() }.toMap()
-        model.save({ atlas.changeSheet(character.id, lines) }) { onClose() }
-    }
-    WindowPage(
-        stringResource(Res.string.atlas__characters__groups__lookAndVoice),
-        onClose,
-        buttons = { MainButton(stringResource(Res.string.manageChapters__save), save, isResting = saving.isBusy) },
-        problem = failureWords(saving.failure, Res.string.atlas__readers__item__saveFailed),
-    ) {
-        lookAndVoice.forEachIndexed { place, line ->
-            TextField(
-                stringResource(line.name),
-                typed[place],
-                onValueChange = { words -> typed = typed.mapIndexed { index, old -> if (index == place) words else old } },
-                minLines = 2,
-            )
         }
     }
 }

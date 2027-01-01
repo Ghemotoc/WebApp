@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
@@ -39,6 +40,8 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.platform.rememberShareText
+import tech.ghemotoc.ui.quotes.QuoteCardWindow
+import tech.ghemotoc.ui.quotes.QuotedChapter
 import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
@@ -65,6 +68,9 @@ private val TabletWidth = GhemotocFixed.sideMenuFromWidth
 
 /** What is open over the page. */
 private enum class ReaderOverlay { TEXT, LANGUAGES, REPORT }
+
+/** What opens over the page. @property show one of the sheets. @property quote the card with these words. */
+private class ReaderWindows(val show: (ReaderOverlay) -> Unit, val quote: (String) -> Unit)
 
 /**
  * The reader.
@@ -161,12 +167,14 @@ private fun OpenChapter(
     val reader = model.reader
     // Saved by name, because the iPhone keeps only plain values.
     var overlayName by rememberSaveable { mutableStateOf<String?>(null) }
+    var quotedWords by rememberSaveable { mutableStateOf<String?>(null) }
     var footnote by remember { mutableStateOf<TextRun.Footnote?>(null) }
     var reportedPicture by remember { mutableStateOf<ChapterPart.Picture?>(null) }
     val chapter = content.answer
     val text = readerText(content)
     val beside = besidePage(content, text, model, address)
-    val actions = readerActions(content, model, address, onOpen, beside) { overlayName = it.name }
+    val windows = ReaderWindows(show = { overlayName = it.name }, quote = { quotedWords = it })
+    val actions = readerActions(content, model, address, onOpen, beside, windows)
     val reportPicture = pictureReport(content) { reportedPicture = it }
     val textLook = textLook(look.settings, chapter.story.languageCode, { footnote = it }, reportPicture)
 
@@ -197,6 +205,9 @@ private fun OpenChapter(
     }
     footnote?.let { FootnoteSheet(it, textLook, onClose = { footnote = null }) }
     reportedPicture?.let { PictureReportSheet(it, onClose = { reportedPicture = null }) }
+    quotedWords?.let { words ->
+        QuoteCardWindow(chapter.quoted(words, address), LocalGhemotocBackend.current.calls, onClose = { quotedWords = null })
+    }
     val close = { overlayName = null }
     when (overlayName) {
         ReaderOverlay.TEXT.name ->
@@ -207,6 +218,21 @@ private fun OpenChapter(
             ReportSheet(ReportedItem(ReportableType.CHAPTER, chapter.id, reportLabel(chapter)), close)
     }
 }
+
+/** The chapter's page on the website. */
+private val ReaderAddress.onTheWebsite: String get() = "${GhemotocBrand.siteUrl}/s/$storySlug/$chapterCode"
+
+/** These words of the chapter, for the quote card. */
+@Composable
+private fun ChapterAnswer.quoted(words: String, address: ReaderAddress) = QuotedChapter(
+    storySlug = address.storySlug,
+    chapterCode = address.chapterCode,
+    storyTitle = story.title,
+    languageCode = story.languageCode,
+    writer = shownWriter,
+    link = address.onTheWebsite,
+    passage = words,
+)
 
 /** What Report under a picture does; null on the writer's own chapter (CLAUDE.md rule 6). */
 @Composable
@@ -238,7 +264,7 @@ private fun readerActions(
     address: ReaderAddress,
     onOpen: OpenChapterAt,
     beside: BesidePage,
-    onOverlay: (ReaderOverlay) -> Unit,
+    windows: ReaderWindows,
 ): ReaderActions {
     val navigator = LocalAppNavigator.current
     val browser = LocalUriHandler.current
@@ -246,19 +272,19 @@ private fun readerActions(
     val slug = address.storySlug
     return ReaderActions(
         openChapter = { code -> onOpen(slug, code) },
-        openText = { onOverlay(ReaderOverlay.TEXT) },
-        openLanguages = { onOverlay(ReaderOverlay.LANGUAGES) },
+        openText = { windows.show(ReaderOverlay.TEXT) },
+        openLanguages = { windows.show(ReaderOverlay.LANGUAGES) },
         openStory = { navigator.open(AppRoute.Story(slug)) },
-        share = { share("${GhemotocBrand.siteUrl}/s/$slug/${address.chapterCode}") },
+        share = { share(address.onTheWebsite) },
         // Without an account, the website's form takes the report (DSA art. 16: anyone can report).
         report = {
-            if (content.isMember) onOverlay(ReaderOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")
+            if (content.isMember) windows.show(ReaderOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")
         },
         like = model.reader::like,
         comments = model.comments,
         openComments = beside.openComments ?: { navigator.open(AppRoute.ChapterComments(slug, address.chapterCode)) },
         notes = beside.notes.actions,
-        passages = passageActions(content, model, beside.notes.actions),
+        passages = passageActions(content, model, beside.notes.actions, windows.quote),
     )
 }
 

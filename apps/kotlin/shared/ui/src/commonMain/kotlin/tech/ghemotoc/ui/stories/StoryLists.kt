@@ -234,16 +234,19 @@ data class StoryShelfContent(val request: StoryListRequest, val stories: List<St
 
     /**
      * True for a public shelf with fewer than five stories, which doesn't show: one or two covers
-     * look forgotten. A member's own rows always show, because one story there is true and useful.
+     * look forgotten. Several Bibles or anthems count as one. A member's own rows always show, because one story there is true and useful.
      */
     val isTooSmall: Boolean
-        get() = isPublic && stories.size < SHELF_MINIMUM
+        get() = isPublic && oneOfAKind(stories).size < SHELF_MINIMUM
 
     /** A list for everyone in the reader's languages; a genre's or a tag's page has a row of its own. */
     private val isPublic: Boolean
         get() = request.kind.followsReadingLanguages && request.kind != StoryListKind.Picked && request.key == null
 }
 
-/** The shelf at the start of [list]. */
-fun shelfOf(request: StoryListRequest, list: StoryListAnswer): StoryShelfContent =
-    StoryShelfContent(request, list.stories.take(SHELF_SIZE), list.total)
+/** The shelf at the start of [list]; Completed shows at most one Bible and one anthem (S1-E11-85). */
+fun shelfOf(request: StoryListRequest, list: StoryListAnswer): StoryShelfContent {
+    val stories = list.stories.take(SHELF_SIZE)
+    val shown = if (request.kind == StoryListKind.Completed) oneOfAKind(stories) else stories
+    return StoryShelfContent(request, shown, list.total)
+}

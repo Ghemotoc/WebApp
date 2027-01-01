@@ -29,6 +29,22 @@ class SitePathTest {
     }
 
     @Test
+    fun `the settings of a story open in the app`() {
+        assertEquals(AppRoute.StorySettings("salt"), routeForSitePath("/write/s/salt/settings"))
+    }
+
+    @Test
+    fun `the languages of a story open in the app`() {
+        assertEquals(AppRoute.StoryLanguages("salt"), routeForSitePath("/write/s/salt/languages"))
+    }
+
+    @Test
+    fun `story stats open in the app, for every story or for one`() {
+        assertEquals(AppRoute.StoryStats(), routeForSitePath("/write/stats"))
+        assertEquals(AppRoute.StoryStats("salt"), routeForSitePath("/write/stats/salt"))
+    }
+
+    @Test
     fun `a page the app doesn't have opens on the website`() {
         assertNull(routeForSitePath("/settings#teacher-badge"))
         assertNull(routeForSitePath("/spaces/class-7b/settings"))
@@ -57,6 +73,7 @@ class SitePathTest {
     fun `forums, threads and spaces open in the app`() {
         assertEquals(AppRoute.Together, routeForSitePath("/forums"))
         assertEquals(AppRoute.Forum("writing-help"), routeForSitePath("/forums/writing-help"))
+        assertEquals(AppRoute.Series("under-slanic"), routeForSitePath("/series/under-slanic"))
         assertEquals(AppRoute.Thread(12), routeForSitePath("/forums/writing-help/12"))
         assertEquals(AppRoute.Thread(12, post = 30), routeForSitePath("/forums/writing-help/12?post=30"))
         assertEquals(AppRoute.Spaces, routeForSitePath("/spaces"))

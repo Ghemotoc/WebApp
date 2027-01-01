@@ -34,6 +34,11 @@ import tech.ghemotoc.ui.stories.StoryListRepository
 
 private const val WRITERS = """{"total":1,"writers":[{"handle":"saltminer","display_name":"saltminer","bio":null,"story_count":3}]}"""
 
+private const val TOGETHER = """{"total":2,"results":[
+    {"kind":"thread","thread_number":31,"thread_title":"Salt mines","post_number":1},
+    {"kind":"post","thread_number":31,"thread_title":"Salt mines","post_number":1,"snippet":"salt"}
+]}"""
+
 private const val MOODS = """[
     {"slug":"scary","name_en":"Scary","name_ro":"Înfricoșător","position":3},
     {"slug":"sad","name_en":"Sad","name_ro":"Trist","position":2,"names":{"sv":"Sorglig"}}
@@ -65,6 +70,8 @@ class SearchLoaderTest {
     private val database = FakeListDatabase { question ->
         when (question.about) {
             "search_writers" -> WRITERS
+            "search_forum_posts" -> TOGETHER
+            "search_spaces" -> """{"spaces":[],"total":0}"""
             "search_suggestion" -> "\"salt mine\""
             else -> if (question["list_key"] == "slat mine") listJson() else listJson("salt", "wind")
         }
@@ -77,7 +84,7 @@ class SearchLoaderTest {
         scope,
         signIn,
         StoryListRepository(database, "en"),
-        SearchRepository(database),
+        SearchRepository(database, "en"),
         FilterChoicesLoader(scope, MoodsRepository(moods), choicesDatabase),
         RecentSearches(FakeNotes()),
     )
@@ -129,6 +136,31 @@ class SearchLoaderTest {
         loader.openTab(SearchTab.Writers)
         assertEquals(1, database.questions.count { it.name == "search_writers" })
         assertEquals("saltminer", (loader.foundWriters.state.value as ScreenState.Ready).value.items.single().handle)
+    }
+
+    @Test
+    fun `threads, posts and spaces are looked for when their tab opens, once a search`() {
+        loader.submit("salt")
+        listOf(SearchTab.Together, SearchTab.Spaces, SearchTab.Together).forEach(loader::openTab)
+        val asked = database.questions.map { it.name }.filter { it == "search_forum_posts" || it == "search_spaces" }
+        assertEquals(listOf("search_forum_posts", "search_spaces"), asked)
+        val found = (loader.foundTogether.state.value as ScreenState.Ready).value.items
+        assertEquals(listOf(true, false), found.map { it.isThread }, "A thread and its first post are two results")
+        loader.submit("wind")
+        assertEquals(ScreenState.Loading, loader.foundTogether.state.value)
+    }
+
+    @Test
+    fun `Try again asks for the open tab only`() {
+        loader.submit("salt")
+        val before = database.answer
+        database.answer = { null }
+        loader.openTab(SearchTab.Spaces)
+        assertEquals(ScreenState.Problem(DataProblem.Offline), loader.foundSpaces.state.value)
+        database.answer = before
+        loader.tryAgain()
+        assertEquals("search_spaces", database.questions.last().name)
+        assertEquals(0, (loader.foundSpaces.state.value as ScreenState.Ready).value.total)
     }
 
     @Test

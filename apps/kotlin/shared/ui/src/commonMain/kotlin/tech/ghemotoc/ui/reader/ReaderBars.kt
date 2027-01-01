@@ -95,7 +95,7 @@ private const val TEXT_SIGN = "Aa"
 @Composable
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions, hasOwnHead: Boolean = false) {
     val title = if (hasOwnHead) placeInBook(chapter) else titleOf(chapter)
-    ScreenTopBar(title, titleLanguage = chapter.story.languageCode, background = pageColour) {
+    ScreenTopBar(title, titleLanguage = chapter.story.languageCode, background = pageColour, titleStyle = GhemotocText.label) {
         TextSettingsButton(actions.openText)
         ReaderMenu(chapter, actions)
     }
@@ -109,7 +109,7 @@ internal fun TextSettingsButton(onOpen: () -> Unit) {
         Text(
             TEXT_SIGN,
             Modifier.clearAndSetSemantics { },
-            style = GhemotocText.label,
+            style = GhemotocText.titleBar,
             color = GhemotocTokens.colors.onCard,
         )
     }

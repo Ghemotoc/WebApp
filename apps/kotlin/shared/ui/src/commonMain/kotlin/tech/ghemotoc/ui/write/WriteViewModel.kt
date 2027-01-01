@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import tech.ghemotoc.data.ChapterChange
 import tech.ghemotoc.data.ChapterChangeAnswer
 import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.DeletedStory
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.MyChapter
 import tech.ghemotoc.data.MyStory
@@ -29,8 +30,9 @@ import tech.ghemotoc.ui.library.LibraryPageLoader
  *
  * @property off why this account can't write now, or null when it can.
  * @property stories the member's stories, the one worked on last first.
+ * @property deleted the stories that can still come back.
  */
-data class WriteContent(val off: WritingOff?, val stories: List<MyStory>) {
+data class WriteContent(val off: WritingOff?, val stories: List<MyStory>, val deleted: List<DeletedStory> = emptyList()) {
     /** The draft to go on with: the newest one of any story, or null when nothing is being drafted. */
     val lastDraft: Pair<MyStory, MyChapter>?
         get() = stories.mapNotNull { story -> story.latestDraft?.let { story to it } }.maxByOrNull { it.second.editedAt.orEmpty() }
@@ -76,6 +78,7 @@ class WriteViewModel(private val backend: GhemotocBackend) : ViewModel() {
     init {
         // A chapter saves for a moment after its screen closed, so the lists wait for that answer.
         viewModelScope.launch { backend.writingDesk.closedChapters.drop(1).collect { loader.reloadAfterChange() } }
+        viewModelScope.launch { backend.ownStories.changes.drop(1).collect { loader.reloadAfterChange() } }
     }
 
     /** Adds an empty chapter after the last one of [storySlug]. */
@@ -119,11 +122,11 @@ class WriteViewModel(private val backend: GhemotocBackend) : ViewModel() {
     /** The stories and the reason, side by side. */
     private suspend fun load(): DataResult<WriteContent> = coroutineScope {
         val off = async { backend.writeAccess.reason() }
-        when (val stories = backend.writing.stories()) {
-            is DataResult.Success -> DataResult.Success(WriteContent(off.await(), stories.value))
+        when (val writing = backend.writing.everything()) {
+            is DataResult.Success -> DataResult.Success(WriteContent(off.await(), writing.value.stories, writing.value.deleted))
             is DataResult.Failure -> {
                 off.cancel()
-                stories
+                writing
             }
         }
     }

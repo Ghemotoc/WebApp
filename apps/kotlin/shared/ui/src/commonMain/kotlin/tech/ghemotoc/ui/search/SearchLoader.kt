@@ -18,6 +18,8 @@ import kotlinx.coroutines.launch
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.forums.FoundPostAnswer
+import tech.ghemotoc.ui.spaces.SpaceAnswer
 import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.state.PagedLoader
 import tech.ghemotoc.ui.stories.FilterChoices
@@ -36,8 +38,8 @@ const val LONGEST_TERM = 200
 /** A tag is typed the way it is written on a story: "#set in romania". */
 private const val TAG_SIGN = '#'
 
-/** The results' tabs. Forums join them once the app has forums. */
-enum class SearchTab { Stories, Writers }
+/** The results' tabs, in the website's order. */
+enum class SearchTab { Stories, Writers, Together, Spaces }
 
 /** One search. @property words what to look for. @property isTag stories with that tag only. */
 data class Searched(val words: String, val isTag: Boolean) {
@@ -88,6 +90,16 @@ class SearchLoader(
         search.writers(words, offset)
     }
 
+    /** The threads and posts found, asked for like the writers. */
+    val foundTogether = PagedLoader<String, FoundPostAnswer>(scope, signInState, idOf = { it.id }) { words, _, offset ->
+        search.together(words, offset)
+    }
+
+    /** The spaces found, asked for like the writers. */
+    val foundSpaces = PagedLoader<String, SpaceAnswer>(scope, signInState, idOf = { it.id }) { words, _, offset ->
+        search.spaces(words, offset)
+    }
+
     init {
         scope.launch {
             // The newest search wins: a hint for the one before is dropped.
@@ -108,7 +120,7 @@ class SearchLoader(
         recent.add(wanted.asTyped)
         currentTab.value = SearchTab.Stories
         currentSearch.value = wanted
-        foundWriters.show(null)
+        forgetOtherTabs()
         foundStories.show(
             StoryListRequest(if (wanted.isTag) StoryListKind.Tag else StoryListKind.Search, key = wanted.words),
         )
@@ -116,17 +128,39 @@ class SearchLoader(
         return true
     }
 
-    /** Opens a tab; the writers are looked for the first time. */
+    /** Opens a tab; what it lists is looked for the first time. */
     fun openTab(tab: SearchTab) {
         currentTab.value = tab
-        if (tab == SearchTab.Writers) foundWriters.show(currentSearch.value?.words)
+        val words = currentSearch.value?.words
+        when (tab) {
+            SearchTab.Stories -> Unit
+            SearchTab.Writers -> foundWriters.show(words)
+            SearchTab.Together -> foundTogether.show(words)
+            SearchTab.Spaces -> foundSpaces.show(words)
+        }
     }
+
+    /** Asks again for the open tab's list. */
+    fun tryAgain() = openList().tryAgain()
+
+    /** Asks for the next rows of the open tab's list. */
+    fun loadMore() = openList().loadMore()
+
+    private fun openList(): PagedLoader<*, *> = when (currentTab.value) {
+        SearchTab.Stories -> foundStories
+        SearchTab.Writers -> foundWriters
+        SearchTab.Together -> foundTogether
+        SearchTab.Spaces -> foundSpaces
+    }
+
+    /** The other tabs wait until they are opened for the new search. */
+    private fun forgetOtherTabs() = listOf(foundWriters, foundTogether, foundSpaces).forEach { it.show(null) }
 
     /** Back to the first page. */
     fun clear() {
         currentSearch.value = null
         foundStories.show(null)
-        foundWriters.show(null)
+        forgetOtherTabs()
     }
 }
 

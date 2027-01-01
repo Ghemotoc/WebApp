@@ -2,7 +2,7 @@
  * Tests for the app text generator (APPS-2b): how locale files become Compose resources and the
  * iPhone shell's string catalog, and that staff texts never reach an app (Robert, 1 Dec 2026).
  */
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -13,6 +13,7 @@ import {
   eachLanguageTexts,
   escapeResourceText,
   flattenGroup,
+  iosPermissionCatalog,
   iosStringCatalog,
   placeholderOrder,
   positionalPlaceholders,
@@ -121,6 +122,14 @@ describe('app texts', () => {
     const catalog = JSON.parse(files.get(iosStringCatalog) ?? '{}');
     expect(catalog.sourceLanguage).toBe('en');
     expect(catalog.strings['common:nav.home'].localizations.en.stringUnit.value).toBe('Home');
+  });
+
+  it('gives iOS the reason for saving a picture in each language, the same as in Info.plist (S1-E16-39)', () => {
+    const catalog = JSON.parse(buildAppTextFiles(root).get(iosPermissionCatalog) ?? '{}');
+    const sentences = catalog.strings.NSPhotoLibraryAddUsageDescription.localizations;
+    expect(Object.keys(sentences)).toHaveLength(10);
+    const infoList = readFileSync(join(root, 'apps/kotlin/iosApp/iosApp/Info.plist'), 'utf8');
+    expect(infoList).toContain(`<string>${sentences.en.stringUnit.value}</string>`);
   });
 
   it('gives every app the words of a certificate in Romanian and in English (S1-E16-25)', () => {

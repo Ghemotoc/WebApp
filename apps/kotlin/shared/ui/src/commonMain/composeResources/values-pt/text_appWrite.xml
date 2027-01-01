@@ -60,4 +60,40 @@
     <string name="appWrite__row__moveLater">Mover para depois</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Oculto dos leitores na hora. Excluído definitivamente depois de 30 dias. Até lá, você pode restaurar em %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Os capítulos sem tradução abrem no idioma original.</string>
+    <string name="appWrite__languages__emptyParagraphs">Os parágrafos vazios mostram o original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Tradução do parágrafo %1$s de %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Tirar %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Você pode restaurar em até 30 dias, em Excluídas recentemente, na página Escrever.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s de %2$s capítulo</item>
+        <item quantity="few">%1$s de %2$s capítulos</item>
+        <item quantity="many">%1$s de %2$s capítulos</item>
+        <item quantity="other">%1$s de %2$s capítulos</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s de %2$s parágrafo</item>
+        <item quantity="few">%1$s de %2$s parágrafos</item>
+        <item quantity="many">%1$s de %2$s parágrafos</item>
+        <item quantity="other">%1$s de %2$s parágrafos</item>
+    </plurals>
+    <string name="appWrite__restore">Restaurar</string>
+    <string name="appWrite__format__stanza">Estrofe</string>
+    <string name="appWrite__format__footnoteHint">Até 600 caracteres. Aparece no fim do capítulo.</string>
+    <string name="appWrite__picture__people">Qualquer imagem sem uma pessoa real.</string>
+    <string name="appWrite__picture__offline">Sem conexão. A imagem e o texto alternativo ficam aqui.</string>
+    <string name="appWrite__layoutHint__prose">Parágrafos, como em uma história.</string>
+    <string name="appWrite__layoutHint__play">Atos e cenas, nomes de personagens, falas e rubricas.</string>
+    <string name="appWrite__layoutHint__poem">Enter para um novo verso, duas vezes para uma nova estrofe. Os espaços no começo ficam como foram escritos.</string>
+    <string name="appWrite__layoutHint__recipe">Porções, tempos, ingredientes e passos, cada um no seu quadro. Os leitores podem ajustar as quantidades.</string>
+    <string name="appWrite__layoutHint__how_to">Materiais, ferramentas, notas de segurança e passos.</string>
+    <string name="appWrite__fields__containsAndDiet">Alérgenos e dieta</string>
+    <string name="appWrite__fields__addAnother">Adicionar outro</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Escreva um número, por exemplo 2, 1,5 ou 1 1/2.</string>
 </resources>

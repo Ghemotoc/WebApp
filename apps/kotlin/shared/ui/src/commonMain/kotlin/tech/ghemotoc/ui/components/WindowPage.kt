@@ -67,7 +67,6 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-import tech.ghemotoc.ui.theme.WithTextLimit
 
 /**
  * The window over the page that opened it.
@@ -82,6 +81,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param mustAnswer true for a question in front of a page that is closed: there is no cross and a
  *   tap outside does nothing. Swiping it down and Back still call [onClose], which leaves the page.
  * @param darkensPage false when the reader looks at the page while choosing, as in the text window.
+ * @param closesOnTapOutside false while a tap beside the window would lose work.
  * @param contentKey the step on screen, so that the next one starts at its top.
  * @param content what it holds; it scrolls when it is taller than the screen.
  */
@@ -96,10 +96,12 @@ fun WindowPage(
     problem: String? = null,
     mustAnswer: Boolean = false,
     darkensPage: Boolean = true,
+    closesOnTapOutside: Boolean = true,
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val isPhone = !hasSideMenu(windowSize())
+    // Beside a fold each side is as narrow as a phone, but a sheet would lie across both.
+    val isPhone = !hasSideMenu(windowSize()) && LocalWindowsStart.current == null
     ModalBottomSheet(
         onDismissRequest = onClose,
         // Open or closed, never half: the button must stay above the keyboard.
@@ -118,20 +120,19 @@ fun WindowPage(
             darkensPage -> BottomSheetDefaults.ScrimColor
             else -> BottomSheetDefaults.ScrimColor.copy(alpha = FAINT_SCRIM)
         },
-        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer && closesOnTapOutside),
     ) {
-        // A window is outside the page's theme on some phones, so the limit on large text is set again.
         val lastPart: (@Composable () -> Unit)? = when {
             buttons != null -> ({ WindowFoot(buttons, problem) })
             foot != null -> ({ Box(Modifier.padding(top = GhemotocSpace.medium)) { foot() } })
             else -> null
         }
-        WithTextLimit {
+        InWindow {
             val close = onClose.takeUnless { mustAnswer }
             if (isPhone) {
                 WindowBox(hasShadow = mustAnswer) { WindowContent(title, close, onBack, lastPart, contentKey, content) }
             } else {
-                MiddleWindow(hasShadow = mustAnswer, onTapOutside = close) {
+                MiddleWindow(hasShadow = mustAnswer, onTapOutside = close.takeIf { closesOnTapOutside }) {
                     MiddleContent(title, close, onBack, lastPart, contentKey, content)
                 }
             }
@@ -200,7 +201,7 @@ private fun MiddleWindow(hasShadow: Boolean, onTapOutside: (() -> Unit)?, conten
             .fillMaxSize()
             // Not a button to a screen reader: the window's own cross is.
             .pointerInput(Unit) { detectTapGestures { currentTap?.invoke() } }
-            .padding(start = LocalSideMenu.current.width)
+            .padding(start = LocalWindowsStart.current ?: LocalSideMenu.current.width)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(GhemotocSpace.section),
         contentAlignment = Alignment.Center,
@@ -309,7 +310,7 @@ private fun CloseButton(onClose: () -> Unit) =
 /** The words of a question or an answer, in the middle of the window. */
 @Composable
 fun WindowText(text: String, modifier: Modifier = Modifier) {
-    Text(
+    FactsText(
         text,
         modifier.fillMaxWidth(),
         style = GhemotocText.body.centered(),

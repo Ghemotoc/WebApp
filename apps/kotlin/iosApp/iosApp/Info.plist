@@ -12,6 +12,8 @@
   member back (S1-E16-21). It carries no secret: the app only asks the database how the check went.
   LSApplicationQueriesSchemes: "message" lets the app ask whether Apple's Mail is there, for "Open the
   email app" (S1-E16-21).
+  NSPhotoLibraryAddUsageDescription: iOS shows it before a quote card is saved to Photos (S1-E16-39).
+  Without it iOS stops the app. InfoPlist.xcstrings has the other languages (npm run apps:texts).
   UILaunchScreen: the launch screen is the generated page colour (white by day, black at night,
   APPS-2c), so the app opens without a white flash in dark mode before the first screen draws.
 -->
@@ -55,6 +57,8 @@
 	<array>
 		<string>message</string>
 	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>A quote card is saved to Photos when you choose Save Image.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">Probier es aus</string>
     <string name="appGuides__hubOnWebsite">Der Schreib-Hub ist auf der Website.</string>
+    <string name="appGuides__showSample">So habe ich es gemacht</string>
+    <string name="appGuides__slip">Patzer</string>
 </resources>

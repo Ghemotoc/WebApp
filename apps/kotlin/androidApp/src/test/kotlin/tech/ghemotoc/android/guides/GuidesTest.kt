@@ -78,7 +78,7 @@ class GuidesTest {
 
     @Test
     fun `the text is the intro, then each step, with the example under the first`() {
-        val text = guideText(content("start").copy(intro = "One.\n\nTwo.", steps = listOf(GuideStep("A", "B"), GuideStep("C", "D"))))
+        val text = guideText(content("start").copy(intro = "One.\n\nTwo.", steps = listOf(GuideStep("A", "B"), GuideStep("C", "D"))), slip = "Slip")
         assertEquals(6, text.parts.size)
         assertIs<ChapterPart.Heading>(text.parts[2])
         assertEquals(3, text.exampleAfter)
@@ -86,7 +86,7 @@ class GuidesTest {
 
     @Test
     fun `the app's name is filled in and the website's own links get their site`() {
-        val text = guideText(content("start").copy(intro = "On {{productName}}, [read it](/s/salt)."))
+        val text = guideText(content("start").copy(intro = "On {{productName}}, [read it](/s/salt)."), slip = "Slip")
         val runs = assertIs<ChapterPart.Paragraph>(text.parts.first()).runs.filterIsInstance<TextRun.Words>()
         assertEquals("On ${GhemotocBrand.productName}, read it.", runs.joinToString("") { it.text })
         assertEquals("${GhemotocBrand.siteUrl}/s/salt", runs.first { it.link != null }.link)

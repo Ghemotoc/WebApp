@@ -6,7 +6,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import cases from '../../../../contracts/rule-cases/recipe-amounts.json';
-import { clampServings, formatQuantity, scaleQuantity, timeParts } from '@/lib/recipe-amounts';
+import { parseMinutes } from '@/features/writing/lib/recipeDraft';
+import {
+  clampServings,
+  formatQuantity,
+  parseQuantity,
+  scaleQuantity,
+  timeParts,
+} from '@/lib/recipe-amounts';
 import { ingredientAmountText } from './recipeReading';
 
 describe('the shared recipe amount cases', () => {
@@ -40,5 +47,13 @@ describe('the shared recipe amount cases', () => {
   it.each(cases.timeParts)('splits $minutes minutes', (testCase) => {
     const { days, hours, rest } = testCase;
     expect(timeParts(testCase.minutes)).toEqual({ days, hours, minutes: rest });
+  });
+
+  it.each(cases.parseQuantity)('reads the amount "$typed" as $expected', (testCase) => {
+    expect(parseQuantity(testCase.typed) ?? null).toBe(testCase.expected);
+  });
+
+  it.each(cases.parseMinutes)('reads the time "$typed" as $expected', (testCase) => {
+    expect(parseMinutes(testCase.typed) ?? null).toBe(testCase.expected);
   });
 });

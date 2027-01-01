@@ -108,7 +108,7 @@ internal fun PublishWindow(place: ChapterPlace, page: PublishingPage, actions: P
 @Composable
 private fun windowName(place: ChapterPlace, stage: ChapterStage?): String {
     val isWaiting = stage != ChapterStage.Published && stage != ChapterStage.Scheduled
-    val isPlainChapter = place.kind == PLAIN_CHAPTER && place.layout != POEM_LAYOUT
+    val isPlainChapter = place.kind == PLAIN_CHAPTER && place.layout != WritingLayout.Poem.code
     if (isWaiting && isPlainChapter) return stringResource(Res.string.editor__publish__headingNumbered, place.number)
     return placeNameOf(place)
 }

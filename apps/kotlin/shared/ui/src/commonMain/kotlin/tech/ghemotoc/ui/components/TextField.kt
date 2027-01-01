@@ -109,8 +109,8 @@ fun ProblemLine(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** A short help line. */
+/** A short help line, or a line of facts. */
 @Composable
 fun HintLine(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+    FactsText(text, modifier, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }

@@ -20,26 +20,29 @@ data class ForumPerson(val handle: String, @SerialName("display_name") val displ
     val shownName: String get() = coverWriterName(handle, displayName ?: handle)
 }
 
-/** One forum of the list. @property parentSlug the category or forum it stands in, or null for a category. */
+/**
+ * One forum of the list.
+ *
+ * @property newCount how many of its threads hold something new for the member.
+ * @property parentSlug the category or forum it stands in, or null for a category.
+ */
 data class ForumRow(
     val slug: String,
     val name: String,
     val description: String,
     val level: Int,
     val threadCount: Int,
-    val hasNew: Boolean,
+    val newCount: Int,
     val parentSlug: String?,
 ) {
     /** True for a category: it groups forums and holds no threads. */
     val isCategory: Boolean get() = level == 0
 }
 
-/** A thread with posts the member hasn't read. @property forumName null for a space's own threads. */
+/** A thread the member follows. @property firstUnreadPost null when they have read it all. */
 @Serializable
-data class NewThreadAnswer(
+data class FollowedThreadAnswer(
     val title: String,
-    @SerialName("forum_slug") val forumSlug: String,
-    @SerialName("forum_name") val forumName: String? = null,
     val number: Long,
     @SerialName("first_unread_post") val firstUnreadPost: Int? = null,
     @SerialName("new_count") val newCount: Int = 0,
@@ -174,6 +177,9 @@ data class FoundPostAnswer(
 ) {
     /** True for a thread whose title matches; false for one post. */
     val isThread: Boolean get() = kind == "thread"
+
+    /** Tells two results of one search apart. */
+    val id: String get() = "$threadNumber-$postNumber-$kind"
 }
 
 /** A page of what a search found. @property total null past the last page. */
@@ -195,24 +201,24 @@ data class SentReply(@SerialName("post_number") val number: Int)
  * The forums in reading order: each category, the forums in it and their subforums, by the place
  * staff gave them.
  */
-fun forumsInOrder(rows: List<ForumIndexRpc.Row>): List<ForumRow> {
+fun forumsInOrder(rows: List<ForumIndexRpc.Row>, newCounts: Map<String, Int> = emptyMap()): List<ForumRow> {
     val byParent = rows.filter { it.slug != null && it.name != null }.groupBy { it.parentId }
     // Pinned categories come first, then the ones staff put first.
     val order = compareBy<ForumIndexRpc.Row>({ it.isPinned != true }, { it.position ?: 0.0 }, { it.slug })
     fun under(parentId: String?, parentSlug: String?, level: Int): List<ForumRow> =
         byParent[parentId].orEmpty().sortedWith(order).flatMap { row ->
-            listOf(row.toForumRow(parentSlug, level)) + under(row.id, row.slug, level + 1)
+            listOf(row.toForumRow(parentSlug, level, newCounts)) + under(row.id, row.slug, level + 1)
         }
     return under(parentId = null, parentSlug = null, level = 0)
 }
 
 /** The row as the screens use it. */
-private fun ForumIndexRpc.Row.toForumRow(parentSlug: String?, level: Int) = ForumRow(
+private fun ForumIndexRpc.Row.toForumRow(parentSlug: String?, level: Int, newCounts: Map<String, Int>) = ForumRow(
     slug = slug.orEmpty(),
     name = name.orEmpty(),
     description = description.orEmpty(),
     level = level,
     threadCount = threadCount?.toInt() ?: 0,
-    hasNew = hasUnread == true,
+    newCount = newCounts[slug] ?: 0,
     parentSlug = parentSlug,
 )

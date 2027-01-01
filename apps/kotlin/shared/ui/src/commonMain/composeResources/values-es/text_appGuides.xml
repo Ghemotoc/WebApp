@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">Pruébalo</string>
     <string name="appGuides__hubOnWebsite">El Rincón de escritura está en el sitio web.</string>
+    <string name="appGuides__showSample">Ver cómo lo hice</string>
+    <string name="appGuides__slip">Desliz</string>
 </resources>

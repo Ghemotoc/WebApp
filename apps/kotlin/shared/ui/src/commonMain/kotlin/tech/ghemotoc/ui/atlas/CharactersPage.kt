@@ -5,7 +5,6 @@
  */
 package tech.ghemotoc.ui.atlas
 
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,6 +23,7 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickRow
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.pageRows
@@ -31,7 +31,6 @@ import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
-import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.atlas__characters__createFailed
 import tech.ghemotoc.ui.resources.atlas__characters__details__addConfirm
@@ -75,7 +74,8 @@ internal fun CharactersPage(storySlug: String, modifier: Modifier) {
 @Composable
 private fun CharacterRow(character: AtlasCharacter, storySlug: String) {
     val navigator = LocalAppNavigator.current
-    PersonLine(character, characterLine(character)) { navigator.open(AppRoute.Atlas(storySlug, AtlasPage.Character, character.id)) }
+    val route = AppRoute.Atlas(storySlug, AtlasPage.Character, character.id)
+    RowTo(route) { PersonLine(character, characterLine(character)) { navigator.open(route) } }
 }
 
 /** A character in any list, for the writer and for readers. */
@@ -86,7 +86,7 @@ internal fun PersonLine(character: AtlasCharacter, line: String, onOpen: () -> U
         line.ifEmpty { null },
         titleLook(),
         onOpen,
-        before = { PersonCircle(character.name, character.id, storedColour = null, GhemotocSize.portraitRow) },
+        before = { CharacterFace(character, GhemotocSize.portraitRow) },
     )
 }
 

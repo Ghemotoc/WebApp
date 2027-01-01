@@ -10,6 +10,7 @@
  */
 package tech.ghemotoc.ui.settings
 
+import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +28,6 @@ import tech.ghemotoc.ui.library.LibraryPageLoader
 import tech.ghemotoc.ui.signin.CODE_LENGTH
 import tech.ghemotoc.ui.signin.codeLifetime
 import tech.ghemotoc.ui.signin.waitBetweenEmails
-import kotlin.time.Instant
 
 /** The step the page shows. */
 enum class DeleteAccountStep { Password, Code, Username }

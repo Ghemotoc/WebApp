@@ -9,13 +9,13 @@ package tech.ghemotoc.ui.story
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickLink
@@ -67,7 +67,7 @@ private fun EditionLine(story: StoryPageAnswer) {
     val translator = edition.translatorName?.let { stringResource(Res.string.editions__translatedBy, it) }
     val line = metaLine(count, translator)
     if (line.isEmpty()) return
-    Text(
+    FactsText(
         line,
         Modifier.padding(top = GhemotocSpace.small),
         style = GhemotocText.meta,

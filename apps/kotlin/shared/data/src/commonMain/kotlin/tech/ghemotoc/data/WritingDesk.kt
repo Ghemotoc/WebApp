@@ -31,6 +31,8 @@ class WritingDesk internal constructor(
     private val kept: KeptDrafts,
     private val session: SessionRepository,
     private val publishing: PublishingRepository,
+    private val history: ChapterHistoryRepository,
+    private val calls: DatabaseCalls,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
 ) {
     private val savers = MutableStateFlow<Map<String, ChapterSaver>>(emptyMap())
@@ -53,7 +55,7 @@ class WritingDesk internal constructor(
     fun open(code: String): ChapterSaver {
         val known = savers.value[code]
         if (known != null && known.join()) return known
-        val made = ChapterSaver(code, account, repository, kept)
+        val made = ChapterSaver(code, account, repository, kept, history)
         made.join()
         waitingForWriter.update { it - code }
         savers.update { it + (code to made) }
@@ -69,6 +71,9 @@ class WritingDesk internal constructor(
 
     /** Publishes the chapter that [saver] writes (S1-E16-14). */
     fun publisher(saver: ChapterSaver): ChapterPublisher = ChapterPublisher(saver.code, saver, publishing)
+
+    /** Changes the layout, the kind and the like of the chapter that [saver] writes (S1-E16-43). */
+    fun shaper(saver: ChapterSaver): ChapterShaper = ChapterShaper(saver, repository, calls)
 
     /** The screen of [saver] closed; what was typed last is still saved. */
     fun leave(saver: ChapterSaver) = saver.leave()
