@@ -135,7 +135,7 @@ function WideHeader() {
       endSlot={
         <>
           <HeaderSearch look="icon" />
-          {/* The language by name, or its code under 1,200 px (A02). */}
+          {/* The language by name, or its code under 1,320 px (A02). */}
           <LanguageMenu placement="bar" />
           {/* Drawn once the session is known, so a member never sees them flash (GETIN-1). */}
           {isKnown && <VisitorBarLinks />}
