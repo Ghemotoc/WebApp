@@ -41,6 +41,12 @@ FILES = {
     "wsnotesc": {i: {"keep": SIGNED} for i in [
         "ru-dec-f0534f7366", "es-dec-viajes-del-chino-dagar-li-kao", "ru-dec-11972b401c", "ru-dec-c91d44494f",
         "fr-dec-graine-errante", "ro-dec-noaptea-de-noiembrie", "es-dec-vanka"]},
+    "wsnotesd": {
+        "ro-dec-romanii-supt-mihai-voievod-viteazul-libertatea-nationala": {"keep": "all"},
+        "ro-dec-romanii-supt-mihai-voievod-viteazul-servagiu": {"keep": "all", "page": R + "refetch/ro.wikisource.org__135672.json"},
+        "ro-dec-romanii-supt-mihai-voievod-viteazul-unitatea-nationala": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130330.json"},
+        "ro-dec-romanii-supt-mihai-voievod-viteazul-mirislau": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130331.json"},
+    },
 }
 
 
