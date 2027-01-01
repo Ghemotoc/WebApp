@@ -9,10 +9,10 @@
  * the danger ink and keeps its word, so colour is never the only sign (DoD; user story 5.3).
  * An item can be for phones only (Earlier and Later on the Chapters page sit in More under 600
  * px); it is hidden from 600 px, and the arrow keys skip what is hidden.
- * Who uses it: ChapterRowActions. What it calls: the actions it is given, and menuKeyboard for the
+ * Who uses it: ChapterRowActions and the import's ReviewRow. What it calls: the actions it is given, and menuKeyboard for the
  * keys and the open state it shares with MenuButton.
  */
-import { useId, useRef, type RefObject } from 'react';
+import { useId, useRef, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -24,6 +24,8 @@ import { moveMenuFocus, useMenuState } from './menuKeyboard';
 export interface MoreMenuItem {
   key: string;
   label: string;
+  /** A small icon before the words (the import's review, S1-E3-31). */
+  icon?: ReactNode;
   /** What a press does; left out for a link. */
   onSelect?: () => void;
   /** Where a link goes; left out for a button. */
@@ -48,7 +50,7 @@ export interface MoreMenuProps {
 /** The classes every item shares; a danger item swaps the ink. */
 function itemClassName(item: MoreMenuItem) {
   return cn(
-    'flex min-h-11 w-full items-center rounded-field px-3 text-left type-body no-underline hover:bg-tint',
+    'flex min-h-11 w-full items-center gap-3 rounded-field px-3 text-left type-body no-underline hover:bg-tint',
     item.isDanger === true ? 'text-destructive' : 'text-ink-heading',
     item.onlyOnPhones === true && 'sm:hidden',
   );
@@ -65,6 +67,7 @@ function MenuEntry({ item, onDone }: { item: MoreMenuItem; onDone: () => void })
         className={itemClassName(item)}
         onClick={onDone}
       >
+        {item.icon}
         {item.label}
       </Link>
     );
@@ -80,6 +83,7 @@ function MenuEntry({ item, onDone }: { item: MoreMenuItem; onDone: () => void })
         item.onSelect?.();
       }}
     >
+      {item.icon}
       {item.label}
     </button>
   );

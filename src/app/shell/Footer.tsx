@@ -14,7 +14,10 @@
  * - then one row of six: the words for search engines in a wider first column (the page's own
  *   summary, FOOTER-SEO-1, or on a story's pages the story statement, CALM-9s; PageFooter picks
  *   them; the site's short line when none is given), beside Read, Write, Together, the
- *   site's name and Legal (footerColumns in src/app/navigation.ts; five columns since S1-E11-100). Never a band of its own. Under the words, the
+ *   site's name and Legal (footerColumns in src/app/navigation.ts; five columns since S1-E11-100). Never a band of its own. Under the words, one
+ *   line says what the site does with AI, on every page (S1-E11-127; Robert, 31 Dec 2026: "most
+ *   pages somehow should bring this back"; "that writes for you" keeps its meaning in every
+ *   language, and LEGAL sees the line again before a writing tool that uses AI is built). Then the
  *   official social profiles (FooterSocialLinks; SOCIAL-FOOT-1, board J36).
  * From 1,200 px the band's sides are 64 px, as the top bar's, and everything stands in one row;
  * from 1,024 px they are 32 px (Rules › Narrow windows). Under 1,200 px the words run across the
@@ -149,6 +152,9 @@ export function Footer({ about, endSlot, hasTabBar = false }: FooterProps) {
           {about ?? (
             <p className="m-0 max-w-[56ch] type-meta text-on-footer">{t('shell.footer.about')}</p>
           )}
+          <p className="mt-3 mb-0 max-w-[56ch] type-meta text-on-footer">
+            {t('shell.footer.aiPromise')}
+          </p>
           <Suspense fallback={null}>
             <FooterSocialLinks footerRef={footerRef} />
           </Suspense>

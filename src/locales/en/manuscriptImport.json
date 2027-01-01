@@ -1,0 +1,120 @@
+{
+  "import": {
+    "title": "Import a manuscript",
+    "intro": "Each chapter comes in as a draft.",
+    "steps": {
+      "choose": "Choose a file",
+      "review": "Review the chapters",
+      "save": "Save as drafts"
+    },
+    "box": {
+      "title": "Drop a file here",
+      "kinds": "Word (.docx), plain text (.txt) or Markdown (.md)",
+      "rights": "Import only what you wrote or have the right to share.",
+      "kept": "We don’t keep the file. The chapters are saved as drafts, and other members can’t see them until you publish."
+    },
+    "reading": "Reading {{fileName}}",
+    "about": {
+      "foundTitle": "How chapters are found",
+      "found": "A chapter starts at each Heading 1, or at a line that starts with “{{chapterWord}}”.",
+      "staysTitle": "What stays",
+      "stays": "Headings, bold, italic, lists, quotes, links and scene breaks. Pictures and comments don’t come along.",
+      "docsTitle": "From Google Docs or Pages",
+      "docs": "Save the file as Word (.docx) first."
+    },
+    "reader": {
+      "steps": "Steps to import a manuscript",
+      "reading": "Reading the file",
+      "about": "About this import",
+      "more": "More for {{title}}",
+      "close": "Close"
+    }
+  },
+  "review": {
+    "notSaved": "Nothing is saved yet.",
+    "trackedChanges": "Left out: text deleted with tracked changes.",
+    "rename": "Rename",
+    "join": "Join with the chapter above",
+    "split": "Split in two",
+    "leaveOut": "Leave out",
+    "leftOut": "Left out",
+    "putBack": "Put back",
+    "splitFirst": "Split this chapter first.",
+    "chooseAnother": "Choose another file",
+    "cancel": "Cancel",
+    "allLeftOut": "Every chapter is left out. Put one back to save it.",
+    "untitled": "Chapter {{number}}",
+    "savesTo": "Saves to"
+  },
+  "split": {
+    "title": "Split “{{title}}”",
+    "startsAt": "The second part starts at",
+    "partTitle": "Title of the second part",
+    "sizes": "First part {{first, number}} characters, second part {{second, number}}.",
+    "firstTooLong": "The first part is still too long.",
+    "secondTooLong": "The second part is still too long.",
+    "sceneBreak": "Scene break",
+    "filledTitle": "{{title}}, part 2",
+    "button": "Split here"
+  },
+  "saving": {
+    "progress": "Saving chapter {{number}} of {{total}}",
+    "stoppedNone": "Saving stopped. Nothing is saved yet. Keep this page open and try again.",
+    "tryAgain": "Try again",
+    "openStory": "Open the story",
+    "rowSaved": "Saved",
+    "rowNotSaved": "Not saved yet"
+  },
+  "problems": {
+    "kind": "We can’t read {{extension}} files. Save it as .docx, .txt or .md and choose the new file.",
+    "unknown": "We can’t read this file. Choose a .docx, .txt or .md file.",
+    "password": "This file has a password. Save a copy without it and choose the copy.",
+    "broken": "We couldn’t read this file. Save it again as .docx and choose the new file.",
+    "empty": "There’s no text in this file. Choose another one.",
+    "tooBig": "This file is over 50 MB. Save a copy without pictures and choose the copy.",
+    "tooSlow": "Reading took too long, so we stopped. Split the file and import each part.",
+    "tooLong": "This file is too long for one import. Split the file and import each part.",
+    "noHeadings": "No chapter headings found, so this is one chapter. You can split it here."
+  },
+  "chapters": {
+    "importButton": "Import"
+  },
+  "newStory": {
+    "createAndImport": "Create and import a file"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} chapter",
+    "chapters_few": "{{count, number}} chapters",
+    "chapters_other": "{{count, number}} chapters",
+    "words_one": "{{count, number}} word",
+    "words_few": "{{count, number}} words",
+    "words_other": "{{count, number}} words",
+    "leftOutPictures_one": "Left out: {{count, number}} picture. Add it again in the editor.",
+    "leftOutPictures_few": "Left out: {{count, number}} pictures. Add them again in the editor.",
+    "leftOutPictures_other": "Left out: {{count, number}} pictures. Add them again in the editor.",
+    "leftOutComments_one": "Left out: {{count, number}} comment.",
+    "leftOutComments_few": "Left out: {{count, number}} comments.",
+    "leftOutComments_other": "Left out: {{count, number}} comments.",
+    "saveDrafts_one": "Save {{count, number}} draft",
+    "saveDrafts_few": "Save {{count, number}} drafts",
+    "saveDrafts_other": "Save {{count, number}} drafts",
+    "drafts_one": "{{count, number}} draft",
+    "drafts_few": "{{count, number}} drafts",
+    "drafts_other": "{{count, number}} drafts",
+    "stopped_one": "Saving stopped. {{count, number}} chapter is saved. Keep this page open to save the rest.",
+    "stopped_few": "Saving stopped. {{count, number}} chapters are saved. Keep this page open to save the rest.",
+    "stopped_other": "Saving stopped. {{count, number}} chapters are saved. Keep this page open to save the rest.",
+    "saveRest_one": "Save the last one",
+    "saveRest_few": "Save the other {{count, number}}",
+    "saveRest_other": "Save the other {{count, number}}",
+    "done_one": "{{count, number}} chapter saved as a draft.",
+    "done_few": "{{count, number}} chapters saved as drafts.",
+    "done_other": "{{count, number}} chapters saved as drafts.",
+    "tooLong_few": "Too long · {{count, number}} characters, and the limit is {{limit, number}}",
+    "tooLong_other": "Too long · {{count, number}} characters, and the limit is {{limit, number}}",
+    "tooLong_one": "Too long · {{count, number}} characters, and the limit is {{limit, number}}",
+    "tooMany_few": "This file has {{count, number}} chapters, and the limit is {{limit, number}}. Split the file and import each part.",
+    "tooMany_other": "This file has {{count, number}} chapters, and the limit is {{limit, number}}. Split the file and import each part.",
+    "tooMany_one": "This file has {{count, number}} chapters, and the limit is {{limit, number}}. Split the file and import each part."
+  }
+}

@@ -9,7 +9,8 @@
  * made (api/chapters.ts → create_chapter(), S1-E3-02a) and the editor opens on it;
  * a story made from Story Atlas (?from=plan) opens on its plan instead (S1-E17-01); a story made
  * from the Write card of the home page's sketch (?from=sketch) gets the sketch as chapter 1
- * (api/keptSketch.ts → start_chapter_from_kept_sketch(), KEEPIT-1).
+ * (api/keptSketch.ts → start_chapter_from_kept_sketch(), KEEPIT-1); "Create and import a file" opens
+ * the import instead of making chapter one (S1-E3-31).
  * Errors: each field's mistake is a translation key; 'not_active' and a failed call become a
  * plain message at the top of the form. The wizard (CALM-9) checks the basics on "Next" with
  * checkFields(), and opens the first step with a mistake when Create finds one.
@@ -257,6 +258,17 @@ function useWhereStoryStarted() {
   };
 }
 
+/** The import page of a new story, which brings its chapters (S1-E3-31). */
+function importPath(storySlug: string): string {
+  return `/write/s/${storySlug}/import`;
+}
+
+/** What is sent: the answers, and whether the import opens afterwards. */
+interface CreateRequest {
+  input: NewStoryInput;
+  opensImport: boolean;
+}
+
 /**
  * Keeps the answers, checks them and creates the story.
  *
@@ -279,8 +291,8 @@ export function useNewStoryForm() {
   const { atlasPathAfter, startedFromSketch, promptId } = useWhereStoryStarted();
 
   const create = useMutation({
-    mutationFn: async (input: NewStoryInput) => createStory(await requireClient(), input),
-    onSuccess: async (result, input) => {
+    mutationFn: async ({ input }: CreateRequest) => createStory(await requireClient(), input),
+    onSuccess: async (result, { input, opensImport }) => {
       // Step 3: a read-only account gets the plain message; a new story goes to the list.
       if (result.outcome !== 'ok') return setFormError(formErrorFor[result.outcome]);
       await queryClient.invalidateQueries({ queryKey: myStoriesKey(userId) });
@@ -295,10 +307,11 @@ export function useNewStoryForm() {
       }
       // The category only, never the story (docs/analytics-events.md).
       trackEvent('story_created', { category: input.categorySlug });
-      // Step 4 (S1-E17-01): a story made from Story Atlas opens on its plan's at-a-glance page.
-      // One made for a character's name goes back to the name, with this story chosen (S1-E21-10).
-      const atlasPath = atlasPathAfter(result.slug);
-      if (atlasPath !== null) return navigate(atlasPath);
+      // Step 4: the import opens instead of the editor when the writer asked for it (S1-E3-31).
+      // A story made from Story Atlas opens on its plan's at-a-glance page (S1-E17-01), and one made
+      // for a character's name goes back to the name, with this story chosen (S1-E21-10).
+      const otherPage = opensImport ? importPath(result.slug) : atlasPathAfter(result.slug);
+      if (otherPage !== null) return navigate(otherPage);
       // Step 5: chapter one (from the kept sketch when the writer came from its card), and the
       // editor opens on it; the Write card goes once the sketch is used.
       await openChapterOne(navigate, result.slug, {
@@ -335,9 +348,10 @@ export function useNewStoryForm() {
   /**
    * Checks every answer; sends them only when all are right.
    *
+   * @param opensImport - true for "Create and import a file"
    * @returns the fields with a mistake (empty when the answers were sent)
    */
-  function submit(): (keyof StoryAnswers)[] {
+  function submit(opensImport: boolean): (keyof StoryAnswers)[] {
     // Step 1: the shared rules; the database checks them again (architecture 1.7.1).
     const result = newStorySchema.safeParse(answersToSend(answers));
     if (!result.success) {
@@ -347,7 +361,7 @@ export function useNewStoryForm() {
     }
     // Step 2: send.
     setFormError(null);
-    create.mutate(result.data);
+    create.mutate({ input: result.data, opensImport });
     return [];
   }
 

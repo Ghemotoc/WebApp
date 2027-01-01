@@ -20,6 +20,7 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Principal</string>
     <string name="common__shell__footer__about">Scrie și citește povești, poezii, piese și non-ficțiune. Gratuit, fără reclame care urmăresc.</string>
+    <string name="common__shell__footer__aiPromise">Aici nu există niciun AI care să scrie în locul tău și nu folosim niciodată poveștile tale ca să antrenăm unul.</string>
     <string name="common__shell__footer__trending">Populare acum</string>
     <string name="common__shell__footer__writeAndTalk">Scrie și discută</string>
     <string name="common__shell__footer__startWriting">Începe să scrii</string>

@@ -19,6 +19,7 @@
     "mainNavigation": "Principal",
     "footer": {
       "about": "Escreva e leia histórias, poemas, peças e não ficção. Grátis, sem anúncios que rastreiam.",
+      "aiPromise": "Aqui não há nenhuma IA que escreva por você, e nunca usamos suas histórias para treinar uma.",
       "trending": "Em alta esta semana",
       "writeAndTalk": "Escrever e conversar",
       "startWriting": "Começar a escrever",

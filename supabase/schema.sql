@@ -33725,7 +33725,12 @@ begin
   if (select auth.uid()) is distinct from new.user_id then
     return new;
   end if;
-  -- Step 2: how many words this save added or took away.
+  -- Step 2: an imported chapter was written before today, so its first words don't count
+  -- (S1-E3-31). Only import_chapter() names a chapter here, and only for its own insert.
+  if tg_op = 'INSERT' and coalesce(current_setting('app.imported_chapter', true), '') = new.id::text then
+    return new;
+  end if;
+  -- Step 3: how many words this save added or took away.
   if tg_op = 'UPDATE' then
     words_before := coalesce(old.word_count, 0);
   end if;
@@ -33733,18 +33738,18 @@ begin
   if difference = 0 then
     return new;
   end if;
-  -- Step 3: words taken away come off today's total, never below zero and never as a new row.
+  -- Step 4: words taken away come off today's total, never below zero and never as a new row.
   if difference < 0 then
     update public.writing_days set words = greatest(0, words + difference)
     where user_id = new.user_id and day = today;
     return new;
   end if;
-  -- Step 4: new words go on today's row, made on the day's first save.
+  -- Step 5: new words go on today's row, made on the day's first save.
   insert into public.writing_days (user_id, day, words) values (new.user_id, today, difference)
   on conflict on constraint writing_days_one_per_day
   -- Capped far above anything a person writes, so a huge paste can never make the save fail.
   do update set words = least(2000000000::bigint, public.writing_days.words::bigint + excluded.words)::integer;
-  -- Step 5: drop the writer's days older than 400 (docs/retention.md); the unique index finds them.
+  -- Step 6: drop the writer's days older than 400 (docs/retention.md); the unique index finds them.
   delete from public.writing_days
   where user_id = new.user_id and day < today - 400;
   return new;
@@ -43489,6 +43494,80 @@ ALTER FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_
 
 
 COMMENT ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") IS 'The started weekly prompts and the campaign prompt that runs today, in the reader''s language or in English, for the website (S1-E11-104).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."import_chapter"("story_slug" "text", "new_chapter_id" "uuid", "title" "text", "body" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  target_story_id uuid;
+  existing public.chapters;
+  clean_title text := public.normalise_romanian_letters(regexp_replace(btrim(coalesce(title, '')), '\s+', ' ', 'g'));
+  clean_body text;
+  new_code text;
+  new_position integer;
+begin
+  -- Step 1: a signed-in writer who may write, and their own live story (the account gate).
+  if caller_id is null then
+    raise exception 'Sign in to import a chapter.' using errcode = 'insufficient_privilege';
+  end if;
+  if new_chapter_id is null then
+    raise exception 'An imported chapter needs an ID.' using errcode = 'check_violation';
+  end if;
+  if not public.is_active_member() then
+    return jsonb_build_object('outcome', 'not_active');
+  end if;
+  target_story_id := public.my_live_story_id(story_slug);
+  if target_story_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: lock the story, so two calls at once can't take the same place in the list. A
+  -- translation's chapters follow its first edition, so nothing is imported there.
+  perform 1 from public.stories where stories.id = target_story_id for update;
+  if exists (select 1 from public.stories
+      where stories.id = target_story_id and stories.edition_of_story_id is not null) then
+    return jsonb_build_object('outcome', 'is_translation');
+  end if;
+  -- Step 3: a second try of the same chapter gets the first one's address back; any other
+  -- chapter with this ID is refused with the same plain word.
+  select * into existing from public.chapters where chapters.id = new_chapter_id;
+  if found then
+    if existing.user_id = caller_id and existing.story_id = target_story_id then
+      return jsonb_build_object('outcome', 'ok', 'code', existing.code);
+    end if;
+    return jsonb_build_object('outcome', 'refused');
+  end if;
+  -- Step 4: the same rules as save_chapter_draft(): length, no HTML, safe links, pictures, cards.
+  if char_length(clean_title) > 200 then
+    raise exception 'A chapter title can have at most 200 characters (TITLES-1).' using errcode = 'check_violation';
+  end if;
+  clean_body := public.check_chapter_text(coalesce(body, ''));
+  perform public.check_chapter_pictures(clean_body, caller_id);
+  perform public.check_chapter_embeds(clean_body, caller_id);
+  -- Step 5: one insert, text included, as a draft after the last live chapter. The setting tells
+  -- count_writing_day() which insert is an import, and is emptied straight after.
+  select coalesce(max(chapters.position), 0) + 1 into new_position
+  from public.chapters where chapters.story_id = target_story_id and chapters.deleted_at is null;
+  new_code := public.chapter_code();
+  perform set_config('app.imported_chapter', new_chapter_id::text, true);
+  insert into public.chapters
+    (id, story_id, user_id, code, position, draft_title, draft_body, draft_saved_at, word_count)
+  values
+    (new_chapter_id, target_story_id, caller_id, new_code, new_position, clean_title, clean_body,
+     now(), public.count_words(clean_body));
+  perform set_config('app.imported_chapter', '', true);
+  return jsonb_build_object('outcome', 'ok', 'code', new_code);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."import_chapter"("story_slug" "text", "new_chapter_id" "uuid", "title" "text", "body" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."import_chapter"("story_slug" "text", "new_chapter_id" "uuid", "title" "text", "body" "text") IS 'Saves one imported chapter as a draft in the caller''s own story; the same ID twice makes one chapter: {outcome: ok, code} | not_active | not_found | is_translation | refused (S1-E3-31).';
 
 
 
@@ -58929,6 +59008,27 @@ CREATE OR REPLACE FUNCTION "public"."passage_reads_alone"("passage" "text", "sto
   select
     -- Step 1: it ends where a sentence ends, closing quotes and brackets allowed after the mark.
     passage ~ '[.!?…]["''”’“»«)\]]*$'
+    -- and it holds no note mark ("[43]", "{7}", "12. See page 4") and no row of dots from a list of
+    -- chapters (S1-E5-54).
+    and passage !~ '[\[{(]\s*[0-9]{1,4}\s*[\])}]'
+    and passage !~ '^[*†‡§¹²³⁴⁵⁶⁷⁸⁹]'
+    and passage !~ '^[0-9]{1,4}\s*[.):\]]'
+    and passage !~ '[.·_]{5,}|([.·] ){5,}'
+    -- and it doesn't speak about the printed book instead of telling the story: its edition, its
+    -- text or its notes, in the ten languages (S1-E5-54; Oscar, 1 Jan 2027).
+    and public.words_between_spaces(passage) !~ (' ('
+      || 'editions?|footnotes?|paragraphs?|this text|original text|text of this|transcribers?|gutenberg|wikisource'
+      || '|ediți[aei]|ediţi[aei]|ediției|paragraful(ui)?|textul original|textul de față'
+      || '|upplagan?|utgåvan?|fotnot(en|er)?|stycket ovan|denna text'
+      || '|utgaven?|udgaven?|opplaget?|oplaget?|fodnoten?|fodnoter|fotnote|avsnittet|afsnittet|denne teksten?|denne tekst'
+      || '|ausgaben?|auflagen?|fußnoten?|dieser text|diesem text|originaltext|textes'
+      || '|éditions?|paragraphes?|ce texte|texte original'
+      || '|edición|ediciones|párrafos?|este texto|texto original'
+      || '|edizion[ei]|paragraf[oi]|questo testo|testo originale'
+      || '|edição|edições|parágrafos?|rodapé'
+      || ') ')
+    -- and it isn't a list of chapters: the word comes at most once, as in "that chapter of my life".
+    and public.words_between_spaces(passage) !~ ' (chapters?|capitol(e|ul|ele|[oi])?|kapit(el|let|len|lerna)|chapitres?|capítulos?) (.* )?(chapters?|capitol(e|ul|ele|[oi])?|kapit(el|let|len|lerna)|chapitres?|capítulos?) '
     -- Step 2: prose starts with a capital or a number, opening quotes and dashes allowed before it, and
     -- has 16 words or more, so it says enough to guess from. A line of verse may start with a small
     -- letter, and a short stanza is whole. A bracket first is a stage direction, never the puzzle.
@@ -58958,7 +59058,7 @@ $_$;
 ALTER FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) IS 'Internal: may a paragraph be the puzzle in Guess the title? Whole sentences, without the work''s title or its author''s name (S1-E11-113).';
+COMMENT ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) IS 'Internal: may a paragraph be the puzzle in Guess the title? Whole sentences, without the work''s title or its author''s name, and no note or word about the printed book (S1-E11-113, S1-E5-54).';
 
 
 
@@ -59122,7 +59222,7 @@ CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "te
     SET "search_path" TO ''
     AS $$
   with hidden_genres as materialized (
-    -- Step 1: the two lists, read once. A list that is missing leaves nothing out.
+    -- Step 1: the lists, read once. A list that is missing leaves nothing out.
     select coalesce(array_agg(item.slug), '{}') as slugs
     from jsonb_array_elements_text(public.setting_value('guess_game_hidden_genres')) as item (slug)
   ),
@@ -59130,6 +59230,13 @@ CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "te
     select tags.id
     from jsonb_array_elements_text(public.setting_value('guess_game_hidden_tags')) as item (name)
     join public.tags on tags.normalised_name = public.normalise_tag(item.name)
+  ),
+  hidden_chapters as materialized (
+    -- The words for chapters that aren't the story itself, such as Notes or Preface, as one pattern of
+    -- whole words (S1-E5-54). An empty or missing list gives null, and then no chapter is left out.
+    select ' (' || string_agg(btrim(public.words_between_spaces(item.word)), '|') || ') ' as pattern
+    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_chapters')) as item (word)
+    where public.words_between_spaces(item.word) ~ '[[:alnum:]]'
   ),
   candidates as (
     -- Step 2: up to 30 classics in random order, the wanted language first, then English. The CTE is read
@@ -59185,6 +59292,8 @@ CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "te
         and (coalesce(chapters.own_rating, 'all_ages') = 'all_ages'
              or (chapters.own_rating = '13_plus' and not opening_only))
         and not public.is_moderated_away('chapter', chapters.id)
+        and coalesce(public.words_between_spaces(chapters.published_title)
+                       !~ (select hidden_chapters.pattern from hidden_chapters), true)
       order by case when opening_only then chapters.position end, random()
       limit 1
     ) as any_chapter
@@ -59241,7 +59350,7 @@ $$;
 ALTER FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) IS 'Internal: a random paragraph of a classic rated up to 13+ that every country may read, without its title or author''s name, with its source and three choices. Genres and tags on the two lists in Staff › Settings stay out (S1-E11-113).';
+COMMENT ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) IS 'Internal: a random paragraph of a classic rated up to 13+ that every country may read, without its title or author''s name, with its source and three choices. Genres and tags on the two lists in Staff › Settings stay out (S1-E11-113, S1-E5-54).';
 
 
 
@@ -71468,6 +71577,7 @@ CREATE OR REPLACE FUNCTION "public"."saved_search_head"("list_key" "text") RETUR
 declare
   filters record;
   listed_ids uuid[];
+  main_genre text;
 begin
   -- Step 1: the filters; anything else has no head.
   select * into filters from public.saved_search_parts(list_key);
@@ -71480,10 +71590,14 @@ begin
     where (filters.category_slug is null or categories.slug = filters.category_slug)
       and (filters.genre_slug is null or stories.genre_slugs @> array[filters.genre_slug])
       and (filters.mood_slug is null or stories.mood_slugs @> array[filters.mood_slug])));
-  -- Step 3: the names, the count and the newest stories.
+  -- Step 3 (S1-E5-45): the address search engines should keep. plays/plays/sad names plays/sad
+  -- while both hold the same works; the page itself stays open under both.
+  main_genre := case when public.saved_search_repeats_shorter(
+    filters.category_slug, filters.genre_slug, filters.mood_slug) then null else filters.genre_slug end;
+  -- Step 4: the names, the count and the newest stories.
   return jsonb_build_object(
     'kind', 'saved',
-    'key', concat_ws('/', filters.category_slug, filters.genre_slug, filters.mood_slug),
+    'key', concat_ws('/', filters.category_slug, main_genre, filters.mood_slug),
     'category_slug', filters.category_slug,
     'genre_slug', filters.genre_slug,
     'genre_group', (select genres.group_key from public.genres where genres.slug = filters.genre_slug),
@@ -71577,6 +71691,14 @@ CREATE OR REPLACE FUNCTION "public"."saved_search_paths"() RETURNS TABLE("path" 
     from listed
     cross join unnest(listed.genre_slugs) as story_genre (slug)
     join public.genres on genres.slug = story_genre.slug and genres.minimum_rating = 'all_ages'
+  ),
+  repeating as (
+    -- The few lists that repeat a shorter one, each checked once.
+    select categories.slug, moods.slug as mood_slug
+    from public.categories
+    join public.genres on genres.slug = categories.slug
+    cross join public.moods
+    where public.saved_search_repeats_shorter(categories.slug, genres.slug, moods.slug)
   )
   select distinct combined.path from (
     -- A form and a genre.
@@ -71593,10 +71715,14 @@ CREATE OR REPLACE FUNCTION "public"."saved_search_paths"() RETURNS TABLE("path" 
     where not exists (select 1 from public.categories
                       where categories.slug = story_genres.genre_slug)
     union all
-    -- All three.
+    -- All three, unless the shorter address already holds the same works (S1-E5-45).
     select '/discover/' || story_genres.category_slug || '/' || story_genres.genre_slug || '/'
       || story_mood.slug
     from story_genres cross join unnest(story_genres.mood_slugs) as story_mood (slug)
+    where not exists (select 1 from repeating
+                      where repeating.slug = story_genres.genre_slug
+                        and repeating.slug = story_genres.category_slug
+                        and repeating.mood_slug = story_mood.slug)
   ) as combined (path);
 $$;
 
@@ -71605,6 +71731,30 @@ ALTER FUNCTION "public"."saved_search_paths"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."saved_search_paths"() IS 'Every saved-search address with at least one listed story, for the sitemap (SAVED-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select genre_slug is not null and mood_slug is not null and genre_slug = category_slug
+    -- The longer list is always a part of the shorter one, so they are the same as long as no
+    -- listed story of this form and mood misses the genre.
+    and not exists (
+      select 1 from public.stories
+      join public.categories on categories.id = stories.category_id
+      where categories.slug = saved_search_repeats_shorter.category_slug
+        and stories.mood_slugs @> array[saved_search_repeats_shorter.mood_slug]
+        and not stories.genre_slugs @> array[saved_search_repeats_shorter.genre_slug]
+        and public.story_is_searchable(stories.id));
+$$;
+
+
+ALTER FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") IS 'Internal: true when a list with a form, a genre and a mood holds the same works as the list without the genre, as plays/plays/sad and plays/sad do. saved_search_head() and saved_search_paths() use it, so search engines keep one address (S1-E5-45).';
 
 
 
@@ -112147,6 +112297,11 @@ GRANT ALL ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "
 
 
 
+REVOKE ALL ON FUNCTION "public"."import_chapter"("story_slug" "text", "new_chapter_id" "uuid", "title" "text", "body" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."import_chapter"("story_slug" "text", "new_chapter_id" "uuid", "title" "text", "body" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."initials_colour_from_retired"("colour" "text") FROM PUBLIC;
 
 
@@ -116031,6 +116186,10 @@ GRANT ALL ON FUNCTION "public"."saved_search_parts"("list_key" "text") TO "authe
 
 
 REVOKE ALL ON FUNCTION "public"."saved_search_paths"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") FROM PUBLIC;
 
 
 

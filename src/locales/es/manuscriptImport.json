@@ -1,0 +1,120 @@
+{
+  "import": {
+    "title": "Importar un manuscrito",
+    "intro": "Cada capítulo entra como borrador.",
+    "steps": {
+      "choose": "Elegir un archivo",
+      "review": "Revisar los capítulos",
+      "save": "Guardar como borradores"
+    },
+    "box": {
+      "title": "Suelta un archivo aquí",
+      "kinds": "Word (.docx), texto sin formato (.txt) o Markdown (.md)",
+      "rights": "Importa solo lo que hayas escrito o tengas derecho a compartir.",
+      "kept": "No guardamos el archivo. Los capítulos se guardan como borradores, y otros miembros no pueden verlos hasta que los publiques."
+    },
+    "reading": "Leyendo {{fileName}}",
+    "about": {
+      "foundTitle": "Cómo encontramos los capítulos",
+      "found": "Un capítulo empieza en cada Título 1 o en una línea que empiece por “{{chapterWord}}”.",
+      "staysTitle": "Qué se conserva",
+      "stays": "Títulos, negrita, cursiva, listas, citas, enlaces y cambios de escena. Las imágenes y los comentarios no pasan.",
+      "docsTitle": "Desde Google Docs o Pages",
+      "docs": "Primero guarda el archivo como Word (.docx)."
+    },
+    "reader": {
+      "steps": "Pasos para importar un manuscrito",
+      "reading": "Leyendo el archivo",
+      "about": "Sobre esta importación",
+      "more": "Más opciones para {{title}}",
+      "close": "Cerrar"
+    }
+  },
+  "review": {
+    "notSaved": "Todavía no se ha guardado nada.",
+    "trackedChanges": "Excluido: el texto eliminado con el control de cambios.",
+    "rename": "Cambiar el nombre",
+    "join": "Unir con el capítulo de arriba",
+    "split": "Dividir en dos",
+    "leaveOut": "Excluir",
+    "leftOut": "Excluido",
+    "putBack": "Volver a incluir",
+    "splitFirst": "Primero divide este capítulo.",
+    "chooseAnother": "Elegir otro archivo",
+    "cancel": "Cancelar",
+    "allLeftOut": "Todos los capítulos están excluidos. Vuelve a incluir uno para guardarlo.",
+    "untitled": "Capítulo {{number}}",
+    "savesTo": "Se guarda en"
+  },
+  "split": {
+    "title": "Dividir “{{title}}”",
+    "startsAt": "La segunda parte empieza en",
+    "partTitle": "Título de la segunda parte",
+    "sizes": "Primera parte: {{first, number}} caracteres; segunda parte: {{second, number}}.",
+    "firstTooLong": "La primera parte todavía es muy larga.",
+    "secondTooLong": "La segunda parte todavía es muy larga.",
+    "sceneBreak": "Cambio de escena",
+    "filledTitle": "{{title}}, parte 2",
+    "button": "Dividir aquí"
+  },
+  "saving": {
+    "progress": "Guardando el capítulo {{number}} de {{total}}",
+    "stoppedNone": "No se pudo seguir guardando. Todavía no se ha guardado nada. Deja esta página abierta e inténtalo de nuevo.",
+    "tryAgain": "Intentar de nuevo",
+    "openStory": "Abrir la historia",
+    "rowSaved": "Guardado",
+    "rowNotSaved": "Sin guardar todavía"
+  },
+  "problems": {
+    "kind": "No podemos leer archivos {{extension}}. Guárdalo como .docx, .txt o .md y elige el archivo nuevo.",
+    "unknown": "No podemos leer este archivo. Elige un archivo .docx, .txt o .md.",
+    "password": "Este archivo tiene contraseña. Guarda una copia sin contraseña y elige la copia.",
+    "broken": "No pudimos leer este archivo. Guárdalo de nuevo como .docx y elige el archivo nuevo.",
+    "empty": "No hay texto en este archivo. Elige otro.",
+    "tooBig": "Este archivo pasa de 50 MB. Guarda una copia sin imágenes y elige la copia.",
+    "tooSlow": "La lectura tardó demasiado y la detuvimos. Divide el archivo e importa cada parte.",
+    "tooLong": "Este archivo es muy largo para una sola importación. Divídelo e importa cada parte.",
+    "noHeadings": "No encontramos títulos de capítulos, así que es un solo capítulo. Puedes dividirlo aquí."
+  },
+  "chapters": {
+    "importButton": "Importar"
+  },
+  "newStory": {
+    "createAndImport": "Crear e importar un archivo"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} capítulo",
+    "chapters_other": "{{count, number}} capítulos",
+    "chapters_many": "{{count, number}} de capítulos",
+    "words_one": "{{count, number}} palabra",
+    "words_other": "{{count, number}} palabras",
+    "words_many": "{{count, number}} de palabras",
+    "leftOutPictures_one": "Excluida: {{count, number}} imagen. Agrégala de nuevo en el editor.",
+    "leftOutPictures_other": "Excluidas: {{count, number}} imágenes. Agrégalas de nuevo en el editor.",
+    "leftOutPictures_many": "Excluidas: {{count, number}} de imágenes. Agrégalas de nuevo en el editor.",
+    "leftOutComments_one": "Excluido: {{count, number}} comentario.",
+    "leftOutComments_other": "Excluidos: {{count, number}} comentarios.",
+    "leftOutComments_many": "Excluidos: {{count, number}} de comentarios.",
+    "saveDrafts_one": "Guardar {{count, number}} borrador",
+    "saveDrafts_other": "Guardar {{count, number}} borradores",
+    "saveDrafts_many": "Guardar {{count, number}} de borradores",
+    "drafts_one": "{{count, number}} borrador",
+    "drafts_other": "{{count, number}} borradores",
+    "drafts_many": "{{count, number}} de borradores",
+    "stopped_one": "No se pudo seguir guardando. {{count, number}} capítulo está guardado. Deja esta página abierta para guardar el resto.",
+    "stopped_other": "No se pudo seguir guardando. {{count, number}} capítulos están guardados. Deja esta página abierta para guardar el resto.",
+    "stopped_many": "No se pudo seguir guardando. {{count, number}} de capítulos están guardados. Deja esta página abierta para guardar el resto.",
+    "saveRest_one": "Guardar el último",
+    "saveRest_other": "Guardar los otros {{count, number}}",
+    "saveRest_many": "Guardar los otros {{count, number}}",
+    "done_one": "{{count, number}} capítulo guardado como borrador.",
+    "done_other": "{{count, number}} capítulos guardados como borradores.",
+    "done_many": "{{count, number}} de capítulos guardados como borradores.",
+    "tooLong_other": "Demasiado largo · {{count, number}} caracteres, y el límite es {{limit, number}}",
+    "tooLong_many": "Demasiado largo · {{count, number}} de caracteres, y el límite es {{limit, number}}",
+    "tooLong_one": "Demasiado largo · {{count, number}} caracteres, y el límite es {{limit, number}}",
+    "tooMany_other": "Este archivo tiene {{count, number}} capítulos, y el límite es {{limit, number}}. Divídelo e importa cada parte.",
+    "tooMany_many": "Este archivo tiene {{count, number}} de capítulos, y el límite es {{limit, number}}. Divídelo e importa cada parte.",
+    "tooMany_one": "Este archivo tiene {{count, number}} capítulos, y el límite es {{limit, number}}. Divídelo e importa cada parte."
+  }
+}

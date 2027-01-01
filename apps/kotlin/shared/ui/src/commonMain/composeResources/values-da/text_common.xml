@@ -20,6 +20,7 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Hovedmenu</string>
     <string name="common__shell__footer__about">Skriv og læs fortællinger, digte, skuespil og faglitteratur. Gratis, uden annoncer, der sporer dig.</string>
+    <string name="common__shell__footer__aiPromise">Her er der ingen AI, der skriver for dig, og vi bruger aldrig dine fortællinger til at træne en.</string>
     <string name="common__shell__footer__trending">Populært denne uge</string>
     <string name="common__shell__footer__writeAndTalk">Skriv og snak</string>
     <string name="common__shell__footer__startWriting">Begynd at skrive</string>

@@ -446,6 +446,20 @@ describe('saved-search pages (SAVED-1)', () => {
     expect(listPagePath(sadPoems)).toBe('/discover/poetry/sad');
   });
 
+  it('points a longer address with the same works at the shorter one in every language (S1-E5-45)', async () => {
+    // The database answers "plays/sad" for "plays/plays/sad" while both hold the same works.
+    const sadPlays = { ...sadPoems, key: 'plays/sad', searchName: 'Sad plays' };
+    const response = await handleListPage(
+      new Request('https://example.test/discover/plays/plays/sad'),
+      hostWith(sadPlays),
+    );
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(html).toContain('<link rel="canonical" href="https://example.test/discover/plays/sad">');
+    expect(html).toContain('href="https://example.test/ro/discover/plays/sad"');
+    expect(html).not.toContain('/discover/plays/plays/sad');
+  });
+
   it('heads the page with the search words, not the labels joined by a dot (SEO-PASS-1)', async () => {
     const response = await handleListPage(
       new Request('https://example.test/discover/poetry/sad'),

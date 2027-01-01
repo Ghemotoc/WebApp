@@ -74,6 +74,8 @@ export interface EditorPaperProps {
   wordCount: number;
   /** The formatting bar, drawn across the top of the paper (EditorToolbarDock). */
   toolbar: ReactNode;
+  /** The started timer's row between the bar and the text (TimerRow, S1-E3-30). */
+  timerRow?: ReactNode;
   /** True below 1024 px: "Chapter 16", Kind and Layout sit over the title. */
   hasChoices: boolean;
   /** The chapter's footnotes and the open note (useFootnoteEditing). */
@@ -285,6 +287,7 @@ export function EditorPaper(props: EditorPaperProps) {
   return (
     <div className="flex flex-col rounded-card border border-border bg-editor-paper text-ink lg:min-h-[888px]">
       {props.toolbar}
+      {props.timerRow}
       <PaperText {...props} />
       <div className="flex flex-wrap justify-between gap-4 border-t border-hairline px-6 py-3">
         <WordCountLine

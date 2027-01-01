@@ -1,0 +1,120 @@
+{
+  "import": {
+    "title": "Importer un manuscrit",
+    "intro": "Chaque chapitre devient un brouillon.",
+    "steps": {
+      "choose": "Choisir un fichier",
+      "review": "Vérifier les chapitres",
+      "save": "Enregistrer en brouillon"
+    },
+    "box": {
+      "title": "Dépose un fichier ici",
+      "kinds": "Word (.docx), texte brut (.txt) ou Markdown (.md)",
+      "rights": "Importe seulement ce que tu as écrit ou ce que tu as le droit de partager.",
+      "kept": "Nous ne gardons pas le fichier. Les chapitres sont enregistrés comme brouillons, et les autres membres ne peuvent pas les voir tant que tu ne les publies pas."
+    },
+    "reading": "Lecture de {{fileName}}",
+    "about": {
+      "foundTitle": "Comment on trouve les chapitres",
+      "found": "Un chapitre commence à chaque Titre 1, ou à une ligne qui commence par « {{chapterWord}} ».",
+      "staysTitle": "Ce qui est conservé",
+      "stays": "Titres, gras, italique, listes, citations, liens et changements de scène. Les images et les commentaires ne suivent pas.",
+      "docsTitle": "Depuis Google Docs ou Pages",
+      "docs": "Enregistre d’abord le fichier en Word (.docx)."
+    },
+    "reader": {
+      "steps": "Étapes pour importer un manuscrit",
+      "reading": "Lecture du fichier",
+      "about": "À propos de cet import",
+      "more": "Plus d’actions pour {{title}}",
+      "close": "Fermer"
+    }
+  },
+  "review": {
+    "notSaved": "Rien n’est encore enregistré.",
+    "trackedChanges": "Laissé de côté : le texte supprimé avec le suivi des modifications.",
+    "rename": "Renommer",
+    "join": "Réunir avec le chapitre du dessus",
+    "split": "Couper en deux",
+    "leaveOut": "Laisser de côté",
+    "leftOut": "Laissé de côté",
+    "putBack": "Remettre",
+    "splitFirst": "Coupe d’abord ce chapitre.",
+    "chooseAnother": "Choisir un autre fichier",
+    "cancel": "Annuler",
+    "allLeftOut": "Tous les chapitres sont laissés de côté. Remets-en un pour l’enregistrer.",
+    "untitled": "Chapitre {{number}}",
+    "savesTo": "À enregistrer dans"
+  },
+  "split": {
+    "title": "Couper « {{title}} »",
+    "startsAt": "La deuxième partie commence à",
+    "partTitle": "Titre de la deuxième partie",
+    "sizes": "Première partie {{first, number}} caractères, deuxième partie {{second, number}}.",
+    "firstTooLong": "La première partie est encore trop longue.",
+    "secondTooLong": "La deuxième partie est encore trop longue.",
+    "sceneBreak": "Changement de scène",
+    "filledTitle": "{{title}}, partie 2",
+    "button": "Couper ici"
+  },
+  "saving": {
+    "progress": "Enregistrement du chapitre {{number}} sur {{total}}",
+    "stoppedNone": "L’enregistrement s’est arrêté. Rien n’est encore enregistré. Garde cette page ouverte et réessaie.",
+    "tryAgain": "Réessayer",
+    "openStory": "Ouvrir l’histoire",
+    "rowSaved": "Enregistré",
+    "rowNotSaved": "Pas encore enregistré"
+  },
+  "problems": {
+    "kind": "Nous ne pouvons pas lire les fichiers {{extension}}. Enregistre-le en .docx, .txt ou .md et choisis le nouveau fichier.",
+    "unknown": "Nous ne pouvons pas lire ce fichier. Choisis un fichier .docx, .txt ou .md.",
+    "password": "Ce fichier a un mot de passe. Enregistre une copie sans mot de passe et choisis-la.",
+    "broken": "Nous n’avons pas pu lire ce fichier. Enregistre-le de nouveau en .docx et choisis le nouveau fichier.",
+    "empty": "Il n’y a pas de texte dans ce fichier. Choisis-en un autre.",
+    "tooBig": "Ce fichier dépasse 50 Mo. Enregistre une copie sans images et choisis-la.",
+    "tooSlow": "La lecture a duré trop longtemps, alors nous avons arrêté. Coupe le fichier et importe chaque partie.",
+    "tooLong": "Ce fichier est trop long pour un seul import. Coupe-le et importe chaque partie.",
+    "noHeadings": "Nous n’avons pas trouvé de titres de chapitre, donc c’est un seul chapitre. Tu peux le couper ici."
+  },
+  "chapters": {
+    "importButton": "Importer"
+  },
+  "newStory": {
+    "createAndImport": "Créer et importer un fichier"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} chapitre",
+    "chapters_other": "{{count, number}} chapitres",
+    "chapters_many": "{{count, number}} de chapitres",
+    "words_one": "{{count, number}} mot",
+    "words_other": "{{count, number}} mots",
+    "words_many": "{{count, number}} de mots",
+    "leftOutPictures_one": "Laissée de côté : {{count, number}} image. Ajoute-la de nouveau dans l’éditeur.",
+    "leftOutPictures_other": "Laissées de côté : {{count, number}} images. Ajoute-les de nouveau dans l’éditeur.",
+    "leftOutPictures_many": "Laissées de côté : {{count, number}} de images. Ajoute-les de nouveau dans l’éditeur.",
+    "leftOutComments_one": "Laissé de côté : {{count, number}} commentaire.",
+    "leftOutComments_other": "Laissés de côté : {{count, number}} commentaires.",
+    "leftOutComments_many": "Laissés de côté : {{count, number}} de commentaires.",
+    "saveDrafts_one": "Enregistrer {{count, number}} brouillon",
+    "saveDrafts_other": "Enregistrer {{count, number}} brouillons",
+    "saveDrafts_many": "Enregistrer {{count, number}} de brouillons",
+    "drafts_one": "{{count, number}} brouillon",
+    "drafts_other": "{{count, number}} brouillons",
+    "drafts_many": "{{count, number}} de brouillons",
+    "stopped_one": "L’enregistrement s’est arrêté. {{count, number}} chapitre est enregistré. Garde cette page ouverte pour enregistrer le reste.",
+    "stopped_other": "L’enregistrement s’est arrêté. {{count, number}} chapitres sont enregistrés. Garde cette page ouverte pour enregistrer le reste.",
+    "stopped_many": "L’enregistrement s’est arrêté. {{count, number}} de chapitres sont enregistrés. Garde cette page ouverte pour enregistrer le reste.",
+    "saveRest_one": "Enregistrer le dernier",
+    "saveRest_other": "Enregistrer les {{count, number}} autres",
+    "saveRest_many": "Enregistrer les {{count, number}} autres",
+    "done_one": "{{count, number}} chapitre enregistré en brouillon.",
+    "done_other": "{{count, number}} chapitres enregistrés en brouillon.",
+    "done_many": "{{count, number}} de chapitres enregistrés en brouillon.",
+    "tooLong_other": "Trop long · {{count, number}} caractères, et la limite est de {{limit, number}}",
+    "tooLong_many": "Trop long · {{count, number}} de caractères, et la limite est de {{limit, number}}",
+    "tooLong_one": "Trop long · {{count, number}} caractères, et la limite est de {{limit, number}}",
+    "tooMany_other": "Ce fichier a {{count, number}} chapitres, et la limite est de {{limit, number}}. Coupe-le et importe chaque partie.",
+    "tooMany_many": "Ce fichier a {{count, number}} de chapitres, et la limite est de {{limit, number}}. Coupe-le et importe chaque partie.",
+    "tooMany_one": "Ce fichier a {{count, number}} chapitres, et la limite est de {{limit, number}}. Coupe-le et importe chaque partie."
+  }
+}

@@ -1,9 +1,10 @@
 /**
  * The series hooks (story PREMIUM-2a; boards E39, E40 and B20): the writer's series, one series'
- * Atlas home with its changes, the reader's series page and a story page's "Book 2 of …" line.
+ * Atlas home with its changes, the reader's series page, a story page's "Book 2 of …" line and the
+ * series of a finished story.
  *
- * Who calls it: AtlasHomePage, MakeSeriesDialog, SeriesAtlasPage, PublicSeriesPage and
- * StorySeriesLine. What it calls: api/series.ts through TanStack Query.
+ * Who calls it: AtlasHomePage, MakeSeriesDialog, SeriesAtlasPage, PublicSeriesPage,
+ * StorySeriesLine and the reader's StoryEndWayOn. What it calls: api/series.ts through TanStack Query.
  */
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -121,4 +122,29 @@ export function useStorySeriesLine(storySlug: string): StorySeriesLine | null {
     queryFn: async () => fetchStorySeriesLine(await requireClient(), storySlug),
   });
   return query.data ?? null;
+}
+
+/**
+ * Follows the series a story is in, with the books this reader may see (S1-E21-06). It asks for
+ * the line first, because most stories are in no series and then one short answer is enough.
+ *
+ * @param storySlug - the story's address
+ * @returns series (null when there is none, or when it can't be read: the next book is extra) and
+ *   isLoading, which ends at the first failure, so nobody waits for the tries that follow
+ */
+export function useStorySeries(storySlug: string): {
+  series: PublicSeries | null;
+  isLoading: boolean;
+} {
+  const { userId, isKnown } = useSession();
+  const query = useQuery<PublicSeries | null>({
+    queryKey: [seriesKey, 'of-story', userId, storySlug],
+    enabled: isKnown && storySlug !== '',
+    queryFn: async () => {
+      const client = await requireClient();
+      const line = await fetchStorySeriesLine(client, storySlug);
+      return line === null ? null : fetchPublicSeries(client, line.seriesSlug);
+    },
+  });
+  return { series: query.data ?? null, isLoading: query.isPending && query.failureCount === 0 };
 }

@@ -8,7 +8,7 @@
  * later) and the bold line names it; a done or open step's name is in the heading colour, a later
  * one stays muted. The open step carries aria-current="step". Below 600 px the row wraps to two
  * lines of three and two, so no name is cut.
- * Who shows it: NewStoryPage. What it calls: nothing but the steps it is given; moving between
+ * Who shows it: NewStoryPage and, with three steps, ImportManuscriptPage (S1-E3-31). What it calls: nothing but the steps it is given; moving between
  * steps is the form foot's Next and Back (the board draws no link in the row).
  */
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,10 @@ export interface StepBarStep {
 export interface NewStoryStepBarProps {
   steps: readonly StepBarStep[];
   openIndex: number;
+  /** The row's name for a screen reader; the new story's when left out. */
+  label?: string;
+  /** The columns at each width; five steps, three a line on a phone, when left out. */
+  columnsClassName?: string;
 }
 
 /** Where one step stands. */
@@ -62,12 +66,17 @@ function StepWhere({
  *
  * @returns the ordered list of steps
  */
-export function NewStoryStepBar({ steps, openIndex }: NewStoryStepBarProps) {
+export function NewStoryStepBar({
+  steps,
+  openIndex,
+  label,
+  columnsClassName = 'grid-cols-3 sm:grid-cols-5',
+}: NewStoryStepBarProps) {
   const { t } = useTranslation('writing');
   return (
     <ol
-      aria-label={t('newStory.stepsLabel')}
-      className="m-0 mt-2 grid list-none grid-cols-3 gap-3 p-0 sm:grid-cols-5"
+      aria-label={label ?? t('newStory.stepsLabel')}
+      className={cn('m-0 mt-2 grid list-none gap-3 p-0', columnsClassName)}
     >
       {steps.map((step, index) => {
         let state: StepState = 'later';

@@ -7,7 +7,7 @@
  * link in the editor's breadcrumb lead here.
  * What it shows (board D03): the breadcrumb (Writing / the story), the story's title, the lead
  * line ("Ongoing · Young Adult · 3 chapters out, chapter 4 in draft"), New chapter (the one main button:
- * an empty chapter after the last one), Download, Story settings and Open the plan; the chapter
+ * an empty chapter after the last one), Import (S1-E3-31), Download, Story settings and Open the plan; the chapter
  * list (ChapterList) with each row's numbers; Recently deleted; ChaptersSide (readers waiting and
  * the plan) beside it from 1200 px; and the delete or move question on top when asked.
  * Download opens "Download <title>" (StoryDownloadDialog, board D19).
@@ -30,6 +30,8 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { atlasEntryAddress } from '@/features/atlas/lib/atlasSections';
 import { StoryDownloadDialog } from '@/features/data-export/components/StoryDownloadDialog';
+import { ImportDoneNotice } from '@/features/manuscript-import/components/ImportDoneNotice';
+import { ImportLink } from '@/features/manuscript-import/components/ImportLink';
 import { chapterHeading, unitContext } from '@/lib/chapter-kinds';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { WritingLanguageContext } from '@/lib/writing-language';
@@ -92,6 +94,7 @@ function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: M
           icon={<ActionIcon name="plus" size={20} />}
           label={t(isPoetry ? 'manageChapters:newPoem' : 'manageChapters:newChapter')}
         />
+        <ImportLink storySlug={slug} />
         <Button type="button" variant="secondary" onClick={() => setIsDownloadOpen(true)}>
           <ActionIcon name="download" size={20} />
           {t('manageChapters:download')}
@@ -217,6 +220,8 @@ function ManageChaptersBody({ story }: { story: MyStory }) {
     <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
       <div className="flex min-w-0 flex-col gap-10">
         <ManageChaptersHeader story={story} chapters={chapters.live} />
+        {/* After an import (S1-E3-31): how many chapters came in. */}
+        <ImportDoneNotice />
         {chapters.loadFailed && <Notice tone="error">{t('errors.loadFailed')}</Notice>}
         {chapters.isKnown && !chapters.loadFailed && (
           <>

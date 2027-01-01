@@ -160,6 +160,7 @@
       "picture_allowed_kinds": "Kinds of picture allowed (shown on every upload screen)",
       "guess_game_hidden_genres": "Genres left out of Guess the title (short names, such as spiritual_poetry)",
       "guess_game_hidden_tags": "Tags left out of Guess the title (English names)",
+      "guess_game_hidden_chapters": "Chapters left out of Guess the title (words in the chapter title, such as Notes or Preface)",
       "picture_reject_reasons": "Reasons for rejecting a picture (labels in interface text)",
       "waitlist_alert_email": "Email for new people on the waiting list (empty: the support address)"
     }

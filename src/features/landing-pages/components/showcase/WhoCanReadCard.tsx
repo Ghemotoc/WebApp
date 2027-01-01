@@ -1,7 +1,8 @@
 /**
  * WhoCanReadCard: the choice a writer makes when publishing (Public, Unlisted or Private), in the
  * white card of a page's opening (S1-E20-22, Where to post). The choices work (S1-E20-26): press
- * one and the line below says who could read the story then. Nothing is saved.
+ * one and the line below says who could read the story then. Nothing is saved. Nothing below the
+ * card moves when the choice changes: the line always has the height of the longest of the three.
  *
  * Words: the title, one choice a line and the line for the first choice come from the hero's
  * showcase fields, so staff can edit them. The lines for the other two are the ones the story's own
@@ -42,10 +43,11 @@ export function WhoCanReadCard({
     const label = names[place];
     return label === undefined ? [] : [{ value, label }];
   });
-  const line =
-    chosen === 'unlisted' || chosen === 'private'
-      ? t(`visibility.hints.${chosen}`)
-      : wordsOf(hero, language, 'showcase_text');
+  const lines: Record<string, string> = {
+    public: wordsOf(hero, language, 'showcase_text'),
+    unlisted: t('visibility.hints.unlisted'),
+    private: t('visibility.hints.private'),
+  };
   return (
     <div
       data-showcase="who_can_read"
@@ -55,16 +57,33 @@ export function WhoCanReadCard({
         {wordsOf(hero, language, 'showcase_title')}
       </p>
       <ChoiceChips
+        look="narrow"
         labelledBy={titleId}
         options={options}
         value={chosen}
         onChange={setChosen}
         descriptionId={lineId}
       />
-      {/* Read out after each choice, because the focus stays on the choice. */}
-      <p id={lineId} aria-live="polite" className="m-0 type-body text-ink">
-        {line}
-      </p>
+      <div className="grid">
+        {/* Read out after each choice, because the focus stays on the choice. */}
+        <p
+          id={lineId}
+          aria-live="polite"
+          className="col-start-1 row-start-1 m-0 type-body text-ink"
+        >
+          {lines[chosen]}
+        </p>
+        {/* Unseen and unread: the three lines on top of each other keep the room of the longest. */}
+        {Object.entries(lines).map(([value, line]) => (
+          <p
+            key={value}
+            aria-hidden="true"
+            className="invisible col-start-1 row-start-1 m-0 type-body"
+          >
+            {line}
+          </p>
+        ))}
+      </div>
     </div>
   );
 }

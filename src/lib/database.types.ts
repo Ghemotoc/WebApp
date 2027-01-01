@@ -20038,6 +20038,10 @@ export type Database = {
           writer_count: number;
         }[];
       };
+      import_chapter: {
+        Args: { body: string; new_chapter_id: string; story_slug: string; title: string };
+        Returns: Json;
+      };
       initials_colour_from_retired: { Args: { colour: string }; Returns: string };
       initials_colour_names: { Args: Record<PropertyKey, never>; Returns: string[] };
       insert_class_space: {
@@ -23709,6 +23713,10 @@ export type Database = {
         Returns: {
           path: string;
         }[];
+      };
+      saved_search_repeats_shorter: {
+        Args: { category_slug: string; genre_slug: string; mood_slug: string };
+        Returns: boolean;
       };
       saved_views_are_valid: { Args: { views: Json }; Returns: boolean };
       say_no_thanks_to_request: { Args: { sender_handle: string }; Returns: Json };

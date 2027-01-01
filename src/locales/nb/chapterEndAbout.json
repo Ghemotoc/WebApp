@@ -5,5 +5,9 @@
   },
   "storyPage": "Fortellingens side",
   "classic": "Klassiker",
-  "inLanguage": "{{count}} på {{language}}"
+  "inLanguage": "{{count}} på {{language}}",
+  "nextBook": {
+    "start": "Begynn på bok {{number}}",
+    "place": "Bok {{number}} i {{series}}"
+  }
 }

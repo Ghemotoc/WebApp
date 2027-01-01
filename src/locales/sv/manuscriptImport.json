@@ -1,0 +1,109 @@
+{
+  "import": {
+    "title": "Importera ett manus",
+    "intro": "Varje kapitel blir ett utkast.",
+    "steps": {
+      "choose": "Välj en fil",
+      "review": "Gå igenom kapitlen",
+      "save": "Spara som utkast"
+    },
+    "box": {
+      "title": "Släpp en fil här",
+      "kinds": "Word (.docx), vanlig text (.txt) eller Markdown (.md)",
+      "rights": "Importera bara det du själv har skrivit eller har rätt att dela.",
+      "kept": "Vi sparar inte filen. Kapitlen sparas som utkast, och andra medlemmar kan inte se dem förrän du publicerar."
+    },
+    "reading": "Läser {{fileName}}",
+    "about": {
+      "foundTitle": "Så hittar vi kapitlen",
+      "found": "Ett kapitel börjar vid varje Rubrik 1, eller vid en rad som börjar med ”{{chapterWord}}”.",
+      "staysTitle": "Det här följer med",
+      "stays": "Rubriker, fetstil, kursiv stil, listor, citat, länkar och scenbyten. Bilder och kommentarer följer inte med.",
+      "docsTitle": "Från Google Docs eller Pages",
+      "docs": "Spara filen som Word (.docx) först."
+    },
+    "reader": {
+      "steps": "Steg för att importera ett manus",
+      "reading": "Läser filen",
+      "about": "Om importen",
+      "more": "Mer för {{title}}",
+      "close": "Stäng"
+    }
+  },
+  "review": {
+    "notSaved": "Inget är sparat än.",
+    "trackedChanges": "Utelämnat: text som tagits bort med spårade ändringar.",
+    "rename": "Byt namn",
+    "join": "Slå ihop med kapitlet ovanför",
+    "split": "Dela i två",
+    "leaveOut": "Utelämna",
+    "leftOut": "Utelämnat",
+    "putBack": "Lägg tillbaka",
+    "splitFirst": "Dela det här kapitlet först.",
+    "chooseAnother": "Välj en annan fil",
+    "cancel": "Avbryt",
+    "allLeftOut": "Alla kapitel är utelämnade. Lägg tillbaka ett för att spara det.",
+    "untitled": "Kapitel {{number}}",
+    "savesTo": "Sparas i"
+  },
+  "split": {
+    "title": "Dela ”{{title}}”",
+    "startsAt": "Den andra delen börjar vid",
+    "partTitle": "Titel på den andra delen",
+    "sizes": "Första delen {{first, number}} tecken, andra delen {{second, number}}.",
+    "firstTooLong": "Den första delen är fortfarande för lång.",
+    "secondTooLong": "Den andra delen är fortfarande för lång.",
+    "sceneBreak": "Scenbyte",
+    "filledTitle": "{{title}}, del 2",
+    "button": "Dela här"
+  },
+  "saving": {
+    "progress": "Sparar kapitel {{number}} av {{total}}",
+    "stoppedNone": "Det tog stopp. Inget är sparat än. Låt sidan vara öppen och försök igen.",
+    "tryAgain": "Försök igen",
+    "openStory": "Öppna berättelsen",
+    "rowSaved": "Sparat",
+    "rowNotSaved": "Inte sparat än"
+  },
+  "problems": {
+    "kind": "Vi kan inte läsa {{extension}}-filer. Spara den som .docx, .txt eller .md och välj den nya filen.",
+    "unknown": "Vi kan inte läsa den här filen. Välj en fil som är .docx, .txt eller .md.",
+    "password": "Filen har ett lösenord. Spara en kopia utan lösenord och välj kopian.",
+    "broken": "Vi kunde inte läsa filen. Spara den som .docx igen och välj den nya filen.",
+    "empty": "Det finns ingen text i filen. Välj en annan.",
+    "tooBig": "Filen är över 50 MB. Spara en kopia utan bilder och välj kopian.",
+    "tooSlow": "Det tog för lång tid att läsa filen, så vi slutade. Dela upp den och importera varje del.",
+    "tooLong": "Filen är för lång för en import. Dela upp den och importera varje del.",
+    "noHeadings": "Vi hittade inga kapitelrubriker, så det här är ett kapitel. Du kan dela det här."
+  },
+  "chapters": {
+    "importButton": "Importera"
+  },
+  "newStory": {
+    "createAndImport": "Skapa och importera en fil"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} kapitel",
+    "chapters_other": "{{count, number}} kapitel",
+    "words_one": "{{count, number}} ord",
+    "words_other": "{{count, number}} ord",
+    "leftOutPictures_one": "Utelämnat: {{count, number}} bild. Lägg till den igen i redigeraren.",
+    "leftOutPictures_other": "Utelämnat: {{count, number}} bilder. Lägg till dem igen i redigeraren.",
+    "leftOutComments_one": "Utelämnat: {{count, number}} kommentar.",
+    "leftOutComments_other": "Utelämnat: {{count, number}} kommentarer.",
+    "saveDrafts_one": "Spara {{count, number}} utkast",
+    "saveDrafts_other": "Spara {{count, number}} utkast",
+    "drafts_one": "{{count, number}} utkast",
+    "drafts_other": "{{count, number}} utkast",
+    "stopped_one": "Det tog stopp. {{count, number}} kapitel är sparat. Låt sidan vara öppen och spara resten.",
+    "stopped_other": "Det tog stopp. {{count, number}} kapitel är sparade. Låt sidan vara öppen och spara resten.",
+    "saveRest_one": "Spara det sista",
+    "saveRest_other": "Spara de andra {{count, number}}",
+    "done_one": "{{count, number}} kapitel sparat som utkast.",
+    "done_other": "{{count, number}} kapitel sparade som utkast.",
+    "tooLong_other": "För långt · {{count, number}} tecken, och gränsen är {{limit, number}}",
+    "tooLong_one": "För långt · {{count, number}} tecken, och gränsen är {{limit, number}}",
+    "tooMany_other": "Filen har {{count, number}} kapitel, och gränsen är {{limit, number}}. Dela upp den och importera varje del.",
+    "tooMany_one": "Filen har {{count, number}} kapitel, och gränsen är {{limit, number}}. Dela upp den och importera varje del."
+  }
+}

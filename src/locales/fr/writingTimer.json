@@ -1,0 +1,38 @@
+{
+  "button": "Minuteur",
+  "countdown": "Compte à rebours",
+  "stopwatch": "Chronomètre",
+  "minutes": "Minutes",
+  "wordTarget": "Objectif de mots",
+  "optional": "Facultatif",
+  "sound": "Son à la fin",
+  "start": "Démarrer",
+  "closing": "Fermer la page arrête le minuteur.",
+  "minutesProblem": "Écris un nombre de 1 à 180.",
+  "targetProblem": "Écris 1 ou plus, ou laisse vide.",
+  "left": "Encore {{time}}",
+  "wordsOfTarget": "{{written}} mots sur {{target}}",
+  "paused": "En pause",
+  "pause": "Pause",
+  "continue": "Continuer",
+  "stop": "Arrêter",
+  "startAgain": "Recommencer",
+  "targetReached": "Objectif atteint",
+  "underAMinute": "Moins d’une minute",
+  "reader": {
+    "close": "Fermer le minuteur",
+    "started": "Minuteur lancé, {{minutes}}",
+    "ended": "Temps écoulé. {{minutes}}, {{words}}."
+  },
+  "counted": {
+    "words_one": "{{formatted}} mot",
+    "words_other": "{{formatted}} mots",
+    "words_many": "{{formatted}} de mots",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "minutes_many": "{{count}} de minutes",
+    "wordsWritten_one": "{{formatted}} mot écrit",
+    "wordsWritten_other": "{{formatted}} mots écrits",
+    "wordsWritten_many": "{{formatted}} de mots écrits"
+  }
+}

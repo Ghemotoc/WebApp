@@ -19,6 +19,7 @@
     "mainNavigation": "Hovedmeny",
     "footer": {
       "about": "Skriv og les fortellinger, dikt, skuespill og sakprosa. Gratis, uten annonser som sporer deg.",
+      "aiPromise": "Her finnes det ingen KI som skriver for deg, og vi bruker aldri fortellingene dine til å trene en.",
       "trending": "Populært denne uken",
       "writeAndTalk": "Skriv og snakk sammen",
       "startWriting": "Begynn å skrive",

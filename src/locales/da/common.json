@@ -19,6 +19,7 @@
     "mainNavigation": "Hovedmenu",
     "footer": {
       "about": "Skriv og læs fortællinger, digte, skuespil og faglitteratur. Gratis, uden annoncer, der sporer dig.",
+      "aiPromise": "Her er der ingen AI, der skriver for dig, og vi bruger aldrig dine fortællinger til at træne en.",
       "trending": "Populært denne uge",
       "writeAndTalk": "Skriv og snak",
       "startWriting": "Begynd at skrive",

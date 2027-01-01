@@ -115,11 +115,11 @@ select ok(
    from write_questions),
   'the /c/write answer says what visitors and members under 18 can open, in both languages');
 select ok(
-  (select jsonb_array_length(words #> '{en,items}') = 3 and jsonb_array_length(words #> '{ro,items}') = 3
+  (select jsonb_array_length(words #> '{en,items}') = 4 and jsonb_array_length(words #> '{ro,items}') = 4
       and words #>> '{en,items,1,question}' = 'Who owns the story?'
       and words::text not like '%never reach readers%'
    from write_questions),
-  'the other two /c/write answers stay, and the old promise is gone');
+  'the other two /c/write answers stay, with the one about AI last (S1-E11-127), and the old promise is gone');
 
 select * from finish();
 rollback;

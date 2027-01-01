@@ -29,6 +29,11 @@ import {
   securityHeaders,
 } from './server/security-headers.ts';
 import { startFilesPlugin } from './server/start-files.ts';
+import {
+  NAMED_CHARACTERS,
+  namedCharactersWithList,
+  workerNamedCharactersPlugin,
+} from './server/worker-named-characters.ts';
 import { readBrand } from './src/config/brand.ts';
 
 /**
@@ -247,7 +252,7 @@ function styleSheetAfterPlaceholderPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   // Read the VITE_ variables for this mode (from .env files and the shell), as the app will see them.
   const environment = loadEnv(mode, process.cwd(), 'VITE_');
   const brand = readBrand(environment);
@@ -282,7 +287,12 @@ export default defineConfig(({ mode }) => {
     define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion()) },
     resolve: {
       // "@/..." means "src/...", so imports don't need long ../../ chains.
-      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        // While developing, pages and workers share their packages, so both get the form that also
+        // works in a worker (server/worker-named-characters.ts).
+        ...(command === 'serve' ? { [NAMED_CHARACTERS]: namedCharactersWithList } : {}),
+      },
     },
     build: {
       // Cloudflare Pages publishes this folder; keep it in step with the Pages project settings.
@@ -290,7 +300,7 @@ export default defineConfig(({ mode }) => {
     },
     // The worker that makes a classic's file loads its parts only when needed, which takes modules
     // (src/lib/book-file/bookFileWorker.ts, S1-E5-31).
-    worker: { format: 'es' },
+    worker: { format: 'es', plugins: () => [workerNamedCharactersPlugin()] },
     test: {
       projects: [
         {

@@ -12,7 +12,8 @@
  *      takes the reader to the comment field under the chapter (it moves focus there), then at
  *      the far end the one main button: "Next: chapter 15";
  *      "Next chapter Friday" while the next one is scheduled (CALM-6), which opens the story page
- *      where Follow is; "More by inkwolf" at the end of a story; or, after the latest chapter with
+ *      where Follow is; at the end of a story "Start book 2" when its series goes on, else "More by
+ *      inkwolf" (StoryEndWayOn, S1-E21-06); or, after the latest chapter with
  *      nothing scheduled, the words "Latest chapter";
  *   3. the meta line (ChapterEndMeta): "212 notes and 86 comments on this chapter · 1,240
  *      readers reached the end", with the tiny quiet Share at its end (S1-E4-05, fetched when the
@@ -20,10 +21,10 @@
  *      docs/board-fixes.md).
  * Report sits in the reader's bar (board B02), so the end has none. Class points follow, only on
  * a chapter shared with a class that has them on (CLASS-POINTS).
- * Who uses it: ReadingPaper. What it calls: ChapterEndLine, LikeButton, ShareButtonWhenNear,
- * ChapterEndMeta and ChapterClassPointsWhenNear.
+ * Who uses it: ReadingPaper. What it calls: ChapterEndLine, LikeButton, StoryEndWayOn,
+ * ShareButtonWhenNear, ChapterEndMeta and ChapterClassPointsWhenNear.
  */
-import { useContext } from 'react';
+import { lazy, Suspense, useContext, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -31,6 +32,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ChapterClassPointsWhenNear } from '@/features/class-points/components/ChapterClassPointsWhenNear';
 import { ShareButtonWhenNear } from '@/features/sharing/components/ShareButtonWhenNear';
 import { chapterPhrase, unitContext } from '@/lib/chapter-kinds';
+import { useIsNear } from '@/lib/use-is-near';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
@@ -42,6 +44,15 @@ import { useReaderUnit } from '../lib/readerUnit';
 import { ChapterEndLine } from './ChapterEndLine';
 import { ChapterEndMeta } from './ChapterEndMeta';
 import { LikeButton } from './LikeButton';
+
+/** The button after the last chapter and what it asks about the series, in its own file. */
+const StoryEndWayOn = lazy(async () => {
+  const module = await import('./StoryEndWayOn');
+  return { default: module.StoryEndWayOn };
+});
+
+/** How near the end must be before that file is fetched: about a screen. */
+const fetchMargin = '800px';
 
 /** The quiet and main buttons of the row (the new look's 44 px buttons). */
 const quietButton = buttonClassName({ variant: 'secondary' });
@@ -89,22 +100,38 @@ function ChapterCommentsButton() {
 }
 
 /**
- * The far end of the row: Next, the scheduled next chapter, More by, or the latest-chapter words.
+ * The button after the last chapter, fetched when the end nears the screen, so the series costs
+ * the reader's first download nothing. Until then an unseen button keeps the place.
+ *
+ * @returns the button, or the unseen one
+ */
+function StoryEndWayOnWhenNear({ chapter }: { chapter: ReaderChapter }) {
+  const { t } = useTranslation('reading');
+  const marker = useRef<HTMLSpanElement>(null);
+  const isNear = useIsNear(marker, fetchMargin);
+  const placeholder = (
+    <span ref={marker} aria-hidden="true" className={`${mainButton} invisible`}>
+      {t('reader.moreBy', { name: chapter.story.writer.displayName })}
+    </span>
+  );
+  if (!isNear) return placeholder;
+  return (
+    <Suspense fallback={placeholder}>
+      <StoryEndWayOn chapter={chapter} placeholder={placeholder} />
+    </Suspense>
+  );
+}
+
+/**
+ * The far end of the row: Next, the scheduled next chapter, the next book or More by, or the latest-chapter words.
  *
  * @returns the main button, or the words when there is nowhere to go yet
  */
 function WayOn({ chapter }: { chapter: ReaderChapter }) {
   const { t, i18n } = useTranslation('reading');
   const unit = useReaderUnit();
-  const writer = chapter.story.writer;
-  // B06: the end of the story leads to the writer's other stories.
-  if (isStoryEnd(chapter)) {
-    return (
-      <Link to={`/u/${writer.handle}/stories`} className={mainButton}>
-        {t('reader.moreBy', { name: writer.displayName })}
-      </Link>
-    );
-  }
+  // B06: the end of the story leads to the next book of its series, or to the writer's others.
+  if (isStoryEnd(chapter)) return <StoryEndWayOnWhenNear chapter={chapter} />;
   if (chapter.nextCode !== null) {
     return (
       <Link to={`/s/${chapter.story.slug}/${chapter.nextCode}`} className={mainButton}>

@@ -1,0 +1,109 @@
+{
+  "import": {
+    "title": "Importér et manuskript",
+    "intro": "Hvert kapitel bliver en kladde.",
+    "steps": {
+      "choose": "Vælg en fil",
+      "review": "Gennemgå kapitlerne",
+      "save": "Gem som kladder"
+    },
+    "box": {
+      "title": "Slip en fil her",
+      "kinds": "Word (.docx), almindelig tekst (.txt) eller Markdown (.md)",
+      "rights": "Importér kun det, du selv har skrevet eller har ret til at dele.",
+      "kept": "Vi beholder ikke filen. Kapitlerne gemmes som kladder, og andre medlemmer kan ikke se dem, før du publicerer."
+    },
+    "reading": "Læser {{fileName}}",
+    "about": {
+      "foundTitle": "Sådan finder vi kapitlerne",
+      "found": "Et kapitel begynder ved hver Overskrift 1 eller ved en linje, der begynder med »{{chapterWord}}«.",
+      "staysTitle": "Det kommer med",
+      "stays": "Overskrifter, fed skrift, kursiv, lister, citater, links og sceneskift. Billeder og kommentarer kommer ikke med.",
+      "docsTitle": "Fra Google Docs eller Pages",
+      "docs": "Gem først filen som Word (.docx)."
+    },
+    "reader": {
+      "steps": "Trin til at importere et manuskript",
+      "reading": "Læser filen",
+      "about": "Om importen",
+      "more": "Mere for {{title}}",
+      "close": "Luk"
+    }
+  },
+  "review": {
+    "notSaved": "Intet er gemt endnu.",
+    "trackedChanges": "Udeladt: tekst, der er slettet med registrerede ændringer.",
+    "rename": "Omdøb",
+    "join": "Saml med kapitlet ovenover",
+    "split": "Del i to",
+    "leaveOut": "Udelad",
+    "leftOut": "Udeladt",
+    "putBack": "Sæt tilbage",
+    "splitFirst": "Del dette kapitel først.",
+    "chooseAnother": "Vælg en anden fil",
+    "cancel": "Annuller",
+    "allLeftOut": "Alle kapitler er udeladt. Sæt et tilbage for at gemme det.",
+    "untitled": "Kapitel {{number}}",
+    "savesTo": "Gemmes i"
+  },
+  "split": {
+    "title": "Del »{{title}}«",
+    "startsAt": "Den anden del begynder ved",
+    "partTitle": "Titel på den anden del",
+    "sizes": "Første del {{first, number}} tegn, anden del {{second, number}}.",
+    "firstTooLong": "Den første del er stadig for lang.",
+    "secondTooLong": "Den anden del er stadig for lang.",
+    "sceneBreak": "Sceneskift",
+    "filledTitle": "{{title}}, del 2",
+    "button": "Del her"
+  },
+  "saving": {
+    "progress": "Gemmer kapitel {{number}} af {{total}}",
+    "stoppedNone": "Det gik i stå. Intet er gemt endnu. Lad siden være åben, og prøv igen.",
+    "tryAgain": "Prøv igen",
+    "openStory": "Åbn fortællingen",
+    "rowSaved": "Gemt",
+    "rowNotSaved": "Ikke gemt endnu"
+  },
+  "problems": {
+    "kind": "Vi kan ikke læse {{extension}}-filer. Gem den som .docx, .txt eller .md, og vælg den nye fil.",
+    "unknown": "Vi kan ikke læse filen. Vælg en fil, der er .docx, .txt eller .md.",
+    "password": "Filen har en adgangskode. Gem en kopi uden, og vælg kopien.",
+    "broken": "Vi kunne ikke læse filen. Gem den som .docx igen, og vælg den nye fil.",
+    "empty": "Der er ingen tekst i filen. Vælg en anden.",
+    "tooBig": "Filen er over 50 MB. Gem en kopi uden billeder, og vælg kopien.",
+    "tooSlow": "Det tog for lang tid at læse filen, så vi stoppede. Del den op, og importér hver del.",
+    "tooLong": "Filen er for lang til én import. Del den op, og importér hver del.",
+    "noHeadings": "Vi fandt ingen kapiteloverskrifter, så det her er ét kapitel. Du kan dele det her."
+  },
+  "chapters": {
+    "importButton": "Importér"
+  },
+  "newStory": {
+    "createAndImport": "Opret, og importér en fil"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} kapitel",
+    "chapters_other": "{{count, number}} kapitler",
+    "words_one": "{{count, number}} ord",
+    "words_other": "{{count, number}} ord",
+    "leftOutPictures_one": "Udeladt: {{count, number}} billede. Tilføj det igen i editoren.",
+    "leftOutPictures_other": "Udeladt: {{count, number}} billeder. Tilføj dem igen i editoren.",
+    "leftOutComments_one": "Udeladt: {{count, number}} kommentar.",
+    "leftOutComments_other": "Udeladt: {{count, number}} kommentarer.",
+    "saveDrafts_one": "Gem {{count, number}} kladde",
+    "saveDrafts_other": "Gem {{count, number}} kladder",
+    "drafts_one": "{{count, number}} kladde",
+    "drafts_other": "{{count, number}} kladder",
+    "stopped_one": "Det gik i stå. {{count, number}} kapitel er gemt. Lad siden være åben, og gem resten.",
+    "stopped_other": "Det gik i stå. {{count, number}} kapitler er gemt. Lad siden være åben, og gem resten.",
+    "saveRest_one": "Gem det sidste",
+    "saveRest_other": "Gem de andre {{count, number}}",
+    "done_one": "{{count, number}} kapitel gemt som kladde.",
+    "done_other": "{{count, number}} kapitler gemt som kladder.",
+    "tooLong_other": "For langt · {{count, number}} tegn, og grænsen er {{limit, number}}",
+    "tooLong_one": "For langt · {{count, number}} tegn, og grænsen er {{limit, number}}",
+    "tooMany_other": "Filen har {{count, number}} kapitler, og grænsen er {{limit, number}}. Del den op, og importér hver del.",
+    "tooMany_one": "Filen har {{count, number}} kapitler, og grænsen er {{limit, number}}. Del den op, og importér hver del."
+  }
+}

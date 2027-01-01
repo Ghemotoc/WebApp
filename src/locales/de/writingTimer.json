@@ -1,0 +1,35 @@
+{
+  "button": "Timer",
+  "countdown": "Countdown",
+  "stopwatch": "Stoppuhr",
+  "minutes": "Minuten",
+  "wordTarget": "Wortziel",
+  "optional": "Optional",
+  "sound": "Ton am Ende",
+  "start": "Starten",
+  "closing": "Wenn du die Seite schließt, stoppt der Timer.",
+  "minutesProblem": "Gib eine Zahl von 1 bis 180 ein.",
+  "targetProblem": "Gib 1 oder mehr ein oder lass das Feld leer.",
+  "left": "Noch {{time}}",
+  "wordsOfTarget": "{{written}} von {{target}} Wörtern",
+  "paused": "Pausiert",
+  "pause": "Pause",
+  "continue": "Weiter",
+  "stop": "Stopp",
+  "startAgain": "Neu starten",
+  "targetReached": "Ziel erreicht",
+  "underAMinute": "Weniger als eine Minute",
+  "reader": {
+    "close": "Timer schließen",
+    "started": "Timer gestartet, {{minutes}}",
+    "ended": "Die Zeit ist um. {{minutes}}, {{words}}."
+  },
+  "counted": {
+    "words_one": "{{formatted}} Wort",
+    "words_other": "{{formatted}} Wörter",
+    "minutes_one": "{{count}} Minute",
+    "minutes_other": "{{count}} Minuten",
+    "wordsWritten_one": "{{formatted}} Wort geschrieben",
+    "wordsWritten_other": "{{formatted}} Wörter geschrieben"
+  }
+}

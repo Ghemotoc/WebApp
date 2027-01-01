@@ -19,6 +19,7 @@
     "mainNavigation": "Huvudmeny",
     "footer": {
       "about": "Skriv och läs berättelser, dikter, pjäser och facklitteratur. Gratis, och utan annonser som spårar dig.",
+      "aiPromise": "Här finns ingen AI som skriver åt dig, och vi använder aldrig dina berättelser för att träna en.",
       "trending": "Populärt nu",
       "writeAndTalk": "Skriv och prata",
       "startWriting": "Börja skriva",

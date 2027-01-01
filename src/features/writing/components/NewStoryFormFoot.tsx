@@ -5,7 +5,8 @@
  * Over a hairline, left to right: the main button, then Back (from step 2), then Cancel, then the
  * meta line "Nothing is public until the first chapter is published." The main button is "Next"
  * with an arrow on steps 1 to 4 (it submits the form, so Enter in a field does the same) and
- * "Create and write chapter one" on step 5 ("… poem one" for a book of poems). Above the row: the
+ * "Create and write chapter one" on step 5 ("… poem one" for a book of poems), with a quiet "Create
+ * and import a file" beside it (S1-E3-31). Above the row: the
  * steps still to finish, in words, after a press of Create, and a failed save or a read-only
  * account in plain words.
  * Who shows it: NewStoryPage. What it calls: Button, Notice and the router's Link to /write.
@@ -17,6 +18,7 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
+import { CreateAndImportButton } from '@/features/manuscript-import/components/CreateAndImportButton';
 
 import type { NewStoryFormError } from '../hooks/useNewStoryForm';
 
@@ -30,6 +32,8 @@ export interface NewStoryFormFootProps {
   /** The titles of the steps that still hold a mistake, after a press of Create. */
   missingSteps: string[];
   onBack: () => void;
+  /** Creates the story and opens the import (S1-E3-31). */
+  onCreateAndImport: () => void;
 }
 
 /** The message and tone for each reason the story wasn't made. */
@@ -85,6 +89,12 @@ export function NewStoryFormFoot(props: NewStoryFormFootProps) {
           {mainWords}
           {!props.isLastStep && <ActionIcon name="arrowRight" size={18} />}
         </Button>
+        {props.isLastStep && (
+          <CreateAndImportButton
+            isDisabled={props.isSubmitting}
+            onPress={props.onCreateAndImport}
+          />
+        )}
         {!props.isFirstStep && (
           <Button type="button" variant="secondary" onClick={props.onBack}>
             <ActionIcon name="arrowLeft" size={18} />

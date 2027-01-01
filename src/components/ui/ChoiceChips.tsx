@@ -11,6 +11,9 @@
  * board's "coming" languages. The `tiles` look (NEWLOOK-10, board G05's .clpick) draws each
  * choice as a 104 by 88 px tile with its figure big over its unit ("2" over "points"), chosen in
  * Revolver; the accessible name stays the whole label.
+ * The `narrow` look keeps 12 px at the sides of a chip under 600 px, so a short row stays on one line
+ * when the tick moves from one chip to another. Under 360 px the chips without a tick are as wide as
+ * with one, because there even two long words share a line only until the tick comes.
  * Who uses it: the new story form (language, category) and story settings; later Discover's
  * sort and the rating picker (S1-E3-06), the reader's reading settings (S1-E4-02) and the card on
  * the page Where to post (S1-E20-26).
@@ -35,14 +38,17 @@ export interface ChoiceOption {
   unit?: string;
 }
 
+/** How the choices are drawn. */
+type ChoiceLook = 'chips' | 'narrow' | 'tiles';
+
 /** What a ChoiceChips group needs. */
 interface ChoiceChipsBaseProps {
   isLabelVisible?: boolean;
   /** Shows the visible label as an eyebrow (the eyebrow style), as form section labels are drawn. */
   isLabelEyebrow?: boolean;
   options: ChoiceOption[];
-  /** Chips (the default) or big tiles with a figure (board G05). */
-  look?: 'chips' | 'tiles';
+  /** Chips (the default), chips that are narrower on a phone, or big tiles with a figure (board G05). */
+  look?: ChoiceLook;
   value: string;
   onChange: (value: string) => void;
   /** Text under the chips, linked with aria-describedby (a hint or an error). */
@@ -101,6 +107,17 @@ function tileClasses(isChosen: boolean, isDisabled: boolean): string {
     isChosen && 'border-chip-on bg-chip-on text-chip-on-text',
     !isChosen && !isDisabled && 'border-control-border bg-paper text-ink-heading hover:bg-tint',
     isDisabled && 'cursor-not-allowed border-dashed border-dashed-border bg-panel text-ink-muted',
+  );
+}
+
+/** The classes for a choice in the group's look. */
+function choiceClasses(look: ChoiceLook, isChosen: boolean, isDisabled: boolean): string {
+  if (look === 'tiles') return tileClasses(isChosen, isDisabled);
+  return cn(
+    chipClasses(isChosen, isDisabled),
+    look === 'narrow' && 'max-[600px]:px-3',
+    // On the smallest phones every chip has the room of a tick already, so no row breaks anew.
+    look === 'narrow' && !isChosen && 'max-[360px]:px-6',
   );
 }
 
@@ -167,7 +184,7 @@ function ChoiceChip({
   option,
   isChosen,
   isTabStop,
-  isTile,
+  look,
   onPick,
   onKeyDown,
 }: {
@@ -175,7 +192,7 @@ function ChoiceChip({
   option: ChoiceOption;
   isChosen: boolean;
   isTabStop: boolean;
-  isTile: boolean;
+  look: ChoiceLook;
   onPick: () => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
 }) {
@@ -190,13 +207,9 @@ function ChoiceChip({
       tabIndex={isTabStop ? 0 : -1}
       onClick={onPick}
       onKeyDown={onKeyDown}
-      className={
-        isTile
-          ? tileClasses(isChosen, option.isDisabled === true)
-          : chipClasses(isChosen, option.isDisabled === true)
-      }
+      className={choiceClasses(look, isChosen, option.isDisabled === true)}
     >
-      <ChipContent option={option} isChosen={isChosen} isTile={isTile} />
+      <ChipContent option={option} isChosen={isChosen} isTile={look === 'tiles'} />
     </button>
   );
 }
@@ -257,7 +270,7 @@ export function ChoiceChips({
             isChosen={option.value === value}
             // Tab lands on the chosen chip, or the first one when nothing is chosen yet.
             isTabStop={option.value === value || (chosenIndex === -1 && index === 0)}
-            isTile={look === 'tiles'}
+            look={look}
             onPick={() => pick(index)}
             onKeyDown={(event) => handleKeyDown(event, index)}
           />

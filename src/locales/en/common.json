@@ -19,6 +19,7 @@
     "mainNavigation": "Main",
     "footer": {
       "about": "Write and read stories, poems, plays and non-fiction. Free, no tracking ads.",
+      "aiPromise": "There's no AI here that writes for you, and we never use your stories to train one.",
       "trending": "Trending",
       "writeAndTalk": "Write and talk",
       "startWriting": "Start writing",

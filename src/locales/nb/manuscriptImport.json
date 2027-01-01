@@ -1,0 +1,109 @@
+{
+  "import": {
+    "title": "Importer et manus",
+    "intro": "Hvert kapittel blir et utkast.",
+    "steps": {
+      "choose": "Velg en fil",
+      "review": "Se over kapitlene",
+      "save": "Lagre som utkast"
+    },
+    "box": {
+      "title": "Slipp en fil her",
+      "kinds": "Word (.docx), ren tekst (.txt) eller Markdown (.md)",
+      "rights": "Importer bare det du selv har skrevet eller har rett til å dele.",
+      "kept": "Vi beholder ikke filen. Kapitlene lagres som utkast, og andre medlemmer kan ikke se dem før du publiserer."
+    },
+    "reading": "Leser {{fileName}}",
+    "about": {
+      "foundTitle": "Slik finner vi kapitlene",
+      "found": "Et kapittel begynner ved hver Overskrift 1, eller ved en linje som begynner med «{{chapterWord}}».",
+      "staysTitle": "Dette blir med",
+      "stays": "Overskrifter, fet skrift, kursiv, lister, sitater, lenker og sceneskift. Bilder og kommentarer blir ikke med.",
+      "docsTitle": "Fra Google Docs eller Pages",
+      "docs": "Lagre filen som Word (.docx) først."
+    },
+    "reader": {
+      "steps": "Trinn for å importere et manus",
+      "reading": "Leser filen",
+      "about": "Om importen",
+      "more": "Flere valg for {{title}}",
+      "close": "Lukk"
+    }
+  },
+  "review": {
+    "notSaved": "Ingenting er lagret ennå.",
+    "trackedChanges": "Utelatt: tekst som er slettet med sporede endringer.",
+    "rename": "Endre navn",
+    "join": "Slå sammen med kapittelet over",
+    "split": "Del i to",
+    "leaveOut": "Utelat",
+    "leftOut": "Utelatt",
+    "putBack": "Legg tilbake",
+    "splitFirst": "Del dette kapittelet først.",
+    "chooseAnother": "Velg en annen fil",
+    "cancel": "Avbryt",
+    "allLeftOut": "Alle kapitlene er utelatt. Legg ett tilbake for å lagre det.",
+    "untitled": "Kapittel {{number}}",
+    "savesTo": "Lagres i"
+  },
+  "split": {
+    "title": "Del «{{title}}»",
+    "startsAt": "Den andre delen begynner ved",
+    "partTitle": "Tittel på den andre delen",
+    "sizes": "Første del {{first, number}} tegn, andre del {{second, number}}.",
+    "firstTooLong": "Den første delen er fortsatt for lang.",
+    "secondTooLong": "Den andre delen er fortsatt for lang.",
+    "sceneBreak": "Sceneskift",
+    "filledTitle": "{{title}}, del 2",
+    "button": "Del her"
+  },
+  "saving": {
+    "progress": "Lagrer kapittel {{number}} av {{total}}",
+    "stoppedNone": "Lagringen stoppet. Ingenting er lagret ennå. La siden være åpen, og prøv igjen.",
+    "tryAgain": "Prøv igjen",
+    "openStory": "Åpne fortellingen",
+    "rowSaved": "Lagret",
+    "rowNotSaved": "Ikke lagret ennå"
+  },
+  "problems": {
+    "kind": "Vi kan ikke lese {{extension}}-filer. Lagre den som .docx, .txt eller .md, og velg den nye filen.",
+    "unknown": "Vi kan ikke lese denne filen. Velg en fil som er .docx, .txt eller .md.",
+    "password": "Filen har et passord. Lagre en kopi uten passord, og velg kopien.",
+    "broken": "Vi kunne ikke lese filen. Lagre den som .docx på nytt, og velg den nye filen.",
+    "empty": "Det er ingen tekst i filen. Velg en annen.",
+    "tooBig": "Filen er over 50 MB. Lagre en kopi uten bilder, og velg kopien.",
+    "tooSlow": "Det tok for lang tid å lese filen, så vi stoppet. Del den opp, og importer hver del.",
+    "tooLong": "Filen er for lang for én import. Del den opp, og importer hver del.",
+    "noHeadings": "Vi fant ingen kapitteloverskrifter, så dette er ett kapittel. Du kan dele det her."
+  },
+  "chapters": {
+    "importButton": "Importer"
+  },
+  "newStory": {
+    "createAndImport": "Opprett og importer en fil"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} kapittel",
+    "chapters_other": "{{count, number}} kapitler",
+    "words_one": "{{count, number}} ord",
+    "words_other": "{{count, number}} ord",
+    "leftOutPictures_one": "Utelatt: {{count, number}} bilde. Legg det til igjen i skriveverktøyet.",
+    "leftOutPictures_other": "Utelatt: {{count, number}} bilder. Legg dem til igjen i skriveverktøyet.",
+    "leftOutComments_one": "Utelatt: {{count, number}} kommentar.",
+    "leftOutComments_other": "Utelatt: {{count, number}} kommentarer.",
+    "saveDrafts_one": "Lagre {{count, number}} utkast",
+    "saveDrafts_other": "Lagre {{count, number}} utkast",
+    "drafts_one": "{{count, number}} utkast",
+    "drafts_other": "{{count, number}} utkast",
+    "stopped_one": "Lagringen stoppet. {{count, number}} kapittel er lagret. La siden være åpen, og lagre resten.",
+    "stopped_other": "Lagringen stoppet. {{count, number}} kapitler er lagret. La siden være åpen, og lagre resten.",
+    "saveRest_one": "Lagre det siste",
+    "saveRest_other": "Lagre de andre {{count, number}}",
+    "done_one": "{{count, number}} kapittel lagret som utkast.",
+    "done_other": "{{count, number}} kapitler lagret som utkast.",
+    "tooLong_other": "For langt · {{count, number}} tegn, og grensen er {{limit, number}}",
+    "tooLong_one": "For langt · {{count, number}} tegn, og grensen er {{limit, number}}",
+    "tooMany_other": "Filen har {{count, number}} kapitler, og grensen er {{limit, number}}. Del den opp, og importer hver del.",
+    "tooMany_one": "Filen har {{count, number}} kapitler, og grensen er {{limit, number}}. Del den opp, og importer hver del."
+  }
+}
