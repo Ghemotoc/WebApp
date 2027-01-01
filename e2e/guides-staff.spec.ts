@@ -1,9 +1,9 @@
 /**
- * Staff › Guides in a real browser (story GUIDES-4; staff boards S10 and S11).
+ * Staff › Guides in a real browser (stories GUIDES-4 and S1-E11-125; staff boards S10 and S11).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request.
  * What it proves:
- * - a content editor writes a guide, saves it and asks for a review; it moves from Drafts to
+ * - a content editor writes a guide with a visual block, saves it and asks for a review; it moves from Drafts to
  *   Waiting for review, the editor can't approve it and sees no Publish button (criterion 1);
  * - an admin sees Approve on it, and publishing it with empty fields is refused with the list of
  *   fields to fix and the focus on the first one (criterion 2);
@@ -98,8 +98,14 @@ test.describe('Staff › Guides (GUIDES-4)', () => {
     await page.getByRole('button', { name: 'New guide' }).click();
     await page.getByLabel('Web address').fill('e2e-staff-guide');
     await page.getByLabel('Title', { exact: true }).fill('E2E staff guide');
+    // The first step gets a ready block: a checklist, picked and filled in (S1-E11-125).
+    const firstStep = page.getByRole('group', { name: 'Step 1', exact: true });
+    await firstStep.getByLabel('Block', { exact: true }).selectOption('checklist');
+    await firstStep.getByRole('button', { name: 'Add a block' }).click();
+    await firstStep.getByLabel('Question 1', { exact: true }).fill('Who speaks?');
     await page.getByRole('button', { name: 'Save draft' }).click();
     await expect(page.getByText('Draft saved.')).toBeVisible();
+    await expect(firstStep.getByLabel('Question 1', { exact: true })).toHaveValue('Who speaks?');
     await expectAccessibleAndFitting(page);
     // Step 2: no Publish for a content editor; asking for a review moves it to the waiting list.
     await expect(page.getByRole('button', { name: 'Publish' })).toHaveCount(0);
@@ -124,6 +130,8 @@ test.describe('Staff › Guides (GUIDES-4)', () => {
     await page.getByRole('button', { name: 'Publish' }).click();
     await expect(page.getByText('Fix these fields before publishing')).toBeVisible();
     await expect(page.getByText(/Card line: Fill this in\./)).toBeVisible();
+    // The second question of the checklist is still empty, and the list says where.
+    await expect(page.getByText(/Step 1, Block 1, Question 2: Fill this in\./)).toBeVisible();
     await expect(page.locator('#guide-field-summary')).toBeFocused();
     await expectAccessibleAndFitting(page);
     await page.context().close();

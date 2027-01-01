@@ -9,6 +9,9 @@
  *   chapter, with the way home and to search, and no part of its text; the book page still opens
  *   for them, with the notice in place of the read button (COUNTRY-3, Robert, 28 Nov 2026);
  * - the same reader connecting from Sweden reads the chapter;
+ * - a visitor whose country arrives late reads the chapter without a reload; when it doesn't arrive
+ *   at all, the page says "Try again" and shows no text, and a book open everywhere still opens
+ *   (S1-E5-51);
  * - the page has no serious axe issue at phone and desktop width, by day and at night.
  * The database rules (who may set it, lists, the Library, old or forged tokens, classics) are in
  * supabase/tests/database/393-hide-in-countries.test.sql.
@@ -28,6 +31,8 @@ const seedStoryId = '00000000-0000-4000-9000-000000000001';
 const writerId = '00000000-0000-4000-8000-000000000001';
 const storySlug = 'statia-meteo-seed01';
 const chapterCode = 'countrye';
+// The first paragraph is what a visitor reads; the second needs an account (S1-E4-04).
+const chapterTeaser = 'Gara era goală.';
 const chapterText = 'Trenul de noapte trece granița fără să oprească.';
 
 /** Puts back what this spec changed: the chapter and the story's countries. */
@@ -44,7 +49,7 @@ function setUp() {
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
       word_count, status, published_title, published_body, published_word_count, first_published_at)
     values ('${seedStoryId}', '${writerId}', '${chapterCode}', 92, 'Granița', 'x', 8, 'published',
-      'Granița', '${chapterText}', 8, now());
+      'Granița', E'${chapterTeaser}\\n\\n${chapterText}', 11, now());
     update public.stories set first_published_at = now()
     where id = '${seedStoryId}' and first_published_at is null;`);
 }
@@ -124,6 +129,41 @@ test.describe('hide a story in chosen countries (COUNTRY-1)', () => {
     });
     await expect(page.getByText(chapterText)).toBeVisible();
     await page.context().close();
+  });
+
+  test('a visitor whose country arrives late reads the chapter without a reload', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      locale: 'en-US',
+      extraHTTPHeaders: { 'X-Fake-Country': 'SE' },
+    });
+    const page = await context.newPage();
+    // Longer than the 400 ms a request waits for the country, shorter than the chapter's 5 seconds.
+    await page.route('**/api/signup-context', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      await route.continue();
+    });
+    await page.goto(`/s/${storySlug}/${chapterCode}`);
+    await expect(page.getByText(chapterTeaser)).toBeVisible();
+    await context.close();
+  });
+
+  test('without a country a visitor is asked to try again, and only for this book', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'en-US' });
+    const page = await context.newPage();
+    await page.route('**/api/signup-context', (route) => route.abort());
+    await page.goto(`/s/${storySlug}/${chapterCode}`);
+    await expect(page.getByText('Couldn’t load this chapter. Try again.')).toBeVisible();
+    await expect(page.getByText(chapterTeaser)).toHaveCount(0);
+    // The same chapter once the book is open everywhere: no country needed.
+    runSql(`update public.stories set hidden_in_countries = '{}' where id = '${seedStoryId}';`);
+    await page.reload();
+    await expect(page.getByText(chapterTeaser)).toBeVisible();
+    runSql(`update public.stories set hidden_in_countries = '{MD}' where id = '${seedStoryId}';`);
+    await context.close();
   });
 
   for (const view of [
