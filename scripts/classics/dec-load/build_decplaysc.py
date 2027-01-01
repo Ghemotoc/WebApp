@@ -4,9 +4,9 @@ The patch (load-classic.sql Step 1b3; changes of at most 30 characters, no chapt
 - a speaker line the grouping step had turned into a heading ("### NAME") becomes a plain line again; real
   headings (acts, scenes, lists of persons, a play's title) stay headings;
 - a line the source prints that our text lost (a chapter title taken out of the text) goes back at the start of
-  the chapter it was taken from. A line longer than one change is put back by several changes next to each other,
-  each taking one character of the text after it and giving it back after the line.
-  The lines come from the laptop's source copy; for a book with no source copy, only from its old chapter title.
+  the chapter it was taken from, in one change of at most 30 characters. Longer lost lines are not put back here
+  (Quinn, 1 Jan 2027): they wait for a whole repair. The lines come from the laptop's source copy, or, for a book
+  with no copy, from the source read line by line where it shows them.
 The title row gives each chapter a neutral title: the act (or scene) when the chapter starts with it, otherwise
 "Act II, part 2" in the play's language.
 Usage: python3 build_decplaysc.py <live rows .jsonl.gz> <source copies dir>"""
@@ -26,7 +26,7 @@ BOOKS = {
         "titles": ["Characters", "Characters, part 2", "Act I", "Act I, part 2", "Act II", "Act II, part 2", "Act III",
                    "Act III, part 2", "Act IV", "Act IV, part 2"]},
     "en-dec-major-barbara": {
-        "src": None, "from_titles": {1: "ACT I", 2: "STEPHEN. I!", 3: "ACT II", 4: "ACT III"},
+        "src": None, "from_titles": {1: "ACT I", 2: "STEPHEN. I!"},
         "titles": ["Act I", "Act I, part 2", "Act II", "Act III"]},
     "en-dec-the-sorrows-of-belgium-a-play-in-six-scenes": {
         "src": 49596, "titles": ["Characters", "Scene I, part 2", "Scene IV, part 2", "Scene V, part 2"]},
@@ -41,6 +41,7 @@ BOOKS = {
         "titles": ["Personaggi", "Atto primo, parte 2", "Atto secondo, parte 2", "Atto terzo, parte 2"]},
     "en-dec-the-power-of-darkness": {
         "src": 26661, "skip": ["THE POWER OF DARKNESS", "MATRYÓNA GIVES ANÍSYA THE POWDERS.]"],
+        "later": ["A NEIGHBOUR."],
         "titles": ["Characters", "Characters, part 2", "Act I", "Act I, part 2", "Act II", "Act III", "Act IV",
                    "Act IV, part 2", "Act IV, part 3", "Act V", "Act V, part 2"]},
 }
@@ -48,18 +49,10 @@ KEEP_ALWAYS = re.compile(r"^(?:DRAMATIS PERSONAE\.?|CHARACTERS|PERSONAGGI)$")
 
 
 def insert_changes(body, at, text):
-    """Changes that put text in front of body[at:], each of at most 30 characters: one change when it fits,
-    otherwise k changes on the k characters after it, each giving its character back in order."""
-    if len(text) <= 30:
-        return [[at, "", text]]
-    k = 1
-    while len(text) + k > 30 * k: k += 1
-    assert at + k <= len(body)
-    whole = text + body[at:at + k]
-    size = -(-len(whole) // k)
-    pieces = [whole[j * size:(j + 1) * size] for j in range(k)]
-    assert "".join(pieces) == whole and all(len(p) <= 30 for p in pieces)
-    return [[at + j, body[at + j], pieces[j]] for j in range(k)]
+    """One change that puts text in front of body[at:]; a longer text is refused."""
+    if len(text) > 30:
+        raise ValueError(f"a lost line of {len(text)} characters needs a whole repair")
+    return [[at, "", text]]
 
 
 def apply(body, changes):
@@ -85,6 +78,7 @@ def main():
             inserts, skipped, unsure = restore_plan("\n\n".join(bodies), source_text(srcdir, rule["src"]), {"skip": []})
             for at, lines in sorted(inserts.items()):
                 lines = [l for l in lines if l not in rule.get("skip", [])]
+                if any(l in rule.get("later", []) for l in lines): continue  # a whole repair later
                 if "only" in rule:
                     lines = [l for l in lines if l in rule["only"]][-1:] if rule.get("last_only") else [l for l in lines if l in rule["only"]]
                 if not lines: continue

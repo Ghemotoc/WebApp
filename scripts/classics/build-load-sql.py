@@ -236,7 +236,7 @@ def check_label(work):
 def check_patch(work):
     """Refuse a "patch" row (load-classic.sql Step 1b3) that could carry text: only the fields that find
     the work, and per chapter a position, two md5s and changes of at most 30 characters each, not
-    overlapping (coordinator, 1 Jan 2027). Raises ValueError naming the work."""
+    overlapping, and changes that touch at most 30 characters together (coordinator, 1 Jan 2027). Raises ValueError naming the work."""
     label = work.get("id") or work.get("title")
     if set(work) - {"id", "title", "author", "language", "source_url", "translator_name", "patch", "chapters", "no_revision"} or work.get("chapters"):
         raise ValueError(f"{label}: a patch row carries only the fields that find the work, the patch and no chapters")
@@ -260,7 +260,7 @@ def check_patch(work):
                 or entry["before_md5"] == entry["after_md5"] or not isinstance(entry["changes"], list) or not entry["changes"]):
             raise ValueError(f"{label}: a patch entry needs a new chapter position, two different md5s and changes")
         positions.add(entry["position"])
-        end = -1
+        end, run_old, run_new = -1, "", ""
         for change in sorted(entry["changes"], key=lambda c: c[0] if isinstance(c, list) and c and isinstance(c[0], int) else -1):
             if (not isinstance(change, list) or len(change) != 3 or not isinstance(change[0], int) or change[0] < 0
                     or not all(isinstance(x, str) and len(x) <= 30 for x in change[1:]) or change[1] == change[2]):
@@ -271,6 +271,15 @@ def check_patch(work):
                 raise ValueError(f"{label}: a patch without revision only moves a numbered line's backslash")
             if change[0] < end:
                 raise ValueError(f"{label}: two changes overlap in chapter {entry['position']}")
+            # Changes that touch (one starts where the one before it ends) act as one piece; together they
+            # also stay within 30 characters, old and new (Quinn, 1 Jan 2027).
+            if change[0] == end:
+                run_old += change[1]; run_new += change[2]
+            else:
+                run_old, run_new = change[1], change[2]
+            if len(run_old) > 30 or len(run_new) > 30:
+                raise ValueError(f"{label}: changes next to each other in chapter {entry['position']} "
+                                 "make a piece longer than 30 characters")
             end = change[0] + len(change[1])
 
 
