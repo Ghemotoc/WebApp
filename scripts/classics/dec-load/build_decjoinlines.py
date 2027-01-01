@@ -6,7 +6,7 @@ Usage: python3 build_decjoinlines.py <rows .jsonl.gz> <before-copy dir>"""
 import gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
-from patch_rows import patch_row  # noqa: E402
+from patch_rows import as_stored, patch_row  # noqa: E402
 OUT = os.path.join(ROOT, "content", "classics", "bulk-2026-11", "works-decjoinlines.jsonl.gz")
 POETRY = {"en-dec-peacock-pie", "en-dec-the-listeners-and-other-poems", "en-dec-now-we-are-six", "en-dec-when-we-were-very-young"}
 BREAK = re.compile(r'([^\n]{50,}?)(?<![.!?:;»"”’)\]—-])[ \t]*\n(?=[ \t]*[a-zäöüéáíóúñ])')
@@ -21,7 +21,7 @@ for line in gzip.open(sys.argv[1], "rt", encoding="utf-8"):
     json.dump(r, open(os.path.join(sys.argv[2], r["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
     bodies = {}
     for position, c in enumerate(r["chapters"], 1):
-        old = c["body"]; new = BREAK.sub(lambda m, b=old: m.group(0) if keep(b, m) else m.group(1).rstrip() + " ", old)
+        old = as_stored(c["body"], r.get("language")); new = BREAK.sub(lambda m, b=old: m.group(0) if keep(b, m) else m.group(1).rstrip() + " ", old)
         assert old.split() == new.split(), (r["id"], c.get("title"))
         if new != old: bodies[position] = new
     if bodies:

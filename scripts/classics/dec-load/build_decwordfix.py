@@ -3,7 +3,7 @@ Usage: python3 build_decwordfix.py <dir with the live rows: id.json>"""
 import gzip, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
-from patch_rows import patch_row  # noqa: E402
+from patch_rows import as_stored, patch_row  # noqa: E402
 OUT = os.path.join(ROOT, "content", "classics", "bulk-2026-11", "works-decwordfix.jsonl.gz")
 # id: [(chapter position, old text, new text)]; each old text occurs exactly once in its chapter.
 FIXES = {
@@ -16,7 +16,7 @@ for work_id, fixes in FIXES.items():
     row = json.load(open(os.path.join(sys.argv[1], work_id + ".json"), encoding="utf-8"))
     bodies = {}
     for pos, old, new in fixes:
-        body = bodies.get(pos, row["chapters"][pos - 1]["body"])
+        body = bodies.get(pos, as_stored(row["chapters"][pos - 1]["body"], row.get("language")))
         assert body.count(old) == 1, (work_id, old)
         bodies[pos] = body.replace(old, new)
     patch = patch_row(row, bodies)

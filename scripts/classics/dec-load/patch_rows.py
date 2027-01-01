@@ -6,6 +6,17 @@ import difflib, hashlib, re
 TOKEN = re.compile(r"\s+|\S+")
 
 
+ROMANIAN = {"ro", "ron", "rum", "mo", "mol"}
+
+
+def as_stored(body, language):
+    """The chapter text as the database keeps it: the loader runs every chapter through
+    check_chapter_text_for_language(), which turns ş ţ Ş Ţ into ș ț Ș Ț in Romanian (and only there)."""
+    if (language or "").lower() in ROMANIAN:
+        return body.translate(str.maketrans("şţŞŢ", "șțȘȚ"))
+    return body
+
+
 def md5(text):
     return hashlib.md5(text.encode("utf-8")).hexdigest()
 
@@ -43,10 +54,13 @@ def changes(old, new):
 
 
 def patch_row(row, new_bodies):
-    """row: the live row (finding fields and chapters); new_bodies: {position: new text}. Returns the patch row."""
+    """row: the live row (finding fields and chapters); new_bodies: {position: new text}, made from the
+    stored text (as_stored). Returns the patch row."""
     entries = []
     for position, body in sorted(new_bodies.items()):
-        old = row["chapters"][position - 1]["body"]
+        old = as_stored(row["chapters"][position - 1]["body"], row.get("language"))
+        if as_stored(body, row.get("language")) != body:
+            raise ValueError(f"{row['id']}: the new text of chapter {position} has letters the database would change")
         if old == body:
             continue
         entries.append({"position": position, "before_md5": md5(old), "after_md5": md5(body), "changes": changes(old, body)})
