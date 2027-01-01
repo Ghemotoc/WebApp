@@ -123,6 +123,66 @@ def book(rid, num, L):
     return o, ch, plan, added
 
 
+# print line ends left inside prose (two spaces and a line break): joined where the file's line was full, that is
+# where the next word would not have fitted on the file's line within its right margin; verse, title lines and
+# tables keep their breaks (the coordinator, 1 Jan 2027)
+JOIN = {"en-dec-the-secret-doctrine": [54488, 54824, 56880, 61626], "en-dec-comic-tragedies": [33986]}  # the files of the live row
+alnum = lambda s: "".join(c.lower() for c in s if c.isalnum())
+
+
+def join_lines(chapters, nums):
+    """Each print line end ("  \n") inside a paragraph is joined when the file's line was full: when its width plus
+    a space plus the next word passes the right margin of the file's block (its longest line, within 8 signs of
+    the file's margin, for a block of three lines or more; the file's margin otherwise)."""
+    files, at, margins = [], {}, []
+    for f, num in enumerate(nums):
+        src = open(os.path.join(WORK, "raw", "pg", f"{num}.txt"), encoding="utf-8").read().replace("\r", "").splitlines()
+        lens = sorted(len(l) for l in src if l.strip())
+        margins.append(lens[int(len(lens) * 0.99)]); files.append(src)
+        for n, l in enumerate(src):
+            k = alnum(l)
+            if k: at.setdefault(k, []).append((f, n))
+    at = {k: v[0] for k, v in at.items() if len(v) == 1}  # a line that stands twice: unsure
+
+    def last_line(a):  # the file's line that ends this piece (the builder of 24 Dec joined some lines already)
+        ws = a.split()
+        for n in range(min(len(ws), 30), 0, -1):
+            k = alnum(" ".join(ws[-n:]))
+            if k in at and (n >= 3 or k == alnum(a)): return at[k]
+        return None
+
+    def block(f, n):  # the file's block (lines between blank lines) around line n
+        src = files[f]; i = j = n
+        while i > 0 and src[i - 1].strip(): i -= 1
+        while j + 1 < len(src) and src[j + 1].strip(): j += 1
+        return [len(l.rstrip()) for l in src[i:j + 1]]
+
+    joined = kept = 0
+    for c in chapters:
+        ps = c["body"].split("\n\n")
+        for n, p in enumerate(ps):
+            if "  \n" not in p: continue
+            lines = p.split("  \n")
+            if any(re.search(r"\S {3,}\S|\|", l) for l in lines):  # a table or a list in columns
+                kept += len(lines) - 1; continue
+            out = lines[0]
+            for a, b in zip(lines, lines[1:]):
+                pos = last_line(a); first = b.split()[0] if b.split() else ""
+                first = first.replace("\\", "").lstrip("*_")
+                full = False
+                if pos and b.strip():
+                    f, i = pos; w = len(files[f][i].rstrip()); ws = block(f, i); m = margins[f]
+                    right = max(ws) if len(ws) >= 3 and max(ws) >= m - 8 else m
+                    full = w + 1 + len(first) > right
+                if full:
+                    out += ("" if re.search(r"[‐-]$", out) and not out.endswith(" -") else " ") + b.lstrip(); joined += 1
+                else:
+                    out += "  \n" + b; kept += 1
+            ps[n] = out
+        c["body"] = "\n\n".join(ps)
+    return joined, kept, "/".join(str(m) for m in margins)
+
+
 def main():
     dry = "--dry" in sys.argv
     L = live([b[0] for b in BOOKS])
@@ -131,6 +191,11 @@ def main():
     for rid, num, what in BOOKS:
         assert not L[rid]["gone"] and not st[rid]["hidden_in_countries"].strip(), rid
         o, new, plan, added = book(rid, num, L)
+        if rid in JOIN:
+            before = [tok(c["title"]) + tok(c["body"]) for c in new]
+            j, k, m = join_lines(new, JOIN[rid])
+            assert [tok(c["title"]) + tok(c["body"]) for c in new] == before, rid  # only spaces change
+            print(f"   {rid}: {j} print line ends joined, {k} kept (right margin {m})")
         a = [w for c in o["chapters"] for w in tok(c["title"]) + tok(c["body"])]
         b = [w for c in new for w in tok(c["title"]) + tok(c["body"])]
         assert Counter(b) - Counter(a) == Counter(added), rid

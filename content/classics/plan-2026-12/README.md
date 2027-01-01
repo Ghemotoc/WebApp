@@ -112,13 +112,13 @@ and TAGS2.
 
 What the author wrote, put back where it stands in the book's catalogue file. Each row is the live row with
 text added, nothing taken away or moved (checked in the builder, word for word and in order). Built by
-scripts/classics/dec-load/build_decbatchprologues.py; 5 rows, 20 calls in 20 parts; sha256 e7488c816519967637843b741c7eb81c8e673ad87f8294d44cf82f6fcd53e874.
+scripts/classics/dec-load/build_decbatchprologues.py; 5 rows, 20 calls in 20 parts; sha256 f6b20e27c8527b5237f9267bba8356824b39d7d5db1c9b14fad1a515d0a39aa7.
 
 | Book | What goes back | Words |
 | --- | --- | --- |
 | The Expression of the Emotions in Man and Animals | Darwin's note on the plates, as its own chapter "Note on the Plates" before the Introduction | 51 |
 | The Heroes | Kingsley's note on how he spells Greek names, at the end of "My dear children" | 134 |
-| The Gorgon's Head | Hawthorne's preface (Lenox, 15 July 1851), as a first chapter "Preface" | 318 |
+| The Gorgon's Head | Hawthorne's preface (Lenox, 15 July 1851), from its first sentence, as a first chapter "Preface" | 342 |
 | Comic Tragedies | "A Foreword by Meg", after the title page and before the characters of Norna | 1,309 |
 | The Secret Doctrine | Volume II: the Preliminary Notes on the Archaic Stanzas and the four continents, before "Note." and Anthropogenesis | 4,016 |
 
@@ -126,3 +126,9 @@ Left out for now: The Revision Revised (a page of quoted verdicts with no title 
 no title of their own, the Appeal to the People (its dedication stands inside a contents list) and General
 Catholic Devotions (its morning prayers are lost, and one of their lines stands live in another place). Books
 hidden in any country wait for 22 January (The Gods of Mexico, The Radium Pool, Belcaro, Ruysbroeck).
+
+In the same two rows, print line ends left inside prose (two spaces and a line break) are joined where the
+file's line was full, that is where the next word would not have fitted within the right margin of the file's
+block; verse, signatures, title lines and tables keep their breaks. The Secret Doctrine: 1,227 line ends joined in
+716 paragraphs, 644 kept. Comic Tragedies: 31 joined in 10 paragraphs, 171 kept (title lines, stage directions,
+verse). Only spaces change: the builder checks the words are the same.

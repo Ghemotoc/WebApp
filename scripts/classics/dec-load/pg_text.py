@@ -40,7 +40,7 @@ DROP_SECTION = re.compile(r"(?i)^(contents|table of contents|list of illustratio
                           r"introduction by|publisher'?s note|transcriber['’]?s notes?|footnotes? to the translation|"
                           r"inhalt|table des matières|índice|indice|sommaire|contenido)\b")
 LIST_SECTION = re.compile(r"(?i)^(contents|table of contents|list of illustrations|illustrations|inhalt|"
-                          r"table des matières|índice|indice|sommaire|contenido)\b")
+                          r"table des matières|sommaire|contenido)\b")  # not "índice": in Spanish it is also the index
 
 
 def is_list(lines):
@@ -53,7 +53,20 @@ def is_list(lines):
 
 def is_running_text(lines):
     """A paragraph of the book's own prose: 200 signs or more, and not a list."""
-    return len(" ".join(lines)) >= 200 and not is_list(lines)
+    text = " ".join(lines)
+    if re.search(r"(?i)\b(index|índice|indice|register)\b", text[:80]):  # the opening of an index, not the book
+        return False
+    digits = len(re.findall(r"\d+", text))
+    return len(text) >= 200 and not is_list(lines) and digits * 40 < len(text)
+
+
+def is_prose(lines):
+    """A short paragraph of sentences: 80 signs or more, ends a sentence, not a list nor an index's opening."""
+    text = " ".join(line.strip() for line in lines)
+    if re.search(r"(?i)\b(index|índice|indice|register|contents|illustrations?)\b", text[:80]):
+        return False
+    return (len(text) >= 80 and re.search(r"[.!?][\"”’)]?$", text) is not None and not is_list(lines)
+            and len(re.findall(r"\d+", text)) * 40 < len(text) and len(re.findall(r"[.!?]\s", text + " ")) >= 1)
 
 
 YEAR = re.compile(r"\b(1[4-9]\d\d)\b")
@@ -333,6 +346,10 @@ def one_book(text, title):
             if LIST_SECTION.match(heading or ""):
                 start = next((k for k, lines in enumerate(body) if is_running_text(lines)), None)
                 if start is not None:
+                    # a short paragraph of prose before it is the book's too: its first sentence, under 200 signs
+                    # ("The author has long been of opinion ...", The Gorgon's Head, 1 Jan 2027)
+                    while start and is_prose(body[start - 1]):
+                        start -= 1
                     head = body[start - 1] if start and len(" ".join(body[start - 1])) < 60 and not is_list(body[start - 1]) else None
                     rest = body[start:]
                     chapters.append(((" ".join(head).strip() if head else "Preface")[:200],
