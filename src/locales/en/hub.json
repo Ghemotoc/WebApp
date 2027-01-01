@@ -295,7 +295,6 @@
         "newChapterRest": "posted a new chapter"
       },
       "writing": {
-        "eyebrow": "Writing",
         "title": "{{story}}, chapter {{number}}",
         "titleNamed": "{{story}}, {{kindInSentence}}",
         "words_one": "Draft · {{words}} word",

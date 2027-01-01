@@ -179,7 +179,6 @@ export function HomeWritingCard() {
       aria-labelledby="home-writing"
       className="flex flex-col gap-3 rounded-card bg-card-yellow p-6 text-on-card"
     >
-      <p className="eyebrow-type m-0 text-on-card">{t('hub.home.writing.eyebrow')}</p>
       {draft === null ? (
         // Step 2a: nothing in progress, so the card offers the kept text or a new story.
         <NothingInProgress />

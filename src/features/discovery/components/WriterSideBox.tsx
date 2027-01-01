@@ -8,11 +8,11 @@
  * the writer's line (writerLine: their headline, or their genre with their totals) and a small
  * "+ Follow" button. A visitor's Follow button sends them to log in (FollowButton). Nothing shows
  * while there are no writers.
- * What it calls: PersonAvatar, FollowButton and writerLine.
+ * What it calls: BoxCard, PersonAvatar, FollowButton and writerLine.
  */
-import { useId } from 'react';
 import { Link } from 'react-router';
 
+import { BoxCard } from '@/components/ui/BoxCard';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { FollowButton } from '@/features/people/components/FollowButton';
 
@@ -69,22 +69,15 @@ function WriterRow({ writer }: { writer: RisingWriter }) {
  * @returns the section or null
  */
 export function WriterSideBox({ title, writers }: { title: string; writers: RisingWriter[] }) {
-  const headingId = useId();
   const shown = writers.slice(0, writersShown);
   if (shown.length === 0) return null;
   return (
-    <section
-      aria-labelledby={headingId}
-      className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6"
-    >
-      <h2 id={headingId} className="m-0 type-subheading">
-        {title}
-      </h2>
+    <BoxCard title={title}>
       <ul className="m-0 flex list-none flex-col p-0">
         {shown.map((writer) => (
           <WriterRow key={writer.handle} writer={writer} />
         ))}
       </ul>
-    </section>
+    </BoxCard>
   );
 }

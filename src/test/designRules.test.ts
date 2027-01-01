@@ -238,10 +238,8 @@ const smallLabelExceptions = new Set([
  * list only shrinks.
  */
 const smallLabelUsers = new Set([
-  '/src/features/discovery/components/FeaturedSlide.tsx', // goes with the Read page (S1-E20-10)
   '/src/features/hub/components/HomeHubCard.tsx', // goes with Home (S1-E20-11)
   '/src/features/hub/components/HomeNewChapter.tsx', // goes with Home (S1-E20-11)
-  '/src/features/hub/components/HomeWritingCard.tsx', // goes with Home (S1-E20-11)
   // Lines that staff write in the CMS; they show only when somebody fills them in.
   '/src/features/landing-pages/components/FirstChapterBlock.tsx',
   '/src/features/landing-pages/components/HeroText.tsx',

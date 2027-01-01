@@ -295,7 +295,6 @@
         "newChapterRest": "hat ein neues Kapitel veröffentlicht"
       },
       "writing": {
-        "eyebrow": "Schreiben",
         "title": "{{story}}, Kapitel {{number}}",
         "titleNamed": "{{story}}, {{kindInSentence}}",
         "words_one": "Entwurf · {{words}} Wort",

@@ -196,7 +196,6 @@
     <string name="discovery__featured__addToLibrary">Ajouter à la bibliothèque</string>
     <string name="discovery__featured__inLibrary">Dans la bibliothèque</string>
     <string name="discovery__featured__addFailed">Impossible d’enregistrer. Réessaie.</string>
-    <string name="discovery__featured__eyebrowPick">À la une cette semaine · choix de l’équipe</string>
     <!-- %1 = position, %2 = count -->
     <string name="discovery__featured__position">%1$s sur %2$s</string>
     <string name="discovery__featured__staffPick">Choix de l’équipe</string>

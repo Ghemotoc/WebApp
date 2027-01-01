@@ -19,6 +19,8 @@ import { cn } from '@/lib/utils';
 export interface BoxCardProps {
   /** The title; left out only when a heading right above the box already names it. */
   title?: ReactNode;
+  /** One small link at the right of the title's row, such as "Library". */
+  titleAside?: ReactNode;
   /** The title's place in the page's outline: 2 (the default), or 3 under a section's own h2. */
   headingLevel?: 2 | 3;
   /** The text, list or rows inside. */
@@ -35,7 +37,14 @@ export interface BoxCardProps {
  * @param props - see BoxCardProps
  * @returns the box
  */
-export function BoxCard({ title, headingLevel = 2, children, action, className }: BoxCardProps) {
+export function BoxCard({
+  title,
+  titleAside,
+  headingLevel = 2,
+  children,
+  action,
+  className,
+}: BoxCardProps) {
   const headingId = useId();
   const hasTitle = title !== undefined;
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
@@ -49,9 +58,13 @@ export function BoxCard({ title, headingLevel = 2, children, action, className }
       )}
     >
       {hasTitle && (
-        <Heading id={headingId} className="m-0 type-card-title wrap-anywhere text-ink-heading">
-          {title}
-        </Heading>
+        // The link may take two lines: a long German one pushed a page sideways (S1-E18-37).
+        <div className="flex items-baseline justify-between gap-4">
+          <Heading id={headingId} className="m-0 type-card-title wrap-anywhere text-ink-heading">
+            {title}
+          </Heading>
+          {titleAside !== undefined && <div className="min-w-0 text-right">{titleAside}</div>}
+        </div>
       )}
       {children}
       {action !== undefined && <div className="flex flex-wrap items-center gap-3">{action}</div>}

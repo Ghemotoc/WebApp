@@ -189,7 +189,6 @@
     <string name="discovery__featured__addToLibrary">Zur Bibliothek hinzufügen</string>
     <string name="discovery__featured__inLibrary">In der Bibliothek</string>
     <string name="discovery__featured__addFailed">Das wurde nicht gespeichert. Versuche es noch einmal.</string>
-    <string name="discovery__featured__eyebrowPick">Diese Woche empfohlen · Tipp unseres Teams</string>
     <!-- %1 = position, %2 = count -->
     <string name="discovery__featured__position">%1$s von %2$s</string>
     <string name="discovery__featured__staffPick">Tipp unseres Teams</string>
