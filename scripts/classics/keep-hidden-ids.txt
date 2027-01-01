@@ -1,4 +1,4 @@
-# Works that stay hidden in every country. One per line: id, source address, the last part of the page address.
+# Works that stay hidden in every country. One per line: id, source address, the last part of the page address (- when not known).
 # build-load-sql.py accepts for these only a row with flags_only and every country hidden (see keep_hidden_check).
 pt-the-good-black-man https://pt.wikisource.org/w/index.php?oldid=249871 j4okq9
 pt-the-baron-of-lavos https://pt.wikisource.org/w/index.php?oldid=453961 e3yk2p
@@ -6,3 +6,21 @@ fr-dec-justine-ou-les-malheurs-de-la-vertu https://fr.wikisource.org/w/index.php
 fr-dec-les-infortunes-de-la-vertu https://fr.wikisource.org/w/index.php?oldid=12695392 7h9uo5
 fr-dec-histoire-de-juliette https://fr.wikisource.org/w/index.php?oldid=7292129 h91cri
 fr-dec-la-philosophie-dans-le-boudoir https://fr.wikisource.org/w/index.php?oldid=10993830 lqzehv
+en-dec-the-satyricon-complete https://www.gutenberg.org/ebooks/5225 d2ruap
+en-dec-the-satyricon-of-petronius-arbiter https://www.gutenberg.org/ebooks/5611 w59tdn
+fr-dec-le-satyricon https://www.gutenberg.org/ebooks/53321 lkxpos
+la-dec-satyricon https://la.wikisource.org/w/index.php?oldid=287292 zrtxbj
+fr-dec-les-crimes-de-lamour https://fr.wikisource.org/w/index.php?oldid=12521318 gw1frh
+fr-dec-aline-et-valcour https://www.gutenberg.org/ebooks/16885 vfzoyx
+fr-the-songs-of-bilitis https://fr.wikisource.org/w/index.php?oldid=14278884 pu0j48
+zh-dec-selected-works-19-db4c7b0a https://zh.wikisource.org/w/index.php?oldid=12723392 -
+zh-dec-selected-works-19-aadd56c0 https://zh.wikisource.org/w/index.php?oldid=12723391 -
+tr-en-the-book-of-the-thousand-nights-and-one-night https://en.wikisource.org/w/index.php?oldid=11703551 oz4xij
+en-dec-the-book-of-the-thousand-nights-and-a-night-2 https://www.gutenberg.org/ebooks/3436 z3ezhe
+en-dec-the-book-of-the-thousand-nights-and-a-night-3 https://www.gutenberg.org/ebooks/3437 wh9ft9
+en-dec-the-book-of-the-thousand-nights-and-a-night-4 https://www.gutenberg.org/ebooks/3438 g1x2zc
+en-dec-the-book-of-the-thousand-nights-and-a-night-5 https://www.gutenberg.org/ebooks/3439 2d3zds
+en-dec-the-book-of-the-thousand-nights-and-a-night-10 https://www.gutenberg.org/ebooks/3444 425d0u
+fr-dangerous-liaisons https://fr.wikisource.org/w/index.php?oldid=13888940 zlmujb
+fr-the-diary-of-a-chambermaid https://fr.wikisource.org/w/index.php?oldid=13645239 qiv163
+de-dream-story https://de.wikisource.org/w/index.php?oldid=4424317 zqi2kw

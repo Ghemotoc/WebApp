@@ -284,7 +284,7 @@ KEEP_HIDDEN_FILE = os.path.join(HERE, "keep-hidden-ids.txt")
 
 
 def keep_hidden_list(path=KEEP_HIDDEN_FILE):
-    """The works that must stay hidden: (ids, source addresses, page address endings) from keep-hidden-ids.txt."""
+    """The works that must stay hidden: (ids, source addresses, page address endings) from keep-hidden-ids.txt ("-": no ending known)."""
     ids, sources, codes = set(), set(), set()
     if not os.path.exists(path):
         return ids, sources, codes
@@ -296,7 +296,7 @@ def keep_hidden_list(path=KEEP_HIDDEN_FILE):
             ids.add(fields[0])
             if len(fields) > 1:
                 sources.add(fields[1])
-            if len(fields) > 2:
+            if len(fields) > 2 and fields[2] != "-":
                 codes.add(fields[2])
     return ids, sources, codes
 
