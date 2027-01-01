@@ -46,7 +46,7 @@ export function NameTips({ hasMeanings }: { hasMeanings: boolean }) {
               heading={t(`tips.${tip}.title`)}
               picture={<PhosphorIcon drawing={namesDrawings[tip]} size={24} />}
               startsOpen={position === 0}
-              className="rounded-card bg-surface px-4 sm:p-6"
+              className="rounded-card bg-surface px-4 min-[600px]:p-6"
             >
               <p className="m-0 pb-4 type-body text-ink sm:mt-3 sm:pb-0">{t(`tips.${tip}.body`)}</p>
             </PhoneFold>
