@@ -55,7 +55,7 @@ export const homeNavigationPlaceholder = '#home';
  * The member's top bar words, as board A01 of the website new look draws them (NEWLOOK-2;
  * approved by Robert, 4 Dec 2026): Home, Read, Library, Write and Together. Home opens "/", the
  * member's Home (A01; the Writers' hub, A03, stays at /hub, reached from Write and the account
- * menu; it was the member's "Hub" link from 25 Nov 2026 until the new look). Read is the page at
+ * menu since S1-E21-01; it was the member's "Hub" link from 25 Nov 2026 until the new look). Read is the page at
  * /discover (S1-E5-01), Write the writer's desk at /write (D01) and Together the page at /forums
  * (FORUMS-1a, S1-E8-01). Library and Together show only to members (TRIAL-WALL, Robert, 23 Nov
  * 2026); a visitor sees the menus in visitorMenus instead (A02).
@@ -85,6 +85,8 @@ const writeLinks: NavigationItem[] = [
   { href: '/c/plays', labelKey: 'nav.menu.plays' },
   { href: '/c/cookbooks', labelKey: 'nav.menu.cookbooks' },
   { href: '/guides', labelKey: 'nav.menu.writingGuides' },
+  // Every prompt and its stories, open to visitors too (S1-E21-01).
+  { href: '/prompts', labelKey: 'promptLinks:writingPrompts' },
   { href: '/write/new', labelKey: 'nav.menu.startStory' },
 ];
 

@@ -4,7 +4,8 @@
  * "Writing" in display type, the lead line under it ("Four stories. Chapter 4 of Under the Lift is
  * waiting, and 3 readers with it.", lib/writingLead.ts), then a row of buttons at the left:
  * "Continue chapter 4" (the page's one main button, the latest draft's editor), "New story" and
- * "Story Atlas" (quiet, each with its line icon). With no draft the row starts at New story.
+ * "Story Atlas" (quiet, each with its line icon), then the small links to the prompts and the
+ * Writers' hub (WriteIdeaLinks, S1-E21-01). With no draft the row starts at New story.
  * While the stories load, or signed out, the header shows the title alone. Board D04's empty page
  * brings its own top (WriteEmptyState), so the header isn't drawn there.
  * Who uses it: YourWritingPage. What it calls: useReadersWaiting (readers_waiting(), only once a
@@ -20,6 +21,8 @@ import type { DashboardChapter } from '../api/dashboard';
 import { latestDraftOf } from '../lib/dashboardChapters';
 import { writingLead } from '../lib/writingLead';
 import { useYourWritingTranslation } from '../registerYourWritingTranslations';
+
+import { WriteIdeaLinks } from './WriteIdeaLinks';
 
 /** What the header needs. */
 export interface WritingHeaderProps {
@@ -90,6 +93,7 @@ export function WritingHeader({
       </h1>
       {lead !== '' && <p className="m-0 type-lead text-ink">{lead}</p>}
       {showsDetails && <HeaderButtons draft={draft} />}
+      {showsDetails && <WriteIdeaLinks />}
     </header>
   );
 }

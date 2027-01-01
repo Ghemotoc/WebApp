@@ -4,7 +4,7 @@
  *
  * The panel starts with a card holding the person's avatar, name and @username, one link to their
  * own public profile (DESIGN, Robert, 26 Nov 2026), then
- * "Edit profile" (Settings › Profile), Settings, Resources (G9a) and Log out (bundle NAV-1; Robert, 6 Nov 2026,
+ * "Edit profile" (Settings › Profile), Settings, the Writers' hub (S1-E21-01), Resources (G9a) and Log out (bundle NAV-1; Robert, 6 Nov 2026,
  * 18:40 UTC: "when you press on the name, it should go to the public profile. But then, in the
  * dropdown, you also have the option to go to the settings profile"). Before a username is chosen
  * there is no public profile yet, so the name row and "Edit profile" are left out.
@@ -23,6 +23,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 
+import { usePromptLinksTranslation } from '@/app/registerPromptLinksTranslations';
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { Notice } from '@/components/ui/Notice';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
@@ -157,6 +158,7 @@ function useLogOut(onDone: () => void) {
  */
 export function AccountMenu({ initial, name, handle }: AccountMenuProps) {
   const { t } = useTranslation();
+  const { t: promptLinksText } = usePromptLinksTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const wrapperRef = useClosePanel(isOpen, closePanel, buttonRef);
@@ -199,10 +201,13 @@ export function AccountMenu({ initial, name, handle }: AccountMenuProps) {
             </Link>
           </>
         )}
-        {/* Step 2: every setting, Resources (writers' rights and the how-to guides, G9a; Robert,
+        {/* Step 2: every setting, the Writers' hub, Resources (writers' rights and the how-to guides, G9a; Robert,
             9 Nov 2026: "a separate Resources page from the avatar menu"), and logging out. */}
         <Link to="/settings" className={rowClasses} onClick={() => setIsOpen(false)}>
           {t('nav.settings')}
+        </Link>
+        <Link to="/hub" className={rowClasses} onClick={() => setIsOpen(false)}>
+          {promptLinksText('writersHub')}
         </Link>
         <Link to="/resources" className={rowClasses} onClick={() => setIsOpen(false)}>
           {t('nav.resources')}

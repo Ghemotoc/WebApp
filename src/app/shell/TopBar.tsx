@@ -31,6 +31,7 @@ import {
   visitorMenus,
   type NavigationItem,
 } from '@/app/navigation';
+import { usePromptLinksTranslation } from '@/app/registerPromptLinksTranslations';
 import { CaretDownIcon } from '@/components/icons/CaretDownIcon';
 import { MenuButton } from '@/components/ui/MenuButton';
 import { brand } from '@/config/brand';
@@ -108,6 +109,8 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
  */
 function VisitorMenus() {
   const { t } = useTranslation();
+  // "Writing prompts" in the Write menu comes from a text file of its own (S1-E21-01).
+  usePromptLinksTranslation();
   // On a page at "/ro/…" the links open the Romanian copy, where there is one (S1-E11-100).
   const linkTo = useWebsiteLink();
   return (

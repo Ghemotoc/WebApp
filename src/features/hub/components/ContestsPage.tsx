@@ -8,7 +8,7 @@
  * competitions running in the member's own classes, and the contests whose results staff
  * published, newest first (when, the winner's pen name, the entries and who ran it). Every
  * contest opens its own landing page at /c/<slug>, where its rules and its full results are. A
- * visitor who isn't signed in sees the results and a log-in line, as on the hub.
+ * visitor who isn't signed in sees the results, with Join free and Log in, as on the hub.
  * Who shows it: the router (/hub/contests). What it calls: useHubContests, useMyClassContests,
  * useContestResults, HubRows, ClassContestItem and lib/contestFacts.
  */
@@ -29,6 +29,7 @@ import { useHubTranslation } from '../registerHubTranslations';
 
 import { ClassContestItem } from './ClassContestItem';
 import { HubRows, type HubRow } from './HubRows';
+import { HubVisitorWaysIn } from './HubVisitorWaysIn';
 
 /**
  * The open contests this member can enter, as rows.
@@ -157,15 +158,8 @@ export function ContestsPage() {
         <h1 className="page-title">{t('hub.contests.andResults')}</h1>
         <p className="m-0 type-long text-ink-muted">{t('hub.contestsPage.intro')}</p>
       </header>
-      {/* Signed out: a log-in line instead of the lists that depend on the member. */}
-      {isKnown && userId === null && (
-        <p className="m-0 text-ink-muted">
-          {t('hub.contestsPage.signedOut')}{' '}
-          <Link to="/sign-in" className="text-link underline">
-            {t('hub.logIn')}
-          </Link>
-        </p>
-      )}
+      {/* Signed out: the ways in instead of the lists that depend on the member. */}
+      {isKnown && userId === null && <HubVisitorWaysIn page="contests" />}
       {userId !== null && <OpenContests now={now} />}
       {userId !== null && <ClassContests />}
       <PublishedResults />
