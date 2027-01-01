@@ -116,8 +116,9 @@ export function TabBar() {
     >
       <ul className="glass-float m-0 flex h-16 min-w-0 flex-1 list-none items-center rounded-full p-1 max-[380px]:rounded-card">
         {linksFor(tabs, isSignedIn).map((tab) => (
-          // Under 400 px a long word takes more room than a short one, so no two words touch (S1-E4-17).
-          <li key={tab.href} className="flex min-w-0 flex-1 max-[400px]:flex-auto">
+          // On a phone a long word takes more room than a short one, so no two words touch and none
+          // reaches the edge of the bar (S1-E4-17).
+          <li key={tab.href} className="flex min-w-0 flex-1 max-sm:flex-auto">
             <NavLink to={tab.href} className={tabClasses}>
               {({ isActive }) => (
                 <>

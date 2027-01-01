@@ -4,7 +4,7 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves, in ten languages:
  * - a member's Inbox, its number and the account button stand on one line from 320 px;
- * - no two words of the bottom bar touch;
+ * - no two words of the bottom bar touch, and none reaches the edge of the bar, on any phone;
  * - the visitor's like button grows with its words, which keep 10 px above and under them, and the
  *   number of likes stays on one line;
  * - Share has the height and the corners of the buttons beside it.
@@ -52,17 +52,22 @@ function seedStory() {
     from public.stories where slug = '${slug}';`);
 }
 
-/** The space between each two words of the bottom bar, and the tops of the header's two buttons. */
+/** The space between each two words of the bottom bar and at its two ends, and the tops of the header's two buttons. */
 function measureShell(page: Page) {
   return page.evaluate(() => {
     const boxes = (selector: string) =>
       [...document.querySelectorAll(selector)].map((element) => element.getBoundingClientRect());
     const words = boxes('nav.fixed li a > span:first-of-type');
+    const [bar] = boxes('nav.fixed ul');
     const tools = boxes('header.site-bar [role="group"] :is(a, button)').filter(
       (box) => box.width > 0,
     );
     return {
       gaps: words.slice(1).map((word, index) => word.left - (words[index]?.right ?? 0)),
+      edges: [
+        (words.at(0)?.left ?? 0) - (bar?.left ?? 0),
+        (bar?.right ?? 0) - (words.at(-1)?.right ?? 0),
+      ],
       toolTops: new Set(tools.map((box) => Math.round(box.top))).size,
       pushed: document.documentElement.scrollWidth - window.innerWidth,
     };
@@ -108,14 +113,16 @@ test('the header and the bottom bar of a member have room in every language', as
   await page.setViewportSize({ width: 320, height: 700 });
   for (const language of languages) {
     setMemberLanguage(language);
-    await page.goto('/discover');
+    // Together is the last word of the bar, and the open page's word is bold, so it is the widest.
+    await page.goto('/forums');
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     await expect(page.locator('nav.fixed li')).toHaveCount(4);
-    for (const width of [320, 340, 360, 390, 400]) {
+    for (const width of [320, 340, 360, 390, 400, 412, 430]) {
       await page.setViewportSize({ width, height: 700 });
       const shell = await measureShell(page);
       const where = `${language} at ${String(width)} px`;
       expect(Math.min(...shell.gaps), `words touch, ${where}`).toBeGreaterThanOrEqual(4);
+      expect(Math.min(...shell.edges), `a word at the edge, ${where}`).toBeGreaterThanOrEqual(6);
       expect(shell.toolTops, `Inbox and account on one line, ${where}`).toBe(1);
       expect(shell.pushed, `nothing pushes the page, ${where}`).toBeLessThanOrEqual(0);
     }
