@@ -4,7 +4,7 @@
  * Who calls it: ReadingPaperPage, for a chapter and for a writing guide.
  * Who provides it: the Android frame (PhoneFrame) and the iPhone bridge (RouteViewController), which
  * draw what is behind the clock. Android paints the strip behind its three buttons the same. Every
- * other screen keeps their lilac bar.
+ * other screen has the page's color there; one with a colored head takes it behind the clock alone.
  */
 package tech.ghemotoc.ui.navigation
 
@@ -22,8 +22,10 @@ private const val DARK_PAPER = 0.5f
  * One page's color behind the clock.
  *
  * @property colour the page's own color.
+ * @property reachesTheFoot the whole page is this paper, so the phone's own buttons stand on it too.
+ *   False where only the head of a page has a color.
  */
-class ClockStrip(val colour: Color) {
+class ClockStrip(val colour: Color, val reachesTheFoot: Boolean = true) {
     /** True for a dark page, which needs a light clock. */
     val isDark: Boolean get() = colour.luminance() < DARK_PAPER
 }
@@ -33,9 +35,9 @@ val LocalClockStrip = staticCompositionLocalOf<(ClockStrip, Boolean) -> Unit> { 
 
 /** Puts [colour] behind the clock for as long as this is on the screen. */
 @Composable
-internal fun TakesClockStrip(colour: Color) {
+internal fun TakesClockStrip(colour: Color, reachesTheFoot: Boolean = true) {
     val tellFrame = LocalClockStrip.current
-    val strip = remember(colour) { ClockStrip(colour) }
+    val strip = remember(colour, reachesTheFoot) { ClockStrip(colour, reachesTheFoot) }
     DisposableEffect(strip, tellFrame) {
         tellFrame(strip, true)
         onDispose { tellFrame(strip, false) }

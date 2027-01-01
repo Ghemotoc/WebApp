@@ -1,7 +1,7 @@
 /*
  * One writing prompt with its stories in one row (S1-E16-31; the website's PromptSection.tsx).
  *
- * This week's prompt stands in the sky card with the page's one main button and the days left.
+ * This week's prompt stands in a card with the page's one main button and the days left.
  * Every other prompt has its days, its words and a quiet button; a campaign also leads to its page
  * on the website while that page is open.
  * Who calls it: PromptsScreen.
@@ -61,7 +61,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** A campaign's page on the website; its name follows. */
 private const val CAMPAIGN_PAGE = "/c/"
 
-/** The prompt and its stories. @param isOfTheWeek true for the one prompt in the sky card. */
+/** The prompt and its stories. @param isOfTheWeek true for the one prompt in the card. */
 @Composable
 internal fun PromptSection(prompt: PromptAnswer, isOfTheWeek: Boolean) {
     val navigator = LocalAppNavigator.current
@@ -83,11 +83,11 @@ private fun promptName(prompt: PromptAnswer): String = prompt.tagName ?: stringR
     if (prompt.isCurrent) Res.string.hub__hub__prompt__eyebrow else Res.string.hub__hub__prompt__earlierEyebrow,
 )
 
-/** The sky card, and how many stories there are under it. */
+/** The card, and how many stories there are under it. */
 @Composable
 private fun PromptOfTheWeek(prompt: PromptAnswer) {
     val ink = GhemotocTokens.colors.onCard
-    ContentCard(color = GhemotocTokens.colors.cardSky, gap = GhemotocSpace.medium) {
+    ContentCard(gap = GhemotocSpace.medium) {
         Text(prompt.words, style = GhemotocText.titleCard.inLanguage(prompt.wordsLanguage), color = ink)
         ButtonGroup { MainButton(stringResource(Res.string.hub__hub__prompt__write), writeFrom(prompt)) }
         Text(daysLeft(prompt), style = GhemotocText.meta, color = ink)

@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Passwort zurücksetzen · %1$s</string>
     <string name="auth__forgot__heading">Passwort zurücksetzen</string>
-    <string name="auth__forgot__body">Gib die E-Mail-Adresse ein, mit der du Mitglied geworden bist. Du bekommst einen Link für ein neues Passwort.</string>
+    <string name="auth__forgot__body">Gib die E-Mail-Adresse ein, mit der du Mitglied geworden bist, und wir senden dir einen Link für ein neues Passwort.</string>
     <string name="auth__forgot__email">E-Mail-Adresse</string>
     <string name="auth__forgot__submit">Link senden</string>
     <string name="auth__forgot__submitting">Wird gesendet …</string>

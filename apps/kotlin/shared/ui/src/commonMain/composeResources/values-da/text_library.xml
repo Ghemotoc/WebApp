@@ -260,7 +260,7 @@
     <string name="library__tabs__following">Følger</string>
     <string name="library__tabs__history">Historik</string>
     <string name="library__start__heading">Ingen boghylder endnu</string>
-    <string name="library__start__body">Læg fortællinger på en hylde.</string>
+    <string name="library__start__body">Lav en, og læg så fortællinger på den.</string>
     <string name="library__start__findStory">Find en fortælling</string>
     <string name="library__start__makeBookshelf">Lav en boghylde</string>
     <string name="library__start__writersToTry">Skribenter, du kan prøve</string>

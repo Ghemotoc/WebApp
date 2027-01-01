@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Reset password · %1$s</string>
     <string name="auth__forgot__heading">Reset password</string>
-    <string name="auth__forgot__body">Enter the joining email for a new-password link.</string>
+    <string name="auth__forgot__body">Type the email used to join, and we’ll send a link for a new password.</string>
     <string name="auth__forgot__email">Email</string>
     <string name="auth__forgot__submit">Send reset link</string>
     <string name="auth__forgot__submitting">Sending…</string>

@@ -1,5 +1,5 @@
 {
-  "ready": "{{fileName}} è pronto",
+  "ready": "{{fileName}} è pronto",
   "readyHint": "Aprilo in un’app o salvalo su questo dispositivo.",
   "open": "Apri",
   "save": "Salva",

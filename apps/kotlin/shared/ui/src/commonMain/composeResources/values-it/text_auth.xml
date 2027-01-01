@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Reimposta la password · %1$s</string>
     <string name="auth__forgot__heading">Reimposta la password</string>
-    <string name="auth__forgot__body">Inserisci l’email dell’iscrizione per ricevere il link.</string>
+    <string name="auth__forgot__body">Scrivi l’email usata per l’iscrizione, e ti inviamo un link per una nuova password.</string>
     <string name="auth__forgot__email">Email</string>
     <string name="auth__forgot__submit">Invia il link</string>
     <string name="auth__forgot__submitting">Invio in corso…</string>

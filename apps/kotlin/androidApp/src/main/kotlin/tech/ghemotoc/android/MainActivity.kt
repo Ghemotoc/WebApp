@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
      *
      * The look is named here on purpose. Android's automatic style lays a white veil behind the three
      * buttons, and puts it back when something about the phone changes while the app is open. The
-     * lilac bar that the frame paints there (SystemBarBackdrop, APPS-ANDROID-3) then turns white.
+     * page color that the frame paints there (SystemBarBackdrop, APPS-ANDROID-3) then gets that veil.
      */
     private fun clearBars(): SystemBarStyle {
         val look = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK

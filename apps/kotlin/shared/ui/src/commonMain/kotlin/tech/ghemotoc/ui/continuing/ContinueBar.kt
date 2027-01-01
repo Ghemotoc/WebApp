@@ -8,7 +8,6 @@
 package tech.ghemotoc.ui.continuing
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -70,7 +69,6 @@ import tech.ghemotoc.ui.resources.library__continue__buttonLabel
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -155,8 +153,7 @@ internal fun ContinueBar(reading: ContinueReadingAnswer, minutes: Int?, navigato
     Row(
         Modifier.fillMaxWidth()
             .clip(shape)
-            .background(GhemotocTokens.colors.navGlass)
-            .border(GhemotocFixed.line, GhemotocTokens.colors.border, shape)
+            .background(GhemotocTokens.colors.surfaceBox)
             .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode)) }
             .semantics { contentDescription = spokenName }
             .heightIn(min = GhemotocSize.row)

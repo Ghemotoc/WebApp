@@ -23,11 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.components.hasHeadBeside
@@ -60,7 +60,7 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
         shownSlug,
         modifier,
         bar = { content, actions ->
-            ScreenTopBar(background = headColour(content?.story)) {
+            BandTopBar(headColour(content?.story)) {
                 if (content != null) StoryMenuButtons(content, actions)
             }
         },

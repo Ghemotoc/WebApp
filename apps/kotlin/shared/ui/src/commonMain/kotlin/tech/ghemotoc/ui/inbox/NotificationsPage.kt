@@ -26,6 +26,7 @@ import tech.ghemotoc.ui.resources.notifications__page__title
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** The list. @param state what the loader has. */
 @Composable
@@ -36,7 +37,7 @@ internal fun NotificationsPage(state: ScreenState<NotesPage>, notes: NotesLoader
         // A kind this version of the app doesn't know has no words, so it isn't shown.
         val rows = remember(page.notes, language) { page.notes.mapNotNull { note -> noteText(note, language)?.let { note to it } } }
         if (rows.isEmpty() && !page.hasOlder) {
-            StartPage { StartMessage(stringResource(Res.string.appInbox__noNotifications)) }
+            StartPage { StartMessage(stringResource(Res.string.appInbox__noNotifications), tile = GhemotocIcons.Messages) }
         } else {
             NoteList(rows, page, notes)
         }

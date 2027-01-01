@@ -49,6 +49,7 @@ private fun open(shot: Shot, cards: String? = null, person: String = "teacher"):
 /** Everything about the bar, in one go. */
 internal fun walkWithTheContinueBar() {
     itShowsOnThreeFirstPages()
+    homesCardShowsHowMuchIsRead()
     itOpensTheChapter()
     itStaysAwayElsewhere()
     theLastRowStandsClearOfIt()
@@ -62,6 +63,26 @@ private fun itShowsOnThreeFirstPages() = withBar.forEach { tab ->
     app.lookFor("the bar on $tab") { app.bar(BAR) != null }
     assertEquals(1, app.nodes.count { it.saysContinue() }, "A screen reader finds one control on $tab.")
     app.savePicture("continue-bar-${tab.route}")
+    app.close()
+}
+
+/** The card on Home has a bar as wide as what is read, from the side where reading starts (S1-E16-55). */
+private fun homesCardShowsHowMuchIsRead() = listOf("en", "ar").forEach { language ->
+    val name = "home-reading-bar-$language"
+    val app = open(Shot(name, language = language), cards())
+    app.lookFor("the card in $language") { app.nodes.any { it.isBarFor(STORY) } }
+    app.savePicture(name)
+    val drawn = BitmapFactory.decodeFile(File(PICTURES_FOLDER, "$name.png").path)
+    val ink = GhemotocLightColors.heading.toArgb()
+    val track = GhemotocLightColors.border.toArgb()
+    // The only line of the page with both colors over more than half of its width.
+    val line = (0 until drawn.height).map { y -> (0 until drawn.width).map { x -> drawn.getPixel(x, y) } }
+        .firstOrNull { row -> ink in row && track in row && row.count { it == ink || it == track } > drawn.width / 2 }
+    assertTrue(line != null, "No bar in $language.")
+    val read = line.count { it == ink }.toFloat() / line.count { it == ink || it == track }
+    assertTrue(read in 0.37f..0.43f, "40 percent is read, the bar in $language shows $read.")
+    val startsAtTheRight = line.indexOf(track) < line.indexOf(ink)
+    assertEquals(language == "ar", startsAtTheRight, "The bar in $language starts at the wrong side.")
     app.close()
 }
 

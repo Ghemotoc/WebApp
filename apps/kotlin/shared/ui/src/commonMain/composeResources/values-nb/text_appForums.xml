@@ -10,7 +10,7 @@
     <string name="appForums__saidLine">%1$s: «%2$s»</string>
     <string name="appForums__forumRules">Forumregler</string>
     <string name="appForums__searchThisForum">Søk i dette forumet</string>
-    <string name="appForums__noThreads">Ingen tråder her ennå</string>
+    <string name="appForums__noThreads">Ingen tråder her ennå</string>
     <string name="appForums__threadTitle">Tittel</string>
     <string name="appForums__titleExample">Hva tråden handler om</string>
     <string name="appForums__bodyExample">Skriv det første innlegget</string>
@@ -27,7 +27,7 @@
     <!-- %1 = name, %2 = number -->
     <string name="appForums__replyTo">Svar %1$s, innlegg %2$s</string>
     <string name="appForums__takeBackDownvote">Ta tilbake stemmen ned</string>
-    <string name="appForums__deletePost">Slette dette innlegget?</string>
+    <string name="appForums__deletePost">Slette dette innlegget?</string>
     <string name="appForums__deletePostNote">Nummeret blir stående, merket «Innlegget er slettet».</string>
     <string name="appForums__editPost">Rediger innlegget</string>
     <!-- %1 = name, %2 = words -->
@@ -49,7 +49,7 @@
     <string name="appForums__spacesOnWebsite">Rom lages og styres på nettstedet.</string>
     <string name="appForums__openInBrowser">Åpne i nettleseren</string>
     <string name="appForums__shareLink">Del lenken</string>
-    <string name="appForums__rulesAndPeople">Regler og medlemmer</string>
+    <string name="appForums__rulesAndPeople">Regler og medlemmer</string>
     <string name="appForums__guidelinesApply">Retningslinjene for fellesskapet gjelder også her.</string>
     <string name="appForums__moderator">Moderator</string>
     <string name="appForums__reportSpace">Rapporter rommet</string>

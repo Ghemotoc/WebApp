@@ -47,7 +47,7 @@ data class PassageAnswer(
 @Composable
 internal fun PassageCard(passage: PassageAnswer, onRead: (storySlug: String, chapterCode: String) -> Unit) {
     val colors = GhemotocTokens.colors
-    ContentCard(color = colors.cardSky) {
+    ContentCard {
         PassageText(passage.passage, colors.onCard)
         FactsText(
             metaLine(passage.storyTitle, classicAuthorName(passage.author), passage.chapterTitle),

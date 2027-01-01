@@ -102,7 +102,7 @@ private fun BackToStory(actions: ReaderActions) =
 /** Visitors read the first part; an account opens the rest, so the two ways in stand right here. */
 @Composable
 private fun TeaserEnd() {
-    ContentCard(color = GhemotocTokens.colors.cardPink, gap = GhemotocSpace.large) {
+    ContentCard(gap = GhemotocSpace.large) {
         Text(
             stringResource(Res.string.appReader__joinToRead),
             Modifier.fillMaxWidth().semantics { heading() },

@@ -101,8 +101,9 @@ private fun changeDeleteAndRestoreIt() {
     app.tapOn("Save changes")
     app.waitFor("the saved title") { account.has("title") == "Harbor nights" && app.shows(ON_PAGE) }
 
-    // Step 3: the other windows open.
+    // Step 3: the other windows open, and a turned phone keeps what isn't saved yet.
     pictureWindows(app)
+    turnWithATag(app)
 
     // Step 4: the title has to be typed before the story goes.
     app.tapOn("Delete story")
@@ -136,6 +137,21 @@ private fun pictureWindows(app: OpenApp) {
         app.tapOn("Close")
         app.waitFor("the page after $name") { app.shows(ON_PAGE) }
     }
+}
+
+/** A tag that was added stays when the phone turns, and goes when the window closes without saving. */
+private fun turnWithATag(app: OpenApp) {
+    app.tapOn("Tags")
+    app.typeWords("lighthouse,")
+    app.waitFor("the new tag") { app.showsPart("lighthouse") }
+    app.turn()
+    app.waitFor("the tag after turning") { app.showsPart("lighthouse") && app.shows("Save changes") }
+    app.tapOn("Close")
+    app.waitFor("the page after turning") { app.shows(ON_PAGE) }
+    app.tapOn("Tags")
+    app.waitFor("the window as it was saved") { app.shows("Save changes") && !app.showsPart("lighthouse") }
+    app.tapOn("Close")
+    app.waitFor("the page again") { app.shows(ON_PAGE) }
 }
 
 /** A story deleted days ago waits in Recently deleted. */
