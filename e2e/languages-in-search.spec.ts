@@ -22,10 +22,17 @@ function setDanish(status: 'open' | 'closed') {
     select public.refresh_sitemap_rows();`);
 }
 
-/** Hides or shows the Danish Help page "Getting started", so Danish lacks a page for one test. */
-function setDanishHelpPage(status: 'draft' | 'published') {
-  runSql(`update public.cms_versions set status = '${status}'
-    where content_kind = 'help_page' and entry_key = 'getting-started' and language_code = 'da';`);
+/**
+ * Hides or shows the Danish Help page "Getting started", so Danish lacks a page for one test. The page
+ * can have several published versions and only one draft, so their first day moves ten years ahead
+ * and back.
+ */
+function setDanishHelpPage(state: 'hidden' | 'shown') {
+  const isHidden = `show_from > public.romania_today() + 1000`;
+  runSql(`update public.cms_versions
+    set show_from = show_from ${state === 'hidden' ? '+' : '-'} 3650
+    where content_kind = 'help_page' and entry_key = 'getting-started' and language_code = 'da'
+      and status = 'published' and ${state === 'hidden' ? 'not' : ''} (${isHidden});`);
 }
 
 test.describe('a language in search (S1-E18-02)', () => {
@@ -36,7 +43,7 @@ test.describe('a language in search (S1-E18-02)', () => {
     statusBefore = runSql(`select status from public.languages where code = 'da'`).trim();
   });
   test.afterAll(() => {
-    setDanishHelpPage('published');
+    setDanishHelpPage('shown');
     setDanish(statusBefore === 'open' ? 'open' : 'closed');
   });
 
@@ -70,12 +77,12 @@ test.describe('a language in search (S1-E18-02)', () => {
   });
 
   test('a page without Danish words names the English address', async ({ request }) => {
-    setDanishHelpPage('draft');
+    setDanishHelpPage('hidden');
     const html = await (await request.get('/da/help/getting-started')).text();
     expect(html).toContain('<html lang="en">');
     expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"/]+\/help\/getting-started">/);
     expect(html).not.toContain('hreflang');
-    setDanishHelpPage('published');
+    setDanishHelpPage('shown');
   });
 
   test('the address stays when the app starts', async ({ browser }) => {
