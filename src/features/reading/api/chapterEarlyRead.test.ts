@@ -14,9 +14,11 @@ vi.mock('@/lib/supabase', () => ({
   // The real page-language step without the reader-first hold: it hands the request on as it is.
   fetchWithPageLanguage: (input: RequestInfo | URL, init?: RequestInit) => fetch(input, init),
 }));
-// No signed country in these tests; the request goes on as it is.
+// The request goes on without a country header; each test says whether a fresh country comes.
+const freshViewerCountry = vi.fn();
 vi.mock('@/lib/viewerCountry', () => ({
   startViewerCountry: () => undefined,
+  freshViewerCountry: () => freshViewerCountry(),
   fetchWithViewerCountry: (
     input: RequestInfo | URL,
     init: RequestInit | undefined,
@@ -76,6 +78,8 @@ describe('readChapterEarly', () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify(chapterAnswer()), { status: 200 }));
     getSupabaseClient.mockReset();
     pictureViewsFromJson.mockReset();
+    freshViewerCountry.mockReset();
+    freshViewerCountry.mockResolvedValue(false);
     window.localStorage.clear();
   });
 
@@ -121,6 +125,28 @@ describe('readChapterEarly', () => {
   it('a chapter the reader may not see answers null, not "ask again"', async () => {
     fetchMock.mockResolvedValueOnce(new Response('null', { status: 200 }));
     await expect(readChapterEarly('statia-meteo', 'abcdefgh')).resolves.toBeNull();
+  });
+
+  it('an empty chapter is asked for once more when a fresh country comes (S1-E5-51)', async () => {
+    freshViewerCountry.mockResolvedValue(true);
+    fetchMock.mockResolvedValueOnce(new Response('null', { status: 200 }));
+    const chapter = await readChapterEarly('statia-meteo', 'abcdefgh');
+    expect(chapter?.title).toBe('Caietele bunicii');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('it is asked for twice at most, and only once when no country comes', async () => {
+    fetchMock.mockImplementation(() => Promise.resolve(new Response('null', { status: 200 })));
+    await expect(readChapterEarly('statia-meteo', 'abcdefgh')).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    freshViewerCountry.mockResolvedValue(true);
+    await expect(readChapterEarly('statia-meteo', 'abcdefgh')).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('a chapter that came at once asks for no fresh country', async () => {
+    await readChapterEarly('statia-meteo', 'abcdefgh');
+    expect(freshViewerCountry).not.toHaveBeenCalled();
   });
 
   it('a refused request or a network failure steps aside for the library', async () => {

@@ -28541,7 +28541,7 @@ begin
   if not public.is_feature_enabled('classic_downloads') then
     return null;
   end if;
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found or story.classic_author_id is null or story.visibility <> 'public' then
     return null;
   end if;
@@ -32318,7 +32318,7 @@ begin
   end if;
 
   -- Step 2: the story, if this caller may read it (age, blocks, deleted, moderated, country).
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found then
     return null;
   end if;
@@ -32845,6 +32845,25 @@ ALTER FUNCTION "public"."country_has_ranking"("country" "text") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."country_has_ranking"("country" "text") IS 'Internal: whether a country has enough ranked stories for its own "Popular in" ranking (MARKETS-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when cardinality(hidden_in_countries) = 0 then true
+    when writer_id = (select auth.uid()) then true
+    else public.viewer_country() is not null
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") IS 'Internal: whether the reader''s country is known, when the story needs it (S1-E5-51).';
 
 
 
@@ -39581,7 +39600,7 @@ declare
   mature_gate text;
 begin
   -- Step 1: the story, if this caller may read it (age, blocks, deleted, moderated).
-  select * into story from public.reader_visible_story(story_slug);
+  select * into story from public.reader_open_story(story_slug);
   if not found then
     return null;
   end if;
@@ -39924,6 +39943,10 @@ begin
     return null;
   end if;
   select * into story from public.stories where stories.slug = story_slug and stories.deleted_at is null;
+  -- S1-E5-51: no passage from a story that isn't offered in every country.
+  if cardinality(story.hidden_in_countries) > 0 then
+    return null;
+  end if;
   select * into chapter from public.chapters where chapters.story_id = story.id and chapters.code = chapter_code;
   if not public.story_shares_content(public.chapter_rating_shown(story, chapter)) then
     return null;
@@ -60581,7 +60604,7 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter"("story_slug" "text", "cha
     SET "search_path" TO ''
     AS $$
   select chapters.* from public.chapters
-  join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
+  join public.reader_open_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code
     and public.chapter_is_readable(chapters.id)
     and public.visitor_adult_gate(story, chapters) is null;
@@ -60600,7 +60623,7 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter_for"("story_slug" "text", 
     SET "search_path" TO ''
     AS $$
   select chapters.* from public.chapters
-  join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
+  join public.reader_open_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code and public.chapter_is_readable(chapters.id);
 $$;
 
@@ -60771,6 +60794,22 @@ ALTER FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_fi
 
 
 COMMENT ON FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_finished" integer) IS 'The reader level for a number of chapters read and stories finished (G7a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reader_open_story"("story_slug" "text") RETURNS SETOF "public"."stories"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select story.* from public.reader_visible_story(story_slug) as story
+  where public.country_settles_story(story.hidden_in_countries, story.user_id);
+$$;
+
+
+ALTER FUNCTION "public"."reader_open_story"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reader_open_story"("story_slug" "text") IS 'Internal: the story behind an address when its text may be given to the caller (S1-E5-51).';
 
 
 
@@ -73341,7 +73380,7 @@ CREATE OR REPLACE FUNCTION "public"."shareable_chapter"("story_slug" "text", "ch
     AS $$
   select chapters.id, story.user_id,
     story.quote_cards_enabled and public.story_shares_content(public.chapter_rating_shown(story, chapters))
-  from public.reader_visible_story(story_slug) as story
+  from public.reader_open_story(story_slug) as story
   join public.chapters on chapters.story_id = story.id and chapters.code = chapter_code
   where public.chapter_is_readable(chapters.id);
 $$;
@@ -79739,6 +79778,23 @@ ALTER FUNCTION "public"."story_names_in_romanian"("story_language" "text") OWNER
 
 
 COMMENT ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") IS 'STORYLABELS-1: true when a story''s genres and moods are named in Romanian (its language is Romanian).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_needs_country"("story_slug" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.reader_visible_story(story_slug) as story
+    where not public.country_settles_story(story.hidden_in_countries, story.user_id));
+$$;
+
+
+ALTER FUNCTION "public"."story_needs_country"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_needs_country"("story_slug" "text") IS 'True when a story''s chapters wait for the reader''s country, for the reader''s "try again" (S1-E5-51).';
 
 
 
@@ -106582,6 +106638,10 @@ REVOKE ALL ON FUNCTION "public"."country_has_ranking"("country" "text") FROM PUB
 
 
 
+REVOKE ALL ON FUNCTION "public"."country_settles_story"("hidden_in_countries" "text"[], "writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."counts_for_metrics"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -110496,6 +110556,10 @@ REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM P
 
 
 
+REVOKE ALL ON FUNCTION "public"."reader_open_story"("story_slug" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "anon";
@@ -112972,6 +113036,12 @@ REVOKE ALL ON FUNCTION "public"."story_more_signals"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_needs_country"("story_slug" "text") TO "authenticated";
 
 
 
