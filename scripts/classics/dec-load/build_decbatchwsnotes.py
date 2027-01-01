@@ -57,10 +57,13 @@ FILES = {
         "pt-abolitionism": {"keep": "all"},
         # Luzel (1887): the collector's own notes; the tales' own pages only (the "Texte entier" pages repeat them).
         # Five notes stand on a tale's title: they go at the start of the chapter (marks 5, 52, 65, 81 and 123 of the
-        # page, 0-based below). Mark 103 stays out: its sentence stands twice in the live chapter.
+        # page, 0-based below), each beginning with "\\* ".
         "fr-dec-contes-populaires-de-basse-bretagne": {"keep": "all", "page": R + "refetch/fr.wikisource.org__16091849-tales.json",
             "title_notes": {4: "La Femme du Trépas", 51: "Le Magicien Marcou-Braz", 64: "La Vie du Docteur Coathalec",
-                            80: "Le Capitaine Lixur ou le Satyre", 122: "Peg-Azé"}},
+                            80: "Le Capitaine Lixur ou le Satyre", 122: "Peg-Azé"},
+            # Mark 103: after the first of the two same sentences, where the page has it.
+            "manual_first": {102: ("Le Lièvre Argenté", "est parti depuis ce matin, comme tous les jours, pour la chasse aux hommes")},
+            "fix": [("Côtes- du-Nord", "Côtes-du-Nord"), ("Croix-au- fil", "Croix-au-fil")]},
     },
     "wsnotese": {
         "fr-dec-voyage-dun-naturaliste-autour-du-monde": {"keep": "all"},
@@ -190,6 +193,12 @@ def build(o, pages, spec):
                 if ch[ci]["body"].count(snippet) == 1 and ch[ci]["body"].find(snippet) + len(snippet) == end]
         assert len(hits) == 1 and pl.get(k) is None, (k, snippet, len(hits))
         pl[k] = hits[0][0]
+    for k, (title, snippet) in spec.get("manual_first", {}).items():  # mark k after the first of several same sentences
+        cis = [ci for ci, c in enumerate(ch) if c["title"] == title]; assert len(cis) == 1, title
+        end = ch[cis[0]]["body"].find(snippet); assert end >= 0, snippet; end += len(snippet)
+        hits = [w for w, (_, ci, e) in enumerate(lw) if ci == cis[0] and e == end]
+        assert len(hits) == 1 and pl.get(k) is None, (k, snippet, len(hits))
+        pl[k] = hits[0]
     for old, new in spec.get("fix", []):  # source faults in a note's text, the same note only
         hit = [k for k in keep if old in notes[marks[k]]]; assert len(hit) == 1, old
         notes[marks[hit[0]]] = notes[marks[hit[0]]].replace(old, new)
@@ -226,7 +235,7 @@ def build(o, pages, spec):
         assert k in unplaced, (k, "has a place in the text")
         hit = [ci for ci, c in enumerate(ch) if c["title"] == title]; assert len(hit) == 1, title
         body = ch[hit[0]]["body"]; head = re.match(r"(### [^\n]*\n\n)?", body).group(0)
-        ch[hit[0]]["body"] = head + notes[marks[k]] + "\n\n" + body[len(head):]
+        ch[hit[0]]["body"] = head + "\\* " + notes[marks[k]] + "\n\n" + body[len(head):]
         added += WORD.findall(notes[marks[k]]); unplaced.remove(k)
     return ch, keep, unplaced, added, len(marks)
 
