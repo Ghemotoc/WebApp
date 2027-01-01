@@ -102,6 +102,21 @@ test.describe('search by meaning', () => {
     await expect(names(page)).toHaveText([/Öjvind\s*Curaj/]);
   });
 
+  for (const { theme, gray } of [
+    { theme: 'light', gray: 'rgb(95, 82, 102)' },
+    { theme: 'dark', gray: 'rgb(161, 161, 170)' },
+  ] as const) {
+    test(`the gray words in the empty field are easy to read, ${theme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto('/character-names');
+      const field = page.getByRole('searchbox');
+      await expect(field).toBeVisible();
+      // axe doesn't look at these words, so the test reads their colour: solid, never see-through.
+      const color = await field.evaluate((input) => getComputedStyle(input, '::placeholder').color);
+      expect(color).toBe(gray);
+    });
+  }
+
   test('on the page of a language only its names come', async ({ page }) => {
     await page.goto('/character-names/japanese');
     await searchFor(page, 'star');

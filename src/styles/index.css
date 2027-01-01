@@ -955,6 +955,16 @@
   }
 
   /*
+   * The gray words in an empty field. Tailwind's reset makes them half see-through, about 3:1 on
+   * white; the meta colour reads at 4.5:1 or more in every theme (WCAG 2.2, 1.4.3; Sasha, DESIGN,
+   * 1 Jan 2027). A field can still name its own colour in a class.
+   */
+  ::placeholder {
+    color: var(--meta);
+    opacity: 1;
+  }
+
+  /*
    * Line length (the design books, item 12): a paragraph stops at 66 characters, inside the 45 to
    * 75 the type books give for comfortable reading. A notice, banner or hint that should run the
    * full width says so with max-w-none.
