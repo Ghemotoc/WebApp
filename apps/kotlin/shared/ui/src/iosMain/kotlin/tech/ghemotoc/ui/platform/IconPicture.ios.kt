@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import kotlin.math.min
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
@@ -30,12 +29,11 @@ import platform.UIKit.UIGraphicsImageRendererFormat
 import platform.UIKit.UIImage
 import platform.UIKit.UIImagePNGRepresentation
 import platform.UIKit.UIImageSymbolConfiguration
+import platform.UIKit.UIImageSymbolWeight
 import platform.UIKit.UIImageSymbolWeightRegular
 import platform.UIKit.UIImageSymbolWeightSemibold
 import platform.posix.memcpy
-
-/** Under this size a symbol is drawn bolder, or its lines are too thin to see (Sasha's icon rules). */
-private val BOLDER_UNDER = 20.dp
+import tech.ghemotoc.ui.theme.GhemotocSize
 
 /** Apple's letters, and so its symbols, fill about this part of the square an icon stands in. */
 private const val PART_OF_THE_SQUARE = 0.85
@@ -44,7 +42,9 @@ private const val PART_OF_THE_SQUARE = 0.85
 @Composable
 actual fun iconPicture(icon: ImageVector, size: Dp): Painter {
     val density = LocalDensity.current.density
-    val symbol = remember(icon.name, size, density) { appleSymbol(icon.name)?.let { drawSymbol(it, size, density) } }
+    // Smaller than an icon beside a word, its lines are too thin to see (Sasha's icon rules).
+    val weight = if (size < GhemotocSize.icon) UIImageSymbolWeightSemibold else UIImageSymbolWeightRegular
+    val symbol = remember(icon.name, size, density) { appleSymbol(icon.name)?.let { drawSymbol(it, size, density, weight) } }
     return symbol ?: rememberVectorPainter(icon)
 }
 
@@ -54,9 +54,8 @@ actual fun iconPicture(icon: ImageVector, size: Dp): Painter {
  * @return null when this iOS has no such symbol.
  */
 @OptIn(ExperimentalForeignApi::class)
-private fun drawSymbol(name: String, size: Dp, density: Float): Painter? {
+private fun drawSymbol(name: String, size: Dp, density: Float, weight: UIImageSymbolWeight): Painter? {
     val side = size.value.toDouble()
-    val weight = if (size < BOLDER_UNDER) UIImageSymbolWeightSemibold else UIImageSymbolWeightRegular
     val look = UIImageSymbolConfiguration.configurationWithPointSize(side * PART_OF_THE_SQUARE, weight)
     val symbol = UIImage.systemImageNamed(name, look) ?: return null
     val (width, height) = symbol.size.useContents { width to height }
