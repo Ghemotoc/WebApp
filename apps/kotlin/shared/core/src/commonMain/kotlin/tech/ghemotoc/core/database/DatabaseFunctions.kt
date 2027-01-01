@@ -1911,6 +1911,15 @@ object MyReportDetailRequestsRpc {
     val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
 }
 
+/** The database function my_reports(). */
+object MyReportsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_reports"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function my_sanctions(). */
 object MySanctionsRpc {
     /** The name to call it by. */
@@ -1932,6 +1941,15 @@ object MySanctionsRpc {
 object MySeriesRpc {
     /** The name to call it by. */
     const val NAME = "my_series"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function my_statements(). */
+object MyStatementsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_statements"
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
@@ -2698,6 +2716,21 @@ object SaveMyRegionRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function save_my_time_zone(). */
+object SaveMyTimeZoneRpc {
+    /** The name to call it by. */
+    const val NAME = "save_my_time_zone"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("device_time_zone") val deviceTimeZone: String,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
 /** The database function save_reading_goal(). */
 object SaveReadingGoalRpc {
     /** The name to call it by. */
@@ -3126,6 +3159,24 @@ object SetMessageAudienceRpc {
 
     /** Reads what it returns: Unit. */
     val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function set_message_emails(). */
+object SetMessageEmailsRpc {
+    /** The name to call it by. */
+    const val NAME = "set_message_emails"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("wanted_emails_on") val wantedEmailsOn: Boolean,
+        @SerialName("wanted_from") val wantedFrom: String,
+        @SerialName("wanted_quiet_hours_on") val wantedQuietHoursOn: Boolean,
+        @SerialName("wanted_until") val wantedUntil: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function set_my_bio(). */
@@ -3925,6 +3976,22 @@ object StoryTranslationChaptersRpc {
     @Serializable
     data class Args(
         @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function submit_appeal(). */
+object SubmitAppealRpc {
+    /** The name to call it by. */
+    const val NAME = "submit_appeal"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("explanation") val explanation: String,
+        @SerialName("statement_reference") val statementReference: String,
     )
 
     /** Reads what it returns: JsonElement. */

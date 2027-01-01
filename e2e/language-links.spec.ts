@@ -6,6 +6,8 @@
  * What it proves:
  * - "/sv", "/sv/help" and "/sv/discover" open in Swedish for a visitor who chose English before and
  *   for a member whose account is in English, and stay Swedish on the next page;
+ * - so does one page of each kind that has no address in other languages, such as "/ro/class", which
+ *   goes to its plain address (S1-E18-44);
  * - on the way there the page never turns English;
  * - nothing is saved: the plain address opens in the person's own language again;
  * - a language picked from the menu after such a link wins and is saved;
@@ -73,6 +75,45 @@ test.describe('links that name a language (S1-E18-25)', () => {
       await expectSwedishAllAlong(page, new RegExp(`${path}$`));
       await context.close();
     });
+  }
+
+  // One page of each kind: a class, an account page, a search, a list, a story, a profile, a space
+  // list and a page for members, then the ones with an address in every language.
+  for (const path of [
+    '/ro/class',
+    '/ro/class/ABC123',
+    '/ro/sign-in',
+    '/ro/sign-up',
+    '/ro/search?q=mare',
+    '/ro/classics',
+    '/ro/s/statia-meteo-seed01',
+    '/ro/u/adult_writer',
+    '/ro/spaces',
+    '/ro/settings',
+    '/ro/discover',
+    '/ro/forums',
+    '/ro/contact',
+    '/ro/legal/terms',
+  ]) {
+    for (const hasChosen of [false, true]) {
+      const who = hasChosen
+        ? 'who chose English before'
+        : 'on a first visit with an English browser';
+      test(`${path} opens in Romanian for a visitor ${who}`, async ({ browser }) => {
+        const context = await browser.newContext({ locale: 'en-GB' });
+        if (hasChosen) await chooseEnglishBefore(context);
+        const page = await context.newPage();
+        await noteLanguages(page);
+        await page.goto(path);
+        await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+        // The open languages and the browser's language are all read by now.
+        await page.waitForLoadState('networkidle');
+        await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
+        const saved = await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_STORAGE_KEY);
+        expect(saved).toBe(hasChosen ? 'en' : null);
+        await context.close();
+      });
+    }
   }
 
   test('a first visit straight to /sv never turns English', async ({ browser }) => {

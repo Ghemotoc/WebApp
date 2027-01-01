@@ -2,7 +2,7 @@
  * Whether the member can write now, and if not, the one reason to show (S1-E16-13).
  * Who calls it: the Write tab, through GhemotocBackend.writeAccess.
  * What it calls next: the member's own answers: my_app_access(), my_waitlist(), my_finish_account(),
- * my_sanctions(), my_age_check(), my_parental_consent() and the username.
+ * my_sanctions(), my_age_check(), my_parental_consent(), the username and the terms that wait for a yes.
  *
  * It only explains. The database decides: every save asks is_active_member() again.
  */
@@ -16,7 +16,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import tech.ghemotoc.core.database.MyAgeCheckRpc
 import tech.ghemotoc.core.database.MyAppAccessRpc
-import tech.ghemotoc.core.database.MyFinishAccountRpc
 import tech.ghemotoc.core.database.MyParentalConsentRpc
 import tech.ghemotoc.core.database.MySanctionsRpc
 import tech.ghemotoc.core.database.MyWaitlistRpc
@@ -43,6 +42,9 @@ sealed interface WritingOff {
 
     /** No username yet. */
     data object UsernameMissing : WritingOff
+
+    /** The terms changed and wait for a yes. @property updates what changed. */
+    data class TermsToAccept(val updates: List<LegalUpdate>) : WritingOff
 }
 
 /** A suspension, in the database's word; a ban signs the member out, so it counts the same here. */
@@ -50,12 +52,6 @@ private val stoppingSanctions = setOf("suspension", "ban")
 
 @Serializable
 private data class WaitlistAnswer(val waiting: Boolean = false)
-
-@Serializable
-private data class AccountGaps(
-    @SerialName("needs_birth_date") val needsBirthDate: Boolean = false,
-    @SerialName("needs_email") val needsEmail: Boolean = false,
-)
 
 @Serializable
 private data class SanctionRow(val kind: String, @SerialName("ends_at") val endsAt: String? = null)
@@ -74,20 +70,26 @@ private data class ParentAnswer(
 private data class HandleRow(val handle: String? = null)
 
 /** Asks why writing is off. */
-class WriteAccessRepository(private val calls: DatabaseCalls, private val tables: TableReads) {
+class WriteAccessRepository(
+    private val calls: DatabaseCalls,
+    private val tables: TableReads,
+    private val legalUpdates: LegalUpdateRepository = LegalUpdateRepository(calls),
+    private val finishAccount: FinishAccountRepository = FinishAccountRepository(calls),
+) {
     /**
      * The reason to show, in the order of the database's account_state(), or null when nothing says
      * no. A question that couldn't be answered counts as "nothing": the save itself still tells.
      */
     suspend fun reason(): WritingOff? = coroutineScope {
         // Side by side, because the page waits for the slowest one only.
-        val finish = async { ask(MyFinishAccountRpc.NAME, AccountGaps.serializer()) }
+        val finish = async { (finishAccount.read() as? DataResult.Success)?.value }
         val sanctions = async { ask(MySanctionsRpc.NAME, ListSerializer(SanctionRow.serializer())) }
         val access = async { ask(MyAppAccessRpc.NAME, MyAppAccessRpc.result) }
         val waitlist = async { ask(MyWaitlistRpc.NAME, WaitlistAnswer.serializer()) }
         val ageCheck = async { ask(MyAgeCheckRpc.NAME, AgeCheckAnswer.serializer()) }
         val parent = async { ask(MyParentalConsentRpc.NAME, ParentAnswer.serializer()) }
         val hasNoName = async { hasNoUsername() }
+        val updates = async { (legalUpdates.waiting() as? DataResult.Success)?.value.orEmpty() }
 
         val account = finish.await()
         val sanction = sanctions.await()?.firstOrNull { it.kind in stoppingSanctions }
@@ -100,6 +102,7 @@ class WriteAccessRepository(private val calls: DatabaseCalls, private val tables
             ageCheck.await()?.needsCheck == true -> WritingOff.AgeCheckNeeded
             parent.await()?.let { it.needsConsent && it.graceUntil == null } == true -> WritingOff.ParentNeeded
             hasNoName.await() -> WritingOff.UsernameMissing
+            updates.await().isNotEmpty() -> WritingOff.TermsToAccept(updates.await())
             else -> null
         }
     }

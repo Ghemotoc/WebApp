@@ -10,6 +10,8 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   and one page's editor).
 - `components/LandingPageScreen.tsx` (the route), `LandingPageView.tsx` and `LandingBlockView.tsx`
   (the page, also used by the editor's preview).
+- `src/lib/restingPages.ts`: the pages that are off the site for now, such as `/c/apps` until the apps
+  can be downloaded (S1-E20-19). Their address leads to the home page.
 - `components/staff/`: the Landing pages tab of Staff › Website and its editor.
 - `hooks/useLandingPictures.ts`, `components/LandingPicture.tsx`, `components/FeaturedStoriesBlock.tsx`
   and `components/staff/BlockPictureField.tsx`, `FeaturedFields.tsx`: pictures and featured stories
@@ -86,4 +88,5 @@ Its journey moves with `hooks/useJourneyGlide.ts` and `hooks/useJourneyStops.ts`
 - `components/about/AboutNumbers.tsx` (with `AboutCountries.tsx` and `CountingNumber.tsx`),
   `hooks/useAboutNumbers.ts` and `api/aboutNumbers.ts`: the live numbers, the last section of
   `/c/about` (S1-E5-15). It isn't a staff block: `LandingPageScreen` adds it, and the totals come
-  from `about_page_numbers()`, which a job counts every 10 minutes. No numbers, no section.
+  from `about_page_numbers()`, which a job counts every 10 minutes. `lib/aboutNumberCards.ts` leaves out
+  the card of a 0 and closes the row; one or two cards show too, and with none there is no section.

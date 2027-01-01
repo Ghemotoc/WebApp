@@ -71,13 +71,28 @@ describe('the app shell', () => {
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main');
   });
 
-  it('shows the wordmark from the brand config as a link home in the top bar and the footer', () => {
+  it('links home from the name in the top bar and from the emblem in the footer', () => {
     renderApp();
 
     // Two brand links since 24 Nov 2026: the top bar's and the one at the top of the footer.
     const brandLinks = screen.getAllByRole('link', { name: `${brand.productName}, Home` });
     expect(brandLinks).toHaveLength(2);
     for (const brandLink of brandLinks) expect(brandLink).toHaveAttribute('href', '/');
+  });
+
+  it('shows the cat without the name in the footer', () => {
+    renderApp();
+
+    // Robert, 1 Jan 2027 (S1-E20-24): the emblem, not the name. The link keeps its name for a
+    // screen reader, so the picture itself is decorative.
+    const footerLink = within(screen.getByRole('contentinfo')).getByRole('link', {
+      name: `${brand.productName}, Home`,
+    });
+    expect(footerLink).toHaveTextContent(/^$/);
+    expect(footerLink.querySelector('[data-brand-emblem="footer"]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 
   it('names no company in the footer: no "An app by" line and no company link', () => {

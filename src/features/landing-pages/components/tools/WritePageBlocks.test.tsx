@@ -77,14 +77,14 @@ describe('the Write page', () => {
     );
   });
 
-  it('shows the Story Atlas’s own map, with its ties in words and working switches', async () => {
+  it('shows the Story Atlas’s own map, with its ties in words and working chips', async () => {
     drawPage();
     const band = await screen.findByRole('region', { name: 'Keep track of every character' });
     const friends = await within(band).findByRole('button', { name: 'Allies' });
     expect(within(band).getByText('Mara Rus is a friend of Teo Stan')).toBeInTheDocument();
-    expect(friends).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(friends);
     expect(friends).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(friends);
+    expect(friends).toHaveAttribute('aria-pressed', 'true');
     // There is no real story behind the sample, so no card is a link.
     expect(within(band).getAllByRole('link')).toHaveLength(1);
   });

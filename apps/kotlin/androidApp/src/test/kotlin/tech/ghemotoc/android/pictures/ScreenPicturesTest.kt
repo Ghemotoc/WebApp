@@ -41,6 +41,7 @@ class ScreenPicturesTest {
         photograph("newcomer", newcomerShots())
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
+        photograph("reader-pages", termsOverComment(), mapOf(TERMS_QUESTION to NEW_TERMS, "${SampleDatabase.REFUSES}post_comment" to "true"))
         photograph("reader-pages", readerShots() + cookingShots())
         photograph(READER, memberShots() + poemNoteShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots())
         photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
@@ -146,6 +147,11 @@ class ScreenPicturesTest {
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
         ) + commentShots() + noteShots()
     }
+
+    /** A comment that waits for the yes to new terms. */
+    private fun termsOverComment(): List<Shot> =
+        Shot("comments-new-terms", route = AppRoute.ChapterComments("ends", "rdr1"), typed = "What an ending.", taps = listOf("Post comment")).inOtherLooks()
+            .map { if (it.language == "ro") it.copy(taps = listOf("Publică comentariul")) else it }
 
     /** A chapter's comments: many, none, paused and off (answers/reader-pages.json). */
     private fun commentShots(): List<Shot> {

@@ -58,6 +58,7 @@ import {
   type LandingLanguage,
 } from '../src/lib/searchWords';
 import { landingLanguageShown, landingPageArguments } from '../src/lib/landingPageRead.ts';
+import { homePathFor, isRestingPagePath } from '../src/lib/restingPages';
 import {
   fallbackPlace,
   pageLanguageOf,
@@ -440,20 +441,35 @@ export function landingHeadTags(
 }
 
 /**
+ * Sends the visitor of a resting page to the home page in the same language (S1-E20-19).
+ *
+ * @param url - the address the visitor opened
+ * @returns the forward, or null for any other page
+ */
+function restingPageForward(url: URL): Response | null {
+  if (!isRestingPagePath(url.pathname)) return null;
+  // For now, not for good (302): the page comes back at the same address, and browsers keep a 301.
+  const location = `${homePathFor(url.pathname)}${url.search}`;
+  return new Response(null, { status: 302, headers: { Location: location } });
+}
+
+/**
  * Answers a request for /c/<name> with the app's page and its preview.
  *
  * @param request - the incoming GET request
  * @param host - how to read index.html and the preview
- * @returns the page with the preview tags, noindex when there is no live page, and unchanged when
- *   the database can't be reached
+ * @returns the page with the preview tags, noindex when there is no live page, unchanged when the
+ *   database can't be reached, and a forward to the home page while the page rests
  */
 export async function handleLandingLink(
   request: Request,
   host: LandingLinkHost,
 ): Promise<Response> {
+  const url = new URL(request.url);
+  const forward = restingPageForward(url);
+  if (forward !== null) return forward;
   // Step 1: the page itself; anything but a landing page address goes out as it is.
   const page = await host.fetchIndexHtml();
-  const url = new URL(request.url);
   const slug = parseLandingAddress(url.pathname);
   if (slug === null || !page.ok) return page;
   // SEO-FIX-1: the language the address asks for.

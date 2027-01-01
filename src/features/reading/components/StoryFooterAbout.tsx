@@ -88,6 +88,7 @@ export function StoryFooterAbout({ statement }: { statement: StoryStatement }) {
           {
             isClassic: statement.writerHandle === null,
             chapterName: statement.chapterName ?? null,
+            isStoryPage: (statement.chapterName ?? null) === null,
           },
           brand.productName,
         )}

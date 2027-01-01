@@ -8,10 +8,11 @@
  * for a story search engines may list and only with pages that are listed (SAVED-1).
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
-import type { SavedSearchParts } from '@/lib/savedSearch';
+import { repeatsShorterSearch, type SavedSearchParts } from '@/lib/savedSearch';
 
 /**
- * Reads the story's links, in the order the page shows them.
+ * Reads the story's links, in the order the page shows them. A link that would show a second time
+ * under the same name is left out (S1-E5-44).
  *
  * @param client - the shared Supabase client
  * @param storySlug - the story's address
@@ -24,9 +25,11 @@ export async function fetchStoryListLinks(
 ): Promise<SavedSearchParts[]> {
   const { data, error } = await client.rpc('story_list_links', { story_slug: storySlug });
   if (error !== null) throw new Error(`Could not read the story's list links: ${error.message}`);
-  return data.map((row) => ({
-    categorySlug: row.category_slug,
-    genreSlug: row.genre_slug,
-    moodSlug: row.mood_slug,
-  }));
+  return data
+    .map((row) => ({
+      categorySlug: row.category_slug,
+      genreSlug: row.genre_slug,
+      moodSlug: row.mood_slug,
+    }))
+    .filter((parts) => !repeatsShorterSearch(parts));
 }

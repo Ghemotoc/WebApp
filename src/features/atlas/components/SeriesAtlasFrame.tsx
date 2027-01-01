@@ -8,7 +8,7 @@
  * by the series" with a link and a count for each shared area; the page's content on the white
  * paper; and from 1440 px a 300 px right column (between 1024 and 1440 px it drops under the
  * paper, as in AtlasFrame).
- * Who uses it: SeriesAtlasPage. What it calls: Breadcrumb, StorySwitcher and the shared
+ * Who uses it: SeriesAtlasPage. What it calls: Breadcrumb, StorySwitcher, useMyStories and the shared
  * counts from series_atlas() (SeriesAtlas.shared).
  */
 import type { ReactNode } from 'react';
@@ -18,6 +18,8 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { WritingLanguageContext } from '@/lib/writing-language';
 
 import type { SeriesAtlas } from '../api/series';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
@@ -131,21 +133,26 @@ function SeriesColumn({ atlas }: { atlas: SeriesAtlas }) {
  */
 export function SeriesAtlasFrame({ atlas, onSettings, aside, children }: SeriesAtlasFrameProps) {
   const { t } = useAtlasTranslation();
+  // The words the books share are in the language of the first book (S1-E3-29).
+  const { stories } = useMyStories();
+  const language = stories.find(({ slug }) => slug === atlas.books[0]?.slug)?.languageCode ?? null;
   return (
     // -mb-24 takes the tint down to the footer, over the footer's own 96 px gap (S1-E17-36).
     <div className="tmc-rise -mb-24 min-h-dvh bg-editor-page pb-8">
       <SeriesTopBar atlas={atlas} onSettings={onSettings} />
       <div className="grid min-w-0 items-start gap-6 px-4 pt-5 min-[640px]:px-6 min-[1024px]:grid-cols-[240px_minmax(0,1fr)] min-[1024px]:gap-8 min-[1024px]:px-8 min-[1440px]:grid-cols-[240px_minmax(0,1fr)_300px]">
         <SeriesColumn atlas={atlas} />
-        <section
-          aria-label={t('paper.label')}
-          className="flex min-w-0 flex-col gap-8 rounded-card border border-border bg-editor-paper p-5 min-[640px]:p-6 min-[1440px]:px-10 min-[1440px]:pt-8 min-[1440px]:pb-10"
-        >
-          {children}
-        </section>
-        <div className="flex min-w-0 flex-col gap-4 min-[1024px]:col-start-2 min-[1440px]:col-start-3">
-          {aside}
-        </div>
+        <WritingLanguageContext value={language}>
+          <section
+            aria-label={t('paper.label')}
+            className="flex min-w-0 flex-col gap-8 rounded-card border border-border bg-editor-paper p-5 min-[640px]:p-6 min-[1440px]:px-10 min-[1440px]:pt-8 min-[1440px]:pb-10"
+          >
+            {children}
+          </section>
+          <div className="flex min-w-0 flex-col gap-4 min-[1024px]:col-start-2 min-[1440px]:col-start-3">
+            {aside}
+          </div>
+        </WritingLanguageContext>
       </div>
     </div>
   );

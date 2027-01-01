@@ -614,6 +614,33 @@
         ],
         "popular_in": null
     },
+    "chapter_comments {\"chapter_code\":\"classmate\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 0,
+        "has_more": false,
+        "comments": []
+    },
+    "chapter_comments {\"chapter_code\":\"teacher\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 0,
+        "has_more": false,
+        "comments": []
+    },
+    "chapter_comments {\"chapter_code\":\"writer\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "audience_allows_me": true,
+        "comments_paused_until": null,
+        "can_resume_comments": false,
+        "total": 0,
+        "has_more": false,
+        "comments": []
+    },
     "chapter_like_state {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
         "liked": false,
         "like_count": 0
@@ -989,6 +1016,7 @@
         "story_slug": "sample-1",
         "chapter_code": "smp00101"
     },
+    "feature_flags?key,is_enabled": [],
     "forum_thread_list {\"forum_slug\":\"space-class-7a\",\"skip\":0,\"sort\":\"latest\"}": {
         "threads": [
             {
@@ -1349,6 +1377,28 @@
         "deletion_days": 14,
         "signed_in_recently": true
     },
+    "my_age_check {}": {
+        "proof": {
+            "route": null,
+            "sent_at": null,
+            "can_send": false,
+            "guardian": null,
+            "delete_by": null,
+            "ticket_id": null,
+            "deleted_at": null
+        },
+        "method": "facial_estimation",
+        "result": "18_or_over",
+        "outcome": "ok",
+        "can_start": false,
+        "threshold": 18,
+        "checked_at": "2026-12-23T11:26:41.833624+00:00",
+        "is_checking": false,
+        "needs_check": false,
+        "manual_check": null,
+        "can_ask_manual": false,
+        "face_minimum_age": 13
+    },
     "my_certificates {}": [
         {
             "id": "won",
@@ -1454,11 +1504,34 @@
             "new_chapter_kind_number": null
         }
     },
+    "my_finish_account {}": {
+        "needs_birth_date": false,
+        "needs_email": false
+    },
+    "my_legal_documents_to_accept {}": [],
     "my_member_hints {}": {
         "is_shown": false,
         "joined_on": "2026-12-01",
         "today": "2026-12-23",
         "hints": []
+    },
+    "my_onboarding {}": {
+        "outcome": "ok",
+        "is_due": false,
+        "has_handle": true,
+        "age_band": "18_plus"
+    },
+    "my_parental_consent {}": {
+        "status": null,
+        "outcome": "ok",
+        "sent_at": null,
+        "can_send": false,
+        "deadline": "2027-01-06T11:26:41.833624+00:00",
+        "language": null,
+        "decided_at": null,
+        "grace_until": null,
+        "parent_email": null,
+        "needs_consent": false
     },
     "my_place_in_chapter {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": null,
     "my_place_in_chapter {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": null,
@@ -1468,6 +1541,33 @@
     "my_place_in_chapter {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": null,
     "my_reading_languages {}": null,
     "my_unread_notification_count {}": 4,
+    "paragraph_comment_counts {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "paragraphs": [],
+        "earlier": 0,
+        "parts": [],
+        "answered": [],
+        "chapter_comments": 0,
+        "readers_reached_end": 0
+    },
+    "paragraph_comment_counts {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "paragraphs": [],
+        "earlier": 0,
+        "parts": [],
+        "answered": [],
+        "chapter_comments": 0,
+        "readers_reached_end": 0
+    },
+    "paragraph_comment_counts {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": {
+        "comments_enabled": true,
+        "paragraphs": [],
+        "earlier": 0,
+        "parts": [],
+        "answered": [],
+        "chapter_comments": 0,
+        "readers_reached_end": 0
+    },
     "profiles?handle,pen_name,bio,headline,website_url,initials_colour": [
         {
             "handle": "teacher",
@@ -1478,6 +1578,18 @@
             "initials_colour": "sky"
         }
     ],
+    "quote_card_state {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
+        "allowed": false,
+        "already_made": false
+    },
+    "quote_card_state {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": {
+        "allowed": false,
+        "already_made": false
+    },
+    "quote_card_state {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": {
+        "allowed": false,
+        "already_made": false
+    },
     "reading_settings?font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel": [],
     "record_chapter_read {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": true,
     "record_chapter_read {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": true,
@@ -1567,105 +1679,5 @@
     "writer_follow_state {\"wanted_handle\":\"teacher\"}": {
         "following": false,
         "follower_count": 0
-    },
-    "my_age_check {}": {
-        "proof": {
-            "route": null,
-            "sent_at": null,
-            "can_send": false,
-            "guardian": null,
-            "delete_by": null,
-            "ticket_id": null,
-            "deleted_at": null
-        },
-        "method": "facial_estimation",
-        "result": "18_or_over",
-        "outcome": "ok",
-        "can_start": false,
-        "threshold": 18,
-        "checked_at": "2026-12-23T11:26:41.833624+00:00",
-        "is_checking": false,
-        "needs_check": false,
-        "manual_check": null,
-        "can_ask_manual": false,
-        "face_minimum_age": 13
-    },
-    "my_parental_consent {}": {
-        "status": null,
-        "outcome": "ok",
-        "sent_at": null,
-        "can_send": false,
-        "deadline": "2027-01-06T11:26:41.833624+00:00",
-        "language": null,
-        "decided_at": null,
-        "grace_until": null,
-        "parent_email": null,
-        "needs_consent": false
-    },
-    "chapter_comments {\"chapter_code\":\"classmate\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
-        "comments_enabled": true,
-        "audience_allows_me": true,
-        "comments_paused_until": null,
-        "can_resume_comments": false,
-        "total": 0,
-        "has_more": false,
-        "comments": []
-    },
-    "chapter_comments {\"chapter_code\":\"teacher\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
-        "comments_enabled": true,
-        "audience_allows_me": true,
-        "comments_paused_until": null,
-        "can_resume_comments": false,
-        "total": 0,
-        "has_more": false,
-        "comments": []
-    },
-    "chapter_comments {\"chapter_code\":\"writer\",\"oldest_first\":false,\"story_slug\":\"sample-1\"}": {
-        "comments_enabled": true,
-        "audience_allows_me": true,
-        "comments_paused_until": null,
-        "can_resume_comments": false,
-        "total": 0,
-        "has_more": false,
-        "comments": []
-    },
-    "paragraph_comment_counts {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
-        "comments_enabled": true,
-        "paragraphs": [],
-        "earlier": 0,
-        "parts": [],
-        "answered": [],
-        "chapter_comments": 0,
-        "readers_reached_end": 0
-    },
-    "paragraph_comment_counts {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": {
-        "comments_enabled": true,
-        "paragraphs": [],
-        "earlier": 0,
-        "parts": [],
-        "answered": [],
-        "chapter_comments": 0,
-        "readers_reached_end": 0
-    },
-    "paragraph_comment_counts {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": {
-        "comments_enabled": true,
-        "paragraphs": [],
-        "earlier": 0,
-        "parts": [],
-        "answered": [],
-        "chapter_comments": 0,
-        "readers_reached_end": 0
-    },
-    "quote_card_state {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
-        "allowed": false,
-        "already_made": false
-    },
-    "quote_card_state {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": {
-        "allowed": false,
-        "already_made": false
-    },
-    "quote_card_state {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": {
-        "allowed": false,
-        "already_made": false
     }
 }

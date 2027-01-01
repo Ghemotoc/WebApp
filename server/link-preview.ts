@@ -982,7 +982,11 @@ export function visibleStatementFor(preview: LinkPreview, siteName: string): str
   const closingLine = statementClosingLine(
     words,
     statementFacts(preview),
-    { isClassic: preview.writerHandle === null, chapterName: null },
+    {
+      isClassic: preview.writerHandle === null,
+      chapterName: null,
+      isStoryPage: !preview.isChapter,
+    },
     siteName,
   );
   paragraphs.push(`<p>${escapeHtml(closingLine)}</p>`);

@@ -26,6 +26,8 @@ internal fun settingsShots(): List<Shot> {
     val legal = pushed("legal-document", AppRoute.LegalDocument("guidelines"))
     val request = pushed("support-request", AppRoute.SupportRequest(1042))
     val delete = shotOf(SettingsPage.DeleteAccount)
+    val reports = shotOf(SettingsPage.ReportsAndDecisions)
+    val decision = pushed("decision", AppRoute.Decision("S-000041"))
     return SettingsPage.entries.map(::shotOf) + listOf(
         shotOf(SettingsPage.Language).copy(name = "settings-language-sv", language = "sv"),
         settings.copy(name = "settings-list-large", textSize = LARGEST),
@@ -48,6 +50,18 @@ internal fun settingsShots(): List<Shot> {
         legal.copy(name = "legal-document-open", taps = listOf(FULL_TEXT), scrolledTo = CLOSE_TEXT),
         legal.copy(name = "legal-document-large", textSize = LARGEST),
         legal.copy(name = "legal-document-tablet", device = Device.Tablet),
+        reports.copy(name = "settings-reports-night", device = Device.PhoneNight),
+        reports.copy(name = "settings-reports-ro-large", language = "ro", textSize = LARGEST),
+        reports.copy(name = "settings-reports-tablet", device = Device.Tablet),
+        decision,
+        pushed("sent-report", AppRoute.SentReport("R-000022")),
+        decision.copy(name = "decision-foot", isAtFoot = true),
+        decision.copy(name = "decision-night", device = Device.PhoneNight, isAtFoot = true),
+        decision.copy(name = "decision-ro-large", language = "ro", textSize = LARGEST),
+        decision.copy(name = "decision-tablet", device = Device.Tablet),
+        pushed("decision-appealed", AppRoute.Decision("S-000012")).copy(isAtFoot = true),
+        decision.copy(name = "window-appeal", taps = listOf("Appeal this decision")),
+        decision.copy(name = "window-appeal-missing", taps = listOf("Appeal this decision", "Send the appeal")),
         delete.copy(name = "settings-delete-account-large", textSize = LARGEST),
         delete.copy(name = "settings-delete-account-ro", language = "ro"),
     )

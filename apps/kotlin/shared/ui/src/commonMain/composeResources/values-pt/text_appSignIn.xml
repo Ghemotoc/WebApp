@@ -44,4 +44,8 @@
     <string name="appSignIn__months__october">Outubro</string>
     <string name="appSignIn__months__november">Novembro</string>
     <string name="appSignIn__months__december">Dezembro</string>
+    <string name="appSignIn__firstChoices__likesIntro">Escolha quantos temas quiser. Eles preenchem “Escolhidas para você” em Explorar. Mude em Configurações.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Escolha um idioma e o que você quer ler e escrever. Um minuto, e cada passo é opcional.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">As escolhas por trás de “Escolhidas para você” em Explorar. Só você vê.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Ir para Explorar</string>
 </resources>

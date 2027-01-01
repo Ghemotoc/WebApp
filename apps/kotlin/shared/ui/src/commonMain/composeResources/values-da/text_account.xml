@@ -235,7 +235,7 @@
     <string name="account__onboarding__name__languageHint">Menuer og knapper, på alle enheder. Du kan ændre det her eller i sprogmenuen.</string>
     <string name="account__onboarding__name__regionLabel">Område (valgfrit)</string>
     <string name="account__onboarding__name__regionNone">Det vil jeg helst ikke sige</string>
-    <string name="account__onboarding__name__regionHint">Valgfrit. Bruges kun til hylden »Populært i dit område«. Spores aldrig.</string>
+    <string name="account__onboarding__name__regionHint">Bruges kun til hylden »Populært i dit område«. Spores aldrig.</string>
     <string name="account__onboarding__name__headingLanguage">Sprog</string>
     <string name="account__onboarding__likes__heading">Hvad kan du lide?</string>
     <string name="account__onboarding__likes__intro">Vælg så mange, du vil. De fylder »Udvalgt til dig« på Læs. Du kan ændre dem i Indstillinger.</string>
@@ -259,7 +259,7 @@
     <string name="account__onboarding__safety__messagesHeading">Hvem kan skrive til dig</string>
     <string name="account__onboarding__safety__messagesUnder16">Voksne kan aldrig skrive til nogen under 16.</string>
     <string name="account__onboarding__safety__messagesSwitch">Lad voksne skrive til mig</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Er du 16 eller 17, er beskeder fra voksne slået fra, indtil du slår dem til i Indstillinger.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">Slået fra, indtil du slår det til. Du kan slå det fra igen i Indstillinger.</string>
     <string name="account__onboarding__safety__guidelinesHeading">Retningslinjer for fællesskabet, kort fortalt</string>
     <string name="account__onboarding__safety__guidelineKind">Vær venlig. Ingen mobning, trusler eller had.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Læg kun dit eget arbejde op. Du har selv ansvaret for det.</string>

@@ -1,11 +1,11 @@
 /**
- * useRelationshipChangers: add and delete relationships between a story's characters (story
- * S1-E17-14), then refresh the cast so every sheet, the map and the family tree redraw. The map
+ * useRelationshipChangers: add, change and delete relationships between a story's characters
+ * (stories S1-E17-14 and S1-E17-41), then refresh the cast so every sheet, the map and the family tree redraw. The map
  * places its cards itself since board E25 (story 6.6), so cards are no longer moved or arranged.
  *
  * Kept apart from useStoryCast so each hook stays short. Who calls it: CharacterRelationshipsSection
- * and ConnectionsPage. What it calls: addRelationship(), deleteRelationship() and
- * restoreRelationship() in api/characters.ts.
+ * and ConnectionsPage. What it calls: addRelationship(), changeRelationship(),
+ * deleteRelationship() and restoreRelationship() in api/characters.ts.
  */
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -14,19 +14,21 @@ import { useSession } from '@/features/auth/hooks/useSession';
 
 import {
   addRelationship,
+  changeRelationship,
   deleteRelationship,
   restoreRelationship,
   storyCastQueryKey,
+  type CharacterRelationship,
   type NewRelationship,
 } from '../api/characters';
 
 import { useRefreshSectionCounts } from './useRefreshSectionCounts';
 
 /**
- * The two relationship changers for one story.
+ * The three relationship changers for one story.
  *
  * @param slug - the story's address
- * @returns relate (records one) and unrelate (deletes one and returns its Undo); each throws
+ * @returns relate (records one), change (changes one and returns its Undo) and unrelate (deletes one and returns its Undo); each throws
  *   when it can't
  */
 export function useRelationshipChangers(slug: string) {
@@ -47,6 +49,22 @@ export function useRelationshipChangers(slug: string) {
   }
 
   /**
+   * Changes a relationship and returns how to put the old one back, for the Undo note
+   * (S1-E17-41).
+   */
+  async function change(
+    before: CharacterRelationship,
+    after: NewRelationship,
+  ): Promise<() => Promise<void>> {
+    await changeRelationship(await requireClient(), before.id, after);
+    await refresh();
+    return async () => {
+      await changeRelationship(await requireClient(), before.id, before);
+      await refresh();
+    };
+  }
+
+  /**
    * Deletes a relationship at once and returns how to put it back, for the Undo note
    * (design books item 14).
    */
@@ -59,5 +77,5 @@ export function useRelationshipChangers(slug: string) {
     };
   }
 
-  return { relate, unrelate };
+  return { relate, change, unrelate };
 }
