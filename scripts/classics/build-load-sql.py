@@ -30,7 +30,9 @@ to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A l
 a loaded classic's chapter titles and nothing else (pg_temp.chapter_title_by_address; at most 200
 books in a part). A line {"title_by_address": {slug, title, author, language, to, reason}} corrects a loaded
 classic's own title by its address, for twin pages (pg_temp.title_by_address). A line {"clear_first_published": {slug, id, title, language, was, reason}} empties
-a loaded classic's first-publication year while it still equals "was" (pg_temp.clear_first_published). A work with
+a loaded classic's first-publication year while it still equals "was" (pg_temp.clear_first_published). A line
+{"first_published_by_address": {slug, id, title, language, was, to, reason}} sets it to "to" while it still
+equals "was" (pg_temp.first_published_by_address; at most 300 in a part). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
@@ -47,6 +49,7 @@ A collection we only partly have may also carry contents: [{title, missing}] in 
 the parts marked missing are listed greyed out in their place (boards B21 and B22; Robert,
 1 Dec 2026), and the chapters are the parts that aren't missing, in the same order.
 """
+import datetime
 import glob
 import gzip
 import json
@@ -473,8 +476,10 @@ def group_into_parts(calls):
         call_size = len(call.encode())
         call_changes = len(PATCH_CHANGE.findall(call)) if '"patch"' in call else 0
         title_lines = sum(1 for t, _ in current if t.startswith("TITLES "))
+        year_lines = sum(1 for t, _ in current if t.startswith("YEARSET "))
         if current and (size + call_size > PART_LIMIT_BYTES - LOADER_ROOM_BYTES
                         or (title.startswith("TITLES ") and title_lines >= 200)
+                        or (title.startswith("YEARSET ") and year_lines >= 300)
                         or changes + call_changes > PATCH_CHANGES_PER_PART):
             parts.append(current)
             current, size, changes = [], 0, 0
@@ -668,6 +673,22 @@ def main(arguments):
                                  f"was (a year) and reason; missing {missing}")
             payload = json.dumps(order, ensure_ascii=False)
             calls.append(("YEAR " + order["slug"], f"select pg_temp.clear_first_published({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A loaded classic's first-publication year set by its address ({"first_published_by_address": {...}};
+        # FIRST-PUBLISHED-BY-ADDRESS, 1 Jan 2027): only while the year still equals "was"; "to" is a whole
+        # number from -3000 to this year. At most 300 of these lines in a part.
+        if "first_published_by_address" in work:
+            order = work["first_published_by_address"]
+            missing = [key for key in ("slug", "id", "title", "language", "reason") if not order.get(key)]
+            years = [order.get("was"), order.get("to")]
+            if missing or not all(isinstance(y, int) and not isinstance(y, bool) for y in years):
+                raise ValueError(f"first_published_by_address {order.get('slug')}: needs slug, id, title, language, "
+                                 f"was and to (whole years) and reason; missing {missing}")
+            if not -3000 <= order["to"] <= datetime.date.today().year or order["to"] == order["was"]:
+                raise ValueError(f"first_published_by_address {order['slug']}: to must be from -3000 to this year "
+                                 f"and differ from was")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append(("YEARSET " + order["slug"], f"select pg_temp.first_published_by_address({dollar_quote(payload)}::jsonb);\n"))
             continue
         # A row that moves text (load-classic.sql Step 3m) locks its moving chapters until its part ends, so
         # it shares a part with no other book (Quinn, 1 Jan 2027): a break before and after its pieces.

@@ -1883,3 +1883,97 @@ begin
   return format('%s: %s emptied', order_given ->> 'slug', year_was);
 end;
 $clearyear$;
+
+-- A loaded classic's first-publication year set by its web address (FIRST-PUBLISHED-BY-ADDRESS,
+-- coordinator 1 Jan 2027): for a year that is the year of a later copy, when the source page proves
+-- the first printing. One pack line names one book:
+-- {"first_published_by_address": {"slug": "<address>", "id": "<pack id>", "title": "<book title>",
+--   "language": "<code>", "was": <year>, "to": <year>, "reason": "..."}}
+-- Guards: the address must hold a live classic of the library account with that exact title and
+-- language, and "to" must be a whole number from -3000 to this year, or the whole part stops. The year
+-- changes only while classic_works.first_published_year still equals "was"; any other year is kept and
+-- answered "kept"; a year that already equals "to" answers "already set". Only
+-- classic_works.first_published_year changes (the trigger classic_works_copy_first_published_year
+-- copies it onto stories); text, chapters, source, translator, countries and the address are not
+-- touched. If the page does not show "to" afterwards, the whole part stops. Nothing about countries is
+-- worked out here: the answer only says whether classic_free_markets gives another answer with the new
+-- year ("markets change"), so the list can be read before a load. One audit row per book.
+create or replace function pg_temp.first_published_by_address(order_given jsonb) returns text
+language plpgsql as $setyear$
+declare
+  owner_id uuid;
+  target public.stories;
+  year_now integer;
+  year_was integer;
+  year_to integer;
+  author_died integer;
+  translator_died integer;
+  markets_before jsonb;
+  markets_after jsonb;
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+begin
+  if order_given ->> 'slug' is null or order_given ->> 'id' is null or order_given ->> 'title' is null
+     or order_given ->> 'language' is null or jsonb_typeof(order_given -> 'was') is distinct from 'number'
+     or jsonb_typeof(order_given -> 'to') is distinct from 'number'
+     or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'first_published_by_address needs slug, id, title, language, was and to (years) and reason';
+  end if;
+  if (order_given ->> 'was') !~ '^-?[0-9]+$' or (order_given ->> 'to') !~ '^-?[0-9]+$' then
+    raise exception 'first_published_by_address refused: %: was and to must be whole numbers', order_given ->> 'slug';
+  end if;
+  year_was := (order_given ->> 'was')::integer;
+  year_to := (order_given ->> 'to')::integer;
+  if year_to < -3000 or year_to > extract(year from today)::integer then
+    raise exception 'first_published_by_address refused: %: the year % is not from -3000 to this year', order_given ->> 'slug', year_to;
+  end if;
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  if target.id is null then
+    raise exception 'first_published_by_address refused: %: no live story has this address', order_given ->> 'slug';
+  elsif target.user_id is distinct from public.classics_account_id()
+        or not exists (select 1 from public.classic_works where classic_works.story_id = target.id) then
+    raise exception 'first_published_by_address refused: %: not a classic of the library account', order_given ->> 'slug';
+  elsif target.title is distinct from order_given ->> 'title' then
+    raise exception 'first_published_by_address refused: %: its title is "%"', order_given ->> 'slug', target.title;
+  elsif target.language_code is distinct from order_given ->> 'language' then
+    raise exception 'first_published_by_address refused: %: its language is %', order_given ->> 'slug', target.language_code;
+  end if;
+  select classic_works.first_published_year,
+         case when classic_works.translation_rights in ('signed_licence', 'made_for_platform') then null
+              else classic_works.translator_died_year end
+    into year_now, translator_died
+  from public.classic_works where classic_works.story_id = target.id;
+  if year_now is not distinct from year_to then
+    raise notice 'first_published_by_address: %: already set to %', order_given ->> 'slug', year_to;
+    return format('%s: already set to %s', order_given ->> 'slug', year_to);
+  elsif year_now is distinct from year_was then
+    raise warning 'first_published_by_address: %: kept: its year is %, not %', order_given ->> 'slug', year_now, year_was;
+    return format('%s: kept: its year is %s, not %s', order_given ->> 'slug', coalesce(year_now::text, 'empty'), year_was);
+  end if;
+  -- What classic_free_markets answers with the old and the new year, only to report it.
+  select classic_authors.died_year into author_died from public.classic_authors
+  where classic_authors.id = target.classic_author_id;
+  markets_before := public.classic_free_markets(author_died, translator_died, year_was, today);
+  markets_after := public.classic_free_markets(author_died, translator_died, year_to, today);
+  update public.classic_works set first_published_year = year_to
+  where classic_works.story_id = target.id and classic_works.first_published_year = year_was;
+  -- A second language takes its year from its first language: if the page does not show the new year,
+  -- the whole part stops and nothing is saved.
+  if (select stories.first_published_year from public.stories where stories.id = target.id) is distinct from year_to then
+    raise exception 'first_published_by_address refused: %: the page shows the year %, not % (a second language takes the year of its first language)',
+      order_given ->> 'slug', (select stories.first_published_year from public.stories where stories.id = target.id), year_to;
+  end if;
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+  values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
+    'First-publication year set (' || (order_given ->> 'id') || '): ' || (order_given ->> 'reason'),
+    jsonb_build_object('first_published_year', year_was), jsonb_build_object('first_published_year', year_to));
+  if markets_before is distinct from markets_after then
+    raise warning 'first_published_by_address: %: % set to %; markets change: % to %',
+      order_given ->> 'slug', year_was, year_to, markets_before, markets_after;
+    return format('%s: %s set to %s; markets change: %s to %s', order_given ->> 'slug', year_was, year_to, markets_before, markets_after);
+  end if;
+  raise notice 'first_published_by_address: %: % set to %', order_given ->> 'slug', year_was, year_to;
+  return format('%s: %s set to %s', order_given ->> 'slug', year_was, year_to);
+end;
+$setyear$;
