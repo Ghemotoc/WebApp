@@ -193,7 +193,7 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await chapterNav(page).scrollIntoViewIfNeeded();
     const about = page.getByTestId('chapter-end-about');
-    await expect(about.getByRole('heading', { name: 'About this story' })).toBeVisible();
+    await expect(about.getByRole('heading', { name: 'Stația meteo' })).toBeVisible();
     // The story's part: the title and "Story page" open the story, then the facts.
     await expect(about.getByRole('link', { name: 'Stația meteo' })).toHaveAttribute(
       'href',

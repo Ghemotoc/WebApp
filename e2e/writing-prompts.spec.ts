@@ -144,7 +144,7 @@ test.describe('the prompt of the week (GAPS-12c)', () => {
     await expect(card.getByText(thisWeek.ro)).toBeVisible();
     await expect(card.getByText('se încheie în 6 zile')).toBeVisible();
     // Nobody has written from it yet, which one quiet line says.
-    await expect(page.getByText('Încă nicio poveste pornită de la tema asta.')).toBeVisible();
+    await expect(page.getByText('Aici apare prima poveste pornită de la tema asta.')).toBeVisible();
     // "Another prompt" shows the earlier one, which is no longer running, and then wraps round.
     await card.getByRole('button', { name: 'Altă temă' }).click();
     const earlierCard = page.getByRole('region', { name: 'Temă mai veche' });
@@ -191,7 +191,7 @@ test.describe('the prompt of the week (GAPS-12c)', () => {
       row.getByRole('link', { name: new RegExp(storyTitle.slice(0, 20)) }),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Altă temă' }).click();
-    await expect(page.getByText('Încă nicio poveste pornită de la tema asta.')).toBeVisible();
+    await expect(page.getByText('Aici apare prima poveste pornită de la tema asta.')).toBeVisible();
     await expect(row).toHaveCount(0);
     // Step 2: the tag on the story's page opens the page of every prompt, on this one.
     await page.goto(`/s/${storySlug()}`);

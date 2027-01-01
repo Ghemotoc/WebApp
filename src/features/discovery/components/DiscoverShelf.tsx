@@ -116,6 +116,8 @@ function storyItems(
  */
 function staysHidden(props: DiscoverShelfProps, stories: readonly ListedStory[]): boolean {
   if (stories.length === 0) return props.emptyNote === undefined;
+  // A row whose place was kept from the start stays, or the rows under it would jump (S1-E4-12).
+  if (props.holdsSpace === true) return false;
   return props.toolbar === undefined && isTooSmallToShow(props.request, stories);
 }
 
