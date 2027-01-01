@@ -4258,3 +4258,8 @@ The new look reaches the live site in one release with the legal 1.0 texts. `sup
 - The way of one answer: `functions/prompts/[[path]].ts` → `server/prompts-head.ts` (title, prompts and links in the first HTML) → `prompt_library_page()`, `prompt_library_list()` or `library_prompt_page()` in the database. The screen asks the same function with the same words (`promptsReadOf()` in `src/lib/promptLibrary.ts`), so `server/start-data.ts` can bring the answer with the page.
 - The prompts stand in the table `writing_prompts` with the kind `library`, beside the weekly and campaign ones, so a story keeps its prompt in the same column. They are a file in `content/prompts/`, loaded by the workflow "Load prompts" (`.github/workflows/load-prompts.yml`), never by a migration.
 - `src/lib/useAnswerOnPress.ts` keeps the last answer of a "Surprise me" button on screen until the next one is here; the names' pages use it too.
+
+### The three kinds of card (S1-E20-08a)
+
+- A new page or block never builds a box by hand. It picks from `src/components/ui/`: `BoxCard` (a group that belongs together), `TintCardRow` with `TintCard` (up to three invitations, each another color) or `LinkRows` (one of many in a list, the whole row is the link).
+- While the block waits it shows `CardLoading`, with nothing in it `CardEmpty`, and when the read failed `CardFailed`, whose button calls the query's `refetch`. Their few words are in `cards.json`, which the page loads only when such a card shows. All of them stand on `/design`.

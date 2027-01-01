@@ -1,0 +1,8 @@
+{
+  "loading": "Se încarcă…",
+  "failed": {
+    "title": "Partea aceasta nu s-a putut încărca",
+    "sentence": "Verifică conexiunea și încearcă din nou.",
+    "tryAgain": "Încearcă din nou"
+  }
+}

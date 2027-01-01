@@ -1,0 +1,8 @@
+{
+  "loading": "Indlæser …",
+  "failed": {
+    "title": "Kunne ikke hente denne del",
+    "sentence": "Tjek forbindelsen, og prøv igen.",
+    "tryAgain": "Prøv igen"
+  }
+}

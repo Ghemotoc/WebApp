@@ -1,0 +1,8 @@
+{
+  "loading": "Laster …",
+  "failed": {
+    "title": "Kunne ikke laste inn denne delen",
+    "sentence": "Kontroller forbindelsen, og prøv igjen.",
+    "tryAgain": "Prøv igjen"
+  }
+}

@@ -16,7 +16,8 @@
     "notices": "Notices and empty states",
     "ads": "Ad and sponsor slots",
     "shell": "Top bar, staff bar and footer",
-    "calm": "Hero, meter, switch and sheet"
+    "calm": "Hero, meter, switch and sheet",
+    "threeCards": "Three kinds of card"
   },
   "colours": {
     "light": "Light",
@@ -80,6 +81,21 @@
     "valueCategory": "Fiction",
     "valueStatus": "Ongoing",
     "valueChapters": "14"
+  },
+  "threeCards": {
+    "boxTitle": "Forum rules",
+    "boxText": "Talk about the writing, not the writer.",
+    "boxAction": "Community guidelines",
+    "tintTitle": "How to start a story",
+    "tintFact": "Guide · 2 min",
+    "tintLine": "One way in: start when something changes.",
+    "tintAction": "Read the guide",
+    "rowOne": "Keeping a character consistent",
+    "rowTwo": "Hooks at the end of a chapter",
+    "rowThree": "Finding a story idea",
+    "emptyTitle": "Bookshelves",
+    "emptySentence": "A bookshelf keeps stories together, for later or for a friend.",
+    "emptyAction": "Make a bookshelf"
   },
   "shelves": {
     "shortTitle": "Romanian classics",

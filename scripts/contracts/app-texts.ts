@@ -42,6 +42,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
   'authorPages',
   'canva',
+  // A card that loads or didn't load, on the website; the apps use appStates (S1-E20-08a).
+  'cards',
   // The relationship map's own words on the website; the apps draw their map another way (S1-E17-39).
   'castMap',
   'design',

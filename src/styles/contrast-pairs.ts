@@ -58,6 +58,12 @@ const textPairs: ContrastPair[] = [
   },
   {
     foreground: 'on-card',
+    background: 'card-lilac',
+    minimumRatio: 4.5,
+    usedFor: 'words on a lilac Tint card (S1-E20-08a)',
+  },
+  {
+    foreground: 'on-card',
     background: 'card-green',
     minimumRatio: 4.5,
     usedFor: 'words on About us’s vision card',

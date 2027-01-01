@@ -16,7 +16,8 @@
     "notices": "Mesaje și stări goale",
     "ads": "Spații pentru reclame și sponsori",
     "shell": "Bara de sus, bara echipei și subsolul",
-    "calm": "Panoul de sus, contorul, comutatorul și panoul lateral"
+    "calm": "Panoul de sus, contorul, comutatorul și panoul lateral",
+    "threeCards": "Trei feluri de card"
   },
   "colours": {
     "light": "Luminoasă",
@@ -80,6 +81,21 @@
     "valueCategory": "Ficțiune",
     "valueStatus": "În curs",
     "valueChapters": "14"
+  },
+  "threeCards": {
+    "boxTitle": "Regulile forumului",
+    "boxText": "Vorbește despre text, nu despre autor.",
+    "boxAction": "Regulile comunității",
+    "tintTitle": "Cum începi o poveste",
+    "tintFact": "Ghid · 2 min",
+    "tintLine": "O cale: începe când se schimbă ceva.",
+    "tintAction": "Citește ghidul",
+    "rowOne": "Un personaj care rămâne el însuși",
+    "rowTwo": "Cârlige la final de capitol",
+    "rowThree": "Cum găsești o idee de poveste",
+    "emptyTitle": "Rafturi",
+    "emptySentence": "Un raft ține poveștile împreună, pentru mai târziu sau pentru un prieten.",
+    "emptyAction": "Fă un raft"
   },
   "shelves": {
     "shortTitle": "Clasici românești",
