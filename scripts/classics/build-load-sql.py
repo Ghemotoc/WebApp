@@ -37,6 +37,10 @@ and a classic_works row when it has none) and leaves its text alone. A chapter's
 A work with "delete": "<reason>", "address", "copy_chapters" and "keep": {address, title, author, chapters}
 is a second copy that goes (found by its address, 24 Dec 2026),
 once the kept book is found whole; it carries no chapters.
+Works listed in keep-hidden-ids.txt (by id, source address or page address) stay hidden in every
+country: for them only a row with "flags_only" and every country in "hidden_in_countries" is accepted, and
+any other line naming them (a full row, details, rating, title or chapter titles) stops the build
+(keep_hidden_check; used from the pack dechidemore on).
 With "hidden": true in place of "keep" it is an incomplete book without a full source that goes only
 while none of its chapters is live.
 A collection we only partly have may also carry contents: [{title, missing}] in the work's order;
@@ -276,6 +280,54 @@ def pieces(work):
 PART_BREAK = ("PART BREAK", None)
 
 
+KEEP_HIDDEN_FILE = os.path.join(HERE, "keep-hidden-ids.txt")
+
+
+def keep_hidden_list(path=KEEP_HIDDEN_FILE):
+    """The works that must stay hidden: (ids, source addresses, page address endings) from keep-hidden-ids.txt."""
+    ids, sources, codes = set(), set(), set()
+    if not os.path.exists(path):
+        return ids, sources, codes
+    with open(path, encoding="utf-8") as lines:
+        for line in lines:
+            fields = line.split()
+            if not fields or fields[0].startswith("#"):
+                continue
+            ids.add(fields[0])
+            if len(fields) > 1:
+                sources.add(fields[1])
+            if len(fields) > 2:
+                codes.add(fields[2])
+    return ids, sources, codes
+
+
+def keep_hidden_check(work, keep, countries_needed=249):
+    """Raise ValueError when a line names a work that must stay hidden and is not a hide-everywhere row.
+
+    Input: one line of a pack, and keep_hidden_list()'s answer. A line names a listed work by its id, its
+    source address, or a page address ("slug") ending in a listed code, at the top or inside an order.
+    """
+    ids, sources, codes = keep
+    if not ids:
+        return
+    parts = [work] + [value for value in work.values() if isinstance(value, dict)]
+    def named(part):
+        slug = str(part.get("slug") or part.get("address") or part.get("remove") or "")
+        return (part.get("id") in ids or part.get("source_url") in sources
+                or (slug and slug.rstrip("/").rsplit("-", 1)[-1] in codes))
+    if not any(named(part) for part in parts):
+        return
+    hide_row = (named(work) and work.get("flags_only") is True and not work.get("chapters")
+                and len(set(work.get("hidden_in_countries") or [])) >= countries_needed
+                and not any(isinstance(value, dict) for value in work.values())
+                and not set(work) - {"id", "title", "author", "language", "source_url", "details_only",
+                                     "flags_only", "chapters", "hidden_in_countries"})
+    if not hide_row:
+        name = work.get("id") or next((str(p.get("slug") or p.get("id")) for p in parts if named(p)), "?")
+        raise ValueError(f"{name}: this work stays hidden in every country (keep-hidden-ids.txt); "
+                         "only a flags_only row that hides it in every country may name it")
+
+
 def removal_pack(path):
     """True when a works file deletes, withdraws or hides pages: such a pack gets a part of its own
     when several packs load in one run, so one pack is one transaction (coordinator, 28 Dec 2026:
@@ -366,6 +418,10 @@ def main(arguments):
     unclear_count = 0
     removal = {path: removal_pack(path) for path in paths} if len(paths) > 1 else {}
     previous = None
+    keep = keep_hidden_list()
+    for path in paths:
+      for work in read_works([path]):
+        keep_hidden_check(work, keep)
     for path in paths:
       # A run that carries a removal pack gives every pack its own part(s), in the order given, so the
       # run stops at the first pack that fails and the packs before it stay (coordinator, 28 Dec 2026
