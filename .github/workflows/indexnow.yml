@@ -37,14 +37,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       # The sent log from the last run: the newest cache whose key starts with "indexnow-sent-".
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: .indexnow-sent.txt
           key: indexnow-sent-${{ github.run_id }}
@@ -58,7 +58,7 @@ jobs:
           INDEXNOW_SENT_LOG: .indexnow-sent.txt
       # Keep this run's log for the next run (caches are immutable, so each run saves a new one).
       - if: ${{ inputs.dry_run != true }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .indexnow-sent.txt
           key: indexnow-sent-${{ github.run_id }}
