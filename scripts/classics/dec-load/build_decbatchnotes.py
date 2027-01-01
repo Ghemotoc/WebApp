@@ -38,6 +38,14 @@ MARK = re.compile(r"\\\[(\d+[a-z]?)\\\]")                                    # a
 KEYS = {}
 
 
+def joined(lines):
+    """Prose lines of a note as one line: a word broken at a hyphen at a line end is closed up (ill-proportioned)."""
+    out = ""
+    for l in lines:
+        out = out + l if out.endswith("-") or not out else out + " " + l
+    return out
+
+
 def keyed(src):
     """The file as letters only, with each letter's place in the file: to find a live paragraph in it."""
     idx = [k for k, c in enumerate(src) if c.isalnum()]
@@ -73,12 +81,13 @@ def file_notes(nums, kind="footnote"):
                 lines = [l for l in para.split("\n") if l.strip()]
                 if not lines: continue
                 verse = len(lines) > 1 and all(l.startswith("  ") for l in lines) and not all(l.startswith(" ") for l in [lines[0]] if False)
-                text = "  \n".join(l.strip() for l in lines) if verse else " ".join(l.strip() for l in lines)
+                text = "  \n".join(l.strip() for l in lines) if verse else joined(l.strip() for l in lines)
                 paras.append(pg_text.italics(text) if hasattr(pg_text, "italics") else text)
             out.setdefault(n, []).append(("  \n".join(paras), num, offs[(n, body)]))
     return out
 
 
+REJOINED = []
 FAR = 8000  # a note stands within this many signs after its paragraph in the file, or it is not its note
 DIST = []
 
@@ -109,6 +118,15 @@ def paren(rid, o, ch, fnotes, nums, LIVE_NOTE, MARK, FORM, num, pos_of):
             held = {LIVE_NOTE.match(x).group(1) for x in ps[host + 1:j] if LIVE_NOTE.match(x)}
             if n in held or any(m == n for m, _ in add.get((ci, k), [])): continue
             add.setdefault((ci, k), []).append((n, FORM.format(n=n, t=t))); DIST.append(off - q[1])
+    # the live notes that kept a print line end where the file's note is prose: the file's note, same words
+    global REJOINED
+    for ps in chs:
+        for k, x in enumerate(ps):
+            m = LIVE_NOTE.match(x)
+            if not m or "  \n" not in x: continue
+            same = [t for t, f, off in fnotes.get(m.group(1), []) if key(t) == key(m.group(2)) and "  \n" not in t]
+            if same:
+                ps[k] = FORM.format(n=m.group(1), t=same[0]); REJOINED.append(x)
     plan, added = [], []
     for (ci, k) in sorted(add, reverse=True):
         ps = chs[ci]; j = k + 1
@@ -250,6 +268,7 @@ def main():
         assert not L[rid]["gone"], rid
         o, new, plan, added, skipped = book(rid, nums, L, *style)
         check(o, new, added)
+        if REJOINED: print(f"   live notes with print line ends joined from the file: {len(REJOINED)}"); REJOINED.clear()
         if DIST: print(f"   distance paragraph to note: max {max(DIST)}, over 3000: {sum(d > 3000 for d in DIST)} of {len(DIST)}"); DIST.clear()
         print(f"{rid}: {len(added)} words of {who}'s notes in {sum(len(b) for _, _, b in plan)} paragraphs, "
               f"{len(plan)} places; " + ("numbers marked somewhere with no note anywhere: " if len(style) else "marks with no note in the file: ") + f"{skipped[:12]}")

@@ -146,7 +146,7 @@ scripts/classics/dec-load/build_decbatchblurbstwo.py; 1 row, 1 call; sha256 98bd
 
 Author's and translator's notes that the readers had cut, put back from each book's own file, one book in each
 part, nothing live removed or moved except the one Catholic Devotions line. Built by
-scripts/classics/dec-load/build_decbatchnotes.py; 8 rows, 22 calls in 22 parts; sha256 1dda20462b25209ba6e183a1439d7ffaa559e0c1c073e667d1ce87820bbf0945.
+scripts/classics/dec-load/build_decbatchnotes.py; 8 rows, 22 calls in 22 parts; sha256 038628fcf3899cb735a48ae9fcbe553fdc3ee8a71cb4d6169630d2e1c1571b40.
 
 - Xenophon, tr. Dakyns: The Apology (27 notes, in the live "[N]" layout, in number order among the live notes),
   The Memorabilia (593), Hiero (192), On Revenues (88), The Polity of the Athenians and the Lacedaemonians (186):
@@ -158,3 +158,7 @@ scripts/classics/dec-load/build_decbatchnotes.py; 8 rows, 22 calls in 22 parts; 
   "### OFFERING"; the live "I rise in the name of Our Lord..." line moves from under "At the Blessing" into them.
 - The Secret Doctrine: verse 5 with its lines I and II (Volume I) and verses 47 and 48 (Volume II), above their
   commentary. Built on the row as decbatchprologues left it, so it loads after that pack (loaded 1 Jan 2027).
+  Its details are still the old ones, so decbatchblurbstwo loads after this pack, never before.
+- In Dakyns' notes a word broken at a hyphen at a print line end is closed up (ill-proportioned), and 68 notes
+  already live that kept print line ends (Memorabilia 39, Hiero 12, Polity 17) take the file's joined note, with
+  the same words; a note the file sets as verse keeps its lines.
