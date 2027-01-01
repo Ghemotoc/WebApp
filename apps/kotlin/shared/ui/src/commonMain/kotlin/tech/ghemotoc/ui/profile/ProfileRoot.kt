@@ -47,7 +47,11 @@ fun ProfileRoot(modifier: Modifier = Modifier) {
     when (signInState) {
         // The saved session is read in a moment; nothing flashes meanwhile.
         SignInState.Checking -> ListPage(modifier, bar = { PageTitle(title) }) {}
-        SignInState.SignedOut -> ListPage(modifier, bar = { PageTitle(stringResource(Res.string.common__nav__logIn)) }) {
+        // The same gear as a member's: language, night, Help and the legal pages need no account (S1-E16-75).
+        SignInState.SignedOut -> ListPage(
+            modifier,
+            bar = { PageTitle(stringResource(Res.string.common__nav__logIn), action = { SettingsButton() }) },
+        ) {
             StartPage { Welcome() }
         }
         SignInState.SignedIn -> MemberPage(title, modifier)

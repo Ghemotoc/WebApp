@@ -50,7 +50,7 @@ internal fun HelpScreen(modifier: Modifier) {
     var bugReference by rememberSaveable { mutableStateOf<String?>(null) }
     Box(modifier) {
         SettingsFrame(stringResource(Res.string.appSettings__helpAndSupport), Modifier) {
-            HelpRows(open, onAsk = { window = HelpWindow.Ask }, onBug = { window = HelpWindow.Bug })
+            if (isVisitor()) VisitorRows(open) else HelpRows(open, onAsk = { window = HelpWindow.Ask }, onBug = { window = HelpWindow.Bug })
         }
         Notice(
             bugReference?.let { stringResource(Res.string.appHelp__bugSent, it) },
@@ -69,7 +69,14 @@ internal fun HelpScreen(modifier: Modifier) {
     }
 }
 
-/** The five ways, with how many answers are waiting. */
+/** What works without an account; the other ways are answered in Inbox (S1-E16-75). */
+@Composable
+private fun VisitorRows(open: (SettingsPage) -> Unit) = SettingsGroup {
+    row { SettingRow(stringResource(Res.string.appHelp__helpCenter), { open(SettingsPage.HelpCenter) }) }
+    row { SettingRow(stringResource(Res.string.contact__pageName), { open(SettingsPage.ContactUs) }) }
+}
+
+/** A member's five ways, with how many answers are waiting. */
 @Composable
 private fun HelpRows(open: (SettingsPage) -> Unit, onAsk: () -> Unit, onBug: () -> Unit) {
     val support = LocalGhemotocBackend.current.support
