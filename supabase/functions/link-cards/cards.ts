@@ -14,11 +14,13 @@
  * - a writer card shows no likes, reads or followers (numbers that move fast);
  * - every card has alt text.
  * Who calls it: worker.ts (cardTreeFor, cardAltText). What it calls: the cover palette in
- * server/link-preview-palette.ts and the website cards' words in website-words.ts.
+ * server/link-preview-palette.ts, the website cards' words in website-words.ts and the fonts' signs in
+ * drawable-signs.ts.
  */
 import { anthemCoverColourName } from '../../../server/anthem-cover-colours.ts';
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
 
+import { fontsHold } from './drawable-signs.ts';
 import { websiteCardTexts } from './website-words.ts';
 
 import type { InterfaceLanguage } from '../../../src/schemas/interfaceLanguages.ts';
@@ -511,7 +513,9 @@ const pictographs = /\p{Extended_Pictographic}/u;
  * @returns true when the card can be drawn
  */
 export function canDrawCard(details: CardDetails): boolean {
-  return cardTexts(details).every((text) => drawableText.test(text) && !pictographs.test(text));
+  return cardTexts(details).every(
+    (text) => drawableText.test(text) && !pictographs.test(text) && fontsHold(text),
+  );
 }
 
 /**

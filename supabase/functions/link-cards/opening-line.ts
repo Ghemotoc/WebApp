@@ -4,10 +4,11 @@
  * quote on the deep plum card ("Marley was dead: to begin with."). A poem gives its first line, never
  * two lines run together (S1-E5-20, Robert, 23 Dec 2026).
  *
- * Who calls it: classicCard() and cardAltText() in drawings.ts. What it calls: nothing; the
+ * Who calls it: classicCard() and cardAltText() in drawings.ts. What it calls: fontsHold(); the
  * start of the chapter comes from link_card_story_details() (its `opening`, at most 1,200 letters
  * of the chapter's Markdown).
  */
+import { fontsHold } from './drawable-signs.ts';
 
 /** The longest quote the card draws big, the board's "under about 60 characters". */
 export const OPENING_LINE_LENGTH = 60;
@@ -53,7 +54,7 @@ function cutForQuote(sentence: string): string {
  * The opening line of a classic: the first prose paragraph's first sentence, cut to fit.
  *
  * @param chapterStart - the start of the first chapter's Markdown, or null
- * @returns the line, or null when the chapter has no prose to quote
+ * @returns the line, or null when the chapter has no prose to quote or the card's fonts can't draw it
  */
 export function openingLine(chapterStart: string | null | undefined): string | null {
   if (chapterStart === null || chapterStart === undefined) return null;
@@ -67,5 +68,7 @@ export function openingLine(chapterStart: string | null | undefined): string | n
   if (prose === undefined) return null;
   // Step 2: its first sentence (the whole paragraph when it has no full stop yet).
   const sentence = /^.*?[.!?…](?=\s|$)/u.exec(prose)?.[0] ?? prose;
-  return cutForQuote(sentence);
+  const line = cutForQuote(sentence);
+  // Step 3: a line with a sign the fonts lack isn't quoted, so no empty box shows (S1-E5-56).
+  return fontsHold(line) ? line : null;
 }
