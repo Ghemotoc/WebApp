@@ -141,3 +141,20 @@ Vol. III 1897, 56880); the source line named Volume II only. The blurb's first s
 Blavatsky's The Secret Doctrine in its first three volumes: Cosmogenesis, Anthropogenesis and the third volume
 published after her death."; the source line names the three volumes and links Volume I. Built by
 scripts/classics/dec-load/build_decbatchblurbstwo.py; 1 row, 1 call; sha256 98bd5971abf28d264497228e1ed8fe13886872d1af05e851c8f66ed4b6ec5c53.
+
+## decbatchnotes (built 1 Jan 2027)
+
+Author's and translator's notes that the readers had cut, put back from each book's own file, one book in each
+part, nothing live removed or moved except the one Catholic Devotions line. Built by
+scripts/classics/dec-load/build_decbatchnotes.py; 8 rows, 22 calls in 22 parts; sha256 1dda20462b25209ba6e183a1439d7ffaa559e0c1c073e667d1ce87820bbf0945.
+
+- Xenophon, tr. Dakyns: The Apology (27 notes, in the live "[N]" layout, in number order among the live notes),
+  The Memorabilia (593), Hiero (192), On Revenues (88), The Polity of the Athenians and the Lacedaemonians (186):
+  in these four each note stands after the paragraph that marks it, numbered again in each chapter, so each
+  note goes after the live paragraph that stands last before it in the file and marks its number.
+- The Sand-hills of Jutland and other tales, tr. Bushby: 9 notes, at the end of their story, above the next
+  story's title.
+- General Catholic Devotions: the morning prayers from the file, under "### Morning Prayers", before
+  "### OFFERING"; the live "I rise in the name of Our Lord..." line moves from under "At the Blessing" into them.
+- The Secret Doctrine: verse 5 with its lines I and II (Volume I) and verses 47 and 48 (Volume II), above their
+  commentary. Built on the row as decbatchprologues left it, so it loads after that pack (loaded 1 Jan 2027).
