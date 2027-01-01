@@ -17,7 +17,7 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
- * One button in the middle of the page, 300 dp wide. Two stand side by side with the same width when
+ * One button in the middle of the page, 300 dp wide or as wide as a phone's page. Two stand side by side with the same width when
  * the words of each fit; otherwise, and with three or more, one stands under the other. Beside a
  * cover also three share the line where they fit.
  *
@@ -25,6 +25,8 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
  *   Google and Apple buttons.
  * @param pairsFirst true for three buttons whose first two share a line, with the third under them as
  *   wide as that line: the story page's Start reading, Add to shelf and Download.
+ * @param fillsColumn true on a page whose main button is as wide as the words under it: the story
+ *   page's Start reading, from margin to margin on a phone (S1-E16-56).
  * @param isBesideCover true beside a story's cover: the buttons start where the words do, and are
  *   only as wide as they need to be.
  * @param buttons the main button first, then the quiet ones.
@@ -35,6 +37,7 @@ fun ButtonGroup(
     isStacked: Boolean = false,
     isBesideCover: Boolean = false,
     pairsFirst: Boolean = false,
+    fillsColumn: Boolean = false,
     buttons: @Composable () -> Unit,
 ) {
     // A button lower than a finger already has room around it; that room is part of the gap.
@@ -44,7 +47,7 @@ fun ButtonGroup(
     val usualWidth = when {
         isBesideCover -> GhemotocSize.buttonBesideCover
         // Large text needs the whole width of a phone, like the fields above the buttons.
-        hasLargeText() -> GhemotocSize.widestForm
+        hasLargeText() || fillsColumn -> GhemotocSize.widestForm
         else -> GhemotocSize.buttonWidest
     }
     Layout(

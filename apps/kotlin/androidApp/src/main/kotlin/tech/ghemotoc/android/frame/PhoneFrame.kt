@@ -24,10 +24,12 @@
  */
 package tech.ghemotoc.android.frame
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -68,6 +70,7 @@ import tech.ghemotoc.ui.navigation.SideMenu
  * @param navController the back stack; tests and previews may pass their own.
  * @param fold where the phone folds while it is half open like a book, or null; tests may pass their own.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PhoneFrame(navController: NavHostController = rememberNavController(), fold: Fold? = currentFold()) {
     // Step 1: read the screen on top of the back stack, so the menu knows which page is open.
@@ -103,7 +106,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
-                if (isPhone && showsBottomBar(screenRoute, routeKey, wholeScreenKey)) {
+                if (isPhone && showsBottomBar(screenRoute, routeKey, wholeScreenKey, WindowInsets.isImeVisible)) {
                     PhoneBottomBar(barTabFor(openPage)) { onPageTapped(MenuPage.of(it)) }
                 }
             },

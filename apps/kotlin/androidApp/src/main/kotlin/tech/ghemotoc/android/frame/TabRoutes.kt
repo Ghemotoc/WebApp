@@ -43,12 +43,19 @@ fun pageForScreen(screenRoute: String?): MenuPage? =
  * @param screenRoute the route of the screen on top of the back stack.
  * @param routeKey the [AppRoute.key] of a pushed screen, or null for any other screen.
  * @param wholeScreenKey the key of a screen that takes the whole phone for a while (TakesWholeScreen), or null.
+ * @param isTyping true while the keyboard is open: the bar would stand on top of it and take the room of
+ *   the page (S1-E16-56).
  * @return true when the bar shows.
  */
-fun showsBottomBar(screenRoute: String?, routeKey: String? = null, wholeScreenKey: String? = null): Boolean {
+fun showsBottomBar(
+    screenRoute: String?,
+    routeKey: String? = null,
+    wholeScreenKey: String? = null,
+    isTyping: Boolean = false,
+): Boolean {
     val pushedScreen = routeKey?.let(AppRoute::fromKey)
     val takesWholeScreen = pushedScreen != null && (pushedScreen.isFullScreen || routeKey == wholeScreenKey)
-    return pageForScreen(screenRoute) != null && !takesWholeScreen
+    return pageForScreen(screenRoute) != null && !takesWholeScreen && !isTyping
 }
 
 /** The same for the menu beside a tablet's page: only a page to read and the ways in go without it. */

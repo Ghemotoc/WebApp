@@ -6,11 +6,14 @@
 package tech.ghemotoc.android.pictures
 
 import android.app.Activity
+import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.net.Uri
+import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -35,6 +38,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -188,7 +194,7 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     // Each picture is of a phone that remembers nothing, whatever the pictures before it did.
     controller.get().getSharedPreferences(DEVICE_NOTES, Context.MODE_PRIVATE).edit().clear().commit()
     lateinit var navigation: NavHostController
-    controller.get().setContent {
+    val showApp: ComponentActivity.() -> Unit = { setContent {
         navigation = rememberNavController()
         val window = LocalWindowInfo.current
         CompositionLocalProvider(LocalGhemotocBackend provides backend, LocalWindowInfo provides remember(window) { MeasuredWindow(window) }) {
@@ -200,14 +206,15 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
                 }
             }
         }
-    }
+    } }
+    controller.get().showApp()
     letItSettle()
 
     // Step 3: the tab, then the screen on top of it.
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
     shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
-    return OpenApp(controller)
+    return OpenApp(controller, showApp)
 }
 
 /** The window's size as the screens measure it, when a walk makes it narrower; null for its own. */
@@ -221,8 +228,19 @@ private class MeasuredWindow(private val real: WindowInfo) : WindowInfo by real 
     override val containerSize: IntSize get() = pretendSize.value ?: real.containerSize
 }
 
+/** A listener to everything that happens to a screen, which does nothing. */
+private val nothingHappens = object : Application.ActivityLifecycleCallbacks {
+    override fun onActivityCreated(activity: Activity, state: Bundle?) = Unit
+    override fun onActivityStarted(activity: Activity) = Unit
+    override fun onActivityResumed(activity: Activity) = Unit
+    override fun onActivityPaused(activity: Activity) = Unit
+    override fun onActivityStopped(activity: Activity) = Unit
+    override fun onActivitySaveInstanceState(activity: Activity, state: Bundle) = Unit
+    override fun onActivityDestroyed(activity: Activity) = Unit
+}
+
 /** The running app, ready to be pictured or used. */
-class OpenApp(private val controller: ActivityController<ComponentActivity>) {
+class OpenApp(private val controller: ActivityController<ComponentActivity>, private val showApp: ComponentActivity.() -> Unit = {}) {
     /** The front window: a sheet or a dialog when one is open, else the screen. */
     private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown && composeRootIn(it) != null }
 
@@ -232,6 +250,16 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     /** Takes the cursor out of a text field, as closing the keyboard does. */
     fun leaveTheField() {
         window.clearFocus()
+        letItSettle()
+    }
+
+    /** Opens a keyboard of [height] pixels, or closes it: the bars it stands on have gone by then. */
+    fun openKeyboard(height: Int) {
+        val keyboard = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height))
+            .setVisible(WindowInsetsCompat.Type.ime(), height > 0)
+            .build()
+        ViewCompat.dispatchApplyWindowInsets(controller.get().window.decorView, keyboard)
         letItSettle()
     }
 
@@ -432,6 +460,21 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         val screen = shadowOf(controller.get())
         val window = checkNotNull(screen.nextStartedActivityForResult) { "The app opened no window that gives a file back" }
         screen.receiveResult(window.intent, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file.absoluteFile)))
+        letItSettle()
+    }
+
+    /** Builds the screen again, as Android does when the phone turns: only what the app keeps is still there. */
+    fun turn() {
+        // The new screen has to hold the app before it comes to the front, as in MainActivity.onCreate().
+        val onCreated = object : Application.ActivityLifecycleCallbacks by nothingHappens {
+            override fun onActivityCreated(activity: Activity, state: Bundle?) = (activity as ComponentActivity).showApp()
+        }
+        val application = controller.get().application
+        application.registerActivityLifecycleCallbacks(onCreated)
+        RuntimeEnvironment.setQualifiers(if (controller.get().resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) "+port" else "+land")
+        controller.configurationChange()
+        controller.visible()
+        application.unregisterActivityLifecycleCallbacks(onCreated)
         letItSettle()
     }
 

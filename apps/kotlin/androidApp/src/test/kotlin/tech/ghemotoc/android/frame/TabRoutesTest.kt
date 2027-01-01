@@ -43,6 +43,11 @@ class TabRoutesTest {
     }
 
     @Test
+    fun theBottomBarHidesWhileTheKeyboardIsOpen() {
+        assertFalse(showsBottomBar(MenuPage.Search.rootRoute, isTyping = true))
+    }
+
+    @Test
     fun noScreenYetMeansNoTabAndNoBar() {
         assertNull(pageForScreen(null))
         assertFalse(showsBottomBar(null))
