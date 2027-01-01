@@ -187,6 +187,10 @@ private fun pictureIt() {
         if (shot.language == "ar") assertContinueAtTheLeft(app, File(PICTURES_FOLDER, "${shot.name}.png"))
         app.close()
     }
+    val short = open(library.copy(textSize = LARGEST), cards())
+    short.lookFor("the bar for $STORY") { short.nodes.any { it.saysContinue() } }
+    short.savePicture("continue-bar-largest-short-title")
+    short.close()
 }
 
 /** In a right-to-left language the words change sides (criterion 8). Only "Continue" has the link color. */
