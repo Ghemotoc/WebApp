@@ -69,6 +69,16 @@ and TAGS2.
   0d94bcd0f), byte for byte, without the whole rows of Equiano and A Modern Mephistopheles (they go with the
   headings), plus the Little Saint Elizabeth title row held back from decbatchrepairs (twin check dc345d1d4).
 
+## decbatchbooks: the first Nina and George books
+
+- `works-decbatchbooks` holds the Nina and George list's books that are free in every country on 1 Jan 2027, and
+  only those (the rest wait until the book files leave this repository): Taylor's The Principles of Scientific
+  Management (1911), and in their original languages Durkheim's Le Suicide (1897) and Les Formes élémentaires de
+  la vie religieuse (1912, with all of his own notes) and the Manifest der Kommunistischen Partei (London, 1848).
+  Built by `build_decbatchbooks.py` (the catalogue texts) and `build_decbatchbooks_ws.py` (Wikisource).
+- `scripts/classics/status/nina-george.tsv` has one line for each title of the list that is free everywhere;
+  lines of works closed in any country are kept off this public repository.
+
 ## Packs that must not load
 
 - `works-decbatchrepairsb`: replaced by works-decbatchrepairsc.
