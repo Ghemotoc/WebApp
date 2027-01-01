@@ -6,7 +6,8 @@
  * draft." The words in ten languages are by Robin (LANGUAGES); Laura read the statement of reasons.
  * What it does:
  *   1. /c/write, the card about the profile: a new version from today;
- *   2. three Help pages (getting-started, how-to-start-a-story, how-to-story-atlas): new versions;
+ *   2. two Help pages (getting-started, how-to-start-a-story): new versions. The page about Story Atlas got
+ *      its honest line in S1-E21-02: "Readers see nothing from it until you share a part with them";
  *   3. the statement of reasons for closed Adult work: a new first sentence, and eight more languages;
  *   4. the subjects of Contact us tickets: eight more languages.
  * What stays: only a line that is word for word the old one changes, so words that staff changed stay. The
@@ -116,37 +117,7 @@ insert into draft_lines (page_kind, page_key, language_code, old_words, new_word
    $t$Una storia nasce come bozza e gli altri membri non possono vederla finché non pubblichi un capitolo.$t$),
   ('help_page', 'how-to-start-a-story', 'pt',
    $t$Uma história começa como rascunho privado, oculto até um capítulo ser publicado.$t$,
-   $t$Uma história começa como rascunho, e outros membros não podem vê-la até um capítulo ser publicado.$t$),
-  ('help_page', 'how-to-story-atlas', 'en',
-   $t$Story Atlas keeps each story's plan beside its chapters. Only you see it.$t$,
-   $t$Story Atlas keeps each story's plan beside its chapters. Other members can't see it.$t$),
-  ('help_page', 'how-to-story-atlas', 'ro',
-   $t$Story Atlas (Atlasul poveștii) ține planul fiecărei povești lângă capitolele ei. Doar tu îl vezi.$t$,
-   $t$Story Atlas (Atlasul poveștii) ține planul fiecărei povești lângă capitolele ei. Ceilalți membri nu îl văd.$t$),
-  ('help_page', 'how-to-story-atlas', 'sv',
-   $t$I Story Atlas ligger planen för varje berättelse bredvid kapitlen. Bara du ser den.$t$,
-   $t$I Story Atlas ligger planen för varje berättelse bredvid kapitlen. Andra medlemmar kan inte se den.$t$),
-  ('help_page', 'how-to-story-atlas', 'nb',
-   $t$Story Atlas holder planen for hver fortelling ved siden av kapitlene. Bare du ser den.$t$,
-   $t$Story Atlas holder planen for hver fortelling ved siden av kapitlene. Andre medlemmer kan ikke se den.$t$),
-  ('help_page', 'how-to-story-atlas', 'da',
-   $t$Story Atlas samler planen for hver fortælling ved siden af kapitlerne. Kun du ser den.$t$,
-   $t$Story Atlas samler planen for hver fortælling ved siden af kapitlerne. Andre medlemmer kan ikke se den.$t$),
-  ('help_page', 'how-to-story-atlas', 'de',
-   $t$Im Story Atlas liegt der Plan jeder Geschichte neben ihren Kapiteln. Nur du siehst ihn.$t$,
-   $t$Im Story Atlas liegt der Plan jeder Geschichte neben ihren Kapiteln. Andere Mitglieder können ihn nicht sehen.$t$),
-  ('help_page', 'how-to-story-atlas', 'fr',
-   $t$Story Atlas garde le plan de chaque histoire à côté de ses chapitres. Personne d’autre ne le voit.$t$,
-   $t$Story Atlas garde le plan de chaque histoire à côté de ses chapitres. Les autres membres ne peuvent pas le voir.$t$),
-  ('help_page', 'how-to-story-atlas', 'es',
-   $t$Story Atlas guarda el plan de cada historia junto a sus capítulos. Solo lo ves tú.$t$,
-   $t$Story Atlas guarda el plan de cada historia junto a sus capítulos. Los demás miembros no pueden verlo.$t$),
-  ('help_page', 'how-to-story-atlas', 'it',
-   $t$Story Atlas tiene il piano di ogni storia accanto ai suoi capitoli. Lo vedi solo tu.$t$,
-   $t$Story Atlas tiene il piano di ogni storia accanto ai suoi capitoli. Gli altri membri non possono vederlo.$t$),
-  ('help_page', 'how-to-story-atlas', 'pt',
-   $t$O Story Atlas guarda o plano de cada história ao lado dos capítulos. Só você vê.$t$,
-   $t$O Story Atlas guarda o plano de cada história ao lado dos capítulos. Outros membros não podem ver.$t$);
+   $t$Uma história começa como rascunho, e outros membros não podem vê-la até um capítulo ser publicado.$t$);
 
 
 /* ---------- 1. The card on /c/write ---------- */

@@ -1,5 +1,5 @@
 -- Database tests for the honest words about drafts (S1-E11-128; migration
--- s1_e11_128_honest_words_about_drafts). What it proves: Write, three Help pages and the statement of
+-- s1_e11_128_honest_words_about_drafts). What it proves: Write, two Help pages and the statement of
 -- reasons say who can see a draft, in all ten languages, and the other words stay.
 -- Personas: none. Test data: none; reads only.
 begin;
@@ -51,16 +51,16 @@ select ok(pg_temp.help_text('how-to-start-a-story', 'en')
   like 'A story starts as a draft, and other members can''t see it until a chapter is published.%',
   'How to start a story opens with the new line');
 select ok(pg_temp.help_text('how-to-story-atlas', 'en')
-  like 'Story Atlas keeps each story''s plan beside its chapters. Other members can''t see it.%',
-  'the page about Story Atlas says it too');
+  like 'Story Atlas keeps each story''s plan beside its chapters. Readers see nothing from it until you share%',
+  'the page about Story Atlas keeps its honest line from S1-E21-02');
 select is(
   (select count(*)::integer from unnest(pg_temp.site_languages()) as languages (code)
-   cross join unnest(array['getting-started', 'how-to-start-a-story', 'how-to-story-atlas']) as pages (page_key)
+   cross join unnest(array['getting-started', 'how-to-start-a-story']) as pages (page_key)
    where pg_temp.help_text(page_key, code)
      ~ '(other members|ceilalți membri|andra medlemmar|andre medlemmer|andere Mitglieder|autres membres|demás miembros|altri membri|outros membros)'
      or pg_temp.help_text(page_key, code)
      ~ '(Other members|Ceilalți membri|Andra medlemmar|Andre medlemmer|Andere Mitglieder|Outros membros)'),
-  30, 'the three pages say it in all ten languages');
+  20, 'both pages say it in all ten languages');
 
 /* ---------- The statement of reasons and the ticket subjects ---------- */
 
