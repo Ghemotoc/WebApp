@@ -201,6 +201,33 @@ describe('the answers the server sends along', () => {
   );
 
   it.each([
+    ['sv', 'en'],
+    ['en', 'en'],
+    ['ro', 'ro'],
+  ])(
+    "bring the Classics shelves of a page in %s in '%s', the chip it opens on (S1-E20-12)",
+    (language, chip) => {
+      const reads = startReadsFor({ path: '/classics', language, country: null });
+      const shelves = reads
+        .filter((read) => read.target === 'rpc/browse_stories')
+        .map(({ body }) => [
+          body?.category_slug ?? body?.story_length,
+          body?.language,
+          body?.page_size,
+        ]);
+      // The first shelf shows its own 20 books; the lower ones lose some to it and ask for more.
+      expect(shelves).toEqual([
+        [undefined, chip, 21],
+        ['poetry', chip, 50],
+        ['plays', chip, 50],
+        ['short', chip, 50],
+      ]);
+      const passage = reads.find((read) => read.target === 'rpc/landing_passage');
+      expect(passage?.body).toEqual({ wanted_language: chip });
+    },
+  );
+
+  it.each([
     ['a country with members', 'RO', { popular_in: 'RO' }],
     ['any other country', 'SE', {}],
   ])("bring Read's Popular row for %s as the app asks for it", async (_, country, extra) => {

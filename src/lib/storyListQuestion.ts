@@ -14,7 +14,7 @@
 export const shelfRows = 21;
 
 /**
- * What a lower row on Read or Home asks for (S1-E20-05). Books that a higher row shows are left out
+ * What a lower row on Read, Home or Classics asks for (S1-E20-05). Books that a higher row shows are left out
  * of it, so it needs more to choose from. The database answers 21 and 50 the quick way
  * (is_kept_story_row()); any other number goes through the whole library.
  */

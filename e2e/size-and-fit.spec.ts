@@ -63,6 +63,7 @@ const readerAddress = `${storyAddress}/${longChapterCodes[0]}`;
 const publicPages = [
   '/',
   '/discover',
+  '/classics',
   '/search?q=Lighthouse',
   storyAddress,
   readerAddress,

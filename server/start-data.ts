@@ -34,6 +34,7 @@
  * What it calls: the database's REST endpoint, start-data-gate.ts, crawler-list-cache.ts,
  * link-reads.ts, page-links.ts, signup-context.ts and signup-ip.ts.
  */
+import { classicsLanguageFrom } from '../src/features/discovery/lib/classicsLanguage.ts';
 import { namesReadOf, parseCharacterNamesPath } from '../src/lib/characterNames.ts';
 import { parsePromptsPath, promptsReadOf } from '../src/lib/promptLibrary.ts';
 import { firstVisitLanguageOf } from '../src/lib/browser-language.ts';
@@ -142,7 +143,7 @@ export interface StartDataRun {
  * A list of stories as the shelves ask for it (src/features/discovery/api/storyLists.ts).
  *
  * @param wanted - the list and its filters
- * @param rowSize - how many stories; a lower row of Read or Home asks for more (S1-E20-05)
+ * @param rowSize - how many stories; a lower row of Read, Home or Classics asks for more (S1-E20-05)
  * @returns the read
  */
 function shelf(wanted: Record<string, unknown>, rowSize: number = shelfRows): StartRead {
@@ -302,17 +303,26 @@ function discoverReads(page: StartPage): StartRead[] {
   ];
 }
 
-/** Classics (ClassicsPage). */
+/**
+ * Classics (ClassicsPage): its passage, its ad place, the count in the line and its four shelves.
+ * The page opens on Romanian or on English classics, never on another language's, so a Swedish
+ * visitor's shelves are asked for in English (S1-E20-12). The lower three shelves leave out the
+ * books above them and ask for more (ClassicsShelves.tsx).
+ */
 function classicsReads(page: StartPage): StartRead[] {
-  const { language } = page;
+  // The chip the page opens on. One named in the address (?language=world) is asked by the browser.
+  const language = classicsLanguageFrom(null, page.language);
   return [
     { target: 'rpc/landing_passage', body: { wanted_language: language } },
     { target: 'rpc/page_ads', body: { page_key: 'classics', context: { language } } },
-    shelf({ list_kind: 'classics', languages_first: language }),
+    { target: 'rpc/landing_classics_count', body: {} },
     shelf({ list_kind: 'classics', language }),
-    shelf({ list_kind: 'classics', category_slug: 'poetry', language }),
-    shelf({ list_kind: 'classics', category_slug: 'plays', language }),
-    shelf({ list_kind: 'classics', completion: 'completed', language, story_length: 'short' }),
+    shelf({ list_kind: 'classics', category_slug: 'poetry', language }, longShelfRows),
+    shelf({ list_kind: 'classics', category_slug: 'plays', language }, longShelfRows),
+    shelf(
+      { list_kind: 'classics', completion: 'completed', language, story_length: 'short' },
+      longShelfRows,
+    ),
   ];
 }
 
