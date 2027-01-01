@@ -83289,6 +83289,27 @@ COMMENT ON FUNCTION "public"."story_library_state"("story_slug" "text") IS 'A st
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_library_total"("target_story_id" "uuid") RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select count(distinct library_entries.user_id)::integer
+  from public.library_entries
+  join public.stories on stories.id = library_entries.story_id
+  join public.profiles on profiles.id = library_entries.user_id
+  where library_entries.story_id in (select public.story_family_ids(target_story_id))
+    and library_entries.user_id <> stories.user_id
+    and profiles.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."story_library_total"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_library_total"("target_story_id" "uuid") IS 'Internal: how many readers have a story, in any of its languages, in their library; without the writer and deleted accounts (S1-E20-02).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_like_state"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -83326,27 +83347,6 @@ ALTER FUNCTION "public"."story_like_state_of"("target_story_id" "uuid") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."story_like_state_of"("target_story_id" "uuid") IS 'Internal: liked and like_count for the caller, on a story (bundle 2).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."story_library_total"("target_story_id" "uuid") RETURNS integer
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select count(distinct library_entries.user_id)::integer
-  from public.library_entries
-  join public.stories on stories.id = library_entries.story_id
-  join public.profiles on profiles.id = library_entries.user_id
-  where library_entries.story_id in (select public.story_family_ids(target_story_id))
-    and library_entries.user_id <> stories.user_id
-    and profiles.deleted_at is null;
-$$;
-
-
-ALTER FUNCTION "public"."story_library_total"("target_story_id" "uuid") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."story_library_total"("target_story_id" "uuid") IS 'Internal: how many readers have a story, in any of its languages, in their library; without the writer and deleted accounts (S1-E20-02).';
 
 
 
@@ -118131,16 +118131,16 @@ GRANT ALL ON FUNCTION "public"."story_library_state"("story_slug" "text") TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_library_total"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 GRANT ALL ON FUNCTION "public"."story_like_state"("story_slug" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."story_like_state"("story_slug" "text") TO "authenticated";
 
 
 
 REVOKE ALL ON FUNCTION "public"."story_like_state_of"("target_story_id" "uuid") FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."story_library_total"("target_story_id" "uuid") FROM PUBLIC;
 
 
 

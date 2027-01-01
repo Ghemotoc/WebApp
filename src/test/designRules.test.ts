@@ -372,6 +372,14 @@ const handWrittenTitlePages = new Set([
   '/src/features/writing/components/StorySettingsSide.tsx',
   '/src/features/writing/components/WriteEmptyState.tsx',
   '/src/features/writing/components/WritingHeader.tsx',
+  // Built in the same days as PageHeader (S1-E3-28, S1-E21-10, S1-E3-31, S1-E11-129); they move next.
+  '/src/features/atlas/components/NewCharacterPage.tsx',
+  '/src/features/manuscript-import/components/ImportManuscriptPage.tsx',
+  '/src/features/names/components/NamesListPage.tsx',
+  '/src/features/names/components/NamesPage.tsx',
+  '/src/features/prompts/components/OnePromptPage.tsx',
+  '/src/features/prompts/components/PromptLibraryPage.tsx',
+  '/src/features/prompts/components/PromptListPage.tsx',
 ]);
 
 /**
