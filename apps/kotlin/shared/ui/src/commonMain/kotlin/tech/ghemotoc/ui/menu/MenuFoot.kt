@@ -101,7 +101,7 @@ private fun AccountRow(state: MenuFootState, onOpen: () -> Unit) {
     ) {
         val account = state.account
         if (state.isVisitor || account == null) {
-            AppIcon(GhemotocIcons.Profile, spokenName = null, tint = if (state.isProfileOpen) colors.accent else colors.heading)
+            AppIcon(if (state.isVisitor) GhemotocIcons.LogIn else GhemotocIcons.Profile, spokenName = null, tint = if (state.isProfileOpen) colors.accent else colors.heading)
         } else {
             PersonCircle(account.shownName, account.handle.orEmpty(), account.initialsColour, GhemotocSize.menuPortrait)
         }

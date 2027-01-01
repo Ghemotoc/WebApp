@@ -42,6 +42,14 @@ export const drawings = {
       <path d="M7 18h10" />
     </>
   ),
+  // A visitor's row "Log in" at the foot of a tablet's menu (S1-E16-53).
+  logIn: (
+    <>
+      <path d="M14 4h5v16h-5" />
+      <path d="M10 8l4 4-4 4" />
+      <path d="M14 12H5" />
+    </>
+  ),
   // "Log out" at the foot of a tablet's menu (S1-E16-53).
   logOut: (
     <>
