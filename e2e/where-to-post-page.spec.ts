@@ -24,6 +24,7 @@ import { runSql } from './support/database';
 import { expectLookRules } from './support/lookCheck';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser } from './support/personas';
+import { openReleasedLanguages } from './support/releasedLanguages';
 import { expect, test } from './support/test';
 
 const address = '/c/where-to-post-your-writing';
@@ -124,7 +125,9 @@ test.describe('the page on where to post', () => {
     await page.goto(address);
     const choices = page.getByRole('radiogroup', { name: 'Who can read it' });
     await expect(choices.getByRole('radio', { name: 'Public' })).toBeChecked();
-    await expect(page.getByText('Found in Read, search, tags and on the profile.')).toBeVisible();
+    await expect(choices).toHaveAccessibleDescription(
+      'Found in Read, search, tags and on the profile.',
+    );
     // Step 1: a press changes the line below.
     await choices.getByRole('radio', { name: 'Unlisted' }).click();
     await expect(choices).toHaveAccessibleDescription(writing.visibility.hints.unlisted);
@@ -133,6 +136,35 @@ test.describe('the page on where to post', () => {
     await expect(choices.getByRole('radio', { name: 'Private' })).toBeFocused();
     await expect(choices).toHaveAccessibleDescription(writing.visibility.hints.private);
   });
+
+  for (const width of [320, 390]) {
+    for (const language of ['en', 'de']) {
+      test(`the three choices keep their place when one is pressed, ${language} at ${String(width)} px`, async ({
+        page,
+      }) => {
+        if (language === 'de') openReleasedLanguages();
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(language === 'en' ? address : `/${language}${address}`);
+        const card = page.locator('[data-showcase="who_can_read"]');
+        const choices = card.getByRole('radio');
+        await expect(choices).toHaveCount(3);
+        await page.evaluate(() => document.fonts.ready);
+        // Each choice starts on the line it had, and the card stays as high as it was.
+        const places = async () => ({
+          lines: await choices.evaluateAll((all) =>
+            all.map((choice) => Math.round(choice.getBoundingClientRect().top + window.scrollY)),
+          ),
+          height: Math.round((await card.boundingBox())?.height ?? 0),
+        });
+        const before = await places();
+        for (const index of [1, 2, 0]) {
+          await choices.nth(index).click();
+          await expect(choices.nth(index)).toBeChecked();
+          expect(await places()).toEqual(before);
+        }
+      });
+    }
+  }
 
   test('the first HTML holds every text in the language of its address', async ({ request }) => {
     const html = await (await request.get(`/ro${address}`)).text();
