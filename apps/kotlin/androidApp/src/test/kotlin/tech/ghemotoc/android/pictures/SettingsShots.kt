@@ -48,6 +48,8 @@ internal fun settingsShots(): List<Shot> {
         pushed("support-request-closed", AppRoute.SupportRequest(988)),
         legal,
         legal.copy(name = "legal-document-open", taps = listOf(FULL_TEXT), scrolledTo = CLOSE_TEXT),
+        // The languages of the text stand in one menu (S1-E16-76).
+        legal.copy(name = "legal-document-ro", taps = listOf("Language: English", "Română")),
         legal.copy(name = "legal-document-large", textSize = LARGEST),
         legal.copy(name = "legal-document-tablet", device = Device.Tablet),
         reports.copy(name = "settings-reports-night", device = Device.PhoneNight),
