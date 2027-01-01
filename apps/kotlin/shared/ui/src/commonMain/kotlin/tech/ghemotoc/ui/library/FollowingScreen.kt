@@ -2,9 +2,7 @@
  * What the member follows: writers, stories, genres and tags (APPS-LIB-1; opened from board X17,
  * with the website's words).
  * Who calls it: RouteScreen, for the route Following.
- * What it calls next: FollowingViewModel, the writer page and the story page.
- *
- * Genres and tags are lines without a tap until Search has pages for them.
+ * What it calls next: FollowingViewModel; the writer, the story and the list of a genre or a tag.
  */
 package tech.ghemotoc.ui.library
 
@@ -16,6 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.ListRow
@@ -40,11 +39,9 @@ import tech.ghemotoc.ui.resources.library__following__nothingYet
 import tech.ghemotoc.ui.resources.library__following__stories
 import tech.ghemotoc.ui.resources.library__following__topics
 import tech.ghemotoc.ui.resources.library__following__writers
-import tech.ghemotoc.ui.resources.writing__categories__fiction
-import tech.ghemotoc.ui.resources.writing__categories__nonfiction_essays
-import tech.ghemotoc.ui.resources.writing__categories__plays
-import tech.ghemotoc.ui.resources.writing__categories__poetry
+import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryRow
+import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -87,7 +84,9 @@ private fun LazyListScope.followedGroups(follows: FollowsAnswer, open: (AppRoute
     }
     group(Res.string.library__following__topics, follows.genres.size + follows.tags.size)
     // One list, so that the line between the last genre and the first tag stays.
-    pageRows(follows.genres + follows.tags.map { "#$it" }, key = { "topic-$it" }) { topic -> TopicRow(topicName(topic)) }
+    val topics = follows.genres.map { AppRoute.StoryList(StoryListKind.Category, it) } +
+        follows.tags.map { AppRoute.StoryList(StoryListKind.Tag, it) }
+    pageRows(topics, key = { "topic-${it.kind.key}-${it.listKey}" }) { topic -> TopicRow(topic, onOpen = { open(topic) }) }
 }
 
 /** "Writers · 3", left out while there are none. */
@@ -116,16 +115,7 @@ private fun WriterRow(writer: FollowedWriterAnswer, onOpen: () -> Unit) {
 private fun lastUpdate(publishedAt: String?): RowEnd? =
     timeAtEnd(publishedAt) { ago -> stringResource(Res.string.library__following__lastUpdate, ago) }
 
-/** A genre or a tag; it opens nothing yet. */
+/** A genre or a tag; it opens the list of its stories. */
 @Composable
-private fun TopicRow(name: String) = ListRow(name, line = null, titleLook(GhemotocText.body), onOpen = null)
-
-/** The four genres a member can follow; a tag, or a genre the app doesn't know yet, shows as it is. */
-@Composable
-private fun topicName(topic: String): String = when (topic) {
-    "fiction" -> stringResource(Res.string.writing__categories__fiction)
-    "poetry" -> stringResource(Res.string.writing__categories__poetry)
-    "nonfiction_essays" -> stringResource(Res.string.writing__categories__nonfiction_essays)
-    "plays" -> stringResource(Res.string.writing__categories__plays)
-    else -> topic
-}
+private fun TopicRow(topic: AppRoute.StoryList, onOpen: () -> Unit) =
+    ListRow(listTitle(topic.kind, topic.listKey), line = null, titleLook(GhemotocText.body), onOpen = onOpen, after = { ForwardArrow() })

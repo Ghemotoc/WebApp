@@ -17,14 +17,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import tech.ghemotoc.ui.components.canOpenSideMenu
 import tech.ghemotoc.ui.components.hasSideMenu
-import tech.ghemotoc.ui.continuing.FollowReading
+import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
 import tech.ghemotoc.ui.continuing.storyToContinue
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.inbox.InboxCountViewModel
 import tech.ghemotoc.ui.inbox.KeepInboxCounted
 import tech.ghemotoc.ui.inbox.read
-import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.platform.DeviceNotes
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
@@ -71,14 +70,12 @@ fun sideMenuFor(window: DpSize, isClosed: Boolean): SideMenu = when {
  */
 class SideMenuState(val inboxCount: Int?, val toContinue: ContinueReadingAnswer?)
 
-/** Follows both. @param route the screen on top of a page, or null for the page's first screen. */
+/** Follows both. @param keeper knows the story to continue. */
 @Composable
-fun rememberSideMenuState(route: AppRoute?): SideMenuState {
+fun rememberSideMenuState(keeper: ContinueReadingKeeper): SideMenuState {
     val backend = LocalGhemotocBackend.current
     val inbox = viewModel { InboxCountViewModel(backend) }.inbox
     val count by inbox.count.collectAsStateWithLifecycle()
     KeepInboxCounted(inbox)
-    val keeper = viewModel { ContinueReadingViewModel(backend) }.keeper
-    FollowReading(route, keeper)
     return SideMenuState(count, storyToContinue(keeper))
 }

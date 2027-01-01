@@ -1,7 +1,7 @@
 /*
  * The chapters of a story act by act, or the poems of a book in order (S1-E16-28; board E28).
  * Who calls it: AtlasScreen.
- * What it calls next: AtlasRepository.storyline() and addAct(); the chapter editor.
+ * What it calls next: AtlasRepository.storyline() and addAct(); ChapterPlanWindow.
  *
  * Moving a chapter is not here: the story's own page has it, with the question before a published
  * chapter changes its number.
@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -22,6 +23,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ActChapters
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.Storyline
 import tech.ghemotoc.data.chapterNumbers
 import tech.ghemotoc.data.chaptersByAct
@@ -72,6 +74,7 @@ internal fun StorylinePage(storySlug: String, modifier: Modifier) {
     }
     val state by model.loader.state.collectAsStateWithLifecycle()
     var isAdding by rememberSaveable { mutableStateOf(false) }
+    var planned by remember { mutableStateOf<AtlasChapter?>(null) }
     val isPoetry = (state as? ScreenState.Ready)?.value?.isPoetry == true
     val title = stringResource(if (isPoetry) Res.string.atlas__nav__orderOfPoems else Res.string.atlas__storyline__heading)
     AtlasFrame(
@@ -86,18 +89,34 @@ internal fun StorylinePage(storySlug: String, modifier: Modifier) {
             StartPage { StartMessage(stringResource(Res.string.atlas__storyline__board__empty)) }
         } else {
             val numbers = chapterNumbers(content.storyline.chapters)
-            PageList { parts.forEachIndexed { place, part -> actPart(place + 1, part, parts.size > 1, numbers, content.isPoetry) } }
+            PageList { parts.forEachIndexed { place, part -> actPart(place + 1, part, parts.size > 1, numbers, content.isPoetry) { planned = it } } }
         }
         if (isAdding) NewActWindow(storySlug, model, onClose = { isAdding = false })
+        planned?.let { chapter ->
+            val number = if (content.isPoetry) null else planNumber(chapter.kind, chapterNumbers(content.storyline.chapters)[chapter.code] ?: chapter.position)
+            ChapterPlanWindow(PlanOf(chapter.code, storySlug, number), isInAtlas = true) {
+                planned = null
+                // The act, the kind and the date may have changed.
+                model.loader.reloadAfterChange()
+            }
+        }
     }
 }
 
 /**
  * One act and its chapters.
  *
+ * @param onOpen a chapter was tapped; its plan opens, as on the website's board (board X24).
  * @param hasActs true when the story has more than one part, so chapters in no act need a heading too.
  */
-private fun LazyListScope.actPart(number: Int, part: ActChapters, hasActs: Boolean, numbers: Map<String, Int>, isPoetry: Boolean) {
+private fun LazyListScope.actPart(
+    number: Int,
+    part: ActChapters,
+    hasActs: Boolean,
+    numbers: Map<String, Int>,
+    isPoetry: Boolean,
+    onOpen: (AtlasChapter) -> Unit,
+) {
     val act = part.act
     if (act != null || hasActs) {
         item(key = act?.id ?: "no-act") {
@@ -110,12 +129,11 @@ private fun LazyListScope.actPart(number: Int, part: ActChapters, hasActs: Boole
         }
     }
     pageRows(part.chapters, key = { it.code }) { chapter ->
-        val navigator = LocalAppNavigator.current
         ListRow(
             atlasChapterName(chapter, numbers, isPoetry),
             line = null,
             titleLook(),
-            onOpen = { navigator.open(AppRoute.ChapterEditor(chapter.code)) },
+            onOpen = { onOpen(chapter) },
             end = RowEnd(chapterStatusName(chapter.status)),
         )
     }

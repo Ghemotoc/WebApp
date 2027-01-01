@@ -1,0 +1,20 @@
+{
+  "newPoems": "Ny digtsamling",
+  "plays": "Scener og en rolleliste",
+  "canvaLine": "Omslag i Canva laves på webstedet.",
+  "hintPublic": "Alle kan finde den.",
+  "hintUnlisted": "Kun folk med linket kan læse den.",
+  "hintPrivate": "Kun du kan læse den.",
+  "readOn": "Læses",
+  "hiddenIn": "Skjult i",
+  "noCountries": "Ingen lande",
+  "noCountryMatch": "Ingen lande passer til »{{text}}«.",
+  "otherPicture": "Vælg et andet billede",
+  "privatePoems": "Privat, indtil det første digt er publiceret.",
+  "savedTitle": "Fortællingen er gemt",
+  "savedBody": "Én indstilling blev ikke gemt. Se efter i fortællingens indstillinger.",
+  "chapterRating": "Aldersgrænse: {{chapter}}",
+  "noLabels": "Ingen",
+  "ai": "AI",
+  "canva": "Canva"
+}

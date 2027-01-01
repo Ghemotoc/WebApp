@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Eine Zitatkarte pro Kapitel",
-    "body": "Eine Zitatkarte pro Kapitel, damit niemand ein Kapitel Stück für Stück teilt. Der Link funktioniert weiterhin.",
+    "body": "So kann niemand ein Kapitel Stück für Stück teilen. Der Link funktioniert weiterhin.",
     "close": "Schließen",
     "copyLink": "Stattdessen Link kopieren",
     "copied": "Link kopiert."

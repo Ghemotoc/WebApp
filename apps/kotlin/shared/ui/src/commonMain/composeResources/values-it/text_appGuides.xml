@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">Prova</string>
     <string name="appGuides__hubOnWebsite">L’Angolo della scrittura è sul sito.</string>
+    <string name="appGuides__showSample">Guarda come ho fatto io</string>
+    <string name="appGuides__slip">Svista</string>
 </resources>

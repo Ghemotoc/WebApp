@@ -8,20 +8,27 @@
 
 package tech.ghemotoc.ui.bookfile.pdf
 
+import androidx.compose.ui.graphics.Color
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
 import kotlinx.cinterop.cValue
 import kotlinx.cinterop.usePinned
+import okio.ByteString
 import platform.CoreFoundation.CFDataCreateMutable
 import platform.CoreFoundation.CFDataGetBytePtr
 import platform.CoreFoundation.CFDataGetLength
 import platform.CoreFoundation.CFRelease
+import platform.CoreGraphics.CGContextDrawImage
+import platform.CoreGraphics.CGContextFillRect
 import platform.CoreGraphics.CGContextRef
 import platform.CoreGraphics.CGContextRelease
+import platform.CoreGraphics.CGContextRestoreGState
+import platform.CoreGraphics.CGContextSaveGState
 import platform.CoreGraphics.CGContextSetLineWidth
 import platform.CoreGraphics.CGContextAddLineToPoint
 import platform.CoreGraphics.CGContextMoveToPoint
+import platform.CoreGraphics.CGContextSetRGBFillColor
 import platform.CoreGraphics.CGContextSetTextPosition
 import platform.CoreGraphics.CGContextStrokePath
 import platform.CoreGraphics.CGDataConsumerCreateWithCFData
@@ -32,10 +39,12 @@ import platform.CoreGraphics.CGPDFContextCreate
 import platform.CoreGraphics.CGPDFContextEndPage
 import platform.CoreGraphics.CGRect
 import platform.CoreText.CTLineDraw
+import platform.UIKit.UIImage
 import platform.posix.memcpy
+import tech.ghemotoc.ui.platform.toAppleData
 
-internal actual fun newPdfPaper(fonts: PdfFonts, width: Float, height: Float): PdfPaper =
-    ApplePdfPaper(BookAppleFonts(fonts), width, height)
+internal actual fun newPdfPaper(fonts: PdfFonts, sheet: PdfSheet): PdfPaper =
+    ApplePdfPaper(BookAppleFonts(fonts), sheet.width, sheet.height)
 
 /** Pages of [width] by [height] points. Core Graphics counts from the bottom of the page. */
 private class ApplePdfPaper(
@@ -76,6 +85,25 @@ private class ApplePdfPaper(
         CGContextMoveToPoint(context, left.toDouble(), place)
         CGContextAddLineToPoint(context, (left + width).toDouble(), place)
         CGContextStrokePath(context)
+    }
+
+    override fun drawPicture(jpeg: ByteString, left: Float, top: Float, width: Float, height: Float) {
+        val picture = UIImage.imageWithData(jpeg.toByteArray().toAppleData())?.CGImage ?: return
+        CGContextDrawImage(context, boxAt(left, top, width, height), picture)
+    }
+
+    override fun drawSquare(left: Float, top: Float, side: Float, color: Color) {
+        CGContextSaveGState(context)
+        CGContextSetRGBFillColor(context, color.red.toDouble(), color.green.toDouble(), color.blue.toDouble(), 1.0)
+        CGContextFillRect(context, boxAt(left, top, side, side))
+        CGContextRestoreGState(context)
+    }
+
+    private fun boxAt(left: Float, top: Float, width: Float, height: Float) = cValue<CGRect> {
+        origin.x = left.toDouble()
+        origin.y = (this@ApplePdfPaper.height - top - height).toDouble()
+        size.width = width.toDouble()
+        size.height = height.toDouble()
     }
 
     override fun endPage() {

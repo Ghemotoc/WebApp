@@ -70,11 +70,11 @@
     <string name="storyLanguages__chapters__notAnEdition">Este es el original. Elige un idioma al que traducir.</string>
     <string name="storyLanguages__chapters__backToLanguages">Idiomas</string>
     <string name="storyLanguages__chapters__seePage">Ver la página de la historia</string>
-    <string name="storyLanguages__details__heading">Título y descripción</string>
+    <string name="storyLanguages__details__heading">Título y sinopsis</string>
     <!-- %1 = language -->
     <string name="storyLanguages__details__title">Título en %1$s</string>
     <!-- %1 = language -->
-    <string name="storyLanguages__details__blurb">Descripción en %1$s</string>
+    <string name="storyLanguages__details__blurb">Sinopsis en %1$s</string>
     <string name="storyLanguages__details__save">Guardar</string>
     <string name="storyLanguages__details__saving">Guardando…</string>
     <string name="storyLanguages__details__saved">Guardado.</string>

@@ -11,34 +11,9 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import tech.ghemotoc.data.ChapterWords
-import tech.ghemotoc.ui.write.ChapterEditorState
 import tech.ghemotoc.ui.write.EditorPart
 import tech.ghemotoc.ui.write.Emphasis
-
-/** A writer at the keyboard. */
-private class Writer(body: String = "", isPoem: Boolean = false, title: String = "") {
-    var saved: ChapterWords? = null
-    val page = ChapterEditorState(ChapterWords(title, body), isPoem) { saved = it }
-    val text: String get() = page.active.value.text
-
-    fun put(start: Int, end: Int = start) = page.type(page.active, page.active.value.copy(selection = TextRange(start, end)))
-
-    /** Types one key at a time, over the selection. */
-    fun type(words: String) = words.forEach { insert(it.toString()) }
-
-    /** Puts [words] in at once, as pasting does. */
-    fun insert(words: String) {
-        val now = page.active.value
-        val new = now.text.replaceRange(now.selection.min, now.selection.max, words)
-        page.type(page.active, TextFieldValue(new, TextRange(now.selection.min + words.length)))
-    }
-
-    fun backspace() {
-        val now = page.active.value
-        val start = if (now.selection.collapsed) now.selection.min - 1 else now.selection.min
-        page.type(page.active, TextFieldValue(now.text.removeRange(start, now.selection.max), TextRange(start)))
-    }
-}
+import tech.ghemotoc.ui.write.WritingLayout
 
 class ChapterEditorStateTest {
     @Test
@@ -99,7 +74,7 @@ class ChapterEditorStateTest {
 
     @Test
     fun `Enter in a poem starts a line and Enter twice a stanza`() {
-        val writer = Writer(isPoem = true)
+        val writer = Writer(layout = WritingLayout.Poem)
         writer.type("Rain\non glass\n\nnight")
         assertEquals("Rain  \non glass\n\nnight", writer.saved?.body)
         writer.put(writer.text.length - "night".length)
@@ -179,13 +154,13 @@ class ChapterEditorStateTest {
     }
 
     @Test
-    fun `text before and after a list is changed and the list stays`() {
-        val writer = Writer("One.\n\n* a\n* b\n\nTwo.")
+    fun `text before and after a numbered list is changed and the list stays`() {
+        val writer = Writer("One.\n\n1. a\n2. b\n\nTwo.")
         val fields = writer.page.parts.filterIsInstance<EditorPart.Field>()
         writer.page.focus(fields.first())
         writer.put(4)
         writer.type("!")
-        assertEquals("One.!\n\n* a\n* b\n\nTwo.", writer.saved?.body)
+        assertEquals("One.!\n\n1. a\n2. b\n\nTwo.", writer.saved?.body)
     }
 
     @Test
@@ -196,7 +171,6 @@ class ChapterEditorStateTest {
         val start = System.nanoTime()
         writer.type("aaaaaaaaaa")
         val each = (System.nanoTime() - start) / 10_000_000
-        println("ONE KEY: $each ms")
         assertTrue("One key took $each ms", each < 500)
     }
 }

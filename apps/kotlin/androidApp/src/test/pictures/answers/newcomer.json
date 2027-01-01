@@ -1,4 +1,8 @@
 {
+    "because_you_read {}": {
+        "source": null,
+        "stories": []
+    },
     "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "total": 5,
         "stories": [

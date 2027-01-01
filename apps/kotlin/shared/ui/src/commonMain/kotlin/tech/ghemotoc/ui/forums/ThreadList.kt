@@ -22,10 +22,12 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickLink
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appClasses__dueToday
 import tech.ghemotoc.ui.resources.appForums__noThreads
@@ -103,7 +105,9 @@ private fun ThreadRow(thread: ThreadRowAnswer, dueAt: String?, onOpen: () -> Uni
         personName(thread.author).takeUnless { thread.isPinned },
         repliesText(thread.replyCount).takeUnless { thread.isLocked && thread.replyCount == 0 },
     )
-    ListRow(thread.title, facts, titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt), isNew = thread.isUnread)
+    RowTo(AppRoute.Thread(thread.number)) {
+        ListRow(thread.title, facts, titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt), isNew = thread.isUnread)
+    }
 }
 
 /** "Due 14 January 2027", or the time on the last day. */

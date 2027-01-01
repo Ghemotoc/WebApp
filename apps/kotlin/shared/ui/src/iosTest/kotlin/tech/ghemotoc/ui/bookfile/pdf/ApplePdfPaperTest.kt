@@ -31,7 +31,7 @@ import platform.CoreGraphics.CGPDFDocumentGetNumberOfPages
 import platform.CoreGraphics.CGPDFDocumentRelease
 import platform.posix.getenv
 import tech.ghemotoc.ui.bookfile.BookChapterSource
-import tech.ghemotoc.ui.bookfile.BookCoverPicture
+import tech.ghemotoc.ui.bookfile.BookPicture
 import tech.ghemotoc.ui.bookfile.BookFacts
 import tech.ghemotoc.ui.bookfile.BookFilePlan
 import tech.ghemotoc.ui.bookfile.BookFileWords
@@ -91,7 +91,7 @@ private const val SENTENCES = 8
 private fun textIn(sentence: String, languageCode: String = "en", isRightToLeft: Boolean = false) =
     PdfText(listOf(BookRun(sentence)), PdfLanguage(languageCode, isRightToLeft), size = 11.5f, width = 300f)
 
-private fun <T> onPaper(use: (PdfPaper) -> T): T = newPdfPaper(fonts, PAGE_WIDTH, PAGE_HEIGHT).use(use)
+private fun <T> onPaper(use: (PdfPaper) -> T): T = newPdfPaper(fonts, PdfSheet.A5).use(use)
 
 /** How many pages Apple's own reader finds; 0 for a broken file. */
 private fun pagesIn(pdf: ByteArray): Int {
@@ -112,8 +112,8 @@ class ApplePdfPaperTest {
         FileSystem.SYSTEM.createDirectories(folder)
         for ((languageCode, sentence) in books) {
             val plan = bookIn(languageCode, sentence)
-            val cover = BookCoverPicture("a picture".encodeUtf8(), 1200, 1800)
-            val made = writeBookPdf(plan, cover, GhemotocLightColors.meta, newPdfPaper(fonts, PAGE_WIDTH, PAGE_HEIGHT))
+            val cover = BookPicture("a picture".encodeUtf8(), 1200, 1800)
+            val made = writeBookPdf(plan, cover, GhemotocLightColors.meta, newPdfPaper(fonts, PdfSheet.A5))
             val pdf = assertIs<BookPdfResult.Made>(made, languageCode).bytes
             // A person can look at the files: apps.yml keeps this folder.
             FileSystem.SYSTEM.write(folder / "$languageCode.pdf") { write(pdf) }

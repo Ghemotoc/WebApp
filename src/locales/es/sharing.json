@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Una tarjeta de cita por capítulo",
-    "body": "Una tarjeta de cita por capítulo, para que nadie comparta un capítulo trozo a trozo. El enlace sigue funcionando.",
+    "body": "Así nadie puede compartir un capítulo trozo a trozo. El enlace sigue funcionando.",
     "close": "Cerrar",
     "copyLink": "Copiar el enlace",
     "copied": "Enlace copiado."

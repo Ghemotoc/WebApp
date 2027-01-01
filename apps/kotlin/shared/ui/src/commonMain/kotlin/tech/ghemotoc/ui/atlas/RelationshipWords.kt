@@ -55,7 +55,10 @@ import tech.ghemotoc.ui.resources.atlas__connections__sentences__sibling_of_she
 import tech.ghemotoc.ui.resources.atlas__connections__sentences__works_for
 
 /** The kind the writer named in their own words. */
-private const val CUSTOM = "custom"
+internal const val CUSTOM = "custom"
+
+/** The sentence that also says which cousin. */
+internal const val COUSIN_SENTENCE = "cousin_of"
 
 /** The people of a story by their ID. */
 internal class CastNames(characters: List<AtlasCharacter>) {
@@ -86,14 +89,17 @@ internal fun relationshipSentence(link: AtlasRelationship, tellerId: String, cas
     val second = cast.nameOf(if (wording.isFlipped) link.from else link.to)
     return when (wording.sentence) {
         CUSTOM -> stringResource(Res.string.atlas__connections__sentences__custom, first, link.customLabel, second)
-        "cousin_of" -> stringResource(Res.string.atlas__connections__sentences__cousin_of, first, cousinWords(link), second)
+        COUSIN_SENTENCE -> stringResource(Res.string.atlas__connections__sentences__cousin_of, first, cousinWords(link), second)
         else -> stringResource(sentenceOf(wording.sentence), first, second)
     }
 }
 
 /** "second cousin once removed". */
 @Composable
-private fun cousinWords(link: AtlasRelationship): String {
+private fun cousinWords(link: AtlasRelationship): String = cousinNames(link).map { stringResource(it).trim() }.joinToString(" ")
+
+/** "second cousin" and, when they are generations apart, "once removed". */
+internal fun cousinNames(link: AtlasRelationship): List<StringResource> {
     val (degree, removed) = cousinSteps(link)
     val cousin = when (degree) {
         1 -> Res.string.atlas__connections__cousin__degree1
@@ -106,11 +112,11 @@ private fun cousinWords(link: AtlasRelationship): String {
         2 -> Res.string.atlas__connections__cousin__removed2
         else -> Res.string.atlas__connections__cousin__removed3
     }
-    return listOfNotNull(stringResource(cousin), apart?.let { stringResource(it).trim() }).joinToString(" ")
+    return listOfNotNull(cousin, apart)
 }
 
 /** The family's sentences, then the others'. */
-private fun sentenceOf(kind: String): StringResource = when (kind) {
+internal fun sentenceOf(kind: String): StringResource = when (kind) {
     "parent_of" -> Res.string.atlas__connections__sentences__parent_of
     "parent_of_she" -> Res.string.atlas__connections__sentences__parent_of_she
     "parent_of_he" -> Res.string.atlas__connections__sentences__parent_of_he

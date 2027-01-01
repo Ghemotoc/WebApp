@@ -42,6 +42,9 @@
     <string name="appAtlas__series__inSeries">În serie</string>
     <!-- %1 = name, %2 = value -->
     <string name="appAtlas__series__line">%1$s: %2$s</string>
+    <!-- %1 = number -->
+    <string name="appAtlas__plan__title">Planul capitolului %1$s</string>
+    <string name="appAtlas__plan__whatHappens">Ce se întâmplă</string>
     <!-- %1 = count -->
     <plurals name="appAtlas__events">
         <item quantity="one">%1$s eveniment</item>

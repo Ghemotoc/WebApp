@@ -13,5 +13,9 @@
   "cookView": "Cook view",
   "moreForComment": "More for the comment by {{name}}",
   "note": "Note",
-  "selectedText": "Selected text"
+  "selectedText": "Selected text",
+  "quote": {
+    "words": "“{{words}}”",
+    "photos": "A quote card is saved to Photos when you choose Save Image."
+  }
 }

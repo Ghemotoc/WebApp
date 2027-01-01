@@ -70,11 +70,11 @@
     <string name="storyLanguages__chapters__notAnEdition">Acesta e originalul. Alege limba în care traduci.</string>
     <string name="storyLanguages__chapters__backToLanguages">Limbi</string>
     <string name="storyLanguages__chapters__seePage">Vezi pagina poveștii</string>
-    <string name="storyLanguages__details__heading">Titlu și descriere</string>
+    <string name="storyLanguages__details__heading">Titlu și descriere scurtă</string>
     <!-- %1 = language -->
     <string name="storyLanguages__details__title">Titlul în %1$s</string>
     <!-- %1 = language -->
-    <string name="storyLanguages__details__blurb">Descrierea în %1$s</string>
+    <string name="storyLanguages__details__blurb">Descrierea scurtă în %1$s</string>
     <string name="storyLanguages__details__save">Salvează</string>
     <string name="storyLanguages__details__saving">Se salvează…</string>
     <string name="storyLanguages__details__saved">Salvat.</string>

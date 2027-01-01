@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Ett citatkort per kapitel",
-    "body": "Ett citatkort per kapitel, så att ingen delar ett kapitel bit för bit. Länken fungerar fortfarande.",
+    "body": "Så kan ingen dela ett kapitel bit för bit. Länken fungerar fortfarande.",
     "close": "Stäng",
     "copyLink": "Kopiera länken i stället",
     "copied": "Länken är kopierad."

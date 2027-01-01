@@ -61,7 +61,7 @@ private fun wordsOf(page: BookPage): Sequence<String> = when (page) {
 
 private fun wordsOf(runs: List<BookRun>): Sequence<String> = runs.asSequence().map { it.text }
 
-private fun wordsOf(block: BookBlock): Sequence<String> = when (block) {
+internal fun wordsOf(block: BookBlock): Sequence<String> = when (block) {
     is BookBlock.Paragraph -> wordsOf(block.runs)
     is BookBlock.Heading -> wordsOf(block.runs)
     BookBlock.SceneBreak -> emptySequence()
@@ -71,6 +71,9 @@ private fun wordsOf(block: BookBlock): Sequence<String> = when (block) {
     is BookBlock.Speech -> sequenceOf(block.name.uppercase()) + wordsOf(block.runs)
     is BookBlock.Direction -> wordsOf(block.runs)
     is BookBlock.Notes -> block.notes.asSequence()
+    is BookBlock.Picture -> sequenceOf(block.missingLine)
+    is BookBlock.Line -> wordsOf(block.runs)
+    is BookBlock.Face -> sequenceOf(block.name, block.initials)
 }
 
 /**
@@ -78,10 +81,13 @@ private fun wordsOf(block: BookBlock): Sequence<String> = when (block) {
  *
  * @param hasLetter asks the phone for one letter; each letter is asked for once.
  */
-fun noPdfReasonFor(plan: BookFilePlan, hasLetter: (String) -> Boolean): NoPdfReason? {
+fun noPdfReasonFor(plan: BookFilePlan, hasLetter: (String) -> Boolean): NoPdfReason? = noPdfReasonFor(wordsOf(plan), hasLetter)
+
+/** The same for any [texts]. */
+internal fun noPdfReasonFor(texts: Sequence<String>, hasLetter: (String) -> Boolean): NoPdfReason? {
     val known = mutableSetOf<String>()
     var length = 0
-    for (words in wordsOf(plan)) {
+    for (words in texts) {
         val text = cleanForPdf(words)
         length += text.length
         if (length > PDF_LETTER_LIMIT) return NoPdfReason.LENGTH

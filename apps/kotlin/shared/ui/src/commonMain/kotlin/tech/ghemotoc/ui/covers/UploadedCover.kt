@@ -10,6 +10,7 @@
  */
 package tech.ghemotoc.ui.covers
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -23,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
@@ -43,8 +45,10 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @property storySlug the story whose picture it is.
  * @property hasLabel true for the Picture look: the paper label with the title and the writer over
  *   the picture. False for the Custom look: the picture alone.
+ * @property picked the picture the writer picked on this phone a moment ago, shown in place of the
+ *   one in the account; null everywhere else.
  */
-data class CoverUpload(val storySlug: String, val hasLabel: Boolean)
+data class CoverUpload(val storySlug: String, val hasLabel: Boolean, val picked: ImageBitmap? = null)
 
 /** What fills the cover's box. */
 sealed interface UploadedCoverPart {
@@ -86,6 +90,11 @@ internal fun BoxScope.UploadedCover(
     label: @Composable () -> Unit,
     automatic: @Composable () -> Unit,
 ) {
+    if (upload.picked != null) {
+        Image(upload.picked, contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        if (upload.hasLabel && hasRoomForWords) label()
+        return
+    }
     val covers = LocalGhemotocBackend.current.covers
     val answer = rememberPictureAnswer(upload.storySlug) { covers.uploadedCover(upload.storySlug) }
     var isLoaded by remember(upload.storySlug) { mutableStateOf(false) }

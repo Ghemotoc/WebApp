@@ -50,12 +50,12 @@ fun PageSection(top: Dp = GhemotocSpace.large, content: @Composable () -> Unit) 
 @Composable
 internal fun columnMargin(page: Dp): Dp = maxOf(GhemotocSpace.pageMargin, (page - GhemotocSize.columnMax) / 2)
 
-/** Room to scroll the last line clear of the bars at the foot. */
+/** Room to scroll the last line clear of the bars at the foot, the Continue bar too. */
 @Composable
 fun PageFoot() {
     Spacer(
         Modifier
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
-            .height(GhemotocSpace.section),
+            .height(GhemotocSpace.section + LocalBarRoom.current),
     )
 }

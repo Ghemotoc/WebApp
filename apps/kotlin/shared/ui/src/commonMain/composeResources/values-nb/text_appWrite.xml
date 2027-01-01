@@ -59,4 +59,38 @@
     <string name="appWrite__row__moveLater">Flytt senere</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Skjules for leserne med en gang. Slettes for godt etter 30 dager. Fram til da kan du gjenopprette det på %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Kapitler uten oversettelse åpnes på originalspråket.</string>
+    <string name="appWrite__languages__emptyParagraphs">Tomme avsnitt viser originalen.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Oversettelse av avsnitt %1$s av %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Fjerne %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Du kan gjenopprette utgaven innen 30 dager fra Nylig slettet i Skriv.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s av %2$s kapittel</item>
+        <item quantity="few">%1$s av %2$s kapitler</item>
+        <item quantity="other">%1$s av %2$s kapitler</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s av %2$s avsnitt</item>
+        <item quantity="few">%1$s av %2$s avsnitt</item>
+        <item quantity="other">%1$s av %2$s avsnitt</item>
+    </plurals>
+    <string name="appWrite__restore">Gjenopprett</string>
+    <string name="appWrite__format__stanza">Strofe</string>
+    <string name="appWrite__format__footnoteHint">Opptil 600 tegn. Vises på slutten av kapittelet.</string>
+    <string name="appWrite__picture__people">Alle bilder, men ikke av virkelige personer.</string>
+    <string name="appWrite__picture__offline">Ingen forbindelse. Bildet og alt-teksten blir liggende her.</string>
+    <string name="appWrite__layoutHint__prose">Avsnitt, som i en fortelling.</string>
+    <string name="appWrite__layoutHint__play">Akter og scener, navn på personer, replikker og sceneanvisninger.</string>
+    <string name="appWrite__layoutHint__poem">Enter for ny linje, to ganger for ny strofe. Mellomrom først på linjen blir stående.</string>
+    <string name="appWrite__layoutHint__recipe">Porsjoner, tider, ingredienser og steg, hver del i sin egen boks. Leserne kan endre antall porsjoner.</string>
+    <string name="appWrite__layoutHint__how_to">Materialer, verktøy, sikkerhetsråd og steg.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergener og kosthold</string>
+    <string name="appWrite__fields__addAnother">Legg til en til</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Tidtaker %1$s</string>
+    <string name="appWrite__fields__notANumber">Skriv et tall, for eksempel 2, 1,5 eller 1 1/2.</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -49,6 +50,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param titleLanguage the language [title] is in, or null for the app's own.
  * @param background the bar's colour; the lilac of the status bar (white beside a side menu) unless the
  *   page has its own.
+ * @param titleStyle how the title is set; a chapter's name is in the letters of the buttons (board B05).
  * @param onBack goes back one step inside the screen; null for leaving the screen.
  * @param buttons icon buttons at the end of the bar.
  */
@@ -58,6 +60,7 @@ fun ScreenTopBar(
     subtitle: String? = null,
     titleLanguage: String? = null,
     background: Color = plainBarColour(),
+    titleStyle: TextStyle = if (subtitle == null) GhemotocText.titleBar else GhemotocText.titleBarWithLine,
     onBack: (() -> Unit)? = null,
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
@@ -75,7 +78,7 @@ fun ScreenTopBar(
         // Beside a closed list: the button that opens it (S1-E16-33).
         LocalBarLead.current?.invoke()
     }, end = end) {
-        if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleLanguage) }
+        if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleStyle.inLanguage(titleLanguage)) }
     }
 }
 
@@ -91,8 +94,7 @@ private fun BackButton(onBack: (() -> Unit)?) {
  * screen; screen readers still read the whole of it.
  */
 @Composable
-private fun BarTitle(title: String, subtitle: String?, language: String?) {
-    val style = if (subtitle == null) GhemotocText.titleBar else GhemotocText.titleBarWithLine
+private fun BarTitle(title: String, subtitle: String?, style: TextStyle) {
     Column(
         Modifier.padding(vertical = GhemotocSpace.small),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -100,7 +102,7 @@ private fun BarTitle(title: String, subtitle: String?, language: String?) {
         Text(
             title,
             modifier = Modifier.semantics { heading() },
-            style = style.inLanguage(language),
+            style = style,
             color = GhemotocTokens.colors.heading,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

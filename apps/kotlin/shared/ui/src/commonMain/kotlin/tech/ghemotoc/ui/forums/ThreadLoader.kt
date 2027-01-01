@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import tech.ghemotoc.data.DataProblem
@@ -50,6 +49,9 @@ data class ThreadPage(
 ) {
     /** The facts of the thread. */
     val thread: ThreadHeader get() = answer.thread
+
+    /** The title, when [post] is the first one: its writer can change both at once. Null for a reply. */
+    fun titleWith(post: PostAnswer): String? = thread.title.takeIf { post.number == 1 }
 }
 
 /**
@@ -202,10 +204,15 @@ class ThreadLoader(
 
     // ---- The member's own posts ----
 
-    /** Saves the new words of the member's own post. */
-    fun edit(post: PostAnswer, text: String) {
-        if (text.isBlank()) return act { it.copy(problem = ForumProblem(ForumRefusal.BodyEmpty)) }
-        save { changed(forums.editPost(post.id, text.trim())) }
+    /** Saves the new words of the member's own post. @param title the thread's new title, or null to leave it. */
+    fun edit(post: PostAnswer, text: String, title: String? = null) {
+        val missing = when {
+            title?.isBlank() == true -> ForumRefusal.TitleEmpty
+            text.isBlank() -> ForumRefusal.BodyEmpty
+            else -> null
+        }
+        if (missing != null) return act { it.copy(problem = ForumProblem(missing)) }
+        save { changed(forums.editPost(post.id, text.trim(), title?.trim())) }
     }
 
     /** Deletes the member's own post. The first post takes the thread with it while nobody replied. */

@@ -1,4 +1,53 @@
 {
+    "get_chapter {\"chapter_code\":\"smp00103\",\"story_slug\":\"sample-1\"}": {
+        "id": "e3b9387e-7816-469c-b617-b0011baa408f",
+        "body": "The lamps went out at nine, as they did every Thursday, and the singing started.\n\nMara had counted forty voices on her first night. Tonight she counted **forty-one**. The last one was low and a little late, the way an echo is late, but no wall in the salt mine had ever known the words.\n\n> “Again,” said the foreman. “From the river.”\n\nSo they sang it again, from the river. Mara put down her pencil. *She had not written that verse.* Nobody had.\n\n***\n\nIn the morning there were footprints in the salt, small ones, going the wrong way.\n\n## Below the third gallery\n\nThe foreman kept a list of things that should not be there:\n\n- a window\n- the smell of apples\n- a child’s glove, still warm\n\nHe read it to the new men on their first day. He never said which of them he had seen for himself, and nobody had the courage to ask. The lift went down for eleven minutes. After the ninth minute people stopped talking.\n\n“You’ll hear it,” he said. “Everybody hears it. The trick is not to answer.”\n\nMara had answered on the very first night.",
+        "code": "smp00103",
+        "kind": "chapter",
+        "story": {
+            "slug": "sample-1",
+            "title": "The Salt Mine Choir",
+            "writer": {
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "language_code": "en",
+            "historical_document": null
+        },
+        "title": "",
+        "total": 6,
+        "embeds": {},
+        "layout": "prose",
+        "number": 3,
+        "edition": null,
+        "is_poem": false,
+        "app_only": false,
+        "editions": [],
+        "is_owner": false,
+        "pictures": {},
+        "edited_at": null,
+        "is_teaser": false,
+        "next_code": "smp00104",
+        "next_kind": "chapter",
+        "play_cast": [],
+        "adult_gate": null,
+        "kind_number": 3,
+        "mature_gate": null,
+        "next_chapter": null,
+        "published_at": "2026-11-15T11:26:54.102494+00:00",
+        "layout_fields": null,
+        "needs_sign_in": false,
+        "previous_code": "smp00102",
+        "poem_alignment": "left",
+        "text_continues": false,
+        "minutes_to_read": 9,
+        "last_kind_number": null,
+        "next_kind_number": 4,
+        "show_line_numbers": false,
+        "needs_adult_answer": false,
+        "last_chapter_number": null
+    },
     "browse_stories {\"list_kind\":\"following\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"updated\"}": {
         "total": 23,
         "stories": [
@@ -3101,5 +3150,566 @@
             "is_blocked": false
         }
     },
-    "unread_message_count {}": 0
+    "unread_message_count {}": 0,
+    "because_you_read {}": {
+        "source": null,
+        "stories": []
+    },
+    "forum_new_thread_counts {}": [
+        {
+            "forum_slug": "feedback-swap",
+            "new_count": 12
+        },
+        {
+            "forum_slug": "space-class-9b",
+            "new_count": 1
+        },
+        {
+            "forum_slug": "space-fantasy",
+            "new_count": 2
+        },
+        {
+            "forum_slug": "writing",
+            "new_count": 15
+        },
+        {
+            "forum_slug": "writing-help",
+            "new_count": 3
+        }
+    ],
+    "forum_thread {\"after_post\":0,\"thread_number\":12}": {
+        "thread": {
+            "id": "00000000-0000-4000-9400-000000000012",
+            "number": 12,
+            "title": "Is present tense harder to keep up?",
+            "forum_slug": "writing-help",
+            "space": null,
+            "author": {
+                "handle": "mara.writes",
+                "display_name": "mara.writes",
+                "initials": "M"
+            },
+            "is_mine": false,
+            "is_following": true,
+            "state": "live",
+            "reply_count": 14,
+            "last_post_number": 8,
+            "first_unread_post": 6,
+            "lock": null,
+            "can_reply": true
+        },
+        "posts": [
+            {
+                "id": "00000000-0000-4000-9500-000000000001",
+                "number": 1,
+                "author": {
+                    "handle": "mara.writes",
+                    "display_name": "mara.writes",
+                    "initials": "M"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-23T08:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "Three chapters in and I keep slipping back into past tense. Is present tense **tiring** for anyone else, or is it just practice?",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": {
+                    "up": 23,
+                    "mine": null,
+                    "can_vote": true
+                }
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000002",
+                "number": 2,
+                "author": {
+                    "handle": "poppyverse",
+                    "display_name": "poppyverse",
+                    "initials": "P"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-23T09:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "Read a chapter out loud before posting. The slips jump out:\n\n- every “said”\n- every “was”",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": true,
+                "hidden_by": null,
+                "votes": {
+                    "up": 12,
+                    "mine": "up",
+                    "can_vote": true
+                }
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000003",
+                "number": 3,
+                "author": {
+                    "handle": "saltminer",
+                    "display_name": "saltminer",
+                    "initials": "S"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-23T09:20:00+00:00",
+                "edited_at": "2026-12-23T09:30:00+00:00",
+                "state": "live",
+                "body": "I read this one to myself each time:\n\n> The door is open.\n> The rain comes in.\n> Nobody moves.\n\nIt keeps the voice in *now*.",
+                "quotes": [
+                    {
+                        "number": 2,
+                        "author": {
+                            "handle": "poppyverse",
+                            "display_name": "poppyverse",
+                            "initials": "P"
+                        },
+                        "state": "live",
+                        "body": "Read a chapter out loud before posting. The slips jump out."
+                    }
+                ],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": {
+                    "up": 5,
+                    "mine": null,
+                    "can_vote": true
+                }
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000004",
+                "number": 4,
+                "author": null,
+                "is_mine": false,
+                "created_at": "2026-12-23T09:40:00+00:00",
+                "edited_at": null,
+                "state": "deleted",
+                "body": null,
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000005",
+                "number": 5,
+                "author": {
+                    "handle": "inkwolf",
+                    "display_name": "inkwolf",
+                    "initials": "I"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-23T09:45:00+00:00",
+                "edited_at": null,
+                "state": "removed",
+                "body": null,
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000006",
+                "number": 6,
+                "author": {
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "initials": "T"
+                },
+                "is_mine": true,
+                "created_at": "2026-12-23T09:50:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "Thank you, that helped. More in [this guide](https://ghemotoc.tech/guides).",
+                "quotes": [],
+                "can_edit": true,
+                "can_delete": true,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": {
+                    "up": 2,
+                    "mine": null,
+                    "can_vote": false
+                }
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000007",
+                "number": 7,
+                "author": {
+                    "handle": "andrei.p",
+                    "display_name": "andrei.p",
+                    "initials": "A"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-23T09:55:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "Same here.",
+                "quotes": [
+                    {
+                        "number": 5,
+                        "author": null,
+                        "state": "removed",
+                        "body": null
+                    }
+                ],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": {
+                    "up": 0,
+                    "mine": null,
+                    "can_vote": true
+                }
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000008",
+                "number": 8,
+                "author": {
+                    "handle": "lia.writes",
+                    "display_name": "lia.writes",
+                    "initials": "L"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-23T09:58:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "A Romanian novel in the present tense that never gets heavy would be a great thing to read next.",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": {
+                    "up": 1,
+                    "mine": null,
+                    "can_vote": true
+                }
+            }
+        ],
+        "has_more": false,
+        "more_for_members": false
+    },
+    "forum_thread {\"after_post\":0,\"thread_number\":41,\"up_to_post\":1}": {
+        "thread": {
+            "id": "00000000-0000-4000-9400-000000000013",
+            "number": 41,
+            "title": "Do titles come before or after the story?",
+            "forum_slug": "writing-help",
+            "space": null,
+            "author": {
+                "handle": "saltminer",
+                "display_name": "saltminer",
+                "initials": "S"
+            },
+            "is_mine": true,
+            "is_following": true,
+            "state": "live",
+            "reply_count": 7,
+            "last_post_number": 8,
+            "first_unread_post": null,
+            "lock": null,
+            "can_reply": true
+        },
+        "posts": [
+            {
+                "id": "00000000-0000-4000-9500-000000000001",
+                "number": 1,
+                "author": {
+                    "handle": "saltminer",
+                    "display_name": "saltminer",
+                    "initials": "S"
+                },
+                "is_mine": true,
+                "created_at": "2026-12-01T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "Mine change until the last chapter. When do you pick yours?",
+                "quotes": [],
+                "can_edit": true,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000002",
+                "number": 2,
+                "author": {
+                    "handle": "aurora.v",
+                    "display_name": "aurora.v",
+                    "initials": "A"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-02T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "“He locked the door from the wrong side.” It ends the scene without a tag.",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000003",
+                "number": 3,
+                "author": {
+                    "handle": "teo_ink",
+                    "display_name": "teo_ink",
+                    "initials": "T"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-03T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "“You said Tuesday.” Two words of blame.",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            }
+        ],
+        "has_more": false,
+        "more_for_members": false
+    },
+    "forum_thread {\"after_post\":0,\"thread_number\":41,\"up_to_post\":3}": {
+        "thread": {
+            "id": "00000000-0000-4000-9400-000000000013",
+            "number": 41,
+            "title": "Do titles come before or after the story?",
+            "forum_slug": "writing-help",
+            "space": null,
+            "author": {
+                "handle": "saltminer",
+                "display_name": "saltminer",
+                "initials": "S"
+            },
+            "is_mine": true,
+            "is_following": true,
+            "state": "live",
+            "reply_count": 7,
+            "last_post_number": 8,
+            "first_unread_post": null,
+            "lock": null,
+            "can_reply": true
+        },
+        "posts": [
+            {
+                "id": "00000000-0000-4000-9500-000000000001",
+                "number": 1,
+                "author": {
+                    "handle": "saltminer",
+                    "display_name": "saltminer",
+                    "initials": "S"
+                },
+                "is_mine": true,
+                "created_at": "2026-12-01T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "Mine change until the last chapter. When do you pick yours?",
+                "quotes": [],
+                "can_edit": true,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000002",
+                "number": 2,
+                "author": {
+                    "handle": "aurora.v",
+                    "display_name": "aurora.v",
+                    "initials": "A"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-02T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "“He locked the door from the wrong side.” It ends the scene without a tag.",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000003",
+                "number": 3,
+                "author": {
+                    "handle": "teo_ink",
+                    "display_name": "teo_ink",
+                    "initials": "T"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-03T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "“You said Tuesday.” Two words of blame.",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            }
+        ],
+        "has_more": false,
+        "more_for_members": false
+    },
+    "forum_thread {\"after_post\":0,\"thread_number\":41}": {
+        "thread": {
+            "id": "00000000-0000-4000-9400-000000000013",
+            "number": 41,
+            "title": "Do titles come before or after the story?",
+            "forum_slug": "writing-help",
+            "space": null,
+            "author": {
+                "handle": "saltminer",
+                "display_name": "saltminer",
+                "initials": "S"
+            },
+            "is_mine": true,
+            "is_following": true,
+            "state": "live",
+            "reply_count": 7,
+            "last_post_number": 8,
+            "first_unread_post": null,
+            "lock": null,
+            "can_reply": true
+        },
+        "posts": [
+            {
+                "id": "00000000-0000-4000-9500-000000000001",
+                "number": 1,
+                "author": {
+                    "handle": "saltminer",
+                    "display_name": "saltminer",
+                    "initials": "S"
+                },
+                "is_mine": true,
+                "created_at": "2026-12-01T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "Mine change until the last chapter. When do you pick yours?",
+                "quotes": [],
+                "can_edit": true,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000002",
+                "number": 2,
+                "author": {
+                    "handle": "aurora.v",
+                    "display_name": "aurora.v",
+                    "initials": "A"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-02T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "“He locked the door from the wrong side.” It ends the scene without a tag.",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            },
+            {
+                "id": "00000000-0000-4000-9500-000000000003",
+                "number": 3,
+                "author": {
+                    "handle": "teo_ink",
+                    "display_name": "teo_ink",
+                    "initials": "T"
+                },
+                "is_mine": false,
+                "created_at": "2026-12-03T10:00:00+00:00",
+                "edited_at": null,
+                "state": "live",
+                "body": "“You said Tuesday.” Two words of blame.",
+                "quotes": [],
+                "can_edit": false,
+                "can_delete": false,
+                "is_answer": false,
+                "hidden_by": null,
+                "votes": null
+            }
+        ],
+        "has_more": false,
+        "more_for_members": false
+    },
+    "mark_forum_thread_read {\"thread_number\":41,\"up_to_post\":3}": null,
+    "my_followed_threads {\"how_many\":50}": [
+        {
+            "title": "Is present tense harder to keep up?",
+            "number": 12,
+            "first_unread_post": 11,
+            "new_count": 4,
+            "last_post_at": "2026-12-23T09:00:00+00:00"
+        },
+        {
+            "title": "Swap: first chapters, 2,000 words",
+            "number": 15,
+            "first_unread_post": 3,
+            "new_count": 2,
+            "last_post_at": "2026-12-23T06:00:00+00:00"
+        },
+        {
+            "title": "Jane Eyre, chapters 1 to 10",
+            "number": 14,
+            "first_unread_post": null,
+            "new_count": 0,
+            "last_post_at": "2026-12-22T09:00:00+00:00"
+        },
+        {
+            "title": "Post one line of dialogue from this month",
+            "number": 13,
+            "first_unread_post": null,
+            "new_count": 0,
+            "last_post_at": "2026-12-21T09:00:00+00:00"
+        },
+        {
+            "title": "Do titles come before or after the story?",
+            "number": 41,
+            "first_unread_post": null,
+            "new_count": 0,
+            "last_post_at": "2026-12-19T09:00:00+00:00"
+        },
+        {
+            "title": "A map in the first chapter, or later?",
+            "number": 42,
+            "first_unread_post": null,
+            "new_count": 0,
+            "last_post_at": "2026-12-10T09:00:00+00:00"
+        },
+        {
+            "title": "Names that sound alike",
+            "number": 43,
+            "first_unread_post": null,
+            "new_count": 0,
+            "last_post_at": "2026-11-20T09:00:00+00:00"
+        }
+    ],
+    "record_forum_thread_view {\"thread_number\":41}": true
 }

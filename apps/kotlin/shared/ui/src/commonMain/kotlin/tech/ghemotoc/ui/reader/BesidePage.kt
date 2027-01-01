@@ -94,9 +94,14 @@ internal fun PageWithPanel(beside: BesidePage, page: @Composable () -> Unit) {
     }
 }
 
-/** What this reader can do with the words they select. */
+/** What this reader can do with the words they select. @param onQuote opens the quote card with the words. */
 @Composable
-internal fun passageActions(content: ReaderContent.Chapter, model: ReaderViewModel, notes: NoteActions?): PassageActions {
+internal fun passageActions(
+    content: ReaderContent.Chapter,
+    model: ReaderViewModel,
+    notes: NoteActions?,
+    onQuote: (String) -> Unit,
+): PassageActions {
     val chapter = content.answer
     val copy = rememberCopyText()
     val share = rememberShareText()
@@ -105,6 +110,8 @@ internal fun passageActions(content: ReaderContent.Chapter, model: ReaderViewMod
     LaunchedEffect(model.sharing, content.isMember) { if (content.isMember) model.sharing.ask() }
     return PassageActions(
         note = notes?.open,
+        // The same answer covers both: the writer's switch and the rating.
+        quote = if (maySharePassages) { _, words -> onQuote(words.text.trim()) } else null,
         // A writer's own words aren't copied; a classic belongs to everybody (S1-E4-06, as on the website).
         copy = copy.takeIf { chapter.story.writer.classicAuthor != null },
         share = notes?.takeIf { maySharePassages }?.let {

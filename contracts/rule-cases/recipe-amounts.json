@@ -1,5 +1,5 @@
 {
-  "$comment": "Shared cases for src/lib/recipe-amounts.ts and ingredientAmountText() in src/features/reading/recipe/recipeReading.ts, and their Kotlin port (S1-E16-26): amounts that follow the servings, how an amount and a time are written, and the servings that can be picked.",
+  "$comment": "Shared cases for src/lib/recipe-amounts.ts and ingredientAmountText() in src/features/reading/recipe/recipeReading.ts, and their Kotlin port (S1-E16-26): amounts that follow the servings, how an amount and a time are written, the servings that can be picked, and how a typed amount or time is read (S1-E16-44).",
   "scale": [
     { "quantity": 500, "recipeServes": 4, "chosenServes": 2, "expected": 250 },
     { "quantity": 500, "recipeServes": 4, "chosenServes": 4, "expected": 500 },
@@ -48,5 +48,27 @@
     { "minutes": 0, "days": 0, "hours": 0, "rest": 0 },
     { "minutes": 80, "days": 0, "hours": 1, "rest": 20 },
     { "minutes": 1560, "days": 1, "hours": 2, "rest": 0 }
+  ],
+  "parseQuantity": [
+    { "typed": "2", "expected": 2 },
+    { "typed": "1.5", "expected": 1.5 },
+    { "typed": "1,5", "expected": 1.5 },
+    { "typed": "1/2", "expected": 0.5 },
+    { "typed": "1 1/2", "expected": 1.5 },
+    { "typed": " 300 ", "expected": 300 },
+    { "typed": "", "expected": null },
+    { "typed": "0", "expected": null },
+    { "typed": "1/0", "expected": null },
+    { "typed": "0/4", "expected": null },
+    { "typed": "a pinch", "expected": null },
+    { "typed": "-2", "expected": null },
+    { "typed": "1.", "expected": null }
+  ],
+  "parseMinutes": [
+    { "typed": "30", "expected": 30 },
+    { "typed": " 0 ", "expected": 0 },
+    { "typed": "", "expected": null },
+    { "typed": "1.5", "expected": null },
+    { "typed": "ten", "expected": null }
   ]
 }

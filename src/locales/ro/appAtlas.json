@@ -41,5 +41,9 @@
     "bookRow": "{{number}}. {{title}}",
     "inSeries": "În serie",
     "line": "{{name}}: {{value}}"
+  },
+  "plan": {
+    "title": "Planul capitolului {{number}}",
+    "whatHappens": "Ce se întâmplă"
   }
 }

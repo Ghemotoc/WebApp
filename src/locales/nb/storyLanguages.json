@@ -75,9 +75,9 @@
     "seePage": "Se siden til fortellingen"
   },
   "details": {
-    "heading": "Tittel og beskrivelse",
+    "heading": "Tittel og baksidetekst",
     "title": "Tittel på {{language}}",
-    "blurb": "Beskrivelse på {{language}}",
+    "blurb": "Baksidetekst på {{language}}",
     "save": "Lagre",
     "saving": "Lagrer …",
     "saved": "Lagret.",
