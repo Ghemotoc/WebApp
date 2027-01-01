@@ -7,4 +7,8 @@
     <string name="chapterEndAbout__classic">Clasic</string>
     <!-- %1 = count, %2 = language -->
     <string name="chapterEndAbout__inLanguage">%1$s în %2$s</string>
+    <!-- %1 = number -->
+    <string name="chapterEndAbout__nextBook__start">Începe cartea %1$s</string>
+    <!-- %1 = number, %2 = series -->
+    <string name="chapterEndAbout__nextBook__place">Cartea %1$s din %2$s</string>
 </resources>

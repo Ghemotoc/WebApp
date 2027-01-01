@@ -5,5 +5,9 @@
   },
   "storyPage": "Story page",
   "classic": "Classic",
-  "inLanguage": "{{count}} in {{language}}"
+  "inLanguage": "{{count}} in {{language}}",
+  "nextBook": {
+    "start": "Start book {{number}}",
+    "place": "Book {{number}} of {{series}}"
+  }
 }

@@ -5,5 +5,9 @@
   },
   "storyPage": "Pagina poveștii",
   "classic": "Clasic",
-  "inLanguage": "{{count}} în {{language}}"
+  "inLanguage": "{{count}} în {{language}}",
+  "nextBook": {
+    "start": "Începe cartea {{number}}",
+    "place": "Cartea {{number}} din {{series}}"
+  }
 }
