@@ -18,9 +18,8 @@
  * src/styles/tokens.css, and then the phone's bar colour to match (src/lib/browserBarColour.ts,
  * bundle CALM-1).
  */
-import { z } from 'zod';
-
 import { matchBrowserBarsToPage } from './browserBarColour';
+import { hasFields } from './plainChecks';
 
 /** The year-round themes, in the order Settings › Appearance shows them. */
 export const yearRoundLooks = ['lilac', 'sorbet', 'seaglass', 'pistachio', 'candy', 'tmc'] as const;
@@ -95,15 +94,6 @@ export interface StoredLookChoice {
 }
 
 /**
- * The stored choice's shape; anything else falls back to the defaults. A choice saved before the
- * seasonal themes were removed also holds isSeasonalOn; zod leaves that part out, so the member's
- * theme is kept.
- */
-const storedLookChoiceSchema = z.object({
-  look: z.enum(yearRoundLooks),
-});
-
-/**
  * Reads the choice this device remembers.
  *
  * @returns the stored choice, or Lilac mist when none is stored, it is damaged or storage is
@@ -112,8 +102,10 @@ const storedLookChoiceSchema = z.object({
 export function readStoredLookChoice(): StoredLookChoice {
   try {
     const stored = window.localStorage.getItem(LOOK_CHOICE_STORAGE_KEY);
-    const parsed = storedLookChoiceSchema.safeParse(stored === null ? null : JSON.parse(stored));
-    if (parsed.success) return parsed.data;
+    const choice: unknown = stored === null ? null : JSON.parse(stored);
+    // Only the theme is read: a choice saved before the seasonal themes were removed also holds
+    // isSeasonalOn, and the member's theme is kept without it.
+    if (hasFields(choice) && isYearRoundLook(choice.look)) return { look: choice.look };
   } catch {
     // Blocked storage or a damaged value: start from the defaults.
   }

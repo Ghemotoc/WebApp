@@ -24,7 +24,7 @@ import {
   storyRatings,
   type StoryRating,
   type StoryRatingReason,
-} from '@/schemas/story';
+} from '@/schemas/storyRatings';
 import { everyLanguage } from '@/lib/storyListQuestion';
 
 import {

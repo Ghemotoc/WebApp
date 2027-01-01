@@ -13,8 +13,7 @@
  *
  * Who calls it: components/MoodTagHint.tsx. What it calls: lib/tags.ts (normaliseTag).
  */
-import { MAXIMUM_STORY_MOODS } from '@/schemas/story';
-
+import { MAXIMUM_STORY_MOODS } from './moodChoices';
 import { normaliseTag } from './tags';
 
 /**

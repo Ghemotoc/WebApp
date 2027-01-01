@@ -15,7 +15,6 @@
  */
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import type { ZodType } from 'zod';
 
 import { useVisitorCountry } from '@/features/safety/hooks/useVisitorCountry';
 import { getSupabaseClient, type AppSupabaseClient } from '@/lib/supabase';
@@ -27,6 +26,14 @@ import { useWebsitePlace } from './useWebsitePlace';
 
 /** How long a read stays fresh: a publish shows within a minute (S1-E11-06 criterion 6). */
 const contentFreshMilliseconds = 60 * 1000;
+
+/**
+ * How a kind's content is checked: a zod schema, or a plain check of the same form for the notices
+ * every page reads (lib/readNotice.ts, S1-E1-29).
+ */
+export interface ContentCheck<Content> {
+  safeParse: (content: unknown) => { success: true; data: Content } | { success: false };
+}
 
 /** One live entry with its content parsed. */
 export interface ParsedEntry<Content> extends Omit<LiveEntry, 'content'> {
@@ -40,7 +47,10 @@ export interface ParsedEntry<Content> extends Omit<LiveEntry, 'content'> {
  * @param schema - the kind's schema
  * @returns the entries that fit
  */
-function parseEntries<Content>(entries: unknown, schema: ZodType<Content>): ParsedEntry<Content>[] {
+function parseEntries<Content>(
+  entries: unknown,
+  schema: ContentCheck<Content>,
+): ParsedEntry<Content>[] {
   if (!Array.isArray(entries)) return [];
   const parsed: ParsedEntry<Content>[] = [];
   for (const entry of entries as LiveEntry[]) {
@@ -113,7 +123,7 @@ export function liveContentQuery(question: LiveQuestion, visitor: Visitor) {
  */
 export function useLiveContent<Content>(
   question: LiveQuestion,
-  schema: ZodType<Content>,
+  schema: ContentCheck<Content>,
   options: { enabled?: boolean } = {},
 ) {
   const { visitor, isKnown } = useContentVisitor();
@@ -144,7 +154,7 @@ export function useLiveContent<Content>(
  */
 export function useWebsiteContent<Content>(
   kind: WebsiteContentKind,
-  schema: ZodType<Content>,
+  schema: ContentCheck<Content>,
   options: { enabled?: boolean } = {},
 ) {
   const question: LiveQuestion = {

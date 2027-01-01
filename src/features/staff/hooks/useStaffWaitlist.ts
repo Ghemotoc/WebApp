@@ -2,7 +2,7 @@
  * useStaffWaitlist: Staff › Waitlist's list, filters, paging and the two ways to let people in
  * (bundle WAITLIST-1).
  *
- * Who calls it: StaffWaitlistPage. What it calls: features/waitlist/api/waitlist.ts. After people
+ * Who calls it: StaffWaitlistPage. What it calls: features/waitlist/api/staffWaitlist.ts. After people
  * are let in, the list, the counts and the dashboard's number are read again, and the ticks are
  * cleared, so the page always shows what the database now holds.
  */
@@ -14,11 +14,10 @@ import {
   admitFromWaitlist,
   admitWaitlistWave,
   fetchStaffWaitlist,
-  WaitlistError,
   type StaffWaitlist,
-  type WaitlistFailure,
   type WaitlistFilter,
-} from '@/features/waitlist/api/waitlist';
+} from '@/features/waitlist/api/staffWaitlist';
+import { WaitlistError, type WaitlistFailure } from '@/features/waitlist/api/waitlist';
 
 /** People per page. */
 export const waitlistPageSize = 50;
