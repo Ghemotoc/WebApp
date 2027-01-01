@@ -8,7 +8,7 @@
  * the sheet; so does the top bar's Add a relationship on this page, through ?add=relationship in
  * the address, which the dialog's closing takes away again. The dialog sits outside the folding
  * section, so it opens even while the section is shut.
- * Who uses it: CharacterSheet. What it calls: useRelationshipChangers (relate and unrelate),
+ * Who uses it: CharacterSheet. What it calls: useRelationshipChangers (relate, change and unrelate),
  * useRelationshipWords for the sentences and AddRelationshipDialog.
  */
 import { useSearchParams } from 'react-router';
@@ -66,7 +66,7 @@ export function CharacterRelationshipsSection({
   characterId,
 }: CharacterRelationshipsSectionProps) {
   const { t } = useAtlasTranslation();
-  const { relate, unrelate } = useRelationshipChangers(slug);
+  const { relate, change, unrelate } = useRelationshipChangers(slug);
   const words = useRelationshipWords(cast);
   // Both ways: "Ana is the parent of Vali" shows on Ana's sheet, and on Vali's as "Vali is the
   // child of Ana" (GAPS-3).
@@ -79,8 +79,10 @@ export function CharacterRelationshipsSection({
       {/* Open, with the count at the right of the heading (board E23, NEWLOOK-8a). */}
       <SheetSection title={t('connections.list.sheetHeading')} count={mine.length}>
         <RelationshipList
+          cast={cast}
           relationships={mine}
           words={words}
+          onChange={change}
           onDelete={unrelate}
           viewpointId={characterId}
           showsSeriesLabels={cast.series !== null}

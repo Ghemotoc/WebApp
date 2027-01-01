@@ -13,8 +13,10 @@
  * box explains it under the note and the buttons turn to Save anyway and Go back: it is advice,
  * never a block. In the
  * dialog, Go back closes it (onCancel). A relationship is saved once: a double click saves once,
- * and one that is already there is refused in plain words (GAPS-3 break test, 10 Nov 2026). Who
- * uses it: CharacterRelationshipsSection and ConnectionsPage. What it calls: useRelationshipAdd
+ * and one that is already there is refused in plain words (GAPS-3 break test, 10 Nov 2026).
+ * The same form changes a relationship (S1-E17-41): it opens filled in, the two characters stay,
+ * and the button says Save. Who uses it: AddRelationshipDialog and ChangeRelationshipDialog. What
+ * it calls: RelationshipPickers, useRelationshipAdd
  * (which calls the onAdd prop, useRelationshipChangers' relate), findClash and
  * useRelationshipWords for the warning's sentences.
  */
@@ -23,20 +25,19 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
-import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 
 import type { CharacterRelationship, NewRelationship, StoryCast } from '../api/characters';
 import { toneOf, useRelationshipAdd } from '../hooks/useRelationshipAdd';
 import { useRelationshipWords } from '../hooks/useRelationshipWords';
 import { findClash } from '../lib/relationshipClash';
+import { draftFromRelationship } from '../lib/relationshipDraft';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { CharacterFace } from './CharacterFace';
 import { CousinPickers } from './CousinPickers';
 import { RelationshipClashPanel } from './RelationshipClashPanel';
-import { RelationshipKindPicker } from './RelationshipKindPicker';
 import { RelationshipOwnWords } from './RelationshipOwnWords';
+import { RelationshipPickers } from './RelationshipPickers';
 
 /** What the form needs. */
 export interface AddRelationshipFormProps {
@@ -45,6 +46,8 @@ export interface AddRelationshipFormProps {
   cast: StoryCast;
   /** The sheet's character; left out on the Connections page, where both are picked. */
   fixedFromId?: string;
+  /** The relationship being changed; left out when a new one is added (S1-E17-41). */
+  changing?: CharacterRelationship;
   /** 'row' puts the three pickers side by side from 768 px (board E25); 'stacked' by default. */
   layout?: 'stacked' | 'row';
   /** False once the writer has seen the hint for three visits (story 6.6). */
@@ -80,124 +83,15 @@ function missingPart(draft: NewRelationship): string | null {
   return null;
 }
 
-/** The "Pick a character" option, then every character except the one to leave out. */
-function characterOptions(cast: StoryCast, leaveOutId: string, pickLabel: string) {
-  return [
-    { value: '', label: pickLabel },
-    ...cast.characters
-      .filter((character) => character.id !== leaveOutId)
-      .map((character) => ({ value: character.id, label: character.name })),
-  ];
+/** Which characters the writer picks: both, only the other one on a sheet, or the direction. */
+function picksFor(changing: CharacterRelationship | undefined, fixedFromId: string | undefined) {
+  if (changing !== undefined) return 'direction';
+  return fixedFromId === undefined ? 'both' : 'other';
 }
 
 /** The draft as a relationship, so the warning can put it into words. */
 function asRelationship(draft: NewRelationship): CharacterRelationship {
   return { ...draft, id: '', fromSeries: false };
-}
-
-/** What the pickers need. */
-interface RelationshipPickersProps {
-  idPrefix: string;
-  cast: StoryCast;
-  draft: NewRelationship;
-  /** False on a sheet, where the first character is the sheet's own. */
-  isFromPicked: boolean;
-  layout: 'stacked' | 'row';
-  change: (part: Partial<NewRelationship>) => void;
-}
-
-/** What the fixed first character needs. */
-interface FixedCharacterProps {
-  idPrefix: string;
-  cast: StoryCast;
-  characterId: string;
-}
-
-/**
- * The sheet's own character, read-only: its face and name in a field-like box under the
- * Character label (board E24 draws it this way instead of a drop-down with one choice).
- */
-function FixedCharacter({ idPrefix, cast, characterId }: FixedCharacterProps) {
-  const { t } = useAtlasTranslation();
-  const labelId = `${idPrefix}-from-label`;
-  const character = cast.characters.find((candidate) => candidate.id === characterId) ?? null;
-  const name = character?.name ?? '';
-  return (
-    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-2">
-      <span id={labelId} className="type-body font-semibold text-ink">
-        {t('connections.add.from')}
-      </span>
-      <span className="field-box flex h-12 items-center gap-3 px-4 type-body">
-        <CharacterFace id={characterId} name={name} character={character} />
-        {name}
-      </span>
-    </div>
-  );
-}
-
-/**
- * The first character, the relationship and the other one. In the sheet's dialog (board E24)
- * the sheet's character stands alone, read-only, with Relationship and Other character side by
- * side under it from 640 px; on the Relationships page (board E25) the three pickers stand side
- * by side from 768 px.
- */
-function RelationshipPickers({
-  idPrefix,
-  cast,
-  draft,
-  isFromPicked,
-  layout,
-  change,
-}: RelationshipPickersProps) {
-  const { t } = useAtlasTranslation();
-  const pickLabel = t('connections.add.pickCharacter');
-  const toPicker = (
-    <Select
-      id={`${idPrefix}-to`}
-      label={t('connections.add.to')}
-      isLabelVisible
-      isLabelAbove
-      options={characterOptions(cast, draft.fromId, pickLabel)}
-      value={draft.toId}
-      onChange={(toId) => change({ toId })}
-    />
-  );
-  const kindPicker = (
-    <RelationshipKindPicker idPrefix={idPrefix} kind={draft.kind} change={change} />
-  );
-  // On a sheet the first character is fixed: it shows as read-only text, never as a drop-down.
-  if (!isFromPicked) {
-    return (
-      <>
-        <FixedCharacter idPrefix={idPrefix} cast={cast} characterId={draft.fromId} />
-        <div className="grid items-start gap-x-6 gap-y-4 min-[640px]:grid-cols-2">
-          {kindPicker}
-          {toPicker}
-        </div>
-      </>
-    );
-  }
-  return (
-    <div
-      className={
-        layout === 'row'
-          ? 'grid items-start gap-4 min-[768px]:grid-cols-3'
-          : 'flex flex-col items-start gap-4'
-      }
-    >
-      <Select
-        id={`${idPrefix}-from`}
-        label={t('connections.add.from')}
-        isLabelVisible
-        isLabelAbove
-        options={characterOptions(cast, draft.toId, pickLabel)}
-        value={draft.fromId}
-        onChange={(fromId) => change({ fromId })}
-      />
-      {kindPicker}
-      {toPicker}
-    </div>
-  );
 }
 
 /** What the type's own fields need. */
@@ -243,6 +137,8 @@ interface NoteOrClashProps extends KindDetailsProps {
   clash: CharacterRelationship | null;
   /** True while a save is on its way: Add relationship waits. */
   isBusy: boolean;
+  /** The main button's words: Add relationship, or Save for a change. */
+  saveLabel: string;
   onBack: () => void;
   onSave: () => void;
   /** In the dialog: Go back beside Add relationship closes it. */
@@ -255,7 +151,8 @@ interface NoteOrClashProps extends KindDetailsProps {
  * writer can say there how both are true.
  */
 function NoteOrClash(props: NoteOrClashProps) {
-  const { idPrefix, cast, draft, clash, isBusy, change, onBack, onSave, onCancel } = props;
+  const { idPrefix, cast, draft, clash, isBusy, saveLabel, change, onBack, onSave, onCancel } =
+    props;
   const { t } = useAtlasTranslation();
   const words = useRelationshipWords(cast);
   const note = (
@@ -291,7 +188,7 @@ function NoteOrClash(props: NoteOrClashProps) {
       {/* The main button first, then Go back in the dialog (ButtonRow; design books item 8). */}
       <ButtonRow>
         <Button type="submit" disabled={isBusy}>
-          {t('connections.add.button')}
+          {saveLabel}
         </Button>
         {onCancel !== undefined && (
           <Button type="button" variant="secondary" onClick={onCancel}>
@@ -304,9 +201,16 @@ function NoteOrClash(props: NoteOrClashProps) {
 }
 
 /** The state of one form: the draft, the message, and the clash being shown. */
-function useRelationshipDraft(fixedFromId: string | undefined) {
-  // On a sheet the first character is the sheet's own; after a save the form starts blank.
-  const freshDraft = { ...emptyDraft, fromId: fixedFromId ?? '' };
+function useRelationshipDraft(
+  fixedFromId: string | undefined,
+  changing: CharacterRelationship | undefined,
+) {
+  // A change opens with the relationship as it is. On a sheet the first character is the sheet's
+  // own; after a save the form starts blank.
+  const freshDraft =
+    changing === undefined
+      ? { ...emptyDraft, fromId: fixedFromId ?? '' }
+      : draftFromRelationship(changing);
   const [draft, setDraft] = useState<NewRelationship>(freshDraft);
   const [message, setMessage] = useState<{ tone: 'error' | 'success'; text: string } | null>(null);
   const [clash, setClash] = useState<CharacterRelationship | null>(null);
@@ -332,16 +236,21 @@ export function AddRelationshipForm({
   idPrefix,
   cast,
   fixedFromId,
+  changing,
   layout = 'stacked',
   showsHint = true,
   onAdd,
   onCancel,
 }: AddRelationshipFormProps) {
   const { t } = useAtlasTranslation();
-  const { draft, change, reset, message, setMessage, clash, setClash } =
-    useRelationshipDraft(fixedFromId);
+  const { draft, change, reset, message, setMessage, clash, setClash } = useRelationshipDraft(
+    fixedFromId,
+    changing,
+  );
 
-  const { isBusy, addOnce } = useRelationshipAdd(cast.relationships, onAdd);
+  // The relationship being changed is neither its own double nor its own clash.
+  const others = cast.relationships.filter((one) => one.id !== changing?.id);
+  const { isBusy, addOnce } = useRelationshipAdd(others, onAdd);
   // What every part of the form shares.
   const shared = { idPrefix, cast, draft, change };
 
@@ -360,7 +269,7 @@ export function AddRelationshipForm({
     const missing = missingPart(draft);
     if (missing !== null) return setMessage({ tone: 'error', text: t(missing) });
     // A clash is advice: the warning opens, and Save anyway still saves.
-    const found = findClash(cast.relationships, draft);
+    const found = findClash(others, draft);
     if (found !== null) return setClash(found);
     await save();
   }
@@ -374,12 +283,13 @@ export function AddRelationshipForm({
       }}
     >
       {showsHint && <p className="m-0 type-meta">{t('connections.add.hint')}</p>}
-      <RelationshipPickers {...shared} isFromPicked={fixedFromId === undefined} layout={layout} />
+      <RelationshipPickers {...shared} picks={picksFor(changing, fixedFromId)} layout={layout} />
       <KindDetails {...shared} />
       <NoteOrClash
         {...shared}
         clash={clash}
         isBusy={isBusy}
+        saveLabel={t(changing === undefined ? 'connections.add.button' : 'connections.change.save')}
         onBack={() => setClash(null)}
         onSave={() => void save()}
         onCancel={onCancel}

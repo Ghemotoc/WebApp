@@ -427,6 +427,10 @@
     <string name="atlas__connections__add__firstStandIn">primul personaj</string>
     <string name="atlas__connections__add__secondStandIn">celălalt personaj</string>
     <string name="atlas__connections__add__open">Adaugă o relație</string>
+    <string name="atlas__connections__change__open">Schimbă</string>
+    <string name="atlas__connections__change__heading">Schimbă o relație</string>
+    <string name="atlas__connections__change__save">Salvează</string>
+    <string name="atlas__connections__change__changedUndo">Legătura a fost schimbată.</string>
     <string name="atlas__connections__list__heading">Relații</string>
     <string name="atlas__connections__list__sheetHeading">Relații</string>
     <string name="atlas__connections__list__none">Încă nu ai legături.</string>
