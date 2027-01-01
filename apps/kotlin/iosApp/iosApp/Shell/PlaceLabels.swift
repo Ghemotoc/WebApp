@@ -4,6 +4,7 @@
 // AppIcon for the pictures: Apple's own symbols.
 import SwiftUI
 import SharedUi
+import UIKit
 
 /// One place: its route, the key of its name and its icon.
 struct Place {
@@ -58,16 +59,31 @@ struct PhoneTabLabel: View {
 }
 
 /// A place on an iPad: the icon and the name. The open place has the filled form of the icon, where Apple
-/// has one.
+/// has one, in our raspberry; the closed places stand in ink, white at night (Sasha, 1 Jan 2027).
 struct PadPlaceLabel: View {
     let place: Place
     let isOpen: Bool
+
+    /// Day or night, for the color below.
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         Label {
             Text(LocalizedStringKey(place.titleKey))
         } icon: {
-            AppIcon.image(place.icon).symbolVariant(isOpen ? .fill : .none)
+            // Apple's menu paints each icon in the app's color; only the palette keeps a color of our own
+            // (tried on iOS 27.3).
+            AppIcon.image(place.icon)
+                .symbolVariant(isOpen ? .fill : .none)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(iconColor, iconColor)
         }
+    }
+
+    /// The icon's color, worked out for day or night here: the menu keeps the day's color of a named one.
+    private var iconColor: Color {
+        let traits = UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light)
+        let color = UIColor(named: isOpen ? "AccentColor" : "ghemotoc.heading", in: nil, compatibleWith: traits)
+        return Color(uiColor: color?.resolvedColor(with: traits) ?? .label)
     }
 }
