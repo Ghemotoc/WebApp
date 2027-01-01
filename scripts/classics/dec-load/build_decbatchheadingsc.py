@@ -41,10 +41,17 @@ def arthur(row):
     return ch[:1] + [{"title": "Prologue", "body": text}] + ch[1:], tok(text)
 
 
+def plain(s):
+    import unicodedata
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).replace("\u02bd", " ")
+    return tok(re.sub(r"\\?[\(\[]\d+\\?[\)\]]", " ", s))
+
+
 def faxian(row):
     built, _ = pg_text.book(WORK, [2124], "en")
-    notes, last = {}, None
+    notes, last, xl = {}, None, None
     for t, b in built:
+        if t.startswith("CHAPTER XL."): xl = b
         m = re.match(r"CHAPTER ([IVXL]+)\.", t)
         if m: last = m.group(1)
         elif t.strip().upper() == "NOTES" and last:
@@ -53,6 +60,14 @@ def faxian(row):
             if "\n\nCHAPTER XL. " in b: b = b.split("\n\nCHAPTER XL. ", 1)[0]; notes[last] = b; last = "XL"; continue
             notes[last] = b; last = None
     ch = [dict(c) for c in row["chapters"]]
+    # CHAPTER XL of the old row came from the second catalogue number (64535), joined at the build of 16 Dec: its
+    # text goes back to 2124's, like the other 39 chapters. The two differ only in spelling (accents, the Chinese
+    # aspirate mark and the note marks), which is checked here.
+    assert ch[-1]["title"].startswith("CHAPTER XL.") and xl
+    old_xl = ch[-1]["body"]
+    assert "\n\n### NOTES\n\n" not in old_xl
+    assert plain(old_xl) == plain(xl), "CHAPTER XL differs in more than spelling"
+    ch[-1]["body"] = xl
     added = []
     for c in ch:
         num = re.match(r"CHAPTER ([IVXL]+)\.", c["title"]).group(1)
@@ -76,6 +91,8 @@ def main():
         a = [w for c in old["chapters"] for w in tok(c["title"]) + tok(c["body"])]
         b = [w for c in new for w in tok(c["title"]) + tok(c["body"])]
         from collections import Counter
+        if rid == FAXIAN:  # chapter XL swapped for its 2124 text above, checked there: compare the rest
+            a = [w for c in old["chapters"][:-1] for w in tok(c["title"]) + tok(c["body"])] + tok(old["chapters"][-1]["title"]) + tok(new[-1]["body"].split("\n\n### NOTES\n\n")[0])
         assert Counter(b) - Counter(a) == Counter(added) + (Counter(["prologue"]) if rid == ARTHUR else Counter()), rid
         assert not (Counter(a) - Counter(b)), rid  # nothing of the row is lost
         for c in new: assert c["title"] == c["title"].strip() and len(c["title"]) <= 200 and c["body"].strip() and len(c["body"]) <= 100000, (rid, c["title"])

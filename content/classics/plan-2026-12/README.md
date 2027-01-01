@@ -93,7 +93,8 @@ and TAGS2.
   catalogue file: The Story of King Arthur and his Knights gets its Prologue back between the Preface and PART I
   (it stood after the list of illustrations, which the builder dropped whole), and A Record of Buddhistic Kingdoms
   gets Legge's NOTES block back under each of the 20 chapters that lost it (the translator's own notes of this
-  translation). Built by `build_decbatchheadingsc.py`, which checks that no word of the old row goes or moves.
+  translation); its CHAPTER XL, which came from a second edition joined at the build of 16 December, takes
+  the text of its own catalogue file. Built by `build_decbatchheadingsc.py`, which checks that no word of the old row goes or moves.
 - The builder (`pg_text.py`, tests in `test_pg_text.py`): a contents or illustrations section ends at its first
   paragraph of running text; Prologue and Epilogue are headings; a chapter heading in capitals may run over
   several lines; titles keep up to 200 signs.
