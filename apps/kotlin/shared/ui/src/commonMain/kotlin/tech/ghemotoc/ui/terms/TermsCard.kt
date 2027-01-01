@@ -37,7 +37,6 @@ import tech.ghemotoc.ui.resources.legal__update__body
 import tech.ghemotoc.ui.resources.legal__update__failed
 import tech.ghemotoc.ui.resources.legal__update__read
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -45,7 +44,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 @Composable
 internal fun TermsCard(updates: List<LegalUpdate>, onAccepted: () -> Unit) {
     val colors = GhemotocTokens.colors
-    ContentCard(color = colors.cardYellow, gap = GhemotocSpace.small) {
+    ContentCard {
         Text(
             termsTitle(updates),
             Modifier.fillMaxWidth().semantics { heading() },

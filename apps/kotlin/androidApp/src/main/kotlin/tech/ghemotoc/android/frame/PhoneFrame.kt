@@ -19,7 +19,7 @@
  *   - A foldable phone held half open like a book shows a list and its open page side by side (BookPosture.kt).
  *   - The app draws behind the status and navigation bars; the bar and every screen keep their
  *     content inside the safe area (camera cut-out included), never under it (Robert, 16 Dec 2026).
- *   - The status bar and the button bar are the lilac bar color on every screen (SystemBarBackdrop);
+ *   - The status bar and the button bar have the page's color on every screen (SystemBarBackdrop);
  *     the reader has its own paper there.
  */
 package tech.ghemotoc.android.frame
@@ -37,9 +37,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
@@ -101,7 +101,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
 
     // Step 3: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
-    // the system bars themselves in the lilac bar color (APPS-ANDROID-3).
+    // the system bars themselves in the page's color (APPS-ANDROID-3).
     SystemBarBackdrop(clockStrip) {
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,

@@ -128,14 +128,14 @@ private fun RequestsLine(count: Int) = ListRow(
     after = { if (!hasLargeText()) ForwardArrow() },
 )
 
-/** A row as wide as the list; the open one is pink and says that it is selected. */
+/** A row as wide as the list; the open one has the color of a box and says that it is selected. */
 @Composable
 private fun RowBeside(isOpen: Boolean, hasLine: Boolean, onTap: () -> Unit, row: @Composable () -> Unit) = Box(
     Modifier
         .padding(horizontal = GhemotocSpace.small)
         .fillMaxWidth()
         .clip(RoundedCornerShape(GhemotocRadii.field))
-        .background(if (isOpen) GhemotocTokens.colors.cardPink else Color.Transparent)
+        .background(if (isOpen) GhemotocTokens.colors.surfaceBox else Color.Transparent)
         .selectable(selected = isOpen, onClick = onTap)
         .padding(horizontal = GhemotocSpace.medium),
 ) {

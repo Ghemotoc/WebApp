@@ -11,13 +11,14 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.ShortNavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -35,8 +37,7 @@ import tech.ghemotoc.ui.theme.sharedTextSize
 
 /**
  * The Material 3 bottom bar with one item per tab, in its short form: 64 high (S1-E16-19). Each item has a written label, which TalkBack
- * reads with its "selected" state. The open tab's label takes the page's text colour: Material's
- * own choice, the violet of a selected chip at night, is too dark to read on the bar.
+ * reads with its "selected" state. The open tab is raspberry, icon and label, on a soft chip.
  *
  * The bar keeps its items clear of the system navigation bar and of the camera cut-out: turned
  * sideways, a phone's cut-out sits at the left or right edge, where Material's default insets
@@ -60,20 +61,31 @@ internal fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLeve
 /** The bar's items, each with the same share of the width. @param nameSize the size of the four names. */
 @Composable
 private fun TabBar(openTab: TopLevelDestination?, nameSize: TextUnit, onTabTapped: (TopLevelDestination) -> Unit) {
-    ShortNavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
+    val edges = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+    ShortNavigationBar(Modifier.lineOnTop(), containerColor = GhemotocTokens.colors.paper, windowInsets = edges) {
         TopLevelDestination.entries.forEach { destination ->
             ShortNavigationBarItem(
                 selected = destination == openTab,
                 onClick = { onTabTapped(destination) },
-                icon = { TabIcon(destination) },
+                icon = { TabIcon(destination, isOpen = destination == openTab) },
                 label = { TabName(destination, nameSize) },
                 colors = ShortNavigationBarItemDefaults.colors(
-                    selectedIconColor = openTabIcon(),
-                    selectedTextColorTopIconPosition = MaterialTheme.colorScheme.onSurface,
+                    selectedIconColor = GhemotocTokens.colors.link,
+                    selectedTextColorTopIconPosition = GhemotocTokens.colors.link,
                     selectedIndicatorColor = openTabMark(),
                 ),
             )
         }
+    }
+}
+
+/** The fine line that parts the white bar from the white page. */
+@Composable
+private fun Modifier.lineOnTop(): Modifier {
+    val color = GhemotocTokens.colors.border
+    return drawWithContent {
+        drawContent()
+        drawRect(color, size = Size(size.width, GhemotocFixed.line.toPx()))
     }
 }
 
@@ -104,18 +116,11 @@ private fun TabName(destination: TopLevelDestination, size: TextUnit) =
     Text(tabLabel(destination), fontSize = size, style = GhemotocText.tabName, maxLines = 1, overflow = TextOverflow.Ellipsis)
 
 /**
- * The colour behind the open tab's icon: pink by day, violet at night (the boards' tab bar).
- * Material's own choice is the lilac of the bar itself, which marks nothing.
+ * The soft chip behind the open tab's icon: the box color by day, a lighter grey at night
+ * (S1-E16-51; Robert, 1 Jan 2027: "Option 1, calm").
  */
 @Composable
-internal fun openTabMark(): Color {
+private fun openTabMark(): Color {
     val colors = GhemotocTokens.colors
-    return if (colors === GhemotocNightColors) colors.chipOn else colors.cardPink
-}
-
-/** The open tab's icon, readable on [openTabMark]. */
-@Composable
-internal fun openTabIcon(): Color {
-    val colors = GhemotocTokens.colors
-    return if (colors === GhemotocNightColors) colors.chipOnText else colors.heading
+    return if (colors === GhemotocNightColors) colors.surfaceBoxInner else colors.surfaceBox
 }

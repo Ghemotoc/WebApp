@@ -1,5 +1,5 @@
 /**
- * Line icons that only the apps draw (S1-E16-33, S1-E16-43).
+ * Icons that only the apps draw (S1-E16-33, S1-E16-43, S1-E16-51).
  *
  * Why a file of its own: whatever stands in ActionIcon.tsx travels with the website's pages, and the
  * chapter reader has a script budget (e2e/reader-performance.spec.ts). No page imports this file, so
@@ -40,6 +40,65 @@ export const drawings = {
       <path d="M7 10h10" />
       <path d="M4 14h16" />
       <path d="M7 18h10" />
+    </>
+  ),
+  // The open place in a phone's tabs and a tablet's menu (S1-E16-51, Robert, 1 Jan 2027): the same
+  // shapes as the line icons, filled. The line on the book stays open, so it still reads as a book.
+  homeFilled: (
+    <>
+      <g fill="currentColor" stroke="none">
+        <path d="M4 11 12 4l8 7h-2v9H6v-9z" />
+      </g>
+      <path d="M4 11 12 4l8 7" />
+      <path d="M6 10v10h12V10" />
+    </>
+  ),
+  libraryFilled: (
+    <>
+      <g fill="currentColor" stroke="none">
+        <path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 6.2v1.6h7V6.2z" />
+      </g>
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2" />
+    </>
+  ),
+  writeFilled: (
+    <>
+      <g fill="currentColor" stroke="none">
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+      </g>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+    </>
+  ),
+  personFilled: (
+    <>
+      <g fill="currentColor" stroke="none">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21a8 8 0 0 1 16 0z" />
+      </g>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0z" />
+    </>
+  ),
+  messagesFilled: (
+    <>
+      <g fill="currentColor" stroke="none">
+        <path d="M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z" />
+      </g>
+      <path d="M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z" />
+      <path d="M18 9h1a2 2 0 0 1 2 2v10l-3-3h-6a2 2 0 0 1-2-2v-1" />
+    </>
+  ),
+  peopleFilled: (
+    <>
+      <g fill="currentColor" stroke="none">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0z" />
+      </g>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0z" />
+      <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
+      <path d="M18 14a6.5 6.5 0 0 1 3.5 6" />
     </>
   ),
 } as const;

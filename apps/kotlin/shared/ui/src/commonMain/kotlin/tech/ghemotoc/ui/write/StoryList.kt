@@ -44,7 +44,6 @@ import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The newest draft with the page's main button. */
 @Composable
@@ -55,7 +54,7 @@ internal fun LastDraftCard(story: MyStory, chapter: MyChapter) {
         stringResource(Res.string.appWrite__keepWriting),
         stringResource(Res.string.appWrite__keepWritingLabel, story.title),
     ) { navigator.open(AppRoute.ChapterEditor(chapter.code)) }
-    ActionCard(story.title, facts, action, GhemotocTokens.colors.cardSky)
+    ActionCard(story.title, facts, action)
 }
 
 /** A line for each story. */

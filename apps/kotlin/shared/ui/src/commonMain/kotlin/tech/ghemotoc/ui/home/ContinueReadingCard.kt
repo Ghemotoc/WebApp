@@ -16,7 +16,6 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__continue__button
 import tech.ghemotoc.ui.resources.library__continue__buttonLabel
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
  * The card.
@@ -34,5 +33,5 @@ fun ContinueReadingCard(reading: ContinueReadingAnswer, onContinue: (storySlug: 
     ) { onContinue(story.slug, target.chapterCode) }
     // "Chapter 14 · 2 min left", as in the bar and the menu's box; a named part goes by its name.
     val facts = placeFacts(story, target, rememberMinutes(reading))
-    ActionCard(story.title, metaLine(*facts.toTypedArray()), action, GhemotocTokens.colors.cardPink, story.languageCode)
+    ActionCard(story.title, metaLine(*facts.toTypedArray()), action, story.languageCode)
 }

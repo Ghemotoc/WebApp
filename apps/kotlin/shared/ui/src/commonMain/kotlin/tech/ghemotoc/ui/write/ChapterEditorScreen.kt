@@ -357,14 +357,14 @@ internal fun EditorMenu(lines: List<EditorMenuLine>) {
     }
 }
 
-/** Why the text isn't in the account, in a yellow card over the title; read out when it appears. */
+/** Why the text isn't in the account, in a box over the title; read out when it appears. */
 @Composable
 private fun SaveNote(state: SaveState, onCompare: () -> Unit) {
     val words = saveNote(state) ?: return
     val colors = GhemotocTokens.colors
     Column(
         Modifier.fillMaxWidth()
-            .background(colors.cardYellow, RoundedCornerShape(GhemotocRadii.card))
+            .background(colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card))
             .padding(horizontal = GhemotocSpace.cardInside, vertical = GhemotocSpace.medium),
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
         horizontalAlignment = Alignment.CenterHorizontally,

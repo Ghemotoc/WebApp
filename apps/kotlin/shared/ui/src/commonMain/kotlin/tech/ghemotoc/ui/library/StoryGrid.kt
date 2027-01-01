@@ -98,7 +98,7 @@ private fun GridCover(
             maxWidth,
             spokenName = spokenCover(story),
         )
-        DropdownMenu(isMenuOpen, onDismissRequest = { isMenuOpen = false }) {
+        DropdownMenu(isMenuOpen, onDismissRequest = { isMenuOpen = false }, containerColor = GhemotocTokens.colors.paper) {
             choices.forEach { choice ->
                 MenuRow(choice, close = { isMenuOpen = false })
             }

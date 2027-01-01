@@ -16,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -44,14 +43,14 @@ private const val TITLE_LINES = 2
  * @param languageCode the language [title] is in, or null for the app's own.
  */
 @Composable
-fun ActionCard(title: String, facts: String, action: CardAction, color: Color, languageCode: String? = null) {
+fun ActionCard(title: String, facts: String, action: CardAction, languageCode: String? = null) {
     // The tap listener outlives a refresh, so it always does what the newest card says.
     val currentAction by rememberUpdatedState(action)
     // A tap anywhere on the card counts too. Screen readers meet the button alone, so they don't
     // hear the same action twice.
     val card = Modifier.pointerInput(Unit) { detectTapGestures { currentAction.run() } }
     val isLarge = hasLargeText()
-    ContentCard(card, color, gap = GhemotocSpace.medium) {
+    ContentCard(card, gap = GhemotocSpace.medium) {
         if (isLarge) {
             CardWords(title, facts, languageCode, isLarge)
             CardButton(action)

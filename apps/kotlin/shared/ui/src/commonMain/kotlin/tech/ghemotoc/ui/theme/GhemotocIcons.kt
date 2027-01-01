@@ -300,6 +300,14 @@ object GhemotocIcons {
         ))
     }
 
+    val HomeFilled: ImageVector by lazy {
+        lineIcon("homeFilled", listOf(
+            Dot("M4 11 12 4l8 7h-2v9H6v-9z"),
+            Line("M4 11 12 4l8 7"),
+            Line("M6 10v10h12V10"),
+        ))
+    }
+
     val IndentLine: ImageVector by lazy {
         lineIcon("indentLine", listOf(
             Line("M10 6h10"),
@@ -321,6 +329,13 @@ object GhemotocIcons {
         lineIcon("library", listOf(
             Line("M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"),
             Line("M8 7h7"),
+        ))
+    }
+
+    val LibraryFilled: ImageVector by lazy {
+        lineIcon("libraryFilled", listOf(
+            Dot("M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 6.2v1.6h7V6.2z"),
+            Line("M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"),
         ))
     }
 
@@ -362,6 +377,14 @@ object GhemotocIcons {
 
     val Messages: ImageVector by lazy {
         lineIcon("messages", listOf(
+            Line("M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z"),
+            Line("M18 9h1a2 2 0 0 1 2 2v10l-3-3h-6a2 2 0 0 1-2-2v-1"),
+        ))
+    }
+
+    val MessagesFilled: ImageVector by lazy {
+        lineIcon("messagesFilled", listOf(
+            Dot("M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z"),
             Line("M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z"),
             Line("M18 9h1a2 2 0 0 1 2 2v10l-3-3h-6a2 2 0 0 1-2-2v-1"),
         ))
@@ -542,10 +565,30 @@ object GhemotocIcons {
         ))
     }
 
+    val PeopleFilled: ImageVector by lazy {
+        lineIcon("peopleFilled", listOf(
+            Dot("M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"),
+            Dot("M2.5 20a6.5 6.5 0 0 1 13 0z"),
+            Line("M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"),
+            Line("M2.5 20a6.5 6.5 0 0 1 13 0z"),
+            Line("M16 4.6a3.5 3.5 0 0 1 0 6.8"),
+            Line("M18 14a6.5 6.5 0 0 1 3.5 6"),
+        ))
+    }
+
     val Person: ImageVector by lazy {
         lineIcon("person", listOf(
             Line("M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"),
             Line("M4 21a8 8 0 0 1 16 0"),
+        ))
+    }
+
+    val PersonFilled: ImageVector by lazy {
+        lineIcon("personFilled", listOf(
+            Dot("M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"),
+            Dot("M4 21a8 8 0 0 1 16 0z"),
+            Line("M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"),
+            Line("M4 21a8 8 0 0 1 16 0z"),
         ))
     }
 
@@ -813,6 +856,14 @@ object GhemotocIcons {
 
     val Write: ImageVector by lazy {
         lineIcon("write", listOf(
+            Line("M12 20h9"),
+            Line("M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"),
+        ))
+    }
+
+    val WriteFilled: ImageVector by lazy {
+        lineIcon("writeFilled", listOf(
+            Dot("M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"),
             Line("M12 20h9"),
             Line("M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"),
         ))

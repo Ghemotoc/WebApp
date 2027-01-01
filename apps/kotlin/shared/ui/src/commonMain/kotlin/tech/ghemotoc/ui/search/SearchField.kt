@@ -1,12 +1,11 @@
 /*
- * The search field on the lilac bar, with its Search button (APPS-HUB-5; S1-E5-28; boards A07 and
+ * The search field in the quiet bar, with its Search button (APPS-HUB-5; S1-E5-28; boards A07 and
  * A08).
  * Who calls it: SearchScreen, and the searches of the forums and spaces.
  * What it calls next: LocalAppNavigator for Back; whatever the screen passes for the rest.
  */
 package tech.ghemotoc.ui.search
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +32,7 @@ import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.IconButtonBox
 import tech.ghemotoc.ui.components.ProblemLine
-import tech.ghemotoc.ui.components.plainBarColour
+import tech.ghemotoc.ui.components.plainBar
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.navigation.LocalIsMenuPage
@@ -76,7 +75,7 @@ internal fun SearchBar(
     Box(
         Modifier
             .fillMaxWidth()
-            .background(plainBarColour())
+            .plainBar()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.medium),
         contentAlignment = Alignment.TopCenter,

@@ -52,14 +52,14 @@ fun tabLabelResource(destination: TopLevelDestination): StringResource = when (d
 fun tabLabel(destination: TopLevelDestination): String = stringResource(tabLabelResource(destination))
 
 /**
- * The tab's line icon. Decorative: the label beside it names the tab for TalkBack.
+ * The tab's icon: filled while the tab is open. Decorative: the label beside it names the tab for TalkBack.
  *
  * @param destination the tab.
  */
 @Composable
-fun TabIcon(destination: TopLevelDestination) {
+fun TabIcon(destination: TopLevelDestination, isOpen: Boolean) {
     // contentDescription is null on purpose: TalkBack reads the label, not the picture.
-    Icon(imageVector = tabIconVector(destination), contentDescription = null)
+    Icon(if (isOpen) filledTabIcon(destination) else tabIconVector(destination), contentDescription = null)
 }
 
 /**
@@ -75,6 +75,14 @@ fun tabIconVector(destination: TopLevelDestination): ImageVector = when (destina
     TopLevelDestination.Profile -> GhemotocIcons.Profile
 }
 
+/** The same drawing, filled: the mark of the open tab beside its color (S1-E16-51). */
+private fun filledTabIcon(destination: TopLevelDestination): ImageVector = when (destination) {
+    TopLevelDestination.Home -> GhemotocIcons.HomeFilled
+    TopLevelDestination.Library -> GhemotocIcons.LibraryFilled
+    TopLevelDestination.Write -> GhemotocIcons.WriteFilled
+    TopLevelDestination.Profile -> GhemotocIcons.PersonFilled
+}
+
 /** The name of a page in a tablet's menu; the four tabs have the same one as in the bar. */
 @Composable
 fun menuPageName(page: MenuPage): String = when (page) {
@@ -84,10 +92,14 @@ fun menuPageName(page: MenuPage): String = when (page) {
     else -> tabLabel(checkNotNull(page.tab))
 }
 
-/** The line icon of a page in a tablet's menu. */
-fun menuPageIcon(page: MenuPage): ImageVector = when (page) {
+/**
+ * The icon of a page in a tablet's menu; the four tabs have the same one as in the bar.
+ *
+ * @param isOpen the page is open, so its icon is filled. A magnifying glass has nothing to fill.
+ */
+fun menuPageIcon(page: MenuPage, isOpen: Boolean): ImageVector = when (page) {
     MenuPage.Search -> GhemotocIcons.Search
-    MenuPage.Inbox -> GhemotocIcons.Messages
-    MenuPage.Together -> GhemotocIcons.People
-    else -> tabIconVector(checkNotNull(page.tab))
+    MenuPage.Inbox -> if (isOpen) GhemotocIcons.MessagesFilled else GhemotocIcons.Messages
+    MenuPage.Together -> if (isOpen) GhemotocIcons.PeopleFilled else GhemotocIcons.People
+    else -> checkNotNull(page.tab).let { if (isOpen) filledTabIcon(it) else tabIconVector(it) }
 }

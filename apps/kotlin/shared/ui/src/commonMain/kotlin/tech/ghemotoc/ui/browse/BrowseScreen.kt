@@ -45,7 +45,6 @@ import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps Browse while a story is open on top. */
 class BrowseViewModel(backend: GhemotocBackend, language: String) : ViewModel() {
@@ -104,7 +103,6 @@ private fun FeaturedCard(story: StoryCardAnswer) {
             stringResource(Res.string.appSearch__read),
             stringResource(Res.string.appSearch__readStory, story.title),
         ) { navigator.open(AppRoute.Story(story.slug)) },
-        color = GhemotocTokens.colors.cardSky,
         languageCode = story.languageCode,
     )
 }

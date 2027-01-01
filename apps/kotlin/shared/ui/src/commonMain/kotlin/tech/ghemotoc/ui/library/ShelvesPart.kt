@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -67,7 +66,7 @@ internal fun LazyListScope.shelvesPart(shelves: List<ShelfAnswer>, actions: Libr
         PageSection(top = GhemotocSpace.small) { MetaText(shelvesLine(shelves)) }
     }
     itemsIndexed(shelves, key = { _, shelf -> shelf.id }) { index, shelf ->
-        PageSection(top = if (index == 0) GhemotocSpace.small else GhemotocSpace.wide) { ShelfBand(shelf, bandColor(index), actions.open) }
+        PageSection(top = if (index == 0) GhemotocSpace.small else GhemotocSpace.wide) { ShelfBand(shelf, actions.open) }
     }
 }
 
@@ -90,17 +89,9 @@ private fun NoShelves(onMake: () -> Unit) {
     }
 }
 
-/** Lilac, sky and yellow in turn, as on the board. */
-@Composable
-private fun bandColor(index: Int): Color {
-    val colors = GhemotocTokens.colors
-    val bands = listOf(colors.cardLilac, colors.cardSky, colors.cardYellow)
-    return bands[index % bands.size]
-}
-
 /** One shelf: its name, which opens it, and its latest covers on a band. */
 @Composable
-private fun ShelfBand(shelf: ShelfAnswer, color: Color, open: (AppRoute) -> Unit) {
+private fun ShelfBand(shelf: ShelfAnswer, open: (AppRoute) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         Row(
             Modifier
@@ -121,7 +112,7 @@ private fun ShelfBand(shelf: ShelfAnswer, color: Color, open: (AppRoute) -> Unit
             }
             ForwardArrow()
         }
-        if (shelf.covers.isEmpty()) EmptyBand(color) else CoverBand(shelf.covers, color, open)
+        if (shelf.covers.isEmpty()) EmptyBand() else CoverBand(shelf.covers, open)
     }
 }
 
@@ -134,11 +125,11 @@ internal fun shelfFacts(shelf: ShelfAnswer): String = metaLine(
 
 /** The covers, scrolling sideways inside the band. */
 @Composable
-private fun CoverBand(stories: List<StoryCardAnswer>, color: Color, open: (AppRoute) -> Unit) {
+private fun CoverBand(stories: List<StoryCardAnswer>, open: (AppRoute) -> Unit) {
     // Chosen together, so two neighbours never share a pattern.
     val covers = remember(stories) { coversForRow(stories.map { it.coverSource }) }
     LazyRow(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocRadii.card)).background(color),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocRadii.card)).background(GhemotocTokens.colors.surfaceBox),
         contentPadding = PaddingValues(GhemotocSpace.medium),
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.shelfBandCovers),
     ) {
@@ -162,12 +153,12 @@ internal fun spokenCover(story: StoryCardAnswer): String = "${story.title}, ${st
 
 /** The band of a shelf with nothing on it. */
 @Composable
-private fun EmptyBand(color: Color) {
+private fun EmptyBand() {
     Text(
         stringResource(Res.string.library__lists__page__emptyTitle),
         Modifier
             .fillMaxWidth()
-            .background(color, RoundedCornerShape(GhemotocRadii.card))
+            .background(GhemotocTokens.colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card))
             .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.section),
         style = GhemotocText.body,
         color = GhemotocTokens.colors.onCard,

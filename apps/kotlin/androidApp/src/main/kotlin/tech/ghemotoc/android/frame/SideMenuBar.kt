@@ -9,8 +9,8 @@
  */
 package tech.ghemotoc.android.frame
 
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,11 +29,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -59,6 +60,7 @@ import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__closeMenu
 import tech.ghemotoc.ui.resources.appHome__openMenu
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -148,12 +150,13 @@ private fun ProductName(modifier: Modifier) {
 /** A page in the open menu: its icon, its name and, for the Inbox, how much is new. */
 @Composable
 private fun OpenMenuRow(page: MenuPage, isOpenPage: Boolean, inboxCount: Int, onTap: () -> Unit) {
-    val ink = if (isOpenPage) openTabIcon() else GhemotocTokens.colors.heading
+    val colors = GhemotocTokens.colors
+    val shape = RoundedCornerShape(GhemotocRadii.nav)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(GhemotocRadii.nav))
-            .background(if (isOpenPage) openTabMark() else Color.Transparent)
+            .clip(shape)
+            .openPlace(isOpenPage, shape)
             .selectable(isOpenPage, role = Role.Tab, onClick = onTap)
             .menuRowName(page, inboxCount)
             .heightIn(min = GhemotocSize.touch)
@@ -161,13 +164,13 @@ private fun OpenMenuRow(page: MenuPage, isOpenPage: Boolean, inboxCount: Int, on
         Arrangement.spacedBy(GhemotocSpace.medium),
         Alignment.CenterVertically,
     ) {
-        Icon(menuPageIcon(page), contentDescription = null, Modifier.size(GhemotocSize.icon), tint = ink)
+        MenuIcon(page, isOpenPage)
         val style = GhemotocText.menuRow
         Text(
             menuPageName(page),
             Modifier.weight(1f),
             style = if (isOpenPage) style.copy(fontWeight = FontWeight.SemiBold) else style,
-            color = ink,
+            color = colors.heading,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -202,11 +205,10 @@ private fun NarrowMenuRow(page: MenuPage, isOpenPage: Boolean, inboxCount: Int, 
         Box(
             Modifier
                 .size(GhemotocSize.menuMarkWidth, GhemotocSize.menuMark)
-                .background(if (isOpenPage) openTabMark() else Color.Transparent, CircleShape),
+                .openPlace(isOpenPage, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            val ink = if (isOpenPage) openTabIcon() else colors.heading
-            Icon(menuPageIcon(page), contentDescription = null, Modifier.size(GhemotocSize.icon), tint = ink)
+            MenuIcon(page, isOpenPage)
             if (page == MenuPage.Inbox) InboxBadge(inboxCount, Modifier.align(Alignment.TopEnd))
         }
         Text(
@@ -218,6 +220,21 @@ private fun NarrowMenuRow(page: MenuPage, isOpenPage: Boolean, inboxCount: Int, 
             overflow = TextOverflow.Ellipsis,
         )
     }
+}
+
+/** The chip of the open page: white with a fine line, so that it shows on the menu (S1-E16-51). */
+@Composable
+private fun Modifier.openPlace(isOpenPage: Boolean, shape: Shape): Modifier {
+    if (!isOpenPage) return this
+    val colors = GhemotocTokens.colors
+    return background(colors.surfaceBoxInner, shape).border(GhemotocFixed.line, colors.panelBorder, shape)
+}
+
+/** The page's icon: filled and raspberry while it is open. The name beside it says which page it is. */
+@Composable
+private fun MenuIcon(page: MenuPage, isOpenPage: Boolean) {
+    val colors = GhemotocTokens.colors
+    Icon(menuPageIcon(page, isOpenPage), contentDescription = null, Modifier.size(GhemotocSize.icon), tint = if (isOpenPage) colors.link else colors.heading)
 }
 
 /** What a screen reader says: the name, and for the Inbox how much is new. */

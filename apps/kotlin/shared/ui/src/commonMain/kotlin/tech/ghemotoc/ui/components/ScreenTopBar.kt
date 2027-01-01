@@ -34,6 +34,7 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalAppleBar
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.navigation.LocalIsMenuPage
+import tech.ghemotoc.ui.navigation.TakesClockStrip
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.appStory__moreOptions
@@ -51,8 +52,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param title the screen's name, or null when the page below starts with it.
  * @param subtitle a small line under the title, such as the story it belongs to.
  * @param titleLanguage the language [title] is in, or null for the app's own.
- * @param background the bar's colour; the lilac of the status bar (white beside a side menu) unless the
- *   page has its own.
+ * @param background a page's own color for its bar; null for the quiet bar most pages have.
  * @param titleStyle how the title is set; a chapter's name is in the letters of the buttons (board B05).
  * @param onBack goes back one step inside the screen; null for leaving the screen.
  * @param buttons icon buttons at the end of the bar.
@@ -62,7 +62,7 @@ fun ScreenTopBar(
     title: String? = null,
     subtitle: String? = null,
     titleLanguage: String? = null,
-    background: Color = plainBarColour(),
+    background: Color? = null,
     titleStyle: TextStyle = if (subtitle == null) GhemotocText.titleBar else GhemotocText.titleBarWithLine,
     onBack: (() -> Unit)? = null,
     buttons: @Composable RowScope.() -> Unit = {},
@@ -77,7 +77,7 @@ fun ScreenTopBar(
     val drawsBack = LocalDrawsBackButton.current && !LocalIsMenuPage.current
     val bar = Modifier
         .fillMaxWidth()
-        .background(background)
+        .then(if (background == null) Modifier.plainBar() else Modifier.background(background))
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
     // Two times its size would cut nearly every name after a word or two, and a button in words
     // such as Publish would be taller than the bar.
@@ -89,6 +89,18 @@ fun ScreenTopBar(
     }, end = end) {
         if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleStyle.inLanguage(titleLanguage)) }
     }
+}
+
+/**
+ * The bar on a page whose colored head begins at the top of the screen: a story, a writer, a series.
+ * On an Android phone the clock stands on the same color (boards B01 and G01). Beside a menu the clock
+ * is over the menu too, and on iPhone Apple draws that part.
+ */
+@Composable
+internal fun BandTopBar(color: Color, buttons: @Composable RowScope.() -> Unit) {
+    if (LocalDrawsBackButton.current && !hasSideMenu(windowSize())) TakesClockStrip(color, reachesTheFoot = false)
+    StatusBarStrip(color)
+    ScreenTopBar(background = color, buttons = buttons)
 }
 
 /** Android's Back; on iPhone Apple's bar has it. */

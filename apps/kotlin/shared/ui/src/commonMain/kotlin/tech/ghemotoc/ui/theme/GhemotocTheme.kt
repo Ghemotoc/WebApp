@@ -41,8 +41,8 @@ object GhemotocTokens {
  * - secondary: a selected chip or pressed quiet button (--chip-on).
  * - tertiary: links (--link).
  * - background and surface: the page (--paper) with the body text (--ink).
- * - surface containers: the Isabelline boxes (--surface-box), and the matte lilac bars
- *   (--nav-glass) for the navigation bar, which Material draws with surfaceContainer.
+ * - surface containers: the Isabelline boxes (--surface-box); surfaceContainer, which Material takes
+ *   for bars and menus, is the page (S1-E16-51).
  * - outline: the control edge; outlineVariant: dividers.
  * - error: the destructive colour, with the error notice colours as its container.
  * - inverse: the footer band (Revolver by day).
@@ -74,7 +74,7 @@ fun ghemotocColorScheme(colors: GhemotocColors, night: Boolean): ColorScheme {
         onSurfaceVariant = colors.meta,
         surfaceContainerLowest = colors.paper,
         surfaceContainerLow = colors.surfaceBox,
-        surfaceContainer = colors.navGlass,
+        surfaceContainer = colors.paper,
         surfaceContainerHigh = colors.surfaceBox,
         surfaceContainerHighest = colors.surfaceBox,
         outline = colors.controlBorder,

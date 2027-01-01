@@ -7,6 +7,7 @@
 package tech.ghemotoc.ui.continuing
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,6 +42,7 @@ import tech.ghemotoc.ui.resources.hub__hub__continue__continueLabel
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -73,10 +75,13 @@ fun ContinueBox(reading: ContinueReadingAnswer, navigator: AppNavigator, modifie
     val target = continueTarget(reading.place)
     val facts = placeFacts(story, target, rememberMinutes(reading))
     val spokenName = "${stringResource(Res.string.hub__hub__continue__continueLabel, story.title)}, ${metaLine(*facts.toTypedArray())}"
+    val shape = RoundedCornerShape(GhemotocRadii.field)
     Row(
         modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(GhemotocRadii.field))
-            .background(GhemotocTokens.colors.cardPink)
+            .clip(shape)
+            // White on the menu's panel: the box color would hardly show there (S1-E16-51).
+            .background(GhemotocTokens.colors.surfaceBoxInner)
+            .border(GhemotocFixed.line, GhemotocTokens.colors.panelBorder, shape)
             .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode)) }
             .semantics { contentDescription = spokenName }
             .padding(GhemotocSpace.medium),
