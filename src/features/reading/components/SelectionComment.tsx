@@ -251,7 +251,9 @@ export function SelectionComment() {
     // On the body, so the foot of the window is the bar's place whatever holds the text.
     return createPortal(
       <div className="tmc-select-bar" role="region" aria-label={t('reader.partComments.barLabel')}>
-        <span className="tmc-select-bar__words">“{quoteForReading(quote.text)}”</span>
+        <span dir="auto" className="tmc-select-bar__words">
+          “{quoteForReading(quote.text)}”
+        </span>
         <CommentButton
           words={chosen.words}
           className="tmc-select-bar__button"

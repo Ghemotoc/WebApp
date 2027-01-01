@@ -86,6 +86,24 @@ describe('the names for characters, before they are loaded', () => {
       'line 3: EXAMPLESON was taken out',
     ],
     [
+      'a removed name with a space that would hide it from the loader',
+      'removed-last-names.csv',
+      'name\nExampleson \n',
+      'removed-last-names.csv, line 2: write one name',
+    ],
+    [
+      'two removed names in one line',
+      'removed-last-names.csv',
+      'name\nExampleson,Samplesen\n',
+      'removed-last-names.csv, line 2: write one name',
+    ],
+    [
+      'a removed name that is there twice',
+      'removed-last-names.csv',
+      'name\nExampleson\nexampleson\n',
+      'line 3: exampleson is in the list twice',
+    ],
+    [
       'a list of last names that was cut off',
       'last-names.csv',
       'name,languages,never_random\nPopescu,Romanian,\n',
@@ -152,6 +170,20 @@ describe('the names for characters, before they are loaded', () => {
     expect(answer.status).toBe(1);
     expect(answer.stderr).toContain(message);
     expect(answer.stderr).toContain('Nothing was loaded.');
+  });
+});
+
+describe('the loader', () => {
+  const loader = readFileSync(join(process.cwd(), 'scripts/names/load-names.sql'), 'utf8');
+
+  it('takes out the removed last names, never a first name, and then writes the pages again', () => {
+    const removes = loader.match(/delete from public\.character_names as known[^;]*;/g) ?? [];
+    expect(removes).toHaveLength(1);
+    expect(removes[0]).toContain("known.kind = 'last'");
+    expect(removes[0]).toContain('using loaded_removed');
+    expect(loader.indexOf('select public.refresh_character_names()')).toBeGreaterThan(
+      loader.indexOf(removes[0] ?? 'nothing'),
+    );
   });
 });
 

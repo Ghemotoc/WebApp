@@ -51,7 +51,9 @@ function MessageBlockItem({ message }: { message: TicketMessageItem }) {
         <span className="font-semibold text-ink-heading">{message.author}</span> ·{' '}
         <time dateTime={message.at}>{dayAndTime(message.at, i18n.language)}</time>
       </p>
-      <p className="m-0 type-body break-words whitespace-pre-line text-ink">{message.body}</p>
+      <p className="member-words m-0 type-body break-words whitespace-pre-line text-ink">
+        {message.body}
+      </p>
     </li>
   );
 }

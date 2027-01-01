@@ -101,6 +101,17 @@ describe('reading an OpenDocument file', () => {
     );
   });
 
+  it('keeps the line that LibreOffice makes from --- as a scene break', async () => {
+    const styles =
+      '<style:style style:name="P1" style:family="paragraph" style:parent-style-name="Standard">' +
+      '<style:paragraph-properties fo:padding="0.05cm" fo:border-left="none" fo:border-right="none" fo:border-top="none" fo:border-bottom="0.5pt solid #000000"/>' +
+      '</style:style>';
+    const body = line('It rained.', 'P1') + line('It stopped.');
+    expect(await htmlOf(await odtFile(body, styles), '.odt')).toBe(
+      '<p>It rained.</p><p>* * *</p><p>It stopped.</p>',
+    );
+  });
+
   it('leaves out deleted words, hidden words, comments, pictures and the contents list', async () => {
     const styles =
       '<style:style style:name="H" style:family="text"><style:text-properties text:display="none"/></style:style>';

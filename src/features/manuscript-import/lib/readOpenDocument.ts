@@ -178,6 +178,7 @@ class OpenDocumentReader {
       headingLevel: isHeading ? level : 0,
       isQuote: style.isQuote,
       isSceneBreak: style.isDrawnLine,
+      borders: style.borders,
       list: isHeading ? null : this.placeInList(),
     });
   }

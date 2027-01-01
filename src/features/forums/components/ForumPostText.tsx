@@ -16,14 +16,26 @@ import { safeMarkdownElements } from '@/components/ui/safeMarkdownElements';
 
 /** How each element looks; links are SafeMarkdown's own (SafeLink: safe only, never followed). */
 const components: Components = {
-  p: ({ children }) => <p className="m-0 mt-3 first:mt-0">{children}</p>,
+  p: ({ children, dir }) => (
+    <p dir={dir} className="m-0 mt-3 first:mt-0">
+      {children}
+    </p>
+  ),
   blockquote: ({ children }) => (
     <blockquote className="m-0 mt-3 rounded-card bg-panel px-4 py-3 text-ink-muted first:mt-0">
       {children}
     </blockquote>
   ),
-  ul: ({ children }) => <ul className="m-0 mt-3 list-disc pl-6 first:mt-0">{children}</ul>,
-  ol: ({ children }) => <ol className="m-0 mt-3 list-decimal pl-6 first:mt-0">{children}</ol>,
+  ul: ({ children, dir }) => (
+    <ul dir={dir} className="m-0 mt-3 list-disc ps-6 first:mt-0">
+      {children}
+    </ul>
+  ),
+  ol: ({ children, dir }) => (
+    <ol dir={dir} className="m-0 mt-3 list-decimal ps-6 first:mt-0">
+      {children}
+    </ol>
+  ),
 };
 
 /**
@@ -34,7 +46,7 @@ const components: Components = {
  */
 export function ForumPostText({ text }: { text: string }) {
   return (
-    <div className="type-long break-words text-ink">
+    <div className="member-words type-long break-words text-ink">
       <SafeMarkdown text={text} elements={safeMarkdownElements.forumPost} components={components} />
     </div>
   );

@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} sur {{total}} · {{heading}}"
+    "stepOf": "{{number}} sur {{total}} · {{heading}}",
+    "chapter": "chap. {{chapter}}",
+    "note": "note {{number}}",
+    "showAnswers": "Voir les réponses",
+    "slip": "Erreur",
+    "checklist": "Liste à cocher",
+    "ticksNotSaved": "Les coches ne sont pas enregistrées. Elles disparaissent quand la page se recharge.",
+    "rules": "Règles",
+    "seeSample": "Voir comment j’ai fait"
   }
 }

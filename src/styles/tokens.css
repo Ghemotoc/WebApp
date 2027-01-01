@@ -118,6 +118,16 @@
      the hero is as dark as the panel, so the row takes the lighter card color there. */
   --row-current: var(--hero);
   --hero-line: #e6dcef;
+  /* The card that a guide's scene stands on (S1-E11-126): paper by day, a dark gray at night. */
+  --guide-paper: #fffdf8;
+  /* A marked phrase in a guide's scene (S1-E11-126; handoff "New writing guide page"): the yellow
+     card color by day, a gray that shows on the dark card at night. */
+  --guide-mark: var(--card-yellow);
+  /* The point that stands out in the exercise's line in time, on its dark band: yellow by day, the
+     light raspberry at night. */
+  --guide-band-point: #ffe98a;
+  /* The circle behind a note's number, with white on it, the same by day and at night. */
+  --guide-number: #ca064b;
   /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
   --bug-tab-ink: #5b2a6e;
   --nav-glass: #f6f1fb;
@@ -448,6 +458,10 @@
   --hero: #141416;
   --row-current: #232327;
   --hero-line: #2a2a2f;
+  --guide-paper: #1c1c20;
+  --guide-mark: #4a4a52;
+  --guide-band-point: #ff6b9a;
+  --guide-number: #ca064b;
   --bug-tab-ink: #d9b8e6;
   /* The box edge: a solid grey line (NIGHT-2). */
   --glass-border: #2a2a2f;
@@ -1126,6 +1140,9 @@
 [data-contrast='more'][data-theme='light'] {
   /* The footer band in high contrast: plain black with white words (NEWLOOK-2). */
   --footer-band: #000000;
+  /* A guide's numbers, a deeper raspberry, and its marked phrases, still yellow (S1-E11-126). */
+  --guide-number: #9c0239;
+  --guide-mark: #ffe98a;
   /* Home's coloured cards in high contrast: plain white with black words (NEWLOOK-3). */
   --card-sky: #ffffff;
   --card-yellow: #ffffff;
@@ -1294,6 +1311,9 @@
 [data-contrast='more'][data-theme='night'] {
   /* The footer band in high contrast: plain black with white words (NEWLOOK-2). */
   --footer-band: #000000;
+  /* A guide's numbers, a deeper raspberry, and its marked phrases, gray as at night (S1-E11-126). */
+  --guide-number: #9c0239;
+  --guide-mark: #4a4a52;
   /* Home's coloured cards in high contrast at night: black with white words (NEWLOOK-3). */
   --card-sky: #000000;
   --card-yellow: #000000;
@@ -1628,6 +1648,10 @@
   --color-hero: var(--hero);
   --color-row-current: var(--row-current);
   --color-hero-line: var(--hero-line);
+  --color-guide-paper: var(--guide-paper);
+  --color-guide-mark: var(--guide-mark);
+  --color-guide-band-point: var(--guide-band-point);
+  --color-guide-number: var(--guide-number);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
   --color-ink: var(--ink);

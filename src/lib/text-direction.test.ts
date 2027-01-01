@@ -4,7 +4,13 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { languageAttributes, textDirectionOf } from './text-direction';
+import { createI18n } from './i18n';
+import {
+  keptApart,
+  languageAttributes,
+  textDirectionFromLetters,
+  textDirectionOf,
+} from './text-direction';
 
 describe('textDirectionOf', () => {
   it('Hebrew, Yiddish, Arabic, Farsi and Dari run right to left', () => {
@@ -46,5 +52,26 @@ describe('languageAttributes', () => {
 
   it('no language sets neither', () => {
     expect(languageAttributes(null)).toEqual({ lang: undefined, dir: undefined });
+  });
+});
+
+describe('words without a language', () => {
+  it.each([
+    ['שלום לכולם.', 'rtl'],
+    ['“قرأت الفصل الأول', 'rtl'],
+    ['12. שלום', 'rtl'],
+    ['Hello שלום', 'ltr'],
+    ['春眠不覚暁', 'ltr'],
+    ['', 'ltr'],
+  ])('the first letter of %s decides its direction', (text, direction) => {
+    expect(textDirectionFromLetters(text)).toBe(direction);
+  });
+
+  it('a name in Arabic is kept apart in a sentence and a Latin name stays as it was', () => {
+    expect(keptApart('ليلى')).toBe('\u2068ليلى\u2069');
+    expect(keptApart('Ana & Co')).toBe('Ana & Co');
+    // The translations use it for every word they are filled in with.
+    const { interpolation } = createI18n('en').options;
+    expect(interpolation?.escape).toBe(keptApart);
   });
 });

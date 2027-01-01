@@ -14,7 +14,8 @@ import { useFirstReadingTranslation } from '../registerFirstReadingTranslations'
 import { DeleteAnswer } from './DeleteAnswer';
 
 /** The words of a question or an answer: plain text, with its line breaks, never a link. */
-export const plainWordsClasses = 'm-0 type-body wrap-anywhere whitespace-pre-line text-ink';
+export const plainWordsClasses =
+  'member-words m-0 type-body wrap-anywhere whitespace-pre-line text-ink';
 
 /**
  * Renders the answers.

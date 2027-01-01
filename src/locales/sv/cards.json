@@ -1,0 +1,8 @@
+{
+  "loading": "Laddar …",
+  "failed": {
+    "title": "Det gick inte att ladda den här delen",
+    "sentence": "Kontrollera anslutningen och försök igen.",
+    "tryAgain": "Försök igen"
+  }
+}

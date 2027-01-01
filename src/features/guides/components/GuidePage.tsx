@@ -37,6 +37,7 @@ import { GuideJoinBand } from './GuideJoinBand';
 import { GuideMissing } from './GuideMissing';
 import { GuideReading } from './GuideReading';
 import { GuidesBreadcrumb } from './GuidesBreadcrumb';
+import { GuideTopPicture } from './GuideTopPicture';
 import { GuideTryIt } from './GuideTryIt';
 import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
@@ -74,7 +75,8 @@ function NextGuides({ guides, state }: { guides: GuideCardEntry[]; state: Guides
 }
 
 /**
- * The title block: breadcrumb, h1, answer line and byline, across the page.
+ * The title block: breadcrumb, h1, answer line and byline, with the guide's picture beside them from
+ * 1200 px (S1-E11-126). Without a picture the words have the full width.
  *
  * @param props.guide - the live guide
  * @param props.state - the live areas and authors
@@ -88,15 +90,21 @@ function GuideHeader({ guide, state }: { guide: GuideEntry; state: GuidesState }
   const author = state.authors.find((candidate) => candidate.entryKey === content.author);
   const answer = withBrand(content.subtitle.trim() || content.summary);
   return (
-    <header {...languageAttributes(guide.languageCode)} className="flex flex-col gap-4">
-      <GuidesBreadcrumb
-        steps={[{ label: withBrand(area?.content.title ?? ''), to: guideAreaPath(content.area) }]}
-      />
-      <h1 className="m-0 type-title wrap-anywhere text-ink-heading min-[600px]:type-display min-[1200px]:type-display-2">
-        {title}
-      </h1>
-      <p className="m-0 type-lead text-ink">{answer}</p>
-      <GuideByline author={author} updatedOn={guide.showFrom} minutes={content.minutes} />
+    <header
+      {...languageAttributes(guide.languageCode)}
+      className="flex flex-col gap-8 min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:justify-between min-[1200px]:gap-20"
+    >
+      <div className="flex min-w-0 flex-col gap-4">
+        <GuidesBreadcrumb
+          steps={[{ label: withBrand(area?.content.title ?? ''), to: guideAreaPath(content.area) }]}
+        />
+        <h1 className="m-0 type-title wrap-anywhere text-ink-heading min-[600px]:type-display min-[1200px]:type-display-2">
+          {title}
+        </h1>
+        <p className="m-0 type-lead text-ink">{answer}</p>
+        <GuideByline author={author} updatedOn={guide.showFrom} minutes={content.minutes} />
+      </div>
+      <GuideTopPicture content={content} language={guide.languageCode} />
     </header>
   );
 }

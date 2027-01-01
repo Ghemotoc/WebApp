@@ -55,6 +55,8 @@ interface NameCardProps {
 function NameOnCard({ card, language }: { card: NameCardData; language: NameLanguage | null }) {
   const originOf = useNameOrigin();
   const kind = useNamesKind();
+  // A large name's tails ("у", "g") hang below its line, so the line right under it keeps more room.
+  const hasLineUnderName = card.is_uncertain || card.meaning !== null;
   return (
     <div className="relative flex flex-col pt-12 transition-opacity duration-150 motion-reduce:transition-none sm:pt-18 starting:opacity-0">
       {/* bdi: a name that runs from right to left still stands at the card's left edge. */}
@@ -63,7 +65,7 @@ function NameOnCard({ card, language }: { card: NameCardData; language: NameLang
       </p>
       <NameMeaning name={card} className="mt-3 type-lead text-ink-heading" />
       {/* On a language's own page a name is that language's, also when others use it too. */}
-      <p className="m-0 mt-3 type-meta text-ink-muted">
+      <p className={cn('m-0 type-meta text-ink-muted', hasLineUnderName ? 'mt-3' : 'mt-6')}>
         {(language === null ? undefined : oneNameIn(language, kind)) ?? originOf(card)}
       </p>
     </div>

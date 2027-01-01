@@ -58,6 +58,13 @@ describe('the line between scenes that Word makes from ---', () => {
     expect(wordsOf(body, styles)).toEqual(['The book', 'Chapter 1']);
   });
 
+  it('is left to the other reader in the line style of LibreOffice, so it counts once', () => {
+    const styles =
+      '<w:styles><w:style w:type="paragraph" w:styleId="HorizontalLine"><w:name w:val="Horizontal Line"/></w:style></w:styles>';
+    const body = paragraph('One') + paragraph('', LINE, 'HorizontalLine') + paragraph('Two');
+    expect(wordsOf(body, styles)).toEqual(['One', '', 'Two']);
+  });
+
   it('is no scene break when the paragraph has a box or a line on both sides', () => {
     expect(wordsOf(paragraph('A letter', LINE_ABOVE + LINE))).toEqual(['A letter']);
     expect(wordsOf(paragraph('A note', '<w:left w:val="single"/>'))).toEqual(['A note']);

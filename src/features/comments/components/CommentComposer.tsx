@@ -437,6 +437,7 @@ export function CommentComposer(props: CommentComposerProps) {
     >
       <ComposerLabel composerProps={props} fieldId={fieldId} limit={limit} />
       <textarea
+        dir="auto"
         id={fieldId}
         ref={textBoxRef}
         rows={isCompact ? 2 : 3}

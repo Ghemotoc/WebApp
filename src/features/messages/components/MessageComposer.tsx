@@ -134,6 +134,7 @@ export function MessageComposer({
           {t('chat.composerLabel', { name: otherName })}
         </label>
         <textarea
+          dir="auto"
           id="message-body"
           ref={boxRef}
           rows={1}

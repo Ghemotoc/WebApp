@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} von {{total}} · {{heading}}"
+    "stepOf": "{{number}} von {{total}} · {{heading}}",
+    "chapter": "Kap. {{chapter}}",
+    "note": "Anmerkung {{number}}",
+    "showAnswers": "Antworten zeigen",
+    "slip": "Fehler",
+    "checklist": "Checkliste",
+    "ticksNotSaved": "Die Häkchen werden nicht gespeichert. Sie verschwinden, wenn die Seite neu lädt.",
+    "rules": "Regeln",
+    "seeSample": "So habe ich es gemacht"
   }
 }

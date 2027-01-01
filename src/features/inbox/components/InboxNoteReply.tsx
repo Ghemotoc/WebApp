@@ -54,6 +54,7 @@ export function InboxNoteReply({ target, name }: { target: NoteReplyTarget; name
         {t('note.replyLabel', { name })}
       </label>
       <textarea
+        dir="auto"
         id={boxId}
         rows={3}
         value={body}

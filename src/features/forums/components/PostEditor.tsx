@@ -78,6 +78,7 @@ export function PostEditor({ id, label, value, onChange, problem, hint = '' }: P
       >
         <PostFormatToolbar controls={id} onFormat={formatting.format} />
         <textarea
+          dir="auto"
           ref={box}
           id={id}
           value={value}

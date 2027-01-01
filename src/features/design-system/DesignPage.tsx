@@ -24,6 +24,7 @@ import { PillSection } from './components/PillSection';
 import { ReportSection } from './components/ReportSection';
 import { ShelfSection } from './components/ShelfSection';
 import { ShellSection } from './components/ShellSection';
+import { ThreeCardsSection } from './components/ThreeCardsSection';
 import { TypeSection } from './components/TypeSection';
 import { registerDesignTranslations } from './registerDesignTranslations';
 
@@ -55,6 +56,8 @@ export function DesignPage() {
       <FormSection />
       <PillSection />
       <CardSection />
+      {/* The three kinds of card and their states (S1-E20-08a). */}
+      <ThreeCardsSection />
       <ShelfSection />
       <CalmSection />
       <NoticeSection />

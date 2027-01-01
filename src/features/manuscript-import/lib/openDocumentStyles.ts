@@ -3,8 +3,10 @@
  *
  * OpenDocument never writes "bold" in the text itself. It names a style, and the style, or the one
  * it is based on, says bold, italic or hidden.
- * Who calls it: readOpenDocument.ts. What it calls: xmlPieces.ts.
+ * Who calls it: readOpenDocument.ts. What it calls: xmlPieces.ts and, for
+ * the borders, paragraphBorders.ts.
  */
+import { BORDER_SIDES, noBorders, TITLE_NAME, type ParagraphBorders } from './paragraphBorders';
 import { attributeOf, xmlPieces } from './xmlPieces';
 
 /** What a style says; null when it says nothing, so the style it is based on decides. */
@@ -20,6 +22,8 @@ interface WrittenStyle extends StyleLook {
   basedOn: string;
   /** Its name for people, such as "Heading 1". */
   shownName: string;
+  /** The borders it names; a side it leaves out is decided by the style it is based on. */
+  borders: Partial<ParagraphBorders>;
 }
 
 /** What the reader asks about a style. */
@@ -27,6 +31,8 @@ export interface OpenStyle extends StyleLook {
   isQuote: boolean;
   /** An empty paragraph with this style is a line across the page. */
   isDrawnLine: boolean;
+  /** The borders of a paragraph; none for a title, whose line is decoration. */
+  borders: ParagraphBorders;
 }
 
 /** The names of quote styles in LibreOffice, Google Docs and Word. */
@@ -55,6 +61,31 @@ function lookOf(attributes: string): StyleLook {
   };
 }
 
+/** The borders that a style names itself: one for all sides, or one for a side. */
+function bordersOf(attributes: string): Partial<ParagraphBorders> {
+  const everySide = attributeOf(attributes, 'fo:border');
+  return Object.fromEntries(
+    BORDER_SIDES.map((side) => [side, attributeOf(attributes, `fo:border-${side}`) || everySide])
+      .filter(([, look]) => look !== '')
+      .map(([side, look]) => [side, /^(?:none|hidden)$/.test(look ?? '') ? '' : look]),
+  );
+}
+
+/** Adds to a style what its properties say about the letters or the paragraph. */
+function addProperties(style: WrittenStyle, name: string, attributes: string) {
+  if (name === 'style:text-properties') Object.assign(style, lookOf(attributes));
+  else style.borders = bordersOf(attributes);
+}
+
+/** Adds what the next style up says; the nearest word counts, so what is known stays. */
+function addFrom(answer: OpenStyle, style: WrittenStyle) {
+  answer.isBold ??= style.isBold;
+  answer.isItalic ??= style.isItalic;
+  answer.isHidden ??= style.isHidden;
+  answer.isQuote ||= QUOTE_NAMES.test(style.shownName);
+  answer.isDrawnLine ||= style.shownName === LINE_NAME;
+}
+
 /** Every style of a file, with the look it ends up with. */
 export class OpenDocumentStyles {
   private readonly styles = new Map<string, WrittenStyle>();
@@ -76,8 +107,8 @@ export class OpenDocumentStyles {
       // The text starts here, and it defines no styles.
       if (name === 'office:body') return;
       if (name === 'style:style') style = this.addStyle(attributes);
-      else if (name === 'style:text-properties' && style !== null) {
-        Object.assign(style, lookOf(attributes));
+      else if (/^style:(?:text|paragraph)-properties$/.test(name)) {
+        if (style !== null) addProperties(style, name, attributes);
       } else if (name === 'text:list-style') {
         listName = attributeOf(attributes, 'style:name');
         // A list's own letters (the font of its bullets) say nothing about the style before it.
@@ -100,7 +131,7 @@ export class OpenDocumentStyles {
     const name = attributeOf(attributes, 'style:name');
     const shownName = attributeOf(attributes, 'style:display-name') || shownNameOf(name);
     const basedOn = attributeOf(attributes, 'style:parent-style-name');
-    const style = { ...silentLook, name, shownName, basedOn };
+    const style = { ...silentLook, name, shownName, basedOn, borders: {} };
     this.styles.set(`${attributeOf(attributes, 'style:family')} ${name}`, style);
     return style;
   }
@@ -129,20 +160,27 @@ export class OpenDocumentStyles {
     const key = `${family} ${name}`;
     const known = this.answers.get(key);
     if (known !== undefined) return known;
-    const answer: OpenStyle = { ...silentLook, isQuote: false, isDrawnLine: false };
+    const answer: OpenStyle = {
+      ...silentLook,
+      isQuote: false,
+      isDrawnLine: false,
+      borders: noBorders,
+    };
+    let borders: Partial<ParagraphBorders> = {};
+    let isTitle = false;
     // Go up from style to style; the nearest word counts. A broken file can lead in a circle.
     const passed = new Set<string>();
     for (let next = key; !passed.has(next);) {
       passed.add(next);
       const style = this.styles.get(next);
       if (style === undefined) break;
-      answer.isBold ??= style.isBold;
-      answer.isItalic ??= style.isItalic;
-      answer.isHidden ??= style.isHidden;
-      answer.isQuote ||= QUOTE_NAMES.test(style.shownName);
-      answer.isDrawnLine ||= style.shownName === LINE_NAME;
+      addFrom(answer, style);
+      isTitle ||= TITLE_NAME.test(style.shownName);
+      borders = { ...style.borders, ...borders };
       next = `${family} ${style.basedOn}`;
     }
+    // LibreOffice's line style draws its line with a border, which would count twice.
+    if (!isTitle && !answer.isDrawnLine) answer.borders = { ...noBorders, ...borders };
     this.answers.set(key, answer);
     return answer;
   }

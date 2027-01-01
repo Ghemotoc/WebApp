@@ -161,7 +161,8 @@ export function Shelf({
   // Show the first 20; the rest are reached through the View more card and the View link.
   const visibleItems = items.slice(0, MAXIMUM_SHELF_ITEMS);
   const listSize = totalCount ?? items.length;
-  const hasMore = listSize > MAXIMUM_SHELF_ITEMS && seeAllHref !== undefined;
+  // A short list has more too when the page left some of it out (S1-E20-05: a book shows once).
+  const hasMore = listSize > visibleItems.length && seeAllHref !== undefined;
 
   return (
     <section id={anchorId} aria-labelledby={headingId} className="scroll-mt-6">

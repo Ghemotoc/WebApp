@@ -12,13 +12,18 @@
 import type { Components } from 'react-markdown';
 
 import { SafeMarkdown } from '@/components/ui/SafeMarkdown';
+import { cn } from '@/lib/utils';
 
 /** The only Markdown drawn: paragraphs, line breaks, bold and italic. */
 const elements = ['p', 'br', 'strong', 'em'];
 
 /** Paragraphs without the browser's own margins, a small gap between two. */
 const components: Components = {
-  p: ({ children }) => <p className="m-0 mt-2 first:mt-0">{children}</p>,
+  p: ({ children, dir }) => (
+    <p dir={dir} className="m-0 mt-2 first:mt-0">
+      {children}
+    </p>
+  ),
 };
 
 /**
@@ -30,7 +35,7 @@ const components: Components = {
  */
 export function HomeCommentWords({ text, className }: { text: string; className: string }) {
   return (
-    <blockquote className={className}>
+    <blockquote className={cn('member-words', className)}>
       <SafeMarkdown text={text} elements={elements} components={components} />
     </blockquote>
   );

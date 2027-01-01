@@ -80,7 +80,7 @@ function CopyHeader({ item, copy, unit }: Omit<SharedChapterReadingProps, 'state
         <cite {...languageAttributes(copy.languageCode)} className="not-italic">
           {item.storyTitle}
         </cite>{' '}
-        {t('reader.by')} {item.writer.displayName}
+        {t('reader.by')} <bdi>{item.writer.displayName}</bdi>
       </p>
     </header>
   );

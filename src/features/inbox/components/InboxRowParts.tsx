@@ -34,7 +34,9 @@ export function RowFirstLine(props: {
   return (
     <span className="type-body">
       {props.isUnread && <b className="text-ink-heading">{t('row.new')} </b>}
-      <b className="text-ink-heading">{props.name}</b>{' '}
+      <b className="text-ink-heading">
+        <bdi>{props.name}</bdi>
+      </b>{' '}
       <span className="type-meta">
         <time dateTime={props.at}>{meta}</time>
       </span>
@@ -49,5 +51,5 @@ export function RowFirstLine(props: {
  * @returns the line
  */
 export function RowTextLine({ text }: { text: string }) {
-  return <span className="block truncate type-body text-ink">{text}</span>;
+  return <span className="member-words block truncate type-body text-ink">{text}</span>;
 }

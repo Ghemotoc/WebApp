@@ -109,7 +109,8 @@ test.describe('admin shell (S1-E11-01)', () => {
       'Logs',
       'Audit log',
     ]);
-    await expect(ownerPage.getByText('@owner')).toBeVisible();
+    // In the top bar: the list of opened pictures on this page can name the same person.
+    await expect(ownerPage.getByRole('banner').getByText('@owner')).toBeVisible();
     await expect(ownerPage.getByText('Owner', { exact: true })).toBeVisible();
 
     const adminPage = await openAs(browser, 'admin', '/staff');

@@ -41,7 +41,7 @@ export interface TeamMessagePanelProps {
  */
 function MessageWords({ words }: { words: string }) {
   return (
-    <p className="m-0 type-long wrap-anywhere whitespace-pre-line text-ink">
+    <p className="member-words m-0 type-long wrap-anywhere whitespace-pre-line text-ink">
       {splitLinks(words).map((part) =>
         part.isLink ? (
           <a

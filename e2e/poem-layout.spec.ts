@@ -40,7 +40,9 @@ const personaIds: Partial<Record<SignInPersonaName, string>> = {
 
 /** Removes this spec's chapter and puts the personas' language back. */
 function cleanUp() {
-  runSql(`delete from public.chapters where code = '${code}';`);
+  runSql(`delete from public.chapters where code = '${code}';
+    update public.stories set first_published_at = null, last_chapter_published_at = null
+    where id = '${storyId}';`);
   const ids = Object.values(personaIds).map((id) => `'${id}'`);
   runSql(`update public.profiles set locale = 'ro' where id in (${ids.join(', ')});`);
 }

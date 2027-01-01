@@ -128,7 +128,7 @@ function MessageItem({ message, otherName }: { message: ChatMessage; otherName: 
     <li className={`flex flex-col ${sideStyle}`}>
       <div className={`flex w-full items-center gap-1 ${rowStyle}`}>
         <p
-          className={`m-0 max-w-[78%] rounded-card px-4 py-3 type-body break-words whitespace-pre-line text-ink ${bubbleStyle}`}
+          className={`member-words m-0 max-w-[78%] rounded-card px-4 py-3 type-body break-words whitespace-pre-line text-ink ${bubbleStyle}`}
         >
           {message.body === null ? (
             <em>{t('chat.removed')}</em>
@@ -139,7 +139,7 @@ function MessageItem({ message, otherName }: { message: ChatMessage; otherName: 
         {canReport && <MessageMenu message={message} otherName={otherName} />}
       </div>
       <p className="m-0 type-meta">
-        {message.fromMe ? t('chat.you') : otherName} · {time}
+        <bdi>{message.fromMe ? t('chat.you') : otherName}</bdi> · {time}
       </p>
     </li>
   );

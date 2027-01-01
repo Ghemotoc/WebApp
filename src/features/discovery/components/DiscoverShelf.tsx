@@ -8,6 +8,8 @@
  * An empty list draws nothing, so Discover never shows an empty row; while it loads, nothing
  * either, so the page doesn't jump. A public row with fewer than five stories in any language draws
  * nothing too (S1-E5-24; lib/shelfMinimum.ts), unless it holds controls the reader needs.
+ * On Read and Home a row leaves out the books that the rows above it show, and waits for those rows
+ * before it draws (S1-E20-05; hooks/useBooksOnce.ts). "View more" and its number count every book.
  * Who uses it: DiscoverPage, PopularShelf and the website's HomeShelves. What it calls:
  * useStoryShelf → browse_stories() and readCardLines.
  */
@@ -15,14 +17,16 @@ import type { ReactNode } from 'react';
 
 import { designsForRow, resolveCoverChoice } from '@/components/covers/automaticCover';
 import { PlaceholderShelf } from '@/components/ui/PlaceholderShelf';
-import { Shelf } from '@/components/ui/Shelf';
+import { MAXIMUM_SHELF_ITEMS, Shelf } from '@/components/ui/Shelf';
 import type { ShelfToolbarPlacement } from '@/components/ui/ShelfToolbar';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { useShuffledOnce } from '@/lib/shuffle';
 import { everyLanguage } from '@/lib/storyListQuestion';
 
 import { type ListRequest, type ListedStory, type StoryListPage } from '../api/storyLists';
+import { useBooksAbove, useRowAnswer } from '../hooks/useBooksOnce';
 import { useStoryShelf } from '../hooks/useStoryShelf';
+import { withoutShown, type RowAnswer } from '../lib/booksOnce';
 import { listAddress } from '../lib/listAddresses';
 import { oneOfAKind } from '../lib/oneOfAKind';
 import { readCardLines, type ReadCardLines } from '../lib/readCardLines';
@@ -73,6 +77,13 @@ export interface DiscoverShelfProps {
   coversPerRow?: 5 | 6;
   /** True keeps the row's place from the first moment, so the rows under it don't move. */
   holdsSpace?: boolean;
+  /** How many stories to ask for; left out, one more than a row shows (S1-E20-05). */
+  rowSize?: number;
+  /**
+   * The row's place from the top of the page, where a book shows once (S1-E20-05); left out for a
+   * row that loses no book to the others, such as a member's own.
+   */
+  place?: number;
 }
 
 /**
@@ -122,34 +133,55 @@ function staysHidden(props: DiscoverShelfProps, stories: readonly ListedStory[])
 }
 
 /**
+ * The books a row shows: its order, without the repeats, and without the books of higher rows.
+ *
+ * @param props - what the shelf was asked to show
+ * @param ordered - the row's books in the order of this page load
+ * @param shownAbove - the books the rows above show
+ * @returns at most the 20 a row draws; none when the row stays hidden
+ */
+function booksOfRow(
+  props: DiscoverShelfProps,
+  ordered: readonly ListedStory[],
+  shownAbove: ReadonlySet<string>,
+): ListedStory[] {
+  // Step 1: a row that is too small by itself hides, whatever the other rows show.
+  if (staysHidden(props, ordered)) return [];
+  // Step 2: the books that no higher row shows, with at most one Bible and one anthem.
+  const left = withoutShown(ordered, shownAbove);
+  return (props.isVaried === true ? oneOfAKind(left) : left).slice(0, MAXIMUM_SHELF_ITEMS);
+}
+
+/**
  * The shelf once its stories are here.
  *
  * @param props.shelf - the first page of the list
+ * @param props.stories - the books the row shows (booksOfRow)
  * @param props.shelfProps - what the shelf was asked to show
- * @returns the section, or nothing (staysHidden)
+ * @returns the section, or nothing for an empty row without a note
  */
 function LoadedShelf({
   shelf,
+  stories,
   shelfProps,
 }: {
   shelf: StoryListPage;
+  stories: ListedStory[];
   shelfProps: DiscoverShelfProps;
 }) {
   const { t, i18n } = useDiscoveryTranslation();
-  const { request, cardLines, coversPerRow, isShuffled = false, isVaried = false } = shelfProps;
+  const { request, cardLines, coversPerRow, emptyNote } = shelfProps;
   const { title, toolbar, toolbarPlacement, anchorId, headerAction } = shelfProps;
   const frame = { title, toolbar, toolbarPlacement, anchorId, headerAction };
   // The See all page opens in the address's language (S1-E5-35: a crawler follows the same link).
   const inPageLanguage = useWebsiteLink();
-  // Step 1: the row's order: this page load's shuffle, or the list's own (see isShuffled). A row
-  // filled up with other languages keeps its order: the reader's own languages stay in front.
-  const isFilledUp = shelf.isFilledUp === true;
-  const stories = useShuffledOnce(shelf.stories, isShuffled && !isFilledUp);
-  if (staysHidden(shelfProps, stories)) return null;
-  // Step 2: an empty list with a note keeps its heading and its controls.
-  if (stories.length === 0) return <Shelf {...frame} items={[]} emptyNote={shelfProps.emptyNote} />;
-  // Step 3: the stories, with board A04's lines where the row asks for them. A filled row counts
+  // Step 1: an empty list with a note keeps its heading and its controls.
+  if (stories.length === 0) {
+    return emptyNote === undefined ? null : <Shelf {...frame} items={[]} emptyNote={emptyNote} />;
+  }
+  // Step 2: the stories, with board A04's lines where the row asks for them. A filled row counts
   // every language, so its page opens on every language too.
+  const isFilledUp = shelf.isFilledUp === true;
   return (
     <Shelf
       {...frame}
@@ -158,9 +190,23 @@ function LoadedShelf({
       )}
       totalCount={shelf.total}
       {...(coversPerRow === undefined ? {} : { coversPerRow })}
-      items={storyItems(isVaried ? oneOfAKind(stories) : stories, cardLines, t, i18n.language)}
+      items={storyItems(stories, cardLines, t, i18n.language)}
     />
   );
+}
+
+/**
+ * What the row tells the rows under it (lib/booksOnce.ts).
+ *
+ * @param isHere - true once the row's own books are here
+ * @param loadFailed - true when they can't come
+ * @param stories - the books the row shows, or null while it waits
+ * @returns the answer
+ */
+function answerOf(isHere: boolean, loadFailed: boolean, stories: ListedStory[] | null): RowAnswer {
+  if (stories !== null) return stories.map((story) => story.id);
+  if (isHere) return 'waiting';
+  return loadFailed ? [] : 'loading';
 }
 
 /**
@@ -171,14 +217,28 @@ function LoadedShelf({
  * @returns the shelf section or null
  */
 export function DiscoverShelf(props: DiscoverShelfProps) {
-  const { shelf } = useStoryShelf(props.request);
-  if (shelf !== null) return <LoadedShelf shelf={shelf} shelfProps={props} />;
+  const { shelf, loadFailed } = useStoryShelf(props.request, props.rowSize);
+  const above = useBooksAbove(props.place);
+  // Step 1: the row's order: this page load's shuffle, or the list's own (see isShuffled). A row
+  // filled up with other languages keeps its order: the reader's own languages stay in front.
+  const isShuffled = props.isShuffled === true && shelf?.isFilledUp !== true;
+  const ordered = useShuffledOnce(shelf?.stories, isShuffled);
+  // Step 2: its books, once the rows above have said what they show.
+  const isReady = shelf !== null && !above.isWaiting;
+  const stories = isReady ? booksOfRow(props, ordered, above.shownIds) : null;
+  useRowAnswer(props.place, answerOf(shelf !== null, loadFailed, stories));
+  if (shelf !== null && stories !== null) {
+    return <LoadedShelf shelf={shelf} stories={stories} shelfProps={props} />;
+  }
+  // Step 3: until then grey shapes. A row whose books are here keeps its place from the first
+  // moment, unless it is going to stay hidden.
+  const keepsPlace = shelf !== null && !staysHidden(props, ordered);
   return (
     <PlaceholderShelf
       title={props.title}
       toolbar={props.toolbar}
       toolbarPlacement={props.toolbarPlacement}
-      holdsSpace={props.holdsSpace ?? false}
+      holdsSpace={props.holdsSpace === true || keepsPlace}
     />
   );
 }

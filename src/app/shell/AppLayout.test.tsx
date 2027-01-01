@@ -203,7 +203,9 @@ describe('the shell on a wide window (NEWLOOK-2, boards A01 and A02)', () => {
     expect(within(topBar).getByRole('link', { name: 'Help' })).toHaveAttribute('href', '/help');
     const banner = screen.getByRole('banner');
     expect(within(banner).getByRole('link', { name: 'Search' })).toHaveAttribute('href', '/search');
-    expect(within(banner).getByRole('button', { name: 'Language: English' })).toBeInTheDocument();
+    expect(
+      within(banner).getByRole('button', { name: 'Language: English, EN' }),
+    ).toBeInTheDocument();
     expect(within(banner).getByRole('link', { name: 'Log in' })).toHaveAttribute(
       'href',
       '/sign-in',

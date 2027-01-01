@@ -15,13 +15,13 @@
  */
 import type { DatabaseSettings } from './link-preview.ts';
 import {
-  plainWordsOf,
   shortenedAtWord,
   textOf,
   WEBSITE_DESCRIPTION_LONGEST,
   withSearchFields,
 } from '../src/lib/searchWords';
 import { pathAtPlace, placeOfPath, type WebsitePlace } from '../src/lib/websitePlace';
+import { guideParagraphs } from './guide-words.ts';
 import { readForPage } from './page-read.ts';
 import type { VisibleWords, WebsiteHead } from './website-head.ts';
 
@@ -149,29 +149,6 @@ function headOf(
     homeExtras: null,
     visible,
   };
-}
-
-/**
- * The words a guide shows, as plain text: its answer line, intro and steps.
- *
- * @param content - the guide's content
- * @returns the paragraphs
- */
-function guideParagraphs(content: Record<string, unknown>): string[] {
-  const steps = Array.isArray(content.steps) ? content.steps : [];
-  const stepWords = steps.map((step: unknown) => {
-    const { heading, body } = (typeof step === 'object' && step !== null ? step : {}) as {
-      heading?: unknown;
-      body?: unknown;
-    };
-    return [textOf(heading), plainWordsOf(textOf(body))].filter((part) => part !== '').join(' ');
-  });
-  const paragraphs = [
-    textOf(content.subtitle) || textOf(content.summary),
-    plainWordsOf(textOf(content.intro)),
-    ...stepWords,
-  ];
-  return paragraphs.filter((paragraph) => paragraph !== '');
 }
 
 /**

@@ -5,6 +5,7 @@
  * - from 1024 px the website top bar is one flat strip across the whole window, 72 px tall, with
  *   the logo 64 px in from 1,200 px and 32 px below, and no blur or shadow (NEWLOOK-2, boards A01
  *   and A02 of the website new look; it replaces the floating pill of GLASS-4 and CALM-9);
+ * - a visitor's top bar stays on one line in ten languages, from 1024 px (S1-E18-59);
  * - under 1024 px (the phone header's logo and account tools) the column stays at least 10 px inside them;
  * - on the narrowest phones (320 px) the Write and Legal pages still fit: nothing pushes the page
  *   sideways (CLAUDE.md rule 21). Before GLASS-4's fit fixes the "Write chapter one" button and
@@ -14,7 +15,9 @@
 import { type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
+import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { signInPersona, useSessionInBrowser } from './support/personas';
+import { closeReleasedLanguages, openReleasedLanguages } from './support/releasedLanguages';
 
 /** How far inside the bar the column starts and ends, in px. */
 interface ColumnInset {
@@ -74,6 +77,33 @@ for (const width of [1920, 1440, 1024]) {
     await context.close();
   });
 }
+
+test.describe('in ten languages', () => {
+  test.beforeAll(() => openReleasedLanguages());
+  test.afterAll(() => closeReleasedLanguages());
+
+  test('the top bar of a visitor stays on one line at every computer width', async ({ page }) => {
+    test.setTimeout(90_000);
+    const bar = page.locator('header.site-bar');
+    for (const language of ['en', 'ro', 'sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt']) {
+      await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+        LANGUAGE_STORAGE_KEY,
+        language,
+      ] as const);
+      await page.setViewportSize({ width: 1024, height: 700 });
+      await page.goto('/help');
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(bar.locator('a[href="/sign-up"]')).toBeVisible();
+      // The widths just beside each step of the bar (1,100, 1,200 and 1,320 px) are the tight ones.
+      for (const width of [1024, 1100, 1199, 1200, 1280, 1319, 1320, 1366]) {
+        await page.setViewportSize({ width, height: 700 });
+        const where = `${language} at ${String(width)} px`;
+        // A bar of two lines is 97 px tall.
+        await expect(bar, `one line, ${where}`).toHaveCSS('height', /^7[23](\.\d+)?px$/);
+      }
+    }
+  });
+});
 
 // Under 1024 px the bar is the phone header: one flat strip whose logo and account tools sit 16 px
 // in from the screen edges

@@ -45,7 +45,7 @@ export function ClassicsPassageCard({ language }: { language: string }) {
         <PassageLines passage={passage.passage} />
       </blockquote>
       <p className="m-0 type-meta text-ink-muted">
-        {passage.author} · {passage.storyTitle}
+        <bdi>{passage.author}</bdi> · <bdi>{passage.storyTitle}</bdi>
       </p>
       <div className="mt-1 flex flex-wrap items-center gap-4">
         <Link

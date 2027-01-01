@@ -22,11 +22,13 @@ import { useGenres } from '@/features/writing/hooks/useGenres';
 
 import type { CookbookDoor, CookbookDoorGenre } from '../api/cookbookDoors';
 import { useCookbookDoors } from '../hooks/useCookbookDoors';
+import { useRowSizeOnRead } from '../hooks/useRowSizeOnRead';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { genrePageAddress, plainList } from '../lib/listAddresses';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { DiscoverShelf } from './DiscoverShelf';
+import { RowToCome } from './RowToCome';
 
 /** The fewest books before the shelf shows (board K06: "once the shelf holds 5 or more"). */
 export const cookbookShelfMinimum = 5;
@@ -103,19 +105,28 @@ function CookbookDoors() {
 /**
  * Renders the shelf and its doors, or nothing while the list holds fewer than 5 books.
  *
+ * @param props.place - the row's place from the top of the page (S1-E20-05)
  * @returns the section or null
  */
-export function CookbookShelf() {
+export function CookbookShelf({ place }: { place?: number }) {
   const { t } = useDiscoveryTranslation();
   // The same cached list the shelf reads, to know whether the doors belong on the page.
-  const { shelf } = useStoryShelf(cookbooksList);
+  const rowSize = useRowSizeOnRead('categories');
+  const { shelf, loadFailed } = useStoryShelf(cookbooksList, rowSize);
   // Step 1: nothing while it loads or while fewer than 5 books are out, so no row appears and
   // then vanishes (the shelf below reads the same cache, so it asks for nothing more).
-  if (shelf === null || shelf.total < cookbookShelfMinimum) return null;
+  if (shelf === null) return loadFailed ? null : <RowToCome place={place} />;
+  if (shelf.total < cookbookShelfMinimum) return null;
   // Step 2: the row, then the doors.
   return (
     <div className="flex flex-col gap-4">
-      <DiscoverShelf title={t('lists.cookbooks')} request={cookbooksList} cardLines="cookbook" />
+      <DiscoverShelf
+        title={t('lists.cookbooks')}
+        request={cookbooksList}
+        rowSize={rowSize}
+        place={place}
+        cardLines="cookbook"
+      />
       <CookbookDoors />
     </div>
   );

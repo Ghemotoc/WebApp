@@ -20,7 +20,7 @@ import { quoteForReading } from '../lib/commentParts';
 export function CommentQuoteLine({ quote }: { quote: CommentQuote | null }) {
   if (quote === null) return null;
   return (
-    <blockquote className="tmc-comment-quote font-story">
+    <blockquote dir="auto" className="tmc-comment-quote font-story">
       “{quoteForReading(quote.text)}”
     </blockquote>
   );

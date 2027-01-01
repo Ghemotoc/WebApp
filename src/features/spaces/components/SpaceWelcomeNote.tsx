@@ -38,7 +38,9 @@ export function SpaceWelcomeNote({ space }: { space: Space }) {
       >
         {t('welcome.noteTitle', { space: space.name })}
       </h2>
-      <p className="m-0 type-body break-words whitespace-pre-line text-ink-muted">{note}</p>
+      <p className="member-words m-0 type-body break-words whitespace-pre-line text-ink-muted">
+        {note}
+      </p>
       <Button
         className="self-start"
         disabled={dismissing.isRunning}

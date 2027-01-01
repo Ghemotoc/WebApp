@@ -1,0 +1,8 @@
+{
+  "loading": "Wird geladen …",
+  "failed": {
+    "title": "Dieser Teil konnte nicht geladen werden",
+    "sentence": "Prüfe die Verbindung und versuche es noch einmal.",
+    "tryAgain": "Noch einmal versuchen"
+  }
+}

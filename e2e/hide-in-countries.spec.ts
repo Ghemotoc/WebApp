@@ -38,7 +38,8 @@ const chapterText = 'Trenul de noapte trece granița fără să oprească.';
 /** Puts back what this spec changed: the chapter and the story's countries. */
 function cleanUp() {
   runSql(`delete from public.chapters where code = '${chapterCode}';
-    update public.stories set hidden_in_countries = '{}' where id = '${seedStoryId}';`);
+    update public.stories set hidden_in_countries = '{}', first_published_at = null,
+      last_chapter_published_at = null where id = '${seedStoryId}';`);
 }
 
 /** Adds a published chapter to the seed story, and the local signing secret (as 028 does). */

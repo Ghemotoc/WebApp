@@ -156,8 +156,9 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
   });
 
   test('the blocks come in Robert’s order and the page shows no advert', async ({ browser }) => {
-    // Both rows of stories need five to show (S1-E5-24); these are popular and finished.
-    addEnoughStories({ language: 'ro', isCompleted: true });
+    // Both rows of stories need five to show (S1-E5-24); these are popular and finished. A book
+    // shows once (S1-E20-05): Trending takes the first 20, the others are for Completed.
+    addEnoughStories({ count: 30, language: 'ro', isCompleted: true });
     const page = await openLanding(browser, 'ro');
     const headings = page.getByRole('heading', { level: 2 });
     await expect(headings.filter({ hasText: 'Ce primești, gratuit' })).toBeVisible();

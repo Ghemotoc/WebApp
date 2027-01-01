@@ -64,6 +64,7 @@ export function SearchInput({
         )}
       />
       <input
+        dir="auto"
         ref={ref}
         id={id}
         type="search"

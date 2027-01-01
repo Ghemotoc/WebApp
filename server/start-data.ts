@@ -45,7 +45,7 @@ import {
   type StartCountry,
   type StartData,
 } from '../src/lib/startDataFormat.ts';
-import { storyListQuestion } from '../src/lib/storyListQuestion.ts';
+import { longShelfRows, shelfRows, storyListQuestion } from '../src/lib/storyListQuestion.ts';
 import { PAGE_LANGUAGE_PARAMETER } from '../src/lib/linkLanguage.ts';
 import { pageLanguageOf, pathWithoutPlace, plainAddressLanguage } from '../src/lib/websitePlace.ts';
 import {
@@ -138,14 +138,20 @@ export interface StartDataRun {
   intoPage: (answer: Promise<Response>) => Promise<Response>;
 }
 
-/** A list of stories as the shelves ask for it (src/features/discovery/api/storyLists.ts). */
-function shelf(wanted: Record<string, unknown>): StartRead {
-  return { target: 'rpc/browse_stories', body: { ...wanted, page_size: 21, page_offset: 0 } };
+/**
+ * A list of stories as the shelves ask for it (src/features/discovery/api/storyLists.ts).
+ *
+ * @param wanted - the list and its filters
+ * @param rowSize - how many stories; a lower row of Read or Home asks for more (S1-E20-05)
+ * @returns the read
+ */
+function shelf(wanted: Record<string, unknown>, rowSize: number = shelfRows): StartRead {
+  return { target: 'rpc/browse_stories', body: { ...wanted, page_size: rowSize, page_offset: 0 } };
 }
 
 /** A public shelf in the page's language, which fills up with other languages (S1-E5-24). */
-function publicShelf(listKind: string, language: string): StartRead {
-  return { ...shelf({ list_kind: listKind, language }), fillsUp: true };
+function publicShelf(listKind: string, language: string, rowSize: number = shelfRows): StartRead {
+  return { ...shelf({ list_kind: listKind, language }, rowSize), fillsUp: true };
 }
 
 /** The fewest stories a public shelf shows, as in src/features/discovery/lib/shelfMinimum.ts. */
@@ -243,7 +249,8 @@ function homeReads(page: StartPage): StartRead[] {
     { target: 'rpc/home_comment_card', body: {} },
     categoriesInOrder,
     publicShelf('trending', page.language),
-    publicShelf('completed', page.language),
+    // The row under Trending, which leaves out what Trending shows.
+    publicShelf('completed', page.language, longShelfRows),
     shelf({ list_kind: 'classics', languages_first: page.language }),
   ];
 }
@@ -290,8 +297,8 @@ function discoverReads(page: StartPage): StartRead[] {
       ...publicShelf('popular', page.language),
       ...(page.country === null ? {} : { popularIn: page.country }),
     },
-    // The classics count in the lead line, and the second row.
-    shelf({ list_kind: 'classics', languages_first: page.language }),
+    // The classics count in the lead line, and the second row (lib/shelfOrder.ts).
+    shelf({ list_kind: 'classics', languages_first: page.language }, longShelfRows),
   ];
 }
 

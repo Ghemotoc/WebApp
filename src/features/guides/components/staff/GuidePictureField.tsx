@@ -1,7 +1,7 @@
 /**
  * GuidePictureField: which picture a guide shows: its file name, width and height (story S1-E11-125).
  *
- * The files lie in public/guides/ and arrive with a release, so there is nothing to upload here. In a
+ * The files lie in public/guide-pictures/ and arrive with a release, so there is nothing to upload here. In a
  * translation the fields are locked: every language shows the same picture.
  * Who shows it: GuidePartFields. What it calls: the shared TextInput.
  */

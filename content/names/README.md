@@ -6,7 +6,7 @@ The names on the pages "Character names" (S1-E3-28) and "Last names for characte
 |---|---|
 | `first-names.csv` | `name`; `languages`, English labels with `;` between them, empty when nobody knows; `never_random`, `yes` for a name that no random choice shows |
 | `last-names.csv` | The same three columns for last names. Only names with a known language: the others wait for a second load |
-| `removed-last-names.csv` | `name`: a last name that was taken out and must not come back. The spelling only, never a reason or a person. `check-names.py` stops when one is in the list again |
+| `removed-last-names.csv` | `name`: a last name that was taken out and must not come back. The load takes it out of the database (S1-E3-40). The spelling only, never a reason or a person. `check-names.py` stops when one is in the list again |
 | `languages.jsonl` | One language a line: its label, its address (`slug`), its letters in order, its own letters, and its words in the ten languages of the website |
 | `first-name-meanings.csv` | `name`; `meaning`, English words from `meaning-words.jsonl` with `;` between them; `is_uncertain`, `yes` when good sources disagree, and then no meaning; `source`, one link |
 | `meaning-words.jsonl` | One short meaning a line, in the languages of the website: `{"en": "star", "ro": "stea"}`. English has to be there |
@@ -27,6 +27,6 @@ A meaning is written in our own words, from one good source. Nobody guesses: a n
 2. Check them: `python3 scripts/names/check-names.py`. It names each line with a problem and writes nothing.
 3. After the merge, a person runs the workflow "Load names" from main and types `LOAD NAMES`.
 
-The load adds and corrects. It never takes a name out, and a language only when `wrong-languages.csv` says so. Running it twice changes nothing. A name leaves the page only through a migration of its own. Run it between two loads of classics and outside a release.
+The load adds and corrects. It takes out a last name only when `removed-last-names.csv` lists it, and a language only when `wrong-languages.csv` says so. Running it twice changes nothing. To take a last name away for good, delete its line in `last-names.csv` and add it to `removed-last-names.csv` in the same pull request. The next load removes it from the database and its pages. A first name leaves only through a migration of its own. Run it between two loads of classics and outside a release.
 
 To fill a local database: `psql "$DATABASE" --file scripts/names/load-names.sql`, from the repository's root.

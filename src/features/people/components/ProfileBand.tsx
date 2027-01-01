@@ -127,7 +127,11 @@ function LeadLine({ profile }: { profile: WriterProfile }) {
   let words = profile.headline !== '' ? profile.headline : profile.bio;
   if (profile.isLimited) words = t('profile.limitedNote', { name: profile.displayName });
   if (words === '') return null;
-  return <p className="m-0 type-lead break-words whitespace-pre-line text-on-card">{words}</p>;
+  return (
+    <p className="member-words m-0 type-lead break-words whitespace-pre-line text-on-card">
+      {words}
+    </p>
+  );
 }
 
 /**

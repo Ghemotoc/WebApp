@@ -122,15 +122,21 @@ async function openNotification(page: Page, quote: string) {
 test.describe('paragraph links and "Most shared this week" (IDEAS-1 part e)', () => {
   test.describe.configure({ mode: 'serial' });
   // Since LOOK-4b Discover shows the board's five shelves; staff can add "Most shared this week"
-  // back in Settings, as these tests do, and it is taken out again afterwards.
+  // back in Settings. Here it is the only one, and the old list comes back afterwards: a book shows
+  // once on a page (S1-E20-05), and the hourly job that counts the scores can put these stories in
+  // Popular, above it, while the test runs.
+  let shelvesBefore = '[]';
   test.beforeAll(() => {
     seedData();
-    runSql(`update public.settings set value = value || '["shared"]'::jsonb
-      where key = 'discover_shelves' and not value ? 'shared';`);
+    shelvesBefore = runSql(`select value from public.settings where key = 'discover_shelves';`);
+    runSql(
+      `update public.settings set value = '["shared"]'::jsonb where key = 'discover_shelves';`,
+    );
   });
   test.afterAll(() => {
     cleanUp();
-    runSql(`update public.settings set value = value - 'shared' where key = 'discover_shelves';`);
+    runSql(`update public.settings set value = '${shelvesBefore}'::jsonb
+      where key = 'discover_shelves';`);
   });
 
   test("a notification about paragraph 2 opens that paragraph's thread", async ({ browser }) => {

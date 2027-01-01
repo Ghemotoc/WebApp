@@ -1,0 +1,8 @@
+{
+  "loading": "Cargando…",
+  "failed": {
+    "title": "No se pudo cargar esta parte",
+    "sentence": "Comprueba la conexión e inténtalo de nuevo.",
+    "tryAgain": "Intentar de nuevo"
+  }
+}

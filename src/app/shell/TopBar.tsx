@@ -11,7 +11,7 @@
  * - for a member, the words Home, Read, Library, Write and Together, the page on screen in
  *   semibold and underlined (A01);
  * - for a visitor, Read, Write, Together and Classes as menus, then Help, which steps aside under
- *   1,200 px (A02);
+ *   1,320 px, so the bar stays one line in every language (A02, S1-E18-59);
  * - the end slot AppLayout fills: Search, the Inbox and the avatar for a member; Search,
  *   the language, Log in and Join free for a visitor.
  * Below 1024 px AppLayout draws PhoneHeader or FocusHeader instead.
@@ -102,8 +102,8 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
 }
 
 /**
- * The visitor's words in the bar: four menus, then Help (A02). Help leaves the bar under 1,200 px,
- * where the footer still has it, so the bar never wraps at 1024 px.
+ * The visitor's words in the bar: four menus, then Help (A02). Help leaves the bar under 1,320 px,
+ * where the footer still has it, so the bar never wraps, in German neither (S1-E18-59).
  *
  * @returns the list of menus
  */
@@ -115,8 +115,9 @@ function VisitorMenus() {
   const linkTo = useWebsiteLink();
   return (
     // 16 px apart under 1,200 px (kit/ag.css .nav.vis), 24 px from there (the board's 28 px is off
-    // the spacing scale), so the bar stays one 72 px line at 1024 px in Romanian too.
-    <ul className="m-0 flex list-none flex-wrap items-center gap-x-4 p-0 min-[1200px]:gap-x-6">
+    // the spacing scale), and 12 px under 1,100 px, so the bar stays one 72 px line at 1024 px in
+    // German too.
+    <ul className="m-0 flex list-none flex-wrap items-center gap-x-4 p-0 max-[1100px]:gap-x-3 min-[1200px]:gap-x-6">
       {visitorMenus.map((menu) => (
         <li key={menu.labelKey} className="flex">
           <MenuButton
@@ -137,7 +138,7 @@ function VisitorMenus() {
           </MenuButton>
         </li>
       ))}
-      <li className="flex max-[1199px]:hidden">
+      <li className="flex max-[1320px]:hidden">
         <NavLink to={linkTo('/help')} className={topBarLinkClasses}>
           <span className="font-semibold">{t('nav.help')}</span>
         </NavLink>

@@ -11,10 +11,11 @@ import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { textDirectionOf } from '@/lib/text-direction';
+import { cn } from '@/lib/utils';
 
 import type { NamesList } from '../api/characterNames';
 import { useNamesLinks } from '../hooks/useNamesLinks';
-import { letterClass } from '../lib/letterGrid';
+import { listPageClass } from '../lib/letterGrid';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
 import { NameMeaning } from './NameMeaning';
@@ -32,14 +33,21 @@ export function ListPageLinks({ list }: { list: NamesList }) {
   const pages = list.pages ?? [];
   if (pages.length < 2) return null;
   return (
-    <nav aria-label={t('letters.more')} className="mt-3 flex flex-wrap gap-2">
+    <nav
+      aria-label={t('letters.more')}
+      className={cn(
+        'mt-4 flex flex-wrap gap-2',
+        // A thin line keeps the lists apart from the letters above them.
+        list.letters.length > 0 && 'border-t border-hairline pt-4',
+      )}
+    >
       {pages.map(({ page, starts_with: startsWith }) => (
         <Link
           key={page}
           to={linkTo({ languageSlug: list.language.slug, letter: list.letter, page })}
           aria-label={t('letters.label', { letter: startsWith })}
           aria-current={page === list.page ? 'page' : undefined}
-          className={`${letterClass} min-w-14 px-3`}
+          className={listPageClass}
         >
           {startsWith}
         </Link>

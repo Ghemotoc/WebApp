@@ -10,6 +10,16 @@
  * so both sides can read it. What answers it: browse_stories() in the database.
  */
 
+/** What a row asks for: one more story than it shows, so it knows there are more. */
+export const shelfRows = 21;
+
+/**
+ * What a lower row on Read or Home asks for (S1-E20-05). Books that a higher row shows are left out
+ * of it, so it needs more to choose from. The database answers 21 and 50 the quick way
+ * (is_kept_story_row()); any other number goes through the whole library.
+ */
+export const longShelfRows = 50;
+
 /** The part of a list this file needs to know. */
 export interface AskedList {
   /** The list's kind, as browse_stories() names it ("classics", "category"). */

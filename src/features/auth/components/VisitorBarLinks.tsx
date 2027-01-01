@@ -19,7 +19,11 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
  */
 export function VisitorBarLinks() {
   const { t } = useTranslation();
-  const quietButton = `${buttonClassName({ variant: 'secondary', size: 'md' })} whitespace-nowrap no-underline`;
+  // Under 1,100 px less room at the sides, so the German bar stays one line (S1-E18-59).
+  const quietButton = buttonClassName(
+    { variant: 'secondary', size: 'md' },
+    'whitespace-nowrap no-underline max-[1100px]:px-3',
+  );
   return (
     <>
       <Link to="/sign-in" className={quietButton}>

@@ -14,15 +14,23 @@
  * The server checked the text on save too (check_comment_text(), check_forum_post_text(),
  * check_bible_text() and check_chapter_text()); this is the second check, before display.
  *
+ * A member's words have no language, so each paragraph and list asks its own letters which side it
+ * stands on (blocksByTheirLetters); the class member-words in index.css does the rest (S1-E18-45).
+ * A chapter has its story's language and is left as it is.
+ *
  * Who uses it: CommentText, ForumPostText, BibleMarkdown and ChapterText. Staff-written website
  * and legal text (CmsMarkdown, LegalMarkdown) keep their own renderers: their links may point
  * inside the site and are followed.
- * What it calls next: react-markdown, and isAllowedLink from src/lib/safe-links.ts.
+ * What it calls next: react-markdown, isAllowedLink from src/lib/safe-links.ts and
+ * textDirectionFromLetters from src/lib/text-direction.ts.
  */
+import type { Element, Root } from 'hast';
 import type { ReactNode } from 'react';
 import Markdown, { type Components, type Options } from 'react-markdown';
+import { visit } from 'unist-util-visit';
 
 import { isAllowedLink } from '@/lib/safe-links';
+import { textDirectionFromLetters } from '@/lib/text-direction';
 
 /**
  * A member's link: drawn only for a safe address, never followed for ranking, never given the
@@ -51,9 +59,39 @@ type SafeMarkdownProps = {
   components?: Components;
   /** Which addresses to keep; anything it refuses becomes no address. Default: isAllowedLink. */
   keepAddress?: (address: string) => boolean;
-  /** Extra rehype plugins (the chapter's paragraph numbers). */
+  /** A chapter's own plugins (its paragraph numbers). Default: blocks turn by their letters. */
   rehypePlugins?: Options['rehypePlugins'];
 };
+
+/** The words inside an element, without their formatting. */
+function wordsOf(element: Element): string {
+  let words = '';
+  visit(element, 'text', (piece) => {
+    words += piece.value;
+  });
+  return words;
+}
+
+/** The blocks that get a direction: a list for its bullets, a paragraph for its place. */
+const turnedBlocks: ReadonlySet<string> = new Set(['p', 'ul', 'ol']);
+
+/**
+ * Marks each paragraph and list in Hebrew or Arabic with dir="rtl", so the bullets and a narrow
+ * paragraph stand on the right (S1-E18-45).
+ *
+ * @returns the step that react-markdown runs on the finished text
+ */
+function blocksByTheirLetters() {
+  return (root: Root) => {
+    visit(root, 'element', (element) => {
+      if (!turnedBlocks.has(element.tagName)) return;
+      if (textDirectionFromLetters(wordsOf(element)) === 'rtl') element.properties.dir = 'rtl';
+    });
+  };
+}
+
+/** What a text without plugins of its own gets: everything except a chapter. */
+const memberTextPlugins: Options['rehypePlugins'] = [blocksByTheirLetters];
 
 /** The default address rule: a safe outside link only. */
 function keepSafeLinkOnly(address: string): boolean {
@@ -71,7 +109,7 @@ export function SafeMarkdown({
   elements,
   components,
   keepAddress = keepSafeLinkOnly,
-  rehypePlugins,
+  rehypePlugins = memberTextPlugins,
 }: SafeMarkdownProps) {
   return (
     <Markdown

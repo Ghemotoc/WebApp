@@ -39,6 +39,9 @@ export function useStepInView(stepCount: number): number {
           else inView.delete(number);
         }
         if (inView.size > 0) setCurrent(Math.min(...inView));
+        // No step on the screen and the steps still to come: a jump back up to the title and its
+        // picture starts the contents over (S1-E11-126).
+        else if (entries.some((entry) => entry.boundingClientRect.top > readingLine)) setCurrent(1);
       },
       { rootMargin: `-${readingLine}px 0px 0px 0px` },
     );

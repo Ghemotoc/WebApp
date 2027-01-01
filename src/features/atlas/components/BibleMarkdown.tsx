@@ -59,14 +59,26 @@ const components: Components = {
   h4: ({ children }) => (
     <h4 className="m-0 font-heading type-long font-bold text-ink-heading">{children}</h4>
   ),
-  ul: ({ children }) => <ul className="m-0 list-disc pl-6">{children}</ul>,
-  ol: ({ children }) => <ol className="m-0 list-decimal pl-6">{children}</ol>,
+  ul: ({ children, dir }) => (
+    <ul dir={dir} className="m-0 list-disc ps-6">
+      {children}
+    </ul>
+  ),
+  ol: ({ children, dir }) => (
+    <ol dir={dir} className="m-0 list-decimal ps-6">
+      {children}
+    </ol>
+  ),
   blockquote: ({ children }) => (
     <blockquote className="m-0 rounded-field bg-tint px-4 py-3 text-ink-muted">
       {children}
     </blockquote>
   ),
-  p: ({ children }) => <p className="m-0">{children}</p>,
+  p: ({ children, dir }) => (
+    <p dir={dir} className="m-0">
+      {children}
+    </p>
+  ),
 };
 
 /** The link drawing: a cross-link, a safe outside link (new tab) or just its words. */
@@ -118,7 +130,7 @@ export function BibleMarkdown({
   const { slug, index, isLoaded } = useCrossLinks();
   const textStyle = textStyleOf(readsLikePage, isReaderPage);
   return (
-    <div className={`flex flex-col gap-3 break-words text-ink ${textStyle}`}>
+    <div className={`member-words flex flex-col gap-3 break-words text-ink ${textStyle}`}>
       <SafeMarkdown
         text={withCrossLinks(text)}
         elements={safeMarkdownElements.storyWorldEntry}

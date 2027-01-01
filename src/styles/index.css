@@ -2671,6 +2671,58 @@ html:has(.tmc-chapter-bar) {
   line-height: 29px;
   color: var(--meta);
 }
+/* Alphabets without italics keep their letters upright in a stage direction (S1-E18-51). It goes
+   by the story's language, because the reader may choose Inter, whose Latin italics the browser
+   makes itself. */
+.tmc-play
+  .tmc-play-direction:lang(
+    ar,
+    arc,
+    arz,
+    as,
+    bn,
+    bo,
+    ckb,
+    dv,
+    fa,
+    glk,
+    gu,
+    he,
+    hi,
+    iw,
+    ja,
+    ji,
+    km,
+    kn,
+    ko,
+    lo,
+    lrc,
+    ml,
+    mr,
+    my,
+    mzn,
+    ne,
+    nqo,
+    or,
+    pa,
+    pnb,
+    prs,
+    ps,
+    sa,
+    sd,
+    si,
+    syr,
+    ta,
+    te,
+    th,
+    ug,
+    ur,
+    yi,
+    yue,
+    zh
+  ) {
+  font-style: normal;
+}
 @media (min-width: 1024px) {
   .tmc-play .tmc-play-current::before {
     content: '';
@@ -3131,6 +3183,8 @@ html {
   overflow: hidden;
   font-family: var(--font-story);
   font-style: italic;
+  /* No leaned letters in alphabets without italics (S1-E18-51). */
+  font-synthesis-style: none;
   font-size: 15px;
   line-height: 22px;
   color: var(--ink);
@@ -3254,13 +3308,28 @@ html[data-comment-bar] .tmc-quote-share-bar {
   color: var(--on-plum);
 }
 
+/* Words a member wrote, in a language we don't know (S1-E18-45): each line's first letter decides
+   which side it starts at, so Hebrew and Arabic run from the right and an English line beside them
+   from the left. CSS Writing Modes 4, "unicode-bidi: plaintext". */
+.member-words,
+.member-words :is(p, h3, h4, li, blockquote) {
+  unicode-bidi: plaintext;
+}
+/* A paragraph is narrower than its box (the 66-letter line), so one from the right moves there. */
+.member-words p[dir='rtl'] {
+  margin-left: auto;
+}
+
+/* Italics (S1-E18-51): Literata has real ones. Hebrew, Arabic, Chinese, Japanese, Korean, Thai and
+   the Indian alphabets have none, and font-synthesis-style stops the browser from leaning them. */
 /* The quote above a comment whose words the writer has since changed (board B13). */
 .tmc-comment-quote {
   margin: 0 0 4px;
-  padding-left: 12px;
-  border-left: 2px solid var(--hairline);
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--hairline);
   color: var(--meta);
   font-style: italic;
+  font-synthesis-style: none;
   font-size: 14px;
   line-height: 20px;
 }

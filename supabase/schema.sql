@@ -22810,7 +22810,7 @@ begin
                   nullif(left_out_labels, '{}')) = 0
      and public.is_kept_story_row(list_kind, page_size, page_offset) then
     page := public.kept_story_row(list_kind, list_key, category_slug, completion, language,
-                                  first_languages, ranked_country);
+                                  first_languages, ranked_country, page_size);
     if page is not null then
       return page;
     end if;
@@ -44194,7 +44194,7 @@ CREATE OR REPLACE FUNCTION "public"."is_kept_story_row"("list_kind" "text", "pag
     SET "search_path" TO ''
     AS $$
   select list_kind in ('updated', 'new', 'popular', 'trending', 'completed', 'classics', 'category')
-    and page_size = 21 and coalesce(page_offset, 0) = 0
+    and page_size in (21, 50) and coalesce(page_offset, 0) = 0
     and exists (select 1 from public.story_row_refreshes
                 where story_row_refreshes.refreshed_at > now() - interval '1 hour'
                   and story_row_refreshes.line_count >= 2000);
@@ -46201,14 +46201,15 @@ COMMENT ON FUNCTION "public"."kept_case_texts_json"("target_case_id" "uuid") IS 
 
 
 
-CREATE OR REPLACE FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text", "wanted_rows" integer) RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     SET "plan_cache_mode" TO 'force_custom_plan'
     AS $$
 declare
-  -- A row's 21 stories, and how many are checked to find them: some may have just been hidden.
-  wanted_rows constant integer := 21;
+  -- The fewest stories a row is happy with, and how many are checked to find the row's stories:
+  -- some may have just been hidden.
+  enough_rows constant integer := 21;
   checked_rows constant integer := 60;
   caller_id uuid := (select auth.uid());
   -- The reader's own rules, asked once, exactly as listed_story_ids() asks them (CLAUDE.md rules 6
@@ -46295,8 +46296,9 @@ begin
                                  language, null, candidate_ids) as listed
     order by array_position(candidate_ids, listed.story_id));
 
-  -- Step 3: too many of the 60 have gone and more stories follow: the long way answers.
-  if cardinality(open_ids) < wanted_rows and kept_total > cardinality(candidate_ids) then
+  -- Step 3: too many of the 60 have gone and more stories follow: the long way answers. A row that
+  -- asked for 50 and finds 45 is given those 45: a few hidden books must not make every row slow.
+  if cardinality(open_ids) < enough_rows and kept_total > cardinality(candidate_ids) then
     return null;
   end if;
 
@@ -46313,10 +46315,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text", "wanted_rows" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") IS 'Internal: a row of 21 stories from story_row_entries, each one checked live for this reader (S1-E5-26).';
+COMMENT ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text", "wanted_rows" integer) IS 'Internal: a row of 21 or 50 stories from story_row_entries, each one checked live for this reader (S1-E5-26, S1-E20-05).';
 
 
 
@@ -113095,7 +113097,7 @@ REVOKE ALL ON FUNCTION "public"."kept_case_texts_json"("target_case_id" "uuid") 
 
 
 
-REVOKE ALL ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text", "wanted_rows" integer) FROM PUBLIC;
 
 
 

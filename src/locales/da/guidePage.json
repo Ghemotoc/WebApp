@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} af {{total}} · {{heading}}"
+    "stepOf": "{{number}} af {{total}} · {{heading}}",
+    "chapter": "kap. {{chapter}}",
+    "note": "note {{number}}",
+    "showAnswers": "Vis svarene",
+    "slip": "Smutter",
+    "checklist": "Tjekliste",
+    "ticksNotSaved": "Krydserne gemmes ikke. De forsvinder, når siden genindlæses.",
+    "rules": "Regler",
+    "seeSample": "Se, hvordan jeg gjorde"
   }
 }

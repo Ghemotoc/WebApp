@@ -8,7 +8,8 @@
 # never prints it.
 # What it does: scripts/names/check-names.py reads the files first and stops at a problem. Then
 # scripts/names/load-names.sql loads them in one transaction, so an error leaves the database as it
-# was. Running it twice is safe, and it never takes a name out.
+# was. Running it twice is safe. It takes out only the last names that
+# content/names/removed-last-names.csv lists (S1-E3-40).
 # Rule: schema changes still go only through migrations (CLAUDE.md); this adds rows only.
 # Test: scripts/names/check-names.test.ts.
 name: Load names
@@ -17,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type LOAD NAMES to add the names in content/names/ to the database'
+        description: 'Type LOAD NAMES to bring the names in content/names/ to the database'
         required: true
         default: ''
 

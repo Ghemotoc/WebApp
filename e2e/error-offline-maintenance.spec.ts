@@ -88,6 +88,10 @@ test.describe('offline banner (S1-E1-05)', () => {
   test('appears when the network drops and says when it is back', async ({ page, context }) => {
     await page.goto('/legal/terms');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    // Every file has arrived before the network drops. A file that is cut off on its way makes the
+    // page load again as soon as the network is back (src/features/errors/lib/staleBuild.ts), and a
+    // fresh page doesn't say "back online".
+    await page.waitForLoadState('networkidle');
 
     await context.setOffline(true);
     await expect(page.getByRole('status').filter({ hasText: /Fără internet/ })).toBeVisible();

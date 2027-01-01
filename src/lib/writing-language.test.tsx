@@ -87,10 +87,12 @@ describe('the boxes a writer types in', () => {
     }
   });
 
-  it('a box with a language of its own keeps it, and a box outside a story has none', () => {
+  it('a box with a language of its own keeps it, and a box outside a story follows the letters typed in it', () => {
     renderInStory('ro', <TextInput id="title" label="Title" lang="sv" />);
     expect(screen.getByRole('textbox')).toHaveAttribute('lang', 'sv');
     renderInStory(null, <TextInput id="search" label="Name" />);
-    expect(screen.getByRole('textbox', { name: 'Name' })).not.toHaveAttribute('lang');
+    const box = screen.getByRole('textbox', { name: 'Name' });
+    expect(box).not.toHaveAttribute('lang');
+    expect(box).toHaveAttribute('dir', 'auto');
   });
 });

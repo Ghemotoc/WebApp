@@ -9,7 +9,8 @@
  * one h1 and real headings). The product name placeholder is filled from the brand config. Each
  * h2 carries an id from its words (lib/cmsHeadings.ts), so the "In this page" box beside a help
  * page can link to it (NEWLOOK-12b, board J26). A quoted scene or poem is set in, in the story
- * font (S1-E11-66).
+ * font (S1-E11-66). A guide's visual blocks give their own text style (textClass) and the phrases to
+ * mark (S1-E11-126).
  */
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import Markdown, { type Components, type ExtraProps } from 'react-markdown';
@@ -19,6 +20,7 @@ import { fillBrandTokens } from '@/features/legal/lib/fillBrandTokens';
 import { isAllowedLink } from '@/lib/safe-links';
 
 import { headingAnchor, textOfChildren } from '../lib/cmsHeadings';
+import { markPhrases, type NumberedPhrase } from '../lib/markPhrases';
 
 import { WebsiteLink } from './WebsiteLink';
 import { languageAttributes } from '@/lib/text-direction';
@@ -33,6 +35,11 @@ interface CmsMarkdownProps {
    * body colour with 20 px between paragraphs, instead of the default type-long in muted text.
    */
   isArticle?: boolean;
+  /** A text style of its own, in place of both: size, color and the gap between paragraphs. */
+  textClass?: string;
+  /** Phrases to mark, each with the number of its note; `drawMark` draws them. */
+  phrases?: readonly NumberedPhrase[];
+  drawMark?: (words: string, number: number, signsAfter: string) => ReactNode;
 }
 
 /**
@@ -165,11 +172,29 @@ const articleComponents: Components = {
  *
  * @returns the text as real HTML
  */
-export function CmsMarkdown({ markdown, language, isArticle = false }: CmsMarkdownProps) {
-  const textClass = isArticle ? 'gap-5 type-lead text-ink' : 'gap-3 type-long text-ink-muted';
+export function CmsMarkdown({ markdown, language, isArticle = false, ...extra }: CmsMarkdownProps) {
+  // Step 1: the text style.
+  const usualClass = isArticle ? 'gap-5 type-lead text-ink' : 'gap-3 type-long text-ink-muted';
+  // Step 2: the marks, only for a text that has some.
+  const { phrases = [], drawMark } = extra;
+  const components: Components = {
+    ...(isArticle ? articleComponents : cmsComponents),
+    ...(drawMark && {
+      mark: ({ children, id, title = '' }) => (
+        <>{drawMark(textOfChildren(children), Number(id), title)}</>
+      ),
+    }),
+  };
   return (
-    <div {...languageAttributes(language)} className={`flex flex-col ${textClass}`}>
-      <Markdown components={isArticle ? articleComponents : cmsComponents} skipHtml>
+    <div
+      {...languageAttributes(language)}
+      className={`flex flex-col ${extra.textClass ?? usualClass}`}
+    >
+      <Markdown
+        components={components}
+        rehypePlugins={phrases.length > 0 ? [markPhrases(phrases)] : []}
+        skipHtml
+      >
         {fillBrandTokens(markdown, brand)}
       </Markdown>
     </div>

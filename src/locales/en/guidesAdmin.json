@@ -213,6 +213,6 @@
   "partHints": {
     "afterParagraph": "0 puts the block before the text. Empty puts it at the end.",
     "phrase": "Copy it from the scene, letter for letter.",
-    "file": "A file in public/guides, such as holmes-watson.webp. New pictures arrive with a release."
+    "file": "A file in public/guide-pictures, such as holmes-watson.webp. New pictures arrive with a release."
   }
 }
