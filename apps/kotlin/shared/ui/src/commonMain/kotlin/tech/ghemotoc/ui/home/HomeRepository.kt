@@ -26,7 +26,7 @@ import tech.ghemotoc.ui.stories.StoryShelfContent
 /**
  * Reads Home's lists.
  *
- * @param readNotice the step that still stands before writing, or null; see noticeOnHome().
+ * @param readNotice what the box at the top says; see noticeOnHome().
  */
 class HomeRepository(private val calls: DatabaseCalls, private val readNotice: suspend () -> HomeNotice? = { null }) {
     /**
@@ -56,6 +56,9 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotice: s
         shelves(interfaceLanguage, isMember = true)
             .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notice.await()) }
     }
+
+    /** Only the box at the top, asked for again once the member did what it said. */
+    suspend fun notice(): HomeNotice? = readNotice()
 
     /** Whether the tips for new members are due; a page is whole without them, so a problem means no. */
     private suspend fun hasTips(): Boolean {

@@ -120,6 +120,16 @@ sealed interface AppRoute {
         override val key: String get() = FINISH_JOINING
     }
 
+    /** The date of birth or the confirmed email that is missing before posting (layout of H04). */
+    data object FinishAccount : AppRoute {
+        override val key: String get() = FINISH_ACCOUNT
+    }
+
+    /** The first choices after joining: language, likes and, under 18, staying safe. */
+    data object FirstChoices : AppRoute {
+        override val key: String get() = FIRST_CHOICES
+    }
+
     /** The age check, for the countries whose law asks for one (H09). */
     data object AgeCheck : AppRoute {
         override val key: String get() = AGE_CHECK
@@ -288,6 +298,16 @@ sealed interface AppRoute {
         override val key: String get() = "$SUPPORT_REQUEST/$number"
     }
 
+    /** One decision of the moderators about the member. @property reference its name, such as "S-000123". */
+    data class Decision(val reference: String) : AppRoute {
+        override val key: String get() = "$DECISION/$reference"
+    }
+
+    /** One report the member sent. @property reference its name, such as "R-000031". */
+    data class SentReport(val reference: String) : AppRoute {
+        override val key: String get() = "$SENT_REPORT/$reference"
+    }
+
     /** A legal page. @property slug which one, such as "terms". */
     data class LegalDocument(val slug: String) : AppRoute {
         override val key: String get() = "$LEGAL_DOCUMENT/$slug"
@@ -307,6 +327,8 @@ sealed interface AppRoute {
         private const val LOG_IN = "log-in"
         private const val JOIN = "join"
         private const val FINISH_JOINING = "finish-joining"
+        private const val FINISH_ACCOUNT = "finish-account"
+        private const val FIRST_CHOICES = "first-choices"
         private const val AGE_CHECK = "age-check"
         private const val ASK_PARENT = "ask-parent"
         private const val SHELF = "shelf"
@@ -339,6 +361,8 @@ sealed interface AppRoute {
         private const val HELP_TOPIC = "help-topic"
         private const val HELP_PAGE = "help-page"
         private const val SUPPORT_REQUEST = "support-request"
+        private const val DECISION = "decision"
+        private const val SENT_REPORT = "sent-report"
         private const val LEGAL_DOCUMENT = "legal"
 
         /** The routes that are one word. */
@@ -350,7 +374,7 @@ sealed interface AppRoute {
         }
 
         /** The short forms around an account; nothing else is on screen beside them. */
-        private val formRoutes: Set<AppRoute> by lazy { setOf(LogIn, Join, FinishJoining, AgeCheck, AskParent) }
+        private val formRoutes: Set<AppRoute> by lazy { setOf(LogIn, Join, FinishJoining, FinishAccount, FirstChoices, AgeCheck, AskParent) }
 
         /** Stands where a list's language would, when it has none. */
         private const val NO_LANGUAGE = "-"
@@ -415,6 +439,8 @@ sealed interface AppRoute {
             HELP_TOPIC -> HelpTopic(topic = unescaped(value))
             HELP_PAGE -> HelpPage(entryKey = unescaped(value))
             SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }
+            DECISION -> Decision(reference = value)
+            SENT_REPORT -> SentReport(reference = value)
             LEGAL_DOCUMENT -> LegalDocument(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null

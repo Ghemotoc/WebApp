@@ -9,8 +9,8 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonPrimitive
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
@@ -32,7 +32,7 @@ class FakeAccount(private val profile: String = LIA) : DatabaseCalls, TableReads
     var gate: CompletableDeferred<Unit>? = null
 
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
-        if (args != null) sent.add("$name ${args.values.first().jsonPrimitive.contentOrNull}")
+        if (args != null) sent.add("$name ${args.values.first().let { (it as? JsonPrimitive)?.contentOrNull ?: it }}")
         gate?.await()
         failures[name]?.let { return it }
         return DataResult.Success(DataJson.decodeFromString(result, answers[name] ?: "{}"))

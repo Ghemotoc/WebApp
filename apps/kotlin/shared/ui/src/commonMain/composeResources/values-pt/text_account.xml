@@ -235,7 +235,7 @@
     <string name="account__onboarding__name__languageHint">Menus e botões, em todos os dispositivos. Mude aqui ou no menu de idiomas.</string>
     <string name="account__onboarding__name__regionLabel">Região (opcional)</string>
     <string name="account__onboarding__name__regionNone">Prefiro não dizer</string>
-    <string name="account__onboarding__name__regionHint">Opcional. Usada só para a prateleira “Populares na sua região”. Nunca para rastrear.</string>
+    <string name="account__onboarding__name__regionHint">Usada só para a prateleira “Populares na sua região”. Nunca para rastrear.</string>
     <string name="account__onboarding__name__headingLanguage">Idioma</string>
     <string name="account__onboarding__likes__heading">Do que você gosta?</string>
     <string name="account__onboarding__likes__intro">Escolha quantos temas quiser. Eles preenchem “Escolhidas para você” na página Ler. Mude em Configurações.</string>
@@ -260,7 +260,7 @@
     <string name="account__onboarding__safety__messagesHeading">Quem pode mandar mensagens para você</string>
     <string name="account__onboarding__safety__messagesUnder16">Adultos nunca podem mandar mensagens para quem tem menos de 16 anos.</string>
     <string name="account__onboarding__safety__messagesSwitch">Deixar que adultos me mandem mensagens</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Aos 16 ou 17 anos, as mensagens de adultos ficam desativadas até você ativar em Configurações.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">Desativado até você ativar. Dá para desativar de novo em Configurações.</string>
     <string name="account__onboarding__safety__guidelinesHeading">As regras da comunidade, em resumo</string>
     <string name="account__onboarding__safety__guidelineKind">Trate as pessoas com gentileza. Nada de bullying, ameaças ou ódio.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Publique só o que é seu. A responsabilidade é sua.</string>

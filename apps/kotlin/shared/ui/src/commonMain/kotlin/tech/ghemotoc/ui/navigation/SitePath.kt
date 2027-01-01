@@ -53,6 +53,10 @@ fun routeForSitePath(path: String): AppRoute? {
         // "/prompts#<ID>" names one prompt.
         "prompts" -> AppRoute.Prompts(place.ifEmpty { null }).takeIf { parts.size == 1 }
         "guides" -> guideRoute(parts)
+        // "/my-reports#S-000123" names one decision.
+        "my-reports" -> reportsRoute(place).takeIf { parts.size == 1 }
+        "setup" -> AppRoute.FirstChoices.takeIf { parts.size == 1 }
+        "finish-account" -> AppRoute.FinishAccount.takeIf { parts.size == 1 }
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null
     }
@@ -104,6 +108,10 @@ private fun certificateRoute(parts: List<String>): AppRoute? = when (parts.size)
     2 -> AppRoute.Certificate(parts[1])
     else -> null
 }
+
+/** One decision when the link names it ("S-000123"); the page with both lists for anything else. */
+private fun reportsRoute(place: String): AppRoute =
+    if (place.startsWith("S-")) AppRoute.Decision(place) else AppRoute.SettingsPart(SettingsPage.ReportsAndDecisions)
 
 /** Settings, or the one of its pages the app has under the same name. */
 private fun settingsRoute(place: String): AppRoute? = when (place) {

@@ -49,5 +49,11 @@
     "october": "octubre",
     "november": "noviembre",
     "december": "diciembre"
+  },
+  "firstChoices": {
+    "likesIntro": "Elige lo que quieras. Con eso llenamos “Elegidas para ti” en Explorar. Puedes cambiarlo en Configuración.",
+    "noticeBody": "Elige un idioma y lo que quieres leer y escribir. Es un minuto y cada paso es opcional.",
+    "settingsIntro": "Los gustos en los que se basa “Elegidas para ti” en Explorar. Solo tú los ves.",
+    "goToBrowse": "Ir a Explorar"
   }
 }

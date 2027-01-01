@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">oktober</string>
     <string name="appSignIn__months__november">november</string>
     <string name="appSignIn__months__december">december</string>
+    <string name="appSignIn__firstChoices__likesIntro">Välj så många du vill. De fyller ”Valt för dig” under Bläddra. Ändra dem i Inställningar.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Välj språk och vad du vill läsa och skriva. En minut, och alla steg är valfria.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Valen bakom ”Valt för dig” under Bläddra. Bara du ser dem.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Gå till Bläddra</string>
 </resources>
