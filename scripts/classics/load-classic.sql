@@ -298,6 +298,7 @@ declare
   patch_change jsonb;
   patched_body text;
   patch_todo jsonb;
+  patch_language text;
 begin
   -- Step 1: the owner account stands in as the staff member who adds the work.
   select staff_roles.user_id into owner_id from public.staff_roles
@@ -332,13 +333,14 @@ begin
   -- its "before" md5 is patched, anything else (another md5, old characters that differ, an "after"
   -- md5 that doesn't come out) refuses the whole book and stops the part. Only the published text
   -- changes, and the draft when it is the same text; codes, order, titles, rating, countries and dates
-  -- stay. The word counts are set and a revision written as a normal repair does (repair_classic_chapter);
+  -- stay. The text before is the stored text (Romanian ş ţ already as ș ț). The word counts are set and a revision written as a normal repair does (repair_classic_chapter);
   -- the search text follows through the chapters' own trigger. One audit row per book.
   if work ? 'patch' then
     saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
     if saved_story_id is null then
       raise exception 'patch refused: % is not loaded', clean_title;
     end if;
+    select stories.language_code into patch_language from public.stories where stories.id = saved_story_id;
     patch_todo := '[]'::jsonb;
     for patch_entry in select * from jsonb_array_elements(work -> 'patch') loop
       select chapters.* into saved_chapter from public.chapters where chapters.story_id = saved_story_id
@@ -362,6 +364,9 @@ begin
         patched_body := overlay(patched_body placing (patch_change ->> 2) from (patch_change ->> 0)::integer + 1
                                 for char_length(patch_change ->> 1));
       end loop;
+      -- The same gate every loaded chapter passes (length, no HTML, safe links, Romanian letters), in
+      -- the saved story's language, not the pack row's.
+      patched_body := public.check_chapter_text_for_language(patched_body, patch_language);
       if md5(patched_body) is distinct from patch_entry ->> 'after_md5' then
         raise exception 'patch refused: chapter % of % does not come out as the patch says', patch_entry ->> 'position', clean_title;
       end if;

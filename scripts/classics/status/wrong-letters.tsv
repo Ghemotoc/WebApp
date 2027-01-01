@@ -2193,30 +2193,30 @@ cs-books-of-verse	cs	ĕ for ě	1	to check	by hand
 ar-dec-ibn-masum-selected-works	ar	İ for I	1	to check	by hand
 ar-dec-ibrahim-abdulkadir-mazini-selected-works	ar	İ for I	1	to check	by hand
 nl-camera-obscura	nl	İ for I	1	to check	by hand
-ron-dec-biblia-traducerea-fidela-bible	ro	Ş for Ș	2991	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	Ş for Ș	71	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	Ş for Ș	46	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	Ş for Ș	11	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-bucurestiul-cu-zambet-stramb-o-antologie-despre-politica-si	ro	Ş for Ș	4	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-chronicle-of-moldavia-from-aaron-voda-onwards	ro	Ş for Ș	3	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-soapte-de-domnita-o-antologie-despre-basm-tacere-si-dragoste	ro	Ş for Ș	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-sertarul-cu-fantome-o-antologie-despre-poeti-uitati-si-versu	ro	Ş for Ș	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ron-dec-biblia-traducerea-fidela-bible	ro	ş for ș	12596	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	ş for ș	873	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	ş for ș	204	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	ş for ș	129	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-bucurestiul-cu-zambet-stramb-o-antologie-despre-politica-si	ro	ş for ș	57	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-sertarul-cu-fantome-o-antologie-despre-poeti-uitati-si-versu	ro	ş for ș	8	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-boem-cu-buzunarele-goale-o-antologie-despre-saracie-boema-si	ro	ş for ș	3	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-calatoria-arabului-patriarh-macarie-de-la-allep-la-moscva	ro	ş for ș	2	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-zana-zanelor	ro	ş for ș	2	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-legende-sau-basmele-romanilor	ro	ş for ș	2	fault: cedilla or tilde for the comma or breve letter	by machine
-tr-ro-tragedia-lui-othello	ro	ş for ș	2	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-cafea-turceasca-si-blazon-o-antologie-despre-moldova-veche-s	ro	ş for ș	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-lumina-dinaintea-noptii-o-antologie-despre-viata-maternitate	ro	ş for ș	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-trei-zile-din-istoria-moldaviei	ro	ş for ș	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-ciocoii-vechi-si-noi	ro	ş for ș	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-fum-de-opiu-si-trandafiri-o-antologie-despre-vise-lux-si-dec	ro	ş for ș	1	fault: cedilla or tilde for the comma or breve letter	by machine
+ron-dec-biblia-traducerea-fidela-bible	ro	Ş for Ș	2991	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	Ş for Ș	71	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	Ş for Ș	46	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	Ş for Ș	11	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-bucurestiul-cu-zambet-stramb-o-antologie-despre-politica-si	ro	Ş for Ș	4	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-chronicle-of-moldavia-from-aaron-voda-onwards	ro	Ş for Ș	3	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-soapte-de-domnita-o-antologie-despre-basm-tacere-si-dragoste	ro	Ş for Ș	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-sertarul-cu-fantome-o-antologie-despre-poeti-uitati-si-versu	ro	Ş for Ș	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ron-dec-biblia-traducerea-fidela-bible	ro	ş for ș	12596	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	ş for ș	873	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	ş for ș	204	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	ş for ș	129	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-bucurestiul-cu-zambet-stramb-o-antologie-despre-politica-si	ro	ş for ș	57	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-sertarul-cu-fantome-o-antologie-despre-poeti-uitati-si-versu	ro	ş for ș	8	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-boem-cu-buzunarele-goale-o-antologie-despre-saracie-boema-si	ro	ş for ș	3	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-calatoria-arabului-patriarh-macarie-de-la-allep-la-moscva	ro	ş for ș	2	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-zana-zanelor	ro	ş for ș	2	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-legende-sau-basmele-romanilor	ro	ş for ș	2	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+tr-ro-tragedia-lui-othello	ro	ş for ș	2	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-cafea-turceasca-si-blazon-o-antologie-despre-moldova-veche-s	ro	ş for ș	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-lumina-dinaintea-noptii-o-antologie-despre-viata-maternitate	ro	ş for ș	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-trei-zile-din-istoria-moldaviei	ro	ş for ș	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-ciocoii-vechi-si-noi	ro	ş for ș	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-fum-de-opiu-si-trandafiri-o-antologie-despre-vise-lux-si-dec	ro	ş for ș	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
 ca-majorcan-folk-tales	ca	ş for ș/s	2	foreign name or Turkish word: to check	by hand
 cy-visions-of-the-sleeping-bard	cy	ş for ș/s	1	foreign name or Turkish word: to check	by hand
 es-dec-la-vuelta-de-martin-fierro-2	es	ş for ș/s	2	foreign name or Turkish word: to check	by hand
@@ -2232,21 +2232,21 @@ jv-dec-kidungan-ingkang-jangkep	jv	ş for ș/s	1	foreign name or Turkish word: t
 pt-dec-monteiro-lobato-selected-works-be8264f3	pt	ş for ș/s	2	foreign name or Turkish word: to check	by hand
 pt-dec-monteiro-lobato-selected-works-6d8fbe37	pt	ş for ș/s	1	foreign name or Turkish word: to check	by hand
 pt-the-negroes	pt	ş for ș/s	1	foreign name or Turkish word: to check	by hand
-ron-dec-biblia-traducerea-fidela-bible	ro	Ţ for Ț	77	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	Ţ for Ț	3	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	Ţ for Ț	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	Ţ for Ț	1	fault: cedilla or tilde for the comma or breve letter	by machine
-ron-dec-biblia-traducerea-fidela-bible	ro	ţ for ț	7198	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	ţ for ț	566	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	ţ for ț	109	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	ţ for ț	89	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-bucurestiul-cu-zambet-stramb-o-antologie-despre-politica-si	ro	ţ for ț	58	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-sertarul-cu-fantome-o-antologie-despre-poeti-uitati-si-versu	ro	ţ for ț	6	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-pe-tarmu-de-dunarita	ro	ţ for ț	4	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-vise-in-rama-aurita-o-antologie-despre-vise-arta-si-fantasti	ro	ţ for ț	2	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-ce-datorim-cartii-englese	ro	ţ for ț	2	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-under-the-same-star-romanian-carols	ro	ţ for ț	2	fault: cedilla or tilde for the comma or breve letter	by machine
-ro-dec-ganduri-care-ard-o-antologie-despre-idealuri-credinta-si-ind	ro	ţ for ț	1	fault: cedilla or tilde for the comma or breve letter	by machine
+ron-dec-biblia-traducerea-fidela-bible	ro	Ţ for Ț	77	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	Ţ for Ț	3	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	Ţ for Ț	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	Ţ for Ț	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ron-dec-biblia-traducerea-fidela-bible	ro	ţ for ț	7198	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-peste-prut-cu-inima-in-gat-o-antologie-despre-basarabia-si-i	ro	ţ for ț	566	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-sufletul-romanesc-in-basarabia-dupa-anexare	ro	ţ for ț	109	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-corabii-spre-nicaieri-o-antologie-despre-evadare-si-dor-de-a	ro	ţ for ț	89	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-bucurestiul-cu-zambet-stramb-o-antologie-despre-politica-si	ro	ţ for ț	58	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-sertarul-cu-fantome-o-antologie-despre-poeti-uitati-si-versu	ro	ţ for ț	6	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-pe-tarmu-de-dunarita	ro	ţ for ț	4	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-vise-in-rama-aurita-o-antologie-despre-vise-arta-si-fantasti	ro	ţ for ț	2	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-ce-datorim-cartii-englese	ro	ţ for ț	2	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-under-the-same-star-romanian-carols	ro	ţ for ț	2	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
+ro-dec-ganduri-care-ard-o-antologie-despre-idealuri-credinta-si-ind	ro	ţ for ț	1	not on the site: the database stores these as ș ț (only the pack file has the cedilla)	none
 en-the-analects	en	ǎ for ă	97	not a fault: Chinese or Korean romanisation	none
 en-dec-nihon-shoki	en	ǎ for ă	1	not a fault: Chinese or Korean romanisation	none
 en-dec-apollonius-of-tyana-the-philosopher-reformer-of-the-first-ce	en	ǎ for ă	1	not a fault: Chinese or Korean romanisation	none
