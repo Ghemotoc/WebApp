@@ -55,6 +55,10 @@ async function openAsMember(
 
 test.describe('the trial (TRIAL-FEEDBACK, TRIAL-DESKTOP)', () => {
   test.afterEach(() => setFlags({ trialFeedback: false, desktopOnly: false }));
+  test.afterAll(() => {
+    // The member's account goes back to Romanian, as the seed has it, for the specs after this one.
+    runSql("update public.profiles set locale = 'ro' where handle = 'adult_writer';");
+  });
 
   test('a member reports a bug from the tab and the support inbox gets it with the page details', async ({
     browser,

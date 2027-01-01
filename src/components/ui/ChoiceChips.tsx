@@ -12,7 +12,8 @@
  * choice as a 104 by 88 px tile with its figure big over its unit ("2" over "points"), chosen in
  * Revolver; the accessible name stays the whole label.
  * Who uses it: the new story form (language, category) and story settings; later Discover's
- * sort and the rating picker (S1-E3-06), and the reader's reading settings (S1-E4-02).
+ * sort and the rating picker (S1-E3-06), the reader's reading settings (S1-E4-02) and the card on
+ * the page Where to post (S1-E20-26).
  */
 import { useId, type KeyboardEvent, type ReactNode } from 'react';
 
@@ -35,9 +36,7 @@ export interface ChoiceOption {
 }
 
 /** What a ChoiceChips group needs. */
-export interface ChoiceChipsProps {
-  /** The group's accessible name; shown on screen when isLabelVisible. */
-  label: string;
+interface ChoiceChipsBaseProps {
   isLabelVisible?: boolean;
   /** Shows the visible label as an eyebrow (the eyebrow style), as form section labels are drawn. */
   isLabelEyebrow?: boolean;
@@ -50,6 +49,21 @@ export interface ChoiceChipsProps {
   description?: ReactNode;
   descriptionId?: string;
 }
+
+/** The group's name: its own label, or the id of words that the screen already shows. */
+export type ChoiceChipsProps = ChoiceChipsBaseProps &
+  (
+    | {
+        /** The group's accessible name; shown on screen when isLabelVisible. */
+        label: string;
+        labelledBy?: undefined;
+      }
+    | {
+        label?: undefined;
+        /** The id of a title that names the group already; no label is drawn then. */
+        labelledBy: string;
+      }
+  );
 
 /**
  * Finds the next choice that can be picked for an arrow key, wrapping round at either end.
@@ -129,6 +143,24 @@ function labelClasses(isVisible: boolean, isEyebrow: boolean): string {
   return 'type-body font-semibold text-ink';
 }
 
+/** The group's own label, or nothing when a title on the screen names the group already. */
+function GroupLabel({
+  id,
+  className,
+  children,
+}: {
+  id: string;
+  className: string;
+  children: string | undefined;
+}) {
+  if (children === undefined) return null;
+  return (
+    <span id={id} className={className}>
+      {children}
+    </span>
+  );
+}
+
 /** One chip of the group. */
 function ChoiceChip({
   id,
@@ -176,6 +208,7 @@ function ChoiceChip({
  */
 export function ChoiceChips({
   label,
+  labelledBy,
   isLabelVisible = false,
   isLabelEyebrow = false,
   options,
@@ -207,12 +240,12 @@ export function ChoiceChips({
 
   return (
     <div className="flex flex-col gap-2">
-      <span id={labelId} className={labelClasses(isLabelVisible, isLabelEyebrow)}>
+      <GroupLabel id={labelId} className={labelClasses(isLabelVisible, isLabelEyebrow)}>
         {label}
-      </span>
+      </GroupLabel>
       <div
         role="radiogroup"
-        aria-labelledby={labelId}
+        aria-labelledby={labelledBy ?? labelId}
         aria-describedby={descriptionId}
         className={cn('flex flex-wrap', look === 'tiles' ? 'gap-3' : 'gap-2')}
       >
