@@ -75,7 +75,7 @@ sealed interface HomeContent {
      * @property shelves only while [newChapters] is empty, so a new member finds something to
      *   read; null otherwise.
      * @property hasTips true for the first two weeks, until the member hides the tips.
-     * @property notice the step that still stands before writing, or null.
+     * @property notice the one box at the top: new terms, or else the step that stands before writing.
      */
     data class Member(
         val continueReading: ContinueReadingAnswer?,

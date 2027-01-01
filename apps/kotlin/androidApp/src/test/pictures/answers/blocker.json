@@ -741,6 +741,7 @@
     "stories": [],
     "popular_in": null
   },
+  "feature_flags?key,is_enabled": [],
   "my_account_deletion {}": {
     "state": "open",
     "deletion_days": 14,
@@ -780,11 +781,18 @@
     "email_sent_at": null,
     "needs_birth_date": false
   },
+  "my_legal_documents_to_accept {}": [],
   "my_member_hints {}": {
     "is_shown": false,
     "joined_on": "2026-12-01",
     "today": "2026-12-23",
     "hints": []
+  },
+  "my_onboarding {}": {
+    "outcome": "ok",
+    "is_due": false,
+    "has_handle": true,
+    "age_band": "18_plus"
   },
   "my_parental_consent {}": {
     "status": null,

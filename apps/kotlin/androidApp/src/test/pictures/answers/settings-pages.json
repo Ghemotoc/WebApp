@@ -615,6 +615,12 @@
         ],
         "popular_in": null
     },
+    "feature_flags?key,is_enabled": [
+        {
+            "key": "member_time_zone",
+            "is_enabled": false
+        }
+    ],
     "legal_document_versions?version_label, language, title, body_markdown, published_at, legal_documents!inner(slug)&legal_documents.slug=guidelines": [
         {
             "version_label": "1.0",
@@ -842,6 +848,7 @@
         "email_sent_at": null,
         "needs_birth_date": false
     },
+    "my_legal_documents_to_accept {}": [],
     "my_login_methods {}": {
         "outcome": "ok",
         "has_password": true,
@@ -861,7 +868,7 @@
             "emails_on": true,
             "quiet_from": "22:00",
             "quiet_until": "07:00",
-            "quiet_hours_on": false,
+            "quiet_hours_on": true,
             "must_keep_quiet_hours": false
         },
         "audience": "everyone",
@@ -886,6 +893,24 @@
             "delivery": "daily"
         }
     ],
+    "my_onboarding {}": {
+        "outcome": "ok",
+        "is_due": false,
+        "has_handle": true,
+        "age_band": "18_plus",
+        "country_code": "RO",
+        "region_code": "RO-CJ",
+        "read_categories": [
+            "fiction",
+            "poetry"
+        ],
+        "write_categories": [
+            "poetry"
+        ],
+        "topic_tag_ids": [
+            "00000000-0000-4000-8000-000000000003"
+        ]
+    },
     "my_parental_consent {}": {
         "status": null,
         "outcome": "ok",
@@ -915,7 +940,81 @@
         "can_show_stories_in_search": true
     },
     "my_reading_languages {}": null,
+    "my_reports {}": [
+        {
+            "reference": "R-000031",
+            "reason": "spam",
+            "item_type": "comment",
+            "item_summary": "A comment by @quickdeals",
+            "sent_at": "2026-12-27T10:00:00+00:00",
+            "is_decided": false,
+            "outcome": null,
+            "decided_at": null
+        },
+        {
+            "reference": "R-000022",
+            "reason": "copied_published_work",
+            "item_type": "story",
+            "item_summary": "Night Train",
+            "sent_at": "2026-12-10T10:00:00+00:00",
+            "is_decided": true,
+            "outcome": "removed",
+            "decided_at": "2026-12-12T10:00:00+00:00"
+        }
+    ],
     "my_sanctions {}": [],
+    "my_statements {}": [
+        {
+            "item_type": "comment",
+            "ground": "terms",
+            "automated_detection": false,
+            "automated_decision": false,
+            "machine_translated": false,
+            "kept_text_at": "2026-12-19T10:00:00+00:00",
+            "kept_text_words": "Only a fool would like this ending.",
+            "restriction_ends_at": null,
+            "ban_can_end": false,
+            "case_reference": null,
+            "reference": "S-000041",
+            "action": "hide",
+            "item_summary": "A comment on The Salt Road",
+            "facts": "The comment calls another reader names.",
+            "ground_key": "harassment",
+            "appeal_until": "2027-06-20T10:00:00+00:00",
+            "can_challenge": true,
+            "can_appeal": true,
+            "appeal": null,
+            "issued_at": "2026-12-20T10:00:00+00:00"
+        },
+        {
+            "item_type": "story",
+            "ground": "terms",
+            "automated_detection": false,
+            "automated_decision": false,
+            "machine_translated": false,
+            "kept_text_at": null,
+            "kept_text_words": null,
+            "restriction_ends_at": null,
+            "ban_can_end": false,
+            "case_reference": null,
+            "reference": "S-000012",
+            "action": "rating_raised",
+            "item_summary": "The Winter House",
+            "facts": null,
+            "ground_key": "rating_rules",
+            "appeal_until": "2027-05-02T10:00:00+00:00",
+            "can_challenge": true,
+            "can_appeal": true,
+            "appeal": {
+                "reference": "A-000003",
+                "status": "upheld",
+                "created_at": "2026-11-05T10:00:00+00:00",
+                "decided_at": "2026-11-09T10:00:00+00:00",
+                "message": "Two chapters describe violence in detail, so Young Adult fits."
+            },
+            "issued_at": "2026-11-02T10:00:00+00:00"
+        }
+    ],
     "my_support_ticket {\"ticket_number\":1042}": {
         "number": 1042,
         "subject": "A chapter disappeared after an update",
@@ -985,6 +1084,82 @@
     "my_waitlist {}": {
         "on_list": false
     },
+    "onboarding_topics {\"wanted_language\":\"en\"}": [
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000000",
+            "name": "Dragons"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000001",
+            "name": "Fairy tales"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000002",
+            "name": "Friendship"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000003",
+            "name": "Ghosts"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000004",
+            "name": "Love"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000005",
+            "name": "Mystery"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000006",
+            "name": "Sea"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Slow burn"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000008",
+            "name": "Time travel"
+        }
+    ],
+    "onboarding_topics {\"wanted_language\":\"ro\"}": [
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000000",
+            "name": "Dragoni"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000001",
+            "name": "Basme"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000002",
+            "name": "Prietenie"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000003",
+            "name": "Fantome"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000004",
+            "name": "Dragoste"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000005",
+            "name": "Mister"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000006",
+            "name": "Mare"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Slow burn"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000008",
+            "name": "Călătorii în timp"
+        }
+    ],
     "profiles?handle": [
         {
             "handle": "teacher"
@@ -1001,6 +1176,20 @@
         }
     ],
     "reading_settings?font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel": [],
+    "regions?code,country_code,name_ro,name_en": [
+        {
+            "code": "RO-B",
+            "country_code": "RO",
+            "name_ro": "București",
+            "name_en": "Bucharest"
+        },
+        {
+            "code": "RO-CJ",
+            "country_code": "RO",
+            "name_ro": "Cluj",
+            "name_en": "Cluj"
+        }
+    ],
     "settings?key,value": [
         {
             "key": "handle_change_days",

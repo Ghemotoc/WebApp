@@ -48,6 +48,7 @@ class HomeActions(
     val tips: HomeTipActions,
     val tryAgain: () -> Unit,
     val openStep: (AppRoute) -> Unit = {},
+    val termsAccepted: () -> Unit = {},
 )
 
 /** The app's language for a page drawn in [pageLanguage]; English for a language the app doesn't have (S1-E18-15). */
@@ -100,6 +101,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         ),
         tryAgain = loader::tryAgain,
         openStep = navigator::open,
+        termsAccepted = model::termsAccepted,
     )
     HomePage(state, isRefreshing, inboxCount, onRefresh = loader::refresh, actions, modifier)
 }

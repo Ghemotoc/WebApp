@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">October</string>
     <string name="appSignIn__months__november">November</string>
     <string name="appSignIn__months__december">December</string>
+    <string name="appSignIn__firstChoices__likesIntro">Pick any. They fill “Picked for you” in Browse. Change them in Settings.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Pick a language, and what to read and write. One minute, every step optional.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Picks behind “Picked for you” in Browse. Only you see them.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Go to Browse</string>
 </resources>

@@ -268,7 +268,7 @@
       "languageHint": "Menyer og knapper, på alle enheter. Du kan endre det her eller i språkmenyen.",
       "regionLabel": "Fylke (valgfritt)",
       "regionNone": "Jeg vil helst ikke si det",
-      "regionHint": "Valgfritt. Brukes bare til hylla «Populært i nærheten». Spores aldri.",
+      "regionHint": "Brukes bare til hylla «Populært i nærheten». Spores aldri.",
       "headingLanguage": "Språk"
     },
     "likes": {
@@ -292,7 +292,7 @@
       "messagesHeading": "Hvem kan sende deg meldinger",
       "messagesUnder16": "Voksne kan aldri sende meldinger til noen under 16 år.",
       "messagesSwitch": "La voksne sende meg meldinger",
-      "messagesTeenBody": "Er du 16 eller 17 år, er meldinger fra voksne av til du slår dem på i Innstillinger.",
+      "messagesTeenBody": "Av til du slår det på. Du kan slå det av igjen i Innstillinger.",
       "guidelinesHeading": "Retningslinjer for fellesskapet, kort fortalt",
       "guidelineKind": "Vær snill. Ingen mobbing, trusler eller hat.",
       "guidelineOwnWork": "Publiser bare det du har laget selv. Du står ansvarlig for det.",
