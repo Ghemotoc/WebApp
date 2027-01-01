@@ -889,5 +889,59 @@
             "website_url": null,
             "initials_colour": "sky"
         }
-    ]
+    ],
+    "class_space_stories {\"slug\":\"class-8b\"}": [],
+    "space_page {\"slug\":\"class-8b\"}": {
+        "id": "00000000-0000-4000-9600-000000000027",
+        "slug": "class-8b",
+        "name": "8B",
+        "kind": "class",
+        "forum_slug": "space-class-8b",
+        "description": "Romanian literature, Tuesdays and Thursdays.",
+        "rules": "1. Critique the story, never the writer.\n2. One prompt answer a week each.",
+        "age_group": null,
+        "joining": "invite",
+        "is_locked": false,
+        "owner": {
+            "handle": "runa.quill",
+            "display_name": "runa.quill",
+            "initials": "R"
+        },
+        "member_count": 27,
+        "viewer": {
+            "membership": "member",
+            "can_read": true,
+            "can_join": false,
+            "can_post": true,
+            "waits_for_account": false,
+            "is_blocked": false
+        }
+    },
+    "get_writer_profile {\"wanted_handle\":\"newcomer\"}": {
+        "bio": "",
+        "is_me": true,
+        "counts": {
+            "reads": 0,
+            "stories": 0,
+            "chapters": 0
+        },
+        "handle": "newcomer",
+        "stories": [],
+        "headline": "",
+        "pen_name": null,
+        "i_blocked": false,
+        "joined_at": "2026-12-23T06:42:57.931414+00:00",
+        "is_limited": false,
+        "is_teacher": false,
+        "can_message": null,
+        "website_url": null,
+        "display_name": "newcomer",
+        "library_open": true,
+        "library_audience": "only_me",
+        "is_founding_member": false
+    },
+    "writer_follow_state {\"wanted_handle\":\"newcomer\"}": {
+        "following": false,
+        "follower_count": 0
+    }
 }

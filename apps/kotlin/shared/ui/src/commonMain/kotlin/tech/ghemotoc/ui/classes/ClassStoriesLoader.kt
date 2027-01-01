@@ -36,12 +36,15 @@ import tech.ghemotoc.ui.stories.StoryCardAnswer
  * @property myHandle whose own stories can be made public again; nobody else's can, a teacher's
  *   wish included (user story S1-E8-11).
  * @property canShare false for a class that is closed, or for its teacher.
+ * @property hasOwnStory false when nobody has shared yet and the member has no published story to
+ *   share either, so that the page offers a new one. It is only looked up for that empty page.
  */
 data class ClassStoriesPage(
     val className: String,
     val stories: List<StoryCardAnswer>,
     val myHandle: String?,
     val canShare: Boolean,
+    val hasOwnStory: Boolean = true,
 )
 
 /** What the member is doing. @property done counts up after each change, so that its window closes. */
@@ -77,9 +80,16 @@ class ClassStoriesLoader(
             is DataResult.Success -> space.await().map { found ->
                 val handle = (own.await() as? DataResult.Success)?.value?.handle
                 val canShare = found.viewer.isIn && !found.viewer.isOwner && !found.isLocked
-                ClassStoriesPage(found.name, stories.value, handle, canShare)
+                val hasOwnStory = stories.value.isNotEmpty() || !canShare || hasPublishedStory()
+                ClassStoriesPage(found.name, stories.value, handle, canShare, hasOwnStory)
             }
         }
+    }
+
+    /** True as well when it can't be known: Share a story then says what went wrong. */
+    private suspend fun hasPublishedStory(): Boolean = when (val own = profile.page()) {
+        is DataResult.Failure -> true
+        is DataResult.Success -> own.value.stories.isNotEmpty()
     }
 
     /** Reads the member's stories for the window; the ones the class has already are left out. */

@@ -14,6 +14,7 @@
   "sharedNote": "Le può leggere solo {{name}}, finché chi le ha scritte non le rende pubbliche.",
   "noStories": "Ancora nessuna storia condivisa",
   "noStoriesNote": "Condividine una o aspetta i compiti.",
+  "noOwnStoriesNote": "Scrivine una da condividere o aspetta i compiti.",
   "publicQuestion": "Renderla pubblica?",
   "publicNote": "Chiunque potrà leggere {{title}}, nei limiti della sua classificazione.",
   "shareStoryNote": "Potrà leggere {{title}} solo {{class}}. La storia esce dagli elenchi pubblici finché non torna pubblica.",

@@ -6,6 +6,8 @@
  */
 package tech.ghemotoc.android.pictures
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -16,12 +18,28 @@ import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 
 private const val SEARCH = "Search"
+private const val LARGEST = 2f
 private const val CLEAR = "Clear the search"
 
 /** The two kinds of search: one asks the database, the Help center looks through what it has. */
 internal fun walkThroughSearch() {
     searchStories()
     searchHelp()
+    theFieldKeepsToOneLineInLargeText()
+}
+
+/** In large text the empty field shows one word, and screen readers still say the whole example. */
+private fun theFieldKeepsToOneLineInLargeText() {
+    val shot = Shot("search-walk", route = AppRoute.Search, language = "de", device = Device.SmallPhone, textSize = LARGEST)
+    val app = openApp(shot, backendOver(SampleDatabase("teacher", live = null)))
+    fun field() = app.nodes.first { SemanticsActions.SetText in it.config }
+    assertTrue("Schlagwörter" in field().config[SemanticsProperties.ContentDescription].joinToString(), "The example is spoken")
+    // The field gets its height once it is drawn.
+    app.savePicture("search-empty-de-largest-small")
+    val empty = field().boundsInWindow.height
+    app.typeWords("salz")
+    assertEquals(field().boundsInWindow.height, empty, "The empty field is as tall as one typed word")
+    app.close()
 }
 
 /** The Search page keeps its first page until Search is pressed. */

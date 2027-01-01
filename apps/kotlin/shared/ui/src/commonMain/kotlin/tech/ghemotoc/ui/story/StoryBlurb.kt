@@ -26,6 +26,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__details
 import tech.ghemotoc.ui.stories.inLanguage
@@ -33,14 +34,15 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** How much of a long blurb the page shows; Details has all of it. */
+/** How much of a long blurb the page shows at normal text size; Details has all of it. */
 private const val BLURB_LINES = 3
 
 /**
  * The blurb and "Details"; all of it is one button.
  *
  * The link follows the last word when both fit in three lines. After a longer blurb, which ends in
- * "…", it has its own line.
+ * "…", it has its own line. The "…" never stands inside a word. At large text three lines hold only a
+ * few words, so the page then shows the whole blurb (Sasha, 1 Jan 2027).
  *
  * @param isOnBand true on the colored band beside a cover, where the words take the band's own color.
  */
@@ -66,18 +68,14 @@ internal fun StoryBlurb(story: StoryPageAnswer, onOpenDetails: () -> Unit, isOnB
         contentAlignment = Alignment.CenterStart,
     ) {
         val room = Constraints(maxWidth = constraints.maxWidth)
-        val fits = measurer.measure(together, style, constraints = room).lineCount <= BLURB_LINES
+        val fits = hasLargeText() || measurer.measure(together, style, constraints = room).lineCount <= BLURB_LINES
         if (fits) {
             Text(together, style = style, color = words)
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-                Text(
-                    story.blurb.trim(),
-                    style = style,
-                    color = words,
-                    maxLines = BLURB_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                val shown = cutAfterWord(story.blurb.trim()) { measurer.measure(it, style, constraints = room).lineCount <= BLURB_LINES }
+                // The limit cuts only a text without spaces.
+                Text(shown, style = style, color = words, maxLines = BLURB_LINES, overflow = TextOverflow.Ellipsis)
                 Text(withDetails("", details, link), style = GhemotocText.buttonSmall)
             }
         }
@@ -89,3 +87,26 @@ private fun withDetails(blurb: String, details: String, link: SpanStyle): Annota
     if (blurb.isNotEmpty()) append("$blurb ")
     withStyle(link) { append(details) }
 }
+
+/**
+ * The longest beginning of [text] that fits, ended after a whole word with "…".
+ *
+ * @param fits says whether some words have room; it is asked a few times only, not once a word.
+ * @return [text] itself when all of it fits, or when it has no space to end at, as in Chinese or Japanese.
+ */
+fun cutAfterWord(text: String, fits: (String) -> Boolean): String {
+    if (fits(text)) return text
+    // Step 1: every place where a word ends.
+    val ends = text.indices.filter { it > 0 && text[it].isWhitespace() && !text[it - 1].isWhitespace() }
+    // Step 2: halve the choice until the last end that fits is found.
+    var found = -1
+    var high = ends.lastIndex
+    while (found < high) {
+        val middle = (found + high + 1) / 2
+        if (fits(beginning(text, ends[middle]))) found = middle else high = middle - 1
+    }
+    return if (found < 0) text else beginning(text, ends[found])
+}
+
+/** The text up to [end] with "…", without a comma or a full stop before it. */
+private fun beginning(text: String, end: Int): String = text.substring(0, end).trimEnd(',', ';', ':', '.', '-', '–', '—', ' ') + "…"

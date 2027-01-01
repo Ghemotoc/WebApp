@@ -21,6 +21,7 @@
     <string name="appClasses__sharedNote">Bare %1$s kan lese disse til skribenten gjør dem offentlige.</string>
     <string name="appClasses__noStories">Ingen fortellinger er delt ennå</string>
     <string name="appClasses__noStoriesNote">Del en, eller vent på en oppgave.</string>
+    <string name="appClasses__noOwnStoriesNote">Skriv en du vil dele, eller vent på en oppgave.</string>
     <string name="appClasses__publicQuestion">Gjøre den offentlig?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Da kan alle lese %1$s, innenfor aldersgrensen.</string>
