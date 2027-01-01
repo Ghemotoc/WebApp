@@ -1,24 +1,23 @@
 /**
- * Reads the story page's numbers (NEWLOOK-5a, board B01 `.dl`): the group named "Story numbers"
- * holds a description list of Reads, Likes and Updates (or Last chapter); a reader sees a total
- * from the first one on (S1-E20-02).
+ * Reads the story page's numbers (S1-E20-13, board R8-StoryPage): the list named "Story numbers"
+ * under the title says "15 chapters · 32,400 words · 3,912 reads · 640 likes"; a reader sees a
+ * total from the first one on (S1-E20-02).
  *
- * Who calls it: the e2e specs that check a story's numbers (story-likes, ranking, epic-s1-e5).
+ * Who calls it: the e2e specs that check a story's numbers (story-likes, ranking).
  * What it calls: Playwright locators only.
  */
 import { type Locator, type Page } from '@playwright/test';
 
 /**
- * The value beside one label of the story numbers, such as "Reads" → "12".
+ * One fact of the numbers, such as "12 reads".
  *
  * @param page - a story page
- * @param label - the row's label as it reads in the page's language
- * @returns the dd beside that dt
+ * @param word - what it counts, as it reads in the page's language ("read", "like")
+ * @returns the list item
  */
-export function storyNumber(page: Page, label: string): Locator {
+export function storyNumber(page: Page, word: string): Locator {
   return page
-    .getByRole('group', { name: 'Story numbers' })
-    .getByRole('term')
-    .filter({ hasText: label })
-    .locator('xpath=following-sibling::dd[1]');
+    .getByRole('list', { name: 'Story numbers' })
+    .getByRole('listitem')
+    .filter({ hasText: word });
 }

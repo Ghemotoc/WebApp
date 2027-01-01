@@ -1,0 +1,24 @@
+{
+  "updatesOn": {
+    "0": "Actualizări duminica",
+    "1": "Actualizări lunea",
+    "2": "Actualizări marțea",
+    "3": "Actualizări miercurea",
+    "4": "Actualizări joia",
+    "5": "Actualizări vinerea",
+    "6": "Actualizări sâmbăta"
+  },
+  "show": "Arată {{what}}",
+  "atlas": {
+    "heading": "Din Atlasul poveștii",
+    "line": "{{name}} își plănuiește povestea în Atlasul poveștii și le arată cititorilor aceste părți.",
+    "more": "încă {{value}}",
+    "open": {
+      "characters": "Cunoaște personajele",
+      "relationship_map": "Deschide harta",
+      "family_tree": "Deschide arborele",
+      "bible": "Vezi lumea poveștii",
+      "timeline": "Deschide cronologia"
+    }
+  }
+}

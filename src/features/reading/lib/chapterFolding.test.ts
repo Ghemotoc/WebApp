@@ -1,6 +1,7 @@
 /**
- * Tests for chapterFolding (NEWLOOK-5a, board B01): the first two and last three chapters show,
- * the reader's chapter always shows, and a single chapter never folds.
+ * Tests for chapterFolding (S1-E20-13, board R8-StoryPage): a reader with a place sees the first
+ * two and last three chapters and their own, a new reader the first eight, and a single chapter
+ * never folds.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -17,10 +18,19 @@ describe('chapterFolds', () => {
   });
 
   it('folds nothing in a story of six chapters, whose middle is one chapter', () => {
-    expect(chapterFolds(codes(6), null)).toEqual([]);
+    expect(chapterFolds(codes(6), 'c6')).toEqual([]);
   });
 
-  it('folds nothing in a short story', () => {
+  it('shows a new reader the first eight chapters and folds the rest as one', () => {
+    expect(chapterFolds(codes(21), null)).toEqual([{ fromIndex: 8, toIndex: 20 }]);
+  });
+
+  it('treats a place in a chapter that is gone as no place', () => {
+    expect(chapterFolds(codes(21), 'gone')).toEqual([{ fromIndex: 8, toIndex: 20 }]);
+  });
+
+  it('folds nothing for a new reader when one chapter at most would be hidden', () => {
+    expect(chapterFolds(codes(9), null)).toEqual([]);
     expect(chapterFolds(codes(3), null)).toEqual([]);
   });
 

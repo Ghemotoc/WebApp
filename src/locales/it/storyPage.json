@@ -1,0 +1,24 @@
+{
+  "updatesOn": {
+    "0": "Si aggiorna la domenica",
+    "1": "Si aggiorna il lunedì",
+    "2": "Si aggiorna il martedì",
+    "3": "Si aggiorna il mercoledì",
+    "4": "Si aggiorna il giovedì",
+    "5": "Si aggiorna il venerdì",
+    "6": "Si aggiorna il sabato"
+  },
+  "show": "Mostra {{what}}",
+  "atlas": {
+    "heading": "Dallo Story Atlas",
+    "line": "{{name}} prepara la storia in Story Atlas e ne condivide queste parti.",
+    "more": "altri {{value}}",
+    "open": {
+      "characters": "Scopri i personaggi",
+      "relationship_map": "Apri la mappa",
+      "family_tree": "Apri l’albero",
+      "bible": "Scopri il mondo",
+      "timeline": "Apri la linea del tempo"
+    }
+  }
+}

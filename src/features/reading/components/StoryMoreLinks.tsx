@@ -7,7 +7,7 @@
  * Why: readers who liked a sad poem find more, and search engines reach every list a story
  * belongs to from the story itself. Each box looks like a tag box (StoryTagChips), so the row
  * reads as one more set of labels.
- * Who shows it: StoryPage, in the left column under Tags. What it calls: useStoryListLinks for
+ * Who shows it: StoryMainColumn, under Tags. What it calls: useStoryListLinks for
  * the pages (only listed ones), useSavedSearchName for each page's name and savedSearchPath for
  * its one address. Nothing shows while loading or when the story has no such page.
  */

@@ -27,6 +27,7 @@ import { expect, test } from './support/test';
 import { checkScreen, LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { storyNumber } from './support/storyNumbers';
 
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
 const blockedId = '00000000-0000-4000-8000-000000000016';
@@ -122,9 +123,7 @@ test.describe('epic check S1-E5 (S1-E5-QA)', () => {
     // story shows twice: the list's card is the last one.
     await card(page, 'Quiet orchard').last().click();
     await expect(page.getByRole('heading', { level: 1, name: 'Quiet orchard' })).toBeVisible();
-    await expect(
-      page.getByRole('list', { name: 'About this story' }).getByText('1 chapter', { exact: true }),
-    ).toBeVisible();
+    await expect(storyNumber(page, 'chapter')).toHaveText('1 chapter');
     await page.getByRole('link', { name: 'See profile' }).click();
     await expect(page).toHaveURL(/\/u\/adult_writer$/);
     await expect(card(page, 'Quiet orchard')).toBeVisible();

@@ -4,7 +4,7 @@
  * stories with that tag. A story started from a writing prompt carries the prompt's tag first
  * (S1-E11-105): a link to the prompt's own page (S1-E11-129), or for a weekly or campaign
  * prompt to the page with the earlier ones, open on it, for members and visitors alike (S1-E11-107).
- * Who shows it: StoryPage, first in the row under the columns. What it calls: useTagCatalogue for
+ * Who shows it: StoryMainColumn, beside Ranked. What it calls: useTagCatalogue for
  * the tag's name in the interface language (CMS-1e); the link keeps the stored name, which the
  * tag page finds in any language.
  */

@@ -7,9 +7,8 @@
  * The link is the story page's address, plus the sharer's language when it isn't English
  * (S1-E18-35): no sharer ID, no tracking code. A
  * whole-story share isn't counted anywhere (the ranking counts chapter shares only).
- * Who uses it: StoryAtGlance (the Share link) and StoryHeroActions (where the story is
- * hidden). What it calls: lib/shareLink.ts, lib/clipboard.ts and
- * StoryShareDialog.
+ * Who uses it: StorySmallLinks (the Share link; also where the story is hidden). What it calls:
+ * lib/shareLink.ts, lib/clipboard.ts and StoryShareDialog.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -62,7 +61,8 @@ export function StoryShareButton({
     <>
       <Button
         variant={look === 'meta' ? 'text' : 'secondary'}
-        className={look === 'meta' ? 'hit-target h-6 type-meta' : undefined}
+        size={look === 'meta' ? 'sm' : 'md'}
+        className={look === 'meta' ? 'hit-target h-6' : undefined}
         aria-haspopup="dialog"
         aria-label={t('story.buttonLabel', { title: story.title })}
         onClick={() => void share()}

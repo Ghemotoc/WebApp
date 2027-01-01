@@ -68,14 +68,14 @@ test.describe('the story page as drawn on board B01 (bundle 2)', () => {
 
   test('a visitor sees the reads, the facts in one line and no Status row', async ({ browser }) => {
     const page = await openAs(browser, null, storyAddress);
-    await expect(storyNumber(page, 'Reads')).toHaveText('12');
-    // No like yet, so the page has no Likes row (S1-E20-02).
-    await expect(storyNumber(page, 'Likes')).toHaveCount(0);
+    await expect(storyNumber(page, 'read')).toHaveText('12 reads');
+    // No like yet, so the line says nothing about likes (S1-E20-02).
+    await expect(storyNumber(page, 'like')).toHaveCount(0);
     const facts = page.getByRole('list', { name: 'About this story' });
     const state = facts.getByText('Ongoing', { exact: true });
     await expect(state).toBeVisible();
-    await expect(facts.getByText('1 chapter', { exact: true })).toBeVisible();
-    // One quiet line of facts in the meta size (S1-E20-02, board R4-SmallNumbers).
+    await expect(storyNumber(page, 'chapter')).toHaveText('1 chapter');
+    // Quiet lines of facts in the meta size (S1-E20-02, board R4-SmallNumbers).
     await expect(state).toHaveCSS('font-size', '13px');
     await expect(page.getByRole('button', { name: 'Like', exact: true })).toHaveCount(0);
     const labels = page.getByRole('heading', { name: 'Labels from the writer' }).locator('..');
@@ -92,10 +92,10 @@ test.describe('the story page as drawn on board B01 (bundle 2)', () => {
     await like.click();
     const liked = page.getByRole('button', { name: 'Liked', exact: true });
     await expect(liked).toHaveAttribute('aria-pressed', 'true');
-    await expect(storyNumber(page, 'Likes')).toHaveText('1');
+    await expect(storyNumber(page, 'like')).toHaveText('1 like');
     await liked.click();
     await expect(like).toHaveAttribute('aria-pressed', 'false');
-    await expect(storyNumber(page, 'Likes')).toHaveCount(0);
+    await expect(storyNumber(page, 'like')).toHaveCount(0);
     await page.context().close();
   });
 

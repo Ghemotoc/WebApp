@@ -18,6 +18,8 @@ export type CardTint = 'sky' | 'yellow' | 'pink' | 'lilac';
 
 /** The words of one invitation. */
 export interface TintCardContent {
+  /** A small picture above the title, for the eye only: the title and line say the same in words. */
+  picture?: ReactNode;
   /** The title: what the reader can do. */
   title: ReactNode;
   /** One line of short facts under the title ("Guide · 2 min"). */
@@ -54,6 +56,7 @@ const TINT_CLASSES: Record<CardTint, string> = {
  */
 export function TintCard({
   tint,
+  picture,
   title,
   fact,
   line,
@@ -70,6 +73,11 @@ export function TintCard({
         className,
       )}
     >
+      {picture !== undefined && (
+        <div aria-hidden="true" className="max-w-full pb-2">
+          {picture}
+        </div>
+      )}
       <Heading className="m-0 max-w-full type-card-title wrap-anywhere text-on-card">
         {title}
       </Heading>

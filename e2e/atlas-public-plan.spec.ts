@@ -12,8 +12,8 @@
  * - "Preview as a reader" marks an event that waits for a chapter, a visitor doesn't see it,
  *   and a reader who reached that chapter does (S1-E17-35);
  * - a reader can report a public character (S1-E17-34);
- * - the story page's lower band puts the labels on the left, "Shared by the writer" in the middle
- *   and the writer on the right at 1440 px, and stacks them in that order at 390 px (V83);
+ * - the story page puts "From the Story Atlas" on the left and the writer's box, with the labels
+ *   under it, on the right at 1440 px, and stacks them in that order at 390 px (S1-E20-13);
  * - a title and a name of one very long word stay inside a phone screen (break test);
  * - every page opens with "The story's world" and "<story> by <writer>, shared by the writer",
  *   with the story's cover in the side card (NEWLOOK-8b), and each
@@ -122,21 +122,21 @@ async function boxOf(page: Page, name: string, role: 'region' | 'heading') {
 }
 
 /**
- * Checks the story page's lower band (design version V83, board B01): from 1200 px the labels
- * sit left of "Shared by the writer" and the writer's box right of it; on a phone the three
- * stack in that order, left column first.
+ * Checks the story page's two columns (S1-E20-13, board R8-StoryPage): from 1024 px the Story
+ * Atlas stands on the left, and the writer's box with the labels under it on the right; on a phone
+ * the three stack in that order.
  */
-async function expectLowerBandOrder(page: Page, isWide: boolean) {
+async function expectColumnOrder(page: Page, isWide: boolean) {
   const labels = await boxOf(page, 'Labels from the writer', 'heading');
-  const world = await boxOf(page, 'Shared by the writer', 'region');
+  const world = await boxOf(page, 'From the Story Atlas', 'region');
   const writer = await boxOf(page, 'The writer', 'region');
   if (isWide) {
-    expect(labels.x + labels.width).toBeLessThanOrEqual(world.x);
     expect(world.x + world.width).toBeLessThanOrEqual(writer.x);
+    expect(writer.y + writer.height).toBeLessThanOrEqual(labels.y);
     return;
   }
-  expect(labels.y).toBeLessThan(world.y);
   expect(world.y + world.height).toBeLessThanOrEqual(writer.y);
+  expect(writer.y + writer.height).toBeLessThanOrEqual(labels.y);
 }
 
 test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
@@ -151,7 +151,8 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     const visitor = await openAs(browser, null, `${readerBase}/characters`);
     await expect(visitor.getByText('Not available.', { exact: false })).toBeVisible();
     await visitor.goto(`/s/${storySlug}`);
-    await expect(visitor.getByRole('heading', { name: 'The story’s world' })).toHaveCount(0);
+    await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(visitor.getByRole('heading', { name: 'From the Story Atlas' })).toHaveCount(0);
     await visitor.context().close();
   });
 
@@ -180,14 +181,16 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
 
     // The story page links to the two areas, and only those.
     const visitor = await openAs(browser, null, `/s/${storySlug}`);
-    const world = visitor.getByRole('region', { name: 'Shared by the writer' });
-    await expect(world.getByRole('link', { name: 'Characters' })).toBeVisible();
-    await expect(world.getByRole('link', { name: 'Timeline' })).toBeVisible();
-    await expect(world.getByRole('link', { name: 'World' })).toHaveCount(0);
-    // V83: the labels on the left, "Shared by the writer" in the middle, the writer on the right.
-    await expectLowerBandOrder(visitor, true);
+    const world = visitor.getByRole('region', { name: 'From the Story Atlas' });
+    await expect(world.getByRole('link', { name: 'Meet the characters' })).toBeVisible();
+    await expect(world.getByRole('link', { name: 'Open the timeline' })).toBeVisible();
+    await expect(world.getByRole('link', { name: 'See the world' })).toHaveCount(0);
+    // The card of Characters names them, and only the ones this reader may see.
+    await expect(world.getByText('Ana and Cezar')).toBeVisible();
+    // The Story Atlas on the left, the writer and the labels on the right.
+    await expectColumnOrder(visitor, true);
     await visitor.setViewportSize({ width: 390, height: 1000 });
-    await expectLowerBandOrder(visitor, false);
+    await expectColumnOrder(visitor, false);
     // An area that is off says so, the same way as a story the reader can't read.
     await visitor.goto(`${readerBase}/world`);
     await expect(visitor.getByText('Not available.', { exact: false })).toBeVisible();
