@@ -5,7 +5,9 @@ A heading counts as a speaker's name when the same name heads at least twice in 
 (act, scene, chapter and the like) and not on the book's short keep list; a list of speakers
 ("VAUTRIN, LAFOURAILLE.") counts when every name in it does, and a name with a note mark ("CORO.[350]") when
 the name without the mark does.
-Usage: python3 build_decspeakers.py <live rows .jsonl.gz> <ids file>"""
+Names that head only once were read by hand in the plays; those followed by a speech are listed in a file on
+the laptop (chapter number and heading per book) and become plain lines too.
+Usage: python3 build_decspeakers.py <live rows .jsonl.gz> <ids file> [<hand list .json>]"""
 import collections, gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = os.path.join(ROOT, "content", "classics", "bulk-2026-11", "works-decspeakers.jsonl.gz")
@@ -53,20 +55,24 @@ def apply(body, changes):
 def main():
     ids = [l.split()[0] for l in open(sys.argv[2]) if l.strip()]
     live = {json.loads(l)["id"]: json.loads(l) for l in gzip.open(sys.argv[1], "rt", encoding="utf-8")}
+    extra = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else {}
     rows, total = [], 0
     for i in ids:
         row = live[i]; lang = row.get("language"); names = speakers(row)
+        hand = {(n, h) for n, h in extra.get(i, [])}; used = set()
         entries, plain, kept = [], 0, collections.Counter()
         for k, c in enumerate(row["chapters"]):
             body = as_stored(c["body"], lang); changes = []
             for m in HEAD.finditer(body):
                 if is_speaker(m.group(1), names): changes.append([m.start(), "### ", ""])
+                elif (k + 1, m.group(1)) in hand: changes.append([m.start(), "### ", ""]); used.add((k + 1, m.group(1)))
                 else: kept[m.group(1)] += 1
             if not changes: continue
             new = apply(body, changes)
             assert len(body) - len(new) == 4 * len(changes) and as_stored(new, lang) == new
             entries.append({"position": k + 1, "before_md5": md5(body), "after_md5": md5(new), "changes": changes})
             plain += len(changes)
+        assert used == hand, (i, hand - used)
         finding = {f: row[f] for f in ("id", "title", "author", "language", "source_url", "translator_name") if row.get(f)}
         rows.append(dict(finding, patch=entries, chapters=[]))
         total += plain
