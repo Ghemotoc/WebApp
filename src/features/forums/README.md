@@ -91,3 +91,6 @@ The database half is `supabase/migrations/…_forums1_a_forum_categories.sql` an
   Locked, Answered, Staff, Thread starter and the post kind as bold words or in a meta line
   instead of pills; a class thread's due day is a deadline in a meta line. The new thread page
   puts the form on the page with `BeforeYouPost.tsx` beside it.
+- Together's short and busy shapes (S1-E20-03): `TogetherStarters.tsx`, `NewestThreads.tsx`,
+  `SmallForumGroups.tsx`, `api/forumNewest.ts` and `hooks/useNewestThreads.ts`; each forum's icon tile
+  is `src/components/icons/ForumIconTile.tsx` (S1-E20-28).

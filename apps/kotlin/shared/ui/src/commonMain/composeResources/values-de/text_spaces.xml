@@ -910,6 +910,7 @@
     <string name="spaces__how__join">Mit „Beitreten“ bist du sofort dabei. „Anfragen“ schickt eine Anfrage; bis zur Antwort steht auf dem Button „Angefragt“.</string>
     <string name="spaces__how__ages">Altersgruppen bleiben getrennt: Unter 16 siehst du nur Räume unter 16; Erwachsene sehen einen davon nur, wenn die Leitung ihn für alle geöffnet hat.</string>
     <string name="spaces__how__classes">Klassenräume erscheinen hier nie; Lernende und Lehrkräfte finden sie unter „Beigetreten“.</string>
+    <string name="spaces__cardLine">Ein kleines Forum für einen Club oder ein paar Leute.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">%1$s Raum ansehen</item>

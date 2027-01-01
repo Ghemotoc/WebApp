@@ -5,7 +5,7 @@
  * Since CALM-7c (board simplified/New-Together): the one box in the side column, with "Since the
  * last visit" as a meta line over the subheading "New for you", then one row per thread: its
  * title and a meta line with its forum and "3 new" in bold (a state, no gold pill). Each link opens
- * the thread at its first new post (criterion 2). With nothing new it says "You’re up to date."
+ * the thread at its first new post (criterion 2). With nothing new there is no box at all (S1-E20-03).
  * Signed out, the box isn't shown.
  * Board F01 (NEWLOOK-9b; kit .fonew): the lilac hero box with its hero-line edge, the small capital
  * line "New for you · since the last visit" naming it, and rows divided by the hero line. The note
@@ -57,7 +57,8 @@ export function NewForYou() {
   const { threads, loadFailed } = useNewForYou();
   // Together draws the box twice (one per layout), so each copy needs its own heading id.
   const headingId = useId();
-  if (threads === null && !loadFailed) return null;
+  // With nothing new there is no box: no heading over an empty list (S1-E20-03).
+  if (!loadFailed && (threads === null || threads.length === 0)) return null;
   return (
     <section
       aria-labelledby={headingId}
@@ -65,13 +66,10 @@ export function NewForYou() {
     >
       {/* The small capital line names the box (kit .fonew .kick). */}
       <h2 id={headingId} className="eyebrow m-0 mb-1">
-        {`${t('newForYou.heading')} · ${t('newForYou.eyebrow')}`}
+        {t('newForYou.heading')}
       </h2>
       {loadFailed && <p className="m-0 mt-2 text-ink-muted">{t('newForYou.loadFailed')}</p>}
-      {threads !== null && threads.length === 0 && (
-        <p className="m-0 mt-2 text-ink-muted">{t('newForYou.empty')}</p>
-      )}
-      {threads !== null && threads.length > 0 && (
+      {threads !== null && (
         <ul className="m-0 list-none p-0">
           {threads.map((thread) => (
             <NewThreadRow key={thread.number} thread={thread} />

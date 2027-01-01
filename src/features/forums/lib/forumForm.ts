@@ -5,6 +5,7 @@
  * Who calls it: components/staff/ForumForm.tsx and ForumsAdminPage. It calls nothing: plain
  * functions over the forums api/forumAdmin.ts read.
  */
+import { defaultForumIcon } from '@/lib/forumIcons';
 import type { ForumChanges, ForumName, StaffForum } from '../api/forumAdmin';
 import type { ForumAccent } from '../api/forumIndex';
 
@@ -58,6 +59,7 @@ export function startingValues(
       position: 1,
       isPinned: false,
       accent: 'plum',
+      icon: defaultForumIcon,
       names,
     };
   }
@@ -68,6 +70,7 @@ export function startingValues(
     position: forum.position,
     isPinned: forum.isPinned,
     accent: forum.accent,
+    icon: forum.icon,
     names,
   };
 }

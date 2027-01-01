@@ -855,5 +855,6 @@
     "join": "Gå med lägger till dig direkt. Be om att gå med skickar en förfrågan. Knappen visar Frågat tills du får svar.",
     "ages": "Åldersgrupperna hålls åtskilda: den som är under 16 år ser bara rum för under 16. Vuxna ser ett sådant rum bara om ägaren har öppnat det för alla.",
     "classes": "Klassrum visas aldrig här. Elever och lärare hittar dem under ”Medlem i”."
-  }
+  },
+  "cardLine": "Ett litet forum för en klubb eller några vänner."
 }

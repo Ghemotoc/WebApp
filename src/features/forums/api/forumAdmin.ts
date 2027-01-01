@@ -10,6 +10,7 @@
  */
 import { websiteErrorFrom } from '@/features/website/api/websiteContentStore';
 import type { Json } from '@/lib/database.types';
+import { defaultForumIcon } from '@/lib/forumIcons';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import type { ForumAccent } from './forumIndex';
@@ -33,6 +34,8 @@ export interface StaffForum {
   accent: ForumAccent;
   /** Its names by language code. */
   names: Record<string, ForumName>;
+  /** The icon beside its name, one of the 62 (S1-E20-28). */
+  icon: string;
   /** The interface languages it has no name in yet. */
   missingLanguages: string[];
 }
@@ -47,6 +50,8 @@ export interface ForumChanges {
   isPinned: boolean;
   accent: ForumAccent;
   names: Record<string, ForumName>;
+  /** Only a forum shows it; a category and a subforum keep the default. */
+  icon: string;
 }
 
 /**
@@ -115,6 +120,7 @@ export async function listStaffForums(client: AppSupabaseClient): Promise<StaffF
     isPinned: row.is_pinned,
     accent: row.accent,
     names: namesFrom(row.names),
+    icon: row.icon || defaultForumIcon,
     missingLanguages: row.missing_languages,
   }));
 }
@@ -137,6 +143,7 @@ export async function saveForum(client: AppSupabaseClient, changes: ForumChanges
     is_pinned: changes.isPinned,
     accent: changes.accent,
     names: namesAsJson(changes.names),
+    icon: changes.icon,
   });
   if (error !== null) throw websiteErrorFrom(error);
   return data;

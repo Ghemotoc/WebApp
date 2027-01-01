@@ -910,6 +910,7 @@
     <string name="spaces__how__join">Kom med gør dig til medlem med det samme. Bed om at komme med sender en anmodning, og på knappen står der Anmodet, indtil den er besvaret.</string>
     <string name="spaces__how__ages">Aldersgrupper holdes adskilt: Medlemmer under 16 ser kun rum for under 16, og voksne ser kun sådan et rum, hvis ejeren har åbnet det for alle.</string>
     <string name="spaces__how__classes">Klasserum vises aldrig her. Elever og lærere finder dem under Dine rum.</string>
+    <string name="spaces__cardLine">Et lille forum til en klub eller et par venner.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Se %1$s rum</item>

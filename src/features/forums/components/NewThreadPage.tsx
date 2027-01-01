@@ -19,10 +19,11 @@
  * (IDEA-20261102-10).
  */
 import { useState } from 'react';
-import { Link, Navigate, useLocation, useParams } from 'react-router';
+import { Navigate, useLocation, useParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { initialBodyFrom } from '@/features/sharing/lib/passageThread';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
@@ -57,14 +58,8 @@ function NewThreadBody({ entries, forum, onPick }: NewThreadBodyProps) {
   // A passage sent from the chapter reader starts the post (IDEAS-3f).
   const initialBody = initialBodyFrom(useLocation().state);
   if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
-  if (userId === null)
-    return (
-      <p className="m-0 type-body text-ink-muted">
-        <Link to="/sign-in" className="text-link underline">
-          {t('newThread.logIn')}
-        </Link>
-      </p>
-    );
+  // Logging in or joining first brings the visitor back to this same form (S1-E20-03).
+  if (userId === null) return <SignInRedirect />;
   if (forum !== undefined && forum.level === 0) {
     return <Notice tone="info">{t('failures.category')}</Notice>;
   }

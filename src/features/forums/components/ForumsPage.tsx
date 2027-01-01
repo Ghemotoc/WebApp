@@ -1,26 +1,21 @@
 /**
- * ForumsPage: Together, the forum index, screen 5.1 (bundle FORUMS-1, part a; story S1-E8-01;
- * board F01 of the website new look, NEWLOOK-9b).
+ * ForumsPage: Together, the forum index (stories S1-E8-01 and S1-E20-03; board F01 of the website
+ * new look and board 22 of the design review of 31 Dec 2026).
  *
  * Who shows it: the router, at /forums; the top bar's "Together" link leads here. Anyone can read
  * it, signed out included.
- * What it shows, as board F01 draws it (kit .hm, .ptop, .fosrch):
- * - the shared page header (S1-E20-01, board R2-TogetherSmall): "Together", the line, the search
- *   field (at most 560 px wide; ForumSearchForm, S1-E8-10), and at the right Start a thread (the
- *   page's one main button, with the plus) above Mark as read (quiet, with a tick; signed in only;
- *   S1-E8-04). No label above the title and no counts there;
- * - each category (ForumCategorySection) in the order of Q45, the wide ad after the first
- *   (S1-E12-01), and the line that threads never close on their own (S1-E8-01, third criterion;
- *   not on the board, kept because the story asks for it, docs/board-fixes.md);
- * - from 1200 px a 400 px side column 48 px away: New for you (the lilac box), the prompt of the
- *   week (the yellow box), Spaces, Forum rules in short and the box ad, 20 px apart.
- * Under 1200 px one column, in the board's phone order: search, New for you, the forums, then
- * the prompt, spaces, rules and ad. New for you is drawn in each place and only one shows at a
- * width (the other is display:none, so screen readers meet it once).
- * The dots are gone (Robert, 4 Dec 2026, 13:32 UTC: new things are words), so the legend that
- * explained them is too.
- * What it calls: PageHeader; useForumIndex → forum_index(); lib/forumTree.ts puts it in order;
- * MarkReadButton, NewThreadLink, NewForYou, TogetherPrompt, SpacesCard and ForumRulesCard.
+ * What it shows:
+ * - the shared page header: "Together", the line, the search field, and Start a thread with Mark
+ *   as read under it (signed in only); busy only, also "1,762 threads in 11 forums";
+ * - three ways to start (TogetherStarters), in every state;
+ * - while young (no forum has five threads yet): Newest threads and the forum groups as short rows
+ *   with their icons; the side column holds Spaces and Forum rules;
+ * - in both: what is new since the last visit, when something is;
+ * - once busy: the categories with counts and latest threads
+ *   (ForumCategorySection), the wide ad after the first, and the side column with the prompt of the
+ *   week, Spaces and Forum rules.
+ * Under 1200 px one column: the cards, what is new, the forums, then the side boxes.
+ * What it calls: useForumIndex → forum_index(), lib/forumTree.ts, and the parts named above.
  */
 import { Fragment } from 'react';
 
@@ -30,8 +25,10 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { SpacesCard } from '@/features/spaces/components/SpacesCard';
+import { forumShowsCounts } from '@/lib/publicCounts';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
+import type { ForumEntry } from '../api/forumIndex';
 import { useForumIndex } from '../hooks/useForumIndex';
 import { buildForumTree, type ForumCategory } from '../lib/forumTree';
 import { useForumsTranslation } from '../registerForumsTranslations';
@@ -41,8 +38,11 @@ import { ForumRulesCard } from './ForumRulesCard';
 import { ForumSearchForm } from './ForumSearchForm';
 import { MarkReadButton } from './MarkReadButton';
 import { NewForYou } from './NewForYou';
+import { NewestThreads } from './NewestThreads';
 import { NewThreadLink } from './NewThreadLink';
+import { SmallForumGroups } from './SmallForumGroups';
 import { TogetherPrompt } from './TogetherPrompt';
+import { TogetherStarters } from './TogetherStarters';
 
 /**
  * The top of the page: the title, the line, the search, and at the right Start a thread (the one
@@ -50,7 +50,7 @@ import { TogetherPrompt } from './TogetherPrompt';
  *
  * @returns the header
  */
-function ForumsHeader() {
+function ForumsHeader({ counts }: { counts: string | undefined }) {
   const { t } = useForumsTranslation();
   const searchTitle = useSearchTitle(t('title'), 'forums');
   return (
@@ -60,6 +60,7 @@ function ForumsHeader() {
       <PageHeader
         title={t('title')}
         line={t('intro')}
+        facts={counts}
         action={
           <>
             <NewThreadLink />
@@ -112,33 +113,105 @@ function ForumCategories({
 }
 
 /**
+ * The community's size, worked out from the index.
+ *
+ * @param entries - every category, forum and subforum, or null while loading
+ * @returns whether any forum shows counts yet, and the totals the header says
+ */
+function communityOf(entries: ForumEntry[] | null) {
+  const forums = (entries ?? []).filter((entry) => entry.level === 1);
+  const threads = (entries ?? []).reduce((sum, entry) => sum + entry.threadCount, 0);
+  // Busy once any forum has reached the five threads from which counts show (S1-E20-02).
+  const isBusy = (entries ?? []).some((entry) => forumShowsCounts(entry.threadCount));
+  return { isBusy, threads, forumCount: forums.length };
+}
+
+/**
+ * The side column: what is new (when there is something), the prompt while busy, the spaces and the
+ * rules (S1-E20-03).
+ *
+ * @returns the aside
+ */
+function ForumsSide({ isBusy }: { isBusy: boolean }) {
+  return (
+    <aside className="flex min-w-0 flex-col gap-5">
+      {/* New posts since the last visit show in either state; with none, there is no box. */}
+      <div className="hidden flex-col empty:hidden min-[1200px]:flex">
+        <NewForYou />
+      </div>
+      {isBusy && <TogetherPrompt now={new Date()} />}
+      <SpacesCard />
+      <ForumRulesCard />
+      <PageAdSlot pageKey="forums" position={2} isSpaceReserved={false} />
+    </aside>
+  );
+}
+
+/**
+ * The main column: the three ways to start, then the forums the way the community's size asks.
+ *
+ * @returns the column
+ */
+function ForumsMain({
+  entries,
+  loadFailed,
+  isBusy,
+  threadCount,
+}: {
+  entries: ForumEntry[] | null;
+  loadFailed: boolean;
+  isBusy: boolean;
+  threadCount: number;
+}) {
+  const groups = entries === null ? null : buildForumTree(entries);
+  return (
+    <div className="flex min-w-0 flex-col gap-10">
+      {entries !== null && <TogetherStarters isFirst={threadCount === 0} />}
+      {/* Phones and tablets: what is new sits between the cards and the forums. */}
+      <div className="flex flex-col empty:hidden min-[1200px]:hidden">
+        <NewForYou />
+      </div>
+      {!isBusy && groups !== null && !loadFailed && (
+        <>
+          <NewestThreads />
+          <SmallForumGroups groups={groups} />
+        </>
+      )}
+      {(isBusy || groups === null || loadFailed) && (
+        <ForumCategories groups={groups} loadFailed={loadFailed} />
+      )}
+    </div>
+  );
+}
+
+/**
  * Renders the page.
  *
  * @returns Together
  */
 export function ForumsPage() {
+  const { t, i18n } = useForumsTranslation();
   const { entries, loadFailed } = useForumIndex();
-  const groups = entries === null ? null : buildForumTree(entries);
+  const { isBusy, threads, forumCount } = communityOf(entries);
+  const format = new Intl.NumberFormat(i18n.language);
+  const counts = isBusy
+    ? t('together.counts', {
+        count: threads,
+        threads: format.format(threads),
+        forums: format.format(forumCount),
+      })
+    : undefined;
   return (
     <PageContainer className="flex flex-col gap-10 pt-10 pb-12">
-      <ForumsHeader />
+      <ForumsHeader counts={counts} />
       <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
-        <div className="flex min-w-0 flex-col gap-10">
-          {/* Phones and tablets: New for you sits between the search and the forums. */}
-          <div className="flex flex-col min-[1200px]:hidden">
-            <NewForYou />
-          </div>
-          <ForumCategories groups={groups} loadFailed={loadFailed} />
-        </div>
-        <aside className="flex min-w-0 flex-col gap-5">
-          <div className="hidden flex-col min-[1200px]:flex">
-            <NewForYou />
-          </div>
-          <TogetherPrompt now={new Date()} />
-          <SpacesCard />
-          <ForumRulesCard />
-          <PageAdSlot pageKey="forums" position={2} isSpaceReserved={false} />
-        </aside>
+        <ForumsMain
+          entries={entries}
+          loadFailed={loadFailed}
+          isBusy={isBusy}
+          threadCount={threads}
+        />
+        <ForumsSide isBusy={isBusy} />
       </div>
     </PageContainer>
   );

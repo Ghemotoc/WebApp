@@ -105,3 +105,5 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   GAPS-10): "Share" in the space's header opens the link, "Copy link", a QR code and the device's
   share menu; a class space has none. Hiding and moving replies in a space lives with the forum
   thread page (`src/features/forums/components/PostSpaceModeration.tsx`).
+- A space's icon (S1-E20-28): chosen in `SpaceForm` (`IconChoice`), drawn on the banner color by
+  `SpaceTile` until a logo passes its check.

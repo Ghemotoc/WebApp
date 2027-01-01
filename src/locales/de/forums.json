@@ -19,10 +19,10 @@
   "postedBy": "von {{name}}",
   "neverClose": "Das Neueste zuerst. Threads schließen nie von selbst, du kannst also jederzeit auf alte antworten.",
   "rules": {
-    "title": "Die Regeln im Forum in Kürze",
-    "first": "Kritisiere den Text, nicht den Menschen dahinter.",
-    "second": "Schreib niemandem, der dich gebeten hat, es zu lassen.",
-    "third": "Bei jedem Beitrag gibt es „Melden“. Ein Mensch liest jede Meldung.",
+    "title": "Regeln im Forum",
+    "first": "Sprich über den Text, nicht über die Person.",
+    "second": "Nein heißt nein, auch in Nachrichten.",
+    "third": "Stimmt etwas nicht? Melde es.",
     "guidelines": "Community-Richtlinien lesen"
   },
   "forum": {
@@ -247,7 +247,7 @@
   },
   "newForYou": {
     "eyebrow": "seit deinem letzten Besuch",
-    "heading": "Neu für dich",
+    "heading": "Neu seit deinem letzten Besuch",
     "note": "Jeder Link öffnet den ersten ungelesenen Beitrag.",
     "count_one": "{{count}} neu",
     "count_few": "{{count}} neu",
@@ -483,5 +483,29 @@
     "tried_few": "{{count, number}} Personen haben ihn ausprobiert",
     "tried_other": "{{count, number}} Personen haben ihn ausprobiert",
     "talk": "Über den Schreibimpuls sprechen"
+  },
+  "together": {
+    "titleNone": "Fang das erste Gespräch an",
+    "titleSome": "Fang ein Gespräch an",
+    "hello": {
+      "title": "Sag Hallo",
+      "line": "Was schreibst du?",
+      "button": "Dich vorstellen"
+    },
+    "swap": {
+      "title": "Tausch ein erstes Kapitel",
+      "line": "Kapitel gegen Kapitel.",
+      "button": "Kapitel anbieten"
+    },
+    "reading": {
+      "title": "Was liest du gerade?",
+      "line": "Nenn den Titel. Keine Spoiler!",
+      "button": "Titel nennen"
+    },
+    "noThreads": "Noch keine Gespräche.",
+    "forums": "Foren",
+    "counts_one": "{{threads}} Thread in {{forums}} Foren",
+    "counts_few": "{{threads}} Threads in {{forums}} Foren",
+    "counts_other": "{{threads}} Threads in {{forums}} Foren"
   }
 }

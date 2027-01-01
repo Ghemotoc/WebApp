@@ -21,6 +21,8 @@ export interface LinkRow {
   label: ReactNode;
   /** One short line under the words, when the words alone don't say enough. */
   line?: ReactNode;
+  /** A small tile before the words, such as a forum's icon; decoration only. */
+  leading?: ReactNode;
   /** The language of the words, when it isn't the page's (from languageAttributes). */
   languageProps?: { lang?: string; dir?: 'ltr' | 'rtl' };
 }
@@ -35,17 +37,20 @@ export function LinkRows({ rows }: { rows: readonly LinkRow[] }) {
   if (rows.length === 0) return null;
   return (
     <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
-      {rows.map(({ to, label, line, languageProps }) => (
+      {rows.map(({ to, label, line, leading, languageProps }) => (
         <li key={to} {...languageProps}>
           <Link
             to={to}
             className="group flex min-h-12 items-center justify-between gap-4 py-2 text-ink no-underline hover:text-ink"
           >
-            <span className="flex min-w-0 flex-col gap-1">
-              <span className="type-body wrap-anywhere text-ink group-hover:underline">
-                {label}
+            <span className="flex min-w-0 items-center gap-4">
+              {leading}
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="type-body wrap-anywhere text-ink group-hover:underline">
+                  {label}
+                </span>
+                {line !== undefined && <span className="type-meta">{line}</span>}
               </span>
-              {line !== undefined && <span className="type-meta">{line}</span>}
             </span>
             {/* The arrow points the other way in a language that reads from right to left. */}
             <ChevronRightIcon

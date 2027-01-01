@@ -22,10 +22,10 @@
   "postedBy": "de {{name}}",
   "neverClose": "Atividade mais recente primeiro. Os tópicos nunca fecham sozinhos, por isso responda aos antigos quando quiser.",
   "rules": {
-    "title": "Regras do fórum em resumo",
+    "title": "Regras do fórum",
     "first": "Comente o texto, não quem o escreveu.",
-    "second": "Não mande mensagens a quem pediu para não receber.",
-    "third": "Cada post tem Denunciar. Uma pessoa lê cada denúncia.",
+    "second": "Não é não, também nas mensagens.",
+    "third": "Viu algo errado? Denuncie.",
     "guidelines": "Ler as regras da comunidade"
   },
   "forum": {
@@ -257,7 +257,7 @@
   },
   "newForYou": {
     "eyebrow": "desde a última visita",
-    "heading": "Novidades para você",
+    "heading": "Novidades desde a última visita",
     "note": "Cada link abre no primeiro post não lido.",
     "count_one": "{{count}} novo",
     "count_few": "{{count}} novos",
@@ -500,5 +500,30 @@
     "tried_many": "{{count, number}} de pessoas experimentaram",
     "tried_other": "{{count, number}} pessoas experimentaram",
     "talk": "Conversar sobre a ideia"
+  },
+  "together": {
+    "titleNone": "Comece a primeira conversa",
+    "titleSome": "Comece uma conversa",
+    "hello": {
+      "title": "Diga oi",
+      "line": "O que você escreve?",
+      "button": "Apresentar-se"
+    },
+    "swap": {
+      "title": "Troque um primeiro capítulo",
+      "line": "Você lê, alguém lê você.",
+      "button": "Oferecer um capítulo"
+    },
+    "reading": {
+      "title": "O que você está lendo?",
+      "line": "Escreva o título. Sem spoilers!",
+      "button": "Escrever o título"
+    },
+    "noThreads": "Ainda não há conversas.",
+    "forums": "Fóruns",
+    "counts_one": "{{threads}} tópico em {{forums}} fóruns",
+    "counts_few": "{{threads}} tópicos em {{forums}} fóruns",
+    "counts_other": "{{threads}} tópicos em {{forums}} fóruns",
+    "counts_many": "{{threads}} tópicos em {{forums}} fóruns"
   }
 }

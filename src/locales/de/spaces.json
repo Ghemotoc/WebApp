@@ -855,5 +855,6 @@
     "join": "Mit „Beitreten“ bist du sofort dabei. „Anfragen“ schickt eine Anfrage; bis zur Antwort steht auf dem Button „Angefragt“.",
     "ages": "Altersgruppen bleiben getrennt: Unter 16 siehst du nur Räume unter 16; Erwachsene sehen einen davon nur, wenn die Leitung ihn für alle geöffnet hat.",
     "classes": "Klassenräume erscheinen hier nie; Lernende und Lehrkräfte finden sie unter „Beigetreten“."
-  }
+  },
+  "cardLine": "Ein kleines Forum für einen Club oder ein paar Leute."
 }

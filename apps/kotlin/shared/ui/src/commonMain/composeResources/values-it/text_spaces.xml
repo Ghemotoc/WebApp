@@ -928,6 +928,7 @@
     <string name="spaces__how__join">Con Entra diventi subito membro. Chiedi di entrare manda una richiesta; il pulsante dice Richiesta inviata finché non arriva la risposta.</string>
     <string name="spaces__how__ages">Le fasce d’età restano separate: chi ha meno di 16 anni vede solo gli spazi sotto i 16 anni; gli adulti ne vedono uno solo se il responsabile lo ha aperto a tutti.</string>
     <string name="spaces__how__classes">Gli spazi classe qui non compaiono mai; studenti e docenti li trovano in Ne fai parte.</string>
+    <string name="spaces__cardLine">Un piccolo forum per un club o qualche amico.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Vedi %1$s spazio</item>

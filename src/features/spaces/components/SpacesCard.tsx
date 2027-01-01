@@ -1,17 +1,18 @@
 /**
  * SpacesCard: the "Spaces" box in Together's side column: the four spaces with the latest
  * activity, then the member's classes, and "Create a space" (bundle FORUMS-2, part a; S1-E8-06).
- * Board F01 (NEWLOOK-9b; kit .lbox, .spmini): an outlined box on the page with "Spaces" and
- * "See 37 spaces" in its heading row, then one row per space: its 40 px tile (logo or banner
- * colour), its name and "214 members · members-only posting". A class the member is in follows
+ * Drawn as a Box (S1-E20-03): "Spaces", then one row per space: its 40 px tile (logo, or banner
+ * colour with the space's icon), its name and "214 members · members-only posting". A class the member is in follows
  * as "Private · only class members see it" (only its members see it). Create a space, a quiet
- * button with the plus, closes the box. "Join a class" lives on the Spaces page and on Write.
+ * button with the plus, and "See 37 spaces" close the box; with no space yet it says what a space
+ * is for. "Join a class" lives on the Spaces page and on Write.
  * Who shows it: the forums' ForumsPage and ForumPage, beside the categories. What it calls:
- * useSpaceList (space_list()) and SpaceTile.
+ * useSpaceList (space_list()), BoxCard and SpaceTile.
  */
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { BoxCard } from '@/components/ui/BoxCard';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
@@ -87,37 +88,32 @@ export function SpacesCard() {
   const { t } = useSpacesTranslation();
   const { spaces, loadFailed, total } = useBoxSpaces();
   return (
-    <section
-      aria-labelledby="spaces-card-heading"
-      className="flex flex-col rounded-card border border-hairline p-6"
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 id="spaces-card-heading" className="m-0 type-subheading">
-          {t('title')}
-        </h2>
-        {total > 0 && (
-          <Link to="/spaces" className="type-label text-link underline">
-            {t('seeAll', { count: total })}
+    <BoxCard
+      title={t('title')}
+      action={
+        <>
+          <Link to="/spaces/new" className={buttonClassName({ variant: 'secondary' })}>
+            <ActionIcon name="plus" size={20} />
+            {t('create')}
           </Link>
-        )}
-      </div>
+          {total > 0 && (
+            <Link to="/spaces" className="type-label text-link underline">
+              {t('seeAll', { count: total })}
+            </Link>
+          )}
+        </>
+      }
+    >
       {loadFailed && <Notice tone="error">{t('loadFailed')}</Notice>}
-      {spaces !== null && spaces.length === 0 && (
-        <p className="m-0 mt-2 text-ink-muted">{t('empty')}</p>
-      )}
+      {/* With no space yet, the box says what a space is instead of that there is none. */}
+      {spaces !== null && spaces.length === 0 && <p className="m-0">{t('cardLine')}</p>}
       {spaces !== null && spaces.length > 0 && (
-        <ul aria-label={t('title')} className="m-0 mt-2 list-none p-0">
+        <ul aria-label={t('title')} className="m-0 list-none p-0">
           {spaces.map((space) => (
             <SpaceMiniRow key={space.id} space={space} />
           ))}
         </ul>
       )}
-      <div className="mt-4 flex">
-        <Link to="/spaces/new" className={buttonClassName({ variant: 'secondary' })}>
-          <ActionIcon name="plus" size={20} />
-          {t('create')}
-        </Link>
-      </div>
-    </section>
+    </BoxCard>
   );
 }

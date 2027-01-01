@@ -5,7 +5,7 @@
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
  * - a thread with posts the reader hasn't seen shows "New posts" in its forum's list, on the
- *   index and in "New for you" (criterion 1);
+ *   index and in "New since the last visit" (criterion 1);
  * - opening it from the list lands on the first new post, and once read it shows "No new posts"
  *   (criterion 2);
  * - "Mark as read" on a forum and "Mark as read" on the index clear the dots (criterion 3);
@@ -73,7 +73,7 @@ function addReply(words: string) {
 
 /** The thread's row in its forum's list. */
 function threadRow(page: Page) {
-  // The forum's own list, not the "New for you" card beside it (bundle G8a), which can name it too.
+  // The forum's own list, not the "New since the last visit" card beside it (bundle G8a), which can name it too.
   return page
     .locator('section[aria-labelledby="thread-list-heading"]')
     .getByRole('listitem')
@@ -84,7 +84,7 @@ function threadRow(page: Page) {
 function forumRow(page: Page) {
   return page
     .getByRole('listitem')
-    .filter({ has: page.getByRole('link', { name: 'First chapters', exact: true }) });
+    .filter({ has: page.getByRole('link', { name: /^First chapters/ }) });
 }
 
 test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
@@ -92,7 +92,9 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
   test.beforeAll(cleanUp);
   test.afterAll(cleanUp);
 
-  test('a new thread is new in the list, on the index and in New for you', async ({ browser }) => {
+  test('a new thread is new in the list, on the index and in New since the last visit', async ({
+    browser,
+  }) => {
     const writer = await openAs(browser, 'adult_writer', '/forums/first-chapters/new');
     await writer.getByLabel('Title').fill(threadTitle);
     await writer.getByRole('textbox', { name: 'First post' }).fill('Does this look new to you?');
@@ -105,7 +107,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
 
     const page = await openAs(browser, 'teacher', '/forums');
     await expect(forumRow(page).getByText('New posts', { exact: true })).toBeVisible();
-    const newForYou = page.getByRole('region', { name: 'New for you' });
+    const newForYou = page.getByRole('region', { name: 'New since the last visit' });
     await expect(newForYou.getByRole('link', { name: new RegExp(threadTitle) })).toHaveAttribute(
       'href',
       `/forums/first-chapters/${threadNumber()}?post=1`,
@@ -150,9 +152,8 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
     await expect(forumRow(page).getByText('New posts', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Mark as read', exact: true }).click();
     await expect(forumRow(page).getByText('No new posts')).toBeAttached();
-    await expect(
-      page.getByRole('region', { name: 'New for you' }).getByText('You’re up to date.'),
-    ).toBeVisible();
+    // With nothing new there is no box at all (S1-E20-03).
+    await expect(page.getByRole('region', { name: 'New since the last visit' })).toHaveCount(0);
     await page.context().close();
   });
 
@@ -162,7 +163,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
     await expect(page.getByText(/^\d+ new$/)).toHaveCount(0);
     await expect(page.getByText('New posts', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Mark (all )?as read/ })).toHaveCount(0);
-    await expect(page.getByRole('region', { name: 'New for you' })).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'New since the last visit' })).toHaveCount(0);
     await page.context().close();
   });
 

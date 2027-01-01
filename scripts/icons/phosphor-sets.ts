@@ -15,6 +15,8 @@ import { phosphorFolder, type IconWeight } from '../contracts/phosphor-icons';
 export interface IconSet {
   about: string;
   forApps: boolean;
+  /** True for a set too large to load whole: each icon gets a file of its own (S1-E20-28). */
+  oneFilePerIcon?: boolean;
   /** Each icon: its name in Phosphor, then the styles that the website shows. */
   icons: Record<string, [string, ...IconWeight[]]>;
 }

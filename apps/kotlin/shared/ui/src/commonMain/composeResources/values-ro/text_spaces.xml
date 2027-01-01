@@ -910,6 +910,7 @@
     <string name="spaces__how__join">Intră te adaugă pe loc. Cere să intri trimite o cerere; butonul arată Cerere trimisă până la răspuns.</string>
     <string name="spaces__how__ages">Grupele de vârstă rămân separate: cei sub 16 ani văd doar spații sub 16 ani; adulții văd unul doar dacă proprietarul l-a deschis tuturor.</string>
     <string name="spaces__how__classes">Spațiile claselor nu apar aici; elevii și profesorii le găsesc la Te-ai alăturat.</string>
+    <string name="spaces__cardLine">Un forum mic, pentru un club sau câțiva prieteni.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Vezi %1$s spațiu</item>

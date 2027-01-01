@@ -928,6 +928,7 @@
     <string name="spaces__how__join">Unirse funciona al momento. Pedir entrar envía una solicitud; el botón dice Pedido hasta que haya respuesta.</string>
     <string name="spaces__how__ages">Los grupos de edad van separados: los menores de 16 años solo ven espacios para menores de 16; los adultos solo ven uno si quien lo dirige lo abrió a cualquiera.</string>
     <string name="spaces__how__classes">Los espacios de clase nunca aparecen aquí; estudiantes y docentes los encuentran en Mis espacios.</string>
+    <string name="spaces__cardLine">Un foro pequeño para un club o unas pocas amistades.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Ver %1$s espacio</item>

@@ -1262,6 +1262,7 @@ object ForumIndexRpc {
         @SerialName("accent") val accent: ForumAccent? = null,
         @SerialName("description") val description: String? = null,
         @SerialName("has_unread") val hasUnread: Boolean? = null,
+        @SerialName("icon") val icon: String? = null,
         @SerialName("id") val id: String? = null,
         @SerialName("is_pinned") val isPinned: Boolean? = null,
         @SerialName("latest_activity_at") val latestActivityAt: String? = null,

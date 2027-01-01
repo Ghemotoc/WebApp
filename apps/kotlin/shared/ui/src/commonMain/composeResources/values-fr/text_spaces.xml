@@ -928,6 +928,7 @@
     <string name="spaces__how__join">Rejoindre t’ajoute aussitôt. Demander à entrer envoie une demande. Le bouton indique Demandé jusqu’à la réponse.</string>
     <string name="spaces__how__ages">Les groupes d’âge restent séparés : les moins de 16 ans voient seulement les espaces pour les moins de 16 ans. Les adultes en voient un seulement si la personne responsable l’a ouvert à tout le monde.</string>
     <string name="spaces__how__classes">Les espaces de classe ne s’affichent jamais ici. Les élèves et la personne qui enseigne les trouvent dans Mes espaces.</string>
+    <string name="spaces__cardLine">Un petit forum pour un club ou quelques amis.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Voir %1$s espace</item>

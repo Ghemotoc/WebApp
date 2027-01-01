@@ -928,6 +928,7 @@
     <string name="spaces__how__join">Entrar adiciona você na hora. Pedir para entrar envia um pedido; o botão mostra Pedido enviado até haver resposta.</string>
     <string name="spaces__how__ages">As faixas etárias ficam separadas: quem tem menos de 16 anos vê só espaços para menos de 16 anos; adultos só veem um desses se o responsável o abriu a todos.</string>
     <string name="spaces__how__classes">Os espaços de turma nunca aparecem aqui; estudantes e docentes os encontram em Seus espaços.</string>
+    <string name="spaces__cardLine">Um fórum pequeno para um clube ou alguns amigos.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Ver %1$s espaço</item>
