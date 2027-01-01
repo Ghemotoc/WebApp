@@ -357,6 +357,8 @@
         <item quantity="other">%1$s commentaires sur : %2$s</item>
     </plurals>
     <string name="reading__reader__storyButton">Histoire</string>
+    <!-- %1 = title -->
+    <string name="reading__reader__moreFor">Plus d’actions pour %1$s</string>
     <string name="reading__reader__backToStoryPage">Retour à la page de l’histoire</string>
     <string name="reading__reader__theLastChapter">le dernier chapitre</string>
     <string name="reading__reader__theLastChapter_poem">le dernier poème</string>

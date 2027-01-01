@@ -264,6 +264,7 @@
       "barLabel": "Kommentera de valda orden"
     },
     "storyButton": "Berättelse",
+    "moreFor": "Mer för {{title}}",
     "backToStoryPage": "Tillbaka till berättelsens sida",
     "theLastChapter": "det sista kapitlet",
     "theLastChapter_poem": "den sista dikten",

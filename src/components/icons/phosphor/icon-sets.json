@@ -33,6 +33,7 @@
       "people": ["users", "regular"],
       "heart": ["heart", "bold", "fill"],
       "arrowLeft": ["arrow-left", "bold"],
+      "more": ["dots-three", "bold"],
       "plus": ["plus", "bold"],
       "shield": ["shield", "bold"]
     }

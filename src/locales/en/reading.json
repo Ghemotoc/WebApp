@@ -264,6 +264,7 @@
       "barLabel": "Comment on the chosen words"
     },
     "storyButton": "Story",
+    "moreFor": "More for {{title}}",
     "backToStoryPage": "Back to the story page",
     "theLastChapter": "the last chapter",
     "theLastChapter_poem": "the last poem",

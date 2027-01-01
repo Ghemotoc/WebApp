@@ -282,6 +282,7 @@
       "barLabel": "Commenta le parole scelte"
     },
     "storyButton": "Storia",
+    "moreFor": "Altre opzioni per {{title}}",
     "backToStoryPage": "Torna alla pagina della storia",
     "theLastChapter": "l’ultimo capitolo",
     "theLastChapter_poem": "l’ultima poesia",

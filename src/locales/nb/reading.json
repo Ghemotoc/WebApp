@@ -264,6 +264,7 @@
       "barLabel": "Kommenter ordene du har valgt"
     },
     "storyButton": "Fortelling",
+    "moreFor": "Flere valg for {{title}}",
     "backToStoryPage": "Tilbake til siden for fortellingen",
     "theLastChapter": "det siste kapittelet",
     "theLastChapter_poem": "det siste diktet",

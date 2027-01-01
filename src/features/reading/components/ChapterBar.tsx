@@ -7,7 +7,8 @@
  * " · Chapter 15 of 15 · 2,480 words · 12 min left" in the meta type (the chapter's words since
  * V85, Robert, 12 Dec 2026, board B04), then the quiet buttons Characters (a play
  * with a cast, LAYOUTS-3, board B16), Aa (Reading settings), Contents (the chapter list) and
- * Report (the chapter, S1-E10-01). A story in several languages keeps its "Read in" switch
+ * Report (the chapter, S1-E10-01). On a phone Report and Characters stand in a three dots menu, so
+ * the buttons keep to one line (ChapterBarMenu, S1-E4-16). A story in several languages keeps its "Read in" switch
  * before them (TRANSLATE-1b, board B07). Under the band a 4 px line in the box line colour fills
  * with raspberry as the reader goes through the chapter (`.rprog`); it is drawn for the eye only,
  * because the minutes in the meta line already say it in words.
@@ -21,7 +22,7 @@
  * panels open in the right column or under the bar is the "Side panel" row of Settings › Reading
  * (board J34).
  * Who uses it: ChapterReading. What it calls: ChapterCharactersControl, ChapterContentsControl,
- * ReadingSettingsControl, ReadInSwitch, ReportButton and wordCountText (lib/storyWords.ts).
+ * ChapterBarMenu, ReadingSettingsControl, ReadInSwitch, ReportButton and wordCountText (lib/storyWords.ts).
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -32,12 +33,14 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 import { chapterPhrase } from '@/lib/chapter-kinds';
 import { languageNameIn } from '@/lib/language-names';
+import { cn } from '@/lib/utils';
 
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
 import { wordCountText } from '../lib/storyWords';
 import { useReaderUnit } from '../lib/readerUnit';
 
+import { ChapterBarMenu } from './ChapterBarMenu';
 import {
   ChapterCharactersControl,
   type ChapterCharactersControlProps,
@@ -110,7 +113,12 @@ function PanelButtons(props: Pick<ChapterBarProps, 'settings' | 'contents' | 'ch
   const { settings, contents = null, characters = null } = props;
   return (
     <>
-      {characters !== null && <ChapterCharactersControl {...characters} />}
+      {/* On a phone Characters is a line in the three dots menu (BarEnd). */}
+      {characters !== null && (
+        <div className="max-[600px]:hidden">
+          <ChapterCharactersControl {...characters} />
+        </div>
+      )}
       {settings !== null && <ReadingSettingsControl {...settings} />}
       {contents !== null && <ChapterContentsControl {...contents} />}
     </>
@@ -118,24 +126,42 @@ function PanelButtons(props: Pick<ChapterBarProps, 'settings' | 'contents' | 'ch
 }
 
 /**
- * Report, the bar's last quiet button (S1-E10-01; reportable type "chapter").
+ * The bar's last buttons: Report (S1-E10-01; reportable type "chapter") from 600 px, and on a phone
+ * the three dots that hold Report and a play's Characters (S1-E4-16).
  *
- * @returns the button
+ * @param props.isMissing - true for a chapter not translated yet: there is no text to report (B08)
+ * @returns the button and the menu; the style sheet shows one of them
  */
-function BarReport({ chapter }: { chapter: ReaderChapter }) {
+function BarEnd({
+  chapter,
+  characters,
+  isMissing,
+}: Pick<ChapterBarProps, 'chapter' | 'characters'> & { isMissing: boolean }) {
   const { t } = useTranslation('reading');
+  const label = chapterPhrase(
+    t,
+    chapter,
+    { numbered: 'reader.reportLabel', named: 'reader.reportLabelNamed' },
+    { story: chapter.story.title },
+  );
   return (
-    <ReportButton
-      look="quiet"
-      itemType="chapter"
-      itemReference={chapter.id}
-      itemLabel={chapterPhrase(
-        t,
-        chapter,
-        { numbered: 'reader.reportLabel', named: 'reader.reportLabelNamed' },
-        { story: chapter.story.title },
+    <>
+      {!isMissing && (
+        <div className="max-[600px]:hidden">
+          <ReportButton
+            look="quiet"
+            itemType="chapter"
+            itemReference={chapter.id}
+            itemLabel={label}
+          />
+        </div>
       )}
-    />
+      <ChapterBarMenu
+        chapter={chapter}
+        reportLabel={isMissing ? null : label}
+        characters={characters ?? null}
+      />
+    </>
   );
 }
 
@@ -155,6 +181,27 @@ function ProgressLine({ progress }: { progress: number }) {
 }
 
 /**
+ * "‹ Story", back to the story page, which lists every chapter. Its name starts with the words
+ * "Back to" and holds the visible "story" (WCAG 2.5.3).
+ *
+ * @param props.slug - the story's address
+ * @returns the link
+ */
+function BackToStory({ slug }: { slug: string }) {
+  const { t } = useTranslation('reading');
+  return (
+    <Link
+      to={`/s/${slug}`}
+      aria-label={t('reader.backToStoryPage')}
+      className={buttonClassName({ variant: 'secondary', size: 'md' }, 'shrink-0 gap-1')}
+    >
+      <span aria-hidden="true">‹</span>
+      {t('reader.storyButton')}
+    </Link>
+  );
+}
+
+/**
  * Renders the bar.
  *
  * @returns the band, its line and, on phones, the "Read in" row
@@ -162,7 +209,6 @@ function ProgressLine({ progress }: { progress: number }) {
 export function ChapterBar(props: ChapterBarProps) {
   const { chapter, minutesLeft, progress } = props;
   const { t } = useTranslation('reading');
-  const storyAddress = `/s/${chapter.story.slug}`;
   const metaLine = useMetaLine(chapter, minutesLeft, props.words ?? null);
   const isMissing = chapter.missingTranslation !== null;
   // Board B02: the reader's bar is the only bar while reading, at every width.
@@ -177,18 +223,16 @@ export function ChapterBar(props: ChapterBarProps) {
         // Board B02 draws the desktop bar: 64 px, 16 px gaps, 48 px at the sides. Below 768 px
         // (rule 21: nothing scrolls sideways) the buttons wrap and the title takes a line of its
         // own under them.
-        className="flex min-h-16 flex-wrap items-center gap-2 bg-hero px-4 py-2 md:h-16 md:flex-nowrap md:gap-4 md:px-12 md:py-0"
+        // On a phone the buttons are narrower, so the four of them keep to one line in the ten
+        // languages (S1-E4-16): 12 px at a word's sides, and 8 px with less space between them under
+        // 360 px. The longest line is French, "‹ Histoire, Aa, Sommaire, …".
+        className={cn(
+          'flex min-h-16 flex-wrap items-center gap-2 bg-hero px-4 py-2 md:h-16 md:flex-nowrap md:gap-4 md:px-12 md:py-0',
+          'max-[600px]:[&>a]:px-3 max-[600px]:[&>button]:px-3',
+          'max-[360px]:gap-1 max-[360px]:[&>a]:px-2 max-[360px]:[&>button]:px-2',
+        )}
       >
-        {/* Back to the story page, which lists every chapter. The name starts with the words
-          "Back to" and holds the visible "story" (WCAG 2.5.3). */}
-        <Link
-          to={storyAddress}
-          aria-label={t('reader.backToStoryPage')}
-          className={buttonClassName({ variant: 'secondary', size: 'md' }, 'shrink-0 gap-1')}
-        >
-          <span aria-hidden="true">‹</span>
-          {t('reader.storyButton')}
-        </Link>
+        <BackToStory slug={chapter.story.slug} />
         {/* The title in the story's own language, so a screen reader says it right (WCAG 3.1.2). */}
         <span aria-hidden="true" className="grow md:hidden" />
         <p className="order-last m-0 max-w-none min-w-0 basis-full truncate text-ink md:order-none md:flex-1 md:basis-auto md:text-center">
@@ -209,7 +253,7 @@ export function ChapterBar(props: ChapterBarProps) {
           </div>
         )}
         <PanelButtons {...props} />
-        {!isMissing && <BarReport chapter={chapter} />}
+        <BarEnd chapter={chapter} characters={props.characters} isMissing={isMissing} />
       </nav>
       <ProgressLine progress={progress} />
       {/* Board B04: Aa's settings open as a second bar under the progress line. */}

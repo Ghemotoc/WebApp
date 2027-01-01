@@ -264,6 +264,7 @@
       "barLabel": "Kommenter de valgte ord"
     },
     "storyButton": "Fortælling",
+    "moreFor": "Mere for {{title}}",
     "backToStoryPage": "Tilbage til fortællingens side",
     "theLastChapter": "det sidste kapitel",
     "theLastChapter_poem": "det sidste digt",

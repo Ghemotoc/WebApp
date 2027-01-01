@@ -16,7 +16,11 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import type { CastMember } from '@/schemas/playCast';
 
-import { chapterCharactersButtonId, chapterCharactersPanelId } from './ChapterCharactersControl';
+import {
+  chapterBarMenuId,
+  chapterCharactersButtonId,
+  chapterCharactersPanelId,
+} from './ChapterCharactersControl';
 import { PlayCastList } from './PlayCastList';
 import { CloseIcon } from './ReaderIcons';
 import { ReaderSheet } from './ReaderSheet';
@@ -34,7 +38,8 @@ export interface ChapterCharactersPlaceProps {
 }
 
 /**
- * Closes the panel and gives focus back to the button, which stays in the bar.
+ * Closes the panel and gives focus back to what opened it: the button in the bar or, on a phone,
+ * where that button is hidden, the three dots (S1-E4-16).
  *
  * @param onClose - what closes the panel
  * @returns the function to call
@@ -43,6 +48,9 @@ function useCloseAndReturn(onClose: () => void) {
   return useCallback(() => {
     onClose();
     document.getElementById(chapterCharactersButtonId)?.focus();
+    // A hidden button doesn't take the focus, so the three dots get it.
+    if (document.activeElement?.id === chapterCharactersButtonId) return;
+    document.getElementById(chapterBarMenuId)?.querySelector('button')?.focus();
   }, [onClose]);
 }
 
