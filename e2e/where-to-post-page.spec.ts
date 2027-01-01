@@ -13,8 +13,7 @@
  * - the first HTML holds the title, the description and every text in the address's language;
  * - the page follows the look rules and passes axe at 390, 768 and 1440 px, light and night, ro
  *   and en, and nothing overlaps or leaves the screen at 320 px in German.
- * Test data: none of its own; the page comes from the migration. The spec changes one thing: the
- * language of adult_writer's account, back to Romanian as the seed has it.
+ * Test data: none of its own; the page comes from the migration, so the spec only reads.
  */
 import { THEME_STORAGE_KEY } from '../src/lib/theme';
 import writing from '../src/locales/en/writing.json' with { type: 'json' };
