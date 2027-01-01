@@ -1,6 +1,7 @@
 /**
  * run-sql-parts: after a part whose rows keep no revision ("no_revision": true; Quinn, 1 Jan 2027) the
- * runner vacuums public.chapters in its own psql session with a 15-minute limit (never "vacuum full")
+ * runner vacuums public.chapters in its own psql session with a 15-minute limit, vacuum_cost_delay 2ms and
+ * truncate false (never "vacuum full")
  * and logs the part's seconds, the vacuum's seconds and the size before and after; other parts get no
  * vacuum. A failed vacuum, or one answered with "skipping", stops the run. The parts come from the real
  * build-load-sql.py; psql and curl are stand-ins that only write down what they were asked, so no
@@ -76,8 +77,8 @@ describe.skipIf(bashMajor < 4)('run-sql-parts', () => {
     expect(readdirSync(folder).some((file) => /"no_revision": *true/.test(readFileSync(join(folder, file), 'utf8')))).toBe(true);
     const result = run(folder);
     expect(result.status).toBe(0);
-    expect(result.psql.match(/vacuum public\.chapters/g)).toHaveLength(1);
-    expect(result.psql).toMatch(/set statement_timeout = '15min' -c vacuum public\.chapters -c reset statement_timeout/);
+    expect(result.psql.match(/vacuum \(truncate false\) public\.chapters/g)).toHaveLength(1);
+    expect(result.psql).toMatch(/set statement_timeout = '15min' -c set vacuum_cost_delay = '2ms' -c vacuum \(truncate false\) public\.chapters -c reset vacuum_cost_delay -c reset statement_timeout/);
     expect(result.psql).not.toMatch(/vacuum full/i);
     expect(result.stdout).toMatch(/Part 1: database size before: 1000/);
     expect(result.stdout).toMatch(/Part 1: took \d+ seconds \(no revision kept\)/);

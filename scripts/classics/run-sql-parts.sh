@@ -261,7 +261,8 @@ run_part() {
 # rewrites many chapters in place, so after it the chapters table is vacuumed as its own command,
 # outside the part's transaction: a plain vacuum, never "vacuum full". The database ends a statement
 # after about 2 minutes, so the vacuum gets 15 minutes in its own psql session, and the limit is reset
-# after it. A failed vacuum, or one psql answers with "skipping" (a warning with code 0), stops the run.
+# after it. It runs gently (vacuum_cost_delay 2ms) and with truncate false, so it never takes the full
+# lock that would make readers wait (Quinn, 1 Jan 2027). A failed vacuum, or one psql answers with "skipping" (a warning with code 0), stops the run.
 # The log gets the part's seconds, the vacuum's seconds and the database's size before and after.
 # Input: the part's file (build-load-sql.py writes the row as JSON with a space: "no_revision": true).
 # Only the call lines count: every part also carries load-classic.sql, whose notes name the field.
@@ -275,7 +276,8 @@ vacuum_chapters() {
   local started said code=0
   started=$(date +%s)
   said=$(psql "$DATABASE_URL" --no-psqlrc --quiet -v ON_ERROR_STOP=1 \
-    -c "set statement_timeout = '15min'" -c 'vacuum public.chapters' -c 'reset statement_timeout' 2>&1) || code=$?
+    -c "set statement_timeout = '15min'" -c "set vacuum_cost_delay = '2ms'" \
+    -c 'vacuum (truncate false) public.chapters' -c 'reset vacuum_cost_delay' -c 'reset statement_timeout' 2>&1) || code=$?
   if [ "$code" -ne 0 ] || printf '%s' "$said" | grep -qi 'skipping'; then
     echo "Part $1: the vacuum of public.chapters did not run (code $code): $(printf '%s' "$said" | tr '\n' ' ' | strip_addresses | cut -c1-300)" >&2
     echo "Stopped after part $1: its rows are in; run again with start_part $(( $1 + 1 )) once the vacuum works." >&2
