@@ -55,6 +55,7 @@ import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.FactsText
+import tech.ghemotoc.ui.components.headTop
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.MainButton
@@ -247,7 +248,7 @@ private fun SeriesHead(answer: PublicSeriesAnswer, onOpenWriter: () -> Unit) {
             .fillMaxWidth()
             .background(GhemotocTokens.colors.cardLilac)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, bottom = GhemotocSpace.headFoot),
+            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, top = headTop(), bottom = GhemotocSpace.headFoot),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {

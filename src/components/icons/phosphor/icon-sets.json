@@ -117,6 +117,8 @@
       "table": ["table", "bold"],
       "target": ["target", "regular"],
       "translate": ["translate", "regular"],
+      "tree": ["tree", "regular", "bold"],
+      "treeStructure": ["tree-structure", "regular", "bold"],
       "trophy": ["trophy", "regular"],
       "undo": ["arrow-u-up-left", "regular", "bold"],
       "video": ["video", "regular"],
@@ -206,6 +208,9 @@
       "chevron": ["caret-down", "regular"],
       "link": ["link", "regular"],
       "members": ["users", "regular"],
+      "eye": ["eye", "regular"],
+      "tag": ["tag", "regular"],
+      "text_lines": ["text-align-left", "regular"],
       "feather": ["feather", "regular"],
       "pause": ["pause", "fill"],
       "play": ["play", "fill"]

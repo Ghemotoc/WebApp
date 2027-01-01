@@ -80,7 +80,35 @@ describe('inboxItemsFrom', () => {
   });
 });
 
+/** A request to read a chapter before it is published (S1-E3-24). */
+const readingRequest: AppNotification = {
+  ...note,
+  id: 'n2',
+  kind: 'first_reader_invited',
+  chapter: null,
+  commentId: null,
+  firstReader: { id: 'item-1', isAsked: true, chapter: null },
+  at: '2026-12-10T04:00:00Z',
+};
+
 describe('itemsForFilter', () => {
+  it('a request to read a chapter sits under Requests until it is answered', () => {
+    const items = inboxItemsFrom([request, chat], [note, readingRequest]);
+    expect(itemsForFilter(items, 'requests').map((item) => item.key)).toEqual([
+      'chat:teo_ink',
+      'note:n2',
+    ]);
+    expect(itemsForFilter(items, 'notes').map((item) => item.key)).toEqual(['note:n1']);
+    expect(inboxCounts(items, 5)).toEqual({ everything: 7, messages: 1, notes: 4, requests: 2 });
+    const answered = {
+      ...readingRequest,
+      firstReader: { id: 'item-1', isAsked: false, chapter: null },
+    };
+    expect(itemsForFilter(inboxItemsFrom([], [answered]), 'notes')).toHaveLength(1);
+    expect(opensInPanel(readingRequest)).toBe(true);
+    expect(opensInPanel(answered)).toBe(false);
+  });
+
   it('each filter keeps only its own kind, and Everything keeps them all', () => {
     const items = inboxItemsFrom([request, chat], [note]);
     expect(itemsForFilter(items, 'everything')).toHaveLength(3);
@@ -110,6 +138,7 @@ describe('the Inbox address', () => {
       '/inbox?show=messages&chat=bookfox',
     );
     expect(inboxHref({ filter: 'notes', note: 'n1' })).toBe('/inbox?show=notes&note=n1');
+    expect(inboxHref({ filter: 'notes', answers: 'a1' })).toBe('/inbox?show=notes&answers=a1');
     expect(inboxHref({ filter: 'everything', panel: 'settings' })).toBe('/inbox?panel=settings');
     expect(inboxHref({ filter: 'everything', dialog: 'new-chat' })).toBe('/inbox?dialog=new-chat');
   });

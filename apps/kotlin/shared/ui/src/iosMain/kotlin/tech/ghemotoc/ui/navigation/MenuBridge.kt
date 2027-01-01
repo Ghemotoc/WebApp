@@ -113,6 +113,7 @@ fun watchMenu(onMenu: (MenuShown) -> Unit) {
 fun menuPlaceOpened(isProfile: Boolean) {
     isProfileOpen = isProfile
     padMenu?.refresh()
+    continueReading.catchUp()
 }
 
 /** The key of Settings, so Swift never types a route. */

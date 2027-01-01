@@ -295,6 +295,58 @@ describe('the sign-up form', () => {
   });
 });
 
+describe('a press before the page is ready (S1-E2-35)', () => {
+  beforeEach(() => inviteAnswer('valid'));
+
+  /**
+   * Opens the page while the Terms and the Privacy notice are loading or failed.
+   *
+   * @param hasFailed - whether loading them failed
+   * @returns arrive(), which brings them, and refetch, the call that loads them again
+   */
+  function openWithoutLegalTexts(hasFailed: boolean) {
+    const ready = vi.mocked(useLegalVersions).getMockImplementation();
+    const refetch = vi.fn().mockResolvedValue({});
+    const missing = { isError: hasFailed, data: undefined, refetch };
+    vi.mocked(useLegalVersions).mockReturnValue(
+      missing as unknown as ReturnType<typeof useLegalVersions>,
+    );
+    openSignUp('/join/GOOD');
+    return {
+      refetch,
+      arrive: () => ready && vi.mocked(useLegalVersions).mockImplementation(ready),
+    };
+  }
+
+  it('shows that it is working, then joins by itself, once, with the newest answers', async () => {
+    const { arrive } = openWithoutLegalTexts(false);
+    fillForm();
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
+    const working = await screen.findByRole('button', { name: 'Creating the account…' });
+    expect(working).toBeDisabled();
+    fireEvent.submit(screen.getByRole('form', { name: 'Join with email' }));
+    expect(signUp).not.toHaveBeenCalled();
+    // The texts arrive with the next drawing of the page, here because one more answer changes.
+    arrive();
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'newer.writer' } });
+    expect(await screen.findByText(/Link sent to new.writer@example.com/)).toBeInTheDocument();
+    expect(signUp).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(signUp).mock.calls[0]?.[1]).toMatchObject({ handle: 'newer.writer' });
+  });
+
+  it('loads the texts again after a failure and keeps what was typed', async () => {
+    const { refetch } = openWithoutLegalTexts(true);
+    fillForm();
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
+    await waitFor(() => expect(refetch).toHaveBeenCalledTimes(2));
+    // Still failing: the button is back, the message stays and nothing was sent.
+    expect(await screen.findByRole('button', { name: 'Join free' })).toBeEnabled();
+    expect(screen.getByText(/Couldn’t load the Terms and Privacy notice/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveValue('new.writer@example.com');
+    expect(signUp).not.toHaveBeenCalled();
+  });
+});
+
 describe('the date of birth (DOB-1)', () => {
   beforeEach(() => inviteAnswer('valid'));
 

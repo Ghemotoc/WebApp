@@ -113,6 +113,7 @@
     <!-- %1 = number -->
     <string name="editor__publish__backToOngoing">Fortællingen bliver I gang igen, og læserne ser »Kapitel %1$s«.</string>
     <string name="editor__publish__saveDraft">Gem kladden</string>
+    <string name="editor__publish__firstReaders">Del med nogle få først</string>
     <!-- %1 = number -->
     <string name="editor__publish__lastHintOngoing">Læserne ser kapitel %1$s af en fortælling, der er i gang.</string>
     <!-- %1 = number -->

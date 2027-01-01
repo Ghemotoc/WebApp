@@ -954,6 +954,67 @@
     max-width: 66ch;
   }
 
+  /*
+   * Where a line ends (S1-E20-20a; Robert, 31 Dec 2026, 19:33 UTC: "all pages throughout the whole
+   * platform"). Headings get lines of about the same length, and running text doesn't end on one
+   * short word. It is said once, here, so no component has a line rule of its own. A
+   * browser that is too old for it breaks the lines as before.
+   *
+   * The long name text-wrap-style is on purpose: the short text-wrap also switches line breaking on
+   * again, and a text that must stay on one line would break (Quinn, 31 Dec 2026).
+   */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap-style: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap-style: pretty;
+  }
+
+  /*
+   * What keeps its own lines: story text in the reader and the editor with its poems and plays
+   * (.tmc-chapter-text), recipes and how-to guides (data-own-lines, and the two print sheets), words
+   * quoted from a story, the words on a cover, the wordmark, what somebody types in, and the short
+   * words of buttons and table cells. The value is inherited, so the parts inside are named too.
+   */
+  :is(
+    .tmc-chapter-text,
+    [data-own-lines],
+    .recipe-print-sheet,
+    .recipe-print-book,
+    .cover-book,
+    .wordmark,
+    [contenteditable='true'],
+    blockquote,
+    button,
+    input,
+    select,
+    textarea,
+    th,
+    td
+  ),
+  :is(
+      .tmc-chapter-text,
+      [data-own-lines],
+      .recipe-print-sheet,
+      .recipe-print-book,
+      .cover-book,
+      [contenteditable='true'],
+      blockquote,
+      button,
+      th,
+      td
+    )
+    :is(h1, h2, h3, h4, p, li, dd, figcaption) {
+    text-wrap-style: auto;
+  }
+
   /* Disabled controls (boards: button:disabled{opacity:0.55}). */
   button:disabled {
     cursor: not-allowed;

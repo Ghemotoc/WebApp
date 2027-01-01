@@ -48,7 +48,7 @@ function PromptWords({ prompt, name, now }: PromptPartProps) {
       <p
         lang={prompt.wordsLanguage}
         className={cn(
-          'm-0 font-story type-heading text-pretty break-words text-on-card',
+          'm-0 font-story type-heading break-words text-on-card',
           hasStories ? 'max-w-[46ch]' : 'max-w-none min-[600px]:type-h2',
         )}
       >

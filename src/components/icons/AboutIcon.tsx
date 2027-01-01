@@ -15,10 +15,20 @@ import { aboutDrawings } from './phosphor/aboutDrawings';
 
 /**
  * The About page's icons: the ones staff name in a line, plus the page's own controls and the
- * icons of its live numbers (members, authors), which staff don't place.
+ * icons of its live numbers (members, authors), which staff don't place, and three of the icon
+ * cards' (S1-E20-22: an eye, a price tag, lines of text).
  */
 export type AboutIconName =
-  AboutLineIcon | 'pause' | 'play' | 'chevron' | 'link' | 'members' | 'feather';
+  | AboutLineIcon
+  | 'pause'
+  | 'play'
+  | 'chevron'
+  | 'link'
+  | 'members'
+  | 'feather'
+  | 'eye'
+  | 'tag'
+  | 'text_lines';
 
 /** The three sizes Robert allows (19 Dec 2026, 16:18 UTC). */
 export type AboutIconSize = 20 | 24 | 32;

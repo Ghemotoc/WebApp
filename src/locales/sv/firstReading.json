@@ -1,0 +1,63 @@
+{
+  "request": {
+    "kind": "Förfrågan om att läsa före publiceringen",
+    "heading": "Läsa ett kapitel innan det publiceras?",
+    "writer": "Skribent",
+    "story": "Berättelse",
+    "rating": "Åldersgräns",
+    "opens": "Kapitlet öppnas efter Läs, med tre frågor i slutet.",
+    "onlyWriter": "Bara {{name}} ser svaren, med användarnamnet @{{handle}}.",
+    "canStop": "Det går att sluta läsa när som helst, med ett tryck.",
+    "read": "Läs",
+    "no": "Nej tack",
+    "afterNo": "Efter Nej tack får {{name}} inte veta något och kan inte fråga igen så länge kapitlet delas.",
+    "closed": "Förfrågan är stängd."
+  },
+  "reading": {
+    "notice": "Kapitlet är inte publicerat än. Kopiera det inte och dela det inte vidare.",
+    "notice_poem": "Dikten är inte publicerad än. Kopiera den inte och dela den inte vidare.",
+    "stop": "Sluta läsa",
+    "noPictures": "Bilder och videor är inte med.",
+    "reportLabel": "kapitlet från {{name}}",
+    "reportLabel_poem": "dikten från {{name}}"
+  },
+  "questions": {
+    "heading": "Tre frågor från {{name}}",
+    "once": "Bara {{name}} ser svaren, med användarnamnet @{{handle}}. De kan skickas en gång, med högst 1 000 tecken var.",
+    "missing": "Skriv minst ett svar.",
+    "send": "Skicka svaren",
+    "sent": "Svaren är skickade",
+    "onlyWriter": "Bara {{name}} ser dem."
+  },
+  "answers": {
+    "delete": "Radera",
+    "deleteName": "Radera svar {{number}}",
+    "deleteQuestion": "Radera svaret för alltid?",
+    "deleteNow": "Radera svaret",
+    "keep": "Behåll det",
+    "reportLabel": "svar {{number}}"
+  },
+  "closed": {
+    "heading": "Kapitlet är stängt",
+    "heading_poem": "Dikten är stängd",
+    "line": "Det går inte att öppna här längre.",
+    "readPublished": "Läs den publicerade versionen",
+    "canReport": "Det går att anmäla i 14 dagar efter stängningen."
+  },
+  "received": {
+    "heading": "Svar från {{name}}",
+    "openNumbered": "Öppna kapitel {{number}}",
+    "openNamed": "Öppna {{kindInSentence}}",
+    "deleted": "Svaret är raderat.",
+    "deletedUntil": "Svaret är raderat. Det går att anmäla till och med den {{day}}.",
+    "notFound": "Svaren finns inte kvar här."
+  },
+  "problems": {
+    "closed": "Kapitlet är stängt nu, så svaren kan inte skickas.",
+    "closed_poem": "Dikten är stängd nu, så svaren kan inte skickas.",
+    "answered": "Svaren är redan skickade.",
+    "too_long": "Ett svar är för långt. Högst 1 000 tecken får plats.",
+    "html": "HTML-taggar fungerar inte här. Ta bort dem och försök igen.",
+    "failed": "Det fungerade inte. Försök igen."
+  }
+}

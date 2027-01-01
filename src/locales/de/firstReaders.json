@@ -1,0 +1,111 @@
+{
+  "page": {
+    "documentTitle": "{{story}}: Testlesende",
+    "writing": "Schreiben",
+    "name": "Testlesende",
+    "back": "Zurück zum Kapitel",
+    "back_poem": "Zurück zum Gedicht",
+    "notFound": "Wir finden dieses Kapitel in diesem Konto nicht."
+  },
+  "start": {
+    "heading": "Erst mit ein paar Leuten teilen",
+    "leadNumbered": "Bis zu {{limit}} Personen lesen Kapitel {{number}} vor der Veröffentlichung und beantworten drei Fragen.",
+    "leadNumbered_poem": "Bis zu {{limit}} Personen lesen Gedicht {{number}} vor der Veröffentlichung und beantworten drei Fragen.",
+    "leadNamed": "Bis zu {{limit}} Personen lesen den Text ({{kindInSentence}}) vor der Veröffentlichung und beantworten drei Fragen."
+  },
+  "shared": {
+    "headingNumbered": "Kapitel {{number}} ist geteilt",
+    "headingNumbered_poem": "Gedicht {{number}} ist geteilt",
+    "headingNamed": "Geteilt: {{kindInSentence}}",
+    "asItWas": "Die Testlesenden sehen das Kapitel im Stand vom {{day}}.",
+    "asItWas_poem": "Die Testlesenden sehen das Gedicht im Stand vom {{day}}.",
+    "hasChanged": "Seitdem hat sich der Text geändert."
+  },
+  "who": {
+    "heading": "Wer liest",
+    "count": "{{count}} von {{limit}}",
+    "follows": "Folgt @{{handle}}",
+    "getsRequest": "Bekommt zuerst eine Anfrage",
+    "remove": "Entfernen",
+    "removeName": "{{name}} entfernen",
+    "add": "Mit Benutzernamen hinzufügen",
+    "addButton": "Hinzufügen",
+    "placeholder": "Benutzername",
+    "rules": "Wer hinzugefügt werden kann, entscheiden dieselben Regeln wie bei Nachrichten.",
+    "missing": "Gib zuerst einen Benutzernamen ein.",
+    "alone": "Füge mindestens eine Person hinzu.",
+    "addPerson": "Person hinzufügen",
+    "answered": "Geantwortet am {{day}}",
+    "sharedOn": "Geteilt am {{day}}",
+    "noLongerReads": "Liest dieses Kapitel nicht mehr",
+    "noLongerReads_poem": "Liest dieses Gedicht nicht mehr",
+    "openAnswers": "Antworten öffnen",
+    "openAnswersOf": "Antworten von {{name}} öffnen"
+  },
+  "questions": {
+    "heading": "Die drei Fragen",
+    "reset": "Zurücksetzen",
+    "label": "Frage {{number}}",
+    "missing": "Schreib hier eine Frage.",
+    "first": "Was ist dir im Kopf geblieben?",
+    "second": "Wo wolltest du mehr?",
+    "third": "Welche Zeile würdest du behalten?",
+    "canChange": "Die Fragen lassen sich ändern, wenn das Kapitel erneut geteilt wird.",
+    "canChange_poem": "Die Fragen lassen sich ändern, wenn das Gedicht erneut geteilt wird."
+  },
+  "rating": {
+    "fits": "„{{rating}}“ ist die richtige Altersfreigabe für dieses Kapitel",
+    "fits_poem": "„{{rating}}“ ist die richtige Altersfreigabe für dieses Gedicht",
+    "change": "Altersfreigabe ändern",
+    "missing": "Prüfe die Altersfreigabe und setze das Häkchen."
+  },
+  "share": {
+    "numbered_one": "Kapitel {{number}} mit {{count}} Person teilen",
+    "numbered_poem_one": "Gedicht {{number}} mit {{count}} Person teilen",
+    "numbered_other": "Kapitel {{number}} mit {{count}} Personen teilen",
+    "numbered_poem_other": "Gedicht {{number}} mit {{count}} Personen teilen",
+    "named_one": "{{kindInSentence}} mit {{count}} Person teilen",
+    "named_other": "{{kindInSentence}} mit {{count}} Personen teilen",
+    "numberedAlone": "Kapitel {{number}} teilen",
+    "numberedAlone_poem": "Gedicht {{number}} teilen",
+    "namedAlone": "{{kindInSentence}} teilen",
+    "back": "Zurück zum Veröffentlichen",
+    "newVersion": "Neue Version teilen",
+    "stop": "Nicht mehr teilen"
+  },
+  "how": {
+    "heading": "So funktioniert es",
+    "fixedCopy": "Die Testlesenden sehen das Kapitel, wie es jetzt ist. Spätere Änderungen kommen erst an, wenn es erneut geteilt wird.",
+    "fixedCopy_poem": "Die Testlesenden sehen das Gedicht, wie es jetzt ist. Spätere Änderungen kommen erst an, wenn es erneut geteilt wird.",
+    "noPictures": "Bilder und Videos sind nicht dabei.",
+    "rating": "Manche Personen können ein Kapitel wegen der Altersfreigabe nicht öffnen.",
+    "rating_poem": "Manche Personen können ein Gedicht wegen der Altersfreigabe nicht öffnen.",
+    "apart": "Die Testlesenden sehen nicht, wer noch liest.",
+    "onlyWriter": "Nur @{{handle}} sieht die Antworten, im Postfach.",
+    "canStop": "Das Teilen lässt sich jederzeit beenden. Das Kapitel bleibt ein Entwurf.",
+    "canStop_poem": "Das Teilen lässt sich jederzeit beenden. Das Gedicht bleibt ein Entwurf.",
+    "publishingNumbered": "Sobald Kapitel {{number}} veröffentlicht ist, endet das Teilen. Die Antworten bleiben im Postfach.",
+    "publishingNumbered_poem": "Sobald Gedicht {{number}} veröffentlicht ist, endet das Teilen. Die Antworten bleiben im Postfach.",
+    "publishingNamed": "Sobald der Text ({{kindInSentence}}) veröffentlicht ist, endet das Teilen. Die Antworten bleiben im Postfach.",
+    "onlyAnswers": "Hier stehen nur Antworten, nie, wer das Kapitel geöffnet hat.",
+    "onlyAnswers_poem": "Hier stehen nur Antworten, nie, wer das Gedicht geöffnet hat.",
+    "removedReader": "Wer entfernt wurde, kann das Kapitel nicht mehr öffnen.",
+    "removedReader_poem": "Wer entfernt wurde, kann das Gedicht nicht mehr öffnen."
+  },
+  "problems": {
+    "not_active": "Dieses Konto kann gerade nichts teilen.",
+    "published": "Der Text ist schon veröffentlicht, alle können ihn lesen.",
+    "layout": "Rezepte und Anleitungen lassen sich vor der Veröffentlichung noch nicht teilen.",
+    "hidden": "Das Moderationsteam hat den Text verborgen. Deshalb lässt er sich nicht teilen.",
+    "rating": "Dieses Konto kann keine Geschichte mit dieser Altersfreigabe teilen.",
+    "empty": "Es gibt noch keinen Text zum Teilen.",
+    "too_long": "Der Text ist zu lang. Kürze ihn und versuche es noch einmal.",
+    "html": "HTML-Tags funktionieren hier nicht. Entferne sie und versuche es noch einmal.",
+    "cannot_add": "@{{handle}} kann nicht hinzugefügt werden.",
+    "full": "Bis zu 5 Personen können gleichzeitig lesen. Entferne zuerst jemanden.",
+    "daily": "Dieses Konto hat heute 20 Personen hinzugefügt. Versuche es morgen wieder.",
+    "nobody": "Füge mindestens eine Person hinzu.",
+    "question": "Schreib zuerst drei Fragen.",
+    "failed": "Das hat nicht geklappt. Versuche es noch einmal."
+  }
+}

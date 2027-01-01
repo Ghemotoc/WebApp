@@ -48,6 +48,8 @@ export interface ReportButtonProps {
    * named "Report this story" (WCAG 2.5.3: the name starts with the visible words).
    */
   screenReaderEnd?: string;
+  /** Called when the dialog closes, sent or not; a report can change what the screen may show. */
+  onClosed?: () => void;
 }
 
 /** The looks of the button (bundle G8c; flaggedText from board B01, bundle 2). */
@@ -99,6 +101,7 @@ export function ReportButton({
   look = 'text',
   visibleLabel,
   screenReaderEnd,
+  onClosed,
 }: ReportButtonProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -146,7 +149,10 @@ export function ReportButton({
         <Suspense fallback={null}>
           <LoadedReportDialog
             isOpen={isOpen}
-            onClose={() => setIsOpen(false)}
+            onClose={() => {
+              setIsOpen(false);
+              onClosed?.();
+            }}
             itemType={itemType}
             itemReference={itemReference}
             itemLabel={itemLabel}

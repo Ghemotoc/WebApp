@@ -1,0 +1,63 @@
+{
+  "request": {
+    "kind": "Forespørsel om å lese før publisering",
+    "heading": "Lese et kapittel før det publiseres?",
+    "writer": "Skribent",
+    "story": "Fortelling",
+    "rating": "Aldersgrense",
+    "opens": "Kapittelet åpnes etter Les, med tre spørsmål til slutt.",
+    "onlyWriter": "Bare {{name}} ser svarene, med brukernavnet @{{handle}}.",
+    "canStop": "Det går an å slutte å lese når som helst, med ett trykk.",
+    "read": "Les",
+    "no": "Nei takk",
+    "afterNo": "Etter Nei takk får {{name}} ikke vite noe og kan ikke spørre igjen så lenge kapittelet deles.",
+    "closed": "Forespørselen er lukket."
+  },
+  "reading": {
+    "notice": "Kapittelet er ikke publisert ennå. Ikke kopier det eller del det videre.",
+    "notice_poem": "Diktet er ikke publisert ennå. Ikke kopier det eller del det videre.",
+    "stop": "Slutt å lese",
+    "noPictures": "Bilder og videoer er ikke med.",
+    "reportLabel": "kapittelet fra {{name}}",
+    "reportLabel_poem": "diktet fra {{name}}"
+  },
+  "questions": {
+    "heading": "Tre spørsmål fra {{name}}",
+    "once": "Bare {{name}} ser svarene, med brukernavnet @{{handle}}. De kan sendes én gang, med opptil 1000 tegn hver.",
+    "missing": "Skriv minst ett svar.",
+    "send": "Send svarene",
+    "sent": "Svarene er sendt",
+    "onlyWriter": "Bare {{name}} ser dem."
+  },
+  "answers": {
+    "delete": "Slett",
+    "deleteName": "Slett svar {{number}}",
+    "deleteQuestion": "Slette svaret for godt?",
+    "deleteNow": "Slett svaret",
+    "keep": "Behold det",
+    "reportLabel": "svar {{number}}"
+  },
+  "closed": {
+    "heading": "Kapittelet er lukket",
+    "heading_poem": "Diktet er lukket",
+    "line": "Det kan ikke åpnes her lenger.",
+    "readPublished": "Les den publiserte versjonen",
+    "canReport": "Det kan rapporteres i 14 dager etter at det ble lukket."
+  },
+  "received": {
+    "heading": "Svar fra {{name}}",
+    "openNumbered": "Åpne kapittel {{number}}",
+    "openNamed": "Åpne {{kindInSentence}}",
+    "deleted": "Svaret er slettet.",
+    "deletedUntil": "Svaret er slettet. Det kan rapporteres til og med {{day}}.",
+    "notFound": "Disse svarene er ikke her lenger."
+  },
+  "problems": {
+    "closed": "Kapittelet er lukket nå, så svarene kan ikke sendes.",
+    "closed_poem": "Diktet er lukket nå, så svarene kan ikke sendes.",
+    "answered": "Svarene er allerede sendt.",
+    "too_long": "Et svar er for langt. Det er plass til opptil 1000 tegn.",
+    "html": "HTML-tagger virker ikke her. Ta dem bort og prøv igjen.",
+    "failed": "Det virket ikke. Prøv igjen."
+  }
+}

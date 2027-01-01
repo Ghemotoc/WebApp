@@ -38,7 +38,6 @@ import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
-import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -76,7 +75,8 @@ private enum class StoryOverlay { DETAILS, REPORT, BLOCK, DOWNLOAD }
  *
  * @param storySlug the story.
  * @param modifier size and padding from the frame.
- * @param bar the top bar; it gets null until the story is there.
+ * @param bar the top bar with the strip behind the clock, because each page has its own color there; it gets
+ *   null until the story is there.
  * @param loading the skeleton in the shape of the page.
  * @param page the page of a story that can be read here.
  * @param onOpenEdition shows the story in another language; only the story page offers it.
@@ -107,7 +107,6 @@ internal fun StoryFrame(
     }
     Box(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         Column(Modifier.fillMaxSize().frosted(content?.gate != null)) {
-            StatusBarStrip()
             bar(content, actions)
             StoryBody(state, actions, onTryAgain = story.loader::tryAgain, loading) { page(it, actions) }
         }

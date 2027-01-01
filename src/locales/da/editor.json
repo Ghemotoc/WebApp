@@ -117,6 +117,7 @@
     "staysCompleted": "Læserne ser »Kapitel {{number}} af {{number}}«, og fortællingen er stadig Afsluttet.",
     "backToOngoing": "Fortællingen bliver I gang igen, og læserne ser »Kapitel {{number}}«.",
     "saveDraft": "Gem kladden",
+    "firstReaders": "Del med nogle få først",
     "lastHintOngoing": "Læserne ser kapitel {{number}} af en fortælling, der er i gang.",
     "headingNumbered": "Publicer kapitel {{number}}",
     "heading_poem": "Publicer digtet",

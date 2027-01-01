@@ -21,6 +21,7 @@ import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.home.continueTarget
 import tech.ghemotoc.ui.resources.Res
@@ -43,7 +44,10 @@ fun ContentsScreen(storySlug: String, modifier: Modifier = Modifier) {
     StoryFrame(
         storySlug,
         modifier,
-        bar = { content, _ -> ScreenTopBar(title, subtitle = content?.story?.title) },
+        bar = { content, _ ->
+            StatusBarStrip()
+            ScreenTopBar(title, subtitle = content?.story?.title)
+        },
         loading = {
             LoadingPlaceholder(pageName = title) {
                 repeat(SKELETON_ROWS) {

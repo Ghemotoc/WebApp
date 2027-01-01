@@ -1,7 +1,8 @@
 /**
- * MoreLinksBlock: "More to try", one grey box above a page's last band with one to three links to
+ * MoreLinksBlock: "More to try", one grey box above a page's last band with one to four links to
  * other public pages, each with what waits there (S1-E11-100; Robert, 23 Dec 2026: approved the
- * drawing "Top menu, footer and links"). Three in a row from 768 px, one under the other below it.
+ * drawing "Top menu, footer and links"; a fourth link since S1-E20-22). Three in a row from 768 px,
+ * four as two and two there and in one row from 1024 px, one under the other below it.
  * The whole of a link, its words included, can be pressed.
  * Who shows it: ToolBlockView. What it calls: parseMoreLinks, and useWebsiteLink so a visitor at
  * /ro stays in Romanian.
@@ -11,6 +12,7 @@ import { Link } from 'react-router';
 
 import { ArrowRightIcon } from '@/components/icons/ArrowRightIcon';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
+import { cn } from '@/lib/utils';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
 import { wordsOf } from '../../lib/blocks';
@@ -31,6 +33,7 @@ export function MoreLinksBlock({
   const headingId = useId();
   const linkTo = useWebsiteLink();
   const links = parseMoreLinks(wordsOf(block, language, 'links'));
+  const columns = links.length > 3 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3';
   return (
     <section
       aria-labelledby={headingId}
@@ -39,7 +42,7 @@ export function MoreLinksBlock({
       <h2 id={headingId} className="m-0 type-heading text-ink-heading">
         {wordsOf(block, language, 'heading')}
       </h2>
-      <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
+      <ul className={cn('m-0 grid list-none gap-6 p-0', columns)}>
         {links.map((link) => (
           <li key={link.address} className="min-w-0">
             <Link

@@ -117,6 +117,7 @@
     "staysCompleted": "Läsarna ser ”Kapitel {{number}} av {{number}}”. Berättelsen är fortfarande Avslutad.",
     "backToOngoing": "Berättelsen blir Pågående igen. Läsarna ser ”Kapitel {{number}}”.",
     "saveDraft": "Spara utkast",
+    "firstReaders": "Dela med några få först",
     "lastHintOngoing": "Läsarna ser kapitel {{number}} av en pågående berättelse.",
     "headingNumbered": "Publicera kapitel {{number}}",
     "heading_poem": "Publicera dikten",

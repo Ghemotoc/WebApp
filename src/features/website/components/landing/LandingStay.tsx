@@ -88,7 +88,7 @@ export function LandingStay({
     >
       <h2
         id="landing-stay-heading"
-        className="m-0 text-center type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
+        className="m-0 text-center type-h2 text-ink-heading sm:type-title lg:type-display"
       >
         {withBrand(stay.heading)}
       </h2>
@@ -103,9 +103,7 @@ export function LandingStay({
               <div className="mb-8 flex min-h-[150px] flex-col justify-center gap-3 lg:h-[210px]">
                 <CardTop place={place} stay={stay} figure={figure} />
               </div>
-              <h3 className="m-0 mb-2 type-heading text-balance text-on-card">
-                {withBrand(card.title)}
-              </h3>
+              <h3 className="m-0 mb-2 type-heading text-on-card">{withBrand(card.title)}</h3>
               <p className="m-0 mb-5 flex-1">
                 {fillClassicsCount(withBrand(card.body), classicsCount, language)}
               </p>

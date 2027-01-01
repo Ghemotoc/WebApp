@@ -128,7 +128,10 @@
     "newFollower_few": "folgen dir jetzt.",
     "storyFinished_few": "haben {{story}} zu Ende gelesen und danken dir fürs Schreiben.",
     "storyCompleted_few": "haben {{story}} fertig geschrieben.",
-    "seriesNewBook_few": "haben {{story}} in eine Reihe aufgenommen, der du folgst."
+    "seriesNewBook_few": "haben {{story}} in eine Reihe aufgenommen, der du folgst.",
+    "firstReaderAsked": "bittet dich, ein Kapitel aus {{story}} vor der Veröffentlichung zu lesen.",
+    "firstReaderShared": "hat ein Kapitel aus {{story}} vor der Veröffentlichung mit dir geteilt.",
+    "firstReaderAnswered": "hat die Fragen beantwortet: {{where}}."
   },
   "grouped": {
     "reactions_one": "{{count}} Reaktion",
@@ -153,7 +156,9 @@
     "class_point_note": "deine Notiz zu Klassenpunkten",
     "class_teacher_note": "deine Notiz zu einer Schularbeit",
     "class_competition": "dein Klassenwettbewerb",
-    "story_series": "der Name deiner Reihe"
+    "story_series": "der Name deiner Reihe",
+    "shared_draft": "das Kapitel für deine Testlesenden",
+    "first_reader_answer": "deine Antwort auf eine Frage zum Kapitel"
   },
   "decisions": {
     "no_action": "Wir haben eine Meldung geprüft und keine Maßnahme ergriffen. Es ging um: {{item}}.",
@@ -186,6 +191,8 @@
     "openLibrary": "Bibliothek öffnen",
     "openStory": "Geschichte öffnen",
     "seeRequests": "Anfragen ansehen",
+    "openRequest": "Anfrage öffnen",
+    "openAnswers": "Antworten öffnen",
     "openSpace": "Raum öffnen",
     "changeIt": "Ändern",
     "openCertificates": "Urkunden öffnen",

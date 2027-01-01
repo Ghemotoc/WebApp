@@ -54,6 +54,9 @@ struct NavigationHost: View {
         .onChange(of: stack.routeKeys) { savedStack = stack.savedForm }
     }
 
+    /// True on an iPad, also in a small window.
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+
     /// The root screen. It draws its own heading, so the navigation bar stays hidden here.
     private var rootScreen: some View {
         let routeStack = stack
@@ -65,7 +68,9 @@ struct NavigationHost: View {
         .toolbar(.hidden, for: .navigationBar)
         // A tab's first page always has the tabs or the iPad's menu, also when the member comes from
         // the reader in another tab, which hides them.
-        .toolbar(.visible, for: .tabBar)
+        // An iPhone only while it is the page shown: under an open chapter it would keep the tabs there
+        // too. An iPad always: a chapter left open in one place would hide the bar in the others.
+        .toolbar(stack.routeKeys.isEmpty || isPad ? .visible : .automatic, for: .tabBar)
     }
 }
 

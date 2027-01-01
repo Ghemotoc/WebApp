@@ -1,0 +1,111 @@
+{
+  "page": {
+    "documentTitle": "{{story}}: førstelæsere",
+    "writing": "Skrivning",
+    "name": "Førstelæsere",
+    "back": "Tilbage til kapitlet",
+    "back_poem": "Tilbage til digtet",
+    "notFound": "Vi kan ikke finde kapitlet på denne konto."
+  },
+  "start": {
+    "heading": "Del med nogle få først",
+    "leadNumbered": "Op til {{limit}} personer læser kapitel {{number}}, før det bliver publiceret, og svarer på tre spørgsmål.",
+    "leadNumbered_poem": "Op til {{limit}} personer læser digt {{number}}, før det bliver publiceret, og svarer på tre spørgsmål.",
+    "leadNamed": "Op til {{limit}} personer læser {{kindInSentence}} før publiceringen og svarer på tre spørgsmål."
+  },
+  "shared": {
+    "headingNumbered": "Kapitel {{number}} er delt",
+    "headingNumbered_poem": "Digt {{number}} er delt",
+    "headingNamed": "Hos førstelæsere: {{kindInSentence}}",
+    "asItWas": "Læserne ser kapitlet, som det var den {{day}}.",
+    "asItWas_poem": "Læserne ser digtet, som det var den {{day}}.",
+    "hasChanged": "Teksten er ændret siden."
+  },
+  "who": {
+    "heading": "Hvem der læser",
+    "count": "{{count}} af {{limit}}",
+    "follows": "Følger @{{handle}}",
+    "getsRequest": "Får en anmodning først",
+    "remove": "Fjern",
+    "removeName": "Fjern {{name}}",
+    "add": "Tilføj med brugernavn",
+    "addButton": "Tilføj",
+    "placeholder": "Brugernavn",
+    "rules": "De samme regler som for beskeder afgør, hvem der kan tilføjes.",
+    "missing": "Skriv et brugernavn først.",
+    "alone": "Tilføj mindst én person.",
+    "addPerson": "Tilføj en person",
+    "answered": "Svarede den {{day}}",
+    "sharedOn": "Delt den {{day}}",
+    "noLongerReads": "Læser ikke længere kapitlet",
+    "noLongerReads_poem": "Læser ikke længere digtet",
+    "openAnswers": "Åbn svarene",
+    "openAnswersOf": "Åbn svarene fra {{name}}"
+  },
+  "questions": {
+    "heading": "De tre spørgsmål",
+    "reset": "Nulstil",
+    "label": "Spørgsmål {{number}}",
+    "missing": "Skriv et spørgsmål her.",
+    "first": "Hvad blev hængende hos dig?",
+    "second": "Hvor ville du have mere?",
+    "third": "Hvilken linje ville du beholde?",
+    "canChange": "Spørgsmålene kan ændres, når kapitlet deles igen.",
+    "canChange_poem": "Spørgsmålene kan ændres, når digtet deles igen."
+  },
+  "rating": {
+    "fits": "»{{rating}}« er den rigtige aldersgrænse for kapitlet",
+    "fits_poem": "»{{rating}}« er den rigtige aldersgrænse for digtet",
+    "change": "Skift aldersgrænsen",
+    "missing": "Tjek aldersgrænsen, og sæt kryds i feltet."
+  },
+  "share": {
+    "numbered_one": "Del kapitel {{number}} med {{count}} person",
+    "numbered_poem_one": "Del digt {{number}} med {{count}} person",
+    "numbered_other": "Del kapitel {{number}} med {{count}} personer",
+    "numbered_poem_other": "Del digt {{number}} med {{count}} personer",
+    "named_one": "Del {{kindInSentence}} med {{count}} person",
+    "named_other": "Del {{kindInSentence}} med {{count}} personer",
+    "numberedAlone": "Del kapitel {{number}}",
+    "numberedAlone_poem": "Del digt {{number}}",
+    "namedAlone": "Del {{kindInSentence}}",
+    "back": "Tilbage til publiceringen",
+    "newVersion": "Del den nye version",
+    "stop": "Stop delingen"
+  },
+  "how": {
+    "heading": "Sådan fungerer det",
+    "fixedCopy": "Læserne ser kapitlet, som det er nu. Senere ændringer når dem først, når det deles igen.",
+    "fixedCopy_poem": "Læserne ser digtet, som det er nu. Senere ændringer når dem først, når det deles igen.",
+    "noPictures": "Billeder og videoer er ikke med.",
+    "rating": "Nogle kan ikke åbne et kapitel på grund af aldersgrænsen.",
+    "rating_poem": "Nogle kan ikke åbne et digt på grund af aldersgrænsen.",
+    "apart": "Læserne ser ikke, hvem der ellers læser.",
+    "onlyWriter": "Kun @{{handle}} ser svarene, i Indbakken.",
+    "canStop": "Delingen kan stoppes når som helst. Kapitlet er stadig en kladde.",
+    "canStop_poem": "Delingen kan stoppes når som helst. Digtet er stadig en kladde.",
+    "publishingNumbered": "Når kapitel {{number}} bliver publiceret, slutter delingen. Svarene bliver i Indbakken.",
+    "publishingNumbered_poem": "Når digt {{number}} bliver publiceret, slutter delingen. Svarene bliver i Indbakken.",
+    "publishingNamed": "Når du publicerer {{kindInSentence}}, slutter delingen. Svarene bliver i Indbakken.",
+    "onlyAnswers": "Her vises kun svar, aldrig hvem der har åbnet kapitlet.",
+    "onlyAnswers_poem": "Her vises kun svar, aldrig hvem der har åbnet digtet.",
+    "removedReader": "En læser, der er fjernet, kan ikke længere åbne kapitlet.",
+    "removedReader_poem": "En læser, der er fjernet, kan ikke længere åbne digtet."
+  },
+  "problems": {
+    "not_active": "Denne konto kan ikke dele lige nu.",
+    "published": "Teksten er allerede publiceret, så alle kan læse den.",
+    "layout": "Opskrifter og vejledninger kan ikke deles før publiceringen endnu.",
+    "hidden": "Moderatorteamet har skjult teksten, så den kan ikke deles.",
+    "rating": "Denne konto kan ikke dele en fortælling med denne aldersgrænse.",
+    "empty": "Der er ingen tekst at dele endnu.",
+    "too_long": "Teksten er for lang. Gør den kortere, og prøv igen.",
+    "html": "HTML-tags virker ikke her. Fjern dem, og prøv igen.",
+    "cannot_add": "@{{handle}} kan ikke tilføjes.",
+    "full": "Op til 5 personer kan læse på samme tid. Fjern en person først.",
+    "daily": "Denne konto har tilføjet 20 personer i dag. Prøv igen i morgen.",
+    "nobody": "Tilføj mindst én person.",
+    "question": "Skriv tre spørgsmål først.",
+    "failed": "Det virkede ikke. Prøv igen."
+  }
+}

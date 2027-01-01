@@ -1,0 +1,63 @@
+{
+  "request": {
+    "kind": "Anfrage zum Testlesen",
+    "heading": "Ein Kapitel vor der Veröffentlichung lesen?",
+    "writer": "Geschrieben von",
+    "story": "Geschichte",
+    "rating": "Altersfreigabe",
+    "opens": "Das Kapitel öffnet sich nach „Lesen“, mit drei Fragen am Ende.",
+    "onlyWriter": "Nur {{name}} sieht die Antworten, mit dem Benutzernamen @{{handle}}.",
+    "canStop": "Das Lesen lässt sich jederzeit mit einem Klick beenden.",
+    "read": "Lesen",
+    "no": "Nein danke",
+    "afterNo": "Nach „Nein danke“ erfährt {{name}} nichts davon und kann nicht noch einmal fragen, solange das Kapitel geteilt wird.",
+    "closed": "Diese Anfrage ist geschlossen."
+  },
+  "reading": {
+    "notice": "Dieses Kapitel ist noch nicht veröffentlicht. Bitte nicht kopieren oder weitergeben.",
+    "notice_poem": "Dieses Gedicht ist noch nicht veröffentlicht. Bitte nicht kopieren oder weitergeben.",
+    "stop": "Nicht mehr lesen",
+    "noPictures": "Bilder und Videos sind nicht dabei.",
+    "reportLabel": "das Kapitel von {{name}}",
+    "reportLabel_poem": "das Gedicht von {{name}}"
+  },
+  "questions": {
+    "heading": "Drei Fragen von {{name}}",
+    "once": "Nur {{name}} sieht die Antworten, mit dem Benutzernamen @{{handle}}. Sie lassen sich einmal senden, mit jeweils bis zu 1.000 Zeichen.",
+    "missing": "Schreib mindestens eine Antwort.",
+    "send": "Antworten senden",
+    "sent": "Antworten gesendet",
+    "onlyWriter": "Nur {{name}} sieht sie."
+  },
+  "answers": {
+    "delete": "Löschen",
+    "deleteName": "Antwort {{number}} löschen",
+    "deleteQuestion": "Diese Antwort endgültig löschen?",
+    "deleteNow": "Antwort löschen",
+    "keep": "Behalten",
+    "reportLabel": "Antwort {{number}}"
+  },
+  "closed": {
+    "heading": "Dieses Kapitel ist geschlossen",
+    "heading_poem": "Dieses Gedicht ist geschlossen",
+    "line": "Es lässt sich hier nicht mehr öffnen.",
+    "readPublished": "Veröffentlichte Fassung lesen",
+    "canReport": "Es kann bis 14 Tage nach dem Schließen gemeldet werden."
+  },
+  "received": {
+    "heading": "Antworten von {{name}}",
+    "openNumbered": "Kapitel {{number}} öffnen",
+    "openNamed": "{{kindInSentence}} öffnen",
+    "deleted": "Antwort gelöscht.",
+    "deletedUntil": "Antwort gelöscht. Sie kann bis zum {{day}} gemeldet werden.",
+    "notFound": "Diese Antworten sind nicht mehr hier."
+  },
+  "problems": {
+    "closed": "Dieses Kapitel ist jetzt geschlossen, deshalb lassen sich die Antworten nicht senden.",
+    "closed_poem": "Dieses Gedicht ist jetzt geschlossen, deshalb lassen sich die Antworten nicht senden.",
+    "answered": "Diese Antworten sind schon gesendet.",
+    "too_long": "Eine Antwort ist zu lang. Bis zu 1.000 Zeichen passen hinein.",
+    "html": "HTML-Tags funktionieren hier nicht. Entferne sie und versuch es noch einmal.",
+    "failed": "Das hat nicht geklappt. Versuch es noch einmal."
+  }
+}

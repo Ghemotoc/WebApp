@@ -44,9 +44,7 @@ function Step({ step, place }: { step: ThreadStep; place: number }) {
         {place + 1}
       </span>
       <div className="flex min-w-0 flex-col gap-1 pt-4 lg:gap-2 lg:pt-0">
-        <h3 className="m-0 type-heading text-balance wrap-anywhere text-ink-heading">
-          {step.title}
-        </h3>
+        <h3 className="m-0 type-heading wrap-anywhere text-ink-heading">{step.title}</h3>
         <p className="m-0 wrap-anywhere text-ink lg:mx-auto lg:max-w-[32ch]">{step.body}</p>
       </div>
     </li>
@@ -69,10 +67,7 @@ export function ThreadSteps({ heading, steps, anchor, children }: ThreadStepsPro
       className="flex scroll-mt-24 flex-col items-center rounded-card bg-tint px-5 py-8 text-center sm:px-8 sm:py-12 lg:p-16"
     >
       <ThreadStyles />
-      <h2
-        id={headingId}
-        className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
-      >
+      <h2 id={headingId} className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display">
         {heading}
       </h2>
       <ol

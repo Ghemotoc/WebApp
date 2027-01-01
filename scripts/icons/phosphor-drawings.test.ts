@@ -2,14 +2,14 @@
  * Guards the website's icons (S1-E16-63; Robert, 1 Jan 2027: Phosphor on the website and Android):
  * every drawing is Phosphor's own, every icon has the weight it is shown in, and a hand-drawn icon
  * can't come back by accident.
- * What it reads: the icon list, Phosphor's files beside it and every component under src/.
+ * What it reads: the two icon lists, Phosphor's package and every component under src/.
  */
-import { globSync, readdirSync, readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { phosphorFolder } from '../contracts/phosphor-icons';
+import { phosphorPath } from '../contracts/phosphor-icons';
 import { buildDrawingFiles } from './phosphor-drawings';
-import { phosphorFileName, readIconSets } from './phosphor-sets';
+import { readAppOnlyIcons, readIconSets } from './phosphor-sets';
 
 const root = process.cwd();
 const sets = readIconSets(root);
@@ -105,20 +105,12 @@ describe("the website's icons", () => {
     expect(drawnByHand.toSorted()).toEqual(Object.keys(ownDrawings).toSorted());
   });
 
-  it("keep no Phosphor file that nothing uses, and never a staff icon in the apps' sets", () => {
-    const appOnly = readFileSync('src/components/icons/appOnlyIcons.tsx', 'utf8');
-    const used = new Set(
-      [...appOnly.matchAll(/\/\/ Phosphor: ([a-z0-9-]+)/g)].map(([, name]) => name),
-    );
-    for (const set of Object.values(sets)) {
-      for (const [name, ...weights] of Object.values(set.icons)) {
-        // The apps take the line drawing too, so its file stays even if the website never shows it.
-        if (set.forApps) used.add(name);
-        for (const weight of weights) used.add(phosphorFileName(name, weight));
-      }
-    }
-    const files = readdirSync(phosphorFolder).filter((file) => file.endsWith('.svg'));
-    expect(files.filter((file) => !used.has(file.replace('.svg', '')))).toEqual([]);
+  it('that only the apps show exist in Phosphor, in a style that we use', () => {
+    for (const [name, [icon, weight]] of Object.entries(readAppOnlyIcons(root)))
+      expect(phosphorPath(root, icon, weight), name).not.toBe('');
+  });
+
+  it("never bring a staff icon into the apps' sets", () => {
     expect(sets['staff']?.forApps).toBe(false);
   });
 });

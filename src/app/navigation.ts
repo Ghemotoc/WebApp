@@ -87,6 +87,8 @@ const writeLinks: NavigationItem[] = [
   { href: '/guides', labelKey: 'nav.menu.writingGuides' },
   // Every prompt and its stories, open to visitors too (S1-E21-01).
   { href: '/prompts', labelKey: 'promptLinks:writingPrompts' },
+  // Four things to check before posting a text, here or anywhere else (S1-E20-22).
+  { href: '/c/where-to-post-your-writing', labelKey: 'promptLinks:whereToPost' },
   { href: '/write/new', labelKey: 'nav.menu.startStory' },
 ];
 

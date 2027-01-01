@@ -28,6 +28,10 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
   values, field ids and labels) and `components/staff/` (`GuidesStaffPage`, `GuideEntryList`,
   `GuideEditorPanel`, the three forms, `GuideActions` and `GuideReviewBox`), with the
   `guidesAdmin` namespace (`registerGuidesAdminTranslations.ts`).
+- Visual blocks and the challenge (S1-E11-125): `lib/guideParts.ts` lists the fields of each block,
+  `lib/guideTranslation.ts` lays a translation over the English guide, and in `components/staff/`
+  `GuideBlocksFields`, `GuidePictureFields`, `GuidePartFields`, `GuidePartList`, `GuidePictureField`
+  and `GuideSettingField` draw them. The shapes are in `src/schemas/guideBlocks.ts`.
 
 The guides are website content, stored in `cms_versions` beside the help pages; the server draws
 their search head in `server/guide-head.ts`. Home and the Writers' hub list staff's picks (GUIDES-5). See `docs/code-tour.md`, "Writing guides (GUIDES)".

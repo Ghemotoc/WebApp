@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Di’ ciao.</string>
     <string name="auth__signUp__band__title2">Fai tardi.</string>
     <string name="auth__signUp__band__title3">Leggi ancora.</string>
-    <string name="auth__signUp__band__lead">Gratis. Segui chi scrive, crea scaffali, commenta la riga che vuoi e pubblica quando vuoi.</string>
+    <string name="auth__signUp__band__lead">È gratis. Segui qualcuno che scrive, lascia un commento a una riga che ti piace e pubblica un capitolo quando è pronto.</string>
     <string name="auth__signUp__band__freeTitle">Leggere e scrivere è gratis</string>
     <string name="auth__signUp__band__free">Non si paga né per leggere né per scrivere.</string>
     <string name="auth__signUp__band__personTitle">Una persona legge ogni segnalazione</string>

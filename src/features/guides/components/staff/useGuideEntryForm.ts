@@ -31,14 +31,20 @@ export interface GuideEntryFormProps {
  *
  * @param props - the form's props
  * @param initial - the values to start from
+ * @param startsChanged - true when those values already differ from the stored ones, as when the
+ *   English guide changed since a translation was saved (S1-E11-125)
  * @returns the values and their setters, the draft to send and run()
  */
-export function useGuideEntryForm<Values>(props: GuideEntryFormProps, initial: Values) {
+export function useGuideEntryForm<Values>(
+  props: GuideEntryFormProps,
+  initial: Values,
+  startsChanged = false,
+) {
   const { kind, entry, language, state, onAddressUsed } = props;
   const [values, setValues] = useState(initial);
   const [address, setAddress] = useState(entry?.entryKey ?? '');
   const [showFrom, setShowFrom] = useState(entry?.versions.draft?.showFrom ?? props.today);
-  const [isChanged, setIsChanged] = useState(false);
+  const [isChanged, setIsChanged] = useState(startsChanged);
   /** Builds the draft from the values as they are saved. */
   const draftOf = (content: GuideDraftInput['content']): GuideDraftInput => ({
     kind,
