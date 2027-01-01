@@ -44,6 +44,7 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.whileTyping
 
 /**
  * A field.
@@ -117,7 +118,7 @@ internal fun FieldBox(
             if (typing.autofill != null) contentType = typing.autofill
         },
         enabled = !isLocked,
-        textStyle = GhemotocText.body.copy(color = if (isLocked) colors.meta else colors.ink),
+        textStyle = GhemotocText.body.whileTyping().copy(color = if (isLocked) colors.meta else colors.ink),
         keyboardOptions = typing.keyboard,
         keyboardActions = typing.onKeyboardDone?.let { done -> KeyboardActions { done() } } ?: KeyboardActions.Default,
         singleLine = maxLines == 1,

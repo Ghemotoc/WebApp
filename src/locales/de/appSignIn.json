@@ -21,7 +21,7 @@
     "signedInAs": "Eingeloggt als {{email}}."
   },
   "logInAfter": "Link geöffnet? Hier einloggen.",
-  "joinWithEmail": "Mit E-Mail Mitglied werden",
+  "joinWithEmail": "Mit E-Mail Mitglied werden",
   "continueWithEmail": "Weiter mit E-Mail",
   "openEmailApp": "E-Mail-App öffnen",
   "changeEmail": "E-Mail-Adresse ändern",
@@ -30,7 +30,7 @@
   "available": "Verfügbar",
   "discord": "Mit Discord Mitglied geworden? Logge dich mit einem Code ein.",
   "ageCheck": {
-    "stillHeading": "Die Prüfung läuft noch",
+    "stillHeading": "Die Prüfung läuft noch",
     "stillBody": "Das Ergebnis kann ein paar Minuten dauern.",
     "checkAgain": "Noch einmal prüfen",
     "manualReply": "Ein Mensch antwortet innerhalb von 5 Arbeitstagen und kann um einen Altersnachweis bitten."

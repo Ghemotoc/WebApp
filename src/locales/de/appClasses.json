@@ -1,7 +1,7 @@
 {
   "typeCode": "Gib den Code der Lehrkraft ein.",
   "codeExample": "K4TQ-72BX-9MNA",
-  "invited": "Du hast eine Einladung: {{name}}",
+  "invited": "Du hast eine Einladung: {{name}}",
   "madeOnWebsite": "Klassenräume werden auf der Website erstellt, mit dem Lehrkraft-Abzeichen.",
   "leaveNote": "Deine Beiträge bleiben. Zum Zurückkommen brauchst du einen Code der Lehrkraft.",
   "leaveClass": "Klasse verlassen",
@@ -12,7 +12,7 @@
   "closesToday": "Endet heute, {{time}}",
   "shared": "Geteilte Geschichten",
   "sharedNote": "Nur {{name}} kann sie lesen, bis sie öffentlich gemacht werden.",
-  "noStories": "Noch keine Geschichten geteilt",
+  "noStories": "Noch keine Geschichten geteilt",
   "noStoriesNote": "Teile eine oder warte auf die Hausaufgaben.",
   "publicQuestion": "Öffentlich machen?",
   "publicNote": "Dann können alle {{title}} lesen, im Rahmen der Altersfreigabe.",
@@ -28,7 +28,7 @@
   "noNames": "Notizen kommen ohne Namen.",
   "reportNote": "Diese Notiz melden",
   "certificatesNote": "Mit dem Code können alle eine Urkunde prüfen.",
-  "noCertificates": "Noch keine Urkunden",
+  "noCertificates": "Noch keine Urkunden",
   "shareCertificate": "Urkunde teilen",
   "partMissing": "Ein Teil der Klasse konnte nicht geladen werden."
 }

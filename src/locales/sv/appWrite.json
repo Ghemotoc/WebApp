@@ -4,7 +4,7 @@
   "openStories": "Öppna listan med berättelser",
   "closeStories": "Stäng listan med berättelser",
   "start": {
-    "title": "Här börjar en berättelse, en diktsamling eller en pjäs.",
+    "title": "Här börjar en berättelse, en diktsamling eller en pjäs.",
     "body": "Utkast är privata tills ett kapitel publiceras."
   },
   "kept": {
@@ -17,14 +17,14 @@
     "notActive": "Det går inte att skriva med det här kontot just nu. Texten finns kvar på den här enheten.",
     "gone": "Kapitlet har raderats. Kopiera texten om du vill behålla den.",
     "published": "Ändringar sparas som utkast. Läsarna ser dem när du har tryckt på Uppdatera.",
-    "conflictTitle": "Ändrat på en annan enhet"
+    "conflictTitle": "Ändrat på en annan enhet"
   },
-  "websitePart": "Den här delen ändras på {{siteDomain}}.",
+  "websitePart": "Den här delen ändras på {{siteDomain}}.",
   "websiteLayout": "Recept och instruktioner öppnas på {{siteDomain}}.",
   "openEditor": "Öppna skrivverktyget",
   "emptyText": "Ingen text än",
   "off": {
-    "staffTitle": "Teamets konton kan bara läsa",
+    "staffTitle": "Teamets konton kan bara läsa",
     "staffBody": "Skriv med ett privat konto.",
     "waitlistBody": "Du kan skriva när det blir din tur på väntelistan. Du får ett mejl då.",
     "suspendedTitle": "Kontot är tillfälligt avstängt",
@@ -33,12 +33,12 @@
   "compare": {
     "copy": "Kopiera texten",
     "other": "Annan enhet",
-    "failedTitle": "Det gick inte att hämta versionen",
+    "failedTitle": "Det gick inte att hämta versionen",
     "failedBody": "Kontrollera anslutningen och försök igen."
   },
   "notPublished": "Inte publicerat",
   "empty": {
-    "title": "Inga berättelser än",
+    "title": "Inga berättelser än",
     "body": "Privat tills det första kapitlet publiceras."
   },
   "dayAndMonth": "{{day}} {{month}}",

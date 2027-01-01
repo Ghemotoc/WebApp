@@ -4,7 +4,7 @@
   "openStories": "Deschide lista de povești",
   "closeStories": "Închide lista de povești",
   "start": {
-    "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru.",
+    "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru.",
     "body": "Ciornele rămân private până la publicarea unui capitol."
   },
   "kept": {
@@ -17,14 +17,14 @@
     "notActive": "Scrisul este oprit pentru acest cont. Textul rămâne pe acest dispozitiv.",
     "gone": "Capitolul a fost șters. Copiază textul ca să îl păstrezi.",
     "published": "Modificările se salvează ca ciornă. Cititorii le văd după Actualizează.",
-    "conflictTitle": "Schimbat pe alt dispozitiv"
+    "conflictTitle": "Schimbat pe alt dispozitiv"
   },
-  "websitePart": "Partea aceasta se modifică pe {{siteDomain}}.",
-  "websiteLayout": "Rețetele și ghidurile practice se deschid pe {{siteDomain}}.",
+  "websitePart": "Partea aceasta se modifică pe {{siteDomain}}.",
+  "websiteLayout": "Rețetele și ghidurile practice se deschid pe {{siteDomain}}.",
   "openEditor": "Deschide editorul",
   "emptyText": "Niciun text încă",
   "off": {
-    "staffTitle": "Conturile echipei doar citesc",
+    "staffTitle": "Conturile echipei doar citesc",
     "staffBody": "Scrie cu un cont personal.",
     "waitlistBody": "Scrisul se deschide odată cu locul. Un e-mail anunță când.",
     "suspendedTitle": "Cont suspendat",
@@ -33,19 +33,19 @@
   "compare": {
     "copy": "Copiază textul",
     "other": "Alt dispozitiv",
-    "failedTitle": "Versiunea nu s-a încărcat",
+    "failedTitle": "Versiunea nu s-a încărcat",
     "failedBody": "Verifică conexiunea și încearcă din nou."
   },
   "notPublished": "Nepublicat",
   "empty": {
-    "title": "Nicio poveste încă",
+    "title": "Nicio poveste încă",
     "body": "Privată până la publicarea primului capitol."
   },
   "dayAndMonth": "{{day}} {{month}}",
   "earlierChapters": "Capitole mai vechi",
   "earlierPoems": "Poezii mai vechi",
   "poems": "Poezii",
-  "noPoems": "Nicio poezie încă",
+  "noPoems": "Nicio poezie încă",
   "publishing": {
     "time": "Ora",
     "lastChapter": "Ultimul capitol",

@@ -1,7 +1,7 @@
 {
   "loading": "Loading {{page}}",
-  "headingPage": "Could not load this page",
-  "headingPart": "Could not load this part",
+  "headingPage": "Could not load this page",
+  "headingPart": "Could not load this part",
   "pictureNotLoaded": "Could not load this picture",
   "problems": {
     "offline": "No connection. Nothing typed is lost.",

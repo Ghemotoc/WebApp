@@ -43,7 +43,7 @@
     "line": "{{name}}: {{value}}"
   },
   "plan": {
-    "title": "Plan für Kapitel {{number}}",
+    "title": "Plan für Kapitel {{number}}",
     "whatHappens": "Was passiert"
   }
 }

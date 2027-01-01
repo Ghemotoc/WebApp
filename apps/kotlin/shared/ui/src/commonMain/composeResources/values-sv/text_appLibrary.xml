@@ -42,7 +42,7 @@
     <string name="appLibrary__newShelfHint">Högst 60 tecken. Bara du ser den.</string>
     <string name="appLibrary__tooManyShelves">Det finns inte plats för en hylla till. Ta bort en först.</string>
     <string name="appLibrary__openStory">Öppna berättelsen</string>
-    <string name="appLibrary__moveToAnother">Flytta till en annan hylla</string>
+    <string name="appLibrary__moveToAnother">Flytta till en annan hylla</string>
     <string name="appLibrary__noOtherShelf">Ingen annan hylla än. Gör en i Bibliotek.</string>
     <!-- %1 = name -->
     <string name="appLibrary__removeFrom">Ta bort från %1$s</string>

@@ -42,7 +42,7 @@
     <string name="appLibrary__newShelfHint">Höchstens 60 Zeichen. Nur du siehst es.</string>
     <string name="appLibrary__tooManyShelves">Kein Platz für ein weiteres Regal. Lösche zuerst eins.</string>
     <string name="appLibrary__openStory">Geschichte öffnen</string>
-    <string name="appLibrary__moveToAnother">In ein anderes Regal stellen</string>
+    <string name="appLibrary__moveToAnother">In ein anderes Regal stellen</string>
     <string name="appLibrary__noOtherShelf">Noch kein anderes Regal. Erstelle eins in der Bibliothek.</string>
     <!-- %1 = name -->
     <string name="appLibrary__removeFrom">Aus „%1$s“ entfernen</string>

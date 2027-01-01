@@ -46,7 +46,7 @@
   "newShelfHint": "Högst 60 tecken. Bara du ser den.",
   "tooManyShelves": "Det finns inte plats för en hylla till. Ta bort en först.",
   "openStory": "Öppna berättelsen",
-  "moveToAnother": "Flytta till en annan hylla",
+  "moveToAnother": "Flytta till en annan hylla",
   "noOtherShelf": "Ingen annan hylla än. Gör en i Bibliotek.",
   "removeFrom": "Ta bort från {{name}}",
   "removeStory": "Ta bort {{title}}",

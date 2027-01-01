@@ -43,7 +43,7 @@
     <!-- %1 = name, %2 = value -->
     <string name="appAtlas__series__line">%1$s: %2$s</string>
     <!-- %1 = number -->
-    <string name="appAtlas__plan__title">Piano del capitolo %1$s</string>
+    <string name="appAtlas__plan__title">Piano del capitolo %1$s</string>
     <string name="appAtlas__plan__whatHappens">Che cosa succede</string>
     <!-- %1 = count -->
     <plurals name="appAtlas__events">

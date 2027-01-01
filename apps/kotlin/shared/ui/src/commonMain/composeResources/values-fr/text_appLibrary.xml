@@ -42,7 +42,7 @@
     <string name="appLibrary__newShelfHint">60 caractères au plus. Personne d’autre ne la voit.</string>
     <string name="appLibrary__tooManyShelves">Il n’y a plus de place pour une autre étagère. Supprimes-en une d’abord.</string>
     <string name="appLibrary__openStory">Ouvrir l’histoire</string>
-    <string name="appLibrary__moveToAnother">Déplacer vers une autre étagère</string>
+    <string name="appLibrary__moveToAnother">Déplacer vers une autre étagère</string>
     <string name="appLibrary__noOtherShelf">Pas encore d’autre étagère. Crées-en une dans la Bibliothèque.</string>
     <!-- %1 = name -->
     <string name="appLibrary__removeFrom">Retirer de %1$s</string>

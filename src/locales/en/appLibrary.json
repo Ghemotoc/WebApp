@@ -46,7 +46,7 @@
   "newShelfHint": "Up to 60 characters. Only you see it.",
   "tooManyShelves": "No room for another shelf. Delete one first.",
   "openStory": "Open story",
-  "moveToAnother": "Move to another shelf",
+  "moveToAnother": "Move to another shelf",
   "noOtherShelf": "No other shelf yet. Make one in Library.",
   "removeFrom": "Remove from {{name}}",
   "removeStory": "Remove {{title}}",

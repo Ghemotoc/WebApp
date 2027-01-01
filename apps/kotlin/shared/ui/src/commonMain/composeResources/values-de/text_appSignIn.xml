@@ -19,7 +19,7 @@
     <!-- %1 = email -->
     <string name="appSignIn__finish__signedInAs">Eingeloggt als %1$s.</string>
     <string name="appSignIn__logInAfter">Link geöffnet? Hier einloggen.</string>
-    <string name="appSignIn__joinWithEmail">Mit E-Mail Mitglied werden</string>
+    <string name="appSignIn__joinWithEmail">Mit E-Mail Mitglied werden</string>
     <string name="appSignIn__continueWithEmail">Weiter mit E-Mail</string>
     <string name="appSignIn__openEmailApp">E-Mail-App öffnen</string>
     <string name="appSignIn__changeEmail">E-Mail-Adresse ändern</string>
@@ -27,7 +27,7 @@
     <string name="appSignIn__linkHour">Der Link gilt eine Stunde.</string>
     <string name="appSignIn__available">Verfügbar</string>
     <string name="appSignIn__discord">Mit Discord Mitglied geworden? Logge dich mit einem Code ein.</string>
-    <string name="appSignIn__ageCheck__stillHeading">Die Prüfung läuft noch</string>
+    <string name="appSignIn__ageCheck__stillHeading">Die Prüfung läuft noch</string>
     <string name="appSignIn__ageCheck__stillBody">Das Ergebnis kann ein paar Minuten dauern.</string>
     <string name="appSignIn__ageCheck__checkAgain">Noch einmal prüfen</string>
     <string name="appSignIn__ageCheck__manualReply">Ein Mensch antwortet innerhalb von 5 Arbeitstagen und kann um einen Altersnachweis bitten.</string>

@@ -42,7 +42,7 @@
     <string name="appLibrary__newShelfHint">Hasta 60 caracteres. Solo tú la ves.</string>
     <string name="appLibrary__tooManyShelves">No caben más estanterías. Primero elimina una.</string>
     <string name="appLibrary__openStory">Abrir la historia</string>
-    <string name="appLibrary__moveToAnother">Pasar a otra estantería</string>
+    <string name="appLibrary__moveToAnother">Pasar a otra estantería</string>
     <string name="appLibrary__noOtherShelf">Todavía no hay otra estantería. Crea una en Biblioteca.</string>
     <!-- %1 = name -->
     <string name="appLibrary__removeFrom">Quitar de %1$s</string>
