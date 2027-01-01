@@ -1169,7 +1169,7 @@ The page itself, `/authors/<slug>` and `/ro/authors/<slug>` (S1-E5-17; Robert, 2
 - Tests: `702-writer-pages.test.sql`, `704-author-portraits.test.sql`, `server/author-head.test.ts`, `src/features/authors`, `e2e/writer-pages.spec.ts`.
 
 Downloads of a classic, the database part (S1-E5-31; the switch `classic_downloads` is off): the screen asks one function, `classic_download(story_slug)`. It answers null for "no", without a reason, or the facts of the publisher's page.
-- **What it asks, in this order:** the switch; `reader_visible_story()`, so the country, the age and hidden books are the reader's own rules; `classic_download_is_checked()`; `classic_download_rights_problem()`; and `classic_book_is_whole_here()`, so there is never half a book.
+- **What it asks, in this order:** the switch; `reader_open_story()`, so the country, the age and hidden books are the reader's own rules; `classic_download_is_checked()`; `classic_download_rights_problem()`; and `classic_book_is_whole_here()`, so there is never half a book.
 - **The rights (Laura, 26 Dec 2026):** `classic_download_sources` lists the sources by site and folder, with the words each needs on the publisher's page; `classic_download_source_id()` finds the line for an address. `classic_writer_download_problem()` and `classic_translator_download_problem()` work the years out from today's date. What the details can't say (a Bible version marked as public domain, an ancient work without a year) is confirmed for one book in `classic_download_checks.confirmed_rights`. A new source is a new migration.
 - **The check:** `scripts/classics/word-check.py --checked` lists each book whose every chapter is equal, with its fingerprint. Charlie puts the list on the branch as `scripts/classics/status/checked-books.tsv`, and Actions › "Mark checked classics" (`.github/workflows/mark-checked.yml`, type MARK) runs `scripts/classics/mark-checked.py`, which calls `set_classic_download_check()` once a book. A text that changed in between is refused. With COUNT it only counts what each source allows (`count_classic_downloads()`).
 - **A change afterwards:** the check also keeps `classic_text_stamp()`, a hash over the chapters' ids, places and `updated_at`. Every change of a chapter moves it, so the download stops until the book is checked again. No trigger on a book table and no reading of the text.
@@ -3923,8 +3923,13 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
   ▲ used by reader_visible_story() (reader, chapter list, sharing), get_story_page(),
     listed_stories() (every shelf, See all, search, the Library), profile_story_cards(),
     featured_stories_now()
+reader_open_story()       reader_visible_story(), and the country must be known when the story isn't
+                          offered everywhere (S1-E5-51)
+  ▲ used by get_chapter(), readable_chapter(), readable_chapter_for(), shareable_chapter(),
+    classic_download(), cookbook_print()
 ```
 
+- When a chapter comes back empty (S1-E5-51): the reader gets a fresh country (`freshViewerCountry()`, five seconds at most) and asks once more (`askAgainWithCountry()` in `src/features/reading/api/chapter.ts`, also for the early read). If no country came, `useCountryMissing()` → `story_needs_country()` and the page says "Try again". A shared passage's or picture's link preview has no reader, so it shows the passage only for a story open in every country. Tests: 734, `e2e/hide-in-countries.spec.ts`.
 - Writer: Story settings › Where it shows (`StoryWhereItShowsSection` → `HiddenCountriesPicker`), saved after the other settings by `setMyStoryHiddenCountries()` → `set_my_story_hidden_countries()`.
 - Staff: Classics › a classic's "Where it shows" (`ClassicCountriesPanel`) → `admin_set_classic_hidden_countries()`, logged as `classics.hidden_countries_changed`.
 - Reader: when the story page or the reader gets nothing back, `useUnavailableHere()` → `story_unavailable_here()` says whether the country is the only reason, and `UnavailableHereNotice` (board B11) shows instead of "not available".
