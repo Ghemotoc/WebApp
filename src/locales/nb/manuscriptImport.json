@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Slipp en fil her",
-      "kinds": "Word (.docx), ren tekst (.txt) eller Markdown (.md)",
+      "kinds": "Word (.docx), LibreOffice (.odt), rik tekst (.rtf), EPUB (.epub), nettside (.html), ren tekst (.txt) eller Markdown (.md)",
       "rights": "Importer bare det du selv har skrevet eller har rett til å dele.",
       "kept": "Vi beholder ikke filen. Kapitlene lagres som utkast, og andre medlemmer kan ikke se dem før du publiserer."
     },
@@ -60,6 +60,8 @@
   "saving": {
     "progress": "Lagrer kapittel {{number}} av {{total}}",
     "stoppedNone": "Lagringen stoppet. Ingenting er lagret ennå. La siden være åpen, og prøv igjen.",
+    "refused": "«{{title}}» kunne ikke lagres.",
+    "refusedHint": "Utelat det for å lagre resten.",
     "tryAgain": "Prøv igjen",
     "openStory": "Åpne fortellingen",
     "rowSaved": "Lagret",
@@ -67,8 +69,9 @@
   },
   "problems": {
     "kind": "Vi kan ikke lese {{extension}}-filer. Lagre den som .docx, .txt eller .md, og velg den nye filen.",
-    "unknown": "Vi kan ikke lese denne filen. Velg en fil som er .docx, .txt eller .md.",
+    "unknown": "Vi kan ikke lese denne filen. Velg en fil som er .docx, .odt, .rtf, .epub, .html, .txt eller .md.",
     "password": "Filen har et passord. Lagre en kopi uten passord, og velg kopien.",
+    "locked": "Denne boken er låst mot kopiering, så vi kan ikke åpne den. Velg en annen fil.",
     "broken": "Vi kunne ikke lese filen. Lagre den som .docx på nytt, og velg den nye filen.",
     "empty": "Det er ingen tekst i filen. Velg en annen.",
     "tooBig": "Filen er over 50 MB. Lagre en kopi uten bilder, og velg kopien.",

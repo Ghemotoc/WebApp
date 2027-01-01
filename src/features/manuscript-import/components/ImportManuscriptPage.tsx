@@ -134,6 +134,7 @@ function OpenStep({
       chapters={review.kept}
       backTo={backTo}
       onSaveRest={flow.saveRest}
+      onSaveWithout={flow.saveWithout}
     />
   );
 }

@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Slip en fil her",
-      "kinds": "Word (.docx), almindelig tekst (.txt) eller Markdown (.md)",
+      "kinds": "Word (.docx), LibreOffice (.odt), RTF (.rtf), EPUB (.epub), webside (.html), almindelig tekst (.txt) eller Markdown (.md)",
       "rights": "Importér kun det, du selv har skrevet eller har ret til at dele.",
       "kept": "Vi beholder ikke filen. Kapitlerne gemmes som kladder, og andre medlemmer kan ikke se dem, før du publicerer."
     },
@@ -60,6 +60,8 @@
   "saving": {
     "progress": "Gemmer kapitel {{number}} af {{total}}",
     "stoppedNone": "Det gik i stå. Intet er gemt endnu. Lad siden være åben, og prøv igen.",
+    "refused": "»{{title}}« kunne ikke gemmes.",
+    "refusedHint": "Udelad det for at gemme resten.",
     "tryAgain": "Prøv igen",
     "openStory": "Åbn fortællingen",
     "rowSaved": "Gemt",
@@ -67,8 +69,9 @@
   },
   "problems": {
     "kind": "Vi kan ikke læse {{extension}}-filer. Gem den som .docx, .txt eller .md, og vælg den nye fil.",
-    "unknown": "Vi kan ikke læse filen. Vælg en fil, der er .docx, .txt eller .md.",
+    "unknown": "Vi kan ikke læse filen. Vælg en fil, der er .docx, .odt, .rtf, .epub, .html, .txt eller .md.",
     "password": "Filen har en adgangskode. Gem en kopi uden, og vælg kopien.",
+    "locked": "Bogen er låst mod kopiering, så vi kan ikke åbne den. Vælg en anden fil.",
     "broken": "Vi kunne ikke læse filen. Gem den som .docx igen, og vælg den nye fil.",
     "empty": "Der er ingen tekst i filen. Vælg en anden.",
     "tooBig": "Filen er over 50 MB. Gem en kopi uden billeder, og vælg kopien.",

@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Trage un fișier aici",
-      "kinds": "Word (.docx), text simplu (.txt) sau Markdown (.md)",
+      "kinds": "Word (.docx), LibreOffice (.odt), text formatat (.rtf), EPUB (.epub), pagină web (.html), text simplu (.txt) sau Markdown (.md)",
       "rights": "Importă doar ce ai scris tu sau ce ai dreptul să distribui.",
       "kept": "Nu păstrăm fișierul. Capitolele se salvează ca ciorne, iar alți membri nu le pot vedea până nu publici."
     },
@@ -60,6 +60,8 @@
   "saving": {
     "progress": "Se salvează capitolul {{number}} din {{total}}",
     "stoppedNone": "Salvarea s-a oprit. Încă nu s-a salvat nimic. Ține pagina deschisă și încearcă din nou.",
+    "refused": "„{{title}}” nu s-a putut salva.",
+    "refusedHint": "Lasă‑l pe dinafară ca să salvezi restul.",
     "tryAgain": "Încearcă din nou",
     "openStory": "Deschide povestea",
     "rowSaved": "Salvat",
@@ -67,8 +69,9 @@
   },
   "problems": {
     "kind": "Nu putem citi fișiere {{extension}}. Salvează‑l ca .docx, .txt sau .md și alege fișierul nou.",
-    "unknown": "Nu putem citi fișierul ăsta. Alege un fișier .docx, .txt sau .md.",
+    "unknown": "Nu putem citi fișierul ăsta. Alege un fișier .docx, .odt, .rtf, .epub, .html, .txt sau .md.",
     "password": "Fișierul are parolă. Salvează o copie fără parolă și alege copia.",
+    "locked": "Cartea asta e blocată împotriva copierii, așa că nu o putem deschide. Alege alt fișier.",
     "broken": "Nu am putut citi fișierul. Salvează‑l din nou ca .docx și alege fișierul nou.",
     "empty": "Nu e niciun text în fișier. Alege altul.",
     "tooBig": "Fișierul are peste 50 MB. Salvează o copie fără imagini și alege copia.",
@@ -105,8 +108,8 @@
     "stopped_few": "Salvarea s-a oprit. {{count, number}} capitole sunt salvate. Ține pagina deschisă ca să salvezi restul.",
     "stopped_other": "Salvarea s-a oprit. {{count, number}} de capitole sunt salvate. Ține pagina deschisă ca să salvezi restul.",
     "saveRest_one": "Salvează‑l pe ultimul",
-    "saveRest_few": "Salvează-le pe celelalte {{count, number}}",
-    "saveRest_other": "Salvează-le pe celelalte {{count, number}}",
+    "saveRest_few": "Salvează‑le pe celelalte {{count, number}}",
+    "saveRest_other": "Salvează‑le pe celelalte {{count, number}}",
     "done_one": "{{count, number}} capitol salvat ca ciornă.",
     "done_few": "{{count, number}} capitole salvate ca ciorne.",
     "done_other": "{{count, number}} de capitole salvate ca ciorne.",

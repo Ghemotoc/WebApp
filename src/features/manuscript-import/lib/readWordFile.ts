@@ -14,6 +14,7 @@ import { withoutHiddenText } from './hiddenWordText';
 import { MAXIMUM_TEXT_BYTES } from './importLimits';
 import { ManuscriptProblem, type LeftOut } from './manuscriptFile';
 import { packWordParts, unpackWordFile } from './unpackWordFile';
+import type { ZipParts } from './zipParts';
 
 /** Lines of Word's own contents list and the styles of titles, which mammoth doesn't know. */
 const STYLES = [
@@ -57,13 +58,13 @@ function leftOutOf(mainText: string): LeftOut {
 /**
  * Reads the file.
  *
- * @param bytes - the file
+ * @param zip - the opened file
  * @returns its text as HTML, and what was left out
  * @throws ManuscriptProblem for a file that can't be read
  */
-export async function readWordFile(bytes: Uint8Array): Promise<{ html: string; leftOut: LeftOut }> {
+export async function readWordFile(zip: ZipParts): Promise<{ html: string; leftOut: LeftOut }> {
   // Step 1: the text parts, counted, without hidden words and with drawn lines as scene breaks.
-  const { mainName, parts } = await unpackWordFile(bytes);
+  const { mainName, parts } = await unpackWordFile(zip);
   const mainText = parts.get(mainName) ?? '';
   const styles = Array.from(parts).find(([name]) => name.startsWith('word/styles'))?.[1] ?? '';
   for (const [name, text] of parts) {

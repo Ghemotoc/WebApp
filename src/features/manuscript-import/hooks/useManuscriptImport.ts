@@ -56,6 +56,11 @@ export function useManuscriptImport(story: MyStory) {
     },
     /** Step 3, after it stopped: the chapters that are left. */
     saveRest: () => saving.save(review.kept),
+    /** Step 3, after the database refused a chapter: leaves it out and saves the others (S1-E3-39). */
+    saveWithout: (chapterId: string) => {
+      review.leaveOut(chapterId);
+      saving.save(review.kept.filter(({ id }) => id !== chapterId));
+    },
     /** Step 2 → 1. */
     chooseAnother: () => setStep(importSteps.choose),
   };
