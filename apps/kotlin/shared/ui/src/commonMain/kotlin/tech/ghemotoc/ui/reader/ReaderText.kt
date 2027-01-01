@@ -11,8 +11,10 @@ import androidx.compose.runtime.remember
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.core.rules.isRightToLeft
 import tech.ghemotoc.data.ChapterLayoutFields
 import tech.ghemotoc.data.readLayoutFields
+import tech.ghemotoc.ui.components.RunningWith
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__newerApp
@@ -64,9 +66,13 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
     fun plainWords(index: Int): String? =
         notableRuns(index)?.plainText?.let { if (isPoem) it else it.replace('\n', ' ') }?.takeIf { it.isNotBlank() }
 
-    /** The part at [index], drawn. */
+    /** The part at [index], drawn; bullets and indents stand on the side where the story's language starts. */
     @Composable
-    fun Part(index: Int, look: TextLook, marks: TextMarks = NoMarks) {
+    fun Part(index: Int, look: TextLook, marks: TextMarks = NoMarks) =
+        RunningWith(isRightToLeft(chapter.story.languageCode)) { DrawnPart(index, look, marks) }
+
+    @Composable
+    private fun DrawnPart(index: Int, look: TextLook, marks: TextMarks) {
         val part = parts[index]
         when {
             part is LayoutRow && cook != null -> LayoutRowView(part, chapter, cook, look)

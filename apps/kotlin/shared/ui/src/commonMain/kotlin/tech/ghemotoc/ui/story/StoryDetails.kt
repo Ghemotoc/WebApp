@@ -91,7 +91,7 @@ private fun PromptChip(prompt: StoryPromptAnswer, onOpen: () -> Unit) {
 /** A paragraph in the writer's words. */
 @Composable
 private fun WriterWords(text: String, languageCode: String) =
-    Text(text.trim(), style = GhemotocText.body.inLanguage(languageCode), color = GhemotocTokens.colors.body)
+    Text(text.trim(), Modifier.fillMaxWidth(), style = GhemotocText.body.inLanguage(languageCode), color = GhemotocTokens.colors.body)
 
 /** The facts under each other, with a fine line between them. */
 @Composable
