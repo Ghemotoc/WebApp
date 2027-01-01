@@ -75,9 +75,9 @@
     "seePage": "Se berättelsens sida"
   },
   "details": {
-    "heading": "Titel och beskrivning",
+    "heading": "Titel och baksidestext",
     "title": "Titel på {{language}}",
-    "blurb": "Beskrivning på {{language}}",
+    "blurb": "Baksidestext på {{language}}",
     "save": "Spara",
     "saving": "Sparar …",
     "saved": "Sparat.",

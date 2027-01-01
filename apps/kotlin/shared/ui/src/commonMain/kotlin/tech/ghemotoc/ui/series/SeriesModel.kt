@@ -90,6 +90,18 @@ internal class SeriesModel(private val backend: GhemotocBackend, private val sto
         backend.series.make(name, books.mapNotNull(::idOf)).then { seriesSlug -> readJoins(seriesSlug, books.drop(1)) }
     }
 
+    /** Gives the series another name. */
+    fun rename(name: String, onSaved: () -> Unit) {
+        val series = loader.content?.series ?: return
+        change(onSaved) { backend.series.rename(series.slug, name).map { emptyList() } }
+    }
+
+    /** Deletes the series; its books stay as separate stories. */
+    fun delete(onDeleted: () -> Unit) {
+        val series = loader.content?.series ?: return
+        change(onDeleted) { backend.series.delete(series.slug).map { emptyList() } }
+    }
+
     /** Adds a story as the last book. */
     fun add(slug: String, onAdded: () -> Unit) {
         val series = loader.content?.series

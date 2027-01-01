@@ -44,4 +44,8 @@
     <string name="appSignIn__months__october">octubre</string>
     <string name="appSignIn__months__november">noviembre</string>
     <string name="appSignIn__months__december">diciembre</string>
+    <string name="appSignIn__firstChoices__likesIntro">Elige lo que quieras. Con eso llenamos “Elegidas para ti” en Explorar. Puedes cambiarlo en Configuración.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Elige un idioma y lo que quieres leer y escribir. Es un minuto y cada paso es opcional.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Los gustos en los que se basa “Elegidas para ti” en Explorar. Solo tú los ves.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Ir a Explorar</string>
 </resources>

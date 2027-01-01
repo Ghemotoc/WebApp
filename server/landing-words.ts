@@ -7,7 +7,8 @@
  * It reads the fields that hold prose, the same in every block kind, and leaves out what the page
  * doesn't show as text on its own: picture descriptions, the drawings' words (showcase_*) and
  * button labels. Nothing here is hidden text: the app draws the same words when it starts.
- * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks, parseAtlasPeople,
+ * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards,
+ * parseIconCards, parseMoreLinks, parseAtlasPeople,
  * the recipe blocks' and the sample plan's readers, localPath and plainWordsOf, so the lines are read exactly as the page reads them.
  */
 import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
@@ -15,6 +16,7 @@ import {
   parsePointedChapters,
   parseStudents,
 } from '../src/features/landing-pages/lib/classLines.ts';
+import { parseIconCards } from '../src/features/landing-pages/lib/iconCardLines.ts';
 import { parseSampleThreads } from '../src/features/landing-pages/lib/spaceLines.ts';
 import {
   parseListLink,
@@ -208,6 +210,22 @@ function togetherParts(words: StoredWords): LandingTextPart[] {
 }
 
 /**
+ * The words of the cards with an icon (S1-E20-22), each with its links, so a crawler can follow them.
+ *
+ * @param words - the block's words
+ * @returns each card's title, its words and its links
+ */
+function iconCardParts(words: StoredWords): LandingTextPart[] {
+  return parseIconCards(textOf(words.icon_lines)).flatMap((card) => [
+    ...part('h3', card.title),
+    ...part('p', card.words),
+    ...card.links.flatMap((link) =>
+      part('p', link.name).map((name) => ({ ...name, address: link.address })),
+    ),
+  ]);
+}
+
+/**
  * The text of one block in one language.
  *
  * @param words - the block's words
@@ -263,6 +281,8 @@ function blockParts(words: StoredWords): LandingTextPart[] {
     ...classParts(words),
     // Step 12: the space to name, with its threads and rules.
     ...spaceParts(words),
+    // Step 13: the cards with an icon and their links.
+    ...iconCardParts(words),
   ];
 }
 

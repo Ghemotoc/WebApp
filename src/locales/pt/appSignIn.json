@@ -49,5 +49,11 @@
     "october": "Outubro",
     "november": "Novembro",
     "december": "Dezembro"
+  },
+  "firstChoices": {
+    "likesIntro": "Escolha quantos temas quiser. Eles preenchem “Escolhidas para você” em Explorar. Mude em Configurações.",
+    "noticeBody": "Escolha um idioma e o que você quer ler e escrever. Um minuto, e cada passo é opcional.",
+    "settingsIntro": "As escolhas por trás de “Escolhidas para você” em Explorar. Só você vê.",
+    "goToBrowse": "Ir para Explorar"
   }
 }

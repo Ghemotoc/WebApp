@@ -10,6 +10,7 @@ package tech.ghemotoc.ui.home
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.builtins.nullable
+import tech.ghemotoc.core.database.BecauseYouReadRpc
 import tech.ghemotoc.core.database.CloseMemberHintRpc
 import tech.ghemotoc.core.database.LandingPassageRpc
 import tech.ghemotoc.core.database.MyDiscoverCardsRpc
@@ -26,7 +27,7 @@ import tech.ghemotoc.ui.stories.StoryShelfContent
 /**
  * Reads Home's lists.
  *
- * @param readNotice the step that still stands before writing, or null; see noticeOnHome().
+ * @param readNotice what the box at the top says; see noticeOnHome().
  */
 class HomeRepository(private val calls: DatabaseCalls, private val readNotice: suspend () -> HomeNotice? = { null }) {
     /**
@@ -42,6 +43,7 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotice: s
         val followed = async { followed(interfaceLanguage) }
         val tips = async { hasTips() }
         val notice = async { readNotice() }
+        val suggested = async { becauseYouRead() }
         val cardsAnswer = cards.await()
         val followedAnswer = followed.await()
         if (cardsAnswer is DataResult.Failure) return@coroutineScope cardsAnswer
@@ -51,11 +53,20 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotice: s
 
         // Step 2: the two shelves only when no followed writer has anything to read.
         if (newChapters.isNotEmpty()) {
-            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await(), notice.await()))
+            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await(), notice.await(), suggested.await()))
         }
         shelves(interfaceLanguage, isMember = true)
-            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notice.await()) }
+            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notice.await(), suggested.await()) }
     }
+
+    /** The row from a finished story; suggestions are extra, so a problem means none. */
+    private suspend fun becauseYouRead(): BecauseYouRead? {
+        val answer = calls.call(BecauseYouReadRpc.NAME, null, BecauseYouReadAnswer.serializer())
+        return (answer as? DataResult.Success)?.value?.asRow()
+    }
+
+    /** Only the box at the top, asked for again once the member did what it said. */
+    suspend fun notice(): HomeNotice? = readNotice()
 
     /** Whether the tips for new members are due; a page is whole without them, so a problem means no. */
     private suspend fun hasTips(): Boolean {

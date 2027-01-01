@@ -17,7 +17,7 @@ const indexHtml =
   '<!doctype html><html lang="ro"><head><title>Brand</title></head><body><div id="root"></div></body></html>';
 
 /** The live rows the fake database gives for each guide kind. */
-const liveRows: Record<string, unknown[]> = {
+const liveRows: Record<string, { entry_key: string; [part: string]: unknown }[]> = {
   guide: [
     {
       entry_key: 'how-to-start-a-story',
@@ -60,11 +60,20 @@ const liveRows: Record<string, unknown[]> = {
   ],
 };
 
-/** Answers website_content() from liveRows, by the kind in the request body. */
+/** The rows a request asks for: website_content() by its kind, guide_by_address() by the address. */
+function rowsAskedBy(init: RequestInit | undefined) {
+  const body = JSON.parse(String(init?.body ?? '{}')) as {
+    wanted_kind?: string;
+    guide_address?: string;
+  };
+  if (body.wanted_kind !== undefined) return liveRows[body.wanted_kind] ?? [];
+  return (liveRows.guide ?? []).filter((row) => row.entry_key === body.guide_address);
+}
+
+/** Answers every request from liveRows. */
 function fakeDatabase() {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => {
-    const body = JSON.parse(String(init?.body ?? '{}')) as { wanted_kind: string };
-    return new Response(JSON.stringify(liveRows[body.wanted_kind] ?? []), { status: 200 });
+    return new Response(JSON.stringify(rowsAskedBy(init)), { status: 200 });
   });
 }
 
@@ -247,10 +256,7 @@ describe('a guide page’s first HTML', () => {
   it('shows the site’s name, never a raw token, in every tag (S1-E11-62)', async () => {
     // Every live text names the site, as staff may write it in the CMS.
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => {
-      const { wanted_kind: kind } = JSON.parse(String(init?.body ?? '{}')) as {
-        wanted_kind: string;
-      };
-      const rows = JSON.stringify(liveRows[kind] ?? []).replace(
+      const rows = JSON.stringify(rowsAskedBy(init)).replace(
         /"(title|summary|subtitle|name|bio)":"/g,
         '"$1":"{{productName}} ',
       );

@@ -23,8 +23,17 @@ private const val SPACE_PARTS = 3
 /** "/guides/start/how-to-start-a-story". */
 private const val GUIDE_PARTS = 3
 
+/** "/write/s/the-salt-mine-choir/settings". */
+private const val SETTINGS_PARTS = 4
+
+/** "/write/stats/<story>" has three parts at most. */
+private const val STATS_PARTS = 3
+
 /** Stands where an area would in the address of a guide's author. */
 private const val GUIDE_AUTHORS = "authors"
+
+/** Stands before a comment's ID in a link to it. */
+private const val COMMENT_PLACE = "comment-"
 
 /** Pages of the website whose address looks like a space's. */
 private val SPACE_PAGES = setOf("new", "join")
@@ -40,9 +49,9 @@ fun routeForSitePath(path: String): AppRoute? {
     val place = path.substringAfter('#', missingDelimiterValue = "")
     val parts = page.trim('/').split('/')
     return when (parts.first()) {
-        // The app's reader has no comments yet, so a link to one goes to the website.
-        "s" -> if (place.isEmpty()) storyRoute(parts) else null
+        "s" -> if (place.isEmpty()) storyRoute(parts) else commentRoute(parts, place)
         "u" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Writer(it) }
+        "series" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Series(it) }
         "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
         "forums" -> forumRoute(parts, path.substringBefore('#'))
         "spaces" -> spaceRoute(parts)
@@ -51,6 +60,11 @@ fun routeForSitePath(path: String): AppRoute? {
         // "/prompts#<ID>" names one prompt.
         "prompts" -> AppRoute.Prompts(place.ifEmpty { null }).takeIf { parts.size == 1 }
         "guides" -> guideRoute(parts)
+        // "/my-reports#S-000123" names one decision.
+        "my-reports" -> reportsRoute(place).takeIf { parts.size == 1 }
+        "setup" -> AppRoute.FirstChoices.takeIf { parts.size == 1 }
+        "finish-account" -> AppRoute.FinishAccount.takeIf { parts.size == 1 }
+        "write" -> writeRoute(parts)
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null
     }
@@ -63,6 +77,13 @@ private fun storyRoute(parts: List<String>): AppRoute? = when (parts.size) {
     else -> null
 }
 
+/** A chapter's comments at the one "#comment-<ID>" names. */
+private fun commentRoute(parts: List<String>, place: String): AppRoute? {
+    val commentId = place.removePrefix(COMMENT_PLACE)
+    if (parts.size != CHAPTER_PARTS || commentId == place || commentId.isEmpty()) return null
+    return AppRoute.ChapterComments(parts[1], parts[2], commentId)
+}
+
 /** Together, a forum, or a thread at the post its "?post=12" names. */
 private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (parts.size) {
     1 -> AppRoute.Together
@@ -72,6 +93,17 @@ private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (par
         AppRoute.Thread(number, post)
     }
     else -> null
+}
+
+/** Story stats, or a story's settings or languages; the app opens the other pages for writers from Write. */
+private fun writeRoute(parts: List<String>): AppRoute? {
+    if (parts.getOrNull(1) == "stats" && parts.size <= STATS_PARTS) return AppRoute.StoryStats(parts.getOrNull(2))
+    if (parts.size != SETTINGS_PARTS || parts[1] != "s") return null
+    return when (parts.last()) {
+        "settings" -> AppRoute.StorySettings(parts[2])
+        "languages" -> AppRoute.StoryLanguages(parts[2])
+        else -> null
+    }
 }
 
 /** The guides or one of them; an area's page and an author's are on the website. */
@@ -95,6 +127,10 @@ private fun certificateRoute(parts: List<String>): AppRoute? = when (parts.size)
     2 -> AppRoute.Certificate(parts[1])
     else -> null
 }
+
+/** One decision when the link names it ("S-000123"); the page with both lists for anything else. */
+private fun reportsRoute(place: String): AppRoute =
+    if (place.startsWith("S-")) AppRoute.Decision(place) else AppRoute.SettingsPart(SettingsPage.ReportsAndDecisions)
 
 /** Settings, or the one of its pages the app has under the same name. */
 private fun settingsRoute(place: String): AppRoute? = when (place) {

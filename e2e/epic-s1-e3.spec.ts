@@ -30,6 +30,7 @@ import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 import { editorSaveStatus, openPublishSheet } from './support/chapterEditor';
+import { dayToSchedule } from './support/scheduleDay';
 
 /** The story journey 1 makes. */
 const storyTitle = 'Verificarea epicului S1-E3';
@@ -206,9 +207,7 @@ test.describe('epic S1-E3 journeys', () => {
     publishPanel = await openPublishSheet(page);
     // "When to publish" › Later; the segment's radio lies over its words, so the click goes to the radio.
     await publishPanel.getByRole('radio', { name: 'Later', exact: true }).click();
-    await publishPanel
-      .getByLabel('Day', { exact: true })
-      .fill(`${new Date().getFullYear() + 1}-01-01`);
+    await publishPanel.getByLabel('Day', { exact: true }).fill(dayToSchedule().isoDay);
     await publishPanel.getByLabel('Time, your local time').fill('09:30');
     await publishPanel.getByRole('button', { name: 'Schedule chapter' }).click();
     await expect(publishPanel.getByText(/^Scheduled for /)).toBeVisible();

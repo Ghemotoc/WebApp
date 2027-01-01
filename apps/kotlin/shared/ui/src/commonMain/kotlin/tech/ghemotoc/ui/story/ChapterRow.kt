@@ -14,7 +14,9 @@ import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.api.StoryPageChapterAnswer
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.titleLook
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__contents__youAreHere
 import tech.ghemotoc.ui.resources.reading__storyPage__chapterRead
@@ -52,14 +54,16 @@ internal fun ChapterRow(
     end: RowEnd? = chapterEnd(chapter, place),
 ) {
     val isOut = chapter.status == StoryPageChapterAnswer.Status.PUBLISHED
-    ListRow(
-        chapterTitle(chapter, story.isPoetry),
-        line = line,
-        look = titleLook(GhemotocText.titleRow.inLanguage(story.languageCode)),
-        onOpen = if (isOut) onOpen else null,
-        modifier = Modifier.semantics(mergeDescendants = true) { if (place == ChapterPlace.HERE) selected = true },
-        end = end,
-    )
+    RowTo(AppRoute.Chapter(story.slug, chapter.code)) {
+        ListRow(
+            chapterTitle(chapter, story.isPoetry),
+            line = line,
+            look = titleLook(GhemotocText.titleRow.inLanguage(story.languageCode)),
+            onOpen = if (isOut) onOpen else null,
+            modifier = Modifier.semantics(mergeDescendants = true) { if (place == ChapterPlace.HERE) selected = true },
+            end = end,
+        )
+    }
 }
 
 /** "You are here", "Read", "Draft", "Scheduled" or when it came out; the whole of it for screen readers. */

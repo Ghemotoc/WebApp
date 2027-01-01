@@ -65,7 +65,12 @@
     "longer_than_a_year": "Ce revine anual durează cel mult un an.",
     "unknown": "Alege una care există.",
     "too_many": "Sunt prea multe.",
-    "bad_format": "Rândurile nu urmează formatul din indicație."
+    "bad_format": "Rândurile nu urmează formatul din indicație.",
+    "too_few": "Mai adaugă: lista e prea scurtă.",
+    "not_like_english": "Blocurile diferă de ghidul în engleză. Deschide ghidul din nou și salvează-l.",
+    "phrase_not_found": "Fragmentul nu e în scenă.",
+    "phrase_twice": "Fragmentul apare de mai multe ori în scenă. Copiază unul mai lung.",
+    "phrase_signs": "Scoate semnele * și _."
   },
   "failures": {
     "not_allowed": "Doar proprietarul și administratorii pot edita site-ul.",

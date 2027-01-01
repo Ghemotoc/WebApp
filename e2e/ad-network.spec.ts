@@ -18,12 +18,13 @@ import { expect, test } from './support/test';
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { rememberAdReaderLanguage, signInAdReader } from './support/adReader';
+import { reopenOwnAdPagesSql, restOwnAdPagesSql } from './support/ownAdPages';
 
 /** The test publisher ID and ad unit: the right shape, not a real account. */
 const publisherId = 'ca-pub-0000000000000000';
 
-/** Puts the network back off and removes the chapter. */
-const cleanUpSql = `
+/** Puts the network back off, opens our own campaign pages again and removes the chapter. */
+const cleanUpSql = `${reopenOwnAdPagesSql}
   update public.feature_flags set is_enabled = false where key = 'ad_network';
   update public.settings set value = '""'::jsonb where key in ('ad_network_publisher_id', 'ad_network_slot_id');
   delete from public.chapters where code = 'netwe2e1';`;
@@ -35,8 +36,8 @@ const chapterSql = `
   values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-000000000001', 'netwe2e1',
     1, 'Unu', 'x', 1, 'published', 'Unu', 'Text.', 800, now());`;
 
-/** Switches the network on with the test account. */
-const switchOnSql = `
+/** Switches the network on with the test account and rests our own campaign pages, which come first. */
+const switchOnSql = `${restOwnAdPagesSql}
   update public.feature_flags set is_enabled = true where key = 'ad_network';
   update public.settings set value = '"${publisherId}"'::jsonb where key = 'ad_network_publisher_id';
   update public.settings set value = '"1234567890"'::jsonb where key = 'ad_network_slot_id';`;

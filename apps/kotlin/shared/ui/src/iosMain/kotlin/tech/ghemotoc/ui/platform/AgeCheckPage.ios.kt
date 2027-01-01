@@ -19,7 +19,6 @@ import platform.SafariServices.SFSafariViewController
 import platform.SafariServices.SFSafariViewControllerDelegateProtocol
 import platform.UIKit.UIViewController
 import platform.darwin.NSObject
-import tech.ghemotoc.data.COMPANY_RETURN_SCHEME
 
 /** One signal each time the website sends the member back to the app. */
 private val returns = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
@@ -29,8 +28,7 @@ private val returns = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferO
  * only "the member is back"; whatever else it says is ignored.
  */
 internal fun returnedFromAddress(address: String) {
-    val place = address.substringBefore('?').substringBefore('#').trimEnd('/')
-    if (place == "$COMPANY_RETURN_SCHEME://$AGE_CHECK_RETURN_HOST") returns.tryEmit(Unit)
+    if (isAgeCheckReturn(address)) returns.tryEmit(Unit)
 }
 
 /** Holds the open page: Safari keeps no hold on whoever listens to it. */

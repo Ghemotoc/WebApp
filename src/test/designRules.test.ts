@@ -43,6 +43,8 @@
  *      pressed with a field empty, it says what is missing beside the field
  *      (src/lib/forms/useMissingField.ts). Disabled only while sending or saving. Staff screens
  *      keep their behaviour until Robert decides (staff redesign, open question 3; S1-E11-40).
+ *  13. Where a line ends is said once, in the base styles (S1-E20-20a): no component picks
+ *      its own line rule in a class, and no stylesheet uses the short form of the property.
  * Who runs it: Vitest (`npm test`), in CI on every pull request. Its sister guard is
  * src/test/noDoodles.test.ts.
  */
@@ -280,6 +282,18 @@ describe('the design rules are the defaults', () => {
       return text === undefined || !infoPillImport.test(withoutComments(text));
     });
     expect(stale).toEqual([]);
+  });
+
+  it('where a line ends is said once, in the base styles', () => {
+    const offenders = codeFiles()
+      .filter(([, text]) => /\btext-(balance|pretty|wrap)\b/.test(text))
+      .map(([path]) => path);
+    expect(offenders).toEqual([]);
+    // The short text-wrap also switches line breaking on again inside a one-line text.
+    const shortForm = styleSheets
+      .filter(([, text]) => /^\s*text-wrap:/m.test(text))
+      .map(([path]) => path);
+    expect(shortForm).toEqual([]);
   });
 
   it('member themes draw no top edge light and no dark sheen (canvas v47 is flat)', () => {

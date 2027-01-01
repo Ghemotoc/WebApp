@@ -7,8 +7,9 @@
  * - StoryLanguageNote: "Shown in English because this page is in English. Also in Română, the
  *   original. The choice is remembered for this story."
  * - AboutEditionCard: "About this edition" in the side column (original language, this edition,
- *   the translator, a classic's rights, also in) with "One story, counted once" under it; since
- *   BOOKS B09 (board B09-StoryLanguages) two plain sections, no card.
+ *   the translator, a classic's rights when the credit line doesn't say them, also in) with "One
+ *   story, counted once" under it; since BOOKS B09 (board B09-StoryLanguages) two plain sections,
+ *   no card.
  * Robert's rule (16 Nov 2026, 12:23 UTC): the note and the card show only when the story has
  * more than one language. A story in one language names its language only in "Labels from the
  * writer" (StorySideColumn).
@@ -22,6 +23,7 @@ import { languageNameIn, languageOwnName } from '@/lib/language-names';
 
 import type { EditionFacts, StoryEdition, TranslationRights } from '../api/editions';
 import type { StoryPageData } from '../api/storyPage';
+import { creditNamesPublicDomain } from '../lib/classicCredit';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
 import { languageAttributes } from '@/lib/text-direction';
 
@@ -124,29 +126,19 @@ function rightsKey(facts: EditionFacts): TranslationRights | null {
 }
 
 /**
- * What the "Rights" row says: an open license by its own name, as a link (S1-E5-40), and every
- * other ground in words.
+ * Whether "About this edition" has a "Rights" row: only when it adds something to the credit line
+ * under the blurb (ClassicCredit). The line already names a translation's open license and, for
+ * two of the three sources, says the text is in the public domain (S1-E5-44).
  *
- * @param facts - the edition facts of the story on screen
- * @returns the words or the link, or nothing when staff haven't said
+ * @param story - the story on screen
+ * @param facts - its edition facts
+ * @returns true when the row says something new
  */
-function RightsValue({ facts }: { facts: EditionFacts }) {
-  const { t } = useEditionsTranslation();
+function hasRightsRow(story: StoryPageData, facts: EditionFacts): boolean {
   const rights = rightsKey(facts);
-  const licence = facts.translationLicence ?? null;
-  if (rights === null) return null;
-  if (rights !== 'open_licence') return <>{t(`about.rightsValues.${rights}`)}</>;
-  if (licence === null) return null;
-  return (
-    <a
-      href={licence.url}
-      rel="nofollow ugc noopener"
-      target="_blank"
-      className="text-link underline hover:text-link-hover"
-    >
-      {licence.name}
-    </a>
-  );
+  if (rights === null || rights === 'open_licence') return false;
+  const sourceUrl = story.writer.classicAuthor?.sourceUrl ?? null;
+  return rights !== 'public_domain' || !creditNamesPublicDomain(sourceUrl);
 }
 
 /**
@@ -163,10 +155,11 @@ export function AboutEditionCard({ story }: { story: StoryPageData }) {
     facts.translatorName === null || facts.isOriginal
       ? []
       : [{ label: t('about.translator'), value: facts.translatorName }];
+  const rights = rightsKey(facts);
   const rightsRows =
-    rightsKey(facts) === null
-      ? []
-      : [{ label: t('about.rights'), value: <RightsValue facts={facts} /> }];
+    rights !== null && hasRightsRow(story, facts)
+      ? [{ label: t('about.rights'), value: t(`about.rightsValues.${rights}`) }]
+      : [];
   return (
     <>
       {/* Board B09: a plain section with a heading, label rows (label left, value right) and

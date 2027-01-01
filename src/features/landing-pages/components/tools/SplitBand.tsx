@@ -38,10 +38,7 @@ export function SplitBand({
       className={`grid items-center gap-8 rounded-card px-3 pt-8 pb-3 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:p-16 ${tintClassOf(block.tint)}`}
     >
       <div className="flex min-w-0 flex-col gap-4 px-2 sm:px-0">
-        <h2
-          id={headingId}
-          className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
-        >
+        <h2 id={headingId} className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display">
           {wordsOf(block, language, 'heading')}
         </h2>
         {body !== '' && <p className="m-0 type-lead text-ink">{body}</p>}

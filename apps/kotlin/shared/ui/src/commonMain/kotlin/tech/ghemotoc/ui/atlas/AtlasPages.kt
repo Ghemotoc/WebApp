@@ -19,6 +19,7 @@ enum class AtlasPage(val pageName: String) {
     Storyline("storyline"),
     Timeline("timeline"),
     Notes("notes"),
+    Marketing("marketing"),
     ;
 
     companion object {
@@ -46,5 +47,6 @@ internal fun AtlasScreen(storySlug: String, page: AtlasPage, itemId: String?, mo
         AtlasPage.Storyline -> StorylinePage(storySlug, modifier)
         AtlasPage.Timeline -> TimelinePage(storySlug, modifier)
         AtlasPage.Notes -> NotesPage(storySlug, modifier)
+        AtlasPage.Marketing -> MarketingPage(storySlug, modifier)
     }
 }

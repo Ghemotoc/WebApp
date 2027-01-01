@@ -368,6 +368,10 @@
       "value": 48,
       "use": "The smallest area a finger can press."
     },
+    "barButton": {
+      "value": 44,
+      "use": "The least width of a button on the editor's format bar, so seven fit on the narrowest phone."
+    },
     "button": {
       "value": 44,
       "use": "The least height of a button."
@@ -426,6 +430,10 @@
       "value": 120,
       "use": "The width of the cover on a story's page."
     },
+    "coverTile": {
+      "value": 64,
+      "use": "The width of a cover in the row where a writer picks its look."
+    },
     "coverShelf": {
       "value": 96,
       "use": "The width of a cover on a shelf and a card."
@@ -474,6 +482,14 @@
       "value": 160,
       "use": "The place of a picture that is on its way."
     },
+    "picturePreview": {
+      "value": 320,
+      "use": "The most width of a photo in the window that adds it, so its alt text stays near."
+    },
+    "tallestPreview": {
+      "value": 240,
+      "use": "The most height of a photo in the window that adds it, so its alt text shows without scrolling."
+    },
     "tallestStepPhoto": {
       "value": 320,
       "use": "The most height of a photo under a step, so the next step stays near."
@@ -513,6 +529,18 @@
     "chartBarWidth": {
       "value": 28,
       "use": "The width of a day's bar in it."
+    },
+    "readThroughChart": {
+      "value": 96,
+      "use": "A bar at 100% in the read-through of Story stats."
+    },
+    "readThroughBar": {
+      "value": 56,
+      "use": "The width of a chapter's bar in it."
+    },
+    "readThroughChapter": {
+      "value": 88,
+      "use": "The least room for a chapter's bar and its name."
     },
     "columnMax": {
       "value": 720,
@@ -594,6 +622,14 @@
       "value": 216,
       "use": "Apple's wheels for a time."
     },
+    "sidePanel": {
+      "value": 320,
+      "use": "The notes and comments beside a chapter on a wide tablet."
+    },
+    "selectionHandle": {
+      "value": 16,
+      "use": "The dot at each end of selected words; the finger still has 48."
+    },
     "menu": {
       "value": 240,
       "use": "The open menu at the left of a tablet."
@@ -605,6 +641,10 @@
     "menuNarrowRow": {
       "value": 60,
       "use": "The least height of a row in the closed menu."
+    },
+    "quoteColor": {
+      "value": 32,
+      "use": "The circle of one of the colors for a quote card."
     },
     "menuMarkWidth": {
       "value": 56,
@@ -655,6 +695,10 @@
     "sideMenuFromWidth": {
       "value": 600,
       "use": "From this width the pages of the bar at the foot stand in a menu at the left."
+    },
+    "bookSideFromWidth": {
+      "value": 340,
+      "use": "Each half of a foldable phone needs this width for a list and its page to stand on two sides."
     },
     "sideMenuFromHeight": {
       "value": 480,

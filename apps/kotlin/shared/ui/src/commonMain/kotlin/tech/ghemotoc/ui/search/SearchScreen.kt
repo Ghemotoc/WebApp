@@ -1,12 +1,10 @@
 /*
  * Search (APPS-HUB-5; S1-E16-18b; boards A07 first page, A08 results, A08b filter, X09 a tag and X41
- * nothing found).
+ * nothing found; the Together and Spaces tabs since S1-E16-39).
  * Who calls it: SearchRoot, the iPhone's Search tab, and RouteScreen on Android, where Home's search
  * button opens it.
- * What it calls next: SearchViewModel; the story, writer, list and Browse pages through
+ * What it calls next: SearchViewModel; the story, writer, thread, space, list and Browse pages through
  * LocalAppNavigator.
- *
- * Not drawn yet: the Forums tab (the app has no forums).
  */
 package tech.ghemotoc.ui.search
 
@@ -33,6 +31,7 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.forums.FoundPostAnswer
 import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -43,6 +42,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSearch__placeholder
 import tech.ghemotoc.ui.resources.search__page__heading
 import tech.ghemotoc.ui.resources.search__page__tooShort
+import tech.ghemotoc.ui.spaces.SpaceAnswer
 import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.FilterChoices
@@ -68,7 +68,7 @@ class SearchViewModel(backend: GhemotocBackend, notes: DeviceNotes, language: St
         scope = viewModelScope,
         signInState = backend.session.signInState,
         stories = StoryListRepository(backend.calls, language),
-        search = SearchRepository(backend.calls),
+        search = SearchRepository(backend.calls, language),
         filters = FilterChoicesLoader(viewModelScope, backend.moods, backend.calls),
         recent = RecentSearches(notes),
     )
@@ -94,12 +94,13 @@ class SearchActions(
     val removeRecent: (String) -> Unit,
     val openTab: (SearchTab) -> Unit,
     val changeStories: (StoryListRequest) -> Unit,
-    val tryStoriesAgain: () -> Unit,
-    val moreStories: () -> Unit,
-    val tryWritersAgain: () -> Unit,
-    val moreWriters: () -> Unit,
+    /** Asks again for the open tab's list. */
+    val tryAgain: () -> Unit,
+    /** The next rows of the open tab's list. */
+    val more: () -> Unit,
     val openStory: (storySlug: String) -> Unit,
     val openWriter: (handle: String) -> Unit,
+    val openSpace: (spaceSlug: String) -> Unit,
     val openList: (StoryListKind, key: String?) -> Unit,
     val browse: () -> Unit,
     val openClassics: () -> Unit,
@@ -112,6 +113,8 @@ class SearchResults(
     val request: StoryListRequest?,
     val stories: ScreenState<Listed<StoryCardAnswer>>,
     val writers: ScreenState<Listed<FoundWriter>>,
+    val together: ScreenState<Listed<FoundPostAnswer>>,
+    val spaces: ScreenState<Listed<SpaceAnswer>>,
     val suggestion: String?,
     val failedTries: Int,
     val filterChoices: FilterChoices = FilterChoices(),
@@ -164,12 +167,11 @@ private fun searchActions(loader: SearchLoader, navigator: AppNavigator, search:
     removeRecent = loader.recent::remove,
     openTab = loader::openTab,
     changeStories = loader.foundStories::show,
-    tryStoriesAgain = loader.foundStories::tryAgain,
-    moreStories = loader.foundStories::loadMore,
-    tryWritersAgain = loader.foundWriters::tryAgain,
-    moreWriters = loader.foundWriters::loadMore,
+    tryAgain = loader::tryAgain,
+    more = loader::loadMore,
     openStory = { navigator.open(AppRoute.Story(it)) },
     openWriter = { navigator.open(AppRoute.Writer(it)) },
+    openSpace = { navigator.open(AppRoute.Space(it)) },
     openList = { kind, key -> navigator.open(AppRoute.StoryList(kind, key)) },
     browse = { navigator.open(AppRoute.Browse) },
     openClassics = { navigator.open(AppRoute.Classics) },
@@ -183,10 +185,20 @@ private fun currentResults(loader: SearchLoader): SearchResults? {
     val request by loader.foundStories.request.collectAsStateWithLifecycle()
     val stories by loader.foundStories.state.collectAsStateWithLifecycle()
     val writers by loader.foundWriters.state.collectAsStateWithLifecycle()
+    val together by loader.foundTogether.state.collectAsStateWithLifecycle()
+    val spaces by loader.foundSpaces.state.collectAsStateWithLifecycle()
     val suggestion by loader.suggestion.collectAsStateWithLifecycle()
     val filterChoices by loader.filterChoices.collectAsStateWithLifecycle()
-    val failedTries = rememberFailedTries(if (tab == SearchTab.Stories) stories else writers)
-    return searched?.let { SearchResults(it, tab, request, stories, writers, suggestion, failedTries, filterChoices) }
+    val openList = when (tab) {
+        SearchTab.Stories -> stories
+        SearchTab.Writers -> writers
+        SearchTab.Together -> together
+        SearchTab.Spaces -> spaces
+    }
+    val failedTries = rememberFailedTries(openList)
+    return searched?.let {
+        SearchResults(it, tab, request, stories, writers, together, spaces, suggestion, failedTries, filterChoices)
+    }
 }
 
 /**

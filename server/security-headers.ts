@@ -17,6 +17,7 @@
  * Inline styles stay allowed ('unsafe-inline' in style-src only): React's style attributes and the
  * editor need them, and a style can't run code. Inline scripts are not allowed.
  */
+import { appleFilePath, associationFiles } from './app-return/association-files.ts';
 
 /** The players a writer may embed (ADR 0008; the same list as scripts/check-third-party.ts). */
 const embedPlayerOrigins = [
@@ -163,6 +164,11 @@ export function cloudflareHeadersFile(supabaseUrl: string): string {
     // Cloudflare sends with "no-store" instead of this rule (S1-E1-12).
     '/assets/*',
     `  Cache-Control: ${HASHED_ASSET_CACHE}`,
+    // S1-E16-12: Apple's file has no ending, so Cloudflare can't tell that it is JSON. No rule while
+    // there is no file: the address then answers with the app's page.
+    ...(associationFiles().has(appleFilePath)
+      ? [appleFilePath, '  Content-Type: application/json']
+      : []),
     '',
   ].join('\n');
 }

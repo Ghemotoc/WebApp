@@ -172,7 +172,7 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
 }
 
 /**
- * A writer's card (board P03, Version 48): "Writer", the name, their line, then See stories beside
+ * A writer's card (board P03, Version 48; no small label, S1-E18-42): the name, their line, then See stories beside
  * their stories and chapters. Never likes, reads or followers (P07).
  *
  * @param details - the writer's details
@@ -183,7 +183,6 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
 export function writerCard(details: WriterCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(FACE_SIZE);
   const parts: TopPart[] = [
-    { kind: 'kicker', text: cardWords.card.writer },
     { kind: 'title', text: details.name, colour: cardColours.ink, start: 'large' },
   ];
   if (details.line !== null) parts.push({ kind: 'line', text: details.line, colour: cardColours.body });

@@ -86,7 +86,16 @@
     "play": "Lecture",
     "meaningsLabel": "Ce que le nom veut dire",
     "waysLabel": "Comment aider",
-    "sources": "Sources"
+    "sources": "Sources",
+    "numbers": {
+      "heading": "{{productName}} en chiffres",
+      "countries": "Où il y a le plus de membres",
+      "members": "membres",
+      "memberWorks": "œuvres de membres",
+      "languages": "langues de lecture",
+      "classicAuthors": "auteurs et autrices classiques",
+      "classicWorks": "œuvres classiques à lire gratuitement"
+    }
   },
   "atlasAreas": "Les parties du Story Atlas",
   "planShare": {

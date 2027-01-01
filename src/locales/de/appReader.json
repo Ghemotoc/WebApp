@@ -10,5 +10,12 @@
   "placeInBook": "{{number}} von {{total}}",
   "recipeDone": "Rezept gelesen",
   "guideDone": "Anleitung gelesen",
-  "cookView": "Kochansicht"
+  "cookView": "Kochansicht",
+  "moreForComment": "Mehr zum Kommentar von {{name}}",
+  "note": "Anmerkung",
+  "selectedText": "Ausgewählter Text",
+  "quote": {
+    "words": "„{{words}}“",
+    "photos": "Eine Zitatkarte wird in Fotos gesichert, wenn du Bild sichern wählst."
+  }
 }

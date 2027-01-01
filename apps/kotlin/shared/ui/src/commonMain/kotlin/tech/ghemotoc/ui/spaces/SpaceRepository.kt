@@ -19,6 +19,7 @@ import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.forums.newThreadCounts
 import tech.ghemotoc.ui.forums.orNotFound
 import tech.ghemotoc.ui.state.Listed
 
@@ -37,6 +38,9 @@ class SpaceRepository(private val calls: DatabaseCalls) {
     /** The spaces this member is in, classes too. */
     suspend fun joined(): DataResult<List<SpaceAnswer>> =
         list(SpaceListRpc.Args(howMany = MOST_JOINED.toDouble(), joined = true)).map { it.spaces }
+
+    /** How many threads are new for this member, by the address of the space's forum. */
+    suspend fun newCounts(): Map<String, Int> = newThreadCounts(calls)
 
     /** The other open spaces, after the first [skip]. */
     suspend fun others(skip: Int): DataResult<Listed<SpaceAnswer>> =

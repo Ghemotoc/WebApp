@@ -100,7 +100,7 @@
     "label": "Comentários no parágrafo {{number}}",
     "earlierLabel": "Comentários em uma versão anterior",
     "loading": "Carregando os comentários…",
-    "emptyTitle": "Ainda não há comentários neste parágrafo",
+    "emptyTitle": "Ainda não há notas neste parágrafo",
     "earlierTitle_one": "{{count}} comentário em uma versão anterior",
     "earlierTitle_few": "{{count}} comentários em uma versão anterior",
     "earlierTitle_many": "{{count}} de comentários em uma versão anterior",

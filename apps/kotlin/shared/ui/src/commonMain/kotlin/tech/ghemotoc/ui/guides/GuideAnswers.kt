@@ -10,19 +10,62 @@ package tech.ghemotoc.ui.guides
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
-/** One numbered step. @property body in the safe Markdown subset. */
+/**
+ * One numbered step.
+ *
+ * @property body in the safe Markdown subset.
+ * @property blocks its scenes, cards and lists, read one by one (guideBlocks), so that one this app
+ * doesn't know never hides the guide (S1-E16-45).
+ */
 @Serializable
-data class GuideStep(val heading: String, val body: String)
+data class GuideStep(val heading: String, val body: String, val blocks: JsonElement? = null)
 
-/** A classic that shows the first step at work. @property link one of the website's addresses, or empty. */
+/**
+ * A classic that shows the lesson at work.
+ *
+ * @property link one of the website's addresses, or empty.
+ * @property heading what to look for in it; a guide with blocks has it.
+ * @property quote a line from the classic.
+ */
 @Serializable
-data class GuideExample(val title: String, val author: String, val text: String, val link: String = "")
+data class GuideExample(
+    val title: String,
+    val author: String,
+    val text: String,
+    val link: String = "",
+    val heading: JsonElement? = null,
+    val quote: JsonElement? = null,
+) {
+    /** True in a guide with a challenge: there the classic stands after the exercise, as on the website. */
+    val isBook: Boolean get() = heading.words() != null || quote.words() != null
+}
 
-/** The exercise at the end. */
+/**
+ * The exercise at the end. Only [text] is always there; the rest came with S1-E11-125 and is read
+ * piece by piece, because a guide never disappears for an extra.
+ *
+ * @property text the situation.
+ * @property limit how long the piece may be.
+ * @property rules what it has to keep to.
+ * @property timePoints what happens when.
+ * @property question what to ask of it afterwards.
+ * @property sample the team's own answer.
+ * @property explanation why the sample works.
+ */
 @Serializable
-data class GuideExercise(val text: String)
+data class GuideExercise(
+    val text: String,
+    val title: String = "",
+    val limit: JsonElement? = null,
+    val rules: JsonElement? = null,
+    val timePoints: JsonElement? = null,
+    val question: JsonElement? = null,
+    val sample: JsonElement? = null,
+    val explanation: JsonElement? = null,
+)
 
 /**
  * A guide as it is kept.

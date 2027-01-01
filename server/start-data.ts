@@ -44,8 +44,13 @@ import {
   type StartData,
 } from '../src/lib/startDataFormat.ts';
 import { storyListQuestion } from '../src/lib/storyListQuestion.ts';
+import { PAGE_LANGUAGE_PARAMETER } from '../src/lib/linkLanguage.ts';
 import { pageLanguageOf, pathWithoutPlace, plainAddressLanguage } from '../src/lib/websitePlace.ts';
-import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages.ts';
+import {
+  interfaceLanguages,
+  isInterfaceLanguage,
+  type InterfaceLanguage,
+} from '../src/schemas/interfaceLanguages.ts';
 
 import { crawlerListFetch } from './crawler-list-cache.ts';
 import type { DatabaseSettings } from './link-preview.ts';
@@ -241,14 +246,17 @@ function homeReads(page: StartPage): StartRead[] {
   ];
 }
 
-/** A landing page (LandingPageScreen); About us also shows a wall of covers. */
+/** A landing page (LandingPageScreen); About us also shows a wall of covers and its numbers. */
 function landingReads(slug: string, language: string): StartRead[] {
   const reads: StartRead[] = [
     websitePlaces,
     { target: 'rpc/landing_page', body: landingPageArguments(slug, language) },
     { target: 'rpc/landing_classics_count', body: {} },
   ];
-  if (slug === 'about') reads.push({ target: 'rpc/about_cover_wall', body: {} });
+  if (slug === 'about') {
+    reads.push({ target: 'rpc/about_cover_wall', body: {} });
+    reads.push({ target: 'rpc/about_page_numbers', body: {} });
+  }
   return reads;
 }
 
@@ -450,7 +458,8 @@ export function linkReadsFor(page: StartPage): StartRead[] {
 }
 
 /**
- * The language the app will most likely draw this page in: the address's own ("/ro/help"), else
+ * The language the app will most likely draw this page in: the address's own ("/ro/help", or
+ * "/class?open-in=ro" for a page with one address; S1-E18-44), else
  * the browser's own when the site knows it, else English (LANG-3). A visitor who chose another
  * language in this browser is not known here, nor whether staff have closed a language; the
  * answers then simply aren't used.
@@ -465,8 +474,11 @@ export function likelyLanguageOf(
   request: Request,
   offered: readonly InterfaceLanguage[] = interfaceLanguages,
 ): string {
-  const addressLanguage = pageLanguageOf(new URL(request.url).pathname);
+  const { pathname, searchParams } = new URL(request.url);
+  const addressLanguage = pageLanguageOf(pathname);
   if (addressLanguage !== plainAddressLanguage) return addressLanguage;
+  const keptLanguage = searchParams.get(PAGE_LANGUAGE_PARAMETER);
+  if (isInterfaceLanguage(keptLanguage) && offered.includes(keptLanguage)) return keptLanguage;
   // "ro-RO,ro;q=0.9,en;q=0.8": browsers write the list in the visitor's own order.
   const asked = (request.headers.get('Accept-Language') ?? '')
     .split(',')

@@ -6,8 +6,10 @@
  */
 package tech.ghemotoc.ui.bookfile.pdf
 
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.fonts.Font
 import android.graphics.fonts.FontFamily
@@ -19,12 +21,14 @@ import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import androidx.annotation.RequiresApi
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
 import java.util.Locale
 import kotlin.math.ceil
+import okio.ByteString
 
 /**
  * Android measures lines in whole pixels, so a point is drawn as several of them: with one pixel a
@@ -32,8 +36,8 @@ import kotlin.math.ceil
  */
 internal const val PIXELS_PER_POINT = 8f
 
-internal actual fun newPdfPaper(fonts: PdfFonts, width: Float, height: Float): PdfPaper =
-    AndroidPdfPaper(BookTypefaces(fonts), PdfDocumentPages(width, height))
+internal actual fun newPdfPaper(fonts: PdfFonts, sheet: PdfSheet): PdfPaper =
+    AndroidPdfPaper(BookTypefaces(fonts), PdfDocumentPages(sheet.width, sheet.height))
 
 /** Where the pages go: into a PDF, or into pictures in a test. */
 interface AndroidPdfPages {
@@ -123,6 +127,7 @@ class AndroidPdfPaper(private val typefaces: BookTypefaces, private val pages: A
     private var canvas: Canvas? = null
     private val letterPaint = TextPaint().apply { typeface = typefaces.regular }
     private val rulePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeWidth = PDF_RULE_THICKNESS }
+    private val picturePaint = Paint(Paint.FILTER_BITMAP_FLAG)
 
     override fun linesOf(text: PdfText): PdfLines = androidLinesOf(text, typefaces)
 
@@ -151,6 +156,15 @@ class AndroidPdfPaper(private val typefaces: BookTypefaces, private val pages: A
 
     override fun drawRule(left: Float, top: Float, width: Float) =
         checkNotNull(canvas).drawLine(left, top, left + width, top, rulePaint)
+
+    override fun drawPicture(jpeg: ByteString, left: Float, top: Float, width: Float, height: Float) {
+        val picture = BitmapFactory.decodeByteArray(jpeg.toByteArray(), 0, jpeg.size) ?: return
+        checkNotNull(canvas).drawBitmap(picture, null, RectF(left, top, left + width, top + height), picturePaint)
+        picture.recycle()
+    }
+
+    override fun drawSquare(left: Float, top: Float, side: Float, color: Color) =
+        checkNotNull(canvas).drawRect(left, top, left + side, top + side, Paint().apply { this.color = color.toArgb() })
 
     override fun endPage() = pages.endPage()
 

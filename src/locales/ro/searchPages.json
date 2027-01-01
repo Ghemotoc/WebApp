@@ -20,6 +20,12 @@
       "nonfiction": "eseuri și memorii",
       "any": "povești și poezii"
     },
+    "formNouns": {
+      "fiction": "povești, povestiri, basme, proză, nuvele, romane, roman",
+      "poetry": "poezie, poezii, poeme, versuri, vers",
+      "drama": "piese, scenarii, teatru",
+      "nonfiction": "eseuri, memorii"
+    },
     "genreWords": {
       "action_adventure": "povești de aventuri și romane de acțiune",
       "bedtime_stories": "povești de adormit copiii și povești scurte pentru copii",

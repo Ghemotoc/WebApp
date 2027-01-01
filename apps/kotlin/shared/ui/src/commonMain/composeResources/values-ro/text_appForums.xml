@@ -42,6 +42,7 @@
     <string name="appForums__otherAgeGroup">Doar grupa de vârstă din %1$s poate răspunde aici.</string>
     <string name="appForums__age__16_plus">16 ani și peste</string>
     <string name="appForums__age__under_16">Sub 16 ani</string>
+    <string name="appForums__followedThreads">Discuții urmărite</string>
     <string name="appForums__spacesToJoin">Spații la care te poți alătura</string>
     <string name="appForums__noSpaces">Niciun spațiu nou acum</string>
     <string name="appForums__onWebsite">Pe site</string>

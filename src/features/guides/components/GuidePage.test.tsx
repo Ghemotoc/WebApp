@@ -2,7 +2,7 @@
  * Tests for one guide's page (story GUIDES-2; boards A13 and A14): a visitor sees the guide with
  * its byline, steps, Try it, Next and the sign-up band, and "Join to try it" keeps the exercise
  * for after sign-up; a member gets "Start a draft" and no band; a guide asked for under another
- * area says it isn't here.
+ * area says it isn't here; the guide doesn't wait for the other guides' cards (S1-E5-42).
  */
 import { screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -19,7 +19,7 @@ vi.mock('@/features/flags/hooks/useFeatureFlags', () => ({
 }));
 
 /** The live entries each kind gives. */
-const live: Record<string, unknown[]> = {
+const live: Record<string, { entryKey: string; [part: string]: unknown }[]> = {
   guide: [
     {
       entryKey: 'how-to-start-a-story',
@@ -92,13 +92,25 @@ const live: Record<string, unknown[]> = {
   ],
 };
 
-vi.mock('@/features/website/hooks/useWebsiteContent', () => ({
-  useWebsiteContent: (kind: string) => ({
-    entries: live[kind] ?? [],
-    isLoaded: true,
+/** What the reads give: the cards can still be on their way. */
+const reads = vi.hoisted(() => ({ areCardsLoaded: true }));
+
+vi.mock('@/features/website/hooks/useWebsiteContent', () => {
+  const answer = (entries: unknown[], isLoaded = true) => ({
+    entries: isLoaded ? entries : [],
+    isLoaded,
     readFailed: false,
-  }),
-}));
+  });
+  return {
+    useWebsiteContent: (kind: string) => answer(live[kind] ?? []),
+    // The cards, or one guide by its address ("guide:finding-an-idea").
+    useLiveContent: ({ name }: { name: string }) =>
+      name === 'guide_cards'
+        ? answer(live.guide ?? [], reads.areCardsLoaded)
+        : answer((live.guide ?? []).filter((guide) => name === `guide:${guide.entryKey}`)),
+    useContentVisitor: () => ({ visitor: { country: 'RO', language: 'en' }, isKnown: false }),
+  };
+});
 
 /** Opens a guide's address. */
 function openGuide(path: string) {
@@ -135,6 +147,23 @@ describe('GuidePage', () => {
     );
     expect(screen.getByRole('heading', { name: 'Write the next chapter here' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Join free' })).toHaveAttribute('href', '/sign-up');
+  });
+
+  it('shows the guide while the other guides’ cards are still on their way', async () => {
+    vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
+    reads.areCardsLoaded = false;
+    openGuide('/guides/start/how-to-start-a-story');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'How to start a story' }),
+    ).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /^Finding a story idea/ })).toBeNull();
+    reads.areCardsLoaded = true;
+  });
+
+  it('says an unknown guide isn’t here', async () => {
+    vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
+    openGuide('/guides/start/no-such-guide');
+    expect(await screen.findByRole('heading', { name: 'This guide isn’t here' })).toBeTruthy();
   });
 
   it('gives a member "Start a draft" and no sign-up band', async () => {

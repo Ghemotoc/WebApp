@@ -1,0 +1,20 @@
+{
+  "newPoems": "Neuer Gedichtband",
+  "plays": "Szenen und eine Rollenliste",
+  "canvaLine": "Cover aus Canva entstehen auf der Website.",
+  "hintPublic": "Alle können sie finden.",
+  "hintUnlisted": "Nur wer den Link hat, kann sie lesen.",
+  "hintPrivate": "Nur du kannst sie lesen.",
+  "readOn": "Lesen",
+  "hiddenIn": "Verborgen in",
+  "noCountries": "Keine Länder",
+  "noCountryMatch": "Kein Land passt zu „{{text}}“.",
+  "otherPicture": "Anderes Bild auswählen",
+  "privatePoems": "Privat, bis das erste Gedicht veröffentlicht ist.",
+  "savedTitle": "Geschichte gespeichert",
+  "savedBody": "Eine Einstellung wurde nicht gespeichert. Prüfe sie in den Einstellungen der Geschichte.",
+  "chapterRating": "Altersfreigabe: {{chapter}}",
+  "noLabels": "Keine",
+  "ai": "KI",
+  "canva": "Canva"
+}

@@ -11,6 +11,9 @@
  * src/features/safety/lib/countries.ts), so no country name sits in the locale files.
  * The database accepts any two letters and applies the strictest default rule ("ZZ") to a country
  * without its own row in country_age_rules, so this list only decides what the picker offers.
+ * One more use (S1-E5-50): site_country_codes() in the database holds the same list, to know when a
+ * story is hidden in every country. A new code joins both lists, in a migration that also adds it to
+ * the stories that are hidden everywhere. country-codes.test.ts compares the two lists.
  */
 
 /** The codes, in alphabetical order of the code. */

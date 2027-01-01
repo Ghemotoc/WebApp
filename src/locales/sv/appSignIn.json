@@ -48,5 +48,11 @@
     "october": "oktober",
     "november": "november",
     "december": "december"
+  },
+  "firstChoices": {
+    "likesIntro": "Välj så många du vill. De fyller ”Valt för dig” under Bläddra. Ändra dem i Inställningar.",
+    "noticeBody": "Välj språk och vad du vill läsa och skriva. En minut, och alla steg är valfria.",
+    "settingsIntro": "Valen bakom ”Valt för dig” under Bläddra. Bara du ser dem.",
+    "goToBrowse": "Gå till Bläddra"
   }
 }

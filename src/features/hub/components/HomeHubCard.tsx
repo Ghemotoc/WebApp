@@ -9,6 +9,7 @@
  * Who shows it: MemberHomePage. What it calls: useHubPrompts (hub_writing_prompts()),
  * useHubContests (writers_hub_contests()) and daysUntilClose.
  */
+import { usePromptLinksTranslation } from '@/app/registerPromptLinksTranslations';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 
 import type { HubContest } from '../api/hubContests';
@@ -63,6 +64,8 @@ function closingLine(
  */
 export function HomeHubCard({ now }: { now: Date }) {
   const { t, i18n } = useHubTranslation();
+  // The hub's name, the same words as in the account menu and on Write (S1-E21-01).
+  const { t: promptLinksText } = usePromptLinksTranslation();
   const { prompts } = useHubPrompts();
   const { contests } = useHubContests();
   const isRomanian = i18n.language === 'ro';
@@ -76,7 +79,7 @@ export function HomeHubCard({ now }: { now: Date }) {
     >
       <HomeSectionHead
         headingId="home-hub"
-        heading={t('hub.home.hubCard.heading')}
+        heading={promptLinksText('writersHub')}
         linkTo="/hub"
         linkWords={t('hub.home.hubCard.open')}
         size="side"

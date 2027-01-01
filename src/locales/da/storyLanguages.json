@@ -75,9 +75,9 @@
     "seePage": "Se fortællingens side"
   },
   "details": {
-    "heading": "Titel og beskrivelse",
+    "heading": "Titel og bagsidetekst",
     "title": "Titel på {{language}}",
-    "blurb": "Beskrivelse på {{language}}",
+    "blurb": "Bagsidetekst på {{language}}",
     "save": "Gem",
     "saving": "Gemmer …",
     "saved": "Gemt.",

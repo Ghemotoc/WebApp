@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FactsText
@@ -57,7 +61,8 @@ fun ContentsScreen(storySlug: String, modifier: Modifier = Modifier) {
  * @return an index in the list, whose first item is the line of facts.
  */
 fun firstRowFor(content: StoryPageContent): Int {
-    val current = content.story.chapters.indexOfFirst { it.code == content.currentChapterCode }
+    val current = contentsEntries(content.partRows(), content.missing)
+        .indexOfFirst { it is ContentsEntry.Part && it.row.chapter.code == content.currentChapterCode }
     return current.coerceAtLeast(0)
 }
 
@@ -66,6 +71,7 @@ fun firstRowFor(content: StoryPageContent): Int {
 internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: String) -> Unit) {
     val story = content.story
     val list = rememberLazyListState(initialFirstVisibleItemIndex = firstRowFor(content))
+    var parts by rememberSaveable(story.slug, stateSaver = PartsShownSaver) { mutableStateOf(PartsShown()) }
     PageList(list) {
         item(key = "facts") {
             PageSection {
@@ -76,9 +82,13 @@ internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: Strin
                 )
             }
         }
-        // Folding is for the story's page: here every chapter shows.
-        val rows = chapterListRows(story.chapters, content.currentChapterCode, isOpen = true)
-        pageRows(rows.filterIsInstance<ChapterListRow.One>(), key = { it.chapter.code }) { row ->
+        // Folding is for the story's page: here every chapter shows, and only missing parts fold.
+        if (content.missing.isNotEmpty()) {
+            val entries = contentsEntries(content.partRows(), content.missing, parts.openRuns)
+            partRows(entries, content, onOpenRun = { parts = parts.copy(openRuns = parts.openRuns + it) }, onOpen)
+            return@PageList
+        }
+        pageRows(content.partRows(), key = { it.chapter.code }) { row ->
             val place = placeInContents(row, content.currentChapterCode)
             if (story.cookbook == null) {
                 ChapterRow(row.chapter, story, place, onOpen = { onOpen(row.chapter.code) })
@@ -90,7 +100,7 @@ internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: Strin
 }
 
 /** The reader's own chapter is marked here, so that they find it in a long list. */
-private fun placeInContents(row: ChapterListRow.One, currentCode: String?): ChapterPlace = when {
+internal fun placeInContents(row: ChapterListRow.One, currentCode: String?): ChapterPlace = when {
     row.chapter.code == currentCode -> ChapterPlace.HERE
     row.isRead -> ChapterPlace.READ
     else -> ChapterPlace.AHEAD

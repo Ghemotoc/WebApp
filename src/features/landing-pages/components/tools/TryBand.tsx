@@ -33,10 +33,7 @@ export function TryBand({ tint, heading, body, control, children }: TryBandProps
       className={`grid items-center gap-8 rounded-card px-4 py-8 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14 lg:p-16 ${tintClassOf(tint)}`}
     >
       <div className="flex min-w-0 flex-col gap-6">
-        <h2
-          id={headingId}
-          className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
-        >
+        <h2 id={headingId} className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display">
           {heading}
         </h2>
         {body !== '' && <p className="m-0 type-lead text-ink">{body}</p>}

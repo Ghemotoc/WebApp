@@ -18,6 +18,8 @@ import tech.ghemotoc.ui.stories.StoryListKind
 
 private const val READER = "teacher"
 private const val SHELF = "00000000-0000-4000-9200-000000000001"
+private val FICTION = AppRoute.StoryList(StoryListKind.Category, "fiction")
+private val MYSTERY = AppRoute.StoryList(StoryListKind.Tag, "mystery")
 private val COOKERY = AppRoute.StoryList(StoryListKind.Genre, "cookery")
 private const val LARGEST_TEXT = 2f
 
@@ -29,7 +31,7 @@ private const val WAITING_MEMBER = "kid_14_waiting"
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], application = android.app.Application::class)
+@Config(sdk = [36], application = android.app.Application::class, shadows = [DrawnPdf::class])
 class ScreenPicturesTest {
     /**
      * One test for every picture on purpose: Compose keeps its frame clock for the whole run and
@@ -41,8 +43,9 @@ class ScreenPicturesTest {
         photograph("newcomer", newcomerShots())
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
+        photograph("reader-pages", termsOverComment(), mapOf(TERMS_QUESTION to NEW_TERMS, "${SampleDatabase.REFUSES}post_comment" to "true"))
         photograph("reader-pages", readerShots() + cookingShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots())
+        photograph(READER, memberShots() + poemNoteShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots() + bookShots())
         photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
         photograph("forums", forumShots() + inLongLanguages(forumShots()))
         photograph("classes", classShots() + inLongLanguages(classShots()))
@@ -51,13 +54,28 @@ class ScreenPicturesTest {
         photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
         photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
         walkThroughTheEditor()
+        walkThroughTheEditorsParts()
+        walkThroughRecipesAndHowTos()
         walkBetweenStories()
         walkBetweenChats()
+        walkThroughOwnStories()
+        walkWithTheContinueBar()
+        openTheSampleOfAnExercise()
+        walkThroughLanguages()
+        walkThroughThePlan()
+        walkThroughSheets()
+        walkThroughASeries()
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
         walkThroughSearch()
         walkThroughADownload()
+        walkThroughTheDownloadWindow()
+        walkThroughOwnFiles()
+        walkThroughStoryStats()
+        walkThroughAQuoteCard()
+        walkOnAHalfOpenPhone()
+        assertEquals(emptySet(), LinesOfFacts.found, "Facts that wrapped and kept their dots (S1-E16-49)")
     }
 
     /** What a person without an account can open. */
@@ -102,7 +120,23 @@ class ScreenPicturesTest {
         val cookbook = Shot("cookbook", route = AppRoute.Story("cookbook"))
         val long = Shot("story-long", route = AppRoute.Story("long"))
         val gate = Shot("gate-mature", route = AppRoute.Story("mature"))
+        val classic = Shot("classic-missing", route = AppRoute.Story("poezii"))
+        val series = Shot("reader-series", route = AppRoute.Series("under-slanic"))
         return listOf(
+            Shot("home-because-you-read", isAtFoot = true),
+            Shot("home-because-you-read-de-large", language = "de", textSize = LARGEST_TEXT, isAtFoot = true),
+            series,
+            series.copy(name = "reader-series-night", device = Device.PhoneNight),
+            series.copy(name = "reader-series-ro-small", language = "ro", device = Device.SmallPhone),
+            series.copy(name = "reader-series-de-large", language = "de", textSize = LARGEST_TEXT),
+            series.copy(name = "reader-series-menu", taps = listOf("More options")),
+            series.copy(name = "reader-series-not-here", route = AppRoute.Series("not-here")),
+            long.copy(name = "story-long-foot", isAtFoot = true),
+            classic,
+            classic.copy(name = "classic-missing-open", taps = listOf("5 to 10")),
+            classic.copy(name = "classic-missing-night", device = Device.PhoneNight),
+            classic.copy(name = "classic-missing-de-large", language = "de", textSize = LARGEST_TEXT, isAtFoot = true),
+            classic.copy(name = "classic-missing-contents", route = AppRoute.StoryContents("poezii")),
             long,
             long.copy(name = "story-long-ro-large", language = "ro", textSize = LARGEST_TEXT),
             long.copy(name = "story-unfolded", taps = listOf("Chapters 3 to 12")),
@@ -144,6 +178,29 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
+        ) + commentShots() + noteShots()
+    }
+
+    /** A comment that waits for the yes to new terms. */
+    private fun termsOverComment(): List<Shot> =
+        Shot("comments-new-terms", route = AppRoute.ChapterComments("ends", "rdr1"), typed = "What an ending.", taps = listOf("Post comment")).inOtherLooks()
+            .map { if (it.language == "ro") it.copy(taps = listOf("Publică comentariul")) else it }
+
+    /** A chapter's comments: many, none, paused and off (answers/reader-pages.json). */
+    private fun commentShots(): List<Shot> {
+        fun commentsOf(story: String) = AppRoute.ChapterComments(story, "rdr1")
+        val many = Shot("comments", route = commentsOf("ends"))
+        return listOf(
+            many,
+            many.copy(name = "comments-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            many.copy(name = "comments-night", device = Device.PhoneNight),
+            many.copy(name = "comments-tablet", device = Device.Tablet),
+            many.copy(name = "comments-menu", taps = listOf("More for the comment by Mara")),
+            many.copy(name = "comments-reactions", taps = listOf("Add a reaction")),
+            many.copy(name = "comments-reply", taps = listOf("Reply to Mara")),
+            Shot("comments-none", route = commentsOf("latest")),
+            Shot("comments-paused", route = commentsOf("last")),
+            Shot("comments-off", route = commentsOf("classic")),
         )
     }
 
@@ -295,6 +352,11 @@ class ScreenPicturesTest {
         Shot("list-trending", route = AppRoute.StoryList(StoryListKind.Trending)),
         Shot("browse", route = AppRoute.Browse),
         Shot("browse-foot", route = AppRoute.Browse, isAtFoot = true),
+        Shot("list-fiction", route = FICTION),
+        Shot("list-fiction-large", route = FICTION, textSize = LARGEST_TEXT),
+        Shot("list-fiction-de-small", route = FICTION, language = "de", device = Device.SmallPhone),
+        Shot("list-tag-followed", route = MYSTERY),
+        Shot("list-tag-followed-night", route = MYSTERY, device = Device.PhoneNight),
         Shot("cookery", route = COOKERY),
         Shot("cookery-recipes", route = COOKERY, taps = listOf("Recipes")),
         Shot("cookery-none", route = COOKERY, taps = listOf("Recipes", "Under\u00a030\u00a0min")),
@@ -313,6 +375,11 @@ class ScreenPicturesTest {
             searchFor = "salt",
             taps = listOf("Filter", "Status", "Completed", "Show 1 story"),
         ),
+        Shot("search-together", route = AppRoute.Search, searchFor = "salt", taps = listOf("Together")),
+        Shot("search-together-large", route = AppRoute.Search, searchFor = "salt", taps = listOf("Together"), textSize = LARGEST_TEXT),
+        Shot("search-together-nothing", route = AppRoute.Search, searchFor = "zzz", taps = listOf("Together")),
+        Shot("search-spaces", route = AppRoute.Search, searchFor = "salt", taps = listOf("Spaces")),
+        Shot("search-spaces-night", route = AppRoute.Search, searchFor = "salt", taps = listOf("Spaces"), device = Device.PhoneNight),
         Shot("search-nothing-found", route = AppRoute.Search, searchFor = "zzz"),
         Shot("list-trending-large", route = AppRoute.StoryList(StoryListKind.Trending), textSize = LARGEST_TEXT),
         Shot("search-results-night", route = AppRoute.Search, searchFor = "salt", device = Device.PhoneNight),
@@ -373,12 +440,24 @@ class ScreenPicturesTest {
             requests,
             requests.copy(name = "inbox-requests-large", textSize = LARGEST_TEXT),
             chat,
+            Shot("book-chat", route = AppRoute.Inbox, device = Device.FoldableNight, taps = listOf("Messages", "@inkwolf"), isBent = true),
             chat.copy(name = "chat-night", device = Device.PhoneNight),
             chat.copy(name = "chat-large", textSize = LARGEST_TEXT),
             chat.copy(name = "chat-delete", taps = listOf("More options", "Delete chat")),
         ) + listOf("mircea.p", "poppy", "moth", "mira", "adult_writer", "nobody").map {
             Shot("chat-with-$it", route = AppRoute.Chat(it))
         }
+    }
+
+    /** A foldable phone half open like a book: the list at the left, its open row's page at the right (S1-E16-39). */
+    private fun bookShots(): List<Shot> {
+        val home = Shot("book-home", taps = listOf("The Salt Mine Choir"), device = Device.Foldable, isBent = true)
+        return listOf(
+            home,
+            home.copy(name = "book-home-de-large", language = "de", textSize = LARGEST_TEXT, device = Device.SmallFoldable),
+            home.copy(name = "book-contents", route = AppRoute.StoryContents("sample-1"), taps = listOf("1. The first Thursday")),
+            home.copy(name = "book-guides", route = AppRoute.Guides, taps = listOf("How to start a story"), device = Device.SmallFoldable),
+        )
     }
 
     /** Forums and spaces (answers/forums.json, written by hand). */
@@ -393,6 +472,7 @@ class ScreenPicturesTest {
         val search = Shot("forum-search", route = AppRoute.ForumSearch(), searchFor = "present tense")
         return listOf(together, forum, newThread, thread, locked, spaces, space, search).flatMap(::inEveryLook) + listOf(
             Shot("home-with-together"),
+            together.copy(name = "together-unfolded", taps = listOf("Show 2 more")),
             Shot("tablet-together", device = Device.Tablet, taps = listOf("Together")),
             thread.copy(name = "tablet-thread", device = Device.Tablet),
             newThread.copy(name = "tablet-new-thread", device = Device.Tablet),
@@ -401,6 +481,7 @@ class ScreenPicturesTest {
             newThread.copy(name = "forum-new-thread-problems", taps = listOf("New thread", "Post")),
             thread.copy(name = "thread-foot", isAtFoot = true),
             thread.copy(name = "thread-quote", taps = listOf("Reply")),
+            Shot("thread-edit-first-post", route = AppRoute.Thread(OWN_THREAD, post = 1), taps = listOf("More for post 1", "Edit")),
             Shot("thread-in-a-space-to-join", route = AppRoute.Thread(SPACE_THREAD)),
             Shot("forum-search-nothing", route = AppRoute.ForumSearch(), searchFor = "tence"),
             Shot("space-search", route = AppRoute.SpaceSearch, searchFor = "poetry"),
@@ -455,6 +536,24 @@ class ScreenPicturesTest {
             guides.copy(name = "writing-guides-hub", taps = listOf("Writers’ hub"), isAtFoot = true),
             guide.copy(name = "writing-guide-text", taps = listOf("Text size, page and font")),
             Shot("writing-guide-missing", route = AppRoute.Guide("nowhere")),
+        ) + guideBlockShots()
+    }
+
+    /** A guide with every block, a challenge and its sample; the blocks are ours, not a live guide's (S1-E16-45). */
+    private fun guideBlockShots(): List<Shot> {
+        val top = Shot("guide-blocks", route = AppRoute.Guide("same-person"))
+        val end = top.copy(name = "guide-blocks-end", isAtFoot = true)
+        val sample = end.copy(name = "guide-blocks-sample", taps = listOf("See how I did it"))
+        return listOf(top, end, sample).flatMap { shot ->
+            listOf(
+                shot,
+                shot.copy(name = "${shot.name}-night", device = Device.PhoneNight),
+                shot.copy(name = "${shot.name}-large", device = Device.SmallPhone, textSize = LARGEST_TEXT),
+            )
+        } + listOf(
+            top.copy(name = "guide-blocks-tall", device = Device.TallPhone),
+            top.copy(name = "guide-blocks-tablet", device = Device.Tablet),
+            sample.copy(name = "guide-blocks-sample-tall", device = Device.TallPhone),
         )
     }
 
@@ -495,6 +594,7 @@ class ScreenPicturesTest {
         const val THREAD = 12L
         const val LOCKED_THREAD = 13L
         const val SPACE_THREAD = 14L
+        const val OWN_THREAD = 41L
 
         const val MENU_OF_PUBLISHED = "Options for 2. What the walls said"
         const val MENU_OF_DRAFT = "Options for 7. The night porter"

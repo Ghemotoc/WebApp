@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
@@ -39,6 +40,8 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.platform.rememberShareText
+import tech.ghemotoc.ui.quotes.QuoteCardWindow
+import tech.ghemotoc.ui.quotes.QuotedChapter
 import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
@@ -65,6 +68,9 @@ private val TabletWidth = GhemotocFixed.sideMenuFromWidth
 
 /** What is open over the page. */
 private enum class ReaderOverlay { TEXT, LANGUAGES, REPORT }
+
+/** What opens over the page. @property show one of the sheets. @property quote the card with these words. */
+private class ReaderWindows(val show: (ReaderOverlay) -> Unit, val quote: (String) -> Unit)
 
 /**
  * The reader.
@@ -99,7 +105,8 @@ private fun deviceKind(): String {
 @Composable
 private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen: OpenChapterAt) {
     val backend = LocalGhemotocBackend.current
-    val reader = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }.reader
+    val model = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }
+    val reader = model.reader
     val state by reader.loader.state.collectAsStateWithLifecycle()
     // Leaving the chapter or the app saves the place at once.
     LifecycleResumeEffect(reader) {
@@ -107,7 +114,7 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen:
         onPauseOrDispose { reader.leaving() }
     }
     ReadingPaperPage(modifier) { look ->
-        ReaderBody(onceSettled(state), reader, address, look, onOpen)
+        ReaderBody(onceSettled(state), model, address, look, onOpen)
         ReaderNoticeLine(reader, Modifier.align(Alignment.BottomCenter))
     }
 }
@@ -116,7 +123,7 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen:
 @Composable
 private fun ReaderBody(
     state: ScreenState<ReaderContent>,
-    reader: ReaderLoader,
+    model: ReaderViewModel,
     address: ReaderAddress,
     look: PaperLook,
     onOpen: OpenChapterAt,
@@ -127,7 +134,7 @@ private fun ReaderBody(
             is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, look.pageColour) {
                 content.answer.original.let { onOpen(it.slug, it.code) }
             }
-            is ReaderContent.Chapter -> OpenChapter(content, reader, address, look, onOpen)
+            is ReaderContent.Chapter -> OpenChapter(content, model, address, look, onOpen)
         }
         else -> Column {
             ScreenTopBar(background = look.pageColour)
@@ -136,7 +143,7 @@ private fun ReaderBody(
                     LoadingPlaceholder(stringResource(Res.string.reading__reader__chapterBar)) { ReaderSkeleton() }
                 }
                 state is ScreenState.Problem && state.problem != DataProblem.NotFound ->
-                    StartPage { CouldNotLoad(state.problem, failedTries, reader.loader::tryAgain) }
+                    StartPage { CouldNotLoad(state.problem, failedTries, model.reader.loader::tryAgain) }
                 else -> ChapterUnavailable()
             }
         }
@@ -152,30 +159,37 @@ private fun ChapterUnavailable() =
 @Composable
 private fun OpenChapter(
     content: ReaderContent.Chapter,
-    reader: ReaderLoader,
+    model: ReaderViewModel,
     address: ReaderAddress,
     look: PaperLook,
     onOpen: OpenChapterAt,
 ) {
+    val reader = model.reader
     // Saved by name, because the iPhone keeps only plain values.
     var overlayName by rememberSaveable { mutableStateOf<String?>(null) }
+    var quotedWords by rememberSaveable { mutableStateOf<String?>(null) }
     var footnote by remember { mutableStateOf<TextRun.Footnote?>(null) }
     var reportedPicture by remember { mutableStateOf<ChapterPart.Picture?>(null) }
     val chapter = content.answer
-    val actions = readerActions(content, reader, address, onOpen) { overlayName = it.name }
+    val text = readerText(content)
+    val beside = besidePage(content, text, model, address)
+    val windows = ReaderWindows(show = { overlayName = it.name }, quote = { quotedWords = it })
+    val actions = readerActions(content, model, address, onOpen, beside, windows)
     val reportPicture = pictureReport(content) { reportedPicture = it }
     val textLook = textLook(look.settings, chapter.story.languageCode, { footnote = it }, reportPicture)
 
     when (doorOf(chapter)) {
-        ReaderDoor.OPEN -> ReaderPage(
-            content,
-            readerText(content),
-            textLook,
-            look.pageColour,
-            actions,
-            look.settings.timeLeft,
-            reader::movedTo,
-        )
+        ReaderDoor.OPEN -> PageWithPanel(beside) {
+            ReaderPage(
+                content,
+                text,
+                textLook,
+                look.pageColour,
+                actions,
+                look.settings.timeLeft,
+                reader::movedTo,
+            )
+        }
         ReaderDoor.NO_TEXT -> Column {
             ReaderBar(chapter, look.pageColour, actions)
             ChapterUnavailable()
@@ -191,6 +205,9 @@ private fun OpenChapter(
     }
     footnote?.let { FootnoteSheet(it, textLook, onClose = { footnote = null }) }
     reportedPicture?.let { PictureReportSheet(it, onClose = { reportedPicture = null }) }
+    quotedWords?.let { words ->
+        QuoteCardWindow(chapter.quoted(words, address), LocalGhemotocBackend.current.calls, onClose = { quotedWords = null })
+    }
     val close = { overlayName = null }
     when (overlayName) {
         ReaderOverlay.TEXT.name ->
@@ -201,6 +218,21 @@ private fun OpenChapter(
             ReportSheet(ReportedItem(ReportableType.CHAPTER, chapter.id, reportLabel(chapter)), close)
     }
 }
+
+/** The chapter's page on the website. */
+private val ReaderAddress.onTheWebsite: String get() = "${GhemotocBrand.siteUrl}/s/$storySlug/$chapterCode"
+
+/** These words of the chapter, for the quote card. */
+@Composable
+private fun ChapterAnswer.quoted(words: String, address: ReaderAddress) = QuotedChapter(
+    storySlug = address.storySlug,
+    chapterCode = address.chapterCode,
+    storyTitle = story.title,
+    languageCode = story.languageCode,
+    writer = shownWriter,
+    link = address.onTheWebsite,
+    passage = words,
+)
 
 /** What Report under a picture does; null on the writer's own chapter (CLAUDE.md rule 6). */
 @Composable
@@ -228,10 +260,11 @@ private fun PictureReportSheet(picture: ChapterPart.Picture, onClose: () -> Unit
 @Composable
 private fun readerActions(
     content: ReaderContent.Chapter,
-    reader: ReaderLoader,
+    model: ReaderViewModel,
     address: ReaderAddress,
     onOpen: OpenChapterAt,
-    onOverlay: (ReaderOverlay) -> Unit,
+    beside: BesidePage,
+    windows: ReaderWindows,
 ): ReaderActions {
     val navigator = LocalAppNavigator.current
     val browser = LocalUriHandler.current
@@ -239,15 +272,19 @@ private fun readerActions(
     val slug = address.storySlug
     return ReaderActions(
         openChapter = { code -> onOpen(slug, code) },
-        openText = { onOverlay(ReaderOverlay.TEXT) },
-        openLanguages = { onOverlay(ReaderOverlay.LANGUAGES) },
+        openText = { windows.show(ReaderOverlay.TEXT) },
+        openLanguages = { windows.show(ReaderOverlay.LANGUAGES) },
         openStory = { navigator.open(AppRoute.Story(slug)) },
-        share = { share("${GhemotocBrand.siteUrl}/s/$slug/${address.chapterCode}") },
+        share = { share(address.onTheWebsite) },
         // Without an account, the website's form takes the report (DSA art. 16: anyone can report).
         report = {
-            if (content.isMember) onOverlay(ReaderOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")
+            if (content.isMember) windows.show(ReaderOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")
         },
-        like = reader::like,
+        like = model.reader::like,
+        comments = model.comments,
+        openComments = beside.openComments ?: { navigator.open(AppRoute.ChapterComments(slug, address.chapterCode)) },
+        notes = beside.notes.actions,
+        passages = passageActions(content, model, beside.notes.actions, windows.quote),
     )
 }
 

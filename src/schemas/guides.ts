@@ -12,6 +12,12 @@
  * (CLAUDE.md rule 4).
  */
 import { z } from 'zod';
+import {
+  guideChallengeParts,
+  guideExampleParts,
+  guideTopPictureParts,
+  readGuideBlocks,
+} from './guideBlocks';
 import { pageSearchSchema } from './websiteContent';
 
 /** The guide kinds of website content (GUIDES-1), stored beside the other CMS kinds. */
@@ -25,31 +31,32 @@ export { guidesHomeAreaKey } from '../lib/guideOrder';
 export const guideLevels = ['first_steps', 'going_further'] as const;
 export type GuideLevel = (typeof guideLevels)[number];
 
-/** A guide's limits, the same as cms_guide_problems() and its helpers in the database. */
+/**
+ * A guide's limits, the same as cms_guide_problems() and its helpers in the database. Only the title
+ * and the card line have a longest length, because cards, link pictures and search results cut them;
+ * no other text of a guide has one (Robert, 28 Dec 2026; S1-E11-125).
+ */
 export const guideLimits = {
   title: 80,
   summary: 140,
-  subtitle: 200,
-  intro: 1500,
-  stepHeading: 120,
-  stepBody: 2000,
-  steps: 10,
-  exampleTitle: 120,
-  exampleAuthor: 80,
-  exampleText: 600,
-  tryItTitle: 80,
-  tryItText: 800,
   related: 3,
-  minutes: 30,
-  tryItMinutes: 60,
+  minutes: 99,
+  tryItMinutes: 99,
 } as const;
 
 /** A guide area's and a guide author's limits (cms_guide_kind_problems()). */
 export const guideAreaLimits = { title: 60, summary: 200 } as const;
 export const guideAuthorLimits = { name: 60, role: 80, bio: 400 } as const;
 
-/** One numbered step: a heading in bold and a short body in the safe Markdown subset. */
-const guideStepSchema = z.object({ heading: z.string(), body: z.string() });
+/**
+ * One numbered step: a heading in bold, a body in the safe Markdown subset and its visual blocks. The
+ * body makes sense on its own, because the apps show no blocks (S1-E11-125).
+ */
+const guideStepSchema = z.object({
+  heading: z.string(),
+  body: z.string(),
+  blocks: z.unknown().transform(readGuideBlocks).optional(),
+});
 export type GuideStep = z.infer<typeof guideStepSchema>;
 
 /**
@@ -62,14 +69,19 @@ const guideExampleSchema = z.object({
   text: z.string(),
   /** One of our own addresses, such as "/s/the-metamorphosis"; empty for none. */
   link: z.string().default(''),
+  ...guideExampleParts,
 });
 export type GuideExample = z.infer<typeof guideExampleSchema>;
 
-/** "Try it": a short exercise with how long it takes (board A13). */
+/**
+ * "Try it": an exercise with how long it takes (board A13), and since S1-E11-125 the parts of a
+ * challenge. The apps can't read a guide without `text`, so it always says what to write.
+ */
 const guideTryItSchema = z.object({
   title: z.string(),
   text: z.string(),
   minutes: z.coerce.number().int(),
+  ...guideChallengeParts,
 });
 export type GuideTryIt = z.infer<typeof guideTryItSchema>;
 
@@ -108,10 +120,30 @@ export const guideContentSchema = z.object({
   picks: z.array(z.enum(guidePickPlaces)).default([]),
   /** The day staff check it again (GUIDES-4 "Due for review"); never shown to visitors. */
   reviewBy: z.string().optional(),
+  /** The picture beside the title, with its description and caption (S1-E11-125). */
+  ...guideTopPictureParts,
   /** The search and share fields (S1-E11-37). */
   search: pageSearchSchema.optional(),
 });
 export type GuideContent = z.infer<typeof guideContentSchema>;
+
+/**
+ * A guide's card: the fields guide_cards() returns for every live guide (S1-E5-42). The lists, the
+ * cards and the guides' order need no more, so the steps and the exercise stay in the database
+ * until a reader opens the guide.
+ */
+export const guideCardSchema = guideContentSchema.pick({
+  title: true,
+  summary: true,
+  area: true,
+  level: true,
+  order: true,
+  minutes: true,
+  picks: true,
+  related: true,
+  author: true,
+});
+export type GuideCardContent = z.infer<typeof guideCardSchema>;
 
 /**
  * The line icons an area card can show (NEWLOOK-4d, board A11); drawn by GuideAreaIcon. Staff pick
@@ -139,14 +171,3 @@ export const guideAuthorContentSchema = z.object({
   bio: z.string(),
 });
 export type GuideAuthorContent = z.infer<typeof guideAuthorContentSchema>;
-
-/** One live guide as published_guides() returns it, parsed. */
-export interface PublishedGuide {
-  /** The guide's address, such as "how-to-start-a-story". */
-  key: string;
-  /** The language shown: the wanted one, or English while a translation is missing. */
-  languageCode: string;
-  content: GuideContent;
-  /** The day the version shown went live ("updated 28 November 2026"). */
-  updatedOn: string;
-}

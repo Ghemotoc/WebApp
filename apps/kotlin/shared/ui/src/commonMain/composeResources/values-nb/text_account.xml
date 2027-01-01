@@ -235,7 +235,7 @@
     <string name="account__onboarding__name__languageHint">Menyer og knapper, på alle enheter. Du kan endre det her eller i språkmenyen.</string>
     <string name="account__onboarding__name__regionLabel">Fylke (valgfritt)</string>
     <string name="account__onboarding__name__regionNone">Jeg vil helst ikke si det</string>
-    <string name="account__onboarding__name__regionHint">Valgfritt. Brukes bare til hylla «Populært i nærheten». Spores aldri.</string>
+    <string name="account__onboarding__name__regionHint">Brukes bare til hylla «Populært i nærheten». Spores aldri.</string>
     <string name="account__onboarding__name__headingLanguage">Språk</string>
     <string name="account__onboarding__likes__heading">Hva liker du?</string>
     <string name="account__onboarding__likes__intro">Velg så mange du vil. De fyller «Valgt for deg» på Les. Du kan endre dem i Innstillinger.</string>
@@ -259,7 +259,7 @@
     <string name="account__onboarding__safety__messagesHeading">Hvem kan sende deg meldinger</string>
     <string name="account__onboarding__safety__messagesUnder16">Voksne kan aldri sende meldinger til noen under 16 år.</string>
     <string name="account__onboarding__safety__messagesSwitch">La voksne sende meg meldinger</string>
-    <string name="account__onboarding__safety__messagesTeenBody">Er du 16 eller 17 år, er meldinger fra voksne av til du slår dem på i Innstillinger.</string>
+    <string name="account__onboarding__safety__messagesTeenBody">Av til du slår det på. Du kan slå det av igjen i Innstillinger.</string>
     <string name="account__onboarding__safety__guidelinesHeading">Retningslinjer for fellesskapet, kort fortalt</string>
     <string name="account__onboarding__safety__guidelineKind">Vær snill. Ingen mobbing, trusler eller hat.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Publiser bare det du har laget selv. Du står ansvarlig for det.</string>

@@ -403,6 +403,12 @@
       "secondStandIn": "celălalt personaj",
       "open": "Adaugă o relație"
     },
+    "change": {
+      "open": "Schimbă",
+      "heading": "Schimbă o relație",
+      "save": "Salvează",
+      "changedUndo": "Legătura a fost schimbată."
+    },
     "list": {
       "heading": "Relații",
       "sheetHeading": "Relații",

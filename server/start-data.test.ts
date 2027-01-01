@@ -88,6 +88,12 @@ describe('the answers the server sends along', () => {
       '{"page_slug":"about"}',
     );
     expect(data?.visitors[landing]).toEqual(['</script>']);
+    // About us ends with its live numbers, so they come with the page too (S1-E5-15).
+    const numbers = startRequestKey(
+      'https://database.example/rest/v1/rpc/about_page_numbers',
+      '{}',
+    );
+    expect(data?.visitors[numbers]).toEqual(['</script>']);
     expect(data?.country?.country).toBe('RO');
     for (const [, options] of database.mock.calls) {
       const headers = new Headers(options?.headers);
@@ -219,6 +225,9 @@ describe('the answers the server sends along', () => {
         new Request(`https://site.example${path}`, { headers: { 'Accept-Language': accepted } }),
       );
     expect(languageOf('/ro/help', 'en-GB')).toBe('ro');
+    // A page with one address takes the language the server kept in the query (S1-E18-44).
+    expect(languageOf('/classics?lang=sv&open-in=sv', 'en-GB')).toBe('sv');
+    expect(languageOf('/classics?lang=sv', 'en-GB')).toBe('en');
     expect(languageOf('/help', 'ro-RO,ro;q=0.9,en;q=0.8')).toBe('ro');
     expect(languageOf('/help', 'fr-FR,en;q=0.8')).toBe('fr');
     expect(languageOf('/', 'no, en;q=0.8')).toBe('nb');

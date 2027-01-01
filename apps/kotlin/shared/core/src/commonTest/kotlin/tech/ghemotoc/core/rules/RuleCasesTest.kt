@@ -320,4 +320,24 @@ class RuleCasesTest {
         for (tag in tags("rightToLeft")) assertTrue(isRightToLeft(tag), tag)
         for (tag in tags("leftToRight")) assertFalse(isRightToLeft(tag), tag)
     }
+
+    // Translations ------------------------------------------------------------
+
+    @Test
+    fun aTranslationLinesUpWithItsOriginalLikeOnTheWebsite() {
+        val cases = casesOf(RuleCases.TRANSLATION_PARAGRAPHS)
+        fun words(case: JsonObject, name: String) = case.getValue(name).jsonArray.map { it.jsonPrimitive.content }
+        for (case in listOf(cases, "split")) {
+            assertEquals(words(case, "expected"), splitParagraphs(text(case, "body")), "split $case")
+        }
+        for (case in listOf(cases, "fields")) {
+            assertEquals(words(case, "expected"), translationFields(words(case, "originals"), text(case, "draft")), "fields $case")
+        }
+        for (case in listOf(cases, "compose")) {
+            assertEquals(text(case, "expected"), composeTranslation(words(case, "originals"), words(case, "fields")), "compose $case")
+        }
+        for (case in listOf(cases, "count")) {
+            assertEquals(case.getValue("expected").jsonPrimitive.int, translatedCount(words(case, "fields")), "count $case")
+        }
+    }
 }

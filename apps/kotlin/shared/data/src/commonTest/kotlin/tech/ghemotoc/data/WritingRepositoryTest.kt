@@ -4,13 +4,13 @@
  */
 package tech.ghemotoc.data
 
-import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.ListSerializer
 
 /** Answers every table read with the same rows. */
 private class OneTable(private val rows: String) : TableReads {
@@ -89,6 +89,7 @@ class WriteAccessTest {
         "my_waitlist" to """{"on_list":false,"waiting":false}""",
         "my_age_check" to """{"needs_check":false}""",
         "my_parental_consent" to """{"needs_consent":false}""",
+        "my_legal_documents_to_accept" to "[]",
     )
 
     private suspend fun reason(vararg changed: Pair<String, String>, handle: String = "\"lia\"") =
@@ -108,6 +109,13 @@ class WriteAccessTest {
             WritingOff.Suspended("2027-01-01T00:00:00Z"),
             reason("my_sanctions" to """[{"kind":"suspension","ends_at":"2027-01-01T00:00:00Z"}]"""),
         )
+    }
+
+    @Test
+    fun newTermsAreAskedAfterEveryOtherStep() = runTest {
+        val terms = "my_legal_documents_to_accept" to """[{"document_slug":"terms","version_label":"1.7","change_summary":"New wording."}]"""
+        assertEquals(WritingOff.TermsToAccept(listOf(LegalUpdate("terms", "1.7", "New wording."))), reason(terms))
+        assertEquals(WritingOff.AgeCheckNeeded, reason(terms, "my_age_check" to """{"needs_check":true}"""))
     }
 
     @Test

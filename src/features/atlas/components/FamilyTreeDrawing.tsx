@@ -5,12 +5,12 @@
  * - Cards are 200 × 58: the name, and under it "b. 1948 · ex-miner" (useCardMeta). Each card is a
  *   real link to the character's sheet. The tree's chosen character ("Whose tree") has a 2 px ring
  *   in the thread colour.
- * - The tree sits in a tinted box (32 px above and below, 16 px at the sides). On a tablet or
- *   phone it scrolls sideways inside that box and opens scrolled to the chosen character, with
+ * - The tree sits in a tinted box (32 px above and below, 16 px at the sides). While it is
+ *   wider than that box it scrolls sideways inside it, with Previous and Next above it, and opens scrolled to the chosen character, with
  *   the line "Swipe sideways to see the whole tree." shown once: while the tree is wider than its
  *   box, on the first visit that needs it (story 6.7: "On narrow screens a swipe hint shows once").
  * Who uses it: FamilyTreeView. What it calls: lib/familyTreeLayout.ts, useCardMeta,
- * FamilyTreeLines and MaybeLink.
+ * WideDrawing, FamilyTreeLines and MaybeLink.
  */
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
@@ -23,6 +23,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { TreeLines } from './FamilyTreeLines';
 import { MaybeLink } from './MaybeLink';
+import { WideDrawing } from './WideDrawing';
 
 /** What the drawing needs. */
 export interface FamilyTreeDrawingProps {
@@ -43,7 +44,7 @@ function TreeCards({
   words,
   rootId,
 }: Omit<FamilyTreeDrawingProps, 'tree'> & { layout: TreeLayout }) {
-  const metaOf = useCardMeta(false);
+  const metaOf = useCardMeta();
   /** The line under a card's name, or nothing for a character no longer in the cast. */
   const lineOf = (characterId: string) => {
     const character = cast.characters.find((candidate) => candidate.id === characterId);
@@ -150,19 +151,19 @@ export function FamilyTreeDrawing({ tree, rootId, ...cardProps }: FamilyTreeDraw
   const showsSwipe = useSwipeOnce(isWider);
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <div
-        ref={regionRef}
-        role="region"
-        aria-label={t('connections.tree.region')}
-        tabIndex={0}
-        className="max-w-full overflow-x-auto rounded-card bg-surface-solid py-4"
-        data-testid="atlas-family-tree"
+      <WideDrawing
+        regionRef={regionRef}
+        label={t('connections.tree.region')}
+        name={t('connections.tree.heading')}
+        drawingWidth={layout.width}
+        className="py-4"
+        testId="atlas-family-tree"
       >
         <div className="relative mx-auto" style={{ width: layout.width, height: layout.height }}>
           <TreeLines layout={layout} />
           <TreeCards {...cardProps} layout={layout} rootId={rootId} />
         </div>
-      </div>
+      </WideDrawing>
       {showsSwipe && <p className="m-0 type-meta text-ink-muted">{t('connections.tree.swipe')}</p>}
     </div>
   );

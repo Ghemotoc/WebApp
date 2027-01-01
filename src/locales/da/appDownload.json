@@ -1,0 +1,29 @@
+{
+  "ready": "{{fileName}} er klar",
+  "readyHint": "Åbn den i en app, eller gem den på denne enhed.",
+  "open": "Åbn",
+  "save": "Gem",
+  "saveOrOpen": "Gem eller åbn",
+  "noConnection": "Ingen forbindelse",
+  "checkConnection": "Tjek forbindelsen, og prøv igen.",
+  "chapterSearch": "Nummer eller navn",
+  "noMatch": "Intet passer til »{{text}}«.",
+  "notSaved": "Filen kunne ikke gemmes. Prøv igen.",
+  "noApp": "Ingen app på denne enhed åbner filen.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "Hele kontoen i én ZIP-fil. Fortællingerne kommer som Word og PDF.",
+    "ask": "Bed om en kopi",
+    "hint": "Klar om få minutter",
+    "making": "Kopien bliver lavet. Hold siden åben, til den er klar.",
+    "ready": "Kopien er klar. Den ligger her i syv dage.",
+    "earlier": "Tidligere kopier",
+    "expired": "Udløbet",
+    "until": "Til {{date}}",
+    "tooMany": "Det er tre kopier på en time. Prøv igen senere."
+  }
+}

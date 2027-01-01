@@ -191,8 +191,8 @@ private fun coverPage(book: EpubPackage): String = xhtmlPage(
     languageCode = book.languageCode,
 )
 
-/** EPUB's date format: UTC, without fractions of a second. */
-private fun wholeSeconds(isoDateTime: String): String =
+/** The date format of files: UTC, without fractions of a second. */
+internal fun wholeSeconds(isoDateTime: String): String =
     Instant.fromEpochSeconds(Instant.parse(isoDateTime).epochSeconds).toString()
 
 /**

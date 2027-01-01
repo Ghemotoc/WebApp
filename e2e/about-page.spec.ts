@@ -14,7 +14,10 @@
  * - with less motion asked for, nothing opens on its own;
  * - every word on the three value photos is white, the photo credits too (axe can't measure words
  *   on a picture);
- * - "Questions or ideas?" has its button at the right edge from 600 px and under the words below.
+ * - "Questions or ideas?" has its button at the right edge from 600 px and under the words below;
+ * - a number at 0 has no card, and the other cards fill their rows (S1-E5-47);
+ * - the live numbers close the page, fit at every width with long country names, by day and at
+ *   night, pass axe, and are left out when they can't be read (S1-E5-15).
  * The page passing axe at every width is in footer-pages.spec.ts.
  * Test data: the page the migrations seed; the wall's stories are answered by the test, because
  * the seed has no published story. Nothing is written.
@@ -23,7 +26,7 @@ import { type Locator, type Page } from '@playwright/test';
 
 import { THEME_STORAGE_KEY } from '../src/lib/theme';
 
-import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { checkScreen, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { expect, test } from './support/test';
 
 /** How many stories the test's wall has: two in each of its three columns. */
@@ -260,4 +263,107 @@ test.describe('the About us contact box', () => {
       expect(Math.abs(buttonMiddle - (boxPlace.y + boxPlace.height / 2))).toBeLessThanOrEqual(2);
     });
   }
+});
+
+/** The live numbers as about_page_numbers() answers them, with two long country names. */
+const liveNumbers = {
+  members: 1312,
+  countries: [
+    { country: 'US', members: 640 },
+    { country: 'DO', members: 210 },
+    { country: 'GB', members: 85 },
+    { country: 'RO', members: 40 },
+    { country: 'SE', members: 5 },
+  ],
+  member_works: 12040,
+  languages: 131,
+  classic_authors: 9700,
+  classic_works: 24150,
+};
+
+test.describe('the About us numbers', () => {
+  /** The section with the live numbers. */
+  const numbersOf = (page: Page): Locator => page.getByRole('region', { name: /in numbers$/ });
+
+  for (const width of [320, 390, 768, 1440]) {
+    for (const theme of ['light', 'night'] as const) {
+      test(`they close the page and fit at ${width} px, ${theme}`, async ({ page }) => {
+        await page.route('**/rest/v1/rpc/about_page_numbers*', (route) =>
+          route.fulfill({ json: liveNumbers }),
+        );
+        await checkScreen(page, { address: '/c/about', width, theme, language: 'en' }, async () => {
+          await numbersOf(page).scrollIntoViewIfNeeded();
+        });
+        // The section stands after "Questions or ideas?", the last block that staff write.
+        const contact = page.getByRole('heading', { name: 'Questions or ideas?' });
+        const [contactPlace, numbersPlace] = await Promise.all([
+          contact.boundingBox(),
+          numbersOf(page).boundingBox(),
+        ]);
+        expect(numbersPlace?.y ?? 0).toBeGreaterThan(contactPlace?.y ?? Infinity);
+        // No number, name or label is wider than its place.
+        const tooWide = await numbersOf(page)
+          .locator('li, b, h3, span:not(.sr-only)')
+          .evaluateAll((parts) =>
+            parts
+              .filter((part) => part.scrollWidth > part.clientWidth + 1 && part.clientWidth > 0)
+              .map((part) => part.textContent),
+          );
+        expect(tooWide).toEqual([]);
+      });
+    }
+  }
+
+  /** Numbers of which some are 0, with the cards that stay. */
+  const partlyEmpty = [
+    { zeros: { countries: [], member_works: 0 }, cardCount: 4 },
+    {
+      zeros: { countries: [], member_works: 0, languages: 0, classic_authors: 0 },
+      cardCount: 2,
+    },
+    {
+      zeros: { members: 0, countries: [], member_works: 0, languages: 0, classic_authors: 0 },
+      cardCount: 1,
+    },
+  ];
+  const casesByWidth = [320, 768, 1440].flatMap((width) =>
+    partlyEmpty.map((numbers) => ({ width, ...numbers })),
+  );
+  for (const { width, zeros, cardCount } of casesByWidth) {
+    test(`a 0 has no card and ${cardCount} cards leave no hole at ${width} px (S1-E5-47)`, async ({
+      page,
+    }) => {
+      await page.route('**/rest/v1/rpc/about_page_numbers*', (route) =>
+        route.fulfill({ json: { ...liveNumbers, ...zeros } }),
+      );
+      await page.setViewportSize({ width, height: 900 });
+      await openAbout(page);
+      const cards = numbersOf(page).locator('ul > li');
+      await expect(cards).toHaveCount(cardCount);
+      await expect(numbersOf(page).getByText('works by members')).toHaveCount(0);
+      // The last card of every row ends at the right edge of the list.
+      const rights = await cards.evaluateAll((items) => {
+        const rows = new Map<number, number>();
+        for (const item of items) {
+          const place = item.getBoundingClientRect();
+          rows.set(
+            Math.round(place.top),
+            Math.max(rows.get(Math.round(place.top)) ?? 0, place.right),
+          );
+        }
+        const edge = items[0]?.parentElement?.getBoundingClientRect().right ?? 0;
+        return [...rows.values()].map((right) => Math.round(edge - right));
+      });
+      expect(rights.every((room) => room === 0)).toBe(true);
+    });
+  }
+
+  test('they are left out when they can’t be read', async ({ page }) => {
+    await page.route('**/rest/v1/rpc/about_page_numbers*', (route) =>
+      route.fulfill({ status: 500, json: { message: 'No connection' } }),
+    );
+    await openAbout(page);
+    await expect(page.getByRole('heading', { name: 'Questions or ideas?' })).toBeVisible();
+    await expect(numbersOf(page)).toHaveCount(0);
+  });
 });

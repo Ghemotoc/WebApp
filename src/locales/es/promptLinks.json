@@ -1,0 +1,12 @@
+{
+  "writingPrompts": "Ideas para escribir",
+  "writersHub": "Rincón de escritura",
+  "whereToPost": "Dónde publicar",
+  "noIdea": "¿Aún no tienes ideas?",
+  "pickPrompt": "Elige una idea para escribir.",
+  "forVisitors": {
+    "hub": "Concursos, guías y herramientas de escritura para miembros.",
+    "contests": "Aquí los miembros ven los concursos abiertos.",
+    "path": "Aquí los miembros pueden seguir los siete días."
+  }
+}

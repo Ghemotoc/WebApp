@@ -33,12 +33,14 @@
   }
 
   // Step 1: the language the app will start in, by the rule in src/lib/language-preference.ts:
-  // the address ("/ro/help", "/sv"), else the choice kept in this browser, else the browser's own
+  // the address ("/ro/help", "/sv", "/class?open-in=ro"), else the choice kept in this browser, else the browser's own
   // language when the site knows it, else English (S1-E18-27; Norwegian goes by three codes).
   function startingLanguage(path) {
     // English is never in front of an address: it lives at the plain one.
     const named = path.split('/')[1];
     if (named !== 'en' && list.languages.includes(named)) return named;
+    const kept = new URLSearchParams(window.location.search).get('open-in');
+    if (list.languages.includes(kept)) return kept;
     const chosen = storedValue('interface-language');
     if (list.languages.includes(chosen)) return chosen;
     const first = (navigator.languages || [])

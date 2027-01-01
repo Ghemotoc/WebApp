@@ -17,9 +17,11 @@ import kotlinx.serialization.json.JsonPrimitive
 import tech.ghemotoc.core.database.AddSeriesStoryRpc
 import tech.ghemotoc.core.database.ApplySeriesJoinRpc
 import tech.ghemotoc.core.database.CreateSeriesRpc
+import tech.ghemotoc.core.database.DeleteSeriesRpc
 import tech.ghemotoc.core.database.MoveSeriesBookRpc
 import tech.ghemotoc.core.database.MySeriesRpc
 import tech.ghemotoc.core.database.RemoveSeriesStoryRpc
+import tech.ghemotoc.core.database.RenameSeriesRpc
 import tech.ghemotoc.core.database.SeriesJoinChoicesRpc
 
 /** Which way a book moves, as move_series_book() names it. */
@@ -56,6 +58,14 @@ class SeriesRepository(private val calls: DatabaseCalls, private val tables: Tab
     /** Makes a series of [storyIds], in that order; its address. */
     suspend fun make(name: String, storyIds: List<String>): DataResult<String> =
         calls.call(CreateSeriesRpc.NAME, CreateSeriesRpc.Args(name, storyIds), CreateSeriesRpc.Args.serializer(), CreateSeriesRpc.result)
+
+    /** Gives the series another name; its address stays. */
+    suspend fun rename(seriesSlug: String, name: String): DataResult<Unit> =
+        calls.call(RenameSeriesRpc.NAME, RenameSeriesRpc.Args(name, seriesSlug), RenameSeriesRpc.Args.serializer(), RenameSeriesRpc.result)
+
+    /** Deletes the series; its books stay as separate stories, each with its own Atlas (S1-E16-41). */
+    suspend fun delete(seriesSlug: String): DataResult<Unit> =
+        calls.call(DeleteSeriesRpc.NAME, DeleteSeriesRpc.Args(seriesSlug), DeleteSeriesRpc.Args.serializer(), DeleteSeriesRpc.result)
 
     /** Adds a book at the end. */
     suspend fun addBook(seriesSlug: String, storyId: String): DataResult<Unit> =

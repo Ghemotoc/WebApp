@@ -49,4 +49,9 @@ internal class RecentAnswers<T : Any>(private val keepFor: Duration, private val
         }
         return answer
     }
+
+    /** Drops the answer for [key], because it has changed. */
+    suspend fun forget(key: String) {
+        lock.withLock { kept.remove(key) }
+    }
 }

@@ -28,9 +28,6 @@ import kotlin.time.Instant
 private const val STANDING_COLUMNS =
     "status,layout,scheduled_for,last_published_at,unpublished_at,deleted_at,stories!inner(visibility)"
 
-/** The layouts made of fields: only the website can check that they are complete (COOK-2a, 3a). */
-private val layoutsWithFields = setOf("recipe", "how_to")
-
 /**
  * What a writer needs to know before a chapter goes out.
  *
@@ -38,7 +35,6 @@ private val layoutsWithFields = setOf("recipe", "how_to")
  * @property scheduledFor when it goes out; null unless it is scheduled.
  * @property lastPublishedAt when it last went out; null when it never did.
  * @property isStoryPrivate only the writer can open the story, so publishing shows it to nobody.
- * @property isMadeOfFields a recipe or a how-to guide, which goes out from the website.
  * @property last the last-chapter mark, or null when it couldn't be read.
  * @property followersToTell how many people hear when it goes out, or null when not counted.
  */
@@ -47,7 +43,6 @@ data class ChapterStanding(
     val scheduledFor: Instant?,
     val lastPublishedAt: Instant?,
     val isStoryPrivate: Boolean,
-    val isMadeOfFields: Boolean,
     val last: LastChapterMark?,
     val followersToTell: Int?,
 )
@@ -112,7 +107,6 @@ private data class StandingRow(
         scheduledFor = scheduledFor?.let(Instant::parseOrNull),
         lastPublishedAt = lastPublishedAt?.let(Instant::parseOrNull),
         isStoryPrivate = stories.visibility == "private",
-        isMadeOfFields = layout in layoutsWithFields,
         last = last,
         followersToTell = followersToTell,
     )

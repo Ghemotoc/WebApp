@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">octombrie</string>
     <string name="appSignIn__months__november">noiembrie</string>
     <string name="appSignIn__months__december">decembrie</string>
+    <string name="appSignIn__firstChoices__likesIntro">Alege oricâte. Umplu raftul „Alese pentru tine” din Răsfoiește. Le schimbi din Setări.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Alege limba și ce vrei să citești și să scrii. Un minut, orice pas e opțional.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">Alegerile din spatele raftului „Alese pentru tine” din Răsfoiește. Doar tu le vezi.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Mergi la Răsfoiește</string>
 </resources>

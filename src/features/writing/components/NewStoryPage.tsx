@@ -11,6 +11,7 @@
  * main button creates the story, and when a mistake is found it names the steps to finish and
  * opens the first of them. The preview sits beside the steps from 1200 px and after them below
  * that (NewStoryPreview).
+ * Without an idea, NoIdeaYet leads to the writing prompts (S1-E21-01).
  * Coming from the hub's "Write from this prompt" (?prompt=<ID>, GAPS-12c), PromptNote shows the
  * prompt under the header and the new story remembers it. Coming from a writing guide's "Start a
  * draft" (?guide=<address>, GUIDES-2), GuideExerciseNote shows the guide's exercise there. Coming
@@ -37,6 +38,7 @@ import { displayName } from '@/features/account/lib/nameRules';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { GuideExerciseNote } from '@/features/guides/components/GuideExerciseNote';
 import { PromptNote } from '@/features/hub/components/PromptNote';
+import { WritingLanguageContext } from '@/lib/writing-language';
 
 import { useNewStoryForm } from '../hooks/useNewStoryForm';
 import { newStoryStepFields, stepOfField, useNewStorySteps } from '../hooks/useNewStorySteps';
@@ -46,6 +48,7 @@ import { useWizardArrival } from '../hooks/useWizardArrival';
 import { NewStoryFormFoot } from './NewStoryFormFoot';
 import { NewStoryPreview } from './NewStoryPreview';
 import { NewStoryStepBar } from './NewStoryStepBar';
+import { NoIdeaYet } from './NoIdeaYet';
 import { WritingBreadcrumb } from './WritingBreadcrumb';
 
 /**
@@ -63,6 +66,8 @@ function NewStoryHeader() {
       />
       <h1 className="m-0 type-display text-ink-heading">{t('newStory.heading')}</h1>
       <p className="m-0 type-lead text-ink">{t('newStory.intro')}</p>
+      {/* The way to the prompts, for a writer who starts without an idea (S1-E21-01). */}
+      <NoIdeaYet />
       {/* The writing prompt, when the writer came from the hub's "Write from this prompt". */}
       <PromptNote />
       {/* A guide's exercise, when the writer came from its "Start a draft" (GUIDES-2). */}
@@ -156,7 +161,10 @@ export function NewStoryPage() {
               else next();
             }}
           >
-            <div key={steps[wizard.openIndex]?.key}>{steps[wizard.openIndex]?.content}</div>
+            {/* The boxes carry the story's language as soon as it is chosen (S1-E3-29). */}
+            <WritingLanguageContext value={form.answers.languageCode}>
+              <div key={steps[wizard.openIndex]?.key}>{steps[wizard.openIndex]?.content}</div>
+            </WritingLanguageContext>
             <NewStoryFormFoot
               isFirstStep={wizard.openIndex === 0}
               isLastStep={isLastStep}

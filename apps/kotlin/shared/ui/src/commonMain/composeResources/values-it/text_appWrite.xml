@@ -60,4 +60,40 @@
     <string name="appWrite__row__moveLater">Sposta dopo</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Nascosto subito ai lettori. Eliminato definitivamente dopo 30 giorni. Fino ad allora puoi ripristinarlo su %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">I capitoli senza traduzione si aprono nella lingua originale.</string>
+    <string name="appWrite__languages__emptyParagraphs">I paragrafi vuoti mostrano l’originale.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Traduzione del paragrafo %1$s di %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Togliere questa lingua (%1$s)?</string>
+    <string name="appWrite__languages__restoreWithin">Puoi ripristinarla entro 30 giorni da Eliminati di recente, in Scrivi.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s di %2$s capitolo</item>
+        <item quantity="few">%1$s di %2$s capitoli</item>
+        <item quantity="many">%1$s di %2$s capitoli</item>
+        <item quantity="other">%1$s di %2$s capitoli</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s di %2$s paragrafo</item>
+        <item quantity="few">%1$s di %2$s paragrafi</item>
+        <item quantity="many">%1$s di %2$s paragrafi</item>
+        <item quantity="other">%1$s di %2$s paragrafi</item>
+    </plurals>
+    <string name="appWrite__restore">Ripristina</string>
+    <string name="appWrite__format__stanza">Strofa</string>
+    <string name="appWrite__format__footnoteHint">Fino a 600 caratteri. Appare alla fine del capitolo.</string>
+    <string name="appWrite__picture__people">Qualsiasi immagine, ma non di una persona reale.</string>
+    <string name="appWrite__picture__offline">Nessuna connessione. L’immagine e il testo alternativo restano qui.</string>
+    <string name="appWrite__layoutHint__prose">Paragrafi, come in una storia.</string>
+    <string name="appWrite__layoutHint__play">Atti e scene, nomi dei personaggi, battute e didascalie.</string>
+    <string name="appWrite__layoutHint__poem">Invio per un nuovo verso, due volte per una nuova strofa. Gli spazi iniziali restano come li scrivi.</string>
+    <string name="appWrite__layoutHint__recipe">Porzioni, tempi, ingredienti e passaggi, ognuno nel suo riquadro. Chi legge può adattare le quantità.</string>
+    <string name="appWrite__layoutHint__how_to">Materiali, attrezzi, note di sicurezza e passaggi.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergeni e dieta</string>
+    <string name="appWrite__fields__addAnother">Aggiungi un altro</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Scrivi un numero, per esempio 2, 1,5 o 1 1/2.</string>
 </resources>

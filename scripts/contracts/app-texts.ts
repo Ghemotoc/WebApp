@@ -42,6 +42,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
   'authorPages',
   'canva',
+  // The relationship map's own words on the website; the apps draw their map another way (S1-E17-39).
+  'castMap',
   'design',
   'email',
   'footerPages',
@@ -51,6 +53,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'pageNumbers',
   // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).
   'promptBox',
+  // The ways to the prompts and the Writers' hub in the website's menus and pages (S1-E21-01).
+  'promptLinks',
   'searchPages',
   'seo',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
@@ -69,6 +73,7 @@ export const appFiles: readonly string[] = [
   'ageProof',
   'appAtlas',
   'appClasses',
+  'appDownload',
   'appForums',
   'appGuides',
   'appHelp',
@@ -76,6 +81,7 @@ export const appFiles: readonly string[] = [
   'appInbox',
   'appLibrary',
   'appLinks',
+  'appOwnStory',
   'appProfile',
   'appReader',
   'appReporting',
@@ -83,6 +89,7 @@ export const appFiles: readonly string[] = [
   'appSettings',
   'appSignIn',
   'appStates',
+  'appStats',
   'appStory',
   'appWrite',
   'appearance',
@@ -163,6 +170,14 @@ export const iosShellKeys: readonly string[] = [
 ];
 
 /**
+ * The sentences iOS itself shows when it asks the reader for something, by their Info.plist key
+ * (S1-E16-39). Info.plist holds the English one too, because iOS stops an app without it.
+ */
+export const iosPermissionKeys: Readonly<Record<string, string>> = {
+  NSPhotoLibraryAddUsageDescription: 'appReader:quote.photos',
+};
+
+/**
  * Texts every app can show in each language, whatever its own language is (S1-E16-25): a
  * certificate prints in Romanian or English, as the member picks. Each is a file name and key
  * path; both languages go into both text files, as `eachLanguage__<language>__<file>__<key>`.
@@ -179,6 +194,9 @@ const eachLanguageFile = 'eachLanguage';
 
 /** Where the iPhone shell's string catalog goes. */
 export const iosStringCatalog = 'apps/kotlin/iosApp/iosApp/Localizable.xcstrings';
+
+/** Where the sentences iOS shows for {@link iosPermissionKeys} go; Apple fixes the file's name. */
+export const iosPermissionCatalog = 'apps/kotlin/iosApp/iosApp/InfoPlist.xcstrings';
 
 /** A translation file: text, lists of text, or nested groups of them. */
 export type TranslationNode = string | string[] | { [key: string]: TranslationNode };
@@ -518,7 +536,9 @@ export function buildAppTextFiles(root: string): Map<string, string> {
       stringsFile(`${localesFolder}/*`, eachLanguageTexts(root, appLanguages)),
     );
   }
-  files.set(iosStringCatalog, iosStringCatalogFile(root, appLanguages));
+  const shellTexts = Object.fromEntries(iosShellKeys.map((key) => [key, key]));
+  files.set(iosStringCatalog, iosStringCatalogFile(root, appLanguages, shellTexts));
+  files.set(iosPermissionCatalog, iosStringCatalogFile(root, appLanguages, iosPermissionKeys));
   return files;
 }
 
@@ -546,23 +566,28 @@ export function lookUpText(root: string, language: string, key: string): string 
 }
 
 /**
- * Builds the iPhone shell's string catalog (Localizable.xcstrings) from the shell keys.
+ * Builds one of the iPhone app's string catalogs.
  * English is the source language, so iOS falls back to it, like the Compose texts.
  *
  * @param root the repository root.
  * @param languages the languages the apps have.
+ * @param texts the name iOS looks each text up by, and the text's own i18next name.
  * @returns the catalog's contents.
  */
-export function iosStringCatalogFile(root: string, languages: readonly string[]): string {
+export function iosStringCatalogFile(
+  root: string,
+  languages: readonly string[],
+  texts: Readonly<Record<string, string>>,
+): string {
   const strings: Record<string, unknown> = {};
-  for (const key of iosShellKeys) {
+  for (const [name, key] of Object.entries(texts)) {
     const localizations: Record<string, unknown> = {};
     for (const language of [...languages].sort()) {
       localizations[language] = {
         stringUnit: { state: 'translated', value: lookUpText(root, language, key) },
       };
     }
-    strings[key] = { extractionState: 'manual', localizations };
+    strings[name] = { extractionState: 'manual', localizations };
   }
   return `${JSON.stringify({ sourceLanguage: defaultLanguage, strings, version: '1.0' }, null, 2)}\n`;
 }

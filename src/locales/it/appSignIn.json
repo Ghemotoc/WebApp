@@ -49,5 +49,11 @@
     "october": "ottobre",
     "november": "novembre",
     "december": "dicembre"
+  },
+  "firstChoices": {
+    "likesIntro": "Scegli gli argomenti che vuoi. Riempiono “Scelte per te” in Sfoglia. Puoi cambiarli nelle Impostazioni.",
+    "noticeBody": "Scegli una lingua e che cosa leggere e scrivere. Un minuto, ogni passaggio è facoltativo.",
+    "settingsIntro": "Le scelte dietro “Scelte per te” in Sfoglia. Le vedi solo tu.",
+    "goToBrowse": "Vai a Sfoglia"
   }
 }

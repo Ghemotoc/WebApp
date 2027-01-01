@@ -56,11 +56,11 @@ private const val PAGES_WITHOUT_NUMBER = 3
  * @param mutedColor the ink of the small line above a chapter's title.
  */
 internal class PdfBookPages(private val book: PdfLanguage, words: PdfLanguage, private val mutedColor: Color) {
-    private val bookRoom = PdfRoom(0f, TEXT_WIDTH, book)
-    private val wordsRoom = PdfRoom(0f, TEXT_WIDTH, words)
+    private val bookRoom = PdfRoom(0f, PdfSheet.A5.textWidth, book)
+    private val wordsRoom = PdfRoom(0f, PdfSheet.A5.textWidth, words)
 
     /** A heading in the reader's language stands at the side the book starts from. */
-    private val headingRoom = PdfRoom(0f, TEXT_WIDTH, words.copy(isRightToLeft = book.isRightToLeft))
+    private val headingRoom = PdfRoom(0f, PdfSheet.A5.textWidth, words.copy(isRightToLeft = book.isRightToLeft))
 
     fun title(page: BookPage.Title): List<PdfPiece> = buildList {
         val title = bookRoom.words(listOf(BookRun(page.title, isBold = true)), TITLE_SIZE, AFTER_TITLE)
@@ -87,7 +87,7 @@ internal class PdfBookPages(private val book: PdfLanguage, words: PdfLanguage, p
     fun contents(page: BookPage.Contents, pageOf: (Int) -> Int): List<PdfPiece> {
         val heading = headingRoom.words(listOf(BookRun(page.heading, isBold = true)), CHAPTER_SIZE, AFTER_CONTENTS_HEADING)
         val names = bookRoom.inside(start = 0f, end = PAGE_NUMBER_WIDTH)
-        val numbersLeft = if (book.isRightToLeft) 0f else TEXT_WIDTH - PAGE_NUMBER_WIDTH
+        val numbersLeft = if (book.isRightToLeft) 0f else PdfSheet.A5.textWidth - PAGE_NUMBER_WIDTH
         return listOf(heading.copy(before = CHAPTER_TOP)) + page.entries.mapIndexed { index, entry ->
             val number = PdfText(
                 runs = listOf(BookRun(pageOf(index).toString())),

@@ -3,7 +3,7 @@
  * or the ways in for visitors who see only the first part (APPS-HUB-3; in this look since
  * S1-E16-18f; boards B03, B05 and X07).
  * Who calls it: ReaderPage.
- * What it calls next: ReaderActions, and ChapterPoints in a class.
+ * What it calls next: ReaderActions, CommentsChip, and ChapterPoints in a class.
  */
 package tech.ghemotoc.ui.reader
 
@@ -22,8 +22,10 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.classes.ChapterPoints
+import tech.ghemotoc.ui.comments.CommentsChip
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.Chip
+import tech.ghemotoc.ui.components.ChipRow
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.resources.Res
@@ -57,8 +59,11 @@ internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) 
         }
         WhatComesNext(chapter, actions)
         val like = content.like
-        // Writers don't like their own chapters; the database refuses it too.
-        if (like != null && chapter.isOwner != true) LikeButton(like, actions.like)
+        ChipRow(from = Alignment.CenterHorizontally) {
+            // Writers don't like their own chapters; the database refuses it too.
+            if (like != null && chapter.isOwner != true) LikeButton(like, actions.like)
+            CommentsChip(actions.comments, actions.openComments)
+        }
         // Class points, for a chapter shared with a class the reader is in.
         if (content.isMember) ChapterPoints(chapter.id, titleOf(chapter))
     }

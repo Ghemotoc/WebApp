@@ -75,9 +75,9 @@
     "seePage": "Seite der Geschichte ansehen"
   },
   "details": {
-    "heading": "Titel und Beschreibung",
+    "heading": "Titel und Klappentext",
     "title": "Titel ({{language}})",
-    "blurb": "Beschreibung ({{language}})",
+    "blurb": "Klappentext ({{language}})",
     "save": "Speichern",
     "saving": "Wird gespeichert …",
     "saved": "Gespeichert.",

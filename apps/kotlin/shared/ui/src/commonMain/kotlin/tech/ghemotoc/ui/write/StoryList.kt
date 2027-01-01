@@ -24,6 +24,7 @@ import tech.ghemotoc.ui.components.ActionCard
 import tech.ghemotoc.ui.components.CardAction
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -63,7 +64,9 @@ internal fun LazyListScope.storyRows(content: WriteContent, onOpen: (String) -> 
         PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.appProfile__stories)) }
     }
     pageRows(content.stories, key = { it.slug }) { story ->
-        TitleRow(story.title, storyFacts(story).orEmpty(), onOpen = { onOpen(story.slug) }, end = storyStage(story))
+        RowTo(AppRoute.StoryChapters(story.slug)) {
+            TitleRow(story.title, storyFacts(story).orEmpty(), onOpen = { onOpen(story.slug) }, end = storyStage(story))
+        }
     }
 }
 

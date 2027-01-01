@@ -39,6 +39,10 @@ private fun blockToXhtml(block: BookBlock): String = when (block) {
     is BookBlock.Direction ->
         """<p class="direction${if (block.isCentred) " centred" else ""}">${runsToXhtml(block.runs)}</p>"""
     is BookBlock.Notes -> notesToXhtml(block.notes)
+    // An EPUB is only made of a classic, whose text holds none of these; they leave their words.
+    is BookBlock.Picture -> "<p><em>${escapeXml(block.description)}</em></p>"
+    is BookBlock.Line -> "<p>${runsToXhtml(block.runs)}</p>"
+    is BookBlock.Face -> "<h2>${escapeXml(block.name)}</h2>"
 }
 
 /** A list, numbered from its first number. */

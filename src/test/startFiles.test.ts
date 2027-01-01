@@ -57,7 +57,7 @@ interface FakeVisit {
 function filesAskedFor(visit: FakeVisit): string[] {
   const asked: string[] = [];
   const window = {
-    location: { pathname: visit.path ?? '/help' },
+    location: new URL(visit.path ?? '/help', 'https://example.test'),
     localStorage: { getItem: (key: string) => visit.kept?.[key] ?? null },
     matchMedia: (query: string) => ({
       matches: visit.isTouchOnly === true && query === touchFirstQuery,
@@ -119,6 +119,11 @@ describe('the script that asks early for the first page', () => {
     { path: '/help', kept: { [LANGUAGE_STORAGE_KEY]: 'ro' }, browserLanguages: ['sv'] },
     { path: '/ro/help', browserLanguages: ['en'] },
     { path: '/ro/help', kept: { [LANGUAGE_STORAGE_KEY]: 'en' } },
+    { path: '/class?lang=ro&open-in=ro', kept: { [LANGUAGE_STORAGE_KEY]: 'en' } },
+    { path: '/class?open-in=sv', browserLanguages: ['en'] },
+    { path: '/class?open-in=xx', browserLanguages: ['ro'] },
+    // A shared link words its preview only (S1-E18-35).
+    { path: '/class?lang=ro', browserLanguages: ['en'] },
     { path: '/ro', kept: { [LANGUAGE_STORAGE_KEY]: 'en' } },
     { path: '/help', kept: { [LANGUAGE_STORAGE_KEY]: 'ro' } },
     { path: '/help', kept: { [LANGUAGE_STORAGE_KEY]: 'unknown' }, browserLanguages: ['ro'] },
