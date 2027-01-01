@@ -90,6 +90,17 @@ def paragraphs(text):
 
 
 def restore(ours, src, rule):
+    """The text with the lost lines put back (see restore_plan), the lines, the lines left out, unsure places."""
+    inserts, skipped, unsure = restore_plan(ours, src, rule)
+    pieces, prev = [], 0
+    for at in sorted(inserts):
+        block = "\n\n".join(inserts[at])
+        pieces.append(ours[prev:at]); pieces.append(block + "\n\n" if at < len(ours) else "\n\n" + block); prev = at
+    pieces.append(ours[prev:])
+    return "".join(pieces), [l for at in sorted(inserts) for l in inserts[at]], skipped, unsure
+
+
+def restore_plan(ours, src, rule):
     """Put back lost source paragraphs: the paragraphs of the source and of our text are lined up in order
     (letters and digits only); a source paragraph with nothing in our text at its place is lost, and goes back
     in front of the paragraph of ours that follows it. Inside the play only, plus the few lines named just
@@ -126,12 +137,7 @@ def restore(ours, src, rule):
                 inserts.setdefault(at, []).append(line)
             else:
                 skipped.append(line)
-    pieces, prev = [], 0
-    for at in sorted(inserts):
-        block = "\n\n".join(inserts[at])
-        pieces.append(ours[prev:at]); pieces.append(block + "\n\n" if at < len(ours) else "\n\n" + block); prev = at
-    pieces.append(ours[prev:])
-    return "".join(pieces), [l for at in sorted(inserts) for l in inserts[at]], skipped, unsure
+    return inserts, skipped, unsure
 
 
 def in_notes(paras, src, p):
