@@ -30,7 +30,10 @@
     "waiting": "In attesa di una risposta",
     "saidNoThanks": "Ha detto no, grazie",
     "notFollowed": "Non ancora tra i seguiti. {{text}}",
-    "notFollowedOnly": "Non ancora tra i seguiti."
+    "notFollowedOnly": "Non ancora tra i seguiti.",
+    "firstReaderRequest": "richiesta di lettura",
+    "firstReaderChapter": "capitolo condiviso",
+    "firstReaderAnswers": "risposte"
   },
   "request": {
     "accept": "Accetta",

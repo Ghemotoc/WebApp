@@ -163,19 +163,19 @@
     <string name="people__readerLevel__top">%1$s a atteint le plus haut niveau de lecture.</string>
     <string name="people__readerLevel__hiddenNote">Personne d’autre ne le voit. Pour l’afficher sur le profil : Paramètres › Confidentialité › Niveau de lecture.</string>
     <string name="people__readerLevel__hiddenLink">Réglages de confidentialité</string>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressChapters">
-        <item quantity="one">%1$s chapitre lu sur %2$s pour atteindre %3$s</item>
-        <item quantity="few">%1$s chapitres lus sur %2$s pour atteindre %3$s</item>
-        <item quantity="many">%1$s chapitres lus sur %2$s pour atteindre %3$s</item>
-        <item quantity="other">%1$s chapitres lus sur %2$s pour atteindre %3$s</item>
+        <item quantity="one">Lis encore %1$s chapitre pour atteindre le niveau suivant.</item>
+        <item quantity="few">Lis encore %1$s chapitres pour atteindre le niveau suivant.</item>
+        <item quantity="many">Lis encore %1$s chapitres pour atteindre le niveau suivant.</item>
+        <item quantity="other">Lis encore %1$s chapitres pour atteindre le niveau suivant.</item>
     </plurals>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressStories">
-        <item quantity="one">%1$s histoire terminée sur %2$s pour atteindre %3$s</item>
-        <item quantity="few">%1$s histoires terminées sur %2$s pour atteindre %3$s</item>
-        <item quantity="many">%1$s histoires terminées sur %2$s pour atteindre %3$s</item>
-        <item quantity="other">%1$s histoires terminées sur %2$s pour atteindre %3$s</item>
+        <item quantity="one">Termine encore %1$s histoire pour atteindre le niveau suivant.</item>
+        <item quantity="few">Termine encore %1$s histoires pour atteindre le niveau suivant.</item>
+        <item quantity="many">Termine encore %1$s histoires pour atteindre le niveau suivant.</item>
+        <item quantity="other">Termine encore %1$s histoires pour atteindre le niveau suivant.</item>
     </plurals>
     <string name="people__share__button">Partager</string>
     <!-- %1 = name -->

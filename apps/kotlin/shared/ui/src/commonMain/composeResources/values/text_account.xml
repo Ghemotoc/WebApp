@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Saving…</string>
     <string name="account__setup__penNameNotSaved">Username saved, pen name not. Add it in Settings.</string>
     <string name="account__handle__label">Username</string>
-    <string name="account__handle__hint">3 to 30 characters, used to find and mention you. Swearwords, staff look-alikes and copy-cat letters are blocked.</string>
+    <string name="account__handle__hint">3 to 30 characters. People use it to find you. Swearwords, staff look-alikes and copycat letters are blocked.</string>
     <string name="account__handle__checking">Checking…</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s is free.</string>
@@ -253,7 +253,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Step %1$s of %2$s · for under-18s</string>
     <string name="account__onboarding__safety__blockHeading">Block someone</string>
-    <string name="account__onboarding__safety__blockBody">Press Block on a profile or chat. They can’t message, mention or follow you, and aren’t told.</string>
+    <string name="account__onboarding__safety__blockBody">Press Block on a profile or chat. They can’t message or follow you, and aren’t told.</string>
     <string name="account__onboarding__safety__reportHeading">Report anything</string>
     <string name="account__onboarding__safety__reportBody">Every story, comment, post and message has Report. A person reads each one.</string>
     <string name="account__onboarding__safety__messagesHeading">Who can message you</string>

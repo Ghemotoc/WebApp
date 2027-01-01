@@ -30,7 +30,10 @@
     "waiting": "Väntar på svar",
     "saidNoThanks": "Tackade nej",
     "notFollowed": "Du följer inte personen än. {{text}}",
-    "notFollowedOnly": "Du följer inte personen än."
+    "notFollowedOnly": "Du följer inte personen än.",
+    "firstReaderRequest": "förfrågan om läsning",
+    "firstReaderChapter": "delat kapitel",
+    "firstReaderAnswers": "svar"
   },
   "request": {
     "accept": "Godkänn",

@@ -159,17 +159,17 @@
     <string name="people__readerLevel__top">%1$s har nået det højeste læseniveau.</string>
     <string name="people__readerLevel__hiddenNote">Kun du ser dette. Vis det på profilen under Indstillinger › Privatliv › Læseniveau.</string>
     <string name="people__readerLevel__hiddenLink">Indstillinger for privatliv</string>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressChapters">
-        <item quantity="one">%1$s af %2$s kapitel læst for at nå %3$s</item>
-        <item quantity="few">%1$s af %2$s kapitler læst for at nå %3$s</item>
-        <item quantity="other">%1$s af %2$s kapitler læst for at nå %3$s</item>
+        <item quantity="one">Læs %1$s kapitel mere for at nå næste niveau.</item>
+        <item quantity="few">Læs %1$s kapitler mere for at nå næste niveau.</item>
+        <item quantity="other">Læs %1$s kapitler mere for at nå næste niveau.</item>
     </plurals>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressStories">
-        <item quantity="one">%1$s af %2$s fortælling læst færdig for at nå %3$s</item>
-        <item quantity="few">%1$s af %2$s fortællinger læst færdig for at nå %3$s</item>
-        <item quantity="other">%1$s af %2$s fortællinger læst færdig for at nå %3$s</item>
+        <item quantity="one">Læs %1$s fortælling mere til ende for at nå næste niveau.</item>
+        <item quantity="few">Læs %1$s fortællinger mere til ende for at nå næste niveau.</item>
+        <item quantity="other">Læs %1$s fortællinger mere til ende for at nå næste niveau.</item>
     </plurals>
     <string name="people__share__button">Del</string>
     <!-- %1 = name -->

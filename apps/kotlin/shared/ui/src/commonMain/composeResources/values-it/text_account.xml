@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Salvataggio…</string>
     <string name="account__setup__penNameNotSaved">Nome utente salvato, pseudonimo no. Aggiungilo nelle Impostazioni.</string>
     <string name="account__handle__label">Nome utente</string>
-    <string name="account__handle__hint">Da 3 a 30 caratteri, serve per trovarti e menzionarti. Sono bloccati parolacce, nomi che sembrano del nostro team e lettere che ne imitano altre.</string>
+    <string name="account__handle__hint">Da 3 a 30 caratteri, serve per trovarti. Sono bloccati parolacce, nomi che sembrano del nostro team e lettere che ne imitano altre.</string>
     <string name="account__handle__checking">Controllo in corso…</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s è libero.</string>
@@ -254,7 +254,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Passaggio %1$s di %2$s · per chi ha meno di 18 anni</string>
     <string name="account__onboarding__safety__blockHeading">Blocca qualcuno</string>
-    <string name="account__onboarding__safety__blockBody">Premi Blocca su un profilo o in una conversazione. Quella persona non può scriverti, menzionarti o seguirti, e non lo viene a sapere.</string>
+    <string name="account__onboarding__safety__blockBody">Premi Blocca su un profilo o in una conversazione. Quella persona non può scriverti o seguirti, e non lo viene a sapere.</string>
     <string name="account__onboarding__safety__reportHeading">Segnala qualsiasi cosa</string>
     <string name="account__onboarding__safety__reportBody">Ogni storia, commento, post e messaggio ha il pulsante Segnala. Una persona legge ogni segnalazione.</string>
     <string name="account__onboarding__safety__messagesHeading">Chi può scriverti</string>

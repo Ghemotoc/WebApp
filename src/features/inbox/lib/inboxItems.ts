@@ -103,12 +103,28 @@ export function inboxItemsFrom(
   return items.sort((first, second) => second.at.localeCompare(first.at));
 }
 
-/** Which kind of row each filter keeps; Everything keeps every kind. */
-const kindOfFilter: Record<Exclude<InboxFilter, 'everything'>, InboxItem['kind']> = {
-  messages: 'message',
-  notes: 'note',
-  requests: 'request',
-};
+/**
+ * True for a request to read a chapter before it is published that still waits for Read or No
+ * thanks (S1-E3-24, board D21c): it is a notification, but it belongs under Requests.
+ *
+ * @param item - one row
+ * @returns true while the reader has not answered it
+ */
+function isReadingRequest(item: InboxItem): boolean {
+  return item.kind === 'note' && item.notification.firstReader?.isAsked === true;
+}
+
+/**
+ * The filter a row belongs to, besides Everything.
+ *
+ * @param item - one row
+ * @returns messages, notes or requests
+ */
+function filterOf(item: InboxItem): Exclude<InboxFilter, 'everything'> {
+  if (item.kind === 'message') return 'messages';
+  if (item.kind === 'request' || isReadingRequest(item)) return 'requests';
+  return 'notes';
+}
 
 /**
  * The rows a filter shows.
@@ -119,21 +135,23 @@ const kindOfFilter: Record<Exclude<InboxFilter, 'everything'>, InboxItem['kind']
  */
 export function itemsForFilter(items: InboxItem[], filter: InboxFilter): InboxItem[] {
   if (filter === 'everything') return items;
-  return items.filter((item) => item.kind === kindOfFilter[filter]);
+  return items.filter((item) => filterOf(item) === filter);
 }
 
 /**
  * The numbers on the four buttons. Notes count every notification the reader has, not only the
- * page loaded so far, so the number matches the total the database gives.
+ * page loaded so far, so the number matches the total the database gives; a request to read a
+ * chapter counts under Requests instead.
  *
  * @param items - every row loaded
  * @param notesTotal - every notification the reader has, from the first page's counts
  * @returns the four numbers
  */
 export function inboxCounts(items: InboxItem[], notesTotal: number): InboxCounts {
-  const messages = items.filter((item) => item.kind === 'message').length;
-  const requests = items.filter((item) => item.kind === 'request').length;
-  return { everything: messages + requests + notesTotal, messages, notes: notesTotal, requests };
+  const messages = itemsForFilter(items, 'messages').length;
+  const requests = itemsForFilter(items, 'requests').length;
+  const notes = Math.max(0, notesTotal - items.filter(isReadingRequest).length);
+  return { everything: messages + requests + notes, messages, notes, requests };
 }
 
 /**
@@ -155,6 +173,8 @@ export interface InboxPlace {
   filter: InboxFilter;
   chat?: string | null;
   note?: string | null;
+  /** One first reader's answers open in the panel (S1-E3-24, board D21e). */
+  answers?: string | null;
   panel?: 'settings' | null;
   dialog?: 'new-chat' | null;
   /** A story path being sent into a chat (GAPS-7a), kept while a chat is picked. */
@@ -172,6 +192,7 @@ export function inboxHref(place: InboxPlace): string {
   if (place.filter !== 'everything') query.set('show', place.filter);
   if (place.chat) query.set('chat', place.chat);
   if (place.note) query.set('note', place.note);
+  if (place.answers) query.set('answers', place.answers);
   if (place.panel) query.set('panel', place.panel);
   if (place.dialog) query.set('dialog', place.dialog);
   if (place.share) query.set(shareParameter, place.share);
@@ -182,14 +203,16 @@ export function inboxHref(place: InboxPlace): string {
 /**
  * True when a note opens in the panel beside the list: a note on a chapter, which the reader can
  * answer there (board E12), and a decision about the reader's post, with its reasons and the way
- * to ask for another look (board E17). Other notes (a new chapter, a follower) open their own
- * page straight away.
+ * to ask for another look (board E17), and a request to read a chapter before it is published
+ * (S1-E3-24, board D21c). Other notes (a new chapter, a follower) open their own page straight
+ * away.
  *
  * @param notification - the note
- * @returns true for a note on a chapter that is still up, or a decision
+ * @returns true for a note on a chapter that is still up, a decision or a request to read
  */
 export function opensInPanel(notification: AppNotification): boolean {
   if (notification.kind === 'moderation_decision') return true;
+  if (notification.firstReader?.isAsked === true) return true;
   const isNote =
     notification.kind === 'comment_on_chapter' || notification.kind === 'comment_reply';
   return (
@@ -198,4 +221,23 @@ export function opensInPanel(notification: AppNotification): boolean {
     notification.story !== null &&
     notification.chapter !== null
   );
+}
+
+/** What decides whether the panel holds something. */
+interface PanelContent {
+  isSettingsOpen: boolean;
+  chatHandle: string | null;
+  note: AppNotification | null;
+  answersId: string | null;
+}
+
+/**
+ * True while the panel beside the list holds something: on phones it then takes the whole width.
+ *
+ * @param content - what the address names, with the note once it is loaded
+ * @returns true for settings, a chat, a note or a first reader's answers
+ */
+export function isPanelInUse(content: PanelContent): boolean {
+  if (content.isSettingsOpen) return true;
+  return content.chatHandle !== null || content.note !== null || content.answersId !== null;
 }

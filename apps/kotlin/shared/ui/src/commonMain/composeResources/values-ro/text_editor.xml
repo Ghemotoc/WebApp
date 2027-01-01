@@ -114,6 +114,7 @@
     <!-- %1 = number -->
     <string name="editor__publish__backToOngoing">Povestea redevine În curs; cititorii văd „Capitolul %1$s”.</string>
     <string name="editor__publish__saveDraft">Salvează ciorna</string>
+    <string name="editor__publish__firstReaders">Trimite mai întâi câtorva oameni</string>
     <!-- %1 = number -->
     <string name="editor__publish__lastHintOngoing">Cititorii văd capitolul %1$s dintr-o poveste în curs.</string>
     <!-- %1 = number -->

@@ -119,6 +119,7 @@
     "staysCompleted": "Le public voit « Chapitre {{number}} sur {{number}} ». L’histoire reste Terminée.",
     "backToOngoing": "L’histoire repasse à En cours. Le public voit « Chapitre {{number}} ».",
     "saveDraft": "Enregistrer le brouillon",
+    "firstReaders": "Partager d’abord avec quelques personnes",
     "lastHintOngoing": "Le public voit le chapitre {{number}} d’une histoire en cours.",
     "headingNumbered": "Publier le chapitre {{number}}",
     "heading_poem": "Publier le poème",

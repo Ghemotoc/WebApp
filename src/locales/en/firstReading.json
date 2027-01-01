@@ -1,0 +1,63 @@
+{
+  "request": {
+    "kind": "First reader request",
+    "heading": "Read a chapter before it is published?",
+    "writer": "Writer",
+    "story": "Story",
+    "rating": "Rating",
+    "opens": "The chapter opens after Read, with three questions at the end.",
+    "onlyWriter": "Only {{name}} sees the answers, with the username @{{handle}}.",
+    "canStop": "It is possible to stop reading at any time, with one press.",
+    "read": "Read",
+    "no": "No thanks",
+    "afterNo": "After No thanks, {{name}} isn’t told and can’t ask again while the chapter is shared.",
+    "closed": "This request is closed."
+  },
+  "reading": {
+    "notice": "This chapter isn’t published yet. Don’t copy or share it.",
+    "notice_poem": "This poem isn’t published yet. Don’t copy or share it.",
+    "stop": "Stop reading",
+    "noPictures": "Pictures and videos are left out.",
+    "reportLabel": "the chapter from {{name}}",
+    "reportLabel_poem": "the poem from {{name}}"
+  },
+  "questions": {
+    "heading": "Three questions from {{name}}",
+    "once": "Only {{name}} sees the answers, with the username @{{handle}}. They can be sent once, with up to 1,000 characters each.",
+    "missing": "Write at least one answer.",
+    "send": "Send answers",
+    "sent": "Answers sent",
+    "onlyWriter": "Only {{name}} sees them."
+  },
+  "answers": {
+    "delete": "Delete",
+    "deleteName": "Delete answer {{number}}",
+    "deleteQuestion": "Delete this answer for good?",
+    "deleteNow": "Delete answer",
+    "keep": "Keep it",
+    "reportLabel": "answer {{number}}"
+  },
+  "closed": {
+    "heading": "This chapter is closed",
+    "heading_poem": "This poem is closed",
+    "line": "It can’t be opened here any more.",
+    "readPublished": "Read the published version",
+    "canReport": "It can be reported for 14 days after it closed."
+  },
+  "received": {
+    "heading": "Answers from {{name}}",
+    "openNumbered": "Open chapter {{number}}",
+    "openNamed": "Open {{kindInSentence}}",
+    "deleted": "Answer deleted.",
+    "deletedUntil": "Answer deleted. It can be reported until {{day}}.",
+    "notFound": "These answers are no longer here."
+  },
+  "problems": {
+    "closed": "This chapter is closed now, so the answers can’t be sent.",
+    "closed_poem": "This poem is closed now, so the answers can’t be sent.",
+    "answered": "These answers are sent already.",
+    "too_long": "An answer is too long. Up to 1,000 characters fit.",
+    "html": "HTML tags don’t work here. Take them out and try again.",
+    "failed": "That didn’t work. Try again."
+  }
+}

@@ -17,7 +17,9 @@
       "class_point_note": "Rapportér denne hilsen",
       "class_teacher_note": "Rapportér denne note",
       "class_competition": "Rapportér denne konkurrence",
-      "story_series": "Rapportér denne serie"
+      "story_series": "Rapportér denne serie",
+      "shared_draft": "Rapportér dette kapitel",
+      "first_reader_answer": "Rapportér dette svar"
     },
     "anonymous": "{{item}}. Personen får ikke at vide, hvem der har rapporteret.",
     "whatIsWrong": "Hvorfor?",

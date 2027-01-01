@@ -114,6 +114,7 @@
     <!-- %1 = number -->
     <string name="editor__publish__backToOngoing">The story returns to Ongoing; readers see “Chapter %1$s”.</string>
     <string name="editor__publish__saveDraft">Save draft</string>
+    <string name="editor__publish__firstReaders">Share with a few people first</string>
     <!-- %1 = number -->
     <string name="editor__publish__lastHintOngoing">Readers see chapter %1$s of an ongoing story.</string>
     <!-- %1 = number -->

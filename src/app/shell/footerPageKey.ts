@@ -8,9 +8,10 @@
  * LANG-2), then the page's own path picks its row. Story pages and the reader keep their own
  * statement (StoryFooterAbout, CALM-9s), so they get "story" and never a row from here.
  * A page this file doesn't know gets the fallback row.
- * Who uses it: FooterPageSummary (footerPageKeyFor, then footerRowToShow). What it calls: pathWithoutPlace (src/lib/websitePlace.ts) and
- * isStoryStatementPath.
+ * Who uses it: FooterPageSummary (footerPageKeyFor, footerRowToShow, then footerRowForMoment). What
+ * it calls: pathWithoutPlace (src/lib/websitePlace.ts), isStoryStatementPath and isEarlyMemberOfferOpen.
  */
+import { isEarlyMemberOfferOpen } from '@/features/auth/lib/earlyMemberOffer';
 import { pathWithoutPlace } from '@/lib/websitePlace';
 
 import type { FooterPageValues } from './footerPageContext';
@@ -35,6 +36,7 @@ export type FooterPageKey =
   | 'spaces'
   | 'classes'
   | 'plans'
+  | 'plansWithOffer'
   | 'search'
   | 'profile'
   | 'series'
@@ -207,4 +209,16 @@ export function footerRowToShow(
   const values = pageValues?.values ?? {};
   const hasEveryWord = placeholders.needs.every((name) => (values[name] ?? '').trim() !== '');
   return hasEveryWord ? key : placeholders.otherwise;
+}
+
+/**
+ * The Plans page names the early-member offer while it runs (S1-E20-18): its row with the offer
+ * until 31 January 2027, and the row without it from 1 February, 00:00 Romanian time.
+ *
+ * @param key - the row the page shows
+ * @param now - the current moment
+ * @returns the row's key for that moment; every other row stays as it is
+ */
+export function footerRowForMoment(key: FooterPageKey, now: Date): FooterPageKey {
+  return key === 'plans' && isEarlyMemberOfferOpen(now) ? 'plansWithOffer' : key;
 }

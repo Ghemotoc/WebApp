@@ -5,6 +5,7 @@
     "genre": "{{name}} : {{forms}} à lire en ligne gratuitement sur {{productName}}, un chapitre à la fois, sans téléchargement.",
     "mood": "{{name}} : {{forms}}, à lire en ligne gratuitement sur {{productName}}, un chapitre à la fois.",
     "newest": "Nouveautés : {{titles}}.",
+    "wordBeforeLast": "et",
     "storiesHeading": "Nouveautés",
     "formWords": {
       "fiction": "histoires, nouvelles, romans courts, romans et livres",

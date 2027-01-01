@@ -551,7 +551,7 @@
     <string name="spaces__joinClass__joinFree">Join free</string>
     <string name="spaces__joinClass__notePrivateTitle">Private</string>
     <string name="spaces__joinClass__notePrivate">Only the class sees its posts and stories.</string>
-    <string name="spaces__joinClass__noteAdsTitle">No adverts</string>
+    <string name="spaces__joinClass__noteAdsTitle">No ads</string>
     <string name="spaces__joinClass__noteAds">Class spaces never show any.</string>
     <string name="spaces__joinClass__teacherBoxTitle">Teaching a class?</string>
     <string name="spaces__joinClass__teacherBoxLine">The school signs an agreement with us first, then teachers can open class spaces.</string>

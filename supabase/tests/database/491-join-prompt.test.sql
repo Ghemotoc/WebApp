@@ -1,8 +1,8 @@
 -- Database tests for the join prompt for visitors (board A19 of the website new look; Robert,
 -- 10 Dec 2026, 10:14 UTC, copy pass canvas Version 40).
 -- What it proves:
--- - the promotion of 2 Dec 2026 is seeded in English and Romanian and ends at 23:59 Stockholm
---   time on 31 January 2027 (OFFER-1; it was 31 December);
+-- - the promotion of 2 Dec 2026 is seeded in English and Romanian and ends with 31 January
+--   2027 in Romania, the moment free Pro for new members stops (S1-E20-18);
 -- - join_prompt_now() gives a visitor the line live now in the language, English for a language
 --   with no line, none for a language whose line ended or hasn't started;
 -- - its covers are staff picks (and classics) rated All ages, five at most, and a story rated 13+
@@ -51,8 +51,8 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 select is(
   (select ends_at from public.join_prompt_promotions
    where language_code = 'en' and placement = 'join_prompt'),
-  timestamp '2027-01-31 23:59:00' at time zone 'Europe/Stockholm',
-  'the early-member promotion ends at 23:59 Stockholm time on 31 January 2027 (OFFER-1)');
+  timestamp '2027-02-01 00:00:00' at time zone 'Europe/Bucharest',
+  'the early-member promotion ends with 31 January 2027 in Romania');
 select is(
   (select words from public.join_prompt_promotions
    where language_code = 'ro' and placement = 'join_prompt'),

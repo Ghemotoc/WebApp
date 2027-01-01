@@ -23,7 +23,7 @@ import { brand } from '@/config/brand';
 import { createNamespaceTranslations } from '@/lib/namespace-translations';
 
 import { arrivalPage, type FooterPageValues } from './footerPageContext';
-import { footerPageKeyFor, footerRowToShow } from './footerPageKey';
+import { footerPageKeyFor, footerRowForMoment, footerRowToShow } from './footerPageKey';
 import { descriptionToShow, showPageDescription } from './pageDescription';
 
 const footerPagesTranslations = createNamespaceTranslations(
@@ -56,8 +56,8 @@ export default function FooterPageSummary({
   // Step 1: the row for this address ("story" never reaches here: AppLayout draws the statement).
   const addressChoice = footerPageKeyFor(pathname, isSignedIn);
   const addressKey = addressChoice === 'story' ? 'fallback' : addressChoice;
-  // Step 2: the page's own row and words, where it gave them.
-  const key = footerRowToShow(addressKey, pageValues);
+  // Step 2: the page's own row and words, where it gave them, without an offer that has ended.
+  const key = footerRowForMoment(footerRowToShow(addressKey, pageValues), new Date());
   // Step 3: the row's words, with the site's name and the page's words in their places.
   const text = t(`pages.${key}`, { ...pageValues?.values, productName: brand.productName });
   // Step 4: the same words become the page's description where the server wrote none

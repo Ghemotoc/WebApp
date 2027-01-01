@@ -19,8 +19,8 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 
 import { usePremiumTranslation } from '../registerPremiumTranslations';
 
-/** Where "What premium adds" leads: a help page staff write in the CMS (S1-E11-12). */
-export const premiumHelpPath = '/help/premium';
+/** Where "What premium adds" leads: the Help page about the plans (S1-E21-02). */
+export const premiumHelpPath = '/help/plans-and-free-pro';
 
 /** What the note says. */
 interface PremiumNoteProps {

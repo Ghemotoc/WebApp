@@ -12,23 +12,32 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(6);
 
+-- Version 1 of the home page in each language. A later release adds versions of its own
+-- (S1-E21-02), so a test about version 1 names it.
+create temporary view first_home_pages as
+  select distinct on (versions.language_code) versions.*
+  from public.cms_versions as versions
+  where versions.content_kind = 'home_page' and versions.entry_key = 'home'
+    and versions.market_code is null and versions.user_id is null
+  order by versions.language_code, versions.created_at, versions.show_from, versions.published_at;
+
 /* ---------- The seeded card ---------- */
 
 select is(
-  (select content -> 'rightsCard' from public.cms_versions
+  (select content -> 'rightsCard' from first_home_pages
    where content_kind = 'home_page' and entry_key = 'home' and market_code is null
      and language_code = 'en' and user_id is null),
   jsonb_build_object('eyebrow', 'Your rights', 'title', 'You keep all the rights to your work',
     'body', 'Publish it anywhere else too'),
   'version 1 of the English home page carries the rights card');
 select is(
-  (select content -> 'rightsCard' ->> 'title' from public.cms_versions
+  (select content -> 'rightsCard' ->> 'title' from first_home_pages
    where content_kind = 'home_page' and entry_key = 'home' and market_code is null
      and language_code = 'ro' and user_id is null),
   'Toate drepturile asupra textelor tale rămân ale tale',
   'version 1 of the Romanian home page carries the rights card, with ș and ț as written');
 select is(
-  (select public.cms_home_page_problems(content) from public.cms_versions
+  (select public.cms_home_page_problems(content) from first_home_pages
    where content_kind = 'home_page' and entry_key = 'home' and market_code is null
      and language_code = 'en' and user_id is null),
   array[]::text[], 'the seeded English home page, card included, passes every check');
@@ -37,7 +46,7 @@ select is(
 
 -- Start from the seeded page, so only the card differs between the cases.
 create temporary table seeded_page on commit drop as
-  select content as page from public.cms_versions
+  select content as page from first_home_pages
   where content_kind = 'home_page' and entry_key = 'home' and market_code is null
     and language_code = 'en' and user_id is null;
 

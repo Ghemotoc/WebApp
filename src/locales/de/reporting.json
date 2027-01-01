@@ -17,7 +17,9 @@
       "class_point_note": "Diese Notiz zu Klassenpunkten melden",
       "class_teacher_note": "Diese Notiz der Lehrkraft melden",
       "class_competition": "Diesen Wettbewerb melden",
-      "story_series": "Diese Reihe melden"
+      "story_series": "Diese Reihe melden",
+      "shared_draft": "Dieses Kapitel melden",
+      "first_reader_answer": "Diese Antwort melden"
     },
     "anonymous": "{{item}}. Die Person erfährt nicht, wer gemeldet hat.",
     "whatIsWrong": "Warum?",

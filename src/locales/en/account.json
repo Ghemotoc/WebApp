@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Username",
-    "hint": "3 to 30 characters, used to find and mention you. Swearwords, staff look-alikes and copy-cat letters are blocked.",
+    "hint": "3 to 30 characters. People use it to find you. Swearwords, staff look-alikes and copycat letters are blocked.",
     "checking": "Checking…",
     "free": "@{{handle}} is free.",
     "checkFailed": "Couldn’t check now. We’ll check on save.",
@@ -286,7 +286,7 @@
       "heading": "Staying safe here",
       "stepLine": "Step {{step}} of {{total}} · for under-18s",
       "blockHeading": "Block someone",
-      "blockBody": "Press Block on a profile or chat. They can’t message, mention or follow you, and aren’t told.",
+      "blockBody": "Press Block on a profile or chat. They can’t message or follow you, and aren’t told.",
       "reportHeading": "Report anything",
       "reportBody": "Every story, comment, post and message has Report. A person reads each one.",
       "messagesHeading": "Who can message you",

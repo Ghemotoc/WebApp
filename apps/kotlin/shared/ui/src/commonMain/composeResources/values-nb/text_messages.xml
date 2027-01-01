@@ -90,7 +90,7 @@
     <!-- %1 = name -->
     <string name="messages__block__title">Blokkere %1$s?</string>
     <!-- %1 = name -->
-    <string name="messages__block__body">Ingen av dere kan sende meldinger til, nevne eller følge den andre. %1$s får ikke vite det.</string>
+    <string name="messages__block__body">Ingen av dere kan sende meldinger til eller følge den andre. %1$s får ikke vite det.</string>
     <!-- %1 = name -->
     <string name="messages__block__confirm">Blokker %1$s</string>
     <string name="messages__block__saving">Blokkerer …</string>
