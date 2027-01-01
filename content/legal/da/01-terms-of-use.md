@@ -1,6 +1,6 @@
 # Vilkår
 
-**Version 1.3, 31. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
+**Version 1.4, 4. januar 2027. Teksten er ikke gennemgået af en jurist endnu.**
 
 ## Kort fortalt
 
@@ -170,7 +170,7 @@ Virkelige personer. Du må skrive fiktion om virkelige offentlige personer, hvis
 - lægge virkelige menneskers private oplysninger i en fortælling;
 - bruge fiktion til at chikanere, true eller håne en privatperson.
 
-Aldersgrænser. Sæt aldersgrænsen For alle, Unge voksne eller Voksne på hver fortælling ud fra dens stærkeste del. Et »i« ved siden af hver aldersgrænse siger, hvem den er til, og det gør Retningslinjer for fællesskabet også. Læsere, der er yngre end en aldersgrænse, kan ikke finde eller åbne fortællingen, og skribenter, der er yngre end en aldersgrænse, kan ikke publicere med den. Så kun medlemmer på 18 år og derover kan læse eller publicere fortællinger med aldersgrænsen Voksne. Hvis vi mener, at en aldersgrænse er for lav, hæver vi den og fortæller dig hvorfor. Vi sænker aldrig en aldersgrænse, du har valgt. En aldersgrænse tillader aldrig noget, som Retningslinjer for fællesskabet forbyder.
+Aldersgrænser. Sæt aldersgrænsen For alle, Unge voksne eller Voksne på hver fortælling ud fra dens stærkeste del. Et »i« ved siden af hver aldersgrænse siger, hvem den er til, og det gør Retningslinjer for fællesskabet også. Læsere, der er yngre end en aldersgrænse, kan ikke finde eller åbne fortællingen, og skribenter, der er yngre end en aldersgrænse, kan ikke publicere med den. Så kun medlemmer på 18 år og derover kan læse eller publicere fortællinger med aldersgrænsen Voksne. Vores apps viser, når de findes, ingen værker med aldersgrænsen Voksne. Medlemmer på 18 år og derover kan læse dem på webstedet. Hvis vi mener, at en aldersgrænse er for lav, hæver vi den og fortæller dig hvorfor. Vi sænker aldrig en aldersgrænse, du har valgt. En aldersgrænse tillader aldrig noget, som Retningslinjer for fællesskabet forbyder.
 
 At skrive med AI. Når du publicerer, vælger du »Ingen AI«, »AI til idéer eller disposition« eller »Delvist skrevet af AI«. Nogle gange rapporterer flere læsere, at AI har skrevet en fortælling, og at skribenten ikke har sagt det. Hvis vores moderatorer bekræfter det, får fortællingen mærket »Skrevet af AI, ikke oplyst«, og du får en advarsel. Vi bruger aldrig tal fra AI-detektorer til at afgøre det, for de tager ofte fejl.
 
@@ -236,7 +236,7 @@ Hvert bekræftet brud på ophavsretten er en anmærkning. En anmærkning varer 1
 
 **Hele teksten**
 
-Vores eget team modererer ghemotoc på rumænsk og engelsk. Vi bruger ikke eksterne modereringsfirmaer. Vi scanner ikke dine tekster automatisk. Vi handler på rapporter. Når nogen rapporterer noget, eller når vi åbner en sag om det på en anden måde, gemmer vi en kopi af teksten, som den var i det øjeblik, så en senere ændring ikke skjuler den. Kun de medarbejdere, der må åbne sagen, kan se kopien. Hvis vores moderatorer ikke kan læse sproget i en rapport, må vi lade en maskine oversætte den for dem. Det er altid et menneske, der træffer afgørelsen. Alle kan rapportere en fortælling, et kapitel, en kommentar, en profil, et rum, en tråd, et indlæg, et billede eller en besked, med eller uden en konto. Vi behandler først alt, der kan bringe et barn i fare.
+Vores eget team modererer ghemotoc på rumænsk og engelsk. Vi bruger ikke eksterne modereringsfirmaer. Vi scanner ikke publicerede tekster automatisk. Nogle få enkle kontroller bliver lavet, før noget bliver lagt op. Vi afviser brugernavne og pseudonymer med bandeord og navne, der ligner vores team eller et andet medlem. Vi afviser usikre links og kode i enhver tekst. Det første døgn kan en ny konto kun sætte nogle få links ind i en kommentar. Hvis en kommentar har ord, der kan såre, spørger vi, om du stadig vil sende den, og du bestemmer. Vi begrænser også, hvor lang en tekst kan være, og hvor ofte du kan lægge noget op. Ingen automatisk kontrol fjerner en tekst, der allerede er publiceret. Vi handler på rapporter. Når nogen rapporterer noget, eller når vi åbner en sag om det på en anden måde, gemmer vi en kopi af teksten, som den var i det øjeblik, så en senere ændring ikke skjuler den. Kun de medarbejdere, der må åbne sagen, kan se kopien. Hvis vores moderatorer ikke kan læse sproget i en rapport, må vi lade en maskine oversætte den for dem. Det er altid et menneske, der træffer afgørelsen. Alle kan rapportere en fortælling, et kapitel, en kommentar, en profil, et rum, en tråd, et indlæg, et billede eller en besked, med eller uden en konto. Vi behandler først alt, der kan bringe et barn i fare.
 
 Det kan vi gøre. Hvis noget bryder loven, disse vilkår eller Retningslinjer for fællesskabet, kan vi:
 

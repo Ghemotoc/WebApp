@@ -1,6 +1,6 @@
 # Contatti e informazioni legali
 
-**Versione 1.2, 24 dicembre 2026. Non ancora controllata da un avvocato.**
+**Versione 1.3, 4 gennaio 2027. Non ancora controllata da un avvocato.**
 
 ## In breve
 
@@ -70,7 +70,7 @@ Questo è il nostro punto di contatto per gli ordini di rimozione ai sensi del r
 
 Come inviare un ordine: usate il nostro modulo di segnalazione e scegliete “Ordine di rimozione di un’autorità”. Non serve un account. Il modulo conferma subito la ricezione, con l’ora in cui abbiamo ricevuto l’ordine. Se il modulo non è disponibile, scrivete a [authorities email].
 
-Entro un’ora. Rimuoviamo il contenuto entro un’ora dalla ricezione di un ordine di rimozione, o disabilitiamo l’accesso al contenuto in ogni paese dell’UE. Per questo una persona del nostro team è sempre di turno.
+Entro un’ora. Rimuoviamo il contenuto entro un’ora dalla ricezione di un ordine di rimozione, o disabilitiamo l’accesso al contenuto in ogni paese dell’UE.
 
 Dopo la rimozione, conserviamo il contenuto rimosso e i dati collegati per sei mesi, come il regolamento richiede. Informiamo chi l’ha pubblicato, a meno che non ci chiediate di non farlo.
 

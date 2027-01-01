@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.1, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.2, 4 ianuarie 2027. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -74,6 +74,8 @@ Pe ghemotoc sunt cititori și scriitori tineri, alături de adulți. Siguranța 
 - Grooming-ul: un adult care încearcă să construiască o relație privată cu cineva sub 18 ani. De exemplu, adultul îi cere poze, date personale sau să păstreze secrete ori îi cere să treacă pe altă aplicație.
 - Distribuirea imaginilor intime ale cuiva sau amenințarea că le distribui.
 - Amenințările reale că rănești pe cineva sau planurile de a o face.
+
+Clasicii vechi. Există o singură excepție și doar echipa noastră o poate folosi. Unele cărți vechi din biblioteca noastră conțin scene pe care aceste reguli nu le permit în texte noi. Păstrăm aceste cărți, pentru că fac parte din istoria literaturii. Sunt mereu clasificate Adulți, nimeni sub 18 ani nu are voie să le deschidă, iar unele rămân închise în unele țări, din cauza legii de acolo. Excepția e doar pentru cartea veche. Nu acoperă niciodată o poveste nouă, un fan fiction, un comentariu sau o imagine.
 
 Imagini. Poți încărca orice imagine care nu arată o persoană reală și nu e niciodată nudă sau sexuală. Asta se aplică și poveștilor pentru Adulți, și desenelor.
 

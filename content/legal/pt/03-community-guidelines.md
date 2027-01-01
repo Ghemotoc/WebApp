@@ -1,6 +1,6 @@
 # Regras da comunidade
 
-**Versão 1.1, 24 de dezembro de 2026. Ainda não foi revisada por um advogado.**
+**Versão 1.2, 4 de janeiro de 2027. Ainda não foi revisada por um advogado.**
 
 ## Em resumo
 
@@ -74,6 +74,8 @@ O ghemotoc tem leitores e escritores jovens, além de adultos. Manter os jovens 
 - Aliciamento: um adulto que tenta construir uma relação privada com alguém com menos de 18 anos. Por exemplo, o adulto pede imagens, detalhes pessoais ou segredo, ou pede que a pessoa vá para outro aplicativo.
 - Compartilhar ou ameaçar compartilhar imagens íntimas de alguém.
 - Ameaças reais de machucar alguém, ou planos de fazer isso.
+
+Clássicos antigos. Há uma única exceção, e só a nossa equipe pode usá-la. Alguns livros antigos da nossa biblioteca contêm cenas que estas regras não permitem em textos novos. Mantemos esses livros porque eles fazem parte da história da literatura. Eles são sempre classificados como Adultos, ninguém com menos de 18 anos tem permissão para abri-los, e alguns continuam fechados em certos países por causa da lei de lá. A exceção vale só para o próprio livro antigo. Ela nunca vale para uma história nova, uma fanfic, um comentário ou uma imagem.
 
 Imagens. Você pode enviar qualquer imagem que não mostre nenhuma pessoa real e que nunca mostre nudez nem sexo. Isso vale também para histórias para Adultos e para desenhos.
 

@@ -1,6 +1,6 @@
 # Kontakt och juridiska uppgifter
 
-**Version 1.2, 24 december 2026. Texten är inte granskad av en jurist än.**
+**Version 1.3, 4 januari 2027. Texten är inte granskad av en jurist än.**
 
 ## I korthet
 
@@ -70,7 +70,7 @@ Det här är vår kontaktpunkt för avlägsnandeordrar enligt förordning (EU) 2
 
 Så skickar ni en avlägsnandeorder: använd vårt anmälningsformulär och välj ”Avlägsnandeorder från en myndighet”. Inget konto behövs. Formuläret bekräftar direkt att vi har tagit emot ordern, med tidpunkten. Om formuläret inte fungerar, mejla [authorities email].
 
-Inom en timme. Vi tar bort innehållet inom en timme från att vi har tagit emot en avlägsnandeorder, eller gör det oåtkomligt i alla EU-länder. Någon i vårt team har alltid jour för detta.
+Inom en timme. Vi tar bort innehållet inom en timme från att vi har tagit emot en avlägsnandeorder, eller gör det oåtkomligt i alla EU-länder.
 
 När innehållet är borttaget sparar vi det och tillhörande uppgifter i sex månader, som förordningen kräver. Vi berättar för personen som publicerade det, om ni inte säger att vi inte ska göra det.
 

@@ -1,6 +1,6 @@
 # Contact and company details
 
-**Version 1.2, 24 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.3, 4 January 2027. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -72,7 +72,7 @@ This is our contact point for removal orders under Regulation (EU) 2021/784, art
 
 How to send an order: use our report form and choose “Removal order from an authority”. No account is needed. The form confirms receipt right away, with the time we received it. If the form is unavailable, email [authorities email].
 
-Within one hour. We remove the content within one hour of receiving a removal order, or we disable access to it in every EU country. Someone from our team is on call at all times to do this.
+Within one hour. We remove the content within one hour of receiving a removal order, or we disable access to it in every EU country.
 
 After removal, we keep the removed content and related data for six months, as the Regulation requires. We tell the person who posted it, unless you tell us not to.
 
@@ -135,6 +135,7 @@ No company runs ghemotoc today. If one takes over later, we will tell you before
 
 ## Drafting notes for the lawyer
 
+- Version 1.3, section 3 (Laura, 1 January 2027; S1-E14-25): the sentence that said somebody is on call at all times is gone, because one person can't be. The one hour stays.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.2 (Laura, 23 December 2026): the page names the option as the report form does, "Removal order from an authority". The form never had "I'm a competent authority".
 - Version 1.1 (approved by Robert on 23 December 2026 at 06:42 UTC): Swedish added for authorities and removal orders only (DSA art. 11(3): a language of the Member State of main establishment; Robert runs ghemotoc from Sweden). Members are still answered in Romanian and English.

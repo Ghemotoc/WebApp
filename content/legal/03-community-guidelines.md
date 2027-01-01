@@ -1,6 +1,6 @@
 # Community guidelines
 
-**Version 1.1, 24 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.2, 4 January 2027. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -76,6 +76,8 @@ ghemotoc has young readers and writers as well as adults. Keeping young people s
 - Grooming: an adult trying to build a private relationship with someone under 18. For example, the adult asks for pictures, personal details or secrecy, or asks them to move to another app.
 - Sharing or threatening to share anyone’s intimate images.
 - Real threats to hurt someone, or plans to.
+
+Old classics. There is one exception, and only our team can use it. Some old books in our library contain scenes that these guidelines don’t allow in new writing. We keep these books, because they are part of the history of literature. They are always rated Adult, nobody under 18 may open them, and some of them stay closed in some countries because of the law there. The exception is only for the old book itself. It never covers a new story, fan fiction, a comment or a picture.
 
 Pictures. You can upload any picture that shows no real person and is never nude or sexual. This applies to Adult stories and to drawings too.
 
@@ -185,6 +187,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 
 ## Drafting notes for the lawyer
 
+- Version 1.2, section 3, "Old classics" (Robert, 1 January 2027, 01:55 and 01:56 UTC: "they should be banned for under 18", "we will not remove them"; words by Laura; S1-E14-23): 24 old classics come back, rated Adult, and some stay closed in some countries. Nobody gets a new duty, so nobody accepts again. The question for the lawyer stays open.
 - Version 1.1, minors in fiction (Laura, 23 December 2026, on Grace's question): "explicit or eroticized" could be read as allowing a mild scene, which the first sentence of the rule bans. The act is now never described. What Robert allowed on 17 October 2026 stays: abuse as a theme, relationships and kisses at 16 and 17, and saying that something happened.
 - Version 1.1, strikes (Laura, 23 December 2026): the short line now matches the full rule: after three strikes, the next breach closes the account.
 - Version 1.1, section 4 (Laura, 23 December 2026): the site shows the ratings All ages, 13+, 16+ and 18+, so this page said for a while which name belongs to which. The two sentences came out before this version went live, because S1-E3-15 shows Everyone, Young Adult and Adult.

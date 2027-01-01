@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-**Version 1.3, 31. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.4, 4. Januar 2027. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 
@@ -170,7 +170,7 @@ Reale Menschen. Du darfst Fiktion über reale Personen des öffentlichen Lebens 
 - private Angaben über reale Menschen in eine Geschichte setzen;
 - Fiktion nutzen, um eine Privatperson zu belästigen, zu bedrohen oder zu verspotten.
 
-Altersfreigaben. Gib jeder Geschichte die Freigabe „Für alle“, „Junge Erwachsene“ oder „Erwachsene“, nach ihrer stärksten Stelle. Das „i“ neben jeder Freigabe sagt, für wen sie ist, und die Community-Richtlinien sagen es auch. Wer zum Lesen zu jung für eine Freigabe ist, kann die Geschichte weder finden noch öffnen, und wer zum Schreiben zu jung dafür ist, kann nicht mit ihr veröffentlichen. Deshalb können nur Mitglieder ab 18 Geschichten mit der Freigabe Erwachsene lesen oder veröffentlichen. Wenn wir eine Freigabe für zu niedrig halten, setzen wir sie herauf und sagen dir, warum. Wir setzen nie eine Freigabe herab, die du gewählt hast. Eine Freigabe erlaubt nie etwas, das die Community-Richtlinien verbieten.
+Altersfreigaben. Gib jeder Geschichte die Freigabe „Für alle“, „Junge Erwachsene“ oder „Erwachsene“, nach ihrer stärksten Stelle. Das „i“ neben jeder Freigabe sagt, für wen sie ist, und die Community-Richtlinien sagen es auch. Wer zum Lesen zu jung für eine Freigabe ist, kann die Geschichte weder finden noch öffnen, und wer zum Schreiben zu jung dafür ist, kann nicht mit ihr veröffentlichen. Deshalb können nur Mitglieder ab 18 Geschichten mit der Freigabe Erwachsene lesen oder veröffentlichen. Unsere Apps zeigen, sobald es sie gibt, keine Werke mit der Freigabe Erwachsene. Mitglieder ab 18 können sie auf der Website lesen. Wenn wir eine Freigabe für zu niedrig halten, setzen wir sie herauf und sagen dir, warum. Wir setzen nie eine Freigabe herab, die du gewählt hast. Eine Freigabe erlaubt nie etwas, das die Community-Richtlinien verbieten.
 
 Schreiben mit KI. Wähle beim Veröffentlichen „Keine KI“, „KI für Ideen oder die Gliederung“ oder „Teilweise von KI geschrieben“. Manchmal melden mehrere Lesende, dass eine KI eine Geschichte geschrieben hat und das nicht angegeben ist. Wenn unser Moderationsteam das bestätigt, bekommt die Geschichte die Kennzeichnung „Von KI geschrieben, nicht angegeben“ und du bekommst eine Warnung. Wir entscheiden nie nach den Werten von KI-Detektoren, weil sie oft falsch liegen.
 
@@ -236,7 +236,7 @@ Jeder bestätigte Urheberrechtsverstoß ist eine Verwarnung. Eine Verwarnung gil
 
 **Vollständiger Text**
 
-Unser eigenes Team moderiert ghemotoc, auf Rumänisch und Englisch. Wir nutzen keine externen Moderationsfirmen. Wir durchsuchen deine Texte nicht automatisch. Wir handeln auf Meldungen hin. Wenn jemand etwas meldet oder wir auf anderem Weg einen Fall dazu eröffnen, speichern wir eine Kopie des Textes, wie er in diesem Moment war. So kann eine spätere Änderung ihn nicht verbergen. Nur Teammitglieder, die den Fall öffnen dürfen, können diese Kopie sehen. Wenn unser Moderationsteam die Sprache einer Meldung nicht lesen kann, darf eine Maschine sie für das Team übersetzen. Es entscheidet immer ein Mensch. Alle können eine Geschichte, ein Kapitel, einen Kommentar, ein Profil, einen Raum, einen Thread, einen Beitrag, ein Bild oder eine Nachricht melden, mit oder ohne Konto. Zuerst kümmern wir uns um alles, was ein Kind gefährden könnte.
+Unser eigenes Team moderiert ghemotoc, auf Rumänisch und Englisch. Wir nutzen keine externen Moderationsfirmen. Wir durchsuchen veröffentlichte Texte nicht automatisch. Bevor etwas gepostet wird, laufen ein paar einfache Prüfungen. Wir lehnen Benutzernamen und Pseudonyme mit Schimpfwörtern ab, ebenso Namen, die unserem Team oder einem anderen Mitglied ähneln. Wir lehnen unsichere Links und Code in jedem Text ab. Am ersten Tag kann ein neues Konto nur wenige Links in einen Kommentar setzen. Wenn ein Kommentar Wörter enthält, die verletzen können, fragen wir, ob du ihn trotzdem senden möchtest, und du entscheidest. Wir begrenzen auch, wie lang ein Text sein kann und wie oft du posten kannst. Keine automatische Prüfung entfernt einen Text, der schon veröffentlicht ist. Wir handeln auf Meldungen hin. Wenn jemand etwas meldet oder wir auf anderem Weg einen Fall dazu eröffnen, speichern wir eine Kopie des Textes, wie er in diesem Moment war. So kann eine spätere Änderung ihn nicht verbergen. Nur Teammitglieder, die den Fall öffnen dürfen, können diese Kopie sehen. Wenn unser Moderationsteam die Sprache einer Meldung nicht lesen kann, darf eine Maschine sie für das Team übersetzen. Es entscheidet immer ein Mensch. Alle können eine Geschichte, ein Kapitel, einen Kommentar, ein Profil, einen Raum, einen Thread, einen Beitrag, ein Bild oder eine Nachricht melden, mit oder ohne Konto. Zuerst kümmern wir uns um alles, was ein Kind gefährden könnte.
 
 Was wir tun können. Wenn etwas gegen das Gesetz, diese Bedingungen oder die Community-Richtlinien verstößt, können wir:
 

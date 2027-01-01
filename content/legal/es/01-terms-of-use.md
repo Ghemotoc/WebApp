@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-**Versión 1.3, 31 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.4, 4 de enero de 2027. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 
@@ -170,7 +170,7 @@ Personas reales. Puedes escribir ficción sobre figuras públicas reales si indi
 - poner información privada de personas reales en una historia;
 - usar la ficción para acosar, amenazar o ridiculizar a un particular.
 
-Clasificaciones. Clasifica cada historia como Todo público, Jóvenes adultos o Adultos, según su parte más fuerte. La “i” junto a cada clasificación dice para quién es, y también lo dicen las Normas de la comunidad. Los lectores que no llegan a la edad de una clasificación no pueden encontrar ni abrir la historia, y quienes escriben y no llegan a esa edad no pueden publicar con ella. Así que solo los miembros de 18 años o más pueden leer o publicar historias para Adultos. Si creemos que una clasificación es demasiado baja, la subimos y te decimos por qué. Nunca bajamos una clasificación que elegiste. Una clasificación nunca permite algo que prohíben las Normas de la comunidad.
+Clasificaciones. Clasifica cada historia como Todo público, Jóvenes adultos o Adultos, según su parte más fuerte. La “i” junto a cada clasificación dice para quién es, y también lo dicen las Normas de la comunidad. Los lectores que no llegan a la edad de una clasificación no pueden encontrar ni abrir la historia, y quienes escriben y no llegan a esa edad no pueden publicar con ella. Así que solo los miembros de 18 años o más pueden leer o publicar historias para Adultos. Nuestras aplicaciones, cuando existan, no muestran obras para Adultos. Los miembros de 18 años o más pueden leerlas en el sitio web. Si creemos que una clasificación es demasiado baja, la subimos y te decimos por qué. Nunca bajamos una clasificación que elegiste. Una clasificación nunca permite algo que prohíben las Normas de la comunidad.
 
 Escribir con IA. Al publicar, elige “Sin IA”, “IA para buscar ideas o hacer el esquema” o “Escrita en parte con IA”. A veces varios lectores denuncian que una historia la escribió una IA y que no se declaró. Si nuestro equipo de moderación lo confirma, la historia recibe la etiqueta “Escrita con IA, sin declararlo” y tú recibes una advertencia. Nunca usamos las puntuaciones de los detectores de IA para decidir, porque se equivocan a menudo.
 
@@ -236,7 +236,7 @@ Cada infracción confirmada de derechos de autor es una falta. Una falta dura 12
 
 **Texto completo**
 
-Nuestro propio equipo modera ghemotoc, en rumano y en inglés. No usamos empresas de moderación externas. No analizamos de forma automática lo que escribes. Actuamos a partir de las denuncias. Cuando alguien denuncia algo, o cuando abrimos un caso sobre ello de otra manera, guardamos una copia del texto tal como estaba en ese momento, para que un cambio posterior no lo oculte. Solo las personas del equipo que pueden abrir el caso pueden ver esa copia. Si nuestro equipo de moderación no puede leer el idioma de una denuncia, una máquina puede traducírsela. Siempre decide una persona. Cualquiera puede denunciar una historia, un capítulo, un comentario, un perfil, un espacio, un hilo, un mensaje del foro, una imagen o un mensaje privado, con o sin cuenta. Primero atendemos todo lo que pueda poner en riesgo a un menor.
+Nuestro propio equipo modera ghemotoc, en rumano y en inglés. No usamos empresas de moderación externas. No analizamos de forma automática los textos publicados. Antes de que algo se publique, se hacen unas pocas comprobaciones sencillas. Rechazamos los nombres de usuario y seudónimos con groserías, y los nombres que se parecen a los de nuestro equipo o a los de otro miembro. Rechazamos los enlaces no seguros y el código en cualquier texto. Durante el primer día, una cuenta nueva solo puede poner unos pocos enlaces en un comentario. Si un comentario tiene palabras que pueden hacer daño, te preguntamos si aun así quieres enviarlo, y tú decides. También limitamos lo largo que puede ser un texto y la frecuencia con la que puedes publicar. Ninguna comprobación automática retira un texto ya publicado. Actuamos a partir de las denuncias. Cuando alguien denuncia algo, o cuando abrimos un caso sobre ello de otra manera, guardamos una copia del texto tal como estaba en ese momento, para que un cambio posterior no lo oculte. Solo las personas del equipo que pueden abrir el caso pueden ver esa copia. Si nuestro equipo de moderación no puede leer el idioma de una denuncia, una máquina puede traducírsela. Siempre decide una persona. Cualquiera puede denunciar una historia, un capítulo, un comentario, un perfil, un espacio, un hilo, un mensaje del foro, una imagen o un mensaje privado, con o sin cuenta. Primero atendemos todo lo que pueda poner en riesgo a un menor.
 
 Qué podemos hacer. Si algo incumple la ley, estas condiciones o las Normas de la comunidad, podemos:
 

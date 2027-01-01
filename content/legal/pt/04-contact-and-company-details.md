@@ -1,6 +1,6 @@
 # Contato e informações legais
 
-**Versão 1.2, 24 de dezembro de 2026. Ainda não foi revisada por um advogado.**
+**Versão 1.3, 4 de janeiro de 2027. Ainda não foi revisada por um advogado.**
 
 ## Em resumo
 
@@ -70,7 +70,7 @@ Este é nosso ponto de contato para ordens de remoção segundo o Regulamento (U
 
 Como enviar uma ordem: use nosso formulário de denúncia e escolha “Ordem de remoção de uma autoridade”. Não é preciso ter conta. O formulário confirma o recebimento na hora, com o horário em que recebemos a ordem. Se o formulário não estiver disponível, escreva para [authorities email].
 
-Em até uma hora. Removemos o conteúdo em até uma hora depois de receber uma ordem de remoção, ou desativamos o acesso a ele em todos os países da UE. Alguém da nossa equipe está sempre de plantão para fazer isso.
+Em até uma hora. Removemos o conteúdo em até uma hora depois de receber uma ordem de remoção, ou desativamos o acesso a ele em todos os países da UE.
 
 Depois da remoção, guardamos o conteúdo removido e os dados ligados a ele por seis meses, como o regulamento exige. Avisamos a pessoa que o postou, a menos que a autoridade nos diga para não avisar.
 

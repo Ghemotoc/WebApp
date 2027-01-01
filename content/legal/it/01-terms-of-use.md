@@ -1,6 +1,6 @@
 # Condizioni d’uso
 
-**Versione 1.3, 31 dicembre 2026. Non ancora controllata da un avvocato.**
+**Versione 1.4, 4 gennaio 2027. Non ancora controllata da un avvocato.**
 
 ## In breve
 
@@ -170,7 +170,7 @@ Persone reali. Puoi scrivere storie inventate su personaggi pubblici reali se in
 - mettere in una storia informazioni private di persone reali;
 - usare una storia inventata per molestare, minacciare o deridere una persona privata.
 
-Classificazioni. Classifica ogni storia Per tutti, Giovani adulti o Adulti, in base alla sua parte più forte. La “i” accanto a ogni classificazione dice per chi è, e lo dicono anche le Regole della community. I lettori sotto l’età di una classificazione non possono trovare o aprire la storia, e chi scrive non può pubblicare con una classificazione superiore alla propria età. Quindi solo i membri dai 18 anni in su possono leggere o pubblicare storie Adulti. Se pensiamo che una classificazione sia troppo bassa, la alziamo e ti diciamo perché. Non abbassiamo mai una classificazione che hai scelto tu. Una classificazione non permette mai qualcosa che le Regole della community vietano.
+Classificazioni. Classifica ogni storia Per tutti, Giovani adulti o Adulti, in base alla sua parte più forte. La “i” accanto a ogni classificazione dice per chi è, e lo dicono anche le Regole della community. I lettori sotto l’età di una classificazione non possono trovare o aprire la storia, e chi scrive non può pubblicare con una classificazione superiore alla propria età. Quindi solo i membri dai 18 anni in su possono leggere o pubblicare storie Adulti. Le nostre app, quando esisteranno, non mostrano opere Adulti. I membri dai 18 anni in su possono leggerle sul sito. Se pensiamo che una classificazione sia troppo bassa, la alziamo e ti diciamo perché. Non abbassiamo mai una classificazione che hai scelto tu. Una classificazione non permette mai qualcosa che le Regole della community vietano.
 
 Scrivere con l’IA. Quando pubblichi, scegli “Senza IA”, “IA per trovare idee o fare la scaletta” o “Scritta in parte con l’IA”. A volte più lettori segnalano che una storia è stata scritta dall’IA e che chi l’ha pubblicata non l’ha detto. Se i nostri moderatori lo confermano, la storia riceve l’etichetta “Scritta con l’IA, non dichiarato” e tu ricevi un avvertimento. Non decidiamo mai in base ai punteggi dei rilevatori di IA, perché spesso sbagliano.
 
@@ -236,7 +236,7 @@ Ogni violazione confermata del diritto d’autore è un’ammonizione. Un’ammo
 
 **Testo completo**
 
-A moderare ghemotoc è il nostro team, in rumeno e in inglese. Non usiamo società di moderazione esterne. Non analizziamo i tuoi testi in modo automatico. Interveniamo in base alle segnalazioni. Quando qualcuno segnala qualcosa, o quando apriamo un caso al riguardo in un altro modo, salviamo una copia del testo com’era in quel momento, così una modifica successiva non lo nasconde. Solo chi nel team può aprire il caso può vedere quella copia. Se i nostri moderatori non sanno leggere la lingua di una segnalazione, una macchina può tradurla per loro. Decide sempre una persona. Chiunque può segnalare una storia, un capitolo, un commento, un profilo, uno spazio, una discussione, un post, un’immagine o un messaggio, con o senza un account. Ci occupiamo per prima cosa di tutto quello che può mettere in pericolo un minore.
+A moderare ghemotoc è il nostro team, in rumeno e in inglese. Non usiamo società di moderazione esterne. Non analizziamo in modo automatico i testi pubblicati. Prima che qualcosa venga pubblicato, facciamo alcuni semplici controlli. Rifiutiamo i nomi utente e gli pseudonimi con parolacce, e i nomi che somigliano a quelli del nostro team o di un altro membro. Rifiutiamo i link non sicuri e il codice in qualsiasi testo. Il primo giorno, un nuovo account può mettere solo pochi link in un commento. Se un commento contiene parole che possono ferire, ti chiediamo se vuoi inviarlo lo stesso, e decidi tu. Limitiamo anche la lunghezza dei testi e quanto spesso puoi pubblicare. Nessun controllo automatico rimuove un testo già pubblicato. Interveniamo in base alle segnalazioni. Quando qualcuno segnala qualcosa, o quando apriamo un caso al riguardo in un altro modo, salviamo una copia del testo com’era in quel momento, così una modifica successiva non lo nasconde. Solo chi nel team può aprire il caso può vedere quella copia. Se i nostri moderatori non sanno leggere la lingua di una segnalazione, una macchina può tradurla per loro. Decide sempre una persona. Chiunque può segnalare una storia, un capitolo, un commento, un profilo, uno spazio, una discussione, un post, un’immagine o un messaggio, con o senza un account. Ci occupiamo per prima cosa di tutto quello che può mettere in pericolo un minore.
 
 Che cosa possiamo fare. Se qualcosa viola la legge, queste condizioni o le Regole della community, possiamo:
 

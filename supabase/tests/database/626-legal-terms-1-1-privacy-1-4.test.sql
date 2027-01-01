@@ -27,9 +27,9 @@ create temporary table current_pages on commit drop as
 select results_eq(
   $$ select slug || ' ' || language || ' ' || version_label from current_pages
      where language in ('en', 'ro') order by slug, language $$,
-  array['accessibility en 1.1', 'accessibility ro 1.1', 'contact en 1.2', 'contact ro 1.2',
-        'guidelines en 1.1', 'guidelines ro 1.1', 'privacy en 1.5', 'privacy ro 1.5',
-        'terms en 1.3', 'terms ro 1.3'],
+  array['accessibility en 1.1', 'accessibility ro 1.1', 'contact en 1.3', 'contact ro 1.3',
+        'guidelines en 1.2', 'guidelines ro 1.2', 'privacy en 1.5', 'privacy ro 1.5',
+        'terms en 1.4', 'terms ro 1.4'],
   'the five new versions are current in English and Romanian');
 
 -- Step 2: no important change.

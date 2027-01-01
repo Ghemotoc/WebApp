@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.3, 31 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.4, 4 January 2027. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -172,7 +172,7 @@ Real people. You may write fiction about real public figures if you clearly mark
 - put real people’s private information in a story;
 - use fiction to harass, threaten or mock a private person.
 
-Ratings. Rate every story Everyone, Young Adult or Adult, by its strongest part. The “i” next to each rating says who it is for, and so do the Community guidelines. Readers younger than a rating can’t find or open the story, and writers younger than a rating can’t publish at it. So only members of 18 and over can read or publish Adult stories. If we think a rating is too low, we raise it and tell you why. We never lower a rating you chose. A rating never allows something the Community guidelines ban.
+Ratings. Rate every story Everyone, Young Adult or Adult, by its strongest part. The “i” next to each rating says who it is for, and so do the Community guidelines. Readers younger than a rating can’t find or open the story, and writers younger than a rating can’t publish at it. So only members of 18 and over can read or publish Adult stories. Our apps, once they exist, don’t show Adult works. Members of 18 and over can read them on the website. If we think a rating is too low, we raise it and tell you why. We never lower a rating you chose. A rating never allows something the Community guidelines ban.
 
 Writing with AI. When you publish, choose “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”. Sometimes several readers report that AI wrote a story and the writer didn’t say so. If our moderators confirm it, the story gets an “AI-written, not disclosed” label and you get a warning. We never use AI-detector scores to decide, because they are often wrong.
 
@@ -238,7 +238,7 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 
 **Full text**
 
-Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. When someone reports something, or we open a case about it in another way, we save a copy of its text as it was at that moment, so changing the text later doesn’t hide it. Only staff who may open the case can see that copy. If our moderators can’t read the language of a report, a machine may translate it for them. A person always decides. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
+Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies. We don’t scan published writing automatically. A few simple checks run before something is posted. We refuse usernames and pen names with swearwords, and names that look like our team or like another member. We refuse unsafe links and code in any text. In its first day, a new account can add only a few links to a comment. If a comment has words that can hurt, we ask if you still want to send it, and you decide. We also limit how long a text can be and how often you can post. No automatic check takes down a text that is already published. We act on reports. When someone reports something, or we open a case about it in another way, we save a copy of its text as it was at that moment, so changing the text later doesn’t hide it. Only staff who may open the case can see that copy. If our moderators can’t read the language of a report, a machine may translate it for them. A person always decides. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
 
 What we may do. If something breaks the law, these terms or the Community guidelines, we may:
 
@@ -474,6 +474,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 
 ## Drafting notes for the lawyer
 
+- Version 1.4, section "Ratings" and section 8 (Laura, 1 January 2027; S1-E14-24): the apps don't show Adult works, and the page lists the simple checks that run before something is posted. Reason: the terms must say how we limit and check what members post (DSA art. 14(1)). Not an important change under section 14: nothing changes on the website.
 - Version 1.3, section 2 (Robert, 28 December 2026, 08:42 UTC, card "Can a teacher get the badge before the school signs a contract?": "No, contract first"): nobody new gets the Teacher badge before the school has signed an agreement. People who have the badge keep it, because the decision is about new ones (Quinn and Laura), so the text says that the rule is for new badges. Not an important change under section 14: nobody loses anything they have (medium certainty). The badge lines of the Privacy notice stay as they are until the request form is closed (S1-E2-34), because until then a person can still send an address or a proof. The agreement with schools is not written yet; a lawyer reads it before the first school signs.
 - Version 1.3, sections 4 and 8 (Laura with Vera, PRIVACY, and Nora, SAFETY, 28 December 2026; S1-E10-40): a report keeps the text as it was. Section 4 allowed a longer copy only in two cases, so the third is written there. The terms must explain how moderation works (DSA art. 14(1)). Not an important change under section 14: readers never see the copy, it only helps to decide a report, and it covers only reports made after the switch goes on (medium certainty, on the lawyer list).
 - Version 1.2 was a draft and was never published. Its change went live as part of version 1.3 on 31 December 2026.

@@ -1,6 +1,6 @@
 # Användarvillkor
 
-**Version 1.3, 31 december 2026. Texten är inte granskad av en jurist än.**
+**Version 1.4, 4 januari 2027. Texten är inte granskad av en jurist än.**
 
 ## I korthet
 
@@ -170,7 +170,7 @@ Verkliga människor. Du får skriva påhittade berättelser om verkliga offentli
 - ta med verkliga människors privata uppgifter i en berättelse;
 - använda en berättelse för att trakassera, hota eller håna en privatperson.
 
-Åldersgränser. Sätt åldersgränsen För alla, Unga vuxna eller Vuxna på varje berättelse, efter den starkaste delen. Ett ”i” bredvid varje åldersgräns säger vem den är för, och det gör också Riktlinjerna för gemenskapen. Läsare som är yngre än åldersgränsen kan inte hitta eller öppna berättelsen, och skribenter som är yngre än åldersgränsen kan inte publicera med den. Bara medlemmar som är 18 år eller äldre kan alltså läsa eller publicera berättelser med åldersgränsen Vuxna. Om vi tycker att en åldersgräns är för låg höjer vi den och berättar varför. Vi sänker aldrig en åldersgräns som du har valt. En åldersgräns tillåter aldrig något som Riktlinjerna för gemenskapen förbjuder.
+Åldersgränser. Sätt åldersgränsen För alla, Unga vuxna eller Vuxna på varje berättelse, efter den starkaste delen. Ett ”i” bredvid varje åldersgräns säger vem den är för, och det gör också Riktlinjerna för gemenskapen. Läsare som är yngre än åldersgränsen kan inte hitta eller öppna berättelsen, och skribenter som är yngre än åldersgränsen kan inte publicera med den. Bara medlemmar som är 18 år eller äldre kan alltså läsa eller publicera berättelser med åldersgränsen Vuxna. Våra appar visar, när de finns, inga verk med åldersgränsen Vuxna. Medlemmar som är 18 år eller äldre kan läsa dem på webbplatsen. Om vi tycker att en åldersgräns är för låg höjer vi den och berättar varför. Vi sänker aldrig en åldersgräns som du har valt. En åldersgräns tillåter aldrig något som Riktlinjerna för gemenskapen förbjuder.
 
 Skriva med AI. När du publicerar väljer du ”Ingen AI”, ”AI för idéer eller disposition” eller ”Delvis skriven av AI”. Ibland anmäler flera läsare att AI har skrivit en berättelse utan att skribenten har sagt det. Om våra moderatorer bekräftar det får berättelsen märkningen ”Skriven av AI, inte angivet” och du får en varning. Vi beslutar aldrig utifrån poäng från AI-detektorer, för de har ofta fel.
 
@@ -236,7 +236,7 @@ Varje bekräftat upphovsrättsintrång ger en anmärkning. En anmärkning gälle
 
 **Hela texten**
 
-Vårt eget team modererar ghemotoc, på rumänska och engelska. Vi använder inga utomstående modereringsföretag. Vi skannar inte dina texter automatiskt. Vi agerar på anmälningar. När någon anmäler något, eller när vi öppnar ett ärende om det på något annat sätt, sparar vi en kopia av texten så som den var i det ögonblicket, så att en senare ändring inte döljer den. Bara de i teamet som får öppna ärendet kan se kopian. Om våra moderatorer inte kan läsa språket i en anmälan kan vi låta en maskin översätta den åt dem. Det är alltid en människa som beslutar. Vem som helst kan anmäla en berättelse, ett kapitel, en kommentar, en profil, ett rum, en tråd, ett inlägg, en bild eller ett meddelande, med eller utan konto. Vi tar först hand om allt som kan innebära en risk för ett barn.
+Vårt eget team modererar ghemotoc, på rumänska och engelska. Vi använder inga utomstående modereringsföretag. Vi skannar inte publicerade texter automatiskt. Några enkla kontroller görs innan något publiceras. Vi tillåter inte användarnamn och pseudonymer med svordomar, och inte heller namn som liknar vårt team eller en annan medlem. Vi tillåter inte osäkra länkar eller kod i någon text. Under sitt första dygn kan ett nytt konto bara lägga in några få länkar i en kommentar. Om en kommentar innehåller ord som kan såra frågar vi om du ändå vill skicka den, och du bestämmer. Vi begränsar också hur lång en text får vara och hur ofta du kan publicera något. Ingen automatisk kontroll tar bort en text som redan är publicerad. Vi agerar på anmälningar. När någon anmäler något, eller när vi öppnar ett ärende om det på något annat sätt, sparar vi en kopia av texten så som den var i det ögonblicket, så att en senare ändring inte döljer den. Bara de i teamet som får öppna ärendet kan se kopian. Om våra moderatorer inte kan läsa språket i en anmälan kan vi låta en maskin översätta den åt dem. Det är alltid en människa som beslutar. Vem som helst kan anmäla en berättelse, ett kapitel, en kommentar, en profil, ett rum, en tråd, ett inlägg, en bild eller ett meddelande, med eller utan konto. Vi tar först hand om allt som kan innebära en risk för ett barn.
 
 Vad vi kan göra. Om något bryter mot lagen, de här villkoren eller Riktlinjerna för gemenskapen kan vi:
 
