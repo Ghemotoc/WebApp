@@ -10,13 +10,16 @@
  * The list: every chapter a reader can open, "14. The register", each a link; the chapter being
  * read is marked with aria-current and "You are here", in words, so the mark never rests on
  * colour alone. Each row is the kit's `.chl` row (board B22): the number, the title, and a tick
- * for a chapter read, how far in for the reader's place, or the minutes to read. In the panel
- * column the whole list shows and the page scrolls, as B22 draws it; in the bottom sheet a long
- * list scrolls inside, opening with the current chapter in its middle (useCurrentInView).
+ * for a chapter read, how far in for the reader's place, or the minutes to read. A long list
+ * scrolls inside the panel at every width, opening with the current chapter in its middle
+ * (useCurrentInView), so the heading, × and the links above the list stay in view (S1-E21-05).
+ * Above the list, a small link for each part of the plan the writer shares, such as the
+ * characters and the map (ContentsWorldLinks, S1-E21-05).
  * A classic we only partly have (board B22) adds "43 of 495 parts are in the library.", the
  * "Show missing parts" switch and the missing parts greyed out in their place
  * (ReaderMissingContents); Next and Previous already skip them, as they aren't chapters.
- * Who uses it: ChapterReading (lazy, fetched on the first press). What it calls: ReaderSheet;
+ * Who uses it: ChapterReading (lazy, fetched on the first press). What it calls: ReaderSheet,
+ * ContentsWorldLinks with usePublicPlan (get_public_story_plan());
  * the chapters come from the story page's answer (useStoryPage → get_story_page()), which the
  * reader already reads for the chapter arrows.
  */
@@ -26,6 +29,7 @@ import { Link } from 'react-router';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { usePublicPlan } from '@/features/atlas/hooks/usePublicPlan';
 import type { StoryPlace } from '@/features/library/api/library';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
 import { cn } from '@/lib/utils';
@@ -42,6 +46,7 @@ import {
 } from '../lib/chapterRowClasses';
 
 import { chapterContentsButtonId, chapterContentsPanelId } from './ChapterContentsControl';
+import { ContentsWorldLinks } from './ContentsWorldLinks';
 import { ReaderMissingContents } from './ReaderMissingContents';
 import { ReaderSheet } from './ReaderSheet';
 import { CloseIcon } from './ReaderIcons';
@@ -105,12 +110,12 @@ function readableChapters(chapters: StoryPageChapter[]): StoryPageChapter[] {
 }
 
 /**
- * Scrolls the list (in the sheet) or the sticky panel column (from 1024 px) so the current chapter
- * sits in its middle once the chapters are in. The page itself never moves (scrollIntoView would
+ * Scrolls the list so the current chapter sits in its middle once the chapters are in. The page itself never moves (scrollIntoView would
  * move the chapter text too).
  *
  * @param list - the list's element
- * @param isReady - true once the chapters are drawn
+ * @param isReady - true once the chapters and the links above them are drawn, so the list has its
+ *   final height
  */
 function useCurrentInView(list: RefObject<HTMLOListElement | null>, isReady: boolean) {
   useEffect(() => {
@@ -121,13 +126,10 @@ function useCurrentInView(list: RefObject<HTMLOListElement | null>, isReady: boo
     const frame = requestAnimationFrame(() => {
       const current = element.querySelector<HTMLElement>('[aria-current="page"]');
       if (current === null) return;
-      // In the panel column the list runs whole and the sticky column scrolls instead (B22).
-      const scroller = element.closest<HTMLElement>('.tmc-reader-side') ?? element;
       const currentBox = current.getBoundingClientRect();
-      const scrollerBox = scroller.getBoundingClientRect();
-      const offset = currentBox.top - scrollerBox.top + scroller.scrollTop;
-      const middle = offset - scroller.clientHeight / 2 + currentBox.height / 2;
-      scroller.scrollTo({ top: Math.max(0, middle) });
+      const offset = currentBox.top - element.getBoundingClientRect().top + element.scrollTop;
+      const middle = offset - element.clientHeight / 2 + currentBox.height / 2;
+      element.scrollTo({ top: Math.max(0, middle) });
     });
     return () => cancelAnimationFrame(frame);
   }, [list, isReady]);
@@ -246,14 +248,25 @@ export function ContentsRow(props: {
 }
 
 /**
- * The list's classes. In the panel column the whole list shows and the page scrolls (board B22
- * draws all 60 parts in the panel); in the bottom sheet it scrolls inside, up to 60% of the screen.
+ * The list's classes: it takes the height the panel has left and scrolls inside it, never lower
+ * than two rows. The 12 px at each side make room for the current chapter's fill.
+ */
+const contentsListClass =
+  '-mx-3 my-0 flex min-h-24 list-none flex-col overflow-y-auto overscroll-contain px-3 py-0';
+
+/**
+ * The panel's classes. In the panel column it is its own box, as tall as the column at most; in
+ * the sheet the sheet is the box, and the panel keeps to the sheet's 70% of the screen less its
+ * padding, so only the list scrolls.
  *
  * @param isInSideColumn - true in the panel column
  * @returns the classes
  */
-function contentsListClass(isInSideColumn: boolean): string {
-  return cn('m-0 flex list-none flex-col p-0', !isInSideColumn && 'max-h-[60dvh] overflow-y-auto');
+function contentsPanelClass(isInSideColumn: boolean): string {
+  return cn(
+    'flex min-h-0 flex-col gap-4',
+    isInSideColumn ? 'box-surface rounded-card p-6' : 'max-h-[calc(70dvh-3.5rem)]',
+  );
 }
 
 /**
@@ -301,16 +314,19 @@ function ContentsPanel(props: ChapterContentsPlaceProps & { close: () => void })
   // B22: a classic we only partly have lists its missing parts too, greyed out.
   const missing = useMissingParts(props.storySlug, props.isClassic);
   const listRef = useRef<HTMLOListElement>(null);
-  useCurrentInView(listRef, chapters !== null);
+  // S1-E21-05: what the writer shares, for the links above the list. An answer or a failure both
+  // settle the panel's height.
+  const { plan, loadFailed } = usePublicPlan(props.storySlug);
+  useCurrentInView(listRef, chapters !== null && (plan !== undefined || loadFailed));
   const reader = useContentsReader(props.storySlug, chapters);
   return (
     <section
       id={chapterContentsPanelId}
       aria-labelledby={titleId}
-      // In the panel column it is its own box; in the sheet the sheet is the box, with its padding.
-      className={cn('flex flex-col gap-4', props.isInSideColumn && 'box-surface rounded-card p-6')}
+      className={contentsPanelClass(props.isInSideColumn)}
     >
       <ContentsHeading titleId={titleId} close={props.close} />
+      <ContentsWorldLinks plan={plan} />
       {chapters === null && <p className="m-0 type-body text-ink-muted">{t('contents.loading')}</p>}
       {chapters !== null && missing.length > 0 && (
         <ReaderMissingContents
@@ -320,11 +336,11 @@ function ContentsPanel(props: ChapterContentsPlaceProps & { close: () => void })
           storySlug={props.storySlug}
           currentCode={props.currentCode}
           reader={reader}
-          listClassName={contentsListClass(props.isInSideColumn)}
+          listClassName={contentsListClass}
         />
       )}
       {chapters !== null && missing.length === 0 && (
-        <ol ref={listRef} className={contentsListClass(props.isInSideColumn)}>
+        <ol ref={listRef} className={contentsListClass}>
           {chapters.map((chapter) => (
             <ContentsRow
               key={chapter.code}

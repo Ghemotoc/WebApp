@@ -2,12 +2,17 @@
  * Tests for placeBeforeSignIn (BUGS, Robert, 12 Dec 2026: a chapter read before signing in
  * didn't reach the Library).
  * Proves: a kept place comes back once, a place older than a day or a broken value comes back as
- * nothing, and a newer place replaces an older one.
+ * nothing, and a newer place replaces an older one. A visitor's chapter can be read without
+ * forgetting it, for that story only (S1-E21-05).
  * Who runs it: `npm test` (Vitest).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { keepPlaceBeforeSignIn, takePlaceBeforeSignIn } from './placeBeforeSignIn';
+import {
+  chapterKeptForVisitor,
+  keepPlaceBeforeSignIn,
+  takePlaceBeforeSignIn,
+} from './placeBeforeSignIn';
 
 const place = {
   storySlug: 'salt-hours',
@@ -45,5 +50,13 @@ describe('placeBeforeSignIn', () => {
     localStorage.setItem('reading-place-before-sign-in', '{not json');
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(takePlaceBeforeSignIn()).toBeNull();
+  });
+
+  it('tells a visitor’s chapter for that story only, and still keeps the place', () => {
+    keepPlaceBeforeSignIn(place);
+    expect(chapterKeptForVisitor('salt-hours')).toBe('c1');
+    expect(chapterKeptForVisitor('another-story')).toBeNull();
+    expect(takePlaceBeforeSignIn()).toEqual(place);
+    expect(chapterKeptForVisitor('salt-hours')).toBeNull();
   });
 });
