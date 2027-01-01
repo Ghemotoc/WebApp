@@ -23,43 +23,6 @@ def seq(rx, labels, kind="play"):
 
 
 BOOKS = {
-    "es-dec-comedias-tomo-1-de-3": {"markers": [
-        P(r"^### LOS ACARNIENSES\.: Noticia", "Los acarnienses"), P(r"^FIN DE LOS ACARNIENSES\.$", "Los caballeros"),
-        P(r"^FIN DE LOS CABALLEROS\.$", "Las nubes"), P(r"^### LAS AVISPAS\.: Noticia", "Las avispas"),
-        P(r"^### LA PAZ\.: Noticia", "La paz"), P(r"^### LAS AVES\.: Noticia", "Las aves"),
-        P(r"^### LISÍSTRATA\.: Noticia", "Lisístrata"), P(r"^### LAS FIESTAS DE CERES", "Las fiestas de Ceres y Proserpina"),
-        P(r"^### LAS RANAS\.: Noticia", "Las ranas"), P(r"^### LAS JUNTERAS\.: Noticia", "Las junteras"),
-        P(r"^FIN DE LAS JUNTERAS\.$", "Pluto")]},
-    "fr-dec-aristophane-traduction-nouvelle-tome-premier": {"markers": [
-        P(r"^### LES AKHARNIENS: \(L'An", "Les Akharniens"), P(r"^### LES CHEVALIERS: \(L'An", "Les Chevaliers"),
-        P(r"^### LES NUÉES: \(L'An", "Les Nuées"), P(r"^### LES GUÊPES: \(L'An", "Les Guêpes"),
-        P(r"^### LA PAIX: \(L'An", "La Paix")]},
-    "fr-dec-aristophane-traduction-nouvelle-tome-second": {"markers": [
-        P(r"^### LES OISEAUX: \(L'An", "Les Oiseaux"), P(r"^### LYSISTRATA: \(L'An", "Lysistrata"),
-        P(r"^### LES FEMMES AUX FÊTES DE DÈMÈTÈR", "Les Femmes aux fêtes de Dèmètèr"),
-        P(r"^### LES GRENOUILLES: \(L'An", "Les Grenouilles"), P(r"^### L'ASSEMBLÉE DES FEMMES: \(L'An", "L'Assemblée des femmes"),
-        P(r"^FIN DES EKKLÈSIAZOUSES$", "Ploutos")]},
-    "es-dec-obras-dramaticas-de-euripides-1-de-3": {"front": "Hécuba", "markers": [
-        seq(r"^PERSONAJES$", ["Hipólito", "Las fenicias", "Orestes", "Alcestis", "Medea"])]},
-    "es-dec-obras-dramaticas-de-euripides-2-de-3": {"markers": [
-        seq(r"^PERSONAJES$", ["Las troyanas", "Heracles furioso", "Electra", "Ifigenia en Áulide", "Ifigenia en Táuride", "Helena"])]},
-    "es-dec-obras-dramaticas-de-euripides-3-de-3": {"markers": [
-        seq(r"^PERSONAJES$", ["Ion", "Andrómaca", "Las suplicantes", "Las bacantes", "Los Heráclidas", "Reso", "El cíclope"])]},
-    "en-dec-specimens-of-greek-tragedy-aeschylus-and-sophocles": {"front": "Prometheus Bound", "markers": [
-        P(r"^THE PERSIANS$", "The Persians"), P(r"^THE SEVEN AGAINST THEBES\.$", "The Seven against Thebes"),
-        P(r"^### LINES 1-39\.: The Watchman\.$", "Agamemnon"), P(r"^THE CHOEPHOROE$", "The Choephoroe"),
-        P(r"^THE EUMENIDES$", "The Eumenides"), P(r"^OEDIPUS THE KING\.$", "Oedipus the King"),
-        P(r"^OEDIPUS AT COLONUS\.$", "Oedipus at Colonus"), P(r"^### LINES 1-99\.: Antigone\.$", "Antigone"),
-        P(r"^### LINES 284-330\.: Tecmessa\.$", "Ajax"), P(r"^### LINES 660-822\.: Paedagogos\.$", "Electra"),
-        P(r"^THE TRACHINIAE\.$", "The Trachiniae"), P(r"^### LINES 1-134\.: Ulysses\.$", "Philoctetes")]},
-    "en-dec-faust-part-1-translated-into-english-in-the-original-metres": {"front": "Dedication, prelude and prologue", "markers": [
-        P(r"^### (?P<r>[IVXL]+): (?P<n>.+)$", None, "part"), P(r"^### V$", "V: Auerbach's Cellar", "part"),
-        P(r"^### DONJON$", "XVIII: Donjon", "part"), P(r"^### CATHEDRAL$", "XX: Cathedral", "part"),
-        P(r"^### DREARY DAY: A Field$", "XXIII: Dreary Day", "part"), P(r"^### DUNGEON: Faust$", "XXV: Dungeon", "part")]},
-    "fr-dec-la-coupe-lupo-liverani-le-toast-garnier-le-contrebandier-la": {"only": [1, 5, 6, 7, 9, 10], "markers": [
-        P(r"^### LA COUPE: Féerie$", "La Coupe"), P(r"^### DRAME EN TROIS ACTES: Préface$", "Lupo Liverani"),
-        P(r"^### LE TOAST$", "Le Toast"), P(r"^### LE CONTREBANDIER: Histoire Lyrique$", "Le Contrebandier"),
-        P(r"^### LA RÊVERIE A PARIS", "La Rêverie à Paris")]},
     "en-dec-anathema-a-tragedy-in-seven-scenes": {"markers": [
         P(r"^### CHARACTERS$", "Characters", "part"), P(r"^### ACT ONE$", "Act One", "part"), P(r"^### ACT TWO\.$", "Act Two", "part"),
         P(r"^### ACT THREE$", "Act Three", "part"), P(r"^### ACT FOUR$", "Act Four", "part"), P(r"^### ACT FIVE\.$", "Act Five", "part"),
@@ -84,9 +47,9 @@ BOOKS = {
     "sv-dec-helena": {"whole": True}, "sv-dec-orestes": {"whole": True},
     "hu-dec-a-trachisi-nok": {"fixed": {1: "1. rész", 2: "2. rész", 3: "3. rész"}},
 }
-for i in ["fr-dec-jacques-le-fataliste-et-son-maitre", "fr-dec-francois-le-bossu", "fr-dec-dante-et-goethe-dialogues",
-          "es-dec-fausto-primera-parte", "nl-dec-faust-dramatisch-dichtstuk-van-goethe-deel-1", "fr-dec-les-enfants-des-tuileries",
-          "en-dec-faust", "fr-dec-jean-qui-grogne-et-jean-qui-rit", "en-dec-circe", "fr-dec-pauvre-blaise"]:
+# (the books rebuilt as whole rows in decplaysd and decsegur are not here: their new chapters have their own titles)
+for i in ["fr-dec-jacques-le-fataliste-et-son-maitre", "nl-dec-faust-dramatisch-dichtstuk-van-goethe-deel-1",
+          "en-dec-faust", "en-dec-circe"]:
     BOOKS[i] = {"whole": True}
 NAMED = {"ACT": "Act", "AKTO": "Akto", "CHAPITRE": "Chapitre", "HET": "Het"}
 
