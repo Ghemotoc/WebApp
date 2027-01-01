@@ -59,6 +59,7 @@ import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.story.GateActions
 import tech.ghemotoc.ui.story.GateWork
 import tech.ghemotoc.ui.story.StoryGate
+import tech.ghemotoc.ui.story.NotInTheApp
 import tech.ghemotoc.ui.story.StoryMessage
 import tech.ghemotoc.ui.theme.GhemotocFixed
 
@@ -151,6 +152,7 @@ private fun ReaderBody(
                 state is ScreenState.Loading -> PageSection {
                     LoadingPlaceholder(stringResource(Res.string.reading__reader__chapterBar)) { ReaderSkeleton() }
                 }
+                state == ScreenState.Problem(DataProblem.NotInTheApp) -> NotInTheApp()
                 state is ScreenState.Problem && state.problem != DataProblem.NotFound ->
                     StartPage { CouldNotLoad(state.problem, failedTries, model.reader.loader::tryAgain) }
                 else -> ChapterUnavailable()

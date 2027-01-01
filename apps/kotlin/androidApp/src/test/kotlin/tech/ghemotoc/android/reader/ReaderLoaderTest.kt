@@ -192,6 +192,13 @@ class ReaderLoaderTest {
     }
 
     @Test
+    fun `a chapter that the apps don't show says so, and keeps nothing of the story`() {
+        database.answers["get_chapter"] = "null"
+        database.answers["story_is_closed_in_app"] = "true"
+        assertEquals(ScreenState.Problem(DataProblem.NotInTheApp), open().loader.state.value)
+    }
+
+    @Test
     fun `a chapter that waits for the country can be tried again`() {
         database.answers["get_chapter"] = "null"
         database.answers["story_needs_country"] = "true"

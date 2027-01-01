@@ -105,6 +105,21 @@ class StoryRepositoryTest {
     }
 
     @Test
+    fun aChapterThatTheAppsDoNotShowSaysSo() = runTest {
+        val database = ClosedSomewhere(hasCountry = false, comes = false, why = "story_is_closed_in_app")
+        assertEquals(DataResult.Failure(DataProblem.NotInTheApp), StoryRepository(database).chapter("lift", "abc12345"))
+    }
+
+    @Test
+    fun aStoryThatTheAppsDoNotShowSaysSo() = runTest {
+        val database = object : DatabaseCalls {
+            override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> =
+                DataResult.Success(DataJson.decodeFromString(result, if (name == "get_story_page") "null" else "true"))
+        }
+        assertEquals(DataResult.Failure(DataProblem.NotInTheApp), StoryRepository(database).storyPage("lift"))
+    }
+
+    @Test
     fun aChapterTheEditionLacksPointsAtTheOriginal() = runTest {
         val json = """{"missing_translation":true,$STORY,"number":5,"total":6,
             "original":{"slug":"liftul","language_code":"ro","code":"xyz12345","title":"Cinci"},

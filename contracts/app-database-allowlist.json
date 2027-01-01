@@ -320,6 +320,7 @@
     "story_follow_state",
     "story_has_copied_work_note",
     "story_ideas",
+    "story_is_closed_in_app",
     "story_language_choices",
     "story_languages",
     "story_languages_written_in",

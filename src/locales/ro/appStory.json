@@ -12,5 +12,6 @@
   "addToShelf": "Adaugă pe un raft",
   "reportStory": "Raportează povestea",
   "gone": "A fost ștearsă sau făcută privată ori linkul e greșit.",
+  "notInTheApp": "Povestea aceasta nu poate fi citită în aplicație.",
   "onlyIn": "Capitolul {{number}} există doar în {{language}}"
 }

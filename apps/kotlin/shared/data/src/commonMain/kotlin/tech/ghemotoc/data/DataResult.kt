@@ -40,6 +40,9 @@ enum class DataProblem {
     /** The story, chapter or person isn't there, or isn't visible to this member. */
     NotFound,
 
+    /** The apps don't show this work (S1-E5-53). The page says only that, never which work or why. */
+    NotInTheApp,
+
     /** The database refused what was sent (a rule, a limit, a duplicate). */
     Refused,
 

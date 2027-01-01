@@ -30,7 +30,8 @@ fun problemLineFor(problem: DataProblem): ProblemLine =
         DataProblem.SignedOut -> ProblemLine.SignedOut
         // A pause stops an action, never a page, so a page that meets one says "not allowed".
         DataProblem.NotAllowed, DataProblem.Paused -> ProblemLine.NotAllowed
-        DataProblem.NotFound -> ProblemLine.NotFound
+        // The story and chapter pages have their own sentence for a work that the apps don't show.
+        DataProblem.NotFound, DataProblem.NotInTheApp -> ProblemLine.NotFound
         DataProblem.Refused -> ProblemLine.Refused
         DataProblem.TooMany -> ProblemLine.TooMany
         DataProblem.ServerError, DataProblem.Unknown -> ProblemLine.ServerError
@@ -40,8 +41,10 @@ fun problemLineFor(problem: DataProblem): ProblemLine =
  * Whether Try again can help. A missing or closed page stays missing or closed however often
  * it loads, so those two show the reason alone instead of a button that can't work.
  */
-fun offersTryAgain(problem: DataProblem): Boolean =
-    problem != DataProblem.NotFound && problem != DataProblem.NotAllowed && problem != DataProblem.Paused
+fun offersTryAgain(problem: DataProblem): Boolean = when (problem) {
+    DataProblem.NotFound, DataProblem.NotInTheApp, DataProblem.NotAllowed, DataProblem.Paused -> false
+    else -> true
+}
 
 /**
  * Whether Report a bug shows: only after [failedTries] reaches TRIES_BEFORE_REPORT_BUG, and only

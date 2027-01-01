@@ -75,7 +75,7 @@ data class ReportState(
 internal fun reportFailureFor(problem: DataProblem): ReportFailure = when (problem) {
     // report_item() answers "insufficient privilege" when nobody is signed in.
     DataProblem.SignedOut, DataProblem.NotAllowed -> ReportFailure.SignedOut
-    DataProblem.Refused, DataProblem.NotFound -> ReportFailure.Refused
+    DataProblem.Refused, DataProblem.NotFound, DataProblem.NotInTheApp -> ReportFailure.Refused
     DataProblem.TooMany -> ReportFailure.TooMany
     DataProblem.Paused -> ReportFailure.Paused
     DataProblem.Offline, DataProblem.ServerError, DataProblem.Unknown -> ReportFailure.Unreachable
