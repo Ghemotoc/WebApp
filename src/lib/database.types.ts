@@ -22130,6 +22130,7 @@ export type Database = {
       platform_total_database_size: { Args: Record<PropertyKey, never>; Returns: Json };
       platform_total_members: { Args: { today: string }; Returns: Json };
       platform_total_night_jobs: { Args: Record<PropertyKey, never>; Returns: Json };
+      platform_total_reports_waiting: { Args: Record<PropertyKey, never>; Returns: Json };
       platform_total_works: { Args: { today: string }; Returns: Json };
       platform_totals: { Args: { question_name: string }; Returns: Json };
       platform_totals_key_matches: { Args: Record<PropertyKey, never>; Returns: boolean };

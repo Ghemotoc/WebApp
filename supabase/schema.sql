@@ -59840,6 +59840,42 @@ COMMENT ON FUNCTION "public"."platform_total_night_jobs"() IS 'Internal: the ans
 
 
 
+CREATE OR REPLACE FUNCTION "public"."platform_total_reports_waiting"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with waiting_cases as (
+    -- Step 1: every open case, of any kind.
+    select cases.tier in ('one_hour', 'same_day') as is_urgent, cases.deadline_at
+    from public.cases
+    where cases.status = 'open'
+  ),
+  waiting_notices as (
+    -- Step 2: the messages from the public form without a case. They have no deadline of their own.
+    select notices.received_at,
+      notices.kind = 'removal_order' or coalesce(notices.reason in (
+        'child_sexual_content', 'threat_to_minor', 'self_harm', 'terrorism'), false) as is_urgent
+    from public.public_notices as notices
+    where notices.case_id is null and notices.closed_at is null
+  )
+  -- Step 3: two answers, each yes or no.
+  select jsonb_build_object(
+    'urgent_report_waiting',
+      exists (select 1 from waiting_cases where is_urgent)
+      or exists (select 1 from waiting_notices where is_urgent),
+    'report_late',
+      exists (select 1 from waiting_cases where not is_urgent and deadline_at < now())
+      or exists (select 1 from waiting_notices where not is_urgent and received_at < now() - interval '7 days'));
+$$;
+
+
+ALTER FUNCTION "public"."platform_total_reports_waiting"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."platform_total_reports_waiting"() IS 'Internal: the answer to "reports_waiting": two yes or no values, counted when asked and never stored (S1-E10-44).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."platform_total_works"("today" "date") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -59877,7 +59913,7 @@ begin
 
   -- Step 2: only names from the list.
   if question_name is null or question_name not in (
-    'members', 'works', 'constant_writers', 'database_size', 'night_jobs') then
+    'members', 'works', 'constant_writers', 'database_size', 'night_jobs', 'reports_waiting') then
     return jsonb_build_object('status', 'unknown_question');
   end if;
 
@@ -59888,12 +59924,18 @@ begin
   end if;
   insert into public.platform_total_calls (question) values (question_name);
 
-  -- Step 4: a count that is switched off again is not given out from an older row either.
+  -- Step 4: whether a report waits is counted now and never stored (S1-E10-44).
+  if question_name = 'reports_waiting' then
+    return jsonb_build_object('status', 'ok', 'question', question_name,
+      'counted_at', now(), 'answer', public.platform_total_reports_waiting());
+  end if;
+
+  -- Step 5: a count that is switched off again is not given out from an older row either.
   if question_name = 'constant_writers' and not public.is_feature_enabled('constant_writers_count') then
     return jsonb_build_object('status', 'not_ready', 'question', question_name);
   end if;
 
-  -- Step 5: the newest answer, with the moment it was counted. A night that failed gives the last one.
+  -- Step 6: the newest answer, with the moment it was counted. A night that failed gives the last one.
   select * into newest from public.platform_total_answers as answers
   where answers.question = question_name order by answers.counted_on desc limit 1;
   if newest.question is null then
@@ -59908,7 +59950,7 @@ $$;
 ALTER FUNCTION "public"."platform_totals"("question_name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."platform_totals"("question_name" "text") IS 'One stored total from a fixed list, for a caller with the key in a request header (S1-E1-17).';
+COMMENT ON FUNCTION "public"."platform_totals"("question_name" "text") IS 'One total from a fixed list, for a caller with the key in a request header; stored, except whether a report waits, which is counted when asked (S1-E1-17, S1-E10-44).';
 
 
 
@@ -93486,7 +93528,7 @@ CREATE TABLE IF NOT EXISTS "public"."platform_total_calls" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "question" "text" NOT NULL,
     "called_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "platform_total_calls_question_known" CHECK (("question" = ANY (ARRAY['members'::"text", 'works'::"text", 'constant_writers'::"text", 'database_size'::"text", 'night_jobs'::"text"])))
+    CONSTRAINT "platform_total_calls_question_known" CHECK (("question" = ANY (ARRAY['members'::"text", 'works'::"text", 'constant_writers'::"text", 'database_size'::"text", 'night_jobs'::"text", 'reports_waiting'::"text"])))
 );
 
 
@@ -114173,6 +114215,10 @@ REVOKE ALL ON FUNCTION "public"."platform_total_members"("today" "date") FROM PU
 
 
 REVOKE ALL ON FUNCTION "public"."platform_total_night_jobs"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."platform_total_reports_waiting"() FROM PUBLIC;
 
 
 

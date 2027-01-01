@@ -10,12 +10,13 @@
 -- - constant writers wait for their own switch, count words above 0 in 3 of 4 weeks, and leave out
 --   staff and test accounts;
 -- - a second night run keeps the day's answer; the jobs' list never holds an error text;
--- - writing days older than 400 days go for a writer who stopped.
+-- - writing days older than 400 days go for a writer who stopped;
+-- - whether a report waits is two yes or no values, counted when asked and stored nowhere (S1-E10-44).
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(52);
+select plan(75);
 
 -- Calls the function as a visitor who isn't signed in, with this key in the header (null: none).
 create function pg_temp.ask(question text, given_key text) returns jsonb language plpgsql as $$
@@ -197,7 +198,7 @@ select is_empty($$
     (values ('few_as_words(bigint)'), ('platform_total_members(date)'), ('platform_total_works(date)'),
       ('constant_writer_count(date)'), ('platform_total_database_size()'), ('platform_total_night_jobs()'),
       ('count_platform_totals()'), ('count_platform_sizes()'), ('purge_old_writing_days()'),
-      ('platform_totals_key_matches()')) as functions(name)
+      ('platform_totals_key_matches()'), ('platform_total_reports_waiting()')) as functions(name)
   where has_function_privilege(roles.name, 'public.' || functions.name, 'execute') $$,
   'nobody but the server runs the helper functions');
 select is_empty($$
@@ -214,6 +215,92 @@ select is_empty($$
   'denied: platform_total_calls_no_client: no client reads or writes the table');
 select is((select count(*)::integer from cron.job where jobname in
   ('count-platform-totals', 'count-platform-sizes', 'purge-old-writing-days')), 3, 'the three jobs are planned');
+
+-- 11. Whether a report waits (S1-E10-44): the answer as two words, and one open case or message at a time.
+select pg_temp.set_switch('platform_totals', true);
+delete from public.platform_total_calls;
+create function pg_temp.waiting() returns text language sql as $$
+  select concat_ws(', ',
+    case when (counted.answer ->> 'urgent_report_waiting')::boolean then 'urgent' end,
+    case when (counted.answer ->> 'report_late')::boolean then 'late' end)
+  from (select pg_temp.ask('reports_waiting', pg_temp.right_key()) -> 'answer' as answer) as counted;
+$$;
+-- Leaves exactly one open case of this tier, with this long until its deadline, and no message.
+create function pg_temp.one_case(wanted_tier public.case_tier, time_left interval) returns void language plpgsql as $$
+begin
+  delete from public.public_notices;
+  update public.cases set status = 'decided', decision = 'no_action', decided_at = now(),
+    decided_by_user_id = '00000000-0000-4000-8000-000000000009';
+  update public.cases set status = 'open', decision = null, decided_at = null, decided_by_user_id = null,
+    item_type = 'profile', source = 'report', is_safeguarding = false, tier = wanted_tier, deadline_at = now() + time_left
+  where cases.id = (select id from public.cases order by reference limit 1);
+end;
+$$;
+-- Leaves one message from the public form without a case, and one open case that isn't urgent or late.
+create function pg_temp.one_notice(wanted_reason text, waited interval) returns void language plpgsql as $$
+begin
+  perform pg_temp.one_case('seven_days', interval '1 day');
+  insert into public.public_notices (kind, reason, content_url, explanation, notifier_name, notifier_email,
+    authority_name, good_faith_confirmed, reference, received_at)
+  values (case when wanted_reason is null then 'removal_order' else 'notice' end,
+    wanted_reason::public.report_reason, '/s/sample', 'A sample.', 'Sam Sample', 'sam@example.test',
+    case when wanted_reason is null then 'A sample office' end, true, 'N-662', now() - waited);
+end;
+$$;
+select pg_temp.one_case('two_days', interval '1 hour');
+select is(pg_temp.ask('reports_waiting', pg_temp.right_key()),
+  jsonb_build_object('status', 'ok', 'question', 'reports_waiting', 'counted_at', now(),
+    'answer', '{"urgent_report_waiting": false, "report_late": false}'::jsonb),
+  'the answer is two yes or no values with the moment of the question, and nothing else');
+select pg_temp.one_case('one_hour', interval '1 hour');
+select is(pg_temp.waiting(), 'urgent', 'an open case with an hour to decide is urgent');
+select pg_temp.one_case('same_day', interval '20 hours');
+select is(pg_temp.waiting(), 'urgent', 'an open case with a day to decide is urgent');
+update public.cases set is_safeguarding = true where status = 'open';
+select is(pg_temp.waiting(), 'urgent', 'the answer is the same for every kind of case');
+select pg_temp.one_case('same_day', interval '-1 hour');
+select is(pg_temp.waiting(), 'urgent', 'an urgent case past its deadline stays urgent and isn''t called late too');
+update public.cases set status = 'decided', decision = 'no_action', decided_at = now(),
+  decided_by_user_id = '00000000-0000-4000-8000-000000000009' where status = 'open';
+select is(pg_temp.waiting(), '', 'a decided case doesn''t wait');
+select pg_temp.one_case('two_days', interval '-1 minute');
+select is(pg_temp.waiting(), 'late', 'any other open case past its deadline is late');
+select pg_temp.one_case('seven_days', interval '-1 minute');
+select is(pg_temp.waiting(), 'late', 'also one that had seven days');
+select pg_temp.one_case('same_day', interval '20 hours');
+update public.cases set item_type = 'picture', source = 'picture_check' where status = 'open';
+select is(pg_temp.waiting(), 'urgent', 'an open case about a picture is urgent as well');
+select pg_temp.one_notice(null, interval '1 minute');
+select is(pg_temp.waiting(), 'urgent', 'a removal order without a case is urgent');
+select pg_temp.one_notice('child_sexual_content', interval '1 minute');
+select is(pg_temp.waiting(), 'urgent', 'so is a message with the first urgent reason');
+select pg_temp.one_notice('threat_to_minor', interval '1 minute');
+select is(pg_temp.waiting(), 'urgent', 'the second');
+select pg_temp.one_notice('self_harm', interval '1 minute');
+select is(pg_temp.waiting(), 'urgent', 'the third');
+select pg_temp.one_notice('terrorism', interval '8 days');
+select is(pg_temp.waiting(), 'urgent', 'and the fourth, also after a week');
+update public.public_notices set closed_at = now();
+select is(pg_temp.waiting(), '', 'a closed message doesn''t wait');
+select pg_temp.one_notice('spam', interval '6 days 23 hours');
+select is(pg_temp.waiting(), '', 'any other message has 7 days');
+select pg_temp.one_notice('spam', interval '7 days 1 minute');
+select is(pg_temp.waiting(), 'late', 'after 7 days without a case it is late');
+update public.public_notices set case_id = (select id from public.cases where status = 'open');
+select is(pg_temp.waiting(), '', 'a message with a case waits with its case');
+select is((select count(*)::integer from public.platform_total_answers where question = 'reports_waiting'), 0,
+  'the answer is stored nowhere');
+select is((select array_agg(distinct question) from public.platform_total_calls), array['reports_waiting'],
+  'a call leaves only its time and its question');
+select is(pg_temp.ask('reports_waiting', repeat('5f', 32)), pg_temp.refused(), 'without the key the question is refused');
+select pg_temp.set_switch('platform_totals', false);
+select is(pg_temp.ask('reports_waiting', pg_temp.right_key()), pg_temp.refused(), 'with the switch off it is refused too');
+select pg_temp.set_switch('platform_totals', true);
+-- The count is replaced by one that fails, only inside this test.
+create or replace function public.platform_total_reports_waiting() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$ begin raise exception 'The sample count fails.'; end; $$;
+select throws_ok($$ select pg_temp.ask('reports_waiting', pg_temp.right_key()) $$, 'The sample count fails.',
+  'a count that fails is an error, never a no');
 
 select * from finish();
 rollback;

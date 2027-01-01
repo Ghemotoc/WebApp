@@ -1,7 +1,8 @@
 # Platform totals: ask for a number with a key
 
-Written by S1-E1-17 (23 Dec 2026). The team can read five totals without running SQL. The answers are
+Written by S1-E1-17 (23 Dec 2026). The team can read five totals without running SQL. They are
 counted by two jobs in the database and stored; a call reads the newest stored answer and nothing else.
+A sixth question, `reports_waiting` (S1-E10-44), is counted when it is asked and never stored.
 
 ## The questions
 
@@ -12,10 +13,17 @@ counted by two jobs in the database and stored; a call reads the newest stored a
 | `constant_writers` | members who wrote in at least 3 of the last 4 weeks, published or not: one total | every night, with its own switch |
 | `database_size` | the size of the database, our ten largest tables, the longest work running now in minutes | every hour |
 | `night_jobs` | for each scheduled job: failures in 7 days, the last failure, whether it ran out of time | every hour |
+| `reports_waiting` | two values, each `true` or `false`: `urgent_report_waiting` and `report_late` | when asked, stored nowhere |
 
 A count of 1 to 4 people, or of their works, reads "fewer than 5". An answer never holds a name, an ID,
 an address, a text by a member or the text of an error. A new question is a migration that the SECURITY
 and PRIVACY threads read first.
+
+`reports_waiting` gives no number, no reference, no kind of report and no person. `urgent_report_waiting`:
+an open case with a deadline of an hour or a day, or a message from the public form that is as urgent and has
+no case yet. `report_late`: any other open case past its deadline, or any other message that has waited more
+than 7 days without a case. Don't write the answer in a file, a document or a log. Any other `status`, and an
+error, means "we don't know", never "no".
 
 ## Switch it on, by hand, once
 
