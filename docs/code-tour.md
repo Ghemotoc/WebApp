@@ -1848,7 +1848,9 @@ get_story_page(slug): readers get null unless rating_allows(rating) (the owner i
   rating_allows(): age_band() from the date of birth; 18+ needs the full date, no check that says
   less or failed and, where the law asks for one (adult_check_needed_here(): the account or the
   connection in age_check_countries), the "18 or over" result (S1-E10-16); a visitor counts as
-  under 16 (L14)
+  under 16 (L14). In one of our apps (the header "x-client-app: yes", is_app_request(), S1-E5-53)
+  18+ is closed for everyone but the writer; that is a rule of the app stores for the apps' first
+  version, not the protection of under-18s, which is the age rule above (rating_allows_by_age())
   ▼
 the story page's fact chips and at-a-glance numbers (NEWLOOK-5a), and StoryLabels
 adds the Fan fiction, Parody, Rating and AI use rows and the content note
