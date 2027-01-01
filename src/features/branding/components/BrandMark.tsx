@@ -14,8 +14,8 @@
  * Light and night uploads are both in the page and CSS shows the one for the current theme
  * (.tmc-light-only and .tmc-night-only in src/styles/index.css), so a theme switch needs no new
  * read. With no logo uploaded the name is drawn once, so its link has one plain name.
- * Who shows it: TopBar, PhoneHeader, StaffBar, StaffFooter, ComputerOnlyPage and the member
- * footer (the same mark at the top of its first column, Robert, 24 Nov 2026). What it calls: useBrandAssets().
+ * Who shows it: TopBar, PhoneHeader, StaffBar, StaffFooter and ComputerOnlyPage. The member footer
+ * shows the emblem alone (FooterEmblem, S1-E20-24). What it calls: useBrandAssets().
  */
 import { brand } from '@/config/brand';
 

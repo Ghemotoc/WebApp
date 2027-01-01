@@ -20,6 +20,12 @@
       "nonfiction": "saggi e memoir",
       "any": "storie e poesie"
     },
+    "formNouns": {
+      "fiction": "racconti, storie, fiabe, romanzi, romanzo",
+      "poetry": "poesia, poesie, versi, verso",
+      "drama": "teatrali, copioni",
+      "nonfiction": "saggi, memoir, memorie"
+    },
     "genreWords": {
       "action_adventure": "storie di avventura e romanzi d’azione",
       "bedtime_stories": "storie della buonanotte e racconti brevi per bambini",

@@ -20,6 +20,12 @@
       "nonfiction": "essay og memoarer",
       "any": "fortellinger og dikt"
     },
+    "formNouns": {
+      "fiction": "fortellinger, historier, noveller, romaner",
+      "poetry": "dikt, vers, poesi, lyrikk",
+      "drama": "skuespill, manus",
+      "nonfiction": "essay, memoarer"
+    },
     "genreWords": {
       "action_adventure": "eventyrlige fortellinger og actionromaner",
       "bedtime_stories": "godnatthistorier og korte fortellinger for barn",

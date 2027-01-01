@@ -20,6 +20,12 @@
       "nonfiction": "essais et mémoires",
       "any": "histoires et poèmes"
     },
+    "formNouns": {
+      "fiction": "histoires, récits, contes, nouvelles, romans, roman",
+      "poetry": "poésie, poèmes, vers",
+      "drama": "théâtre, pièces, scripts",
+      "nonfiction": "essais, mémoires"
+    },
     "genreWords": {
       "action_adventure": "histoires d’aventure et romans d’action",
       "bedtime_stories": "histoires du soir et contes courts pour enfants",
