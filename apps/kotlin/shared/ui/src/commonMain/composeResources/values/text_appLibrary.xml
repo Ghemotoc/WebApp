@@ -42,7 +42,7 @@
     <string name="appLibrary__newShelfHint">Up to 60 characters. Only you see it.</string>
     <string name="appLibrary__tooManyShelves">No room for another shelf. Delete one first.</string>
     <string name="appLibrary__openStory">Open story</string>
-    <string name="appLibrary__moveToAnother">Move to another shelf</string>
+    <string name="appLibrary__moveToAnother">Move to another shelf</string>
     <string name="appLibrary__noOtherShelf">No other shelf yet. Make one in Library.</string>
     <!-- %1 = name -->
     <string name="appLibrary__removeFrom">Remove from %1$s</string>

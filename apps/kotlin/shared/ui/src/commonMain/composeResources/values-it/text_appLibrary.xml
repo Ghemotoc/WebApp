@@ -42,7 +42,7 @@
     <string name="appLibrary__newShelfHint">Fino a 60 caratteri. La vedi solo tu.</string>
     <string name="appLibrary__tooManyShelves">Non c’è posto per un’altra libreria. Prima eliminane una.</string>
     <string name="appLibrary__openStory">Apri la storia</string>
-    <string name="appLibrary__moveToAnother">Sposta in un’altra libreria</string>
+    <string name="appLibrary__moveToAnother">Sposta in un’altra libreria</string>
     <string name="appLibrary__noOtherShelf">Non c’è ancora un’altra libreria. Creane una nella Biblioteca.</string>
     <!-- %1 = name -->
     <string name="appLibrary__removeFrom">Togli da %1$s</string>

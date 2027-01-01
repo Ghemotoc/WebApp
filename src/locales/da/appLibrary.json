@@ -46,7 +46,7 @@
   "newShelfHint": "Højst 60 tegn. Kun du kan se den.",
   "tooManyShelves": "Der er ikke plads til flere hylder. Slet en først.",
   "openStory": "Åbn fortællingen",
-  "moveToAnother": "Flyt til en anden hylde",
+  "moveToAnother": "Flyt til en anden hylde",
   "noOtherShelf": "Der er ingen anden hylde endnu. Lav en i Bibliotek.",
   "removeFrom": "Fjern fra {{name}}",
   "removeStory": "Fjern {{title}}",

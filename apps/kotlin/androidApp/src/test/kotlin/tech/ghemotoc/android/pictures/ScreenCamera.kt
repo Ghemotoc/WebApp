@@ -322,7 +322,7 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         val layouts = mutableListOf<TextLayoutResult>()
         config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         val layout = layouts.first()
-        return layout.getBoundingBox(layout.layoutInput.text.indexOf(words)).center + positionInWindow
+        return layout.getBoundingBox(layout.layoutInput.text.text.withPlainSpaces().indexOf(words.withPlainSpaces())).center + positionInWindow
     }
 
     private fun View.touch(action: Int, start: Long, finger: Offset) {
@@ -335,7 +335,7 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     private fun textWith(words: String): SemanticsNode? = nodes.firstOrNull { node ->
         generateSequence(node) { it.parent }.any { SemanticsActions.CustomActions in it.config } &&
             SemanticsActions.GetTextLayoutResult in node.config &&
-            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words.withPlainSpaces() in it.text.withPlainSpaces() }
     }
 
     /** Scrolls the page to its end, as a screen reader would. */
@@ -447,7 +447,8 @@ internal fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).id
 /** The control called [words], or null while there is none; words that end in "…" are the start of a longer text. */
 private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().lastOrNull { control ->
     val names = listOf(nameOf(control), firstWordsOf(control))
-    if (words.endsWith("…")) names.any { it?.startsWith(words.dropLast(1)) == true } else words in names
+    val wanted = words.withPlainSpaces()
+    if (wanted.endsWith("…")) names.any { it?.startsWith(wanted.dropLast(1)) == true } else wanted in names
 }
 
 /** Everything that can be pressed, the window on top last. */
@@ -458,13 +459,16 @@ private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalW
 /** What a control is called: its spoken name, or else the first words in it. */
 private fun nameOf(node: SemanticsNode): String? =
     everythingIn(node).firstNotNullOfOrNull { part ->
-        part.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
-            ?: part.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
+        part.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()?.withPlainSpaces()
+            ?: part.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text?.withPlainSpaces()
     }
+
+/** A heading keeps two words on one line with a non-breaking space (S1-E16-47); a walk may write a plain one. */
+internal fun String.withPlainSpaces(): String = replace('\u00A0', ' ')
 
 /** The first words drawn in a control: the name of a row that also says a fact at its end. */
 private fun firstWordsOf(node: SemanticsNode): String? =
-    everythingIn(node).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
+    everythingIn(node).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text?.withPlainSpaces() }
 
 /** The view Compose draws the app in. */
 private fun composeRoot(view: View): RootForTest = checkNotNull(composeRootIn(view)) { "Compose draws nothing in $view" }

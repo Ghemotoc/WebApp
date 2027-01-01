@@ -12,7 +12,7 @@
   "closesToday": "Se închide azi, {{time}}",
   "shared": "Povești împărtășite",
   "sharedNote": "Doar {{name}} le citește, până când autorul le face publice.",
-  "noStories": "Nicio poveste împărtășită încă",
+  "noStories": "Nicio poveste împărtășită încă",
   "noStoriesNote": "Împărtășește una sau așteaptă tema.",
   "publicQuestion": "O faci publică?",
   "publicNote": "Oricine poate citi atunci {{title}}, în limitele categoriei de vârstă.",
@@ -28,7 +28,7 @@
   "noNames": "Notele vin fără nume.",
   "reportNote": "Raportează nota",
   "certificatesNote": "Oricine poate verifica o diplomă după cod.",
-  "noCertificates": "Nicio diplomă încă",
+  "noCertificates": "Nicio diplomă încă",
   "shareCertificate": "Trimite diploma",
   "partMissing": "O parte din clasă nu s-a încărcat."
 }

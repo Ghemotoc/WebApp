@@ -4,7 +4,7 @@
   "openStories": "Liste der Geschichten öffnen",
   "closeStories": "Liste der Geschichten schließen",
   "start": {
-    "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.",
+    "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.",
     "body": "Entwürfe bleiben privat, bis ein Kapitel veröffentlicht ist."
   },
   "kept": {
@@ -17,14 +17,14 @@
     "notActive": "Schreiben ist für dieses Konto ausgeschaltet. Der Text bleibt auf diesem Gerät.",
     "gone": "Dieses Kapitel wurde gelöscht. Kopiere den Text, um ihn zu behalten.",
     "published": "Änderungen werden als Entwurf gespeichert. Lesende sehen sie, wenn du „Aktualisieren“ drückst.",
-    "conflictTitle": "Auf einem anderen Gerät geändert"
+    "conflictTitle": "Auf einem anderen Gerät geändert"
   },
-  "websitePart": "Dieser Teil lässt sich auf {{siteDomain}} ändern.",
-  "websiteLayout": "Rezepte und Anleitungen öffnen sich auf {{siteDomain}}.",
+  "websitePart": "Dieser Teil lässt sich auf {{siteDomain}} ändern.",
+  "websiteLayout": "Rezepte und Anleitungen öffnen sich auf {{siteDomain}}.",
   "openEditor": "Editor öffnen",
   "emptyText": "Noch kein Text",
   "off": {
-    "staffTitle": "Teamkonten können nur lesen",
+    "staffTitle": "Teamkonten können nur lesen",
     "staffBody": "Schreibe mit einem privaten Konto.",
     "waitlistBody": "Schreiben kannst du, sobald du auf der Warteliste an der Reihe bist. Dann bekommst du eine E-Mail.",
     "suspendedTitle": "Konto vorübergehend gesperrt",
@@ -33,19 +33,19 @@
   "compare": {
     "copy": "Text kopieren",
     "other": "Anderes Gerät",
-    "failedTitle": "Diese Version wurde nicht geladen",
+    "failedTitle": "Diese Version wurde nicht geladen",
     "failedBody": "Prüfe die Verbindung und versuche es noch einmal."
   },
   "notPublished": "Nicht veröffentlicht",
   "empty": {
-    "title": "Noch keine Geschichten",
+    "title": "Noch keine Geschichten",
     "body": "Privat, bis das erste Kapitel veröffentlicht ist."
   },
   "dayAndMonth": "{{day}}. {{month}}",
   "earlierChapters": "Frühere Kapitel",
   "earlierPoems": "Frühere Gedichte",
   "poems": "Gedichte",
-  "noPoems": "Noch keine Gedichte",
+  "noPoems": "Noch keine Gedichte",
   "publishing": {
     "time": "Uhrzeit",
     "lastChapter": "Letztes Kapitel",

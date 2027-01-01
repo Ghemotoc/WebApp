@@ -7,7 +7,7 @@
     <string name="appProfile__contactDetailsHintUnder18">Mereu pornit sub 18 ani. Caută date de contact înainte să trimiți ceva.</string>
     <!-- %1 = siteDomain -->
     <string name="appProfile__askParentOnWebsite">Trebuie să fie de acord și un părinte sau tutore. Întreabă-l din Setări, pe %1$s.</string>
-    <string name="appProfile__contactDetailsQuestion">Par a fi date de contact. Salvezi oricum?</string>
+    <string name="appProfile__contactDetailsQuestion">Par a fi date de contact. Salvezi oricum?</string>
     <string name="appProfile__saveAnyway">Salvează oricum</string>
     <string name="appProfile__notEverythingSaved">Nu s-a salvat tot. Verifică mai jos câmpurile.</string>
     <!-- %1 = day, %2 = month, %3 = year -->

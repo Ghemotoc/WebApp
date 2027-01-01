@@ -5,7 +5,7 @@
     "talk": "Habla de ello."
   },
   "paused": {
-    "heading": "El inicio de sesión está en pausa",
+    "heading": "El inicio de sesión está en pausa",
     "body_one": "Demasiados intentos fallidos seguidos. Inténtalo de nuevo en {{count}} minuto o restablece la contraseña ahora.",
     "body_few": "Demasiados intentos fallidos seguidos. Inténtalo de nuevo en {{count}} minutos o restablece la contraseña ahora.",
     "body_many": "Demasiados intentos fallidos seguidos. Inténtalo de nuevo en {{count}} de minutos o restablece la contraseña ahora.",
@@ -22,7 +22,7 @@
     "signedInAs": "Sesión iniciada como {{email}}."
   },
   "logInAfter": "¿Ya abriste el enlace? Inicia sesión aquí.",
-  "joinWithEmail": "Registrarse con correo electrónico",
+  "joinWithEmail": "Registrarse con correo electrónico",
   "continueWithEmail": "Continuar con el correo",
   "openEmailApp": "Abrir la aplicación de correo",
   "changeEmail": "Cambiar el correo",
@@ -31,7 +31,7 @@
   "available": "Disponible",
   "discord": "¿Te registraste con Discord? Inicia sesión con un código.",
   "ageCheck": {
-    "stillHeading": "La revisión sigue en curso",
+    "stillHeading": "La revisión sigue en curso",
     "stillBody": "El resultado puede tardar unos minutos.",
     "checkAgain": "Comprobar de nuevo",
     "manualReply": "Una persona responde en 5 días hábiles y puede pedir una prueba de edad."

@@ -47,7 +47,7 @@
   "newShelfHint": "Até 60 caracteres. Só você a vê.",
   "tooManyShelves": "Não há espaço para outra estante. Exclua uma primeiro.",
   "openStory": "Abrir história",
-  "moveToAnother": "Mover para outra estante",
+  "moveToAnother": "Mover para outra estante",
   "noOtherShelf": "Ainda não há outra estante. Crie uma na Biblioteca.",
   "removeFrom": "Tirar de {{name}}",
   "removeStory": "Tirar {{title}}",

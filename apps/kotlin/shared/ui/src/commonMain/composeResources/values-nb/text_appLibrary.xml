@@ -42,7 +42,7 @@
     <string name="appLibrary__newShelfHint">Opptil 60 tegn. Bare du ser den.</string>
     <string name="appLibrary__tooManyShelves">Det er ikke plass til flere hyller. Slett en først.</string>
     <string name="appLibrary__openStory">Åpne fortellingen</string>
-    <string name="appLibrary__moveToAnother">Flytt til en annen hylle</string>
+    <string name="appLibrary__moveToAnother">Flytt til en annen hylle</string>
     <string name="appLibrary__noOtherShelf">Du har ingen annen hylle ennå. Lag en i Bibliotek.</string>
     <!-- %1 = name -->
     <string name="appLibrary__removeFrom">Fjern fra %1$s</string>

@@ -4,7 +4,7 @@
   "openStories": "Abrir a lista de histórias",
   "closeStories": "Fechar a lista de histórias",
   "start": {
-    "title": "Aqui começa uma história, um livro de poemas ou uma peça de teatro.",
+    "title": "Aqui começa uma história, um livro de poemas ou uma peça de teatro.",
     "body": "Os rascunhos ficam privados até a publicação de um capítulo."
   },
   "kept": {
@@ -17,14 +17,14 @@
     "notActive": "A escrita está desativada para esta conta. O texto continua neste dispositivo.",
     "gone": "Este capítulo foi excluído. Copie o texto para guardá-lo.",
     "published": "As mudanças ficam salvas como rascunho. Os leitores as veem depois de Atualizar.",
-    "conflictTitle": "Alterado em outro dispositivo"
+    "conflictTitle": "Alterado em outro dispositivo"
   },
-  "websitePart": "Esta parte é alterada em {{siteDomain}}.",
-  "websiteLayout": "Receitas e guias práticos abrem em {{siteDomain}}.",
+  "websitePart": "Esta parte é alterada em {{siteDomain}}.",
+  "websiteLayout": "Receitas e guias práticos abrem em {{siteDomain}}.",
   "openEditor": "Abrir o editor",
   "emptyText": "Ainda não há texto",
   "off": {
-    "staffTitle": "As contas da equipe só podem ler",
+    "staffTitle": "As contas da equipe só podem ler",
     "staffBody": "Escreva com uma conta pessoal.",
     "waitlistBody": "Você poderá escrever quando chegar a sua vez na lista de espera. Um e-mail avisa.",
     "suspendedTitle": "Conta suspensa",
@@ -33,19 +33,19 @@
   "compare": {
     "copy": "Copiar texto",
     "other": "Outro dispositivo",
-    "failedTitle": "Esta versão não carregou",
+    "failedTitle": "Esta versão não carregou",
     "failedBody": "Verifique a conexão e tente de novo."
   },
   "notPublished": "Não publicado",
   "empty": {
-    "title": "Ainda não há histórias",
+    "title": "Ainda não há histórias",
     "body": "Privada até a publicação do primeiro capítulo."
   },
   "dayAndMonth": "{{day}} de {{month}}",
   "earlierChapters": "Capítulos anteriores",
   "earlierPoems": "Poemas anteriores",
   "poems": "Poemas",
-  "noPoems": "Ainda não há poemas",
+  "noPoems": "Ainda não há poemas",
   "publishing": {
     "time": "Hora",
     "lastChapter": "Último capítulo",

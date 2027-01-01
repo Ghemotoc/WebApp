@@ -17,8 +17,8 @@
     "following_other": "{{who}} te suivent maintenant",
     "chapterNumber": "le chapitre {{number}}"
   },
-  "noNotifications": "Aucune notification pour l’instant",
-  "noMessages": "Aucun message pour l’instant",
+  "noNotifications": "Aucune notification pour l’instant",
+  "noMessages": "Aucun message pour l’instant",
   "noRequests": "Aucune demande",
   "markAsRead": "Marquer comme lu",
   "notificationSettings": "Réglages des notifications",

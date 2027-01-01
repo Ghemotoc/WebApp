@@ -47,7 +47,7 @@
   "newShelfHint": "60 caractères au plus. Personne d’autre ne la voit.",
   "tooManyShelves": "Il n’y a plus de place pour une autre étagère. Supprimes-en une d’abord.",
   "openStory": "Ouvrir l’histoire",
-  "moveToAnother": "Déplacer vers une autre étagère",
+  "moveToAnother": "Déplacer vers une autre étagère",
   "noOtherShelf": "Pas encore d’autre étagère. Crées-en une dans la Bibliothèque.",
   "removeFrom": "Retirer de {{name}}",
   "removeStory": "Retirer {{title}}",

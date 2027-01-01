@@ -7,7 +7,7 @@
     <string name="appProfile__contactDetailsHintUnder18">Siempre activado para menores de 18 años. Busca datos de contacto antes de publicar.</string>
     <!-- %1 = siteDomain -->
     <string name="appProfile__askParentOnWebsite">Tu madre, padre o tutor legal también tiene que decir que sí. Pídeselo en Configuración, en %1$s.</string>
-    <string name="appProfile__contactDetailsQuestion">Parecen datos de contacto. ¿Guardar de todos modos?</string>
+    <string name="appProfile__contactDetailsQuestion">Parecen datos de contacto. ¿Guardar de todos modos?</string>
     <string name="appProfile__saveAnyway">Guardar de todos modos</string>
     <string name="appProfile__notEverythingSaved">No se guardó todo. Revisa los campos de abajo.</string>
     <!-- %1 = day, %2 = month, %3 = year -->
