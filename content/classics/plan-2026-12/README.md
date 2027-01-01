@@ -53,3 +53,8 @@ it to the packs (keeping the old label as was_title / was_author) and the tags l
 `works-labelfix.jsonl.gz`: labels_only rows for the books already on the site. It is safe to run
 twice; run it again after any pack is rebuilt (decrepair). works-labelfix runs before dupdelete
 and TAGS2.
+
+## Packs that must not load
+
+- `works-decrecutlettersc`: built from rows without the loaded patches, so it would undo them. Its books are in
+  `works-decbatchrepairs`, built from the live state (1 Jan 2027).

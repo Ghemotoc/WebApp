@@ -2,9 +2,13 @@
 # printed chapter before them. Every word stays in order; the cut line becomes a line of the text again.
 # Coordinator 31 Dec 2026 22:56 UTC (decrechapter step). Old rows kept in content/classics/rechapter-before/.
 import sys, os, re, json, gzip
-sys.path.insert(0, os.path.expanduser('~/Ghemotoc/dec-raw/ddrun')); import merged
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from live_now import live  # noqa: E402
+from build_batchlostlines import whole  # noqa: E402
 R = os.path.expanduser('~/Ghemotoc/classics-bulk-dec'); B = f'{R}/content/classics/bulk-2026-11'
 pack = sys.argv[1]; FOLD = json.load(open(sys.argv[2]))
+# optional: write the rows and the before-copies to these files instead (laptop), for a combined pack
+OUT_ROWS = sys.argv[3] if len(sys.argv) > 3 else None; OUT_BEFORE = sys.argv[4] if len(sys.argv) > 4 else None
 LIMIT = 100000
 def keep_rule(i, ch):
     f = FOLD[i]
@@ -21,21 +25,10 @@ def split_long(t, body):
         cur.append(p)
     out.append(cur)
     return [(t if j == 0 else f'{t} (part {j + 1})', '\n\n'.join(x)) for j, x in enumerate(out)]
-M = merged.merged(list(FOLD))
-# titles changed live by chapter_title_by_address packs: apply them first, so the rows match the live page
-BT = {}
-for p in merged.ORDER:
-    for line in gzip.open(f'{B}/works-{p}.jsonl.gz', 'rt', encoding='utf-8'):
-        if '"chapter_title_by_address"' in line[:40]:
-            r = json.loads(line)['chapter_title_by_address']
-            for c in r['chapters']: BT.setdefault((r['title'], r['language']), {})[c['number']] = (c['from'], c['to'])
-for i in M:
-    key = (M[i]['row']['title'], M[i]['row']['language'])
-    chs = [dict(c) for c in M[i]['chapters']]
-    for n, (fr, to) in BT.get(key, {}).items():
-        if 0 < n <= len(chs) and chs[n-1]['title'].strip() == fr.strip(): chs[n-1]['title'] = to
-    M[i]['chapters'] = chs
-os.makedirs(f'{R}/content/classics/rechapter-before', exist_ok=True)
+# the live state: every loaded patch and live chapter-title change applied (live_now), so no row undoes them
+M = live(list(FOLD))
+assert not any(M[i]['gone'] for i in M)
+if not OUT_BEFORE: os.makedirs(f'{R}/content/classics/rechapter-before', exist_ok=True)
 rows, before_rows, table = [], [], []
 norm = lambda s: re.sub(r'\s+', ' ', s).split()
 for i in FOLD:
@@ -60,8 +53,8 @@ for i in FOLD:
         if re.search(r' \(part \d+\)$', t) and not any(t == c['title'] for c in ch): aw2 += norm(b)
         else: aw2 += norm(t) + norm(b)
     assert aw2 == bw, (i, len(aw2), len(bw))
-    row['chapters'] = [dict(title=t, body=b) for t, b in out]
-    for c, o in zip(row['chapters'], [None] * len(out)): pass
+    # whole row through the move guard; a row that repairs text carries no country list
+    row = whole(M[i], [dict(title=t, body=b) for t, b in out])
     rows.append(row)
     gone = [f"{k} {ch[k-1]['title'][:40]}" for k in sorted(fold)]
     table.append({'id': i, 'title': row['title'], 'chapters_before': len(ch), 'chapters_after': len(out),
@@ -69,9 +62,9 @@ for i in FOLD:
                   'titles_that_become_text': gone, 'new_parts': [t for t, b in out if re.search(r' \(part \d+\)$', t) and not any(t == c['title'] for c in ch)],
                   'longest_chapter_chars': max(len(b) for t, b in out)})
 # keep the chapter fields the pack uses (kind etc.) from the old chapter with the same title where present
-with gzip.open(f'{B}/works-{pack}.jsonl.gz', 'wt', encoding='utf-8') as f:
+with gzip.open(OUT_ROWS or f'{B}/works-{pack}.jsonl.gz', 'wt', encoding='utf-8') as f:
     for r in rows: f.write(json.dumps(r, ensure_ascii=False) + '\n')
-with gzip.open(f'{R}/content/classics/rechapter-before/{pack}-before.jsonl.gz', 'wt', encoding='utf-8') as f:
+with gzip.open(OUT_BEFORE or f'{R}/content/classics/rechapter-before/{pack}-before.jsonl.gz', 'wt', encoding='utf-8') as f:
     for r in before_rows: f.write(json.dumps(r, ensure_ascii=False) + '\n')
 json.dump(table, open(f'{pack}-table.json', 'w'), ensure_ascii=False, indent=1)
 for t in table: print(t['title'][:40], t['chapters_before'], '->', t['chapters_after'], '|', t['words_before'], '->', t['words_after'], '| longest', t['longest_chapter_chars'], '| parts', t['new_parts'])
