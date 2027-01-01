@@ -190,6 +190,13 @@ class PushedScreenTest {
     }
 
     @Test
+    fun `settings marks no page and a visitor has no page for members`() {
+        assertEquals(null, menuMarkFor(MenuPage.Home, AppRoute.Settings))
+        assertEquals(null, menuMarkFor(MenuPage.Profile, AppRoute.SettingsPart(SettingsPage.Language)))
+        assertEquals(listOf(listOf(MenuPage.Home, MenuPage.Search), listOf(MenuPage.Library, MenuPage.Write)), menuPairsFor(isVisitor = true))
+    }
+
+    @Test
     fun theReaderTakesTheWholePhoneAndAStoryPageDoesNot() {
         val pattern = MenuPage.Home.pushedScreenPattern
         assertFalse(showsBottomBar(pattern, AppRoute.Chapter(storySlug = "salt", chapterCode = "c-2").key))

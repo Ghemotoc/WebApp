@@ -1,11 +1,10 @@
 /*
  * The foot of a tablet's open menu (S1-E16-53): the story to continue, the account, Settings and Log out.
- * Who calls it: the iPad's menu (MenuBridge.kt); Android's menu can call it too.
+ * Who calls it: the iPad's menu (MenuBridge.kt) and Android's (SideMenuBar.kt).
  * What it calls next: ContinueBox, and the actions it is given.
  */
 package tech.ghemotoc.ui.menu
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -88,11 +86,12 @@ fun MenuFoot(
 @Composable
 private fun AccountRow(state: MenuFootState, onOpen: () -> Unit) {
     val colors = GhemotocTokens.colors
+    val shape = RoundedCornerShape(GhemotocRadii.nav)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(GhemotocRadii.nav))
-            .background(if (state.isProfileOpen) colors.field else Color.Transparent)
+            .clip(shape)
+            .openMenuPlace(state.isProfileOpen, shape)
             .selectable(state.isProfileOpen, role = Role.Tab, onClick = onOpen)
             .heightIn(min = GhemotocSize.touch)
             .padding(horizontal = GhemotocSpace.medium),

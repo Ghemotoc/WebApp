@@ -1,6 +1,6 @@
 /*
  * What the menu at the side of a tablet knows (S1-E16-18g): whether it is open, how much is new in the
- * Inbox and which story to continue.
+ * Inbox, which story to continue and who is logged in (S1-E16-53).
  * Who calls it: PhoneFrame.
  * What it calls next: DeviceNotes, which keeps that the person closed it; the Inbox count and the
  * story to continue in :shared:ui.
@@ -8,13 +8,19 @@
 package tech.ghemotoc.android.frame
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.DpSize
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.OwnProfile
+import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.canOpenSideMenu
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
@@ -24,6 +30,8 @@ import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.inbox.InboxCountViewModel
 import tech.ghemotoc.ui.inbox.KeepInboxCounted
 import tech.ghemotoc.ui.inbox.read
+import tech.ghemotoc.ui.menu.MenuAccount
+import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.platform.DeviceNotes
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
@@ -65,17 +73,38 @@ fun sideMenuFor(window: DpSize, isClosed: Boolean): SideMenu = when {
 /**
  * What the menu shows beside its pages.
  *
+ * @property isVisitor nobody is logged in: no Inbox, no Together and "Log in" at the foot.
  * @property inboxCount how many new things wait in the Inbox, or null for a visitor, who has none.
  * @property toContinue the story to go on with, or null.
  */
-class SideMenuState(val inboxCount: Int?, val toContinue: ContinueReadingAnswer?)
+class SideMenuState(val isVisitor: Boolean, val inboxCount: Int?, val toContinue: ContinueReadingAnswer?)
 
-/** Follows both. @param keeper knows the story to continue. */
+/** Holds the member's name for the menu's foot for as long as the app's window lives. */
+class MenuAccountViewModel(backend: GhemotocBackend) : ViewModel() {
+    /** The name and the circle. */
+    val account = MenuAccount(viewModelScope, backend.session.signInState, backend.myProfile)
+}
+
+/**
+ * The member's name and circle, or null until they are read. Only a menu on screen asks for them.
+ *
+ * @param openPage the page that is open: each time another one opens, a changed name is read again.
+ */
 @Composable
-fun rememberSideMenuState(keeper: ContinueReadingKeeper): SideMenuState {
+internal fun rememberMenuAccount(openPage: MenuPage?): OwnProfile? {
+    val backend = LocalGhemotocBackend.current
+    val account = viewModel { MenuAccountViewModel(backend) }.account
+    val state by account.state.collectAsStateWithLifecycle()
+    LaunchedEffect(openPage) { account.refreshQuietly() }
+    return (state as? ScreenState.Ready)?.value
+}
+
+/** Follows what changes. @param keeper knows the story to continue. @param isVisitor nobody is logged in. */
+@Composable
+fun rememberSideMenuState(keeper: ContinueReadingKeeper, isVisitor: Boolean): SideMenuState {
     val backend = LocalGhemotocBackend.current
     val inbox = viewModel { InboxCountViewModel(backend) }.inbox
     val count by inbox.count.collectAsStateWithLifecycle()
     KeepInboxCounted(inbox)
-    return SideMenuState(count, storyToContinue(keeper))
+    return SideMenuState(isVisitor, count, storyToContinue(keeper))
 }

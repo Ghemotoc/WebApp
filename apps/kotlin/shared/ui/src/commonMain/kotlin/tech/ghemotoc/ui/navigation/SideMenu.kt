@@ -34,12 +34,12 @@ enum class SideMenu {
     /** True when the menu shows the story to continue. */
     val hasContinue: Boolean get() = this == Open
 
-    /** The room it takes beside the page. Apple's menu keeps its own room, so there it takes none. */
+    /** The room it takes beside the page: Android's panel with 8 on both sides. Apple's menu keeps its own room, so there it takes none. */
     internal val width: Dp
         @Composable get() = when {
             runsOnIphone -> GhemotocSpace.none
-            this == Open -> GhemotocSize.menu
-            this == Narrow -> GhemotocSize.menuNarrow
+            this == Open -> GhemotocSize.menu + GhemotocSpace.small * 2
+            this == Narrow -> GhemotocSize.menuNarrow + GhemotocSpace.small * 2
             else -> GhemotocSpace.none
         }
 }

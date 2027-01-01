@@ -10,6 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -57,11 +60,20 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     val session = LocalGhemotocBackend.current.session
     val navigator = LocalAppNavigator.current
     val signInState by session.signInState.collectAsState(SignInState.Checking)
-    // Nothing here is for a visitor: after logging out the Profile tab shows the ways in.
-    LaunchedEffect(signInState) { if (signInState == SignInState.SignedOut) navigator.back() }
+    // After logging out, the page under this one shows the ways in.
+    var wasMember by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(signInState) {
+        if (signInState == SignInState.SignedIn) wasMember = true
+        if (signInState == SignInState.SignedOut && wasMember) navigator.back()
+    }
     SettingsFrame(stringResource(Res.string.account__settings__heading), modifier) {
-        PageList()
-        LogOut()
+        if (signInState == SignInState.SignedOut) {
+            // A tablet's menu opens this page for a visitor too (S1-E16-53).
+            PageList(pagesForVisitors)
+        } else {
+            PageList(listedPages)
+            LogOut()
+        }
     }
 }
 
@@ -110,16 +122,21 @@ private val listedPages: List<Pair<SettingsPage, StringResource>> = listOf(
     SettingsPage.Legal to Res.string.legal__sideHeading,
 )
 
-/** The rows, some with what is set now. */
+/** The pages that need no account. */
+private val pagesForVisitors: List<Pair<SettingsPage, StringResource>> = listedPages.filter { (page, _) ->
+    page in setOf(SettingsPage.Appearance, SettingsPage.Reading, SettingsPage.Language, SettingsPage.Help, SettingsPage.Legal)
+}
+
+/** The rows of [pages], some with what is set now. */
 @Composable
-private fun PageList() {
+private fun PageList(pages: List<Pair<SettingsPage, StringResource>>) {
     val navigator = LocalAppNavigator.current
     val backend = LocalGhemotocBackend.current
     val look = stringResource(lookName(rememberAppChoices().look))
     val language = appLanguageName(interfaceLanguage())
     val audience = rememberAnswer { backend.memberSettings.messages() }?.let { stringResource(messageAudienceName(it.audience)) }
     SettingsGroup {
-        listedPages.forEach { (page, title) ->
+        pages.forEach { (page, title) ->
             row {
                 RowTo(AppRoute.SettingsPart(page)) {
                     SettingRow(

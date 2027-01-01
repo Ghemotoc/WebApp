@@ -73,7 +73,8 @@ fun barTabFor(page: MenuPage?): TopLevelDestination? = page?.let { it.tab ?: Top
 /**
  * The page that is marked in a tablet's menu (Sasha, 23 Dec 2026). A chat, a thread or a search opened
  * from another page is marked under Inbox, Together or Search; any other screen under the page it was
- * opened from. Back still leads to where the person came from.
+ * opened from. Settings has its own place at the menu's foot and marks no page. Back still leads to where
+ * the person came from.
  *
  * @param page the page whose history holds the screen.
  * @param route the screen on top of it, or null for the page's first screen.
@@ -84,6 +85,7 @@ fun menuMarkFor(page: MenuPage?, route: AppRoute?): MenuPage? = when (route) {
     AppRoute.Together, AppRoute.Spaces, AppRoute.SpaceSearch, is AppRoute.Forum, is AppRoute.ForumSearch,
     is AppRoute.Thread, is AppRoute.Space, is AppRoute.JoinClass, is AppRoute.ClassStories,
     -> MenuPage.Together
+    AppRoute.Settings, is AppRoute.SettingsPart -> null
     else -> page
 }
 

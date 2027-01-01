@@ -647,12 +647,16 @@
       "use": "The dot at each end of selected words; the finger still has 48."
     },
     "menu": {
-      "value": 240,
-      "use": "The open menu at the left of a tablet."
+      "value": 248,
+      "use": "The panel of the open menu at the left of a tablet; 8 stay free on both sides of it."
     },
     "menuNarrow": {
       "value": 80,
       "use": "The same when it is closed: icons with their names under them."
+    },
+    "menuCorner": {
+      "value": 24,
+      "use": "The corners of that panel, open and closed."
     },
     "menuNarrowRow": {
       "value": 60,

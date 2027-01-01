@@ -104,12 +104,12 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
     val menu = if (showsSideMenu(screenRoute, routeKey)) sideMenuFor(windowSize(), memory.isClosed) else SideMenu.None
     val route = routeKey?.let(AppRoute::fromKey)
     val continueReading = rememberContinueReading(route)
-    val menuState = rememberSideMenuState(continueReading)
+    val isVisitor = isVisitor()
+    val menuState = rememberSideMenuState(continueReading, isVisitor)
 
     // A phone's tabs show icons; their words come when the finger pulls past the page's end (S1-E16-60).
     val tabWords = remember { TabWords() }
     LaunchedEffect(screenRoute, routeKey) { tabWords.hide() }
-    val isVisitor = isVisitor()
 
     // Step 3: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
@@ -135,7 +135,16 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
             ) {
                 PutOpenPageBesideItsList(navController, backStackEntry)
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
-                    if (menu != SideMenu.None) SideMenuBar(menu, menuMarkFor(openPage, route), menuState, memory, onPageTapped)
+                    if (menu != SideMenu.None) {
+                        SideMenuBar(
+                            menu,
+                            menuMarkFor(openPage, route),
+                            menuState,
+                            memory,
+                            onPageTapped,
+                            onSettings = { if (route != AppRoute.Settings) appNavigator.open(AppRoute.Settings) },
+                        )
+                    }
                     // Always at this place in the tree, so closing the menu or turning the tablet keeps every screen.
                     PageScreens(navController, Modifier.weight(1f).fillMaxHeight().then(if (isPhone) Modifier.showsTabWords(tabWords) else Modifier))
                 }

@@ -543,13 +543,17 @@ object GhemotocSize {
     val selectionHandle: Dp
         @Composable get() = 16.dp
 
-    /** The open menu at the left of a tablet. */
+    /** The panel of the open menu at the left of a tablet; 8 stay free on both sides of it. */
     val menu: Dp
-        @Composable get() = 240.dp
+        @Composable get() = 248.dp
 
     /** The same when it is closed: icons with their names under them. */
     val menuNarrow: Dp
         @Composable get() = 80.dp
+
+    /** The corners of that panel, open and closed. */
+    val menuCorner: Dp
+        @Composable get() = 24.dp
 
     /** The least height of a row in the closed menu. */
     val menuNarrowRow: Dp
