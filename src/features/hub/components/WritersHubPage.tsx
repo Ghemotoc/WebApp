@@ -17,12 +17,10 @@
  * they replace the month's badges of GAPS-12f, which board A03 no longer draws), the writer of
  * the week (GAPS-12e), the tools and the side box from 1200 px (slot hub_side). A member sees one
  * of the two adverts, never both, because side boxes are not drawn under 1200 px.
- * Signed out, it says to log in, as Notifications does.
+ * Signed out, it says what members find here, with Join free and Log in (HubVisitorWaysIn).
  * Who shows it: the router, at /hub. What it calls: the Hub* sections below, HomeWritingCard,
  * PageAdSlot and useSession.
  */
-import { Link } from 'react-router';
-
 import { PageContainer } from '@/components/ui/PageContainer';
 import { brand } from '@/config/brand';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
@@ -43,6 +41,7 @@ import { HubPromptPicks } from './HubPromptPicks';
 import { HubSessions } from './HubSessions';
 import { HubSpotlight } from './HubSpotlight';
 import { HubTools } from './HubTools';
+import { HubVisitorWaysIn } from './HubVisitorWaysIn';
 import { HubWeek } from './HubWeek';
 import { HubWritingDays } from './HubWritingDays';
 
@@ -129,7 +128,7 @@ function HubBody() {
 }
 
 /**
- * Renders the page: the hub when signed in, a log-in line when not.
+ * Renders the page: the hub when signed in, the ways in when not.
  *
  * @returns the page
  */
@@ -142,12 +141,7 @@ export function WritersHubPage() {
       {isKnown && userId === null && (
         <div className="flex flex-col gap-3 pt-12 pb-16">
           <h1 className="m-0 type-display">{t('hub.heading')}</h1>
-          <p className="m-0 text-ink-muted">
-            {t('hub.signedOut')}{' '}
-            <Link to="/sign-in" className="text-link underline">
-              {t('hub.logIn')}
-            </Link>
-          </p>
+          <HubVisitorWaysIn page="hub" />
         </div>
       )}
       {userId !== null && <HubBody />}
