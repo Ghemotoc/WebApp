@@ -23,6 +23,8 @@ import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
 import { fontsHold } from './drawable-signs.ts';
 import { websiteCardTexts } from './website-words.ts';
 
+import type { CoverPicture } from './cover-picture.ts';
+
 import type { InterfaceLanguage } from '../../../src/schemas/interfaceLanguages.ts';
 
 /**
@@ -80,6 +82,13 @@ export interface StoryCardDetails {
     plain?: boolean;
     /** An official national anthem's country code (ANTHEM-FLAGS-1); missing on older details. */
     anthem_flag?: string | null;
+    /**
+     * The writer's uploaded cover in the covers bucket (S1-E18-61). The database sends it only when a
+     * visitor may see the picture, never for a plain or hidden cover.
+     */
+    picture?: string;
+    /** That cover, read and ready to draw. The worker adds it; without it the automatic cover is drawn. */
+    own?: CoverPicture;
   };
 }
 
@@ -434,7 +443,7 @@ export function isLightColour(hex: string): boolean {
  * for any Adult story, so nothing older shows more than it did. A drawn cover shows the writer's
  * colour, an automatic or uploaded one the automatic design's colour (automatic_cover_background()),
  * and an official national anthem its flag's colour (ANTHEM-FLAGS-1).
- * Uploaded pictures are not drawn yet, on the site or here (docs/board-fixes.md).
+ * A writer's own cover gives the nearest of the twelve colors (cover-picture.ts, S1-E18-61).
  *
  * @param details - the story's details
  * @returns the background colour, or null for the plain cover
@@ -442,6 +451,7 @@ export function isLightColour(hex: string): boolean {
 export function coverColourFor(details: Pick<StoryCardDetails, 'rating' | 'cover'>): string | null {
   const isPlain = details.cover.plain ?? details.rating === '18_plus';
   if (isPlain) return null;
+  if (details.cover.own) return linkPreviewPalette[details.cover.own.colour];
   // ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC): an official national anthem takes its flag's
   // colour, the same one the site's cover shows; any other story keeps its own.
   const anthemColour = details.cover.anthem_flag

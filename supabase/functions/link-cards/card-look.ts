@@ -9,7 +9,7 @@
  * The words on the button have the card's color. A work with a plain cover keeps one plain card, so its
  * real color never shows.
  *
- * Who calls it: drawings.ts and more-drawings.ts. What it calls:
+ * Who calls it: drawings.ts, more-drawings.ts and cover-colour.ts (the names). What it calls:
  * coverColourFor() in cards.ts and the palette in server/link-preview-palette.ts. card-look.test.ts
  * measures every row: 4.5 or more for the words on the card and on the button (WCAG 2.2, 1.4.3).
  */

@@ -49606,6 +49606,79 @@ $$;
 ALTER FUNCTION "public"."link_card_cms_version_counts"("version_row" "public"."cms_versions") OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."link_cards" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "subject_kind" "text" NOT NULL,
+    "subject_id" "uuid" NOT NULL,
+    "file_path" "text",
+    "alt_text" "text",
+    "drawn_version" "text",
+    "drawn_at" timestamp with time zone,
+    "previous_file_path" "text",
+    "replaced_at" timestamp with time zone,
+    "stale" boolean DEFAULT true NOT NULL,
+    "claimed_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "draw_failures" integer DEFAULT 0 NOT NULL,
+    "cover_path" "text",
+    CONSTRAINT "link_cards_draw_failures_counted" CHECK (("draw_failures" >= 0)),
+    CONSTRAINT "link_cards_file_name" CHECK ((("file_path" IS NULL) OR ("file_path" ~ '^[0-9a-f-]{36}\.png$'::"text"))),
+    CONSTRAINT "link_cards_file_with_alt" CHECK ((("file_path" IS NULL) = ("alt_text" IS NULL))),
+    CONSTRAINT "link_cards_kind_known" CHECK (("subject_kind" = ANY (ARRAY['story'::"text", 'writer'::"text", 'chapter'::"text", 'space'::"text", 'thread'::"text", 'private_space'::"text", 'class'::"text", 'site'::"text", 'help'::"text", 'guide'::"text", 'landing'::"text", 'join'::"text", 'invite'::"text"])))
+);
+
+
+ALTER TABLE "public"."link_cards" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."link_cards" IS 'kind: platform. One link preview card a story, writer, chapter, public space, thread, help page or writing guide version or landing page version (per language) has, plus the cards one a language: private space, class, site, join and invitation. The drawn file in the public link-cards bucket, its alt text and whether it is due again (NEWLOOK-13b). Never read by visitors directly: get_link_preview(), profile_search_head(), space_search_head(), website_link_card() and landing_link_card() give the file.';
+
+
+
+COMMENT ON COLUMN "public"."link_cards"."draw_failures" IS 'How many times in a row this card''s drawing failed or its call died; back to 0 once it is drawn or given up (LINKCARDS-V88).';
+
+
+
+COMMENT ON COLUMN "public"."link_cards"."cover_path" IS 'The uploaded cover (covers bucket) that the file shows, or null. When it may not show any more, the file is deleted at once (S1-E18-61).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_cover_is_outdated"("card" "public"."link_cards") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when card.cover_path is null then false
+    else card.cover_path is distinct from
+      public.link_card_details(card.subject_kind, card.subject_id) #>> '{cover,picture}' end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_cover_is_outdated"("card" "public"."link_cards") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_cover_is_outdated"("card" "public"."link_cards") IS 'Internal: true when a link card''s files show an uploaded cover that changed or may not show any more (S1-E18-61).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_cover_is_plain"("story" "public"."stories") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select story.context_note is not null or (story.rating = '18_plus' and (
+    coalesce(story.rating_reasons && array['sexual_content', 'nudity']::public.story_rating_reason[], false)
+    or exists (select 1 from public.genres
+               where genres.slug = any(story.genre_slugs) and genres.minimum_rating = '18_plus')));
+$$;
+
+
+ALTER FUNCTION "public"."link_card_cover_is_plain"("story" "public"."stories") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_cover_is_plain"("story" "public"."stories") IS 'Internal: true when a story''s link picture must draw the plain cover (S1-E18-61; the rule is Robert''s of 11 Dec 2026 and HISTDOC-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."link_card_details"("kind" "text", "subject" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -49964,6 +50037,30 @@ $$;
 ALTER FUNCTION "public"."link_card_mark_chapter_change"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_cover_story"("picture_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  cover_story_id uuid;
+begin
+  select picture_checks.story_id into cover_story_id from public.picture_checks
+  where picture_checks.id = picture_id and picture_checks.bucket = 'covers';
+  if cover_story_id is not null then
+    perform public.link_card_mark('story', cover_story_id, false);
+    perform public.link_card_mark_story_chapters(cover_story_id);
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_cover_story"("picture_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_mark_cover_story"("picture_id" "uuid") IS 'Internal: makes the link cards of the story that a cover belongs to due (S1-E18-61).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."link_card_mark_landing_change"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -50017,6 +50114,9 @@ begin
   elsif changed.item_type = 'space' then
     perform public.link_card_mark('space', changed.item_id, false);
     perform public.link_card_mark_space_threads(changed.item_id);
+  elsif changed.item_type = 'picture' then
+    -- S1-E18-61: the picture can be the cover that a story's link picture shows.
+    perform public.link_card_mark_cover_story(changed.item_id);
   elsif changed.item_type = 'forum_thread' then
     perform public.link_card_mark('thread', changed.item_id, false);
   end if;
@@ -50026,6 +50126,24 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_mark_moderation_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_picture_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.link_card_mark_cover_story(new.id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_picture_change"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_mark_picture_change"() IS 'Internal: a change of a cover''s check makes the link cards of its story due (S1-E18-61).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_mark_profile_change"() RETURNS "trigger"
@@ -50238,6 +50356,48 @@ $$;
 ALTER FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."link_card_own_cover"("story" "public"."stories") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when story.cover_kind = 'upload' and story.cover_tall_path is not null
+      -- A plain cover never shows its picture: the same test as 'plain' in link_card_story_details().
+      and not public.link_card_cover_is_plain(story)
+      -- One file is the same in every country, so a book that is closed in one shows no picture.
+      and cardinality(story.hidden_in_countries) = 0
+      -- The site's own rule for a visitor: passed, not taken down, not hidden, and the story opens.
+      and public.picture_is_visible('covers', story.cover_tall_path)
+    then jsonb_build_object('picture', story.cover_tall_path)
+    else '{}'::jsonb
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_own_cover"("story" "public"."stories") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_own_cover"("story" "public"."stories") IS 'Internal: the uploaded cover that a story''s link picture may show, only when a visitor may see it on the site (S1-E18-61).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_queue_deletion"("names" "text"[]) RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  insert into public.link_card_files_to_delete (file_name)
+  select distinct name from unnest(names) as name where name is not null
+  on conflict do nothing;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_queue_deletion"("names" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_queue_deletion"("names" "text"[]) IS 'Internal: writes down link card files that have to go, until Storage has deleted them (S1-E18-61).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -50372,10 +50532,9 @@ begin
       'anthem_flag', (select works.flag_country from public.classic_works as works
                       where works.story_id = story.id and works.anthem_kind = 'national_official'),
       -- HISTDOC-1 (board B25): a historical document always draws the plain cover.
-      'plain', story.context_note is not null or story.rating = '18_plus' and (
-        story.rating_reasons && array['sexual_content', 'nudity']::public.story_rating_reason[]
-        or exists (select 1 from public.genres
-                   where genres.slug = any(story.genre_slugs) and genres.minimum_rating = '18_plus'))));
+      'plain', public.link_card_cover_is_plain(story))
+      -- S1-E18-61: the writer's own picture, only where a visitor may see it in every country.
+      || public.link_card_own_cover(story));
 end;
 $$;
 
@@ -50411,6 +50570,39 @@ $$;
 ALTER FUNCTION "public"."link_card_thread_details"("target_thread_id" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."link_card_withdraw_covers"() RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  card public.link_cards;
+begin
+  for card in
+    select * from public.link_cards
+    where link_cards.stale and link_cards.cover_path is not null
+    order by link_cards.updated_at
+    limit 1000
+    for update skip locked
+  loop
+    continue when not public.link_card_cover_is_outdated(card);
+    -- Both files go now, without the 30 days that a replaced file usually has.
+    perform public.link_card_queue_deletion(array[card.file_path, card.previous_file_path]);
+    update public.link_cards
+    set file_path = null, alt_text = null, drawn_version = null, cover_path = null,
+        previous_file_path = null, replaced_at = null, claimed_at = null, draw_failures = 0
+    where link_cards.id = card.id;
+  end loop;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_withdraw_covers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_withdraw_covers"() IS 'Internal: takes the files with an outdated uploaded cover from every due link card and writes them down for deletion (S1-E18-61).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."link_card_worker_claim"("batch_size" integer DEFAULT 25) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -50420,9 +50612,10 @@ declare
   details jsonb;
   version text;
   due jsonb := '[]'::jsonb;
-  withdrawn jsonb := '[]'::jsonb;
   wanted_cards integer := least(greatest(coalesce(batch_size, 25), 1), 50);
 begin
+  -- S1-E18-61: first the files whose uploaded cover may not show any more, whatever state their card is in.
+  perform public.link_card_withdraw_covers();
   for card in
     select * from public.link_cards
     where link_cards.stale
@@ -50434,7 +50627,20 @@ begin
     for update skip locked
   loop
     exit when jsonb_array_length(due) >= wanted_cards;
-    -- Step 1: a claim that ran out means the call that drew it died (the processor limit): count
+    details := public.link_card_details(card.subject_kind, card.subject_id);
+    -- S1-E18-61: a cover that went in this very moment, or one past the first thousand: the next call takes it.
+    continue when card.cover_path is not null and card.cover_path is distinct from details #>> '{cover,picture}';
+    -- Step 1: no card allowed any more: forget the file now (no 30-day grace) and write it down for deletion.
+    if details is null then
+      perform public.link_card_queue_deletion(array[card.file_path]);
+      update public.link_cards
+      set file_path = null, alt_text = null, drawn_version = null, stale = false, claimed_at = null,
+          draw_failures = 0, previous_file_path = coalesce(card.file_path, card.previous_file_path),
+          replaced_at = case when card.file_path is null then card.replaced_at end
+      where link_cards.id = card.id;
+      continue;
+    end if;
+    -- Step 2: a claim that ran out means the call that drew it died (the processor limit): count
     -- it, and give up on this card for now after three in a row.
     if card.claimed_at is not null then
       if card.draw_failures + 1 >= 3 then
@@ -50446,20 +50652,6 @@ begin
       end if;
       card.draw_failures := card.draw_failures + 1;
     end if;
-    details := public.link_card_details(card.subject_kind, card.subject_id);
-    -- Step 2: no card allowed any more: forget the file now (no 30-day grace) and say which.
-    if details is null then
-      if card.file_path is not null then
-        withdrawn := withdrawn || to_jsonb(card.file_path);
-      end if;
-      update public.link_cards
-      set file_path = null, alt_text = null, drawn_version = null, stale = false, claimed_at = null,
-          draw_failures = 0,
-          previous_file_path = coalesce(card.file_path, card.previous_file_path),
-          replaced_at = case when card.file_path is null then card.replaced_at end
-      where link_cards.id = card.id;
-      continue;
-    end if;
     version := public.link_card_fingerprint(details);
     -- Step 3: drawn (or found undrawable) from the same details and drawing already: nothing to do.
     if card.drawn_version = version then
@@ -50470,9 +50662,14 @@ begin
     -- Step 4: due for drawing.
     update public.link_cards set claimed_at = now(), draw_failures = card.draw_failures
     where link_cards.id = card.id;
-    due := due || jsonb_build_object('card_id', card.id, 'version', version, 'details', details);
+    due := due || jsonb_build_object('card_id', card.id, 'version', version, 'details', details,
+      'failures', card.draw_failures);
   end loop;
-  return jsonb_build_object('due', due, 'withdrawn', withdrawn);
+  -- Step 5: the files that have to go, the oldest first, those of earlier calls too.
+  return jsonb_build_object('due', due, 'withdrawn', (
+    select coalesce(jsonb_agg(waiting.file_name order by waiting.created_at, waiting.file_name), '[]'::jsonb)
+    from (select * from public.link_card_files_to_delete
+          order by link_card_files_to_delete.created_at, link_card_files_to_delete.file_name limit 500) as waiting));
 end;
 $$;
 
@@ -50481,6 +50678,27 @@ ALTER FUNCTION "public"."link_card_worker_claim"("batch_size" integer) OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) IS 'The link cards due for drawing with what each may show (the site, join and invitation cards first), and the files of withdrawn cards; service role only (NEWLOOK-13b, LINKCARDS-V88).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_worker_files_deleted"("names" "text"[]) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  taken_off integer;
+begin
+  delete from public.link_card_files_to_delete where file_name = any(names);
+  get diagnostics taken_off = row_count;
+  return taken_off;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_worker_files_deleted"("names" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_worker_files_deleted"("names" "text"[]) IS 'Takes link card files off the list of files to delete, once Storage has deleted them (S1-E18-61). Service role only: the link-cards Edge Function.';
 
 
 
@@ -50499,7 +50717,8 @@ begin
   if not is_failure then
     update public.link_cards set claimed_at = null where link_cards.id = card.id;
   elsif card.draw_failures + 1 >= 3 then
-    update public.link_cards set claimed_at = null, stale = false, draw_failures = 0
+    update public.link_cards
+    set claimed_at = null, draw_failures = 0, stale = public.link_card_cover_is_outdated(card)
     where link_cards.id = card.id;
     raise warning 'link card % (%) failed to draw three times in a row; due again on its next change',
       card.id, card.subject_kind;
@@ -50555,6 +50774,7 @@ begin
                     is distinct from item ->> 'version' then
       if new_file is not null then
         unused := unused || to_jsonb(new_file);
+        perform public.link_card_queue_deletion(array[new_file]);
       end if;
       -- The details changed while it was drawn: let it go, so the next call draws the new ones.
       if found then
@@ -50562,9 +50782,18 @@ begin
       end if;
       continue;
     end if;
+    -- S1-E18-61: the file before the replaced one leaves the card now. One that may show a writer's own
+    -- cover goes at once, because nobody could find it later when that cover is taken down.
+    if card.cover_path is not null and card.file_path is not null then
+      perform public.link_card_queue_deletion(array[card.previous_file_path]);
+    end if;
     -- Step 4: the new file; the one it replaces is kept 30 days for apps that cached it.
     update public.link_cards
     set file_path = new_file, alt_text = new_alt, drawn_version = item ->> 'version',
+        -- S1-E18-61: which uploaded cover the files may show, so they can go when the cover goes. A card
+        -- that can't be drawn keeps what it had, because its file before may still show the cover.
+        cover_path = case when new_file is null then card.cover_path
+          else public.link_card_details(card.subject_kind, card.subject_id) #>> '{cover,picture}' end,
         drawn_at = now(), stale = false, claimed_at = null, draw_failures = 0,
         previous_file_path = coalesce(card.file_path, card.previous_file_path),
         replaced_at = case when card.file_path is not null then now() else card.replaced_at end
@@ -65700,6 +65929,39 @@ COMMENT ON FUNCTION "public"."redraw_link_cards_in_cover_colors"("group_size" in
 
 
 
+CREATE OR REPLACE FUNCTION "public"."redraw_link_cards_with_own_covers"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  marked integer;
+begin
+  -- Step 1: wait until the new Edge Function is out.
+  if now() < (public.setting_value('link_card_own_covers_start') ->> 'starts_at')::timestamptz then
+    return 0;
+  end if;
+  -- Step 2: every story with an uploaded cover and its chapters. There are few, so they go in one group.
+  update public.link_cards set stale = true, drawn_version = null
+  where (link_cards.subject_kind = 'story' and link_cards.subject_id in (
+           select stories.id from public.stories where stories.cover_kind = 'upload'))
+     or (link_cards.subject_kind = 'chapter' and link_cards.subject_id in (
+           select chapters.id from public.chapters join public.stories on stories.id = chapters.story_id
+           where stories.cover_kind = 'upload'));
+  get diagnostics marked = row_count;
+  -- Step 3: once is enough.
+  perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'redraw-link-cards-with-own-covers';
+  return marked;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."redraw_link_cards_with_own_covers"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."redraw_link_cards_with_own_covers"() IS 'Internal: once, has the link pictures of stories with an uploaded cover drawn again, then removes its own job (S1-E18-61); pg_cron every 5 minutes.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."redraw_link_pictures_once"("kinds" "text"[], "not_before" timestamp with time zone) RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -70975,11 +71237,12 @@ declare
   is_due boolean;
   is_running boolean;
 begin
-  -- Step 1: nothing to do without both secrets, without a due card, or while a batch runs (its
-  -- cards were claimed moments ago; a batch the processor limit stopped stops counting after 90 s).
+  -- Step 1: nothing to do without both secrets, without a due card or a file to delete, or while a batch
+  -- runs (its cards were claimed moments ago; one the processor limit stopped stops counting after 90 s).
   select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'link_card_worker_url';
   select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'link_card_worker_key';
-  select exists (select 1 from public.link_cards where link_cards.stale) into is_due;
+  select exists (select 1 from public.link_cards where link_cards.stale)
+    or exists (select 1 from public.link_card_files_to_delete) into is_due;
   select exists (
     select 1 from public.link_cards where link_cards.claimed_at > now() - interval '90 seconds'
   ) into is_running;
@@ -94146,36 +94409,21 @@ Which story sits on which shelf of a reader''s library (S1-E4-03). Private to th
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."link_cards" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "subject_kind" "text" NOT NULL,
-    "subject_id" "uuid" NOT NULL,
-    "file_path" "text",
-    "alt_text" "text",
-    "drawn_version" "text",
-    "drawn_at" timestamp with time zone,
-    "previous_file_path" "text",
-    "replaced_at" timestamp with time zone,
-    "stale" boolean DEFAULT true NOT NULL,
-    "claimed_at" timestamp with time zone,
+CREATE TABLE IF NOT EXISTS "public"."link_card_files_to_delete" (
+    "file_name" "text" NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "draw_failures" integer DEFAULT 0 NOT NULL,
-    CONSTRAINT "link_cards_draw_failures_counted" CHECK (("draw_failures" >= 0)),
-    CONSTRAINT "link_cards_file_name" CHECK ((("file_path" IS NULL) OR ("file_path" ~ '^[0-9a-f-]{36}\.png$'::"text"))),
-    CONSTRAINT "link_cards_file_with_alt" CHECK ((("file_path" IS NULL) = ("alt_text" IS NULL))),
-    CONSTRAINT "link_cards_kind_known" CHECK (("subject_kind" = ANY (ARRAY['story'::"text", 'writer'::"text", 'chapter'::"text", 'space'::"text", 'thread'::"text", 'private_space'::"text", 'class'::"text", 'site'::"text", 'help'::"text", 'guide'::"text", 'landing'::"text", 'join'::"text", 'invite'::"text"])))
+    CONSTRAINT "link_card_files_to_delete_name_shape" CHECK (("file_name" ~ '^[0-9a-f-]{36}\.png$'::"text"))
 );
 
 
-ALTER TABLE "public"."link_cards" OWNER TO "postgres";
+ALTER TABLE "public"."link_card_files_to_delete" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."link_cards" IS 'kind: platform. One link preview card a story, writer, chapter, public space, thread, help page or writing guide version or landing page version (per language) has, plus the cards one a language: private space, class, site, join and invitation. The drawn file in the public link-cards bucket, its alt text and whether it is due again (NEWLOOK-13b). Never read by visitors directly: get_link_preview(), profile_search_head(), space_search_head(), website_link_card() and landing_link_card() give the file.';
+COMMENT ON TABLE "public"."link_card_files_to_delete" IS 'kind: platform. Files of link cards that have to go, each kept until Storage says that it is gone, so a deletion that fails is tried again every two minutes (S1-E18-61). Written only by the link card worker''s functions.';
 
 
 
-COMMENT ON COLUMN "public"."link_cards"."draw_failures" IS 'How many times in a row this card''s drawing failed or its call died; back to 0 once it is drawn or given up (LINKCARDS-V88).';
+COMMENT ON COLUMN "public"."link_card_files_to_delete"."file_name" IS 'The file''s random name in the link-cards bucket; it says nothing about the story or the writer.';
 
 
 
@@ -97510,6 +97758,11 @@ ALTER TABLE ONLY "public"."library_entries"
 
 ALTER TABLE ONLY "public"."library_entries"
     ADD CONSTRAINT "library_entries_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."link_card_files_to_delete"
+    ADD CONSTRAINT "link_card_files_to_delete_pkey" PRIMARY KEY ("file_name");
 
 
 
@@ -101025,6 +101278,10 @@ CREATE OR REPLACE TRIGGER "link_card_on_landing_version_change" AFTER INSERT OR 
 
 
 CREATE OR REPLACE TRIGGER "link_card_on_moderation_change" AFTER INSERT OR DELETE OR UPDATE ON "public"."moderated_items" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_moderation_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_picture_change" AFTER INSERT OR UPDATE OF "status", "deleted_at" ON "public"."picture_checks" FOR EACH ROW WHEN (("new"."bucket" = 'covers'::"text")) EXECUTE FUNCTION "public"."link_card_mark_picture_change"();
 
 
 
@@ -105957,6 +106214,17 @@ ALTER TABLE "public"."library_entries" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "library_entries_select_own" ON "public"."library_entries" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+ALTER TABLE "public"."link_card_files_to_delete" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "link_card_files_to_delete_select_staff" ON "public"."link_card_files_to_delete" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('website_cms'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "link_card_files_to_delete_select_staff" ON "public"."link_card_files_to_delete" IS 'Allows staff with the Website area to see which link card files still wait to be deleted; visitors and members read none (S1-E18-61).';
 
 
 
@@ -113917,6 +114185,19 @@ REVOKE ALL ON FUNCTION "public"."link_card_cms_version_counts"("version_row" "pu
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."link_cards" TO "service_role";
+GRANT SELECT ON TABLE "public"."link_cards" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_cover_is_outdated"("card" "public"."link_cards") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_cover_is_plain"("story" "public"."stories") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_details"("kind" "text", "subject" "uuid") FROM PUBLIC;
 
 
@@ -113981,11 +114262,19 @@ REVOKE ALL ON FUNCTION "public"."link_card_mark_chapter_change"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."link_card_mark_cover_story"("picture_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_mark_landing_change"() FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."link_card_mark_moderation_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_picture_change"() FROM PUBLIC;
 
 
 
@@ -114029,6 +114318,14 @@ REVOKE ALL ON FUNCTION "public"."link_card_one_a_language_details"("kind" "text"
 
 
 
+REVOKE ALL ON FUNCTION "public"."link_card_own_cover"("story" "public"."stories") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_queue_deletion"("names" "text"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") FROM PUBLIC;
 
 
@@ -114049,8 +114346,17 @@ REVOKE ALL ON FUNCTION "public"."link_card_thread_details"("target_thread_id" "u
 
 
 
+REVOKE ALL ON FUNCTION "public"."link_card_withdraw_covers"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_worker_files_deleted"("names" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."link_card_worker_files_deleted"("names" "text"[]) TO "service_role";
 
 
 
@@ -116214,6 +116520,10 @@ REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid"
 
 
 REVOKE ALL ON FUNCTION "public"."redraw_link_cards_in_cover_colors"("group_size" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."redraw_link_cards_with_own_covers"() FROM PUBLIC;
 
 
 
@@ -120264,8 +120574,7 @@ GRANT SELECT ON TABLE "public"."library_entries" TO "authenticated";
 
 
 
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."link_cards" TO "service_role";
-GRANT SELECT ON TABLE "public"."link_cards" TO "authenticated";
+GRANT SELECT ON TABLE "public"."link_card_files_to_delete" TO "authenticated";
 
 
 

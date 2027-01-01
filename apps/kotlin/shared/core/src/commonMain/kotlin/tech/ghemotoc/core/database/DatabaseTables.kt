@@ -533,6 +533,8 @@ data class StoriesRow(
     @SerialName("edition_is_original") val editionIsOriginal: Boolean? = null,
     @SerialName("edition_is_readable") val editionIsReadable: Boolean? = null,
     @SerialName("historical_document_json") val historicalDocumentJson: JsonElement? = null,
+    @SerialName("link_card_cover_is_plain") val linkCardCoverIsPlain: Boolean? = null,
+    @SerialName("link_card_own_cover") val linkCardOwnCover: JsonElement? = null,
     @SerialName("mature_gate_for") val matureGateFor: String? = null,
     @SerialName("running_comment_pause") val runningCommentPause: String? = null,
     @SerialName("story_as_shown") val storyAsShown: StoriesRowStoryAsShown? = null,

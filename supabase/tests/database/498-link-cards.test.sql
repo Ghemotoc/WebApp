@@ -179,6 +179,8 @@ insert into public.moderated_items (user_id, item_type, item_id, state, moderate
 values ('00000000-0000-4000-8000-000000000001', 'story', '00000000-0000-4000-9000-000000000001', 'hidden',
   '00000000-0000-4000-8000-000000000010', 'Card test.');
 set local role service_role;
+-- S1-E18-61: the worker said that the drawing it deleted before is gone; until then each claim names it.
+select public.link_card_worker_files_deleted(array['aaaaaaaa-1111-4000-8000-000000000002.png']);
 insert into answers values ('claim4', public.link_card_worker_claim(50));
 reset role;
 select is(pg_temp.answer('claim4') -> 'withdrawn', '["aaaaaaaa-1111-4000-8000-000000000003.png"]'::jsonb,
