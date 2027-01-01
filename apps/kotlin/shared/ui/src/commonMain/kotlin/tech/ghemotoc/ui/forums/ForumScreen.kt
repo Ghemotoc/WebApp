@@ -170,9 +170,9 @@ private fun ForumList(page: ForumPage, list: ThreadListLoader, onNewThread: () -
         val about = @Composable {
             if (page.forum.description.isNotBlank()) LineUnderBar(page.forum.description)
         }
-        return StartPage(above = about) { NoThreads(onNewThread, Modifier) }
+        return StartPage(startsWithLine = page.forum.description.isNotBlank(), above = about) { NoThreads(onNewThread, Modifier) }
     }
-    PageList {
+    PageList(startsWithLine = page.forum.description.isNotBlank()) {
         if (page.forum.description.isNotBlank()) item(key = "about") {
             LineUnderBar(page.forum.description)
         }

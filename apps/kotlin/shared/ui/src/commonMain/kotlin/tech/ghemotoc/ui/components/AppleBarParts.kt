@@ -1,7 +1,7 @@
 /*
  * Hands a page's title and buttons to Apple's own bar instead of drawing them in a row of their own
  * under Apple's Back button (S1-E16-56).
- * Who calls it: ScreenTopBar for the whole bar; IconButton, TextSettingsButton, BarLink and
+ * Who calls it: ScreenTopBar and PageTitle for the whole bar; InboxButton, IconButton, TextSettingsButton, BarLink and
  * BarMainButton for one button each.
  * What it calls next: AppleBar, which the iPhone bridge passes on to NavigationHost.swift.
  */
@@ -65,6 +65,7 @@ internal fun InAppleBar(bar: AppleBar, title: AppleBarTitle?, buttons: @Composab
  * their order and gives its menu a place to hang from.
  *
  * @param icon the icon's name, or null for a button in words.
+ * @param badge the number on it, or null.
  */
 @Composable
 internal fun AppleBarSpot(
@@ -75,10 +76,11 @@ internal fun AppleBarSpot(
     words: String = spokenName,
     isMain: Boolean = false,
     isResting: Boolean = false,
+    badge: String? = null,
 ) {
     val place = remember(bar) { bar.newPlace() }
     // After each drawing, so that the bar always has the newest words and the newest thing to do.
-    SideEffect { bar.put(AppleBarButton(place, icon, words, spokenName, isMain, isResting), onPress) }
+    SideEffect { bar.put(AppleBarButton(place, icon, words, spokenName, isMain, isResting, badge), onPress) }
     DisposableEffect(bar, place) { onDispose { bar.remove(place) } }
     Spacer(Modifier.width(GhemotocFixed.line).onGloballyPositioned { bar.startsAt(place, it.positionInRoot().x) })
 }

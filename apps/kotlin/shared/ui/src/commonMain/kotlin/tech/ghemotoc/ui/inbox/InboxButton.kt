@@ -24,7 +24,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.AppleBarSpot
 import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.LocalAppleBarButtons
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__nav__inbox
 import tech.ghemotoc.ui.resources.common__nav__inboxUnread
@@ -62,6 +64,9 @@ fun KeepInboxCounted(inbox: InboxCountLoader) {
  */
 @Composable
 fun InboxButton(count: Int, onClick: () -> Unit) {
+    LocalAppleBarButtons.current?.let {
+        return AppleBarSpot(it, GhemotocIcons.Messages.name, inboxName(count), onClick, badge = badgeText(count))
+    }
     Box {
         IconButton(GhemotocIcons.Messages, inboxName(count), onClick)
         InboxBadge(

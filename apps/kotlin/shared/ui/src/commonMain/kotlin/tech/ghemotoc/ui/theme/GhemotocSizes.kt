@@ -638,6 +638,12 @@ object GhemotocFixed {
     /** From this width day, month and year stand on one line. */
     val narrowestDateRow = 300.dp
 
+    /** How far a count reaches into the title's row, which Apple makes 54 high under an iPad's tabs. */
+    val countIntoAppleTitle = 18.dp
+
+    /** The same for a sentence, so its letters stand 16 under the letters of the title. */
+    val sentenceIntoAppleTitle = 21.dp
+
     /** The edge of a box or a button. */
     val line = 1.dp
 

@@ -200,26 +200,26 @@ private extension RootTabView {
 
 private extension RootTabView {
     func tabScreen(_ destination: TopLevelDestination) -> some View {
-        host(destination.route, titleKey: place(of: destination).titleKey) { open, back in
-            PhoneShellBridgeKt.TabRootViewController(destination: destination, openRouteKey: open, goBack: back)
+        host(destination.route, titleKey: place(of: destination).titleKey) { open, back, bar, onBar in
+            PhoneShellBridgeKt.TabRootViewController(destination: destination, openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar)
         }
     }
 
     var searchScreen: some View {
-        host(Place.search.route, titleKey: Place.search.titleKey) { open, back in
-            PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back)
+        host(Place.search.route, titleKey: Place.search.titleKey) { open, back, bar, onBar in
+            PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar)
         }
     }
 
     func menuPageScreen(_ page: MenuPage) -> some View {
-        host(page.route, titleKey: Place(menuPage: page).titleKey) { open, back in
-            PhoneShellBridgeKt.MenuPageViewController(page: page, openRouteKey: open, goBack: back)
+        host(page.route, titleKey: Place(menuPage: page).titleKey) { open, back, bar, onBar in
+            PhoneShellBridgeKt.MenuPageViewController(page: page, openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar)
         }
     }
 
     func shelfScreen(_ shelf: MenuShelf) -> some View {
-        host(shelf.placeRoute, titleKey: "library:tabs.shelves") { open, back in
-            MenuBridgeKt.MenuShelfViewController(shelfId: shelf.id, openRouteKey: open, goBack: back)
+        host(shelf.placeRoute, titleKey: "library:tabs.shelves") { open, back, bar, onBar in
+            MenuBridgeKt.MenuShelfViewController(shelfId: shelf.id, openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar)
         }
     }
 
@@ -227,7 +227,7 @@ private extension RootTabView {
     func host(
         _ route: String,
         titleKey: String,
-        makeRoot: @escaping (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
+        makeRoot: @escaping RootMaker
     ) -> some View {
         NavigationHost(storageKey: route, titleKey: titleKey, stack: stacks.stack(for: route), makeRoot: makeRoot)
             .tellingWhereTabsStand { isMenuOpen = $0 }

@@ -140,8 +140,14 @@ fun wordmark(): String = GhemotocBrand.productName
  * @param openRouteKey pushes a screen onto the shelf's stack, given its route key.
  * @param goBack pops the top screen off that stack.
  */
-fun MenuShelfViewController(shelfId: String, openRouteKey: (String) -> Unit, goBack: () -> Unit): UIViewController =
-    hostedScreen(PhoneNavigator(openRouteKey, goBack)) { OwnPage(AppRoute.Shelf(shelfId), hasMenu = true) }
+fun MenuShelfViewController(
+    shelfId: String,
+    openRouteKey: (String) -> Unit,
+    goBack: () -> Unit,
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
+): UIViewController =
+    hostedPlace(PhoneNavigator(openRouteKey, goBack), appleBar, onBar) { OwnPage(AppRoute.Shelf(shelfId), hasMenu = true) }
 
 /**
  * A UIKit view controller for the foot of the menu: the story to continue, the account, Settings and
