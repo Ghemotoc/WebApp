@@ -52,6 +52,12 @@ FILES = {
         "es-dec-vida-y-escritos-del-dr-jose-rizal": {"keep": "all", "number": "order",  # the text cites notes by these numbers
             "fix": [("{{may|Rizal}", "Rizal")]},
     },
+    "wsnotesf": {
+        # Nabuco (1883): the author's own notes ("Não sou suspeito falando dessa lei…"); none signed by an editor.
+        "pt-abolitionism": {"keep": "all"},
+        # Luzel (1887): the collector's own notes; the tales' own pages only (the "Texte entier" pages repeat them).
+        "fr-dec-contes-populaires-de-basse-bretagne": {"keep": "all", "page": R + "refetch/fr.wikisource.org__16091849-tales.json"},
+    },
     "wsnotese": {
         "fr-dec-voyage-dun-naturaliste-autour-du-monde": {"keep": "all"},
         "de-dec-charles-darwin-uber-die-entstehung-der-arten-im-thier-und-pf": {"keep": DE_SIGNED},
