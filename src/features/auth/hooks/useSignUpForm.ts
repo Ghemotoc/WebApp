@@ -2,6 +2,7 @@
  * useSignUpForm: the sign-up form's answers, its checks and sending it (stories S1-E2-01, S1-E2-02).
  *
  * Who calls it: SignUpForm (src/features/auth/components/).
+ * A press before the Terms and the age rules have loaded waits for them (usePressWhenReady, S1-E2-35).
  * What it calls, in order, when the person presses "Join free":
  * 1. the form rules (src/schemas/signUp.ts): every field at once, so all problems show together;
  * 2. the leaked-password check (lib/passwordLeak.ts), for a password sign-up;
@@ -37,6 +38,8 @@ import { trackEvent } from '@/lib/analytics/track';
 import { signUp, SignUpError, type SignUpContext, type SignUpFailure } from '../api/signUp';
 import { startSocialSignUp, type SocialProvider } from '../api/socialSignIn';
 import { checkPasswordLeak } from '../lib/passwordLeak';
+
+import { usePressWhenReady } from './usePressWhenReady';
 
 /** What the form holds before it is checked. */
 export type SignUpDraft = Omit<SignUpAnswers, 'acceptsTerms'> & { acceptsTerms: boolean };
@@ -284,8 +287,18 @@ function waitlistStateOf(context: SignUpContext | null) {
   return { isWaitlistOn, joinsWaitlist: isWaitlistOn && context?.inviteCode === null };
 }
 
-/** One way of sending the answers, given the loaded context: the problems found, or null. */
-type SendAnswers = (loaded: SignUpContext) => Promise<SignUpProblems | null>;
+/** What the page loads for the form (SignUpPage's useSignUpContext). */
+export interface LoadedSignUp {
+  /** The invite, the legal versions and the language, or null while they load. */
+  context: SignUpContext | null;
+  /** True when the Terms or the Privacy notice couldn't be loaded. */
+  legalFailed: boolean;
+  /** Loads the two documents again. */
+  retryLegal: () => Promise<unknown>;
+}
+
+/** Which button was pressed: "Join free" or a provider's. */
+type SignUpWay = 'form' | { provider: SocialProvider };
 
 /**
  * The typed answers and their problems, with setField, which changes one answer and clears that
@@ -304,18 +317,33 @@ function useDraftAnswers() {
 }
 
 /**
+ * Sends the answers the way that was pressed.
+ *
+ * @param way - "Join free" or a provider's button
+ * @param draft - the form's answers
+ * @param context - the invite, legal versions and language
+ * @returns problems to show, or null when it went through
+ */
+function sendByWay(way: SignUpWay, draft: SignUpDraft, context: SignUpContext) {
+  if (way === 'form') return sendSignUp(draft, context);
+  return sendSocialSignUp(draft, context, way.provider);
+}
+
+/**
  * The form's state and actions.
  *
- * @param context - the invite, the legal versions and the language, or null while they load
+ * @param loaded - what the page loads for the form, and how to load it again
  * @param isAdultsOnly - the adults_only flag (on in March)
  * @returns answers (with the country of the connection (never asked, AUD-2)), setField, the age
  *   rule of the connection's country, all the rules, problems, ageOutcome, exactAge, submit, continueWith, isSending, failure,
  *   refusal and sentTo
  */
-export function useSignUpForm(context: SignUpContext | null, isAdultsOnly: boolean) {
+export function useSignUpForm(loaded: LoadedSignUp, isAdultsOnly: boolean) {
+  const { context } = loaded;
   const { draft, setAnswers, problems, setProblems, setField } = useDraftAnswers();
   const answers = withCountryHint(draft, context?.country ?? null, context?.region ?? null);
-  const ageRule = ruleFor(context?.ageRules ?? [], answers.country || null, answers.legalRegion);
+  const ageRules = context?.ageRules ?? [];
+  const ageRule = ruleFor(ageRules, answers.country || null, answers.legalRegion);
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<SignUpFailure | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -324,12 +352,11 @@ export function useSignUpForm(context: SignUpContext | null, isAdultsOnly: boole
   const exactAge = exactAgeOf(answers); // null until the date is complete (DOB-1)
 
   /**
-   * Runs the age rules, then one way of sending; shows the problems, or calls onSent.
+   * Runs the age rules, then sends the answers; shows the problems, or what comes next.
    *
-   * @param send - sends the answers with the loaded context and returns the problems found, or null
-   * @param onSent - what happens once they went through
+   * @param way - which button was pressed
    */
-  async function checkThenSend(send: SendAnswers, onSent: () => void) {
+  async function checkThenSend(way: SignUpWay) {
     if (context === null || isSending) return;
     // The age rules first, the connection country's own ages included: a refusal clears every answer
     // and sends nothing.
@@ -342,42 +369,36 @@ export function useSignUpForm(context: SignUpContext | null, isAdultsOnly: boole
     setIsSending(true);
     setFailure(null);
     try {
-      const found = await send(context);
-      if (found === null) onSent();
-      else setProblems(found);
+      const found = await sendByWay(way, answers, context);
+      if (found !== null) setProblems(found);
+      // "Check your email" follows the form; after a provider's button the browser is already leaving.
+      else if (way === 'form') setSentTo(answers.email);
     } catch (error) {
       setFailure(error instanceof SignUpError ? error.failure : 'unreachable');
     } finally {
       setIsSending(false);
     }
   }
-
-  /** Checks and sends the form; shows problems or the "check your email" step. */
-  const submit = () =>
-    checkThenSend(
-      (loaded) => sendSignUp(answers, loaded),
-      () => setSentTo(answers.email),
-    );
-
-  /** "Continue with …": checks the answers and leaves for the provider (S1-E2-09). */
-  const continueWith = (provider: SocialProvider) =>
-    // Nothing happens once sent: the browser is already leaving for the provider.
-    checkThenSend(
-      (loaded) => sendSocialSignUp(answers, loaded, provider),
-      () => undefined,
-    );
+  const { press, isWaiting } = usePressWhenReady<SignUpWay>({
+    isReady: context !== null,
+    hasFailed: loaded.legalFailed,
+    retry: loaded.retryLegal,
+    onGo: (way) => void checkThenSend(way),
+  });
 
   return {
     answers,
     setField,
     ageRule,
-    ageRules: context?.ageRules ?? [],
+    ageRules,
     problems,
     ageOutcome,
     exactAge,
-    submit,
-    continueWith,
-    isSending,
+    /** "Join free": checks and sends the form. */
+    submit: () => press('form'),
+    /** "Continue with …": checks the answers and leaves for the provider (S1-E2-09). */
+    continueWith: (provider: SocialProvider) => press({ provider }),
+    isSending: isSending || isWaiting,
     failure,
     refusal,
     sentTo,
