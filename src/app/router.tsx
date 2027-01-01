@@ -1065,6 +1065,16 @@ const writeRoutes: RouteObject[] = [
       return { Component: ManageChaptersPage };
     },
   },
+  // Import a manuscript into one story (S1-E3-31): choose a file, review the chapters, save drafts.
+  {
+    path: '/write/s/:storySlug/import',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { ImportManuscriptPage } =
+        await import('@/features/manuscript-import/components/ImportManuscriptPage');
+      return { Component: ImportManuscriptPage };
+    },
+  },
   // The chapter editor (S1-E3-02a): the writer's own chapter, by the story's slug and the
   // chapter's 8-character code (never a position, so reordering keeps links alive).
   {

@@ -106,8 +106,8 @@ function useNewStoryWizard(penName: string) {
     wizard.goToPreviousStep();
   }
 
-  function create() {
-    const fieldsWithMistakes = form.submit();
+  function create(opensImport: boolean) {
+    const fieldsWithMistakes = form.submit(opensImport);
     // Step 1: the steps that hold a mistake, in order, named above the button.
     const stepIndexes = [...new Set(fieldsWithMistakes.map(stepOfField))].sort((a, b) => a - b);
     setMissingSteps(stepIndexes.map((index) => steps[index]?.title ?? ''));
@@ -157,7 +157,7 @@ export function NewStoryPage() {
             onSubmit={(event) => {
               // Next and Enter move on a step; on the last step they create the story.
               event.preventDefault();
-              if (isLastStep) create();
+              if (isLastStep) create(false);
               else next();
             }}
           >
@@ -173,6 +173,7 @@ export function NewStoryPage() {
               formError={form.formError}
               missingSteps={missingSteps}
               onBack={back}
+              onCreateAndImport={() => create(true)}
             />
           </form>
         </div>

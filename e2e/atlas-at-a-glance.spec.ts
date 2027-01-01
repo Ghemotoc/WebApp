@@ -88,7 +88,7 @@ async function createStory(page: Page, title: string) {
   await goToLastNewStoryStep(page);
   await page.getByRole('radio', { name: 'Everyone', exact: true }).click();
   await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
-  await page.getByRole('button', { name: /^Create/ }).click();
+  await page.getByRole('button', { name: /^Create and write/ }).click();
 }
 
 test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {

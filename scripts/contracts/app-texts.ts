@@ -54,6 +54,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'guidePage',
   'landingPages',
   'llms',
+  // The manuscript import; the apps have none (S1-E3-31).
+  'manuscriptImport',
   // The pages with names for characters (S1-E3-28).
   'names',
   'pageHeads',

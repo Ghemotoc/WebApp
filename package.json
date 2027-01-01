@@ -101,6 +101,7 @@
     "fontkit": "2.0.4",
     "i18next": "^26.4.7",
     "jszip": "3.10.1",
+    "mammoth": "1.13.1",
     "mdast-util-from-markdown": "2.1.0",
     "pdfmake": "0.3.12",
     "qrcode-generator": "2.0.4",

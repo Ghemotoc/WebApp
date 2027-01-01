@@ -20038,6 +20038,10 @@ export type Database = {
           writer_count: number;
         }[];
       };
+      import_chapter: {
+        Args: { body: string; new_chapter_id: string; story_slug: string; title: string };
+        Returns: Json;
+      };
       initials_colour_from_retired: { Args: { colour: string }; Returns: string };
       initials_colour_names: { Args: Record<PropertyKey, never>; Returns: string[] };
       insert_class_space: {

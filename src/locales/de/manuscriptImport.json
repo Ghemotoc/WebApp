@@ -1,0 +1,109 @@
+{
+  "import": {
+    "title": "Manuskript importieren",
+    "intro": "Jedes Kapitel wird ein Entwurf.",
+    "steps": {
+      "choose": "Datei wählen",
+      "review": "Kapitel prüfen",
+      "save": "Als Entwürfe speichern"
+    },
+    "box": {
+      "title": "Datei hier ablegen",
+      "kinds": "Word (.docx), reiner Text (.txt) oder Markdown (.md)",
+      "rights": "Importiere nur, was du selbst geschrieben hast oder teilen darfst.",
+      "kept": "Wir behalten die Datei nicht. Die Kapitel werden als Entwürfe gespeichert, und andere Mitglieder können sie erst sehen, wenn du sie veröffentlichst."
+    },
+    "reading": "{{fileName}} wird gelesen",
+    "about": {
+      "foundTitle": "So finden wir die Kapitel",
+      "found": "Ein Kapitel beginnt bei jeder Überschrift 1 oder bei einer Zeile, die mit „{{chapterWord}}“ anfängt.",
+      "staysTitle": "Was mitkommt",
+      "stays": "Überschriften, fett, kursiv, Listen, Zitate, Links und Szenenwechsel. Bilder und Kommentare kommen nicht mit.",
+      "docsTitle": "Aus Google Docs oder Pages",
+      "docs": "Speichere die Datei zuerst als Word (.docx)."
+    },
+    "reader": {
+      "steps": "Schritte zum Importieren eines Manuskripts",
+      "reading": "Datei wird gelesen",
+      "about": "Über diesen Import",
+      "more": "Mehr zu {{title}}",
+      "close": "Schließen"
+    }
+  },
+  "review": {
+    "notSaved": "Noch ist nichts gespeichert.",
+    "trackedChanges": "Weggelassen: Text, der mit „Änderungen nachverfolgen“ gelöscht wurde.",
+    "rename": "Umbenennen",
+    "join": "Mit dem Kapitel darüber verbinden",
+    "split": "In zwei Teile teilen",
+    "leaveOut": "Weglassen",
+    "leftOut": "Weggelassen",
+    "putBack": "Zurückholen",
+    "splitFirst": "Teile zuerst dieses Kapitel.",
+    "chooseAnother": "Andere Datei wählen",
+    "cancel": "Abbrechen",
+    "allLeftOut": "Alle Kapitel sind weggelassen. Hol eins zurück, um es zu speichern.",
+    "untitled": "Kapitel {{number}}",
+    "savesTo": "Wird gespeichert in"
+  },
+  "split": {
+    "title": "„{{title}}“ teilen",
+    "startsAt": "Der zweite Teil beginnt bei",
+    "partTitle": "Titel des zweiten Teils",
+    "sizes": "Erster Teil {{first, number}} Zeichen, zweiter Teil {{second, number}}.",
+    "firstTooLong": "Der erste Teil ist noch zu lang.",
+    "secondTooLong": "Der zweite Teil ist noch zu lang.",
+    "sceneBreak": "Szenenwechsel",
+    "filledTitle": "{{title}}, Teil 2",
+    "button": "Hier teilen"
+  },
+  "saving": {
+    "progress": "Kapitel {{number}} von {{total}} wird gespeichert",
+    "stoppedNone": "Das Speichern wurde unterbrochen. Noch ist nichts gespeichert. Lass die Seite offen und versuche es noch einmal.",
+    "tryAgain": "Noch einmal versuchen",
+    "openStory": "Geschichte öffnen",
+    "rowSaved": "Gespeichert",
+    "rowNotSaved": "Noch nicht gespeichert"
+  },
+  "problems": {
+    "kind": "{{extension}}-Dateien können wir nicht lesen. Speichere sie als .docx, .txt oder .md und wähle die neue Datei.",
+    "unknown": "Diese Datei können wir nicht lesen. Wähle eine .docx-, .txt- oder .md-Datei.",
+    "password": "Diese Datei hat ein Passwort. Speichere eine Kopie ohne Passwort und wähle die Kopie.",
+    "broken": "Wir konnten die Datei nicht lesen. Speichere sie noch einmal als .docx und wähle die neue Datei.",
+    "empty": "In dieser Datei ist kein Text. Wähle eine andere.",
+    "tooBig": "Diese Datei ist größer als 50 MB. Speichere eine Kopie ohne Bilder und wähle die Kopie.",
+    "tooSlow": "Das Lesen hat zu lange gedauert, deshalb haben wir aufgehört. Teile die Datei und importiere jeden Teil.",
+    "tooLong": "Diese Datei ist zu lang für einen Import. Teile sie und importiere jeden Teil.",
+    "noHeadings": "Wir haben keine Kapitelüberschriften gefunden, deshalb ist das ein Kapitel. Du kannst es hier teilen."
+  },
+  "chapters": {
+    "importButton": "Importieren"
+  },
+  "newStory": {
+    "createAndImport": "Erstellen und Datei importieren"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} Kapitel",
+    "chapters_other": "{{count, number}} Kapitel",
+    "words_one": "{{count, number}} Wort",
+    "words_other": "{{count, number}} Wörter",
+    "leftOutPictures_one": "Weggelassen: {{count, number}} Bild. Füge es im Editor wieder ein.",
+    "leftOutPictures_other": "Weggelassen: {{count, number}} Bilder. Füge sie im Editor wieder ein.",
+    "leftOutComments_one": "Weggelassen: {{count, number}} Kommentar.",
+    "leftOutComments_other": "Weggelassen: {{count, number}} Kommentare.",
+    "saveDrafts_one": "{{count, number}} Entwurf speichern",
+    "saveDrafts_other": "{{count, number}} Entwürfe speichern",
+    "drafts_one": "{{count, number}} Entwurf",
+    "drafts_other": "{{count, number}} Entwürfe",
+    "stopped_one": "Das Speichern wurde unterbrochen. {{count, number}} Kapitel ist gespeichert. Lass die Seite offen, um den Rest zu speichern.",
+    "stopped_other": "Das Speichern wurde unterbrochen. {{count, number}} Kapitel sind gespeichert. Lass die Seite offen, um den Rest zu speichern.",
+    "saveRest_one": "Das letzte speichern",
+    "saveRest_other": "Die anderen {{count, number}} speichern",
+    "done_one": "{{count, number}} Kapitel als Entwurf gespeichert.",
+    "done_other": "{{count, number}} Kapitel als Entwürfe gespeichert.",
+    "tooLong_other": "Zu lang · {{count, number}} Zeichen, und das Limit ist {{limit, number}}",
+    "tooLong_one": "Zu lang · {{count, number}} Zeichen, und das Limit ist {{limit, number}}",
+    "tooMany_other": "Diese Datei hat {{count, number}} Kapitel, und das Limit ist {{limit, number}}. Teile sie und importiere jeden Teil.",
+    "tooMany_one": "Diese Datei hat {{count, number}} Kapitel, und das Limit ist {{limit, number}}. Teile sie und importiere jeden Teil."
+  }
+}

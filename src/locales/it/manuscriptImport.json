@@ -1,0 +1,120 @@
+{
+  "import": {
+    "title": "Importa un manoscritto",
+    "intro": "Ogni capitolo entra come bozza.",
+    "steps": {
+      "choose": "Scegli un file",
+      "review": "Controlla i capitoli",
+      "save": "Salva come bozze"
+    },
+    "box": {
+      "title": "Trascina qui un file",
+      "kinds": "Word (.docx), testo semplice (.txt) o Markdown (.md)",
+      "rights": "Importa solo quello che hai scritto o che hai il diritto di condividere.",
+      "kept": "Non conserviamo il file. I capitoli vengono salvati come bozze e gli altri membri non possono vederli finché non li pubblichi."
+    },
+    "reading": "Lettura di {{fileName}}",
+    "about": {
+      "foundTitle": "Come troviamo i capitoli",
+      "found": "Un capitolo inizia a ogni Titolo 1, o a una riga che comincia con “{{chapterWord}}”.",
+      "staysTitle": "Che cosa si conserva",
+      "stays": "Titoli, grassetto, corsivo, elenchi, citazioni, link e stacchi di scena. Immagini e commenti non passano.",
+      "docsTitle": "Da Google Docs o Pages",
+      "docs": "Prima salva il file come Word (.docx)."
+    },
+    "reader": {
+      "steps": "Passaggi per importare un manoscritto",
+      "reading": "Lettura del file",
+      "about": "Informazioni sull’importazione",
+      "more": "Altre opzioni per {{title}}",
+      "close": "Chiudi"
+    }
+  },
+  "review": {
+    "notSaved": "Non è ancora salvato niente.",
+    "trackedChanges": "Escluso: il testo eliminato con le revisioni.",
+    "rename": "Rinomina",
+    "join": "Unisci al capitolo sopra",
+    "split": "Dividi in due",
+    "leaveOut": "Escludi",
+    "leftOut": "Escluso",
+    "putBack": "Rimetti",
+    "splitFirst": "Prima dividi questo capitolo.",
+    "chooseAnother": "Scegli un altro file",
+    "cancel": "Annulla",
+    "allLeftOut": "Tutti i capitoli sono esclusi. Rimettine uno per salvarlo.",
+    "untitled": "Capitolo {{number}}",
+    "savesTo": "Si salva in"
+  },
+  "split": {
+    "title": "Dividi “{{title}}”",
+    "startsAt": "La seconda parte inizia da",
+    "partTitle": "Titolo della seconda parte",
+    "sizes": "Prima parte {{first, number}} caratteri, seconda parte {{second, number}}.",
+    "firstTooLong": "La prima parte è ancora troppo lunga.",
+    "secondTooLong": "La seconda parte è ancora troppo lunga.",
+    "sceneBreak": "Stacco di scena",
+    "filledTitle": "{{title}}, parte 2",
+    "button": "Dividi qui"
+  },
+  "saving": {
+    "progress": "Salvataggio del capitolo {{number}} di {{total}}",
+    "stoppedNone": "Il salvataggio si è fermato. Non è ancora salvato niente. Tieni aperta questa pagina e riprova.",
+    "tryAgain": "Riprova",
+    "openStory": "Apri la storia",
+    "rowSaved": "Salvato",
+    "rowNotSaved": "Non ancora salvato"
+  },
+  "problems": {
+    "kind": "Non possiamo leggere i file {{extension}}. Salvalo come .docx, .txt o .md e scegli il nuovo file.",
+    "unknown": "Non possiamo leggere questo file. Scegli un file .docx, .txt o .md.",
+    "password": "Questo file ha una password. Salva una copia senza password e scegli la copia.",
+    "broken": "Non siamo riusciti a leggere questo file. Salvalo di nuovo come .docx e scegli il nuovo file.",
+    "empty": "In questo file non c’è testo. Scegline un altro.",
+    "tooBig": "Questo file supera i 50 MB. Salva una copia senza immagini e scegli la copia.",
+    "tooSlow": "La lettura ha richiesto troppo tempo e ci siamo fermati. Dividi il file e importa ogni parte.",
+    "tooLong": "Questo file è troppo lungo per una sola importazione. Dividilo e importa ogni parte.",
+    "noHeadings": "Non abbiamo trovato titoli di capitoli, quindi è un solo capitolo. Puoi dividerlo qui."
+  },
+  "chapters": {
+    "importButton": "Importa"
+  },
+  "newStory": {
+    "createAndImport": "Crea e importa un file"
+  },
+  "counted": {
+    "chapters_one": "{{count, number}} capitolo",
+    "chapters_other": "{{count, number}} capitoli",
+    "chapters_many": "{{count, number}} di capitoli",
+    "words_one": "{{count, number}} parola",
+    "words_other": "{{count, number}} parole",
+    "words_many": "{{count, number}} di parole",
+    "leftOutPictures_one": "Esclusa: {{count, number}} immagine. Aggiungila di nuovo nell’editor.",
+    "leftOutPictures_other": "Escluse: {{count, number}} immagini. Aggiungile di nuovo nell’editor.",
+    "leftOutPictures_many": "Escluse: {{count, number}} di immagini. Aggiungile di nuovo nell’editor.",
+    "leftOutComments_one": "Escluso: {{count, number}} commento.",
+    "leftOutComments_other": "Esclusi: {{count, number}} commenti.",
+    "leftOutComments_many": "Esclusi: {{count, number}} di commenti.",
+    "saveDrafts_one": "Salva {{count, number}} bozza",
+    "saveDrafts_other": "Salva {{count, number}} bozze",
+    "saveDrafts_many": "Salva {{count, number}} di bozze",
+    "drafts_one": "{{count, number}} bozza",
+    "drafts_other": "{{count, number}} bozze",
+    "drafts_many": "{{count, number}} di bozze",
+    "stopped_one": "Il salvataggio si è fermato. {{count, number}} capitolo è salvato. Tieni aperta questa pagina per salvare il resto.",
+    "stopped_other": "Il salvataggio si è fermato. {{count, number}} capitoli sono salvati. Tieni aperta questa pagina per salvare il resto.",
+    "stopped_many": "Il salvataggio si è fermato. {{count, number}} di capitoli sono salvati. Tieni aperta questa pagina per salvare il resto.",
+    "saveRest_one": "Salva l’ultimo",
+    "saveRest_other": "Salva gli altri {{count, number}}",
+    "saveRest_many": "Salva gli altri {{count, number}}",
+    "done_one": "{{count, number}} capitolo salvato come bozza.",
+    "done_other": "{{count, number}} capitoli salvati come bozze.",
+    "done_many": "{{count, number}} di capitoli salvati come bozze.",
+    "tooLong_other": "Troppo lungo · {{count, number}} caratteri, e il limite è {{limit, number}}",
+    "tooLong_many": "Troppo lungo · {{count, number}} di caratteri, e il limite è {{limit, number}}",
+    "tooLong_one": "Troppo lungo · {{count, number}} caratteri, e il limite è {{limit, number}}",
+    "tooMany_other": "Questo file ha {{count, number}} capitoli, e il limite è {{limit, number}}. Dividilo e importa ogni parte.",
+    "tooMany_many": "Questo file ha {{count, number}} di capitoli, e il limite è {{limit, number}}. Dividilo e importa ogni parte.",
+    "tooMany_one": "Questo file ha {{count, number}} capitoli, e il limite è {{limit, number}}. Dividilo e importa ogni parte."
+  }
+}
