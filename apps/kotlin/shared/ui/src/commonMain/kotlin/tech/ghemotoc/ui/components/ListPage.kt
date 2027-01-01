@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -82,10 +83,16 @@ private fun Pulled(pull: PullToRefresh?, modifier: Modifier, content: @Composabl
  * Content that scrolls, with room at its foot to move the last line clear of the bars.
  *
  * @param list where it is scrolled to, for a page that moves it itself.
+ * @param startsWithLine true when a LineUnderBar stands first and nothing else is under the page's title.
  */
 @Composable
-fun PageList(list: LazyListState = rememberLazyListState(), content: LazyListScope.() -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), state = list) {
+fun PageList(
+    list: LazyListState = rememberLazyListState(),
+    startsWithLine: Boolean = false,
+    content: LazyListScope.() -> Unit,
+) {
+    val room = if (startsWithLine) roomUnderAppleTitle() else GhemotocSpace.none
+    LazyColumn(Modifier.beginsHigher(room).fillMaxSize(), state = list, contentPadding = PaddingValues(top = room)) {
         content()
         item(key = "foot") { PageFoot() }
     }

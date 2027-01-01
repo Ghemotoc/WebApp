@@ -1,6 +1,6 @@
 // What a page puts into Apple's navigation bar: its title in the middle and its buttons at the end, on
 // the line of the Back button (S1-E16-56).
-// Who calls it: PushedScreen in NavigationHost.swift.
+// Who calls it: RootScreen and PushedScreen in NavigationHost.swift.
 // What it calls next: PhoneShellBridgeKt for the title's fonts; the page itself when a button is pressed.
 import SwiftUI
 import UIKit
@@ -78,6 +78,8 @@ private struct PageBarButton: View {
                 Text(verbatim: button.words).font(AppFonts.button)
             }
         }
+        // The Inbox's number; VoiceOver hears it in the name.
+        .badge(button.badge.map { Text(verbatim: $0) })
         .accessibilityLabel(Text(verbatim: button.spokenName))
         .disabled(button.isResting)
     }

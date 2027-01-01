@@ -4574,6 +4574,21 @@ object StoryMissingPartsRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function story_needs_country(). */
+object StoryNeedsCountryRpc {
+    /** The name to call it by. */
+    const val NAME = "story_needs_country"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
 /** The database function story_opening_edition(). */
 object StoryOpeningEditionRpc {
     /** The name to call it by. */
@@ -4719,6 +4734,21 @@ object StoryTranslationChaptersRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function story_unavailable_here(). */
+object StoryUnavailableHereRpc {
+    /** The name to call it by. */
+    const val NAME = "story_unavailable_here"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
 }
 
 /** The database function submit_appeal(). */

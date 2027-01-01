@@ -150,12 +150,15 @@ private fun storyAddress(note: NoteAnswer): String? = note.story?.let { "/s/${it
 private fun chapterAddress(note: NoteAnswer): String? =
     if (note.story == null || note.chapter == null) null else "/s/${note.story.slug}/${note.chapter.code}"
 
-/** The chapter at the comment, while the comment is up. */
+/**
+ * The chapter at the comment, while the comment is up. The comment's own ID comes before its paragraph:
+ * the app lists every comment of a chapter on one page, the ones on a paragraph too, and opens it at that one.
+ */
 private fun commentAddress(note: NoteAnswer): String? {
     val chapter = chapterAddress(note) ?: return null
     return when {
-        note.commentPlace != null -> "$chapter#paragraph-${note.commentPlace.content}"
         note.commentId != null -> "$chapter#comment-${note.commentId}"
+        note.commentPlace != null -> "$chapter#paragraph-${note.commentPlace.content}"
         else -> chapter
     }
 }

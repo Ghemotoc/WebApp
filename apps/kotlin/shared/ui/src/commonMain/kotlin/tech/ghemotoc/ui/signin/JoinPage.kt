@@ -8,9 +8,7 @@ package tech.ghemotoc.ui.signin
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,6 +26,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.JoinRules
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.UsernameAnswer
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.FormPage
 import tech.ghemotoc.ui.components.HintLine
@@ -77,7 +76,6 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -197,7 +195,7 @@ private fun UsernameField(state: JoinState, focus: JoinFocus, onChange: (JoinFie
 /** The tick in the field; the line under it says the same in words. */
 @Composable
 private fun FreeTick() =
-    Icon(GhemotocIcons.Check, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.heading)
+    AppIcon(GhemotocIcons.Check, spokenName = null, tint = GhemotocTokens.colors.heading)
 
 /** The date of birth: the boxes, why it is asked, and what follows from the date. */
 @Composable

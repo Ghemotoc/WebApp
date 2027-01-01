@@ -15,9 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,6 +26,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.EmbedStateAnswer
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__embed__cookies
 import tech.ghemotoc.ui.resources.reading__embed__notLoaded
@@ -104,7 +103,7 @@ private fun MediaBox(icon: ImageVector, words: String, detail: String?, onOpen: 
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, Modifier.size(GhemotocSize.iconLarge), tint = GhemotocTokens.colors.heading)
+        AppIcon(icon, spokenName = null, size = GhemotocSize.iconLarge, tint = GhemotocTokens.colors.heading)
         Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
             Text(words, style = GhemotocText.body, color = GhemotocTokens.colors.body)
             if (detail != null) {

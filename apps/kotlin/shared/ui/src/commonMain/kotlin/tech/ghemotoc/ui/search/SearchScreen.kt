@@ -3,6 +3,7 @@
  * nothing found; the Together and Spaces tabs since S1-E16-39).
  * Who calls it: SearchRoot, the iPhone's Search tab, and RouteScreen on Android, where Home's search
  * button opens it.
+ * On an iPhone the field is Apple's own, at the foot (S1-E16-65, AppleSearch.kt); elsewhere it is ours.
  * What it calls next: SearchViewModel; the story, writer, thread, space, list and Browse pages through
  * LocalAppNavigator.
  */
@@ -135,8 +136,14 @@ fun SearchScreen(modifier: Modifier = Modifier) {
     val language = interfaceLanguage()
     val model = viewModel(key = "search-$language") { SearchViewModel(backend, notes, language) }
     val focus = LocalFocusManager.current
+    val appleSearch = LocalAppleSearch.current
     // The keyboard goes once a search starts, so the results have the whole page.
-    val search = { text: String -> if (model.search(text)) focus.clearFocus() }
+    val search = { text: String ->
+        if (model.search(text)) {
+            focus.clearFocus()
+            appleSearch?.started(text)
+        }
+    }
     val actions = searchActions(model.loader, LocalAppNavigator.current, search)
     val fieldActions = SearchFieldActions(type = model::type, search = { search(model.typed) }, clear = { model.type("") })
     val recent by model.loader.recent.terms.collectAsStateWithLifecycle()
@@ -147,7 +154,7 @@ fun SearchScreen(modifier: Modifier = Modifier) {
         stringResource(Res.string.appSearch__placeholder),
         stringResource(Res.string.search__page__tooShort),
     )
-    ListPage(modifier.imePadding(), bar = { SearchBar(words, model.typed, model.isTooShort, fieldActions, field) }) {
+    ListPage(modifier.imePadding(), bar = { SearchHead(words, model.typed, model.isTooShort, fieldActions, field) }) {
         SearchPage(currentResults(model.loader), recent, actions)
     }
 }

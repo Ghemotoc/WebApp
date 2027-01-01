@@ -40,6 +40,9 @@ import tech.ghemotoc.ui.data.backendForScreens
 import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.platform.returnedFromAddress
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.search.AppleSearch
+import tech.ghemotoc.ui.search.AppleSearchShown
+import tech.ghemotoc.ui.search.LocalAppleSearch
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -181,6 +184,27 @@ internal fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, scre
     }
 
 /**
+ * Hosts the first page of a place. While an iPad's tabs stand at the top, its buttons go into Apple's
+ * bar, on the line of those tabs, and the page starts right under it (S1-E16-68). With the menu open and
+ * on an iPhone it draws its own bar.
+ *
+ * @param appleBar what the page puts into Apple's bar; Swift keeps it and hands it back each press.
+ * @param onBar hears the page's buttons now and each time they change.
+ */
+internal fun hostedPlace(
+    navigator: AppNavigator,
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
+    screen: @Composable () -> Unit,
+): UIViewController = hostedScreen(navigator) {
+    TellsAppleBar(appleBar, onBar)
+    CompositionLocalProvider(
+        LocalAppleBar provides appleBar.takeIf { LocalSideMenu.current == SideMenu.TabsOnTop },
+        content = screen,
+    )
+}
+
+/**
  * A UIKit view controller that shows the root screen of one tab.
  * SwiftUI makes one per tab and keeps it, so each tab keeps its scroll position and state.
  *
@@ -193,7 +217,9 @@ fun TabRootViewController(
     destination: TopLevelDestination,
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) {
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
+): UIViewController = hostedPlace(PhoneNavigator(openRouteKey, goBack), appleBar, onBar) {
     TabRoot(destination = destination, modifier = Modifier.fillMaxSize())
 }
 
@@ -202,13 +228,20 @@ fun TabRootViewController(
  *
  * @param openRouteKey pushes a screen onto Search's stack, given its route key.
  * @param goBack pops the top screen off Search's stack.
+ * @param appleSearch Apple's own field at the foot of an iPhone, or null on an iPad, where the page draws ours.
+ * @param onSearch hears what Apple's field shows now and each time the page changes it.
  * @return the view controller hosting [SearchRoot].
  */
 fun SearchRootViewController(
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) {
-    SearchRoot(modifier = Modifier.fillMaxSize())
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
+    appleSearch: AppleSearch?,
+    onSearch: (AppleSearchShown) -> Unit,
+): UIViewController = hostedPlace(PhoneNavigator(openRouteKey, goBack), appleBar, onBar) {
+    LaunchedEffect(appleSearch) { appleSearch?.let { search -> snapshotFlow { search.shown }.collect { onSearch(it) } } }
+    CompositionLocalProvider(LocalAppleSearch provides appleSearch) { SearchRoot(modifier = Modifier.fillMaxSize()) }
 }
 
 /**
@@ -222,7 +255,9 @@ fun MenuPageViewController(
     page: MenuPage,
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) { MenuPageRoot(page, hasMenu = true) }
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
+): UIViewController = hostedPlace(PhoneNavigator(openRouteKey, goBack), appleBar, onBar) { MenuPageRoot(page, hasMenu = true) }
 
 /**
  * The reader's paper in the parts SwiftUI paints with.

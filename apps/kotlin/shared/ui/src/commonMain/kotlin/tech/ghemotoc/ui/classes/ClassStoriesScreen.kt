@@ -126,7 +126,7 @@ fun ClassStoriesScreen(slug: String, modifier: Modifier = Modifier) {
 private fun StoriesList(page: ClassStoriesPage, onShare: () -> Unit, onMakePublic: (StoryCardAnswer) -> Unit) {
     val navigator = LocalAppNavigator.current
     if (page.stories.isEmpty()) return NothingShared(page, onShare)
-    PageList {
+    PageList(startsWithLine = true) {
         item(key = "note") {
             LineUnderBar(stringResource(Res.string.appClasses__sharedNote, page.className))
         }

@@ -7,9 +7,7 @@
  */
 package tech.ghemotoc.ui.components
 
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,7 +15,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -43,5 +40,5 @@ fun MenuLine(words: String, onClose: () -> Unit, isPicked: Boolean? = null, onPi
 /** A menu's icon; the words beside it say what it means. */
 @Composable
 private fun MenuIcon(icon: ImageVector) {
-    Icon(icon, contentDescription = null, modifier = Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.heading)
+    AppIcon(icon, spokenName = null, tint = GhemotocTokens.colors.heading)
 }

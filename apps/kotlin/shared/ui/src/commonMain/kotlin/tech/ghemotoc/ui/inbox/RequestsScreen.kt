@@ -113,7 +113,7 @@ private fun noticeWords(what: InboxNotice, name: String): String? = when (what) 
 private fun RequestList(rows: List<RequestContent>, requests: RequestsLoader) {
     var toBlock by rememberSaveable { mutableStateOf<String?>(null) }
     var toReport by remember { mutableStateOf<ReportedItem?>(null) }
-    PageList {
+    PageList(startsWithLine = true) {
         item(key = "hint") { LineUnderBar(stringResource(Res.string.appInbox__requestsHint)) }
         pageRows(rows, key = { it.row.handle }) { request ->
             val item = reportedMessage(request.row.handle, request.row.name, request.message)

@@ -1,6 +1,8 @@
 package tech.ghemotoc.data
 
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.JsonObject
 import tech.ghemotoc.core.api.RecipeFields
 import tech.ghemotoc.core.api.StoryPageAnswer
 import kotlin.test.Test
@@ -57,6 +59,49 @@ class StoryRepositoryTest {
     fun aHiddenChapterIsNotFound() = runTest {
         val answer = StoryRepository(FakeDatabaseCalls("null")).chapter("lift", "abc12345")
         assertEquals(DataResult.Failure(DataProblem.NotFound), answer)
+    }
+
+    /** A story closed in some countries: the chapter comes only once [hasCountry], and [why] says which question gets a yes. */
+    private class ClosedSomewhere(var hasCountry: Boolean, val comes: Boolean, val why: String? = null) : DatabaseCalls {
+        val names = mutableListOf<String>()
+
+        override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
+            names += name
+            val answer = if (name != "get_chapter") "${name == why}" else if (hasCountry) chapterJson() else "null"
+            return DataResult.Success(DataJson.decodeFromString(result, answer))
+        }
+
+        override suspend fun freshCountry(): Boolean {
+            hasCountry = comes
+            return comes
+        }
+    }
+
+    @Test
+    fun anEmptyChapterIsAskedForOnceMoreWithAFreshCountry() = runTest {
+        val database = ClosedSomewhere(hasCountry = false, comes = true)
+        val answer = StoryRepository(database).chapter("lift", "abc12345")
+        assertIs<ChapterReading.Open>(assertIs<DataResult.Success<ChapterReading>>(answer).value)
+        assertEquals(listOf("get_chapter", "get_chapter"), database.names)
+    }
+
+    @Test
+    fun aChapterThatOpensNeverWaitsForACountry() = runTest {
+        val database = ClosedSomewhere(hasCountry = true, comes = false)
+        StoryRepository(database).chapter("lift", "abc12345")
+        assertEquals(listOf("get_chapter"), database.names)
+    }
+
+    @Test
+    fun withoutACountryTheReaderCanTryAgain() = runTest {
+        val database = ClosedSomewhere(hasCountry = false, comes = false, why = "story_needs_country")
+        assertEquals(DataResult.Failure(DataProblem.ServerError), StoryRepository(database).chapter("lift", "abc12345"))
+    }
+
+    @Test
+    fun aStoryClosedInTheReadersCountrySaysSo() = runTest {
+        val database = ClosedSomewhere(hasCountry = false, comes = false, why = "story_unavailable_here")
+        assertEquals(DataResult.Success(ChapterReading.NotInThisCountry), StoryRepository(database).chapter("lift", "abc12345"))
     }
 
     @Test

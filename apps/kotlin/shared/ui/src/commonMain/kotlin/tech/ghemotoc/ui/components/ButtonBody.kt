@@ -9,11 +9,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -65,7 +63,7 @@ internal fun ButtonBody(
         elevation = null,
         contentPadding = buttonPadding(isSmall),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, Modifier.padding(end = GhemotocSpace.small).size(GhemotocSize.icon))
+        if (icon != null) AppIcon(icon, spokenName = null, Modifier.padding(end = GhemotocSpace.small))
         val spoken = if (spokenText == null) Modifier else Modifier.semantics { contentDescription = spokenText }
         Text(
             text,

@@ -2,7 +2,7 @@
  * The top of a tab's first page (APPS-HUB-1): the bar with its name in the middle
  * (S1-E16-19; on a tablet too since S1-E16-18g).
  * Who calls it: HomeScreen, and later the other tabs' first pages.
- * What it calls next: CenteredBar.
+ * What it calls next: CenteredBar; InAppleBar while an iPad's tabs stand at the top.
  *
  * Both stay put while the page scrolls under them (ListPage, S1-E16-18a), so nothing scrolls under
  * the clock or the camera. Android's frame already keeps the page below the status bar, so there the
@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import tech.ghemotoc.ui.navigation.LocalAppleBar
 import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -55,8 +56,15 @@ fun PageTitle(
     action: (@Composable () -> Unit)? = null,
     buttons: (@Composable RowScope.() -> Unit)? = null,
 ) {
-    // Apple's tabs at the top of an iPad already say which page this is. Without a button either, an
-    // empty bar would only push the page down (S1-E16-56).
+    // Apple's tabs at the top of an iPad already say which page this is, and its buttons stand on the
+    // line of those tabs (S1-E16-68).
+    LocalAppleBar.current?.let { bar ->
+        return InAppleBar(bar, title = null) {
+            buttons?.invoke(this)
+            action?.invoke()
+        }
+    }
+    // The same beside a page that Apple's bar belongs to: an empty bar would only push the page down.
     val saysName = LocalSideMenu.current != SideMenu.TabsOnTop
     if (!saysName && action == null && buttons == null) return
     val band = Modifier

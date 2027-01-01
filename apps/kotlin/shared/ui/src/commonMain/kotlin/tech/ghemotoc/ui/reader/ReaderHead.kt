@@ -74,7 +74,7 @@ internal fun HistoricalNote(isFirstChapter: Boolean) {
 @Composable
 internal fun SavedPlaceOffer(percent: Double, isPoem: Boolean, onGo: () -> Unit) {
     val words = if (isPoem) Res.string.reading__reader__savedPlace_poem else Res.string.reading__reader__savedPlace
-    ContentCard(gap = GhemotocSpace.tiny) {
+    ContentCard(gap = GhemotocSpace.tiny, endsInLink = true) {
         Text(stringResource(words, percent.roundToInt()), style = GhemotocText.body, color = GhemotocTokens.colors.body)
         LinkButton(stringResource(Res.string.reading__reader__goToSavedPlace), onGo)
     }

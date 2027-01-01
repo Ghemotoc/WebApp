@@ -119,7 +119,7 @@ private fun LazyListScope.memberCards(content: HomeContent.Member, menu: SideMen
             PageSection {
                 // The page beside the list has the one main button, so here the menu's box stands.
                 if (LocalPageBeside.current == null) {
-                    ContinueReadingCard(reading, actions.openChapter)
+                    ContinueReadingCard(reading, actions.continueChapter)
                 } else {
                     ContinueBox(reading, LocalAppNavigator.current)
                 }

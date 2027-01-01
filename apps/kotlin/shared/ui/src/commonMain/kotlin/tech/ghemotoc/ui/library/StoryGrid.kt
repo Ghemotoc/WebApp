@@ -9,6 +9,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -23,6 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import tech.ghemotoc.ui.components.beginsHigher
+import tech.ghemotoc.ui.components.roomUnderAppleTitle
 import tech.ghemotoc.ui.covers.CoverChoice
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coversForRow
@@ -39,7 +42,7 @@ internal class CoverChoiceInMenu(val text: String, val isWarning: Boolean = fals
 /**
  * The grid.
  *
- * @param header stands above the covers and scrolls with them.
+ * @param header a line of facts above the covers; it scrolls with them and stands close to the title.
  * @param onOpen a tap on a cover.
  * @param menuLabel what a long press does, for screen readers.
  * @param menuFor the choices for one story; empty for no menu.
@@ -55,8 +58,11 @@ internal fun StoryGrid(
     onMore: () -> Unit,
 ) {
     val covers = remember(pile.stories) { coversForRow(pile.stories.map { it.coverSource }) }
+    val room = roomUnderAppleTitle()
     LazyVerticalGrid(
         columns = CoverColumns,
+        modifier = Modifier.beginsHigher(room),
+        contentPadding = PaddingValues(top = room),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide),
     ) {

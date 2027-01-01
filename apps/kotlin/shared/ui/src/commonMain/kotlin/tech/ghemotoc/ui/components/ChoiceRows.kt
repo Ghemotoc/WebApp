@@ -20,7 +20,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -138,7 +137,7 @@ private fun Mark(isPicked: Boolean, shape: Shape) {
     }
     Box(Modifier.size(GhemotocSize.pickMark).then(look), contentAlignment = Alignment.Center) {
         if (isPicked) {
-            Icon(GhemotocIcons.Check, contentDescription = null, Modifier.size(GhemotocSize.pickTick), tint = colors.chipOnText)
+            AppIcon(GhemotocIcons.Check, spokenName = null, size = GhemotocSize.pickTick, tint = colors.chipOnText)
         }
     }
 }

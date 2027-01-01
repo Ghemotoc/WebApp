@@ -7,7 +7,7 @@
  */
 package tech.ghemotoc.ui.navigation
 
-
+import tech.ghemotoc.ui.library.OwnList
 
 /** A chapter's address may name a passage, "/p12" or "/p12-15"; the app opens the chapter. */
 private const val STORY_PARTS = 2
@@ -49,7 +49,8 @@ fun routeForSitePath(path: String): AppRoute? {
     val place = path.substringAfter('#', missingDelimiterValue = "")
     val parts = page.trim('/').split('/')
     return when (parts.first()) {
-        "s" -> if (place.isEmpty()) storyRoute(parts) else commentRoute(parts, place)
+        // A place the app can't show inside a chapter, such as "#paragraph-4", still opens the chapter.
+        "s" -> commentRoute(parts, place) ?: storyRoute(parts)
         "u" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Writer(it) }
         "series" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Series(it) }
         "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
@@ -62,7 +63,11 @@ fun routeForSitePath(path: String): AppRoute? {
         "guides" -> guideRoute(parts)
         // "/my-reports#S-000123" names one decision.
         "my-reports" -> reportsRoute(place).takeIf { parts.size == 1 }
+        // The reading reminder's page. The library itself is a tab, so its list of started stories opens.
+        "library" -> AppRoute.LibraryList(OwnList.Reading.key).takeIf { parts.size == 1 }
         "setup" -> AppRoute.FirstChoices.takeIf { parts.size == 1 }
+        "age-check" -> AppRoute.AgeCheck.takeIf { parts.size == 1 }
+        "parent-consent" -> AppRoute.AskParent.takeIf { parts.size == 1 }
         "finish-account" -> AppRoute.FinishAccount.takeIf { parts.size == 1 }
         "write" -> writeRoute(parts)
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
@@ -77,7 +82,7 @@ private fun storyRoute(parts: List<String>): AppRoute? = when (parts.size) {
     else -> null
 }
 
-/** A chapter's comments at the one "#comment-<ID>" names. */
+/** A chapter's comments at the one "#comment-<ID>" names, or null when [place] names no comment. */
 private fun commentRoute(parts: List<String>, place: String): AppRoute? {
     val commentId = place.removePrefix(COMMENT_PLACE)
     if (parts.size != CHAPTER_PARTS || commentId == place || commentId.isEmpty()) return null
@@ -132,9 +137,11 @@ private fun certificateRoute(parts: List<String>): AppRoute? = when (parts.size)
 private fun reportsRoute(place: String): AppRoute =
     if (place.startsWith("S-")) AppRoute.Decision(place) else AppRoute.SettingsPart(SettingsPage.ReportsAndDecisions)
 
-/** Settings, or the one of its pages the app has under the same name. */
+/** Settings, or the page of the app that holds the part [place] names; the other parts are on the website. */
 private fun settingsRoute(place: String): AppRoute? = when (place) {
     "" -> AppRoute.Settings
     "privacy" -> AppRoute.SettingsPart(SettingsPage.Privacy)
+    "ways-to-log-in" -> AppRoute.SettingsPart(SettingsPage.EmailAndSignIn)
+    "download-my-data" -> AppRoute.SettingsPart(SettingsPage.DownloadData)
     else -> null
 }

@@ -51,6 +51,14 @@ class ChapterLength(parts: List<ChapterPart>) {
         }
         return (weights.size - 1).coerceAtLeast(0)
     }
+
+    /** How much of the part at [percent] is read there, 0 to 1: the other way round of [percentAt]. */
+    fun shareAt(percent: Double): Float {
+        if (weights.isEmpty()) return 0f
+        val part = partAt(percent)
+        val inside = percent / FULLY_READ * total - weights.take(part).sum()
+        return (inside / weights[part]).toFloat().coerceIn(0f, 1f)
+    }
 }
 
 /** The characters in a part. */

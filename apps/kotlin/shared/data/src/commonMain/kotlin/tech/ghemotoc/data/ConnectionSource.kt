@@ -1,6 +1,6 @@
 /*
- * The country a person joins from, with the province or state in Canada and the US (REGION-1), signed by the website (APPS-3c).
- * Who calls it: SignUpRepository. What it calls next: GET /api/signup-context on the website
+ * The country of this connection, for joining and for reading (ReaderCountry, S1-E16-61), with the province or state in Canada and the US (REGION-1), signed by the website (APPS-3c).
+ * Who calls it: SignUpRepository and ReaderCountry. What it calls next: GET /api/signup-context on the website
  * (functions/api/signup-context.ts), the only place that can see and sign the country.
  *
  * Nobody types a country (Robert, 12 Dec 2026), and the database reads only the signed token, so
@@ -16,7 +16,7 @@ import io.ktor.http.isSuccess
 import kotlinx.serialization.Serializable
 import tech.ghemotoc.core.GhemotocBrand
 
-/** How long to wait for the website before joining without a country, in milliseconds. */
+/** How long to wait for the website before going on without a country, in milliseconds. */
 private const val CONNECTION_TIMEOUT_MILLIS = 10_000L
 
 /**
@@ -36,7 +36,7 @@ data class SignUpConnection(
     val ipToken: String? = null,
 )
 
-/** Reads where this device joins from. */
+/** Reads where this device is. */
 fun interface ConnectionSource {
     /** The connection, or an empty one when the website can't be reached (the website's own rule). */
     suspend fun read(): SignUpConnection
@@ -49,7 +49,7 @@ internal class WebsiteConnectionSource(private val siteUrl: String = GhemotocBra
         return if (answer is DataResult.Success) answer.value else SignUpConnection()
     }
 
-    /** One request with its own client, closed straight after: joining happens once. */
+    /** One request with its own client, closed straight after: it is asked for three times an hour at most. */
     private suspend fun fetch(): SignUpConnection {
         val client = HttpClient { install(HttpTimeout) { requestTimeoutMillis = CONNECTION_TIMEOUT_MILLIS } }
         try {

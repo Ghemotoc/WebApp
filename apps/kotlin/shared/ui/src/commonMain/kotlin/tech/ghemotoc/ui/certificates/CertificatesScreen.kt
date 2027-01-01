@@ -78,7 +78,7 @@ private fun givenBy(): String = stringResource(Res.string.certificates__my__howG
 
 /** The certificates, then the way to check one. */
 @Composable
-private fun CertificateList(certificates: List<CertificateAnswer>, onOpen: (CertificateAnswer) -> Unit) = PageList {
+private fun CertificateList(certificates: List<CertificateAnswer>, onOpen: (CertificateAnswer) -> Unit) = PageList(startsWithLine = true) {
     item(key = "note") {
         LineUnderBar(stringResource(Res.string.appClasses__certificatesNote))
     }

@@ -35,6 +35,14 @@ class ReaderRulesTest {
     }
 
     @Test
+    fun `a saved percent comes back as the same percent`() {
+        listOf(3.0, 12.5, 25.0, 40.0, 97.0, 100.0).forEach { saved ->
+            assertEquals(saved, length.percentAt(length.partAt(saved), length.shareAt(saved)), absoluteTolerance = 0.01)
+        }
+        assertEquals(0f, ChapterLength(emptyList()).shareAt(50.0))
+    }
+
+    @Test
     fun `minutes left never says nought before the end`() {
         assertEquals(10, minutesLeft(10, 0.0))
         assertEquals(1, minutesLeft(10, 99.0))
