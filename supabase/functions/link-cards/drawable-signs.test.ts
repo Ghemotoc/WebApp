@@ -15,6 +15,7 @@ describe('the signs of a link picture', () => {
     expect(drawableSigns('Mr. \u2E3A')).toBe('Mr. ——');
     expect(drawableSigns('\u2015 Yes?')).toBe('— Yes?');
     expect(drawableSigns('10\u202F000')).toBe('10 000');
+    expect(drawableSigns('the \uFB01rst o\uFB03ce')).toBe('the first office');
   });
 
   it('joins an accent with its letter and keeps the letters of every language', () => {

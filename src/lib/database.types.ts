@@ -20288,6 +20288,7 @@ export type Database = {
       link_card_fixed_language: { Args: { subject: string }; Returns: string };
       link_card_fixed_subject: { Args: { card_language: string }; Returns: string };
       link_card_guide_details: { Args: { version_id: string }; Returns: Json };
+      link_card_has_rare_signs: { Args: { details: Json }; Returns: boolean };
       link_card_help_details: { Args: { version_id: string }; Returns: Json };
       link_card_home_words: { Args: { card_language: string }; Returns: Json };
       link_card_landing_details: { Args: { subject: string }; Returns: Json };
@@ -20640,6 +20641,7 @@ export type Database = {
       mark_forums_read: { Args: { forum_slug?: string }; Returns: undefined };
       mark_learning_step: { Args: { is_done: boolean; target_day: number }; Returns: boolean };
       mark_link_cards_in_every_language: { Args: { group_size?: number }; Returns: number };
+      mark_link_cards_with_rare_signs: { Args: { group_size?: number }; Returns: number };
       mark_notifications_read: { Args: { notification_ids?: string[] }; Returns: number };
       mark_poem_link_cards: { Args: { group_size?: number }; Returns: number };
       mark_readers_choice: {

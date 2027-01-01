@@ -27,6 +27,9 @@ const SAME_READING: readonly (readonly [RegExp, string])[] = [
   [/\u201F/gu, '“'],
 ];
 
+/** Two or three letters that old books print as one sign, such as "ﬁ". */
+const JOINED_LETTERS = /[\uFB00-\uFB06]/gu;
+
 /** Signs that show nothing by themselves: joiners, marks for the direction of text and the like. */
 const INVISIBLE = /\p{Cf}/gu;
 
@@ -50,8 +53,10 @@ const heldSigns: ReadonlySet<number> = new Set(
 export function drawableSigns(text: string): string {
   // Step 1: an accent that is written as a second sign joins its letter, because the fonts hold them as one.
   const joined = text.normalize('NFC').replace(INVISIBLE, '');
-  // Step 2: each sign the fonts lack becomes the one that reads the same.
-  return SAME_READING.reduce((words, [sign, twin]) => words.replace(sign, twin), joined);
+  // Step 2: letters that are printed as one sign ("ﬁ") become the letters they stand for.
+  const apart = joined.replace(JOINED_LETTERS, (letters) => letters.normalize('NFKC'));
+  // Step 3: each sign the fonts lack becomes the one that reads the same.
+  return SAME_READING.reduce((words, [sign, twin]) => words.replace(sign, twin), apart);
 }
 
 /**
