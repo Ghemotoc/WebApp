@@ -83,6 +83,7 @@ function cleanUp() {
     delete from vault.secrets where name = 'picture_check_secret';
     delete from public.notifications where case_id in (${ownCases});
     delete from public.statements_of_reasons where case_id in (${ownCases});
+    delete from public.statements_of_reasons where story_id = '${storyId}' and action = 'rating_raised';
     delete from public.moderated_items where item_id in (${ownPictures});
     delete from public.case_actions where case_id in (${ownCases});
     delete from public.story_characters where story_id = '${storyId}';
