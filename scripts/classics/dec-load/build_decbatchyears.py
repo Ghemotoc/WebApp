@@ -3,8 +3,8 @@
 One first_published_by_address line for each book: the live book's address (from the site map on the laptop,
 the one address whose name is the book's title), id, title and language, "was" = the year it has now, "to" =
 the year of the first printing. It prints, for each line, whether the US answer of classic_free_markets changes
-(year + 95 before this year), so that list can be read before a load. Two Assamese books wait: the site map
-names books with a title in another script only "story-" and a code, so their address is not known here.
+(year + 95 before this year), so that list can be read before a load. The site map names a book with a title in
+another script only "story-" and a code: those addresses were read from the public site (ADDRESSES).
 Usage: python3 -I build_decbatchyears.py <out .jsonl.gz> <slugs.txt>"""
 import datetime, gzip, json, os, re, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -21,6 +21,8 @@ YEARS = {  # id: first printing
     "en-dec-the-interesting-narrative-of-the-life-of-olaudah-equiano-or": 1789,
     "en-dec-hesiod-the-homeric-hymns-and-homerica": 1914,
     "af-dec-iets-oor-die-boesmankultuur": 1920,
+    "as-dec-45b6478cad": 1915,
+    "as-dec-88cbb16a4c": 1861,
     "en-dec-hymns-from-the-morningland": 1911,
     "en-dec-the-otterbein-hymnal": 1892,
     "en-dec-sumerian-liturgies-and-psalms-2": 1919,
@@ -35,6 +37,8 @@ YEARS = {  # id: first printing
     "en-dec-sacred-hymns-from-the-german": 1841,
     "en-dec-paul-gerhardts-spiritual-songs": 1867,
 }
+
+ADDRESSES = {"as-dec-45b6478cad": "story-u1xszj", "as-dec-88cbb16a4c": "story-z4gycu"}
 
 
 def slugify(t):
@@ -51,7 +55,7 @@ def main(out, slugs_file):
         if o["gone"] or not o["chapters"]: problems.append((i, "not live")); continue
         was = r.get("first_published")
         base = slugify(r["title"])
-        hits = [s for s in slugs if re.fullmatch(re.escape(base[:60].rstrip("-")) + r"-[a-z0-9]{6}", s)]
+        hits = [ADDRESSES[i]] if i in ADDRESSES else [s for s in slugs if re.fullmatch(re.escape(base[:60].rstrip("-")) + r"-[a-z0-9]{6}", s)]
         if len(hits) != 1 or not isinstance(was, int): problems.append((i, f"address {hits} year {was}")); continue
         us_before, us_after = was + 95 < this_year, year_to + 95 < this_year
         print(f"{hits[0]} | {r['title'][:45]} | {was} -> {year_to} | US free {us_before} -> {us_after}")
