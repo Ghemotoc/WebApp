@@ -47,6 +47,7 @@ Robert, 11 Dec 2026: "Supabase, on each change").
 - `opening-line.ts` (Version 49): the classic card's quote, the first sentence of the first
   published chapter cut at a word under 60 characters. The database sends the chapter's start
   (`opening` in `link_card_story_details()`) only for classics, never a writer's text.
+  A classic that isn't open in every country sends no opening (S1-E5-55).
 - `brand/`: the quiet cat from the brand kit (`cat-revolver.svg`, `cat-cream.svg`), drawn big
   and cropped by every card's bottom-right corner (canvas Versions 47 and 48). The product's name comes from the
   `BRAND_NAME` secret, never from code.

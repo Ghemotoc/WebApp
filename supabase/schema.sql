@@ -47586,8 +47586,11 @@ begin
     -- start of its first published chapter goes along; the drawing finds the first sentence.
     -- HISTDOC-1 (board B25): a historical document's card quotes nothing; nor does an Adult classic's,
     -- nor one whose first chapter is 18+ by itself (ADULT-18b).
+    -- S1-E5-55: nor a book that isn't open in every country. A picture is the same file for
+    -- everybody, so it shows only what the book's page shows everywhere (as get_shared_passage()).
     'opening', case when story.classic_author_id is not null and story.context_note is null
-                         and story.rating <> '18_plus' then
+                         and story.rating <> '18_plus'
+                         and cardinality(story.hidden_in_countries) = 0 then
       (select case when public.chapter_rating_shown(story, chapters) <> '18_plus'
                    then left(chapters.published_body, 1200) end
        from public.chapters
@@ -47614,6 +47617,10 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_story_details"("story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_story_details"("story_id" "uuid") IS 'Internal: what a story''s link picture may show; a classic''s opening only when the book is open in every country (S1-E5-55).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_thread_details"("target_thread_id" "uuid") RETURNS "jsonb"
