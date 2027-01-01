@@ -5,8 +5,8 @@
  * at most 60 characters, a name of 1 to 40 characters, a note of up to 80, no name twice
  * (ignoring capitals). The editor checks them before it saves, so the writer sees what to fix
  * beside the field; the database checks them again.
- * Who uses it: src/features/writing/api/playCast.ts (reading the stored list) and the Characters
- * panel (PlayCastPanel, its form).
+ * Who uses it: the Characters panel (PlayCastPanel, its form). A stored list is read by
+ * readStoredCast() in src/features/reading/lib/, which keeps the same rules without zod (S1-E1-29).
  */
 import { z } from 'zod';
 
@@ -36,20 +36,3 @@ export const playCastSchema = z
     (cast) => new Set(cast.map((member) => member.name.toLowerCase())).size === cast.length,
     'duplicate_name',
   );
-
-/**
- * Reads a stored cast, keeping what is well formed: an entry the schema refuses is dropped
- * rather than breaking the editor.
- *
- * @param stored - stories.play_cast as the database gives it
- * @returns the characters, in the writer's order
- */
-export function readStoredCast(stored: unknown): CastMember[] {
-  if (!Array.isArray(stored)) return [];
-  const cast: CastMember[] = [];
-  for (const entry of stored) {
-    const parsed = castMemberSchema.safeParse(entry);
-    if (parsed.success) cast.push(parsed.data);
-  }
-  return cast;
-}

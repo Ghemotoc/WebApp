@@ -1,8 +1,9 @@
 /**
  * The shapes of the ad slots a public page shows (bundle SPONSORS, part a1; story S1-E12-01).
  *
- * Who uses it: src/features/ads/api/ads.ts reads page_ads() through pageAdsSchema. The database's
- * enums (ad_format, ad_label) are generated into src/lib/database.types.ts; these schemas only
+ * Who uses it: src/features/ads/ takes its types from here. The answers themselves are checked by
+ * src/features/ads/lib/readAds.ts, the same shapes without zod, because the reader loads them before
+ * the text shows (S1-E1-29); a test compares the two. The database's enums (ad_format, ad_label) are generated into src/lib/database.types.ts; these schemas only
  * check the JSON page_ads() returns. Part b1 adds a sponsor's fields to the ad and the
  * "Sponsored by" credit (sponsor_credit()); part d adds the ad network's account and ad unit;
  * part e1 adds the link of a house ad staff wrote.

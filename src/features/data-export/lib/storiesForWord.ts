@@ -15,7 +15,7 @@
  */
 import { chapterLayoutOf, poemAlignmentOf } from '@/features/writing/api/chapters';
 import { pictureIdsIn } from '@/lib/chapter-pictures';
-import { readStoredCast } from '@/schemas/playCast';
+import { readStoredCast } from '@/features/reading/lib/readStoredCast';
 import type { WordChapter, WordEmbed, WordStory } from '@/lib/word/wordTypes';
 
 import type {

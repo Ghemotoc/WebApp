@@ -14,12 +14,7 @@
 import type { AppSupabaseClient } from '@/lib/supabase';
 import type { Database } from '@/lib/database.types';
 
-import {
-  ageCheckFailureSchema,
-  ageCheckStartResponseSchema,
-  type AgeCheckFailure,
-  type AgeCheckStartResponse,
-} from '../../../schemas/ageCheck';
+import type { AgeCheckFailure, AgeCheckStartResponse } from '../../../schemas/ageCheck';
 
 /** The stored result, from the generated enum (rule 14). */
 export type AgeCheckResultValue = Database['public']['Enums']['age_check_result'];
@@ -207,17 +202,20 @@ export async function startAgeCheck(client: AppSupabaseClient): Promise<AgeCheck
   const { data } = await client.auth.getSession();
   const token = data.session?.access_token;
   if (token === undefined) throw new AgeCheckStartError('signed_out');
-  // Step 2: the start itself; a network failure reads as "unreachable".
+  // Step 2: the contract's schemas, loaded only now: this file is on every page (S1-E1-29).
+  const schemas = await import('../../../schemas/ageCheck').catch(() => null);
+  if (schemas === null) throw new AgeCheckStartError('unreachable');
+  // Step 3: the start itself; a network failure reads as "unreachable".
   const response = await fetch('/api/age-check/start', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
   }).catch(() => null);
   if (response === null) throw new AgeCheckStartError('unreachable');
   const body: unknown = await response.json().catch(() => null);
-  // Step 3: the answer, checked against the shared contract.
-  const started = ageCheckStartResponseSchema.safeParse(body);
+  // Step 4: the answer, checked against the shared contract.
+  const started = schemas.ageCheckStartResponseSchema.safeParse(body);
   if (response.ok && started.success) return started.data;
-  const failed = ageCheckFailureSchema.safeParse(body);
+  const failed = schemas.ageCheckFailureSchema.safeParse(body);
   throw new AgeCheckStartError(failed.success ? failed.data.error : 'unavailable');
 }
 

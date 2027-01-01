@@ -8,7 +8,8 @@
  *   play_cast_problem()'s answers ('too_many', 'bad_name', 'bad_note', 'duplicate_name', …).
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
-import { readStoredCast, type CastMember } from '@/schemas/playCast';
+import { readStoredCast } from '@/features/reading/lib/readStoredCast';
+import type { CastMember } from '@/schemas/playCast';
 
 /** What a save answers: 'ok', or why the cast wasn't saved. */
 export type SaveCastOutcome =

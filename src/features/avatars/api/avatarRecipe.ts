@@ -7,9 +7,10 @@
  * set_my_initials_colour() (…_g11a_initials_colour.sql).
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
-import { avatarRecipeSchema, type AvatarRecipe } from '@/schemas/avatarRecipe';
+import type { AvatarRecipe } from '@/schemas/avatarRecipe';
 
 import { isBeadColourName, type BeadColourName } from '../lib/beadColours';
+import { readAvatarRecipe } from '../lib/readAvatarRecipe';
 
 /** What a round avatar needs for one profile. */
 export interface AvatarLook {
@@ -52,10 +53,9 @@ export async function fetchAvatarLook(
   // Step 1: no such profile (or one moderation hid): the plain initials.
   if (data === null || typeof data !== 'object' || Array.isArray(data)) return plainAvatarLook;
   // Step 2: each half on its own, so a bad recipe never loses a good colour.
-  const parsedRecipe = avatarRecipeSchema.safeParse(data.recipe);
   const colour = data.initials_colour;
   return {
-    recipe: parsedRecipe.success ? parsedRecipe.data : null,
+    recipe: readAvatarRecipe(data.recipe),
     initialsColour: typeof colour === 'string' && isBeadColourName(colour) ? colour : null,
   };
 }
