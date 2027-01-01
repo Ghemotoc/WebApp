@@ -19,11 +19,11 @@ BOOKS = {
     "en-dec-round-the-sofa": ({16}, []),
     "en-dec-the-murder-of-delicia": ({8}, []),
     "en-dec-lombard-street-a-description-of-the-money-market": ({12}, []),
-    "en-dec-the-interesting-narrative-of-the-life-of-olaudah-equiano-or": ({15}, []),
+    "en-dec-the-interesting-narrative-of-the-life-of-olaudah-equiano-or": ({15, 17}, []),  # 17 the signature "GUSTAVUS VASSA."
     "en-dec-female-scripture-biography": ({23}, []),
     "en-dec-the-last-twelve-verses-of-the-gospel-according-to-s-mark": ({6, 19}, []),  # 6 the signature "J. W. B."
     "en-dec-curious-if-true": ({8}, []),
-    "en-dec-a-modern-mephistopheles-and-a-whisper-in-the-dark": ({12, 13}, []),  # 13 the signature "JASPER."
+    "en-dec-a-modern-mephistopheles-and-a-whisper-in-the-dark": ({12, 13, 19}, []),  # 13 the signature "JASPER.", 19 "ÆSCHYLUS." under a quotation
     "en-dec-o-t-a-danish-romance": ({46, 47}, []),  # 46 the letter's greeting, 47 its signature "WILHELM."
 }
 # a chapter holding only a divider line goes into the chapter after it, which has the same title (coordinator, 1 Jan 2027)

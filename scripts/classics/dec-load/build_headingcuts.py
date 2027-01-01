@@ -93,7 +93,8 @@ def build(i, n, o):
     bounds = []
     for j, title, own in cuts:
         c = j
-        while c > prev and (tok(paras[c - 1]) == [] or paras[c - 1].lstrip().startswith("#") or key(paras[c - 1]) in (key(own), key(title))): c -= 1
+        while c > prev and (tok(paras[c - 1]) == [] or paras[c - 1].lstrip().startswith("#") or key(paras[c - 1]) in (key(own), key(title))
+                            or (len(key(paras[c - 1])) > 3 and key(paras[c - 1]) in key(title))): c -= 1
         bounds.append((c, j, title)); prev = j
     front = paras[:bounds[0][0]]
     if front and "\n\n".join(front).strip():
