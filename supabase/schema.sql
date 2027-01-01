@@ -30030,6 +30030,20 @@ begin
     ) then
     problems := array(select problem from unnest(problems) as listed (problem) where problem not like '%:empty');
   end if;
+  -- S1-E11-125: a guide in another language has the blocks and every word of the English guide that is
+  -- live on the day it goes live, so both can be scheduled for the same day. Each missing word is
+  -- named, because a guide that lacks one would show in English.
+  if version_row.content_kind = 'guide' and version_row.language_code <> 'en' then
+    problems := problems || public.cms_guide_translation_problems(body, (
+      select case when not english.is_removal then english.content end
+      from public.cms_versions as english
+      where english.content_kind = 'guide' and english.entry_key = version_row.entry_key
+        and english.language_code = 'en' and english.market_code is null and english.status = 'published'
+        and english.show_from <= greatest(coalesce(version_row.show_from, public.romania_today()), public.romania_today())
+      order by english.show_from desc, english.published_at desc
+      limit 1
+    ));
+  end if;
   return problems;
 end;
 $$;
@@ -30122,6 +30136,51 @@ COMMENT ON FUNCTION "public"."cms_fill_empty"("wanted" "jsonb", "fallback" "json
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := array[]::text[];
+  block jsonb;
+  block_place text;
+  block_number integer := 0;
+begin
+  -- Step 1: a step without blocks is a step as it always was.
+  if coalesce(jsonb_typeof(blocks), 'null') = 'null' then return problems; end if;
+  if jsonb_typeof(blocks) <> 'array' then return array[place || ':invalid']; end if;
+  for block in select value from jsonb_array_elements(blocks) loop
+    block_number := block_number + 1;
+    block_place := place || '.' || block_number || '.';
+    -- Step 2: where the block stands: after a paragraph, 0 for before the text, or left out.
+    if coalesce(block ->> 'afterParagraph', '0') !~ '^[0-9]{1,3}$' then
+      problems := problems || (block_place || 'afterParagraph:invalid');
+    end if;
+    -- Step 3: the fields of its type.
+    problems := problems || case coalesce(block ->> 'type', '')
+      when 'pictureWithMarks' then public.cms_guide_picture_block_problems(block, block_place)
+      when 'scenes' then public.cms_guide_scenes_problems(block, block_place)
+      when 'markedScene' then public.cms_guide_word_problems(block, block_place, array['scene'])
+        || public.cms_guide_phrase_problems(block ->> 'scene', block -> 'marks', block_place || 'marks', 1)
+      when 'filledCard' then public.cms_guide_word_problems(block, block_place, array['name'])
+        || public.cms_guide_list_problems(block -> 'rows', block_place || 'rows', 2, array['label', 'text'])
+      when 'lineInTime' then public.cms_guide_time_point_problems(block -> 'timePoints', block_place || 'timePoints', 2)
+      when 'checklist' then public.cms_guide_text_list_problems(block -> 'questions', block_place || 'questions', true)
+      else array[block_place || 'type:unknown']
+    end;
+  end loop;
+  return array_remove(problems, null);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") IS 'Internal: what is missing or wrong in the visual blocks of a guide step (S1-E11-125).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -30132,16 +30191,17 @@ begin
   -- Step 1: a classic example, when there is one: the book, its author and the lines about it.
   if body ? 'example' and jsonb_typeof(body -> 'example') = 'object' then
     problems := problems
-      || public.cms_text_problem(body -> 'example' ->> 'title', 'example.title', 120)
-      || public.cms_text_problem(body -> 'example' ->> 'author', 'example.author', 80)
-      || public.cms_text_problem(body -> 'example' ->> 'text', 'example.text', 600);
+      || public.cms_guide_word_problems(body -> 'example', 'example.', array['title', 'author', 'text'])
+      || public.cms_guide_picture_problems(body -> 'example', 'example.', 'pictureAlt', false);
   end if;
-  -- Step 2: "Try it" is required: a short exercise with its minutes (the board A13).
+  -- Step 2: "Try it" is required, with or without the parts of a challenge (rules, points in time).
+  -- The apps can't read a guide without tryIt.text, so that text is always needed (S1-E11-125).
   problems := problems
-    || public.cms_text_problem(body -> 'tryIt' ->> 'title', 'tryIt.title', 80)
-    || public.cms_text_problem(body -> 'tryIt' ->> 'text', 'tryIt.text', 800);
+    || public.cms_guide_word_problems(body -> 'tryIt', 'tryIt.', array['title', 'text'])
+    || public.cms_guide_text_list_problems(body -> 'tryIt' -> 'rules', 'tryIt.rules', false)
+    || public.cms_guide_time_point_problems(body -> 'tryIt' -> 'timePoints', 'tryIt.timePoints', 0);
   if coalesce(body -> 'tryIt' ->> 'minutes', '') !~ '^[0-9]{1,2}$'
-    or (body -> 'tryIt' ->> 'minutes')::integer not between 1 and 60 then
+    or (body -> 'tryIt' ->> 'minutes')::integer not between 1 and 99 then
     problems := problems || 'tryIt.minutes:invalid'::text;
   end if;
   -- Step 3: up to three related guides, by address.
@@ -30198,6 +30258,181 @@ COMMENT ON FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text", "b
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  item jsonb;
+  item_number integer := 0;
+begin
+  -- Step 1: a list with enough items.
+  if coalesce(jsonb_typeof(items), 'null') <> 'array' then
+    if fewest = 0 and coalesce(jsonb_typeof(items), 'null') = 'null' then return problems; end if;
+    return array[place || ':too_few'];
+  end if;
+  if jsonb_array_length(items) < fewest then
+    problems := problems || (place || ':too_few');
+  end if;
+  -- Step 2: each item's words.
+  for item in select value from jsonb_array_elements(items) loop
+    item_number := item_number + 1;
+    problems := problems || public.cms_guide_word_problems(item, place || '.' || item_number || '.', needed_words);
+  end loop;
+  return problems;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) IS 'Internal: a list inside a guide has enough items, each with its needed texts (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  parts_without_words constant text[] := array['search', 'footerNote', 'picks', 'related', 'reviewBy'];
+  prefix text := case when place = '' then '' else place || '.' end;
+begin
+  -- Step 1: one text.
+  if jsonb_typeof(english) = 'string' then
+    if btrim(english #>> '{}') = '' or (jsonb_typeof(translation) = 'string' and btrim(translation #>> '{}') <> '') then
+      return array[]::text[];
+    end if;
+    return array[place || ':empty'];
+  end if;
+  -- Step 2: an object, field by field.
+  if jsonb_typeof(english) = 'object' then
+    return array(
+      select missing
+      from jsonb_each(english) with ordinality as fields (name, english_value, field_number)
+      cross join lateral unnest(public.cms_guide_missing_words(
+        case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
+        fields.english_value, prefix || fields.name)) with ordinality as found (missing, missing_number)
+      where fields.name <> all (parts_without_words)
+      order by fields.field_number, found.missing_number
+    );
+  end if;
+  -- Step 3: a list, item by item, counted from 1.
+  if jsonb_typeof(english) = 'array' then
+    return array(
+      select missing
+      from jsonb_array_elements(english) with ordinality as items (english_value, item_number)
+      cross join lateral unnest(public.cms_guide_missing_words(
+        case when jsonb_typeof(translation) = 'array' then translation -> (items.item_number - 1)::integer end,
+        items.english_value, prefix || items.item_number)) with ordinality as found (missing, missing_number)
+      order by items.item_number, found.missing_number
+    );
+  end if;
+  -- Step 4: numbers and switches are settings, not words.
+  return array[]::text[];
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") IS 'Internal: the words a guide has in English and lacks in a translation, by place (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := public.cms_guide_list_problems(marks, place, fewest, array['phrase', 'note']);
+  phrase text;
+  mark_number integer := 0;
+  times_found integer;
+begin
+  if coalesce(jsonb_typeof(marks), 'null') <> 'array' then return problems; end if;
+  for phrase in select value ->> 'phrase' from jsonb_array_elements(marks) loop
+    mark_number := mark_number + 1;
+    -- An empty phrase is already named above.
+    continue when phrase is null or btrim(phrase) = '';
+    times_found := (length(coalesce(scene, '')) - length(replace(coalesce(scene, ''), phrase, ''))) / length(phrase);
+    problems := problems || case
+      when phrase ~ '[*_]' then place || '.' || mark_number || '.phrase:phrase_signs'
+      when times_found = 0 then place || '.' || mark_number || '.phrase:phrase_not_found'
+      when times_found > 1 then place || '.' || mark_number || '.phrase:phrase_twice'
+    end;
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) IS 'Internal: every marked phrase stands in its scene exactly once (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.cms_guide_picture_problems(block, place, 'altText', true)
+    || public.cms_guide_word_problems(block, place, array['caption'])
+    || public.cms_guide_list_problems(block -> 'marks', place || 'marks', 0, array['title', 'note'])
+    || array(
+      select place || 'marks.' || marks.mark_number || '.' || sides.side || ':invalid'
+      from jsonb_array_elements(
+        case when jsonb_typeof(block -> 'marks') = 'array' then block -> 'marks' else '[]'::jsonb end
+      ) with ordinality as marks (mark, mark_number)
+      cross join (values ('x'), ('y')) as sides (side)
+      where case when jsonb_typeof(marks.mark -> sides.side) = 'number'
+        then (marks.mark ->> sides.side)::numeric not between 0 and 100 else true end
+      order by marks.mark_number, sides.side
+    );
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") IS 'Internal: the block "pictureWithMarks" of a guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  picture jsonb := holder -> 'picture';
+begin
+  if coalesce(jsonb_typeof(picture), 'null') = 'null' then
+    if not is_needed then return array[]::text[]; end if;
+    return array_remove(array[place || 'picture:empty', public.cms_text_problem(holder ->> alt_name, place || alt_name, null)], null);
+  end if;
+  return array_remove(array[
+    case when coalesce(picture ->> 'file', '') !~ '^[a-z0-9][a-z0-9-]*\.(webp|avif|png|jpg|svg)$'
+      then place || 'picture.file:invalid' end,
+    case when coalesce(picture ->> 'width', '') !~ '^[1-9][0-9]{0,4}$' then place || 'picture.width:invalid' end,
+    case when coalesce(picture ->> 'height', '') !~ '^[1-9][0-9]{0,4}$' then place || 'picture.height:invalid' end,
+    public.cms_text_problem(holder ->> alt_name, place || alt_name, null)
+  ], null);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) IS 'Internal: a guide picture has a file, a size and a description (S1-E11-125).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_guide_problems"("body" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -30205,15 +30440,13 @@ CREATE OR REPLACE FUNCTION "public"."cms_guide_problems"("body" "jsonb") RETURNS
 declare
   problems text[] := array[]::text[];
 begin
-  -- Step 1: the words: title, card line, the line under the title (optional) and the intro.
+  -- Step 1: the words: title, card line and intro. Only the title and the card line have a longest
+  -- length, because cards, link pictures and search results cut them (S1-E11-125).
   problems := problems
     || public.cms_text_problem(body ->> 'title', 'title', 80)
     || public.cms_text_problem(body ->> 'summary', 'summary', 140)
-    || public.cms_text_problem(body ->> 'intro', 'intro', 1500)
+    || public.cms_text_problem(body ->> 'intro', 'intro', null)
     || public.cms_link_problems(body ->> 'intro', null, 'intro');
-  if char_length(coalesce(body ->> 'subtitle', '')) > 200 then
-    problems := problems || 'subtitle:too_long'::text;
-  end if;
   -- Step 2: where it sits: a live area, a level, its place in the area and its reading minutes.
   if not exists (
     select 1 from public.cms_live_versions('guide_area') as areas
@@ -30227,7 +30460,7 @@ begin
   if coalesce(body ->> 'order', '') !~ '^[0-9]{1,3}$' then
     problems := problems || 'order:invalid'::text;
   end if;
-  if coalesce(body ->> 'minutes', '') !~ '^[0-9]{1,2}$' or (body ->> 'minutes')::integer not between 1 and 30 then
+  if coalesce(body ->> 'minutes', '') !~ '^[0-9]{1,2}$' or (body ->> 'minutes')::integer not between 1 and 99 then
     problems := problems || 'minutes:invalid'::text;
   end if;
   -- Step 3: a live author (a real person, never a made-up one; spec, search research).
@@ -30237,8 +30470,9 @@ begin
   ) then
     problems := problems || 'author:unknown'::text;
   end if;
-  -- Step 4: the steps, the optional parts and the search fields.
-  problems := problems || public.cms_guide_steps_problems(body -> 'steps')
+  -- Step 4: the picture at the top (optional), the steps, the optional parts and the search fields.
+  problems := problems || public.cms_guide_picture_problems(body, '', 'pictureAlt', false)
+    || public.cms_guide_steps_problems(body -> 'steps')
     || public.cms_guide_extra_problems(body)
     || public.cms_search_problems(body -> 'search');
   return array_remove(problems, null);
@@ -30253,6 +30487,37 @@ COMMENT ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") IS 'Internal: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := public.cms_guide_word_problems(block, place, array[]::text[])
+    || public.cms_guide_list_problems(block -> 'cards', place || 'cards', 2, array['title', 'scene']);
+  card jsonb;
+  card_place text;
+  card_number integer := 0;
+begin
+  if coalesce(jsonb_typeof(block -> 'cards'), 'null') <> 'array' then return problems; end if;
+  for card in select value from jsonb_array_elements(block -> 'cards') loop
+    card_number := card_number + 1;
+    card_place := place || 'cards.' || card_number || '.';
+    problems := problems
+      || public.cms_guide_time_point_problems(card -> 'timePoints', card_place || 'timePoints', 0)
+      || public.cms_guide_phrase_problems(card ->> 'scene', card -> 'marks', card_place || 'marks', 0);
+  end loop;
+  return problems;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") IS 'Internal: the block "scenes" of a guide and its cards (S1-E11-125).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -30262,20 +30527,18 @@ declare
   step jsonb;
   place integer := 0;
 begin
-  -- Step 1: a list of one to ten steps.
+  -- Step 1: a list of one or more steps.
   if steps is null or jsonb_typeof(steps) <> 'array' or jsonb_array_length(steps) = 0 then
     return array['steps:empty'];
   end if;
-  if jsonb_array_length(steps) > 10 then
-    problems := problems || 'steps:too_many'::text;
-  end if;
-  -- Step 2: each step's heading and body.
+  -- Step 2: each step's heading, body and blocks, of any length.
   for step in select value from jsonb_array_elements(steps) loop
     place := place + 1;
     problems := problems
-      || public.cms_text_problem(step ->> 'heading', 'steps.' || place || '.heading', 120)
-      || public.cms_text_problem(step ->> 'body', 'steps.' || place || '.body', 2000)
-      || public.cms_link_problems(step ->> 'body', null, 'steps.' || place || '.body');
+      || public.cms_text_problem(step ->> 'heading', 'steps.' || place || '.heading', null)
+      || public.cms_text_problem(step ->> 'body', 'steps.' || place || '.body', null)
+      || public.cms_link_problems(step ->> 'body', null, 'steps.' || place || '.body')
+      || public.cms_guide_block_problems(step -> 'blocks', 'steps.' || place || '.blocks');
   end loop;
   return array_remove(problems, null);
 end;
@@ -30285,7 +30548,133 @@ $$;
 ALTER FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Internal: a guide''s numbered steps, one to ten, each with a heading and a body (GUIDES-1).';
+COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Internal: a guide''s numbered steps, each with a heading, a body and its visual blocks (GUIDES-1, S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  one_text jsonb;
+  text_number integer := 0;
+begin
+  if not is_needed and coalesce(jsonb_typeof(texts), 'null') = 'null' then return problems; end if;
+  if coalesce(jsonb_typeof(texts), 'null') <> 'array' then return array[place || ':too_few']; end if;
+  if jsonb_array_length(texts) < 2 then problems := problems || (place || ':too_few'); end if;
+  for one_text in select value from jsonb_array_elements(texts) loop
+    text_number := text_number + 1;
+    problems := problems
+      || public.cms_text_problem(one_text #>> '{}', place || '.' || text_number, null)
+      || public.cms_link_problems(one_text #>> '{}', null, place || '.' || text_number);
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) IS 'Internal: a list of two or more plain texts inside a guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := public.cms_guide_list_problems(time_points, place, fewest, array['line']);
+  point jsonb;
+  point_number integer := 0;
+begin
+  if coalesce(jsonb_typeof(time_points), 'null') <> 'array' then return problems; end if;
+  for point in select value from jsonb_array_elements(time_points) loop
+    point_number := point_number + 1;
+    if point -> 'standsOut' = 'true'::jsonb then
+      problems := problems || public.cms_text_problem(point ->> 'title', place || '.' || point_number || '.title', null);
+    end if;
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) IS 'Internal: the points of a line in time inside a guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[];
+begin
+  -- Step 1: nothing to compare with.
+  if english is null then return array[]::text[]; end if;
+  -- Step 2: the types of the blocks of each step, side by side.
+  select coalesce(array_agg('steps.' || step_number || '.blocks:not_like_english' order by step_number), array[]::text[])
+  into problems
+  from generate_series(1, greatest(
+    jsonb_array_length(jsonb_path_query_array(translation, '$.steps[*]')),
+    jsonb_array_length(jsonb_path_query_array(english, '$.steps[*]')))) as steps (step_number)
+  -- A step that is missing on one side has no blocks there, the same as a step without any.
+  where coalesce(jsonb_path_query_array(translation -> 'steps' -> (step_number - 1), '$.blocks[*].type'), '[]'::jsonb)
+    <> coalesce(jsonb_path_query_array(english -> 'steps' -> (step_number - 1), '$.blocks[*].type'), '[]'::jsonb);
+  if cardinality(problems) > 0 then return problems; end if;
+  -- Step 3: the same blocks: every word that English has.
+  return public.cms_guide_missing_words(translation, english, '');
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") IS 'Internal: a translated guide has the blocks and the words of the live English guide (S1-E11-125).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  word_name text;
+  word_value jsonb;
+begin
+  -- Step 1: each needed text is there. There is no longest length (null).
+  foreach word_name in array needed_words loop
+    problems := problems || public.cms_text_problem(item ->> word_name, place || word_name, null);
+    if coalesce(jsonb_typeof(item -> word_name), 'null') not in ('string', 'null') then
+      problems := problems || (place || word_name || ':invalid');
+    end if;
+  end loop;
+  -- Step 2: a link to one of our own pages must lead somewhere, in needed and optional texts alike.
+  if jsonb_typeof(item) = 'object' then
+    for word_name, word_value in select key, value from jsonb_each(item) loop
+      if jsonb_typeof(word_value) = 'string' then
+        problems := problems || public.cms_link_problems(word_value #>> '{}', null, place || word_name);
+      end if;
+    end loop;
+  end if;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) IS 'Internal: the needed texts and the links of one part of a guide (S1-E11-125).';
 
 
 
@@ -106419,6 +106808,10 @@ REVOKE ALL ON FUNCTION "public"."cms_fill_empty"("wanted" "jsonb", "fallback" "j
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_guide_block_problems"("blocks" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") FROM PUBLIC;
 
 
@@ -106427,11 +106820,51 @@ REVOKE ALL ON FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_guide_list_problems"("items" "jsonb", "place" "text", "fewest" integer, "needed_words" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_missing_words"("translation" "jsonb", "english" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_phrase_problems"("scene" "text", "marks" "jsonb", "place" "text", "fewest" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_picture_block_problems"("block" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_picture_problems"("holder" "jsonb", "place" "text", "alt_name" "text", "is_needed" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_guide_scenes_problems"("block" "jsonb", "place" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_text_list_problems"("texts" "jsonb", "place" "text", "is_needed" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_time_point_problems"("time_points" "jsonb", "place" "text", "fewest" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_translation_problems"("translation" "jsonb", "english" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_word_problems"("item" "jsonb", "place" "text", "needed_words" "text"[]) FROM PUBLIC;
 
 
 

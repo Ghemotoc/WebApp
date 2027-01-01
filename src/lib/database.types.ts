@@ -17790,10 +17790,45 @@ export type Database = {
         Returns: string;
       };
       cms_fill_empty: { Args: { fallback: Json; wanted: Json }; Returns: Json };
+      cms_guide_block_problems: { Args: { blocks: Json; place: string }; Returns: string[] };
       cms_guide_extra_problems: { Args: { body: Json }; Returns: string[] };
       cms_guide_kind_problems: { Args: { body: Json; content_kind: string }; Returns: string[] };
+      cms_guide_list_problems: {
+        Args: { fewest: number; items: Json; needed_words: string[]; place: string };
+        Returns: string[];
+      };
+      cms_guide_missing_words: {
+        Args: { english: Json; place: string; translation: Json };
+        Returns: string[];
+      };
+      cms_guide_phrase_problems: {
+        Args: { fewest: number; marks: Json; place: string; scene: string };
+        Returns: string[];
+      };
+      cms_guide_picture_block_problems: { Args: { block: Json; place: string }; Returns: string[] };
+      cms_guide_picture_problems: {
+        Args: { alt_name: string; holder: Json; is_needed: boolean; place: string };
+        Returns: string[];
+      };
       cms_guide_problems: { Args: { body: Json }; Returns: string[] };
+      cms_guide_scenes_problems: { Args: { block: Json; place: string }; Returns: string[] };
       cms_guide_steps_problems: { Args: { steps: Json }; Returns: string[] };
+      cms_guide_text_list_problems: {
+        Args: { is_needed: boolean; place: string; texts: Json };
+        Returns: string[];
+      };
+      cms_guide_time_point_problems: {
+        Args: { fewest: number; place: string; time_points: Json };
+        Returns: string[];
+      };
+      cms_guide_translation_problems: {
+        Args: { english: Json; translation: Json };
+        Returns: string[];
+      };
+      cms_guide_word_problems: {
+        Args: { item: Json; needed_words: string[]; place: string };
+        Returns: string[];
+      };
       cms_home_added_problems: { Args: { page: Json }; Returns: string[] };
       cms_home_page_problems: { Args: { page: Json }; Returns: string[] };
       cms_home_retired_problems: { Args: { page: Json }; Returns: string[] };
