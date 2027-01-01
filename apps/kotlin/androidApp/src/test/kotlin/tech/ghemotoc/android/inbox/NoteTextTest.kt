@@ -117,6 +117,8 @@ class NoteTextTest {
 
 /** What these are about has no page in the app, so they open the website. A new kind needs a page, or a line here. */
 private val KINDS_ON_THE_WEBSITE = setOf(
+    // The words of a message from the team show on the website only, after opening it (S1-E10-41).
+    "team_message",
     "moderator_mail_reply",
     "teacher_check_decided",
     "teacher_badge_removed",
