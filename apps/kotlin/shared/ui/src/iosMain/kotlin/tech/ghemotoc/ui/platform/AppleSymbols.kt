@@ -13,7 +13,7 @@ package tech.ghemotoc.ui.platform
 private val symbols: Map<String, String> = mapOf(
     "home" to "house",
     "library" to "books.vertical",
-    "write" to "pencil",
+    "write" to "square.and.pencil",
     "profile" to "person",
     "search" to "magnifyingglass",
     "messages" to "message",
