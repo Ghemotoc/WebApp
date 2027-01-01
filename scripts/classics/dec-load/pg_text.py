@@ -33,12 +33,29 @@ SECTION_HEADING = re.compile(
     r"^(CHAPTER|Chapter|CHAP\.|Chap\.|BOOK|Book|PART|Part|CANTO|Canto|ACT|Act|STAVE|Stave|LETTER|Letter|"
     r"LECTURE|Lecture|SECTION|Section|ESSAY|Essay|SERMON|Sermon|ADVENTURE|Adventure|TALE|Tale|"
     r"CHAPITRE|Chapitre|LIVRE|Livre|KAPITEL|Kapitel|CAPÍTULO|Capítulo|CAPITOLO|Capitolo|HOOFDSTUK|Hoofdstuk|"
-    r"ГЛАВА|Глава|KAPITTEL|KAPITEL|LUKU)\b[\s.]*([IVXLCDM]+|\d+|[A-Z][A-Za-z-]+)?\b.{0,70}$")
+    r"ГЛАВА|Глава|KAPITTEL|KAPITEL|LUKU|PROLOGUE|Prologue|EPILOGUE|Epilogue)\b[\s.]*([IVXLCDM]+|\d+|[A-Z][A-Za-z-]+)?\b.{0,70}$")
 ROMAN_HEADING = re.compile(r"^([IVXLCDM]{1,7}|\d{1,3})\.?\s*(\.|—|-|:)?\s*[A-Z\"'(]?.{0,70}$")
 DROP_SECTION = re.compile(r"(?i)^(contents|table of contents|list of illustrations|illustrations|index|"
                           r"translator'?s (preface|introduction|note)|editor'?s (preface|introduction|note)|"
                           r"introduction by|publisher'?s note|transcriber['’]?s notes?|footnotes? to the translation|"
                           r"inhalt|table des matières|índice|indice|sommaire|contenido)\b")
+LIST_SECTION = re.compile(r"(?i)^(contents|table of contents|list of illustrations|illustrations|inhalt|"
+                          r"table des matières|índice|indice|sommaire|contenido)\b")
+
+
+def is_list(lines):
+    """A contents or illustrations block: most of its lines end in a page number, or are short."""
+    lines = [line for line in lines if line.strip()]
+    if len(lines) < 3:
+        return all(re.search(r"\S\s{2,}(\d+|[ivxlc]+)\s*$", line) for line in lines)
+    return sum(1 for line in lines if re.search(r"(\s\d+|[ivxlc]+)\s*$", line.strip()) or len(line.strip()) < 45) > 0.6 * len(lines)
+
+
+def is_running_text(lines):
+    """A paragraph of the book's own prose: 200 signs or more, and not a list."""
+    return len(" ".join(lines)) >= 200 and not is_list(lines)
+
+
 YEAR = re.compile(r"\b(1[4-9]\d\d)\b")
 
 
@@ -98,9 +115,15 @@ def is_caps_line(lines):
 
 def heading_kind(lines):
     """'section' for a chapter heading, None otherwise."""
-    if len(lines) > 3:
-        return None
     first = lines[0].strip()
+    if len(lines) > 3 and not re.match(r"^CHAPTER [IVXLCDM]+\.$", first):
+        return None
+    # A numbered chapter heading in capitals may carry a long summary ("CHAPTER XL. AFTER TWO YEARS TAKES SHIP
+    # FOR CHINA. ..."; Legge's Fa-hien, 1 Jan 2027): it is still the chapter's heading.
+    whole = " ".join(line.strip() for line in lines if line.strip())
+    if len(lines) <= 6 and len(whole) <= 300 and re.match(r"^CHAPTER [IVXLCDM]+\.(\s|$)", first) and whole.upper() == whole \
+            and re.search(r"[A-Z]{3}", whole[len(first):] or first):
+        return "section"
     if len(first) > 80:
         return None
     if SECTION_HEADING.match(first):
@@ -304,8 +327,18 @@ def one_book(text, title):
             if not body:
                 continue
         if DROP_SECTION.match(heading or ""):
+            # A list section (contents, illustrations) ends at its first paragraph of running text: what follows is
+            # the book's, under the short line just before it when there is one ("Prologue.", which stood after a
+            # picture mark; The Story of King Arthur, 1 Jan 2027).
+            if LIST_SECTION.match(heading or ""):
+                start = next((k for k, lines in enumerate(body) if is_running_text(lines)), None)
+                if start is not None:
+                    head = body[start - 1] if start and len(" ".join(body[start - 1])) < 60 and not is_list(body[start - 1]) else None
+                    rest = body[start:]
+                    chapters.append(((" ".join(head).strip() if head else "Preface")[:200],
+                                     "\n\n".join(block_markdown(lines) for lines in rest)))
             continue
-        chapters.append((heading[:120], "\n\n".join(block_markdown(lines) for lines in body)))
+        chapters.append((heading[:200], "\n\n".join(block_markdown(lines) for lines in body)))
     # Advertisements and the publisher's list after "THE END" go.
     for position, (heading, body) in enumerate(chapters):
         if re.search(r"(?m)^\\?(THE END|FINIS)\.?$", body) and position < len(chapters) - 1:
