@@ -3,12 +3,15 @@
  * S1-E11-123 to board A13n-Guide, the look Robert approved on 28 Dec 2026).
  *
  * A Revolver box across the page (the box color at night) with white words: the exercise's title
- * (h2), "Try it · 10 minutes" in bold, its words and one main button with a pen icon. A signed-in member gets "Start a draft", which opens a new draft with the
- * exercise above it (/write/new?guide=<address>, GuideExerciseNote). A visitor gets "Join to try
+ * (h2), "Try it · 10 minutes" in bold, its words and one main button with a pen icon. A signed-in
+ * member gets "Start a draft", which opens a new draft with the exercise above it
+ * (/write/new?guide=<address>, GuideExerciseNote). A visitor gets "Join to try
  * it": sign-up remembers the same address (?next=), so the exercise waits for them in a new draft
  * once they are in (BOOKS-A10, rememberPathAfterSignUp). Pressing the button counts
  * guide_exercise_started for the guide (GUIDES-6; docs/analytics-events.md).
  * The words are Markdown and look like the words of a step, with their lists, paragraphs and links.
+ * The box sets the text color of article words and quotes to white too, because the band's own
+ * utility (genre-band) covers only headings, muted text and links.
  * Who shows it: GuidePage; the contents link to its heading. What it calls: CmsMarkdown, useSession, trackEvent.
  */
 import { Link } from 'react-router';
@@ -52,7 +55,7 @@ export function GuideTryIt({ tryIt, guideKey, language }: GuideTryItProps) {
   return (
     <section
       aria-labelledby={challengeAnchor}
-      className="genre-band flex flex-col gap-3 rounded-card bg-footer-band p-6 [--focus-halo:var(--footer-band)] sm:p-10 lg:p-14 [[data-theme=night]_&]:bg-surface"
+      className="genre-band flex flex-col gap-3 rounded-card bg-footer-band p-6 [--focus-halo:var(--footer-band)] [--ink:var(--band-text)] [--story-ink:var(--band-text)] sm:p-10 lg:p-14 [[data-theme=night]_&]:bg-surface"
     >
       <h2
         id={challengeAnchor}
