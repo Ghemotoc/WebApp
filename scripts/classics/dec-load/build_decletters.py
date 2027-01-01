@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, HERE)
 from patch_rows import as_stored, md5  # noqa: E402
 
-PACK = {"ro": "declettersro", "cyr": "decletterscyr", "fa": "declettersfa", "marks": "declettersmarks", "nfc": "declettersnfc"}
+PACK = {"ro": "declettersro", "cyr": "decletterscyr", "fa": "declettersfa", "marks": "declettersmarks", "nfc": "declettersnfc", "hu": "declettershu"}
 WORD = re.compile(r"[^\W\d_]+(?:[\u0300-\u036f\u0483-\u0487][^\W\d_]*)*", re.U)
 
 # Latin letters that look exactly like a Cyrillic one, and the reverse.
@@ -61,6 +61,30 @@ def fix_fa(par):
     return out.replace("ي", "ی").replace("ك", "ک").replace("ى", "ی"), None
 
 
+ARABIC_WORD = re.compile("[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefe]+")
+ARABIC_SIGNS = re.compile("[\u064b-\u064d\u0652أإة]")   # tanwin, sukun, hamza on alif, ta marbuta
+ARABIC_MIX = {"fa-one-word-yek-kalameh", "fa-dec-ce754e657f", "fa-dec-bahaism"}  # letters stay, print shapes only
+BOOK_ID = [""]
+SPANS = [("(", ")"), ("[", "]"), ("«", "»"), ("\"", "\""), ("“", "”"), ("\ufd3f", "\ufd3e"), ("\ufd3e", "\ufd3f")]
+
+
+def in_arabic_span(par, pos):
+    """True when pos sits inside brackets or quotes that also hold an Arabic word (tanwin, sukun, أ إ ة)."""
+    for o, c in SPANS:
+        start = par.rfind(o, 0, pos)
+        if start < 0: continue
+        end = par.find(c, pos)
+        if end < 0 or (o != c and par.find(c, start + 1, pos) >= 0): continue
+        if ARABIC_SIGNS.search(unicodedata.normalize("NFKC", par[start:end])): return True
+    return False
+
+
+def fix_fa_shape(ch):
+    if ch not in KEEP_SIGNS and ("\ufb50" <= ch <= "\ufdff" or "\ufe70" <= ch <= "\ufefe"):
+        return unicodedata.normalize("NFKC", ch)
+    return ch
+
+
 def fix_fa_letter(ch):
     """One letter of a Persian paragraph (fix_fa decided it is Persian)."""
     if ch not in KEEP_SIGNS and ("\ufb50" <= ch <= "\ufdff" or "\ufe70" <= ch <= "\ufefe"):
@@ -85,21 +109,32 @@ def run(group, lang, text):
         at = 0
         for par in text.split("\n"):
             new, why = fix_fa(par)
-            if why and re.search("[يكﭐ-﷿ﹰ-﻾]", par): doubt.append((par[:40], why))
-            elif new and new != par:
-                # One change per letter, so a long paragraph never makes a long piece.
-                for k, ch in enumerate(par):
-                    one, _ = fix_fa_letter(ch)
-                    if one != ch: changes.append((at + k, ch, one))
+            letters_ok = BOOK_ID[0] not in ARABIC_MIX and not why
+            if why and re.search("[يكى]", par): doubt.append((par[:40], why))
+            for m in ARABIC_WORD.finditer(par):
+                word = m.group(); plain = unicodedata.normalize("NFKC", "".join(c for c in word if c not in KEEP_SIGNS))
+                skip = not letters_ok or ARABIC_SIGNS.search(plain) or in_arabic_span(par, m.start())
+                if skip and re.search("[يكى]", plain) and letters_ok: doubt.append((word, "Arabic word"))
+                for k, ch in enumerate(word):
+                    one = fix_fa_shape(ch)
+                    if not skip: one = one.replace("ي", "ی").replace("ك", "ک").replace("ى", "ی")
+                    if one != ch: changes.append((at + m.start() + k, ch, one))
             at += len(par) + 1
     elif group == "marks":
         if lang in ("de", "en", "fr", "pt"):
-            for m in re.finditer("[" + "".join(CP1252) + "]", text): changes.append((m.start(), m.group(), CP1252[m.group()]))
+            for m in re.finditer("Â?[" + "".join(CP1252) + "]", text): changes.append((m.start(), m.group(), CP1252[m.group()[-1]]))
         if lang in ("el", "grc"):
             for m in WORD.finditer(text.replace("µ", "μ")):
                 w = text[m.start():m.end()]
                 if "µ" in w and all(alphabet(c) in ("G", None) for c in w.replace("µ", "")):
                     changes.append((m.start(), w, w.replace("µ", "μ")))
+    elif group == "hu":
+        # The Drawn Bow was typed with the Western letters õ û for ő ű (no foreign name among its 166 words);
+        # Az arany ember has one "ôte" beside 22 "őte". French "hôte" (Achille) stays.
+        if BOOK_ID[0] == "hu-the-drawn-bow":
+            for m in re.finditer("[õÕûÛ]", text): changes.append((m.start(), m.group(), {"õ": "ő", "Õ": "Ő", "û": "ű", "Û": "Ű"}[m.group()]))
+        if BOOK_ID[0] == "hu-the-man-with-the-golden-touch":
+            for m in re.finditer(r"\bôte\b", text): changes.append((m.start(), "ô", "ő"))
     elif group == "nfc":
         for m in re.finditer(r"\S+", text):
             w = m.group(); n = unicodedata.normalize("NFC", w)
@@ -142,13 +177,13 @@ def main():
     for line in gzip.open(rows_file, "rt", encoding="utf-8"):
         r = json.loads(line)
         if r["id"] not in ids: continue
-        lang = (r.get("language") or "").split("-")[0]
+        lang = (r.get("language") or "").split("-")[0]; BOOK_ID[0] = r["id"]
         entries, table = [], []
         for position, c in enumerate(r["chapters"], 1):
             old = as_stored(c["body"], r.get("language"))
             new, changes, doubt = run(group, lang, old)
             assert as_stored(new, r.get("language")) == new
-            if group in ("ro", "marks", "cyr"): assert len(new) == len(old)
+            if group in ("ro", "cyr"): assert len(new) == len(old)
             if changes:
                 entries.append({"position": position, "before_md5": md5(old), "after_md5": md5(new), "changes": changes})
             for pos, o, n in changes[:10 - min(10, len([t for t in table if t[0] == "changed"]))]:
