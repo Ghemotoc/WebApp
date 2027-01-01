@@ -48,11 +48,13 @@ FILES = {
         "ro-dec-romanii-supt-mihai-voievod-viteazul-unitatea-nationala": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130330.json"},
         "ro-dec-romanii-supt-mihai-voievod-viteazul-mirislau": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130331.json"},
     },
+    "wsnotesretana": {
+        "es-dec-vida-y-escritos-del-dr-jose-rizal": {"keep": "all", "number": "order",  # the text cites notes by these numbers
+            "fix": [("{{may|Rizal}", "Rizal")]},
+    },
     "wsnotese": {
         "fr-dec-voyage-dun-naturaliste-autour-du-monde": {"keep": "all"},
         "de-dec-charles-darwin-uber-die-entstehung-der-arten-im-thier-und-pf": {"keep": DE_SIGNED},
-        "es-dec-vida-y-escritos-del-dr-jose-rizal": {"keep": "all", "number": "order",  # the text cites notes by these numbers
-            "fix": [("{{may|Rizal}", "Rizal")]},
         "ro-dec-romanii-supt-mihai-voievod-viteazul-introducere": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130326.json"},
     },
 }
