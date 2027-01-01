@@ -11,6 +11,8 @@ import { describe, expect, it } from 'vitest';
 import type { PlanArea, PublicPlan } from '@/features/atlas/api/publicPlan';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
+import { sharedAreaIcons } from '../lib/sharedAreaIcons';
+
 import { ContentsWorldLinks } from './ContentsWorldLinks';
 
 /** Draws the links for a plan that shares these parts, or for a plan that isn't there. */
@@ -36,6 +38,11 @@ describe('the links in Contents', () => {
       '/s/the-mill/atlas/map',
     );
     expect(screen.getAllByRole('link')).toHaveLength(2);
+  });
+
+  it('each have an icon of their own', () => {
+    const icons = Object.values(sharedAreaIcons);
+    expect(new Set(icons).size).toBe(icons.length);
   });
 
   it('are not there when the writer shares nothing', () => {
