@@ -6,7 +6,8 @@
  * <rating> · <N> chapters"; under them the reader's place, "Reading chapter 14 · The register",
  * with "Characters and places from later chapters stay hidden until then." and Keep reading (the
  * page's one main button), which opens the reader where they stopped. A reader with no place yet
- * (a visitor, or the writer in the preview) gets Start reading to the first chapter instead.
+ * (a visitor, or the writer in the preview) gets Start reading to the first chapter instead; a
+ * visitor who came from a chapter gets Keep reading, back to it (S1-E21-05).
  * The cover goes through StoryCoverArt, so an uploaded picture shows only once its check has
  * passed (CLAUDE.md rule 19); it is decoration here, as the title is beside it as text.
  * Who uses it: PublicPlanPage and PlanPreviewPage. What it calls: useStoryPage (the rating and
@@ -24,6 +25,7 @@ import { continueAddress } from '@/features/library/lib/places';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import type { StoryPageData } from '@/features/reading/api/storyPage';
 import { useStoryPage } from '@/features/reading/hooks/useStoryPage';
+import { chapterKeptForVisitor } from '@/features/reading/lib/placeBeforeSignIn';
 import { chapterHeading } from '@/lib/chapter-kinds';
 import { headingInSentence } from '@/lib/wordInSentence';
 
@@ -111,14 +113,22 @@ function ReaderPlace({
   );
 }
 
-/** Start reading, to the first published chapter, for a reader with no place yet. */
+/**
+ * For a reader with no place in the database yet: Keep reading, back to the chapter a visitor was
+ * in (kept in this browser only, S1-E21-05), or Start reading, to the first published chapter.
+ */
 function StartReading({ plan, story }: { plan: PublicPlan; story: StoryPageData | null }) {
   const { t } = useAtlasTranslation();
-  const first = story?.chapters.find((chapter) => chapter.status === 'published');
-  if (first === undefined) return null;
+  const published = story?.chapters.filter((chapter) => chapter.status === 'published') ?? [];
+  // The kept chapter counts only while readers can still open it.
+  const keptCode = chapterKeptForVisitor(plan.storySlug);
+  const kept = published.find((chapter) => chapter.code === keptCode);
+  const target = kept ?? published[0];
+  if (target === undefined) return null;
+  const words = kept === undefined ? 'startReading' : 'keepReading';
   return (
-    <Link to={`/s/${plan.storySlug}/${first.code}`} className={mainButton}>
-      {t('publicPlan.storyCard.startReading')}
+    <Link to={`/s/${plan.storySlug}/${target.code}`} className={mainButton}>
+      {t(`publicPlan.storyCard.${words}`)}
     </Link>
   );
 }
