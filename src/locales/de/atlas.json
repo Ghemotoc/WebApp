@@ -12,7 +12,7 @@
   },
   "empty": {
     "title": "Plane deine erste Geschichte",
-    "description": "Im Story Atlas liegt der Plan jeder Geschichte direkt neben ihren Kapiteln: die Idee, die Ziellänge und der Fortschritt. Nur du siehst ihn.",
+    "description": "Im Story Atlas liegt der Plan jeder Geschichte direkt neben ihren Kapiteln: die Idee, die Ziellänge und der Fortschritt. Lesende sehen hier nichts, bis du ihnen einen Teil zeigst.",
     "action": "Neue Geschichte"
   },
   "home": {

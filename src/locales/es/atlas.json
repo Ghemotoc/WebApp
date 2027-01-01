@@ -12,7 +12,7 @@
   },
   "empty": {
     "title": "Planea tu primera historia",
-    "description": "Story Atlas guarda el plan de cada historia junto a sus capítulos: la idea, la extensión deseada y el progreso. Solo tú lo ves.",
+    "description": "Story Atlas guarda el plan de cada historia junto a sus capítulos: la idea, la extensión deseada y el progreso. Quienes leen no ven nada de esto hasta que compartas una parte.",
     "action": "Historia nueva"
   },
   "home": {
