@@ -88,7 +88,12 @@ def sources(pack, rows, L):
             u = r.get("source_url") or ""; m = re.search(r"gutenberg\.org/ebooks/(\d+)", u)
             try:
                 if m and os.path.exists(f"{RAW}/pg/{m.group(1)}.txt"): out[r["id"]] = pg_source([m.group(1)])
-                elif "oldid=" in u: out[r["id"]] = ws_source(N.sub_html(json.load(open(N.cached(u), encoding="utf-8"))))
+                elif "oldid=" in u:
+                    f = N.cached(u)
+                    if not f:  # fetched for this check (1 Jan 2027)
+                        h, o = re.match(r"https://([^/]+)/w/index.php\?oldid=(\d+)", u).groups()
+                        f = os.path.expanduser(f"~/Ghemotoc/dec-raw/refetch/decnotes/{h}__{o}.json")
+                    out[r["id"]] = ws_source(N.sub_html(json.load(open(f, encoding="utf-8"))))
             except Exception as e: print(f"{pack} {r['id']}: source not read ({type(e).__name__})")
     else:
         mod = {"decbatchnotes": "build_decbatchnotes", "decbatchnotesb": "build_decbatchnotesb",
