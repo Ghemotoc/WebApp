@@ -10,6 +10,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,13 +38,22 @@ class CardAction(val text: String, val spokenText: String, val run: () -> Unit)
 private const val TITLE_LINES = 2
 
 /**
- * The card. The words and the button share a line; with large text the button goes under them.
+ * The card. The words and the button share a line; with large text the button goes
+ * under them and takes the whole width.
  *
  * @param facts one line, such as the chapter and how much of it is read.
  * @param languageCode the language [title] is in, or null for the app's own.
+ * @param underWords what stands under the facts and is as wide as the words, such as the bar of a
+ *   chapter that is being read.
  */
 @Composable
-fun ActionCard(title: String, facts: String, action: CardAction, languageCode: String? = null) {
+fun ActionCard(
+    title: String,
+    facts: String,
+    action: CardAction,
+    languageCode: String? = null,
+    underWords: @Composable () -> Unit = {},
+) {
     // The tap listener outlives a refresh, so it always does what the newest card says.
     val currentAction by rememberUpdatedState(action)
     // A tap anywhere on the card counts too. Screen readers meet the button alone, so they don't
@@ -52,11 +62,17 @@ fun ActionCard(title: String, facts: String, action: CardAction, languageCode: S
     val isLarge = hasLargeText()
     ContentCard(card, gap = GhemotocSpace.medium) {
         if (isLarge) {
-            CardWords(title, facts, languageCode, isLarge)
-            CardButton(action)
+            Column {
+                CardWords(title, facts, languageCode)
+                underWords()
+            }
+            CardButton(action, Modifier.fillMaxWidth())
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium), verticalAlignment = Alignment.CenterVertically) {
-                CardWords(title, facts, languageCode, isLarge, Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    CardWords(title, facts, languageCode)
+                    underWords()
+                }
                 CardButton(action)
             }
         }
@@ -65,15 +81,15 @@ fun ActionCard(title: String, facts: String, action: CardAction, languageCode: S
 
 /** The title and the facts under it. */
 @Composable
-private fun CardWords(title: String, facts: String, languageCode: String?, isLarge: Boolean, modifier: Modifier = Modifier) {
+private fun CardWords(title: String, facts: String, languageCode: String?) {
     val color = GhemotocTokens.colors.onCard
-    Column(modifier) {
+    Column {
         Text(
             title,
             Modifier.semantics { heading() },
             style = GhemotocText.titleCard.inLanguage(languageCode),
             color = color,
-            maxLines = if (isLarge) Int.MAX_VALUE else TITLE_LINES,
+            maxLines = if (hasLargeText()) Int.MAX_VALUE else TITLE_LINES,
             overflow = TextOverflow.Ellipsis,
         )
         FactsText(facts, style = GhemotocText.meta, color = color)
@@ -82,5 +98,5 @@ private fun CardWords(title: String, facts: String, languageCode: String?, isLar
 
 /** The small main button. */
 @Composable
-private fun CardButton(action: CardAction) =
-    MainButton(action.text, onClick = action.run, spokenText = action.spokenText, isSmall = true)
+private fun CardButton(action: CardAction, modifier: Modifier = Modifier) =
+    MainButton(action.text, onClick = action.run, modifier, spokenText = action.spokenText, isSmall = true)

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.LayoutDirection
 import tech.ghemotoc.ui.theme.GhemotocFixed
@@ -19,10 +20,13 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** The grid every line icon is drawn on. */
 private const val GRID = 24f
 
-/** The arrow, pointing the way reading goes; decoration, so screen readers skip it. */
+/**
+ * The arrow, pointing the way reading goes; decoration, so screen readers skip it.
+ *
+ * @param ink its color: quiet, unless it should be seen first.
+ */
 @Composable
-internal fun ForwardArrow() {
-    val ink = GhemotocTokens.colors.meta
+internal fun ForwardArrow(ink: Color = GhemotocTokens.colors.meta) {
     Canvas(Modifier.size(GhemotocSize.icon)) {
         // The chevron stands at the end of its grid, so it ends on the page margin; it is turned round in a right-to-left language.
         fun across(x: Float) = (if (layoutDirection == LayoutDirection.Rtl) GRID - x else x) / GRID * size.width

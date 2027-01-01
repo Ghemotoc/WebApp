@@ -216,6 +216,10 @@ object GhemotocSpace {
     val buttonSidesSmall: Dp
         @Composable get() = 16.dp
 
+    /** Between the facts of the story to go on with and the bar under them. */
+    val aboveReadingBar: Dp
+        @Composable get() = 10.dp
+
     /** Above and below the words on a button. */
     val buttonEnds: Dp
         @Composable get() = 10.dp
@@ -558,6 +562,10 @@ object GhemotocSize {
     /** Its height. */
     val menuLogo: Dp
         @Composable get() = 27.dp
+
+    /** The height of the bar that shows how much of a chapter is read, on Home and in the menu. */
+    val readingBar: Dp
+        @Composable get() = 4.dp
 
     /** The member's circle at the foot of the open menu. */
     val menuPortrait: Dp

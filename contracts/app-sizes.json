@@ -310,6 +310,10 @@
       "value": 16,
       "use": "The same on a small button."
     },
+    "aboveReadingBar": {
+      "value": 10,
+      "use": "Between the facts of the story to go on with and the bar under them."
+    },
     "buttonEnds": {
       "value": 10,
       "use": "Above and below the words on a button."
@@ -661,6 +665,10 @@
     "menuLogo": {
       "value": 27,
       "use": "Its height."
+    },
+    "readingBar": {
+      "value": 4,
+      "use": "The height of the bar that shows how much of a chapter is read, on Home and in the menu."
     },
     "menuPortrait": {
       "value": 28,
