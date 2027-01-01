@@ -249,6 +249,9 @@
     <string name="dataExport__guide__tables__conversations">Les conversations privées que tu as commencées.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Les demandes de la modération de changer une signature ou l’apparence d’un profil.</string>
     <string name="dataExport__guide__tables__finished_thanks">Les mots de remerciement envoyés à la fin d’une histoire.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Les chapitres partagés avec tes premiers lecteurs et lectrices, tels qu’ils étaient ce jour-là, avec les questions.</string>
+    <string name="dataExport__guide__tables__first_readers">Les premiers lecteurs et lectrices : les personnes avec qui tu as partagé un chapitre, et les chapitres partagés avec toi.</string>
+    <string name="dataExport__guide__tables__first_reader_answers">Les réponses envoyées sur les chapitres partagés avec toi.</string>
     <string name="dataExport__guide__tables__follows_stories">Les histoires que tu suis.</string>
     <string name="dataExport__guide__tables__follows_series">Les séries que tu suis.</string>
     <string name="dataExport__guide__tables__follows_users">Les personnes que tu suis.</string>

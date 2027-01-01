@@ -51,9 +51,11 @@ import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.FactsText
+import tech.ghemotoc.ui.components.headTop
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.MainButton
@@ -63,12 +65,10 @@ import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
-import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
-import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coverWriterName
@@ -153,8 +153,7 @@ fun PublicSeriesScreen(seriesSlug: String, modifier: Modifier = Modifier) {
     }
     Box(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         Column(Modifier.fillMaxSize()) {
-            StatusBarStrip()
-            ScreenTopBar(background = GhemotocTokens.colors.cardLilac) { if (content != null) SeriesMenuButtons(content, actions) }
+            BandTopBar(GhemotocTokens.colors.cardLilac) { if (content != null) SeriesMenuButtons(content, actions) }
             SeriesBody(state, actions, series.loader::tryAgain)
         }
         Notice(noticeWords(notice), series::noticeShown, Modifier.align(Alignment.BottomCenter))
@@ -249,7 +248,7 @@ private fun SeriesHead(answer: PublicSeriesAnswer, onOpenWriter: () -> Unit) {
             .fillMaxWidth()
             .background(GhemotocTokens.colors.cardLilac)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, bottom = GhemotocSpace.headFoot),
+            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, top = headTop(), bottom = GhemotocSpace.headFoot),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {

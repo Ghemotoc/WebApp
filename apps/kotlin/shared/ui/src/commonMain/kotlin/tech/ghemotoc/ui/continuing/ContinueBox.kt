@@ -7,6 +7,7 @@
 package tech.ghemotoc.ui.continuing
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,6 +32,8 @@ import tech.ghemotoc.data.AccountClosing
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.ForwardArrow
+import tech.ghemotoc.ui.components.ReadingBar
+import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.home.continueTarget
@@ -41,6 +44,7 @@ import tech.ghemotoc.ui.resources.hub__hub__continue__continueLabel
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -73,22 +77,28 @@ fun ContinueBox(reading: ContinueReadingAnswer, navigator: AppNavigator, modifie
     val target = continueTarget(reading.place)
     val facts = placeFacts(story, target, rememberMinutes(reading))
     val spokenName = "${stringResource(Res.string.hub__hub__continue__continueLabel, story.title)}, ${metaLine(*facts.toTypedArray())}"
-    Row(
+    val shape = RoundedCornerShape(GhemotocRadii.field)
+    Column(
         modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(GhemotocRadii.field))
-            .background(GhemotocTokens.colors.cardPink)
+            .clip(shape)
+            // White on the menu's panel: the box color would hardly show there (S1-E16-51).
+            .background(GhemotocTokens.colors.surfaceBoxInner)
+            .border(GhemotocFixed.line, GhemotocTokens.colors.panelBorder, shape)
             .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode)) }
             .semantics { contentDescription = spokenName }
             .padding(GhemotocSpace.medium),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         // The name above says it in one sentence, so the words themselves aren't read again.
-        BoxWords(story, metaLine(*facts.toTypedArray()), Modifier.weight(1f).clearAndSetSemantics { })
-        ForwardArrow()
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BoxWords(story, metaLine(*facts.toTypedArray()), Modifier.weight(1f).clearAndSetSemantics { })
+            // Raspberry, so people see that the box opens the page (Robert, 1 January 2027).
+            ForwardArrow(GhemotocTokens.colors.link)
+        }
+        ReadingBar(target.percentRead)
     }
 }
 
-/** The most lines the title takes: a long title must not push the pages out of the menu. */
+/** The most lines the title takes, one where text is large: a long title must not push the pages out of the menu. */
 private const val BOX_LINES = 2
 
 /** The title over the place. */
@@ -99,7 +109,7 @@ private fun BoxWords(story: StoryCardAnswer, facts: String, modifier: Modifier) 
             story.title,
             style = GhemotocText.titleMenuStory.inLanguage(story.languageCode),
             color = GhemotocTokens.colors.onCard,
-            maxLines = BOX_LINES,
+            maxLines = if (hasLargeText()) 1 else BOX_LINES,
             overflow = TextOverflow.Ellipsis,
         )
         FactsText(facts, style = GhemotocText.meta, color = GhemotocTokens.colors.onCard)

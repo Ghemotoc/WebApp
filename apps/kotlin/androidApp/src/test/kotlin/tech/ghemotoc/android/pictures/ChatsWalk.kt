@@ -94,7 +94,7 @@ private fun openInbox(account: TwoChatsAccount, route: AppRoute = AppRoute.Inbox
 private fun OpenApp.showsText(words: String): Boolean {
     // A pane that just came has no parts before it is measured.
     measureParts()
-    return nodes.any { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text } }
+    return nodes.any { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words.withPlainSpaces() in it.text.withPlainSpaces() } }
 }
 
 /** The whole walk; each step fails with its own words. */

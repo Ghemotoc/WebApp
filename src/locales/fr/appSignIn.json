@@ -5,7 +5,7 @@
     "talk": "En parler."
   },
   "paused": {
-    "heading": "La connexion est en pause",
+    "heading": "La connexion est en pause",
     "body_one": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minute ou change le mot de passe maintenant.",
     "body_few": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minutes ou change le mot de passe maintenant.",
     "body_many": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} de minutes ou change le mot de passe maintenant.",
@@ -22,7 +22,7 @@
     "signedInAs": "Compte : {{email}}."
   },
   "logInAfter": "Le lien est ouvert ? Connecte-toi ici.",
-  "joinWithEmail": "S’inscrire par e-mail",
+  "joinWithEmail": "S’inscrire par e-mail",
   "continueWithEmail": "Continuer par e-mail",
   "openEmailApp": "Ouvrir l’appli e-mail",
   "changeEmail": "Changer d’adresse e-mail",
@@ -31,7 +31,7 @@
   "available": "Disponible",
   "discord": "Inscription avec Discord ? Connecte-toi avec un code.",
   "ageCheck": {
-    "stillHeading": "La vérification est toujours en cours",
+    "stillHeading": "La vérification est toujours en cours",
     "stillBody": "Le résultat peut prendre quelques minutes.",
     "checkAgain": "Vérifier de nouveau",
     "manualReply": "Une personne répond en 5 jours ouvrés au plus et peut demander un justificatif d’âge."

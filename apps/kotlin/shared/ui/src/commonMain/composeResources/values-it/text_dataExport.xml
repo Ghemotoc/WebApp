@@ -249,6 +249,9 @@
     <string name="dataExport__guide__tables__conversations">Le conversazioni private che hai iniziato.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Le richieste dei moderatori di cambiare una firma o l’aspetto del profilo.</string>
     <string name="dataExport__guide__tables__finished_thanks">I grazie inviati alla fine di una storia.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">I capitoli condivisi con i primi lettori, com’erano quel giorno, con le domande.</string>
+    <string name="dataExport__guide__tables__first_readers">I primi lettori: le persone con cui hai condiviso un capitolo e i capitoli condivisi con te.</string>
+    <string name="dataExport__guide__tables__first_reader_answers">Le risposte inviate sui capitoli condivisi con te.</string>
     <string name="dataExport__guide__tables__follows_stories">Le storie che segui.</string>
     <string name="dataExport__guide__tables__follows_series">Le serie che segui.</string>
     <string name="dataExport__guide__tables__follows_users">Le persone che segui.</string>

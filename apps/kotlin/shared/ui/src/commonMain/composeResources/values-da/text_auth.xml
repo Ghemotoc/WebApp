@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Sig hej.</string>
     <string name="auth__signUp__band__title2">Vær længe oppe.</string>
     <string name="auth__signUp__band__title3">Læs videre.</string>
-    <string name="auth__signUp__band__lead">Gratis. Følg skribenter, lav hylder, kommenter lige den linje, du vil, og publicer, når du er klar.</string>
+    <string name="auth__signUp__band__lead">Det er gratis. Følg en skribent, læg en kommentar til en linje, du kan lide, og publicer et kapitel, når det er klart.</string>
     <string name="auth__signUp__band__freeTitle">Gratis at læse og skrive</string>
     <string name="auth__signUp__band__free">Ingen betalingsmur for hverken læsere eller skribenter.</string>
     <string name="auth__signUp__band__personTitle">Et menneske læser hver rapport</string>
@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Nulstil adgangskoden · %1$s</string>
     <string name="auth__forgot__heading">Nulstil adgangskoden</string>
-    <string name="auth__forgot__body">Skriv den e-mail, du blev medlem med, så sender vi et link til en ny adgangskode.</string>
+    <string name="auth__forgot__body">Skriv den e-mail, du brugte, da du blev medlem, så sender vi et link til en ny adgangskode.</string>
     <string name="auth__forgot__email">E-mail</string>
     <string name="auth__forgot__submit">Send linket</string>
     <string name="auth__forgot__submitting">Sender …</string>

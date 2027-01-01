@@ -19,9 +19,12 @@
  *   screen's background (the page colour, --paper, by day and at night) and the icon's
  *   background (the day top bar colour, --nav-glass), which stays the same at night because a
  *   launcher icon doesn't change with the system's dark theme.
+ * And for the iPad's menu (S1-E16-53), into the iPhone project's asset catalogue:
+ * - ghemotoc.emblem.imageset: the emblem alone, which SwiftUI tints.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { iosAssetCatalog } from './app-icons';
 import type { Rgba } from './app-theme';
 
 /** The emblem the launcher icon draws: the website's light emblem, drawn in Revolver. */
@@ -156,6 +159,31 @@ export function emblemDrawable(emblem: Emblem, fillColour: string, purpose: stri
   ].join('\n');
 }
 
+/** What Xcode reads about the emblem: a shape it may scale and SwiftUI may tint. */
+const emblemImageContents = `${JSON.stringify(
+  {
+    images: [{ filename: 'emblem.svg', idiom: 'universal' }],
+    info: { author: 'xcode', version: 1 },
+    properties: {
+      'preserves-vector-representation': true,
+      'template-rendering-intent': 'template',
+    },
+  },
+  null,
+  2,
+)}\n`;
+
+/**
+ * Writes the emblem as a plain SVG for the top of the iPad's menu.
+ *
+ * @param emblem the emblem.
+ * @returns the SVG file's text.
+ */
+export function emblemSvg(emblem: Emblem): string {
+  const fillRule = emblem.evenOdd ? 'evenodd' : 'nonzero';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${emblem.viewBoxWidth}" height="${emblem.viewBoxHeight}" viewBox="0 0 ${emblem.viewBoxWidth} ${emblem.viewBoxHeight}"><path fill="#000" fill-rule="${fillRule}" d="${emblem.pathData}"/></svg>\n`;
+}
+
 /**
  * Writes the emblem alone, in its own box, for the top of the tablet's menu (S1-E16-18g). The app tints
  * it: dark by day, light at night.
@@ -241,6 +269,8 @@ export function buildLauncherFiles(
       emblemDrawable(emblem, '#FF000000', 'The themed (monochrome) launcher icon.'),
     ],
     [`${androidResFolder}/drawable/ghemotoc_emblem.xml`, menuEmblemDrawable(emblem)],
+    [`${iosAssetCatalog}/ghemotoc.emblem.imageset/Contents.json`, emblemImageContents],
+    [`${iosAssetCatalog}/ghemotoc.emblem.imageset/emblem.svg`, emblemSvg(emblem)],
     [
       `${androidResFolder}/values/ghemotoc_launch_colors.xml`,
       launchColoursFile(

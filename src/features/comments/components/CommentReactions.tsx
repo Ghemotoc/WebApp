@@ -13,6 +13,7 @@
  */
 import { useRef, useState, type KeyboardEvent } from 'react';
 
+import { StoryIcon } from '@/components/icons/StoryIcon';
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { useSession } from '@/features/auth/hooks/useSession';
 import type { ChapterAddress } from '@/features/reading/api/likes';
@@ -204,21 +205,5 @@ export function CommentReactions({
 
 /** The + on "Add a reaction" (a plain icon: plus is allowed, DoD design rules). */
 function PlusIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M5 12h14" />
-      <path d="M12 5v14" />
-    </svg>
-  );
+  return <StoryIcon name="plus" size={16} />;
 }

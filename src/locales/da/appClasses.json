@@ -1,7 +1,7 @@
 {
   "typeCode": "Skriv koden fra læreren.",
   "codeExample": "K4TQ-72BX-9MNA",
-  "invited": "Du er inviteret til {{name}}",
+  "invited": "Du er inviteret til {{name}}",
   "madeOnWebsite": "Klasserum oprettes på webstedet med et Lærermærke.",
   "leaveNote": "Indlæggene bliver stående. For at komme tilbage skal du have en kode fra læreren.",
   "leaveClass": "Forlad klassen",
@@ -12,9 +12,9 @@
   "closesToday": "Slutter i dag, {{time}}",
   "shared": "Delte fortællinger",
   "sharedNote": "Kun {{name}} kan læse dem, indtil skribenten gør dem offentlige.",
-  "noStories": "Ingen har delt en fortælling endnu",
+  "noStories": "Ingen har delt en fortælling endnu",
   "noStoriesNote": "Del en, eller vent på lektier.",
-  "publicQuestion": "Vil du gøre den offentlig?",
+  "publicQuestion": "Vil du gøre den offentlig?",
   "publicNote": "Så kan alle læse {{title}} inden for dens aldersgrænse.",
   "shareStoryNote": "Så kan kun {{class}} læse {{title}}. Den forsvinder fra de offentlige lister, indtil den bliver gjort offentlig igen.",
   "giveNote": "Højst {{cap}} point for et kapitel. Skribenten ser point og hilsen, aldrig hvem de kommer fra.",
@@ -28,7 +28,7 @@
   "noNames": "Hilsnerne kommer uden navn.",
   "reportNote": "Rapportér denne hilsen",
   "certificatesNote": "Alle kan kontrollere et diplom med koden.",
-  "noCertificates": "Ingen diplomer endnu",
+  "noCertificates": "Ingen diplomer endnu",
   "shareCertificate": "Del diplomet",
   "partMissing": "En del af klassen kunne ikke hentes."
 }

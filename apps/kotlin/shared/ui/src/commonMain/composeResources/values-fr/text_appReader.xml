@@ -8,7 +8,7 @@
     <!-- %1 = number -->
     <string name="appReader__endOfChapter">Fin du chapitre %1$s</string>
     <string name="appReader__font">Police</string>
-    <string name="appReader__joinToRead">Inscris-toi gratuitement pour lire la suite</string>
+    <string name="appReader__joinToRead">Inscris-toi gratuitement pour lire la suite</string>
     <!-- %1 = language -->
     <string name="appReader__readItIn">Lire en %1$s</string>
     <!-- %1 = number, %2 = total -->

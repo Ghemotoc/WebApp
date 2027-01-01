@@ -97,7 +97,7 @@ function PassageLine(props: {
     >
       {/* The bookmark stands beside the first row of its line, whatever the text's size. */}
       <span className="flex h-[1lh] items-center text-accent">
-        {props.isMarked && <ActionIcon name="bookmark" size={24} />}
+        {props.isMarked && <ActionIcon name="bookmark" size={24} isFilled />}
       </span>
       {props.words}
     </button>

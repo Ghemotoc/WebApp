@@ -73,7 +73,7 @@ internal fun MissingCard(page: LayoutPage, places: FormPlaces) {
     }
     Column(
         Modifier.fillMaxWidth()
-            .background(colors.cardYellow, RoundedCornerShape(GhemotocRadii.card))
+            .background(colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card))
             .padding(horizontal = GhemotocSpace.cardInside)
             .padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.tiny)
             // Publish didn't work: that is worth interrupting for.

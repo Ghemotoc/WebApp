@@ -4,7 +4,7 @@
     <string name="appClasses__typeCode">Saisis le code donné par la personne qui enseigne.</string>
     <string name="appClasses__codeExample">K4TQ-72BX-9MNA</string>
     <!-- %1 = name -->
-    <string name="appClasses__invited">Une invitation pour %1$s</string>
+    <string name="appClasses__invited">Une invitation pour %1$s</string>
     <string name="appClasses__madeOnWebsite">Les espaces de classe se créent sur le site web, avec le badge Enseignement.</string>
     <string name="appClasses__leaveNote">Tes messages restent. Pour revenir, il faut un code de la personne qui enseigne.</string>
     <string name="appClasses__leaveClass">Quitter la classe</string>
@@ -19,9 +19,9 @@
     <string name="appClasses__shared">Histoires partagées</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Seule la classe %1$s peut les lire, jusqu’à ce que l’élève les rende publiques.</string>
-    <string name="appClasses__noStories">Aucune histoire partagée pour l’instant</string>
+    <string name="appClasses__noStories">Aucune histoire partagée pour l’instant</string>
     <string name="appClasses__noStoriesNote">Partages-en une, ou attends un devoir.</string>
-    <string name="appClasses__publicQuestion">La rendre publique ?</string>
+    <string name="appClasses__publicQuestion">La rendre publique ?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Tout le monde pourra alors lire %1$s, dans la limite de sa classification.</string>
     <!-- %1 = class, %2 = title -->
@@ -42,7 +42,7 @@
     <string name="appClasses__noNames">Les mots arrivent sans nom.</string>
     <string name="appClasses__reportNote">Signaler ce mot</string>
     <string name="appClasses__certificatesNote">Tout le monde peut vérifier un diplôme avec son code.</string>
-    <string name="appClasses__noCertificates">Aucun diplôme pour l’instant</string>
+    <string name="appClasses__noCertificates">Aucun diplôme pour l’instant</string>
     <string name="appClasses__shareCertificate">Partager le diplôme</string>
     <string name="appClasses__partMissing">Une partie de la classe n’a pas pu être chargée.</string>
 </resources>

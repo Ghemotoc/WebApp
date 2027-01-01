@@ -20,7 +20,6 @@
 import { useCallback, useId, useRef, useState, type ReactNode } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
-import { NavIcon } from '@/components/icons/NavIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 
@@ -153,7 +152,7 @@ export function AddToReadingList({
         aria-pressed={isPressed}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <NavIcon name="library" size={16} />
+        <ActionIcon name="books" size={16} />
         {buttonLabel ?? t('lists.add.button')}
       </Button>
       {isOpen && (

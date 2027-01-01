@@ -878,5 +878,16 @@
             "name_en": "Prahova"
         }
     ],
-    "unread_message_count {}": 0
+    "unread_message_count {}": 0,
+    "my_reading_lists {}": [],
+    "profiles?handle,pen_name,bio,headline,website_url,initials_colour": [
+        {
+            "handle": "newcomer",
+            "pen_name": null,
+            "bio": "",
+            "headline": "",
+            "website_url": null,
+            "initials_colour": "sky"
+        }
+    ]
 }

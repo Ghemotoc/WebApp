@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.StartMessage
@@ -49,6 +50,7 @@ import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.foundCount
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.storyFacts
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -131,6 +133,7 @@ private fun NothingIn(title: StringResource, results: SearchResults) = StartMess
     stringResource(title, results.searched.words),
     stringResource(Res.string.appSearch__checkSpelling),
     Modifier.padding(top = GhemotocSpace.section),
+    tile = GhemotocIcons.Search,
 )
 
 /** Nothing found: the words it may have meant, or the filters to take off. */
@@ -139,11 +142,13 @@ private fun NoStories(results: SearchResults, actions: SearchActions) {
     val words = results.searched.words
     val request = results.request
     if (request != null && request.isFiltered) {
-        StartMessage(stringResource(Res.string.search__stories__noneFiltered), modifier = Modifier.padding(top = GhemotocSpace.section)) {
-            QuietButton(
-                stringResource(Res.string.discovery__seeAll__clearFilters),
-                onClick = { actions.changeStories(request.withoutFilters()) },
-            )
+        StartMessage(stringResource(Res.string.search__stories__noneFiltered), modifier = Modifier.padding(top = GhemotocSpace.section), tile = GhemotocIcons.Search) {
+            ButtonGroup {
+                QuietButton(
+                    stringResource(Res.string.discovery__seeAll__clearFilters),
+                    onClick = { actions.changeStories(request.withoutFilters()) },
+                )
+            }
         }
         return
     }
@@ -152,12 +157,15 @@ private fun NoStories(results: SearchResults, actions: SearchActions) {
         stringResource(title, words),
         stringResource(Res.string.appSearch__checkSpelling),
         Modifier.padding(top = GhemotocSpace.section),
+        tile = GhemotocIcons.Search,
     ) {
         if (results.suggestion != null) {
-            QuietButton(
-                stringResource(Res.string.appSearch__searchFor, results.suggestion),
-                onClick = { actions.searchFor(results.suggestion) },
-            )
+            ButtonGroup {
+                QuietButton(
+                    stringResource(Res.string.appSearch__searchFor, results.suggestion),
+                    onClick = { actions.searchFor(results.suggestion) },
+                )
+            }
         }
     }
 }

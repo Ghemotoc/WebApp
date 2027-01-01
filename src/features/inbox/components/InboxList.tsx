@@ -2,12 +2,13 @@
  * InboxList: the rows the pressed filter shows, newest first, or a line when there are none
  * (NEWLOOK-9a; board E11, kit .ixl: rows 4 px apart, 16 px corners, no lines between them and no
  * left bars).
- * Who shows it: InboxListColumn. What it calls: the three row components.
+ * Who shows it: InboxListColumn. What it calls: the four row components.
  */
 import type { InboxFilter, InboxItem } from '../lib/inboxItems';
 import { useInboxTranslation } from '../registerInboxTranslations';
 
 import { InboxChatRow } from './InboxChatRow';
+import { InboxFirstReaderRow } from './InboxFirstReaderRow';
 import { InboxNoteRow } from './InboxNoteRow';
 import { InboxRequestRow } from './InboxRequestRow';
 
@@ -33,6 +34,16 @@ function InboxRow({ item, ...props }: Omit<InboxListProps, 'items'> & { item: In
   }
   if (item.kind === 'request') {
     return <InboxRequestRow item={item} filter={props.filter} isOpen={isOpen} />;
+  }
+  if (item.notification.firstReader != null) {
+    return (
+      <InboxFirstReaderRow
+        item={item}
+        filter={props.filter}
+        isOpen={isOpen}
+        onOpen={props.onOpenNote}
+      />
+    );
   }
   return (
     <InboxNoteRow

@@ -6,7 +6,8 @@
  * when there are older notes, "Show older notes".
  * Who shows it: InboxPage. What it calls: InboxFilters, InboxRules and InboxList.
  */
-import { Link } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
@@ -73,10 +74,19 @@ function TitleTools({ newChatHref, settingsHref }: Omit<TitleRowProps, 'filter' 
  */
 function TitleRow({ filter, mark, newChatHref, settingsHref }: TitleRowProps) {
   const { t } = useInboxTranslation();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  // A request answered with No thanks leaves the list, so the focus comes back to the title.
+  const { key, state } = useLocation();
+  const wantsFocus = (state as { focusTitle?: boolean } | null)?.focusTitle === true;
+  useEffect(() => {
+    if (wantsFocus) headingRef.current?.focus();
+  }, [wantsFocus, key]);
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="m-0 type-display">{t('title')}</h1>
+        <h1 ref={headingRef} tabIndex={-1} className="m-0 type-display">
+          {t('title')}
+        </h1>
         <TitleTools newChatHref={newChatHref} settingsHref={settingsHref} />
       </div>
       {filter === 'notes' && (

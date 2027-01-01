@@ -33,8 +33,8 @@
         <item quantity="many">%1$s começaram a seguir você</item>
         <item quantity="other">%1$s começaram a seguir você</item>
     </plurals>
-    <string name="appInbox__noNotifications">Ainda não há notificações</string>
-    <string name="appInbox__noMessages">Ainda não há mensagens</string>
+    <string name="appInbox__noNotifications">Ainda não há notificações</string>
+    <string name="appInbox__noMessages">Ainda não há mensagens</string>
     <string name="appInbox__noRequests">Nenhum pedido</string>
     <string name="appInbox__markAsRead">Marcar como lido</string>
     <string name="appInbox__notificationSettings">Configurações de notificações</string>

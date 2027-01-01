@@ -184,7 +184,7 @@
         "linkLine": "Mais de {{name}}:"
       }
     },
-    "sampleHeading": "Uma amostra em EPUB para leitores beta",
+    "sampleHeading": "Uma amostra em EPUB para primeiros leitores",
     "sampleIntro": "Um e-book só com os capítulos marcados, identificado como amostra. Só capítulos publicados.",
     "sampleOpen": "Fazer uma amostra em EPUB",
     "sampleDialogHeading": "Uma amostra em EPUB de {{title}}",
@@ -256,6 +256,9 @@
       "conversations": "As conversas privadas que você começou.",
       "customisation_change_requests": "Pedidos de moderadores para mudar uma assinatura ou o visual do perfil.",
       "finished_thanks": "Agradecimentos enviados ao terminar uma história.",
+      "first_reader_copies": "Capítulos compartilhados com primeiros leitores, como estavam naquele dia, com as perguntas.",
+      "first_readers": "Primeiros leitores: pessoas com quem você compartilhou um capítulo e capítulos compartilhados com você.",
+      "first_reader_answers": "Respostas que você enviou sobre capítulos compartilhados com você.",
       "follows_stories": "As histórias que você segue.",
       "follows_series": "As séries que você segue.",
       "follows_users": "As pessoas que você segue.",

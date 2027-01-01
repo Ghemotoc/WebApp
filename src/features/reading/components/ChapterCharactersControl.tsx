@@ -11,7 +11,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
+import { StoryIcon } from '@/components/icons/StoryIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { cn } from '@/lib/utils';
 
@@ -52,7 +52,7 @@ export function ChapterCharactersControl({ isOpen, onToggle }: ChapterCharacters
       )}
     >
       {/* Board B16: a quiet button with the people icon and the word. */}
-      <ActionIcon name="people" size={20} />
+      <StoryIcon name="people" size={20} />
       {t('play.charactersButton')}
     </button>
   );

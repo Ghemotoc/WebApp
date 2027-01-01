@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Say hi.</string>
     <string name="auth__signUp__band__title2">Stay up.</string>
     <string name="auth__signUp__band__title3">Read on.</string>
-    <string name="auth__signUp__band__lead">Free. Follow writers, keep shelves, note any line, publish when ready.</string>
+    <string name="auth__signUp__band__lead">It’s free. Follow a writer, leave a note on a line you like and publish a chapter when it’s ready.</string>
     <string name="auth__signUp__band__freeTitle">Free to read and write</string>
     <string name="auth__signUp__band__free">No paywall for readers or for writers.</string>
     <string name="auth__signUp__band__personTitle">A person reads every report</string>
@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Reset password · %1$s</string>
     <string name="auth__forgot__heading">Reset password</string>
-    <string name="auth__forgot__body">Enter the joining email for a new-password link.</string>
+    <string name="auth__forgot__body">Type the email used to join, and we’ll send a link for a new password.</string>
     <string name="auth__forgot__email">Email</string>
     <string name="auth__forgot__submit">Send reset link</string>
     <string name="auth__forgot__submitting">Sending…</string>

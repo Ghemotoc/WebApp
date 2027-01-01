@@ -1,0 +1,63 @@
+{
+  "request": {
+    "kind": "Cerere de citit înainte de publicare",
+    "heading": "Citești un capitol înainte să fie publicat?",
+    "writer": "Autor",
+    "story": "Poveste",
+    "rating": "Clasificare",
+    "opens": "Capitolul se deschide după Citesc, cu trei întrebări la final.",
+    "onlyWriter": "Doar {{name}} vede răspunsurile, cu numele de utilizator @{{handle}}.",
+    "canStop": "Te poți opri din citit oricând, cu o singură apăsare.",
+    "read": "Citesc",
+    "no": "Nu, mulțumesc",
+    "afterNo": "După Nu, mulțumesc, {{name}} nu află și nu mai poate întreba cât timp capitolul e la primii cititori.",
+    "closed": "Cererea e închisă."
+  },
+  "reading": {
+    "notice": "Capitolul nu este publicat încă. Nu îl copia și nu îl da mai departe.",
+    "notice_poem": "Poezia nu este publicată încă. Nu o copia și nu o da mai departe.",
+    "stop": "Nu mai citesc",
+    "noPictures": "Imaginile și clipurile video nu se văd.",
+    "reportLabel": "capitolul de la {{name}}",
+    "reportLabel_poem": "poezia de la {{name}}"
+  },
+  "questions": {
+    "heading": "Trei întrebări de la {{name}}",
+    "once": "Doar {{name}} vede răspunsurile, cu numele de utilizator @{{handle}}. Se pot trimite o singură dată, cu cel mult 1.000 de caractere fiecare.",
+    "missing": "Scrie cel puțin un răspuns.",
+    "send": "Trimite răspunsurile",
+    "sent": "Răspunsuri trimise",
+    "onlyWriter": "Doar {{name}} le vede."
+  },
+  "answers": {
+    "delete": "Șterge",
+    "deleteName": "Șterge răspunsul {{number}}",
+    "deleteQuestion": "Ștergi definitiv acest răspuns?",
+    "deleteNow": "Șterge răspunsul",
+    "keep": "Păstrează-l",
+    "reportLabel": "răspunsul {{number}}"
+  },
+  "closed": {
+    "heading": "Capitolul e închis",
+    "heading_poem": "Poezia e închisă",
+    "line": "Nu se mai poate deschide aici.",
+    "readPublished": "Citește versiunea publicată",
+    "canReport": "Se poate raporta timp de 14 zile de la închidere."
+  },
+  "received": {
+    "heading": "Răspunsuri de la {{name}}",
+    "openNumbered": "Deschide capitolul {{number}}",
+    "openNamed": "Deschide {{kindInSentence}}",
+    "deleted": "Răspuns șters.",
+    "deletedUntil": "Răspuns șters. Se poate raporta până pe {{day}}.",
+    "notFound": "Aceste răspunsuri nu mai sunt aici."
+  },
+  "problems": {
+    "closed": "Capitolul e închis acum, așa că răspunsurile nu se pot trimite.",
+    "closed_poem": "Poezia e închisă acum, așa că răspunsurile nu se pot trimite.",
+    "answered": "Răspunsurile sunt deja trimise.",
+    "too_long": "Un răspuns e prea lung. Încap cel mult 1.000 de caractere.",
+    "html": "Etichetele HTML nu merg aici. Scoate-le și încearcă din nou.",
+    "failed": "Nu a mers. Încearcă din nou."
+  }
+}

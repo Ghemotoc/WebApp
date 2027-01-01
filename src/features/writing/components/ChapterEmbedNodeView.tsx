@@ -13,6 +13,7 @@
  */
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 
+import { PlayIcon } from '@/components/icons/PlayIcon';
 import { Button } from '@/components/ui/Button';
 import { InfoPill } from '@/components/ui/InfoPill';
 import type { EmbedView } from '@/features/embeds/api/embeds';
@@ -77,9 +78,7 @@ export function ChapterEmbedNodeView({ node, updateAttributes, deleteNode }: Nod
         className="flex min-h-40 flex-[1_1_220px] items-center justify-center bg-primary"
       >
         <span className="inline-flex size-16 items-center justify-center rounded-full bg-on-primary text-primary">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z" />
-          </svg>
+          <PlayIcon size={26} />
         </span>
       </div>
       <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-2 px-4 py-4">

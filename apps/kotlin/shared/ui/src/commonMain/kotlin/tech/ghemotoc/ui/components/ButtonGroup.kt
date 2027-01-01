@@ -17,14 +17,17 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
- * One button in the middle of the page, 300 dp wide. Two stand side by side with the same width when
+ * One button in the middle of the page, 300 dp wide or as wide as a phone's page. Two stand side by side with the same width when
  * the words of each fit; otherwise, and with three or more, one stands under the other. Beside a
- * cover also three share the line where they fit.
+ * cover also three share the line where they fit. Under the words of an empty page they always stand under
+ * each other, 240 wide, and 300 at the largest text (S1-E16-54).
  *
  * @param isStacked true to keep them under each other also where they would fit, such as the
  *   Google and Apple buttons.
  * @param pairsFirst true for three buttons whose first two share a line, with the third under them as
  *   wide as that line: the story page's Start reading, Add to shelf and Download.
+ * @param fillsColumn true on a page whose main button is as wide as the words under it: the story
+ *   page's Start reading, from margin to margin on a phone (S1-E16-56).
  * @param isBesideCover true beside a story's cover: the buttons start where the words do, and are
  *   only as wide as they need to be.
  * @param buttons the main button first, then the quiet ones.
@@ -35,16 +38,19 @@ fun ButtonGroup(
     isStacked: Boolean = false,
     isBesideCover: Boolean = false,
     pairsFirst: Boolean = false,
+    fillsColumn: Boolean = false,
     buttons: @Composable () -> Unit,
 ) {
     // A button lower than a finger already has room around it; that room is part of the gap.
     val roomAround = (GhemotocSize.touch - GhemotocSize.button).coerceAtLeast(GhemotocSpace.none)
     val gapBetweenLines = GhemotocSpace.medium - roomAround
     val gapBeside = GhemotocSpace.medium
+    val isInEmptyPage = LocalIsInEmptyPage.current
     val usualWidth = when {
         isBesideCover -> GhemotocSize.buttonBesideCover
+        isInEmptyPage -> if (hasLargeText()) GhemotocSize.buttonWidest else GhemotocSize.buttonInMessage
         // Large text needs the whole width of a phone, like the fields above the buttons.
-        hasLargeText() -> GhemotocSize.widestForm
+        hasLargeText() || fillsColumn -> GhemotocSize.widestForm
         else -> GhemotocSize.buttonWidest
     }
     Layout(
@@ -54,7 +60,7 @@ fun ButtonGroup(
         // Step 1: how wide the buttons are, and whether two of them share the line.
         val wordWidths = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
         val sharing = when {
-            isStacked -> LineSharing.NEVER
+            isStacked || isInEmptyPage -> LineSharing.NEVER
             isBesideCover -> LineSharing.ALL
             pairsFirst -> LineSharing.FIRST_TWO
             else -> LineSharing.TWO

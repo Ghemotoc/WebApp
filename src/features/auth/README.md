@@ -8,6 +8,7 @@ Sign-up (S1-E2-01):
 
 - `components/SignUpPage.tsx`: `/sign-up` and `/join/<code>` (board 2.1): the hero and the card. While `invite_only` is on and there is no working invite, the card shows `InviteGate` (off since OPEN-SIGNUP, Robert, 2 Dec 2026: a code is optional, a working one is still used and a dead one is dropped with a note); once sent, `CheckYourEmail`, and the band says "Check the email." (board H08, NEWLOOK-11); otherwise the steps and `SignUpForm`. `hooks/useInviteGateForm.ts` keeps the gate's code field: an empty code gets its own error, and after a code that didn't work the field keeps it, takes the focus and shows why (S1-E2-QA).
 - `components/SignUpForm.tsx` with `PasswordFields`, `DateOfBirthField` and `TermsCheckbox`; `hooks/useSignUpForm.ts` holds the answers and runs the checks.
+- `hooks/usePressWhenReady.ts`: a press on "Join free" before the Terms and the age rules have loaded waits for them and goes on by itself, once (S1-E2-35).
 - `components/ConfirmEmailPage.tsx`: `/auth/confirm`, where the confirmation and log-in emails land, drawn in the shared `AuthCard` on the lilac band (board H03, NEWLOOK-11); a used link offers "Sign up again".
 - `components/AccountLinks.tsx`: the top bar's "Join for free" while signed out.
 - `api/signUp.ts` (Supabase Auth), `api/invites.ts` (`check_invite()`), `lib/passwordLeak.ts` (the leaked-password check, ADR 0003), `lib/monthNames.ts`.

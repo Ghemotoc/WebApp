@@ -30,7 +30,10 @@
     "waiting": "Wartet auf eine Antwort",
     "saidNoThanks": "Hat abgelehnt",
     "notFollowed": "Du folgst dieser Person noch nicht. {{text}}",
-    "notFollowedOnly": "Du folgst dieser Person noch nicht."
+    "notFollowedOnly": "Du folgst dieser Person noch nicht.",
+    "firstReaderRequest": "Anfrage zum Testlesen",
+    "firstReaderChapter": "geteiltes Kapitel",
+    "firstReaderAnswers": "Antworten"
   },
   "request": {
     "accept": "Annehmen",

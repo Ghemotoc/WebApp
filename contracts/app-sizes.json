@@ -310,6 +310,10 @@
       "value": 16,
       "use": "The same on a small button."
     },
+    "aboveReadingBar": {
+      "value": 10,
+      "use": "Between the facts of the story to go on with and the bar under them."
+    },
     "buttonEnds": {
       "value": 10,
       "use": "Above and below the words on a button."
@@ -379,6 +383,18 @@
     "buttonSmall": {
       "value": 36,
       "use": "The least height of a small button; the finger still has 48."
+    },
+    "buttonInMessage": {
+      "value": 240,
+      "use": "The width of a button under the words of an empty page, 300 at the largest text."
+    },
+    "messageTile": {
+      "value": 56,
+      "use": "The tile with the place's own icon on an empty page."
+    },
+    "messageRows": {
+      "value": 360,
+      "use": "The widest the box of rows under an empty page's buttons grows."
     },
     "buttonWidest": {
       "value": 300,
@@ -631,12 +647,16 @@
       "use": "The dot at each end of selected words; the finger still has 48."
     },
     "menu": {
-      "value": 240,
-      "use": "The open menu at the left of a tablet."
+      "value": 248,
+      "use": "The panel of the open menu at the left of a tablet; 8 stay free on both sides of it."
     },
     "menuNarrow": {
       "value": 80,
       "use": "The same when it is closed: icons with their names under them."
+    },
+    "menuCorner": {
+      "value": 24,
+      "use": "The corners of that panel, open and closed."
     },
     "menuNarrowRow": {
       "value": 60,
@@ -645,6 +665,18 @@
     "quoteColor": {
       "value": 32,
       "use": "The circle of one of the colors for a quote card."
+    },
+    "phoneTabs": {
+      "value": 56,
+      "use": "The tabs of an Android phone while they show icons only."
+    },
+    "phoneTabsWithWords": {
+      "value": 64,
+      "use": "The same tabs with their words."
+    },
+    "phoneTabMark": {
+      "value": 32,
+      "use": "The height of the chip behind the open tab's icon."
     },
     "menuMarkWidth": {
       "value": 56,
@@ -661,6 +693,14 @@
     "menuLogo": {
       "value": 27,
       "use": "Its height."
+    },
+    "readingBar": {
+      "value": 4,
+      "use": "The height of the bar that shows how much of a chapter is read, on Home and in the menu."
+    },
+    "menuPortrait": {
+      "value": 28,
+      "use": "The member's circle at the foot of the open menu."
     },
     "storyColumn": {
       "value": 248,

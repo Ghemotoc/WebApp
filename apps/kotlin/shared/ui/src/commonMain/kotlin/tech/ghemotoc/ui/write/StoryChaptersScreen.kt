@@ -133,7 +133,7 @@ private fun ChaptersPage(story: MyStory, off: WritingOff?, model: WriteViewModel
         if (off != null) {
             item(key = "off") { 
                 PageSection(top = GhemotocSpace.huge) {
-                    WritingOffMessage(off, Modifier.padding(bottom = GhemotocSpace.small), model.loader::reloadAfterChange)
+                    WritingOffMessage(off, Modifier.padding(bottom = GhemotocSpace.small), onSolved = model.loader::reloadAfterChange)
                 }
             }
         }

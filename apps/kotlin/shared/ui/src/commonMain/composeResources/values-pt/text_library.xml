@@ -264,7 +264,7 @@
     <string name="library__tabs__following">Seguindo</string>
     <string name="library__tabs__history">Histórico</string>
     <string name="library__start__heading">Ainda não há estantes</string>
-    <string name="library__start__body">Adicione histórias a uma estante.</string>
+    <string name="library__start__body">Crie uma e depois adicione histórias.</string>
     <string name="library__start__findStory">Encontrar uma história</string>
     <string name="library__start__makeBookshelf">Criar uma estante</string>
     <string name="library__start__writersToTry">Escritores para conhecer</string>

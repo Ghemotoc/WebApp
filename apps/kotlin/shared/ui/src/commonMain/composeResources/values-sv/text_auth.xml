@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Säg hej.</string>
     <string name="auth__signUp__band__title2">Var uppe sent.</string>
     <string name="auth__signUp__band__title3">Läs vidare.</string>
-    <string name="auth__signUp__band__lead">Gratis. Följ skribenter, samla böcker på hyllor, kommentera vilken rad som helst och publicera när du är redo.</string>
+    <string name="auth__signUp__band__lead">Det är gratis. Följ en skribent, lämna en kommentar på en rad du gillar och publicera ett kapitel när det är klart.</string>
     <string name="auth__signUp__band__freeTitle">Gratis att läsa och skriva</string>
     <string name="auth__signUp__band__free">Ingen betalvägg, varken för läsare eller skribenter.</string>
     <string name="auth__signUp__band__personTitle">En människa läser varje anmälan</string>

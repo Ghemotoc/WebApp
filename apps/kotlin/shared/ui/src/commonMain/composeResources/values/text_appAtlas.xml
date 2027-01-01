@@ -5,7 +5,7 @@
     <string name="appAtlas__readersSee">Readers see %1$s.</string>
     <!-- %1 = characters, %2 = entries -->
     <string name="appAtlas__readersSeeCounts">Readers see %1$s and %2$s.</string>
-    <string name="appAtlas__onWebsite">On the website</string>
+    <string name="appAtlas__onWebsite">On the website</string>
     <string name="appAtlas__newAct">New act</string>
     <string name="appAtlas__newEvent">New event</string>
     <!-- %1 = number -->
@@ -15,7 +15,7 @@
     <string name="appAtlas__deleteEvent">Delete “%1$s”? This can’t be undone.</string>
     <string name="appAtlas__characterHint">Readers see this character while Characters, the map or tree is public.</string>
     <!-- %1 = number, %2 = name -->
-    <string name="appAtlas__actHeading">Act %1$s. %2$s</string>
+    <string name="appAtlas__actHeading">Act %1$s. %2$s</string>
     <string name="appAtlas__limit">One story can’t hold more on the Free plan.</string>
     <string name="appAtlas__person">Person</string>
     <string name="appAtlas__titleMissing">Give the entry a title.</string>
@@ -39,11 +39,11 @@
     <string name="appAtlas__series__later">Later</string>
     <!-- %1 = number, %2 = title -->
     <string name="appAtlas__series__bookRow">%1$s. %2$s</string>
-    <string name="appAtlas__series__inSeries">In the series</string>
+    <string name="appAtlas__series__inSeries">In the series</string>
     <!-- %1 = name, %2 = value -->
     <string name="appAtlas__series__line">%1$s: %2$s</string>
     <!-- %1 = number -->
-    <string name="appAtlas__plan__title">Plan for chapter %1$s</string>
+    <string name="appAtlas__plan__title">Plan for chapter %1$s</string>
     <string name="appAtlas__plan__whatHappens">What happens</string>
     <!-- %1 = count -->
     <plurals name="appAtlas__events">

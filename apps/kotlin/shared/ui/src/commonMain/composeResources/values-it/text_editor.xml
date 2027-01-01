@@ -113,6 +113,7 @@
     <!-- %1 = number -->
     <string name="editor__publish__backToOngoing">La storia torna In corso; i lettori vedono “Capitolo %1$s”.</string>
     <string name="editor__publish__saveDraft">Salva la bozza</string>
+    <string name="editor__publish__firstReaders">Condividi prima con poche persone</string>
     <!-- %1 = number -->
     <string name="editor__publish__lastHintOngoing">I lettori vedono il capitolo %1$s di una storia in corso.</string>
     <!-- %1 = number -->
