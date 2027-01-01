@@ -31,6 +31,7 @@
  */
 import { useContext, useEffect, useRef, useState, type RefObject } from 'react';
 
+import { CrossIcon } from '@/components/icons/CrossIcon';
 import { Notice } from '@/components/ui/Notice';
 import { PlaceholderComments } from '@/components/ui/PlaceholderComments';
 import type { ChapterAddress } from '@/features/reading/api/likes';
@@ -86,16 +87,7 @@ const closeButton =
 
 /** The × in Close, 18 px. */
 function CloseMark() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18" fill="none">
-      <path
-        d="M4.5 4.5l9 9M13.5 4.5l-9 9"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <CrossIcon size={18} />;
 }
 
 /** What the head needs. */

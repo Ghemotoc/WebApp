@@ -15,7 +15,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
+import { StoryIcon } from '@/components/icons/StoryIcon';
 import { Button } from '@/components/ui/Button';
 import { unitContext } from '@/lib/chapter-kinds';
 import { wantsLessMotion } from '@/lib/motion';
@@ -75,7 +75,7 @@ export function SavedPlaceOffer({
       role="status"
       className="mb-6 flex items-center gap-3 rounded-field bg-hero py-2 pr-2 pl-4 text-ink"
     >
-      <ActionIcon name="bookmark" size={20} className="shrink-0" />
+      <StoryIcon name="bookmark" size={20} className="shrink-0" />
       <p className="m-0 min-w-0 flex-1 type-body">
         {t('reader.savedPlace', { percent, ...unitContext(unit) })}
       </p>

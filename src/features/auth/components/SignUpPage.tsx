@@ -32,12 +32,11 @@ import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { useLegalVersions } from '@/features/legal/hooks/useLegalVersions';
 import { chooseLegalVersion } from '@/features/legal/lib/chooseLegalVersion';
 
-import type { SignUpContext } from '../api/signUp';
 import { useAgeCheckCountries } from '../hooks/useAgeCheckCountries';
 import { useAgeRules } from '../hooks/useAgeRules';
 import { useInviteAndMarket } from '../hooks/useInviteAndMarket';
 import type { useInviteCheck } from '../hooks/useInviteCheck';
-import { useSignUpForm } from '../hooks/useSignUpForm';
+import { useSignUpForm, type LoadedSignUp } from '../hooks/useSignUpForm';
 import { isEarlyMemberOfferOpen } from '../lib/earlyMemberOffer';
 import type { SignUpMarket } from '../hooks/useSignUpMarket';
 import { rememberPathAfterSignUp } from '../lib/pathAfterSignUp';
@@ -51,16 +50,15 @@ import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
  *
  * @param inviteCode - the working code from the address, or null
  * @param market - the country of the connection and its tokens
- * @returns the context, or null while the legal versions are loading or can't be read
+ * @param isWaitlistOn - whether the waiting list is on
+ * @returns the context (null while the legal versions are loading or can't be read), whether they
+ *   failed and a way to load them again
  */
 function useSignUpContext(
   inviteCode: string | null,
   market: SignUpMarket,
   isWaitlistOn: boolean,
-): {
-  context: SignUpContext | null;
-  legalFailed: boolean;
-} {
+): LoadedSignUp {
   const { i18n } = useTranslation();
   // The age rules by country (MARKETS-1); if they can't be read, the database still applies them.
   const ageRules = useAgeRules();
@@ -70,8 +68,10 @@ function useSignUpContext(
   const privacy = useLegalVersions('privacy');
   const termsVersion = chooseLegalVersion(terms.data ?? [], i18n.language).current;
   const privacyVersion = chooseLegalVersion(privacy.data ?? [], i18n.language).current;
+  // A press on "Join free" after a failure loads both again (S1-E2-35).
+  const retryLegal = () => Promise.all([terms.refetch(), privacy.refetch()]);
   if (termsVersion === null || privacyVersion === null) {
-    return { context: null, legalFailed: terms.isError || privacy.isError };
+    return { context: null, legalFailed: terms.isError || privacy.isError, retryLegal };
   }
   return {
     context: {
@@ -89,6 +89,7 @@ function useSignUpContext(
       ...ageCheck,
     },
     legalFailed: false,
+    retryLegal,
   };
 }
 
@@ -223,8 +224,8 @@ export function SignUpPage() {
   const codeUsed = inviteCode;
   // While the waiting list is on, a sign-up without a code joins it (WAITLIST-1).
   const joinsWaitlist = isWaitlistOn && codeUsed === null;
-  const { context, legalFailed } = useSignUpContext(codeUsed, market, isWaitlistOn);
-  const form = useSignUpForm(context, isAdultsOnly);
+  const loaded = useSignUpContext(codeUsed, market, isWaitlistOn);
+  const form = useSignUpForm(loaded, isAdultsOnly);
   const gateReason = inviteGateReason(isInviteOnly && !isWaitlistOn, codeUsed, invite);
 
   const isSent = form.sentTo !== null;
@@ -241,8 +242,8 @@ export function SignUpPage() {
         inviteCode={codeUsed}
         isCodeIgnored={isCodeIgnored}
         form={form}
-        context={context}
-        legalFailed={legalFailed}
+        context={loaded.context}
+        legalFailed={loaded.legalFailed}
       />
       {isSent ? null : <HaveAccountLine />}
     </>

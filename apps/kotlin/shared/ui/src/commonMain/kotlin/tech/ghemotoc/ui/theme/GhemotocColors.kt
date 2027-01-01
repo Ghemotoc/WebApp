@@ -34,6 +34,7 @@ interface GhemotocColors {
     val sdg16: Color
     val onCard: Color
     val hero: Color
+    val rowCurrent: Color
     val heroLine: Color
     val heroDeep: Color
     val heroCard: Color
@@ -197,6 +198,7 @@ object GhemotocLightColors : GhemotocColors {
     override val sdg16 = Color(0xFF13689E)
     override val onCard = Color(0xFF2A0E33)
     override val hero = Color(0xFFF6F1FB)
+    override val rowCurrent = Color(0xFFF6F1FB)
     override val heroLine = Color(0xFFE6DCEF)
     override val heroDeep = Color(0xFF2A0E33)
     override val heroCard = Color(0xFFFFFDF8)
@@ -360,6 +362,7 @@ object GhemotocNightColors : GhemotocColors {
     override val sdg16 = Color(0xFF13689E)
     override val onCard = Color(0xFFFFFFFF)
     override val hero = Color(0xFF141416)
+    override val rowCurrent = Color(0xFF232327)
     override val heroLine = Color(0xFF2A2A2F)
     override val heroDeep = Color(0xFF26262B)
     override val heroCard = Color(0xFF1C1C20)

@@ -17,6 +17,7 @@
 import { useId, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { CrossIcon } from '@/components/icons/CrossIcon';
 import { useTagCatalogue, type TagCatalogue } from '@/features/tags/hooks/useTagCatalogue';
 import { normaliseTypedText } from '@/lib/romanian-text';
 import { useWritingLanguage } from '@/lib/writing-language';
@@ -53,20 +54,7 @@ function TagChip({
         onClick={onRemove}
         className="inline-flex size-7 items-center justify-center rounded-cover text-ink-heading hover:bg-tint"
       >
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        </svg>
+        <CrossIcon size={14} />
       </button>
     </span>
   );
