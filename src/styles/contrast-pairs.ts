@@ -121,6 +121,36 @@ const textPairs: ContrastPair[] = [
     usedFor: 'footer words and links',
   },
   {
+    foreground: 'story-ink',
+    background: 'guide-paper',
+    minimumRatio: 4.5,
+    usedFor: 'the scene on a writing guide’s card (S1-E11-126)',
+  },
+  {
+    foreground: 'meta',
+    background: 'guide-paper',
+    minimumRatio: 4.5,
+    usedFor: 'the small words on a writing guide’s scene card (S1-E11-126)',
+  },
+  {
+    foreground: 'on-card',
+    background: 'guide-mark',
+    minimumRatio: 4.5,
+    usedFor: 'a marked phrase in a writing guide’s scene (S1-E11-126)',
+  },
+  {
+    foreground: 'on-footer',
+    background: 'guide-number',
+    minimumRatio: 4.5,
+    usedFor: 'the number of a note in a writing guide (S1-E11-126)',
+  },
+  {
+    foreground: 'guide-band-point',
+    background: 'footer-band',
+    minimumRatio: 4.5,
+    usedFor: 'the point that stands out in a guide’s exercise (S1-E11-126)',
+  },
+  {
     foreground: 'bug-tab-ink',
     background: 'paper',
     minimumRatio: 4.5,

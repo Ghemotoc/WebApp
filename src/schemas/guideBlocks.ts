@@ -19,7 +19,7 @@ const optionalWords = z.string().optional();
 /** A number that is the same in every language; empty in a draft. */
 const settingNumber = z.number().nullish();
 
-/** A picture file in public/guides/, with its size, so the page keeps its place while it loads. */
+/** A picture file in public/guide-pictures/, with its size, so the page keeps its place while it loads. */
 export const guidePictureSchema = z.object({
   file: neededWords,
   width: settingNumber,

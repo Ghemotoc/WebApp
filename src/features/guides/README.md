@@ -19,6 +19,12 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
   come the exercise (`GuideTryIt`) and the book (`GuideBook`). The bar's words are in the
   website-only `guidePage` namespace (`registerGuidePageTranslations.ts`), the ids the contents
   link to in `lib/stepAnchors.ts`.
+- The blocks on the page (S1-E11-126): `GuideStepBody` puts them between a step's paragraphs
+  (`lib/guideStepParts.ts`), `components/blocks/` has one component for each type behind
+  `GuideBlockView`, and the length of the words chooses the layout (`lib/guideBlockLayout.ts`).
+  `GuideChallengeParts` holds the exercise's rules and sample, `GuideTopPicture` the picture beside
+  the title. The pictures lie in `public/guide-pictures/`, each with a `-600.webp` copy for phones
+  (`src/test/guidePictures.test.ts`). The words also go into the first HTML (`server/guide-words.ts`).
 - `lib/guidesHome.ts` (NEWLOOK-4d): each area's icon on the Guides home.
 - `hooks/useGuides.ts`: the guides' cards, areas and authors for the visitor's place;
   `hooks/useGuide.ts`: one guide, read when it opens or, through `GuideLink`, a moment before;

@@ -213,6 +213,6 @@
   "partHints": {
     "afterParagraph": "0 pune blocul înaintea textului. Gol, apare la sfârșit.",
     "phrase": "Copiază-l din scenă, literă cu literă.",
-    "file": "Un fișier din public/guides, de exemplu holmes-watson.webp. Imaginile noi vin odată cu o versiune nouă a site-ului."
+    "file": "Un fișier din public/guide-pictures, de exemplu holmes-watson.webp. Imaginile noi vin odată cu o versiune nouă a site-ului."
   }
 }

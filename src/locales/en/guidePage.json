@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} of {{total}} · {{heading}}"
+    "stepOf": "{{number}} of {{total}} · {{heading}}",
+    "chapter": "ch. {{chapter}}",
+    "note": "note {{number}}",
+    "showAnswers": "Show the answers",
+    "slip": "Slip",
+    "checklist": "Checklist",
+    "ticksNotSaved": "The check marks are not saved. They clear when the page reloads.",
+    "rules": "Rules",
+    "seeSample": "See how I did it"
   }
 }

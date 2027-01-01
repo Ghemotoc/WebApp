@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} din {{total}} · {{heading}}"
+    "stepOf": "{{number}} din {{total}} · {{heading}}",
+    "chapter": "cap. {{chapter}}",
+    "note": "nota {{number}}",
+    "showAnswers": "Arată răspunsurile",
+    "slip": "Greșeală",
+    "checklist": "Listă de verificat",
+    "ticksNotSaved": "Bifele nu se salvează. Dispar când se reîncarcă pagina.",
+    "rules": "Reguli",
+    "seeSample": "Vezi cum am făcut eu"
   }
 }

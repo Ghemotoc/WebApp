@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} di {{total}} · {{heading}}"
+    "stepOf": "{{number}} di {{total}} · {{heading}}",
+    "chapter": "cap. {{chapter}}",
+    "note": "nota {{number}}",
+    "showAnswers": "Mostra le risposte",
+    "slip": "Svista",
+    "checklist": "Lista di controllo",
+    "ticksNotSaved": "Le spunte non vengono salvate. Spariscono quando la pagina si ricarica.",
+    "rules": "Regole",
+    "seeSample": "Guarda come ho fatto io"
   }
 }

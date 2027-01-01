@@ -2,7 +2,8 @@
  * GuideBook: the book that shows a guide's idea at work, in a lilac box after the exercise (boards
  * A13n-Guide .book; story S1-E11-123; it stood inside the first step before).
  *
- * "Book, Author" as the title and staff's words; when the guide links to a story in the library,
+ * Staff's heading and a line from the book, or "Book, Author" as the title without them (S1-E11-126),
+ * and staff's words; when the guide links to a story in the library,
  * also its cover and the button to read it. The story is asked for as this reader sees it
  * (get_story_page), so the box is left out when they may not open it: taken down, blocked, rated
  * above their age or hidden in their country. While the answer is on its way nothing shows, so a
@@ -24,6 +25,7 @@ import { languageAttributes } from '@/lib/text-direction';
 import type { GuideExample } from '@/schemas/guides';
 
 import { useGuidesTranslation } from '../registerGuidesTranslations';
+import { GuideWords } from './blocks/GuideWords';
 
 /** A story's address: "/s/the-metamorphosis", with or without a language in front. */
 const storyAddress = /^(?:\/[a-z]{2})?\/s\/([^/?#]+)/;
@@ -64,6 +66,32 @@ interface GuideBookProps {
 }
 
 /**
+ * The words of the box: the heading, a line from the book, why it is here and the book's name.
+ *
+ * @param props.example - the book and staff's words
+ * @param props.language - the guide's language
+ * @returns the words
+ */
+function BookWords({ example, language }: GuideBookProps) {
+  const bookName = `${example.title}, ${example.author}`;
+  return (
+    <div {...languageAttributes(language)} className="flex min-w-0 flex-col gap-2 lg:flex-1">
+      <h2 className="m-0 type-h2 wrap-anywhere text-ink-heading">
+        {withBrand(example.heading ?? bookName)}
+      </h2>
+      {example.quote && (
+        <blockquote className="m-0">
+          <GuideWords markdown={example.quote} language={language} look="story" />
+        </blockquote>
+      )}
+      <CmsMarkdown markdown={example.text} language={language} isArticle />
+      {/* The book's name, when the heading says something else. */}
+      {example.heading && <p className="m-0 type-meta">{withBrand(bookName)}</p>}
+    </div>
+  );
+}
+
+/**
  * Renders the box.
  *
  * @param props.example - the book, its author, the words and the optional link
@@ -87,12 +115,7 @@ export function GuideBook({ example, language }: GuideBookProps) {
       {story !== null && <BookCover story={story} />}
       {/* The button stands under the words on a phone and a tablet, beside them from 1024 px. */}
       <div className="flex min-w-0 flex-1 flex-col items-start gap-6 lg:flex-row lg:items-center lg:gap-10">
-        <div {...languageAttributes(language)} className="flex min-w-0 flex-col gap-2 lg:flex-1">
-          <h2 className="m-0 type-h2 wrap-anywhere text-ink-heading">
-            {`${withBrand(example.title)}, ${withBrand(example.author)}`}
-          </h2>
-          <CmsMarkdown markdown={example.text} language={language} isArticle />
-        </div>
+        <BookWords example={example} language={language} />
         {link !== '' && (
           <Link to={link} className={buttonClassName({ variant: 'secondary' }, 'lg:shrink-0')}>
             {t('guides.readExample')}

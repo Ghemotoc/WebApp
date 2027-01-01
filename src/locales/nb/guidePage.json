@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} av {{total}} · {{heading}}"
+    "stepOf": "{{number}} av {{total}} · {{heading}}",
+    "chapter": "kap. {{chapter}}",
+    "note": "merknad {{number}}",
+    "showAnswers": "Vis svarene",
+    "slip": "Glipp",
+    "checklist": "Sjekkliste",
+    "ticksNotSaved": "Avkrysningene lagres ikke. De forsvinner når siden lastes på nytt.",
+    "rules": "Regler",
+    "seeSample": "Se hvordan jeg gjorde det"
   }
 }

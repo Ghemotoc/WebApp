@@ -1,5 +1,13 @@
 {
   "guidePage": {
-    "stepOf": "{{number}} av {{total}} · {{heading}}"
+    "stepOf": "{{number}} av {{total}} · {{heading}}",
+    "chapter": "kap. {{chapter}}",
+    "note": "anteckning {{number}}",
+    "showAnswers": "Visa svaren",
+    "slip": "Miss",
+    "checklist": "Checklista",
+    "ticksNotSaved": "Bockarna sparas inte. De försvinner när sidan laddas om.",
+    "rules": "Regler",
+    "seeSample": "Se hur jag gjorde"
   }
 }

@@ -6,7 +6,8 @@
  * isArticle), and stop at 66 characters a line. Each step heading (h2) carries its number in a
  * yellow circle (dark grey at night), 44 px, 36 px on phones; the number is for the eye only, so
  * each step also has an id ("step-1") that the contents link to and useStepInView watches.
- * Who shows it: GuideReading. What it calls: CmsMarkdown, withBrand.
+ * A step's visual blocks stand between its paragraphs (GuideStepBody, S1-E11-126).
+ * Who shows it: GuideReading. What it calls: CmsMarkdown, GuideStepBody, withBrand.
  */
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { withBrand } from '@/features/website/lib/brandText';
@@ -15,6 +16,7 @@ import type { GuideStep } from '@/schemas/guides';
 
 import { stepAnchor } from '../lib/stepAnchors';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
+import { GuideStepBody } from './GuideStepBody';
 
 /**
  * One numbered step heading.
@@ -72,7 +74,7 @@ export function GuideSteps({ intro, steps, language }: GuideStepsProps) {
             className="flex scroll-mt-16 flex-col gap-5 min-[1200px]:scroll-mt-0"
           >
             <StepHeading number={index + 1} heading={step.heading} />
-            <CmsMarkdown markdown={step.body} language={language} isArticle />
+            <GuideStepBody step={step} language={language} />
           </li>
         ))}
       </ol>
