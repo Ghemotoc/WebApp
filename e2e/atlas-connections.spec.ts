@@ -7,6 +7,9 @@
  * - a relationship added on a sheet, with a type and a note, is listed on both characters'
  *   sheets; the type list offers every type; a custom one needs its label; Delete asks twice
  *   (S1-E17-14);
+ * - Change opens the relationship filled in; its type, direction and note change in the list, Undo
+ *   puts the old one back, "Keep private" stays, a double is refused and a clash gets the same advice
+ *   (S1-E17-41);
  * - the Connections page switches between the map, with the list under it, and the family tree; the
  *   map draws one line for each two people and names the characters not on it; a kind brings out
  *   its lines; a name opens the person's card, which leads to the sheet (S1-E17-15, S1-E17-39; the
@@ -313,6 +316,84 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await expect(
       valiSection.getByText('Vali is the child of Ana', { exact: true }).first(),
     ).toBeVisible();
+    await page.context().close();
+  });
+
+  test('Change opens a relationship filled in, saves it, and Undo puts the old one back', async ({
+    browser,
+  }) => {
+    // Kept private first, to see that a change leaves that alone.
+    runSql(`update public.story_character_relationships set is_private = true
+      where from_character_id = '${cast.ana}' and to_character_id = '${cast.vali}';`);
+    const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
+    const list = page.getByRole('region', { name: 'Relationships', exact: true });
+    await list.getByRole('button', { name: 'Change Ana is the parent of Vali' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Change a relationship' });
+    // Step 1: the form holds the relationship; only its own two characters can be picked.
+    const first = dialog.getByLabel('Character', { exact: true });
+    await expect(first).toHaveValue(cast.ana);
+    await expect(first.locator('option')).toHaveText(['Ana', 'Vali']);
+    await expect(dialog.getByRole('group', { name: 'Other character' })).toContainText('Vali');
+    const kinds = dialog.getByLabel('Relationship', { exact: true });
+    await expect(kinds).toHaveValue('parent_of');
+    const note = dialog.getByRole('textbox', { name: 'Note (optional)' });
+    await expect(note).toHaveValue('Raised him alone.');
+    // Step 2: another type, the other way round; the note stays without typing it again.
+    await kinds.selectOption('loves');
+    await first.selectOption({ label: 'Vali' });
+    await expect(dialog.getByRole('group', { name: 'Other character' })).toContainText('Ana');
+    await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(list.getByText('Vali loves Ana', { exact: true }).first()).toBeVisible();
+    await expect(list.getByText('Raised him alone.')).toBeVisible();
+    await expect(list.getByText('Ana is the parent of Vali', { exact: true })).toHaveCount(0);
+    expect(
+      runSql(`select kind || ' ' || is_private from public.story_character_relationships
+        where from_character_id = '${cast.vali}' and to_character_id = '${cast.ana}';`).trim(),
+    ).toBe('loves true');
+    // Step 3: Undo puts the old one back.
+    await expect(page.getByText('Relationship changed.')).toBeVisible();
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(
+      list.getByText('Ana is the parent of Vali', { exact: true }).first(),
+    ).toBeVisible();
+    runSql(`update public.story_character_relationships set is_private = false
+      where from_character_id = '${cast.ana}' and to_character_id = '${cast.vali}';`);
+    await page.context().close();
+  });
+
+  test('Change refuses a double and gives the same advice on a clash as Add', async ({
+    browser,
+  }) => {
+    // Ana is also a friend and an enemy of Vali, beside the parent of the first test.
+    runSql(`insert into public.story_character_relationships
+        (story_id, user_id, from_character_id, to_character_id, kind)
+      select '${writerStoryId}', '${writerId}', '${cast.ana}', '${cast.vali}', kind
+      from unnest(array['friend_of', 'enemy_of']) as kind;`);
+    const page = await openAs(browser, 'adult_writer', `${planAddress}/characters/${cast.ana}`);
+    const section = page.getByRole('region', { name: 'Relationships', exact: true });
+    await section.getByRole('button', { name: 'Change Ana is a friend of Vali' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Change a relationship' });
+    const kinds = dialog.getByLabel('Relationship', { exact: true });
+    const save = dialog.getByRole('button', { name: 'Save', exact: true });
+    // A double: the same words as in Add.
+    await kinds.selectOption('enemy_of');
+    await save.click();
+    await expect(dialog.getByText('That relationship is already there.')).toBeVisible();
+    // A clash with the parent: the same advice, and Go back returns to the form.
+    await kinds.selectOption('sibling_of');
+    await save.click();
+    await expect(dialog.getByText('This clashes with one already there')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Save anyway' })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Go back' }).click();
+    // Only the note: a relationship is never its own double.
+    await kinds.selectOption('friend_of');
+    await dialog.getByRole('textbox', { name: 'Note (optional)' }).fill('Since school.');
+    await save.click();
+    await expect(dialog).toBeHidden();
+    await expect(section.getByText('Since school.')).toBeVisible();
+    runSql(`delete from public.story_character_relationships
+      where story_id = '${writerStoryId}' and kind in ('friend_of', 'enemy_of');`);
     await page.context().close();
   });
 
