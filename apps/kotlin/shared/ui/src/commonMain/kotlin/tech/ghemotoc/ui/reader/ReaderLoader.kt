@@ -196,6 +196,9 @@ class ReaderViewModel(backend: GhemotocBackend, address: ReaderAddress) : ViewMo
         readChapters = ReadChapters.shared,
     )
 
+    /** Counts the reading, for the reading days in Library. */
+    val minutes = ReadingMinutes(backend.calls)
+
     /** The number on the chip at the chapter's end. */
     val comments = CommentCounter(
         viewModelScope,
