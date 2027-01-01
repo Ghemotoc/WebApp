@@ -1,6 +1,6 @@
 /*
- * A tablet's menu (S1-E16-53): three pairs over a foot with the account, Settings and Log out; open and
- * closed, for a member and a visitor. It takes the pictures too.
+ * A tablet's menu (S1-E16-53 and 57): three pairs and the shelves opened last, over a foot with the account,
+ * Settings and Log out; open and closed, for a member and a visitor. It takes the pictures too.
  * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
  * What it calls next: openApp() over the sample answers.
  */
@@ -17,6 +17,7 @@ import tech.ghemotoc.ui.navigation.TopLevelDestination
 
 private const val LARGEST = 2f
 private const val CLOSE = "Close menu"
+private const val SHELF_ROW = "For a rainy Sunday, 4 stories"
 
 /** Where the page starts: the panel of 248 with 8 on both sides of it. */
 private const val PAGE_START = 264
@@ -38,12 +39,13 @@ private fun OpenApp.menuNames(): List<String> = controls
     }
 
 /** The names of the marked pages in the menu. */
-private fun OpenApp.marked(): Int = controls.count { it.left() < PAGE_START && it.config.getOrNull(SemanticsProperties.Selected) == true }
+private fun OpenApp.marked(): Int = nodes.count { it.left() < PAGE_START && it.config.getOrNull(SemanticsProperties.Selected) == true }
 
 /** Everything about the menu, in one go. */
 internal fun walkThroughTheTabletMenu() {
     aMembersMenu()
     settingsMarksNoPage()
+    theShelves()
     aVisitorsMenu()
     picturesOfTheMenu()
 }
@@ -68,6 +70,22 @@ private fun settingsMarksNoPage() {
     app.close()
 }
 
+private fun theShelves() {
+    val app = open(Shot("tablet-menu", device = Device.Tablet))
+    app.lookFor("the shelf") { SHELF_ROW in app.menuNames() }
+    app.press(SHELF_ROW)
+    app.lookFor("the open shelf") { app.showsPart("The Counterfeit Orchard") && app.marked() == 1 }
+    app.savePicture("menu-shelf")
+    app.press("Shelves")
+    app.lookFor("the folded group") { SHELF_ROW !in app.menuNames() }
+    assertEquals(1, app.marked(), "With the group folded, Library is marked.")
+    app.savePicture("menu-shelves-folded")
+    app.pressBack()
+    app.press("Shelves")
+    app.lookFor("the Library") { SHELF_ROW in app.menuNames() && app.marked() == 1 }
+    app.close()
+}
+
 private fun aVisitorsMenu() {
     val app = open(Shot("tablet-menu", device = Device.Tablet), "visitor")
     app.lookFor("the way in") { "Log in" in app.menuNames() }
@@ -87,6 +105,7 @@ private fun picturesOfTheMenu() {
         Shot("menu-closed", TopLevelDestination.Library, device = Device.Tablet),
         Shot("menu-closed-night", TopLevelDestination.Profile, device = Device.TabletNight),
         Shot("menu-upright", device = Device.UprightTablet),
+        Shot("menu-large", device = Device.Tablet, textSize = 1.3f),
         Shot("menu-foldable-spanish", device = Device.Foldable, language = "es"),
         Shot("menu-foldable-largest", TopLevelDestination.Write, device = Device.Foldable, textSize = LARGEST, language = "de"),
     ).forEach { shot ->

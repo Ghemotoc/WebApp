@@ -88,13 +88,21 @@ internal fun menuPairsFor(isVisitor: Boolean): List<List<MenuPage>> =
     menuPairs.map { pair -> pair.filter { !isVisitor || !it.isForMembers } }.filter { it.isNotEmpty() }
 
 /**
+ * What the menu's rows do.
+ *
+ * @property openPage opens a page, or its first screen when it is open already.
+ * @property openSettings opens Settings on the open page, so Back leads to where the person was.
+ * @property openShelf opens the shelf with this ID on top of the Library.
+ */
+internal class MenuActions(val openPage: (MenuPage) -> Unit, val openSettings: () -> Unit, val openShelf: (String) -> Unit)
+
+/**
  * The menu.
  *
  * @param menu open or narrow.
  * @param openPage the page marked as open (menuMarkFor).
  * @param memory opens and closes it.
- * @param onPageTapped called with the page the person tapped.
- * @param onSettings opens Settings on the open page, so Back leads to where the person was.
+ * @param actions what its rows do.
  */
 @Composable
 internal fun SideMenuBar(
@@ -102,15 +110,14 @@ internal fun SideMenuBar(
     openPage: MenuPage?,
     state: SideMenuState,
     memory: SideMenuMemory,
-    onPageTapped: (MenuPage) -> Unit,
-    onSettings: () -> Unit,
+    actions: MenuActions,
 ) {
     val colors = GhemotocTokens.colors
     val isOpen = menu == SideMenu.Open
     val shape = RoundedCornerShape(GhemotocSize.menuCorner)
     val foot = MenuFootState(state.isVisitor, rememberMenuAccount(openPage), openPage == MenuPage.Profile, state.toContinue)
     // Logged out on a page for members: a visitor starts at Home.
-    LaunchedEffect(state.isVisitor, openPage) { if (state.isVisitor && openPage?.isForMembers == true) onPageTapped(MenuPage.Home) }
+    LaunchedEffect(state.isVisitor, openPage) { if (state.isVisitor && openPage?.isForMembers == true) actions.openPage(MenuPage.Home) }
     // The Scaffold has already kept everything clear of the system bars.
     Column(
         Modifier
@@ -123,9 +130,9 @@ internal fun SideMenuBar(
     ) {
         MenuHead(isOpen, canTurn = canOpenSideMenu(windowSize()), memory::turn)
         if (isOpen) {
-            OpenMenu(openPage, state, foot, onPageTapped, onSettings)
+            OpenMenu(openPage, state, foot, actions)
         } else {
-            NarrowMenu(openPage, state, foot, onPageTapped, onSettings)
+            NarrowMenu(openPage, state, foot, actions.openPage, actions.openSettings)
         }
     }
 }
@@ -136,17 +143,21 @@ private fun ColumnScope.OpenMenu(
     openPage: MenuPage?,
     state: SideMenuState,
     foot: MenuFootState,
-    onPageTapped: (MenuPage) -> Unit,
-    onSettings: () -> Unit,
+    actions: MenuActions,
 ) {
     // With large text the foot alone would leave the pages no room, so the story scrolls with them.
     val reading = foot.toContinue.takeIf { hasLargeText() }
-    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = GhemotocSpace.medium)) {
+    val scroll = rememberScrollState()
+    val shelves = rememberFittingShelves(state.shelves, scroll)
+    // The shelf on screen has its own row, so only that one is marked.
+    val markedPage = openPage.takeUnless { shelves.hasOpenRow }
+    Column(Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = GhemotocSpace.medium)) {
         Column(Modifier.selectableGroup()) {
             menuPairsFor(state.isVisitor).forEachIndexed { index, pair ->
                 if (index > 0) Spacer(Modifier.height(GhemotocSpace.large))
-                pair.forEach { OpenMenuRow(it, it == openPage, state.inboxCount ?: 0) { onPageTapped(it) } }
+                pair.forEach { OpenMenuRow(it, it == markedPage, state.inboxCount ?: 0) { actions.openPage(it) } }
             }
+            MenuShelfGroup(shelves, actions.openShelf)
         }
         if (reading != null) ContinueBox(reading, LocalAppNavigator.current, Modifier.padding(vertical = GhemotocSpace.medium))
     }
@@ -154,8 +165,8 @@ private fun ColumnScope.OpenMenu(
     MenuFoot(
         if (reading == null) foot else MenuFootState(foot.isVisitor, foot.account, foot.isProfileOpen, toContinue = null),
         rememberLogOut(),
-        openProfile = { onPageTapped(MenuPage.Profile) },
-        openSettings = onSettings,
+        openProfile = { actions.openPage(MenuPage.Profile) },
+        openSettings = actions.openSettings,
         Modifier.padding(start = GhemotocSpace.medium, end = GhemotocSpace.medium, top = GhemotocSpace.small, bottom = GhemotocSpace.medium),
     )
 }

@@ -30,7 +30,10 @@ import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.inbox.InboxCountViewModel
 import tech.ghemotoc.ui.inbox.KeepInboxCounted
 import tech.ghemotoc.ui.inbox.read
+import tech.ghemotoc.ui.library.LibraryRepository
 import tech.ghemotoc.ui.menu.MenuAccount
+import tech.ghemotoc.ui.menu.MenuShelves
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.platform.DeviceNotes
@@ -76,8 +79,32 @@ fun sideMenuFor(window: DpSize, isClosed: Boolean): SideMenu = when {
  * @property isVisitor nobody is logged in: no Inbox, no Together and "Log in" at the foot.
  * @property inboxCount how many new things wait in the Inbox, or null for a visitor, who has none.
  * @property toContinue the story to go on with, or null.
+ * @property shelves the shelves opened last.
  */
-class SideMenuState(val isVisitor: Boolean, val inboxCount: Int?, val toContinue: ContinueReadingAnswer?)
+class SideMenuState(
+    val isVisitor: Boolean,
+    val inboxCount: Int?,
+    val toContinue: ContinueReadingAnswer?,
+    val shelves: MenuShelfState,
+)
+
+/** Keeps the shelves opened last for as long as the app's window lives. */
+class MenuShelvesViewModel(backend: GhemotocBackend, notes: DeviceNotes) : ViewModel() {
+    /** The shelves, in the order of the menu. */
+    val shelves = MenuShelves(viewModelScope, backend.session.signInState, LibraryRepository(backend.calls), notes)
+}
+
+/** The shelves of a tablet's menu, or null on a phone, which never asks the database for them. */
+@Composable
+internal fun rememberMenuShelves(isPhone: Boolean, openPage: MenuPage?): MenuShelves? {
+    if (isPhone) return null
+    val backend = LocalGhemotocBackend.current
+    val notes = rememberDeviceNotes()
+    val shelves = viewModel { MenuShelvesViewModel(backend, notes) }.shelves
+    // A shelf made on the website shows once another page opens.
+    LaunchedEffect(openPage) { shelves.refresh() }
+    return shelves
+}
 
 /** Holds the member's name for the menu's foot for as long as the app's window lives. */
 class MenuAccountViewModel(backend: GhemotocBackend) : ViewModel() {
@@ -99,12 +126,27 @@ internal fun rememberMenuAccount(openPage: MenuPage?): OwnProfile? {
     return (state as? ScreenState.Ready)?.value
 }
 
-/** Follows what changes. @param keeper knows the story to continue. @param isVisitor nobody is logged in. */
+/**
+ * Follows what changes.
+ *
+ * @param keeper knows the story to continue.
+ * @param isVisitor nobody is logged in.
+ * @param shelves the shelves of the menu, or null on a phone.
+ * @param route the screen on top, which says whether a shelf is open.
+ */
 @Composable
-fun rememberSideMenuState(keeper: ContinueReadingKeeper, isVisitor: Boolean): SideMenuState {
+fun rememberSideMenuState(
+    keeper: ContinueReadingKeeper,
+    isVisitor: Boolean,
+    shelves: MenuShelves?,
+    route: AppRoute?,
+): SideMenuState {
     val backend = LocalGhemotocBackend.current
     val inbox = viewModel { InboxCountViewModel(backend) }.inbox
     val count by inbox.count.collectAsStateWithLifecycle()
     KeepInboxCounted(inbox)
-    return SideMenuState(isVisitor, count, storyToContinue(keeper))
+    val rows = shelves?.shown?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val openId = (route as? AppRoute.Shelf)?.shelfId
+    val shelfState = MenuShelfState(rows, openId, shelves?.isFolded == true) { shelves?.turnFold() }
+    return SideMenuState(isVisitor, count, storyToContinue(keeper), shelfState)
 }

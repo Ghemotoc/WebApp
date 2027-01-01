@@ -60,6 +60,7 @@ import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.continuing.LocalContinueReading
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.ClockStrip
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -105,7 +106,8 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
     val route = routeKey?.let(AppRoute::fromKey)
     val continueReading = rememberContinueReading(route)
     val isVisitor = isVisitor()
-    val menuState = rememberSideMenuState(continueReading, isVisitor)
+    val menuShelves = rememberMenuShelves(isPhone, openPage)
+    val menuState = rememberSideMenuState(continueReading, isVisitor, menuShelves, route)
 
     // A phone's tabs show icons; their words come when the finger pulls past the page's end (S1-E16-60).
     val tabWords = remember { TabWords() }
@@ -132,6 +134,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
                 LocalWholeScreen provides onWholeScreen,
                 LocalClockStrip provides onClockStrip,
                 LocalFold provides fold,
+                LocalMenuShelves provides menuShelves,
             ) {
                 PutOpenPageBesideItsList(navController, backStackEntry)
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
@@ -141,8 +144,11 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
                             menuMarkFor(openPage, route),
                             menuState,
                             memory,
-                            onPageTapped,
-                            onSettings = { if (route != AppRoute.Settings) appNavigator.open(AppRoute.Settings) },
+                            MenuActions(
+                                onPageTapped,
+                                openSettings = { if (route != AppRoute.Settings) appNavigator.open(AppRoute.Settings) },
+                                openShelf = { id -> if (route != AppRoute.Shelf(id)) navController.openShelf(id, openPage) },
+                            ),
                         )
                     }
                     // Always at this place in the tree, so closing the menu or turning the tablet keeps every screen.
@@ -209,6 +215,13 @@ private fun NavHostController.openPage(tapped: MenuPage, current: MenuPage?) {
             restoreState = true
         }
     }
+}
+
+/** Opens a shelf from the menu on top of the Library's first screen, so Back leads to the Library. */
+private fun NavHostController.openShelf(id: String, current: MenuPage?) {
+    if (current != MenuPage.Library) openPage(MenuPage.Library, current)
+    popBackStack(route = MenuPage.Library.rootRoute, inclusive = false)
+    navigate(pushedScreenRoute(MenuPage.Library, AppRoute.Shelf(id)))
 }
 
 /** True once the app knows that nobody is signed in. */
