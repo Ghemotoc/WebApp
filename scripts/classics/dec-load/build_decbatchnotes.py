@@ -28,6 +28,8 @@ BOOKS = [  # (id, catalogue numbers, the translator whose notes they are, the la
 
 STYLE = {  # the live layout of a note and its mark, and how the file gives its notes
     "bracket": (re.compile(r"^\\\[(\d+[a-z]?)\\\] (.*)$", re.S), re.compile(r"\\\[(\d+[a-z]?)\\\]"), "\\[{n}\\] {t}", "footnote"),
+    "list": (re.compile(r"^\\\[(\d+[a-z]?)\\\] (.*)$", re.S), re.compile(r"\\\[(\d+[a-z]?)\\\]"), "\\[{n}\\] {t}", "list"),
+    "return": (re.compile(r"^\\\[(\d+[a-z]?)\\\] (.*)$", re.S), re.compile(r"\\\[(\d+[a-z]?)\\\]"), "\\[{n}\\] {t}", "return"),
     "paren": (re.compile(r"^\((\d+[a-z]?)\) (.*)$", re.S), re.compile(r"\((\d+[a-z]?)\)"), "({n}) {t}", "paren"),
 }
 FILE_NOTE = re.compile(r"^\\\[Footnote (\d+[a-z]?): (.*?)\\\]$", re.S)  # how the builder gives a file's note
@@ -72,6 +74,15 @@ def file_notes(nums, kind="footnote"):
                 while depth and k < len(src):
                     depth += {"[": 1, "]": -1}.get(src[k], 0); k += 1
                 found.append((m.group(1), src[m.end():k - 1].strip("\n"))); offs[found[-1]] = m.start()
+        elif kind == "list":  # "  [7] text" blocks under a FOOTNOTES heading (Cary)
+            for m in re.finditer(r"(?m)(?<=\n\n)  \[(\d+[a-z]?)\] (.+(?:\n[ \t]*\S.*)*)", src):
+                found.append((m.group(1), m.group(2))); offs[found[-1]] = m.start()
+        elif kind == "return":  # "7 (return) [ text]" notes at the end of the book (Melmoth's Pliny)
+            for m in re.finditer(r"(?<![\w\]])(\d+) \(return\) \[ ?", src):
+                depth, k = 1, m.end()
+                while depth and k < len(src):
+                    depth += {"[": 1, "]": -1}.get(src[k], 0); k += 1
+                found.append((m.group(1), src[m.end():k - 1].strip())); offs[found[-1]] = m.start()
         else:  # "(7) text" paragraphs, each to the next blank line
             for m in re.finditer(r"(?m)(?<=\n\n) \((\d+[a-z]?)\) (.+(?:\n[ \t]*\S.*)*)", src):  # a block that stands one space in
                 found.append((m.group(1), m.group(2))); offs[found[-1]] = m.start()
@@ -168,7 +179,9 @@ def book(rid, nums, L, style="bracket"):
         for n in lost:
             before = [h for h in held if num(h) < num(n)]; after = [h for h in held if num(h) > num(n)]
             end = len(ps)
-            while end > 1 and re.fullmatch(r"\*[^*\n]{1,80}\*", ps[end - 1].strip()): end -= 1  # the next story's title closes some chapters
+            while end > 1 and (re.fullmatch(r"\*[^*\n]{1,80}\*", ps[end - 1].strip())  # the next story's title closes some chapters
+                               or re.fullmatch(r"[IVXLCDM]+ -- [^\n]{1,80}", ps[end - 1].strip())): end -= 1  # or the next letter's
+            if style == "return": before = after = []  # Pliny: the few live notes stand loose in the text; the lost ones go at the end
             at = held[max(before, key=num)] + 1 if before else held[min(after, key=num)] if after else end
             ins.setdefault(at, []).append(n)
         for at in sorted(ins, reverse=True):

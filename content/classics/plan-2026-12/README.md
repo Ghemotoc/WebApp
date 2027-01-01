@@ -162,3 +162,14 @@ scripts/classics/dec-load/build_decbatchnotes.py; 8 rows, 22 calls in 22 parts; 
 - In Dakyns' notes a word broken at a hyphen at a print line end is closed up (ill-proportioned), and 68 notes
   already live that kept print line ends (Memorabilia 39, Hiero 12, Polity 17) take the file's joined note, with
   the same words; a note the file sets as verse keeps its lines.
+
+## decbatchnotesb (built 1 Jan 2027, not loaded)
+
+The second notes file, built like decbatchnotes by scripts/classics/dec-load/build_decbatchnotesb.py; 2 rows,
+one book in each part; sha256 390bad2dd188cc1bd3b68597a49d05d6c2be322f1adf5b93653f4c8ca0426a92.
+
+- Apology, Crito and Phaedo, tr. Cary: Cary's 30 notes to the three dialogues (1 to 11, 25 to 44; note 33 has
+  no mark in the live text), each at the end of its chapter in the live "[N]" layout. The notes 12 to 24 belong
+  to the editor's introduction to the Phaedo and are not added.
+- Letters of Pliny, tr. Melmoth, revised by Bosanquet: the 116 lost notes signed "M." (Melmoth's), at the end of
+  each chapter, above a closing letter heading. The unsigned notes are left out until it is clear who wrote them.
