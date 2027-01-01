@@ -1,6 +1,8 @@
 /**
  * useNewStoryForm: the new story form's state, checks and the create call (story S1-E3-01).
  *
+ * A story started for a character's name (?from=character&name=Ylva) goes back to that name
+ * (S1-E21-10).
  * Who calls it: NewStoryPage. What it calls: the zod schema (src/schemas/story.ts) to check the
  * answers, then api/stories.ts → create_story(); on success the writer's story list is refreshed,
  * who can read it and "Set in" are saved (saveNewStoryExtras(), CALM-9 board D02), chapter one is
@@ -23,6 +25,7 @@ import { promptIdFrom, startStoryFromPrompt } from '@/features/hub/api/hubPrompt
 import { hubPromptsKey } from '@/features/hub/hooks/useHubPrompts';
 import { newStorySchema, type NewStoryInput } from '@/schemas/story';
 import { trackEvent } from '@/lib/analytics/track';
+import { nameFromAddress, newCharacterPath } from '@/lib/newCharacterAddress';
 import { useUnsavedWarning } from '@/lib/forms/useUnsavedWarning';
 
 import { createChapter, type CreateChapterResult } from '../api/chapters';
@@ -235,13 +238,20 @@ function answersToSend(answers: StoryAnswers): StoryAnswers {
 
 /**
  * What the writer came from, read from the page's address: Story Atlas (?from=plan, S1-E17-01),
- * the Write card of the home page's sketch (?from=sketch, KEEPIT-1) or the hub's "Write from this
+ * a character's name that waits for a story (?from=character, S1-E21-10), the Write card of the
+ * home page's sketch (?from=sketch, KEEPIT-1) or the hub's "Write from this
  * prompt" (?prompt=<ID>, GAPS-12c).
  */
 function useWhereStoryStarted() {
   const [searchParams] = useSearchParams();
   return {
-    startedFromAtlas: searchParams.get('from') === 'plan',
+    /** Where a story made for Story Atlas opens; null for one that opens in the editor. */
+    atlasPathAfter: (storySlug: string) => {
+      const from = searchParams.get('from');
+      if (from === 'plan') return `/plan/s/${storySlug}`;
+      if (from !== 'character') return null;
+      return newCharacterPath(nameFromAddress(searchParams.get('name')), storySlug);
+    },
     startedFromSketch: searchParams.get('from') === 'sketch',
     promptId: promptIdFrom(searchParams.get('prompt')),
   };
@@ -266,7 +276,7 @@ export function useNewStoryForm() {
   const { userId } = useSession();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const { startedFromAtlas, startedFromSketch, promptId } = useWhereStoryStarted();
+  const { atlasPathAfter, startedFromSketch, promptId } = useWhereStoryStarted();
 
   const create = useMutation({
     mutationFn: async (input: NewStoryInput) => createStory(await requireClient(), input),
@@ -286,10 +296,9 @@ export function useNewStoryForm() {
       // The category only, never the story (docs/analytics-events.md).
       trackEvent('story_created', { category: input.categorySlug });
       // Step 4 (S1-E17-01): a story made from Story Atlas opens on its plan's at-a-glance page.
-      if (startedFromAtlas) {
-        await navigate(`/plan/s/${result.slug}`);
-        return;
-      }
+      // One made for a character's name goes back to the name, with this story chosen (S1-E21-10).
+      const atlasPath = atlasPathAfter(result.slug);
+      if (atlasPath !== null) return navigate(atlasPath);
       // Step 5: chapter one (from the kept sketch when the writer came from its card), and the
       // editor opens on it; the Write card goes once the sketch is used.
       await openChapterOne(navigate, result.slug, {

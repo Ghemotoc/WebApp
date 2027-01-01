@@ -52,6 +52,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'footerPages',
   'landingPages',
   'llms',
+  // The pages with names for characters (S1-E3-28).
+  'names',
   'pageHeads',
   'pageNumbers',
   // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).

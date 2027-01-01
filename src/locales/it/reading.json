@@ -33,7 +33,7 @@
     "noChaptersOwner": "Ancora nessun capitolo. Scrivi il primo da Scrivi.",
     "draftChapter": "Bozza",
     "scheduledChapter": "Programmato",
-    "notPublicYet": "Questo lo vedi solo tu finché non esce il primo capitolo. I lettori lo vedranno così.",
+    "notPublicYet": "Gli altri membri non possono vederlo finché non esce il primo capitolo. I lettori lo vedranno così.",
     "seeProfile": "Vedi il profilo",
     "copiedWorkNote": "I moderatori hanno trovato parti copiate da un’opera pubblicata.",
     "statsLabel": "Numeri della storia",
@@ -282,6 +282,7 @@
       "barLabel": "Commenta le parole scelte"
     },
     "storyButton": "Storia",
+    "moreFor": "Altre opzioni per {{title}}",
     "backToStoryPage": "Torna alla pagina della storia",
     "theLastChapter": "l’ultimo capitolo",
     "theLastChapter_poem": "l’ultima poesia",

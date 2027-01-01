@@ -580,7 +580,7 @@
     "pick": "Class",
     "share": "Share only with this class",
     "sharedWith": "Only {{name}} can read it now.",
-    "sharedWithDeleted": "Its class was deleted, so only you can read it.",
+    "sharedWithDeleted": "Its class was deleted, so other members can't read it.",
     "makePublic": "Make it public",
     "saved": "Saved.",
     "failures": {

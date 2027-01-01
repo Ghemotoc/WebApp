@@ -13,22 +13,18 @@
  * per-message Report); the accessible name names the item either way.
  * Accessible name: "Report @inkwolf" (the item named), so a screen reader knows which Report.
  * Size: the button itself carries only two common texts; the dialog and the reporting texts are
- * fetched the first time it is pressed (LoadedReportDialog, split out in S1-E6-03 so the chapter
- * reader stays inside its script budget).
+ * fetched the first time it is pressed (ReportDialogPlace). A menu that holds Report as one of its
+ * lines uses useReportOpening and ReportDialogPlace without this button (ChapterBarMenu, S1-E4-16).
  */
-import { lazy, Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { StoryIcon } from '@/components/icons/StoryIcon';
 import { Button } from '@/components/ui/Button';
 
 import type { ReportableType } from '../api/reports';
+import { useReportOpening } from '../hooks/useReportOpening';
 
-/** The dialog with its texts, in its own file, fetched on the first press. */
-const LoadedReportDialog = lazy(async () => {
-  const module = await import('./LoadedReportDialog');
-  return { default: module.LoadedReportDialog };
-});
+import { ReportDialogPlace } from './ReportDialogPlace';
 
 /** What the button needs. */
 export interface ReportButtonProps {
@@ -76,19 +72,6 @@ const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; clas
 /** The looks that draw the flag before the word (or alone, for the icon). */
 const lookShowsFlag: ReadonlySet<ReportButtonLook> = new Set(['flaggedText', 'pill', 'icon']);
 
-/** The longest passage the database keeps (reports_copy_field_lengths). */
-const longestPassage = 4000;
-
-/**
- * The text selected on the page, if any.
- *
- * @returns the selection, trimmed and cut to 4,000 characters, or null when nothing is selected
- */
-function readSelectedPassage(): string | null {
-  const text = window.getSelection()?.toString().trim() ?? '';
-  return text === '' ? null : text.slice(0, longestPassage);
-}
-
 /**
  * Renders the button and its dialog.
  *
@@ -104,23 +87,7 @@ export function ReportButton({
   onClosed,
 }: ReportButtonProps) {
   const { t } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
-  // The dialog's file is fetched on the first press and then kept, so closing it costs nothing.
-  const [hasOpened, setHasOpened] = useState(false);
-  // The text the reader had selected when they pressed Report, attached to a copied-work report
-  // automatically (S1-E10-08). Read on the press, before the dialog takes focus.
-  const [selectedPassage, setSelectedPassage] = useState<string | null>(null);
-
-  // A mouse press can clear the selection before the click lands, so it is read on pointer down too.
-  const passageAtPointerDown = useRef<string | null>(null);
-
-  /** Opens the dialog with whatever text is selected on the page. */
-  function open() {
-    setSelectedPassage(readSelectedPassage() ?? passageAtPointerDown.current);
-    passageAtPointerDown.current = null;
-    setHasOpened(true);
-    setIsOpen(true);
-  }
+  const opening = useReportOpening();
 
   return (
     <>
@@ -135,31 +102,22 @@ export function ReportButton({
         aria-label={
           visibleLabel === undefined ? t('actions.reportItem', { item: itemLabel }) : undefined
         }
-        onPointerDown={() => {
-          passageAtPointerDown.current = readSelectedPassage();
-        }}
-        onClick={open}
+        // A press can clear the selected text before the click lands, so it is read on pointer down.
+        onPointerDown={opening.rememberPassage}
+        onClick={opening.open}
       >
         {/* The flag is decorative: the accessible name says what is reported. */}
         {lookShowsFlag.has(look) && <StoryIcon name="flag" size={look === 'icon' ? 16 : 14} />}
         {look !== 'icon' && (visibleLabel ?? t('actions.report'))}
         {screenReaderEnd !== undefined && <span className="sr-only"> {screenReaderEnd}</span>}
       </Button>
-      {hasOpened && (
-        <Suspense fallback={null}>
-          <LoadedReportDialog
-            isOpen={isOpen}
-            onClose={() => {
-              setIsOpen(false);
-              onClosed?.();
-            }}
-            itemType={itemType}
-            itemReference={itemReference}
-            itemLabel={itemLabel}
-            selectedPassage={selectedPassage}
-          />
-        </Suspense>
-      )}
+      <ReportDialogPlace
+        opening={opening}
+        itemType={itemType}
+        itemReference={itemReference}
+        itemLabel={itemLabel}
+        onClosed={onClosed}
+      />
     </>
   );
 }

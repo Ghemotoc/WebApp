@@ -249,7 +249,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, sans titre</string>
     <string name="discovery__cards__openDraft">Ouvrir le brouillon</string>
     <string name="discovery__cards__newStoryTitle">Commencer une nouvelle histoire</string>
-    <string name="discovery__cards__newStoryText">Un poème, un essai ou un premier chapitre. Il reste privé jusqu’à sa publication.</string>
+    <string name="discovery__cards__newStoryText">Un poème, un essai ou un premier chapitre. Les autres membres ne peuvent pas voir un brouillon.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">Pour %1$s</string>
     <!-- %1 = title -->

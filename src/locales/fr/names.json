@@ -1,0 +1,116 @@
+{
+  "card": {
+    "label": "Qui est-ce ?",
+    "surprise": "Au hasard",
+    "announced": "Nouveau nom : {{name}}"
+  },
+  "helper": {
+    "title": "Aide-moi à choisir",
+    "step": "{{n}} sur {{m}}",
+    "language": "Quelle langue parle-t-on à la maison ?",
+    "letter": "Par quelle lettre commence-t-il ?",
+    "anyLetter": "N’importe quelle lettre",
+    "back": "Retour",
+    "again": "Recommencer"
+  },
+  "list": {
+    "title": "Prénoms et sens",
+    "titlePlain": "Prénoms",
+    "languageLabel": "Quelle langue ? {{language}}",
+    "anyLanguage": "Toutes les langues",
+    "findLanguage": "Trouver une langue",
+    "noLanguage": "Cette langue n’est pas dans la liste.",
+    "uncertain": "L’origine n’est pas certaine",
+    "noMeaningNote": "S’il n’y a rien sous un nom, nous n’en avons pas encore trouvé le sens.",
+    "showNew": "Voir d’autres noms",
+    "byLanguage": "Noms par langue",
+    "notSure": "Langue incertaine",
+    "notSureLabel": "Langue incertaine : prénoms sans langue",
+    "firstName": "Prénom",
+    "languagesFound_one": "{{count}} langue",
+    "languagesFound_many": "{{count}} langues",
+    "languagesFound_other": "{{count}} langues"
+  },
+  "letters": {
+    "title": "{{first_many}} par lettre",
+    "label": "Prénoms en {{letter}}",
+    "more": "Plus de noms"
+  },
+  "tips": {
+    "title": "Comment nommer un personnage",
+    "loud": {
+      "title": "Dis-le à voix haute",
+      "body": "Dis-le avec les autres noms de l’histoire. Si deux se ressemblent, on risque de les confondre à la lecture."
+    },
+    "year": {
+      "title": "Pense à l’année",
+      "body": "Les prénoms se démodent, alors celui d’une grand-mère peut révéler son âge."
+    },
+    "meaning": {
+      "title": "Regarde le sens",
+      "body": "Tu pourrais donner à la fille timide un prénom qui veut dire louve, et laisser le public découvrir pourquoi."
+    },
+    "nickname": {
+      "title": "Trouve le diminutif",
+      "body": "À l’école, on dit le prénom en entier, et entre amis on n’en dit que la moitié. À la lecture, on entend donc qui parle."
+    },
+    "atlas": {
+      "title": "C’est trouvé ?",
+      "body": "Mets-le dans le Story Atlas. Il garde les notes sur les personnages et les lieux à côté du brouillon.",
+      "link": "À propos du Story Atlas"
+    }
+  },
+  "questions": {
+    "title": "Questions",
+    "real": {
+      "question": "Ces noms sont-ils réels ?",
+      "answer": "Oui. Ils viennent de Wikidata, une base de données publique et libre."
+    },
+    "uncertain": {
+      "question": "Pourquoi lit-on « L’origine n’est pas certaine » ?",
+      "answer": "Parce que les sources se contredisent, ou que personne ne sait d’où vient le nom, et nous préférons le dire plutôt que de deviner."
+    },
+    "ai": {
+      "question": "Est-ce une IA qui invente les noms ?",
+      "answer": "Non, les noms viennent de Wikidata, une base de données publique et libre. Une IA nous aide à écrire les sens en quelques mots à partir des sources que nous trouvons.",
+      "answerPlain": "Non, les noms viennent de Wikidata, une base de données publique et libre."
+    },
+    "use": {
+      "question": "Puis-je utiliser un nom dans mon histoire ?",
+      "answer": "Oui, n’importe lequel."
+    },
+    "saved": {
+      "question": "Gardez-vous les noms que je regarde ?",
+      "answer": "Non, alors note ceux qui te plaisent."
+    }
+  },
+  "closing": {
+    "title": "Donne une histoire à ce nom",
+    "body": "Écris une ligne ce soir. Si le nom ne va plus demain, change-le."
+  },
+  "use": {
+    "button": "Utiliser ce nom",
+    "short": "Utiliser",
+    "buttonLabel": "Utiliser ce nom : {{name}}",
+    "shortLabel": "Utiliser {{name}}",
+    "title": "Nouveau personnage",
+    "name": "Nom",
+    "story": "Quelle histoire ?",
+    "create": "Créer le personnage",
+    "pickAnother": "Choisir un autre nom",
+    "noStory": "Un personnage a d’abord besoin d’une histoire. Le nom t’attend ici.",
+    "startStory": "Commencer une histoire",
+    "findName": "Trouver un nom"
+  },
+  "search": {
+    "label": "Chercher par sens",
+    "placeholder": "étoile, loup, hiver",
+    "button": "Rechercher",
+    "found": "Noms qui veulent dire {{word}}",
+    "none": "Aucun nom ici ne veut dire {{word}}",
+    "similar": "Mais ceux-ci s’écrivent presque pareil.",
+    "simpler": "Essaie un mot plus simple, comme étoile.",
+    "more": "Il y en a peut-être d’autres, car nous ne connaissons pas le sens de chaque nom.",
+    "clear": "Effacer la recherche"
+  }
+}

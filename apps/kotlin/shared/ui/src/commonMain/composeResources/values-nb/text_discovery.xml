@@ -240,7 +240,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, uten tittel</string>
     <string name="discovery__cards__openDraft">Åpne utkastet</string>
     <string name="discovery__cards__newStoryTitle">Begynn på en ny fortelling</string>
-    <string name="discovery__cards__newStoryText">Et dikt, et essay eller kapittel én. Privat til du publiserer.</string>
+    <string name="discovery__cards__newStoryText">Et dikt, et essay eller kapittel én. Andre medlemmer kan ikke se et utkast.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">For %1$s</string>
     <!-- %1 = title -->

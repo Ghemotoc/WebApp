@@ -5,7 +5,7 @@
   "closeStories": "Fermer la liste des histoires",
   "start": {
     "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.",
-    "body": "Les brouillons restent privés jusqu’à la publication d’un chapitre."
+    "body": "Les autres membres ne peuvent pas voir un brouillon avant la publication du chapitre."
   },
   "kept": {
     "heading": "Sur cet appareil",
@@ -39,7 +39,7 @@
   "notPublished": "Pas encore publié",
   "empty": {
     "title": "Aucune histoire pour l’instant",
-    "body": "Privée jusqu’à la publication du premier chapitre."
+    "body": "Les autres membres ne peuvent pas la voir avant la publication du premier chapitre."
   },
   "dayAndMonth": "{{day}} {{month}}",
   "earlierChapters": "Chapitres précédents",

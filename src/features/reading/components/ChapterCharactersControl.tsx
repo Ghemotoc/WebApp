@@ -20,6 +20,9 @@ import { openButtonClass } from './ReadingSettingsControl';
 /** The button's id, which ChapterCharactersPlace gives focus back to when the panel closes. */
 export const chapterCharactersButtonId = 'chapter-characters-button';
 
+/** The id around the three dots, which take the focus back on a phone, where the button is hidden. */
+export const chapterBarMenuId = 'chapter-bar-menu';
+
 /** The panel's id, which aria-controls names while it is open. */
 export const chapterCharactersPanelId = 'chapter-characters-panel';
 

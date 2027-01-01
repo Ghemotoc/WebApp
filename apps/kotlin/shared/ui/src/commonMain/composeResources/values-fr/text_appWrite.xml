@@ -7,7 +7,7 @@
     <string name="appWrite__openStories">Ouvrir la liste des histoires</string>
     <string name="appWrite__closeStories">Fermer la liste des histoires</string>
     <string name="appWrite__start__title">Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.</string>
-    <string name="appWrite__start__body">Les brouillons restent privés jusqu’à la publication d’un chapitre.</string>
+    <string name="appWrite__start__body">Les autres membres ne peuvent pas voir un brouillon avant la publication du chapitre.</string>
     <string name="appWrite__kept__heading">Sur cet appareil</string>
     <string name="appWrite__kept__body">Ces textes seront envoyés au retour de la connexion.</string>
     <string name="appWrite__note__onDevice">Hors ligne. Enregistré sur cet appareil.</string>
@@ -33,7 +33,7 @@
     <string name="appWrite__compare__failedBody">Vérifie la connexion et réessaie.</string>
     <string name="appWrite__notPublished">Pas encore publié</string>
     <string name="appWrite__empty__title">Aucune histoire pour l’instant</string>
-    <string name="appWrite__empty__body">Privée jusqu’à la publication du premier chapitre.</string>
+    <string name="appWrite__empty__body">Les autres membres ne peuvent pas la voir avant la publication du premier chapitre.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s %2$s</string>
     <string name="appWrite__earlierChapters">Chapitres précédents</string>

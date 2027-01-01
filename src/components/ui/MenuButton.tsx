@@ -53,6 +53,8 @@ export interface MenuButtonProps {
   opensUpwards?: boolean;
   /** Whether a mouse resting on the button opens the menu (the top bar's visitor menus). */
   opensOnHover?: boolean;
+  /** True for a menu as wide as its longest word, 160 px at least (the reader's three dots). */
+  fitsItsWords?: boolean;
 }
 
 /** The classes every item shares. */
@@ -103,7 +105,7 @@ function MenuEntry({ item, onDone }: { item: MenuButtonItem; onDone: () => void 
 /** What the open menu needs from its button. */
 interface MenuPanelProps extends Pick<
   MenuButtonProps,
-  'label' | 'items' | 'align' | 'opensUpwards'
+  'label' | 'items' | 'align' | 'opensUpwards' | 'fitsItsWords'
 > {
   menuRef: RefObject<HTMLDivElement | null>;
   menuId: string;
@@ -129,7 +131,8 @@ function MenuPanel(props: MenuPanelProps) {
         else moveMenuFocus(event, menuRef.current);
       }}
       className={cn(
-        'absolute z-40 flex w-56 flex-col gap-1 rounded-card border border-border bg-surface p-2 shadow-popover',
+        'absolute z-40 flex flex-col gap-1 rounded-card border border-border bg-surface p-2 shadow-popover',
+        props.fitsItsWords === true ? 'w-max min-w-40' : 'w-56',
         align === 'end' ? 'right-0' : 'left-0',
         opensUpwards === true ? 'bottom-full mb-2' : 'top-full mt-2',
       )}
@@ -159,6 +162,7 @@ export function MenuButton({
   align = 'start',
   opensUpwards = false,
   opensOnHover = false,
+  fitsItsWords = false,
 }: MenuButtonProps) {
   const menuId = useId();
   const menuState = useMenuState();
@@ -203,6 +207,7 @@ export function MenuButton({
           items={items}
           align={align}
           opensUpwards={opensUpwards}
+          fitsItsWords={fitsItsWords}
           onClose={() => setIsOpen(false)}
           onCloseToButton={closeToButton}
         />

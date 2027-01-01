@@ -207,7 +207,7 @@
     "words_other": "{{formatted}} ord",
     "openDraft": "Åbn kladden",
     "newStoryTitle": "Begynd på en ny fortælling",
-    "newStoryText": "Et digt, et essay eller kapitel et. Privat, indtil du publicerer.",
+    "newStoryText": "Et digt, et essay eller kapitel et. Andre medlemmer kan ikke se en kladde.",
     "labelFor": "Til {{name}}",
     "continueLabel": "Fortsæt med {{title}}",
     "savedWhen": "gemt {{when}}"

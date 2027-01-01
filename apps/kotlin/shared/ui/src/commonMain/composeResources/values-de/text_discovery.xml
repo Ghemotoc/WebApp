@@ -240,7 +240,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, ohne Titel</string>
     <string name="discovery__cards__openDraft">Entwurf öffnen</string>
     <string name="discovery__cards__newStoryTitle">Neue Geschichte beginnen</string>
-    <string name="discovery__cards__newStoryText">Ein Gedicht, ein Essay oder Kapitel eins. Privat, bis du es veröffentlichst.</string>
+    <string name="discovery__cards__newStoryText">Ein Gedicht, ein Essay oder Kapitel eins. Andere Mitglieder können einen Entwurf nicht sehen.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">Für %1$s</string>
     <!-- %1 = title -->

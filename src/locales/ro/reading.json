@@ -32,7 +32,7 @@
     "noChaptersOwner": "Niciun capitol încă. Scrie capitolul unu din Scrieri.",
     "draftChapter": "Ciornă",
     "scheduledChapter": "Programat",
-    "notPublicYet": "Doar tu o vezi până apare capitolul unu. Cititorii o vor vedea așa.",
+    "notPublicYet": "Ceilalți membri nu o pot vedea până apare capitolul unu. Cititorii o vor vedea așa.",
     "seeProfile": "Vezi profilul",
     "copiedWorkNote": "Moderatorii au găsit părți copiate dintr-o operă publicată.",
     "statsLabel": "Cifrele poveștii",
@@ -264,6 +264,7 @@
       "barLabel": "Comentează cuvintele alese"
     },
     "storyButton": "Povestea",
+    "moreFor": "Mai multe pentru {{title}}",
     "backToStoryPage": "Povestea, înapoi la pagina ei",
     "theLastChapter": "ultimul capitol",
     "theLastChapter_poem": "ultima poezie",

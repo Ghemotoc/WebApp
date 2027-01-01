@@ -7,7 +7,7 @@
  * under "More details", the type, point of view, act, in-world date, location and scenes.
  * Everything saves by itself and none of it shows to readers.
  * The head, as board D05 draws it: "Plan for this chapter" in the subheading type with Close ×
- * at the right (the plan closes to a button, user story 5.5), then "Only you see this. Readers
+ * at the right (the plan closes to a button, user story 5.5), then "Other members can't see this. Readers
  * never do. Open the story's plan" in the meta type. Inside the phone sheet (variant "sheet") the
  * sheet already carries the title and Close, so the panel starts at the note and draws no card.
  * Who uses it: ChapterEditorPage (src/features/writing), hidden in focus mode.
@@ -61,7 +61,7 @@ function PanelHead({ onClose }: { onClose?: () => void }) {
   );
 }
 
-/** "Only you see this. Readers never do." and the way to the story's whole plan. */
+/** "Other members can't see this. Readers never do." and the way to the story's whole plan. */
 function PrivateNote({ slug }: { slug: string }) {
   const { t } = useAtlasTranslation();
   return (

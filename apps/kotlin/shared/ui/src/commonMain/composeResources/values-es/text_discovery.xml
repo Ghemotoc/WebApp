@@ -249,7 +249,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, sin título</string>
     <string name="discovery__cards__openDraft">Abrir el borrador</string>
     <string name="discovery__cards__newStoryTitle">Empezar una historia nueva</string>
-    <string name="discovery__cards__newStoryText">Un poema, un ensayo o el capítulo uno. Es privado hasta que lo publiques.</string>
+    <string name="discovery__cards__newStoryText">Un poema, un ensayo o el capítulo uno. Los demás miembros no pueden ver un borrador.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">Para %1$s</string>
     <!-- %1 = title -->

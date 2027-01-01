@@ -642,7 +642,7 @@
     <string name="spaces__storyClass__share">Compartilhar só com esta turma</string>
     <!-- %1 = name -->
     <string name="spaces__storyClass__sharedWith">Agora só %1$s pode ler.</string>
-    <string name="spaces__storyClass__sharedWithDeleted">A turma foi excluída, por isso só você pode ler.</string>
+    <string name="spaces__storyClass__sharedWithDeleted">A turma foi excluída, por isso outros membros não podem ler a história.</string>
     <string name="spaces__storyClass__makePublic">Tornar pública</string>
     <string name="spaces__storyClass__saved">Salvo.</string>
     <string name="spaces__storyClass__failures__missing">História não encontrada nesta conta.</string>

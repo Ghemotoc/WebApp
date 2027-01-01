@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "No hay historias con este estado"
   },
-  "created": "Historia guardada. Solo la ves tú hasta que salga el capítulo uno.",
+  "created": "Historia guardada. Los demás miembros no la pueden ver hasta que salga el capítulo uno.",
   "lead": {
     "stories_one": "Una historia.",
     "stories_few": "{{words}} historias.",
@@ -53,7 +53,7 @@
       "kicker": "Tres pasos hasta el primer lector",
       "write": {
         "title": "Escribe el capítulo 1",
-        "line": "Los borradores se guardan mientras escribes. Solo tú los ves."
+        "line": "Los borradores se guardan mientras escribes. Los demás miembros no los pueden ver."
       },
       "publish": {
         "title": "Publica ahora o el día que elijas",

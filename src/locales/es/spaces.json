@@ -589,7 +589,7 @@
     "pick": "Clase",
     "share": "Compartir solo con esta clase",
     "sharedWith": "Ahora solo {{name}} puede leerla.",
-    "sharedWithDeleted": "Su clase se eliminó, así que solo tú puedes leerla.",
+    "sharedWithDeleted": "Su clase se eliminó, así que los demás miembros no pueden leerla.",
     "makePublic": "Hacerla pública",
     "saved": "Guardado.",
     "failures": {

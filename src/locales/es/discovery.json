@@ -217,7 +217,7 @@
     "words_other": "{{formatted}} palabras",
     "openDraft": "Abrir el borrador",
     "newStoryTitle": "Empezar una historia nueva",
-    "newStoryText": "Un poema, un ensayo o el capítulo uno. Es privado hasta que lo publiques.",
+    "newStoryText": "Un poema, un ensayo o el capítulo uno. Los demás miembros no pueden ver un borrador.",
     "labelFor": "Para {{name}}",
     "continueLabel": "Continuar {{title}}",
     "savedWhen": "guardado {{when}}"

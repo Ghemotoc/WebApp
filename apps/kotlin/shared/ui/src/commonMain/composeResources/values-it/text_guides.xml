@@ -15,7 +15,7 @@
     <string name="guides__guides__exampleLabel">Esempio dai classici</string>
     <string name="guides__guides__readExample">Leggi il primo capitolo</string>
     <string name="guides__guides__startDraft">Comincia una bozza</string>
-    <string name="guides__guides__startDraftNote">Apre una nuova bozza privata con l’esercizio in cima.</string>
+    <string name="guides__guides__startDraftNote">Apre una nuova bozza con l’esercizio in cima.</string>
     <string name="guides__guides__joinToTry">Iscriviti per provare</string>
     <string name="guides__guides__joinToTryNote">L’iscrizione è gratis. L’esercizio ti aspetta in una nuova bozza.</string>
     <string name="guides__guides__next">Successiva</string>

@@ -56,7 +56,7 @@
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
  * and share tags, the same way; the country is LOCAL_FAKE_COUNTRY or the X-Fake-Country header).
  * GET /sitemap.xml and GET /robots.txt (server/sitemap.ts, S1-E11-38), from the local Supabase.
- * GET /search, /series/<slug>, /authors/<slug> (S1-E5-17) and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
+ * GET /search, /series/<slug>, /authors/<slug> (S1-E5-17), /character-names and under it (S1-E3-28) and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
  *   server/series-head.ts and server/sample-atlas-head.ts, FOOTER-SEO-1: their titles and
  *   descriptions, the series and plans read from the local Supabase).
  * Stand-ins:
@@ -109,6 +109,7 @@ import {
 import { fetchForumHead, handleForumPage, parseForumAddress } from './forum-head.ts';
 import { handleSearchPage, isSearchPageAddress } from './search-page-head.ts';
 import { fetchAuthorHead, handleAuthorPage, parseAuthorAddress } from './author-head.ts';
+import { fetchNamesHead, handleNamesPage, parseNamesAddress } from './names-head.ts';
 import { fetchSeriesHead, handleSeriesPage, parseSeriesAddress } from './series-head.ts';
 import { fetchLegalHead, handleLegalPage, parseLegalAddress } from './legal-head.ts';
 import { fetchBookContents } from './book-contents-html.ts';
@@ -391,6 +392,14 @@ function appOrListOrLegalAnswer(
       findOpenLanguages,
     });
   }
+  // The names for characters (S1-E3-28).
+  if (parseNamesAddress(pathname) !== null) {
+    return handleNamesPage(request, {
+      fetchIndexHtml,
+      findHead: (address) => fetchNamesHead(settings, address),
+      findOpenLanguages,
+    });
+  }
   if (parseLegalAddress(pathname) !== null) {
     return handleLegalPage(request, {
       fetchIndexHtml,
@@ -501,6 +510,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   (pathname: string) => (isSearchPageAddress(pathname) ? pathname : null),
   parseSeriesAddress,
   parseAuthorAddress,
+  parseNamesAddress,
   parseSampleAtlasAddress,
   // GEO-1: /llms.txt reads index.html for the site's name, so it shares this handler.
   (pathname: string) => (pathname === '/llms.txt' ? pathname : null),

@@ -132,10 +132,10 @@ select is((select count(*)::integer from jsonb_array_elements(public.my_statemen
            where mine ->> 'automated_decision' = 'true' and mine ->> 'can_appeal' = 'true'
              and mine ->> 'action' = 'hide'), 3, 'each says the site decided it and can be appealed');
 select is((select count(*)::integer from jsonb_array_elements(public.my_statements()) as mine
-           where mine ->> 'facts' like 'Only you can see this story now. It is rated 18+ (Adult)%'), 2,
+           where mine ->> 'facts' like 'Readers can''t see this story now. It is rated 18+ (Adult)%'), 2,
   'the stories'' words are LEGAL''s, in the writer''s language');
 select is((select count(*)::integer from jsonb_array_elements(public.my_statements()) as mine
-           where mine ->> 'facts' like 'Only you can see this chapter now.%'), 1, 'and the chapter has its own');
+           where mine ->> 'facts' like 'Readers can''t see this chapter now.%'), 1, 'and the chapter has its own');
 select ok(public.my_notifications()::text like '%"is_automatic": true%',
   'the notification says no moderator did it');
 reset role;
@@ -145,7 +145,7 @@ select is(
    where audit_log.action = 'story.adult_closed_under_18' and stories.slug like '%-592'),
   '{"teen-adult-592": "public", "teen-unlisted-592": "unlisted"}'::jsonb,
   'the audit log keeps who could read each story before');
-select ok(public.adult_work_closed_words('ro', false) like 'Doar tu mai vezi povestea aceasta.%',
+select ok(public.adult_work_closed_words('ro', false) like 'Cititorii nu mai pot vedea povestea aceasta.%',
   'the words exist in Romanian');
 
 /* ---------- 4. An age that is known later ---------- */

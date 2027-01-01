@@ -5,7 +5,7 @@
   "closeStories": "Fechar a lista de histórias",
   "start": {
     "title": "Aqui começa uma história, um livro de poemas ou uma peça de teatro.",
-    "body": "Os rascunhos ficam privados até a publicação de um capítulo."
+    "body": "Outros membros não podem ver um rascunho até a publicação do capítulo."
   },
   "kept": {
     "heading": "Neste dispositivo",
@@ -39,7 +39,7 @@
   "notPublished": "Não publicado",
   "empty": {
     "title": "Ainda não há histórias",
-    "body": "Privada até a publicação do primeiro capítulo."
+    "body": "Outros membros não podem vê-la até a publicação do primeiro capítulo."
   },
   "dayAndMonth": "{{day}} de {{month}}",
   "earlierChapters": "Capítulos anteriores",

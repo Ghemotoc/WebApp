@@ -18,7 +18,7 @@
   "home": {
     "heading": "Story Atlas",
     "lead": "Karaktärer, platser, samband och ordning, bredvid varje berättelse. Privat tills en del delas med läsarna.",
-    "privateNote": "Bara du ser en plan, om du inte väljer att visa delar av den.",
+    "privateNote": "Andra medlemmar kan inte se en plan, om du inte väljer att visa delar av den.",
     "loadFailed": "Det gick inte att ladda planerna. Försök igen.",
     "wordsOnly_one": "{{formatted}} ord",
     "wordsOnly_few": "{{formatted}} ord",
@@ -551,7 +551,7 @@
   },
   "chapterPlan": {
     "heading": "Plan för kapitlet",
-    "privateNote": "Bara du ser det här.",
+    "privateNote": "Andra medlemmar kan inte se det här.",
     "openPlan": "Öppna berättelsens plan",
     "loadFailed": "Det gick inte att ladda kapitlets plan. Försök igen.",
     "none": "Ingen",

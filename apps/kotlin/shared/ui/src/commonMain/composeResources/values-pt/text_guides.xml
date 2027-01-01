@@ -15,7 +15,7 @@
     <string name="guides__guides__exampleLabel">Exemplo de um clássico</string>
     <string name="guides__guides__readExample">Ler o primeiro capítulo</string>
     <string name="guides__guides__startDraft">Começar um rascunho</string>
-    <string name="guides__guides__startDraftNote">Abre um rascunho novo e privado com o exercício no topo.</string>
+    <string name="guides__guides__startDraftNote">Abre um rascunho novo com o exercício no topo.</string>
     <string name="guides__guides__joinToTry">Criar conta para experimentar</string>
     <string name="guides__guides__joinToTryNote">Criar conta é grátis. O exercício espera em um rascunho novo.</string>
     <string name="guides__guides__next">Próximo</string>

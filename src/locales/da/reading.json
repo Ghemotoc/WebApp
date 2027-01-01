@@ -32,7 +32,7 @@
     "noChaptersOwner": "Ingen kapitler endnu. Skriv kapitel et fra Skriv.",
     "draftChapter": "Kladde",
     "scheduledChapter": "Planlagt",
-    "notPublicYet": "Kun du ser dette, indtil kapitel et er ude. Sådan vil læserne se det.",
+    "notPublicYet": "Andre medlemmer kan ikke se dette, før kapitel et er ude. Sådan vil læserne se det.",
     "seeProfile": "Se profilen",
     "copiedWorkNote": "Moderatorerne har fundet dele, der er kopieret fra et udgivet værk.",
     "statsLabel": "Fortællingens tal",
@@ -264,6 +264,7 @@
       "barLabel": "Kommenter de valgte ord"
     },
     "storyButton": "Fortælling",
+    "moreFor": "Mere for {{title}}",
     "backToStoryPage": "Tilbage til fortællingens side",
     "theLastChapter": "det sidste kapitel",
     "theLastChapter_poem": "det sidste digt",

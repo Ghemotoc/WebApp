@@ -304,7 +304,7 @@
     <string name="writing__visibility__options__private">Privată</string>
     <string name="writing__visibility__hints__public">Apare în Citește, căutare, etichete și pe profil.</string>
     <string name="writing__visibility__hints__unlisted">O citesc doar cei cu linkul. Lipsește din Citește, căutare, etichete și profil. Salvările și urmăririle rămân.</string>
-    <string name="writing__visibility__hints__private">Doar tu o citești, chiar cu capitole publicate. Nimeni nu află de capitolele noi.</string>
+    <string name="writing__visibility__hints__private">Ceilalți membri nu o pot citi, chiar cu capitole publicate. Nimeni nu află de capitolele noi.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Capitolele se deschid pe web și în aplicație.</string>
@@ -407,7 +407,7 @@
     <string name="writing__labels__ratingUnderSixteen">Scriitorii sub 16 ani pot alege Pentru toți.</string>
     <string name="writing__labels__ratingUnderEighteen">Scriitorii sub 18 ani pot alege Pentru toți sau Young Adult.</string>
     <string name="writing__labels__adultNeeds18">Clasificarea Adulți este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o cere, apoi alege o clasificare mai mică sau păstrează povestea privată.</string>
-    <string name="writing__labels__adultClosed">Doar tu mai vezi povestea aceasta.</string>
+    <string name="writing__labels__adultClosed">Cititorii nu mai pot vedea povestea aceasta.</string>
     <string name="writing__labels__guide__all_ages__who">Pentru oricine are vârsta de înscriere; potrivită pentru clasă</string>
     <string name="writing__labels__guide__all_ages__what">Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.</string>
     <string name="writing__labels__guide__13_plus__who">Pentru oricine are vârsta de înscriere; potrivită pentru clasă</string>

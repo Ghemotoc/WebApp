@@ -589,7 +589,7 @@
     "pick": "Turma",
     "share": "Compartilhar só com esta turma",
     "sharedWith": "Agora só {{name}} pode ler.",
-    "sharedWithDeleted": "A turma foi excluída, por isso só você pode ler.",
+    "sharedWithDeleted": "A turma foi excluída, por isso outros membros não podem ler a história.",
     "makePublic": "Tornar pública",
     "saved": "Salvo.",
     "failures": {

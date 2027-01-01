@@ -70,7 +70,15 @@ const publicPages = [
 ];
 
 /** The member pages: the public ones plus the writer's own. */
-const memberPages = [...publicPages, '/library', '/hub', '/write', '/write/new', '/settings'];
+const memberPages = [
+  ...publicPages,
+  '/library',
+  '/hub',
+  '/write',
+  '/write/new',
+  '/plan/new-character?name=Ylva',
+  '/settings',
+];
 
 /** One way of looking at the pages. */
 interface View {

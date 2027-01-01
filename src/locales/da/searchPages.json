@@ -129,6 +129,31 @@
       "descriptionLiving": "Hvem er {{name}}? Læs en kort biografi med kilder og derefter {{works}} gratis online uden download.",
       "descriptionWorks": "Læs {{works}} af {{name}} gratis online uden download, fra første side.",
       "startWith": "Begynd med {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Navnegenerator til karakterer",
+      "mainTitle": "Navnegenerator til karakterer: rigtige navne og betydninger",
+      "languageHeading": "{{names}} og betydninger",
+      "languageTitle": "{{names}} og betydninger til karakterer",
+      "languageDescription": "{{first_many}}, der findes i virkeligheden, med betydningen, når vi kender den, til karaktererne i din fortælling. Se ti, og så ti nye.",
+      "letterHeading": "{{names}}, der begynder med {{letter}}",
+      "letterTitle": "{{names}}, der begynder med {{letter}}, med betydninger",
+      "letterTitlePlain": "{{names}}, der begynder med {{letter}}",
+      "letterDescription": "{{first_many}}, der begynder med {{letter}}, til karaktererne i din fortælling, med betydningen, når vi kender den. Gratis at læse, uden konto.",
+      "pageTitle": "{{title}}, side {{page}}",
+      "notKnownHeading": "Navne fra sprog, vi ikke er sikre på",
+      "notKnownTitle": "Rigtige fornavne til karakterer, A til Å",
+      "mainDescriptionOne": "Rigtige fornavne fra {{count}} sprog, med betydningen, når vi kender den. Vælg et sprog, og se ti navne til karakteren i din fortælling.",
+      "mainDescriptionFew": "Rigtige fornavne fra {{count}} sprog, med betydningen, når vi kender den. Vælg et sprog, og se ti navne til karakteren i din fortælling.",
+      "mainDescriptionMany": "Rigtige fornavne fra {{count}} sprog, med betydningen, når vi kender den. Vælg et sprog, og se ti navne til karakteren i din fortælling.",
+      "mainTitlePlain": "Navnegenerator til karakterer: rigtige fornavne",
+      "mainDescriptionPlainOne": "Rigtige fornavne fra {{count}} sprog. Vælg et sprog, og se ti navne til karakteren i din fortælling.",
+      "mainDescriptionPlainFew": "Rigtige fornavne fra {{count}} sprog. Vælg et sprog, og se ti navne til karakteren i din fortælling.",
+      "mainDescriptionPlainMany": "Rigtige fornavne fra {{count}} sprog. Vælg et sprog, og se ti navne til karakteren i din fortælling.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} til karakterer",
+      "languageDescriptionPlain": "{{first_many}}, der findes i virkeligheden, til karaktererne i din fortælling. Se ti, og så ti nye.",
+      "letterDescriptionPlain": "{{first_many}}, der begynder med {{letter}}, til karaktererne i din fortælling. Gratis at læse, uden konto."
     }
   }
 }

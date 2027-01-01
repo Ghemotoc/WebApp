@@ -129,6 +129,31 @@
       "descriptionLiving": "Quem é {{name}}? Leia uma breve biografia com as fontes e depois {{works}} grátis online, sem baixar nada.",
       "descriptionWorks": "Leia {{works}} de {{name}} grátis online, sem baixar nada, desde a primeira página.",
       "startWith": "Comece por {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Gerador de nomes de personagens",
+      "mainTitle": "Gerador de nomes de personagens: nomes reais e significados",
+      "languageHeading": "{{names}} e seus significados",
+      "languageTitle": "{{names}} e seus significados, para personagens",
+      "languageDescription": "{{first_many}} reais, com o significado quando o conhecemos, para os personagens da sua história. Veja dez, depois mais dez.",
+      "letterHeading": "{{names}} que começam com {{letter}}",
+      "letterTitle": "{{names}} que começam com {{letter}} e seus significados",
+      "letterTitlePlain": "{{names}} que começam com {{letter}}",
+      "letterDescription": "{{first_many}} que começam com {{letter}}, para os personagens da sua história, com o significado quando o conhecemos. Grátis e sem cadastro.",
+      "pageTitle": "{{title}}, página {{page}}",
+      "notKnownHeading": "Nomes de idiomas incertos",
+      "notKnownTitle": "Nomes reais para personagens, de A a Z",
+      "mainDescriptionOne": "Nomes reais de {{count}} idiomas, com o significado quando o conhecemos. Escolha um idioma e veja dez nomes para o personagem da sua história.",
+      "mainDescriptionFew": "Nomes reais de {{count}} idiomas, com o significado quando o conhecemos. Escolha um idioma e veja dez nomes para o personagem da sua história.",
+      "mainDescriptionMany": "Nomes reais de {{count}} idiomas, com o significado quando o conhecemos. Escolha um idioma e veja dez nomes para o personagem da sua história.",
+      "mainTitlePlain": "Gerador de nomes de personagens: nomes reais",
+      "mainDescriptionPlainOne": "Nomes reais de {{count}} idiomas. Escolha um idioma e veja dez nomes para o personagem da sua história.",
+      "mainDescriptionPlainFew": "Nomes reais de {{count}} idiomas. Escolha um idioma e veja dez nomes para o personagem da sua história.",
+      "mainDescriptionPlainMany": "Nomes reais de {{count}} idiomas. Escolha um idioma e veja dez nomes para o personagem da sua história.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} para personagens",
+      "languageDescriptionPlain": "{{first_many}} reais para os personagens da sua história. Veja dez, depois mais dez.",
+      "letterDescriptionPlain": "{{first_many}} que começam com {{letter}}, para os personagens da sua história. Grátis e sem cadastro."
     }
   }
 }

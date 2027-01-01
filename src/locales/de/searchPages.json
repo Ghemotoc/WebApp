@@ -129,6 +129,31 @@
       "descriptionLiving": "Wer ist {{name}}? Lies eine kurze Biografie mit Quellen und dann {{works}} kostenlos online, ohne Download.",
       "descriptionWorks": "Lies {{works}} von {{name}} kostenlos online, ohne Download, von der ersten Seite an.",
       "startWith": "Beginne mit {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Namensgenerator für Figuren",
+      "mainTitle": "Namensgenerator für Figuren: echte Namen mit Bedeutung",
+      "languageHeading": "{{names}} und ihre Bedeutung",
+      "languageTitle": "{{names}} mit Bedeutung für Figuren",
+      "languageDescription": "{{first_many}}, die es wirklich gibt, für die Figuren in deiner Geschichte, mit der Bedeutung, wenn wir sie kennen. Sieh dir zehn an und dann zehn neue.",
+      "letterHeading": "{{names}} mit {{letter}}",
+      "letterTitle": "{{names}} mit {{letter}} und ihre Bedeutung",
+      "letterTitlePlain": "{{names}} mit {{letter}}",
+      "letterDescription": "{{first_many}} mit {{letter}} für die Figuren in deiner Geschichte, mit der Bedeutung, wenn wir sie kennen. Kostenlos und ohne Anmeldung.",
+      "pageTitle": "{{title}}, Seite {{page}}",
+      "notKnownHeading": "Namen, bei deren Sprache wir nicht sicher sind",
+      "notKnownTitle": "Echte Vornamen für Figuren, A bis Z",
+      "mainDescriptionOne": "Echte Vornamen aus {{count}} Sprachen, mit der Bedeutung, wenn wir sie kennen. Such dir eine Sprache aus und sieh zehn Namen für die Figur in deiner Geschichte.",
+      "mainDescriptionFew": "Echte Vornamen aus {{count}} Sprachen, mit der Bedeutung, wenn wir sie kennen. Such dir eine Sprache aus und sieh zehn Namen für die Figur in deiner Geschichte.",
+      "mainDescriptionMany": "Echte Vornamen aus {{count}} Sprachen, mit der Bedeutung, wenn wir sie kennen. Such dir eine Sprache aus und sieh zehn Namen für die Figur in deiner Geschichte.",
+      "mainTitlePlain": "Namensgenerator für Figuren: echte Vornamen",
+      "mainDescriptionPlainOne": "Echte Vornamen aus {{count}} Sprachen. Such dir eine Sprache aus und sieh zehn Namen für die Figur in deiner Geschichte.",
+      "mainDescriptionPlainFew": "Echte Vornamen aus {{count}} Sprachen. Such dir eine Sprache aus und sieh zehn Namen für die Figur in deiner Geschichte.",
+      "mainDescriptionPlainMany": "Echte Vornamen aus {{count}} Sprachen. Such dir eine Sprache aus und sieh zehn Namen für die Figur in deiner Geschichte.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} für Figuren",
+      "languageDescriptionPlain": "{{first_many}}, die es wirklich gibt, für die Figuren in deiner Geschichte. Sieh dir zehn an und dann zehn neue.",
+      "letterDescriptionPlain": "{{first_many}} mit {{letter}} für die Figuren in deiner Geschichte. Kostenlos und ohne Anmeldung."
     }
   }
 }

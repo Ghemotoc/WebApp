@@ -304,7 +304,7 @@
     <string name="writing__visibility__options__private">Privat</string>
     <string name="writing__visibility__hints__public">Zu finden unter „Lesen“, in der Suche, bei den Schlagwörtern und im Profil.</string>
     <string name="writing__visibility__hints__unlisted">Nur wer den Link hat, kann sie lesen. Nicht zu sehen unter „Lesen“, in der Suche, bei den Schlagwörtern und im Profil. Wer sie gespeichert hat oder ihr folgt, behält sie.</string>
-    <string name="writing__visibility__hints__private">Nur du kannst sie lesen, auch wenn Kapitel erschienen sind. Niemand erfährt von neuen Kapiteln.</string>
+    <string name="writing__visibility__hints__private">Andere Mitglieder können sie nicht lesen, auch wenn Kapitel erschienen sind. Niemand erfährt von neuen Kapiteln.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Kapitel öffnen sich im Web und in der App.</string>
@@ -407,7 +407,7 @@
     <string name="writing__labels__ratingUnderSixteen">Wer unter 16 ist, kann „Für alle“ wählen.</string>
     <string name="writing__labels__ratingUnderEighteen">Wer unter 18 ist, kann „Für alle“ oder „Junge Erwachsene“ wählen.</string>
     <string name="writing__labels__adultNeeds18">Die Freigabe „Erwachsene“ dürfen nur Schreibende ab 18 verwenden. Ändere zuerst, was sie nötig macht, senke dann die Altersfreigabe und veröffentliche, oder lass die Geschichte privat.</string>
-    <string name="writing__labels__adultClosed">Diese Geschichte siehst jetzt nur du.</string>
+    <string name="writing__labels__adultClosed">Lesende können diese Geschichte zurzeit nicht sehen.</string>
     <string name="writing__labels__guide__all_ages__who">Für alle, die alt genug für eine Mitgliedschaft sind, auch für den Unterricht geeignet</string>
     <string name="writing__labels__guide__all_ages__what">Kann milde Gewalt und Gefahr, einige Schimpfwörter, Romantik ohne sexuelle Einzelheiten und traurige oder unheimliche Themen enthalten.</string>
     <string name="writing__labels__guide__13_plus__who">Für alle, die alt genug für eine Mitgliedschaft sind, auch für den Unterricht geeignet</string>

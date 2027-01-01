@@ -152,7 +152,7 @@ private fun titleOf(step: NewStoryStep, isPoetry: Boolean): String = stringResou
     },
 )
 
-/** "Private until the first chapter is published." */
+/** "Other members can't see it until the first chapter is published." */
 @Composable
 private fun privateNote(isPoetry: Boolean): String =
     stringResource(if (isPoetry) Res.string.appOwnStory__privatePoems else Res.string.appWrite__empty__body)

@@ -129,6 +129,31 @@
       "descriptionLiving": "Who is {{name}}? Read a short life with its sources, then {{works}} free online with no download.",
       "descriptionWorks": "Read {{works}} by {{name}} free online with no download, each from the first page.",
       "startWith": "Start with {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Character name generator",
+      "mainTitle": "Character name generator: real names and meanings",
+      "languageHeading": "{{names}} and meanings",
+      "languageTitle": "{{names}} and meanings for characters",
+      "languageDescription": "Real {{first_many}} and the meaning when we know it, for the characters in your story. See ten, then ten new ones.",
+      "letterHeading": "{{names}} that start with {{letter}}",
+      "letterTitle": "{{names}} that start with {{letter}}, with meanings",
+      "letterTitlePlain": "{{names}} that start with {{letter}}",
+      "letterDescription": "{{first_many}} that start with {{letter}}, for the characters in your story, with the meaning when we know it. Free to read, no sign-up.",
+      "pageTitle": "{{title}}, page {{page}}",
+      "notKnownHeading": "Names from languages we’re not sure about",
+      "notKnownTitle": "Real first names for characters, A to Z",
+      "mainDescriptionOne": "Real first names from {{count}} languages, with the meaning when we know it. Pick a language and see ten names for the character in your story.",
+      "mainDescriptionFew": "Real first names from {{count}} languages, with the meaning when we know it. Pick a language and see ten names for the character in your story.",
+      "mainDescriptionMany": "Real first names from {{count}} languages, with the meaning when we know it. Pick a language and see ten names for the character in your story.",
+      "mainTitlePlain": "Character name generator: real first names",
+      "mainDescriptionPlainOne": "Real first names from {{count}} languages. Pick a language and see ten names for the character in your story.",
+      "mainDescriptionPlainFew": "Real first names from {{count}} languages. Pick a language and see ten names for the character in your story.",
+      "mainDescriptionPlainMany": "Real first names from {{count}} languages. Pick a language and see ten names for the character in your story.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} for characters",
+      "languageDescriptionPlain": "Real {{first_many}} for the characters in your story. See ten, then ten new ones.",
+      "letterDescriptionPlain": "{{first_many}} that start with {{letter}}, for the characters in your story. Free to read, no sign-up."
     }
   }
 }

@@ -207,7 +207,7 @@
     "words_other": "{{formatted}} ord",
     "openDraft": "Öppna utkastet",
     "newStoryTitle": "Börja på en ny berättelse",
-    "newStoryText": "En dikt, en essä eller kapitel ett. Privat tills du publicerar.",
+    "newStoryText": "En dikt, en essä eller kapitel ett. Andra medlemmar kan inte se ett utkast.",
     "labelFor": "För {{name}}",
     "continueLabel": "Fortsätt {{title}}",
     "savedWhen": "sparat {{when}}"

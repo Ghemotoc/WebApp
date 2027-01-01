@@ -126,7 +126,7 @@ function SheetGroups({ slug, cast, character, saveChange }: CharacterSheetProps)
           saveDetail={saveDetail}
           before={
             group === 'basics' && (
-              <CharacterIdentityFields character={character} saveChange={saveChange} />
+              <CharacterIdentityFields slug={slug} character={character} saveChange={saveChange} />
             )
           }
         >

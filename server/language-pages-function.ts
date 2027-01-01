@@ -16,6 +16,7 @@
  * addresses and server/localised-page-function.ts.
  */
 import { onRequestGet as authorPage } from '../functions/authors/[slug]';
+import { onRequestGet as namesPage } from '../functions/character-names/[[path]]';
 import { onRequestGet as contactPage } from '../functions/contact';
 import { onRequestGet as shelfListPage } from '../functions/discover/all/[list]';
 import { onRequestGet as categoryPage } from '../functions/discover/c/[slug]';
@@ -55,6 +56,8 @@ const languageAppPages: LanguageAppPage[] = [
   { pattern: /^\/forums\/?$/, answer: forumsPage },
   { pattern: /^\/prompts\/?$/, answer: promptsPage },
   { pattern: /^\/authors\/[^/]+\/?$/, answer: authorPage },
+  // The names for characters, at every address under them (S1-E3-28).
+  { pattern: /^\/character-names(?:\/|$)/, answer: namesPage },
   { pattern: /^\/contact\/?$/, answer: contactPage },
   { pattern: /^\/legal\/[^/]+\/?$/, answer: legalPage },
 ];

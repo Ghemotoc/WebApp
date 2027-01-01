@@ -580,7 +580,7 @@
     "pick": "Klasse",
     "share": "Del kun med denne klasse",
     "sharedWith": "Kun {{name}} kan læse den nu.",
-    "sharedWithDeleted": "Klassen er slettet, så kun du kan læse den.",
+    "sharedWithDeleted": "Klassen er slettet, så andre medlemmer kan ikke læse den.",
     "makePublic": "Gør den offentlig",
     "saved": "Gemt.",
     "failures": {

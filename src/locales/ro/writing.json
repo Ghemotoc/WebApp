@@ -313,7 +313,7 @@
     "hints": {
       "public": "Apare în Citește, căutare, etichete și pe profil.",
       "unlisted": "O citesc doar cei cu linkul. Lipsește din Citește, căutare, etichete și profil. Salvările și urmăririle rămân.",
-      "private": "Doar tu o citești, chiar cu capitole publicate. Nimeni nu află de capitolele noi."
+      "private": "Ceilalți membri nu o pot citi, chiar cu capitole publicate. Nimeni nu află de capitolele noi."
     },
     "chosenHint": "{{name}}: {{hint}}"
   },
@@ -425,7 +425,7 @@
     "ratingUnderSixteen": "Scriitorii sub 16 ani pot alege Pentru toți.",
     "ratingUnderEighteen": "Scriitorii sub 18 ani pot alege Pentru toți sau Young Adult.",
     "adultNeeds18": "Clasificarea Adulți este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o cere, apoi alege o clasificare mai mică sau păstrează povestea privată.",
-    "adultClosed": "Doar tu mai vezi povestea aceasta.",
+    "adultClosed": "Cititorii nu mai pot vedea povestea aceasta.",
     "guide": {
       "all_ages": {
         "who": "Pentru oricine are vârsta de înscriere; potrivită pentru clasă",

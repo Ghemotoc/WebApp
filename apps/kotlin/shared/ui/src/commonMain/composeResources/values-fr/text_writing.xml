@@ -309,7 +309,7 @@
     <string name="writing__visibility__options__private">Privée</string>
     <string name="writing__visibility__hints__public">On la trouve dans Lire, la recherche, les tags et sur le profil.</string>
     <string name="writing__visibility__hints__unlisted">Seules les personnes qui ont le lien peuvent la lire. Elle est absente de Lire, de la recherche, des tags et du profil. Elle reste dans les bibliothèques et les abonnements.</string>
-    <string name="writing__visibility__hints__private">Personne d’autre que toi ne peut la lire, même avec des chapitres parus. Personne n’est prévenu d’un nouveau chapitre.</string>
+    <string name="writing__visibility__hints__private">Les autres membres ne peuvent pas la lire, même avec des chapitres parus. Personne n’est prévenu d’un nouveau chapitre.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s : %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Les chapitres s’ouvrent sur le web et dans l’appli.</string>
@@ -414,7 +414,7 @@
     <string name="writing__labels__ratingUnderSixteen">Avant 16 ans, on peut choisir Tout public.</string>
     <string name="writing__labels__ratingUnderEighteen">Avant 18 ans, on peut choisir Tout public ou Jeunes adultes.</string>
     <string name="writing__labels__adultNeeds18">La classification Adultes est réservée aux auteurs de 18 ans et plus. Pour publier, change ce qui la rend nécessaire, puis baisse la classification, ou garde l’histoire privée.</string>
-    <string name="writing__labels__adultClosed">Personne d’autre que toi ne peut voir cette histoire maintenant.</string>
+    <string name="writing__labels__adultClosed">Le public ne peut pas voir cette histoire pour le moment.</string>
     <string name="writing__labels__guide__all_ages__who">Pour toute personne qui a l’âge de s’inscrire, et convient en classe</string>
     <string name="writing__labels__guide__all_ages__what">Peut contenir une violence légère et du danger, quelques gros mots, de l’amour sans détail sexuel, des thèmes tristes ou effrayants.</string>
     <string name="writing__labels__guide__13_plus__who">Pour toute personne qui a l’âge de s’inscrire, et convient en classe</string>

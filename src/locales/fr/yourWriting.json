@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "Aucune histoire avec cet état"
   },
-  "created": "L’histoire est enregistrée. Personne d’autre ne la voit avant la parution du chapitre 1.",
+  "created": "L’histoire est enregistrée. Les autres membres ne peuvent pas la voir avant la parution du chapitre 1.",
   "lead": {
     "stories_one": "Une histoire.",
     "stories_few": "{{words}} histoires.",
@@ -53,7 +53,7 @@
       "kicker": "Trois étapes vers une première lecture",
       "write": {
         "title": "Écrire le chapitre 1",
-        "line": "Le brouillon s’enregistre pendant que tu écris. Personne d’autre ne le voit."
+        "line": "Le brouillon s’enregistre pendant que tu écris. Les autres membres ne peuvent pas le voir."
       },
       "publish": {
         "title": "Publier maintenant ou un jour choisi",

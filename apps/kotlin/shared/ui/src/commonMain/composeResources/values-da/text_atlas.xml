@@ -16,7 +16,7 @@
     <string name="atlas__empty__action">Ny fortælling</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Karakterer, steder, relationer og rækkefølge, samlet ved siden af hver fortælling. Privat, indtil du deler et område med læserne.</string>
-    <string name="atlas__home__privateNote">Kun du ser en plan, medmindre du deler dele af den.</string>
+    <string name="atlas__home__privateNote">Andre medlemmer kan ikke se en plan, medmindre du deler dele af den.</string>
     <string name="atlas__home__loadFailed">Kunne ikke hente planerne. Prøv igen.</string>
     <!-- %1 = when -->
     <string name="atlas__home__edited">redigeret %1$s</string>
@@ -574,7 +574,7 @@
     <string name="atlas__bible__entry__delete__keep">Behold det</string>
     <string name="atlas__bible__entry__delete__failed">Opslaget blev ikke slettet. Prøv igen.</string>
     <string name="atlas__chapterPlan__heading">Plan for dette kapitel</string>
-    <string name="atlas__chapterPlan__privateNote">Kun du ser dette.</string>
+    <string name="atlas__chapterPlan__privateNote">Andre medlemmer kan ikke se dette.</string>
     <string name="atlas__chapterPlan__openPlan">Åbn planen for fortællingen</string>
     <string name="atlas__chapterPlan__loadFailed">Kunne ikke hente kapitelplanen. Prøv igen.</string>
     <string name="atlas__chapterPlan__none">Ingen</string>

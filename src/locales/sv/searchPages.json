@@ -129,6 +129,31 @@
       "descriptionLiving": "Vem är {{name}}? Läs en kort biografi med källor och sedan {{works}} gratis på nätet utan nedladdning.",
       "descriptionWorks": "Läs {{works}} av {{name}} gratis på nätet utan nedladdning, från första sidan.",
       "startWith": "Börja med {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Namngenerator för karaktärer",
+      "mainTitle": "Namngenerator för karaktärer: riktiga namn och betydelser",
+      "languageHeading": "{{names}} och betydelser",
+      "languageTitle": "{{names}} och betydelser, till karaktärer",
+      "languageDescription": "{{first_many}} som finns på riktigt, med betydelsen när vi känner till den, till karaktärerna i din berättelse. Se tio, och sedan tio nya.",
+      "letterHeading": "{{names}} som börjar på {{letter}}",
+      "letterTitle": "{{names}} som börjar på {{letter}}, med betydelser",
+      "letterTitlePlain": "{{names}} som börjar på {{letter}}",
+      "letterDescription": "{{first_many}} som börjar på {{letter}}, till karaktärerna i din berättelse, med betydelsen när vi känner till den. Gratis att läsa, utan konto.",
+      "pageTitle": "{{title}}, sida {{page}}",
+      "notKnownHeading": "Namn från språk vi inte är säkra på",
+      "notKnownTitle": "Riktiga förnamn till karaktärer, A till Ö",
+      "mainDescriptionOne": "Riktiga förnamn från {{count}} språk, med betydelsen när vi känner till den. Välj ett språk och se tio namn till karaktären i din berättelse.",
+      "mainDescriptionFew": "Riktiga förnamn från {{count}} språk, med betydelsen när vi känner till den. Välj ett språk och se tio namn till karaktären i din berättelse.",
+      "mainDescriptionMany": "Riktiga förnamn från {{count}} språk, med betydelsen när vi känner till den. Välj ett språk och se tio namn till karaktären i din berättelse.",
+      "mainTitlePlain": "Namngenerator för karaktärer: riktiga förnamn",
+      "mainDescriptionPlainOne": "Riktiga förnamn från {{count}} språk. Välj ett språk och se tio namn till karaktären i din berättelse.",
+      "mainDescriptionPlainFew": "Riktiga förnamn från {{count}} språk. Välj ett språk och se tio namn till karaktären i din berättelse.",
+      "mainDescriptionPlainMany": "Riktiga förnamn från {{count}} språk. Välj ett språk och se tio namn till karaktären i din berättelse.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} till karaktärer",
+      "languageDescriptionPlain": "{{first_many}} som finns på riktigt, till karaktärerna i din berättelse. Se tio, och sedan tio nya.",
+      "letterDescriptionPlain": "{{first_many}} som börjar på {{letter}}, till karaktärerna i din berättelse. Gratis att läsa, utan konto."
     }
   }
 }

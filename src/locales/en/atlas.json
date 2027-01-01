@@ -18,7 +18,7 @@
   "home": {
     "heading": "Story Atlas",
     "lead": "Characters, places, connections and order, kept beside each story. Private until an area is shared with readers.",
-    "privateNote": "Only you see a plan, unless you share parts.",
+    "privateNote": "Other members can't see a plan, unless you share parts.",
     "loadFailed": "The plans didn’t load. Try again.",
     "wordsOnly_one": "{{formatted}} word",
     "wordsOnly_few": "{{formatted}} words",
@@ -551,7 +551,7 @@
   },
   "chapterPlan": {
     "heading": "Plan for this chapter",
-    "privateNote": "Only you see this.",
+    "privateNote": "Other members can't see this.",
     "openPlan": "Open the story’s plan",
     "loadFailed": "Couldn’t load the chapter plan. Try again.",
     "none": "None",

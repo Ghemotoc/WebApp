@@ -15,7 +15,7 @@
     <string name="guides__guides__exampleLabel">Exemple classique</string>
     <string name="guides__guides__readExample">Lire le premier chapitre</string>
     <string name="guides__guides__startDraft">Commencer un brouillon</string>
-    <string name="guides__guides__startDraftNote">Ouvre un nouveau brouillon privé, avec l’exercice en haut.</string>
+    <string name="guides__guides__startDraftNote">Ouvre un nouveau brouillon, avec l’exercice en haut.</string>
     <string name="guides__guides__joinToTry">S’inscrire pour essayer</string>
     <string name="guides__guides__joinToTryNote">L’inscription est gratuite. L’exercice attend dans un nouveau brouillon.</string>
     <string name="guides__guides__next">Suivant</string>

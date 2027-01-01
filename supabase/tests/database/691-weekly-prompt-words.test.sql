@@ -4,13 +4,14 @@
 -- - each has its words and its short name in all ten languages of the site, all different;
 -- - no translation is the English text left in place, and Romanian is written
 --   with the comma letters (ș and ț);
+-- - the weeks of 4 and 11 January have their newer words and kept their short names (S1-E11-132);
 -- - the hub hands the week's prompt out in the language of the page.
 -- Personas: adult_writer (…01). Rolled back.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(10);
+select plan(14);
 
 -- The loaded prompts: weekly, and inside the half year the migration covers.
 create temporary view loaded as
@@ -47,7 +48,30 @@ select is_empty(
   $$ select starts_on from loaded where prompt_ro ~ '[şţŞŢ]' or tag_names ->> 'ro' ~ '[şţŞŢ]' $$,
   'Romanian uses the letters with a comma below');
 
-/* ---------- 3. What the hub shows ---------- */
+/* ---------- 3. The newer words of the first two weeks (S1-E11-132) ---------- */
+
+select is(
+  (select count(*)::integer from loaded
+   where starts_on in (date '2027-01-04', date '2027-01-11')
+     and prompt_en ~ '(Strike a bargain|Break the silence)'
+     and prompt_ro ~ '(Cât costă tăcerea|Rupe tăcerea)'),
+  2, 'the first two weeks have their newer words in English and Romanian');
+select is(
+  (select count(distinct words.value)::integer from loaded
+   cross join lateral jsonb_each_text(other_words) as words
+   where starts_on in (date '2027-01-04', date '2027-01-11')
+     and words.value ~ '(Köpslå|hestehandel|handel af|Feilsche|Marchande|Regatea|Contratta|Barganhe|tystnaden|tausheten|tavsheden|Schweigen\. Wie|Brise le|Rompe el|Rompi il|Quebre o)'),
+  16, 'and in the eight other languages');
+select is(
+  (select array_agg(tag_names ->> 'en' order by starts_on) from loaded
+   where starts_on in (date '2027-01-04', date '2027-01-11')),
+  array['New Year promise', 'Old friends'], 'their short names stay, because stories carry them as tags');
+select is_empty(
+  $$ select starts_on from loaded where prompt_en ~* '\m(he|she|his|her|him|hers)\M'
+     and starts_on in (date '2027-01-04', date '2027-01-11') $$,
+  'neither says he or she');
+
+/* ---------- 4. What the hub shows ---------- */
 
 -- The first week becomes this week, and the others step aside, so the test reads the same on every date.
 update public.writing_prompts set deleted_at = now()

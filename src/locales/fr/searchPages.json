@@ -129,6 +129,31 @@
       "descriptionLiving": "Qui est {{name}} ? Lis une courte biographie avec ses sources, puis {{works}} en ligne, gratuitement et sans téléchargement.",
       "descriptionWorks": "Lis {{works}} de {{name}} en ligne, gratuitement et sans téléchargement, dès la première page.",
       "startWith": "Commence par {{best}}."
+    },
+    "characterNames": {
+      "mainHeading": "Générateur de noms de personnages",
+      "mainTitle": "Générateur de noms de personnages : vrais noms et leur sens",
+      "languageHeading": "{{names}} et leur sens",
+      "languageTitle": "{{names}} et leur sens, pour tes personnages",
+      "languageDescription": "{{first_many}} réels, avec leur sens quand on le connaît, pour les personnages de ton histoire. Vois-en dix, puis dix autres.",
+      "letterHeading": "{{names}} qui commencent par {{letter}}",
+      "letterTitle": "{{names}} qui commencent par {{letter}}, avec leur sens",
+      "letterTitlePlain": "{{names}} qui commencent par {{letter}}",
+      "letterDescription": "{{first_many}} qui commencent par {{letter}}, pour les personnages de ton histoire, avec leur sens quand on le connaît. Gratuit et sans compte.",
+      "pageTitle": "{{title}}, page {{page}}",
+      "notKnownHeading": "Noms dont la langue est incertaine",
+      "notKnownTitle": "Vrais prénoms pour personnages, de A à Z",
+      "mainDescriptionOne": "De vrais prénoms de {{count}} langues, avec leur sens quand on le connaît. Choisis une langue et vois dix noms pour le personnage de ton histoire.",
+      "mainDescriptionFew": "De vrais prénoms de {{count}} langues, avec leur sens quand on le connaît. Choisis une langue et vois dix noms pour le personnage de ton histoire.",
+      "mainDescriptionMany": "De vrais prénoms de {{count}} langues, avec leur sens quand on le connaît. Choisis une langue et vois dix noms pour le personnage de ton histoire.",
+      "mainTitlePlain": "Générateur de noms de personnages : vrais prénoms",
+      "mainDescriptionPlainOne": "De vrais prénoms de {{count}} langues. Choisis une langue et vois dix noms pour le personnage de ton histoire.",
+      "mainDescriptionPlainFew": "De vrais prénoms de {{count}} langues. Choisis une langue et vois dix noms pour le personnage de ton histoire.",
+      "mainDescriptionPlainMany": "De vrais prénoms de {{count}} langues. Choisis une langue et vois dix noms pour le personnage de ton histoire.",
+      "languageHeadingPlain": "{{names}}",
+      "languageTitlePlain": "{{names}} pour tes personnages",
+      "languageDescriptionPlain": "{{first_many}} réels pour les personnages de ton histoire. Vois-en dix, puis dix autres.",
+      "letterDescriptionPlain": "{{first_many}} qui commencent par {{letter}}, pour les personnages de ton histoire. Gratuit et sans compte."
     }
   }
 }

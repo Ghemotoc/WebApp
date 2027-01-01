@@ -642,7 +642,7 @@
     <string name="spaces__storyClass__share">Compartir solo con esta clase</string>
     <!-- %1 = name -->
     <string name="spaces__storyClass__sharedWith">Ahora solo %1$s puede leerla.</string>
-    <string name="spaces__storyClass__sharedWithDeleted">Su clase se eliminó, así que solo tú puedes leerla.</string>
+    <string name="spaces__storyClass__sharedWithDeleted">Su clase se eliminó, así que los demás miembros no pueden leerla.</string>
     <string name="spaces__storyClass__makePublic">Hacerla pública</string>
     <string name="spaces__storyClass__saved">Guardado.</string>
     <string name="spaces__storyClass__failures__missing">No se encontró la historia en esta cuenta.</string>

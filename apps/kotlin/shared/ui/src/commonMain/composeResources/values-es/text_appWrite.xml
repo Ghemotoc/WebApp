@@ -7,7 +7,7 @@
     <string name="appWrite__openStories">Abrir la lista de historias</string>
     <string name="appWrite__closeStories">Cerrar la lista de historias</string>
     <string name="appWrite__start__title">Aquí empieza una historia, un poemario o una obra de teatro.</string>
-    <string name="appWrite__start__body">Los borradores son privados hasta que se publica un capítulo.</string>
+    <string name="appWrite__start__body">Los demás miembros no pueden ver un borrador hasta que se publica el capítulo.</string>
     <string name="appWrite__kept__heading">En este dispositivo</string>
     <string name="appWrite__kept__body">Estos textos se envían cuando vuelva la conexión.</string>
     <string name="appWrite__note__onDevice">Sin conexión. Guardado en este dispositivo.</string>
@@ -33,7 +33,7 @@
     <string name="appWrite__compare__failedBody">Comprueba la conexión e inténtalo de nuevo.</string>
     <string name="appWrite__notPublished">Sin publicar</string>
     <string name="appWrite__empty__title">Todavía no hay historias</string>
-    <string name="appWrite__empty__body">Privada hasta que se publica el primer capítulo.</string>
+    <string name="appWrite__empty__body">Los demás miembros no la pueden ver hasta que se publica el primer capítulo.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s de %2$s</string>
     <string name="appWrite__earlierChapters">Capítulos anteriores</string>

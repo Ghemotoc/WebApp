@@ -5,7 +5,7 @@
   "closeStories": "Lukk listen med fortellinger",
   "start": {
     "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
-    "body": "Utkast er private til et kapittel publiseres."
+    "body": "Andre medlemmer kan ikke se et utkast før kapittelet publiseres."
   },
   "kept": {
     "heading": "På denne enheten",
@@ -39,7 +39,7 @@
   "notPublished": "Ikke publisert",
   "empty": {
     "title": "Ingen fortellinger ennå",
-    "body": "Privat til det første kapittelet publiseres."
+    "body": "Andre medlemmer kan ikke se den før det første kapittelet publiseres."
   },
   "dayAndMonth": "{{day}}. {{month}}",
   "earlierChapters": "Tidligere kapitler",

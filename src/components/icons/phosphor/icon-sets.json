@@ -33,6 +33,7 @@
       "people": ["users", "regular"],
       "heart": ["heart", "bold", "fill"],
       "arrowLeft": ["arrow-left", "bold"],
+      "more": ["dots-three", "bold"],
       "plus": ["plus", "bold"],
       "shield": ["shield", "bold"]
     }
@@ -270,6 +271,16 @@
       "pot": ["cooking-pot", "regular"],
       "tool": ["wrench", "regular"],
       "home": ["house", "regular"]
+    }
+  },
+  "names": {
+    "about": "The tips of the page with names for characters.",
+    "forApps": false,
+    "icons": {
+      "loud": ["speaker-high", "regular"],
+      "year": ["calendar-blank", "regular"],
+      "meaning": ["book-open", "regular"],
+      "nickname": ["identification-badge", "regular"]
     }
   }
 }

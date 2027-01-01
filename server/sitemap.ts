@@ -237,6 +237,12 @@ export function databaseSitemapHost(settings: DatabaseSettings): SitemapHost {
 }
 
 /**
+ * The names for characters under their main page (S1-E3-28). The database lists each of them in the
+ * languages it says enough in, "/ro" in front, so nobody adds a copy here.
+ */
+const listedInEachLanguage = /^\/character-names\/./;
+
+/**
  * Adds the copies of every app page in the other open languages right after its English one (LANG-2;
  * Robert, 17 Dec 2026: English at the plain address, Romanian under "/ro"; S1-E18-02 for the rest). The database lists each page once,
  * at its plain address; the copies follow the same rule as the pages' hreflang links
@@ -252,7 +258,7 @@ export function withAppPageLanguageCopies(
 ): SitemapEntry[] {
   const prefixed = openLanguages.filter((language) => language !== 'en');
   return entries.flatMap((entry) => {
-    if (!isAppPagePath(entry.path)) return [entry];
+    if (!isAppPagePath(entry.path) || listedInEachLanguage.test(entry.path)) return [entry];
     const copies = prefixed.map((language) => ({
       ...entry,
       path: `/${language}${entry.path}`,

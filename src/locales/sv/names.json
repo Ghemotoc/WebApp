@@ -1,0 +1,115 @@
+{
+  "card": {
+    "label": "Vem är det här?",
+    "surprise": "Överraska mig",
+    "announced": "Nytt namn: {{name}}"
+  },
+  "helper": {
+    "title": "Hjälp mig välja",
+    "step": "{{n}} av {{m}}",
+    "language": "Vilket språk talas hemma?",
+    "letter": "Vilken bokstav börjar det på?",
+    "anyLetter": "Vilken bokstav som helst",
+    "back": "Tillbaka",
+    "again": "Börja om"
+  },
+  "list": {
+    "title": "Namn och betydelser",
+    "titlePlain": "Förnamn",
+    "languageLabel": "Vilket språk? {{language}}",
+    "anyLanguage": "Alla språk",
+    "findLanguage": "Hitta ett språk",
+    "noLanguage": "Det språket finns inte på listan.",
+    "uncertain": "Ursprunget är osäkert",
+    "noMeaningNote": "Står det inget under ett namn har vi inte hittat betydelsen än.",
+    "showNew": "Visa nya namn",
+    "byLanguage": "Namn efter språk",
+    "notSure": "Vi är inte säkra",
+    "notSureLabel": "Vi är inte säkra: förnamn utan språk",
+    "firstName": "Förnamn",
+    "languagesFound_one": "{{count}} språk",
+    "languagesFound_other": "{{count}} språk"
+  },
+  "letters": {
+    "title": "{{first_many}} efter bokstav",
+    "label": "Förnamn på {{letter}}",
+    "more": "Fler namn"
+  },
+  "tips": {
+    "title": "Så namnger du en karaktär",
+    "loud": {
+      "title": "Säg det högt",
+      "body": "Säg det ihop med de andra namnen i berättelsen. Om två låter lika kan läsarna blanda ihop dem."
+    },
+    "year": {
+      "title": "Tänk på årtalet",
+      "body": "Namn blir omoderna, så en mormors namn kan visa läsarna hur gammal hon är."
+    },
+    "meaning": {
+      "title": "Titta på betydelsen",
+      "body": "Du kan ge den blyga flickan ett namn som betyder varghona och låta läsarna ta reda på varför."
+    },
+    "nickname": {
+      "title": "Hitta smeknamnet",
+      "body": "En lärare säger hela namnet och bästa vännen säger bara halva, så läsarna hör vem som pratar."
+    },
+    "atlas": {
+      "title": "Hittade du ett?",
+      "body": "Lägg det i Story Atlas. Där ligger anteckningarna om karaktärer och platser bredvid utkastet.",
+      "link": "Om Story Atlas"
+    }
+  },
+  "questions": {
+    "title": "Frågor",
+    "real": {
+      "question": "Är det här riktiga namn?",
+      "answer": "Ja. De kommer från Wikidata, en fri och offentlig databas."
+    },
+    "uncertain": {
+      "question": "Varför står det ”Ursprunget är osäkert”?",
+      "answer": "För att källorna säger olika, eller för att ingen vet var namnet kommer ifrån, och då säger vi hellre det än gissar."
+    },
+    "ai": {
+      "question": "Hittar AI på namnen?",
+      "answer": "Nej, namnen kommer från Wikidata, en fri och offentlig databas. AI hjälper oss att skriva de korta betydelserna utifrån de källor vi hittar.",
+      "answerPlain": "Nej, namnen kommer från Wikidata, en fri och offentlig databas."
+    },
+    "use": {
+      "question": "Får jag använda ett namn i min berättelse?",
+      "answer": "Ja, vilket som helst."
+    },
+    "saved": {
+      "question": "Sparar ni namnen jag tittar på?",
+      "answer": "Nej, så skriv upp dem du gillar."
+    }
+  },
+  "closing": {
+    "title": "Ge namnet en berättelse",
+    "body": "Skriv en rad i kväll. Om namnet inte passar i morgon byter du det."
+  },
+  "use": {
+    "button": "Använd namnet",
+    "short": "Använd",
+    "buttonLabel": "Använd namnet: {{name}}",
+    "shortLabel": "Använd {{name}}",
+    "title": "Ny karaktär",
+    "name": "Namn",
+    "story": "Vilken berättelse?",
+    "create": "Skapa karaktären",
+    "pickAnother": "Välj ett annat namn",
+    "noStory": "En karaktär behöver en berättelse först. Namnet väntar här.",
+    "startStory": "Börja på en berättelse",
+    "findName": "Hitta ett namn"
+  },
+  "search": {
+    "label": "Sök på betydelse",
+    "placeholder": "stjärna, varg, vinter",
+    "button": "Sök",
+    "found": "Namn som betyder {{word}}",
+    "none": "Inget namn här betyder {{word}}",
+    "similar": "Men de här stavas nästan så.",
+    "simpler": "Prova ett enklare ord, som stjärna.",
+    "more": "Det kan finnas fler, för vi vet inte vad alla namn betyder.",
+    "clear": "Rensa sökningen"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "card": {
+    "label": "¿Quién es?",
+    "surprise": "Sorpréndeme",
+    "announced": "Nombre nuevo: {{name}}"
+  },
+  "helper": {
+    "title": "Ayúdame a elegir",
+    "step": "{{n}} de {{m}}",
+    "language": "¿Qué idioma se habla en su casa?",
+    "letter": "¿Con qué letra empieza?",
+    "anyLetter": "Cualquier letra",
+    "back": "Volver",
+    "again": "Empezar de nuevo"
+  },
+  "list": {
+    "title": "Nombres y significados",
+    "titlePlain": "Nombres",
+    "languageLabel": "¿Qué idioma? {{language}}",
+    "anyLanguage": "Cualquier idioma",
+    "findLanguage": "Buscar un idioma",
+    "noLanguage": "Ese idioma no está en la lista.",
+    "uncertain": "El origen no es seguro",
+    "noMeaningNote": "Si no hay nada debajo de un nombre, todavía no encontramos su significado.",
+    "showNew": "Ver otros nombres",
+    "byLanguage": "Nombres por idioma",
+    "notSure": "Idioma dudoso",
+    "notSureLabel": "Idioma dudoso: nombres sin idioma",
+    "firstName": "Nombre",
+    "languagesFound_one": "{{count}} idioma",
+    "languagesFound_many": "{{count}} de idiomas",
+    "languagesFound_other": "{{count}} idiomas"
+  },
+  "letters": {
+    "title": "{{first_many}} por letra",
+    "label": "Nombres que empiezan con {{letter}}",
+    "more": "Más nombres"
+  },
+  "tips": {
+    "title": "Cómo ponerle nombre a un personaje",
+    "loud": {
+      "title": "Dilo en voz alta",
+      "body": "Dilo junto con los demás nombres de la historia. Si dos suenan parecido, es fácil confundirlos al leer."
+    },
+    "year": {
+      "title": "Piensa en el año",
+      "body": "Los nombres pasan de moda, así que el de una abuela puede contar qué edad tiene."
+    },
+    "meaning": {
+      "title": "Mira el significado",
+      "body": "Podrías darle a la chica tímida un nombre que significa loba y dejar que los lectores descubran por qué."
+    },
+    "nickname": {
+      "title": "Busca el apodo",
+      "body": "En clase se dice el nombre completo y entre amigos solo la mitad, así que al leer se nota quién habla."
+    },
+    "atlas": {
+      "title": "¿Encontraste uno?",
+      "body": "Ponlo en el Story Atlas. Guarda las notas sobre personajes y lugares junto al borrador.",
+      "link": "Sobre el Story Atlas"
+    }
+  },
+  "questions": {
+    "title": "Preguntas",
+    "real": {
+      "question": "¿Son nombres reales?",
+      "answer": "Sí. Vienen de Wikidata, una base de datos pública y gratuita."
+    },
+    "uncertain": {
+      "question": "¿Por qué dice “El origen no es seguro”?",
+      "answer": "Porque las fuentes no coinciden, o nadie sabe de dónde viene el nombre, y preferimos decirlo antes que adivinar."
+    },
+    "ai": {
+      "question": "¿La IA inventa los nombres?",
+      "answer": "No, los nombres vienen de Wikidata, una base de datos pública y gratuita. La IA nos ayuda a escribir los significados breves a partir de las fuentes que encontramos.",
+      "answerPlain": "No, los nombres vienen de Wikidata, una base de datos pública y gratuita."
+    },
+    "use": {
+      "question": "¿Puedo usar un nombre en mi historia?",
+      "answer": "Sí, cualquiera."
+    },
+    "saved": {
+      "question": "¿Guardan los nombres que miro?",
+      "answer": "No, así que anota los que te gusten."
+    }
+  },
+  "closing": {
+    "title": "Dale una historia al nombre",
+    "body": "Escribe una línea esta noche. Si mañana el nombre no encaja, cámbialo."
+  },
+  "use": {
+    "button": "Usar este nombre",
+    "short": "Usar",
+    "buttonLabel": "Usar este nombre: {{name}}",
+    "shortLabel": "Usar {{name}}",
+    "title": "Personaje nuevo",
+    "name": "Nombre",
+    "story": "¿En qué historia?",
+    "create": "Crear personaje",
+    "pickAnother": "Elegir otro nombre",
+    "noStory": "Un personaje necesita primero una historia. El nombre te espera aquí.",
+    "startStory": "Empezar una historia",
+    "findName": "Buscar un nombre"
+  },
+  "search": {
+    "label": "Buscar por significado",
+    "placeholder": "estrella, lobo, invierno",
+    "button": "Buscar",
+    "found": "Nombres que significan {{word}}",
+    "none": "Ningún nombre de aquí significa {{word}}",
+    "similar": "Pero estos se escriben casi igual.",
+    "simpler": "Prueba una palabra más sencilla, como estrella.",
+    "more": "Puede haber más, porque no sabemos el significado de todos los nombres.",
+    "clear": "Borrar la búsqueda"
+  }
+}

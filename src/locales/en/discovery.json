@@ -207,7 +207,7 @@
     "words_other": "{{formatted}} words",
     "openDraft": "Open draft",
     "newStoryTitle": "Start a new story",
-    "newStoryText": "A poem, an essay or chapter one. Private until you publish.",
+    "newStoryText": "A poem, an essay or chapter one. Other members can't see a draft.",
     "labelFor": "For {{name}}",
     "continueLabel": "Continue {{title}}",
     "savedWhen": "saved {{when}}"

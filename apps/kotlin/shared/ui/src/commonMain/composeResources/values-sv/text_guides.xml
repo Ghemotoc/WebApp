@@ -15,7 +15,7 @@
     <string name="guides__guides__exampleLabel">Klassiskt exempel</string>
     <string name="guides__guides__readExample">Läs första kapitlet</string>
     <string name="guides__guides__startDraft">Börja på ett utkast</string>
-    <string name="guides__guides__startDraftNote">Öppnar ett nytt privat utkast med övningen högst upp.</string>
+    <string name="guides__guides__startDraftNote">Öppnar ett nytt utkast med övningen högst upp.</string>
     <string name="guides__guides__joinToTry">Gå med för att prova</string>
     <string name="guides__guides__joinToTryNote">Det är gratis att gå med. Övningen väntar i ett nytt utkast.</string>
     <string name="guides__guides__next">Nästa</string>

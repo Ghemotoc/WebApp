@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">Historia por historia</string>
     <string name="yourWriting__signedOut">Inicia sesión para ver las historias.</string>
     <string name="yourWriting__empty__filteredTitle">No hay historias con este estado</string>
-    <string name="yourWriting__created">Historia guardada. Solo la ves tú hasta que salga el capítulo uno.</string>
+    <string name="yourWriting__created">Historia guardada. Los demás miembros no la pueden ver hasta que salga el capítulo uno.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">El capítulo %1$s de %2$s está esperando.</string>
     <string name="yourWriting__lead__numberWords__2">Dos</string>
@@ -46,7 +46,7 @@
     <string name="yourWriting__firstStory__steps__label">Qué pasa después</string>
     <string name="yourWriting__firstStory__steps__kicker">Tres pasos hasta el primer lector</string>
     <string name="yourWriting__firstStory__steps__write__title">Escribe el capítulo 1</string>
-    <string name="yourWriting__firstStory__steps__write__line">Los borradores se guardan mientras escribes. Solo tú los ves.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Los borradores se guardan mientras escribes. Los demás miembros no los pueden ver.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Publica ahora o el día que elijas</string>
     <string name="yourWriting__firstStory__steps__publish__line">La clasificación y los comentarios se eligen una sola vez, en la historia.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Los lectores la encuentran</string>

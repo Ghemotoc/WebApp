@@ -240,7 +240,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, fără titlu</string>
     <string name="discovery__cards__openDraft">Deschide ciorna</string>
     <string name="discovery__cards__newStoryTitle">Începe o poveste nouă</string>
-    <string name="discovery__cards__newStoryText">O poezie, un eseu sau capitolul unu. Privat până publici.</string>
+    <string name="discovery__cards__newStoryText">O poezie, un eseu sau capitolul unu. Ceilalți membri nu pot vedea o ciornă.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">Pentru %1$s</string>
     <!-- %1 = title -->

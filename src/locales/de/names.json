@@ -1,0 +1,115 @@
+{
+  "card": {
+    "label": "Wer ist das?",
+    "surprise": "Überrasch mich",
+    "announced": "Neuer Name: {{name}}"
+  },
+  "helper": {
+    "title": "Hilf mir beim Aussuchen",
+    "step": "{{n}} von {{m}}",
+    "language": "Was wird zu Hause gesprochen?",
+    "letter": "Mit welchem Buchstaben fängt der Name an?",
+    "anyLetter": "Egal, welcher",
+    "back": "Zurück",
+    "again": "Neu anfangen"
+  },
+  "list": {
+    "title": "Namen und Bedeutungen",
+    "titlePlain": "Vornamen",
+    "languageLabel": "Welche Sprache? {{language}}",
+    "anyLanguage": "Jede Sprache",
+    "findLanguage": "Sprache finden",
+    "noLanguage": "Diese Sprache steht nicht auf der Liste.",
+    "uncertain": "Die Herkunft ist nicht sicher",
+    "noMeaningNote": "Steht unter einem Namen nichts, haben wir die Bedeutung noch nicht gefunden.",
+    "showNew": "Neue Namen zeigen",
+    "byLanguage": "Namen nach Sprache",
+    "notSure": "Nicht sicher",
+    "notSureLabel": "Nicht sicher: Vornamen ohne Sprache",
+    "firstName": "Vorname",
+    "languagesFound_one": "{{count}} Sprache",
+    "languagesFound_other": "{{count}} Sprachen"
+  },
+  "letters": {
+    "title": "{{first_many}} nach Buchstaben",
+    "label": "Vornamen mit {{letter}}",
+    "more": "Mehr Namen"
+  },
+  "tips": {
+    "title": "So findest du einen Namen für eine Figur",
+    "loud": {
+      "title": "Sag ihn laut",
+      "body": "Sag ihn zusammen mit den anderen Namen der Geschichte. Wenn zwei ähnlich klingen, verwechselt man sie beim Lesen leicht."
+    },
+    "year": {
+      "title": "Denk an das Jahr",
+      "body": "Namen kommen aus der Mode. Der Name einer Großmutter kann also verraten, wie alt sie ist."
+    },
+    "meaning": {
+      "title": "Achte auf die Bedeutung",
+      "body": "Du könntest dem schüchternen Mädchen einen Namen geben, der Wölfin bedeutet, und die Lesenden herausfinden lassen, warum."
+    },
+    "nickname": {
+      "title": "Finde den Spitznamen",
+      "body": "In der Schule fällt der ganze Name, unter besten Freunden nur der halbe. So hört man beim Lesen, wer gerade spricht."
+    },
+    "atlas": {
+      "title": "Einen gefunden?",
+      "body": "Ab damit in den Story Atlas. Dort liegen die Notizen zu Figuren und Orten direkt neben dem Entwurf.",
+      "link": "Mehr zum Story Atlas"
+    }
+  },
+  "questions": {
+    "title": "Fragen",
+    "real": {
+      "question": "Sind das echte Namen?",
+      "answer": "Ja. Sie kommen aus Wikidata, einer freien, öffentlichen Datenbank."
+    },
+    "uncertain": {
+      "question": "Warum steht da „Die Herkunft ist nicht sicher“?",
+      "answer": "Weil sich die Quellen widersprechen oder niemand weiß, woher der Name kommt. Dann sagen wir das lieber, als zu raten."
+    },
+    "ai": {
+      "question": "Denkt sich KI die Namen aus?",
+      "answer": "Nein, die Namen kommen aus Wikidata, einer freien, öffentlichen Datenbank. KI hilft uns, aus den Quellen, die wir finden, die kurzen Bedeutungen zu schreiben.",
+      "answerPlain": "Nein, die Namen kommen aus Wikidata, einer freien, öffentlichen Datenbank."
+    },
+    "use": {
+      "question": "Darf ich einen Namen in meiner Geschichte verwenden?",
+      "answer": "Ja, jeden."
+    },
+    "saved": {
+      "question": "Speichert ihr die Namen, die ich mir ansehe?",
+      "answer": "Nein, also schreib dir die auf, die dir gefallen."
+    }
+  },
+  "closing": {
+    "title": "Gib dem Namen eine Geschichte",
+    "body": "Schreib heute Abend eine Zeile. Wenn der Name morgen nicht mehr passt, ändere ihn."
+  },
+  "use": {
+    "button": "Diesen Namen verwenden",
+    "short": "Verwenden",
+    "buttonLabel": "Diesen Namen verwenden: {{name}}",
+    "shortLabel": "Verwenden: {{name}}",
+    "title": "Neue Figur",
+    "name": "Name",
+    "story": "Welche Geschichte?",
+    "create": "Figur erstellen",
+    "pickAnother": "Anderen Namen aussuchen",
+    "noStory": "Eine Figur braucht zuerst eine Geschichte. Der Name wartet hier.",
+    "startStory": "Geschichte beginnen",
+    "findName": "Namen finden"
+  },
+  "search": {
+    "label": "Nach Bedeutung suchen",
+    "placeholder": "Stern, Wolf, Winter",
+    "button": "Suchen",
+    "found": "Namen mit der Bedeutung {{word}}",
+    "none": "Kein Name hier bedeutet {{word}}",
+    "similar": "Aber diese schreibt man fast so.",
+    "simpler": "Versuch es mit einem einfacheren Wort wie Stern.",
+    "more": "Es kann mehr geben, denn wir kennen nicht die Bedeutung jedes Namens.",
+    "clear": "Suche löschen"
+  }
+}

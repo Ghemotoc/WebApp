@@ -176,7 +176,7 @@ const columnGrid =
   'grid grid-cols-[minmax(0,1fr)] gap-8 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
 
 /**
- * The notes above the hero: "Only you see this story" before anything is published, and a
+ * The notes above the hero: "Other members can't see this" before anything is published, and a
  * moderator's "copied from a published work" note (S1-E10-08).
  *
  * @returns the notes, inside the page's width

@@ -318,7 +318,7 @@
     "hints": {
       "public": "On la trouve dans Lire, la recherche, les tags et sur le profil.",
       "unlisted": "Seules les personnes qui ont le lien peuvent la lire. Elle est absente de Lire, de la recherche, des tags et du profil. Elle reste dans les bibliothèques et les abonnements.",
-      "private": "Personne d’autre que toi ne peut la lire, même avec des chapitres parus. Personne n’est prévenu d’un nouveau chapitre."
+      "private": "Les autres membres ne peuvent pas la lire, même avec des chapitres parus. Personne n’est prévenu d’un nouveau chapitre."
     },
     "chosenHint": "{{name}} : {{hint}}"
   },
@@ -432,7 +432,7 @@
     "ratingUnderSixteen": "Avant 16 ans, on peut choisir Tout public.",
     "ratingUnderEighteen": "Avant 18 ans, on peut choisir Tout public ou Jeunes adultes.",
     "adultNeeds18": "La classification Adultes est réservée aux auteurs de 18 ans et plus. Pour publier, change ce qui la rend nécessaire, puis baisse la classification, ou garde l’histoire privée.",
-    "adultClosed": "Personne d’autre que toi ne peut voir cette histoire maintenant.",
+    "adultClosed": "Le public ne peut pas voir cette histoire pour le moment.",
     "guide": {
       "all_ages": {
         "who": "Pour toute personne qui a l’âge de s’inscrire, et convient en classe",

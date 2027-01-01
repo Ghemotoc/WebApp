@@ -32,6 +32,8 @@ describe('footerPageKeyFor', () => {
   it('picks the row of each kind of page', () => {
     const cases: Array<[string, FooterPageKey]> = [
       ['/c/write', 'write'],
+      ['/character-names', 'write'],
+      ['/character-names/swedish/a-ring/2', 'write'],
       ['/discover/c/poetry', 'poetry'],
       ['/discover/g/fantasy', 'list'],
       ['/authors/ion-creanga', 'classics'],

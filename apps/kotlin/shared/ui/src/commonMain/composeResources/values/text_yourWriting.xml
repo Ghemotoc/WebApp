@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">Story by story</string>
     <string name="yourWriting__signedOut">Log in to see stories.</string>
     <string name="yourWriting__empty__filteredTitle">No stories with this status</string>
-    <string name="yourWriting__created">Story saved. Only you see it until chapter one is out.</string>
+    <string name="yourWriting__created">Story saved. Other members can't see it until chapter one is out.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">Chapter %1$s of %2$s is waiting.</string>
     <string name="yourWriting__lead__numberWords__2">Two</string>
@@ -44,7 +44,7 @@
     <string name="yourWriting__firstStory__steps__label">What happens next</string>
     <string name="yourWriting__firstStory__steps__kicker">Three steps to a first reader</string>
     <string name="yourWriting__firstStory__steps__write__title">Write chapter 1</string>
-    <string name="yourWriting__firstStory__steps__write__line">Drafts save as you type. Only you see them.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Drafts save as you type. Other members can't see them.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Publish now or on a chosen day</string>
     <string name="yourWriting__firstStory__steps__publish__line">Set rating and comments once, on the story.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Readers find it</string>

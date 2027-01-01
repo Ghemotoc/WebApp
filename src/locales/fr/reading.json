@@ -33,7 +33,7 @@
     "noChaptersOwner": "Aucun chapitre pour l’instant. Écris le premier depuis Écrire.",
     "draftChapter": "Brouillon",
     "scheduledChapter": "Programmé",
-    "notPublicYet": "Personne d’autre ne voit cette page avant la publication du premier chapitre. Le public la verra comme ceci.",
+    "notPublicYet": "Les autres membres ne peuvent pas voir cette page avant la publication du premier chapitre. Le public la verra comme ceci.",
     "seeProfile": "Voir le profil",
     "copiedWorkNote": "L’équipe de modération a trouvé des parties copiées d’une œuvre publiée.",
     "statsLabel": "Chiffres de l’histoire",
@@ -282,6 +282,7 @@
       "barLabel": "Commenter les mots choisis"
     },
     "storyButton": "Histoire",
+    "moreFor": "Plus d’actions pour {{title}}",
     "backToStoryPage": "Retour à la page de l’histoire",
     "theLastChapter": "le dernier chapitre",
     "theLastChapter_poem": "le dernier poème",

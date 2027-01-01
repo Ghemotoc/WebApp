@@ -580,7 +580,7 @@
     "pick": "Klasse",
     "share": "Nur mit dieser Klasse teilen",
     "sharedWith": "Jetzt kann nur {{name}} sie lesen.",
-    "sharedWithDeleted": "Die Klasse wurde gelöscht, deshalb kannst nur du sie lesen.",
+    "sharedWithDeleted": "Die Klasse wurde gelöscht, deshalb können andere Mitglieder die Geschichte nicht lesen.",
     "makePublic": "Öffentlich machen",
     "saved": "Gespeichert.",
     "failures": {

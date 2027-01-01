@@ -1,0 +1,116 @@
+{
+  "card": {
+    "label": "Cine e?",
+    "surprise": "Surprinde-mă",
+    "announced": "Nume nou: {{name}}"
+  },
+  "helper": {
+    "title": "Ajută-mă să aleg",
+    "step": "{{n}} din {{m}}",
+    "language": "Ce limbă vorbește acasă?",
+    "letter": "Cu ce literă începe?",
+    "anyLetter": "Orice literă",
+    "back": "Înapoi",
+    "again": "Începe din nou"
+  },
+  "list": {
+    "title": "Prenume și semnificații",
+    "titlePlain": "Prenume",
+    "languageLabel": "Ce limbă? {{language}}",
+    "anyLanguage": "Orice limbă",
+    "findLanguage": "Caută o limbă",
+    "noLanguage": "Limba asta nu e pe listă.",
+    "uncertain": "Originea nu e sigură",
+    "noMeaningNote": "Dacă sub un nume nu scrie nimic, încă nu i-am găsit semnificația.",
+    "showNew": "Arată alte nume",
+    "byLanguage": "Nume după limbă",
+    "notSure": "Nu suntem siguri",
+    "notSureLabel": "Nu suntem siguri: prenume fără limbă",
+    "firstName": "Prenume",
+    "languagesFound_one": "{{count}} limbă",
+    "languagesFound_few": "{{count}} limbi",
+    "languagesFound_other": "{{count}} de limbi"
+  },
+  "letters": {
+    "title": "{{first_many}} după literă",
+    "label": "Prenume care încep cu {{letter}}",
+    "more": "Mai multe nume"
+  },
+  "tips": {
+    "title": "Cum alegi numele unui personaj",
+    "loud": {
+      "title": "Spune-l cu voce tare",
+      "body": "Spune-l împreună cu celelalte nume din poveste. Dacă două sună la fel, cititorii le pot încurca."
+    },
+    "year": {
+      "title": "Gândește-te la an",
+      "body": "Numele se demodează, așa că numele unei bunici le poate spune cititorilor câți ani are."
+    },
+    "meaning": {
+      "title": "Uită-te la semnificație",
+      "body": "Poți să-i dai fetei timide un nume care înseamnă lupoaică și să-i lași pe cititori să afle de ce."
+    },
+    "nickname": {
+      "title": "Găsește și numele scurt",
+      "body": "La catalog se strigă numele întreg, iar prietenii spun doar jumătate din el, așa că cititorii aud cine vorbește."
+    },
+    "atlas": {
+      "title": "Ai găsit unul?",
+      "body": "Pune-l în Atlasul poveștii. Acolo stau notele despre personaje și locuri, chiar lângă ciornă.",
+      "link": "Despre Atlasul poveștii"
+    }
+  },
+  "questions": {
+    "title": "Întrebări",
+    "real": {
+      "question": "Sunt nume reale?",
+      "answer": "Da. Vin din Wikidata, o bază de date publică și gratuită."
+    },
+    "uncertain": {
+      "question": "De ce scrie „Originea nu e sigură”?",
+      "answer": "Pentru că sursele se contrazic sau nimeni nu știe de unde vine numele, și preferăm să spunem asta decât să ghicim."
+    },
+    "ai": {
+      "question": "AI inventează numele?",
+      "answer": "Nu, numele vin din Wikidata, o bază de date publică și gratuită. AI ne ajută să scriem semnificațiile scurte din sursele pe care le găsim.",
+      "answerPlain": "Nu, numele vin din Wikidata, o bază de date publică și gratuită."
+    },
+    "use": {
+      "question": "Pot folosi un nume în povestea mea?",
+      "answer": "Da, pe oricare."
+    },
+    "saved": {
+      "question": "Salvați numele la care mă uit?",
+      "answer": "Nu, așa că notează-le pe cele care îți plac."
+    }
+  },
+  "closing": {
+    "title": "Dă-i numelui o poveste",
+    "body": "Scrie un rând diseară. Dacă mâine numele nu se mai potrivește, schimbă-l."
+  },
+  "use": {
+    "button": "Folosește numele ăsta",
+    "short": "Folosește",
+    "buttonLabel": "Folosește numele ăsta: {{name}}",
+    "shortLabel": "Folosește {{name}}",
+    "title": "Personaj nou",
+    "name": "Nume",
+    "story": "În ce poveste?",
+    "create": "Creează personajul",
+    "pickAnother": "Alege alt nume",
+    "noStory": "Un personaj are nevoie mai întâi de o poveste. Numele te așteaptă aici.",
+    "startStory": "Începe o poveste",
+    "findName": "Găsește un nume"
+  },
+  "search": {
+    "label": "Caută după semnificație",
+    "placeholder": "stea, lup, iarnă",
+    "button": "Caută",
+    "found": "Nume care înseamnă {{word}}",
+    "none": "Niciun nume de aici nu înseamnă {{word}}",
+    "similar": "Dar acestea se scriu aproape la fel.",
+    "simpler": "Încearcă un cuvânt mai simplu, ca stea.",
+    "more": "Pot fi mai multe, pentru că nu știm semnificația fiecărui nume.",
+    "clear": "Șterge căutarea"
+  }
+}

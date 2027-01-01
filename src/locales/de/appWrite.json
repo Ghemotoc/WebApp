@@ -5,7 +5,7 @@
   "closeStories": "Liste der Geschichten schließen",
   "start": {
     "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.",
-    "body": "Entwürfe bleiben privat, bis ein Kapitel veröffentlicht ist."
+    "body": "Andere Mitglieder sehen einen Entwurf erst, wenn das Kapitel veröffentlicht ist."
   },
   "kept": {
     "heading": "Auf diesem Gerät",
@@ -39,7 +39,7 @@
   "notPublished": "Nicht veröffentlicht",
   "empty": {
     "title": "Noch keine Geschichten",
-    "body": "Privat, bis das erste Kapitel veröffentlicht ist."
+    "body": "Andere Mitglieder sehen sie erst, wenn das erste Kapitel veröffentlicht ist."
   },
   "dayAndMonth": "{{day}}. {{month}}",
   "earlierChapters": "Frühere Kapitel",

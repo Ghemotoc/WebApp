@@ -634,7 +634,7 @@
     <string name="spaces__storyClass__share">Trimite doar acestei clase</string>
     <!-- %1 = name -->
     <string name="spaces__storyClass__sharedWith">Acum doar %1$s o poate citi.</string>
-    <string name="spaces__storyClass__sharedWithDeleted">Clasa a fost ștearsă, deci doar tu o citești.</string>
+    <string name="spaces__storyClass__sharedWithDeleted">Clasa a fost ștearsă, deci ceilalți membri nu o pot citi.</string>
     <string name="spaces__storyClass__makePublic">Fă-o publică</string>
     <string name="spaces__storyClass__saved">Salvat.</string>
     <string name="spaces__storyClass__failures__missing">Povestea nu e în acest cont.</string>

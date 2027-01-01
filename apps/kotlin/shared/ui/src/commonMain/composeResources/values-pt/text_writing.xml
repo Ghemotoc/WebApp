@@ -309,7 +309,7 @@
     <string name="writing__visibility__options__private">Privada</string>
     <string name="writing__visibility__hints__public">Aparece em Ler, na busca, nas tags e no perfil.</string>
     <string name="writing__visibility__hints__unlisted">Só quem tem o link pode ler. Não aparece em Ler, na busca, nas tags nem no perfil. Quem salvou ou segue a história não a perde.</string>
-    <string name="writing__visibility__hints__private">Só você pode ler, mesmo com capítulos publicados. Ninguém é avisado de capítulos novos.</string>
+    <string name="writing__visibility__hints__private">Outros membros não podem ler, mesmo com capítulos publicados. Ninguém é avisado de capítulos novos.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Os capítulos abrem na web e no aplicativo.</string>
@@ -414,7 +414,7 @@
     <string name="writing__labels__ratingUnderSixteen">Quem escreve e tem menos de 16 anos pode escolher Para todos.</string>
     <string name="writing__labels__ratingUnderEighteen">Quem escreve e tem menos de 18 anos pode escolher Para todos ou Jovens adultos.</string>
     <string name="writing__labels__adultNeeds18">Adultos é para escritores com 18 anos ou mais. Para publicar, mude o que torna a história adulta e depois baixe a classificação, ou mantenha a história privada.</string>
-    <string name="writing__labels__adultClosed">Agora só você pode ver esta história.</string>
+    <string name="writing__labels__adultClosed">No momento, os leitores não podem ver esta história.</string>
     <string name="writing__labels__guide__all_ages__who">Para quem já tem idade para ter uma conta; também serve para a turma</string>
     <string name="writing__labels__guide__all_ages__what">Pode ter violência e perigo leves, alguns palavrões, romance sem detalhes sexuais, temas tristes ou assustadores.</string>
     <string name="writing__labels__guide__13_plus__who">Para quem já tem idade para ter uma conta; também serve para a turma</string>

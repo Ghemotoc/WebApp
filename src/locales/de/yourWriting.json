@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "Keine Geschichten mit diesem Status"
   },
-  "created": "Geschichte gespeichert. Nur du siehst sie, bis das erste Kapitel erschienen ist.",
+  "created": "Geschichte gespeichert. Andere Mitglieder sehen sie erst, wenn das erste Kapitel erschienen ist.",
   "lead": {
     "stories_one": "Eine Geschichte.",
     "stories_few": "{{words}} Geschichten.",
@@ -50,7 +50,7 @@
       "kicker": "In drei Schritten zum ersten Menschen, der dich liest",
       "write": {
         "title": "Kapitel 1 schreiben",
-        "line": "Entwürfe werden beim Tippen gespeichert. Nur du siehst sie."
+        "line": "Entwürfe werden beim Tippen gespeichert. Andere Mitglieder können sie nicht sehen."
       },
       "publish": {
         "title": "Jetzt oder an einem anderen Tag veröffentlichen",

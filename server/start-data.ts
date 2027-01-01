@@ -34,6 +34,7 @@
  * What it calls: the database's REST endpoint, start-data-gate.ts, crawler-list-cache.ts,
  * link-reads.ts, page-links.ts, signup-context.ts and signup-ip.ts.
  */
+import { namesReadOf, parseCharacterNamesPath } from '../src/lib/characterNames.ts';
 import { firstVisitLanguageOf } from '../src/lib/browser-language.ts';
 import { landingPageArguments } from '../src/lib/landingPageRead.ts';
 import { pageFromSearch, storiesBefore, storiesPerPage } from '../src/lib/pageNumbers.ts';
@@ -395,6 +396,19 @@ function listReads(path: string, page: StartPage): StartRead[] | null {
   return [countriesWithMembers, { ...list, popularIn: page.country }];
 }
 
+/**
+ * The names for characters (S1-E3-28): the generator, a language or one page of a list. The screen
+ * asks the same question, so the name on the card is the one in the first HTML.
+ *
+ * @param path - the path without its language
+ * @param page - the page's language
+ * @returns the page's read, or null for any other address
+ */
+function namesReads(path: string, page: StartPage): StartRead[] | null {
+  const place = parseCharacterNamesPath(path);
+  return place === null ? null : [namesReadOf(place, page.language)];
+}
+
 /** The pages with one fixed address. */
 const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefined> = {
   '/': homeReads,
@@ -433,7 +447,11 @@ function namedPageReads(path: string, page: StartPage): StartRead[] | null {
  */
 export function startReadsFor(page: StartPage): StartRead[] {
   const path = page.path.replace(/\/+$/, '') || '/';
-  const reads = wholePathReads[path]?.(page) ?? namedPageReads(path, page) ?? listReads(path, page);
+  const reads =
+    wholePathReads[path]?.(page) ??
+    namedPageReads(path, page) ??
+    namesReads(path, page) ??
+    listReads(path, page);
   return reads === null ? [] : [...frameReads(page), ...reads];
 }
 

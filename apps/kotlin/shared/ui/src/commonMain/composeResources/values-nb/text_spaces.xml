@@ -634,7 +634,7 @@
     <string name="spaces__storyClass__share">Del bare med denne klassen</string>
     <!-- %1 = name -->
     <string name="spaces__storyClass__sharedWith">Bare %1$s kan lese den nå.</string>
-    <string name="spaces__storyClass__sharedWithDeleted">Klassen er slettet, så bare du kan lese den.</string>
+    <string name="spaces__storyClass__sharedWithDeleted">Klassen er slettet, så andre medlemmer kan ikke lese den.</string>
     <string name="spaces__storyClass__makePublic">Gjør den offentlig</string>
     <string name="spaces__storyClass__saved">Lagret.</string>
     <string name="spaces__storyClass__failures__missing">Fant ikke fortellingen på denne kontoen.</string>

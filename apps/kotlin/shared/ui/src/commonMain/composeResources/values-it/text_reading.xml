@@ -34,7 +34,7 @@
     <string name="reading__storyPage__noChaptersOwner">Ancora nessun capitolo. Scrivi il primo da Scrivi.</string>
     <string name="reading__storyPage__draftChapter">Bozza</string>
     <string name="reading__storyPage__scheduledChapter">Programmato</string>
-    <string name="reading__storyPage__notPublicYet">Questo lo vedi solo tu finché non esce il primo capitolo. I lettori lo vedranno così.</string>
+    <string name="reading__storyPage__notPublicYet">Gli altri membri non possono vederlo finché non esce il primo capitolo. I lettori lo vedranno così.</string>
     <string name="reading__storyPage__seeProfile">Vedi il profilo</string>
     <string name="reading__storyPage__copiedWorkNote">I moderatori hanno trovato parti copiate da un’opera pubblicata.</string>
     <string name="reading__storyPage__statsLabel">Numeri della storia</string>
@@ -357,6 +357,8 @@
         <item quantity="other">%1$s commenti a: %2$s</item>
     </plurals>
     <string name="reading__reader__storyButton">Storia</string>
+    <!-- %1 = title -->
+    <string name="reading__reader__moreFor">Altre opzioni per %1$s</string>
     <string name="reading__reader__backToStoryPage">Torna alla pagina della storia</string>
     <string name="reading__reader__theLastChapter">l’ultimo capitolo</string>
     <string name="reading__reader__theLastChapter_poem">l’ultima poesia</string>
