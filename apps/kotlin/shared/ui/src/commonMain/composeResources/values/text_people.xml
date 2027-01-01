@@ -159,17 +159,17 @@
     <string name="people__readerLevel__top">%1$s has reached the top reading level.</string>
     <string name="people__readerLevel__hiddenNote">Only you see this. Show it on the profile from Settings › Privacy › Reading level.</string>
     <string name="people__readerLevel__hiddenLink">Privacy settings</string>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressChapters">
-        <item quantity="one">%1$s of %2$s chapter read to %3$s</item>
-        <item quantity="few">%1$s of %2$s chapters read to %3$s</item>
-        <item quantity="other">%1$s of %2$s chapters read to %3$s</item>
+        <item quantity="one">Read %1$s more chapter to reach the next level.</item>
+        <item quantity="few">Read %1$s more chapters to reach the next level.</item>
+        <item quantity="other">Read %1$s more chapters to reach the next level.</item>
     </plurals>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressStories">
-        <item quantity="one">%1$s of %2$s story finished to %3$s</item>
-        <item quantity="few">%1$s of %2$s stories finished to %3$s</item>
-        <item quantity="other">%1$s of %2$s stories finished to %3$s</item>
+        <item quantity="one">Finish %1$s more story to reach the next level.</item>
+        <item quantity="few">Finish %1$s more stories to reach the next level.</item>
+        <item quantity="other">Finish %1$s more stories to reach the next level.</item>
     </plurals>
     <string name="people__share__button">Share</string>
     <!-- %1 = name -->
