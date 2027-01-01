@@ -14,6 +14,7 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from live_now import live  # noqa: E402
 from build_batchlostlines import whole  # noqa: E402
+import notes_checks  # noqa: E402
 import build_decbatchwsnotes as N  # noqa: E402
 
 ID = "es-dec-vida-y-escritos-del-dr-jose-rizal"
@@ -99,6 +100,7 @@ def main(out):
     print(f"{total} marks, {len(keep)} notes kept, {len(keep) - len(unplaced)} placed, unplaced (1-based) {[k + 1 for k in unplaced]}")
     N.check(o, new, added_t + added_n)
     for c in new: assert len(c["body"]) <= 100000, (c["title"], len(c["body"]))
+    notes_checks.stop(ID, o["chapters"], new, notes_checks.ws_source(pages))
     row = whole(o, new)
     blurb = (row.get("blurb") or "").rstrip()
     assert BLURB_END not in blurb

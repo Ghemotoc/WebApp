@@ -9,6 +9,7 @@ import gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import build_decbatchnotes as B  # noqa: E402
 from build_batchlostlines import whole  # noqa: E402
+import notes_checks  # noqa: E402
 from live_now import live  # noqa: E402
 
 BOOKS = [
@@ -41,6 +42,7 @@ def main():
                 ps = o["chapters"][ci]["body"].split("\n\n")
                 print(f"  -- ch {ci + 1} '{o['chapters'][ci]['title'][:40]}' after: {ps[pi - 1][-80:]!r}")
                 for p in block: print("     +", repr(p[:160]))
+        notes_checks.stop(rid, o["chapters"], new, notes_checks.pg_source(nums))
         out.append(whole(o, new))
     B.file_notes = _read
     if not dry:

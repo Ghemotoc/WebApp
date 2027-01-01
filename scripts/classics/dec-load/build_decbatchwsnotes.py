@@ -19,6 +19,7 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from live_now import live  # noqa: E402
 from build_batchlostlines import whole  # noqa: E402
+import notes_checks  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, "..", "eu-download", "tools"))
 import convert_ws  # noqa: E402
 SIGNED = lambda note: bool(convert_ws.AUTHOR_NOTE.search(note))  # group 1: only notes signed as the author's or translator's
@@ -261,6 +262,7 @@ def main():
         check(o, new, added)
         if [c["body"] for c in new] == [c["body"] for c in o["chapters"]]:
             print(f"{i}: nothing placed, no row"); continue
+        notes_checks.stop(i, o["chapters"], new, notes_checks.ws_source(sub_html(d)))
         rows.append(whole(o, new))
         print(f"{i}: {total} marks on the page, {len(keep)} notes kept, {len(keep) - len(unplaced)} placed, unplaced {unplaced[:20]}")
         for ci, (a, b) in enumerate(zip(o["chapters"], new), 1):

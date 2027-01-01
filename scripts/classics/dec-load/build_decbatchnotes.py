@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import pg_text  # noqa: E402
 from live_now import live  # noqa: E402
 from build_batchlostlines import whole  # noqa: E402
+import notes_checks  # noqa: E402
 from build_decbatchprologues import key, tok, WORK  # noqa: E402
 
 BOOKS = [  # (id, catalogue numbers, the translator whose notes they are, the layout of the notes)
@@ -302,6 +303,7 @@ def main():
                 ps = o["chapters"][ci]["body"].split("\n\n")
                 print(f"  -- ch {ci + 1} '{o['chapters'][ci]['title'][:40]}' after: {ps[pi - 1][-80:]!r}" if pi else f"  -- ch {ci + 1} at its start")
                 for p in block: print("     +", repr(p[:160]))
+        notes_checks.stop(rid, o["chapters"], new, notes_checks.pg_source(nums))
         out.append(whole(o, new))
     o, new, blocks, moved = devotions(L)
     print(f"en-dec-general-catholic-devotions: morning prayers back ({len(blocks)} paragraphs), one line moved from "
