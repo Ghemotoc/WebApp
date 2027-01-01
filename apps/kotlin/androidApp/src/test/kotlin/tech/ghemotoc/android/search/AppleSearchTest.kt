@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
-import java.time.Duration
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -22,6 +21,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.search.AppleSearch
@@ -35,15 +35,19 @@ import tech.ghemotoc.ui.theme.GhemotocTheme
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class)
 class AppleSearchTest {
-    private val page = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+    private val pages = mutableListOf<ActivityController<ComponentActivity>>()
     private val typed = mutableListOf<String>()
     private var searches = 0
     private val actions = SearchFieldActions(type = { typed += it }, search = { searches++ }, clear = {})
     private val field = AppleSearch()
 
-    /** How high the top of the Search page is. */
+    /**
+     * How high the top of the Search page is. Each look gets a page of its own: after the tests of other
+     * screens, a page that is already open doesn't always draw new content.
+     */
     private fun headHeight(appleSearch: AppleSearch?, isTooShort: Boolean = false): Int {
         var height = -1
+        val page = Robolectric.buildActivity(ComponentActivity::class.java).setup().also { pages += it }
         page.get().setContent {
             GhemotocTheme {
                 CompositionLocalProvider(LocalAppleSearch provides appleSearch, LocalDrawsBackButton provides false) {
@@ -53,14 +57,13 @@ class AppleSearchTest {
                 }
             }
         }
-        // The new page is measured in the next frames, so a few of them pass.
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+        shadowOf(Looper.getMainLooper()).idle()
         return height
     }
 
     @AfterTest
-    fun closePage() {
-        page.close()
+    fun closePages() {
+        pages.forEach { it.close() }
     }
 
     @Test
