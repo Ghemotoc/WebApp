@@ -59008,6 +59008,27 @@ CREATE OR REPLACE FUNCTION "public"."passage_reads_alone"("passage" "text", "sto
   select
     -- Step 1: it ends where a sentence ends, closing quotes and brackets allowed after the mark.
     passage ~ '[.!?…]["''”’“»«)\]]*$'
+    -- and it holds no note mark ("[43]", "{7}", "12. See page 4") and no row of dots from a list of
+    -- chapters (S1-E5-54).
+    and passage !~ '[\[{(]\s*[0-9]{1,4}\s*[\])}]'
+    and passage !~ '^[*†‡§¹²³⁴⁵⁶⁷⁸⁹]'
+    and passage !~ '^[0-9]{1,4}\s*[.):\]]'
+    and passage !~ '[.·_]{5,}|([.·] ){5,}'
+    -- and it doesn't speak about the printed book instead of telling the story: its edition, its
+    -- text or its notes, in the ten languages (S1-E5-54; Oscar, 1 Jan 2027).
+    and public.words_between_spaces(passage) !~ (' ('
+      || 'editions?|footnotes?|paragraphs?|this text|original text|text of this|transcribers?|gutenberg|wikisource'
+      || '|ediți[aei]|ediţi[aei]|ediției|paragraful(ui)?|textul original|textul de față'
+      || '|upplagan?|utgåvan?|fotnot(en|er)?|stycket ovan|denna text'
+      || '|utgaven?|udgaven?|opplaget?|oplaget?|fodnoten?|fodnoter|fotnote|avsnittet|afsnittet|denne teksten?|denne tekst'
+      || '|ausgaben?|auflagen?|fußnoten?|dieser text|diesem text|originaltext|textes'
+      || '|éditions?|paragraphes?|ce texte|texte original'
+      || '|edición|ediciones|párrafos?|este texto|texto original'
+      || '|edizion[ei]|paragraf[oi]|questo testo|testo originale'
+      || '|edição|edições|parágrafos?|rodapé'
+      || ') ')
+    -- and it isn't a list of chapters: the word comes at most once, as in "that chapter of my life".
+    and public.words_between_spaces(passage) !~ ' (chapters?|capitol(e|ul|ele|[oi])?|kapit(el|let|len|lerna)|chapitres?|capítulos?) (.* )?(chapters?|capitol(e|ul|ele|[oi])?|kapit(el|let|len|lerna)|chapitres?|capítulos?) '
     -- Step 2: prose starts with a capital or a number, opening quotes and dashes allowed before it, and
     -- has 16 words or more, so it says enough to guess from. A line of verse may start with a small
     -- letter, and a short stanza is whole. A bracket first is a stage direction, never the puzzle.
@@ -59037,7 +59058,7 @@ $_$;
 ALTER FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) IS 'Internal: may a paragraph be the puzzle in Guess the title? Whole sentences, without the work''s title or its author''s name (S1-E11-113).';
+COMMENT ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) IS 'Internal: may a paragraph be the puzzle in Guess the title? Whole sentences, without the work''s title or its author''s name, and no note or word about the printed book (S1-E11-113, S1-E5-54).';
 
 
 
@@ -59201,7 +59222,7 @@ CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "te
     SET "search_path" TO ''
     AS $$
   with hidden_genres as materialized (
-    -- Step 1: the two lists, read once. A list that is missing leaves nothing out.
+    -- Step 1: the lists, read once. A list that is missing leaves nothing out.
     select coalesce(array_agg(item.slug), '{}') as slugs
     from jsonb_array_elements_text(public.setting_value('guess_game_hidden_genres')) as item (slug)
   ),
@@ -59209,6 +59230,13 @@ CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "te
     select tags.id
     from jsonb_array_elements_text(public.setting_value('guess_game_hidden_tags')) as item (name)
     join public.tags on tags.normalised_name = public.normalise_tag(item.name)
+  ),
+  hidden_chapters as materialized (
+    -- The words for chapters that aren't the story itself, such as Notes or Preface, as one pattern of
+    -- whole words (S1-E5-54). An empty or missing list gives null, and then no chapter is left out.
+    select ' (' || string_agg(btrim(public.words_between_spaces(item.word)), '|') || ') ' as pattern
+    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_chapters')) as item (word)
+    where public.words_between_spaces(item.word) ~ '[[:alnum:]]'
   ),
   candidates as (
     -- Step 2: up to 30 classics in random order, the wanted language first, then English. The CTE is read
@@ -59264,6 +59292,8 @@ CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "te
         and (coalesce(chapters.own_rating, 'all_ages') = 'all_ages'
              or (chapters.own_rating = '13_plus' and not opening_only))
         and not public.is_moderated_away('chapter', chapters.id)
+        and coalesce(public.words_between_spaces(chapters.published_title)
+                       !~ (select hidden_chapters.pattern from hidden_chapters), true)
       order by case when opening_only then chapters.position end, random()
       limit 1
     ) as any_chapter
@@ -59320,7 +59350,7 @@ $$;
 ALTER FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) IS 'Internal: a random paragraph of a classic rated up to 13+ that every country may read, without its title or author''s name, with its source and three choices. Genres and tags on the two lists in Staff › Settings stay out (S1-E11-113).';
+COMMENT ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) IS 'Internal: a random paragraph of a classic rated up to 13+ that every country may read, without its title or author''s name, with its source and three choices. Genres and tags on the two lists in Staff › Settings stay out (S1-E11-113, S1-E5-54).';
 
 
 

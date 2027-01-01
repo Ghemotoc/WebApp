@@ -28,6 +28,7 @@ export const settingGroups: { id: string; keys: string[] }[] = [
       'picture_allowed_kinds',
       'guess_game_hidden_genres',
       'guess_game_hidden_tags',
+      'guess_game_hidden_chapters',
     ],
   },
   {
