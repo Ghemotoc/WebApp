@@ -96,7 +96,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             openGenres = { navigator.open(AppRoute.Browse) },
             // Writing is on the website until the app has its own pages.
             openStorySettings = { browser.openUri("${GhemotocBrand.siteUrl}/write") },
-            openStats = { browser.openUri("${GhemotocBrand.siteUrl}/write/stats") },
+            openStats = { navigator.open(AppRoute.StoryStats()) },
             hide = model::hideTips,
         ),
         tryAgain = loader::tryAgain,

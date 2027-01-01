@@ -39,6 +39,7 @@ import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.StartMessage
@@ -168,7 +169,7 @@ private fun Results(found: HelpContent) {
 private fun PageRows(pages: List<HelpPage>) {
     val navigator = LocalAppNavigator.current
     SettingsGroup {
-        pages.forEach { page -> row { SettingRow(brandedWords(page.title), { navigator.open(AppRoute.HelpPage(page.key)) }) } }
+        pages.forEach { page -> row { HelpPageRow(brandedWords(page.title), AppRoute.HelpPage(page.key)) } }
     }
 }
 
@@ -179,7 +180,7 @@ private fun Questions(questions: List<HelpQuestion>) {
     val navigator = LocalAppNavigator.current
     SettingsGroup(stringResource(Res.string.common__website__help__questions)) {
         questions.forEach { question ->
-            row { SettingRow(brandedWords(question.question), { navigator.open(AppRoute.HelpPage(question.key)) }) }
+            row { HelpPageRow(brandedWords(question.question), AppRoute.HelpPage(question.key)) }
         }
     }
 }
@@ -229,4 +230,11 @@ private fun HelpText(title: String, body: String, language: String, updated: Str
         }
     }
     PageMarkdown(brandedMarkdown(body), language)
+}
+
+/** A page or a question of the help, by its name. */
+@Composable
+private fun HelpPageRow(name: String, route: AppRoute.HelpPage) {
+    val navigator = LocalAppNavigator.current
+    RowTo(route) { SettingRow(name, { navigator.open(route) }) }
 }

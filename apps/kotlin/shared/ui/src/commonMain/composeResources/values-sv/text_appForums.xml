@@ -42,6 +42,7 @@
     <string name="appForums__otherAgeGroup">Bara åldersgruppen i %1$s kan svara här.</string>
     <string name="appForums__age__16_plus">Från 16 år</string>
     <string name="appForums__age__under_16">Under 16 år</string>
+    <string name="appForums__followedThreads">Följda trådar</string>
     <string name="appForums__spacesToJoin">Rum att gå med i</string>
     <string name="appForums__noSpaces">Inga rum att gå med i just nu</string>
     <string name="appForums__onWebsite">På webbplatsen</string>

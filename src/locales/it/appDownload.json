@@ -1,0 +1,29 @@
+{
+  "ready": "{{fileName}} è pronto",
+  "readyHint": "Aprilo in un’app o salvalo su questo dispositivo.",
+  "open": "Apri",
+  "save": "Salva",
+  "saveOrOpen": "Salva o apri",
+  "noConnection": "Nessuna connessione",
+  "checkConnection": "Controlla la connessione e riprova.",
+  "chapterSearch": "Numero o nome",
+  "noMatch": "Niente corrisponde a “{{text}}”.",
+  "notSaved": "Il file non è stato salvato. Riprova.",
+  "noApp": "Nessuna app su questo dispositivo apre questo file.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "Tutto l’account in un solo ZIP. Le storie arrivano in Word e PDF.",
+    "ask": "Chiedi una copia",
+    "hint": "Pronta in pochi minuti",
+    "making": "Copia in corso. Tieni aperta questa pagina finché non è pronta.",
+    "ready": "La copia è pronta. Resta qui per sette giorni.",
+    "earlier": "Copie precedenti",
+    "expired": "Scaduta",
+    "until": "Fino al {{date}}",
+    "tooMany": "Sono già tre copie in un’ora. Riprova più tardi."
+  }
+}

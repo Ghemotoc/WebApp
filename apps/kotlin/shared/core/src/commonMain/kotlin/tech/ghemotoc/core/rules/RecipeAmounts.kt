@@ -2,7 +2,8 @@
  * A recipe's sums: amounts that follow the servings, and how an amount and a time are written
  * (S1-E16-26 port of src/lib/recipe-amounts.ts and of the larger units in recipeReading.ts).
  *
- * Who calls it: the recipe pages in :shared:ui.
+ * Who calls it: the recipe pages in :shared:ui, and the pages where a recipe or a how-to is written,
+ * which read a typed amount with parseQuantity() and parseMinutes() (S1-E16-44).
  * What it calls next: groupedNumber() and decimalText() for each language's marks.
  * contracts/rule-cases/recipe-amounts.json holds the cases the website and this file both pass;
  * change the website first, then here.
@@ -27,6 +28,14 @@ private const val MINUTES_IN_DAY = 1440
 
 /** Lifts a number that a computer keeps a hair too low, such as 1.15, so that it rounds as written. */
 private const val HAIR = 1e-9
+
+/** "2", "1.5" or "1,5". */
+private val plainNumber = Regex("[0-9]+(?:[.,][0-9]+)?")
+
+/** "1/2" or "1 1/2". */
+private val fraction = Regex("(?:([0-9]+)\\s+)?([0-9]+)/([0-9]+)")
+
+private val wholeNumber = Regex("[0-9]+")
 
 /**
  * An amount with its unit.
@@ -84,3 +93,20 @@ fun timeParts(totalMinutes: Int): TimeParts = TimeParts(
     hours = totalMinutes % MINUTES_IN_DAY / MINUTES_IN_HOUR,
     minutes = totalMinutes % MINUTES_IN_HOUR,
 )
+
+/** The amount a writer typed ("2", "1,5" or "1 1/2"); null when it is empty, zero or no number. */
+fun parseQuantity(typed: String): Double? {
+    val text = typed.trim()
+    if (plainNumber.matches(text)) return text.replace(',', '.').toDouble().takeIf { it > 0 }
+    val (whole, above, below) = fraction.matchEntire(text)?.destructured ?: return null
+    if (below.toDouble() == 0.0) return null
+    val value = (whole.toDoubleOrNull() ?: 0.0) + above.toDouble() / below.toDouble()
+    return value.takeIf { it > 0 }
+}
+
+/** The whole minutes a writer typed; null when it is empty or no whole number. A number too long to be true is the highest one. */
+fun parseMinutes(typed: String): Int? {
+    val text = typed.trim()
+    if (!wholeNumber.matches(text)) return null
+    return text.toIntOrNull() ?: Int.MAX_VALUE
+}

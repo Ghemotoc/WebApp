@@ -42,15 +42,23 @@ export const unknownSignupCountry: SignupCountry = {
 };
 
 /**
- * Asks our Pages Function for the country of this connection, unless the page already brought it
- * (SPEED-2, src/lib/startData.ts).
+ * The country of this connection: what the page brought (SPEED-2, src/lib/startData.ts), or else our
+ * Pages Function's answer.
  *
  * @returns the country, the region and the tokens; all null when the function can't be reached (the country then
  *   counts as unknown, which the invited test still admits)
  */
 export async function fetchSignupCountry(): Promise<SignupCountry> {
-  const cameWithThePage = startCountry();
-  if (cameWithThePage !== null) return cameWithThePage;
+  return startCountry() ?? askSignupCountry();
+}
+
+/**
+ * Asks our Pages Function for the country of this connection now. A page that has been open a while
+ * uses it, because the signed country that came with the page gets too old (S1-E5-51).
+ *
+ * @returns the same as fetchSignupCountry()
+ */
+export async function askSignupCountry(): Promise<SignupCountry> {
   try {
     const response = await fetch('/api/signup-context', { cache: 'no-store' });
     if (!response.ok) return unknownSignupCountry;

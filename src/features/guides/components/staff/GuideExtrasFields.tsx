@@ -1,8 +1,10 @@
 /**
- * GuideExtrasFields: a guide's classic example (optional), its "Try it" exercise and up to three
- * next guides (story GUIDES-4; staff board S11; board A13 shows them on the guide page).
+ * GuideExtrasFields: a guide's classic example (optional), its "Try it" exercise, with the parts that
+ * make it a challenge, and up to three next guides (stories GUIDES-4 and S1-E11-125; staff board S11;
+ * board A13 shows them on the guide page).
  *
- * Who shows it: GuideForm. What it calls: the website editors' CountedField and GuideSelectField.
+ * Who shows it: GuideForm. What it calls: the website editors' CountedField, GuidePartFields and
+ * GuideSelectField.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -12,15 +14,17 @@ import { languageAttributes } from '@/lib/text-direction';
 import { guideLimits, type GuideExample, type GuideTryIt } from '@/schemas/guides';
 
 import { guideFieldIdOf } from '../../lib/guideForm';
+import { challengeParts, exampleExtraParts } from '../../lib/guideParts';
 
 import type { GuideFieldsProps } from './guideFieldsProps';
+import { GuidePartFields } from './GuidePartFields';
 import { GuideSelectField } from './GuideSelectField';
 
-/** The example's text fields and their limits. */
+/** The example's text fields. */
 const exampleFields = [
-  { part: 'title', limit: guideLimits.exampleTitle, isMultiline: false },
-  { part: 'author', limit: guideLimits.exampleAuthor, isMultiline: false },
-  { part: 'text', limit: guideLimits.exampleText, isMultiline: true },
+  { part: 'title', isMultiline: false },
+  { part: 'author', isMultiline: false },
+  { part: 'text', isMultiline: true },
 ] as const;
 
 /**
@@ -28,20 +32,20 @@ const exampleFields = [
  *
  * @returns its fieldset
  */
-function ExampleFields({ guide, language, labelOf, problemOf, onChange }: GuideFieldsProps) {
+function ExampleFields(props: GuideFieldsProps) {
+  const { guide, language, labelOf, problemOf, onChange, englishGuide } = props;
   const { t } = useTranslation('guidesAdmin');
   const example: GuideExample = guide.example ?? { title: '', author: '', text: '', link: '' };
   const change = (next: GuideExample) => onChange({ ...guide, example: next });
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
       <legend className="mb-1 type-body text-ink-muted">{t('hints.example')}</legend>
-      {exampleFields.map(({ part, limit, isMultiline }) => (
+      {exampleFields.map(({ part, isMultiline }) => (
         <CountedField
           key={part}
           id={guideFieldIdOf(`example.${part}`)}
           label={labelOf(`example.${part}`)}
           value={example[part]}
-          limit={limit}
           isMultiline={isMultiline}
           rows={3}
           {...languageAttributes(language)}
@@ -54,18 +58,30 @@ function ExampleFields({ guide, language, labelOf, problemOf, onChange }: GuideF
         label={labelOf('example.link')}
         hint={t('hints.exampleLink')}
         value={example.link}
+        // The book is the English guide's, in every language.
+        disabled={englishGuide?.example !== undefined}
         onChange={(event) => change({ ...example, link: event.target.value })}
+      />
+      <GuidePartFields
+        parts={exampleExtraParts}
+        value={{ ...example }}
+        path="example"
+        language={language}
+        isLocked={englishGuide !== null}
+        problemOf={problemOf}
+        onChange={(next) => change(next as unknown as GuideExample)}
       />
     </fieldset>
   );
 }
 
 /**
- * The "Try it" exercise.
+ * The "Try it" exercise: its title, what to write, its minutes and the parts of a challenge.
  *
  * @returns its fields
  */
-function TryItFields({ guide, language, labelOf, problemOf, onChange }: GuideFieldsProps) {
+function TryItFields(props: GuideFieldsProps) {
+  const { guide, language, labelOf, problemOf, onChange, englishGuide } = props;
   const { t } = useTranslation('websiteAdmin');
   const change = (next: GuideTryIt) => onChange({ ...guide, tryIt: next });
   const minutesProblem = problemOf('tryIt.minutes');
@@ -75,7 +91,6 @@ function TryItFields({ guide, language, labelOf, problemOf, onChange }: GuideFie
         id={guideFieldIdOf('tryIt.title')}
         label={labelOf('tryIt.title')}
         value={guide.tryIt.title}
-        limit={guideLimits.tryItTitle}
         {...languageAttributes(language)}
         serverProblem={problemOf('tryIt.title')}
         onChange={(title) => change({ ...guide.tryIt, title })}
@@ -84,7 +99,6 @@ function TryItFields({ guide, language, labelOf, problemOf, onChange }: GuideFie
         id={guideFieldIdOf('tryIt.text')}
         label={labelOf('tryIt.text')}
         value={guide.tryIt.text}
-        limit={guideLimits.tryItText}
         isMultiline
         {...languageAttributes(language)}
         serverProblem={problemOf('tryIt.text')}
@@ -98,10 +112,20 @@ function TryItFields({ guide, language, labelOf, problemOf, onChange }: GuideFie
           max={guideLimits.tryItMinutes}
           label={labelOf('tryIt.minutes')}
           value={String(guide.tryIt.minutes)}
+          disabled={englishGuide !== null}
           errorMessage={minutesProblem === null ? undefined : t(`problems.${minutesProblem}`)}
           onChange={(event) => change({ ...guide.tryIt, minutes: Number(event.target.value) })}
         />
       </div>
+      <GuidePartFields
+        parts={challengeParts}
+        value={{ ...guide.tryIt }}
+        path="tryIt"
+        language={language}
+        isLocked={englishGuide !== null}
+        problemOf={problemOf}
+        onChange={(next) => change(next as unknown as GuideTryIt)}
+      />
     </div>
   );
 }

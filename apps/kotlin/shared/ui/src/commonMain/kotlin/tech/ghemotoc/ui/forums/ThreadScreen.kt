@@ -27,6 +27,7 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.LocalWindowsStart
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -60,8 +61,8 @@ private const val THREAD_REFRESH_MILLIS = 60_000L
 
 /** What stands over the thread. @property post the post it is about, or null for the thread. */
 internal sealed interface ThreadWindow {
-    /** Changing the member's own post. */
-    data class Edit(val post: PostAnswer) : ThreadWindow
+    /** Changing the member's own post. @property title the thread's, which changes with its first post; else null. */
+    data class Edit(val post: PostAnswer, val title: String?) : ThreadWindow
 
     /** "Delete this post?" */
     data class Delete(val post: PostAnswer) : ThreadWindow
@@ -122,9 +123,15 @@ fun ThreadScreen(number: Long, openAt: Int?, modifier: Modifier = Modifier) {
     })
 }
 
-/** A space's name, or the page's own: the forum's name is on the page before. */
+/**
+ * A space's name, or the page's own: the forum's name is on the page before. Beside its list on a
+ * half-open phone it is the thread's title, because the list's bar already says where it is.
+ */
 @Composable
-private fun barTitle(thread: ThreadHeader): String = thread.space?.name ?: stringResource(Res.string.common__nav__together)
+private fun barTitle(thread: ThreadHeader): String {
+    val standsBesideItsList = LocalWindowsStart.current != null
+    return if (standsBesideItsList) thread.title else thread.space?.name ?: stringResource(Res.string.common__nav__together)
+}
 
 private fun noticeWords(notice: ThreadNotice): StringResource = when (notice) {
     ThreadNotice.VoteFailed -> Res.string.forums__votes__failed

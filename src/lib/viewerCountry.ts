@@ -12,10 +12,14 @@
  * travelling into a country stops seeing stories hidden there, and one travelling out sees them.
  * It works as a block, not a lock: a VPN gets around it, which the board accepts.
  * Privacy: the token holds a country code and a time only; it is kept in memory, never stored.
- * Who calls it: src/lib/supabase.ts (startViewerCountry when the client is made, and the fetch).
- * What it calls next: /api/signup-context through fetchSignupCountry().
+ * Chapters wait for it (S1-E5-51): a request still goes after 400 ms at most, but a story that isn't
+ * offered everywhere answers nothing until the country is known. The reader then calls
+ * freshViewerCountry() and asks once more.
+ * Who calls it: src/lib/supabase.ts (startViewerCountry when the client is made, and the fetch) and
+ * the reader's two chapter reads (src/features/reading/api/chapter.ts and chapterEarlyRead.ts).
+ * What it calls next: /api/signup-context through fetchSignupCountry() and askSignupCountry().
  */
-import { fetchSignupCountry } from '@/features/auth/api/signupContext';
+import { askSignupCountry, fetchSignupCountry } from '@/features/auth/api/signupContext';
 
 /** How often a new token is asked for; the database accepts one for an hour. */
 const refreshAfterMilliseconds = 20 * 60 * 1000;
@@ -23,29 +27,40 @@ const refreshAfterMilliseconds = 20 * 60 * 1000;
 /** How long a request may wait for the first token before it goes without (the first paint). */
 const firstTokenWaitMilliseconds = 400;
 
+/** How long a chapter that came back empty waits for a fresh country (S1-E5-51). */
+const freshTokenWaitMilliseconds = 5000;
+
 /** The token now, or null when there is none (unknown country, or the function unreachable). */
 let currentToken: string | null = null;
 
 /** When the token was last asked for (milliseconds), or 0 before the first ask. */
 let askedAt = 0;
 
-/** The ask in flight, so requests can wait a moment for the very first token. */
-let pendingAsk: Promise<void> | null = null;
+/**
+ * The ask in flight, so requests can wait a moment for the very first token. It answers true when
+ * it brought a token.
+ */
+let pendingAsk: Promise<boolean> | null = null;
 
 /**
- * Asks the Pages Function for a fresh token and keeps it.
+ * Asks for a token and keeps it.
  *
- * @returns once the answer is in (a failed ask keeps the token there was)
- * Errors: none; fetchSignupCountry() answers nulls when the function can't be reached.
+ * @param source - 'page' takes the one the page brought, when it did; 'server' always asks the
+ *   Pages Function, because the page's own token gets old while the page stays open
+ * @returns true when a token came; a failed ask answers false and keeps the token there was
+ * Errors: none; both answer nulls when the function can't be reached.
  */
-function askForToken(): Promise<void> {
+function askForToken(source: 'page' | 'server'): Promise<boolean> {
   // Step 1: one ask at a time.
   if (pendingAsk !== null) return pendingAsk;
   askedAt = Date.now();
-  // Step 2: keep the new token; a null answer means the country isn't known right now.
-  pendingAsk = fetchSignupCountry()
+  // Step 2: keep the new token. No answer changes nothing: the database still refuses a token
+  // older than an hour, so keeping the old one can't last too long.
+  pendingAsk = (source === 'page' ? fetchSignupCountry() : askSignupCountry())
     .then((context) => {
+      if (context.token === null) return false;
       currentToken = context.token;
+      return true;
     })
     .finally(() => {
       pendingAsk = null;
@@ -54,12 +69,26 @@ function askForToken(): Promise<void> {
 }
 
 /**
+ * Gets a fresh country for a chapter that came back empty: the ask in flight, or a new one, also
+ * when there is a token already, because the database may have found it too old (S1-E5-51).
+ *
+ * @returns true when a token came within five seconds, so asking for the chapter again is worth it
+ * Errors: none.
+ */
+export function freshViewerCountry(): Promise<boolean> {
+  const waitedLongEnough = new Promise<boolean>((resolve) => {
+    setTimeout(() => resolve(false), freshTokenWaitMilliseconds);
+  });
+  return Promise.race([askForToken('server'), waitedLongEnough]);
+}
+
+/**
  * Asks again when the last ask is older than the refresh time.
  *
  * @returns nothing
  */
 function refreshWhenStale(): void {
-  if (Date.now() - askedAt >= refreshAfterMilliseconds) void askForToken();
+  if (Date.now() - askedAt >= refreshAfterMilliseconds) void askForToken('server');
 }
 
 /**
@@ -72,7 +101,7 @@ function refreshWhenStale(): void {
 export function startViewerCountry(): void {
   // Step 1: only once, and only in a browser (unit tests and the server have no window).
   if (askedAt !== 0 || typeof window === 'undefined') return;
-  void askForToken();
+  void askForToken('page');
   // Step 2: keep it fresh while the page is open, and after the laptop wakes up.
   window.setInterval(refreshWhenStale, refreshAfterMilliseconds);
   document.addEventListener('visibilitychange', () => {

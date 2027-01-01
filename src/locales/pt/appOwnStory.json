@@ -1,0 +1,20 @@
+{
+  "newPoems": "Novo livro de poemas",
+  "plays": "Cenas e uma lista de personagens",
+  "canvaLine": "As capas do Canva são feitas no site.",
+  "hintPublic": "Qualquer pessoa pode encontrar.",
+  "hintUnlisted": "Só quem tem o link pode ler.",
+  "hintPrivate": "Só você pode ler.",
+  "readOn": "Leitura",
+  "hiddenIn": "Oculta em",
+  "noCountries": "Nenhum país",
+  "noCountryMatch": "Nenhum país corresponde a “{{text}}”.",
+  "otherPicture": "Escolher outra imagem",
+  "privatePoems": "Privado até a publicação do primeiro poema.",
+  "savedTitle": "História salva",
+  "savedBody": "Uma configuração não foi salva. Confira nas configurações da história.",
+  "chapterRating": "Classificação: {{chapter}}",
+  "noLabels": "Nenhuma",
+  "ai": "IA",
+  "canva": "Canva"
+}

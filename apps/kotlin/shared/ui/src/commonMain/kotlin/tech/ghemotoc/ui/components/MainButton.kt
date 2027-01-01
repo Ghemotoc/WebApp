@@ -9,6 +9,7 @@ package tech.ghemotoc.ui.components
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * A main button.
@@ -20,6 +21,7 @@ import androidx.compose.ui.Modifier
  * @param isResting true only while the last press is being answered (DoD: a form's button never
  *   greys out because a field is empty).
  * @param isSmall the lower button of a card or a row.
+ * @param icon a line icon before the words; decoration.
  */
 @Composable
 fun MainButton(
@@ -29,7 +31,8 @@ fun MainButton(
     spokenText: String? = null,
     isResting: Boolean = false,
     isSmall: Boolean = false,
+    icon: ImageVector? = null,
 ) {
     val look = ButtonLook(ButtonDefaults.buttonColors(), edge = null)
-    ButtonBody(text, onClick, look, modifier, spokenText, isResting, isSmall)
+    ButtonBody(text, onClick, look, modifier, spokenText, isResting, isSmall, icon)
 }

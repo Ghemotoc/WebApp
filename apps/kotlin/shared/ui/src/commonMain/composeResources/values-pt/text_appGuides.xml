@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">Experimente</string>
     <string name="appGuides__hubOnWebsite">O Cantinho da escrita fica no site.</string>
+    <string name="appGuides__showSample">Ver como eu fiz</string>
+    <string name="appGuides__slip">Deslize</string>
 </resources>

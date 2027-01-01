@@ -31,6 +31,7 @@ import platform.UIKit.UIViewController
 import tech.ghemotoc.ui.continuing.ContinueBox
 import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
 import tech.ghemotoc.ui.continuing.FollowReading
+import tech.ghemotoc.ui.continuing.LocalContinueReading
 import tech.ghemotoc.ui.continuing.storyToContinue
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.data.backendForScreens
@@ -123,7 +124,7 @@ fun tabsMoved(isInMenu: Boolean, isAtTop: Boolean) {
 fun menuOnlyPages(): List<MenuPage> = listOf(MenuPage.Inbox, MenuPage.Together)
 
 /**
- * The story to continue, one for every tab, so the menu and the screens agree.
+ * The story to continue, one for every tab, so the bar and the iPad's menu agree.
  * Made on first use, after connectPhoneBackend() ran at launch, and kept for the app's life.
  */
 private val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeeper(MainScope(), backendForScreens) }
@@ -151,8 +152,10 @@ private fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, scree
                 // Search is a tab of its own (RootTabView.swift).
                 LocalHasSearchTab provides true,
                 LocalSideMenu provides sideMenu,
+                // The bar above an iPhone's tabs (TabRoot).
+                LocalContinueReading provides continueReading,
             ) {
-                // Step 3: once the reader closes, the menu's story to continue moves on.
+                // Step 3: once the reader closes, the story to continue moves on.
                 FollowReading(route, continueReading)
                 screen()
             }
@@ -213,12 +216,26 @@ fun MenuPageViewController(
 fun ContinueBoxViewController(openRouteKey: (String) -> Unit): UIViewController =
     ComposeUIViewController(configure = { opaque = false }) {
         GhemotocTheme {
-            CompositionLocalProvider(LocalGhemotocBackend provides backendForScreens) {
+            CompositionLocalProvider(LocalGhemotocBackend provides backendForScreens, LocalContinueReading provides continueReading) {
                 val reading = storyToContinue(continueReading)
                 if (reading != null) ContinueBox(reading, PhoneNavigator(openRouteKey, goBack = {}))
             }
         }
     }
+
+/**
+ * The reader's paper in the parts SwiftUI paints with.
+ *
+ * @property red from 0 to 1, as [green] and [blue] are.
+ * @property isDark true when the clock and Back have to be light.
+ */
+class BarPaper private constructor(val red: Double, val green: Double, val blue: Double, val isDark: Boolean) {
+    internal companion object {
+        fun of(strip: ClockStrip): BarPaper = with(strip.colour) {
+            BarPaper(red.toDouble(), green.toDouble(), blue.toDouble(), strip.isDark)
+        }
+    }
+}
 
 /**
  * A UIKit view controller for a screen pushed onto a stack (a story, a chapter, a writer...).
@@ -228,6 +245,7 @@ fun ContinueBoxViewController(openRouteKey: (String) -> Unit): UIViewController 
  * @param goBack pops the top screen off the same stack.
  * @param onWholeScreen hears true while the screen takes the whole phone for a while, such as a new
  *   series, so SwiftUI hides the tab bar; false when that ends.
+ * @param onClockStrip hears the reader's own paper, for Apple's bar and behind the clock; null when it ends.
  * @return the view controller hosting [RouteScreen]; for a key no route understands (which only a
  *   bug can cause, because Swift drops unknown saved keys first) it shows an empty page instead of
  *   stopping the app.
@@ -237,13 +255,17 @@ fun RouteViewController(
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
     onWholeScreen: (Boolean) -> Unit,
+    onClockStrip: (BarPaper?) -> Unit,
 ): UIViewController {
     // Step 1: turn the key back into a route.
     val route = AppRoute.fromKey(routeKey)
 
     // Step 2: draw it; an unknown key draws nothing rather than crashing.
     return hostedScreen(PhoneNavigator(openRouteKey, goBack), route) {
-        CompositionLocalProvider(LocalWholeScreen provides { _, takesIt -> onWholeScreen(takesIt) }) {
+        CompositionLocalProvider(
+            LocalWholeScreen provides { _, takesIt -> onWholeScreen(takesIt) },
+            LocalClockStrip provides { strip, takesIt -> onClockStrip(if (takesIt) BarPaper.of(strip) else null) },
+        ) {
             if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
         }
     }

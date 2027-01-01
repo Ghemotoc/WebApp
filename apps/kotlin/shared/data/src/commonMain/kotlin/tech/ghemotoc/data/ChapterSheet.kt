@@ -81,12 +81,15 @@ sealed interface ChapterSheet {
      * @property words the newest text, typed or loaded.
      * @property edition goes up each time the words come from somewhere else than the keyboard (the
      *   writer picked the other device's text); the text field then starts again from [words].
+     * @property broughtBack when the version was kept that came back from History, as the database
+     *   sends it; null again once the writer types.
      */
     data class Open(
         val place: ChapterPlace,
         val words: ChapterWords,
         val save: SaveState = SaveState.Idle,
         val edition: Int = 0,
+        val broughtBack: String? = null,
     ) : ChapterSheet
 }
 

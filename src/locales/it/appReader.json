@@ -13,5 +13,9 @@
   "cookView": "Modalità cucina",
   "moreForComment": "Altre opzioni per il commento di {{name}}",
   "note": "Nota",
-  "selectedText": "Testo selezionato"
+  "selectedText": "Testo selezionato",
+  "quote": {
+    "words": "“{{words}}”",
+    "photos": "Una citazione illustrata viene salvata in Foto quando scegli Salva immagine."
+  }
 }

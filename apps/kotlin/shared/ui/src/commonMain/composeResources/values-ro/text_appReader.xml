@@ -20,4 +20,7 @@
     <string name="appReader__moreForComment">Mai multe pentru comentariul de la %1$s</string>
     <string name="appReader__note">Notă</string>
     <string name="appReader__selectedText">Text selectat</string>
+    <!-- %1 = words -->
+    <string name="appReader__quote__words">„%1$s”</string>
+    <string name="appReader__quote__photos">Un card cu citat se salvează în Poze când alegi Salvează imaginea.</string>
 </resources>

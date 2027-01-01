@@ -43,15 +43,16 @@ import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.SavedChapter
 import tech.ghemotoc.data.VersionChoice
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.FullWindowPage
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.rememberCopyText
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.components.centered
+import tech.ghemotoc.ui.components.rememberCopyText
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.reading.readingTextStyle
@@ -117,14 +118,14 @@ internal fun CompareVersions(mine: ChapterSheet.Open, conflict: SaveState.Confli
 /** This device's text and the other one, which is null while it could not be read. */
 @Composable
 private fun versionsOf(sheet: ChapterSheet.Open, other: SavedChapter?, saver: ChapterSaver, size: TextUnit): Pair<Version, Version?> {
-    val isPoem = sheet.place.layout == POEM_LAYOUT
-    val linkColour = GhemotocTokens.colors.link
+    val layout = writingLayoutOf(sheet.place.layout) ?: WritingLayout.Prose
+    val ink = editorInk(size)
     val unsaved = stringResource(Res.string.editor__compare__unsaved)
-    val myParagraphs = remember(sheet.words, linkColour, size) { paragraphsOf(sheet.words.body, isPoem, size, linkColour) }
+    val myParagraphs = remember(sheet.words, ink, layout) { paragraphsOf(sheet.words.body, layout, ink) }
     val mine = Version(unsaved, sheet.words, myParagraphs, saver::keepThisText)
     if (other == null) return mine to null
     val saved = timeAgo(other.savedAt)?.let { stringResource(Res.string.editor__compare__savedAt, it) }
-    val theirParagraphs = remember(other.words, linkColour, size) { paragraphsOf(other.words.body, isPoem, size, linkColour) }
+    val theirParagraphs = remember(other.words, ink, layout) { paragraphsOf(other.words.body, layout, ink) }
     return mine to Version(saved, other.words, theirParagraphs, saver::keepOtherText)
 }
 
@@ -141,7 +142,7 @@ private fun CompareHead(picked: Int, shown: Version?, hasFailed: Boolean, onPick
         if (hasFailed) ProblemLine(stringResource(Res.string.editor__conflict__keepFailed))
         if (shown != null) {
             val count = remember(shown.words) { wordCount(shown.words.body) }
-            Text(metaLine(shown.savedAt, wordsText(count)), style = GhemotocText.meta.centered(), color = GhemotocTokens.colors.meta)
+            FactsText(metaLine(shown.savedAt, wordsText(count)), style = GhemotocText.meta.centered(), color = GhemotocTokens.colors.meta)
         }
     }
 }
@@ -158,14 +159,19 @@ private fun OtherTextMissing(onTryAgain: () -> Unit) {
     }
 }
 
-/** The styled paragraphs of a chapter. */
-private fun paragraphsOf(body: String, isPoem: Boolean, size: TextUnit, linkColour: Color): List<AnnotatedString> =
-    chapterSections(body, isPoem).flatMap { section ->
+/** The styled paragraphs of a chapter, or of a part of one. @param noteBefore how many footnotes come before it. */
+internal fun paragraphsOf(body: String, layout: WritingLayout, ink: EditorInk, noteBefore: Int = 0): List<AnnotatedString> {
+    var firstNote = noteBefore + 1
+    return chapterSections(body, layout).flatMap { section ->
+        val note = firstNote
+        firstNote += notesIn(section)
         when (section) {
-            is ChapterSection.Written -> splitParagraphs(styledText(section.text, size, linkColour))
+            is ChapterSection.Written -> splitParagraphs(DrawnText(section.text, layout, ink, note).words)
+            is ChapterSection.Picture -> listOf(AnnotatedString(section.alt))
             is ChapterSection.Kept -> listOf(AnnotatedString(plainLinesOf(section.markdown)))
         }
     }.filter { it.isNotBlank() }
+}
 
 /** Cuts [text] at its empty lines; each piece keeps its bold and italic. */
 private fun splitParagraphs(text: AnnotatedString): List<AnnotatedString> {
@@ -187,7 +193,6 @@ private fun firstDifference(mine: List<AnnotatedString>, other: List<AnnotatedSt
 /** The words. @param start the paragraph to open at. @param scroll the window's place in them. */
 @Composable
 private fun VersionText(version: Version, start: Int, scroll: ScrollState, style: TextStyle) {
-    val colors = GhemotocTokens.colors
     var startAt by rememberSaveable { mutableStateOf(0) }
     var isPlaced by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(startAt) {
@@ -197,13 +202,19 @@ private fun VersionText(version: Version, start: Int, scroll: ScrollState, style
             isPlaced = true
         }
     }
+    ReadableText(version.words.title, version.paragraphs, style) { index ->
+        if (index == start && start > 0) Modifier.onPlaced { startAt = it.positionInParent().y.toInt() } else Modifier
+    }
+}
+
+/** A title and its paragraphs, to read. @param placeOf what the paragraph with that number needs to know of its place. */
+@Composable
+internal fun ReadableText(title: String, paragraphs: List<AnnotatedString>, style: TextStyle, placeOf: (Int) -> Modifier = { Modifier }) {
+    val colors = GhemotocTokens.colors
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
-        if (version.words.title.isNotBlank()) Text(version.words.title, style = GhemotocText.titlePage, color = colors.heading)
-        version.paragraphs.forEachIndexed { index, words ->
-            val place = if (index == start && start > 0) Modifier.onPlaced { startAt = it.positionInParent().y.toInt() } else Modifier
-            Text(words, place, style = style, color = colors.storyInk)
-        }
-        if (version.paragraphs.isEmpty()) HintLine(stringResource(Res.string.appWrite__emptyText))
+        if (title.isNotBlank()) Text(title, style = GhemotocText.titlePage, color = colors.heading)
+        paragraphs.forEachIndexed { index, words -> Text(words, placeOf(index), style = style, color = colors.storyInk) }
+        if (paragraphs.isEmpty()) HintLine(stringResource(Res.string.appWrite__emptyText))
     }
 }
 
@@ -216,7 +227,7 @@ private fun VersionButtons(version: Version) {
 
 /** Puts the title and the words on the clipboard, and says so. */
 @Composable
-private fun CopyButton(title: String, paragraphs: List<AnnotatedString>) {
+internal fun CopyButton(title: String, paragraphs: List<AnnotatedString>) {
     val copy = rememberCopyText()
     var isCopied by remember(paragraphs) { mutableStateOf(false) }
     val words = if (isCopied) Res.string.editor__history__copied else Res.string.appWrite__compare__copy
@@ -228,4 +239,14 @@ private fun CopyButton(title: String, paragraphs: List<AnnotatedString>) {
         },
         Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
+}
+
+/** Stored words as they read, without a title. @param noteBefore how many footnotes come before them. @param color for words that stand back, such as the original beside a translation. */
+@Composable
+internal fun MarkdownText(markdown: String, layout: WritingLayout, noteBefore: Int, style: TextStyle, color: Color) {
+    val ink = editorInk(style.fontSize)
+    val paragraphs = remember(markdown, layout, ink) { paragraphsOf(markdown, layout, ink, noteBefore) }
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
+        paragraphs.forEach { Text(it, style = style, color = color) }
+    }
 }

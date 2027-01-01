@@ -25,11 +25,21 @@ import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.story.GateQuestion
 import tech.ghemotoc.ui.story.GateStep
 import tech.ghemotoc.ui.story.HistoricalAcceptance
+import tech.ghemotoc.ui.story.MissingPart
 import tech.ghemotoc.ui.story.StoryNotice
 import tech.ghemotoc.ui.story.StoryPageContent
 import tech.ghemotoc.ui.story.StoryPageLoader
 import tech.ghemotoc.ui.story.StoryPageRepository
 import tech.ghemotoc.ui.story.VisitAnswers
+
+/** What makes the sample story a classic. */
+private const val CLASSIC = ""","writer":{"display_name":"ghemotoc","handle":"ghemotoc","bio":"","classic_author":{"name":"Victor Hugo"}}"""
+
+/** What the database says about a classic that has a file. */
+private const val CLASSIC_FACTS = """{"version":"v1","page_text":"free_source","source_title":"Les Misérables",
+    "source_url":"https://en.wikisource.org/wiki/Les_Mis%C3%A9rables","licence_name":null,"licence_url":null,
+    "author":{"name":"Victor Hugo","is_collection":false},"is_translation":true,"original_language":"fr",
+    "translator_name":"Isabel Hapgood","first_published_year":1862}"""
 
 class StoryPageLoaderTest {
     private val scope = CoroutineScope(Job() + Dispatchers.Unconfined)
@@ -55,12 +65,45 @@ class StoryPageLoaderTest {
     }
 
     @Test
-    fun `a visitor's page asks for the story alone`() {
+    fun `a visitor's page asks for the story and its series alone`() {
         signIn.value = SignInState.SignedOut
         val page = open().shown
         assertFalse(page.isMember)
         assertNull(page.library)
-        assertEquals(listOf("get_story_page"), database.askedNames)
+        assertEquals(listOf("get_story_page", "story_series_line"), database.askedNames)
+    }
+
+    @Test
+    fun `a visitor and a member can download a classic when the database says so`() {
+        database.answers["get_story_page"] = storyPageJson(CLASSIC)
+        database.answers["classic_download"] = CLASSIC_FACTS
+        assertEquals("v1", open().shown.download?.version)
+        signIn.value = SignInState.SignedOut
+        assertEquals("v1", open().shown.download?.version)
+    }
+
+    @Test
+    fun `a classic without a file, or without an answer about it, opens without the button`() {
+        database.answers["get_story_page"] = storyPageJson(CLASSIC)
+        database.answers["classic_download"] = "null"
+        assertNull(open().shown.download)
+        database.problems["classic_download"] = DataProblem.Offline
+        val page = open().shown
+        assertNull(page.download)
+        assertEquals(LibraryShelf.READING, page.library?.shelf)
+    }
+
+    @Test
+    fun `a member's story is never asked for a file`() {
+        assertNull(open().shown.download)
+        assertFalse("classic_download" in database.askedNames)
+    }
+
+    @Test
+    fun `the page says under which name a file was saved`() {
+        val story = open()
+        story.fileSaved("Les Miserables.epub")
+        assertEquals(StoryNotice.FileSaved("Les Miserables.epub"), story.notice.value)
     }
 
     @Test
@@ -112,6 +155,44 @@ class StoryPageLoaderTest {
     }
 
     @Test
+    fun `liking a story shows at once, and a refusal says why`() {
+        val story = open()
+        assertEquals(false, story.shown.like?.liked)
+        story.like(true)
+        assertEquals(true, story.shown.like?.liked)
+        database.problems["like_story"] = DataProblem.NotAllowed
+        story.like(false)
+        assertEquals(StoryNotice.LikeNotAllowed, story.notice.value)
+        assertEquals(true, story.shown.like?.liked)
+    }
+
+    @Test
+    fun `a story opens without Like when the like can't be read`() {
+        database.problems["story_like_state"] = DataProblem.Offline
+        val page = open().shown
+        assertNull(page.like)
+        assertEquals(LibraryShelf.READING, page.library?.shelf)
+    }
+
+    @Test
+    fun `a classic reads its missing parts, and opens without them when they can't be read`() {
+        database.answers["get_story_page"] =
+            storyPageJson(""","writer":{"display_name":"ghemotoc","handle":"ghemotoc","bio":"","classic_author":{"name":"Mihai Eminescu"}}""")
+        database.answers["classic_download"] = "null"
+        database.answers["story_missing_parts"] = """[{"after_position":2,"title":"Floare albastră"}]"""
+        assertEquals(listOf(MissingPart(afterPosition = 2, title = "Floare albastră")), open().shown.missing)
+        database.problems["story_missing_parts"] = DataProblem.Offline
+        assertEquals(emptyList(), open().shown.missing)
+    }
+
+    @Test
+    fun `a story says which book of a series it is, and opens without that line when it can't be read`() {
+        assertEquals("Under Slănic", open().shown.series?.seriesName)
+        database.problems["story_series_line"] = DataProblem.Offline
+        assertNull(open().shown.series)
+    }
+
+    @Test
     fun `a member's answer is saved before the work opens`() {
         database.answers["get_story_page"] = storyPageJson(""","mature_gate":"answer"""")
         val story = open()
@@ -144,6 +225,6 @@ class StoryPageLoaderTest {
         story.openWork(null)
         assertNull(story.shown.gate)
         assertTrue(visit.saidAdult)
-        assertEquals(listOf("get_story_page"), database.askedNames)
+        assertEquals(listOf("get_story_page", "story_series_line"), database.askedNames)
     }
 }

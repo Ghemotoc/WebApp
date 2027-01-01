@@ -90,6 +90,9 @@ private val names: Map<String, StringResource> = mapOf(
     "interlude" to Res.string.common__chapterKinds__names__interlude,
 )
 
+/** Every kind a chapter can be, in the order the website lists them. */
+internal val chapterKinds: List<String> = names.keys.toList()
+
 /** The name of [kind] on its own; "Chapter" for a kind this version doesn't know. */
 fun chapterKindName(kind: String): StringResource = names[kind] ?: Res.string.common__chapterKinds__names__chapter
 

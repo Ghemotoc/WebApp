@@ -20,4 +20,7 @@
     <string name="appReader__moreForComment">Mais opções para o comentário de %1$s</string>
     <string name="appReader__note">Nota</string>
     <string name="appReader__selectedText">Texto selecionado</string>
+    <!-- %1 = words -->
+    <string name="appReader__quote__words">“%1$s”</string>
+    <string name="appReader__quote__photos">Um cartão com citação é salvo no Fotos quando você escolhe Salvar Imagem.</string>
 </resources>

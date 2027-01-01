@@ -159,6 +159,7 @@ private fun styledWords(
                 val style = SpanStyle(
                     fontWeight = if (run.isBold) FontWeight.SemiBold else null,
                     fontStyle = if (run.isItalic) FontStyle.Italic else null,
+                    textDecoration = if (run.isCrossedOut) TextDecoration.LineThrough else null,
                 )
                 withStyle(style) {
                     if (run.link == null) append(text) else withLink(LinkAnnotation.Url(run.link, links)) { append(text) }

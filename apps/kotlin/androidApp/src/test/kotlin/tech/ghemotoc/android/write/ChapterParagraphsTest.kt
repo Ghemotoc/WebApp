@@ -22,6 +22,7 @@ import tech.ghemotoc.ui.reader.plainText
 import tech.ghemotoc.ui.write.ChapterSection
 import tech.ghemotoc.ui.write.CharacterLook
 import tech.ghemotoc.ui.write.EditorText
+import tech.ghemotoc.ui.write.WritingLayout
 import tech.ghemotoc.ui.write.chapterSections
 import tech.ghemotoc.ui.write.markdownOf
 
@@ -32,11 +33,11 @@ private val casesFile = File("../../../contracts/rule-cases/chapter-writing.json
 private data class SeenLetter(val letter: Char, val isBold: Boolean, val isItalic: Boolean)
 
 class ChapterParagraphsTest {
-    private fun goAndReturn(markdown: String, isPoem: Boolean = false) =
-        markdownOf(chapterSections(markdown, isPoem), isPoem)
+    private fun goAndReturn(markdown: String, layout: WritingLayout = WritingLayout.Prose) =
+        markdownOf(chapterSections(markdown, layout), layout)
 
     private fun written(markdown: String): EditorText =
-        chapterSections(markdown, isPoem = false).filterIsInstance<ChapterSection.Written>().first().text
+        chapterSections(markdown, WritingLayout.Prose).filterIsInstance<ChapterSection.Written>().first().text
 
     @Test
     fun theSharedChaptersComeBackUnchanged() {
@@ -52,16 +53,36 @@ class ChapterParagraphsTest {
     fun olderWaysOfWritingALookStayEditable() {
         assertEquals("She *ran* and **hid**.", goAndReturn("She _ran_ and __hid__."))
         assertEquals("One line and another.", goAndReturn("One line\nand another."))
-        assertEquals("Salt,  \nsalt.", goAndReturn("Salt,\nsalt.", isPoem = true))
-        assertEquals(1, chapterSections("One.\n\n***\n\nTwo.", isPoem = false).size)
+        assertEquals("Salt,  \nsalt.", goAndReturn("Salt,\nsalt.", WritingLayout.Poem))
+        assertEquals(1, chapterSections("One.\n\n***\n\nTwo.", WritingLayout.Prose).size)
+    }
+
+    @Test
+    fun aPlayComesBackUnchanged() {
+        for (play in listOf(
+            "## Act 1\n\n### Scene 2\n\n*The lodge, after midnight.*\n\n**ANA:** You said it was *broken*.\n\n**MR IORDACHE:** I said it was waiting.",
+            "**ANA:** One line.  \nAnd the next.\n\n*She leaves.*\n\nA note without a name.",
+            "**ANA:** Look[Not in the first edition.](footnote:).\n\n1. a prop\n2. another\n\n*Dark.*",
+        )) {
+            assertEquals(play, goAndReturn(play, WritingLayout.Play))
+        }
+    }
+
+    @Test
+    fun aListAndAPictureCanBeChanged() {
+        val chapter = "Before.\n\n- a\n- **b**\n\n![A lift.](picture:6f1a0f8e-1111-4222-8333-444455556666)\n\nAfter."
+        val sections = chapterSections(chapter, WritingLayout.Prose)
+        assertEquals(3, sections.size)
+        assertEquals("A lift.", (sections[1] as ChapterSection.Picture).alt)
+        assertEquals(chapter, markdownOf(sections, WritingLayout.Prose))
     }
 
     @Test
     fun whatTheEditorCannotHoldIsKeptAsItIs() {
         val chapter = "Before.\n\n- a\n\n  still a\n\n- b\n\n> One.\n>\n> Two.\n\nAfter."
-        val sections = chapterSections(chapter, isPoem = false)
+        val sections = chapterSections(chapter, WritingLayout.Prose)
         assertEquals("After.", (sections.last() as ChapterSection.Written).text.text)
-        assertEquals(chapter, markdownOf(sections, isPoem = false))
+        assertEquals(chapter, markdownOf(sections, WritingLayout.Prose))
     }
 
     @Test
@@ -107,7 +128,7 @@ class ChapterParagraphsTest {
         }
     }
 
-    private fun markdownOf(text: EditorText) = markdownOf(listOf(ChapterSection.Written(text)), isPoem = false)
+    private fun markdownOf(text: EditorText) = markdownOf(listOf(ChapterSection.Written(text)), WritingLayout.Prose)
 
     /** A line of letters, spaces and signs whose look changes now and then. */
     private fun randomText(random: Random): EditorText {

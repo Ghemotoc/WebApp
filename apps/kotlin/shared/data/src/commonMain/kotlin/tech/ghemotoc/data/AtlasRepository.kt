@@ -141,10 +141,6 @@ class AtlasRepository(private val calls: DatabaseCalls) {
     suspend fun renameCharacter(characterId: String, name: String): DataResult<Unit> =
         changeCharacter(characterId, JsonObject(mapOf("name" to JsonPrimitive(name))))
 
-    /** Fills in lines of a character's sheet; the lines not named stay as they are. */
-    suspend fun changeSheet(characterId: String, lines: Map<String, String>): DataResult<Unit> =
-        changeCharacter(characterId, JsonObject(mapOf("sheet" to JsonObject(lines.mapValues { JsonPrimitive(it.value) }))))
-
     private suspend fun changeCharacter(characterId: String, changes: JsonObject): DataResult<Unit> =
         calls.change(UpdateStoryCharacterRpc.NAME, UpdateStoryCharacterRpc.Args(changes, characterId), UpdateStoryCharacterRpc.Args.serializer())
 

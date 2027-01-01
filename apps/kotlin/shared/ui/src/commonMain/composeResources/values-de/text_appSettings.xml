@@ -12,7 +12,6 @@
     <string name="appSettings__suggestToOthers">Anderen Lesenden vorschlagen</string>
     <string name="appSettings__onProfile">Im Profil</string>
     <string name="appSettings__reading">Lesen</string>
-    <string name="appSettings__fromFinished">Vorschläge nach zu Ende gelesenen Geschichten</string>
     <string name="appSettings__writingNow">Unter „Schreibt gerade“ zeigen</string>
     <string name="appSettings__storiesInSearch">Geschichten in Suchmaschinen zeigen</string>
     <string name="appSettings__safety">Sicherheit</string>
@@ -39,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">Ein Link für ein neues Passwort geht an %1$s.</string>
     <string name="appSettings__sendLink">Link per E-Mail senden</string>
-    <string name="appSettings__downloadLine">Das ganze Konto in einem ZIP, im Browser erstellt. Geschichten kommen als Word und PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Antworten kommen hierher und per E-Mail: %1$s.</string>
     <string name="appSettings__neverShown">Alter und E-Mail-Adresse werden nie angezeigt.</string>

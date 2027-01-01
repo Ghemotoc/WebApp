@@ -1,0 +1,71 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et citatkort gemmes i Fotos, når du vælger Arkiver billede."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Zitatkarte wird in Fotos gesichert, wenn du Bild sichern wählst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quote card is saved to Photos when you choose Save Image."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una tarjeta de cita se guarda en Fotos cuando eliges Guardar imagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une carte de citation est enregistrée dans Photos quand tu choisis Enregistrer l’image."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una citazione illustrata viene salvata in Foto quando scegli Salva immagine."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et sitatkort lagres i Bilder når du velger Arkiver bilde."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um cartão com citação é salvo no Fotos quando você escolhe Salvar Imagem."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un card cu citat se salvează în Poze când alegi Salvează imaginea."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ett citatkort sparas i Bilder när du väljer Spara bild."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

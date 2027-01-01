@@ -17790,10 +17790,45 @@ export type Database = {
         Returns: string;
       };
       cms_fill_empty: { Args: { fallback: Json; wanted: Json }; Returns: Json };
+      cms_guide_block_problems: { Args: { blocks: Json; place: string }; Returns: string[] };
       cms_guide_extra_problems: { Args: { body: Json }; Returns: string[] };
       cms_guide_kind_problems: { Args: { body: Json; content_kind: string }; Returns: string[] };
+      cms_guide_list_problems: {
+        Args: { fewest: number; items: Json; needed_words: string[]; place: string };
+        Returns: string[];
+      };
+      cms_guide_missing_words: {
+        Args: { english: Json; place: string; translation: Json };
+        Returns: string[];
+      };
+      cms_guide_phrase_problems: {
+        Args: { fewest: number; marks: Json; place: string; scene: string };
+        Returns: string[];
+      };
+      cms_guide_picture_block_problems: { Args: { block: Json; place: string }; Returns: string[] };
+      cms_guide_picture_problems: {
+        Args: { alt_name: string; holder: Json; is_needed: boolean; place: string };
+        Returns: string[];
+      };
       cms_guide_problems: { Args: { body: Json }; Returns: string[] };
+      cms_guide_scenes_problems: { Args: { block: Json; place: string }; Returns: string[] };
       cms_guide_steps_problems: { Args: { steps: Json }; Returns: string[] };
+      cms_guide_text_list_problems: {
+        Args: { is_needed: boolean; place: string; texts: Json };
+        Returns: string[];
+      };
+      cms_guide_time_point_problems: {
+        Args: { fewest: number; place: string; time_points: Json };
+        Returns: string[];
+      };
+      cms_guide_translation_problems: {
+        Args: { english: Json; translation: Json };
+        Returns: string[];
+      };
+      cms_guide_word_problems: {
+        Args: { item: Json; needed_words: string[]; place: string };
+        Returns: string[];
+      };
       cms_home_added_problems: { Args: { page: Json }; Returns: string[] };
       cms_home_page_problems: { Args: { page: Json }; Returns: string[] };
       cms_home_retired_problems: { Args: { page: Json }; Returns: string[] };
@@ -18176,6 +18211,10 @@ export type Database = {
         Returns: boolean;
       };
       country_has_ranking: { Args: { country: string }; Returns: boolean };
+      country_settles_story: {
+        Args: { hidden_in_countries: string[]; writer_id: string };
+        Returns: boolean;
+      };
       counts_for_metrics: { Args: { person_id: string }; Returns: boolean };
       cover_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       create_bible_entry: { Args: { entry_title: string; section_id: string }; Returns: Json };
@@ -18780,6 +18819,7 @@ export type Database = {
       };
       forum_name_problems: { Args: { names: Json }; Returns: string[] };
       forum_new_for_you: { Args: { how_many?: number; language_code?: string }; Returns: Json };
+      forum_new_thread_counts: { Args: Record<PropertyKey, never>; Returns: Json };
       forum_person_json: { Args: { person_id: string }; Returns: Json };
       forum_post_history: { Args: { post_id: string }; Returns: Json };
       forum_post_is_space_hidden: {
@@ -20462,6 +20502,7 @@ export type Database = {
       my_discover_cards: { Args: Record<PropertyKey, never>; Returns: Json };
       my_embeds: { Args: { embed_ids: string[] }; Returns: Json };
       my_finish_account: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_followed_threads: { Args: { how_many?: number }; Returns: Json };
       my_followers: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -21664,6 +21705,71 @@ export type Database = {
       reader_level_from: {
         Args: { chapters_read: number; stories_finished: number };
         Returns: Database['public']['Enums']['reader_level'];
+      };
+      reader_open_story: {
+        Args: { story_slug: string };
+        Returns: {
+          ai_disclosure: Database['public']['Enums']['ai_disclosure'];
+          ai_undisclosed_labelled_at: string | null;
+          blurb: string;
+          card_colour: string | null;
+          category_id: string;
+          class_only: boolean;
+          class_space_id: string | null;
+          classic_author_id: string | null;
+          comment_audience: string;
+          comments_enabled: boolean;
+          comments_paused_until: string | null;
+          completion_status: Database['public']['Enums']['completion_status'];
+          content_note: string;
+          context_note: string | null;
+          context_note_views: NonNullable<Json>;
+          cover_accent: string | null;
+          cover_background: string | null;
+          cover_design: string | null;
+          cover_hidden_at: string | null;
+          cover_kind: Database['public']['Enums']['cover_kind'];
+          cover_square_path: string | null;
+          cover_style: Database['public']['Enums']['cover_style'];
+          cover_tall_path: string | null;
+          cover_title_font: Database['public']['Enums']['cover_title_font'];
+          created_at: string;
+          deals_with_abuse_or_coercion: boolean;
+          deleted_at: string | null;
+          edition_of_story_id: string | null;
+          first_published_at: string | null;
+          first_published_year: number | null;
+          genre_slugs: string[];
+          hidden_in_countries: string[];
+          id: string;
+          is_app_only: boolean;
+          is_fan_fiction: boolean;
+          is_parody: boolean;
+          language_code: string;
+          last_chapter_published_at: string | null;
+          mature_content: boolean;
+          mood_slugs: string[];
+          picture_sharing_enabled: boolean;
+          play_cast: NonNullable<Json>;
+          quote_cards_enabled: boolean;
+          rank_badge_tag_ids: string[] | null;
+          rating: Database['public']['Enums']['story_rating'];
+          rating_reasons: Database['public']['Enums']['story_rating_reason'][];
+          set_in_countries: string[];
+          slug: string;
+          title: string;
+          title_hidden_at: string | null;
+          updated_at: string;
+          user_id: string;
+          visibility: Database['public']['Enums']['story_visibility'];
+          writing_prompt_id: string | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'stories';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
       };
       reader_rail_ad: { Args: { context?: Json }; Returns: Json };
       reader_reached_chapter: { Args: { target_chapter_id: string }; Returns: boolean };
@@ -22977,6 +23083,7 @@ export type Database = {
         Returns: string;
       };
       signed_up_reader_count: { Args: { for_day: string }; Returns: number };
+      site_country_codes: { Args: Record<PropertyKey, never>; Returns: string[] };
       sitemap_classic_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       sitemap_entries: {
         Args: Record<PropertyKey, never>;
@@ -23884,6 +23991,10 @@ export type Database = {
       };
       story_has_copied_work_note: { Args: { target_story_id: string }; Returns: boolean };
       story_has_readable_chapter: { Args: { target_story_id: string }; Returns: boolean };
+      story_hidden_everywhere: {
+        Args: { hidden_in_countries: string[]; writer_id: string };
+        Returns: boolean;
+      };
       story_hidden_here: {
         Args: { hidden_in_countries: string[]; writer_id: string };
         Returns: boolean;
@@ -23974,6 +24085,7 @@ export type Database = {
         }[];
       };
       story_names_in_romanian: { Args: { story_language: string }; Returns: boolean };
+      story_needs_country: { Args: { story_slug: string }; Returns: boolean };
       story_opening_edition: { Args: { story_slug: string }; Returns: Json };
       story_page_chapters: { Args: { is_owner: boolean; target_story_id: string }; Returns: Json };
       story_passes_reader_choices: {

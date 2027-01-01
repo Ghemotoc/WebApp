@@ -13,5 +13,9 @@
   "cookView": "Kochansicht",
   "moreForComment": "Mehr zum Kommentar von {{name}}",
   "note": "Anmerkung",
-  "selectedText": "Ausgewählter Text"
+  "selectedText": "Ausgewählter Text",
+  "quote": {
+    "words": "„{{words}}“",
+    "photos": "Eine Zitatkarte wird in Fotos gesichert, wenn du Bild sichern wählst."
+  }
 }

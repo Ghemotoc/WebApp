@@ -22,6 +22,7 @@ import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
@@ -105,5 +106,7 @@ private fun CertificateRow(certificate: CertificateAnswer, onOpen: () -> Unit) {
         Instant.parseOrNull(certificate.signedAt)?.let { longDate(it) },
     )
     val code = stringResource(Res.string.certificates__my__code, certificate.code)
-    ListRow(programmeIn(certificate, interfaceCertificateLanguage()), "$facts\n$code", titleLook(), onOpen)
+    RowTo(AppRoute.Certificate(certificate.id)) {
+        ListRow(programmeIn(certificate, interfaceCertificateLanguage()), "$facts\n$code", titleLook(), onOpen)
+    }
 }

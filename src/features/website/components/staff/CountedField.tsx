@@ -8,6 +8,7 @@
  * A field may also carry an aim, the length search results show best (SEO-META-1: titles 50 to 60
  * characters, descriptions 150 to 160): the counter then says so, and turns bold outside it as a
  * guide, never a block.
+ * A field without a limit has no counter: the texts of a writing guide (S1-E11-125).
  * Who uses it: every website editor.
  */
 import { useTranslation } from 'react-i18next';
@@ -21,7 +22,8 @@ export interface CountedFieldProps {
   id: string;
   label: string;
   value: string;
-  limit: number;
+  /** The longest length; left out, the field takes any length and shows no counter. */
+  limit?: number;
   onChange: (value: string) => void;
   /** A problem word from the server ("empty", "too_long", "broken_link"), or null. */
   serverProblem?: string | null;
@@ -37,13 +39,19 @@ export interface CountedFieldProps {
 /**
  * The counter's words and colour: the limit, or the aim when the field has one.
  *
- * @returns the words and the colour class
+ * @returns the words and the colour class, or null for a field without a limit
  */
 function counterOf(
   t: (key: string, values: Record<string, number>) => string,
-  field: { value: string; limit: number; problem: string | null; aim: CountedFieldProps['aim'] },
-): { words: string; colour: string } {
+  field: {
+    value: string;
+    limit: number | undefined;
+    problem: string | null;
+    aim: CountedFieldProps['aim'];
+  },
+): { words: string; colour: string } | null {
   const { value, limit, problem, aim } = field;
+  if (limit === undefined) return null;
   if (problem !== null)
     return { words: t('counter', { used: value.length, limit }), colour: 'text-destructive' };
   if (aim === undefined)
@@ -63,13 +71,20 @@ function counterOf(
  * @param id - the field's id
  * @param hasHint - whether the field has a hint
  * @param hasError - whether the field shows an error
- * @returns the space-separated ids for aria-describedby
+ * @param hasCounter - whether the field has a counter
+ * @returns the space-separated ids for aria-describedby, or undefined when there are none
  */
-function describedByOf(id: string, hasHint: boolean, hasError: boolean): string {
-  const ids = [`${id}-counter`];
-  if (hasError) ids.unshift(`${id}-error`);
-  if (hasHint) ids.unshift(`${id}-hint`);
-  return ids.join(' ');
+function describedByOf(
+  id: string,
+  hasHint: boolean,
+  hasError: boolean,
+  hasCounter: boolean,
+): string | undefined {
+  const ids: string[] = [];
+  if (hasHint) ids.push(`${id}-hint`);
+  if (hasError) ids.push(`${id}-error`);
+  if (hasCounter) ids.push(`${id}-counter`);
+  return ids.length === 0 ? undefined : ids.join(' ');
 }
 
 /**
@@ -77,9 +92,13 @@ function describedByOf(id: string, hasHint: boolean, hasError: boolean): string 
  *
  * @returns the problem word, or null when the field is fine
  */
-function problemOf(serverProblem: string | null, value: string, limit: number): string | null {
+function problemOf(
+  serverProblem: string | null,
+  value: string,
+  limit: number | undefined,
+): string | null {
   if (serverProblem !== null) return serverProblem;
-  return value.length > limit ? 'too_long' : null;
+  return limit !== undefined && value.length > limit ? 'too_long' : null;
 }
 
 /**
@@ -108,8 +127,9 @@ export function CountedField({
       ? undefined
       : t(`problems.${problem}`, { defaultValue: t('problems.invalid') });
   // Step 2: the field's description is its hint, its error and its counter.
-  const describedBy = describedByOf(id, hint !== undefined, errorMessage !== undefined);
-  // Step 3: the counter: the limit, or the aim when the field has one.
+  const hasError = errorMessage !== undefined;
+  const describedBy = describedByOf(id, hint !== undefined, hasError, limit !== undefined);
+  // Step 3: the counter: the limit, or the aim when the field has one; none without a limit.
   const counter = counterOf(t, { value, limit, problem, aim });
   const shared = {
     id,
@@ -138,9 +158,11 @@ export function CountedField({
           onChange={(event) => onChange(event.target.value)}
         />
       )}
-      <span id={`${id}-counter`} className={cn('type-meta', counter.colour)}>
-        {counter.words}
-      </span>
+      {counter !== null && (
+        <span id={`${id}-counter`} className={cn('type-meta', counter.colour)}>
+          {counter.words}
+        </span>
+      )}
     </div>
   );
 }

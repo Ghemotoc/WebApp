@@ -13,7 +13,9 @@ import androidx.compose.ui.text.intl.LocaleList
 import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.titleLook
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.theme.GhemotocText
 
 /** Text in the story's own language, so screen readers pronounce it right (WCAG 2.2, 3.1.2). */
@@ -38,7 +40,7 @@ private const val NO_BREAK_SPACE = '\u00A0'
  */
 @Composable
 fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier: Modifier = Modifier, end: RowEnd? = null) =
-    TitleRow(story.title, meta, onOpen, modifier, story.languageCode, end)
+    RowTo(AppRoute.Story(story.slug)) { TitleRow(story.title, meta, onOpen, modifier, story.languageCode, end) }
 
 /**
  * The same row for anything with a name.

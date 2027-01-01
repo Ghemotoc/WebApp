@@ -75,9 +75,9 @@
     "seePage": "Vezi pagina poveștii"
   },
   "details": {
-    "heading": "Titlu și descriere",
+    "heading": "Titlu și descriere scurtă",
     "title": "Titlul în {{language}}",
-    "blurb": "Descrierea în {{language}}",
+    "blurb": "Descrierea scurtă în {{language}}",
     "save": "Salvează",
     "saving": "Se salvează…",
     "saved": "Salvat.",

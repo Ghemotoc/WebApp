@@ -11,8 +11,15 @@ package tech.ghemotoc.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import tech.ghemotoc.core.api.PictureStateAnswer
 
-/** One character. @property sheet what the writer filled in, by the field's name in the database. */
+/**
+ * One character.
+ *
+ * @property sheet what the writer filled in, by the field's name in the database.
+ * @property ownValues what stands in the writer's own details, by the detail's ID.
+ * @property picture their drawing and where its check stands, or null without one.
+ */
 @Serializable
 data class AtlasCharacter(
     val id: String,
@@ -22,6 +29,9 @@ data class AtlasCharacter(
     val sheet: Map<String, String?> = emptyMap(),
     @SerialName("first_appearance") val firstAppearance: String? = null,
     @SerialName("updated_at") val updatedAt: String? = null,
+    @SerialName("custom_values") val ownValues: Map<String, String?> = emptyMap(),
+    val picture: PictureStateAnswer? = null,
+    @SerialName("picture_alt") val pictureAlt: String = "",
 ) {
     /** What stands in [field], or null when it is empty. */
     fun detail(field: String): String? = sheet[field]?.trim()?.takeIf { it.isNotEmpty() }
@@ -69,13 +79,30 @@ data class AtlasChapter(
 @Serializable
 data class AtlasStory(val id: String = "", val slug: String = "", val title: String = "")
 
-/** Every character of a story and how they are connected. */
+/**
+ * A detail the writer added to every character's sheet in a story (S1-E16-41; S1-E17-10 on the website).
+ *
+ * @property isHidden removed from the sheets; what was written in it is kept.
+ * @property sheetGroup the ready-made group it stands in, or null.
+ * @property ownGroup the writer's own group it stands in, or null. With neither it has no group.
+ */
+@Serializable
+data class OwnDetail(
+    val id: String,
+    val name: String,
+    @SerialName("is_hidden") val isHidden: Boolean = false,
+    @SerialName("sheet_group") val sheetGroup: String? = null,
+    @SerialName("own_group") val ownGroup: String? = null,
+)
+
+/** Every character of a story and how they are connected. @property details the writer's own, in their order. */
 @Serializable
 data class AtlasCast(
     val story: AtlasStory = AtlasStory(),
     val characters: List<AtlasCharacter> = emptyList(),
     val relationships: List<AtlasRelationship> = emptyList(),
     val chapters: List<AtlasChapter> = emptyList(),
+    @SerialName("fields") val details: List<OwnDetail> = emptyList(),
 )
 
 /** A part of the story world. @property preset which ready-made one, or null; @property name the writer's own name for it. */

@@ -12,9 +12,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import tech.ghemotoc.android.home.FakeHomeDatabase
 import tech.ghemotoc.android.search.FakeNotes
 import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.forums.ForumField
@@ -27,6 +29,7 @@ import tech.ghemotoc.ui.forums.ThreadListLoader
 import tech.ghemotoc.ui.forums.ThreadLoader
 import tech.ghemotoc.ui.forums.ThreadNotice
 import tech.ghemotoc.ui.forums.ThreadPlace
+import tech.ghemotoc.ui.forums.readTogether
 import tech.ghemotoc.ui.spaces.SpaceRepository
 
 private const val AT = "2026-12-23T10:00:00+00:00"
@@ -51,11 +54,14 @@ class ThreadLoadersTest {
             "mark_forum_thread_read" to "{}",
             "mark_forums_read" to "{}",
             "reply_to_forum_thread" to """{"post_number":4}""",
+            "edit_forum_post" to """{"edited_at":"$AT"}""",
             "delete_forum_post" to """{"thread_deleted":true}""",
             "vote_forum_post" to "\"up\"",
             "follow_forum_thread" to "true",
             "forum_thread_list" to LIST,
             "forum_index" to """[{"id":"f","slug":"help","name":"Help"},{"id":"g","slug":"swap","name":"Swap","parent_id":"f"}]""",
+            "my_followed_threads" to "[]",
+            "space_list" to """{"total":0,"has_more":false,"spaces":[]}""",
             "forum_posting_rules" to """{"hint":"Paste the lines","word_limit":null}""",
             "start_forum_thread" to """{"thread_number":30,"forum_slug":"help"}""",
         ),
@@ -185,5 +191,45 @@ class ThreadLoadersTest {
         new.post()
         assertEquals(30, new.state.value.started)
         assertTrue(notes.kept.values.all { it == null })
+    }
+
+    @Test
+    fun `the first post is changed together with the thread's title, a reply without one`() {
+        val thread = thread()
+        val (first, reply) = thread.loader.page!!.answer.posts
+        assertEquals("Tense", thread.loader.page!!.titleWith(first))
+        assertNull(thread.loader.page!!.titleWith(reply))
+        thread.edit(first, "Words", title = "  ")
+        assertEquals(ForumRefusal.TitleEmpty, thread.acting.value.problem?.refusal)
+        assertFalse("edit_forum_post" in database.asked)
+        thread.edit(first, "Words", title = "Present tense")
+        assertNull(thread.acting.value.problem)
+        assertEquals(1, thread.acting.value.changed)
+        assertTrue("edit_forum_post" in database.asked)
+    }
+
+    private val counts = """[{"forum_slug":"help","new_count":3},{"forum_slug":"space-class-9b","new_count":1}]"""
+
+    @Test
+    fun `Together says what is followed and how many threads are new`() = runBlocking {
+        database.answers["my_followed_threads"] = """[{"title":"Tense","number":12,"first_unread_post":2,"new_count":4}]"""
+        database.answers["forum_new_thread_counts"] = counts
+        val page = (readTogether(forums, SpaceRepository(database), isMember = true) as DataResult.Success).value
+        assertEquals(listOf(12L to 4), page.followed.map { it.number to it.newCount })
+        assertEquals(1, page.newCounts["space-class-9b"])
+    }
+
+    @Test
+    fun `a visitor's Together asks nothing about them`() = runBlocking {
+        val page = (readTogether(forums, SpaceRepository(database), isMember = false) as DataResult.Success).value
+        assertTrue(page.followed.isEmpty() && page.joined.isEmpty() && page.newCounts.isEmpty())
+        assertFalse("forum_new_thread_counts" in database.asked || "my_followed_threads" in database.asked)
+    }
+
+    @Test
+    fun `without the counts the forums still come`() = runBlocking {
+        database.problems["forum_new_thread_counts"] = DataProblem.Offline
+        assertTrue(forums.newCounts().isEmpty())
+        assertTrue(readTogether(forums, SpaceRepository(database), isMember = true) is DataResult.Success)
     }
 }

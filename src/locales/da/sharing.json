@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Ét citatkort pr. kapitel",
-    "body": "Ét citatkort pr. kapitel, så ingen deler et kapitel bid for bid. Linket virker stadig.",
+    "body": "Sådan kan ingen dele et kapitel bid for bid. Linket virker stadig.",
     "close": "Luk",
     "copyLink": "Kopiér linket i stedet",
     "copied": "Linket er kopieret."
