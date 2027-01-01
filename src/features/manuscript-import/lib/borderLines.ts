@@ -20,8 +20,11 @@ const BREAK_PARAGRAPH = '<w:p><w:r><w:t>* * *</w:t></w:r></w:p>';
 const PARAGRAPH_TAGS =
   /<\/?w:(?:p|pBdr|pPrChange)(?=[\s>/])[^>]*>|<w:(?:pStyle|top|bottom|left|right|start|end)\b[^>]*>/g;
 
-/** The names Word gives to the styles of titles, in every language of Word. */
-const TITLE_STYLE = /^(?:heading \d|title|subtitle)$/i;
+/**
+ * The styles whose border is no line of ours: titles, by the names Word gives them in every language,
+ * and LibreOffice's line, which drawnLines.ts already turns into a scene break.
+ */
+const TITLE_STYLE = /^(?:heading \d|title|subtitle|horizontal line)$/i;
 
 /** Where the line of a paragraph is drawn. */
 type LineSide = 'top' | 'bottom';

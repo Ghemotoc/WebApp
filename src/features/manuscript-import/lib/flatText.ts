@@ -5,10 +5,16 @@
  * paragraph after another, each with what it is: a heading, a quote, a list item or a scene break.
  * The HTML that comes out has the same shape as the Word reader's, footnotes included, so the page
  * cleans and cuts all of them in the same way (manuscriptSections.ts, footnotePlaces.ts).
- * Who calls it: readOpenDocument.ts and rtfText.ts. What it calls: nothing.
+ * Who calls it: readOpenDocument.ts and rtfText.ts. What it calls: paragraphBorders.ts.
  */
 import { MAXIMUM_TEXT_BYTES } from './importLimits';
 import { ManuscriptProblem } from './manuscriptFile';
+import {
+  breakPlaceOf,
+  noBorders,
+  type BreakPlace,
+  type ParagraphBorders,
+} from './paragraphBorders';
 
 /** How some words look and where they lead. */
 export interface WordsLook {
@@ -25,6 +31,8 @@ export interface ParagraphKind {
   isQuote: boolean;
   /** An empty paragraph with a line drawn through it. */
   isSceneBreak: boolean;
+  /** Its borders: a single line above or below it parts two scenes. */
+  borders: ParagraphBorders;
   /** Its place in a list, or null. */
   list: { level: number; isNumbered: boolean; startsItem: boolean } | null;
 }
@@ -34,8 +42,12 @@ export const plainParagraph: ParagraphKind = {
   headingLevel: 0,
   isQuote: false,
   isSceneBreak: false,
+  borders: noBorders,
   list: null,
 };
+
+/** A scene break as HTML; sectionBlocks.ts turns it into the editor's own. */
+const SCENE_BREAK = '<p>* * *</p>';
 
 /** A paragraph while it is filled. */
 export interface FlatParagraph {
@@ -106,6 +118,34 @@ class ListWriter {
   }
 }
 
+/** Writes blocks in their order: an open list ends before the next block outside it. */
+class BlockWriter {
+  private readonly written: string[] = [];
+  private list: ListWriter | null = null;
+
+  /** Adds a paragraph with its words; an empty one only counts as a scene break. */
+  add(words: string, kind: ParagraphKind) {
+    const hasWords = words.trim() !== '';
+    if (hasWords && kind.list !== null && kind.headingLevel === 0) {
+      this.list ??= new ListWriter();
+      this.list.add(words, kind.list);
+    } else if (hasWords || kind.isSceneBreak) this.addBlock(blockHtml(words, kind));
+  }
+
+  /** Adds a block that stands outside any list. */
+  addBlock(html: string) {
+    this.list?.end();
+    this.written.push(this.list?.html ?? '', html);
+    this.list = null;
+  }
+
+  /** Ends the last list and returns everything. */
+  finish(): string {
+    this.addBlock('');
+    return this.written.join('');
+  }
+}
+
 /** A footnote, and the paragraph it belongs to. */
 interface FlatNote {
   html: string;
@@ -171,35 +211,30 @@ export class FlatText {
     });
   }
 
+  /** Where the line of a paragraph parts two scenes. A line at a heading is decoration. */
+  private breakPlaceAt(index: number): BreakPlace {
+    const bordersAt = (place: number) => {
+      const kind = this.paragraphs[place]?.kind;
+      return kind !== undefined && kind.headingLevel > 0 ? noBorders : kind?.borders;
+    };
+    return breakPlaceOf(bordersAt(index) ?? noBorders, bordersAt(index - 1), bordersAt(index + 1));
+  }
+
   /**
    * The whole manuscript as HTML, its notes in one list at the end.
    *
    * @throws ManuscriptProblem 'tooLong'
    */
   toHtml(): string {
-    const written: string[] = [];
-    let list: ListWriter | null = null;
-    /** Ends an open list and writes it. */
-    const endList = () => {
-      list?.end();
-      if (list !== null) written.push(list.html);
-      list = null;
-    };
-    for (const paragraph of this.paragraphs) {
-      const { kind } = paragraph;
-      const words = wordsOf(paragraph);
-      if (words.trim() === '' && !kind.isSceneBreak) continue;
-      if (kind.list !== null && kind.headingLevel === 0) {
-        list ??= new ListWriter();
-        list.add(words, kind.list);
-        continue;
-      }
-      endList();
-      written.push(blockHtml(words, kind));
+    const blocks = new BlockWriter();
+    for (const [index, paragraph] of this.paragraphs.entries()) {
+      const breakPlace = this.breakPlaceAt(index);
+      if (breakPlace === 'before') blocks.addBlock(SCENE_BREAK);
+      blocks.add(wordsOf(paragraph), paragraph.kind);
+      if (breakPlace === 'after') blocks.addBlock(SCENE_BREAK);
     }
-    endList();
     // The marks around the words count too: one letter can get fifty letters of HTML.
-    const html = written.join('') + noteList(this.notes);
+    const html = blocks.finish() + noteList(this.notes);
     if (html.length > MAXIMUM_TEXT_BYTES) throw new ManuscriptProblem('tooLong');
     return html;
   }
@@ -207,7 +242,7 @@ export class FlatText {
 
 /** A paragraph outside a list as HTML. */
 function blockHtml(words: string, kind: ParagraphKind): string {
-  const sceneBreak = kind.isSceneBreak ? '<p>* * *</p>' : '';
+  const sceneBreak = kind.isSceneBreak ? SCENE_BREAK : '';
   if (words.trim() === '') return sceneBreak;
   if (kind.headingLevel > 0) {
     const tag = `h${Math.min(kind.headingLevel, 6)}`;

@@ -5,11 +5,13 @@
  * TextEdit, WordPad, Scrivener, Word and LibreOffice write these files. Pictures, comments, deleted
  * and hidden words, headers, footers and the author's name stay out. A file can only name fonts and
  * links; nothing in it is opened or run.
- * Who calls it: manuscriptWorker.ts. What it calls: rtfPieces.ts, rtfGroups.ts, rtfLetters.ts and
- * flatText.ts.
+ * Who calls it: manuscriptWorker.ts. What it calls: rtfPieces.ts, rtfGroups.ts, rtfBorders.ts,
+ * rtfLetters.ts and flatText.ts.
  */
 import { FlatText, plainParagraph, type FlatParagraph, type ParagraphKind } from './flatText';
 import { ManuscriptProblem, nothingLeftOut, type LeftOut } from './manuscriptFile';
+import { hasBorder, noBorders, TITLE_NAME } from './paragraphBorders';
+import { readBorder } from './rtfBorders';
 import { firstGroup, GROUP_USES, KNOWN_OPTIONAL, type RtfGroup } from './rtfGroups';
 import { pageOfCharset, RtfLetters, RTF_SIGNS } from './rtfLetters';
 import { rtfPieces, type RtfPiece } from './rtfPieces';
@@ -42,7 +44,17 @@ const BULLET = /^(?:[^\p{L}\p{N}]*|\p{L})$/u;
 
 /** Commands that change the open group, each with what it does. */
 const GROUP_SETTINGS = new Map<string, (group: RtfGroup, value: number) => void>([
-  ['pard', (group) => Object.assign(group, { style: 0, outline: null, listLevel: 0 })],
+  [
+    'pard',
+    (group) =>
+      Object.assign(group, {
+        style: 0,
+        outline: null,
+        listLevel: 0,
+        borders: noBorders,
+        borderSides: [],
+      }),
+  ],
   ['s', (group, value) => (group.style = value)],
   ['outlinelevel', (group, value) => (group.outline = value)],
   ['ilvl', (group, value) => (group.listLevel = value)],
@@ -77,6 +89,8 @@ class RtfReader {
   /** Paragraphs that wait until a text box inside them ends. */
   private readonly waiting: (FlatParagraph | null)[] = [];
   private listMark = '';
+  /** True when the paragraph before this one has a border. */
+  private isUnderBorder = false;
   private note: string | null = null;
 
   constructor(private readonly letters: RtfLetters) {}
@@ -222,6 +236,7 @@ class RtfReader {
 
   /** A command in the text itself. */
   private readTextCommand(word: string, value: number | null) {
+    if (word === 'par') this.keepEmptyParagraph();
     if (PARAGRAPH_ENDS.has(word)) this.endParagraph();
     else if (!this.readLook(word, value)) this.readSetting(word, value ?? 0);
   }
@@ -307,7 +322,17 @@ class RtfReader {
     if (word === 'deff') this.firstFont = value;
     else if (word === 'ansicpg') this.filePage = value;
     else if (word === 'mac') this.filePage = 10_000;
-    else GROUP_SETTINGS.get(word)?.(this.group, value);
+    else if (!readBorder(this.group, word, value)) GROUP_SETTINGS.get(word)?.(this.group, value);
+  }
+
+  /** An empty paragraph counts when it has a line itself, or stands under one that has. */
+  private keepEmptyParagraph() {
+    if (this.note !== null || this.group.isHidden || this.group.isDeleted) return;
+    const isBordered = hasBorder(this.group.borders);
+    if (isBordered || this.isUnderBorder) {
+      this.paragraph ??= this.text.startParagraph(plainParagraph);
+    }
+    this.isUnderBorder = isBordered;
   }
 
   /** Ends the paragraph: only now it is known what it was. */
@@ -321,7 +346,10 @@ class RtfReader {
     if (isSceneBreak) this.paragraph ??= this.text.startParagraph(plainParagraph);
     if (this.paragraph !== null) {
       this.paragraph.kind = this.kindOf(style, isSceneBreak);
-      if (CONTENTS_NAMES.test(style?.name ?? '')) this.paragraph.pieces = [];
+      if (CONTENTS_NAMES.test(style?.name ?? '')) {
+        this.paragraph.pieces = [];
+        this.paragraph.kind = plainParagraph;
+      }
     }
     this.paragraph = null;
     this.listMark = '';
@@ -332,16 +360,26 @@ class RtfReader {
     const name = style?.name ?? '';
     const named = Number(/^heading (\d)$/i.exec(name)?.[1] ?? 0);
     const outline = this.group.outline ?? style?.outline ?? 9;
-    const mark = this.listMark.trim();
     return {
       headingLevel: outline < 9 ? outline + 1 : named,
       isQuote: QUOTE_NAMES.test(name),
       isSceneBreak,
-      list:
-        mark === ''
-          ? null
-          : { level: this.group.listLevel + 1, isNumbered: !BULLET.test(mark), startsItem: true },
+      // LibreOffice's line style draws its line with a border, which would count twice.
+      borders: isSceneBreak ? noBorders : this.bordersIn(name),
+      list: this.placeInList(),
     };
+  }
+
+  /** The borders of a paragraph in this style; a title's line is decoration. */
+  private bordersIn(styleName: string) {
+    return TITLE_NAME.test(styleName) ? noBorders : this.group.borders;
+  }
+
+  /** Its place in a list, when a sign or a number stands in front of it. */
+  private placeInList(): ParagraphKind['list'] {
+    const mark = this.listMark.trim();
+    if (mark === '') return null;
+    return { level: this.group.listLevel + 1, isNumbered: !BULLET.test(mark), startsItem: true };
   }
 }
 

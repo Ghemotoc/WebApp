@@ -5,6 +5,7 @@
  * header, the list of fonts. Commands inside a group end with it.
  * Who calls it: rtfText.ts. What it calls: nothing.
  */
+import { noBorders, type BorderSide, type ParagraphBorders } from './paragraphBorders';
 
 /** What the words of a group are for. */
 export type GroupUse =
@@ -46,6 +47,9 @@ export interface RtfGroup {
   /** 0 for a Heading 1, or null. */
   outline: number | null;
   listLevel: number;
+  /** The borders of the paragraph, and the sides that the next border command is about. */
+  borders: ParagraphBorders;
+  borderSides: readonly BorderSide[];
   field: RtfField | null;
 }
 
@@ -63,6 +67,8 @@ export const firstGroup: RtfGroup = {
   style: 0,
   outline: null,
   listLevel: 0,
+  borders: noBorders,
+  borderSides: [],
   field: null,
 };
 
