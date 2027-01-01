@@ -644,12 +644,23 @@ def main(arguments):
             payload = json.dumps(order, ensure_ascii=False)
             calls.append(("YEAR " + order["slug"], f"select pg_temp.clear_first_published({dollar_quote(payload)}::jsonb);\n"))
             continue
+        # A row that moves text (load-classic.sql Step 3m) locks its moving chapters until its part ends, so
+        # it shares a part with no other book (Quinn, 1 Jan 2027): a break before and after its pieces.
+        moving = "moves_from" in work
+        if moving and calls and calls[-1] != PART_BREAK:
+            calls.append(PART_BREAK)
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)
             calls.append((work["title"], f"select pg_temp.load_classic({dollar_quote(payload)}::jsonb);\n"))
+        if moving:
+            calls.append(PART_BREAK)
     # Step 3: pack the calls into parts and write them, numbered so they sort in run order.
     os.makedirs(out_dir, exist_ok=True)
     parts = group_into_parts(calls)
+    for number, part in enumerate(parts, 1):
+        books = {(title, (re.search(r'"source_url": "([^"]*)"', call) or re.search("", "")).group(0)) for title, call in part}
+        if len(books) > 1 and any('"moves_from":' in call for _, call in part):
+            raise ValueError(f"part {number}: a row that moves text shares its part with another book")
     for number, part in enumerate(parts, 1):
         with open(os.path.join(out_dir, f"part-{number:03d}.sql"), "w", encoding="utf-8") as out:
             out.write(part_text(number, len(parts), part, loader))

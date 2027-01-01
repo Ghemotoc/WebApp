@@ -1,15 +1,22 @@
 """decproselines: a print line end inside a prose paragraph (two spaces and a new line) becomes one space.
 A patch (load-classic.sql Step 1b3, "no_revision": "line_ends"): no text in the pack, the words stay identical.
 A paragraph is joined only when it reads as prose wrapped at a fixed width:
-- every line but the last ends with the two spaces, and none of them is shorter than 40 or longer than 100 signs;
+- every line but the last ends with the two spaces, none of them is shorter than 40 or longer than 100 signs,
+  and the longest is at least 50 (short even lines are often verse);
 - no line holds a run of three spaces inside it (verse line numbers), starts with a list, heading, quote or
   picture mark, or starts with a space;
 - at least half the line ends fall inside a sentence (no closing punctuation before them);
-- in a script with capitals, at least a quarter of the lines after a line end start with a small letter
+- no line after the first starts with a margin reference (272:15, 3.12), and not most lines start with emphasis
+  (verse set in italics line by line), and no line holds a half-line mark " \\* " (a couplet);
+- in a script with capitals, at least two in five of the lines after a line end start with a small letter
   (verse starts every line with a capital; the first letter is read past *, \\[, quotes and brackets).
+Kept as well: the line end before a short last line (under 40 signs) after closing punctuation: a signature,
+a date or a source under a quotation.
 Kept: a line end the rule in line_ends.py refuses (after a hyphen, dash or soft hyphen, before a list, heading,
 quote, picture, table or divider: counted, never joined), poems, songs and plays (kind or category), books with
-fixed settings, and languages written without spaces between words.
+fixed settings, languages written without spaces between words, and books written mostly in a script without
+capital letters (Persian, Arabic, Hebrew, Hindi, Georgian...: there the small-letter check passes by itself;
+Quinn, 1 Jan 2027), which become a pack of their own later.
 Usage: python3 build_decproselines.py <live rows .jsonl.gz> <out pack .jsonl.gz> <counts .tsv>"""
 import gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +30,7 @@ NO_SPACES = {"zh", "ja", "th", "lo", "km", "my"}
 VERSE = {"poem", "poetry", "song", "songs", "play", "drama", "hymn", "verse"}
 MARK = re.compile(r"^([-*+][ \t]|[0-9]+[.)][ \t]|#|>|!\[)")
 INSIDE_RUN = re.compile(r"\S {3,}\S|\S {3,}\d+\s*$")
+MARGIN = re.compile(r"^\d+[:.]\d+\s")
 CLOSES = re.compile(r"[.!?:;»«\"”’)\]…]$")
 DASHES = "-‐‑‒–—―\u00ad"
 
@@ -34,7 +42,9 @@ def prose_paragraph(lines):
     inner = lines[:-1]
     if not all(l.endswith("  ") and not l.endswith("   ") for l in inner):
         return False
-    if not all(40 <= len(l.rstrip()) <= 100 for l in inner):
+    if not all(40 <= len(l.rstrip()) <= 100 for l in inner) or max(len(l.rstrip()) for l in inner) < 50:
+        return False
+    if any(MARGIN.match(l) or " \\* " in l for l in lines[1:] + lines[:1]) or sum(l[:1] in "*_" for l in lines) * 4 >= len(lines) * 3:
         return False
     if any(INSIDE_RUN.search(l) or MARK.match(l) or l[:1] in (" ", "\t") for l in lines):
         return False
@@ -42,7 +52,7 @@ def prose_paragraph(lines):
     if inside * 2 < len(inner):
         return False
     firsts = [ch for ch in (first_letter(l) for l in lines[1:]) if ch]
-    return not firsts or sum(ch.islower() for ch in firsts) * 4 >= len(firsts)
+    return not firsts or sum(ch.islower() for ch in firsts) * 5 >= len(firsts) * 2
 
 
 def first_letter(line):
@@ -53,6 +63,18 @@ def first_letter(line):
         if ch.isdigit():
             return ""
     return ""
+
+
+def mostly_caseless(row):
+    """True when most letters of the book have no capital form."""
+    cased = caseless = 0
+    for c in row["chapters"]:
+        for ch in (c.get("body") or "")[:200000]:
+            if ch.isalpha():
+                if ch.lower() != ch.upper(): cased += 1
+                else: caseless += 1
+        if cased + caseless > 200000: break
+    return caseless > cased
 
 
 def join(body, count):
@@ -69,7 +91,8 @@ def join(body, count):
             if j == len(lines) - 1:
                 out.append(line); at += len(line); break
             text = line[:-2]
-            if text[-1:] in DASHES or not may_join(text[-1:], "\n".join(lines[j + 1:])):
+            signature = j == len(lines) - 2 and len(lines[-1].strip()) < 40 and CLOSES.search(text)
+            if signature or text[-1:] in DASHES or not may_join(text[-1:], "\n".join(lines[j + 1:])):
                 count["kept"] += 1
                 out.append(line + "\n"); at += len(line) + 1; continue
             out.append(text + " "); changes.append([at + len(text), "  \n", " "]); at += len(line) + 1
@@ -89,6 +112,8 @@ def main():
         kind = {(r.get("kind") or "").lower(), (r.get("category") or "").lower()}
         if r["id"] in KEEP:
             total["skipped_books"] += 1; table.append([r["id"], "fixed settings", lang, "", 0, 0, 0]); continue
+        if mostly_caseless(r):
+            total["skipped_books"] += 1; table.append([r["id"], "no capitals", lang, "", 0, 0, 0]); continue
         if lang in NO_SPACES or kind & VERSE:
             total["skipped_books"] += 1; table.append([r["id"], "skipped", lang, "/".join(sorted(kind - {""})), 0, 0, 0]); continue
         count = {"paragraphs": 0, "kept": 0}

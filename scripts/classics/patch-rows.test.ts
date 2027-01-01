@@ -5,7 +5,7 @@
  * Who runs it: Vitest (npm test, the "scripts" project); it calls python3.
  */
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -102,5 +102,27 @@ describe('the line-end rule (dec-load/line_ends.py, the same as load-classic.sql
   it('accepts a line inside a sentence, also one that starts with emphasis', () => {
     expect(mayJoin('x', 'and so')).toBe(true);
     expect(mayJoin('x', '*word* then')).toBe(true);
+  });
+});
+
+describe('rows that move text (load-classic.sql Step 3m)', () => {
+  const whole = (id: string, title: string, extra: object = {}) => ({
+    id, title, author: 'Test', author_died: 1850, language: 'en', kind: 'novel', first_published: 1840,
+    source_title: 'Test', source_url: `https://example.org/${id}`, category: 'fiction', rating: '13_plus', blurb: 'A made-up book.',
+    chapters: [{ title: 'One', body: 'Short text one.' }, { title: 'Two', body: 'Short text two.' }], ...extra,
+  });
+  function books(name: string): string[][] {
+    expect(build(name, [whole('a', 'Book A'), whole('b', 'Book B', { moves_from: 2, moves_md5: a }), whole('c', 'Book C', { moves_from: 1 }), whole('d', 'Book D')])).toBe(0);
+    const out = join(work, `out-${name}`);
+    return readdirSync(out).sort().map((file) => [...readFileSync(join(out, file), 'utf8').matchAll(/"title": "(Book [A-D])"/g)].map((m) => m[1]));
+  }
+  it('gives each book that moves text parts of its own, and the others share', () => {
+    const parts = books('moves');
+    expect(parts).toEqual([['Book A'], ['Book B'], ['Book C'], ['Book D']]);
+  });
+  it('stops a moves_from that is not a chapter number and a moves_md5 that is not an md5', () => {
+    expect(build('moves-bad', [whole('b', 'Book B', { moves_from: 3 })])).not.toBe(0);
+    expect(build('moves-md5', [whole('b', 'Book B', { moves_from: 1, moves_md5: 'nope' })])).not.toBe(0);
+    expect(build('moves-md5-alone', [whole('b', 'Book B', { moves_md5: a })])).not.toBe(0);
   });
 });
