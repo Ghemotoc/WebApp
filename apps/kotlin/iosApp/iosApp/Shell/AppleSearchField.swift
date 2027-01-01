@@ -30,6 +30,8 @@ struct WithAppleSearchField<Page: View>: View {
         page(search, { shown = $0 })
             .searchable(text: words, prompt: Text(verbatim: shown?.example ?? ""))
             .searchFocused($isTyping)
+            // Kotlin draws the page, so Apple doesn't see its lists scroll: a drag closes the keyboard here.
+            .gesture(DragOverPage { isTyping = false })
             // Results come only now, never while typing (Robert, 25 December 2026).
             .onSubmit(of: .search) { search.search() }
             // A search started, also by a tap on a recent one: its words stand in the field, and the
@@ -43,5 +45,37 @@ struct WithAppleSearchField<Page: View>: View {
     /// The field's words. The page hears each change and says how much of it the field keeps.
     private var words: Binding<String> {
         Binding(get: { typed }, set: { typed = search.type(text: $0) })
+    }
+}
+
+/// Notices a drag over the page and leaves the drag itself to the page, so its lists still scroll.
+private struct DragOverPage: UIGestureRecognizerRepresentable {
+    /// Called once, when a drag starts.
+    let started: () -> Void
+
+    /// Apple's own drag recognizer, which never takes the touch away from the page.
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.cancelsTouchesInView = false
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    /// Closes the keyboard at the start of a drag.
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        guard recognizer.state == .began else { return }
+        started()
+        // The field that Apple opens with the tab doesn't always tell its focus, so it is asked directly too.
+        recognizer.view?.window?.endEditing(false)
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Together { Together() }
+
+    /// Lets the page's own gestures go on at the same time.
+    final class Together: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizer(
+            _ recognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
+        ) -> Bool { true }
     }
 }

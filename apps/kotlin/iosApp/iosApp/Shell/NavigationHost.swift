@@ -96,8 +96,16 @@ private struct RootScreen: View {
         .toolbar { PageBarContent(shown: shownBar, press: { appleBar.press(place: $0) }) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
-        .toolbar(placement == .topBar ? .visible : .hidden, for: .navigationBar)
+        .toolbar(bar, for: .navigationBar)
         .toolbar(tabs, for: .tabBar)
+    }
+
+    /// Apple's bar on a first page. Under a page that was opened from Search on an iPhone it stays, unseen:
+    /// with Apple's search field a hidden bar stops the swipe back halfway (tried on iOS 27.3).
+    private var bar: Visibility {
+        if placement == .topBar { return .visible }
+        let isPhoneSearch = titleKey == Place.search.titleKey && UIDevice.current.userInterfaceIdiom == .phone
+        return isPhoneSearch && !stack.routeKeys.isEmpty ? .visible : .hidden
     }
 
     /// A first page always has the tabs or the iPad's menu, also when the member comes from the reader in
