@@ -282,6 +282,11 @@ def pieces(work):
     """
     check_language(work)
     header = {key: value for key, value in work.items() if key not in ("chapters", "id", "contents")}
+    # The move guard (load-classic.sql Step 3m): "moves_from" is a chapter number; "moves_md5" the md5 of its new text.
+    if "moves_from" in work and not (isinstance(work["moves_from"], int) and 1 <= work["moves_from"] <= len(work["chapters"])):
+        raise ValueError(f"{work.get('id')}: moves_from must be a chapter number of the row")
+    if "moves_md5" in work and not (isinstance(work["moves_md5"], str) and re.fullmatch(r"[0-9a-f]{32}", work["moves_md5"]) and "moves_from" in work):
+        raise ValueError(f"{work.get('id')}: moves_md5 must be an md5 and needs moves_from")
     header["chapter_total"] = len(work["chapters"])
     # B21, B22: every piece carries the missing parts; the loader adds each only once.
     if work.get("contents"):

@@ -7,6 +7,8 @@ Usage: python3 build_decsixbooksfix.py <live rows .jsonl.gz> <missing chapters .
 import gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 B = os.path.join(ROOT, "content", "classics", "bulk-2026-11")
+sys.path.insert(0, HERE)
+from patch_rows import as_stored, md5  # noqa: E402
 PACKS = {
     "decsixbooksfix": {"en-dec-war-and-peace": {"fold": [26, 283, 291]}, "fr-les-miserables": {"insert_after": {85: "fr-les-miserables/Tome 2/Livre 1/15"}}},
     "decsixbooksfixb": {"en-dec-the-brothers-karamazov": {"fold": [40, 56]}},
@@ -35,6 +37,8 @@ for pack, books in PACKS.items():
         out = dict(row); out["chapters"] = [dict(title=t, body=b) for t, b in new]
         # the first chapter whose text changes: the chapter before the first fold, or the first one put in
         out["moves_from"] = min([k - 1 for k in rule.get("fold", [])] + [k + 1 for k in rule.get("insert_after", {})])
+        # the new text of that chapter, so the loader can tell a book half moved between two parts
+        out["moves_md5"] = md5(as_stored(new[out["moves_from"] - 1][1], row.get("language")))
         rows.append(out)
         print(pack, i, len(ch), "->", len(new), "chapters; longest", max(len(b) for t, b in new))
     with gzip.open(os.path.join(B, f"works-{pack}.jsonl.gz"), "wt", encoding="utf-8") as f:

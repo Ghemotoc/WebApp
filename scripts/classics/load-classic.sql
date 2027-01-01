@@ -301,6 +301,9 @@ declare
   patch_language text;
   patch_no_revision boolean;
   move_from integer;
+  move_live integer;
+  move_first integer;
+  move_check boolean;
   move_likes integer;
   move_comments integer;
   move_places integer;
@@ -360,7 +363,7 @@ begin
       raise exception 'patch refused: no_revision is true or "line_ends", not %', work ->> 'no_revision';
     end if;
     patch_line_ends := (work ->> 'no_revision') is not distinct from 'line_ends';
-    patch_no_revision := (work ->> 'no_revision') in ('true', 'line_ends');
+    patch_no_revision := coalesce((work ->> 'no_revision') in ('true', 'line_ends'), false);
     patch_skipped := '';
     patch_quotes_checked := exists (select 1 from pg_attribute where attrelid = 'public.comments'::regclass
       and attname = 'quote_start_offset' and not attisdropped);
@@ -734,16 +737,35 @@ begin
     'author_id', author_id, 'category_slug', work ->> 'category');
   -- The form's id, checked on its own line: called inside the query below, the platform's check
   -- missed an author this call had just added (华严五教止观, a corrected author name, 26 Dec 2026).
-  -- Step 3m, the move guard (coordinator, 1 Jan 2027): a whole row whose chapter count differs from the live
-  -- book's moves text to other chapters (a piece folded back, a missing chapter put in), and the loader matches
-  -- chapters by number. So a book where any chapter from the first moved one on ("moves_from", else 1) has a
-  -- like, a comment, a reading place or a comment on chosen words is skipped whole, before anything is
-  -- changed, and named with the four counts only. The next book of the part goes on.
+  -- Step 3m, the move guard (coordinator, 1 Jan 2027). The loader matches chapters by number, so a whole row
+  -- that folds a piece back, puts a missing chapter in or drops one moves text to other chapters. It runs
+  -- when the chapter count differs from the live book's, and whenever the row names "moves_from" (the first
+  -- chapter whose text changes; 1 when the row gives none), so a fold plus an insert that keeps the count is
+  -- caught too. A row whose chapters in this part already match the live book, with the right count, passes
+  -- (a second run). When any chapter from "moves_from" on has a like, a comment, a reading place or a comment
+  -- on chosen words, the book is skipped whole, before anything is changed, and named with the four counts
+  -- only; the next book of the part goes on.
+  -- Between two parts of one book a reader may like or open a later chapter. The later part is then skipped
+  -- while an earlier one already went in, and the book is half moved. That must not pass quietly: when the
+  -- chapter at "moves_from" already holds its new text ("moves_md5", from the builder) and this part starts
+  -- after it, the run stops with an error, and the book needs repair at once. A row without "moves_md5"
+  -- can't tell, so any skipped part after the first stops the run too.
   if saved_story_id is not null and jsonb_array_length(coalesce(work -> 'chapters', '[]'::jsonb)) > 0
-     and (work ->> 'chapter_total') is not null
-     and (select count(*) from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null)
-         <> (work ->> 'chapter_total')::integer then
+     and (work ->> 'chapter_total') is not null then
     move_from := coalesce((work ->> 'moves_from')::integer, 1);
+    move_live := (select count(*) from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null);
+    move_check := move_live <> (work ->> 'chapter_total')::integer
+      or ((work ->> 'moves_from') is not null and exists (
+        select 1 from jsonb_array_elements(work -> 'chapters') as carried
+        where not exists (select 1 from public.chapters
+          where chapters.story_id = saved_story_id and chapters.deleted_at is null
+            and chapters.position = (carried ->> 'position')::integer
+            and chapters.draft_body = public.check_chapter_text_for_language(carried ->> 'body', work ->> 'language')
+            and chapters.draft_title = left(public.normalise_letters_for(btrim(carried ->> 'title'), work ->> 'language'), 200))));
+  else
+    move_check := false;
+  end if;
+  if move_check then
     select count(*) into move_likes from public.chapter_likes join public.chapters on chapters.id = chapter_likes.chapter_id
     where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
     select count(*) into move_places from public.reading_positions join public.chapters on chapters.id = reading_positions.chapter_id
@@ -759,6 +781,13 @@ begin
       where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
     end if;
     if move_likes + move_comments + move_places + move_quotes > 0 then
+      move_first := (select min((carried ->> 'position')::integer) from jsonb_array_elements(work -> 'chapters') as carried);
+      if move_first > move_from and ((work ->> 'moves_md5') is null or exists (
+           select 1 from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null
+             and chapters.position = move_from and md5(chapters.draft_body) = work ->> 'moves_md5')) then
+        raise exception 'move guard: % is half moved: an earlier part went in, this part (from chapter %) is stopped (likes %, comments %, reading places %, comments on chosen words %). Repair the book now.',
+          clean_title, move_first, move_likes, move_comments, move_places, move_quotes;
+      end if;
       raise notice 'move guard: % skipped (likes %, comments %, reading places %, comments on chosen words %)',
         clean_title, move_likes, move_comments, move_places, move_quotes;
       return clean_title || ': skipped, its text would move to other chapters (likes ' || move_likes || ', comments '

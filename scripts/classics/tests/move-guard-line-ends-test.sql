@@ -12,9 +12,16 @@
 --  8 a line-end patch joins the line, keeps no revision and writes its audit row;
 --  9 a change that isn't a line end inside a paragraph (a space before it, a list after it, a chosen-words
 --    comment, Chinese) is refused or skipped as the rule says;
--- 10 chapter titles found by title, author and language, without an address.
+-- 10 chapter titles found by title, author and language, without an address;
+-- 11 a row that folds one chapter and adds another keeps the count: with "moves_from" it loads clean, passes a
+--    second run, and a like from "moves_from" on skips it;
+-- 12 a like between two parts of one book: the later part stops the run with "half moved".
 \set ON_ERROR_STOP off
 begin;
+-- A fresh test database has no classics account: the test writer takes its handle (coordinator, 1 Jan 2027).
+update public.profiles set handle = (select value #>> '{}' from public.settings where key = 'classics_account_handle')
+  where id = (select id from public.profiles where handle = 'adult_writer' limit 1);
+set local classics.skip_writer_rank = 'on';
 \i scripts/classics/load-classic.sql
 create temp table reader as select p.id from public.profiles p where p.id <> public.classics_account_id() limit 1;
 create temp table answers (n int, answer text);
@@ -44,7 +51,8 @@ insert into b3 values (array['The first chapter tells of a long road and a small
   'JOHN. The third piece is only the signature and the last words of the letter.']);
 select pg_temp.load_classic(pg_temp.book(n, (select bodies from b3)))
 from unnest(array['Moveguard Test Clean', 'Moveguard Test Like', 'Moveguard Test Comment', 'Moveguard Test Place',
-  'Moveguard Test Quote', 'Moveguard Test Next', 'Moveguard Test Early', 'Moveguard Test Lines', 'Moveguard Test Chinese']) n;
+  'Moveguard Test Quote', 'Moveguard Test Next', 'Moveguard Test Early', 'Moveguard Test Lines', 'Moveguard Test Chinese',
+  'Moveguard Test Same', 'Moveguard Test Same Like', 'Moveguard Test Half']) n;
 -- one of the four on chapter 3, one like on chapter 1 of "Early"
 insert into public.chapter_likes (user_id, chapter_id)
   select (select id from reader), id from public.chapters where story_id = pg_temp.story('Moveguard Test Like') and position = 3;
@@ -72,7 +80,7 @@ insert into answers select 3, pg_temp.load_classic(pg_temp.book('Moveguard Test 
 insert into answers select 4, pg_temp.load_classic(pg_temp.book('Moveguard Test Place', (select bodies from b2), '{"moves_from": 2}'));
 insert into answers select 5, pg_temp.load_classic(pg_temp.book('Moveguard Test Quote', (select bodies from b2), '{"moves_from": 2}'));
 insert into answers select 55, pg_temp.load_classic(pg_temp.book('Moveguard Test Next', (select bodies from b2), '{"moves_from": 2}'));
-select 'TEST ' || n || ' skipped and named: ' || (answer like '%: skipped, its text would move to other chapters (%')::text
+select 'TEST ' || answers.n || ' skipped and named: ' || (answer like '%: skipped, its text would move to other chapters (%')::text
   || ', 3 chapters stay: ' || (pg_temp.live(b.n) = 3)::text || ', texts unchanged: ' || (pg_temp.texts(b.n) = b.t)::text
   from answers join before b on b.n = case answers.n when 2 then 'Moveguard Test Like' when 3 then 'Moveguard Test Comment'
     when 4 then 'Moveguard Test Place' when 5 then 'Moveguard Test Quote' end where answers.n between 2 and 5;
@@ -142,5 +150,29 @@ select pg_temp.chapter_title_by_address(jsonb_build_object('title', 'Moveguard T
   'to', 'Part One, Chapter 2'))));
 select 'TEST 10 title found by the book''s details: ' || (published_title = 'Part One, Chapter 2')::text
   from public.chapters where story_id = pg_temp.story('Moveguard Test Early') and position = 2 and deleted_at is null;
+-- 11: same count, a fold and an added chapter
+create temp table b3x (bodies text[]);
+insert into b3x values (array[(select bodies[1] from b3), (select bodies[2] from b2), 'An added chapter that the download had missed.']);
+insert into answers select 11, pg_temp.load_classic(pg_temp.book('Moveguard Test Same', (select bodies from b3x), '{"moves_from": 2}'));
+select 'TEST 11 same count, folded and added: ' || ((select published_body from public.chapters where story_id = pg_temp.story('Moveguard Test Same')
+  and position = 3 and deleted_at is null) = (select bodies[3] from b3x))::text;
+insert into answers select 111, pg_temp.load_classic(pg_temp.book('Moveguard Test Same', (select bodies from b3x), '{"moves_from": 2}'));
+select 'TEST 11 a second run passes: ' || (answer not like '%skipped%')::text from answers where n = 111;
+insert into public.chapter_likes (user_id, chapter_id)
+  select (select id from reader), id from public.chapters where story_id = pg_temp.story('Moveguard Test Same Like') and position = 3;
+insert into answers select 112, pg_temp.load_classic(pg_temp.book('Moveguard Test Same Like', (select bodies from b3x), '{"moves_from": 2}'));
+select 'TEST 11 same count with a like is skipped: ' || (answer like '%: skipped, its text would move%')::text
+  || ', text unchanged: ' || ((select published_body from public.chapters where story_id = pg_temp.story('Moveguard Test Same Like')
+  and position = 3 and deleted_at is null) = (select bodies[3] from b3))::text from answers where n = 112;
+-- 12: part 1 (chapters 1 and 2) goes in, a like lands on chapter 3, part 2 (chapter 3) must stop the run
+create temp table half as select pg_temp.book('Moveguard Test Half', (select bodies from b3x),
+  jsonb_build_object('moves_from', 2, 'moves_md5', md5((select bodies[2] from b3x)))) as w;
+select pg_temp.load_classic((select w from half) || jsonb_build_object('chapters', (select w -> 'chapters' from half) #- '{2}'));
+insert into public.chapter_likes (user_id, chapter_id)
+  select (select id from reader), id from public.chapters where story_id = pg_temp.story('Moveguard Test Half') and position = 3;
+savepoint s4;
+select pg_temp.load_classic((select w from half) || jsonb_build_object('chapters', jsonb_build_array((select w -> 'chapters' -> 2 from half))));
+select 'TEST 12 the half-moved part did not stop the run: false';
+rollback to savepoint s4;
 select n, answer from answers order by n;
 rollback;
