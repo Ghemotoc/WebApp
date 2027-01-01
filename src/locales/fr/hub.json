@@ -316,7 +316,6 @@
         "newChapterRest": "a publié un nouveau chapitre"
       },
       "writing": {
-        "eyebrow": "Écriture",
         "title": "{{story}}, chapitre {{number}}",
         "titleNamed": "{{story}}, {{kindInSentence}}",
         "words_one": "Brouillon · {{words}} mot",

@@ -27,6 +27,7 @@ import { SettingsAnchorMenu } from '@/components/ui/SettingsAnchorMenu';
 import { SettingsBox } from '@/components/ui/SettingsBox';
 import { SettingsColumns } from '@/components/ui/SettingsColumns';
 import { Switch } from '@/components/ui/Switch';
+import { defaultForumIcon } from '@/lib/forumIcons';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
 import type { SpaceSettings } from '../api/spaces';
@@ -74,6 +75,7 @@ function classSettings(values: ClassNewValues): SpaceSettings {
     joining: 'approve',
     readers: 'members',
     banner: 'plum',
+    icon: defaultForumIcon,
   };
 }
 

@@ -10,12 +10,13 @@
  * On the Read page (NEWLOOK-4, board A04) nothing fills a New chapter block, so it starts from the
  * first story (skipFirst false).
  * Who shows it: MemberHomePage and DiscoverPage. What it calls: useLibraryOverview, continueAddress, DrawnCover
- * and StoryCoverArt.
+ * StoryCoverArt and BoxCard.
  */
 import { Link } from 'react-router';
 
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
+import { BoxCard } from '@/components/ui/BoxCard';
 import type { ContinueReadingItem } from '@/features/library/api/library';
 import { useLibraryOverview } from '@/features/library/hooks/useLibraryOverview';
 import { continueAddress } from '@/features/library/lib/places';
@@ -23,8 +24,6 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import { chapterOfPhrase } from '@/lib/chapter-kinds';
 
 import { useHubTranslation } from '../registerHubTranslations';
-
-import { HomeSectionHead } from './HomeSectionHead';
 
 /** How many covers fit the 400 px column at 96 px with 12 px gaps (board A01: three). */
 const coverLimit = 3;
@@ -82,22 +81,19 @@ export function HomeSideContinue({ skipFirst = true }: { skipFirst?: boolean }) 
   const items = (overview?.continueReading ?? []).slice(firstIndex, firstIndex + coverLimit);
   if (items.length === 0) return null;
   return (
-    <section
-      aria-labelledby="home-side-continue"
-      className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6"
+    <BoxCard
+      title={t('hub.continue.heading')}
+      titleAside={
+        <Link to="/library" className="font-semibold text-link underline">
+          {t('hub.home.sideContinue.library')}
+        </Link>
+      }
     >
-      <HomeSectionHead
-        headingId="home-side-continue"
-        heading={t('hub.continue.heading')}
-        linkTo="/library"
-        linkWords={t('hub.home.sideContinue.library')}
-        size="side"
-      />
       <ul className="m-0 flex list-none gap-3 overflow-hidden p-0">
         {items.map((item) => (
           <ContinueCover key={item.story.slug} item={item} />
         ))}
       </ul>
-    </section>
+    </BoxCard>
   );
 }

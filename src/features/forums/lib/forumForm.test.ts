@@ -17,6 +17,7 @@ function forum(slug: string, changes: Partial<StaffForum> = {}): StaffForum {
     position: 1,
     isPinned: false,
     accent: 'plum',
+    icon: 'chats-circle',
     names: { ro: { name: slug, description: '', postingHint: '' } },
     missingLanguages: ['en'],
     ...changes,

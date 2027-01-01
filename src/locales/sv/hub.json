@@ -295,7 +295,6 @@
         "newChapterRest": "har publicerat ett nytt kapitel"
       },
       "writing": {
-        "eyebrow": "Skriva",
         "title": "{{story}}, kapitel {{number}}",
         "titleNamed": "{{story}}, {{kindInSentence}}",
         "words_one": "Utkast · {{words}} ord",

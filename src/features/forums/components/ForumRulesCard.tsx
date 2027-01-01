@@ -1,14 +1,15 @@
 /**
- * ForumRulesCard: "Forum rules in short" beside the forum index, with the link to the community
+ * ForumRulesCard: "Forum rules" beside the forum index, with the link to the community
  * guidelines (bundle FORUMS-1, part a; board 5.1). Interface text, so it lives in the locale
  * files and staff can change it from Interface text (S1-E11-18).
- * Board F01 (NEWLOOK-9b; kit .lbox, .forules): an outlined box on the page with the heading, the
- * three rules as a list (8 px apart, the nearest step to the kit's 6 px) and "Community guidelines" as an
- * underlined link 12 px under them.
+ * Drawn as a Box, the first of the three kinds of card (S1-E20-03, S1-E20-08b): the heading, the
+ * three rules as a list and "Community guidelines" as an underlined link under them.
  *
- * Who uses it: ForumsPage, ForumPage and NewThreadPage. It calls nothing.
+ * Who uses it: ForumsPage, ForumPage and NewThreadPage. What it calls: BoxCard.
  */
 import { Link } from 'react-router';
+
+import { BoxCard } from '@/components/ui/BoxCard';
 
 import { useForumsTranslation } from '../registerForumsTranslations';
 
@@ -21,23 +22,19 @@ export function ForumRulesCard() {
   const { t } = useForumsTranslation();
   const rules = [t('rules.first'), t('rules.second'), t('rules.third')];
   return (
-    <section
-      aria-labelledby="forum-rules-heading"
-      className="flex flex-col rounded-card border border-hairline p-6"
+    <BoxCard
+      title={t('rules.title')}
+      action={
+        <Link to="/legal/guidelines" className="type-label text-link underline">
+          {t('rules.guidelines')}
+        </Link>
+      }
     >
-      <h2 id="forum-rules-heading" className="m-0 type-subheading">
-        {t('rules.title')}
-      </h2>
-      <ul className="m-0 mt-3 flex list-disc flex-col gap-2 pl-5 type-body">
+      <ul className="m-0 flex list-disc flex-col gap-2 pl-5">
         {rules.map((rule) => (
           <li key={rule}>{rule}</li>
         ))}
       </ul>
-      <p className="m-0 mt-3">
-        <Link to="/legal/guidelines" className="type-label text-link underline">
-          {t('rules.guidelines')}
-        </Link>
-      </p>
-    </section>
+    </BoxCard>
   );
 }

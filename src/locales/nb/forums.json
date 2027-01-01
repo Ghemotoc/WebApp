@@ -19,10 +19,10 @@
   "postedBy": "av {{name}}",
   "neverClose": "Siste aktivitet først. Tråder stenges aldri av seg selv, så du kan svare på gamle når som helst.",
   "rules": {
-    "title": "Forumreglene kort fortalt",
+    "title": "Forumregler",
     "first": "Kommenter teksten, ikke den som skrev den.",
-    "second": "Ikke send meldinger til folk som har bedt deg la være.",
-    "third": "Alle innlegg har Rapporter. Et menneske leser hver rapport.",
+    "second": "Nei betyr nei, også i meldinger.",
+    "third": "Ser du noe galt? Rapporter det.",
     "guidelines": "Retningslinjer for fellesskapet"
   },
   "forum": {
@@ -247,7 +247,7 @@
   },
   "newForYou": {
     "eyebrow": "siden sist",
-    "heading": "Nytt for deg",
+    "heading": "Nytt siden sist",
     "note": "Hver lenke åpnes på det første uleste innlegget.",
     "count_one": "{{count}} nytt",
     "count_few": "{{count}} nye",
@@ -483,5 +483,29 @@
     "tried_few": "{{count, number}} skribenter har prøvd den",
     "tried_other": "{{count, number}} skribenter har prøvd den",
     "talk": "Snakk om øvelsen"
+  },
+  "together": {
+    "titleNone": "Start den første samtalen",
+    "titleSome": "Start en samtale",
+    "hello": {
+      "title": "Si hei",
+      "line": "Hva skriver du?",
+      "button": "Presenter deg"
+    },
+    "swap": {
+      "title": "Bytt et første kapittel",
+      "line": "Les ett, bli lest.",
+      "button": "Tilby et kapittel"
+    },
+    "reading": {
+      "title": "Hva leser du?",
+      "line": "Skriv tittelen. Ingen spoilere!",
+      "button": "Skriv tittelen"
+    },
+    "noThreads": "Ingen samtaler ennå.",
+    "forums": "Forum",
+    "counts_one": "{{threads}} tråd i {{forums}} forum",
+    "counts_few": "{{threads}} tråder i {{forums}} forum",
+    "counts_other": "{{threads}} tråder i {{forums}} forum"
   }
 }

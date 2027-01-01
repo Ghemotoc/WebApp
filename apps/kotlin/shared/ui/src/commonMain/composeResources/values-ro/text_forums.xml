@@ -11,10 +11,10 @@
     <!-- %1 = name -->
     <string name="forums__postedBy">de %1$s</string>
     <string name="forums__neverClose">Cea mai recentă activitate prima. Discuțiile nu se închid singure, deci răspunzi oricând și la cele vechi.</string>
-    <string name="forums__rules__title">Regulile forumului, pe scurt</string>
+    <string name="forums__rules__title">Regulile forumului</string>
     <string name="forums__rules__first">Comentează textul, nu persoana care l-a scris.</string>
-    <string name="forums__rules__second">Nu scrie celor care au cerut să nu le scrii.</string>
-    <string name="forums__rules__third">Fiecare mesaj are Raportează. Un om citește fiecare raport.</string>
+    <string name="forums__rules__second">Nu înseamnă nu, și în mesaje.</string>
+    <string name="forums__rules__third">Vezi ceva în neregulă? Raportează.</string>
     <string name="forums__rules__guidelines">Citește regulile comunității</string>
     <string name="forums__forum__breadcrumb">Unde te afli</string>
     <string name="forums__forum__inside">Subforumuri</string>
@@ -33,7 +33,7 @@
     <string name="forums__list__answered">Are răspuns</string>
     <string name="forums__list__sortLabel">Ordinea firelor</string>
     <string name="forums__list__sort__latest">Activitate recentă</string>
-    <string name="forums__list__sort__newest">Cele mai noi fire</string>
+    <string name="forums__list__sort__newest">Cele mai noi discuții</string>
     <string name="forums__list__sort__replies">Cele mai multe răspunsuri</string>
     <!-- %1 = name -->
     <string name="forums__list__by">de %1$s</string>
@@ -245,7 +245,7 @@
     <string name="forums__unread__markFailed">Nu am putut marca drept citit. Încearcă din nou.</string>
     <string name="forums__unread__newPosts">Postări noi</string>
     <string name="forums__newForYou__eyebrow">de la ultima vizită</string>
-    <string name="forums__newForYou__heading">Noutăți pentru tine</string>
+    <string name="forums__newForYou__heading">Nou de la ultima vizită</string>
     <string name="forums__newForYou__note">Fiecare link se deschide la prima postare necitită.</string>
     <string name="forums__newForYou__empty">Ești la zi.</string>
     <string name="forums__newForYou__loadFailed">Nu am putut încărca noutățile. Încearcă din nou.</string>
@@ -474,6 +474,25 @@
         <item quantity="one">%1$s scriitor a încercat-o</item>
         <item quantity="few">%1$s scriitori au încercat-o</item>
         <item quantity="other">%1$s de scriitori au încercat-o</item>
+    </plurals>
+    <string name="forums__together__titleNone">Începe prima conversație</string>
+    <string name="forums__together__titleSome">Începe o conversație</string>
+    <string name="forums__together__hello__title">Salută</string>
+    <string name="forums__together__hello__line">Ce scrii?</string>
+    <string name="forums__together__hello__button">Prezintă-te</string>
+    <string name="forums__together__swap__title">Fă schimb de capitole</string>
+    <string name="forums__together__swap__line">Capitol pentru capitol.</string>
+    <string name="forums__together__swap__button">Propune un capitol</string>
+    <string name="forums__together__reading__title">Ce citești?</string>
+    <string name="forums__together__reading__line">Scrie titlul. Fără spoilere!</string>
+    <string name="forums__together__reading__button">Scrie titlul</string>
+    <string name="forums__together__noThreads">Încă nu sunt conversații.</string>
+    <string name="forums__together__forums">Forumuri</string>
+    <!-- %1 = threads, %2 = forums -->
+    <plurals name="forums__together__counts">
+        <item quantity="one">%1$s discuție în %2$s forumuri</item>
+        <item quantity="few">%1$s discuții în %2$s forumuri</item>
+        <item quantity="other">%1$s de discuții în %2$s forumuri</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="forums__forumCount">

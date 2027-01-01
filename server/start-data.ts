@@ -322,6 +322,8 @@ function forumsReads(page: StartPage): StartRead[] {
   return [
     searchWords,
     { target: 'rpc/forum_index', body: { language_code: page.language } },
+    // Shown while the forums are young (S1-E20-03); a busy page leaves the answer unused.
+    { target: 'rpc/forum_newest_threads', body: { language_code: page.language } },
     { target: 'rpc/space_list', body: spaces },
     { target: 'rpc/space_list', body: { ...spaces, joined: true } },
     { target: 'rpc/page_ads', body: { page_key: 'forums', context: {} } },

@@ -45,11 +45,20 @@ function WriterCircle({ post }: { post: LatestPost }) {
 /**
  * Renders the block.
  *
- * @param post - the latest post, or null when the forum has none
- * @returns the circle, the thread link and its line, or "No posts yet"
+ * @param props.post - the latest post, or null when the forum has none
+ * @param props.isQuiet - true below the threshold that shows counts: say nothing about being empty
+ * @returns the circle, the thread link and its line, or "No posts yet", or an empty place
  */
-export function ForumLatestPost({ post }: { post: LatestPost | null }) {
+export function ForumLatestPost({
+  post,
+  isQuiet = false,
+}: {
+  post: LatestPost | null;
+  isQuiet?: boolean;
+}) {
   const { t, i18n } = useForumsTranslation();
+  // S1-E20-03: a young forum says neither "0 threads" nor "No posts yet"; the place stays.
+  if (post === null && isQuiet) return <div />;
   if (post === null) {
     return <p className="m-0 type-meta">{t('noPosts')}</p>;
   }

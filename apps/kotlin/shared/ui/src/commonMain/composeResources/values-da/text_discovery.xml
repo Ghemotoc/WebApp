@@ -189,7 +189,6 @@
     <string name="discovery__featured__addToLibrary">Læg i biblioteket</string>
     <string name="discovery__featured__inLibrary">I biblioteket</string>
     <string name="discovery__featured__addFailed">Det blev ikke gemt. Prøv igen.</string>
-    <string name="discovery__featured__eyebrowPick">Ugens udvalgte · valgt af teamet</string>
     <!-- %1 = position, %2 = count -->
     <string name="discovery__featured__position">%1$s af %2$s</string>
     <string name="discovery__featured__staffPick">Valgt af teamet</string>

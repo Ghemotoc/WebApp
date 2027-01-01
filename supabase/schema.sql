@@ -9430,7 +9430,7 @@ COMMENT ON FUNCTION "public"."admin_list_client_errors"("since" timestamp with t
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_list_forums"() RETURNS TABLE("id" "uuid", "parent_id" "uuid", "level" smallint, "slug" "text", "position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb", "missing_languages" "text"[])
+CREATE OR REPLACE FUNCTION "public"."admin_list_forums"() RETURNS TABLE("id" "uuid", "parent_id" "uuid", "level" smallint, "slug" "text", "position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb", "missing_languages" "text"[], "icon" "text")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -9449,7 +9449,8 @@ begin
       where languages.is_interface and languages.status = 'open' and not exists (
         select 1 from public.forum_names
         where forum_names.forum_id = forums.id and forum_names.language_code = languages.code)
-      order by languages.code)
+      order by languages.code),
+    forums.icon
   from public.forums
   where forums.deleted_at is null and forums.space_id is null
   order by forums.level, forums.position, forums.slug;
@@ -9460,7 +9461,7 @@ $$;
 ALTER FUNCTION "public"."admin_list_forums"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_list_forums"() IS 'Every live forum with its names, for staff (FORUMS-1a).';
+COMMENT ON FUNCTION "public"."admin_list_forums"() IS 'Every live forum with its names and icon, for staff (FORUMS-1a, S1-E20-28).';
 
 
 
@@ -13568,7 +13569,7 @@ COMMENT ON FUNCTION "public"."admin_save_custom_role"("target_role_id" "uuid", "
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb", "icon" "text" DEFAULT NULL::"text") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $_$
@@ -13592,14 +13593,19 @@ begin
   if coalesce(admin_save_forum.is_pinned, false) and admin_save_forum.parent_id is not null then
     problems := array_append(problems, 'pin:not_category');
   end if;
+  -- A missing icon keeps what the forum has; any other name outside the 62 is refused.
+  if admin_save_forum.icon is not null and not public.is_forum_icon(admin_save_forum.icon) then
+    problems := array_append(problems, 'icon:unknown');
+  end if;
   if cardinality(problems) > 0 then
     raise exception 'Fix the forum before saving.' using errcode = 'check_violation', hint = array_to_string(problems, ',');
   end if;
   -- Step 2: add it, or change the one staff opened (the level trigger checks the parent).
   if admin_save_forum.forum_id is null then
-    insert into public.forums (parent_id, slug, position, is_pinned, accent)
+    insert into public.forums (parent_id, slug, position, is_pinned, accent, icon)
     values (admin_save_forum.parent_id, admin_save_forum.slug, greatest(coalesce(sort_position, 0), 0),
-      coalesce(admin_save_forum.is_pinned, false), coalesce(admin_save_forum.accent, 'plum'))
+      coalesce(admin_save_forum.is_pinned, false), coalesce(admin_save_forum.accent, 'plum'),
+      coalesce(admin_save_forum.icon, 'chats-circle'))
     returning forums.id into saved_id;
   else
     before_forum := public.forum_as_json(admin_save_forum.forum_id);
@@ -13607,7 +13613,8 @@ begin
     set parent_id = admin_save_forum.parent_id, slug = admin_save_forum.slug,
       position = greatest(coalesce(sort_position, 0), 0),
       is_pinned = coalesce(admin_save_forum.is_pinned, false),
-      accent = coalesce(admin_save_forum.accent, 'plum')
+      accent = coalesce(admin_save_forum.accent, 'plum'),
+      icon = coalesce(admin_save_forum.icon, forums.icon)
     where forums.id = admin_save_forum.forum_id and forums.deleted_at is null
     returning forums.id into saved_id;
     if saved_id is null then
@@ -13624,10 +13631,10 @@ end;
 $_$;
 
 
-ALTER FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb", "icon" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") IS 'Adds or changes a forum category, forum or subforum; owner and admin; logged (S1-E8-01).';
+COMMENT ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb", "icon" "text") IS 'Adds or changes a forum category, forum or subforum; owner and admin; logged (S1-E8-01, S1-E20-28).';
 
 
 
@@ -24000,6 +24007,33 @@ COMMENT ON FUNCTION "public"."cases_keep_text"() IS 'Trigger: a new case keeps t
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_forum_icon"("icon" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select icon = any (array[
+    'pen-nib', 'book-open', 'notebook', 'feather', 'mask-happy', 'quotes',
+    'arrows-left-right', 'translate', 'envelope-open', 'text-aa', 'scissors', 'target',
+    'sword', 'rocket-launch', 'heart', 'detective', 'ghost', 'hourglass',
+    'mountains', 'map-trifold', 'castle-turret', 'scroll', 'fingerprint', 'smiley',
+    'books', 'chats-circle', 'graduation-cap', 'hand-waving', 'users-three', 'lightbulb',
+    'trophy', 'microphone-stage', 'calendar-blank', 'coffee', 'megaphone', 'lifebuoy',
+    'music-notes', 'film-slate', 'game-controller', 'palette', 'camera', 'cooking-pot',
+    'soccer-ball', 'globe-hemisphere-west', 'desktop', 'flask', 't-shirt', 'puzzle-piece',
+    'paw-print', 'cat', 'bird', 'tree', 'flower', 'waves',
+    'moon', 'plant', 'sun', 'leaf', 'snowflake', 'fire',
+    'buildings', 'house-line'
+  ]);
+$$;
+
+
+ALTER FUNCTION "public"."is_forum_icon"("icon" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_forum_icon"("icon" "text") IS 'Whether a name is one of the 62 icons a forum or space may show (S1-E20-28).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."spaces" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -24028,6 +24062,7 @@ CREATE TABLE IF NOT EXISTS "public"."spaces" (
     "crest_picture_id" "uuid",
     "class_points_on" boolean DEFAULT false NOT NULL,
     "class_grade" smallint,
+    "icon" "text" DEFAULT 'chats-circle'::"text" NOT NULL,
     CONSTRAINT "spaces_16_plus_read_by_everybody" CHECK ((("kind" = 'class'::"public"."space_kind") OR ("age_group" = 'under_16'::"public"."space_age_group") OR ("readers" = 'everybody'::"public"."space_readers"))),
     CONSTRAINT "spaces_archived_only_class" CHECK ((("archived_at" IS NULL) OR ("kind" = 'class'::"public"."space_kind"))),
     CONSTRAINT "spaces_banner_is_offered" CHECK (("banner" <> ALL (ARRAY['night'::"public"."space_banner", 'gold'::"public"."space_banner"]))),
@@ -24036,6 +24071,7 @@ CREATE TABLE IF NOT EXISTS "public"."spaces" (
     CONSTRAINT "spaces_class_is_private" CHECK ((("kind" = 'open'::"public"."space_kind") OR (("readers" = 'members'::"public"."space_readers") AND ("posting" = 'members'::"public"."space_posting")))),
     CONSTRAINT "spaces_class_points_only_class" CHECK (((NOT "class_points_on") OR ("kind" = 'class'::"public"."space_kind"))),
     CONSTRAINT "spaces_description_length" CHECK (("char_length"("description") <= 2000)),
+    CONSTRAINT "spaces_icon_offered" CHECK ("public"."is_forum_icon"("icon")),
     CONSTRAINT "spaces_name_is_written" CHECK ((("btrim"("name") <> ''::"text") AND ("char_length"("name") <= 200))),
     CONSTRAINT "spaces_only_classes_lock" CHECK ((("kind" = 'class'::"public"."space_kind") OR ("locks_at" IS NULL))),
     CONSTRAINT "spaces_rules_length" CHECK (("char_length"("rules") <= 10000)),
@@ -24108,6 +24144,10 @@ COMMENT ON COLUMN "public"."spaces"."class_points_on" IS 'Whether the teacher tu
 
 
 COMMENT ON COLUMN "public"."spaces"."class_grade" IS 'The school year of a class (1 to 13), set by its teacher; a class competition needs it, and below the 8th grade there is no Winner or Finalist (S1-E8-15).';
+
+
+
+COMMENT ON COLUMN "public"."spaces"."icon" IS 'The Phosphor icon shown beside the name (S1-E20-28).';
 
 
 
@@ -34307,7 +34347,7 @@ COMMENT ON FUNCTION "public"."create_series"("series_name" "text", "story_ids" "
 
 
 
-CREATE OR REPLACE FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text" DEFAULT ''::"text", "posting" "public"."space_posting" DEFAULT 'members'::"public"."space_posting", "joining" "public"."space_joining" DEFAULT 'approve'::"public"."space_joining", "readers" "public"."space_readers" DEFAULT 'members'::"public"."space_readers", "banner" "public"."space_banner" DEFAULT 'plum'::"public"."space_banner") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text" DEFAULT ''::"text", "posting" "public"."space_posting" DEFAULT 'members'::"public"."space_posting", "joining" "public"."space_joining" DEFAULT 'approve'::"public"."space_joining", "readers" "public"."space_readers" DEFAULT 'members'::"public"."space_readers", "banner" "public"."space_banner" DEFAULT 'plum'::"public"."space_banner", "icon" "text" DEFAULT 'chats-circle'::"text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -34323,15 +34363,20 @@ begin
              where spaces.name_key = public.space_name_key(clean_name) and spaces.deleted_at is null) then
     raise exception 'Another space has this name.' using errcode = 'check_violation', hint = 'name:taken';
   end if;
+  -- The icon must be one of the 62.
+  if create_space.icon is not null and not public.is_forum_icon(create_space.icon) then
+    raise exception 'That icon isn''t offered.' using errcode = 'check_violation', hint = 'icon:unknown';
+  end if;
   -- Step 2: the space, read by everybody unless it is an under-16 space its owner keeps to members.
   insert into public.spaces (user_id, slug, name, name_key, description, rules, age_group, readers,
-                             posting, joining, banner)
+                             posting, joining, banner, icon)
   values (caller_id, public.space_slug_for(clean_name), clean_name, public.space_name_key(clean_name),
           public.check_space_text(description, 'description'), public.check_space_text(rules, 'rules'),
           age_group,
           case when age_group = 'under_16' then coalesce(create_space.readers, 'members') else 'everybody' end,
           coalesce(create_space.posting, 'members'), coalesce(create_space.joining, 'approve'),
-          coalesce(create_space.banner, 'plum'))
+          coalesce(create_space.banner, 'plum'),
+          coalesce(create_space.icon, 'chats-circle'))
   returning * into new_space;
   -- Step 3: its hidden forum, named after it, and the owner as its first member.
   insert into public.forums (slug, space_id) values ('space-' || new_space.slug, new_space.id);
@@ -34343,10 +34388,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") OWNER TO "postgres";
+ALTER FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") IS 'Starts a space with its owner, age group and hidden forum; the spam limit only (S1-E8-06).';
+COMMENT ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") IS 'Starts a space with its owner, age group, icon and hidden forum; the spam limit only (S1-E8-06, S1-E20-28).';
 
 
 
@@ -40428,7 +40473,7 @@ COMMENT ON FUNCTION "public"."forum_has_unread"("target_forum_id" "uuid") IS 'In
 
 
 
-CREATE OR REPLACE FUNCTION "public"."forum_index"("language_code" "text") RETURNS TABLE("id" "uuid", "parent_id" "uuid", "level" smallint, "slug" "text", "position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "name" "text", "description" "text", "thread_count" bigint, "post_count" bigint, "latest_activity_at" timestamp with time zone, "latest_post" "jsonb", "has_unread" boolean)
+CREATE OR REPLACE FUNCTION "public"."forum_index"("language_code" "text") RETURNS TABLE("id" "uuid", "parent_id" "uuid", "level" smallint, "slug" "text", "position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "name" "text", "description" "text", "thread_count" bigint, "post_count" bigint, "latest_activity_at" timestamp with time zone, "latest_post" "jsonb", "has_unread" boolean, "icon" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -40442,7 +40487,8 @@ CREATE OR REPLACE FUNCTION "public"."forum_index"("language_code" "text") RETURN
       'writer_name', latest.writer ->> 'display_name',
       'is_staff', coalesce((latest.writer ->> 'is_staff')::boolean, false),
       'posted_at', latest.posted_at) end,
-    public.forum_has_unread(forums.id)
+    public.forum_has_unread(forums.id),
+    forums.icon
   from public.forums
   cross join lateral public.forum_name_in(forums.id, forum_index.language_code) as names
   cross join lateral (
@@ -40469,7 +40515,7 @@ $$;
 ALTER FUNCTION "public"."forum_index"("language_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."forum_index"("language_code" "text") IS 'The forum index in one language: every live forum with its numbers, latest post and whether it has new posts for the caller (S1-E8-01, S1-E8-02, S1-E8-04).';
+COMMENT ON FUNCTION "public"."forum_index"("language_code" "text") IS 'The forum index in one language: every live forum with its icon, numbers, latest post and whether it has new posts for the caller (S1-E8-01, S1-E8-02, S1-E8-04, S1-E20-28).';
 
 
 
@@ -40612,6 +40658,30 @@ ALTER FUNCTION "public"."forum_new_thread_counts"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."forum_new_thread_counts"() IS 'How many threads of each forum, the forums inside it included, hold something the caller has not read; spaces by their forum (S1-E16-39, boards F01 and F06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."forum_newest_threads"("language_code" "text", "how_many" integer DEFAULT 5) RETURNS TABLE("forum_slug" "text", "forum_name" "text", "thread_number" bigint, "title" "text", "writer_name" "text", "created_at" timestamp with time zone, "reply_count" integer)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select forums.slug, names.name, threads.thread_number, threads.title,
+    public.forum_person_json(threads.user_id) ->> 'display_name', threads.created_at,
+    greatest(public.forum_live_post_count(threads.id) - 1, 0)::integer
+  from public.forum_threads as threads
+  join public.forums on forums.id = threads.forum_id
+  cross join lateral public.forum_name_in(forums.id, forum_newest_threads.language_code) as names
+  where forums.deleted_at is null and forums.space_id is null
+    and public.forum_thread_is_shown(threads)
+  order by threads.created_at desc, threads.thread_number desc
+  limit least(greatest(coalesce(how_many, 5), 1), 10);
+$$;
+
+
+ALTER FUNCTION "public"."forum_newest_threads"("language_code" "text", "how_many" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forum_newest_threads"("language_code" "text", "how_many" integer) IS 'The newest threads of every forum the caller may open, for Together (S1-E20-03).';
 
 
 
@@ -78791,6 +78861,7 @@ CREATE OR REPLACE FUNCTION "public"."space_json"("target" "public"."spaces") RET
     'posting', target.posting,
     'joining', target.joining,
     'banner', target.banner,
+    'icon', target.icon,
     'banner_picture', (select public.picture_state_json(picture_checks) from public.picture_checks
                        where picture_checks.id = target.banner_picture_id
                          and picture_checks.deleted_at is null),
@@ -87914,7 +87985,7 @@ COMMENT ON FUNCTION "public"."update_reading_list"("list_id" "uuid", "new_name" 
 
 
 
-CREATE OR REPLACE FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text" DEFAULT ''::"text", "posting" "public"."space_posting" DEFAULT NULL::"public"."space_posting", "joining" "public"."space_joining" DEFAULT NULL::"public"."space_joining", "readers" "public"."space_readers" DEFAULT NULL::"public"."space_readers", "banner" "public"."space_banner" DEFAULT NULL::"public"."space_banner") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text" DEFAULT ''::"text", "posting" "public"."space_posting" DEFAULT NULL::"public"."space_posting", "joining" "public"."space_joining" DEFAULT NULL::"public"."space_joining", "readers" "public"."space_readers" DEFAULT NULL::"public"."space_readers", "banner" "public"."space_banner" DEFAULT NULL::"public"."space_banner", "icon" "text" DEFAULT NULL::"text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -87929,6 +88000,10 @@ begin
                and spaces.id <> space.id) then
     raise exception 'Another space has this name.' using errcode = 'check_violation', hint = 'name:taken';
   end if;
+  -- The icon must be one of the 62; a missing one keeps what the space has.
+  if update_space.icon is not null and not public.is_forum_icon(update_space.icon) then
+    raise exception 'That icon isn''t offered.' using errcode = 'check_violation', hint = 'icon:unknown';
+  end if;
   -- Step 2: the change; a 16+ space stays read by everybody (S1-E8-06 criterion 5).
   update public.spaces set
     name = clean_name,
@@ -87938,7 +88013,8 @@ begin
     posting = coalesce(update_space.posting, spaces.posting),
     joining = coalesce(update_space.joining, spaces.joining),
     readers = case when spaces.age_group = 'under_16' then coalesce(update_space.readers, spaces.readers) else 'everybody' end,
-    banner = coalesce(update_space.banner, spaces.banner)
+    banner = coalesce(update_space.banner, spaces.banner),
+    icon = coalesce(update_space.icon, spaces.icon)
   where spaces.id = space.id
   returning * into space;
   perform public.write_space_forum_names(space.id, space.name);
@@ -87946,18 +88022,18 @@ begin
   perform public.log_space_action(space, 'settings_changed', null, null, null, jsonb_build_object(
     'before', jsonb_build_object('name', before_change.name, 'posting', before_change.posting,
                                  'joining', before_change.joining, 'readers', before_change.readers,
-                                 'banner', before_change.banner),
+                                 'banner', before_change.banner, 'icon', before_change.icon),
     'after', jsonb_build_object('name', space.name, 'posting', space.posting, 'joining', space.joining,
-                                'readers', space.readers, 'banner', space.banner)));
+                                'readers', space.readers, 'banner', space.banner, 'icon', space.icon)));
   return public.space_json(space);
 end;
 $$;
 
 
-ALTER FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") OWNER TO "postgres";
+ALTER FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") IS 'Changes a space''s name, description, rules and settings, for the owner and moderators with the settings power; logged (S1-E8-06, S1-E8-07).';
+COMMENT ON FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") IS 'Changes a space''s name, description, rules, icon and settings, for the owner and moderators with the settings power; logged (S1-E8-06, S1-E8-07, S1-E20-28).';
 
 
 
@@ -93381,6 +93457,8 @@ CREATE TABLE IF NOT EXISTS "public"."forums" (
     "space_id" "uuid",
     "rules_thread_id" "uuid",
     "post_word_limit" integer,
+    "icon" "text" DEFAULT 'chats-circle'::"text" NOT NULL,
+    CONSTRAINT "forums_icon_offered" CHECK ("public"."is_forum_icon"("icon")),
     CONSTRAINT "forums_level_range" CHECK ((("level" >= 0) AND ("level" <= 2))),
     CONSTRAINT "forums_not_own_parent" CHECK (("parent_id" IS DISTINCT FROM "id")),
     CONSTRAINT "forums_only_categories_pinned" CHECK (((NOT "is_pinned") OR ("parent_id" IS NULL))),
@@ -93409,6 +93487,10 @@ COMMENT ON COLUMN "public"."forums"."rules_thread_id" IS 'The thread that holds 
 
 
 COMMENT ON COLUMN "public"."forums"."post_word_limit" IS 'The most words one post in this forum may have; null for no limit beyond 20,000 characters (F04).';
+
+
+
+COMMENT ON COLUMN "public"."forums"."icon" IS 'The Phosphor icon shown beside the name (S1-E20-28).';
 
 
 
@@ -108546,8 +108628,8 @@ GRANT ALL ON FUNCTION "public"."admin_save_custom_role"("target_role_id" "uuid",
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb", "icon" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb", "icon" "text") TO "authenticated";
 
 
 
@@ -109896,6 +109978,10 @@ REVOKE ALL ON FUNCTION "public"."cases_by_tier"("window_days" integer) FROM PUBL
 
 
 REVOKE ALL ON FUNCTION "public"."cases_keep_text"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_forum_icon"("icon" "text") FROM PUBLIC;
 
 
 
@@ -111408,8 +111494,8 @@ GRANT ALL ON FUNCTION "public"."create_series"("series_name" "text", "story_ids"
 
 
 
-REVOKE ALL ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") TO "authenticated";
 
 
 
@@ -112351,6 +112437,12 @@ GRANT ALL ON FUNCTION "public"."forum_new_for_you"("how_many" integer, "language
 
 REVOKE ALL ON FUNCTION "public"."forum_new_thread_counts"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."forum_new_thread_counts"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."forum_newest_threads"("language_code" "text", "how_many" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."forum_newest_threads"("language_code" "text", "how_many" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."forum_newest_threads"("language_code" "text", "how_many" integer) TO "authenticated";
 
 
 
@@ -118741,8 +118833,8 @@ GRANT ALL ON FUNCTION "public"."update_reading_list"("list_id" "uuid", "new_name
 
 
 
-REVOKE ALL ON FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."update_space"("slug" "text", "name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner", "icon" "text") TO "authenticated";
 
 
 

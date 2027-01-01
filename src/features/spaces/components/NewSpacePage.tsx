@@ -18,6 +18,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { defaultForumIcon } from '@/lib/forumIcons';
 import { useSession } from '@/features/auth/hooks/useSession';
 
 import { useMyTeacherCheck } from '@/features/teacher-badge/hooks/useMyTeacherCheck';
@@ -50,6 +51,7 @@ function newSpaceDefaults(ageGroup: SpaceAgeGroup): SpaceSettings {
     joining: 'approve',
     readers: ageGroup === 'under_16' ? 'members' : 'everybody',
     banner: 'plum',
+    icon: defaultForumIcon,
   };
 }
 

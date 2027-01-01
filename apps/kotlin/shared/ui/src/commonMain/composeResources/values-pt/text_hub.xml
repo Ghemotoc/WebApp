@@ -371,7 +371,6 @@
         <item quantity="many">%1$s de novos seguidores</item>
         <item quantity="other">%1$s novos seguidores</item>
     </plurals>
-    <string name="hub__hub__home__writing__eyebrow">Escrita</string>
     <!-- %1 = story, %2 = number -->
     <string name="hub__hub__home__writing__title">%1$s, capítulo %2$s</string>
     <!-- %1 = story, %2 = kindInSentence -->

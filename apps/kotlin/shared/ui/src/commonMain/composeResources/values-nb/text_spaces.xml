@@ -910,6 +910,7 @@
     <string name="spaces__how__join">Med Bli med er du inne med en gang. Med Be om å bli med sendes en forespørsel, og på knappen står det Venter på svar til noen har svart.</string>
     <string name="spaces__how__ages">Aldersgruppene holdes atskilt: De under 16 år ser bare rom for dem under 16. Voksne ser et slikt rom bare hvis eieren har åpnet det for alle.</string>
     <string name="spaces__how__classes">Klasserom vises aldri her. Elever og lærere finner dem under Du er med i.</string>
+    <string name="spaces__cardLine">Et lite forum for en klubb eller noen venner.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">Se %1$s rom</item>

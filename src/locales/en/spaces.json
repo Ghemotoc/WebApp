@@ -855,5 +855,6 @@
     "join": "Join adds you at once. Ask to join sends a request; the button reads Asked until answered.",
     "ages": "Age groups stay apart: under-16s see only under-16 spaces; adults see one only if its owner opened it to everybody.",
     "classes": "Class spaces never show here; students and teachers find them under Joined."
-  }
+  },
+  "cardLine": "A small forum for a club or a few friends."
 }

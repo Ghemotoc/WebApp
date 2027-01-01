@@ -189,7 +189,6 @@
     <string name="discovery__featured__addToLibrary">Adaugă în bibliotecă</string>
     <string name="discovery__featured__inLibrary">În bibliotecă</string>
     <string name="discovery__featured__addFailed">Nu s-a salvat. Încearcă din nou.</string>
-    <string name="discovery__featured__eyebrowPick">Recomandat săptămâna asta · alegerea echipei</string>
     <!-- %1 = position, %2 = count -->
     <string name="discovery__featured__position">%1$s din %2$s</string>
     <string name="discovery__featured__staffPick">Alegerea echipei</string>

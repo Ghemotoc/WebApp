@@ -874,5 +874,6 @@
     "join": "Con Entra diventi subito membro. Chiedi di entrare manda una richiesta; il pulsante dice Richiesta inviata finché non arriva la risposta.",
     "ages": "Le fasce d’età restano separate: chi ha meno di 16 anni vede solo gli spazi sotto i 16 anni; gli adulti ne vedono uno solo se il responsabile lo ha aperto a tutti.",
     "classes": "Gli spazi classe qui non compaiono mai; studenti e docenti li trovano in Ne fai parte."
-  }
+  },
+  "cardLine": "Un piccolo forum per un club o qualche amico."
 }

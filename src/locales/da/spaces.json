@@ -855,5 +855,6 @@
     "join": "Kom med gør dig til medlem med det samme. Bed om at komme med sender en anmodning, og på knappen står der Anmodet, indtil den er besvaret.",
     "ages": "Aldersgrupper holdes adskilt: Medlemmer under 16 ser kun rum for under 16, og voksne ser kun sådan et rum, hvis ejeren har åbnet det for alle.",
     "classes": "Klasserum vises aldrig her. Elever og lærere finder dem under Dine rum."
-  }
+  },
+  "cardLine": "Et lille forum til en klub eller et par venner."
 }

@@ -874,5 +874,6 @@
     "join": "Rejoindre t’ajoute aussitôt. Demander à entrer envoie une demande. Le bouton indique Demandé jusqu’à la réponse.",
     "ages": "Les groupes d’âge restent séparés : les moins de 16 ans voient seulement les espaces pour les moins de 16 ans. Les adultes en voient un seulement si la personne responsable l’a ouvert à tout le monde.",
     "classes": "Les espaces de classe ne s’affichent jamais ici. Les élèves et la personne qui enseigne les trouvent dans Mes espaces."
-  }
+  },
+  "cardLine": "Un petit forum pour un club ou quelques amis."
 }

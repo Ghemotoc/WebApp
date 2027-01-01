@@ -874,5 +874,6 @@
     "join": "Entrar adiciona você na hora. Pedir para entrar envia um pedido; o botão mostra Pedido enviado até haver resposta.",
     "ages": "As faixas etárias ficam separadas: quem tem menos de 16 anos vê só espaços para menos de 16 anos; adultos só veem um desses se o responsável o abriu a todos.",
     "classes": "Os espaços de turma nunca aparecem aqui; estudantes e docentes os encontram em Seus espaços."
-  }
+  },
+  "cardLine": "Um fórum pequeno para um clube ou alguns amigos."
 }

@@ -910,6 +910,7 @@
     <string name="spaces__how__join">Join adds you at once. Ask to join sends a request; the button reads Asked until answered.</string>
     <string name="spaces__how__ages">Age groups stay apart: under-16s see only under-16 spaces; adults see one only if its owner opened it to everybody.</string>
     <string name="spaces__how__classes">Class spaces never show here; students and teachers find them under Joined.</string>
+    <string name="spaces__cardLine">A small forum for a club or a few friends.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">See %1$s space</item>

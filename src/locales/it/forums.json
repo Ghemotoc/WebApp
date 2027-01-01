@@ -22,10 +22,10 @@
   "postedBy": "di {{name}}",
   "neverClose": "Prima l’attività più recente. Le discussioni non si chiudono mai da sole: puoi rispondere anche a quelle vecchie.",
   "rules": {
-    "title": "Le regole del forum, in breve",
+    "title": "Regole del forum",
     "first": "Commenta il testo, non chi l’ha scritto.",
-    "second": "Non scrivere a chi ti ha chiesto di non farlo.",
-    "third": "Ogni post ha il pulsante Segnala. Una persona legge ogni segnalazione.",
+    "second": "No vuol dire no, anche nei messaggi.",
+    "third": "Vedi qualcosa che non va? Segnalalo.",
     "guidelines": "Leggi le regole della community"
   },
   "forum": {
@@ -53,7 +53,7 @@
     "sortLabel": "Ordina le discussioni",
     "sort": {
       "latest": "Attività recente",
-      "newest": "Più recenti",
+      "newest": "Discussioni più recenti",
       "replies": "Più risposte"
     },
     "shownOf_one": "{{shown, number}} discussione su {{count, number}}",
@@ -257,7 +257,7 @@
   },
   "newForYou": {
     "eyebrow": "dall’ultima visita",
-    "heading": "Novità per te",
+    "heading": "Novità dall’ultima visita",
     "note": "Ogni link si apre sul primo post non letto.",
     "count_one": "{{count}} nuovo",
     "count_few": "{{count}} nuovi",
@@ -500,5 +500,30 @@
     "tried_many": "{{count, number}} di persone ci hanno provato",
     "tried_other": "{{count, number}} persone ci hanno provato",
     "talk": "Parla dello spunto"
+  },
+  "together": {
+    "titleNone": "Inizia la prima conversazione",
+    "titleSome": "Inizia una conversazione",
+    "hello": {
+      "title": "Saluta",
+      "line": "Che cosa scrivi?",
+      "button": "Presentati"
+    },
+    "swap": {
+      "title": "Scambia un primo capitolo",
+      "line": "Leggi e fatti leggere.",
+      "button": "Proponi un capitolo"
+    },
+    "reading": {
+      "title": "Che cosa stai leggendo?",
+      "line": "Scrivi il titolo. Niente spoiler!",
+      "button": "Scrivi il titolo"
+    },
+    "noThreads": "Ancora nessuna conversazione.",
+    "forums": "Forum",
+    "counts_one": "{{threads}} discussione in {{forums}} forum",
+    "counts_few": "{{threads}} discussioni in {{forums}} forum",
+    "counts_other": "{{threads}} discussioni in {{forums}} forum",
+    "counts_many": "{{threads}} discussioni in {{forums}} forum"
   }
 }

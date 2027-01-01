@@ -5727,6 +5727,7 @@ export type Database = {
             description: string;
             handover_offered_at: string | null;
             handover_to_user_id: string | null;
+            icon: string;
             id: string;
             joining: Database['public']['Enums']['space_joining'];
             kind: Database['public']['Enums']['space_kind'];
@@ -6084,6 +6085,7 @@ export type Database = {
           accent: Database['public']['Enums']['forum_accent'];
           created_at: string;
           deleted_at: string | null;
+          icon: string;
           id: string;
           is_pinned: boolean;
           level: number;
@@ -6100,6 +6102,7 @@ export type Database = {
           accent?: Database['public']['Enums']['forum_accent'];
           created_at?: string;
           deleted_at?: string | null;
+          icon?: string;
           id?: string;
           is_pinned?: boolean;
           level?: number;
@@ -6115,6 +6118,7 @@ export type Database = {
           accent?: Database['public']['Enums']['forum_accent'];
           created_at?: string;
           deleted_at?: string | null;
+          icon?: string;
           id?: string;
           is_pinned?: boolean;
           level?: number;
@@ -10730,6 +10734,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -10786,6 +10791,7 @@ export type Database = {
           description: string;
           handover_offered_at?: string | null;
           handover_to_user_id?: string | null;
+          icon?: string;
           id?: string;
           joining?: Database['public']['Enums']['space_joining'];
           kind?: Database['public']['Enums']['space_kind'];
@@ -10815,6 +10821,7 @@ export type Database = {
           description?: string;
           handover_offered_at?: string | null;
           handover_to_user_id?: string | null;
+          icon?: string;
           id?: string;
           joining?: Database['public']['Enums']['space_joining'];
           kind?: Database['public']['Enums']['space_kind'];
@@ -15387,6 +15394,7 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: {
           accent: Database['public']['Enums']['forum_accent'];
+          icon: string;
           id: string;
           is_pinned: boolean;
           level: number;
@@ -15931,6 +15939,7 @@ export type Database = {
         Args: {
           accent: Database['public']['Enums']['forum_accent'];
           forum_id: string;
+          icon?: string;
           is_pinned: boolean;
           names: Json;
           parent_id: string;
@@ -17526,6 +17535,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -18105,6 +18115,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -18166,6 +18177,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -18204,6 +18216,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -18867,6 +18880,7 @@ export type Database = {
         Args: {
           banner?: Database['public']['Enums']['space_banner'];
           description: string;
+          icon?: string;
           joining?: Database['public']['Enums']['space_joining'];
           name: string;
           posting?: Database['public']['Enums']['space_posting'];
@@ -19670,6 +19684,7 @@ export type Database = {
           accent: Database['public']['Enums']['forum_accent'];
           description: string;
           has_unread: boolean;
+          icon: string;
           id: string;
           is_pinned: boolean;
           latest_activity_at: string;
@@ -19694,6 +19709,18 @@ export type Database = {
       forum_name_problems: { Args: { names: Json }; Returns: string[] };
       forum_new_for_you: { Args: { how_many?: number; language_code?: string }; Returns: Json };
       forum_new_thread_counts: { Args: Record<PropertyKey, never>; Returns: Json };
+      forum_newest_threads: {
+        Args: { how_many?: number; language_code: string };
+        Returns: {
+          created_at: string;
+          forum_name: string;
+          forum_slug: string;
+          reply_count: number;
+          thread_number: number;
+          title: string;
+          writer_name: string;
+        }[];
+      };
       forum_person_json: { Args: { person_id: string }; Returns: Json };
       forum_post_history: { Args: { post_id: string }; Returns: Json };
       forum_post_is_space_hidden: {
@@ -20084,6 +20111,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -20183,6 +20211,7 @@ export type Database = {
         Args: { person_id: string; target_case_id: string };
         Returns: boolean;
       };
+      is_forum_icon: { Args: { icon: string }; Returns: boolean };
       is_in_quiet_hours: { Args: { time_of_day: string }; Returns: boolean };
       is_interface_language: { Args: { code: string }; Returns: boolean };
       is_kept_story_row: {
@@ -22004,6 +22033,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -24271,6 +24301,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -24309,6 +24340,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -24514,6 +24546,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -24557,6 +24590,7 @@ export type Database = {
           description: string;
           handover_offered_at: string | null;
           handover_to_user_id: string | null;
+          icon: string;
           id: string;
           joining: Database['public']['Enums']['space_joining'];
           kind: Database['public']['Enums']['space_kind'];
@@ -25644,6 +25678,7 @@ export type Database = {
         Args: {
           banner?: Database['public']['Enums']['space_banner'];
           description: string;
+          icon?: string;
           joining?: Database['public']['Enums']['space_joining'];
           name: string;
           posting?: Database['public']['Enums']['space_posting'];

@@ -855,5 +855,6 @@
     "join": "Med Bli med er du inne med en gang. Med Be om å bli med sendes en forespørsel, og på knappen står det Venter på svar til noen har svart.",
     "ages": "Aldersgruppene holdes atskilt: De under 16 år ser bare rom for dem under 16. Voksne ser et slikt rom bare hvis eieren har åpnet det for alle.",
     "classes": "Klasserom vises aldri her. Elever og lærere finner dem under Du er med i."
-  }
+  },
+  "cardLine": "Et lite forum for en klubb eller noen venner."
 }

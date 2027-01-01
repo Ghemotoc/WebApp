@@ -19,10 +19,10 @@
   "postedBy": "de {{name}}",
   "neverClose": "Cea mai recentă activitate prima. Discuțiile nu se închid singure, deci răspunzi oricând și la cele vechi.",
   "rules": {
-    "title": "Regulile forumului, pe scurt",
+    "title": "Regulile forumului",
     "first": "Comentează textul, nu persoana care l-a scris.",
-    "second": "Nu scrie celor care au cerut să nu le scrii.",
-    "third": "Fiecare mesaj are Raportează. Un om citește fiecare raport.",
+    "second": "Nu înseamnă nu, și în mesaje.",
+    "third": "Vezi ceva în neregulă? Raportează.",
     "guidelines": "Citește regulile comunității"
   },
   "forum": {
@@ -49,7 +49,7 @@
     "sortLabel": "Ordinea firelor",
     "sort": {
       "latest": "Activitate recentă",
-      "newest": "Cele mai noi fire",
+      "newest": "Cele mai noi discuții",
       "replies": "Cele mai multe răspunsuri"
     },
     "shownOf_one": "{{shown, number}} din {{count, number}} fir",
@@ -247,7 +247,7 @@
   },
   "newForYou": {
     "eyebrow": "de la ultima vizită",
-    "heading": "Noutăți pentru tine",
+    "heading": "Nou de la ultima vizită",
     "note": "Fiecare link se deschide la prima postare necitită.",
     "count_one": "{{count}} nouă",
     "count_few": "{{count}} noi",
@@ -494,5 +494,29 @@
     "tried_few": "{{count, number}} scriitori au încercat-o",
     "tried_other": "{{count, number}} de scriitori au încercat-o",
     "talk": "Vorbește despre temă"
+  },
+  "together": {
+    "titleNone": "Începe prima conversație",
+    "titleSome": "Începe o conversație",
+    "hello": {
+      "title": "Salută",
+      "line": "Ce scrii?",
+      "button": "Prezintă-te"
+    },
+    "swap": {
+      "title": "Fă schimb de capitole",
+      "line": "Capitol pentru capitol.",
+      "button": "Propune un capitol"
+    },
+    "reading": {
+      "title": "Ce citești?",
+      "line": "Scrie titlul. Fără spoilere!",
+      "button": "Scrie titlul"
+    },
+    "noThreads": "Încă nu sunt conversații.",
+    "forums": "Forumuri",
+    "counts_one": "{{threads}} discuție în {{forums}} forumuri",
+    "counts_few": "{{threads}} discuții în {{forums}} forumuri",
+    "counts_other": "{{threads}} de discuții în {{forums}} forumuri"
   }
 }

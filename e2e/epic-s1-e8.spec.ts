@@ -6,7 +6,7 @@
  * the March test runs them (adults_only on, so an under-18 reads but can't post yet).
  * - Journey 1 (S1-E8-02 × S1-E8-03 × S1-E8-04, with the account gate): adult_writer starts a
  *   thread; teacher quotes it and replies; kid_14_ok reads both posts and the quote but is told
- *   their account can't post yet; teen_17 finds the thread under "New for you".
+ *   their account can't post yet; teen_17 finds the thread under "New since the last visit".
  * - Journey 2 (S1-E8-11 × S1-E8-02 × S1-E8-12, with notifications): the teacher's class has a
  *   thread; a student who joined with the code reads it and replies; kid_14_waiting, waiting for a
  *   parent, doesn't see it; adult_writer, not in the class, never finds the class; the teacher
@@ -122,7 +122,9 @@ test.describe('epic check: forums and spaces (S1-E8-QA)', () => {
   });
   test.afterAll(cleanUp);
 
-  test('journey 1: a thread, a quote, an under-16 who reads, New for you', async ({ browser }) => {
+  test('journey 1: a thread, a quote, an under-16 who reads, New since the last visit', async ({
+    browser,
+  }) => {
     const writer = await openAs(browser, 'adult_writer', '/forums/first-chapters/new');
     await writer.getByLabel('Title').fill(threadTitle);
     await writer
@@ -150,7 +152,7 @@ test.describe('epic check: forums and spaces (S1-E8-QA)', () => {
     await kid.context().close();
 
     const teen = await openAs(browser, 'teen_17', '/forums');
-    const newForYou = teen.getByRole('region', { name: 'New for you' });
+    const newForYou = teen.getByRole('region', { name: 'New since the last visit' });
     await expect(newForYou.getByRole('link', { name: new RegExp(threadTitle) })).toBeVisible();
     await teen.context().close();
   });
