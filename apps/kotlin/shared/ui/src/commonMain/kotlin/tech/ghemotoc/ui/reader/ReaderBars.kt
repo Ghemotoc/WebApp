@@ -68,6 +68,7 @@ class ReaderActions(
     val openText: () -> Unit,
     val openLanguages: () -> Unit,
     val openStory: () -> Unit,
+    val openBook: (slug: String, chapterCode: String?) -> Unit,
     val share: () -> Unit,
     val report: () -> Unit,
     val like: (Boolean) -> Unit,

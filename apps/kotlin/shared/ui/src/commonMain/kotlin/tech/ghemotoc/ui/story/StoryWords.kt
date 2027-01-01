@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.resources.library__shelves__saved
 import tech.ghemotoc.ui.resources.library__startReading
 import tech.ghemotoc.ui.resources.reading__storyPage__chapterNumber
 import tech.ghemotoc.ui.resources.reading__storyPage__draftChapter
+import tech.ghemotoc.ui.resources.reading__storyPage__inLibraries
 import tech.ghemotoc.ui.resources.reading__storyPage__namedChapter
 import tech.ghemotoc.ui.resources.reading__storyPage__newChapter
 import tech.ghemotoc.ui.resources.reading__storyPage__numberedChapter
@@ -146,6 +147,13 @@ internal fun chapterCountLine(story: StoryPageAnswer): String? {
 internal fun wordCountLine(story: StoryPageAnswer): String? {
     val words = story.totalWords?.takeIf { story.cookbook == null } ?: return null
     return pluralStringResource(Res.plurals.reading__storyPage__words, words, groupedNumber(words, interfaceLanguage()))
+}
+
+/** "In 21 libraries", or null while nobody has saved the story: readers never see a zero (S1-E20-02, S1-E16-72). */
+@Composable
+internal fun libraryCountLine(story: StoryPageAnswer): String? {
+    val count = story.stats?.libraries?.takeIf { it > 0 } ?: return null
+    return pluralStringResource(Res.plurals.reading__storyPage__inLibraries, count, groupedNumber(count, interfaceLanguage()))
 }
 
 /** "15. The lamp room", "Chapter 15", "Poem 3", "Prologue" or "Prologue: The gate". */

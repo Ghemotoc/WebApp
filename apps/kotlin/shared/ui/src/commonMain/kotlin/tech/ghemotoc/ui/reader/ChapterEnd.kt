@@ -3,7 +3,7 @@
  * or the ways in for visitors who see only the first part (APPS-HUB-3; in this look since
  * S1-E16-18f; boards B03, B05 and X07).
  * Who calls it: ReaderPage.
- * What it calls next: ReaderActions, CommentsChip, and ChapterPoints in a class.
+ * What it calls next: ReaderActions, NextBookButton, CommentsChip, and ChapterPoints in a class.
  */
 package tech.ghemotoc.ui.reader
 
@@ -57,7 +57,7 @@ internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) 
             TeaserEnd()
             return@Column
         }
-        WhatComesNext(chapter, actions)
+        WhatComesNext(chapter, content.nextBook, actions)
         val like = content.like
         ChipRow(from = Alignment.CenterHorizontally) {
             // Writers don't like their own chapters; the database refuses it too.
@@ -69,9 +69,9 @@ internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) 
     }
 }
 
-/** The next chapter, "The end", or word that no more is out yet, with one button. */
+/** The next chapter, "The end", or word that no more is out yet, with one button. A finished book offers the next one. */
 @Composable
-private fun WhatComesNext(chapter: ChapterAnswer, actions: ReaderActions) {
+private fun WhatComesNext(chapter: ChapterAnswer, nextBook: NextBook?, actions: ReaderActions) {
     val next = chapter.nextCode
     when {
         next != null -> {
@@ -85,7 +85,7 @@ private fun WhatComesNext(chapter: ChapterAnswer, actions: ReaderActions) {
                 style = GhemotocText.titleMessage,
                 color = GhemotocTokens.colors.heading,
             )
-            BackToStory(actions)
+            if (nextBook != null) NextBookButton(nextBook, actions.openBook) else BackToStory(actions)
         }
         else -> {
             QuietLine(stringResource(Res.string.reading__reader__latestChapter))
