@@ -13,10 +13,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,6 +26,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.OwnProfile
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.continuing.ContinueBox
@@ -102,7 +101,7 @@ private fun AccountRow(state: MenuFootState, onOpen: () -> Unit) {
     ) {
         val account = state.account
         if (state.isVisitor || account == null) {
-            Icon(GhemotocIcons.Profile, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = if (state.isProfileOpen) colors.accent else colors.heading)
+            AppIcon(GhemotocIcons.Profile, spokenName = null, tint = if (state.isProfileOpen) colors.accent else colors.heading)
         } else {
             PersonCircle(account.shownName, account.handle.orEmpty(), account.initialsColour, GhemotocSize.menuPortrait)
         }
@@ -150,7 +149,7 @@ private fun SmallRow(icon: ImageVector, words: String, onClick: () -> Unit, isRe
         Arrangement.spacedBy(GhemotocSpace.labelToField),
         Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, Modifier.size(GhemotocSize.iconSmall), tint = ink)
+        AppIcon(icon, spokenName = null, size = GhemotocSize.iconSmall, tint = ink)
         Text(words, style = GhemotocText.meta, color = ink)
     }
 }

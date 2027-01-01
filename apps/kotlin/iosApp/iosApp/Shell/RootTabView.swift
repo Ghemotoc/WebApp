@@ -31,6 +31,9 @@ struct RootTabView: View {
     /// What the menu knows; nil until the saved login is read.
     @State private var menu: MenuShown?
 
+    /// True while the words stand under an iPhone's tabs.
+    @State private var hasWords = false
+
     /// Where the member was when they opened Settings from the menu; nil at any other time.
     @State private var placeBeforeSettings: String?
 
@@ -53,7 +56,10 @@ struct RootTabView: View {
     var body: some View {
         appleFrame
             // Step 1: follow who is logged in, the Inbox's number and the shelves.
-            .task { MenuBridgeKt.watchMenu { menu = $0 } }
+            .task {
+                MenuBridgeKt.watchMenu { menu = $0 }
+                PhoneShellBridgeKt.watchTabWords { hasWords = $0.boolValue }
+            }
             // Step 2: the menu marks the open place and reads its numbers again.
             .onChange(of: openPlace, initial: true) { tellMenu() }
             // Step 3: Back from Settings leads to where the member was.
@@ -84,13 +90,13 @@ private extension RootTabView {
             Tab(value: destination.route) {
                 tabScreen(destination)
             } label: {
-                PhoneTabLabel(place: place(of: destination))
+                PhoneTabLabel(place: place(of: destination), hasWord: hasWords)
             }
             .accessibilityLabel(Text(LocalizedStringKey(place(of: destination).titleKey)))
         }
         // Apple's search role sets it apart from the four tabs as a button of its own (Robert, 1 Jan 2027).
         // The empty word is as in the other tabs; without it Apple writes "Search".
-        Tab(value: Place.search.route, role: .search) { searchScreen } label: { PhoneTabLabel(place: .search) }
+        Tab(value: Place.search.route, role: .search) { searchScreen } label: { PhoneTabLabel(place: .search, hasWord: hasWords) }
             .accessibilityLabel(Text(LocalizedStringKey(Place.search.titleKey)))
     }
 
@@ -99,7 +105,7 @@ private extension RootTabView {
     @TabContentBuilder<String> var padPlaces: some TabContent<String> {
         padTab(.home)
         // Without Apple's search role, so the icon stands in line with the others.
-        Tab(value: Place.search.route) { searchScreen } label: { PadPlaceLabel(place: .search) }
+        Tab(value: Place.search.route) { searchScreen } label: { PadPlaceLabel(place: .search, isOpen: openPlace == Place.search.route) }
         padTab(.library)
         padTab(.write)
         padTab(.profile)
@@ -112,7 +118,7 @@ private extension RootTabView {
                     Tab(value: page.route) {
                         menuPageScreen(page)
                     } label: {
-                        PadPlaceLabel(place: Place(menuPage: page))
+                        PadPlaceLabel(place: Place(menuPage: page), isOpen: openPlace == page.route)
                     }
                     .badge(page == .inbox ? menu?.inboxBadge.map { Text(verbatim: $0) } : nil)
                     .customizationID("ghemotoc.\(page.route)")
@@ -145,7 +151,7 @@ private extension RootTabView {
         Tab(value: destination.route) {
             tabScreen(destination)
         } label: {
-            PadPlaceLabel(place: place(of: destination))
+            PadPlaceLabel(place: place(of: destination), isOpen: openPlace == destination.route)
         }
     }
 
@@ -276,8 +282,10 @@ private extension RootTabView {
         if tapped == profile { tellMenu() }
     }
 
-    /// Settings isn't a place of the menu, so then no row is marked.
+    /// Tells the shared code which place is open. Settings isn't a place of the menu, so then no row is
+    /// marked.
     func tellMenu() {
+        PhoneShellBridgeKt.hideTabWords()
         MenuBridgeKt.menuPlaceOpened(isProfile: openPlace == profile && placeBeforeSettings == nil)
     }
 }

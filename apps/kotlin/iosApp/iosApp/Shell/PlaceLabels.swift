@@ -38,30 +38,36 @@ extension Place {
     }
 }
 
-/// A tab on an iPhone: the icon alone (Robert, 1 Jan 2027). The word is there but empty: in a trial on iOS
-/// 27.3 that was the only way in which a word can come and go later, and the icon stays centred. The name
+/// A tab on an iPhone: the icon alone, and its word after a pull past the page's end (Robert, 1 Jan 2027).
+/// At rest the word is empty, not missing: in a trial on iOS 27.3 only an empty word went away again, and
+/// the icon stays centred. The name
 /// that VoiceOver says stands on the tab itself (RootTabView), because Apple doesn't read it from here.
 struct PhoneTabLabel: View {
     let place: Place
 
+    /// True while the words show, after a pull past the page's end.
+    let hasWord: Bool
+
     var body: some View {
         Label {
-            Text(verbatim: "")
+            hasWord ? Text(LocalizedStringKey(place.titleKey)) : Text(verbatim: "")
         } icon: {
             AppIcon.image(place.icon)
         }
     }
 }
 
-/// A place on an iPad: the icon and the name.
+/// A place on an iPad: the icon and the name. The open place has the filled form of the icon, where Apple
+/// has one.
 struct PadPlaceLabel: View {
     let place: Place
+    let isOpen: Bool
 
     var body: some View {
         Label {
             Text(LocalizedStringKey(place.titleKey))
         } icon: {
-            AppIcon.image(place.icon)
+            AppIcon.image(place.icon).symbolVariant(isOpen ? .fill : .none)
         }
     }
 }
