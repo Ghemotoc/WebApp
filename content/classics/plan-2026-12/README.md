@@ -132,3 +132,12 @@ file's line was full, that is where the next word would not have fitted within t
 block; verse, signatures, title lines and tables keep their breaks. The Secret Doctrine: 1,227 line ends joined in
 716 paragraphs, 644 kept. Comic Tragedies: 31 joined in 10 paragraphs, 171 kept (title lines, stage directions,
 verse). Only spaces change: the builder checks the words are the same.
+
+## decbatchblurbstwo (built 1 Jan 2027, not loaded)
+
+The Secret Doctrine, details only, no chapter touched. The live blurb called it "the second volume", but the row
+holds Volumes I to III of the Third and Revised Edition (Vol. I 1893, catalogue 54824; Vol. II 1893, 54488;
+Vol. III 1897, 56880); the source line named Volume II only. The blurb's first sentence now reads "Helena
+Blavatsky's The Secret Doctrine in its first three volumes: Cosmogenesis, Anthropogenesis and the third volume
+published after her death."; the source line names the three volumes and links Volume I. Built by
+scripts/classics/dec-load/build_decbatchblurbstwo.py; 1 row, 1 call; sha256 98bd5971abf28d264497228e1ed8fe13886872d1af05e851c8f66ed4b6ec5c53.
