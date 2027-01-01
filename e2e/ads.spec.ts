@@ -9,8 +9,8 @@
  * - a signed-in reader sees one of our own ads, with no label above its heading (S1-E20-21), on the story page and two
  *   wide banners on Read (board A04), and "Why this ad?" opens by keyboard and says nothing about the reader was used;
  * - a story shared only with a class shows no ad at all (Q70);
- * - every other public page has its slots at 1440 px: Search (wide and portrait), Forums (wide
- *   and side box), a public space, a writer profile, the teaser, the classics list (wide) and a
+ * - every other public page has its slots at 1440 px: Search (wide and portrait), Together (the
+ *   side box, and a wide banner too once a forum is busy, S1-E20-03), a public space, a writer profile, the teaser, the classics list (wide) and a
  *   See all list (wide), never more than two kinds on one page (SPONSORS-a2);
  * - the Writers' hub shows its side box from 1200 px and a wide banner below 1200 px (board A03);
  * - where a See all list's banner sits among the stories is proven in list-banner.spec.ts;
@@ -49,6 +49,26 @@ const setUpSql = `
     1, 'Unu', 'x', 1, 'published', 'Unu', 'Text.', 800, now());
   update public.stories set first_published_at = now() where slug = 'statia-meteo-seed01';`;
 
+/** The start of every title that fillAForum() writes, so that they can be found again. */
+const busyThreadTitle = 'Busy forum e2e ads';
+
+/** Removes the threads of fillAForum(). Their posts go with them. */
+function emptyTheForum(): void {
+  runSql(`delete from public.forum_threads where title like '${busyThreadTitle}%';`);
+}
+
+/** Gives one forum the five threads from which Together counts as busy (S1-E20-03). */
+function fillAForum(): void {
+  runSql(`with threads as (
+      insert into public.forum_threads (user_id, forum_id, title, last_post_number)
+      select profiles.id, forums.id, '${busyThreadTitle} ' || number, 1
+      from public.forums, public.profiles, generate_series(1, 5) as number
+      where forums.slug = 'first-chapters' and profiles.handle = 'teacher'
+      returning id, user_id)
+    insert into public.forum_posts (user_id, thread_id, post_number, body)
+    select user_id, id, 1, 'Hello.' from threads;`);
+}
+
 /** Opens an address in English, signed out. */
 async function openInEnglish(page: Page, address: string): Promise<void> {
   await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
@@ -80,6 +100,7 @@ test.describe('Ad slots', () => {
   });
   test.afterAll(() => {
     removeEnoughStories();
+    emptyTheForum();
     runSql(cleanUpSql);
     putLanguageBack();
   });
@@ -159,7 +180,9 @@ test.describe('Ad slots', () => {
     // Search shows no banner between results, only its one side box (user story 1.8; Robert,
     // 20 Nov 2026, 17:43).
     ['/search?q=meteo', ['portrait']],
-    ['/forums', ['wide', 'side_box']],
+    // While the forums are young, Together has its side box only (S1-E20-03); the busy page has a
+    // test of its own below.
+    ['/forums', ['side_box']],
     ['/spaces/fantasy-writers-circle', ['wide']],
     ['/u/adult_writer', ['wide']],
     ['/s/statia-meteo-seed01/adse2e01', ['wide']],
@@ -185,6 +208,21 @@ test.describe('Ad slots', () => {
       expect(new Set(kinds).size).toBeLessThanOrEqual(2);
     });
   }
+
+  test('Together shows its wide banner once a forum has five threads', async ({ page }) => {
+    // Young: three ways to start and short forum rows, with no banner between them.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await signInReader(page);
+    await openInEnglish(page, '/forums');
+    await expect(page.locator('[data-ad="side_box"]')).toBeVisible();
+    await expect(page.locator('[data-ad="wide"]')).toHaveCount(0);
+    // Busy: the forums with their counts, and the banner after the first group.
+    fillAForum();
+    await page.reload();
+    await expect(page.locator('[data-ad="wide"]')).toBeVisible();
+    await expect(page.locator('[data-ad="side_box"]')).toBeVisible();
+    emptyTheForum();
+  });
 
   for (const view of everyView([storyAddress])) {
     test(`the story page with its ad passes axe at ${view.width} px, ${view.theme}, ${view.language}`, async ({
