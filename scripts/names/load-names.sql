@@ -3,11 +3,11 @@
 -- Who runs it: the workflow "Load names" (.github/workflows/load-names.yml), from the repository's
 -- root, after scripts/names/check-names.py found no problem; or a person, on a local database:
 --   psql "$DATABASE" -v ON_ERROR_STOP=1 --file scripts/names/load-names.sql
--- What it reads: the seven files in content/names/. A name is always text here, never a part of a
+-- What it reads: the eight files in content/names/. A name is always text here, never a part of a
 -- command: psql copies the files into temporary tables first (Quinn, 31 Dec 2026).
 -- What it writes: new names, new languages, and changed words, marks and meanings. Running it twice
--- changes nothing. A language that wrong-languages.csv names leaves its name. It never takes a name
--- out: that is a separate step with its own yes.
+-- changes nothing. A language that wrong-languages.csv names leaves its name. A last name in
+-- removed-last-names.csv leaves the database (S1-E3-40); no other name is ever taken out.
 -- What can go wrong: any error undoes the whole run, because it is one transaction.
 -- What it calls: refresh_character_names(), which puts every list in order.
 
@@ -23,8 +23,10 @@ create temporary table loaded_languages (language jsonb) on commit drop;
 create temporary table loaded_words (texts jsonb) on commit drop;
 create temporary table loaded_meanings (name text, meaning text, is_uncertain text, source text) on commit drop;
 create temporary table loaded_wrong (name text, label text) on commit drop;
+create temporary table loaded_removed (name text) on commit drop;
 create temporary table loaded_search (meaning text, language text, words text) on commit drop;
 \copy loaded_search from 'content/names/search-words.csv' with (format csv, header true)
+\copy loaded_removed from 'content/names/removed-last-names.csv' with (format csv, header true)
 \copy loaded_wrong from 'content/names/wrong-languages.csv' with (format csv, header true)
 \copy loaded_names (name, languages, never_random) from 'content/names/first-names.csv' with (format csv, header true)
 -- The rows of the next file are last names (S1-E3-34). The two kinds never stand in one row.
@@ -59,6 +61,12 @@ insert into public.character_names as known (kind, name, never_random)
 select kind, name, coalesce(never_random, '') = 'yes' from loaded_names
 on conflict (kind, name) do update set never_random = excluded.never_random
   where known.never_random is distinct from excluded.never_random;
+
+-- A last name on the list of removed names goes, in capitals or small letters (S1-E3-40). Its languages
+-- and meanings go with it, and step 6 writes the pages without it. First names always stay.
+delete from public.character_names as known
+using loaded_removed as gone
+where known.kind = 'last' and lower(known.name) = lower(gone.name);
 
 -- Step 4: the languages of each name. A language without a row of words is too small for a page, so
 -- its names come up by chance only. A name without any language goes to "not-known".

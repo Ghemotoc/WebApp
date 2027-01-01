@@ -84,6 +84,18 @@ def check_first_names(rows, problems):
             problems.append(f"first-names.csv, line {number}: {name} is no first name.")
 
 
+def check_removed(removed, problems):
+    """Check the list of removed names: one name a line, so that the loader finds each of them (S1-E3-40)."""
+    seen = set()
+    for number, row in enumerate(removed, 2):
+        name = row["name"] or ""
+        if not name or name != name.strip() or len(name) > LONGEST_NAME or None in row:
+            problems.append(f"removed-last-names.csv, line {number}: write one name, without a space around it.")
+        if name.casefold() in seen:
+            problems.append(f"removed-last-names.csv, line {number}: {name} is in the list twice.")
+        seen.add(name.casefold())
+
+
 def check_last_names(rows, removed, problems):
     """Check that a last name that was taken out didn't come back, in capitals or small letters."""
     gone = {row["name"].casefold() for row in removed}
@@ -169,6 +181,7 @@ def main():
     last_rows = read_table(folder, "last-names.csv", NAME_COLUMNS, problems)
     last_names = check_names("last-names.csv", last_rows, fewest_last, problems)
     removed = read_table(folder, "removed-last-names.csv", ["name"], problems)
+    check_removed(removed, problems)
     check_last_names(last_rows, removed, problems)
     wrong = read_table(folder, "wrong-languages.csv", ["name", "language"], problems)
     check_wrong_languages(rows, wrong, problems)

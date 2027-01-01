@@ -28,7 +28,7 @@
 
 ## The names themselves
 
-They come from `content/names/`, not from a migration. The workflow "Load names" checks the files and loads them. Running it twice changes nothing, and it never takes a name out. How to add names or meanings: `content/names/README.md`. Before the first load every address here says "This page isn't here".
+They come from `content/names/`, not from a migration. The workflow "Load names" checks the files and loads them. Running it twice changes nothing, and it takes out only the last names in `removed-last-names.csv` (S1-E3-40). How to add names or meanings: `content/names/README.md`. Before the first load every address here says "This page isn't here".
 
 ## First names and last names (S1-E3-34)
 
