@@ -6,6 +6,7 @@
  * What it proves:
  * - every button and link goes where it says, and Write and the Help page on who can read a story
  *   link to the page;
+ * - the Write menu, the footer and the Writers' hub lead to it;
  * - on a phone the cards and the facts fold into rows, the first one open, and open by keyboard;
  * - the card with a writer's choice is one picture for a screen reader, with nothing to press;
  * - the first HTML holds the title, the description and every text in the address's language;
@@ -19,6 +20,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { expectLookRules } from './support/lookCheck';
 import { expectNoDoodles } from './support/noDoodles';
 import { expectNoOverlaps } from './support/noOverlap';
+import { signInPersona, useSessionInBrowser } from './support/personas';
 import { expect, test } from './support/test';
 
 const address = '/c/where-to-post-your-writing';
@@ -31,6 +33,29 @@ test.describe('the page on where to post', () => {
       },
       [LANGUAGE_STORAGE_KEY] as const,
     );
+  });
+
+  test('the Write menu, the footer and the hub lead to the page', async ({ page, browser }) => {
+    // Step 1: a visitor's menu and footer.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/prompts');
+    const topBar = page.getByRole('banner');
+    await topBar.getByRole('button', { name: 'Write', exact: true }).click();
+    await topBar.getByRole('menuitem', { name: 'Where to post', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${address}$`));
+    const inFooter = page.getByRole('contentinfo').getByRole('link', { name: 'Where to post' });
+    await expect(inFooter).toHaveAttribute('href', address);
+    // Step 2: a member finds it under the calls for submissions on the hub.
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await useSessionInBrowser(context, (await signInPersona('adult_writer')).session);
+    const hub = await context.newPage();
+    await hub.goto('/hub');
+    // The persona's account is in Romanian, so its words are too.
+    await expect(hub.getByRole('main').getByRole('link', { name: 'Unde publici' })).toHaveAttribute(
+      'href',
+      address,
+    );
+    await context.close();
   });
 
   test('the buttons and links go where they say', async ({ page }) => {
