@@ -125,6 +125,15 @@ class SitePathTest {
     }
 
     @Test
+    fun `the library of prompts and the names for characters open on the website`() {
+        val pages = listOf(
+            "/prompts/fantasy", "/prompts/fantasy/the-quiet-dragon-2", "/character-names", "/character-names/swedish/a/2",
+            "/character-last-names/romanian", "/ro/prompts", "/ro/prompts/fantasy", "/sv/character-names",
+        )
+        for (page in pages) assertNull(routeForSitePath(page), page)
+    }
+
+    @Test
     fun `the writing guides open in the app, and an area's and an author's page on the website`() {
         assertEquals(AppRoute.Guides, routeForSitePath("/guides"))
         assertEquals(AppRoute.Guide("how-to-start-a-story"), routeForSitePath("/guides/start/how-to-start-a-story"))
