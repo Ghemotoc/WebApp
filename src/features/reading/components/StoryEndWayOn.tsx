@@ -3,7 +3,7 @@
  *
  * Two forms:
  *   - the story is in a series and a later book is out: "Start book 2", which opens its first
- *     chapter, and under the row one line with that book's title, its state and its place,
+ *     chapter, in a row of its own, and beside it that book's title, its state and its place,
  *     "The Salt Mine Choir  Ongoing · Book 2 of The Salt Mine";
  *   - otherwise: "More by inkwolf", the writer's other stories.
  * Until the series is known an unseen button keeps the place, so a reader never presses a button
@@ -27,20 +27,22 @@ import { useChapterEndAboutTranslation } from '../registerChapterEndAboutTransla
 /**
  * "Start book 2" and the line about that book.
  *
- * @returns the button, and the line on a row of its own
+ * @returns the row with the button and the line
  */
 function NextBook({ book, seriesName }: { book: StartableBook; seriesName: string }) {
   const { t } = useChapterEndAboutTranslation();
   const state = book.completionStatus === 'completed' ? 'status.completed' : 'status.ongoing';
   return (
-    <>
+    // A row of its own under Like and Chapter comments, so the button and its book read as one thing
+    // at every width (Sasha, DESIGN, 1 Jan 2027). The line goes under the button on a phone.
+    <div className="flex basis-full flex-wrap items-center gap-x-4 gap-y-3">
       <Link
         to={`/s/${book.slug}/${book.firstChapterCode}`}
-        className={buttonClassName({ variant: 'primary' })}
+        className={buttonClassName({ variant: 'primary' }, 'shrink-0')}
       >
         {t('nextBook.start', { number: book.bookNumber })}
       </Link>
-      <p className="m-0 flex basis-full flex-wrap items-baseline gap-x-3 type-meta text-ink-muted">
+      <p className="m-0 flex min-w-0 flex-1 basis-60 flex-wrap items-baseline gap-x-3 type-meta text-ink-muted">
         <Link
           to={`/s/${book.slug}`}
           className="font-story type-body font-semibold text-ink underline"
@@ -54,7 +56,7 @@ function NextBook({ book, seriesName }: { book: StartableBook; seriesName: strin
           {t('nextBook.place', { number: book.bookNumber, series: seriesName })}
         </span>
       </p>
-    </>
+    </div>
   );
 }
 

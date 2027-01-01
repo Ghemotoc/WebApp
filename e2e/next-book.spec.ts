@@ -14,7 +14,7 @@
  * SQL; deleted after, and the stories set back.
  */
 import AxeBuilder from '@axe-core/playwright';
-import type { Browser, Page } from '@playwright/test';
+import type { Browser, Locator, Page } from '@playwright/test';
 
 import { THEME_STORAGE_KEY } from '../src/lib/theme';
 
@@ -77,6 +77,11 @@ async function openAsReader(browser: Browser, address: string, theme = 'light'):
   return page;
 }
 
+/** Where a part stands on the page, in pixels. */
+function placeOf(part: Locator): Promise<DOMRect> {
+  return part.evaluate((element) => element.getBoundingClientRect());
+}
+
 test.describe('the end of a finished book in a series', () => {
   test.beforeEach(() => {
     cleanUp();
@@ -114,6 +119,31 @@ test.describe('the end of a finished book in a series', () => {
       page.locator('[data-chapter-end]').getByRole('link', { name: 'More by Lia Scrie' }),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: /^Start book/ })).toHaveCount(0);
+  });
+
+  test('the button and its book share a row of their own, one under the other on a phone', async ({
+    browser,
+  }) => {
+    const page = await openAsReader(browser, `/s/${firstBook.slug}/nextbk01`);
+    const start = page.getByRole('link', { name: 'Start book 2', exact: true });
+    const like = page.locator('[data-chapter-end]').getByRole('button').first();
+    const title = page.locator('[data-chapter-end]').locator(`a[href="/s/${secondBook.slug}"]`);
+    for (const { width, isBeside } of [
+      { width: 1440, isBeside: true },
+      { width: 390, isBeside: false },
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(start).toBeVisible();
+      const likeBox = await placeOf(like);
+      const startBox = await placeOf(start);
+      const titleBox = await placeOf(title);
+      // Under Like, at the same left edge.
+      expect(startBox.top).toBeGreaterThanOrEqual(likeBox.bottom);
+      expect(Math.abs(startBox.left - likeBox.left)).toBeLessThan(1);
+      // The title stands beside the button, or under it where there is no room.
+      if (isBeside) expect(titleBox.left).toBeGreaterThan(startBox.right);
+      else expect(titleBox.top).toBeGreaterThanOrEqual(startBox.bottom);
+    }
   });
 
   for (const theme of ['light', 'night']) {
