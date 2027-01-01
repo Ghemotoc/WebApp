@@ -219,7 +219,9 @@ problems, removed = [], []
 for (title, language), answer in zip(calls, lines):
     said = answer.split(": ", 1)[1] if ": " in answer else answer
     title = title or (answer.split(": ", 1)[0] if ": " in answer else "?")
-    if re.search(r"already right|already deleted|nothing to fix", said):
+    if re.search(r"skipped", said):   # the move guard or a chapter left out (Quinn, 1 Jan 2027)
+        problems.append(f"{title} ({language}): {said.strip()}")
+    elif re.search(r"already right|already deleted|nothing to fix", said):
         right += 1
     elif re.search(r"not found|nothing to|nothing filled|set nothing|NOT |no such|not loaded", said) or not said.strip():
         problems.append(f"{title} ({language}): {said.strip() or 'no answer'}")

@@ -6,7 +6,8 @@
 -- prints its error and the TEST line after it, which would say false, is never reached.
 --  1 a clean book whose text moves (3 chapters folded to 2) loads;
 --  2-5 a book with a like, a comment, a reading place or a comment on chosen words from the first moved chapter
---      on is skipped whole (3 chapters stay, texts unchanged), and the next book in the same run still loads;
+--      on is skipped whole (3 chapters stay, texts unchanged, the like and the rest still there), named by its
+--      title only, and the next book in the same run still loads;
 --  6 a like before "moves_from" doesn't stop the book;
 --  7 a chapter title of 190 signs is kept whole;
 --  8 a line-end patch joins the line, keeps no revision and writes its audit row;
@@ -81,11 +82,15 @@ insert into answers select 3, pg_temp.load_classic(pg_temp.book('Moveguard Test 
 insert into answers select 4, pg_temp.load_classic(pg_temp.book('Moveguard Test Place', (select bodies from b2), '{"moves_from": 2}'));
 insert into answers select 5, pg_temp.load_classic(pg_temp.book('Moveguard Test Quote', (select bodies from b2), '{"moves_from": 2}'));
 insert into answers select 55, pg_temp.load_classic(pg_temp.book('Moveguard Test Next', (select bodies from b2), '{"moves_from": 2}'));
-select 'TEST ' || answers.n || ' skipped and named: ' || (answer like '%: skipped, its text would move to other chapters (%')::text
+select 'TEST ' || answers.n || ' skipped and named: ' || (answer like '%: skipped by the move guard')::text
   || ', 3 chapters stay: ' || (pg_temp.live(b.n) = 3)::text || ', texts unchanged: ' || (pg_temp.texts(b.n) = b.t)::text
   from answers join before b on b.n = case answers.n when 2 then 'Moveguard Test Like' when 3 then 'Moveguard Test Comment'
     when 4 then 'Moveguard Test Place' when 5 then 'Moveguard Test Quote' end where answers.n between 2 and 5;
-select 'TEST 2-5 the counts name no member: ' || bool_and(answer !~ '[0-9a-f]{8}-[0-9a-f]{4}')::text from answers where n between 2 and 5;
+select 'TEST 2-5 the answer names no count and no kind: ' || bool_and(answer like 'Moveguard Test %: skipped by the move guard' and answer !~ '[0-9]')::text from answers where n between 2 and 5;
+select 'TEST 2-5 the members'' things stay: ' || ((select count(*) from public.chapter_likes l join public.chapters c on c.id = l.chapter_id
+  where c.story_id in (pg_temp.story('Moveguard Test Like'))) = 1 and (select count(*) from public.comments m join public.chapters c on c.id = m.chapter_id
+  where c.story_id in (pg_temp.story('Moveguard Test Comment'), pg_temp.story('Moveguard Test Quote'))) = 2
+  and (select count(*) from public.reading_positions where story_id = pg_temp.story('Moveguard Test Place')) = 1)::text;
 select 'TEST 2-5 the next book in the same run loads: ' || (pg_temp.live('Moveguard Test Next') = 2)::text;
 insert into answers select 6, pg_temp.load_classic(pg_temp.book('Moveguard Test Early', (select bodies from b2), '{"moves_from": 2}'));
 select 'TEST 6 a like before the moved chapters does not stop it: ' || (pg_temp.live('Moveguard Test Early') = 2)::text;
@@ -138,7 +143,32 @@ insert into public.comments (user_id, chapter_id, body, paragraph_key, paragraph
   from public.chapters where story_id = pg_temp.story('Moveguard Test Lines') and position = 2;
 insert into answers select 9, pg_temp.load_classic(pg_temp.line_patch('Moveguard Test Lines', 2, strpos('The road ran on past the mill  ', '  ') - 1));
 select 'TEST 9 a chapter with a comment on chosen words is skipped and named: '
-  || (answer like '%skipped, a comment on chosen words: 2%')::text from answers where n = 9;
+  || (answer like '%; chapter 2 skipped')::text from answers where n = 9;
+-- 9: the sign before and the next line (Quinn, 1 Jan 2027): refused after a hyphen, dash or soft hyphen, and
+-- before "1. a", "1\. Etimologia", "\- a", "***" and "---"; accepted before "and so" and "*word* then".
+create temp table starts (k int, before text, after text, refused boolean);
+insert into starts values (1, 'x', '1. a list line', true), (2, 'x', '1\. Etimologia of the word', true), (3, 'x', '\- a line', true),
+  (4, 'x', '***', true), (5, 'x', '---', true), (6, 'x', 'and so the road ran on', false), (7, 'x', '*word* then the road', false),
+  (8, '-', 'and so on', true), (9, U&'\2014', 'and so on', true), (10, U&'\00AD', 'and so on', true), (11, 'x', '| a table', true),
+  (12, 'x', '* * *', true), (13, 'x', '===' || E'\n' || 'and so', true), (14, 'x', '2) second', true);
+create temp table start_answers (k int, refused boolean);
+do $starts$
+declare one record;
+begin
+  for one in select * from starts order by k loop
+    update public.chapters set published_body = 'The road ran on past the mill an' || one.before || '  ' || E'\n' || one.after,
+      draft_body = 'The road ran on past the mill an' || one.before || '  ' || E'\n' || one.after
+      where story_id = pg_temp.story('Moveguard Test Lines') and position = 3;
+    begin
+      perform pg_temp.load_classic(pg_temp.line_patch('Moveguard Test Lines', 3, char_length('The road ran on past the mill an' || one.before)));
+      insert into start_answers values (one.k, false);
+    exception when others then
+      insert into start_answers values (one.k, true);
+    end;
+  end loop;
+end $starts$;
+select 'TEST 9 line start ' || s.k || ' (' || left(replace(s.after, E'\n', ' '), 14) || ', after "' || s.before || '"): '
+  || (a.refused = s.refused)::text from starts s join start_answers a using (k) order by s.k;
 update public.stories set language_code = 'zh' where id = pg_temp.story('Moveguard Test Chinese');
 savepoint s3;
 select pg_temp.load_classic(pg_temp.line_patch('Moveguard Test Chinese', 1, 10, 'zh'));
@@ -162,7 +192,7 @@ select 'TEST 11 a second run passes: ' || (answer not like '%skipped%')::text fr
 insert into public.chapter_likes (user_id, chapter_id)
   select (select id from reader), id from public.chapters where story_id = pg_temp.story('Moveguard Test Same Like') and position = 3;
 insert into answers select 112, pg_temp.load_classic(pg_temp.book('Moveguard Test Same Like', (select bodies from b3x), '{"moves_from": 2}'));
-select 'TEST 11 same count with a like is skipped: ' || (answer like '%: skipped, its text would move%')::text
+select 'TEST 11 same count with a like is skipped: ' || (answer like '%: skipped by the move guard')::text
   || ', text unchanged: ' || ((select published_body from public.chapters where story_id = pg_temp.story('Moveguard Test Same Like')
   and position = 3 and deleted_at is null) = (select bodies[3] from b3))::text from answers where n = 112;
 -- 12: part 1 (chapters 1 and 2) goes in, a like lands on chapter 3, part 2 (chapter 3) must stop the run

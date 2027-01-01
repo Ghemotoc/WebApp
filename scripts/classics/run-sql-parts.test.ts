@@ -30,6 +30,7 @@ writeFileSync(join(bin, 'psql'), `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "${log}"
 case "$*" in
   *pg_database_size*) echo 1000 ;;
+  *--file*) if [ -n "\${FAKE_ANSWER:-}" ]; then printf '%s\\n' "\${FAKE_ANSWER}"; fi ;;
   *vacuum*) if [ -n "\${FAKE_VACUUM_SKIPS:-}" ]; then echo 'WARNING:  skipping "chapters" --- only table or database owner can vacuum it' >&2; fi ;;
 esac
 exit 0
@@ -90,6 +91,14 @@ describe.skipIf(bashMajor < 4)('run-sql-parts', () => {
     const result = run(parts('lines', [lineRow]));
     expect(result.status).toBe(0);
     expect(result.psql.match(/vacuum \(truncate false\) public\.chapters/g)).toHaveLength(1);
+  });
+  it('lists a book the move guard skipped, or a chapter left out, as not found or unchanged', () => {
+    const guarded = run(parts('guarded', [plainRow]), { FAKE_ANSWER: 'Test: skipped by the move guard' });
+    expect(guarded.status).toBe(0);
+    expect(guarded.stdout).toMatch(/0 saved, 0 already right, 1 not found or unchanged/);
+    expect(guarded.stdout).toMatch(/not found or unchanged: Test \(en\): skipped by the move guard/);
+    const partly = run(parts('partly', [plainRow]), { FAKE_ANSWER: 'Test: patch already right; chapter 2 skipped' });
+    expect(partly.stdout).toMatch(/not found or unchanged: Test \(en\): patch already right; chapter 2 skipped/);
   });
   it('gives a part with revisions no vacuum', () => {
     const result = run(parts('plain', [plainRow]));

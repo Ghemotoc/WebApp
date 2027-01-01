@@ -81,3 +81,26 @@ describe('patch rows joining line ends without revision', () => {
     expect(build('lines-th', [{ ...lines, language: 'th' }])).not.toBe(0);
   });
 });
+
+describe('the line-end rule (dec-load/line_ends.py, the same as load-classic.sql Step 1b3)', () => {
+  const rule = join(process.cwd(), 'scripts/classics/dec-load');
+  function mayJoin(before: string, after: string): boolean {
+    const result = spawnSync('python3', ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); from line_ends import may_join; print(json.dumps(may_join(sys.argv[2], sys.argv[3])))', rule, before, after], { encoding: 'utf8' });
+    expect(result.status).toBe(0);
+    return JSON.parse(result.stdout) as boolean;
+  }
+  it('refuses a list, a numbered line, a backslash, a divider, a table and a heading at the start of the next line', () => {
+    for (const after of ['1. a', '1\\. Etimologia', '\\- a', '***', '---', '* * *', '- a', '+ a', '2) b', '# a', '> a', '![x](y)', '| a |', '===\nand so', ' a']) {
+      expect(mayJoin('x', after), after).toBe(false);
+    }
+  });
+  it('refuses a line end after a hyphen, a dash or a soft hyphen', () => {
+    for (const before of ['-', '\u2010', '\u2011', '\u2013', '\u2014', '\u00ad', ' ', '']) {
+      expect(mayJoin(before, 'and so'), JSON.stringify(before)).toBe(false);
+    }
+  });
+  it('accepts a line inside a sentence, also one that starts with emphasis', () => {
+    expect(mayJoin('x', 'and so')).toBe(true);
+    expect(mayJoin('x', '*word* then')).toBe(true);
+  });
+});

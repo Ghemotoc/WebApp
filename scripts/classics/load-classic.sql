@@ -304,10 +304,7 @@ declare
   move_live integer;
   move_first integer;
   move_check boolean;
-  move_likes integer;
-  move_comments integer;
-  move_places integer;
-  move_quotes integer;
+  move_found boolean;
   patch_line_ends boolean;
   patch_quotes_checked boolean;
   patch_skipped text;
@@ -387,7 +384,7 @@ begin
         execute 'select exists (select 1 from public.comments where comments.chapter_id = $1 and comments.quote_start_offset is not null)'
           into patch_after using saved_chapter.id;
         if patch_after = 'true' then
-          raise notice 'patch: % chapter % skipped, a comment points at chosen words', clean_title, patch_entry ->> 'position';
+          raise notice '%: chapter % skipped', clean_title, patch_entry ->> 'position';
           patch_skipped := patch_skipped || ' ' || (patch_entry ->> 'position');
           continue;
         end if;
@@ -410,12 +407,13 @@ begin
           raise exception 'patch refused: a change in chapter % of % is not a numbered line for a patch without revision', patch_entry ->> 'position', clean_title;
         end if;
         if patch_line_ends then
-          patch_after := substr(patched_body, (patch_change ->> 0)::integer + 4);
+          -- Only the next 40 signs are read (Quinn, 1 Jan 2027): the rule is the one in dec-load/line_ends.py.
+          patch_after := substr(patched_body, (patch_change ->> 0)::integer + 4, 40);
           if (patch_change ->> 1) is distinct from E'  \n' or (patch_change ->> 2) is distinct from ' '
               or (patch_change ->> 0)::integer < 1
-              or substr(patched_body, (patch_change ->> 0)::integer, 1) in (' ', E'\n', E'\t', '')
+              or substr(patched_body, (patch_change ->> 0)::integer, 1) in (' ', E'\n', E'\t', '', '-', U&'\2010', U&'\2011', U&'\2013', U&'\2014', U&'\00AD')
               or left(patch_after, 1) in (' ', E'\n', E'\t', '')
-              or patch_after ~ '^([-*+][ \t]|[0-9]+[.)][ \t]|#|>|!\[)' then
+              or patch_after ~ '^([-*+][ \t]|[0-9]+\\?[.)]|\\|#|>|!\[|\||([-*_=][ \t]*){3,}(\n|$))' then
             raise exception 'patch refused: a change in chapter % of % is not a line end inside a paragraph', patch_entry ->> 'position', clean_title;
           end if;
         end if;
@@ -432,7 +430,7 @@ begin
     end loop;
     if jsonb_array_length(patch_todo) = 0 then
       return clean_title || ': patch already right'
-        || case when patch_skipped <> '' then '; skipped, a comment on chosen words:' || patch_skipped else '' end;
+        || case when patch_skipped <> '' then '; chapter' || case when patch_skipped ~ ' .* ' then 's' else '' end || patch_skipped || ' skipped' else '' end;
     end if;
     for patch_entry in select * from jsonb_array_elements(patch_todo) loop
       select chapters.* into saved_chapter from public.chapters where chapters.id = (patch_entry ->> 'id')::uuid;
@@ -454,7 +452,7 @@ begin
       jsonb_build_object('chapters_patched', jsonb_array_length(patch_todo), 'revision_kept', not patch_no_revision,
         'chapters_skipped', nullif(btrim(patch_skipped), '')));
     return clean_title || ': patched (' || jsonb_array_length(patch_todo) || ' chapters)'
-      || case when patch_skipped <> '' then '; skipped, a comment on chosen words:' || patch_skipped else '' end;
+      || case when patch_skipped <> '' then '; chapter' || case when patch_skipped ~ ' .* ' then 's' else '' end || patch_skipped || ' skipped' else '' end;
   end if;
   -- Step 1b2: a work marked "republish" undoes exactly one withdraw (Step 1b above; coordinator,
   -- 1 Jan 2027). It carries only the fields that find the work and no text. It refuses, and stops the
@@ -743,8 +741,8 @@ begin
   -- chapter whose text changes; 1 when the row gives none), so a fold plus an insert that keeps the count is
   -- caught too. A row whose chapters in this part already match the live book, with the right count, passes
   -- (a second run). When any chapter from "moves_from" on has a like, a comment, a reading place or a comment
-  -- on chosen words, the book is skipped whole, before anything is changed, and named with the four counts
-  -- only; the next book of the part goes on.
+  -- on chosen words, the book is skipped whole, before anything is changed, and named by its title only; the
+  -- next book of the part goes on.
   -- Between two parts of one book a reader may like or open a later chapter. The later part is then skipped
   -- while an earlier one already went in, and the book is half moved. That must not pass quietly: when the
   -- chapter at "moves_from" already holds its new text ("moves_md5", from the builder) and this part starts
@@ -778,32 +776,29 @@ begin
     move_check := false;
   end if;
   if move_check then
-    select count(*) into move_likes from public.chapter_likes join public.chapters on chapters.id = chapter_likes.chapter_id
-    where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
-    select count(*) into move_places from public.reading_positions join public.chapters on chapters.id = reading_positions.chapter_id
-    where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
-    if exists (select 1 from pg_attribute where attrelid = 'public.comments'::regclass
-               and attname = 'quote_start_offset' and not attisdropped) then
-      execute 'select count(*) filter (where comments.quote_start_offset is null), count(*) filter (where comments.quote_start_offset is not null)
-               from public.comments join public.chapters on chapters.id = comments.chapter_id
-               where chapters.story_id = $1 and chapters.position >= $2 and chapters.deleted_at is null'
-        into move_comments, move_quotes using saved_story_id, move_from;
-    else
-      select count(*), 0 into move_comments, move_quotes from public.comments join public.chapters on chapters.id = comments.chapter_id
-      where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
-    end if;
-    if move_likes + move_comments + move_places + move_quotes > 0 then
+    -- Vera, 1 Jan 2027: the chapters that move are locked first, so no like, comment or reading place can
+    -- arrive between the check and the move (a new one waits until the part is done). The check gives only
+    -- yes or no, one exists over the four kinds; nothing found is printed, and a skipped book keeps
+    -- everything, a member's things included.
+    perform chapters.id from public.chapters
+    where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null
+    for update;
+    move_found := exists (select 1 from public.chapter_likes join public.chapters on chapters.id = chapter_likes.chapter_id
+        where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null)
+      or exists (select 1 from public.comments join public.chapters on chapters.id = comments.chapter_id
+        where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null)
+      or exists (select 1 from public.reading_positions join public.chapters on chapters.id = reading_positions.chapter_id
+        where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null);
+    -- A comment on chosen words is a row of public.comments too, so the second exists covers it.
+    if move_found then
       move_first := (select min((carried ->> 'position')::integer) from jsonb_array_elements(work -> 'chapters') as carried);
       if move_first > move_from and ((work ->> 'moves_md5') is null or exists (
            select 1 from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null
              and chapters.position = move_from and md5(chapters.draft_body) = work ->> 'moves_md5')) then
-        raise exception 'move guard: % is half moved: an earlier part went in, this part (from chapter %) is stopped (likes %, comments %, reading places %, comments on chosen words %). Repair the book now.',
-          clean_title, move_first, move_likes, move_comments, move_places, move_quotes;
+        raise exception '%: half moved, repair now', clean_title;
       end if;
-      raise notice 'move guard: % skipped (likes %, comments %, reading places %, comments on chosen words %)',
-        clean_title, move_likes, move_comments, move_places, move_quotes;
-      return clean_title || ': skipped, its text would move to other chapters (likes ' || move_likes || ', comments '
-        || move_comments || ', reading places ' || move_places || ', comments on chosen words ' || move_quotes || ')';
+      raise notice '%: skipped by the move guard', clean_title;
+      return clean_title || ': skipped by the move guard';
     end if;
   end if;
   details_category := public.classic_story_category(details);
