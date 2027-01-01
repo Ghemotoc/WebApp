@@ -77,6 +77,17 @@ class SitePathTest {
     }
 
     @Test
+    fun `a message from the team opens in the app`() {
+        val message = AppRoute.TeamMessage("note-9")
+        assertEquals(message, routeForSitePath("/inbox?note=note-9"))
+        assertEquals(message, routeForSitePath("/inbox?note=note-9&from=email"))
+        assertEquals(message, AppRoute.fromKey(message.key))
+        assertEquals(AppRoute.Inbox, routeForSitePath("/inbox"))
+        assertEquals(AppRoute.Inbox, routeForSitePath("/inbox?note="))
+        assertNull(routeForSitePath("/inbox/old"))
+    }
+
+    @Test
     fun `the Inbox's screens come back after the phone closed the app`() {
         for (route in listOf(AppRoute.Inbox, AppRoute.MessageRequests, AppRoute.Chat("inkwolf"))) {
             assertEquals(route, AppRoute.fromKey(route.key))

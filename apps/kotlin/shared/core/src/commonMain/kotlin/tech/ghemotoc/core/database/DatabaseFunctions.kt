@@ -955,6 +955,21 @@ object DeleteMyStoryRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function delete_my_team_message(). */
+object DeleteMyTeamMessageRpc {
+    /** The name to call it by. */
+    const val NAME = "delete_my_team_message"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_notification_id") val targetNotificationId: String,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
 /** The database function delete_reading_list(). */
 object DeleteReadingListRpc {
     /** The name to call it by. */
@@ -2272,6 +2287,21 @@ object MySupportTicketsRpc {
 
     /** Reads what it returns: List<Row>. */
     val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
+/** The database function my_team_message(). */
+object MyTeamMessageRpc {
+    /** The name to call it by. */
+    const val NAME = "my_team_message"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_notification_id") val targetNotificationId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function my_unread_notification_count(). */
