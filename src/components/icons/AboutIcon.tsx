@@ -19,10 +19,20 @@ import type { AboutLineIcon } from '@/features/landing-pages/lib/aboutLines';
 
 /**
  * The About page's icons: the ones staff name in a line, plus the page's own controls and the
- * icons of its live numbers (members, authors), which staff don't place.
+ * icons of its live numbers (members, authors), which staff don't place, and three of the icon
+ * cards' (S1-E20-22: an eye, a price tag, lines of text).
  */
 export type AboutIconName =
-  AboutLineIcon | 'pause' | 'play' | 'chevron' | 'link' | 'members' | 'feather';
+  | AboutLineIcon
+  | 'pause'
+  | 'play'
+  | 'chevron'
+  | 'link'
+  | 'members'
+  | 'feather'
+  | 'eye'
+  | 'tag'
+  | 'text_lines';
 
 /** The three sizes Robert allows (19 Dec 2026, 16:18 UTC). */
 export type AboutIconSize = 20 | 24 | 32;
@@ -216,6 +226,28 @@ const drawings: Record<AboutIconName, ReactNode> = {
       <path d="M16 3.128a4 4 0 0 1 0 7.744" />
       <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
       <circle cx="9" cy="7" r="4" />
+    </>
+  ),
+  // eye
+  eye: (
+    <>
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  // tag
+  tag: (
+    <>
+      <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+      <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+    </>
+  ),
+  // text-align-start
+  text_lines: (
+    <>
+      <path d="M21 5H3" />
+      <path d="M15 12H3" />
+      <path d="M17 19H3" />
     </>
   ),
   // feather

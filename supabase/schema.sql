@@ -44052,12 +44052,26 @@ begin
   -- S1-E11-92: a product page's hero ("tool") draws the page's own try box, which is read as text
   -- and has its own words, so there is no picture to describe.
   if showcase_kind not in ('', 'tool') then
-    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall', 'who_can_read') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
     foreach language_code in array array['ro', 'en'] loop
       if btrim(coalesce(block #>> array[language_code, 'showcase_alt'], '')) = '' then
         problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
+      end if;
+    end loop;
+  end if;
+  -- S1-E20-22: the card with a writer's choice has its own words: a title, one to three choices, one
+  -- a line, and what the first one means.
+  if showcase_kind = 'who_can_read' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'showcase_lines', 1, 3,
+      '^[^|]*[^| ][^|]*$');
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_title'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_title:empty');
+      end if;
+      if btrim(coalesce(block #>> array[language_code, 'showcase_text'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_text:empty');
       end if;
     end loop;
   end if;
@@ -44087,7 +44101,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92, S1-E20-22).';
 
 
 
@@ -44571,6 +44585,27 @@ ALTER FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "u
 
 
 COMMENT ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) IS 'Internal: the next house ad for one of our landing pages not yet on the page (S1-E12-04, S1-E12-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case when block ->> 'kind' = 'icon_cards' then
+    public.landing_about_lines_problems(block, block_path, 'icon_lines', 2, 4,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(key|eye|chat|tag|text_lines|members) *'
+      || '(\| *(lilac|sky|yellow|pink|green)? *'
+      || '(\| *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *'
+      || '(; *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *)*)?)?$')
+  else '{}'::text[] end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards (S1-E20-22).';
 
 
 
@@ -45519,7 +45554,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     -- S1-E11-98: a space to name and color.
     ('try_space', 'heading', 60, true), ('try_space', 'owner_name', 40, true),
     ('try_space', 'body', 300, true), ('try_space', 'thread_lines', 600, true),
-    ('try_space', 'space_rules', 400, true);
+    ('try_space', 'space_rules', 400, true),
+    -- S1-E20-22: two to four cards with an icon.
+    ('icon_cards', 'heading', 80, true), ('icon_cards', 'body', 200, false),
+    ('icon_cards', 'icon_lines', 2000, true);
 $$;
 
 
@@ -45547,9 +45585,9 @@ begin
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline|link|search|series|tags|clock|lock|flag) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
-  -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
+  -- Step 1b (S1-E11-100; up to four since S1-E20-22): the links to other pages, all our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
-    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 3,
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 4,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)? *$');
   end if;
   -- Step 1c (S1-E11-93): the Story Atlas's sample story.
@@ -45604,6 +45642,8 @@ begin
   end if;
   -- Step 1i (S1-E11-98): the threads and the rules of a space.
   problems := problems || public.landing_space_problems(block, block_path);
+  -- Step 1j (S1-E20-22): the cards with an icon.
+  problems := problems || public.landing_icon_card_problems(block, block_path);
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
     problems := problems || (block_path || '.tint:unknown');
@@ -108195,6 +108235,10 @@ REVOKE ALL ON FUNCTION "public"."landing_featured_problems"("block" "jsonb", "bl
 
 
 REVOKE ALL ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 
