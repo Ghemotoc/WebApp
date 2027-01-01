@@ -69,6 +69,13 @@ and TAGS2.
   0d94bcd0f), byte for byte, without the whole rows of Equiano and A Modern Mephistopheles (they go with the
   headings), plus the Little Saint Elizabeth title row held back from decbatchrepairs (twin check dc345d1d4).
 
+## decbatchheadingsb: the four checked heading books
+
+- `works-decbatchheadingsb` is what loads of the headings: the rows of Considerations on Representative
+  Government, The Wars of the Jews, Equiano and A Modern Mephistopheles from works-decbatchheadings (commit
+  22518164f), byte for byte. King Arthur (its Prologue is missing) and A Record of Buddhistic Kingdoms (half of
+  Legge's notes are missing) wait for a later file.
+
 ## decbatchbooks: the first Nina and George books
 
 - `works-decbatchbooks` holds the Nina and George list's books that are free in every country on 1 Jan 2027, and
@@ -82,6 +89,8 @@ and TAGS2.
 ## Packs that must not load
 
 - `works-decbatchrepairsb`: replaced by works-decbatchrepairsc.
+
+- `works-decbatchheadings`: replaced by works-decbatchheadingsb.
 
 - `works-decrecutlettersc`: built from rows without the loaded patches, so it would undo them. Its books are in
   `works-decbatchrepairs`, built from the live state (1 Jan 2027).
