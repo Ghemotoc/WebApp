@@ -77,6 +77,9 @@ struct RootTabView: View {
                 .tabViewSidebarBottomBar { foot }
         } else {
             TabView(selection: selection) { phonePlaces }
+                // On iOS 27 Apple sets Search apart only when its tab also starts the search (tried on iOS
+                // 27.3: without this line it stands in the bar with the others).
+                .tabViewSearchActivation(.searchTabSelection)
         }
     }
 }
