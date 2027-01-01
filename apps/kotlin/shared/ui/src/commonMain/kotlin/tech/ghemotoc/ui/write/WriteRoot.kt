@@ -141,20 +141,20 @@ private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>
             if (problem != null && problem != DataProblem.SignedOut && kept.isNotEmpty()) {
                 KeptTextsPage(kept, problem, model.loader::tryAgain)
             } else {
-                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { JoinOrLogIn() }) { ReadyPage(it) }
+                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { JoinOrLogIn() }) { ReadyPage(it, model.loader::reloadAfterChange) }
             }
         }
     }
 }
 
-/** What fits the member: a first story, or the list. */
+/** What fits the member: a first story, or the list. @param onSolved writing is on again. */
 @Composable
-private fun ReadyPage(content: WriteContent) {
+private fun ReadyPage(content: WriteContent, onSolved: () -> Unit) {
     when {
         content.stories.isEmpty() -> StartPage(foot = { Column { PromptsAndGuides() } }) {
-            if (content.off != null) WritingOffMessage(content.off) else NoStoriesYet()
+            if (content.off != null) WritingOffMessage(content.off, onSolved = onSolved) else NoStoriesYet()
         }
-        else -> StoriesPage(content)
+        else -> StoriesPage(content, onSolved)
     }
 }
 
@@ -174,21 +174,21 @@ private fun NoStoriesYet() {
 
 /** The member's stories, one column on every device. */
 @Composable
-private fun StoriesPage(content: WriteContent) {
+private fun StoriesPage(content: WriteContent, onSolved: () -> Unit) {
     val navigator = LocalAppNavigator.current
     PageList {
-        topOfPage(content)
+        topOfPage(content, onSolved)
         storyRows(content) { navigator.open(AppRoute.StoryChapters(it)) }
         item(key = "links") { PageSection(top = GhemotocSpace.section) { WriterLinks() } }
     }
 }
 
 /** Why writing is off, or the draft to go on with; nothing when neither is so. */
-private fun LazyListScope.topOfPage(content: WriteContent) {
+private fun LazyListScope.topOfPage(content: WriteContent, onSolved: () -> Unit) {
     val draft = content.lastDraft
     if (content.off != null) {
         item(key = "off") {
-            PageSection(top = GhemotocSpace.huge) { WritingOffMessage(content.off, Modifier.padding(bottom = GhemotocSpace.small)) }
+            PageSection(top = GhemotocSpace.huge) { WritingOffMessage(content.off, Modifier.padding(bottom = GhemotocSpace.small), onSolved) }
         }
     } else if (draft != null) {
         item(key = "draft") { PageSection { LastDraftCard(draft.first, draft.second) } }

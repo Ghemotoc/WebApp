@@ -12,6 +12,7 @@ package tech.ghemotoc.ui.account
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +32,10 @@ import tech.ghemotoc.ui.resources.accountDeletion__closing__kept
 /** Draws [content], or the closing page. @param modifier size and padding from the frame. */
 @Composable
 internal fun AccountClosingGate(modifier: Modifier, content: @Composable () -> Unit) {
-    val keeper = LocalGhemotocBackend.current.accountDeletion
+    val backend = LocalGhemotocBackend.current
+    val keeper = backend.accountDeletion
+    // The gate is around every screen, so the account learns the phone's clock here (S1-E16-37).
+    LaunchedEffect(backend) { backend.timeZone.start() }
     val closing by keeper.closing.collectAsStateWithLifecycle()
     when (val now = closing) {
         AccountClosing.No -> content()

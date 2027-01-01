@@ -1568,16 +1568,14 @@ CREATE OR REPLACE FUNCTION "public"."about_page_numbers"() RETURNS "jsonb"
     'classic_authors', kept.classic_authors,
     'classic_works', kept.classic_works)
   from public.about_page_numbers_kept as kept
-  where kept.counted_at > now() - interval '1 day'
-    and least(kept.members, kept.member_works, kept.languages,
-              kept.classic_authors, kept.classic_works) > 0;
+  where kept.counted_at > now() - interval '1 day';
 $$;
 
 
 ALTER FUNCTION "public"."about_page_numbers"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; null when there is nothing right to show (S1-E5-15).';
+COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; a 0 is passed on and the page leaves its card out; null when the count is missing or older than a day (S1-E5-15, S1-E5-47).';
 
 
 

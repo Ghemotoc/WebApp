@@ -39,6 +39,9 @@ installGlobalErrorHandlers();
 // before the Supabase client is made, so the client's calls pass through it.
 installCallRecorder();
 
+/** The address the visit opened on, with its query, which may name a language (S1-E18-44). */
+const openedAddress = `${window.location.pathname}${window.location.search}`;
+
 /**
  * Starts the translations and draws the app in one language.
  *
@@ -48,7 +51,7 @@ function startApp(startingLanguage: SupportedLanguage): void {
   // Step 3a: the translations, with <html lang> kept in step. A signed-in account's language is
   // applied a moment later by useAccountLanguage in AppLayout, unless the address named a language
   // ("/sv"): that one stays for this visit (S1-E18-25).
-  startVisitLanguage(window.location.pathname, startingLanguage);
+  startVisitLanguage(openedAddress, startingLanguage);
   // Then the page's address in that language, before the router reads it: a German visitor opening
   // "/" starts at "/de", so the English words never show first (S1-E18-27).
   const startingPath = startingPathOf(
@@ -97,11 +100,7 @@ async function loadAndStart(language: SupportedLanguage): Promise<void> {
 // (SPEED-3), and /start-files.js asked for it while this file was still on its way (SPEED-2), so the
 // first screen hardly waits and is never half one language. No top-level await here: it held up the
 // whole first screen (e2e/reader-performance.spec.ts, 21 Nov 2026).
-const firstLanguage = startingLanguageOf(
-  window.location.pathname,
-  navigator.languages,
-  startOpenLanguages(),
-);
+const firstLanguage = startingLanguageOf(openedAddress, navigator.languages, startOpenLanguages());
 loadAndStart(firstLanguage)
   .catch((error: unknown) => {
     // Another language is better than no page at all; the language menu can try again. English is

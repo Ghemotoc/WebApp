@@ -93,6 +93,17 @@ describe('the language the app starts in (LANG-3)', () => {
     expect(readDeviceLanguage()).toBe('en');
   });
 
+  it('opens a page with one address in the language the server kept in its query (S1-E18-44)', () => {
+    saveDeviceLanguage('en');
+    expect(startingLanguageOf('/class?lang=ro&open-in=ro', ['en-GB'])).toBe('ro');
+    expect(startingLanguageOf('/class?open-in=sv', ['en-GB'], ['en', 'ro', 'sv'])).toBe('sv');
+    // A closed or unknown language gives way, and a shared link words its preview only.
+    expect(startingLanguageOf('/class?open-in=sv', ['ro-RO'], ['en', 'ro'])).toBe('en');
+    expect(startingLanguageOf('/class?open-in=xx', ['ro-RO'])).toBe('en');
+    expect(startingLanguageOf('/class?lang=ro', ['ro-RO'])).toBe('en');
+    expect(readDeviceLanguage()).toBe('en');
+  });
+
   it('ignores a language in the address that staff have not opened', () => {
     expect(startingLanguageOf('/sv', ['ro-RO'], ['en', 'ro'])).toBe('ro');
     saveDeviceLanguage('en');

@@ -42,6 +42,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
   'authorPages',
   'canva',
+  // The relationship map's own words on the website; the apps draw their map another way (S1-E17-39).
+  'castMap',
   'design',
   'email',
   'footerPages',

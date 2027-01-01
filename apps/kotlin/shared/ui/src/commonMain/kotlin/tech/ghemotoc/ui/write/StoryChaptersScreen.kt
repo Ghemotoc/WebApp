@@ -132,7 +132,11 @@ private fun ChaptersPage(story: MyStory, off: WritingOff?, model: WriteViewModel
     val chapters = rememberChapterList(story, model, canWrite = off == null)
     PageList {
         if (off != null) {
-            item(key = "off") { PageSection(top = GhemotocSpace.huge) { WritingOffMessage(off, Modifier.padding(bottom = GhemotocSpace.small)) } }
+            item(key = "off") { 
+                PageSection(top = GhemotocSpace.huge) {
+                    WritingOffMessage(off, Modifier.padding(bottom = GhemotocSpace.small), model.loader::reloadAfterChange)
+                }
+            }
         }
         chaptersOf(chapters)
     }

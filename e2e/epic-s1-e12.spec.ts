@@ -15,14 +15,16 @@
  *   Romanian (each story's own spec covers its other screens and views).
  * The database half is supabase/tests/database/277-epic-s1-e12.test.sql.
  * Test data: the sponsor "E2E Epic" with one approved banner, one published chapter of the seed
- * story, the network switched on with a test account; all put back afterwards. Requests to Google
- * are answered by a stub, so the real script is never fetched.
+ * story, the network switched on with a test account, our own campaign pages at rest (they come
+ * before the network); all put back afterwards. Requests to Google are answered by a stub, so the
+ * real script is never fetched.
  */
 import { type Browser, type Page, type Request } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { checkScreen, LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
 import { runSql } from './support/database';
+import { reopenOwnAdPagesSql, restOwnAdPagesSql } from './support/ownAdPages';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 import { openStorySettingsFromWriting } from './support/writingRows';
 
@@ -33,7 +35,7 @@ const sponsorName = 'E2E Epic';
 const storySlug = 'statia-meteo-seed01';
 
 /** Removes everything this spec made and puts the network, the story and the languages back. */
-const cleanUpSql = `
+const cleanUpSql = `${reopenOwnAdPagesSql}
   delete from public.ad_bookings where campaign_id in (select sponsor_campaigns.id from public.sponsor_campaigns
     join public.sponsors on sponsors.id = sponsor_campaigns.sponsor_id where sponsors.name = '${sponsorName}');
   delete from public.sponsor_campaigns where sponsor_id in (select id from public.sponsors where name = '${sponsorName}');
@@ -44,8 +46,11 @@ const cleanUpSql = `
   update public.settings set value = '""'::jsonb where key in ('ad_network_publisher_id', 'ad_network_slot_id');
   update public.profiles set locale = 'ro' where handle in ('admin', 'adult_writer', 'teen_17', 'kid_14_ok', 'teacher');`;
 
-/** A published chapter, the sponsor and its approved Discover banner, and the network on. */
-const setUpSql = `
+/**
+ * A published chapter, the sponsor and its approved Discover banner, the network on and our own
+ * campaign pages at rest.
+ */
+const setUpSql = `${restOwnAdPagesSql}
   insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
     status, published_title, published_body, published_word_count, first_published_at)
   values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-000000000001', 'epic12e1',

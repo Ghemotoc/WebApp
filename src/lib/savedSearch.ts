@@ -59,6 +59,20 @@ export function savedSearchSize(parts: SavedSearchParts): number {
 }
 
 /**
+ * Whether a saved search holds the same works as a shorter one, so a list of links shows only the
+ * shorter one (S1-E5-44). "Plays" is a form and a genre: "plays/plays/sad" is "plays/sad" again,
+ * under the same name.
+ *
+ * @param parts - the filters
+ * @returns true when the genre repeats the form and a mood is there to make the shorter page
+ */
+export function repeatsShorterSearch(parts: SavedSearchParts): boolean {
+  return (
+    parts.genreSlug !== null && parts.genreSlug === parts.categorySlug && parts.moodSlug !== null
+  );
+}
+
+/**
  * The one address of a saved search: a genre's or a mood's own page for one label, the combined
  * address for two or three.
  *

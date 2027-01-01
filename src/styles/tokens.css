@@ -1739,3 +1739,51 @@
      and H05, join layout brief of 12 Dec 2026): 16 px corners with this one at the bottom left. */
   --radius-tail: 4px;
 }
+
+/*
+ * The relationship map with faces (S1-E17-39, Sasha's drawing, approved by Robert, 31 Dec 2026).
+ * The website's own tokens: they stand on .cast-map and .cast-map-card and not in the day and night
+ * blocks above, because the apps draw their map another way and take every token of those blocks.
+ * The resting line stands 3:1 on the map's box and the faded name 4.5:1 (WCAG 2.2, 1.4.11 and
+ * 1.4.3); src/features/atlas/lib/castMapColors.test.ts measures both, by day and at night.
+ */
+.cast-map,
+.cast-map-card {
+  --cast-ground: #f4f0ec;
+  --cast-edge: #e4dcd3;
+  --cast-line: #8e8096;
+  --cast-faded-name: #6b5d73;
+  --cast-faded-letters: #6b5d73;
+  --cast-letters: #2a0e33;
+  --cast-plain-face: #ffffff;
+  --cast-plain-edge: #d6cbc0;
+  --cast-plain-letters: #2a0e33;
+  --cast-family-0: #e4d5f3;
+  --cast-family-1: #cdeefc;
+  --cast-family-2: #ffe98a;
+  --cast-family-3: #ffd9f1;
+  --cast-family-4: #c9f3ee;
+}
+
+[data-theme='night'] .cast-map,
+[data-theme='night'] .cast-map-card {
+  --cast-ground: #18181b;
+  --cast-edge: #2a2a2f;
+  --cast-line: #74747e;
+  --cast-faded-name: #94949d;
+  --cast-faded-letters: #d0d0d6;
+  --cast-plain-face: #34343b;
+  --cast-plain-edge: #34343b;
+  --cast-plain-letters: #ffffff;
+}
+
+/* High contrast (CONTRAST-1): the box, the lines and the faded names take that mode's own colors. */
+[data-contrast='more'] .cast-map,
+[data-contrast='more'] .cast-map-card {
+  --cast-ground: var(--surface-box);
+  --cast-edge: var(--line-box);
+  --cast-line: var(--color-ink-muted);
+  --cast-faded-name: var(--color-ink-muted);
+  --cast-faded-letters: var(--ink);
+  --cast-plain-edge: var(--ink);
+}

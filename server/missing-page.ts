@@ -15,7 +15,7 @@
  * src/lib/linkLanguage.ts, src/lib/websitePlace.ts and injectIntoHead().
  */
 import { plainPageStarts } from '../src/lib/plainPageStarts.ts';
-import { LINK_LANGUAGE_PARAMETER } from '../src/lib/linkLanguage.ts';
+import { LINK_LANGUAGE_PARAMETER, PAGE_LANGUAGE_PARAMETER } from '../src/lib/linkLanguage.ts';
 import { pathAtPlace, pathWithoutPlace, placeOfPath } from '../src/lib/websitePlace.ts';
 import { injectIntoHead } from './link-preview.ts';
 
@@ -37,8 +37,9 @@ export function plainPageForward(pathname: string): string | null {
 
 /**
  * Where an address under a language goes when its page exists only at the plain address, with the
- * language kept (S1-E18-40): "/sv/classics" goes to "/classics?lang=sv", so a chat app that follows
- * the link still shows a Swedish preview. "/sv/about" goes straight to "/sv/c/about", because About
+ * language kept: "/sv/classics" goes to "/classics?lang=sv&open-in=sv". The first part gives a chat
+ * app that follows the link a Swedish preview (S1-E18-40), the second opens the page in Swedish, as
+ * the address promised (S1-E18-44). "/sv/about" goes straight to "/sv/c/about", because About
  * us is a landing page and has an address in every language.
  *
  * @param url - the request's address, with its query ("https://…/ro/search?q=mare")
@@ -51,9 +52,11 @@ export function plainPageLocation(url: URL): string | null {
   if (path === null || place === null) return null;
   // Step 2: About us keeps its language in the address itself.
   if (path === '/about') return `${pathAtPlace(place, '/c/about')}${url.search}`;
-  // Step 3: any other page takes it in the query, unless the link already names one.
+  // Step 3: any other page takes it in the query. A preview language the link already names stays;
+  // the page opens in the language in front of the address.
   const query = new URLSearchParams(url.search);
   if (!query.has(LINK_LANGUAGE_PARAMETER)) query.set(LINK_LANGUAGE_PARAMETER, place.language);
+  query.set(PAGE_LANGUAGE_PARAMETER, place.language);
   return `${path}?${query.toString()}`;
 }
 
