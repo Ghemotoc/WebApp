@@ -67,6 +67,7 @@ const publicPages = [
   storyAddress,
   readerAddress,
   `/u/${longHandle}`,
+  '/help',
 ];
 
 /** The member pages: the public ones plus the writer's own. */

@@ -1,10 +1,10 @@
 /**
- * PlaceIcon: the icon beside a topic of the Help page or a row of a public page (S1-E20-25; chosen by
+ * PlaceIcon: the icon beside a row of a public page (S1-E20-25; chosen by
  * DESIGN, 1 Jan 2027). Always 24 px, in the heading color and without a tile behind it.
  *
- * A set of its own, because only the Help page and the landing pages need it.
+ * A set of its own, because only the landing pages need it.
  * Hidden from screen readers, because the words beside it say the same.
- * Who uses it: HelpTopicTiles, TermBlocks and TwoListsBlock. What it calls: PhosphorIcon.
+ * Who uses it: TermBlocks and TwoListsBlock. What it calls: PhosphorIcon.
  */
 import type { PlaceIconName } from '@/lib/place-icons';
 

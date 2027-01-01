@@ -1,5 +1,5 @@
 /**
- * End-to-end: the icons beside the topics of Help, the facts on For teachers and the two lists on
+ * End-to-end: the icons beside the groups of Help, the facts on For teachers and the two lists on
  * Together (S1-E20-25; chosen by DESIGN, 1 Jan 2027).
  * What it proves: each row has one, a screen reader hears the words only and the look rules hold by
  * day and at night. e2e/pages-fit-every-language.spec.ts tries the pages on a narrow phone.
@@ -13,7 +13,7 @@ import { expect, test } from './support/test';
 
 /** The pages, what holds the words, and how many of them have an icon. */
 const places = [
-  { address: '/help', words: 'main h2:has(svg)', count: 5, first: 'Start here' },
+  { address: '/help', words: 'main h2:has(svg)', count: 6, first: 'Start here' },
   { address: '/c/teachers', words: 'main dt:has(svg)', count: 5, first: 'Price' },
   { address: '/c/together', words: 'main h3:has(svg)', count: 2, first: 'Talk in the forums' },
 ];

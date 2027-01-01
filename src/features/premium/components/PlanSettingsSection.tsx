@@ -20,7 +20,7 @@ import type { Premium } from '../api/premium';
 import { useMyPremium } from '../hooks/usePremium';
 import { usePremiumTranslation } from '../registerPremiumTranslations';
 
-/** The Plans page (the same address as plansPageAddress in OfferBanner; see HelpPlansBox). */
+/** The Plans page (the same address as plansPageAddress in OfferBanner). */
 const plansPageAddress = '/c/plans';
 
 /**

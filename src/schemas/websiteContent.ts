@@ -254,10 +254,24 @@ export type QuestionContent = z.infer<typeof questionContentSchema>;
 /** The help page limits. */
 export const helpPageLimits = { title: 80, section: 40, body: 20000 } as const;
 
+/** The six groups of the Help page, in their order (S1-E20-04). The table help_groups holds their names. */
+export const helpGroupKeys = ['start', 'account', 'read', 'write', 'together', 'safety'] as const;
+export type HelpGroupKey = (typeof helpGroupKeys)[number];
+
 /** A help page, one per market and language; its address is the entry key. */
 export const helpPageContentSchema = z.object({
   title: z.string(),
+  /** The name of the page's group in the page's language, shown above the page and in the apps. */
   section: z.string(),
+  /**
+   * The next three are kept once for every language, outside the text (S1-E20-04), and the database
+   * adds them for readers. A page that is in no group yet has none of them.
+   */
+  group: z.enum(helpGroupKeys).optional().catch(undefined),
+  /** The page's place among the help pages: a lower number comes first. */
+  order: z.number().optional(),
+  /** 1 to 3 for a page in the note beside the search. */
+  notePlace: z.number().optional(),
   /** The page, in the safe Markdown subset. */
   body: z.string(),
   isLegal: z.boolean().default(false),

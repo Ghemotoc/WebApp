@@ -56,6 +56,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'footerPages',
   // The contents bar of a writing guide, on the website's guide page only (S1-E11-123).
   'guidePage',
+  // The yellow note on the website's Help page; the apps don't draw it (S1-E20-04).
+  'helpPage',
   'landingPages',
   'llms',
   // The manuscript import; the apps have none (S1-E3-31).

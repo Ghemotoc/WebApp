@@ -1,10 +1,12 @@
 /**
  * HelpEditor: Website › Help and questions for one market and language (story S1-E11-12).
  *
- * Two lists, help pages and questions, each with "New" and, per entry, Edit and Remove (Remove
+ * The three pages in the yellow note (HelpNotePicker, S1-E20-04), then two lists, help pages and
+ * questions, each with "New" and, per entry, Edit and Remove (Remove
  * takes it down from today; earlier versions stay for Restore). Editing opens HelpPageForm or
  * QuestionForm with the entry's history.
- * Who shows it: WebsiteAdminPage. What it calls: useWebsiteEditor for 'help_page' and 'question'.
+ * Who shows it: WebsiteAdminPage. What it calls: useWebsiteEditor for 'help_page' and 'question',
+ * and useHelpPlaces.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +20,7 @@ import {
 } from '@/schemas/websiteContent';
 
 import type { ContentVersion, EntryPlace } from '../../api/websiteContentStore';
+import { useHelpPlaces, type HelpPlacesState } from '../../hooks/useHelpPlaces';
 import { useWebsiteEditor, type WebsiteEditorState } from '../../hooks/useWebsiteEditor';
 import {
   entryStateOf,
@@ -27,6 +30,7 @@ import {
   type EntryVersions,
 } from '../../lib/versionState';
 
+import { HelpNotePicker } from './HelpNotePicker';
 import { HelpPageForm } from './HelpPageForm';
 import { QuestionForm } from './QuestionForm';
 import { VersionHistory } from './VersionHistory';
@@ -185,6 +189,7 @@ function OpenEntryEditor({
   open,
   entry,
   state,
+  places,
   marketCode,
   language,
   today,
@@ -193,6 +198,7 @@ function OpenEntryEditor({
   open: NonNullable<OpenEntry>;
   entry: EntryVersions;
   state: WebsiteEditorState;
+  places: HelpPlacesState;
   marketCode: string;
   language: string;
   today: string;
@@ -217,7 +223,7 @@ function OpenEntryEditor({
         </Button>
       </div>
       {open.kind === 'help_page' ? (
-        <HelpPageForm key={formKey} {...shared} initial={helpPageOf(source)} />
+        <HelpPageForm key={formKey} {...shared} places={places} initial={helpPageOf(source)} />
       ) : (
         <QuestionForm key={formKey} {...shared} initial={questionOf(source)} />
       )}
@@ -233,6 +239,22 @@ function OpenEntryEditor({
 }
 
 /**
+ * The live help pages, to choose from for the yellow note.
+ *
+ * @returns each page's address and title
+ */
+function livePagesOf(entries: [string, EntryVersions][]): { key: string; title: string }[] {
+  return entries
+    .filter(([, entry]) => entry.live !== null)
+    .map(([key, entry]) => ({ key, title: helpPageOf(entry.live).title }));
+}
+
+/** The newest version of an entry that says what it is called, whatever its state. */
+function latestOf(entry: EntryVersions): ContentVersion | null {
+  return entry.draft ?? entry.scheduled ?? entry.live ?? entry.earlier[0] ?? null;
+}
+
+/**
  * Renders the two lists, or the open entry.
  *
  * @returns the editor
@@ -241,6 +263,7 @@ export function HelpEditor({ marketCode, language }: HelpEditorProps) {
   const { t } = useTranslation('websiteAdmin');
   const pages = useWebsiteEditor('help_page', marketCode);
   const questions = useWebsiteEditor('question', marketCode);
+  const places = useHelpPlaces();
   const [open, setOpen] = useState<OpenEntry>(null);
   const today = romaniaDateOf(new Date());
   if (pages.isLoading || questions.isLoading)
@@ -260,6 +283,7 @@ export function HelpEditor({ marketCode, language }: HelpEditorProps) {
         open={open}
         entry={entry}
         state={state}
+        places={places}
         marketCode={marketCode}
         language={language}
         today={today}
@@ -267,10 +291,13 @@ export function HelpEditor({ marketCode, language }: HelpEditorProps) {
       />
     );
   }
-  const latestOf = (entry: EntryVersions) =>
-    entry.draft ?? entry.scheduled ?? entry.live ?? entry.earlier[0] ?? null;
   return (
     <div className="flex flex-col gap-8">
+      <HelpNotePicker
+        key={places.note.join(',')}
+        places={places}
+        pages={livePagesOf(pageEntries)}
+      />
       <EntryList
         kind="help_page"
         entries={pageEntries}

@@ -235,13 +235,31 @@
     "fields": {
       "address": "Adresa web (/help/…)",
       "title": "Titlul",
-      "section": "Secțiunea",
+      "section": "Grup",
       "body": "Pagina",
       "search": {
         "title": "Titlu pentru căutare",
         "description": "Descriere pentru căutare",
         "hidden": "Ascunsă de motoarele de căutare"
       }
+    },
+    "places": {
+      "group": {
+        "choose": "Alege un grup",
+        "hint": "Se aplică în toate limbile. Se salvează imediat.",
+        "hintNew": "Se aplică în toate limbile. Se salvează odată cu pagina.",
+        "saved": "Grup salvat."
+      },
+      "note": {
+        "heading": "Întrebările săptămânii",
+        "line": "Trei pagini în nota galbenă de lângă căutare, în toate limbile. Fără trei pagini, nota nu apare.",
+        "place": "Pagina {{number}}",
+        "choose": "Nicio pagină",
+        "save": "Salvează nota",
+        "saved": "Notă salvată.",
+        "incomplete": "Alege trei pagini diferite sau niciuna."
+      },
+      "failed": "Nu s-a salvat. Reîncarcă pagina și încearcă din nou."
     }
   },
   "questions": {

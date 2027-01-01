@@ -37,10 +37,10 @@ select is(
   'Help › Download data and stories names no age');
 select ok(
   (select live.content ->> 'title' = 'Download data and stories'
-     and live.content ->> 'section' = 'How-to guides'
+     and live.content ->> 'section' = 'Account'
    from public.website_content('help_page', 'RO', 'en') as live
    where live.entry_key = 'how-to-download-data'),
-  'the help page keeps its title and section');
+  'the help page keeps its title and stands in its group (Account since S1-E20-04)');
 reset role;
 
 -- 4. The guard: no live website copy names a fixed joining age or a "no card" line.
