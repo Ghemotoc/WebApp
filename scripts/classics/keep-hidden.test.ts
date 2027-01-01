@@ -2,7 +2,7 @@
  * keep-hidden: guards the works that stay hidden in every country (scripts/classics/keep-hidden-ids.txt).
  *
  * What it checks: build-load-sql.py accepts for a listed work only a flags_only row that hides it in
- * every country, and stops on any other line that names it: a full row, a details or rating row, a title
+ * every country or a withdraw row (the finding fields, the withdraw text, no chapters), and stops on any other line that names it: a full row, a details or rating row, a title
  * or chapter-title order by its page address, or the same book under another id (found by its source
  * address). The packs used here are made up for the test and hold no text of a real book.
  * Who runs it: Vitest (npm test, the "scripts" project); it calls python3.
@@ -46,6 +46,16 @@ const hideRow = {
   hidden_in_countries: everyCountry,
 };
 
+const withdrawRow = {
+  id: firstId,
+  title: 'Test',
+  author: 'Test',
+  language: 'en',
+  source_url: firstSource,
+  withdraw: 'not offered on the site',
+  chapters: [],
+};
+
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
 describe('keep-hidden-ids.txt', () => {
@@ -58,7 +68,14 @@ describe('keep-hidden-ids.txt', () => {
     expect(build('hide', [hideRow]).status).toBe(0);
   });
 
+  it('accepts a withdraw row for a listed work', () => {
+    expect(build('withdraw', [withdrawRow]).status).toBe(0);
+  });
+
   it.each([
+    ['a withdraw row with chapters', { ...withdrawRow, chapters: [{ title: 'I', body: 'Test.' }] }],
+    ['a withdraw row with a rating', { ...withdrawRow, rating: '13_plus' }],
+    ['a withdraw row without its text', { ...withdrawRow, withdraw: '' }],
     ['a full row', { ...hideRow, flags_only: undefined, chapters: [{ title: 'I', body: 'Test.' }] }],
     ['a row hidden in one country only', { ...hideRow, hidden_in_countries: ['SE'] }],
     ['a details row with a rating', { ...hideRow, rating: '13_plus' }],

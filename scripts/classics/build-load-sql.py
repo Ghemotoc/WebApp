@@ -322,10 +322,16 @@ def keep_hidden_check(work, keep, countries_needed=249):
                 and not any(isinstance(value, dict) for value in work.values())
                 and not set(work) - {"id", "title", "author", "language", "source_url", "details_only",
                                      "flags_only", "chapters", "hidden_in_countries"})
-    if not hide_row:
+    # A withdraw row takes the listed work's chapters back to drafts (load-classic.sql Step 1b): only the
+    # fields that find the work, the withdraw text and no chapters.
+    withdraw_row = (named(work) and work.get("id") in ids and isinstance(work.get("withdraw"), str)
+                    and work["withdraw"].strip() and work.get("chapters") == []
+                    and not any(isinstance(value, dict) for value in work.values())
+                    and set(work) == {"id", "title", "author", "language", "source_url", "withdraw", "chapters"})
+    if not hide_row and not withdraw_row:
         name = work.get("id") or next((str(p.get("slug") or p.get("id")) for p in parts if named(p)), "?")
         raise ValueError(f"{name}: this work stays hidden in every country (keep-hidden-ids.txt); "
-                         "only a flags_only row that hides it in every country may name it")
+                         "only a flags_only row that hides it in every country, or a withdraw row, may name it")
 
 
 def removal_pack(path):
