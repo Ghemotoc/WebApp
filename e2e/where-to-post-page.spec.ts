@@ -49,7 +49,9 @@ test.describe('the page on where to post', () => {
     await expect(page).toHaveURL(new RegExp(`${address}$`));
     const inFooter = page.getByRole('contentinfo').getByRole('link', { name: 'Where to post' });
     await expect(inFooter).toHaveAttribute('href', address);
-    // Step 2: a member finds it under the calls for submissions on the hub.
+    // Step 2: a member finds it under the calls for submissions on the hub. Another spec may have
+    // left the account in English, so the language is set here.
+    runSql(`update public.profiles set locale = 'ro' where handle = 'adult_writer';`);
     // The account's language is set here, because an earlier spec may have left it in English.
     runSql("update public.profiles set locale = 'ro' where handle = 'adult_writer';");
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
