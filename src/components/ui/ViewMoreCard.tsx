@@ -26,7 +26,9 @@ export interface ViewMoreCardProps {
  * @returns the link
  */
 export function ViewMoreCard({ href, shelfTitle, totalCount }: ViewMoreCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // "22,500" in English, "22.500" in German: each language writes its own sign.
+  const writtenCount = new Intl.NumberFormat(i18n.language).format(totalCount);
 
   return (
     <a
@@ -38,7 +40,7 @@ export function ViewMoreCard({ href, shelfTitle, totalCount }: ViewMoreCardProps
       </span>
       <span className="type-subheading">{t('shelf.viewMore')}</span>
       <span className="type-meta">
-        {t('shelf.viewMoreHint', { count: totalCount, title: shelfTitle })}
+        {t('shelf.viewMoreHint', { count: writtenCount, title: shelfTitle })}
       </span>
     </a>
   );

@@ -78,13 +78,15 @@ export interface ShelfProps {
 
 /** The "View 54" link beside the arrows; its full name says which row it opens. */
 function SeeAllLink({ href, count, title }: { href: string; count: number; title: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // "View 22,500" in English, "22.500 ansehen" in German: each language writes its own sign.
+  const writtenCount = new Intl.NumberFormat(i18n.language).format(count);
   return (
     <a
       href={href}
       className="inline-flex min-h-9 items-center whitespace-nowrap type-label font-semibold text-link underline underline-offset-[3px]"
     >
-      {t('shelf.viewCount', { count })}{' '}
+      {t('shelf.viewCount', { count: writtenCount })}{' '}
       <span className="sr-only">{t('shelf.inRow', { title })}</span>
     </a>
   );
