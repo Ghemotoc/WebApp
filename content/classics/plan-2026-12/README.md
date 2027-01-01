@@ -173,3 +173,16 @@ one book in each part; sha256 390bad2dd188cc1bd3b68597a49d05d6c2be322f1adf5b9365
   to the editor's introduction to the Phaedo and are not added.
 - Letters of Pliny, tr. Melmoth, revised by Bosanquet: the 116 lost notes signed "M." (Melmoth's), at the end of
   each chapter, above a closing letter heading. The unsigned notes are left out until it is clear who wrote them.
+
+## decbatchnotesc (built 1 Jan 2027, not loaded)
+
+Lost notes of the author or the translator, built like decbatchnotes by
+scripts/classics/dec-load/build_decbatchnotesc.py; 6 rows, 12 calls in 12 parts, one book in each part;
+sha256 7182dd9083569c5b7da8eeb974d758a83deebdbe8dbaf9bdfc45fe84ae22e5ad. Where a file numbers its notes again, a mark takes the first note of its number after it.
+
+- Herschel, Preliminary Discourse (54897): 62 notes; the author's own book, no editor or translator named.
+- Verne, Sukelluslaivalla maapallon ympäri (48255), tr. Joutsen: 25 notes, the translator's signed "Suom. huom.".
+- The Nicomachean Ethics (8438), tr. Chase: 226 notes; note 20 reads "I have therefore retained the Greek term".
+- Xenophon's Sportsman (1180) and Symposium (1181), tr. Dakyns: 332 and 189 notes.
+- Livy, books 1 to 8 (19725): 155 notes; "LITERALLY TRANSLATED, WITH NOTES AND ILLUSTRATIONS, BY D. SPILLAN". The
+  notes whose Greek the file gives as question marks are left out (10 marks).

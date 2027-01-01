@@ -28,6 +28,7 @@ BOOKS = [  # (id, catalogue numbers, the translator whose notes they are, the la
 
 STYLE = {  # the live layout of a note and its mark, and how the file gives its notes
     "bracket": (re.compile(r"^\\\[(\d+[a-z]?)\\\] (.*)$", re.S), re.compile(r"\\\[(\d+[a-z]?)\\\]"), "\\[{n}\\] {t}", "footnote"),
+    "plain": (re.compile(r"^\\\[(\d+[a-z]?)\\\] (.*)$", re.S), re.compile(r"\\\[(\d+[a-z]?)\\\]"), "\\[{n}\\] {t}", "plain"),
     "list": (re.compile(r"^\\\[(\d+[a-z]?)\\\] (.*)$", re.S), re.compile(r"\\\[(\d+[a-z]?)\\\]"), "\\[{n}\\] {t}", "list"),
     "return": (re.compile(r"^\\\[(\d+[a-z]?)\\\] (.*)$", re.S), re.compile(r"\\\[(\d+[a-z]?)\\\]"), "\\[{n}\\] {t}", "return"),
     "paren": (re.compile(r"^\((\d+[a-z]?)\) (.*)$", re.S), re.compile(r"\((\d+[a-z]?)\)"), "({n}) {t}", "paren"),
@@ -74,6 +75,9 @@ def file_notes(nums, kind="footnote"):
                 while depth and k < len(src):
                     depth += {"[": 1, "]": -1}.get(src[k], 0); k += 1
                 found.append((m.group(1), src[m.end():k - 1].strip("\n"))); offs[found[-1]] = m.start()
+        elif kind == "plain":  # "[7] text" paragraphs at a line start
+            for m in re.finditer(r"(?m)(?<=\n\n)\[(\d+[a-z]?)\] (.+(?:\n[ \t]*\S.*)*)", src):
+                found.append((m.group(1), m.group(2))); offs[found[-1]] = m.start()
         elif kind == "list":  # "  [7] text" blocks under a FOOTNOTES heading (Cary)
             for m in re.finditer(r"(?m)(?<=\n\n)  \[(\d+[a-z]?)\] (.+(?:\n[ \t]*\S.*)*)", src):
                 found.append((m.group(1), m.group(2))); offs[found[-1]] = m.start()
@@ -173,7 +177,15 @@ def book(rid, nums, L, style="bracket"):
         held = {LIVE_NOTE.match(p).group(1): k for k, p in enumerate(ps) if LIVE_NOTE.match(p)}
         marks = [m for p in ps if not LIVE_NOTE.match(p) for m in MARK.findall(p)]
         lost = [n for n in dict.fromkeys(marks) if n not in held and n in fnotes]
-        assert all(len(fnotes[n]) == 1 for n in lost), (rid, "the file numbers its notes again", [n for n in lost if len(fnotes[n]) > 1][:5])
+        pick = {}  # the file's note for each lost number: the only one, or where the file numbers again, the first after the mark
+        for n in lost:
+            if len(fnotes[n]) == 1: pick[n] = fnotes[n][0][0]; continue
+            host = next(p for p in ps if not LIVE_NOTE.match(p) and n in MARK.findall(p))
+            pos = pos_of(host)
+            after = sorted((nums.index(f), off, t) for t, f, off in fnotes[n] if pos and (nums.index(f), off) > pos)
+            if after: pick[n] = after[0][2]
+            else: unplaced.append(n)
+        lost = [n for n in lost if n in pick]
         if not lost: continue
         ins = {}
         for n in lost:
@@ -185,7 +197,7 @@ def book(rid, nums, L, style="bracket"):
             at = held[max(before, key=num)] + 1 if before else held[min(after, key=num)] if after else end
             ins.setdefault(at, []).append(n)
         for at in sorted(ins, reverse=True):
-            block = [FORM.format(n=n, t=fnotes[n][0][0]) for n in sorted(ins[at], key=num)]
+            block = [FORM.format(n=n, t=pick[n]) for n in sorted(ins[at], key=num)]
             ps[at:at] = block; added += [w for p in block for w in tok(p)]
             plan.append((ci, at, block))
         c["body"] = "\n\n".join(ps)
