@@ -1,6 +1,7 @@
 /**
  * Reads the story page's numbers (NEWLOOK-5a, board B01 `.dl`): the group named "Story numbers"
- * holds a description list of Chapters, Reads, Likes and Updates (or Last chapter).
+ * holds a description list of Reads, Likes and Updates (or Last chapter); a reader sees a total
+ * from the first one on (S1-E20-02).
  *
  * Who calls it: the e2e specs that check a story's numbers (story-likes, ranking, epic-s1-e5).
  * What it calls: Playwright locators only.

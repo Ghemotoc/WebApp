@@ -69,6 +69,10 @@
 - [ ] Interface copy says things once: no "All", possessive pronouns or filler words ("please", "just") unless the sentence needs them to be understood, and no eyebrow unless it adds information found nowhere else on the view, so none that repeats its heading, the page or the menu group (Robert, 9 Nov 2026, COPY-1; 14 Dec 2026, 09:17 UTC, EYEBROWS-1). A fact stands in the line under the heading instead, and the label style is only for the one name a block has: a real heading, a legend or a form label. `src/test/designRules.test.ts` fails the build on any other small label, and its list of old ones only shrinks (S1-E20-21).
 - [ ] Dates, numbers and plurals use locale-aware formatting.
 
+**Small numbers**
+
+- [ ] A count that readers see uses `hasSome()` (`src/lib/publicCounts.ts`): it shows from the first one on, a forum's counts from five threads on, and never as a zero with its label. A writer's own pages show exact numbers, zero included. A page never explains what it lacks: an empty list is one sentence and one thing to do, without an apology (S1-E20-02).
+
 **Analytics**
 
 - [ ] Events fire as listed in the catalogue and carry no personal data.

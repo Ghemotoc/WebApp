@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Lesen · {{productName}}",
     "loadFailed": "Die Geschichten konnten nicht geladen werden. Versuche es noch einmal.",
-    "empty": "Noch keine Geschichten. Schreib die erste.",
     "writeLink": "Anfangen zu schreiben",
     "howRanking": "So entsteht die Reihenfolge",
     "heading": "Geschichten, Gedichte, Theaterstücke und Essays",
@@ -218,8 +217,7 @@
   },
   "popularIn": {
     "label": "Beliebt in",
-    "everywhere": "Überall",
-    "fallbackNote": "{{country}} hat noch zu wenige Geschichten in der Rangliste. Hier steht die Rangliste für alle Länder."
+    "everywhere": "Überall"
   },
   "suggestions": {
     "moreBy": "Mehr von {{writer}}",

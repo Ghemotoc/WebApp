@@ -48,7 +48,7 @@ function storyWith(changes: Partial<StoryPageData>): StoryPageData {
     chapters: [],
     editions: [],
     edition: null,
-    stats: { reads: 0, likes: 0, comments: 0 },
+    stats: { reads: 0, likes: 0, comments: 0, libraries: 0 },
     labels: {
       rating: 'all_ages',
       isFanFiction: false,

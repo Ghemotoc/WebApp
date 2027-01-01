@@ -19,6 +19,7 @@ import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 import { cn } from '@/lib/utils';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { ForumPerson, ForumThreadSummary } from '../api/forumThreads';
 import { boldNumber } from '../lib/boldNumber';
@@ -91,8 +92,8 @@ function ReplyNumbers({ thread }: { thread: ForumThreadSummary }) {
   const replies = new Intl.NumberFormat(i18n.language).format(thread.replyCount);
   return (
     <p className="m-0 flex flex-col items-end gap-1 text-right type-meta">
-      {/* A locked, pinned notice has no replies to count (board F03). */}
-      {!(thread.isLocked && thread.replyCount === 0) && (
+      {/* Counted from the first reply on (S1-E20-02). */}
+      {hasSome(thread.replyCount) && (
         <span>{boldNumber(t('list.replies', { count: thread.replyCount }), replies)}</span>
       )}
       {thread.isUnread === true && (

@@ -15,6 +15,7 @@ import { Link } from 'react-router';
 
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { MarkedText } from '@/features/search/components/MarkedText';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { ForumSearchResult } from '../api/forumSearch';
 import { postAddress } from '../lib/forumAddresses';
@@ -45,7 +46,8 @@ function useResultFacts(result: ForumSearchResult): MetaFact[] {
     { text: result.forumName },
     { text: name },
     { text: day },
-    { text: t('list.replies', { count: result.replyCount }) },
+    // An empty text is left out by MetaLine: no "0 replies" (S1-E20-02).
+    { text: hasSome(result.replyCount) ? t('list.replies', { count: result.replyCount }) : '' },
   ];
 }
 

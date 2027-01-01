@@ -149,7 +149,6 @@
     "updatesLabel": "Aggiornamenti",
     "updatesLabel_poem": "Aggiornamenti",
     "lastUpdateLabel": "Ultimo capitolo",
-    "wordsLabel": "Parole",
     "readsLabel": "Letture",
     "likesLabel": "Mi piace",
     "updatesOn": {
@@ -168,8 +167,6 @@
     "rankOf": "di {{value}}",
     "rankedHeading": "In classifica",
     "classicTranslatedBy": "Traduzione di {{name}}",
-    "inLibraryLabel": "Nella biblioteca",
-    "inLibraryValue": "{{have}} di {{count}}",
     "sourceLabel": "Fonte",
     "classicFact": "Classico",
     "anthemFact": "Inno nazionale",
@@ -183,7 +180,11 @@
     "moreLikeThis": "Altre storie così",
     "promptTagLabel": "Storie nate dallo spunto “{{name}}”",
     "weeklyPrompt": "Spunto della settimana",
-    "campaignPrompt": "Spunto di scrittura"
+    "campaignPrompt": "Spunto di scrittura",
+    "inLibraries_one": "In {{formatted}} biblioteca",
+    "inLibraries_few": "In {{formatted}} biblioteche",
+    "inLibraries_other": "In {{formatted}} biblioteche",
+    "inLibraries_many": "In {{formatted}} biblioteche"
   },
   "reader": {
     "next": "Capitolo successivo",

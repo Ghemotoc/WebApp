@@ -222,6 +222,7 @@ data class StoryPageAnswer(
         val reads: Int? = null,
         val likes: Int,
         val comments: Int,
+        val libraries: Int? = null,
     )
 
     /**

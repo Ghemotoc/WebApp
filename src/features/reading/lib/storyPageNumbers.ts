@@ -1,8 +1,8 @@
 /**
  * Small counts the story page shows (bundle CALM-7c; board New-Story): the words in the published
- * chapters (the Words row, "32,400"; V85, board B01) and whether a chapter is new ("New" in its
+ * chapters ("32,400 words"; V85, S1-E20-02) and whether a chapter is new ("New" in its
  * row).
- * Who uses it: StoryAtGlance (Words) and StoryChapterRow ("New"). It calls nothing; every function
+ * Who uses it: StoryFactsLine (the words) and StoryChapterRow ("New"). It calls nothing; every function
  * here is pure.
  */
 import type { StoryPageChapter, StoryPageData } from '../api/storyPage';

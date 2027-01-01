@@ -7,7 +7,7 @@
  * - "New from writers you follow": what came out and when, the state in bold ("**New chapter
  *   22** · 5 hours ago", "**New poem** · 2 hours ago", "**New story** · Tuesday"), or
  *   "Completed" for a finished story;
- * - "Popular": the reads total, short ("18k reads"), when the list carries it;
+ * - "Popular": the reads total, short ("18k reads"), from the first read on (S1-E20-02);
  * - "Cookbooks and guides": "Cookbook" or "How-to" (COOK-4e, board K06).
  * Other rows (classics, genres, Because you read) have no line under the cover.
  * Who calls it: components/DiscoverShelf.tsx. What it calls: timeAgo (the comments' "2 hours ago").
@@ -15,6 +15,7 @@
 import type { ReactNode } from 'react';
 
 import { timeAgo } from '@/features/comments/lib/timeAgo';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { ListedStory } from '../api/storyLists';
 import type { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -100,7 +101,7 @@ export function readCardLines(
   // The writer is on the cover (canvas V92); the meta line keeps only a translator, if any.
   const metaLine = translatorCredit(story, t);
   if (kind === 'following') return { metaLine, secondLine: followingLine(story, t, language) };
-  if (kind === 'reads' && typeof story.reads === 'number') {
+  if (kind === 'reads' && hasSome(story.reads)) {
     const formatted = new Intl.NumberFormat(language, { notation: 'compact' }).format(story.reads);
     return { metaLine, secondLine: t('card.reads', { count: story.reads, formatted }) };
   }

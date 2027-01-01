@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Les · %1$s</string>
     <string name="discovery__discover__loadFailed">Kunne ikke hente fortellingene. Prøv igjen.</string>
-    <string name="discovery__discover__empty">Ingen fortellinger ennå. Skriv den første.</string>
     <string name="discovery__discover__writeLink">Begynn å skrive</string>
     <string name="discovery__discover__howRanking">Slik rangerer vi</string>
     <string name="discovery__discover__heading">Fortellinger, dikt, skuespill og essay</string>
@@ -263,8 +262,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Populært i</string>
     <string name="discovery__popularIn__everywhere">Overalt</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s har for få rangerte fortellinger ennå. Her er den samlede rangeringen.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">Mer av %1$s</string>
     <string name="discovery__suggestions__likeThis">Lignende fortellinger</string>

@@ -3,7 +3,7 @@
  *
  * Why: a crawler that runs no JavaScript found no way from a story to its writer or to another
  * story. These are the links the screens show: on a story page the writer, the category, the tags
- * and "More by" the same writer (StoryWriterCard, ClassicAuthorCard, StoryFactChips,
+ * and "More by" the same writer (StoryWriterCard, ClassicAuthorCard, StoryFactsLine,
  * StoryTagChips, StorySuggestions); on a chapter page the story, the writer and the next chapter
  * (ChapterReaderHeader, ChapterNavigation). The genre lists are written by story-more-links.ts.
  * What a visitor may see: get_story_page() and more_by_writer() answer as they answer a visitor, so

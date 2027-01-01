@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Citește · %1$s</string>
     <string name="discovery__discover__loadFailed">Nu am putut încărca poveștile. Încearcă din nou.</string>
-    <string name="discovery__discover__empty">Încă nicio poveste. Scrie-o pe prima.</string>
     <string name="discovery__discover__writeLink">Începe să scrii</string>
     <string name="discovery__discover__howRanking">Cum le ordonăm</string>
     <string name="discovery__discover__heading">Povești, poezii, piese și eseuri</string>
@@ -263,8 +262,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Populare în</string>
     <string name="discovery__popularIn__everywhere">Peste tot</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s are încă prea puține povești în clasament. Arătăm clasamentul general.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">Mai multe de %1$s</string>
     <string name="discovery__suggestions__likeThis">Povești asemănătoare</string>

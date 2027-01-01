@@ -4,5 +4,5 @@
   "moreStories_one": "{{count}} weitere Geschichte",
   "moreStories_few": "{{count}} weitere Geschichten",
   "moreStories_other": "{{count}} weitere Geschichten",
-  "noStories": "Noch keine Geschichten. Schreib die erste."
+  "noStories": "Hier erscheint die erste Geschichte zu diesem Impuls."
 }

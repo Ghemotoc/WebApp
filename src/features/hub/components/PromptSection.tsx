@@ -82,6 +82,8 @@ export function PromptSection({ prompt, name, now }: PromptPartProps) {
       items={promptShelfItems(prompt.stories)}
       totalCount={prompt.total}
       emptyNote={t('noStories')}
+      // A prompt that has ended stands under "Earlier prompts" on the page (S1-E20-02).
+      isInGroup={!prompt.isCurrent}
     />
   );
 }

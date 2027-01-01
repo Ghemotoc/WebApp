@@ -6,7 +6,7 @@
  * - a visitor from Sweden finds Discover's Popular shelf starting on Sweden, in Sweden's order, and
  *   "Everywhere" brings back the overall order;
  * - the Popular See all page keeps the country in its address, and a country with too few ranked
- *   stories says it shows the overall ranking;
+ *   stories shows the overall ranking and says nothing about it (S1-E20-02);
  * - a member's drop-down starts on the country on their profile;
  * - on a phone the shelf's heading never touches the drop-down, in every open language, and
  *   Discover is never wider than a 320 px screen (S1-E18-38);
@@ -183,7 +183,7 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
     await page.context().close();
   });
 
-  test('the See all page keeps the country, and a country with too few stories says so', async ({
+  test('the See all page keeps the country, and a country with too few stories shows the overall ranking', async ({
     browser,
   }) => {
     const page = await openAsVisitorFrom(browser, 'SE', '/discover/all/popular');
@@ -201,9 +201,9 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
       .getByRole('combobox', { name: 'Popular in' })
       .selectOption({ label: 'United Kingdom' });
     await expect(page).toHaveURL(/country=GB/);
-    await expect(
-      page.getByText('United Kingdom has too few ranked stories yet. Showing the overall ranking.'),
-    ).toBeVisible();
+    // The stories show, and no line explains the ranking (S1-E20-02).
+    await expect(page.getByRole('link', { name: /Northern Kite/ }).first()).toBeVisible();
+    await expect(page.getByText(/too few|overall ranking/)).toHaveCount(0);
     await page.context().close();
   });
 
@@ -235,11 +235,12 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
     await context.close();
   });
 
+  // From Sweden, because a country with too few stories has no drop-down (S1-E20-02).
   // S1-E18-22: "Populært" ran into its own drop-down's label on a phone in Norwegian and Danish.
   for (const language of ['en', 'ro', 'sv', 'nb', 'da']) {
     test(`the heading never touches the drop-down on a phone: ${language}`, async ({ browser }) => {
       const context = await browser.newContext({
-        extraHTTPHeaders: { 'X-Fake-Country': 'GB' },
+        extraHTTPHeaders: { 'X-Fake-Country': 'SE' },
         viewport: { width: 390, height: 844 },
       });
       await context.addInitScript(([key, value]) => localStorage.setItem(key, value), [
@@ -266,7 +267,7 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
       // View shows only when the row has more than 20 stories.
       addEnoughStories({ count: 21 });
       const context = await browser.newContext({
-        extraHTTPHeaders: { 'X-Fake-Country': 'GB' },
+        extraHTTPHeaders: { 'X-Fake-Country': 'SE' },
         viewport: { width: 320, height: 800 },
       });
       await context.addInitScript(([key, value]) => localStorage.setItem(key, value), [

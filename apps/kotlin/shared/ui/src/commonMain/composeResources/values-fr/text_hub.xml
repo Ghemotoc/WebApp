@@ -56,7 +56,7 @@
     <string name="hub__hub__prompt__eyebrow">Idée de la semaine</string>
     <string name="hub__hub__prompt__earlierEyebrow">Idée précédente</string>
     <string name="hub__hub__prompt__endsToday">se termine aujourd’hui</string>
-    <string name="hub__hub__prompt__write">Écrire à partir de cette idée</string>
+    <string name="hub__hub__prompt__write">Écrire sur cette idée</string>
     <string name="hub__hub__prompt__another">Une autre idée</string>
     <string name="hub__hub__prompt__writingFrom">Texte écrit à partir de cette idée</string>
     <string name="hub__hub__prompt__loadFailed">Impossible de charger l’idée d’écriture. Réessaie.</string>
@@ -66,7 +66,6 @@
     <string name="hub__hub__prompt__storiesHeading">Histoires nées de cette idée</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Histoires nées de l’idée « %1$s »</string>
-    <string name="hub__hub__prompt__noStories">Aucune histoire née de cette idée pour l’instant.</string>
     <string name="hub__hub__prompt__storiesFailed">Impossible de charger les histoires nées de cette idée. Réessaie.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -501,6 +500,8 @@
     <string name="hub__promptsPage__helpHeading">De l’aide pour écrire</string>
     <string name="hub__promptsPage__pathLine">Une courte leçon et une petite tâche chaque jour</string>
     <string name="hub__promptsPage__guidesLine">Planifier, écrire et corriger</string>
+    <string name="hub__promptsPage__thisWeek">L’idée de cette semaine</string>
+    <string name="hub__promptsPage__earlier">Idées précédentes</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Parcours d’apprentissage · %1$s</string>
     <string name="hub__path__backToHub">Retour au Coin écriture</string>

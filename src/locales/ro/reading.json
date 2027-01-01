@@ -139,7 +139,6 @@
     "updatesLabel": "Capitole noi",
     "updatesLabel_poem": "Poezii noi",
     "lastUpdateLabel": "Ultimul capitol",
-    "wordsLabel": "Cuvinte",
     "readsLabel": "Citiri",
     "likesLabel": "Aprecieri",
     "updatesOn": {
@@ -158,8 +157,6 @@
     "rankOf": "din {{value}}",
     "rankedHeading": "În clasamente",
     "classicTranslatedBy": "Traducere de {{name}}",
-    "inLibraryLabel": "În bibliotecă",
-    "inLibraryValue": "{{have}} din {{count}}",
     "sourceLabel": "Sursa",
     "classicFact": "Clasic",
     "anthemFact": "Imn național",
@@ -172,7 +169,10 @@
     "moreLikeThis": "Mai multe ca aceasta",
     "promptTagLabel": "Povești pornite de la tema „{{name}}”",
     "weeklyPrompt": "Tema săptămânii",
-    "campaignPrompt": "Temă de scris"
+    "campaignPrompt": "Temă de scris",
+    "inLibraries_one": "În {{formatted}} bibliotecă",
+    "inLibraries_few": "În {{formatted}} biblioteci",
+    "inLibraries_other": "În {{formatted}} de biblioteci"
   },
   "reader": {
     "next": "Capitolul următor",

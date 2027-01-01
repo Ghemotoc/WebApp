@@ -75,7 +75,7 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
 
   test('teacher comments; the writer replies one level deep', async ({ browser }) => {
     const teacher = await openAs(browser, 'teacher');
-    await expect(teacher.getByRole('heading', { name: '0 chapter comments' })).toBeVisible();
+    await expect(teacher.getByRole('heading', { name: 'Comments', exact: true })).toBeVisible();
     await postComment(teacher, 'I had to put my phone down for a minute.');
     await expect(teacher.getByRole('heading', { name: '1 chapter comment' })).toBeVisible();
     await expect(teacher.getByRole('article', { name: 'teacher' })).toContainText(

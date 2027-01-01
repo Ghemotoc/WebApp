@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Læs · %1$s</string>
     <string name="discovery__discover__loadFailed">Kunne ikke hente fortællingerne. Prøv igen.</string>
-    <string name="discovery__discover__empty">Ingen fortællinger endnu. Skriv den første.</string>
     <string name="discovery__discover__writeLink">Begynd at skrive</string>
     <string name="discovery__discover__howRanking">Sådan sorterer vi</string>
     <string name="discovery__discover__heading">Fortællinger, digte, skuespil og essays</string>
@@ -263,8 +262,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Populært i</string>
     <string name="discovery__popularIn__everywhere">Alle lande</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s har for få fortællinger på listen endnu. Viser den samlede rækkefølge.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">Mere af %1$s</string>
     <string name="discovery__suggestions__likeThis">Fortællinger, der ligner</string>

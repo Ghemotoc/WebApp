@@ -53,7 +53,6 @@
       "storyTag": "Når fortellingen er publisert, får den emneordet «{{name}}» og vises sammen med de andre fra denne øvelsen.",
       "storiesHeading": "Fortellinger fra denne øvelsen",
       "storiesOfNamed": "Fortellinger fra skriveøvelsen «{{name}}»",
-      "noStories": "Ingen fortellinger fra denne øvelsen ennå.",
       "storiesFailed": "Kunne ikke hente fortellingene fra denne øvelsen. Prøv igjen."
     },
     "campaign": {
@@ -415,7 +414,9 @@
     "empty": "Ingen har skrevet ut fra denne ennå. Vil du være først?",
     "helpHeading": "Hjelp til å skrive",
     "pathLine": "En kort leksjon og en liten oppgave hver dag",
-    "guidesLine": "Slik planlegger, skriver og redigerer du"
+    "guidesLine": "Slik planlegger, skriver og redigerer du",
+    "thisWeek": "Denne ukens skriveøvelse",
+    "earlier": "Tidligere skriveøvelser"
   },
   "path": {
     "documentTitle": "Læringsløp · {{productName}}",

@@ -128,7 +128,6 @@
     <string name="reading__storyPage__updatesLabel">Uppdateras</string>
     <string name="reading__storyPage__updatesLabel_poem">Uppdateras</string>
     <string name="reading__storyPage__lastUpdateLabel">Senaste kapitlet</string>
-    <string name="reading__storyPage__wordsLabel">Ord</string>
     <string name="reading__storyPage__readsLabel">Läsningar</string>
     <string name="reading__storyPage__likesLabel">Gilla-markeringar</string>
     <string name="reading__storyPage__updatesOn__0">Söndagar</string>
@@ -151,9 +150,6 @@
     <string name="reading__storyPage__rankedHeading">Placering</string>
     <!-- %1 = name -->
     <string name="reading__storyPage__classicTranslatedBy">Översatt av %1$s</string>
-    <string name="reading__storyPage__inLibraryLabel">I biblioteket</string>
-    <!-- %1 = have, %2 = count -->
-    <string name="reading__storyPage__inLibraryValue">%1$s av %2$s</string>
     <string name="reading__storyPage__sourceLabel">Källa</string>
     <string name="reading__storyPage__classicFact">Klassiker</string>
     <string name="reading__storyPage__anthemFact">Nationalsång</string>
@@ -231,6 +227,12 @@
         <item quantity="one">%1$s av %2$s del</item>
         <item quantity="few">%1$s av %2$s delar</item>
         <item quantity="other">%1$s av %2$s delar</item>
+    </plurals>
+    <!-- %1 = formatted -->
+    <plurals name="reading__storyPage__inLibraries">
+        <item quantity="one">I %1$s bibliotek</item>
+        <item quantity="few">I %1$s bibliotek</item>
+        <item quantity="other">I %1$s bibliotek</item>
     </plurals>
     <string name="reading__reader__next">Nästa kapitel</string>
     <!-- %1 = number, %2 = total -->

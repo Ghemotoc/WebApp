@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Læs · {{productName}}",
     "loadFailed": "Kunne ikke hente fortællingerne. Prøv igen.",
-    "empty": "Ingen fortællinger endnu. Skriv den første.",
     "writeLink": "Begynd at skrive",
     "howRanking": "Sådan sorterer vi",
     "heading": "Fortællinger, digte, skuespil og essays",
@@ -218,8 +217,7 @@
   },
   "popularIn": {
     "label": "Populært i",
-    "everywhere": "Alle lande",
-    "fallbackNote": "{{country}} har for få fortællinger på listen endnu. Viser den samlede rækkefølge."
+    "everywhere": "Alle lande"
   },
   "suggestions": {
     "moreBy": "Mere af {{writer}}",

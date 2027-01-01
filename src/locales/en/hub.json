@@ -53,7 +53,6 @@
       "storyTag": "Once published, the story carries the tag “{{name}}” and shows with the others from this prompt.",
       "storiesHeading": "Stories from this prompt",
       "storiesOfNamed": "Stories from the prompt “{{name}}”",
-      "noStories": "No stories from this prompt yet.",
       "storiesFailed": "Couldn’t load the stories from this prompt. Try again."
     },
     "campaign": {
@@ -579,7 +578,9 @@
     "empty": "Nobody has written from this one yet. Want to go first?",
     "helpHeading": "Help with writing",
     "pathLine": "One short lesson and one small task a day",
-    "guidesLine": "How to plan, write and edit"
+    "guidesLine": "How to plan, write and edit",
+    "thisWeek": "The prompt of this week",
+    "earlier": "Earlier prompts"
   },
   "path": {
     "documentTitle": "Learning path · {{productName}}",

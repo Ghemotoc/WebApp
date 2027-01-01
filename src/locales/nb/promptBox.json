@@ -4,5 +4,5 @@
   "moreStories_one": "{{count}} fortelling til",
   "moreStories_few": "{{count}} fortellinger til",
   "moreStories_other": "{{count}} fortellinger til",
-  "noStories": "Ingen fortellinger ennå. Skriv den første."
+  "noStories": "Her vises den første fortellingen fra denne øvelsen."
 }

@@ -26,6 +26,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import { forumShowsCounts } from '@/lib/publicCounts';
 
 import type { ForumEntry } from '../api/forumIndex';
 import { useForumIndex } from '../hooks/useForumIndex';
@@ -41,7 +42,8 @@ import { NewThreadLink } from './NewThreadLink';
 import { ThreadList } from './ThreadList';
 
 /**
- * The small line under the forum's description: how many threads and posts it holds.
+ * The small line under the forum's description: how many threads and posts it holds,
+ * from five threads on (S1-E20-02).
  *
  * @returns "312 threads · 4.1k posts"
  */
@@ -70,7 +72,7 @@ function ForumHeader({ path, forum }: { path: ForumEntry[]; forum: ForumEntry })
       path={<ForumBreadcrumb path={path} />}
       title={forum.name}
       line={forum.description === '' ? undefined : forum.description}
-      facts={forum.threadCount > 0 ? countLine : undefined}
+      facts={forumShowsCounts(forum.threadCount) ? countLine : undefined}
       action={
         <>
           <NewThreadLink to={newThreadAddress} />

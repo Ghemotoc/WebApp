@@ -139,7 +139,6 @@
     "updatesLabel": "Neue Kapitel",
     "updatesLabel_poem": "Neue Gedichte",
     "lastUpdateLabel": "Letztes Kapitel",
-    "wordsLabel": "Wörter",
     "readsLabel": "Aufrufe",
     "likesLabel": "Likes",
     "updatesOn": {
@@ -158,8 +157,6 @@
     "rankOf": "von {{value}}",
     "rankedHeading": "Platz",
     "classicTranslatedBy": "Übersetzt von {{name}}",
-    "inLibraryLabel": "In der Bibliothek",
-    "inLibraryValue": "{{have}} von {{count}}",
     "sourceLabel": "Quelle",
     "classicFact": "Klassiker",
     "anthemFact": "Nationalhymne",
@@ -172,7 +169,10 @@
     "moreLikeThis": "Ähnliche Geschichten",
     "promptTagLabel": "Geschichten zum Schreibimpuls „{{name}}“",
     "weeklyPrompt": "Schreibimpuls der Woche",
-    "campaignPrompt": "Schreibimpuls"
+    "campaignPrompt": "Schreibimpuls",
+    "inLibraries_one": "In {{formatted}} Bibliothek",
+    "inLibraries_few": "In {{formatted}} Bibliotheken",
+    "inLibraries_other": "In {{formatted}} Bibliotheken"
   },
   "reader": {
     "next": "Nächstes Kapitel",

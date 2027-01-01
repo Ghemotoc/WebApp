@@ -7,12 +7,13 @@
  * the cover is 200 px and the actions move under the words; under 1024 px everything stacks. From
  * 1024 px the cover hangs 96 px below the band into the page, over the numbers column (StoryPage
  * leaves that room, kit `.scols .left` padding-top 88 px).
- * The words, in the board's order: the fact boxes (StoryFactChips), the title in the display
- * style (72 px for a short title, smaller as it grows: kit `tlong`, `tlong2`), then the writer's
- * row (32 px face, name, "1,204 followers", the 36 px Follow). A translated classic says who
+ * The words, in the board's order: the title in the display style (72 px for a short title,
+ * smaller as it grows: kit `tlong`, `tlong2`), the writer's row (32 px face, name, "1,204
+ * followers" from the first one on, the 36 px Follow), then the facts in one line
+ * (StoryFactsLine; S1-E20-02, board R4-SmallNumbers). A translated classic says who
  * translated it, a book in a series says so (StorySeriesLine, PREMIUM-2a) and a story in several
  * languages offers "Read in" (TRANSLATE-1b), under the writer's row.
- * Who shows it: StoryPage. What it calls: StoryCoverArt, StoryFactChips, StoryHeroActions,
+ * Who shows it: StoryPage. What it calls: StoryCoverArt, StoryFactsLine, StoryHeroActions,
  * useFollow (the writer's follower count), FollowButton.
  */
 import { useTranslation } from 'react-i18next';
@@ -27,13 +28,14 @@ import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { useFollow } from '@/features/people/hooks/useFollow';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { hasSome } from '@/lib/publicCounts';
 import { languageAttributes } from '@/lib/text-direction';
 
 import type { StoryPageData } from '../api/storyPage';
 
 import { AnthemLine } from './AnthemLine';
 import { ReadInSwitch } from './ReadInSwitch';
-import { StoryFactChips } from './StoryFactChips';
+import { StoryFactsLine } from './StoryFactsLine';
 import { StoryHeroActions } from './StoryHeroActions';
 import { TranslationCredit } from './StoryLanguageNote';
 
@@ -112,7 +114,7 @@ function WriterRow({ story }: { story: StoryPageData }) {
         <PersonAvatar name={writer.displayName} handle={writer.handle} size="small" />
         {writer.displayName}
       </Link>
-      {followers !== null && (
+      {hasSome(followers) && (
         <span className="type-meta text-ink-muted">
           {t('storyPage.writerFollowers', {
             count: followers,
@@ -167,9 +169,8 @@ export function StoryHero({ story }: { story: StoryPageData }) {
     <section aria-labelledby="story-title" className="bg-hero">
       <PageContainer className="grid items-end gap-6 pt-6 pb-10 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-x-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_auto] min-[1200px]:gap-12">
         <HeroCover story={story} />
-        {/* The words: facts, title (16 px under the facts), the writer's row 16 px lower. */}
+        {/* The words, 16 px apart: the title, the writer's row, the facts. */}
         <div className="flex min-w-0 flex-col gap-4">
-          <StoryFactChips story={story} />
           <h1
             id="story-title"
             {...languageAttributes(story.languageCode)}
@@ -178,6 +179,7 @@ export function StoryHero({ story }: { story: StoryPageData }) {
             {story.title}
           </h1>
           <WriterRow story={story} />
+          <StoryFactsLine story={story} />
           <AnthemLine story={story} />
           <TranslationCredit story={story} />
           <StorySeriesLine storySlug={story.slug} />

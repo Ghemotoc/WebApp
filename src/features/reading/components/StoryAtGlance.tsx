@@ -1,19 +1,16 @@
 /**
  * StoryAtGlance: the story page's left column under the cover (NEWLOOK-5a; board B01 `.scols
- * .left`): the numbers as a label and value list (Chapters, Words, Reads, Likes, Updates), then three
- * small links, Share in the link colour and Report and Block in the meta colour.
- * Words follows Chapters (V85, Robert, 12 Dec 2026; board B01): the published chapters' words,
- * written the language's way ("32,400", "32.400"), left out while a chapter has no count yet so
- * the total is never too small (publishedWordTotal).
+ * .left`): the numbers as a label and value list (Reads, Likes, Updates), then three small links,
+ * Share in the link colour and Report and Block in the meta colour.
+ * The chapters and the words stand once, in the line of facts under the writer (StoryFactsLine;
+ * S1-E20-02), and a total shows to readers from the first one on.
  *
  * "Readers" on the board counts people; the platform keeps daily read totals only, never who read
  * (architecture 1.6, `chapter_reads`), so the row says Reads (docs/board-fixes.md, "B01 numbers").
  * Updates names the weekday the chapters come out on (lib/updateRhythm.ts), or the last chapter's
- * date when there is no rhythm. A classic says "In the library 43 of 495" in place of Chapters and
- * has no Updates row; its source stands once, under the blurb (ClassicCredit; S1-E5-44). Block is the writer's, for a signed-in reader of someone else's
+ * date when there is no rhythm. A classic has no Updates row; its source stands once, under the blurb (ClassicCredit; S1-E5-44). Block is the writer's, for a signed-in reader of someone else's
  * story; a classic's author has no account to block.
- * Who shows it: StoryPage. What it calls: StoryShareButton, ReportButton, BlockDialog and
- * publishedWordTotal (lib/storyPageNumbers.ts).
+ * Who shows it: StoryPage. What it calls: StoryShareButton, ReportButton and BlockDialog.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,11 +21,10 @@ import { ReportButton } from '@/features/reporting/components/ReportButton';
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
 import { chapterUnitOf, unitContext } from '@/lib/chapter-kinds';
 import { formatLocalShortDate } from '@/lib/local-time';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { StoryPageData } from '../api/storyPage';
-import { useMissingParts } from '../hooks/useMissingParts';
 import { sharedStoryOf } from '../lib/sharedStoryOf';
-import { publishedWordTotal } from '../lib/storyPageNumbers';
 import { updateWeekday } from '../lib/updateRhythm';
 
 /** One row of the list (kit `.dl`): the label in the meta type, the value semibold on the right. */
@@ -62,61 +58,30 @@ function useUpdatesRow(story: StoryPageData): { label: string; value: string } |
 }
 
 /**
- * A classic's first row (board B21): "In the library 43 of 495" in place of Chapters.
+ * The numbers list: reads and likes from the first one on, then Updates. The writer sees the
+ * exact totals, zero included (S1-E20-02).
  *
- * @param story - the story the page shows
- * @returns the label and value, or null for a writer's own story
- */
-function useInLibraryRow(story: StoryPageData): { label: string; value: string } | null {
-  const { t, i18n } = useTranslation('reading');
-  const author = story.writer.classicAuthor;
-  // Same cached read as the contents list; an empty list for a writer's own story.
-  const missing = useMissingParts(story.slug, author !== null);
-  if (author === null) return null;
-  // The parts in the library, out of the whole work when some are missing.
-  const whole = new Intl.NumberFormat(i18n.language);
-  const have = story.chapters.filter((chapter) => chapter.status === 'published').length;
-  const inLibrary =
-    missing.length === 0
-      ? whole.format(have)
-      : t('storyPage.inLibraryValue', {
-          have: whole.format(have),
-          count: whole.format(have + missing.length),
-        });
-  return { label: t('storyPage.inLibraryLabel'), value: inLibrary };
-}
-
-/**
- * The numbers list.
- *
- * @returns the description list
+ * @returns the description list, or nothing while there is nothing to say
  */
 function GlanceNumbers({ story }: { story: StoryPageData }) {
   const { t, i18n } = useTranslation('reading');
   const whole = new Intl.NumberFormat(i18n.language);
-  const published = story.chapters.filter((chapter) => chapter.status === 'published').length;
   const updates = useUpdatesRow(story);
-  const inLibrary = useInLibraryRow(story);
-  // A writer's story: Chapters, Words, Reads, Likes and Updates; a classic: In the library,
-  // Words, Reads and Likes (boards B01 and B21), because it is finished.
-  const first = inLibrary ?? {
-    label: t('storyPage.chaptersHeading', unitContext(chapterUnitOf(story.categorySlug))),
-    value: whole.format(published),
-  };
-  const last = inLibrary === null ? updates : null;
-  // V85 (board B01): Words after Chapters, a classic's counted from its loaded text too.
-  const words = publishedWordTotal(story);
+  const totals = [
+    { label: t('storyPage.readsLabel'), count: story.stats.reads },
+    { label: t('storyPage.likesLabel'), count: story.stats.likes },
+  ].filter(({ count }) => story.isOwner || hasSome(count));
+  // A classic is finished, so it has no Updates row (board B21).
+  const last = story.writer.classicAuthor === null ? updates : null;
+  if (totals.length === 0 && last === null) return null;
   return (
     // A dl has no role a name can sit on, so a named group holds it ("Story numbers"); a role on
     // the dl itself would break its terms and values for screen readers (axe `dlitem`).
     <div role="group" aria-label={t('storyPage.statsLabel')}>
       <dl className="m-0 grid">
-        <GlanceRow label={first.label} value={first.value} />
-        {words !== null && (
-          <GlanceRow label={t('storyPage.wordsLabel')} value={whole.format(words)} />
-        )}
-        <GlanceRow label={t('storyPage.readsLabel')} value={whole.format(story.stats.reads)} />
-        <GlanceRow label={t('storyPage.likesLabel')} value={whole.format(story.stats.likes)} />
+        {totals.map(({ label, count }) => (
+          <GlanceRow key={label} label={label} value={whole.format(count)} />
+        ))}
         {last !== null && <GlanceRow label={last.label} value={last.value} />}
       </dl>
     </div>

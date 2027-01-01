@@ -28,7 +28,7 @@ import { useHubTranslation } from '../registerHubTranslations';
 
 import { PromptsHelpBox } from './PromptsHelpBox';
 import { PromptSection } from './PromptSection';
-import { WeekPromptSection } from './WeekPromptSection';
+import { earlierPromptsId, WeekPromptSection } from './WeekPromptSection';
 
 /**
  * The breadcrumb, the title and the line under it.
@@ -66,7 +66,8 @@ function useLinkedPrompt(isLoaded: boolean) {
 }
 
 /**
- * The prompts, one under the other.
+ * The prompts, one under the other: this week's and the campaign, then "Earlier prompts" over the
+ * ones that are over (S1-E20-02, board R4-SmallNumbers).
  *
  * @param props.prompts - the prompts in the page's order
  * @returns the sections, or one line before the first prompt has started
@@ -77,13 +78,36 @@ function PromptList({ prompts }: { prompts: PromptOnPage[] }) {
   if (prompts.length === 0) return <p className="m-0 text-ink-muted">{t('hub.prompt.empty')}</p>;
   // One prompt a view has the main button: the newest weekly one that still runs.
   const thisWeek = prompts.find((prompt) => prompt.isCurrent && prompt.kind === 'weekly');
-  return prompts.map((prompt) => {
-    const Section = prompt === thisWeek ? WeekPromptSection : PromptSection;
+  const earlier = prompts.filter((prompt) => !prompt.isCurrent);
+  /** One prompt's section; this week's has the box and the link to the earlier ones. */
+  const sectionFor = (prompt: PromptOnPage) => {
     // A prompt from before the short names (S1-E11-105) is called by what it is.
     const name =
       prompt.tagName ?? t(prompt.isCurrent ? 'hub.prompt.eyebrow' : 'hub.prompt.earlierEyebrow');
-    return <Section key={prompt.promptId} prompt={prompt} name={name} now={now} />;
-  });
+    if (prompt !== thisWeek) {
+      return <PromptSection key={prompt.promptId} prompt={prompt} name={name} now={now} />;
+    }
+    return (
+      <WeekPromptSection
+        key={prompt.promptId}
+        prompt={prompt}
+        name={name}
+        now={now}
+        hasEarlier={earlier.length > 0}
+      />
+    );
+  };
+  return (
+    <>
+      {prompts.filter((prompt) => prompt.isCurrent).map(sectionFor)}
+      {earlier.length > 0 && (
+        <h2 id={earlierPromptsId} className="-mb-4 scroll-mt-6 type-h2">
+          {t('promptsPage.earlier')}
+        </h2>
+      )}
+      {earlier.map(sectionFor)}
+    </>
+  );
 }
 
 /**

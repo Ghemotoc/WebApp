@@ -15,6 +15,7 @@ import { Link } from 'react-router';
 
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { FollowButton } from '@/features/people/components/FollowButton';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { RisingWriter } from '../api/risingWriters';
 import { useRisingWriters } from '../hooks/useRisingWriters';
@@ -31,7 +32,7 @@ const cardsShown = 3;
  * @param writer - the writer
  * @param t - the discovery namespace's translate function
  * @param language - the interface language, for the numbers
- * @returns the line, or null when neither total came back
+ * @returns the line, or null when there is neither a story nor a follower to count
  */
 function totalsLine(
   writer: RisingWriter,
@@ -40,8 +41,8 @@ function totalsLine(
 ): string | null {
   const parts: string[] = [];
   const format = new Intl.NumberFormat(language);
-  // Each total joins only when the database sent it, so an older answer shows no made-up zero.
-  if (writer.storyCount !== null) {
+  // Each total joins from the first one on, so the card never shows a zero (S1-E20-02).
+  if (hasSome(writer.storyCount)) {
     parts.push(
       t('risingWriters.stories', {
         count: writer.storyCount,
@@ -49,7 +50,7 @@ function totalsLine(
       }),
     );
   }
-  if (writer.followerCount !== null) {
+  if (hasSome(writer.followerCount)) {
     parts.push(
       t('risingWriters.followers', {
         count: writer.followerCount,

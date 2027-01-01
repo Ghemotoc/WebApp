@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Read · %1$s</string>
     <string name="discovery__discover__loadFailed">Couldn’t load the stories. Try again.</string>
-    <string name="discovery__discover__empty">No stories yet. Write the first one.</string>
     <string name="discovery__discover__writeLink">Start writing</string>
     <string name="discovery__discover__howRanking">How ranking works</string>
     <string name="discovery__discover__heading">Stories, poems, plays and essays</string>
@@ -263,8 +262,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Popular in</string>
     <string name="discovery__popularIn__everywhere">Everywhere</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s has too few ranked stories yet. Showing the overall ranking.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">More by %1$s</string>
     <string name="discovery__suggestions__likeThis">Stories like this</string>

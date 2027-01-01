@@ -139,7 +139,6 @@
     "updatesLabel": "Oppdateres",
     "updatesLabel_poem": "Oppdateres",
     "lastUpdateLabel": "Siste kapittel",
-    "wordsLabel": "Ord",
     "readsLabel": "Lesninger",
     "likesLabel": "Likerklikk",
     "updatesOn": {
@@ -158,8 +157,6 @@
     "rankOf": "av {{value}}",
     "rankedHeading": "Plassering",
     "classicTranslatedBy": "Oversatt av {{name}}",
-    "inLibraryLabel": "I biblioteket",
-    "inLibraryValue": "{{have}} av {{count}}",
     "sourceLabel": "Kilde",
     "classicFact": "Klassiker",
     "anthemFact": "Nasjonalsang",
@@ -172,7 +169,10 @@
     "moreLikeThis": "Mer som dette",
     "promptTagLabel": "Fortellinger fra skriveøvelsen «{{name}}»",
     "weeklyPrompt": "Ukas skriveøvelse",
-    "campaignPrompt": "Skriveøvelse"
+    "campaignPrompt": "Skriveøvelse",
+    "inLibraries_one": "I {{formatted}} bibliotek",
+    "inLibraries_few": "I {{formatted}} biblioteker",
+    "inLibraries_other": "I {{formatted}} biblioteker"
   },
   "reader": {
     "next": "Neste kapittel",

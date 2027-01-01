@@ -329,7 +329,7 @@ const storyWithWords: StoryPageData = {
   chapters: [listedChapter('abcdefgh', 1, 2140), listedChapter('ijklmnop', 2, 2480)],
   editions: [],
   edition: null,
-  stats: { reads: 0, likes: 0, comments: 0 },
+  stats: { reads: 0, likes: 0, comments: 0, libraries: 0 },
   labels: {
     rating: 'all_ages',
     isFanFiction: false,

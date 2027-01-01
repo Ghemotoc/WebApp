@@ -63,7 +63,6 @@
     <string name="hub__hub__prompt__storiesHeading">Berättelser från skrivövningen</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Berättelser från skrivövningen ”%1$s”</string>
-    <string name="hub__hub__prompt__noStories">Inga berättelser från skrivövningen än.</string>
     <string name="hub__hub__prompt__storiesFailed">Det gick inte att ladda berättelserna från skrivövningen. Försök igen.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -475,6 +474,8 @@
     <string name="hub__promptsPage__helpHeading">Hjälp med skrivandet</string>
     <string name="hub__promptsPage__pathLine">En kort lektion och en liten uppgift varje dag</string>
     <string name="hub__promptsPage__guidesLine">Så planerar, skriver och redigerar du</string>
+    <string name="hub__promptsPage__thisWeek">Den här veckans skrivövning</string>
+    <string name="hub__promptsPage__earlier">Tidigare skrivövningar</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Skrivkurs · %1$s</string>
     <string name="hub__path__backToHub">Tillbaka till Skribenthubben</string>

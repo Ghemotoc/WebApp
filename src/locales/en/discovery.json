@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Read · {{productName}}",
     "loadFailed": "Couldn’t load the stories. Try again.",
-    "empty": "No stories yet. Write the first one.",
     "writeLink": "Start writing",
     "howRanking": "How ranking works",
     "heading": "Stories, poems, plays and essays",
@@ -218,8 +217,7 @@
   },
   "popularIn": {
     "label": "Popular in",
-    "everywhere": "Everywhere",
-    "fallbackNote": "{{country}} has too few ranked stories yet. Showing the overall ranking."
+    "everywhere": "Everywhere"
   },
   "suggestions": {
     "moreBy": "More by {{writer}}",

@@ -13,6 +13,7 @@ import { Link } from 'react-router';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { FollowButton } from '@/features/people/components/FollowButton';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { FoundWriter } from '../api/search';
 import { useSearchTranslation } from '../registerSearchTranslations';
@@ -38,7 +39,12 @@ export function WriterResultRow({ writer }: { writer: FoundWriter }) {
         <MetaLine
           facts={[
             { text: t('results.writerHandle', { handle: writer.handle }) },
-            { text: t('results.stories', { count: writer.storyCount }) },
+            // Left out for a writer with no story yet (S1-E20-02).
+            {
+              text: hasSome(writer.storyCount)
+                ? t('results.stories', { count: writer.storyCount })
+                : '',
+            },
           ]}
         />
       </span>

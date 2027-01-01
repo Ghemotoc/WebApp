@@ -14,6 +14,8 @@ import type { TFunction } from 'i18next';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { hasSome } from '@/lib/publicCounts';
+
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 import type { ParagraphCounts } from '../api/paragraphComments';
 
@@ -68,7 +70,8 @@ export function ChapterEndMeta() {
   const talk = talkWords(comments.counts, t, i18n.language);
   if (talk !== null) parts.push(talk);
   const readers = comments.counts.readersReachedEnd;
-  if (readers !== null) {
+  // From the first reader on (S1-E20-02).
+  if (hasSome(readers)) {
     const shown = new Intl.NumberFormat(i18n.language).format(readers);
     parts.push(t('reader.endMeta.readers', { count: readers, shown }));
   }

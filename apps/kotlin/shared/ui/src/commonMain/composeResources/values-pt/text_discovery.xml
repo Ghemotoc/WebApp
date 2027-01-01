@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Ler · %1$s</string>
     <string name="discovery__discover__loadFailed">Não foi possível carregar as histórias. Tente de novo.</string>
-    <string name="discovery__discover__empty">Ainda não há histórias. Escreva a primeira.</string>
     <string name="discovery__discover__writeLink">Começar a escrever</string>
     <string name="discovery__discover__howRanking">Como funciona a ordem</string>
     <string name="discovery__discover__heading">Histórias, poemas, peças e ensaios</string>
@@ -275,8 +274,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Populares em</string>
     <string name="discovery__popularIn__everywhere">Todos os lugares</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s ainda tem poucas histórias na lista. Aqui está a lista geral.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">Mais de %1$s</string>
     <string name="discovery__suggestions__likeThis">Histórias parecidas</string>

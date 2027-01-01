@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Lire · {{productName}}",
     "loadFailed": "Impossible de charger les histoires. Réessaie.",
-    "empty": "Aucune histoire pour l’instant. Écris la première.",
     "writeLink": "Commencer à écrire",
     "howRanking": "Comment marche le classement",
     "heading": "Histoires, poèmes, pièces de théâtre et essais",
@@ -230,8 +229,7 @@
   },
   "popularIn": {
     "label": "Populaires dans ce pays",
-    "everywhere": "Partout",
-    "fallbackNote": "{{country}} : trop peu d’histoires classées pour l’instant. Voici le classement général."
+    "everywhere": "Partout"
   },
   "suggestions": {
     "moreBy": "Du même nom de plume : {{writer}}",

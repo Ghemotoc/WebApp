@@ -79,7 +79,7 @@ export function classicStory(changes: Partial<StoryPageData> = {}): StoryPageDat
     chapters: [classicChapter(1), classicChapter(2), classicChapter(3)],
     editions: [],
     edition: null,
-    stats: { reads: 0, likes: 0, comments: 0 },
+    stats: { reads: 0, likes: 0, comments: 0, libraries: 0 },
     labels: {
       rating: 'all_ages',
       isFanFiction: false,

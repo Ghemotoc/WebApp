@@ -4,7 +4,7 @@
  *
  * The browser knows every country's name in every language (Intl.DisplayNames), so no list of
  * names lives in the locale files.
- * Who calls it: PopularInSelect and PopularInNote.
+ * Who calls it: PopularInSelect.
  */
 
 /**

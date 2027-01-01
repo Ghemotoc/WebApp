@@ -69,7 +69,7 @@ test.describe('who can comment on a story (MUST-1a)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'teacher');
-    await expect(page.getByRole('heading', { name: '0 chapter comments' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Comments', exact: true })).toBeVisible();
     await expect(page.getByText(followersOnlyLine)).toBeVisible();
     await expect(page.getByLabel('Add a comment')).toHaveCount(0);
     await page.context().close();

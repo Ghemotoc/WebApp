@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Leggi · {{productName}}",
     "loadFailed": "Impossibile caricare le storie. Riprova.",
-    "empty": "Nessuna storia per ora. Scrivi la prima.",
     "writeLink": "Comincia a scrivere",
     "howRanking": "Come sono ordinate",
     "heading": "Storie, poesie, opere teatrali e saggi",
@@ -230,8 +229,7 @@
   },
   "popularIn": {
     "label": "Popolari in",
-    "everywhere": "Dappertutto",
-    "fallbackNote": "{{country}}: ci sono ancora troppo poche storie per una classifica. Si vede quella generale."
+    "everywhere": "Dappertutto"
   },
   "suggestions": {
     "moreBy": "Altro di {{writer}}",

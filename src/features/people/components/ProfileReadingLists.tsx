@@ -14,6 +14,7 @@ import { Link } from 'react-router';
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import type { ReadingList } from '@/features/library/api/readingLists';
 import { readingListAddress } from '@/features/library/lib/readingListAddress';
+import { hasSome } from '@/lib/publicCounts';
 
 import { usePeopleTranslation } from '../registerPeopleTranslations';
 
@@ -33,9 +34,12 @@ function ReadingListRow({ list }: { list: ReadingList }) {
       >
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="type-label font-semibold break-words text-ink-heading">{list.name}</span>
-          <span className="type-meta text-ink-muted">
-            {t('bookshelves.stories', { count: list.storyCount })}
-          </span>
+          {/* From the first story on (S1-E20-02). */}
+          {hasSome(list.storyCount) && (
+            <span className="type-meta text-ink-muted">
+              {t('bookshelves.stories', { count: list.storyCount })}
+            </span>
+          )}
         </span>
         <ChevronRightIcon size={18} className="flex-none text-ink-muted" />
       </Link>

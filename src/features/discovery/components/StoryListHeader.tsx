@@ -35,6 +35,7 @@ import { TopicFollowBar } from './TopicFollowBar';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 import { languageAttributes } from '@/lib/text-direction';
 import { MoodIcon } from '@/components/icons/MoodIcon';
+import { hasSome } from '@/lib/publicCounts';
 
 /** What the header needs. */
 export interface StoryListHeaderProps {
@@ -99,7 +100,8 @@ function ListLead({ request, heading, total }: StoryListHeaderProps) {
       )}
       {pageLine === null && heading.lead !== null && <>{heading.lead} </>}
       <span aria-live="polite">
-        {total === null ? '' : t('seeAll.countSentence', { count: total, formatted })}
+        {/* No number while loading, and none for an empty list (S1-E20-02). */}
+        {!hasSome(total) ? '' : t('seeAll.countSentence', { count: total, formatted })}
       </span>
     </>
   );

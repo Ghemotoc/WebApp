@@ -10,6 +10,7 @@ import { Link } from 'react-router';
 
 import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import { useTagCatalogue } from '@/features/tags/hooks/useTagCatalogue';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { FoundTag } from '../api/search';
 import { useSearchTranslation } from '../registerSearchTranslations';
@@ -31,9 +32,12 @@ export function TagResultCard({ tag }: { tag: FoundTag }) {
       <span className="font-heading type-long leading-tight font-bold break-words text-ink-heading">
         {showTag(tag.name)}
       </span>
-      <span className="type-body text-ink-muted">
-        {t('results.stories', { count: tag.storyCount })}
-      </span>
+      {/* From the first story on (S1-E20-02). */}
+      {hasSome(tag.storyCount) && (
+        <span className="type-body text-ink-muted">
+          {t('results.stories', { count: tag.storyCount })}
+        </span>
+      )}
     </Link>
   );
 }

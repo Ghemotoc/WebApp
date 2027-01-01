@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Läs · {{productName}}",
     "loadFailed": "Det gick inte att ladda berättelserna. Försök igen.",
-    "empty": "Inga berättelser än. Skriv den första.",
     "writeLink": "Börja skriva",
     "howRanking": "Så sorterar vi",
     "heading": "Berättelser, dikter, pjäser och essäer",
@@ -218,8 +217,7 @@
   },
   "popularIn": {
     "label": "Populärt i",
-    "everywhere": "Överallt",
-    "fallbackNote": "{{country}} har för få berättelser med placering än. Här visas listan för alla länder."
+    "everywhere": "Överallt"
   },
   "suggestions": {
     "moreBy": "Mer av {{writer}}",

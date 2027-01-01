@@ -109,7 +109,7 @@ async function openAsVisitor(browser: Browser, path: string, locale = 'en-US'): 
 /** One prompt's section on the page. */
 function sectionOf(page: Page, shortName: string) {
   return page.locator('section').filter({
-    has: page.getByRole('heading', { level: 2, name: shortName, exact: true }),
+    has: page.getByRole('heading', { name: shortName, exact: true }),
   });
 }
 
@@ -128,21 +128,28 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     ).toBeVisible();
     await expect(page).toHaveTitle('Writing prompts and the stories people wrote from them');
     // Step 1: the order: this week, the campaign, then the earlier one; nothing that hasn't started.
-    await expect(page.locator('main section h2')).toHaveText([
+    await expect(page.locator('main :is(h2, h3)')).toHaveText([
       names.weekly,
       names.campaign,
+      'Earlier prompts',
       names.earlier,
       'Help with writing',
     ]);
     // Step 2: this week's prompt, its last day and its story.
     const weekly = sectionOf(page, names.weekly);
+    await expect(weekly.getByText('The prompt of this week')).toBeVisible();
     await expect(weekly.getByText('ends in 6 days')).toBeVisible();
+    // The link in the box goes to the earlier ones (S1-E20-02).
+    await expect(weekly.getByRole('link', { name: 'Earlier prompts' })).toHaveAttribute(
+      'href',
+      /#earlier-prompts$/,
+    );
     await expect(weekly.getByText('1 story', { exact: true })).toBeVisible();
     await expect(weekly.getByRole('link', { name: /The first good thing/ })).toBeVisible();
     // Step 3: the others have no story, which an invitation says instead of a "0".
     const campaign = sectionOf(page, names.campaign);
     await expect(campaign.getByText(/^Campaign · until /)).toBeVisible();
-    await expect(campaign.getByText('No stories yet. Be the first to write one.')).toBeVisible();
+    await expect(campaign.getByText('The first story from this prompt shows here.')).toBeVisible();
     await expect(sectionOf(page, names.earlier).getByText(/\b0\b/)).toHaveCount(0);
     await page.context().close();
   });
@@ -181,7 +188,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     await page.setViewportSize({ width: 390, height: 700 });
     await page.reload();
     await expect(
-      page.getByRole('heading', { level: 2, name: names.earlier, exact: true }),
+      page.getByRole('heading', { level: 3, name: names.earlier, exact: true }),
     ).toBeInViewport();
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
     await page.context().close();
@@ -309,7 +316,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     runSql(`delete from public.stories where title like '%(e2e page)';`);
     const page = await openAsVisitor(browser, '/prompts/earlier');
     const weekly = sectionOf(page, names.weekly);
-    await expect(weekly.getByText('No stories yet. Be the first to write one.')).toBeVisible();
+    await expect(weekly.getByText('The first story from this prompt shows here.')).toBeVisible();
     await expect(weekly.getByRole('list')).toHaveCount(0);
     await expect(weekly.getByText(/\b0\b/)).toHaveCount(0);
     await page.context().close();

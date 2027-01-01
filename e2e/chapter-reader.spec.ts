@@ -232,10 +232,9 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     // The first chapter's published text counts 2,140 words; the second, 3 (seedChapters).
     runSql(`update public.chapters set published_word_count = 2140 where code = 'readera1';`);
     const page = await openAsPersona(browser, 'teacher', `/s/${slug}`);
-    // Board B01: Words after Chapters, the published chapters' words added up.
-    const numbers = page.getByRole('group', { name: 'Story numbers' });
-    await expect(numbers.getByText('Words', { exact: true })).toBeVisible();
-    await expect(numbers.getByText('2,143', { exact: true })).toBeVisible();
+    // The published chapters' words added up, in the line of facts (S1-E20-02).
+    const facts = page.getByRole('list', { name: 'About this story' });
+    await expect(facts.getByText('2,143 words', { exact: true })).toBeVisible();
     // Board B01: each chapter row shows its words under the title, in the muted meta type.
     const firstWords = page.locator('[data-chapter-words]').first();
     await expect(firstWords).toHaveText('2,140 words');

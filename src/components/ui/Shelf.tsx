@@ -69,6 +69,11 @@ export interface ShelfProps {
    * was squeezed into one cover's column).
    */
   emptyNote?: string;
+  /**
+   * True for a row that stands under a heading of its own group, such as "Earlier prompts": its
+   * title is then one level and one size smaller (S1-E20-02).
+   */
+  isInGroup?: boolean;
 }
 
 /** The "View 54" link beside the arrows; its full name says which row it opens. */
@@ -90,6 +95,7 @@ interface ShelfHeaderProps {
   headingId: string;
   title: string;
   headerAction: ReactNode;
+  isInGroup: boolean;
   /** The View link and the arrows. */
   children: ReactNode;
 }
@@ -106,15 +112,16 @@ interface ShelfHeaderProps {
  *
  * @returns the heading and the controls
  */
-function ShelfHeader({ headingId, title, headerAction, children }: ShelfHeaderProps) {
+function ShelfHeader({ headingId, title, headerAction, isInGroup, children }: ShelfHeaderProps) {
+  const Heading = isInGroup ? 'h3' : 'h2';
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
       {/* Without a control the heading starts from its longest word: View stays beside a heading of
           two lines and goes under it only when that word leaves no room. */}
       <div className={cn('min-w-0', headerAction === undefined && 'grow basis-[min-content]')}>
-        <h2 id={headingId} className="m-0 type-h2">
+        <Heading id={headingId} className={cn('m-0', isInGroup ? 'type-heading' : 'type-h2')}>
           {title}
-        </h2>
+        </Heading>
       </div>
       <div
         className={cn(
@@ -145,6 +152,7 @@ export function Shelf({
   headerAction,
   coversPerRow = 5,
   emptyNote,
+  isInGroup = false,
 }: ShelfProps) {
   const headingId = useId();
   const rowRef = useRef<HTMLDivElement>(null);
@@ -157,7 +165,12 @@ export function Shelf({
 
   return (
     <section id={anchorId} aria-labelledby={headingId} className="scroll-mt-6">
-      <ShelfHeader headingId={headingId} title={title} headerAction={headerAction}>
+      <ShelfHeader
+        headingId={headingId}
+        title={title}
+        headerAction={headerAction}
+        isInGroup={isInGroup}
+      >
         {hasMore && <SeeAllLink href={seeAllHref} count={listSize} title={title} />}
         {state.overflows && (
           <ShelfArrows

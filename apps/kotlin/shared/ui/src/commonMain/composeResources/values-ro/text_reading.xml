@@ -128,7 +128,6 @@
     <string name="reading__storyPage__updatesLabel">Capitole noi</string>
     <string name="reading__storyPage__updatesLabel_poem">Poezii noi</string>
     <string name="reading__storyPage__lastUpdateLabel">Ultimul capitol</string>
-    <string name="reading__storyPage__wordsLabel">Cuvinte</string>
     <string name="reading__storyPage__readsLabel">Citiri</string>
     <string name="reading__storyPage__likesLabel">Aprecieri</string>
     <string name="reading__storyPage__updatesOn__0">Duminica</string>
@@ -151,9 +150,6 @@
     <string name="reading__storyPage__rankedHeading">În clasamente</string>
     <!-- %1 = name -->
     <string name="reading__storyPage__classicTranslatedBy">Traducere de %1$s</string>
-    <string name="reading__storyPage__inLibraryLabel">În bibliotecă</string>
-    <!-- %1 = have, %2 = count -->
-    <string name="reading__storyPage__inLibraryValue">%1$s din %2$s</string>
     <string name="reading__storyPage__sourceLabel">Sursa</string>
     <string name="reading__storyPage__classicFact">Clasic</string>
     <string name="reading__storyPage__anthemFact">Imn național</string>
@@ -231,6 +227,12 @@
         <item quantity="one">%1$s din %2$s parte</item>
         <item quantity="few">%1$s din %2$s părți</item>
         <item quantity="other">%1$s din %2$s de părți</item>
+    </plurals>
+    <!-- %1 = formatted -->
+    <plurals name="reading__storyPage__inLibraries">
+        <item quantity="one">În %1$s bibliotecă</item>
+        <item quantity="few">În %1$s biblioteci</item>
+        <item quantity="other">În %1$s de biblioteci</item>
     </plurals>
     <string name="reading__reader__next">Capitolul următor</string>
     <!-- %1 = number, %2 = total -->

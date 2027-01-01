@@ -50,7 +50,7 @@
       "endsIn_few": "termina em {{count}} dias",
       "endsIn_many": "termina em {{count}} de dias",
       "endsIn_other": "termina em {{count}} dias",
-      "write": "Escrever a partir desta ideia",
+      "write": "Escrever com esta ideia",
       "another": "Outra ideia",
       "writingFrom": "Escrevendo a partir desta ideia",
       "loadFailed": "Não foi possível carregar a ideia para escrever. Tente de novo.",
@@ -58,7 +58,6 @@
       "storyTag": "Depois de publicada, a história leva a tag “{{name}}” e aparece com as outras desta ideia.",
       "storiesHeading": "Histórias desta ideia",
       "storiesOfNamed": "Histórias da ideia “{{name}}”",
-      "noStories": "Ainda não há histórias desta ideia.",
       "storiesFailed": "Não foi possível carregar as histórias desta ideia. Tente de novo."
     },
     "campaign": {
@@ -441,7 +440,9 @@
     "empty": "Ninguém escreveu a partir desta ideia ainda. Quer começar?",
     "helpHeading": "Ajuda para escrever",
     "pathLine": "Uma lição curta e uma pequena tarefa por dia",
-    "guidesLine": "Como planejar, escrever e revisar"
+    "guidesLine": "Como planejar, escrever e revisar",
+    "thisWeek": "A ideia desta semana",
+    "earlier": "Ideias anteriores"
   },
   "path": {
     "documentTitle": "Caminho de aprendizado · {{productName}}",

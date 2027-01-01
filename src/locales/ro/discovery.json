@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Citește · {{productName}}",
     "loadFailed": "Nu am putut încărca poveștile. Încearcă din nou.",
-    "empty": "Încă nicio poveste. Scrie-o pe prima.",
     "writeLink": "Începe să scrii",
     "howRanking": "Cum le ordonăm",
     "heading": "Povești, poezii, piese și eseuri",
@@ -218,8 +217,7 @@
   },
   "popularIn": {
     "label": "Populare în",
-    "everywhere": "Peste tot",
-    "fallbackNote": "{{country}} are încă prea puține povești în clasament. Arătăm clasamentul general."
+    "everywhere": "Peste tot"
   },
   "suggestions": {
     "moreBy": "Mai multe de {{writer}}",

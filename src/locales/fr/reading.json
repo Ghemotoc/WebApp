@@ -149,7 +149,6 @@
     "updatesLabel": "Parution",
     "updatesLabel_poem": "Parution",
     "lastUpdateLabel": "Dernier chapitre",
-    "wordsLabel": "Mots",
     "readsLabel": "Lectures",
     "likesLabel": "J’aime",
     "updatesOn": {
@@ -168,8 +167,6 @@
     "rankOf": "sur {{value}}",
     "rankedHeading": "Classement",
     "classicTranslatedBy": "Traduction : {{name}}",
-    "inLibraryLabel": "Dans la bibliothèque",
-    "inLibraryValue": "{{have}} sur {{count}}",
     "sourceLabel": "Source",
     "classicFact": "Classique",
     "anthemFact": "Hymne national",
@@ -183,7 +180,11 @@
     "moreLikeThis": "D’autres histoires de ce genre",
     "promptTagLabel": "Histoires nées de l’idée « {{name}} »",
     "weeklyPrompt": "Idée de la semaine",
-    "campaignPrompt": "Idée d’écriture"
+    "campaignPrompt": "Idée d’écriture",
+    "inLibraries_one": "Dans {{formatted}} bibliothèque",
+    "inLibraries_few": "Dans {{formatted}} bibliothèques",
+    "inLibraries_other": "Dans {{formatted}} bibliothèques",
+    "inLibraries_many": "Dans {{formatted}} bibliothèques"
   },
   "reader": {
     "next": "Chapitre suivant",

@@ -191,6 +191,8 @@ export const storyPageAnswerSchema = z.object({
       reads: wholeNumber().optional(),
       likes: wholeNumber(),
       comments: wholeNumber(),
+      // S1-E20-02: readers who have it in their library; older answers leave it out.
+      libraries: wholeNumber().optional(),
     })
     .optional(),
   labels: z.object({

@@ -18,6 +18,7 @@ import { DrawnCover } from '@/components/covers/DrawnCover';
 import { StaffPickRibbon } from '@/components/covers/StaffPickRibbon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { ListedStory } from '../api/storyLists';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -81,8 +82,8 @@ function slideLine(
     t(`categories.${story.categorySlug}`, { ns: 'writing', defaultValue: story.categorySlug }),
     t(`rating.${story.rating}`, { ns: 'writing' }),
   ];
-  // Step 2: the reads total, short ("18k"), only when the list carries it.
-  if (typeof story.reads === 'number') {
+  // Step 2: the reads total, short ("18k"), from the first read on (S1-E20-02).
+  if (hasSome(story.reads)) {
     const formatted = new Intl.NumberFormat(language, { notation: 'compact' }).format(story.reads);
     parts.push(t('featured.reads', { count: story.reads, formatted }));
   }

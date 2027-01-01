@@ -2,7 +2,6 @@
   "discover": {
     "documentTitle": "Ler · {{productName}}",
     "loadFailed": "Não foi possível carregar as histórias. Tente de novo.",
-    "empty": "Ainda não há histórias. Escreva a primeira.",
     "writeLink": "Começar a escrever",
     "howRanking": "Como funciona a ordem",
     "heading": "Histórias, poemas, peças e ensaios",
@@ -230,8 +229,7 @@
   },
   "popularIn": {
     "label": "Populares em",
-    "everywhere": "Todos os lugares",
-    "fallbackNote": "{{country}} ainda tem poucas histórias na lista. Aqui está a lista geral."
+    "everywhere": "Todos os lugares"
   },
   "suggestions": {
     "moreBy": "Mais de {{writer}}",

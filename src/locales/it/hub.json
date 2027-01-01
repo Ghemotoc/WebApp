@@ -50,7 +50,7 @@
       "endsIn_few": "finisce tra {{count}} giorni",
       "endsIn_many": "finisce tra {{count}} di giorni",
       "endsIn_other": "finisce tra {{count}} giorni",
-      "write": "Scrivi partendo da questo spunto",
+      "write": "Scrivi da questo spunto",
       "another": "Un altro spunto",
       "writingFrom": "Stai scrivendo da questo spunto",
       "loadFailed": "Impossibile caricare lo spunto di scrittura. Riprova.",
@@ -58,7 +58,6 @@
       "storyTag": "Dopo la pubblicazione, la storia porta il tag “{{name}}” e compare con le altre nate da questo spunto.",
       "storiesHeading": "Storie nate da questo spunto",
       "storiesOfNamed": "Storie nate dallo spunto “{{name}}”",
-      "noStories": "Ancora nessuna storia nata da questo spunto.",
       "storiesFailed": "Impossibile caricare le storie nate da questo spunto. Riprova."
     },
     "campaign": {
@@ -441,7 +440,9 @@
     "empty": "Nessuno ha ancora scritto partendo da questo spunto. Cominci tu?",
     "helpHeading": "Aiuto per scrivere",
     "pathLine": "Una lezione breve e un piccolo esercizio al giorno",
-    "guidesLine": "Come progettare, scrivere e correggere"
+    "guidesLine": "Come progettare, scrivere e correggere",
+    "thisWeek": "Lo spunto di questa settimana",
+    "earlier": "Spunti precedenti"
   },
   "path": {
     "documentTitle": "Percorso di scrittura · {{productName}}",

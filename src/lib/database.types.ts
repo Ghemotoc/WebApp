@@ -25143,6 +25143,7 @@ export type Database = {
       story_last_kind_number: { Args: { target_story_id: string }; Returns: number };
       story_layout_search_text: { Args: { target_story_id: string }; Returns: string };
       story_library_state: { Args: { story_slug: string }; Returns: Json };
+      story_library_total: { Args: { target_story_id: string }; Returns: number };
       story_like_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state_of: { Args: { target_story_id: string }; Returns: Json };
       story_like_total: { Args: { target_story_id: string }; Returns: number };

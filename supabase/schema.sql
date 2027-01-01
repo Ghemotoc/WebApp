@@ -42249,7 +42249,9 @@ begin
       -- public, and the likes are the story's own Likes (story_likes), not its chapters'.
       'reads', public.story_read_total(story.id),
       'likes', public.story_like_total(story.id),
-      'comments', public.story_comment_total(story.id))
+      'comments', public.story_comment_total(story.id),
+      -- S1-E20-02: how many readers have it in their library, a total and never who.
+      'libraries', public.story_library_total(story.id))
   );
 end;
 $$;
@@ -83327,6 +83329,27 @@ COMMENT ON FUNCTION "public"."story_like_state_of"("target_story_id" "uuid") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_library_total"("target_story_id" "uuid") RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select count(distinct library_entries.user_id)::integer
+  from public.library_entries
+  join public.stories on stories.id = library_entries.story_id
+  join public.profiles on profiles.id = library_entries.user_id
+  where library_entries.story_id in (select public.story_family_ids(target_story_id))
+    and library_entries.user_id <> stories.user_id
+    and profiles.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."story_library_total"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_library_total"("target_story_id" "uuid") IS 'Internal: how many readers have a story, in any of its languages, in their library; without the writer and deleted accounts (S1-E20-02).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_like_total"("target_story_id" "uuid") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -118114,6 +118137,10 @@ GRANT ALL ON FUNCTION "public"."story_like_state"("story_slug" "text") TO "authe
 
 
 REVOKE ALL ON FUNCTION "public"."story_like_state_of"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_library_total"("target_story_id" "uuid") FROM PUBLIC;
 
 
 

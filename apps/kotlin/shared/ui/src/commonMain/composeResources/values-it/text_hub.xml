@@ -56,7 +56,7 @@
     <string name="hub__hub__prompt__eyebrow">Spunto della settimana</string>
     <string name="hub__hub__prompt__earlierEyebrow">Spunto precedente</string>
     <string name="hub__hub__prompt__endsToday">finisce oggi</string>
-    <string name="hub__hub__prompt__write">Scrivi partendo da questo spunto</string>
+    <string name="hub__hub__prompt__write">Scrivi da questo spunto</string>
     <string name="hub__hub__prompt__another">Un altro spunto</string>
     <string name="hub__hub__prompt__writingFrom">Stai scrivendo da questo spunto</string>
     <string name="hub__hub__prompt__loadFailed">Impossibile caricare lo spunto di scrittura. Riprova.</string>
@@ -66,7 +66,6 @@
     <string name="hub__hub__prompt__storiesHeading">Storie nate da questo spunto</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Storie nate dallo spunto “%1$s”</string>
-    <string name="hub__hub__prompt__noStories">Ancora nessuna storia nata da questo spunto.</string>
     <string name="hub__hub__prompt__storiesFailed">Impossibile caricare le storie nate da questo spunto. Riprova.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -501,6 +500,8 @@
     <string name="hub__promptsPage__helpHeading">Aiuto per scrivere</string>
     <string name="hub__promptsPage__pathLine">Una lezione breve e un piccolo esercizio al giorno</string>
     <string name="hub__promptsPage__guidesLine">Come progettare, scrivere e correggere</string>
+    <string name="hub__promptsPage__thisWeek">Lo spunto di questa settimana</string>
+    <string name="hub__promptsPage__earlier">Spunti precedenti</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Percorso di scrittura · %1$s</string>
     <string name="hub__path__backToHub">Torna all’Angolo della scrittura</string>

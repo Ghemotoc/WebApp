@@ -149,7 +149,6 @@
     "updatesLabel": "Se actualiza",
     "updatesLabel_poem": "Se actualiza",
     "lastUpdateLabel": "Último capítulo",
-    "wordsLabel": "Palabras",
     "readsLabel": "Lecturas",
     "likesLabel": "Me gusta",
     "updatesOn": {
@@ -168,8 +167,6 @@
     "rankOf": "de {{value}}",
     "rankedHeading": "Clasificación",
     "classicTranslatedBy": "Traducción de {{name}}",
-    "inLibraryLabel": "En la biblioteca",
-    "inLibraryValue": "{{have}} de {{count}}",
     "sourceLabel": "Fuente",
     "classicFact": "Clásico",
     "anthemFact": "Himno nacional",
@@ -183,7 +180,11 @@
     "moreLikeThis": "Historias parecidas",
     "promptTagLabel": "Historias de la idea “{{name}}”",
     "weeklyPrompt": "Idea de la semana",
-    "campaignPrompt": "Idea para escribir"
+    "campaignPrompt": "Idea para escribir",
+    "inLibraries_one": "En {{formatted}} biblioteca",
+    "inLibraries_few": "En {{formatted}} bibliotecas",
+    "inLibraries_other": "En {{formatted}} bibliotecas",
+    "inLibraries_many": "En {{formatted}} bibliotecas"
   },
   "reader": {
     "next": "Capítulo siguiente",

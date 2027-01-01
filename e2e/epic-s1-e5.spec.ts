@@ -27,7 +27,6 @@ import { expect, test } from './support/test';
 import { checkScreen, LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
-import { storyNumber } from './support/storyNumbers';
 
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
 const blockedId = '00000000-0000-4000-8000-000000000016';
@@ -105,7 +104,7 @@ test.describe('epic check S1-E5 (S1-E5-QA)', () => {
 
   test('journey 1: a visitor browses from Discover to a writer’s stories', async ({ browser }) => {
     const page = await openAs(browser, null, '/discover');
-    // Discover has no category chips since bundle G7: the category fact above a story's title
+    // Discover has no category chips since bundle G7: the category fact under a story's title
     // leads to its category (NEWLOOK-5a; the breadcrumb before it).
     await card(page, 'Quiet orchard').first().click();
     await page
@@ -123,7 +122,9 @@ test.describe('epic check S1-E5 (S1-E5-QA)', () => {
     // story shows twice: the list's card is the last one.
     await card(page, 'Quiet orchard').last().click();
     await expect(page.getByRole('heading', { level: 1, name: 'Quiet orchard' })).toBeVisible();
-    await expect(storyNumber(page, 'Chapters')).toHaveText('1');
+    await expect(
+      page.getByRole('list', { name: 'About this story' }).getByText('1 chapter', { exact: true }),
+    ).toBeVisible();
     await page.getByRole('link', { name: 'See profile' }).click();
     await expect(page).toHaveURL(/\/u\/adult_writer$/);
     await expect(card(page, 'Quiet orchard')).toBeVisible();
@@ -140,7 +141,7 @@ test.describe('epic check S1-E5 (S1-E5-QA)', () => {
     const page = await openAs(browser, null, '/');
     await page.getByRole('link', { name: 'Start reading' }).click();
     await expect(page).toHaveURL(/\/discover$/);
-    // Step 2: a story from a shelf, then its category through the fact above the title.
+    // Step 2: a story from a shelf, then its category through the fact under the title.
     await card(page, 'Quiet orchard').first().click();
     await expect(page.getByRole('heading', { level: 1, name: 'Quiet orchard' })).toBeVisible();
     await page

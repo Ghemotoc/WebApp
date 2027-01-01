@@ -303,7 +303,6 @@ function DiscoverShelves() {
     return (
       <EmptyState
         title={t('seeAll.empty')}
-        description={t('discover.empty')}
         action={<Link to="/write/new">{t('discover.writeLink')}</Link>}
       />
     );

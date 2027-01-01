@@ -16,6 +16,7 @@ import { Link } from 'react-router';
 
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { cn } from '@/lib/utils';
+import { forumShowsCounts } from '@/lib/publicCounts';
 
 import type { ForumEntry } from '../api/forumIndex';
 import { boldNumber } from '../lib/boldNumber';
@@ -75,14 +76,17 @@ function ForumLine({ forum }: { forum: ForumEntry }) {
 }
 
 /**
- * "312 threads" over "4.1k posts", each number in bold (kit .fonum).
+ * "312 threads" over "4.1k posts", each number in bold (kit .fonum), from five threads on
+ * (S1-E20-02).
  *
- * @returns the two lines
+ * @returns the two lines, or their empty place for a forum with fewer threads
  */
 function ForumNumbers({ forum }: { forum: ForumEntry }) {
   const { t, i18n } = useForumsTranslation();
   // Locale-aware short numbers: 4.1k in English, 4,1 K in Romanian (DoD: locale-aware numbers).
   const format = new Intl.NumberFormat(i18n.language, { notation: 'compact' });
+  // The place stays, so the latest post keeps its column under the rows with numbers.
+  if (!forumShowsCounts(forum.threadCount)) return <div />;
   const threads = format.format(forum.threadCount);
   const posts = format.format(forum.postCount);
   return (

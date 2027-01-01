@@ -128,7 +128,6 @@
     <string name="reading__storyPage__updatesLabel">Updates</string>
     <string name="reading__storyPage__updatesLabel_poem">Updates</string>
     <string name="reading__storyPage__lastUpdateLabel">Last chapter</string>
-    <string name="reading__storyPage__wordsLabel">Words</string>
     <string name="reading__storyPage__readsLabel">Reads</string>
     <string name="reading__storyPage__likesLabel">Likes</string>
     <string name="reading__storyPage__updatesOn__0">Sundays</string>
@@ -151,9 +150,6 @@
     <string name="reading__storyPage__rankedHeading">Ranked</string>
     <!-- %1 = name -->
     <string name="reading__storyPage__classicTranslatedBy">Translated by %1$s</string>
-    <string name="reading__storyPage__inLibraryLabel">In the library</string>
-    <!-- %1 = have, %2 = count -->
-    <string name="reading__storyPage__inLibraryValue">%1$s of %2$s</string>
     <string name="reading__storyPage__sourceLabel">Source</string>
     <string name="reading__storyPage__classicFact">Classic</string>
     <string name="reading__storyPage__anthemFact">National anthem</string>
@@ -231,6 +227,12 @@
         <item quantity="one">%1$s of %2$s part</item>
         <item quantity="few">%1$s of %2$s parts</item>
         <item quantity="other">%1$s of %2$s parts</item>
+    </plurals>
+    <!-- %1 = formatted -->
+    <plurals name="reading__storyPage__inLibraries">
+        <item quantity="one">In %1$s library</item>
+        <item quantity="few">In %1$s libraries</item>
+        <item quantity="other">In %1$s libraries</item>
     </plurals>
     <string name="reading__reader__next">Next chapter</string>
     <!-- %1 = number, %2 = total -->

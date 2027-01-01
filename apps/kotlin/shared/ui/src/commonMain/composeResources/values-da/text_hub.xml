@@ -63,7 +63,6 @@
     <string name="hub__hub__prompt__storiesHeading">Fortællinger ud fra denne idé</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Fortællinger ud fra skriveidéen »%1$s«</string>
-    <string name="hub__hub__prompt__noStories">Ingen fortællinger ud fra denne idé endnu.</string>
     <string name="hub__hub__prompt__storiesFailed">Kunne ikke hente fortællingerne ud fra denne idé. Prøv igen.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -475,6 +474,8 @@
     <string name="hub__promptsPage__helpHeading">Hjælp til at skrive</string>
     <string name="hub__promptsPage__pathLine">En kort lektion og en lille opgave hver dag</string>
     <string name="hub__promptsPage__guidesLine">Sådan planlægger, skriver og redigerer du</string>
+    <string name="hub__promptsPage__thisWeek">Denne uges skriveidé</string>
+    <string name="hub__promptsPage__earlier">Tidligere skriveidéer</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Læringsforløb · %1$s</string>
     <string name="hub__path__backToHub">Tilbage til Skribenthubben</string>

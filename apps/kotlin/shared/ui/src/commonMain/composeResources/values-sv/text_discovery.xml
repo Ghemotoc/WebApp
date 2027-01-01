@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Läs · %1$s</string>
     <string name="discovery__discover__loadFailed">Det gick inte att ladda berättelserna. Försök igen.</string>
-    <string name="discovery__discover__empty">Inga berättelser än. Skriv den första.</string>
     <string name="discovery__discover__writeLink">Börja skriva</string>
     <string name="discovery__discover__howRanking">Så sorterar vi</string>
     <string name="discovery__discover__heading">Berättelser, dikter, pjäser och essäer</string>
@@ -263,8 +262,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Populärt i</string>
     <string name="discovery__popularIn__everywhere">Överallt</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s har för få berättelser med placering än. Här visas listan för alla länder.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">Mer av %1$s</string>
     <string name="discovery__suggestions__likeThis">Liknande berättelser</string>

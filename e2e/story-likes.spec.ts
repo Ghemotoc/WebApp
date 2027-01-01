@@ -66,18 +66,17 @@ test.describe('the story page as drawn on board B01 (bundle 2)', () => {
   test.beforeAll(seedChapter);
   test.afterAll(cleanUp);
 
-  test('a visitor sees the reads first, the state in bold and no Status row', async ({
-    browser,
-  }) => {
+  test('a visitor sees the reads, the facts in one line and no Status row', async ({ browser }) => {
     const page = await openAs(browser, null, storyAddress);
-    await expect(storyNumber(page, 'Chapters')).toHaveText('1');
     await expect(storyNumber(page, 'Reads')).toHaveText('12');
-    await expect(storyNumber(page, 'Likes')).toHaveText('0');
+    // No like yet, so the page has no Likes row (S1-E20-02).
+    await expect(storyNumber(page, 'Likes')).toHaveCount(0);
     const facts = page.getByRole('list', { name: 'About this story' });
     const state = facts.getByText('Ongoing', { exact: true });
     await expect(state).toBeVisible();
-    // The fact boxes are Inter 600 (kit `.fact`).
-    await expect(state).toHaveCSS('font-weight', '600');
+    await expect(facts.getByText('1 chapter', { exact: true })).toBeVisible();
+    // One quiet line of facts in the meta size (S1-E20-02, board R4-SmallNumbers).
+    await expect(state).toHaveCSS('font-size', '13px');
     await expect(page.getByRole('button', { name: 'Like', exact: true })).toHaveCount(0);
     const labels = page.getByRole('heading', { name: 'Labels from the writer' }).locator('..');
     await expect(labels.getByText('Status', { exact: true })).toHaveCount(0);
@@ -96,7 +95,7 @@ test.describe('the story page as drawn on board B01 (bundle 2)', () => {
     await expect(storyNumber(page, 'Likes')).toHaveText('1');
     await liked.click();
     await expect(like).toHaveAttribute('aria-pressed', 'false');
-    await expect(storyNumber(page, 'Likes')).toHaveText('0');
+    await expect(storyNumber(page, 'Likes')).toHaveCount(0);
     await page.context().close();
   });
 
