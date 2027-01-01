@@ -42,7 +42,7 @@ import {
   chapterNumberClass,
   chapterRightClass,
   chapterRowClass,
-  currentChapterRowClass,
+  currentContentsRowClass,
 } from '../lib/chapterRowClasses';
 
 import { chapterContentsButtonId, chapterContentsPanelId } from './ChapterContentsControl';
@@ -213,7 +213,7 @@ function ContentsRowEnd(props: { chapter: StoryPageChapter; reader: ContentsRowR
 
 /**
  * One chapter's row (kit `.chl`, board B22): its number, its title as a link and the right-hand
- * part; the chapter being read sits on the hero fill with aria-current and "You are here" for
+ * part; the chapter being read sits on a fill of its own with aria-current and "You are here" for
  * screen readers, so the mark never rests on colour alone.
  *
  * @returns the list item
@@ -230,7 +230,7 @@ export function ContentsRow(props: {
   const { t } = useTranslation('reading');
   const number = props.number ?? chapter.kindNumber;
   return (
-    <li className={isCurrent ? currentChapterRowClass : chapterRowClass}>
+    <li className={isCurrent ? currentContentsRowClass : chapterRowClass}>
       <span className={chapterNumberClass}>{number ?? ''}</span>
       <span className="min-w-0 flex-1">
         <Link

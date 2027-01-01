@@ -1,30 +1,17 @@
 /**
- * PauseIcon: a "pause" sign (two bars), drawn as an inline SVG (story S1-E5-10).
- * Used by: the Featured this week band's pause button on Discover. Plain icons are allowed for
- * anything under 18 px (DoD design rules). Decorative: hidden from screen readers, so the button
- * around it must have its own accessible name.
+ * PauseIcon: the two filled bars that stop something for a while.
+ * Who uses it: the moving parts of the public pages. What it calls: PhosphorIcon.
+ * Decorative: hidden from screen readers, so the control around it has the name.
  */
-import type { SVGProps } from 'react';
+import { PhosphorIcon, type IconProps } from './PhosphorIcon';
+import { smallDrawings } from './phosphor/smallDrawings';
 
 /**
- * Draws the icon at the size given (default 14 px), filled in the current text colour.
+ * Draws the icon at the size given (default 14 px) in the current text color.
  *
  * @param props.size - width and height in pixels
  * @returns the SVG element
  */
-export function PauseIcon({ size = 14, ...svgProps }: SVGProps<SVGSVGElement> & { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-      {...svgProps}
-    >
-      <rect x="6" y="4" width="4" height="16" rx="1" />
-      <rect x="14" y="4" width="4" height="16" rx="1" />
-    </svg>
-  );
+export function PauseIcon({ size = 14, ...iconProps }: IconProps) {
+  return <PhosphorIcon drawing={smallDrawings.pause} size={size} {...iconProps} />;
 }

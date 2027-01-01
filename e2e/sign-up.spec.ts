@@ -10,6 +10,8 @@
  *   the username chosen on the form (S1-E2-04) is saved with it, so it is active at once;
  * - a 9-character password is refused and a mismatched confirmation is shown before sending;
  * - pasting into the password fields works (WCAG 2.2, 3.3.8);
+ * - on a slow connection, a press on "Join free" before the Terms have loaded shows that it is
+ *   working, and the sign-up goes on by itself, once (S1-E2-35);
  * - a throwaway email address is refused before anything is sent (bundle ADMIN-2, part f1);
  * - the sign-up screens pass axe and don't scroll sideways at 390, 768 and 1440 px.
  * Test data: synthetic @example.com addresses, removed after each test (seed personas untouched).
@@ -159,6 +161,39 @@ test('an invited adult signs up, confirms the email from Mailpit and is confirme
     await expect(
       page.getByRole('heading', { name: 'Finish setting up your profile' }),
     ).toBeVisible();
+  } finally {
+    removeAccount(address);
+  }
+});
+
+test('on a slow connection, an early press on Join free goes on by itself, once (S1-E2-35)', async ({
+  page,
+}) => {
+  const address = newAddress();
+  // The Terms and the Privacy notice wait until the test lets them through.
+  let letThrough = () => {};
+  const isLetThrough = new Promise<void>((resolve) => (letThrough = resolve));
+  await page.route('**/rest/v1/legal_document_versions*', async (route) => {
+    await isLetThrough;
+    await route.continue();
+  });
+  let signUpCalls = 0;
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url().includes('/auth/v1/signup')) signUpCalls += 1;
+  });
+  try {
+    await openInEnglish(page, '/sign-up');
+    await fillSignUp(page, address, 'a long and private passphrase');
+    await page.getByRole('button', { name: 'Join free' }).click();
+    // The button says that it is working, can't be pressed again, and what was typed stays.
+    await expect(page.getByRole('button', { name: 'Creating the account…' })).toBeDisabled();
+    await expect(page.getByLabel('Email', { exact: true })).toHaveValue(address);
+    expect(signUpCalls).toBe(0);
+    letThrough();
+    await expect(
+      page.getByRole('status').getByText(new RegExp(`Link sent to ${address}`)),
+    ).toBeVisible();
+    expect(signUpCalls).toBe(1);
   } finally {
     removeAccount(address);
   }

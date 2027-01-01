@@ -19,7 +19,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { NavIcon } from '@/components/icons/NavIcon';
+import { StoryIcon } from '@/components/icons/StoryIcon';
 import { Button } from '@/components/ui/Button';
 
 import type { ReportableType } from '../api/reports';
@@ -141,7 +141,7 @@ export function ReportButton({
         onClick={open}
       >
         {/* The flag is decorative: the accessible name says what is reported. */}
-        {lookShowsFlag.has(look) && <NavIcon name="flag" size={look === 'icon' ? 16 : 14} />}
+        {lookShowsFlag.has(look) && <StoryIcon name="flag" size={look === 'icon' ? 16 : 14} />}
         {look !== 'icon' && (visibleLabel ?? t('actions.report'))}
         {screenReaderEnd !== undefined && <span className="sr-only"> {screenReaderEnd}</span>}
       </Button>

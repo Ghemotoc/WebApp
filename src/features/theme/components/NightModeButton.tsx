@@ -16,7 +16,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
+import { NavIcon } from '@/components/icons/NavIcon';
 import { Button } from '@/components/ui/Button';
 
 import { useNightMode } from '../hooks/useNightMode';
@@ -33,7 +33,7 @@ export function NightModeButton() {
   const label = isNightOn ? t('theme.day') : t('theme.night');
   return (
     <Button type="button" variant="onFooter" size="sm" onClick={toggle}>
-      <ActionIcon name={isNightOn ? 'sun' : 'moon'} size={16} />
+      <NavIcon name={isNightOn ? 'sun' : 'moon'} size={16} />
       {label}
     </Button>
   );
