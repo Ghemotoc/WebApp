@@ -29,6 +29,7 @@
  */
 import { forwardOfMovedPage } from '../src/features/guides/lib/movedHelpPages.ts';
 import { isAppPagePath, type AppPageLanguage } from '../src/lib/appPageLanguages.ts';
+import { isRestingPagePath } from '../src/lib/restingPages.ts';
 import { olderAddressForward } from '../src/lib/websitePlace.ts';
 import { openLanguagesFrom, type OpenLanguagesHost } from './app-page-language.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
@@ -266,7 +267,8 @@ export function withAppPageLanguageCopies(
  * LANG-1. A search engine should get the address the page lives at ("/guides").
  *
  * @param entries - the addresses the database listed
- * @returns the final addresses in the same order, each once, with the latest day it changed
+ * @returns the final addresses in the same order, each once, with the latest day it changed,
+ *   without the pages that rest
  */
 export function withFinalAddresses(entries: readonly SitemapEntry[]): SitemapEntry[] {
   const byPath = new Map<string, SitemapEntry>();
@@ -274,6 +276,8 @@ export function withFinalAddresses(entries: readonly SitemapEntry[]): SitemapEnt
     // Step 1: the address without its country, then the guide a moved page leads to.
     const current = olderAddressForward(entry.path) ?? entry.path;
     const path = forwardOfMovedPage(current) ?? current;
+    // A page that rests leads to the home page, which is listed already (S1-E20-19).
+    if (isRestingPagePath(path)) continue;
     // Step 2: two old addresses can lead to one page; it is listed once, with the later day.
     const listed = byPath.get(path);
     const isNewer = (entry.changed_on ?? '') > (listed?.changed_on ?? '');

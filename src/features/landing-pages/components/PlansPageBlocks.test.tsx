@@ -68,6 +68,14 @@ describe('the Plans page hero', () => {
 });
 
 describe('the comparison of the plans', () => {
+  it('says above the table from when it holds', () => {
+    const intro = 'From the day plans open';
+    showPage([{ ...plansTable, en: { ...tableWords, intro } }]);
+    const line = screen.getByText(intro);
+    const table = screen.getByRole('table');
+    expect(line.compareDocumentPosition(table)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it('is a table whose rows and columns have names', () => {
     showPage([plansTable]);
     const table = screen.getByRole('table', { name: 'Compare the plans' });

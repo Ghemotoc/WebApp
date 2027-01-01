@@ -49,5 +49,11 @@
     "october": "octobre",
     "november": "novembre",
     "december": "décembre"
+  },
+  "firstChoices": {
+    "likesIntro": "Choisis ce que tu veux. Tes choix remplissent « Choisies pour toi » sur la page Parcourir. Tu peux les changer dans les Paramètres.",
+    "noticeBody": "Choisis une langue et ce que tu veux lire et écrire. Une minute, et chaque étape est facultative.",
+    "settingsIntro": "Les choix derrière « Choisies pour toi » sur la page Parcourir. Personne d’autre ne les voit.",
+    "goToBrowse": "Aller à Parcourir"
   }
 }

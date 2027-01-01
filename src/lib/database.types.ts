@@ -17003,6 +17003,19 @@ export type Database = {
         };
         Returns: string;
       };
+      change_character_relationship: {
+        Args: {
+          cousin_degree?: number;
+          cousin_removed?: number;
+          custom_label: string;
+          first_character_id: string;
+          note: string;
+          relationship_id: string;
+          relationship_kind: string;
+          reverse_label?: string;
+        };
+        Returns: Json;
+      };
       change_is_too_soon: {
         Args: { last_changed_at: string; setting_key: string };
         Returns: boolean;
@@ -19462,6 +19475,7 @@ export type Database = {
         Args: { used_keys: string[]; wanted_page_key: string };
         Returns: Json;
       };
+      landing_icon_card_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_json_list: { Args: { value: Json }; Returns: Json };
       landing_language_problems: {
         Args: { content: Json; wanted_language: string };

@@ -1568,16 +1568,14 @@ CREATE OR REPLACE FUNCTION "public"."about_page_numbers"() RETURNS "jsonb"
     'classic_authors', kept.classic_authors,
     'classic_works', kept.classic_works)
   from public.about_page_numbers_kept as kept
-  where kept.counted_at > now() - interval '1 day'
-    and least(kept.members, kept.member_works, kept.languages,
-              kept.classic_authors, kept.classic_works) > 0;
+  where kept.counted_at > now() - interval '1 day';
 $$;
 
 
 ALTER FUNCTION "public"."about_page_numbers"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; null when there is nothing right to show (S1-E5-15).';
+COMMENT ON FUNCTION "public"."about_page_numbers"() IS 'The totals at the end of the About us page, for everyone: stored numbers only, countries from 5 members up; a 0 is passed on and the page leaves its card out; null when the count is missing or older than a day (S1-E5-15, S1-E5-47).';
 
 
 
@@ -24096,6 +24094,83 @@ COMMENT ON FUNCTION "public"."certificate_student_id"("space" "public"."spaces",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text" DEFAULT ''::"text", "cousin_degree" integer DEFAULT NULL::integer, "cousin_removed" integer DEFAULT NULL::integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  link public.story_character_relationships;
+  second_character_id uuid;
+  is_custom boolean := relationship_kind = 'custom';
+  is_cousin boolean := relationship_kind = 'cousin_of';
+  -- The types that say the same thing from both sides, as add_character_relationship() has them.
+  reads_both_ways boolean := relationship_kind in
+    ('sibling_of', 'partner_of', 'cousin_of', 'friend_of', 'ally_of', 'enemy_of');
+begin
+  -- Step 1: a signed-in writer and their own relationship, between two characters still theirs.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to change your characters.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into link from public.story_character_relationships as links
+  where links.id = relationship_id and links.user_id = (select auth.uid());
+  if link.id is null
+     or (public.my_story_character(link.from_character_id)).id is null
+     or (public.my_story_character(link.to_character_id)).id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: the direction. The sentence starts with one of the same two characters.
+  if first_character_id = link.from_character_id then
+    second_character_id := link.to_character_id;
+  elsif first_character_id = link.to_character_id then
+    second_character_id := link.from_character_id;
+  else
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 3: the same lock and the same "recorded once" rule as add_character_relationship(). The
+  -- relationship being changed doesn't count as its own double.
+  perform pg_advisory_xact_lock(hashtext('story_character_relationships:' || link.story_id));
+  if not is_custom and exists (
+    select 1 from public.story_character_relationships as existing
+    where existing.kind = relationship_kind
+      and existing.id <> link.id
+      and ((existing.from_character_id = first_character_id and existing.to_character_id = second_character_id)
+        or (reads_both_ways
+            and existing.from_character_id = second_character_id and existing.to_character_id = first_character_id))
+  ) then
+    raise exception 'That relationship is already there.'
+      using errcode = 'check_violation', hint = 'already_there';
+  end if;
+  -- Step 4: the change; values that don't belong to the type are dropped, and the table's checks
+  -- refuse the rest. The columns that aren't named here stay as they were.
+  update public.story_character_relationships as links set
+    from_character_id = first_character_id,
+    to_character_id = second_character_id,
+    kind = relationship_kind,
+    custom_label = case when is_custom
+      then btrim(coalesce(change_character_relationship.custom_label, '')) else '' end,
+    reverse_label = case when is_custom
+      then btrim(coalesce(change_character_relationship.reverse_label, '')) else '' end,
+    note = btrim(coalesce(change_character_relationship.note, '')),
+    cousin_degree = case when is_cousin then change_character_relationship.cousin_degree end,
+    cousin_removed = case when is_cousin
+      then coalesce(change_character_relationship.cousin_removed, 0) end
+  where links.id = link.id;
+  -- Step 5: deleted in another tab between step 1 and here: say so instead of "ok".
+  if not found then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  return jsonb_build_object('outcome', 'ok');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) IS 'Changes the type, direction, labels and note of one of the caller''s relationships between characters, and nothing else about it, so a writer need not delete it and type it again. Only its writer may; the same relationship a second time is refused (S1-E17-41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."change_is_too_soon"("last_changed_at" timestamp with time zone, "setting_key" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -43988,12 +44063,26 @@ begin
     end loop;
   end if;
   if showcase_kind not in ('', 'tool', 'words_card') then
-    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall', 'who_can_read') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
     foreach language_code in array array['ro', 'en'] loop
       if btrim(coalesce(block #>> array[language_code, 'showcase_alt'], '')) = '' then
         problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
+      end if;
+    end loop;
+  end if;
+  -- S1-E20-22: the card with a writer's choice has its own words: a title, one to three choices, one
+  -- a line, and what the first one means.
+  if showcase_kind = 'who_can_read' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'showcase_lines', 1, 3,
+      '^[^|]*[^| ][^|]*$');
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_title'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_title:empty');
+      end if;
+      if btrim(coalesce(block #>> array[language_code, 'showcase_text'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_text:empty');
       end if;
     end loop;
   end if;
@@ -44165,6 +44254,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     -- PLANS-1 (board A10b): the plan cards and the plans side by side.
     ('plan_cards', 'heading', 80, true), ('plan_cards', 'plans', 3000, true),
     ('plan_table', 'heading', 80, true), ('plan_table', 'columns', 400, true),
+    -- S1-E20-14: the line between the heading and the table, optional: from when the plans hold.
+    ('plan_table', 'intro', 120, false),
     ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false),
     -- LANDING-FIX-1b: a hero's facts beside the title (Classes, board A10gp), one a line.
     ('hero', 'facts', 400, false),
@@ -44220,7 +44311,7 @@ $$;
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA, PLANS-1, LANDING-FIX-1b and ABOUT-3 added blocks; S1-E11-92 adds landing_tool_field_rules()).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA, PLANS-1, LANDING-FIX-1b and ABOUT-3 added blocks; S1-E11-92 adds landing_tool_field_rules(); S1-E20-14 the plan table''s line).';
 
 
 
@@ -44507,6 +44598,27 @@ ALTER FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "u
 
 
 COMMENT ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) IS 'Internal: the next house ad for one of our landing pages not yet on the page (S1-E12-04, S1-E12-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case when block ->> 'kind' = 'icon_cards' then
+    public.landing_about_lines_problems(block, block_path, 'icon_lines', 2, 4,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(key|eye|chat|tag|text_lines|members) *'
+      || '(\| *(lilac|sky|yellow|pink|green)? *'
+      || '(\| *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *'
+      || '(; *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *)*)?)?$')
+  else '{}'::text[] end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards (S1-E20-22).';
 
 
 
@@ -45455,7 +45567,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     -- S1-E11-98: a space to name and color.
     ('try_space', 'heading', 60, true), ('try_space', 'owner_name', 40, true),
     ('try_space', 'body', 300, true), ('try_space', 'thread_lines', 600, true),
-    ('try_space', 'space_rules', 400, true);
+    ('try_space', 'space_rules', 400, true),
+    -- S1-E20-22: two to four cards with an icon.
+    ('icon_cards', 'heading', 80, true), ('icon_cards', 'body', 200, false),
+    ('icon_cards', 'icon_lines', 2000, true);
 $$;
 
 
@@ -45483,9 +45598,9 @@ begin
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline|link|search|series|tags|clock|lock|flag) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
-  -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
+  -- Step 1b (S1-E11-100; up to four since S1-E20-22): the links to other pages, all our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
-    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 3,
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 4,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)? *$');
   end if;
   -- Step 1c (S1-E11-93): the Story Atlas's sample story.
@@ -45540,6 +45655,8 @@ begin
   end if;
   -- Step 1i (S1-E11-98): the threads and the rules of a space.
   problems := problems || public.landing_space_problems(block, block_path);
+  -- Step 1j (S1-E20-22): the cards with an icon.
+  problems := problems || public.landing_icon_card_problems(block, block_path);
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
     problems := problems || (block_path || '.tint:unknown');
@@ -105277,6 +105394,11 @@ REVOKE ALL ON FUNCTION "public"."certificate_student_id"("space" "public"."space
 
 
 
+REVOKE ALL ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."change_character_relationship"("relationship_id" "uuid", "first_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."change_is_too_soon"("last_changed_at" timestamp with time zone, "setting_key" "text") FROM PUBLIC;
 
 
@@ -108126,6 +108248,10 @@ REVOKE ALL ON FUNCTION "public"."landing_featured_problems"("block" "jsonb", "bl
 
 
 REVOKE ALL ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 

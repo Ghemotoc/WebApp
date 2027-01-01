@@ -4,7 +4,7 @@
  *
  * What it proves:
  * - /c/plans opens with the early member offer in a white card, shows the three plan cards, then
- *   "Compare the plans": three plan columns, three groups and fourteen feature rows, a grey cross
+ *   "Compare the plans": three plan columns, three groups and twelve feature rows, a grey cross
  *   read out as "Not included", then the questions and the closing box;
  * - under 768 px the table never scrolls sideways: each value stands under its plan's name, and it
  *   is still a table with column and row names for screen readers;
@@ -101,7 +101,9 @@ test.describe('the Plans page (S1-E20-14)', () => {
       .getByRole('listitem')
       .filter({ has: page.getByRole('heading', { level: 3, name: 'Premium' }) });
     await expect(premiumCard.getByText('Everything in Pro, plus')).toBeVisible();
-    // The table: three plans, three groups and fourteen features; no price and no Buy button.
+    // The line above the table: the limits hold once plans open, not today (Laura, 1 Jan 2027).
+    await expect(page.getByText('From the day plans open', { exact: true })).toBeVisible();
+    // The table: three plans, three groups and twelve features; no price and no Buy button.
     const table = page.getByRole('table', { name: 'Compare the plans' });
     await expect(table.getByRole('columnheader')).toHaveCount(4);
     await expect(table.locator('th[scope="rowgroup"]')).toHaveText([
@@ -109,9 +111,9 @@ test.describe('the Plans page (S1-E20-14)', () => {
       'Writing',
       'Readers and stats',
     ]);
-    await expect(table.getByRole('row')).toHaveCount(1 + 3 + 14);
-    const noAds = table.getByRole('row', { name: /No ads/ });
-    await expect(noAds.getByText('Not included')).toHaveCount(2);
+    await expect(table.getByRole('row')).toHaveCount(1 + 3 + 12);
+    const download = table.getByRole('row', { name: /Download the stats/ });
+    await expect(download.getByText('Not included')).toHaveCount(2);
     await expect(page.getByRole('button', { name: /buy/i })).toHaveCount(0);
     await expect(page.getByText(/€|\$/)).toHaveCount(0);
     await expect(page.getByRole('main').getByRole('link', { name: 'Start a story' })).toBeVisible();

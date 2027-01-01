@@ -44,7 +44,7 @@ function TreeCards({
   words,
   rootId,
 }: Omit<FamilyTreeDrawingProps, 'tree'> & { layout: TreeLayout }) {
-  const metaOf = useCardMeta(false);
+  const metaOf = useCardMeta();
   /** The line under a card's name, or nothing for a character no longer in the cast. */
   const lineOf = (characterId: string) => {
     const character = cast.characters.find((candidate) => candidate.id === characterId);

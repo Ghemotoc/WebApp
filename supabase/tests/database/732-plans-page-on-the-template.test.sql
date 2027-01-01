@@ -4,14 +4,15 @@
 -- - today's version names the early member offer in the card and in one answer, in ten languages;
 -- - the version of 1 February 2027 has no card and the later answer, and nothing else differs;
 -- - a visitor gets the offer until 23:59 Romanian time on 31 January 2027 and not a minute longer;
--- - no price, no old tryout words and the same number of rows in every language.
+-- - no price, no old tryout words and the same number of rows in every language;
+-- - a line above the table says from when the limits hold, and it is the only new field there.
 -- Who runs it: npx supabase test db. The versions are read from the table, so the test says the same
 -- on any later day.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(17);
 
 /* ---------- 1. The hero with a card of words ---------- */
 
@@ -68,6 +69,22 @@ select is(
 select is((select count(*)::integer from plans_versions
     where content::text ~ '[€$]|tryout' or public.landing_page_problems('information', content) <> '{}'),
   0, 'both pass the checks of Publish, with no price and no tryout words');
+
+-- Facts of 1 January 2027: what every member has today is not sold as a plan's own.
+select is((select count(*)::integer from plans_versions cross join lateral unnest(languages) as codes (code)
+    where btrim(coalesce(content #>> array['blocks', '2', code, 'intro'], '')) <> ''),
+  20, 'both versions say above the table, in ten languages, from when it holds');
+select is((select count(*)::integer from plans_versions
+    where content #>> '{blocks,2,en,intro}' = 'From the day plans open'
+      and content #>> '{blocks,2,en,rows}' like '%Version history | Bring back an earlier version | 14 days | 30 days | No limit%'
+      and content #>> '{blocks,2,en,rows}' like '%Stats by date | See how a story did last month | Last 30 days | Up to 12 months | Any dates%'
+      and content #>> '{blocks,2,en,rows}' !~* 'no ads|search engines'
+      and content #>> '{blocks,1,en,plans}' !~* 'no ads|version'),
+  2, 'the table and the cards say only what is or will be true');
+select is((select string_agg(rules.field_name || ' ' || rules.longest || ' ' || rules.is_required, ', ')
+    from public.landing_block_field_rules() as rules
+    where rules.block_kind = 'plan_table' and rules.field_name = 'intro'),
+  'intro 120 false', 'staff may write that line, and may leave it out');
 
 /* ---------- 3. When each one shows ---------- */
 

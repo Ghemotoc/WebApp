@@ -712,27 +712,12 @@
         "stories": [],
         "popular_in": null
     },
+    "feature_flags?key,is_enabled": [],
     "my_account_deletion {}": {
         "state": "open",
         "deletion_days": 14,
         "signed_in_recently": true
     },
-    "my_discover_cards {}": {
-        "continue_reading": null,
-        "draft": null,
-        "may_write": true
-    },
-    "my_member_hints {}": {
-        "is_shown": true,
-        "joined_on": "2026-12-23",
-        "today": "2026-12-23",
-        "hints": []
-    },
-    "my_reading_languages {}": [
-        "en"
-    ],
-    "my_unread_notification_count {}": 4,
-    "unread_message_count {}": 0,
     "my_age_check {}": {
         "proof": {
             "route": null,
@@ -755,6 +740,28 @@
         "can_ask_manual": false,
         "face_minimum_age": 13
     },
+    "my_discover_cards {}": {
+        "continue_reading": null,
+        "draft": null,
+        "may_write": true
+    },
+    "my_finish_account {}": {
+        "needs_birth_date": false,
+        "needs_email": false
+    },
+    "my_legal_documents_to_accept {}": [],
+    "my_member_hints {}": {
+        "is_shown": true,
+        "joined_on": "2026-12-23",
+        "today": "2026-12-23",
+        "hints": []
+    },
+    "my_onboarding {}": {
+        "outcome": "ok",
+        "is_due": false,
+        "has_handle": true,
+        "age_band": "18_plus"
+    },
     "my_parental_consent {}": {
         "status": null,
         "outcome": "ok",
@@ -766,5 +773,106 @@
         "grace_until": null,
         "parent_email": null,
         "needs_consent": false
-    }
+    },
+    "my_reading_languages {}": [
+        "en"
+    ],
+    "my_unread_notification_count {}": 4,
+    "onboarding_topics {\"wanted_language\":\"en\"}": [
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000000",
+            "name": "Dragons"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000001",
+            "name": "Fairy tales"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000002",
+            "name": "Friendship"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000003",
+            "name": "Ghosts"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000004",
+            "name": "Love"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000005",
+            "name": "Mystery"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000006",
+            "name": "Sea"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Slow burn"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000008",
+            "name": "Time travel"
+        }
+    ],
+    "onboarding_topics {\"wanted_language\":\"ro\"}": [
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000000",
+            "name": "Dragoni"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000001",
+            "name": "Basme"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000002",
+            "name": "Prietenie"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000003",
+            "name": "Fantome"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000004",
+            "name": "Dragoste"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000005",
+            "name": "Mister"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000006",
+            "name": "Mare"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Slow burn"
+        },
+        {
+            "tag_id": "00000000-0000-4000-8000-000000000008",
+            "name": "Călătorii în timp"
+        }
+    ],
+    "regions?code,country_code,name_ro,name_en": [
+        {
+            "code": "RO-B",
+            "country_code": "RO",
+            "name_ro": "București",
+            "name_en": "Bucharest"
+        },
+        {
+            "code": "RO-CJ",
+            "country_code": "RO",
+            "name_ro": "Cluj",
+            "name_en": "Cluj"
+        },
+        {
+            "code": "RO-PH",
+            "country_code": "RO",
+            "name_ro": "Prahova",
+            "name_en": "Prahova"
+        }
+    ],
+    "unread_message_count {}": 0
 }

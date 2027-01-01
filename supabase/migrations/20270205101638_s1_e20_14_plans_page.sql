@@ -5,7 +5,8 @@
  * Why: the page said the same things several times and its table scrolled sideways on phones.
  * What it does:
  *   1. landing_block_extra_problems() knows the new hero with a card of words ("words_card").
- *   2. Two new versions of /c/plans in ten languages: today's, with the early member offer in the
+ *   2. landing_block_field_rules() knows the line above a plan table, which says from when it holds.
+ *   3. Two new versions of /c/plans in ten languages: today's, with the early member offer in the
  *      card and in one answer, and the one that starts on 1 February 2027 without the offer card
  *      and with the answer Laura wrote for that day.
  * How the offer ends by itself: landing_page_live_version() shows the published version with the
@@ -58,12 +59,26 @@ begin
     end loop;
   end if;
   if showcase_kind not in ('', 'tool', 'words_card') then
-    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall', 'who_can_read') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
     foreach language_code in array array['ro', 'en'] loop
       if btrim(coalesce(block #>> array[language_code, 'showcase_alt'], '')) = '' then
         problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
+      end if;
+    end loop;
+  end if;
+  -- S1-E20-22: the card with a writer's choice has its own words: a title, one to three choices, one
+  -- a line, and what the first one means.
+  if showcase_kind = 'who_can_read' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'showcase_lines', 1, 3,
+      '^[^|]*[^| ][^|]*$');
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_title'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_title:empty');
+      end if;
+      if btrim(coalesce(block #>> array[language_code, 'showcase_text'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_text:empty');
       end if;
     end loop;
   end if;
@@ -93,7 +108,115 @@ comment on function public.landing_block_extra_problems(jsonb, text) is
   'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture or card of words and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92, S1-E20-14).';
 revoke all on function public.landing_block_extra_problems(jsonb, text) from public;
 
-/* ---------- 2. The two versions of the page ---------- */
+/* ---------- 2. The line above the plan table ---------- */
+
+/*
+ * landing_block_field_rules: the text fields of each landing page block, with their limits. Every
+ * line as before; S1-E20-14 adds the line between a plan table's heading and the table ("From the
+ * day plans open", Laura, 1 Jan 2027: the table says what holds once plans open, not today).
+ */
+create or replace function public.landing_block_field_rules()
+returns table (block_kind text, field_name text, longest integer, is_required boolean)
+language sql
+immutable
+set search_path = ''
+as $$
+  values
+    ('hero', 'title', 80, true), ('hero', 'intro', 300, false),
+    -- BOOKS-A10: the kicker, the violet second line and the two buttons, all optional.
+    ('hero', 'kicker', 80, false), ('hero', 'title_accent', 80, false),
+    ('hero', 'button_label', 40, false), ('hero', 'member_button_label', 40, false),
+    -- NEWLOOK-3d: the note under the buttons, optional (board A10).
+    ('hero', 'note', 200, false),
+    -- LANDING-CTA: the words inside the product picture beside the title (boards A10d to A10g).
+    -- Optional here; landing_block_extra_problems() asks for the description once a picture is on.
+    ('hero', 'showcase_alt', 200, false), ('hero', 'showcase_label', 80, false),
+    ('hero', 'showcase_status', 80, false), ('hero', 'showcase_title', 120, false),
+    ('hero', 'showcase_text', 600, false), ('hero', 'showcase_lines', 600, false),
+    ('hero', 'showcase_meta', 120, false),
+    ('text', 'heading', 80, true), ('text', 'body', 4000, true),
+    ('key_dates', 'heading', 80, true), ('key_dates', 'note', 300, false),
+    ('who_can_enter', 'heading', 80, true), ('who_can_enter', 'body', 1000, true),
+    ('prize', 'heading', 80, true), ('prize', 'body', 1000, true),
+    ('how_to_enter', 'heading', 80, true), ('how_to_enter', 'body', 2000, true),
+    ('rules', 'heading', 80, true), ('rules', 'body', 1000, false), ('rules', 'link_label', 80, true),
+    ('questions', 'heading', 80, true),
+    ('featured', 'heading', 80, true), ('featured', 'intro', 300, false),
+    ('remind_me', 'heading', 80, true), ('remind_me', 'intro', 300, false),
+    ('picture_text', 'heading', 80, true), ('picture_text', 'body', 2000, true),
+    ('cards', 'heading', 80, true),
+    ('steps', 'heading', 80, true),
+    ('quote', 'quote', 300, true), ('quote', 'source', 80, false),
+    -- LANDING-CTA: the line beside a quote, optional (boards A10d to A10g).
+    ('quote', 'note', 200, false),
+    ('call_to_action', 'heading', 80, true), ('call_to_action', 'body', 300, false),
+    ('call_to_action', 'button_label', 40, true),
+    -- LANDING-CTA: try the editor (board A10d) and read a first chapter now (board A10e).
+    ('try_editor', 'kicker', 80, false), ('try_editor', 'heading', 80, true),
+    ('try_editor', 'body', 300, false), ('try_editor', 'button_label', 40, true),
+    ('first_chapter', 'kicker', 80, false), ('first_chapter', 'heading', 80, true),
+    ('first_chapter', 'body', 300, false), ('first_chapter', 'button_label', 40, true),
+    -- PLANS-1 (board A10b): the plan cards and the plans side by side.
+    ('plan_cards', 'heading', 80, true), ('plan_cards', 'plans', 3000, true),
+    ('plan_table', 'heading', 80, true), ('plan_table', 'columns', 400, true),
+    -- S1-E20-14: the line between the heading and the table, optional: from when the plans hold.
+    ('plan_table', 'intro', 120, false),
+    ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false),
+    -- LANDING-FIX-1b: a hero's facts beside the title (Classes, board A10gp), one a line.
+    ('hero', 'facts', 400, false),
+    -- LANDING-FIX-1b: Write's one paragraph three ways (board A10dp).
+    ('three_ways', 'heading', 80, true), ('three_ways', 'body', 200, false),
+    ('three_ways', 'notes_label', 60, true), ('three_ways', 'notes_meta', 40, false),
+    ('three_ways', 'editor_label', 60, true), ('three_ways', 'editor_title', 120, true),
+    ('three_ways', 'published_label', 60, true), ('three_ways', 'published_title', 120, true),
+    ('three_ways', 'passage', 300, true), ('three_ways', 'highlight', 200, false),
+    ('three_ways', 'note_by', 40, false), ('three_ways', 'note', 200, false),
+    -- LANDING-FIX-1b: Read's Trending and Completed shelves (board A10ep), a heading at most.
+    ('story_shelves', 'heading', 80, false),
+    -- LANDING-FIX-1b: Together's noticeboard (board A10fp).
+    ('noticeboard', 'heading', 80, true),
+    ('noticeboard', 'forums_heading', 120, true), ('noticeboard', 'forums', 800, true),
+    ('noticeboard', 'spaces_heading', 120, true), ('noticeboard', 'spaces', 800, true),
+    ('noticeboard', 'facts', 400, false),
+    -- LANDING-FIX-1b: Classes' term on one line and the facts a head teacher asks (board A10gp).
+    ('timeline', 'heading', 80, true),
+    ('facts_table', 'heading', 80, true),
+    -- ABOUT-3 (About us, board v5.8): the About us page's own sections. Their line-by-line
+    -- fields are checked by landing_about_problems().
+    ('mission_values', 'heading', 80, true), ('mission_values', 'mission_label', 40, true),
+    ('mission_values', 'mission', 200, true), ('mission_values', 'vision_label', 40, true),
+    ('mission_values', 'vision', 200, true), ('mission_values', 'values', 1200, true),
+    ('name_meanings', 'heading', 80, true), ('name_meanings', 'intro', 300, false),
+    ('name_meanings', 'meanings', 1200, true), ('name_meanings', 'quote', 200, false),
+    ('founder_story', 'quote', 300, true), ('founder_story', 'body', 2000, true),
+    ('founder_story', 'name', 40, true), ('founder_story', 'role', 40, false),
+    ('founder_story', 'photo_alt', 200, true),
+    ('person_facts', 'heading', 80, true), ('person_facts', 'statement', 200, false),
+    ('person_facts', 'body', 400, false), ('person_facts', 'link_label', 40, false),
+    ('person_facts', 'fact_lines', 1500, true),
+    ('big_numbers', 'heading', 80, true), ('big_numbers', 'numbers', 1200, true),
+    ('big_numbers', 'body', 600, false), ('big_numbers', 'sources', 1200, false),
+    ('goal_cards', 'heading', 80, true), ('goal_cards', 'intro', 300, false),
+    ('goal_cards', 'goals', 2500, true), ('goal_cards', 'note', 200, false),
+    ('goal_cards', 'link_label', 40, false),
+    ('journey', 'heading', 80, true), ('journey', 'intro', 300, false),
+    ('journey', 'stops', 3000, true), ('journey', 'here_label', 40, false),
+    ('journey', 'end_when', 40, false), ('journey', 'end_title', 80, false),
+    ('journey', 'end_words', 300, false),
+    ('icon_tiles', 'heading', 80, true), ('icon_tiles', 'tiles', 1500, true),
+    ('help_band', 'heading', 80, true), ('help_band', 'body', 800, false),
+    ('help_band', 'ways', 2000, true), ('help_band', 'button_label', 60, false)
+  union all
+  -- S1-E11-92: the product pages' own blocks.
+  select tool_rules.block_kind, tool_rules.field_name, tool_rules.longest, tool_rules.is_required
+  from public.landing_tool_field_rules() as tool_rules;
+$$;
+
+comment on function public.landing_block_field_rules() is
+  'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA, PLANS-1, LANDING-FIX-1b and ABOUT-3 added blocks; S1-E11-92 adds landing_tool_field_rules(); S1-E20-14 the plan table''s line).';
+revoke all on function public.landing_block_field_rules() from public;
+
+/* ---------- 3. The two versions of the page ---------- */
 
 do $$
 declare
@@ -230,43 +353,43 @@ declare
    "kind": "plan_cards",
    "en": {
     "heading": "What’s in each plan",
-    "plans": "## Free | Open now\nRead, write and talk\n3 bookshelves of 10 stories\nStats for the last 30 days\nGo back to any version from the last 14 days\nA small Story Atlas, for notes on characters and places\n## Pro | Coming soon | Everything in Free, plus\n10 bookshelves, no story limit\n30 chapters offline, once the apps are out\nStats for 12 months\nGo back to any version from the last 30 days\nSeries Atlas for 2 series\n## Premium | Free until plans open | Everything in Pro, plus\nNo ads\nNo limit on bookshelves or offline chapters\nSeries Atlas for every series\nEvery stat, and earlier versions that don’t expire"
+    "plans": "## Free | Open now\nRead, write and talk\n3 bookshelves of 10 stories\nStats for the last 30 days\nA small Story Atlas, for notes on characters and places\n## Pro | Coming soon | Everything in Free, plus\n10 bookshelves, no story limit\n30 chapters offline, once the apps are out\nStats for 12 months\nSeries Atlas for 2 series\n## Premium | Free until plans open | Everything in Pro, plus\nNo limit on bookshelves or offline chapters\nSeries Atlas for every series\nStory Atlas with no limits\nEvery stat, for any dates"
    },
    "ro": {
     "heading": "Ce găsești în fiecare plan",
-    "plans": "## Gratuit | Deschis acum\nCitești, scrii și discuți\n3 rafturi a câte 10 povești\nStatistici pe ultimele 30 de zile\nRevii la orice versiune din ultimele 14 zile\nUn Story Atlas mic, pentru notițe despre personaje și locuri\n## Pro | În curând | Tot ce are Gratuit, plus\n10 rafturi, oricâte povești\n30 de capitole offline, când apar aplicațiile\nStatistici pe 12 luni\nRevii la orice versiune din ultimele 30 de zile\nSeries Atlas pentru 2 serii\n## Premium | Gratuit până se deschid planurile | Tot ce are Pro, plus\nFără reclame\nRafturi și capitole offline fără limită\nSeries Atlas pentru fiecare serie\nToate statisticile și versiuni mai vechi care nu expiră"
+    "plans": "## Gratuit | Deschis acum\nCitești, scrii și discuți\n3 rafturi a câte 10 povești\nStatistici pe ultimele 30 de zile\nUn Story Atlas mic, pentru notițe despre personaje și locuri\n## Pro | În curând | Tot ce are Gratuit, plus\n10 rafturi, oricâte povești\n30 de capitole offline, când apar aplicațiile\nStatistici pe 12 luni\nSeries Atlas pentru 2 serii\n## Premium | Gratuit până se deschid planurile | Tot ce are Pro, plus\nRafturi și capitole offline fără limită\nSeries Atlas pentru fiecare serie\nStory Atlas fără limite\nToate statisticile, pentru orice perioadă"
    },
    "sv": {
     "heading": "Det här ingår i varje abonnemang",
-    "plans": "## Gratis | Öppet nu\nLäs, skriv och prata\n3 bokhyllor med 10 berättelser i varje\nStatistik för de senaste 30 dagarna\nGå tillbaka till vilken version som helst från de senaste 14 dagarna\nEn liten Story Atlas, för anteckningar om karaktärer och platser\n## Pro | Kommer snart | Allt i Gratis, och dessutom\n10 bokhyllor, hur många berättelser som helst\n30 kapitel offline, när apparna är här\nStatistik för 12 månader\nGå tillbaka till vilken version som helst från de senaste 30 dagarna\nStory Atlas för 2 serier\n## Premium | Gratis tills abonnemangen öppnar | Allt i Pro, och dessutom\nInga annonser\nIngen gräns för bokhyllor eller kapitel offline\nStory Atlas för alla serier\nAll statistik, och tidigare versioner som inte försvinner"
+    "plans": "## Gratis | Öppet nu\nLäs, skriv och prata\n3 bokhyllor med 10 berättelser i varje\nStatistik för de senaste 30 dagarna\nEn liten Story Atlas, för anteckningar om karaktärer och platser\n## Pro | Kommer snart | Allt i Gratis, och dessutom\n10 bokhyllor, hur många berättelser som helst\n30 kapitel offline, när apparna är här\nStatistik för 12 månader\nStory Atlas för 2 serier\n## Premium | Gratis tills abonnemangen öppnar | Allt i Pro, och dessutom\nIngen gräns för bokhyllor eller kapitel offline\nStory Atlas för alla serier\nStory Atlas utan gränser\nAll statistik, för vilka datum som helst"
    },
    "nb": {
     "heading": "Dette får du i hvert abonnement",
-    "plans": "## Gratis | Åpent nå\nLes, skriv og snakk\n3 bokhyller med 10 fortellinger i hver\nStatistikk for de siste 30 dagene\nGå tilbake til en hvilken som helst versjon fra de siste 14 dagene\nEt lite Story Atlas, for notater om karakterer og steder\n## Pro | Kommer snart | Alt i Gratis, og i tillegg\n10 bokhyller, så mange fortellinger du vil\n30 kapitler uten nett, når appene er klare\nStatistikk for 12 måneder\nGå tilbake til en hvilken som helst versjon fra de siste 30 dagene\nStory Atlas for 2 serier\n## Premium | Gratis til abonnementene åpner | Alt i Pro, og i tillegg\nIngen annonser\nIngen grense for bokhyller eller kapitler uten nett\nStory Atlas for alle serier\nAll statistikk, og tidligere versjoner som ikke forsvinner"
+    "plans": "## Gratis | Åpent nå\nLes, skriv og snakk\n3 bokhyller med 10 fortellinger i hver\nStatistikk for de siste 30 dagene\nEt lite Story Atlas, for notater om karakterer og steder\n## Pro | Kommer snart | Alt i Gratis, og i tillegg\n10 bokhyller, så mange fortellinger du vil\n30 kapitler uten nett, når appene er klare\nStatistikk for 12 måneder\nStory Atlas for 2 serier\n## Premium | Gratis til abonnementene åpner | Alt i Pro, og i tillegg\nIngen grense for bokhyller eller kapitler uten nett\nStory Atlas for alle serier\nStory Atlas uten grenser\nAll statistikk, for hvilke datoer som helst"
    },
    "da": {
     "heading": "Det får du i hvert abonnement",
-    "plans": "## Gratis | Åbent nu\nLæs, skriv og snak\n3 boghylder med 10 fortællinger på hver\nStatistik for de seneste 30 dage\nGå tilbage til en hvilken som helst version fra de seneste 14 dage\nEt lille Story Atlas til noter om karakterer og steder\n## Pro | Kommer snart | Alt i Gratis, plus\n10 boghylder, så mange fortællinger du vil\n30 kapitler offline, når appsene er klar\nStatistik for 12 måneder\nGå tilbage til en hvilken som helst version fra de seneste 30 dage\nStory Atlas til 2 serier\n## Premium | Gratis, indtil abonnementerne åbner | Alt i Pro, plus\nIngen annoncer\nIngen grænse for boghylder eller offlinekapitler\nStory Atlas til alle serier\nAl statistik og tidligere versioner, der ikke forsvinder"
+    "plans": "## Gratis | Åbent nu\nLæs, skriv og snak\n3 boghylder med 10 fortællinger på hver\nStatistik for de seneste 30 dage\nEt lille Story Atlas til noter om karakterer og steder\n## Pro | Kommer snart | Alt i Gratis, plus\n10 boghylder, så mange fortællinger du vil\n30 kapitler offline, når appsene er klar\nStatistik for 12 måneder\nStory Atlas til 2 serier\n## Premium | Gratis, indtil abonnementerne åbner | Alt i Pro, plus\nIngen grænse for boghylder eller offlinekapitler\nStory Atlas til alle serier\nStory Atlas uden grænser\nAl statistik, for alle datoer"
    },
    "de": {
     "heading": "Das steckt in jedem Tarif",
-    "plans": "## Kostenlos | Jetzt verfügbar\nLesen, schreiben und reden\n3 Bücherregale mit je 10 Geschichten\nStatistik der letzten 30 Tage\nZurück zu jeder Version der letzten 14 Tage\nEin kleiner Story Atlas für Notizen zu Figuren und Orten\n## Pro | Kommt bald | Alles aus Kostenlos, dazu\n10 Bücherregale, beliebig viele Geschichten\n30 Kapitel offline, sobald die Apps da sind\nStatistik für 12 Monate\nZurück zu jeder Version der letzten 30 Tage\nStory Atlas für 2 Reihen\n## Premium | Kostenlos, bis die Tarife starten | Alles aus Pro, dazu\nKeine Anzeigen\nUnbegrenzt viele Bücherregale und Kapitel offline\nStory Atlas für alle Reihen\nAlle Statistiken und frühere Versionen, die nicht ablaufen"
+    "plans": "## Kostenlos | Jetzt verfügbar\nLesen, schreiben und reden\n3 Bücherregale mit je 10 Geschichten\nStatistik der letzten 30 Tage\nEin kleiner Story Atlas für Notizen zu Figuren und Orten\n## Pro | Kommt bald | Alles aus Kostenlos, dazu\n10 Bücherregale, beliebig viele Geschichten\n30 Kapitel offline, sobald die Apps da sind\nStatistik für 12 Monate\nStory Atlas für 2 Reihen\n## Premium | Kostenlos, bis die Tarife starten | Alles aus Pro, dazu\nUnbegrenzt viele Bücherregale und Kapitel offline\nStory Atlas für alle Reihen\nStory Atlas ohne Grenzen\nAlle Statistiken, für jeden Zeitraum"
    },
    "fr": {
     "heading": "Le contenu de chaque formule",
-    "plans": "## Gratuit | Ouvert maintenant\nLire, écrire et discuter\n3 étagères de 10 histoires\nStatistiques des 30 derniers jours\nRetour à n’importe quelle version des 14 derniers jours\nUn petit Story Atlas, pour des notes sur les personnages et les lieux\n## Pro | Bientôt | Tout ce qu’il y a dans Gratuit, plus\n10 étagères, sans limite d’histoires\n30 chapitres hors connexion, dès la sortie des applis\nStatistiques sur 12 mois\nRetour à n’importe quelle version des 30 derniers jours\nStory Atlas pour 2 séries\n## Premium | Gratuit jusqu’à l’ouverture des formules | Tout ce qu’il y a dans Pro, plus\nSans publicité\nÉtagères et chapitres hors connexion sans limite\nStory Atlas pour chaque série\nToutes les statistiques, et des versions précédentes qui n’expirent pas"
+    "plans": "## Gratuit | Ouvert maintenant\nLire, écrire et discuter\n3 étagères de 10 histoires\nStatistiques des 30 derniers jours\nUn petit Story Atlas, pour des notes sur les personnages et les lieux\n## Pro | Bientôt | Tout ce qu’il y a dans Gratuit, plus\n10 étagères, sans limite d’histoires\n30 chapitres hors connexion, dès la sortie des applis\nStatistiques sur 12 mois\nStory Atlas pour 2 séries\n## Premium | Gratuit jusqu’à l’ouverture des formules | Tout ce qu’il y a dans Pro, plus\nÉtagères et chapitres hors connexion sans limite\nStory Atlas pour chaque série\nStory Atlas sans limite\nToutes les statistiques, pour toutes les dates"
    },
    "es": {
     "heading": "Qué hay en cada plan",
-    "plans": "## Gratis | Ya abierto\nLeer, escribir y conversar\n3 estanterías de 10 historias\nEstadísticas de los últimos 30 días\nVuelve a cualquier versión de los últimos 14 días\nUn Story Atlas pequeño, para notas sobre personajes y lugares\n## Pro | Próximamente | Todo lo de Gratis, y además\n10 estanterías, sin límite de historias\n30 capítulos sin conexión, cuando salgan las aplicaciones\nEstadísticas de 12 meses\nVuelve a cualquier versión de los últimos 30 días\nStory Atlas para 2 series\n## Premium | Gratis hasta que abran los planes | Todo lo de Pro, y además\nSin publicidad\nEstanterías y capítulos sin conexión, sin límite\nStory Atlas para todas las series\nTodas las estadísticas y versiones anteriores que no caducan"
+    "plans": "## Gratis | Ya abierto\nLeer, escribir y conversar\n3 estanterías de 10 historias\nEstadísticas de los últimos 30 días\nUn Story Atlas pequeño, para notas sobre personajes y lugares\n## Pro | Próximamente | Todo lo de Gratis, y además\n10 estanterías, sin límite de historias\n30 capítulos sin conexión, cuando salgan las aplicaciones\nEstadísticas de 12 meses\nStory Atlas para 2 series\n## Premium | Gratis hasta que abran los planes | Todo lo de Pro, y además\nEstanterías y capítulos sin conexión, sin límite\nStory Atlas para todas las series\nStory Atlas sin límites\nTodas las estadísticas, para cualquier fecha"
    },
    "it": {
     "heading": "Che cosa c’è in ogni piano",
-    "plans": "## Gratis | Già aperto\nLeggere, scrivere e parlare\n3 librerie da 10 storie\nStatistiche degli ultimi 30 giorni\nTorna a qualsiasi versione degli ultimi 14 giorni\nUn piccolo Story Atlas, per gli appunti su personaggi e luoghi\n## Pro | In arrivo | Tutto quello di Gratis, più\n10 librerie, senza limite di storie\n30 capitoli offline, quando usciranno le app\nStatistiche per 12 mesi\nTorna a qualsiasi versione degli ultimi 30 giorni\nStory Atlas per 2 serie\n## Premium | Gratis finché non aprono i piani | Tutto quello di Pro, più\nNessuna pubblicità\nLibrerie e capitoli offline senza limiti\nStory Atlas per ogni serie\nTutte le statistiche, e versioni precedenti che non scadono"
+    "plans": "## Gratis | Già aperto\nLeggere, scrivere e parlare\n3 librerie da 10 storie\nStatistiche degli ultimi 30 giorni\nUn piccolo Story Atlas, per gli appunti su personaggi e luoghi\n## Pro | In arrivo | Tutto quello di Gratis, più\n10 librerie, senza limite di storie\n30 capitoli offline, quando usciranno le app\nStatistiche per 12 mesi\nStory Atlas per 2 serie\n## Premium | Gratis finché non aprono i piani | Tutto quello di Pro, più\nLibrerie e capitoli offline senza limiti\nStory Atlas per ogni serie\nStory Atlas senza limiti\nTutte le statistiche, per qualsiasi data"
    },
    "pt": {
     "heading": "O que há em cada plano",
-    "plans": "## Grátis | Já aberto\nLer, escrever e conversar\n3 estantes de 10 histórias\nEstatísticas dos últimos 30 dias\nVolte a qualquer versão dos últimos 14 dias\nUm pequeno Story Atlas, para notas sobre personagens e lugares\n## Pro | Em breve | Tudo do Grátis e mais\n10 estantes, sem limite de histórias\n30 capítulos offline, quando os aplicativos saírem\nEstatísticas de 12 meses\nVolte a qualquer versão dos últimos 30 dias\nStory Atlas para 2 séries\n## Premium | Grátis até os planos abrirem | Tudo do Pro e mais\nSem anúncios\nEstantes e capítulos offline sem limite\nStory Atlas para todas as séries\nTodas as estatísticas e versões anteriores que não expiram"
+    "plans": "## Grátis | Já aberto\nLer, escrever e conversar\n3 estantes de 10 histórias\nEstatísticas dos últimos 30 dias\nUm pequeno Story Atlas, para notas sobre personagens e lugares\n## Pro | Em breve | Tudo do Grátis e mais\n10 estantes, sem limite de histórias\n30 capítulos offline, quando os aplicativos saírem\nEstatísticas de 12 meses\nStory Atlas para 2 séries\n## Premium | Grátis até os planos abrirem | Tudo do Pro e mais\nEstantes e capítulos offline sem limite\nStory Atlas para todas as séries\nStory Atlas sem limites\nTodas as estatísticas, para qualquer período"
    }
   },
   {
@@ -274,62 +397,72 @@ declare
    "kind": "plan_table",
    "en": {
     "heading": "Compare the plans",
+    "intro": "From the day plans open",
     "columns": "Free | Open now\nPro | Coming soon\nPremium | Free until plans open",
-    "rows": "# Reading\nStories and classics | New stories and {{classicsCount}} classics | ✓ | ✓ | ✓\nBookshelves | Private until you share | 3 shelves of 10 stories | 10 shelves, no story limit | No limit\nOffline chapters | In the apps, once out | ✗ | 30 chapters | No limit\nNo ads | On every page | ✗ | ✗ | ✓\n# Writing\nWrite, publish and talk | Chapters, comments on lines, forums and spaces | ✓ | ✓ | ✓\nVersion history | Bring back an earlier version | 14 days | 30 days | Every version\nStory Atlas | Notes on characters and places, beside the draft | Every part, with limits | More room than Free | No limits\nSeries Atlas | One set of notes for a whole series | ✗ | 2 series | Every series\nHide a story from search engines | Readers on {{productName}} still find it | ✗ | ✗ | ✓\n# Readers and stats\nReads, likes and comments | Counted since chapter 1 | ✓ | ✓ | ✓\nStory stats | Which chapters keep readers | 30 days | 12 months | Every stat, all time\nRead-through and countries | How many people read on, and from which countries | ✗ | ✓ | ✓\nLikes and comments per 100 reads | A fair way to compare chapters | ✗ | ✓ | ✓\nDownload the stats | As a spreadsheet (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Reading\nStories and classics | New stories and {{classicsCount}} classics | ✓ | ✓ | ✓\nBookshelves | Private until you share | 3 shelves of 10 stories | 10 shelves, no story limit | No limit\nOffline chapters | In the apps, once out | ✗ | 30 chapters | No limit\n# Writing\nWrite, publish and talk | Chapters, comments on lines, forums and spaces | ✓ | ✓ | ✓\nVersion history | Bring back an earlier version | 14 days | 30 days | No limit\nStory Atlas | Notes on characters and places, beside the draft | Every part, with limits | More room than Free | No limits\nSeries Atlas | One set of notes for a whole series | ✗ | 2 series | Every series\n# Readers and stats\nTotal reads, likes and comments | Since the first chapter | ✓ | ✓ | ✓\nStats by date | See how a story did last month | Last 30 days | Up to 12 months | Any dates\nRead-through and countries | How many people read on, and from which countries | ✗ | ✓ | ✓\nLikes and comments per 100 reads | A fair way to compare chapters | ✗ | ✓ | ✓\nDownload the stats | As a spreadsheet (CSV) | ✗ | ✗ | ✓",
     "note": "There are no ads on {{productName}} now. If we add them one day, they won’t be personalized."
    },
    "ro": {
     "heading": "Compară planurile",
+    "intro": "Din ziua în care se deschid planurile",
     "columns": "Gratuit | Deschis acum\nPro | În curând\nPremium | Gratuit până se deschid planurile",
-    "rows": "# Citit\nPovești și clasici | Povești noi și {{classicsCount}} clasici | ✓ | ✓ | ✓\nRafturi | Private până le împarți | 3 rafturi a câte 10 povești | 10 rafturi, oricâte povești | Fără limită\nCapitole offline | În aplicații, când apar | ✗ | 30 de capitole | Fără limită\nFără reclame | Pe nicio pagină | ✗ | ✗ | ✓\n# Scris\nScrii, publici și discuți | Capitole, comentarii pe rânduri, forumuri și spații | ✓ | ✓ | ✓\nIstoricul versiunilor | Readuci o versiune mai veche | 14 zile | 30 de zile | Fiecare versiune\nStory Atlas | Notițe despre personaje și locuri, lângă ciornă | Fiecare parte, cu limite | Mai mult loc decât Gratuit | Fără limite\nSeries Atlas | Aceleași notițe pentru o serie întreagă | ✗ | 2 serii | Fiecare serie\nAscunzi o poveste de motoarele de căutare | Cititorii de pe {{productName}} o găsesc în continuare | ✗ | ✗ | ✓\n# Cititori și statistici\nCitiri, aprecieri și comentarii | Numărate de la capitolul 1 | ✓ | ✓ | ✓\nStatistici pe poveste | Ce capitole țin cititorii | 30 de zile | 12 luni | Toate statisticile, de la început\nCitire până la capăt și țări | Câți citesc mai departe și din ce țări | ✗ | ✓ | ✓\nAprecieri și comentarii la 100 de citiri | Un mod corect de a compara capitolele | ✗ | ✓ | ✓\nDescarci statisticile | Ca tabel (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Citit\nPovești și clasici | Povești noi și {{classicsCount}} clasici | ✓ | ✓ | ✓\nRafturi | Private până le împarți | 3 rafturi a câte 10 povești | 10 rafturi, oricâte povești | Fără limită\nCapitole offline | În aplicații, când apar | ✗ | 30 de capitole | Fără limită\n# Scris\nScrii, publici și discuți | Capitole, comentarii pe rânduri, forumuri și spații | ✓ | ✓ | ✓\nIstoricul versiunilor | Readuci o versiune mai veche | 14 zile | 30 de zile | Fără limită\nStory Atlas | Notițe despre personaje și locuri, lângă ciornă | Fiecare parte, cu limite | Mai mult loc decât Gratuit | Fără limite\nSeries Atlas | Aceleași notițe pentru o serie întreagă | ✗ | 2 serii | Fiecare serie\n# Cititori și statistici\nTotal citiri, aprecieri și comentarii | De la primul capitol | ✓ | ✓ | ✓\nStatistici pe perioade | Vezi cum i-a mers unei povești luna trecută | Ultimele 30 de zile | Până la 12 luni | Orice perioadă\nCitire până la capăt și țări | Câți citesc mai departe și din ce țări | ✗ | ✓ | ✓\nAprecieri și comentarii la 100 de citiri | Un mod corect de a compara capitolele | ✗ | ✓ | ✓\nDescarci statisticile | Ca tabel (CSV) | ✗ | ✗ | ✓",
     "note": "Acum nu sunt reclame pe {{productName}}. Dacă le adăugăm într-o zi, nu vor fi personalizate."
    },
    "sv": {
     "heading": "Jämför abonnemangen",
+    "intro": "Från den dag abonnemangen öppnar",
     "columns": "Gratis | Öppet nu\nPro | Kommer snart\nPremium | Gratis tills abonnemangen öppnar",
-    "rows": "# Läsa\nBerättelser och klassiker | Nya berättelser och {{classicsCount}} klassiker | ✓ | ✓ | ✓\nBokhyllor | Privata tills du delar dem | 3 hyllor med 10 berättelser i varje | 10 hyllor, hur många berättelser som helst | Ingen gräns\nKapitel offline | I apparna, när de är här | ✗ | 30 kapitel | Ingen gräns\nInga annonser | Inte på någon sida | ✗ | ✗ | ✓\n# Skriva\nSkriv, publicera och prata | Kapitel, kommentarer på rader, forum och rum | ✓ | ✓ | ✓\nVersionshistorik | Ta tillbaka en tidigare version | 14 dagar | 30 dagar | Alla versioner\nStory Atlas | Anteckningar om karaktärer och platser, bredvid utkastet | Alla delar, med gränser | Mer plats än Gratis | Inga gränser\nAtlas för serier | Samma anteckningar för en hel serie | ✗ | 2 serier | Alla serier\nDölj en berättelse för sökmotorer | Läsare på {{productName}} hittar den ändå | ✗ | ✗ | ✓\n# Läsare och statistik\nLäsningar, gilla-markeringar och kommentarer | Räknat från kapitel 1 | ✓ | ✓ | ✓\nStatistik för berättelser | Vilka kapitel som håller kvar läsarna | 30 dagar | 12 månader | All statistik, från början\nLäser vidare och länder | Hur många som läser vidare, och från vilka länder | ✗ | ✓ | ✓\nGilla-markeringar och kommentarer per 100 läsningar | Ett rättvist sätt att jämföra kapitel | ✗ | ✓ | ✓\nLadda ner statistiken | Som kalkylblad (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Läsa\nBerättelser och klassiker | Nya berättelser och {{classicsCount}} klassiker | ✓ | ✓ | ✓\nBokhyllor | Privata tills du delar dem | 3 hyllor med 10 berättelser i varje | 10 hyllor, hur många berättelser som helst | Ingen gräns\nKapitel offline | I apparna, när de är här | ✗ | 30 kapitel | Ingen gräns\n# Skriva\nSkriv, publicera och prata | Kapitel, kommentarer på rader, forum och rum | ✓ | ✓ | ✓\nVersionshistorik | Ta tillbaka en tidigare version | 14 dagar | 30 dagar | Ingen gräns\nStory Atlas | Anteckningar om karaktärer och platser, bredvid utkastet | Alla delar, med gränser | Mer plats än Gratis | Inga gränser\nAtlas för serier | Samma anteckningar för en hel serie | ✗ | 2 serier | Alla serier\n# Läsare och statistik\nLäsningar, gilla-markeringar och kommentarer totalt | Sedan första kapitlet | ✓ | ✓ | ✓\nStatistik per period | Se hur det gick för en berättelse förra månaden | Senaste 30 dagarna | Upp till 12 månader | Vilka datum som helst\nLäser vidare och länder | Hur många som läser vidare, och från vilka länder | ✗ | ✓ | ✓\nGilla-markeringar och kommentarer per 100 läsningar | Ett rättvist sätt att jämföra kapitel | ✗ | ✓ | ✓\nLadda ner statistiken | Som kalkylblad (CSV) | ✗ | ✗ | ✓",
     "note": "Det finns inga annonser på {{productName}} nu. Om vi lägger till dem en dag kommer de inte att vara personanpassade."
    },
    "nb": {
     "heading": "Sammenlign abonnementene",
+    "intro": "Fra dagen abonnementene åpner",
     "columns": "Gratis | Åpent nå\nPro | Kommer snart\nPremium | Gratis til abonnementene åpner",
-    "rows": "# Lesing\nFortellinger og klassikere | Nye fortellinger og {{classicsCount}} klassikere | ✓ | ✓ | ✓\nBokhyller | Private til du deler dem | 3 hyller med 10 fortellinger i hver | 10 hyller, så mange fortellinger du vil | Ingen grense\nKapitler uten nett | I appene, når de er klare | ✗ | 30 kapitler | Ingen grense\nIngen annonser | Ikke på noen side | ✗ | ✗ | ✓\n# Skriving\nSkriv, publiser og snakk | Kapitler, kommentarer på linjer, forum og rom | ✓ | ✓ | ✓\nVersjonshistorikk | Hent tilbake en tidligere versjon | 14 dager | 30 dager | Alle versjoner\nStory Atlas | Notater om karakterer og steder, ved siden av utkastet | Alle deler, med grenser | Mer plass enn Gratis | Ingen grenser\nAtlas for serier | Felles notater for en hel serie | ✗ | 2 serier | Alle serier\nSkjul en fortelling for søkemotorer | Lesere på {{productName}} finner den likevel | ✗ | ✗ | ✓\n# Lesere og statistikk\nLesninger, likerklikk og kommentarer | Talt fra kapittel 1 | ✓ | ✓ | ✓\nStatistikk for fortellingen | Hvilke kapitler som holder på leserne | 30 dager | 12 måneder | All statistikk, fra starten\nVidere lesing og land | Hvor mange som leser videre, og fra hvilke land | ✗ | ✓ | ✓\nLikerklikk og kommentarer per 100 lesninger | En rettferdig måte å sammenligne kapitler på | ✗ | ✓ | ✓\nLast ned statistikken | Som regneark (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Lesing\nFortellinger og klassikere | Nye fortellinger og {{classicsCount}} klassikere | ✓ | ✓ | ✓\nBokhyller | Private til du deler dem | 3 hyller med 10 fortellinger i hver | 10 hyller, så mange fortellinger du vil | Ingen grense\nKapitler uten nett | I appene, når de er klare | ✗ | 30 kapitler | Ingen grense\n# Skriving\nSkriv, publiser og snakk | Kapitler, kommentarer på linjer, forum og rom | ✓ | ✓ | ✓\nVersjonshistorikk | Hent tilbake en tidligere versjon | 14 dager | 30 dager | Ingen grense\nStory Atlas | Notater om karakterer og steder, ved siden av utkastet | Alle deler, med grenser | Mer plass enn Gratis | Ingen grenser\nAtlas for serier | Felles notater for en hel serie | ✗ | 2 serier | Alle serier\n# Lesere og statistikk\nLesninger, likerklikk og kommentarer totalt | Siden første kapittel | ✓ | ✓ | ✓\nStatistikk per periode | Se hvordan det gikk med en fortelling forrige måned | Siste 30 dager | Opptil 12 måneder | Hvilke datoer som helst\nVidere lesing og land | Hvor mange som leser videre, og fra hvilke land | ✗ | ✓ | ✓\nLikerklikk og kommentarer per 100 lesninger | En rettferdig måte å sammenligne kapitler på | ✗ | ✓ | ✓\nLast ned statistikken | Som regneark (CSV) | ✗ | ✗ | ✓",
     "note": "Det er ingen annonser på {{productName}} nå. Hvis vi legger dem til en dag, blir de ikke personlig tilpasset."
    },
    "da": {
     "heading": "Sammenlign abonnementerne",
+    "intro": "Fra den dag, abonnementerne åbner",
     "columns": "Gratis | Åbent nu\nPro | Kommer snart\nPremium | Gratis, indtil abonnementerne åbner",
-    "rows": "# Læsning\nFortællinger og klassikere | Nye fortællinger og {{classicsCount}} klassikere | ✓ | ✓ | ✓\nBoghylder | Private, til du deler dem | 3 hylder med 10 fortællinger på hver | 10 hylder, så mange fortællinger du vil | Ingen grænse\nOfflinekapitler | I appsene, når de er klar | ✗ | 30 kapitler | Ingen grænse\nIngen annoncer | Ikke på nogen side | ✗ | ✗ | ✓\n# Skrivning\nSkriv, publicer og snak | Kapitler, kommentarer til linjer, forummer og rum | ✓ | ✓ | ✓\nVersionshistorik | Hent en tidligere version frem igen | 14 dage | 30 dage | Alle versioner\nStory Atlas | Noter om karakterer og steder ved siden af kladden | Alle dele, med grænser | Mere plads end i Gratis | Ingen grænser\nAtlas for serier | Fælles noter til en hel serie | ✗ | 2 serier | Alle serier\nSkjul en fortælling for søgemaskiner | Læsere på {{productName}} kan stadig finde den | ✗ | ✗ | ✓\n# Læsere og statistik\nLæsninger, likes og kommentarer | Talt fra kapitel 1 | ✓ | ✓ | ✓\nStatistik for fortællingen | Hvilke kapitler der holder på læserne | 30 dage | 12 måneder | Al statistik, fra begyndelsen\nVidere læsning og lande | Hvor mange der læser videre, og fra hvilke lande | ✗ | ✓ | ✓\nLikes og kommentarer pr. 100 læsninger | En fair måde at sammenligne kapitler på | ✗ | ✓ | ✓\nDownload statistikken | Som regneark (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Læsning\nFortællinger og klassikere | Nye fortællinger og {{classicsCount}} klassikere | ✓ | ✓ | ✓\nBoghylder | Private, til du deler dem | 3 hylder med 10 fortællinger på hver | 10 hylder, så mange fortællinger du vil | Ingen grænse\nOfflinekapitler | I appsene, når de er klar | ✗ | 30 kapitler | Ingen grænse\n# Skrivning\nSkriv, publicer og snak | Kapitler, kommentarer til linjer, forummer og rum | ✓ | ✓ | ✓\nVersionshistorik | Hent en tidligere version frem igen | 14 dage | 30 dage | Ingen grænse\nStory Atlas | Noter om karakterer og steder ved siden af kladden | Alle dele, med grænser | Mere plads end i Gratis | Ingen grænser\nAtlas for serier | Fælles noter til en hel serie | ✗ | 2 serier | Alle serier\n# Læsere og statistik\nLæsninger, likes og kommentarer i alt | Siden første kapitel | ✓ | ✓ | ✓\nStatistik for en periode | Se, hvordan det gik en fortælling i sidste måned | Seneste 30 dage | Op til 12 måneder | Alle datoer\nVidere læsning og lande | Hvor mange der læser videre, og fra hvilke lande | ✗ | ✓ | ✓\nLikes og kommentarer pr. 100 læsninger | En fair måde at sammenligne kapitler på | ✗ | ✓ | ✓\nDownload statistikken | Som regneark (CSV) | ✗ | ✗ | ✓",
     "note": "Der er ingen annoncer på {{productName}} nu. Hvis vi tilføjer dem en dag, bliver de ikke tilpasset den enkelte."
    },
    "de": {
     "heading": "Vergleiche die Tarife",
+    "intro": "Ab dem Tag, an dem die Tarife starten",
     "columns": "Kostenlos | Jetzt verfügbar\nPro | Kommt bald\nPremium | Kostenlos, bis die Tarife starten",
-    "rows": "# Lesen\nGeschichten und Klassiker | Neue Geschichten und {{classicsCount}} Klassiker | ✓ | ✓ | ✓\nBücherregale | Privat, bis du sie teilst | 3 Regale mit je 10 Geschichten | 10 Regale, beliebig viele Geschichten | Unbegrenzt\nKapitel offline | In den Apps, sobald sie da sind | ✗ | 30 Kapitel | Unbegrenzt\nKeine Anzeigen | Auf keiner Seite | ✗ | ✗ | ✓\n# Schreiben\nSchreiben, veröffentlichen, reden | Kapitel, Kommentare zu Zeilen, Foren und Räume | ✓ | ✓ | ✓\nVersionsverlauf | Hol eine frühere Version zurück | 14 Tage | 30 Tage | Jede Version\nStory Atlas | Notizen zu Figuren und Orten, neben dem Entwurf | Alle Teile, mit Grenzen | Mehr Platz als bei Kostenlos | Ohne Grenzen\nAtlas für Reihen | Gemeinsame Notizen für eine ganze Reihe | ✗ | 2 Reihen | Alle Reihen\nEine Geschichte vor Suchmaschinen verbergen | Auf {{productName}} ist sie weiter zu finden | ✗ | ✗ | ✓\n# Publikum und Statistik\nAufrufe, Likes und Kommentare | Gezählt ab Kapitel 1 | ✓ | ✓ | ✓\nStatistik der Geschichten | Welche Kapitel zum Weiterlesen bringen | 30 Tage | 12 Monate | Alle Statistiken, von Anfang an\nWeiterlesen und Länder | Wie viele weiterlesen und aus welchen Ländern | ✗ | ✓ | ✓\nLikes und Kommentare pro 100 Aufrufe | So lassen sich Kapitel fair vergleichen | ✗ | ✓ | ✓\nStatistik herunterladen | Als Tabelle (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Lesen\nGeschichten und Klassiker | Neue Geschichten und {{classicsCount}} Klassiker | ✓ | ✓ | ✓\nBücherregale | Privat, bis du sie teilst | 3 Regale mit je 10 Geschichten | 10 Regale, beliebig viele Geschichten | Unbegrenzt\nKapitel offline | In den Apps, sobald sie da sind | ✗ | 30 Kapitel | Unbegrenzt\n# Schreiben\nSchreiben, veröffentlichen, reden | Kapitel, Kommentare zu Zeilen, Foren und Räume | ✓ | ✓ | ✓\nVersionsverlauf | Hol eine frühere Version zurück | 14 Tage | 30 Tage | Unbegrenzt\nStory Atlas | Notizen zu Figuren und Orten, neben dem Entwurf | Alle Teile, mit Grenzen | Mehr Platz als bei Kostenlos | Ohne Grenzen\nAtlas für Reihen | Gemeinsame Notizen für eine ganze Reihe | ✗ | 2 Reihen | Alle Reihen\n# Publikum und Statistik\nAufrufe, Likes und Kommentare insgesamt | Seit dem ersten Kapitel | ✓ | ✓ | ✓\nStatistiken nach Zeitraum | Sieh nach, wie eine Geschichte letzten Monat lief | Letzte 30 Tage | Bis zu 12 Monate | Jeder Zeitraum\nWeiterlesen und Länder | Wie viele weiterlesen und aus welchen Ländern | ✗ | ✓ | ✓\nLikes und Kommentare pro 100 Aufrufe | So lassen sich Kapitel fair vergleichen | ✗ | ✓ | ✓\nStatistik herunterladen | Als Tabelle (CSV) | ✗ | ✗ | ✓",
     "note": "Auf {{productName}} gibt es im Moment keine Anzeigen. Falls wir eines Tages welche einführen, werden sie nicht personalisiert sein."
    },
    "fr": {
     "heading": "Compare les formules",
+    "intro": "Dès le jour de l’ouverture des formules",
     "columns": "Gratuit | Ouvert maintenant\nPro | Bientôt\nPremium | Gratuit jusqu’à l’ouverture des formules",
-    "rows": "# Lecture\nHistoires et classiques | De nouvelles histoires et {{classicsCount}} classiques | ✓ | ✓ | ✓\nÉtagères | Privées jusqu’à ce que tu les partages | 3 étagères de 10 histoires | 10 étagères, sans limite d’histoires | Sans limite\nChapitres hors connexion | Dans les applis, dès leur sortie | ✗ | 30 chapitres | Sans limite\nSans publicité | Sur aucune page | ✗ | ✗ | ✓\n# Écriture\nÉcrire, publier et discuter | Chapitres, commentaires sur les phrases, forums et espaces | ✓ | ✓ | ✓\nHistorique des versions | Retrouve une version précédente | 14 jours | 30 jours | Chaque version\nStory Atlas | Des notes sur les personnages et les lieux, à côté du brouillon | Chaque partie, avec des limites | Plus de place que dans Gratuit | Sans limite\nAtlas de série | Les mêmes notes pour toute une série | ✗ | 2 séries | Chaque série\nCacher une histoire aux moteurs de recherche | On la trouve toujours sur {{productName}} | ✗ | ✗ | ✓\n# Public et statistiques\nLectures, J’aime et commentaires | Comptés depuis le chapitre 1 | ✓ | ✓ | ✓\nStatistiques de l’histoire | Quels chapitres retiennent le public | 30 jours | 12 mois | Chaque statistique, depuis le début\nSuite de la lecture et pays | Combien de personnes lisent la suite, et depuis quels pays | ✗ | ✓ | ✓\nJ’aime et commentaires pour 100 lectures | Une façon juste de comparer les chapitres | ✗ | ✓ | ✓\nTélécharger les statistiques | Dans un tableur (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Lecture\nHistoires et classiques | De nouvelles histoires et {{classicsCount}} classiques | ✓ | ✓ | ✓\nÉtagères | Privées jusqu’à ce que tu les partages | 3 étagères de 10 histoires | 10 étagères, sans limite d’histoires | Sans limite\nChapitres hors connexion | Dans les applis, dès leur sortie | ✗ | 30 chapitres | Sans limite\n# Écriture\nÉcrire, publier et discuter | Chapitres, commentaires sur les phrases, forums et espaces | ✓ | ✓ | ✓\nHistorique des versions | Retrouve une version précédente | 14 jours | 30 jours | Sans limite\nStory Atlas | Des notes sur les personnages et les lieux, à côté du brouillon | Chaque partie, avec des limites | Plus de place que dans Gratuit | Sans limite\nAtlas de série | Les mêmes notes pour toute une série | ✗ | 2 séries | Chaque série\n# Public et statistiques\nTotal des lectures, J’aime et commentaires | Depuis le premier chapitre | ✓ | ✓ | ✓\nStatistiques par période | Vois comment une histoire a marché le mois dernier | 30 derniers jours | Jusqu’à 12 mois | Toutes les dates\nSuite de la lecture et pays | Combien de personnes lisent la suite, et depuis quels pays | ✗ | ✓ | ✓\nJ’aime et commentaires pour 100 lectures | Une façon juste de comparer les chapitres | ✗ | ✓ | ✓\nTélécharger les statistiques | Dans un tableur (CSV) | ✗ | ✗ | ✓",
     "note": "Il n’y a pas de publicité sur {{productName}} en ce moment. Si nous en ajoutons un jour, elle ne sera pas personnalisée."
    },
    "es": {
     "heading": "Compara los planes",
+    "intro": "Desde el día en que abran los planes",
     "columns": "Gratis | Ya abierto\nPro | Próximamente\nPremium | Gratis hasta que abran los planes",
-    "rows": "# Lectura\nHistorias y clásicos | Historias nuevas y {{classicsCount}} clásicos | ✓ | ✓ | ✓\nEstanterías | Privadas hasta que las compartas | 3 estanterías de 10 historias | 10 estanterías, sin límite de historias | Sin límite\nCapítulos sin conexión | En las aplicaciones, cuando salgan | ✗ | 30 capítulos | Sin límite\nSin publicidad | En ninguna página | ✗ | ✗ | ✓\n# Escritura\nEscribir, publicar y conversar | Capítulos, comentarios en las líneas, foros y espacios | ✓ | ✓ | ✓\nHistorial de versiones | Recupera una versión anterior | 14 días | 30 días | Todas las versiones\nStory Atlas | Notas sobre personajes y lugares, junto al borrador | Todas las partes, con límites | Más espacio que en Gratis | Sin límites\nAtlas de la serie | Las mismas notas para toda una serie | ✗ | 2 series | Todas las series\nOcultar una historia de los buscadores | En {{productName}} se sigue encontrando | ✗ | ✗ | ✓\n# Lectores y estadísticas\nLecturas, me gusta y comentarios | Contados desde el capítulo 1 | ✓ | ✓ | ✓\nEstadísticas de la historia | Qué capítulos mantienen a los lectores | 30 días | 12 meses | Todas las estadísticas, de siempre\nContinuidad de lectura y países | Cuántas personas siguen leyendo y desde qué países | ✗ | ✓ | ✓\nMe gusta y comentarios por cada 100 lecturas | Una forma justa de comparar capítulos | ✗ | ✓ | ✓\nDescargar las estadísticas | En una hoja de cálculo (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Lectura\nHistorias y clásicos | Historias nuevas y {{classicsCount}} clásicos | ✓ | ✓ | ✓\nEstanterías | Privadas hasta que las compartas | 3 estanterías de 10 historias | 10 estanterías, sin límite de historias | Sin límite\nCapítulos sin conexión | En las aplicaciones, cuando salgan | ✗ | 30 capítulos | Sin límite\n# Escritura\nEscribir, publicar y conversar | Capítulos, comentarios en las líneas, foros y espacios | ✓ | ✓ | ✓\nHistorial de versiones | Recupera una versión anterior | 14 días | 30 días | Sin límite\nStory Atlas | Notas sobre personajes y lugares, junto al borrador | Todas las partes, con límites | Más espacio que en Gratis | Sin límites\nAtlas de la serie | Las mismas notas para toda una serie | ✗ | 2 series | Todas las series\n# Lectores y estadísticas\nTotal de lecturas, me gusta y comentarios | Desde el primer capítulo | ✓ | ✓ | ✓\nEstadísticas por fechas | Mira cómo le fue a una historia el mes pasado | Últimos 30 días | Hasta 12 meses | Cualquier fecha\nContinuidad de lectura y países | Cuántas personas siguen leyendo y desde qué países | ✗ | ✓ | ✓\nMe gusta y comentarios por cada 100 lecturas | Una forma justa de comparar capítulos | ✗ | ✓ | ✓\nDescargar las estadísticas | En una hoja de cálculo (CSV) | ✗ | ✗ | ✓",
     "note": "Ahora no hay publicidad en {{productName}}. Si algún día la agregamos, no será personalizada."
    },
    "it": {
     "heading": "Confronta i piani",
+    "intro": "Dal giorno in cui aprono i piani",
     "columns": "Gratis | Già aperto\nPro | In arrivo\nPremium | Gratis finché non aprono i piani",
-    "rows": "# Lettura\nStorie e classici | Nuove storie e {{classicsCount}} classici | ✓ | ✓ | ✓\nLibrerie | Private finché non le condividi | 3 librerie da 10 storie | 10 librerie, senza limite di storie | Senza limiti\nCapitoli offline | Nelle app, quando usciranno | ✗ | 30 capitoli | Senza limiti\nNessuna pubblicità | Su nessuna pagina | ✗ | ✗ | ✓\n# Scrittura\nScrivere, pubblicare e parlare | Capitoli, commenti alle righe, forum e spazi | ✓ | ✓ | ✓\nCronologia delle versioni | Riporta indietro una versione precedente | 14 giorni | 30 giorni | Ogni versione\nStory Atlas | Appunti su personaggi e luoghi, accanto alla bozza | Ogni parte, con limiti | Più spazio che in Gratis | Senza limiti\nAtlas di serie | Gli stessi appunti per un’intera serie | ✗ | 2 serie | Ogni serie\nNascondere una storia ai motori di ricerca | I lettori su {{productName}} la trovano lo stesso | ✗ | ✗ | ✓\n# Lettori e statistiche\nLetture, mi piace e commenti | Contati dal capitolo 1 | ✓ | ✓ | ✓\nStatistiche della storia | Quali capitoli trattengono i lettori | 30 giorni | 12 mesi | Tutte le statistiche, dall’inizio\nChi continua a leggere e paesi | Quante persone vanno avanti, e da quali paesi | ✗ | ✓ | ✓\nMi piace e commenti ogni 100 letture | Un modo giusto di confrontare i capitoli | ✗ | ✓ | ✓\nScaricare le statistiche | In un foglio di calcolo (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Lettura\nStorie e classici | Nuove storie e {{classicsCount}} classici | ✓ | ✓ | ✓\nLibrerie | Private finché non le condividi | 3 librerie da 10 storie | 10 librerie, senza limite di storie | Senza limiti\nCapitoli offline | Nelle app, quando usciranno | ✗ | 30 capitoli | Senza limiti\n# Scrittura\nScrivere, pubblicare e parlare | Capitoli, commenti alle righe, forum e spazi | ✓ | ✓ | ✓\nCronologia delle versioni | Riporta indietro una versione precedente | 14 giorni | 30 giorni | Senza limiti\nStory Atlas | Appunti su personaggi e luoghi, accanto alla bozza | Ogni parte, con limiti | Più spazio che in Gratis | Senza limiti\nAtlas di serie | Gli stessi appunti per un’intera serie | ✗ | 2 serie | Ogni serie\n# Lettori e statistiche\nTotale di letture, mi piace e commenti | Dal primo capitolo | ✓ | ✓ | ✓\nStatistiche per periodo | Guarda com’è andata una storia il mese scorso | Ultimi 30 giorni | Fino a 12 mesi | Qualsiasi data\nChi continua a leggere e paesi | Quante persone vanno avanti, e da quali paesi | ✗ | ✓ | ✓\nMi piace e commenti ogni 100 letture | Un modo giusto di confrontare i capitoli | ✗ | ✓ | ✓\nScaricare le statistiche | In un foglio di calcolo (CSV) | ✗ | ✗ | ✓",
     "note": "Adesso non c’è pubblicità su {{productName}}. Se un giorno la aggiungiamo, non sarà personalizzata."
    },
    "pt": {
     "heading": "Compare os planos",
+    "intro": "A partir do dia em que os planos abrirem",
     "columns": "Grátis | Já aberto\nPro | Em breve\nPremium | Grátis até os planos abrirem",
-    "rows": "# Leitura\nHistórias e clássicos | Histórias novas e {{classicsCount}} clássicos | ✓ | ✓ | ✓\nEstantes | Privadas até você compartilhar | 3 estantes de 10 histórias | 10 estantes, sem limite de histórias | Sem limite\nCapítulos offline | Nos aplicativos, quando saírem | ✗ | 30 capítulos | Sem limite\nSem anúncios | Em nenhuma página | ✗ | ✗ | ✓\n# Escrita\nEscrever, publicar e conversar | Capítulos, comentários em frases, fóruns e espaços | ✓ | ✓ | ✓\nHistórico de versões | Recupere uma versão anterior | 14 dias | 30 dias | Todas as versões\nStory Atlas | Notas sobre personagens e lugares, ao lado do rascunho | Todas as partes, com limites | Mais espaço que no Grátis | Sem limites\nAtlas da série | As mesmas notas para uma série inteira | ✗ | 2 séries | Todas as séries\nOcultar uma história dos buscadores | Quem lê no {{productName}} ainda a encontra | ✗ | ✗ | ✓\n# Leitores e estatísticas\nLeituras, curtidas e comentários | Contados desde o capítulo 1 | ✓ | ✓ | ✓\nEstatísticas da história | Quais capítulos prendem quem lê | 30 dias | 12 meses | Todas as estatísticas, todo o período\nContinuidade da leitura e países | Quantas pessoas continuam lendo e de quais países | ✗ | ✓ | ✓\nCurtidas e comentários por 100 leituras | Um jeito justo de comparar capítulos | ✗ | ✓ | ✓\nBaixar as estatísticas | Em uma planilha (CSV) | ✗ | ✗ | ✓",
+    "rows": "# Leitura\nHistórias e clássicos | Histórias novas e {{classicsCount}} clássicos | ✓ | ✓ | ✓\nEstantes | Privadas até você compartilhar | 3 estantes de 10 histórias | 10 estantes, sem limite de histórias | Sem limite\nCapítulos offline | Nos aplicativos, quando saírem | ✗ | 30 capítulos | Sem limite\n# Escrita\nEscrever, publicar e conversar | Capítulos, comentários em frases, fóruns e espaços | ✓ | ✓ | ✓\nHistórico de versões | Recupere uma versão anterior | 14 dias | 30 dias | Sem limite\nStory Atlas | Notas sobre personagens e lugares, ao lado do rascunho | Todas as partes, com limites | Mais espaço que no Grátis | Sem limites\nAtlas da série | As mesmas notas para uma série inteira | ✗ | 2 séries | Todas as séries\n# Leitores e estatísticas\nTotal de leituras, curtidas e comentários | Desde o primeiro capítulo | ✓ | ✓ | ✓\nEstatísticas por período | Veja como uma história foi no mês passado | Últimos 30 dias | Até 12 meses | Qualquer período\nContinuidade da leitura e países | Quantas pessoas continuam lendo e de quais países | ✗ | ✓ | ✓\nCurtidas e comentários por 100 leituras | Um jeito justo de comparar capítulos | ✗ | ✓ | ✓\nBaixar as estatísticas | Em uma planilha (CSV) | ✗ | ✗ | ✓",
     "note": "Não há anúncios no {{productName}} agora. Se um dia adicionarmos anúncios, eles não serão personalizados."
    }
   },

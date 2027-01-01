@@ -43,4 +43,8 @@
     <string name="appSignIn__months__october">oktober</string>
     <string name="appSignIn__months__november">november</string>
     <string name="appSignIn__months__december">december</string>
+    <string name="appSignIn__firstChoices__likesIntro">Vælg så mange, du vil. De fylder »Udvalgt til dig« under Gå på opdagelse. Du kan ændre dem i Indstillinger.</string>
+    <string name="appSignIn__firstChoices__noticeBody">Vælg sprog, og hvad du vil læse og skrive. Det tager et minut, og alle trin er valgfrie.</string>
+    <string name="appSignIn__firstChoices__settingsIntro">De valg, der ligger bag »Udvalgt til dig« under Gå på opdagelse. Kun du ser dem.</string>
+    <string name="appSignIn__firstChoices__goToBrowse">Åbn Gå på opdagelse</string>
 </resources>

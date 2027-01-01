@@ -7,6 +7,7 @@
  * What it calls: Playwright's page or locator.
  */
 import { type Locator, type Page } from '@playwright/test';
+import { romanianDay } from '../../src/lib/birthDate';
 
 /** The page's labels for the three parts, in each interface language a spec uses. */
 const partLabels = {
@@ -41,10 +42,11 @@ export async function fillBirthDate(
 
 /**
  * A 1 January date that makes someone this old today (their birthday this year has passed).
+ * The year is Romania's, like the age rule's: on 31 December it changes two hours before UTC.
  *
  * @param years - the age wanted
  * @returns the date as YYYY-MM-DD
  */
 export function bornYearsAgo(years: number): string {
-  return `${new Date().getFullYear() - years}-01-01`;
+  return `${romanianDay().year - years}-01-01`;
 }

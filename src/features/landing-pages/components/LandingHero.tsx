@@ -41,6 +41,8 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 import { EditorHero, ReaderHero, TintedHero } from './HeroLooks';
 import { HeroText } from './HeroText';
 import { LandingShowcase } from './showcase/LandingShowcase';
+import { WhoCanReadCard } from './showcase/WhoCanReadCard';
+import { SideCardHero } from './SideCardHero';
 import { WordsCardHero } from './WordsCardHero';
 
 /**
@@ -186,5 +188,9 @@ export function LandingHero(props: LandingHeroProps) {
   if (look === 'cover_wall') return <CoverWallHero {...props} />;
   if (look === 'tool') return <ToolHero {...props} />;
   if (look === 'words_card') return <WordsCardHero {...props} />;
+  if (look === 'who_can_read' && props.hero !== undefined) {
+    const card = <WhoCanReadCard hero={props.hero} language={props.language} />;
+    return <SideCardHero {...props} card={card} />;
+  }
   return <OpenHero {...props} />;
 }

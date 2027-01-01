@@ -403,6 +403,12 @@
       "secondStandIn": "den andra karaktären",
       "open": "Lägg till en relation"
     },
+    "change": {
+      "open": "Ändra",
+      "heading": "Ändra en relation",
+      "save": "Spara",
+      "changedUndo": "Relationen är ändrad."
+    },
     "list": {
       "heading": "Relationer",
       "sheetHeading": "Relationer",

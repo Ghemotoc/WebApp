@@ -83,7 +83,7 @@ export function HubGuideRows() {
   // Step 2: the heading with "Guides" at its right, then two cards a line, four from 1024 px.
   return (
     <section aria-labelledby="hub-guides" className="flex flex-col gap-4">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="hub-guides" className="m-0 type-h2 text-ink-heading">
           {t('hub.guides.heading')}
         </h2>

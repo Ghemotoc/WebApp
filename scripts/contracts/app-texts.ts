@@ -42,6 +42,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
   'authorPages',
   'canva',
+  // The relationship map's own words on the website; the apps draw their map another way (S1-E17-39).
+  'castMap',
   'design',
   'email',
   'footerPages',
@@ -51,6 +53,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'pageNumbers',
   // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).
   'promptBox',
+  // The ways to the prompts and the Writers' hub in the website's menus and pages (S1-E21-01).
+  'promptLinks',
   'searchPages',
   'seo',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).

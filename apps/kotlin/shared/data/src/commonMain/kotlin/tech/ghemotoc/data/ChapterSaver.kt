@@ -15,6 +15,9 @@
  */
 package tech.ghemotoc.data
 
+import kotlin.concurrent.Volatile
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,9 +25,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.concurrent.Volatile
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 /** How long the typing must stop before a save. */
 private val pauseBeforeSave = 500.milliseconds
@@ -121,7 +121,8 @@ class ChapterSaver internal constructor(
      */
     suspend fun saveAndWait(): ChapterWords? {
         // A save that waits for a connection is tried now, so its old "not saved" isn't the answer.
-        updateOpen { if (it.save.isWaitingToRetry) it.copy(save = SaveState.Unsaved) else it }
+        // So is one the account couldn't make: the member may have accepted the new terms since.
+        updateOpen { if (it.save.isWaitingToRetry || it.save == SaveState.NotActive) it.copy(save = SaveState.Unsaved) else it }
         saveNow()
         val sheet = withTimeoutOrNull(longestWaitForSave) { current.first { it.hasSettled } }
         return (sheet as? ChapterSheet.Open)?.takeIf { it.save.isSafe }?.words?.asStored()

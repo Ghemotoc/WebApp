@@ -105,6 +105,8 @@ class PushedScreenTest {
         AppRoute.LogIn,
         AppRoute.Join,
         AppRoute.FinishJoining,
+        AppRoute.FinishAccount,
+        AppRoute.FirstChoices,
         AppRoute.AgeCheck,
         AppRoute.AskParent,
         AppRoute.Shelf(shelfId = "7d0c"),
@@ -194,7 +196,7 @@ class PushedScreenTest {
     @Test
     fun theFormsAroundAnAccountTakeTheWholePhone() {
         val pattern = MenuPage.Profile.pushedScreenPattern
-        listOf(AppRoute.LogIn, AppRoute.Join, AppRoute.FinishJoining, AppRoute.AgeCheck, AppRoute.AskParent).forEach { form ->
+        listOf(AppRoute.LogIn, AppRoute.Join, AppRoute.FinishJoining, AppRoute.FinishAccount, AppRoute.FirstChoices, AppRoute.AgeCheck, AppRoute.AskParent).forEach { form ->
             assertFalse(showsBottomBar(pattern, form.key), form.key)
         }
     }

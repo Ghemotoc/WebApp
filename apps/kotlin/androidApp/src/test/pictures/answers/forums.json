@@ -614,7 +614,130 @@
         ],
         "popular_in": null
     },
+    "feature_flags?key,is_enabled": [],
+    "forum_index {\"language_code\":\"de\"}": [
+        {
+            "id": "c1",
+            "slug": "writing",
+            "name": "Writing",
+            "level": 0,
+            "position": 1,
+            "thread_count": 0,
+            "post_count": 0,
+            "has_unread": false,
+            "description": ""
+        },
+        {
+            "id": "f0",
+            "parent_id": "c1",
+            "slug": "writing-help",
+            "name": "Writing help",
+            "description": "Plot, voice, getting unstuck. Ask anything; answer kindly.",
+            "level": 1,
+            "position": 0,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": true
+        },
+        {
+            "id": "f1",
+            "parent_id": "c1",
+            "slug": "feedback-swap",
+            "name": "Feedback swap",
+            "description": "Swap chapters and notes.",
+            "level": 1,
+            "position": 1,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": true
+        },
+        {
+            "id": "f2",
+            "parent_id": "c1",
+            "slug": "reading-club",
+            "name": "Reading club",
+            "description": "One book a month.",
+            "level": 1,
+            "position": 2,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": false
+        },
+        {
+            "id": "f3",
+            "parent_id": "c1",
+            "slug": "playwrights",
+            "name": "Playwrights",
+            "description": "Scenes, stage and dialogue.",
+            "level": 1,
+            "position": 3,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": false
+        }
+    ],
     "forum_index {\"language_code\":\"en\"}": [
+        {
+            "id": "c1",
+            "slug": "writing",
+            "name": "Writing",
+            "level": 0,
+            "position": 1,
+            "thread_count": 0,
+            "post_count": 0,
+            "has_unread": false,
+            "description": ""
+        },
+        {
+            "id": "f0",
+            "parent_id": "c1",
+            "slug": "writing-help",
+            "name": "Writing help",
+            "description": "Plot, voice, getting unstuck. Ask anything; answer kindly.",
+            "level": 1,
+            "position": 0,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": true
+        },
+        {
+            "id": "f1",
+            "parent_id": "c1",
+            "slug": "feedback-swap",
+            "name": "Feedback swap",
+            "description": "Swap chapters and notes.",
+            "level": 1,
+            "position": 1,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": true
+        },
+        {
+            "id": "f2",
+            "parent_id": "c1",
+            "slug": "reading-club",
+            "name": "Reading club",
+            "description": "One book a month.",
+            "level": 1,
+            "position": 2,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": false
+        },
+        {
+            "id": "f3",
+            "parent_id": "c1",
+            "slug": "playwrights",
+            "name": "Playwrights",
+            "description": "Scenes, stage and dialogue.",
+            "level": 1,
+            "position": 3,
+            "thread_count": 312,
+            "post_count": 900,
+            "has_unread": false
+        }
+    ],
+    "forum_index {\"language_code\":\"fr\"}": [
         {
             "id": "c1",
             "slug": "writing",
@@ -736,7 +859,65 @@
             "has_unread": false
         }
     ],
+    "forum_new_for_you {\"how_many\":5,\"language_code\":\"de\"}": [
+        {
+            "title": "Is present tense harder to keep up?",
+            "forum_slug": "writing-help",
+            "forum_name": "Writing help",
+            "number": 12,
+            "first_unread_post": 11,
+            "new_count": 4,
+            "last_post_at": "2026-12-23T09:00:00+00:00"
+        },
+        {
+            "title": "Swap: first chapters, 2,000 words",
+            "forum_slug": "feedback-swap",
+            "forum_name": "Feedback swap",
+            "number": 15,
+            "first_unread_post": 3,
+            "new_count": 2,
+            "last_post_at": "2026-12-23T06:00:00+00:00"
+        },
+        {
+            "title": "Magic that costs something",
+            "forum_slug": "space-fantasy",
+            "forum_name": "Fantasy writers’ circle",
+            "number": 16,
+            "first_unread_post": 3,
+            "new_count": 1,
+            "last_post_at": "2026-12-22T10:00:00+00:00"
+        }
+    ],
     "forum_new_for_you {\"how_many\":5,\"language_code\":\"en\"}": [
+        {
+            "title": "Is present tense harder to keep up?",
+            "forum_slug": "writing-help",
+            "forum_name": "Writing help",
+            "number": 12,
+            "first_unread_post": 11,
+            "new_count": 4,
+            "last_post_at": "2026-12-23T09:00:00+00:00"
+        },
+        {
+            "title": "Swap: first chapters, 2,000 words",
+            "forum_slug": "feedback-swap",
+            "forum_name": "Feedback swap",
+            "number": 15,
+            "first_unread_post": 3,
+            "new_count": 2,
+            "last_post_at": "2026-12-23T06:00:00+00:00"
+        },
+        {
+            "title": "Magic that costs something",
+            "forum_slug": "space-fantasy",
+            "forum_name": "Fantasy writers’ circle",
+            "number": 16,
+            "first_unread_post": 3,
+            "new_count": 1,
+            "last_post_at": "2026-12-22T10:00:00+00:00"
+        }
+    ],
+    "forum_new_for_you {\"how_many\":5,\"language_code\":\"fr\"}": [
         {
             "title": "Is present tense harder to keep up?",
             "forum_slug": "writing-help",
@@ -2025,6 +2206,28 @@
         "deletion_days": 14,
         "signed_in_recently": true
     },
+    "my_age_check {}": {
+        "proof": {
+            "route": null,
+            "sent_at": null,
+            "can_send": false,
+            "guardian": null,
+            "delete_by": null,
+            "ticket_id": null,
+            "deleted_at": null
+        },
+        "method": "facial_estimation",
+        "result": "18_or_over",
+        "outcome": "ok",
+        "can_start": false,
+        "threshold": 18,
+        "checked_at": "2026-12-23T11:26:41.833624+00:00",
+        "is_checking": false,
+        "needs_check": false,
+        "manual_check": null,
+        "can_ask_manual": false,
+        "face_minimum_age": 13
+    },
     "my_discover_cards {}": {
         "draft": null,
         "may_write": false,
@@ -2077,11 +2280,34 @@
             "new_chapter_kind_number": null
         }
     },
+    "my_finish_account {}": {
+        "needs_birth_date": false,
+        "needs_email": false
+    },
+    "my_legal_documents_to_accept {}": [],
     "my_member_hints {}": {
         "is_shown": false,
         "joined_on": "2026-12-01",
         "today": "2026-12-23",
         "hints": []
+    },
+    "my_onboarding {}": {
+        "outcome": "ok",
+        "is_due": false,
+        "has_handle": true,
+        "age_band": "18_plus"
+    },
+    "my_parental_consent {}": {
+        "status": null,
+        "outcome": "ok",
+        "sent_at": null,
+        "can_send": false,
+        "deadline": "2027-01-06T11:26:41.833624+00:00",
+        "language": null,
+        "decided_at": null,
+        "grace_until": null,
+        "parent_email": null,
+        "needs_consent": false
     },
     "my_reading_languages {}": null,
     "my_unread_notification_count {}": 4,
@@ -2875,219 +3101,5 @@
             "is_blocked": false
         }
     },
-    "unread_message_count {}": 0,
-    "my_age_check {}": {
-        "proof": {
-            "route": null,
-            "sent_at": null,
-            "can_send": false,
-            "guardian": null,
-            "delete_by": null,
-            "ticket_id": null,
-            "deleted_at": null
-        },
-        "method": "facial_estimation",
-        "result": "18_or_over",
-        "outcome": "ok",
-        "can_start": false,
-        "threshold": 18,
-        "checked_at": "2026-12-23T11:26:41.833624+00:00",
-        "is_checking": false,
-        "needs_check": false,
-        "manual_check": null,
-        "can_ask_manual": false,
-        "face_minimum_age": 13
-    },
-    "my_parental_consent {}": {
-        "status": null,
-        "outcome": "ok",
-        "sent_at": null,
-        "can_send": false,
-        "deadline": "2027-01-06T11:26:41.833624+00:00",
-        "language": null,
-        "decided_at": null,
-        "grace_until": null,
-        "parent_email": null,
-        "needs_consent": false
-    },
-    "forum_index {\"language_code\":\"de\"}": [
-        {
-            "id": "c1",
-            "slug": "writing",
-            "name": "Writing",
-            "level": 0,
-            "position": 1,
-            "thread_count": 0,
-            "post_count": 0,
-            "has_unread": false,
-            "description": ""
-        },
-        {
-            "id": "f0",
-            "parent_id": "c1",
-            "slug": "writing-help",
-            "name": "Writing help",
-            "description": "Plot, voice, getting unstuck. Ask anything; answer kindly.",
-            "level": 1,
-            "position": 0,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": true
-        },
-        {
-            "id": "f1",
-            "parent_id": "c1",
-            "slug": "feedback-swap",
-            "name": "Feedback swap",
-            "description": "Swap chapters and notes.",
-            "level": 1,
-            "position": 1,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": true
-        },
-        {
-            "id": "f2",
-            "parent_id": "c1",
-            "slug": "reading-club",
-            "name": "Reading club",
-            "description": "One book a month.",
-            "level": 1,
-            "position": 2,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": false
-        },
-        {
-            "id": "f3",
-            "parent_id": "c1",
-            "slug": "playwrights",
-            "name": "Playwrights",
-            "description": "Scenes, stage and dialogue.",
-            "level": 1,
-            "position": 3,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": false
-        }
-    ],
-    "forum_new_for_you {\"how_many\":5,\"language_code\":\"de\"}": [
-        {
-            "title": "Is present tense harder to keep up?",
-            "forum_slug": "writing-help",
-            "forum_name": "Writing help",
-            "number": 12,
-            "first_unread_post": 11,
-            "new_count": 4,
-            "last_post_at": "2026-12-23T09:00:00+00:00"
-        },
-        {
-            "title": "Swap: first chapters, 2,000 words",
-            "forum_slug": "feedback-swap",
-            "forum_name": "Feedback swap",
-            "number": 15,
-            "first_unread_post": 3,
-            "new_count": 2,
-            "last_post_at": "2026-12-23T06:00:00+00:00"
-        },
-        {
-            "title": "Magic that costs something",
-            "forum_slug": "space-fantasy",
-            "forum_name": "Fantasy writers’ circle",
-            "number": 16,
-            "first_unread_post": 3,
-            "new_count": 1,
-            "last_post_at": "2026-12-22T10:00:00+00:00"
-        }
-    ],
-    "forum_index {\"language_code\":\"fr\"}": [
-        {
-            "id": "c1",
-            "slug": "writing",
-            "name": "Writing",
-            "level": 0,
-            "position": 1,
-            "thread_count": 0,
-            "post_count": 0,
-            "has_unread": false,
-            "description": ""
-        },
-        {
-            "id": "f0",
-            "parent_id": "c1",
-            "slug": "writing-help",
-            "name": "Writing help",
-            "description": "Plot, voice, getting unstuck. Ask anything; answer kindly.",
-            "level": 1,
-            "position": 0,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": true
-        },
-        {
-            "id": "f1",
-            "parent_id": "c1",
-            "slug": "feedback-swap",
-            "name": "Feedback swap",
-            "description": "Swap chapters and notes.",
-            "level": 1,
-            "position": 1,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": true
-        },
-        {
-            "id": "f2",
-            "parent_id": "c1",
-            "slug": "reading-club",
-            "name": "Reading club",
-            "description": "One book a month.",
-            "level": 1,
-            "position": 2,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": false
-        },
-        {
-            "id": "f3",
-            "parent_id": "c1",
-            "slug": "playwrights",
-            "name": "Playwrights",
-            "description": "Scenes, stage and dialogue.",
-            "level": 1,
-            "position": 3,
-            "thread_count": 312,
-            "post_count": 900,
-            "has_unread": false
-        }
-    ],
-    "forum_new_for_you {\"how_many\":5,\"language_code\":\"fr\"}": [
-        {
-            "title": "Is present tense harder to keep up?",
-            "forum_slug": "writing-help",
-            "forum_name": "Writing help",
-            "number": 12,
-            "first_unread_post": 11,
-            "new_count": 4,
-            "last_post_at": "2026-12-23T09:00:00+00:00"
-        },
-        {
-            "title": "Swap: first chapters, 2,000 words",
-            "forum_slug": "feedback-swap",
-            "forum_name": "Feedback swap",
-            "number": 15,
-            "first_unread_post": 3,
-            "new_count": 2,
-            "last_post_at": "2026-12-23T06:00:00+00:00"
-        },
-        {
-            "title": "Magic that costs something",
-            "forum_slug": "space-fantasy",
-            "forum_name": "Fantasy writers’ circle",
-            "number": 16,
-            "first_unread_post": 3,
-            "new_count": 1,
-            "last_post_at": "2026-12-22T10:00:00+00:00"
-        }
-    ]
+    "unread_message_count {}": 0
 }

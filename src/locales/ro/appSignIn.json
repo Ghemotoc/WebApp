@@ -48,5 +48,11 @@
     "october": "octombrie",
     "november": "noiembrie",
     "december": "decembrie"
+  },
+  "firstChoices": {
+    "likesIntro": "Alege oricâte. Umplu raftul „Alese pentru tine” din Răsfoiește. Le schimbi din Setări.",
+    "noticeBody": "Alege limba și ce vrei să citești și să scrii. Un minut, orice pas e opțional.",
+    "settingsIntro": "Alegerile din spatele raftului „Alese pentru tine” din Răsfoiește. Doar tu le vezi.",
+    "goToBrowse": "Mergi la Răsfoiește"
   }
 }

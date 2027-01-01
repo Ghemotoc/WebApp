@@ -34,10 +34,7 @@ export function PictureCardsBlock({
   const cards = parsePictureCards(wordsOf(block, language, 'cards'));
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-10">
-      <h2
-        id={headingId}
-        className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
-      >
+      <h2 id={headingId} className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display">
         {wordsOf(block, language, 'heading')}
       </h2>
       <ul className="m-0 grid list-none gap-6 p-0 lg:grid-cols-2">
@@ -47,9 +44,7 @@ export function PictureCardsBlock({
             className={`grid min-w-0 items-center gap-5 rounded-card px-5 py-6 sm:min-h-[270px] sm:grid-cols-[minmax(0,1fr)_200px] sm:gap-8 sm:p-10 ${tintClassOf(card.tint ?? cardTints[place % cardTints.length])}`}
           >
             <div className="flex min-w-0 flex-col gap-2">
-              <h3 className="m-0 type-heading text-balance wrap-anywhere text-ink-heading">
-                {card.title}
-              </h3>
+              <h3 className="m-0 type-heading wrap-anywhere text-ink-heading">{card.title}</h3>
               <p className="m-0 type-body text-ink">{card.words}</p>
             </div>
             <PictureCardNote card={card} />

@@ -403,6 +403,12 @@
       "secondStandIn": "the other character",
       "open": "Add a relationship"
     },
+    "change": {
+      "open": "Change",
+      "heading": "Change a relationship",
+      "save": "Save",
+      "changedUndo": "Relationship changed."
+    },
     "list": {
       "heading": "Relationships",
       "sheetHeading": "Relationships",

@@ -47,6 +47,8 @@ class SampleDatabase(
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
         // The place in a chapter changes with every pixel of the page, and nothing on screen shows the answer.
         if (name == SaveReadingPositionRpc.NAME) return DataResult.Failure(DataProblem.Offline)
+        // A picture of a refusal names the function that says no.
+        if (REFUSES + name in answers) return DataResult.Failure(DataProblem.NotAllowed)
         return answer("$name ${args ?: "{}"}", result) { it.callFunction(name, args) }
     }
 
@@ -105,16 +107,18 @@ class SampleDatabase(
     private fun settingsTheAppReads(rows: JsonElement): JsonElement =
         JsonArray(rows.jsonArray.filter { it.jsonObject["key"]?.jsonPrimitive?.content in SETTINGS_THE_APP_READS })
 
-    private companion object {
-        const val SETTINGS_QUESTION = "settings?"
-        const val FLAGS_QUESTION = "feature_flags?"
+    companion object {
+        /** Before a function's name in the answers of one picture: that function says no. */
+        const val REFUSES = "refuses "
+        private const val SETTINGS_QUESTION = "settings?"
+        private const val FLAGS_QUESTION = "feature_flags?"
 
         /** Read by SignInCompaniesRepository. */
-        val COMPANY_FLAGS = setOf("social_login", "social_login_google", "social_login_apple")
+        private val COMPANY_FLAGS = setOf("social_login", "social_login_google", "social_login_apple")
 
         /** Looked up by MyProfileRepository and JoinRulesRepository. */
-        val SETTINGS_THE_APP_READS = setOf("handle_change_days", "pen_name_change_days", "age_check_countries")
-        val UNIT_DESCRIPTOR = kotlinx.serialization.serializer<Unit>().descriptor
-        val PrettyJson = kotlinx.serialization.json.Json { prettyPrint = true }
+        private val SETTINGS_THE_APP_READS = setOf("handle_change_days", "pen_name_change_days", "age_check_countries")
+        private val UNIT_DESCRIPTOR = kotlinx.serialization.serializer<Unit>().descriptor
+        private val PrettyJson = kotlinx.serialization.json.Json { prettyPrint = true }
     }
 }

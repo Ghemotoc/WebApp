@@ -10,6 +10,8 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   and one page's editor).
 - `components/LandingPageScreen.tsx` (the route), `LandingPageView.tsx` and `LandingBlockView.tsx`
   (the page, also used by the editor's preview).
+- `src/lib/restingPages.ts`: the pages that are off the site for now, such as `/c/apps` until the apps
+  can be downloaded (S1-E20-19). Their address leads to the home page.
 - `components/staff/`: the Landing pages tab of Staff › Website and its editor.
 - `hooks/useLandingPictures.ts`, `components/LandingPicture.tsx`, `components/FeaturedStoriesBlock.tsx`
   and `components/staff/BlockPictureField.tsx`, `FeaturedFields.tsx`: pictures and featured stories
@@ -72,6 +74,10 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/tools/TryCommentsBlock.tsx`, `TwoListsBlock.tsx` and `lib/talkLines.ts`: the Together
   page, a story's lines with their comments and two lists side by side (S1-E11-95), a class, class
   points and a certificate to change (S1-E11-96), and a space to name and color (S1-E11-98).
+- `components/SideCardHero.tsx`, `components/showcase/WhoCanReadCard.tsx`,
+  `components/tools/IconCardsBlock.tsx`, `components/PhoneFold.tsx`, `hooks/useIsPhoneWidth.ts` and
+  `lib/iconCardLines.ts`: the page on where to post, with a card beside the title and cards with an
+  icon that fold into rows on a phone (S1-E20-22).
 - `lib/blockLanguages.ts`, `lib/editedLanguages.ts` and `components/staff/EditedLanguagePicker.tsx`:
   a block's words in any language, and the language staff see beside English with the count of its
   missing texts (S1-E18-21).
@@ -90,4 +96,5 @@ Its journey moves with `hooks/useJourneyGlide.ts` and `hooks/useJourneyStops.ts`
 - `components/about/AboutNumbers.tsx` (with `AboutCountries.tsx` and `CountingNumber.tsx`),
   `hooks/useAboutNumbers.ts` and `api/aboutNumbers.ts`: the live numbers, the last section of
   `/c/about` (S1-E5-15). It isn't a staff block: `LandingPageScreen` adds it, and the totals come
-  from `about_page_numbers()`, which a job counts every 10 minutes. No numbers, no section.
+  from `about_page_numbers()`, which a job counts every 10 minutes. `lib/aboutNumberCards.ts` leaves out
+  the card of a 0 and closes the row; under three cards there is no section.

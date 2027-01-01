@@ -202,7 +202,8 @@ function PlanGroupRows({ group, columns }: { group: PlanGroup; columns: PlanColu
 }
 
 /**
- * Renders the heading, the table and the line under it.
+ * Renders the heading, the line that says from when the table holds, the table and the line under
+ * it.
  *
  * @returns the section
  */
@@ -211,6 +212,7 @@ export function PlanTableBlock({ block, language }: PlanTableBlockProps) {
   // Step 1: the plans first, because each row needs one value per plan.
   const columns = parsePlanColumns(wordsOf(block, language, 'columns'));
   const groups = parsePlanRows(wordsOf(block, language, 'rows'), columns.length);
+  const intro = wordsOf(block, language, 'intro');
   const note = wordsOf(block, language, 'note');
   return (
     <section className="flex flex-col gap-6">
@@ -220,6 +222,7 @@ export function PlanTableBlock({ block, language }: PlanTableBlockProps) {
       >
         {wordsOf(block, language, 'heading')}
       </h2>
+      {intro !== '' && <p className="m-0 max-w-none type-body text-ink">{intro}</p>}
       {/* Step 2: the table in its rounded edge. "relative" makes the edge the box its unseen words
           are placed in, so they never widen the page at 390 px. */}
       <div className="relative overflow-hidden rounded-card border border-border">

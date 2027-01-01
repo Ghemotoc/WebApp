@@ -22,8 +22,11 @@ import { ShowcaseEditor } from './ShowcaseEditor';
 import { ShowcaseForum } from './ShowcaseForum';
 import { ShowcaseReader } from './ShowcaseReader';
 
-/** The kinds this file draws. The others are hero looks of their own, with no drawing. */
-type DrawnShowcaseKind = Exclude<LandingShowcaseKind, 'cover_wall' | 'tool' | 'words_card'>;
+/** The kinds this file draws. The others are hero looks of their own, with no browser bar. */
+type DrawnShowcaseKind = Exclude<
+  LandingShowcaseKind,
+  'cover_wall' | 'tool' | 'who_can_read' | 'words_card'
+>;
 
 /** The address each drawing shows in its browser bar, after the site's domain. */
 const addressPaths: Record<DrawnShowcaseKind, string> = {
@@ -79,6 +82,7 @@ export function LandingShowcase({ hero, language }: LandingShowcaseProps) {
   const kind = hero.showcase;
   // The About us cover wall (ABOUT-3) is a hero look of its own, CoverWallHero, not a drawing.
   // Neither is a product page's try box (S1-E11-92), which is a block of the page (ToolHero).
+  // Nor is the card with a writer's choice (S1-E20-22), which has no browser bar (WhoCanReadCard).
   // Nor is a card of words (S1-E20-14), which is read as text (WordsCardHero).
   if (!isDrawnKind(kind)) return null;
   // Step 1: the words inside the picture and its description, in the visitor's language.
