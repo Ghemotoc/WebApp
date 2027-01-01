@@ -51,6 +51,8 @@ import tech.ghemotoc.ui.resources.reading__likes__readOnly
 import tech.ghemotoc.ui.resources.reading__reader__chapterBar
 import tech.ghemotoc.ui.resources.reading__reader__unavailableBody
 import tech.ghemotoc.ui.resources.reading__reader__unavailableTitle
+import tech.ghemotoc.ui.resources.reading__unavailableHere__body
+import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
@@ -77,10 +79,11 @@ private class ReaderWindows(val show: (ReaderOverlay) -> Unit, val quote: (Strin
  *
  * @param storySlug the story.
  * @param chapterCode the chapter it opens on.
+ * @param atPlace true to open that chapter where the reader stopped, without asking.
  * @param modifier size and padding from the frame.
  */
 @Composable
-fun ReaderScreen(storySlug: String, chapterCode: String, modifier: Modifier = Modifier) {
+fun ReaderScreen(storySlug: String, chapterCode: String, atPlace: Boolean = false, modifier: Modifier = Modifier) {
     // Another language of the story has an address of its own.
     var openSlug by rememberSaveable(storySlug) { mutableStateOf(storySlug) }
     var openCode by rememberSaveable(chapterCode) { mutableStateOf(chapterCode) }
@@ -90,7 +93,8 @@ fun ReaderScreen(storySlug: String, chapterCode: String, modifier: Modifier = Mo
         openCode = code
     }
     // A new key starts the next chapter at its top, with nothing left open from the last one.
-    key(openSlug, openCode) { ReaderForChapter(address, modifier, open) }
+    val goesToPlace = atPlace && openSlug == storySlug && openCode == chapterCode
+    key(openSlug, openCode) { ReaderForChapter(address, goesToPlace, modifier, open) }
 }
 
 /** "tablet" or "phone", the words save_reading_position() takes. */
@@ -103,7 +107,7 @@ private fun deviceKind(): String {
 
 /** One chapter with its page colour, from loading to its last line. */
 @Composable
-private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen: OpenChapterAt) {
+private fun ReaderForChapter(address: ReaderAddress, goesToPlace: Boolean, modifier: Modifier, onOpen: OpenChapterAt) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }
     val reader = model.reader
@@ -114,7 +118,7 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen:
         onPauseOrDispose { reader.leaving() }
     }
     ReadingPaperPage(modifier) { look ->
-        ReaderBody(onceSettled(state), model, address, look, onOpen)
+        ReaderBody(onceSettled(state), model, address, goesToPlace, look, onOpen)
         ReaderNoticeLine(reader, Modifier.align(Alignment.BottomCenter))
     }
 }
@@ -125,6 +129,7 @@ private fun ReaderBody(
     state: ScreenState<ReaderContent>,
     model: ReaderViewModel,
     address: ReaderAddress,
+    goesToPlace: Boolean,
     look: PaperLook,
     onOpen: OpenChapterAt,
 ) {
@@ -134,7 +139,11 @@ private fun ReaderBody(
             is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, look.pageColour) {
                 content.answer.original.let { onOpen(it.slug, it.code) }
             }
-            is ReaderContent.Chapter -> OpenChapter(content, model, address, look, onOpen)
+            ReaderContent.NotInThisCountry -> Column {
+                ScreenTopBar(background = look.pageColour)
+                StoryMessage(Res.string.reading__unavailableHere__title, Res.string.reading__unavailableHere__body)
+            }
+            is ReaderContent.Chapter -> OpenChapter(content, model, address, goesToPlace, look, onOpen)
         }
         else -> Column {
             ScreenTopBar(background = look.pageColour)
@@ -161,6 +170,7 @@ private fun OpenChapter(
     content: ReaderContent.Chapter,
     model: ReaderViewModel,
     address: ReaderAddress,
+    goesToPlace: Boolean,
     look: PaperLook,
     onOpen: OpenChapterAt,
 ) {
@@ -187,6 +197,7 @@ private fun OpenChapter(
                 look.pageColour,
                 actions,
                 look.settings.timeLeft,
+                goesToPlace,
                 reader::movedTo,
             )
         }

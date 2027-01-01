@@ -61,7 +61,10 @@ import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.beginsHigher
 import tech.ghemotoc.ui.components.columnMargin
+import tech.ghemotoc.ui.components.countUnderAppleTitle
+import tech.ghemotoc.ui.components.roomUnderAppleTitle
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -238,15 +241,18 @@ private fun StoryListGrid(
     val covers = remember(stories) { coversForRow(stories.map { it.coverSource }) }
     // The words on a cover can't grow, so with large text the covers become rows.
     val isLarge = hasLargeText()
-    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+    // A cookbook's chips stand between the title and the list, so nothing moves up there.
+    val room = if (request.hasCookbookChips) GhemotocSpace.none else roomUnderAppleTitle()
+    BoxWithConstraints(Modifier.beginsHigher(room).fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
         LazyVerticalGrid(
             columns = CoverColumns,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = columnMargin(maxWidth)),
+            contentPadding = columnMargin(maxWidth).let { side -> PaddingValues(start = side, top = room, end = side) },
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             wholeLine("head") {
-                Box(Modifier.padding(top = GhemotocSpace.tiny)) { head() }
+                val place = if (request.hasCookbookChips) Modifier else Modifier.countUnderAppleTitle(above = GhemotocSpace.tiny)
+                Box(place.padding(top = GhemotocSpace.tiny)) { head() }
             }
             when {
                 stories.isEmpty() -> wholeLine("none") { NothingListed(request, actions.change) }

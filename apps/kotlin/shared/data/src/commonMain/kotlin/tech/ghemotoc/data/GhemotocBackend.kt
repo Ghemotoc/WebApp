@@ -10,12 +10,18 @@
  */
 package tech.ghemotoc.data
 
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.SupabaseClientBuilder
+import io.github.jan.supabase.annotations.SupabaseInternal
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.logging.LogLevel
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.serializer.KotlinXSerializer
 import io.github.jan.supabase.storage.Storage
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 /** The services the repositories reach, real or stand-ins. */
 internal class BackendServices(
@@ -219,21 +225,19 @@ class GhemotocBackend private constructor(services: BackendServices) {
     companion object {
         /** Builds the client for [config]. Call it once and keep the result for the app's life. */
         fun connect(config: BackendConfig): GhemotocBackend {
-            val client = createSupabaseClient(config.databaseUrl, config.publicKey) {
-                defaultSerializer = KotlinXSerializer(DataJson)
-                defaultLogLevel = LogLevel.NONE
-                install(Auth)
-                install(Postgrest)
-                install(Storage)
-            }
-            // One set of answers: the reader's questions write it and every database call reads it.
+            // One set of answers: the reader's questions write it and every request reads it.
             val visitor = VisitorAnswers()
+            // The country is asked for at once, so the first page can already send it (S1-E16-61).
+            val connection = WebsiteConnectionSource()
+            val country = ReaderCountry(connection, CoroutineScope(SupervisorJob() + Dispatchers.Default)).also { it.start() }
+            val headers = RequestHeaders(visitor, country)
+            val client = databaseClient(config, headers) { install(Auth) }
             val services = BackendServices(
                 session = SupabaseSessionRepository(client),
-                calls = SupabaseDatabaseCalls(client, visitor),
+                calls = SupabaseDatabaseCalls(client, headers),
                 auth = SupabaseAuthCalls(client),
                 files = SupabaseFileAddresses(client),
-                connection = WebsiteConnectionSource(),
+                connection = connection,
                 leakedHashes = WebsiteLeakedHashSource(),
                 tables = SupabaseTableReads(client),
                 visitor = visitor,
@@ -279,4 +283,25 @@ class GhemotocBackend private constructor(services: BackendServices) {
             return GhemotocBackend(services)
         }
     }
+}
+
+/**
+ * The client every question goes through. Its [headers] are set once for all of it: without the one that
+ * says "an app asks", the database would take the app for the website (S1-E5-53). supabase-kt marks
+ * httpConfig as internal, so an upgrade of it must look here; RequestHeadersTest fails when it stops working.
+ *
+ * @param more the sign-in, or a test's own engine.
+ */
+@OptIn(SupabaseInternal::class)
+internal fun databaseClient(
+    config: BackendConfig,
+    headers: RequestHeaders,
+    more: SupabaseClientBuilder.() -> Unit,
+): SupabaseClient = createSupabaseClient(config.databaseUrl, config.publicKey) {
+    defaultSerializer = KotlinXSerializer(DataJson)
+    defaultLogLevel = LogLevel.NONE
+    httpConfig { install(headersPlugin(headers)) }
+    install(Postgrest)
+    install(Storage)
+    more()
 }

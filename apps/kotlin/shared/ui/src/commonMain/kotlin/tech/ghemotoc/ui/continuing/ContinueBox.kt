@@ -84,7 +84,7 @@ fun ContinueBox(reading: ContinueReadingAnswer, navigator: AppNavigator, modifie
             // White on the menu's panel: the box color would hardly show there (S1-E16-51).
             .background(GhemotocTokens.colors.surfaceBoxInner)
             .border(GhemotocFixed.line, GhemotocTokens.colors.panelBorder, shape)
-            .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode)) }
+            .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode, atPlace = true)) }
             .semantics { contentDescription = spokenName }
             .padding(GhemotocSpace.medium),
     ) {

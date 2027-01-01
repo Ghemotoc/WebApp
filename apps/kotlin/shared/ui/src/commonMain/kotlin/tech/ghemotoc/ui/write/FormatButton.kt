@@ -11,11 +11,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -92,4 +91,4 @@ internal fun ButtonWord(word: String) =
     Text(word, Modifier.padding(horizontal = GhemotocSpace.small).clearAndSetSemantics { }, style = GhemotocText.label, maxLines = 1)
 
 @Composable
-internal fun ButtonIcon(icon: ImageVector) = Icon(icon, contentDescription = null, Modifier.size(GhemotocSize.iconLarge))
+internal fun ButtonIcon(icon: ImageVector) = AppIcon(icon, spokenName = null, size = GhemotocSize.iconLarge)

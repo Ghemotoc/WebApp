@@ -61,6 +61,8 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
+            // A pretend network, to see what really leaves the phone (RequestHeadersTest).
+            implementation(libs.ktor.client.mock)
         }
     }
 }

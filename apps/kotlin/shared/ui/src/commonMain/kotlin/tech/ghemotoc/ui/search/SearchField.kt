@@ -1,6 +1,7 @@
 /*
  * The search field in the quiet bar, with its Search button (APPS-HUB-5; S1-E5-28; boards A07 and
  * A08).
+ * On an iPhone's Search tab the field is Apple's own, so there only its problem line is drawn (S1-E16-65).
  * Who calls it: SearchScreen, and the searches of the forums and spaces.
  * What it calls next: LocalAppNavigator for Back; whatever the screen passes for the rest.
  */
@@ -15,22 +16,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.input.ImeAction
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.IconButtonBox
+import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.components.plainBar
@@ -60,6 +61,17 @@ class SearchFieldWords(val name: String, val placeholder: String, val tooShort: 
 
 /** What the field can do. */
 class SearchFieldActions(val type: (String) -> Unit, val search: () -> Unit, val clear: () -> Unit)
+
+/**
+ * The top of the Search page: the bar with our field, or on an iPhone only what is wrong, because Apple's
+ * field stands at the foot. The parameters are those of [SearchBar].
+ */
+@Composable
+fun SearchHead(words: SearchFieldWords, typed: String, isTooShort: Boolean, actions: SearchFieldActions, modifier: Modifier = Modifier) {
+    val appleSearch = LocalAppleSearch.current ?: return SearchBar(words, typed, isTooShort, actions, modifier)
+    SideEffect { appleSearch.connect(words.placeholder, actions) }
+    if (isTooShort) PageSection { ProblemLine(words.tooShort) }
+}
 
 /**
  * The bar with the field.
@@ -111,7 +123,7 @@ internal fun SearchBar(
 @Composable
 private fun LeadingButton() {
     if (!LocalDrawsBackButton.current || LocalIsMenuPage.current) {
-        Icon(GhemotocIcons.Search, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
+        AppIcon(GhemotocIcons.Search, spokenName = null, tint = GhemotocTokens.colors.meta)
         return
     }
     val navigator = LocalAppNavigator.current
@@ -124,8 +136,8 @@ private fun ClearButton(onClear: () -> Unit) {
     IconButtonBox(onClear) { CrossIcon(stringResource(Res.string.search__form__clearLabel)) }
 }
 
-/** A cross: the plus of the icon set, turned. */
+/** The cross that takes something away. */
 @Composable
 internal fun CrossIcon(spokenName: String) {
-    Icon(GhemotocIcons.Plus, spokenName, Modifier.size(GhemotocSize.iconLarge).rotate(45f), tint = GhemotocTokens.colors.heading)
+    AppIcon(GhemotocIcons.Close, spokenName, size = GhemotocSize.iconLarge, tint = GhemotocTokens.colors.heading)
 }

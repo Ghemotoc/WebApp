@@ -38,6 +38,7 @@ import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.NoticeAction
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
+import tech.ghemotoc.ui.components.sentenceUnderAppleTitle
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -193,7 +194,7 @@ private fun ShelfButtons(actions: ShelfActions) {
 /** The facts. */
 @Composable
 private fun ShelfHeader(shelf: ShelfAnswer) {
-    Column(Modifier.padding(top = GhemotocSpace.large)) {
+    Column(Modifier.sentenceUnderAppleTitle().padding(top = GhemotocSpace.large)) {
         val onlyYou = if (shelf.isPublic) null else stringResource(Res.string.library__lists__seenBy__onlyYou)
         MetaText(metaLine(shelfFacts(shelf), onlyYou))
     }

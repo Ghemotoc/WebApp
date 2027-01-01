@@ -13,10 +13,17 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import java.io.File
+import kotlin.math.roundToInt
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonPrimitive
+import tech.ghemotoc.core.database.GetChapterRpc
+import tech.ghemotoc.core.database.SaveReadingPositionRpc
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
@@ -30,6 +37,10 @@ private const val LARGEST = 2f
 private const val STORY = "The Salt Mine Choir"
 private const val BAR = "Continue $STORY, Chapter 3, 6 min left"
 private const val CARDS = "my_discover_cards {}"
+private const val PLACE = """my_place_in_chapter {"chapter_code":"smp00103","story_slug":"sample-1"}"""
+private const val STOPPED_AT = 40
+private val LONG_TEXT = (1..40).joinToString("\n\n") { "Paragraph $it. " + "The lift in Block C had stopped between two floors. ".repeat(it % 5 + 1) }
+private const val GO_BACK = "Go back there"
 private const val LONG_TITLE = "The Unabridged Chronicle of the Forty Singing Miners of Slănic"
 
 private val withBar = listOf(TopLevelDestination.Library, TopLevelDestination.Write, TopLevelDestination.Profile)
@@ -50,7 +61,8 @@ private fun open(shot: Shot, cards: String? = null, person: String = "teacher"):
 internal fun walkWithTheContinueBar() {
     itShowsOnThreeFirstPages()
     homesCardShowsHowMuchIsRead()
-    itOpensTheChapter()
+    itOpensTheChapterWhereTheReaderStopped()
+    theListOfChaptersOffersThePlace()
     itStaysAwayElsewhere()
     theLastRowStandsClearOfIt()
     anUndoStandsAboveIt()
@@ -86,11 +98,57 @@ private fun homesCardShowsHowMuchIsRead() = listOf("en", "ar").forEach { languag
     app.close()
 }
 
-private fun itOpensTheChapter() {
-    val app = open(Shot("continue-bar", TopLevelDestination.Library))
+/** A reader who stopped at [STOPPED_AT] percent; [saved] is every place the app saves. */
+private class StoppedReader(private val own: SampleDatabase) : DatabaseCalls by own, TableReads by own {
+    val saved = mutableListOf<Int>()
+
+    override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
+        if (name == SaveReadingPositionRpc.NAME) saved += checkNotNull(args?.get("read_percent")).jsonPrimitive.double.roundToInt()
+        val answer = own.call(name, args, result)
+        if (name != GetChapterRpc.NAME) return answer
+        // The recorded chapter fits on one screen, so this one is longer.
+        val chapter = (answer as DataResult.Success).value as JsonObject
+        val long = JsonObject(chapter + ("body" to JsonPrimitive(LONG_TEXT)))
+        return DataResult.Success(DataJson.decodeFromJsonElement(result, long))
+    }
+}
+
+private fun stoppedReader() = StoppedReader(SampleDatabase("teacher", live = null, instead = mapOf(CARDS to cards(), PLACE to """{"percent":$STOPPED_AT}""")))
+
+private fun open(shot: Shot, reader: StoppedReader): OpenApp =
+    openApp(shot, GhemotocBackend.forTesting(FixedSession(isSignedIn = true), reader, files = SamplePhotos, tables = reader))
+
+/** Continue opens the page the reader left, asks nothing, and the place is the same one afterwards. */
+private fun itOpensTheChapterWhereTheReaderStopped() {
+    val reader = stoppedReader()
+    val app = open(Shot("continue-bar", TopLevelDestination.Library), reader)
     app.tapOn(BAR)
     app.lookFor("the chapter") { app.shows("Contents") || app.showsPart("Chapter 3") }
     assertEquals(0, app.nodes.count { it.saysContinue() }, "The reader has no bar.")
+    app.measureParts()
+    assertFalse(app.shows(GO_BACK), "Continue asks nothing.")
+    app.savePicture("continue-opens-at-the-place")
+    app.pauseAndReturn()
+    app.waitFor("the place to be saved") { reader.saved.isNotEmpty() }
+    assertEquals(listOf(STOPPED_AT), reader.saved.distinct(), "The place moved.")
+    // Turned, the page stays near it and still asks nothing.
+    app.turn()
+    app.measureParts()
+    assertFalse(app.shows(GO_BACK), "A turned phone asks nothing.")
+    app.close()
+}
+
+/** From anywhere else the chapter opens at its start; one press goes to the same page. */
+private fun theListOfChaptersOffersThePlace() {
+    val reader = stoppedReader()
+    val app = open(Shot("continue-offer", route = AppRoute.Chapter("sample-1", "smp00103")), reader)
+    app.lookFor("the offer") { app.shows(GO_BACK) }
+    app.savePicture("continue-offer")
+    assertEquals(emptyList(), reader.saved, "Opening a chapter saves nothing.")
+    app.tapOn(GO_BACK)
+    app.pauseAndReturn()
+    app.waitFor("the place to be saved") { reader.saved.isNotEmpty() }
+    assertEquals(listOf(STOPPED_AT), reader.saved.distinct(), "The place moved.")
     app.close()
 }
 

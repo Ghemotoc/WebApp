@@ -25,6 +25,12 @@ interface DatabaseCalls {
      * answer with [result]. Never throws for a failed call: the failure comes back as a problem.
      */
     suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R>
+
+    /**
+     * Gets a new signed country for the calls that follow, five seconds at most (S1-E5-51).
+     * @return true when one came, so a chapter that came back empty is worth asking for again.
+     */
+    suspend fun freshCountry(): Boolean = false
 }
 
 /**

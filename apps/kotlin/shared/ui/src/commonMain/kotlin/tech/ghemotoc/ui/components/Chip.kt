@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,7 +55,7 @@ fun ChipRow(modifier: Modifier = Modifier, from: Alignment.Horizontal = Alignmen
 fun Chip(words: String, isOn: Boolean, icon: ImageVector? = null, spokenName: String? = null, onTap: () -> Unit) {
     ChipBox(isOn, Modifier.toggleable(isOn, role = Role.Checkbox, onValueChange = { onTap() }), spokenName) {
         val shown = if (isOn) GhemotocIcons.Check else icon
-        if (shown != null) Icon(shown, contentDescription = null, Modifier.size(GhemotocSize.iconSmall))
+        if (shown != null) AppIcon(shown, spokenName = null, size = GhemotocSize.iconSmall)
         Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
     }
 }
@@ -97,7 +95,7 @@ fun WordChip(words: String) {
 @Composable
 fun AddChip(words: String, spokenName: String, onAdd: () -> Unit) {
     ChipBox(isOn = false, Modifier.clickable(role = Role.Button, onClick = onAdd), spokenName) {
-        Icon(GhemotocIcons.Plus, contentDescription = null, Modifier.size(GhemotocSize.iconSmall))
+        AppIcon(GhemotocIcons.Plus, spokenName = null, size = GhemotocSize.iconSmall)
         Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
     }
 }
@@ -107,7 +105,7 @@ fun AddChip(words: String, spokenName: String, onAdd: () -> Unit) {
 fun RemoveChip(words: String, spokenName: String, onRemove: () -> Unit) {
     ChipBox(isOn = true, Modifier.clickable(role = Role.Button, onClick = onRemove), spokenName) {
         Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
-        Icon(GhemotocIcons.Close, contentDescription = null, Modifier.size(GhemotocSize.iconSmall))
+        AppIcon(GhemotocIcons.Close, spokenName = null, size = GhemotocSize.iconSmall)
     }
 }
 

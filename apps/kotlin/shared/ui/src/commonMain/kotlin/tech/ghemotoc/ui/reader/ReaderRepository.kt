@@ -53,6 +53,9 @@ sealed interface ReaderContent {
 
     /** This language doesn't have the chapter yet. */
     data class NotTranslated(val answer: MissingTranslationAnswer) : ReaderContent
+
+    /** The story isn't offered in the reader's country. */
+    data object NotInThisCountry : ReaderContent
 }
 
 /** Reads and saves for one reader. */
@@ -68,6 +71,7 @@ class ReaderRepository(private val calls: DatabaseCalls) {
             is DataResult.Failure -> reading
             is DataResult.Success -> when (val answer = reading.value) {
                 is ChapterReading.NotTranslatedYet -> DataResult.Success(ReaderContent.NotTranslated(answer.answer))
+                ChapterReading.NotInThisCountry -> DataResult.Success(ReaderContent.NotInThisCountry)
                 is ChapterReading.Open -> DataResult.Success(withExtras(storySlug, answer.chapter, isMember))
             }
         }

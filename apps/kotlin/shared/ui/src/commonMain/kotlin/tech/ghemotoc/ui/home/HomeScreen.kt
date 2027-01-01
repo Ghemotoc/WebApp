@@ -37,10 +37,16 @@ import tech.ghemotoc.ui.resources.common__nav__home
 import tech.ghemotoc.ui.signin.CheckSavedSession
 import tech.ghemotoc.ui.stories.StoryListRequest
 
-/** What a tap on Home can do. @property openSearch null where Search has its own tab. */
+/**
+ * What a tap on Home can do.
+ *
+ * @property continueChapter opens the chapter where the reader stopped.
+ * @property openSearch null where Search has its own tab.
+ */
 class HomeActions(
     val openStory: (storySlug: String) -> Unit,
     val openChapter: (storySlug: String, chapterCode: String) -> Unit,
+    val continueChapter: (storySlug: String, chapterCode: String) -> Unit,
     val openInbox: () -> Unit,
     val openSearch: (() -> Unit)?,
     val openTogether: () -> Unit,
@@ -90,6 +96,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
     val actions = HomeActions(
         openStory = { navigator.open(AppRoute.Story(it)) },
         openChapter = { slug, code -> navigator.open(AppRoute.Chapter(slug, code)) },
+        continueChapter = { slug, code -> navigator.open(AppRoute.Chapter(slug, code, atPlace = true)) },
         // The count is asked for again on return.
         openInbox = { navigator.open(AppRoute.Inbox) },
         // The iPhone's Search tab is always in sight; Android has the button.

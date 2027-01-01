@@ -36,11 +36,15 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import tech.ghemotoc.ui.stories.withoutLastWordAlone
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/** How long the last two words of the line may be together, so that no short word stands alone under it. */
+private const val LONGEST_PAIR_IN_LINE = 12
 
 /**
  * The message.
@@ -78,7 +82,7 @@ fun StartMessage(
         )
         if (line != null) {
             Text(
-                line,
+                line.withoutLastWordAlone(LONGEST_PAIR_IN_LINE),
                 Modifier.padding(top = GhemotocSpace.small).widthIn(max = widest),
                 style = GhemotocText.body.centered(),
                 color = colors.body,
@@ -131,6 +135,7 @@ internal fun RowsUnderMessage(rows: @Composable ColumnScope.() -> Unit) {
  * window it scrolls instead of being cut, and starts 24 under what is above it.
  *
  * @param isInMargins true where the page around it already keeps the margins, as a PushedPage does.
+ * @param startsWithLine true when [above] is a LineUnderBar.
  * @param above what the page shows first, such as the Library's tabs; it scrolls with the message.
  * @param content the message, a StartMessage or CouldNotLoad.
  */
@@ -138,13 +143,15 @@ internal fun RowsUnderMessage(rows: @Composable ColumnScope.() -> Unit) {
 fun StartPage(
     modifier: Modifier = Modifier,
     isInMargins: Boolean = false,
+    startsWithLine: Boolean = false,
     above: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    val room = if (startsWithLine) roomUnderAppleTitle() else GhemotocSpace.none
+    BoxWithConstraints(modifier.beginsHigher(room).fillMaxSize()) {
         // At least as tall as the room. What is left over goes half above the message and half under it.
         Column(
-            Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+            Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(top = room),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Box(Modifier.fillMaxWidth()) { above() }

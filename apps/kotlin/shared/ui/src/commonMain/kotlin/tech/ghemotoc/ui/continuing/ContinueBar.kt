@@ -155,7 +155,7 @@ internal fun ContinueBar(reading: ContinueReadingAnswer, minutes: Int?, navigato
         Modifier.fillMaxWidth()
             .clip(shape)
             .background(GhemotocTokens.colors.surfaceBox)
-            .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode)) }
+            .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode, atPlace = true)) }
             .semantics { contentDescription = spokenName }
             .heightIn(min = GhemotocSize.row)
             .padding(horizontal = GhemotocSpace.cardInside, vertical = GhemotocSpace.small),

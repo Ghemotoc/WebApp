@@ -124,7 +124,7 @@ private enum class SeriesOverlay { REPORT, BLOCK }
 
 /** What a tap on the page can do. */
 class PublicSeriesActions(
-    val openChapter: (storySlug: String, chapterCode: String) -> Unit,
+    val openStep: (SeriesStep) -> Unit,
     val openStory: (storySlug: String) -> Unit,
     val openWriter: () -> Unit,
     val openWorld: (storySlug: String) -> Unit,
@@ -173,7 +173,8 @@ private fun seriesActions(
     val browser = LocalUriHandler.current
     val share = rememberShareText()
     return PublicSeriesActions(
-        openChapter = { storySlug, chapterCode -> navigator.open(AppRoute.Chapter(storySlug, chapterCode)) },
+        // Continue opens where the reader stopped; a book from its start has no place to go to.
+        openStep = { navigator.open(AppRoute.Chapter(it.book.slug, it.opens, atPlace = it is SeriesStep.Continue)) },
         openStory = { navigator.open(AppRoute.Story(it)) },
         openWriter = { content?.let { navigator.open(AppRoute.Writer(it.answer.writer.handle)) } },
         openWorld = { navigator.open(AppRoute.StoryWorld(it)) },
@@ -215,7 +216,7 @@ internal fun PublicSeriesPage(content: PublicSeriesContent, actions: PublicSerie
         item(key = "head") { SeriesHead(answer, actions.openWriter) }
         if (step != null) {
             item(key = "button") {
-                PageSection { ButtonGroup { MainButton(stepWords(step), { actions.openChapter(step.book.slug, step.opens) }) } }
+                PageSection { ButtonGroup { MainButton(stepWords(step), { actions.openStep(step) }) } }
             }
         }
         item(key = "books") {
