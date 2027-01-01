@@ -5,7 +5,7 @@
  * It sticks under the editor's bar while the page scrolls. A word target adds a thin bar and "212
  * of 500 words"; once reached, a tick and "Target reached" take the bar's place. At the end the row
  * says the minutes and the words, with Start again and a cross. Below 1024 px the words stand under
- * the time and the bar is left out.
+ * the time and the bar is left out; on a phone "Target reached" takes their place.
  * Who uses it: ChapterEditorPage, in EditorPaper. What it calls: useTimer and useTimerSeconds.
  */
 import type { ReactNode } from 'react';
@@ -13,6 +13,7 @@ import type { ReactNode } from 'react';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { CrossIcon } from '@/components/icons/CrossIcon';
 import { Button } from '@/components/ui/Button';
+import { cn } from '@/lib/utils';
 
 import { useTimerResult } from '../hooks/useTimerResult';
 import { useTimerSeconds } from '../hooks/useTimerSeconds';
@@ -21,6 +22,9 @@ import type { TimerClock } from '../lib/timerClock';
 import { timerButtonId, timerRowId } from '../lib/timerIds';
 import { useTimer } from '../lib/writingTimerContext';
 import { useTimerTranslation } from '../registerWritingTimerTranslations';
+
+/** Puts the words on a whole line of their own, after the buttons, on a phone. */
+const phoneLine = 'max-sm:order-last max-sm:basis-full';
 
 /** The time in large digits of one width, so the words beside it don't move each second. */
 function LargeTime({ children }: { children: ReactNode }) {
@@ -37,7 +41,7 @@ function RunningTime({ clock }: { clock: TimerClock }) {
     around = wordsAroundTime((place) => t('left', { time: place }));
   }
   return (
-    <span className="inline-flex flex-wrap items-baseline gap-x-2">
+    <span className="inline-flex flex-wrap items-baseline gap-x-2 max-sm:min-w-0 max-sm:flex-1">
       {around.before !== '' && <span>{around.before}</span>}
       <LargeTime>{time}</LargeTime>
       {around.after !== '' && <span>{around.after}</span>}
@@ -72,7 +76,11 @@ function RunningWords({ words, target }: { words: number; target: number | null 
   }
   return (
     <>
-      <span>{t('counted.words', { count: words, formatted: format(words) })}</span>
+      {/* On a phone the two don't fit beside each other, and a third line would push the text down
+          while somebody types. So only "Target reached" shows there; a screen reader hears both. */}
+      <span className={cn(target !== null && 'max-sm:sr-only')}>
+        {t('counted.words', { count: words, formatted: format(words) })}
+      </span>
       {target !== null && (
         <span className="inline-flex items-center gap-1 font-semibold">
           <ActionIcon name="check" size={16} />
@@ -88,8 +96,10 @@ function Result({ clock, words }: { clock: TimerClock; words: number }) {
   const result = useTimerResult()(clock, words);
   return (
     <>
-      <LargeTime>{result.minutes}</LargeTime>
-      <span>{result.words}</span>
+      <span className="max-sm:min-w-0 max-sm:flex-1">
+        <LargeTime>{result.minutes}</LargeTime>
+      </span>
+      <span className={phoneLine}>{result.words}</span>
     </>
   );
 }
@@ -164,16 +174,20 @@ export function TimerRow({ focusText }: { focusText: () => void }) {
       // The Timer button and the end of the time may bring the focus here.
       tabIndex={-1}
       // Under the 64 px bar from 1024 px, and under header A (60 px) below it.
-      className="sticky top-[calc(var(--reader-bar-top)+60px)] z-10 flex min-h-14 items-center gap-4 border-b border-hairline bg-surface px-4 py-2 type-body text-ink-heading max-lg:rounded-t-card sm:px-6 lg:top-16"
+      className="sticky top-[calc(var(--reader-bar-top)+60px)] z-10 flex min-h-14 items-center gap-x-4 gap-y-1 border-b border-hairline bg-surface px-4 py-2 type-body text-ink-heading max-sm:flex-wrap max-lg:rounded-t-card sm:px-6 lg:top-16"
     >
       <ActionIcon name="timer" size={20} className="shrink-0" />
-      <div className="flex min-w-0 flex-1 flex-col lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-4">
+      {/* On a phone this box gives way, so the words get a line of their own under the buttons:
+          the row is as high with "Target reached" as before it. */}
+      <div className="flex min-w-0 flex-1 flex-col max-sm:contents lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-4">
         {clock.status === 'ended' ? (
           <Result clock={clock} words={words} />
         ) : (
           <>
             <RunningTime clock={clock} />
-            <span className="inline-flex flex-wrap items-center gap-x-3 tabular-nums">
+            <span
+              className={cn('inline-flex flex-wrap items-center gap-x-3 tabular-nums', phoneLine)}
+            >
               <RunningWords words={words} target={clock.settings.wordTarget} />
             </span>
           </>

@@ -6,7 +6,8 @@
  * - nothing about time shows until the writer opens the timer;
  * - a countdown counts the words written and pasted since Start, and ends by the clock, also when
  *   the tab slept; the focus stays in the text;
- * - a word target shows its bar, then "Target reached", and says nothing at the end;
+ * - a word target shows its bar, then "Target reached", and says nothing at the end; on a phone
+ *   the row stays as high as it was;
  * - pause, continue, stop, start again and close work, by keyboard too;
  * - a stopwatch counts up, and a wrong number is named beside its field;
  * - the timer goes on in the next chapter, and nothing is stored in the browser or sent;
@@ -173,6 +174,26 @@ test.describe('writing timer (S1-E3-30)', () => {
     await expect(rowOf(page)).toContainText('5 words written');
     await expect(rowOf(page)).not.toContainText('Target');
     await expect(rowOf(page)).toContainText('Less than a minute');
+    await page.context().close();
+  });
+
+  test('on a phone the row stays as high as it was when the target is reached', async ({
+    browser,
+  }) => {
+    const page = await openEditor(browser);
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await startTimer(page, { target: '4' });
+      await write(page, ' One two');
+      await expect(rowOf(page)).toContainText('2 of 4 words');
+      const before = (await rowOf(page).boundingBox())?.height;
+      await write(page, ' three four five');
+      // The number of words is still there for a screen reader.
+      await expect(rowOf(page)).toContainText('5 wordsTarget reached');
+      expect((await rowOf(page).boundingBox())?.height, `at ${width} px`).toBe(before);
+      await rowOf(page).getByRole('button', { name: 'Stop' }).click();
+      await rowOf(page).getByRole('button', { name: 'Close' }).click();
+    }
     await page.context().close();
   });
 
