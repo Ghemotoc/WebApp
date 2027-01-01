@@ -22,8 +22,10 @@ import { GuideReviewBox } from './GuideReviewBox';
 import type { GuideEntryFormProps } from './useGuideEntryForm';
 
 /** What the panel needs. */
-interface GuideEditorPanelProps extends GuideEntryFormProps {
+export interface GuideEditorPanelProps extends GuideEntryFormProps {
   choices: GuideChoices;
+  /** The English guide a translation follows; undefined when there is none (S1-E11-125). */
+  englishContent: unknown;
   myUserId: string | null;
   onBack: () => void;
 }

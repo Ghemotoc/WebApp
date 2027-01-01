@@ -9,6 +9,7 @@ package tech.ghemotoc.ui.browse
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -35,11 +36,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flow
@@ -53,6 +56,7 @@ import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.LocalHasLineUnder
+import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -85,9 +89,10 @@ import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.stories.StoryRow
+import tech.ghemotoc.ui.stories.foundCount
 import tech.ghemotoc.ui.stories.hasCookbookChips
 import tech.ghemotoc.ui.stories.listTitle
-import tech.ghemotoc.ui.stories.storyCount
+import tech.ghemotoc.ui.stories.sortName
 import tech.ghemotoc.ui.stories.storyFactsOfOneWriter
 import tech.ghemotoc.ui.stories.storyGrid
 import tech.ghemotoc.ui.story.interfaceLanguage
@@ -115,6 +120,10 @@ class StoryListViewModel(backend: GhemotocBackend, language: String, first: Stor
         if (answer is DataResult.Success) emit(answer.value.firstOrNull { it.slug == first.key })
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /** Follow and the tags of a genre or a tag; null for every other list. */
+    val topic: TopicLoader? =
+        first.topic?.let { TopicLoader(viewModelScope, backend.session.signInState, backend.calls, it).apply { read() } }
+
     /** What the Filter window offers. */
     val filters = FilterChoicesLoader(viewModelScope, backend.moods, backend.calls)
 }
@@ -126,6 +135,8 @@ class StoryListActions(
     val more: () -> Unit,
     val openStory: (storySlug: String) -> Unit,
     val readFilters: () -> Unit,
+    val followTopic: (Boolean) -> Unit = {},
+    val openTag: (tag: String) -> Unit = {},
 )
 
 /**
@@ -151,13 +162,27 @@ fun StoryListScreen(kind: StoryListKind, listKey: String?, onlyIn: String?, modi
         more = loader::loadMore,
         openStory = { navigator.open(AppRoute.Story(it)) },
         readFilters = model.filters::read,
+        followTopic = { model.topic?.follow(it) },
+        openTag = { navigator.open(AppRoute.StoryList(StoryListKind.Tag, it)) },
     )
     val choices by model.filters.choices.collectAsStateWithLifecycle()
     val genre by model.genre.collectAsStateWithLifecycle()
-    StoryListPage(StoryFilterState(request ?: first, choices, loader::show), state, actions, modifier, genre?.nameIn(language))
+    val topic by (model.topic?.state ?: NoTopic).collectAsStateWithLifecycle()
+    Box(modifier.fillMaxSize()) {
+        StoryListPage(StoryFilterState(request ?: first, choices, loader::show), state, actions, Modifier, genre?.nameIn(language), topic)
+        Notice(topicNoticeWords(topic?.notice), { model.topic?.noticeShown() }, Modifier.align(Alignment.BottomCenter))
+    }
 }
 
-/** The page for a given [state], with no database: what previews and tests draw. @param genreName a genre page's title. */
+/** Every list but a genre's and a tag's has nothing to follow. */
+private val NoTopic = MutableStateFlow<TopicState?>(null)
+
+/**
+ * The page for a given [state], with no database: what previews and tests draw.
+ *
+ * @param genreName a genre page's title.
+ * @param topic Follow and the tags above the stories of a genre or a tag, or null.
+ */
 @Composable
 internal fun StoryListPage(
     filter: StoryFilterState,
@@ -165,6 +190,7 @@ internal fun StoryListPage(
     actions: StoryListActions,
     modifier: Modifier = Modifier,
     genreName: String? = null,
+    topic: TopicState? = null,
 ) {
     val request = filter.request
     val listed = (state as? ScreenState.Ready)?.value
@@ -179,10 +205,12 @@ internal fun StoryListPage(
         ListPageState(state, title, actions.tryAgain, { CoversSkeleton() }) { stories ->
             // Other filters are another list, so it starts at the top.
             key(request) {
-                StoryListGrid(filter, stories, actions, onOpenFilter = {
-                    actions.readFilters()
-                    isFilterOpen = true
-                })
+                StoryListGrid(stories, filter, actions) {
+                    ListHead(filter, stories.total, title, topic, actions) {
+                        actions.readFilters()
+                        isFilterOpen = true
+                    }
+                }
             }
         }
     }
@@ -197,13 +225,13 @@ private fun pageTitle(request: StoryListRequest, stories: List<StoryCardAnswer>)
     return stringResource(Res.string.appSearch__storiesBy, writer)
 }
 
-/** The count and the filters, then the stories. */
+/** The [head] with the count and the filters, then the stories. */
 @Composable
 private fun StoryListGrid(
-    filter: StoryFilterState,
     listed: Listed<StoryCardAnswer>,
+    filter: StoryFilterState,
     actions: StoryListActions,
-    onOpenFilter: () -> Unit,
+    head: @Composable () -> Unit,
 ) {
     val request = filter.request
     val stories = listed.items
@@ -218,7 +246,7 @@ private fun StoryListGrid(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             wholeLine("head") {
-                Box(Modifier.padding(top = GhemotocSpace.tiny)) { ListHead(filter, listed.total, onOpenFilter) }
+                Box(Modifier.padding(top = GhemotocSpace.tiny)) { head() }
             }
             when {
                 stories.isEmpty() -> wholeLine("none") { NothingListed(request, actions.change) }
@@ -235,11 +263,25 @@ private fun StoryListGrid(
 
 /** How many, and Filter; one writer's stories are few, so their order is enough (board C05). */
 @Composable
-private fun ListHead(filter: StoryFilterState, total: Int, onOpenFilter: () -> Unit) {
-    if (filter.request.kind == StoryListKind.Writer) {
-        CountLine(total?.takeIf { it > 0 }?.let { storyCount(it) }) { SortLink(filter.request, filter.change) }
-    } else {
-        StoryListHead(filter, total, onOpenFilter)
+private fun ListHead(
+    filter: StoryFilterState,
+    total: Int,
+    title: String,
+    topicState: TopicState?,
+    actions: StoryListActions,
+    onOpenFilter: () -> Unit,
+) {
+    val request = filter.request
+    val count = foundCount(total)
+    val topic = request.topic
+    when {
+        request.kind == StoryListKind.Writer -> CountLine(count) { SortLink(request, filter.change) }
+        topic == null || topicState == null -> StoryListHead(filter, count, onOpenFilter)
+        // Follow stands at the end of the count, so the filters get a line of their own, named by the order (board A06).
+        else -> Column {
+            TopicHead(topic, topicState, count, title, actions.followTopic, actions.openTag)
+            StoryListHead(filter, stringResource(sortName(request.sort)), onOpenFilter)
+        }
     }
 }
 

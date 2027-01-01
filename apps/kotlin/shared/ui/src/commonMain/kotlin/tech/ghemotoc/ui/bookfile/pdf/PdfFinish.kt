@@ -12,7 +12,7 @@ package tech.ghemotoc.ui.bookfile.pdf
 
 import okio.Buffer
 import okio.ByteString
-import tech.ghemotoc.ui.bookfile.BookCoverPicture
+import tech.ghemotoc.ui.bookfile.BookPicture
 
 /** What the file says about itself; [changedAt] is when the text last changed on the site. */
 data class PdfAbout(
@@ -32,10 +32,10 @@ data class PdfLink(val place: PdfPlace, val address: String? = null, val chapter
 /** Where a chapter starts, and its line in the PDF reader's list. */
 data class PdfChapterStart(val name: String, val page: Int, val top: Float)
 
-/** Everything that is added to the pages. The cover fills the height of the first one. */
+/** Everything that is added to the pages. The cover fills the height of the first one; without a cover the first page stays. */
 data class PdfMarks(
     val about: PdfAbout,
-    val cover: BookCoverPicture,
+    val cover: BookPicture?,
     val links: List<PdfLink>,
     val chapters: List<PdfChapterStart>,
     val pageWidth: Float,
@@ -51,7 +51,7 @@ private const val DAY_LENGTH = 10
 /**
  * Adds [marks] to a PDF.
  *
- * @param pdf the phone's file; its first page is empty and gets the cover.
+ * @param pdf the phone's file; its first page is empty when there is a cover to put on it.
  * @throws okio.IOException when the file has a form this code doesn't know.
  */
 fun finishPdf(pdf: ByteArray, marks: PdfMarks): ByteArray = PdfFinish(pdf, marks).write()
@@ -74,7 +74,7 @@ private class PdfFinish(private val pdf: ByteArray, private val marks: PdfMarks)
         }
         output.write(pdfWithoutInfo).writeUtf8("\n")
         // Step 2: the new parts.
-        writeCover()
+        marks.cover?.let(::writeCover)
         writeLinks()
         val outline = writeChapterList()
         writeRoot(outline)
@@ -99,8 +99,7 @@ private class PdfFinish(private val pdf: ByteArray, private val marks: PdfMarks)
     }
 
     /** The first page, drawn anew: the JPEG as it is, so it loses nothing and stays small. */
-    private fun writeCover() {
-        val cover = marks.cover
+    private fun writeCover(cover: BookPicture) {
         val picture = newNumber()
         val look = "/Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode"
         writeStream(picture, "$look /Width ${cover.width} /Height ${cover.height}", cover.jpeg)

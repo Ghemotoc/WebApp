@@ -59,4 +59,38 @@
     <string name="appWrite__row__moveLater">Move later</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Hidden from readers at once. Deleted for good after 30 days. Restore it before then on %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Chapters without a translation open in the original.</string>
+    <string name="appWrite__languages__emptyParagraphs">Empty paragraphs show the original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Translation of paragraph %1$s of %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Remove %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Restore it within 30 days from Recently deleted in Write.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s of %2$s chapter</item>
+        <item quantity="few">%1$s of %2$s chapters</item>
+        <item quantity="other">%1$s of %2$s chapters</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s of %2$s paragraph</item>
+        <item quantity="few">%1$s of %2$s paragraphs</item>
+        <item quantity="other">%1$s of %2$s paragraphs</item>
+    </plurals>
+    <string name="appWrite__restore">Restore</string>
+    <string name="appWrite__format__stanza">Stanza</string>
+    <string name="appWrite__format__footnoteHint">Up to 600 characters. Shows at the end of the chapter.</string>
+    <string name="appWrite__picture__people">Any picture but a real person.</string>
+    <string name="appWrite__picture__offline">No connection. The picture and the alt text stay here.</string>
+    <string name="appWrite__layoutHint__prose">Paragraphs, as in a story.</string>
+    <string name="appWrite__layoutHint__play">Acts and scenes, character names, lines and stage directions.</string>
+    <string name="appWrite__layoutHint__poem">Enter for a new line, twice for a new stanza. Leading spaces stay as written.</string>
+    <string name="appWrite__layoutHint__recipe">Serves, times, ingredients and steps, each in its own box. Readers can scale the amounts.</string>
+    <string name="appWrite__layoutHint__how_to">Materials, tools, safety notes and steps.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergens and diet</string>
+    <string name="appWrite__fields__addAnother">Add another</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Write a number, such as 2, 1.5 or 1 1/2.</string>
 </resources>

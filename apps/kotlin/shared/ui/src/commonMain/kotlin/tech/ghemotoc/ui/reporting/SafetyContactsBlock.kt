@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SafetyContact
 import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.home.interfaceLanguageFor
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.safety__block__call
@@ -93,7 +94,7 @@ private fun ContactLine(contact: SafetyContact) {
             .padding(vertical = GhemotocSpace.small),
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(
+        FactsText(
             metaLine(number, contact.label),
             style = GhemotocText.button.copy(textDecoration = TextDecoration.Underline),
             color = GhemotocTokens.colors.warningText,

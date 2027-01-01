@@ -2,7 +2,8 @@
  * A window for a task with steps or a long text: write a new story, publish, compare two versions
  * (S1-E16-18d; the full form of WindowPage in Sasha's rules of 23 Dec 2026). A short task or a
  * question is a WindowPage.
- * Who calls it: CompareVersions; later the steps of a new story, publishing and the other forms.
+ * Who calls it: CompareVersions, the steps of a new story (S1-E16-35) and the chapters of a
+ * classic to download (S1-E16-32).
  * What it calls next: BottomBar for its buttons, and whatever the screen puts in it.
  *
  * It decides the size, the margins, the bar and where the buttons stand: the whole screen on a
@@ -28,11 +29,15 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.window.Dialog
@@ -42,69 +47,91 @@ import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.platform.isApplePhone
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__close
+import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-import tech.ghemotoc.ui.theme.WithTextLimit
 
 /**
  * The window.
  *
  * @param title what the window is for; it stands in the middle of the bar.
  * @param onClose closes it and changes nothing.
- * @param step where the person is, such as "2 of 5", or null for a window of one step.
- * @param scroll how far the content is scrolled, for a window that opens at a certain place.
+ * @param onBack goes one step back inside the window, or null on its first step.
+ * @param step where the person is, such as "2 of 5", or null for a window of one step. A new one is
+ *   read out and starts at its top.
+ * @param scroll how far the content is scrolled, for a window that opens at a certain place; null for
+ *   a content that scrolls itself, such as a list of a thousand rows.
  * @param head what stays in sight under the bar while the content scrolls, such as tabs, or null.
  * @param buttons its buttons, the main one first; they stay in sight while the content scrolls.
+ * @param buttonNote a small line under the buttons, or null.
  * @param content between the bar and the buttons, inside the margins.
  */
 @Composable
 internal fun FullWindowPage(
     title: String,
     onClose: () -> Unit,
+    onBack: (() -> Unit)? = null,
     step: String? = null,
-    scroll: ScrollState = rememberScrollState(),
+    scroll: ScrollState? = key(step) { rememberScrollState() },
     head: (@Composable () -> Unit)? = null,
     buttons: (@Composable () -> Unit)? = null,
+    buttonNote: String? = null,
     content: @Composable () -> Unit,
 ) {
-    val fillsScreen = !hasSideMenu(windowSize())
-    WindowFrame(onClose, isSheet = fillsScreen && isApplePhone, fillsScreen) {
+    val fillsScreen = !hasSideMenu(windowSize()) && LocalWindowsStart.current == null
+    // The phone's own Back goes a step back too.
+    WindowFrame(onBack ?: onClose, onClose, isSheet = fillsScreen && isApplePhone, fillsScreen) {
         val barColor = if (fillsScreen) GhemotocTokens.colors.navGlass else Color.Transparent
         Column(if (fillsScreen) Modifier.fillMaxSize() else Modifier) {
-            StepBar(title, step, onClose, Modifier.background(barColor))
+            StepBar(title, step, onBack, onClose, hasRoom = !fillsScreen, Modifier.background(barColor))
             if (head != null) {
-                Box(Modifier.fillMaxWidth().padding(horizontal = GhemotocSpace.sheetEdge).padding(top = GhemotocSpace.medium)) { head() }
+                val room = Modifier.padding(horizontal = GhemotocSpace.sheetEdge).padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.small)
+                Box(Modifier.fillMaxWidth().then(room)) { head() }
             }
             // fill = false: a short window ends under its content.
             Column(
                 Modifier
                     .weight(1f, fill = fillsScreen)
-                    .verticalScroll(scroll)
+                    .then(if (scroll == null) Modifier else Modifier.verticalScroll(scroll))
                     .fillMaxWidth()
                     .padding(horizontal = GhemotocSpace.sheetEdge)
-                    .padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.large),
+                    // The head keeps its own room under it, so that text never touches it while it scrolls.
+                    .padding(top = if (head == null) GhemotocSpace.medium else GhemotocSpace.tiny, bottom = GhemotocSpace.large),
             ) { content() }
-            if (buttons != null) BottomBar { ButtonGroup(buttons = buttons) }
+            if (buttons != null) BottomBar { WindowButtons(buttons, buttonNote) }
         }
     }
 }
 
-/** What the window stands in: Apple's sheet or the whole screen on a phone, a dialog on a wider window. */
+/** The buttons, with a small line under them where there is one. */
+@Composable
+private fun WindowButtons(buttons: @Composable () -> Unit, note: String?) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        ButtonGroup(buttons = buttons)
+        if (note != null) SmallLine(note)
+    }
+}
+
+/**
+ * What the window stands in: Apple's sheet or the whole screen on a phone, a dialog on a wider window.
+ *
+ * @param onSystemBack what Android's Back does.
+ * @param onClose Apple's sheet was swiped away, or a tap outside a dialog.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun WindowFrame(onClose: () -> Unit, isSheet: Boolean, fillsScreen: Boolean, page: @Composable () -> Unit) {
+private fun WindowFrame(onSystemBack: () -> Unit, onClose: () -> Unit, isSheet: Boolean, fillsScreen: Boolean, page: @Composable () -> Unit) {
     val colors = GhemotocTokens.colors
     val paper = if (fillsScreen) colors.paper else colors.surfaceDialog
     if (isSheet) {
         // Open or closed, never half: the buttons must stay above the keyboard.
         val state = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
         ModalBottomSheet(onClose, sheetState = state, containerColor = paper) {
-            // A window is outside the page's theme on some phones, so the limit on large text is set again.
-            WithTextLimit { Box(Modifier.imePadding()) { page() } }
+            InWindow { Box(Modifier.imePadding()) { page() } }
         }
         return
     }
@@ -113,32 +140,58 @@ private fun WindowFrame(onClose: () -> Unit, isSheet: Boolean, fillsScreen: Bool
         Modifier.fillMaxSize()
     } else {
         // In the middle of the page, so the room of the menu beside it counts at the start.
-        Modifier.padding(start = LocalSideMenu.current.width).padding(GhemotocSpace.section).widthIn(max = GhemotocSize.widestForm)
+        Modifier.padding(start = LocalWindowsStart.current ?: LocalSideMenu.current.width).padding(GhemotocSpace.section).widthIn(max = GhemotocSize.widestForm)
     }
-    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
-        WithTextLimit { Box(size.clip(shape).background(paper).imePadding()) { page() } }
+    // A tap beside a dialog and Back are one event here, so a window with steps only goes a step back.
+    Dialog(onSystemBack, DialogProperties(usePlatformDefaultWidth = false)) {
+        InWindow { Box(size.clip(shape).background(paper).imePadding()) { page() } }
     }
 }
 
-/** Close, the title in the middle and the step at the end. */
+/**
+ * The title in the middle, with Close and the step around it. After the first step Back stands in
+ * the place of Close; a wide window has room for both.
+ */
 @Composable
-private fun StepBar(title: String, step: String?, onClose: () -> Unit, modifier: Modifier) {
+private fun StepBar(
+    title: String,
+    step: String?,
+    onBack: (() -> Unit)?,
+    onClose: () -> Unit,
+    hasRoom: Boolean,
+    modifier: Modifier,
+) {
+    val close: @Composable () -> Unit = { IconButton(GhemotocIcons.Close, stringResource(Res.string.appLibrary__close), onClose) }
     CenteredBar(
         modifier,
-        start = { IconButton(GhemotocIcons.Close, stringResource(Res.string.appLibrary__close), onClose) },
+        start = {
+            if (onBack == null) close() else IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack)
+        },
         end = {
-            if (step != null) {
-                Text(step, Modifier.padding(end = GhemotocSpace.medium), style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
-            }
+            if (step != null) StepText(step)
+            if (onBack != null && hasRoom) close()
         },
     ) {
         Text(
             title,
-            Modifier.semantics { heading() },
-            style = GhemotocText.titleBar,
+            Modifier.semantics {
+                heading()
+                liveRegion = LiveRegionMode.Polite
+            },
+            // Centered for the second line that large text may need.
+            style = GhemotocText.titleBar.centered(),
             color = GhemotocTokens.colors.heading,
             maxLines = if (hasLargeText()) 2 else 1,
             overflow = TextOverflow.Ellipsis,
         )
     }
 }
+
+/** "2 of 5", read out with each new step. */
+@Composable
+private fun StepText(step: String) = Text(
+    step,
+    Modifier.padding(horizontal = GhemotocSpace.medium).semantics { liveRegion = LiveRegionMode.Polite },
+    style = GhemotocText.meta,
+    color = GhemotocTokens.colors.meta,
+)

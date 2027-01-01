@@ -44,5 +44,9 @@
     "bookRow": "{{number}}. {{title}}",
     "inSeries": "En la serie",
     "line": "{{name}}: {{value}}"
+  },
+  "plan": {
+    "title": "Plan del capítulo {{number}}",
+    "whatHappens": "Qué pasa"
   }
 }

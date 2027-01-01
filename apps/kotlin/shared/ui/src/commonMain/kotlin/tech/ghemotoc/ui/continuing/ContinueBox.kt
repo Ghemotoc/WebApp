@@ -1,6 +1,6 @@
 /*
  * The story to go on with, at the foot of a tablet's open menu (S1-E16-18g; board A01). On a phone
- * Continue is a card on Home.
+ * Continue is a card on Home and ContinueBar on the other tabs.
  * Who calls it: the Android frame's SideMenuBar and the iPad bridge.
  * What it calls next: the reader, through the navigator it is given.
  */
@@ -29,20 +29,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AccountClosing
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.home.ContinueReadingAnswer
-import tech.ghemotoc.ui.home.ContinueTarget
 import tech.ghemotoc.ui.home.continueTarget
 import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.hub__hub__continue__continueLabel
-import tech.ghemotoc.ui.resources.hub__hub__home__newChapter__progress
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -73,8 +71,8 @@ fun FollowReading(route: AppRoute?, keeper: ContinueReadingKeeper) {
 fun ContinueBox(reading: ContinueReadingAnswer, navigator: AppNavigator, modifier: Modifier = Modifier) {
     val story = reading.story
     val target = continueTarget(reading.place)
-    val place = placeWords(story, target)
-    val spokenName = "${stringResource(Res.string.hub__hub__continue__continueLabel, story.title)}, $place"
+    val facts = placeFacts(story, target, rememberMinutes(reading))
+    val spokenName = "${stringResource(Res.string.hub__hub__continue__continueLabel, story.title)}, ${metaLine(*facts.toTypedArray())}"
     Row(
         modifier.fillMaxWidth()
             .clip(RoundedCornerShape(GhemotocRadii.field))
@@ -85,17 +83,17 @@ fun ContinueBox(reading: ContinueReadingAnswer, navigator: AppNavigator, modifie
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The name above says it in one sentence, so the words themselves aren't read again.
-        BoxWords(story, place, Modifier.weight(1f).clearAndSetSemantics { })
+        BoxWords(story, metaLine(*facts.toTypedArray()), Modifier.weight(1f).clearAndSetSemantics { })
         ForwardArrow()
     }
 }
 
-/** The most lines each part takes: a long title must not push the pages out of the menu. */
+/** The most lines the title takes: a long title must not push the pages out of the menu. */
 private const val BOX_LINES = 2
 
 /** The title over the place. */
 @Composable
-private fun BoxWords(story: StoryCardAnswer, place: String, modifier: Modifier) {
+private fun BoxWords(story: StoryCardAnswer, facts: String, modifier: Modifier) {
     Column(modifier) {
         Text(
             story.title,
@@ -104,13 +102,6 @@ private fun BoxWords(story: StoryCardAnswer, place: String, modifier: Modifier) 
             maxLines = BOX_LINES,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(place, style = GhemotocText.meta, color = GhemotocTokens.colors.onCard, maxLines = BOX_LINES, overflow = TextOverflow.Ellipsis)
+        FactsText(facts, style = GhemotocText.meta, color = GhemotocTokens.colors.onCard)
     }
-}
-
-/** "Chapter 14 · 40% read". */
-@Composable
-private fun placeWords(story: StoryCardAnswer, target: ContinueTarget): String {
-    val chapter = chapterTitle(target.kind, target.kindNumber ?: 1, title = "", story.isPoetry)
-    return metaLine(chapter, target.percentRead?.let { stringResource(Res.string.hub__hub__home__newChapter__progress, it) })
 }

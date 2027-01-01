@@ -12,7 +12,6 @@
     <string name="appSettings__suggestToOthers">Recomandă altor cititori</string>
     <string name="appSettings__onProfile">Pe profil</string>
     <string name="appSettings__reading">Citit</string>
-    <string name="appSettings__fromFinished">Sugestii din poveștile terminate</string>
     <string name="appSettings__writingNow">Arată în Scriu acum</string>
     <string name="appSettings__storiesInSearch">Arată poveștile în motoarele de căutare</string>
     <string name="appSettings__safety">Siguranță</string>
@@ -39,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">Linkul pentru o parolă nouă ajunge la %1$s.</string>
     <string name="appSettings__sendLink">Trimite linkul pe email</string>
-    <string name="appSettings__downloadLine">Tot contul într-un ZIP, făcut în browser. Poveștile vin ca Word și PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Răspunsurile vin în %1$s și pe e-mail.</string>
     <string name="appSettings__neverShown">Vârsta și e-mailul nu apar niciodată.</string>

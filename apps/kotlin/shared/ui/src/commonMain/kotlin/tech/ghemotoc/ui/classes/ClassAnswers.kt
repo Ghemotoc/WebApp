@@ -162,3 +162,21 @@ fun contestTime(contest: RunningContest, isToday: (String) -> Boolean): ContestT
 
 /** How a code is sent: people type it in small letters, with spaces, or paste its whole link. */
 fun tidyCode(typed: String): String = typed.trim().substringAfterLast('/').substringBefore('?').filterNot { it.isWhitespace() }
+
+/** A class a story can be shared with. */
+@Serializable
+data class ClassChoice(val slug: String, val name: String)
+
+/**
+ * A story's class, from story_class_share().
+ *
+ * @property isClassOnly true while only a class reads the story.
+ * @property schoolClass that class, or null for a deleted one.
+ * @property choices the member's classes that take a story now.
+ */
+@Serializable
+data class StoryClassShare(
+    @SerialName("class_only") val isClassOnly: Boolean = false,
+    @SerialName("class") val schoolClass: ClassChoice? = null,
+    val choices: List<ClassChoice> = emptyList(),
+)

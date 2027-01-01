@@ -6,6 +6,8 @@
  */
 package tech.ghemotoc.android.bookfile
 
+import androidx.compose.ui.graphics.Color
+import okio.ByteString
 import tech.ghemotoc.ui.bookfile.pdf.PdfLinkedWords
 import tech.ghemotoc.ui.bookfile.pdf.PdfLines
 import tech.ghemotoc.ui.bookfile.pdf.PdfPaper
@@ -79,6 +81,19 @@ internal class PaperForTests(
     }
 
     override fun drawRule(left: Float, top: Float, width: Float) = Unit
+
+    /** Where pictures and squares were drawn, by their page. */
+    val pictures = mutableListOf<Pair<Int, Float>>()
+    var squareCount = 0
+        private set
+
+    override fun drawPicture(jpeg: ByteString, left: Float, top: Float, width: Float, height: Float) {
+        pictures += pageCount to top + height
+    }
+
+    override fun drawSquare(left: Float, top: Float, side: Float, color: Color) {
+        squareCount++
+    }
 
     override fun endPage() = Unit
 

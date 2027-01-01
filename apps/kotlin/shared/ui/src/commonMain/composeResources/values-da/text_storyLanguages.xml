@@ -70,11 +70,11 @@
     <string name="storyLanguages__chapters__notAnEdition">Dette er originalen. Vælg et sprog at oversætte til.</string>
     <string name="storyLanguages__chapters__backToLanguages">Sprog</string>
     <string name="storyLanguages__chapters__seePage">Se fortællingens side</string>
-    <string name="storyLanguages__details__heading">Titel og beskrivelse</string>
+    <string name="storyLanguages__details__heading">Titel og bagsidetekst</string>
     <!-- %1 = language -->
     <string name="storyLanguages__details__title">Titel på %1$s</string>
     <!-- %1 = language -->
-    <string name="storyLanguages__details__blurb">Beskrivelse på %1$s</string>
+    <string name="storyLanguages__details__blurb">Bagsidetekst på %1$s</string>
     <string name="storyLanguages__details__save">Gem</string>
     <string name="storyLanguages__details__saving">Gemmer …</string>
     <string name="storyLanguages__details__saved">Gemt.</string>

@@ -42,6 +42,7 @@
     <string name="appForums__otherAgeGroup">Só a faixa etária de %1$s pode responder aqui.</string>
     <string name="appForums__age__16_plus">16 anos ou mais</string>
     <string name="appForums__age__under_16">Menos de 16 anos</string>
+    <string name="appForums__followedThreads">Tópicos seguidos</string>
     <string name="appForums__spacesToJoin">Espaços para participar</string>
     <string name="appForums__noSpaces">Nenhum espaço para participar agora</string>
     <string name="appForums__onWebsite">No site</string>

@@ -137,13 +137,17 @@ internal fun OpenApp.type(words: String, name: String = TEXT_FIELD) {
 }
 
 internal fun OpenApp.press(name: String) {
-    val button = nodes.first { SemanticsActions.OnClick in it.config && it.saysAnywhere(name) }
-    button.config[SemanticsActions.OnClick].action?.invoke()
+    val button = { nodes.firstOrNull { SemanticsActions.OnClick in it.config && it.saysAnywhere(name) } }
+    // The buttons over the keyboard fit themselves to the page, so they come with its measuring.
+    if (button() == null) lookFor("the button $name") { button() != null }
+    checkNotNull(button()).config[SemanticsActions.OnClick].action?.invoke()
     letItSettle()
 }
 
-/** Whether some words on screen contain [words]. */
-internal fun OpenApp.showsPart(words: String): Boolean = nodes.any { words in it.name }
+/** Whether some words on screen contain [words]; a row's own words count beside the spoken fact at its end. */
+internal fun OpenApp.showsPart(words: String): Boolean = nodes.any { node ->
+    words in node.name || node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
+}
 
 internal fun OpenApp.shows(words: String): Boolean = nodes.any { it.saysAnywhere(words) }
 
@@ -157,12 +161,18 @@ internal fun OpenApp.waitFor(what: String, isTrue: () -> Boolean) {
     assertTrue(isTrue(), "Waited for $what; on screen: ${nodes.map { it.name }.filter { it.isNotEmpty() }.toList()}")
 }
 
+/** Waits for [what] and measures the page again meanwhile, because what came late has no size yet. */
+internal fun OpenApp.lookFor(what: String, isThere: () -> Boolean) = waitFor(what) {
+    measureParts()
+    isThere()
+}
+
 /** The accessible name, or the words shown. */
 private val SemanticsNode.name: String
     get() = config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
         ?: config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
 
-private fun SemanticsNode.saysAnywhere(words: String): Boolean = name == words || children.any { it.saysAnywhere(words) }
+internal fun SemanticsNode.saysAnywhere(words: String): Boolean = name == words || children.any { it.saysAnywhere(words) }
 
 /** The two texts in a dialog on a tablet, and on a small phone with very large text. */
 fun compareOnOtherScreens() {

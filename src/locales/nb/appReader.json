@@ -13,5 +13,9 @@
   "cookView": "Matlagingsmodus",
   "moreForComment": "Flere valg for kommentaren fra {{name}}",
   "note": "Notat",
-  "selectedText": "Markert tekst"
+  "selectedText": "Markert tekst",
+  "quote": {
+    "words": "«{{words}}»",
+    "photos": "Et sitatkort lagres i Bilder når du velger Arkiver bilde."
+  }
 }

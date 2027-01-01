@@ -36,6 +36,8 @@ internal fun noteShots(): List<Shot> {
         // A classic may be copied too.
         chapter.copy(name = "notes-pressed-classic", route = AppRoute.Chapter("classic", "rdr1"), heldOn = "garret", heldUntil = "lodged"),
         pressed.copy(name = "notes-from-words", tapsOnWords = listOf("Note")),
+        // Quote opens the card with the words; Sky is one of its colors, so the tap says that it is open (S1-E16-39).
+        pressed.copy(name = "notes-quote-card", heldUntil = "verse", tapsOnWords = listOf("Quote", "Sky")),
         pressed.copy(name = "notes-from-words-tablet", device = Device.Tablet, heldOn = "forty voices", tapsOnWords = listOf("Note")),
         // Over 1000 wide, comments stand beside the chapter too.
         chapter.copy(name = "comments-beside-tablet", route = AppRoute.Chapter("ends", "rdr1"), isAtFoot = true, device = Device.Tablet, taps = listOf(COMMENTS)),

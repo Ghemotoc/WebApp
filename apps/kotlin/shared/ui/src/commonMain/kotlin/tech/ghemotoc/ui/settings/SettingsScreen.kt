@@ -23,6 +23,7 @@ import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -125,16 +126,18 @@ private fun PageList() {
     SettingsGroup {
         listedPages.forEach { (page, title) ->
             row {
-                SettingRow(
-                    stringResource(title),
-                    onOpen = { navigator.open(AppRoute.SettingsPart(page)) },
-                    value = when (page) {
-                        SettingsPage.Messages -> audience
-                        SettingsPage.Appearance -> look
-                        SettingsPage.Language -> language
-                        else -> null
-                    },
-                )
+                RowTo(AppRoute.SettingsPart(page)) {
+                    SettingRow(
+                        stringResource(title),
+                        onOpen = { navigator.open(AppRoute.SettingsPart(page)) },
+                        value = when (page) {
+                            SettingsPage.Messages -> audience
+                            SettingsPage.Appearance -> look
+                            SettingsPage.Language -> language
+                            else -> null
+                        },
+                    )
+                }
             }
         }
     }

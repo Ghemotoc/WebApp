@@ -60,4 +60,40 @@
     <string name="appWrite__row__moveLater">Reculer</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Masqué tout de suite pour le public. Supprimé définitivement après 30 jours. D’ici là, tu peux le restaurer sur %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Les chapitres sans traduction s’ouvrent dans la langue d’origine.</string>
+    <string name="appWrite__languages__emptyParagraphs">Les paragraphes vides montrent l’original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Traduction du paragraphe %1$s sur %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Retirer cette langue (%1$s) ?</string>
+    <string name="appWrite__languages__restoreWithin">Tu peux la récupérer pendant 30 jours dans Supprimés récemment, sur la page Écrire.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s sur %2$s chapitre</item>
+        <item quantity="few">%1$s sur %2$s chapitres</item>
+        <item quantity="many">%1$s sur %2$s chapitres</item>
+        <item quantity="other">%1$s sur %2$s chapitres</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s sur %2$s paragraphe</item>
+        <item quantity="few">%1$s sur %2$s paragraphes</item>
+        <item quantity="many">%1$s sur %2$s paragraphes</item>
+        <item quantity="other">%1$s sur %2$s paragraphes</item>
+    </plurals>
+    <string name="appWrite__restore">Restaurer</string>
+    <string name="appWrite__format__stanza">Strophe</string>
+    <string name="appWrite__format__footnoteHint">600 caractères au plus. Apparaît à la fin du chapitre.</string>
+    <string name="appWrite__picture__people">Toutes les images, sauf celles d’une personne réelle.</string>
+    <string name="appWrite__picture__offline">Pas de connexion. L’image et le texte alternatif restent ici.</string>
+    <string name="appWrite__layoutHint__prose">Des paragraphes, comme dans une histoire.</string>
+    <string name="appWrite__layoutHint__play">Actes et scènes, noms des personnages, répliques et didascalies.</string>
+    <string name="appWrite__layoutHint__poem">Entrée pour un nouveau vers, deux fois pour une nouvelle strophe. Les espaces en début de vers restent tels quels.</string>
+    <string name="appWrite__layoutHint__recipe">Portions, durées, ingrédients et étapes, chacun dans sa case. On peut adapter les quantités en lisant.</string>
+    <string name="appWrite__layoutHint__how_to">Matériel, outils, consignes de sécurité et étapes.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergènes et régime</string>
+    <string name="appWrite__fields__addAnother">Ajouter un autre élément</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Minuteur %1$s</string>
+    <string name="appWrite__fields__notANumber">Écris un nombre, par exemple 2, 1,5 ou 1 1/2.</string>
 </resources>

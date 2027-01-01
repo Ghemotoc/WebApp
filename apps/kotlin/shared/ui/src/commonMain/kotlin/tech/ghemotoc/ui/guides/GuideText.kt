@@ -1,7 +1,7 @@
 /*
  * A guide's words as parts the reader draws (S1-E16-27).
  * Who calls it: GuidePage.
- * What it calls next: the reader's own Markdown (chapterParts), so a mark means the same in a guide
+ * What it calls next: GuideBlockWords for a step's blocks; the reader's own Markdown (chapterParts), so a mark means the same in a guide
  * and in a chapter. GuideTextTest covers it.
  */
 package tech.ghemotoc.ui.guides
@@ -28,16 +28,16 @@ fun filled(words: String): String = words.replace(NAME_TOKEN, GhemotocBrand.prod
  */
 class GuideText(val parts: List<ChapterPart>, val exampleAfter: Int)
 
-/** The text of [guide]. */
-fun guideText(guide: GuideContent): GuideText {
-    val intro = partsOf(guide.intro)
+/** The text of [guide]. @param slip the word before a crossed-out line. */
+fun guideText(guide: GuideContent, slip: String): GuideText {
+    val intro = guideParts(guide.intro)
     val steps = guide.steps.map { step ->
         val heading = ChapterPart.Heading(STEP_LEVEL, listOf(TextRun.Words(filled(step.heading))))
-        listOf(heading) + partsOf(step.body)
+        listOf(heading) + withBlocks(guideParts(step.body), step.readableBlocks, slip)
     }
     return GuideText(intro + steps.flatten(), exampleAfter = intro.size + steps.firstOrNull().orEmpty().size - 1)
 }
 
-/** The parts of a piece of Markdown. The website's own links have no site in front; here they need it. */
-private fun partsOf(markdown: String): List<ChapterPart> =
-    chapterParts(filled(markdown).replace("](/", "](${GhemotocBrand.siteUrl}/"))
+/** The parts of a piece of Markdown, none for no words. The website's own links have no site in front; here they need it. */
+internal fun guideParts(markdown: String?): List<ChapterPart> =
+    if (markdown.isNullOrBlank()) emptyList() else chapterParts(filled(markdown).replace("](/", "](${GhemotocBrand.siteUrl}/"))

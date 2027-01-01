@@ -2496,5 +2496,435 @@
         "place": null,
         "shelf": null
     },
-    "unread_message_count {}": 0
+    "unread_message_count {}": 0,
+    "because_you_read {}": {
+        "source": {
+            "app_only": false,
+            "blurb": "A play for four people and one very late dinner.",
+            "category_slug": "plays",
+            "chapter_count": 6,
+            "completion_status": "completed",
+            "cover": {
+                "accent": null,
+                "background": null,
+                "design": null,
+                "kind": "automatic",
+                "style": "label",
+                "title_font": "reading"
+            },
+            "id": "00000000-0000-4000-9100-000000000009",
+            "language_code": "en",
+            "languages": [],
+            "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00",
+            "rating": "all_ages",
+            "reads": 1923,
+            "slug": "sample-9",
+            "title": "A Kitchen Trial",
+            "writer": {
+                "classic_author": null,
+                "display_name": "Lia Scrie",
+                "handle": "adult_writer",
+                "rank": null
+            }
+        },
+        "stories": [
+            {
+                "app_only": false,
+                "blurb": "A dog, a field and the longest summer.",
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "completion_status": "completed",
+                "cover": {
+                    "accent": null,
+                    "background": null,
+                    "design": null,
+                    "kind": "automatic",
+                    "style": "label",
+                    "title_font": "reading"
+                },
+                "id": "00000000-0000-4000-9100-000000000003",
+                "language_code": "en",
+                "languages": [],
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00",
+                "rating": "all_ages",
+                "reads": 1911,
+                "slug": "sample-3",
+                "title": "Poppy",
+                "writer": {
+                    "classic_author": null,
+                    "display_name": "Lia Scrie",
+                    "handle": "adult_writer",
+                    "rank": null
+                }
+            },
+            {
+                "app_only": false,
+                "blurb": "An essay about losing to a nine-year-old, forty-one times.",
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "completion_status": "completed",
+                "cover": {
+                    "accent": null,
+                    "background": null,
+                    "design": null,
+                    "kind": "automatic",
+                    "style": "label",
+                    "title_font": "reading"
+                },
+                "id": "00000000-0000-4000-9100-000000000010",
+                "language_code": "en",
+                "languages": [],
+                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00",
+                "rating": "all_ages",
+                "reads": 1911,
+                "slug": "sample-10",
+                "title": "On Being Bad at Chess",
+                "writer": {
+                    "classic_author": null,
+                    "display_name": "teacher",
+                    "handle": "teacher",
+                    "rank": null
+                }
+            },
+            {
+                "app_only": false,
+                "blurb": "Science fiction about a very punctual cloud.",
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "completion_status": "completed",
+                "cover": {
+                    "accent": null,
+                    "background": null,
+                    "design": null,
+                    "kind": "automatic",
+                    "style": "label",
+                    "title_font": "reading"
+                },
+                "id": "00000000-0000-4000-9100-000000000024",
+                "language_code": "en",
+                "languages": [],
+                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00",
+                "rating": "all_ages",
+                "reads": 1911,
+                "slug": "sample-24",
+                "title": "Rain Has a Schedule",
+                "writer": {
+                    "classic_author": null,
+                    "display_name": "Lia Scrie",
+                    "handle": "adult_writer",
+                    "rank": null
+                }
+            },
+            {
+                "app_only": false,
+                "blurb": "It plays the news a day early.",
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "completion_status": "completed",
+                "cover": {
+                    "accent": null,
+                    "background": null,
+                    "design": null,
+                    "kind": "automatic",
+                    "style": "label",
+                    "title_font": "reading"
+                },
+                "id": "00000000-0000-4000-9100-000000000027",
+                "language_code": "en",
+                "languages": [],
+                "last_chapter_published_at": "2026-12-13T03:55:43.260085+00:00",
+                "rating": "all_ages",
+                "reads": 1911,
+                "slug": "sample-27",
+                "title": "Mam’s Radio",
+                "writer": {
+                    "classic_author": null,
+                    "display_name": "Lia Scrie",
+                    "handle": "adult_writer",
+                    "rank": null
+                }
+            }
+        ]
+    },
+    "classic_download {\"language\":\"ro\",\"story_slug\":\"poezii\"}": null,
+    "classic_download {\"story_slug\":\"poezii\"}": null,
+    "get_public_story_plan {\"story_slug\":\"poezii\"}": {
+        "outcome": "not_found"
+    },
+    "get_story_page {\"story_slug\":\"poezii\"}": {
+        "app_only": false,
+        "blurb": "",
+        "category_slug": "poetry",
+        "chapters": [
+            {
+                "code": "poezii-1",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 1,
+                "layout": "prose",
+                "layout_summary": null,
+                "number": 1,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Lacul",
+                "word_count": 1337
+            },
+            {
+                "code": "poezii-2",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 2,
+                "layout": "prose",
+                "layout_summary": null,
+                "number": 2,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Dorința",
+                "word_count": 1337
+            },
+            {
+                "code": "poezii-3",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 3,
+                "layout": "prose",
+                "layout_summary": null,
+                "number": 3,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Luceafărul",
+                "word_count": 1337
+            },
+            {
+                "code": "poezii-4",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 4,
+                "layout": "prose",
+                "layout_summary": null,
+                "number": 4,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Glossă",
+                "word_count": 1337
+            }
+        ],
+        "comments_enabled": true,
+        "comments_paused_until": null,
+        "completion_status": "completed",
+        "cover": {
+            "accent": null,
+            "background": null,
+            "design": null,
+            "kind": "automatic",
+            "style": "label",
+            "title_font": "reading"
+        },
+        "edition": {
+            "chapters_here": 6,
+            "chapters_in_story": 6,
+            "first_edition_language": "en",
+            "first_edition_slug": "sample-1",
+            "is_classic": true,
+            "is_first_edition": true,
+            "is_original": true,
+            "original_language": "en",
+            "translation_rights": null,
+            "translator_name": null
+        },
+        "editions": [],
+        "first_published_at": "2026-11-12T06:55:43.260085+00:00",
+        "historical_document": null,
+        "id": "00000000-0000-4000-9100-000000000001",
+        "is_owner": false,
+        "is_public": true,
+        "labels": {
+            "ai_disclosure": "no_ai",
+            "ai_undisclosed_labelled": false,
+            "content_note": "",
+            "deals_with_abuse_or_coercion": false,
+            "is_fan_fiction": false,
+            "is_parody": false,
+            "mature_content": false,
+            "rating": "all_ages"
+        },
+        "language_code": "ro",
+        "last_chapter_number": null,
+        "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00",
+        "mature_gate": null,
+        "moods": [],
+        "next_chapter": null,
+        "slug": "poezii",
+        "stats": {
+            "comments": 0,
+            "likes": 0,
+            "reads": 1924
+        },
+        "tags": [],
+        "title": "Poezii",
+        "unavailable_here": false,
+        "writer": {
+            "bio": "",
+            "display_name": "ghemotoc",
+            "handle": "ghemotoc",
+            "classic_author": {
+                "name": "Mihai Eminescu"
+            }
+        }
+    },
+    "public_series {\"series_slug\":\"not-here\"}": {
+        "outcome": "not_found"
+    },
+    "public_series {\"series_slug\":\"under-slanic\"}": {
+        "outcome": "ok",
+        "series": {
+            "id": "00000000-0000-4000-9500-000000000001",
+            "slug": "under-slanic",
+            "name": "Under Slănic"
+        },
+        "writer": {
+            "handle": "inkwolf",
+            "penName": "inkwolf"
+        },
+        "books": [
+            {
+                "storyId": "00000000-0000-4000-9400-000000000001",
+                "slug": "choir-one",
+                "title": "The Salt Mine Choir",
+                "bookNumber": 1,
+                "blurb": "",
+                "completionStatus": "completed",
+                "rating": "all_ages",
+                "genreSlugs": [],
+                "languageCode": "en",
+                "chapterCount": 15,
+                "firstChapterCode": "one-1",
+                "coverKind": "automatic",
+                "coverStyle": "label",
+                "titleFont": "literata",
+                "drawnCover": null
+            },
+            {
+                "storyId": "00000000-0000-4000-9400-000000000002",
+                "slug": "long",
+                "title": "The Lift Goes Down",
+                "bookNumber": 2,
+                "blurb": "",
+                "completionStatus": "ongoing",
+                "rating": "13_plus",
+                "genreSlugs": [],
+                "languageCode": "en",
+                "chapterCount": 12,
+                "firstChapterCode": "long-1",
+                "coverKind": "automatic",
+                "coverStyle": "label",
+                "titleFont": "literata",
+                "drawnCover": null
+            }
+        ],
+        "isMine": false,
+        "inEveryBook": {
+            "characters": [],
+            "atlasStorySlug": "choir-one"
+        }
+    },
+    "series_follow_state {\"series_slug\":\"not-here\"}": null,
+    "series_follow_state {\"series_slug\":\"under-slanic\"}": true,
+    "story_follow_state {\"story_slug\":\"poezii\"}": {
+        "follower_count": 3,
+        "following": true
+    },
+    "story_library_state {\"story_slug\":\"choir-one\"}": {
+        "shelf": "finished",
+        "place": null
+    },
+    "story_library_state {\"story_slug\":\"poezii\"}": {
+        "shelf": "reading",
+        "place": {
+            "chapter_code": "poezii-2",
+            "kind": "chapter",
+            "kind_number": 2,
+            "number": 2,
+            "percent": 40,
+            "total": 4
+        }
+    },
+    "story_like_state {\"story_slug\":\"cookbook\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"historical\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"long\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"mature\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"mature-by-law\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"not-here\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"poems\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"poezii\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_like_state {\"story_slug\":\"two-languages\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "story_missing_parts {\"story_slug\":\"poezii\"}": [
+        {
+            "after_position": 2,
+            "title": "Floare albastră"
+        },
+        {
+            "after_position": 3,
+            "title": "Scrisoarea I"
+        },
+        {
+            "after_position": 3,
+            "title": "Scrisoarea II"
+        },
+        {
+            "after_position": 3,
+            "title": "Scrisoarea III"
+        },
+        {
+            "after_position": 3,
+            "title": "Scrisoarea IV"
+        },
+        {
+            "after_position": 3,
+            "title": "Scrisoarea V"
+        },
+        {
+            "after_position": 3,
+            "title": "Venere și Madonă"
+        }
+    ],
+    "story_series_line {\"story_slug\":\"cookbook\"}": null,
+    "story_series_line {\"story_slug\":\"historical\"}": null,
+    "story_series_line {\"story_slug\":\"long\"}": {
+        "seriesSlug": "under-slanic",
+        "seriesName": "Under Slănic",
+        "bookNumber": 2
+    },
+    "story_series_line {\"story_slug\":\"mature\"}": null,
+    "story_series_line {\"story_slug\":\"mature-by-law\"}": null,
+    "story_series_line {\"story_slug\":\"not-here\"}": null,
+    "story_series_line {\"story_slug\":\"poems\"}": null,
+    "story_series_line {\"story_slug\":\"two-languages\"}": null
 }

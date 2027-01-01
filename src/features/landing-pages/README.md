@@ -93,4 +93,4 @@ Its journey moves with `hooks/useJourneyGlide.ts` and `hooks/useJourneyStops.ts`
   `hooks/useAboutNumbers.ts` and `api/aboutNumbers.ts`: the live numbers, the last section of
   `/c/about` (S1-E5-15). It isn't a staff block: `LandingPageScreen` adds it, and the totals come
   from `about_page_numbers()`, which a job counts every 10 minutes. `lib/aboutNumberCards.ts` leaves out
-  the card of a 0 and closes the row; under three cards there is no section.
+  the card of a 0 and closes the row; one or two cards show too, and with none there is no section.

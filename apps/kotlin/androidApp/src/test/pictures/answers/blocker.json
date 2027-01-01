@@ -1,4 +1,8 @@
 {
+  "because_you_read {}": {
+    "source": null,
+    "stories": []
+  },
   "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
     "total": 5,
     "stories": [
@@ -817,6 +821,6 @@
       "handle": "blocker"
     }
   ],
-  "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at)": [],
+  "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,own_rating,status,word_count,draft_saved_at,updated_at,first_published_at,unpublished_at,deleted_at)": [],
   "unread_message_count {}": 0
 }

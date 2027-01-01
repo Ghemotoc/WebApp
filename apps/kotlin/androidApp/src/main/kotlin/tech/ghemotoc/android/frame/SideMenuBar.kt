@@ -93,8 +93,9 @@ internal fun SideMenuBar(
     Row(Modifier.fillMaxHeight().background(colors.navGlass)) {
         Column(Modifier.width(if (isOpen) GhemotocSize.menu else GhemotocSize.menuNarrow).fillMaxHeight()) {
             if (canOpenSideMenu(windowSize())) MenuHead(isOpen, memory::turn)
-            // Large text can make the pages taller than the window, so they scroll.
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).selectableGroup().padding(GhemotocSpace.small)) {
+            // Large text can make the pages taller than the window, so they scroll. The narrow menu gives
+            // its names nearly the whole width: "Gemeinsam" doesn't fit in less.
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).selectableGroup().padding(if (isOpen) GhemotocSpace.small else GhemotocSpace.tiny, GhemotocSpace.small)) {
                 if (isOpen) {
                     pages.forEach { OpenMenuRow(it, it == openPage, state.inboxCount ?: 0) { onPageTapped(it) } }
                 } else {
@@ -179,7 +180,7 @@ private fun OpenMenuRow(page: MenuPage, isOpenPage: Boolean, inboxCount: Int, on
 private fun NarrowMenuRows(pages: List<MenuPage>, openPage: MenuPage?, inboxCount: Int, onPageTapped: (MenuPage) -> Unit) {
     // The words grow less than other text: the menu stays narrow (Sasha, 23 Dec 2026).
     WithTextLimit(LARGEST_TAB_NAME_SCALE) {
-        val nameSize = tabNameSize(pages.map { menuPageName(it) }, GhemotocSize.menuNarrow - GhemotocSpace.small * 2)
+        val nameSize = tabNameSize(pages.map { menuPageName(it) }, GhemotocSize.menuNarrow - GhemotocSpace.tiny * 2)
         pages.forEach { page -> NarrowMenuRow(page, page == openPage, inboxCount, nameSize) { onPageTapped(page) } }
     }
 }

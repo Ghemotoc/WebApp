@@ -13,5 +13,9 @@
   "cookView": "Modo cozinha",
   "moreForComment": "Mais opções para o comentário de {{name}}",
   "note": "Nota",
-  "selectedText": "Texto selecionado"
+  "selectedText": "Texto selecionado",
+  "quote": {
+    "words": "“{{words}}”",
+    "photos": "Um cartão com citação é salvo no Fotos quando você escolhe Salvar Imagem."
+  }
 }

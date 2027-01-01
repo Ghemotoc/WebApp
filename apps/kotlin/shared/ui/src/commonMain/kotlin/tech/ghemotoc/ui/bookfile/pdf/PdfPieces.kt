@@ -9,7 +9,10 @@
  */
 package tech.ghemotoc.ui.bookfile.pdf
 
+import androidx.compose.ui.graphics.Color
+import okio.ByteString
 import tech.ghemotoc.ui.bookfile.BookBlock
+import tech.ghemotoc.ui.bookfile.BookPicture
 import tech.ghemotoc.ui.bookfile.BookPoemLine
 import tech.ghemotoc.ui.bookfile.BookRun
 
@@ -39,6 +42,25 @@ sealed interface PdfPiece {
 
     /** The short fine line between two scenes. */
     data class Rule(val left: Float, val width: Float, val space: Float) : PdfPiece
+
+    /** A picture of the writer's, with the space [after] it. */
+    data class Picture(val jpeg: ByteString, val left: Float, val width: Float, val height: Float, val after: Float) : PdfPiece
+
+    /**
+     * A character's name beside a small picture.
+     *
+     * @property jpeg the picture, square, or null for the [initials] on a coloured square.
+     * @property left where the picture starts, and [nameLeft] where the name does.
+     */
+    data class Face(
+        val jpeg: ByteString?,
+        val initials: PdfText,
+        val left: Float,
+        val name: PdfText,
+        val nameLeft: Float,
+        val before: Float,
+        val after: Float,
+    ) : PdfPiece
 
     /**
      * Pieces that stay on one page when they fit on one.
@@ -88,8 +110,31 @@ private const val LINES_KEPT_TOGETHER = 14
 private const val RULE_WIDTH = 80f
 private const val RULE_SPACE = 15f
 
-/** Where text may stand: from the left margin, and how wide. */
-data class PdfRoom(val left: Float, val width: Float, val language: PdfLanguage) {
+/** The side of a character's small picture, the space beside it, and the size of the initials on it. */
+internal const val FACE_SIDE = 32f
+private const val BESIDE_FACE = 8f
+private const val INITIALS_SIZE = 12f
+
+/** The space after a short line of its own ("Role: Lead"). */
+private const val LINE_GAP = 4f
+
+/** A picture never fills more than this part of a room's width in height, so the text beside it stays near. */
+private const val TALLEST_PICTURE = 1.2f
+
+/** Points for each pixel of a picture: a small one is not blown up. */
+private const val POINTS_PER_PIXEL = 0.75f
+
+/**
+ * Where text may stand: from the left margin, and how wide.
+ *
+ * @property pictures the pictures that arrived, by their ID; only files of a writer's own work have any.
+ */
+data class PdfRoom(
+    val left: Float,
+    val width: Float,
+    val language: PdfLanguage,
+    val pictures: Map<String, BookPicture> = emptyMap(),
+) {
     /** The same room, smaller at the side where lines start, at the other side, or both. */
     internal fun inside(start: Float, end: Float = 0f): PdfRoom =
         copy(left = left + if (language.isRightToLeft) end else start, width = width - start - end)
@@ -140,6 +185,33 @@ private fun piecesOf(block: BookBlock, room: PdfRoom): List<PdfPiece> = when (bl
     is BookBlock.Notes -> listOf(sceneBreak(room)) + block.notes.mapIndexed { index, note ->
         room.hanging(listOf(BookRun("${index + 1}. $note")), HANGING_INDENT, NOTE_GAP, NOTE_SIZE)
     }
+    is BookBlock.Picture -> listOf(picture(block, room))
+    is BookBlock.Line -> listOf(room.words(block.runs, after = LINE_GAP))
+    is BookBlock.Face -> listOf(PdfPiece.Together(listOf(face(block, room)), ROOM_AFTER_HEADING))
+}
+
+/** A picture in the middle, as wide as it was sent or as the room; or the line that stands in for it. */
+private fun picture(block: BookBlock.Picture, room: PdfRoom): PdfPiece {
+    val picture = room.pictures[block.pictureId]
+        ?: return room.words(listOf(BookRun(block.missingLine, isItalic = true)), after = PIECE_GAP).centred()
+    val shape = picture.height.toFloat() / picture.width
+    val width = minOf(picture.width * POINTS_PER_PIXEL, room.width, room.width * TALLEST_PICTURE / shape)
+    return PdfPiece.Picture(picture.jpeg, room.left + (room.width - width) / 2, width, width * shape, PIECE_GAP)
+}
+
+/** A character's name beside their picture, at the side the language starts from. */
+private fun face(block: BookBlock.Face, room: PdfRoom): PdfPiece {
+    val names = room.inside(FACE_SIDE + BESIDE_FACE)
+    val initials = PdfText(listOf(BookRun(block.initials, isBold = true)), room.language, INITIALS_SIZE, FACE_SIDE, PdfAlign.CENTRE)
+    return PdfPiece.Face(
+        jpeg = block.pictureId?.let(room.pictures::get)?.jpeg,
+        initials = initials.copy(color = Color.White),
+        left = if (room.language.isRightToLeft) room.left + room.width - FACE_SIDE else room.left,
+        name = PdfText(listOf(BookRun(block.name, isBold = true)), room.language, LARGE_HEADING_SIZE, names.width),
+        nameLeft = names.left,
+        before = BEFORE_HEADING,
+        after = AFTER_HEADING,
+    )
 }
 
 /** A heading inside the chapter, with the start of its text. */

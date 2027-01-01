@@ -60,4 +60,40 @@
     <string name="appWrite__row__moveLater">Mover después</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Se oculta a los lectores de inmediato. Se elimina definitivamente después de 30 días. Hasta entonces puedes restaurarlo en %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Los capítulos sin traducción se abren en el idioma original.</string>
+    <string name="appWrite__languages__emptyParagraphs">Los párrafos vacíos muestran el original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Traducción del párrafo %1$s de %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">¿Quitar %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Durante 30 días se puede recuperar en Escribir, en Eliminadas hace poco.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s de %2$s capítulo</item>
+        <item quantity="few">%1$s de %2$s capítulos</item>
+        <item quantity="many">%1$s de %2$s capítulos</item>
+        <item quantity="other">%1$s de %2$s capítulos</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s de %2$s párrafo</item>
+        <item quantity="few">%1$s de %2$s párrafos</item>
+        <item quantity="many">%1$s de %2$s párrafos</item>
+        <item quantity="other">%1$s de %2$s párrafos</item>
+    </plurals>
+    <string name="appWrite__restore">Restaurar</string>
+    <string name="appWrite__format__stanza">Estrofa</string>
+    <string name="appWrite__format__footnoteHint">Hasta 600 caracteres. Aparece al final del capítulo.</string>
+    <string name="appWrite__picture__people">Cualquier imagen sin una persona real.</string>
+    <string name="appWrite__picture__offline">Sin conexión. La imagen y el texto alternativo se quedan aquí.</string>
+    <string name="appWrite__layoutHint__prose">Párrafos, como en una historia.</string>
+    <string name="appWrite__layoutHint__play">Actos y escenas, nombres de personajes, parlamentos y acotaciones.</string>
+    <string name="appWrite__layoutHint__poem">Enter para un verso nuevo, dos veces para una estrofa nueva. Los espacios al principio se conservan.</string>
+    <string name="appWrite__layoutHint__recipe">Porciones, tiempos, ingredientes y pasos, cada uno en su recuadro. Los lectores pueden ajustar las cantidades.</string>
+    <string name="appWrite__layoutHint__how_to">Materiales, herramientas, notas de seguridad y pasos.</string>
+    <string name="appWrite__fields__containsAndDiet">Alérgenos y dieta</string>
+    <string name="appWrite__fields__addAnother">Agregar otro</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Temporizador %1$s</string>
+    <string name="appWrite__fields__notANumber">Escribe un número, por ejemplo 2, 1.5 o 1 1/2.</string>
 </resources>
