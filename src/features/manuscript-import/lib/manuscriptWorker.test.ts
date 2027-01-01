@@ -137,6 +137,12 @@ describe('reading a Word file', () => {
     expect(await htmlOf(await wordFile(body))).toBe('<p>Before</p><p>* * *</p><p>After</p>');
   });
 
+  it('keeps the line that Word makes from --- as a scene break', async () => {
+    const line = '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="auto"/></w:pBdr>';
+    const body = `<w:p><w:pPr>${line}</w:pPr><w:r><w:t>Before</w:t></w:r></w:p>${paragraph('After')}`;
+    expect(await htmlOf(await wordFile(body))).toBe('<p>Before</p><p>* * *</p><p>After</p>');
+  });
+
   it('keeps the line and the quote of LibreOffice', async () => {
     const styled = (style: string, text: string) =>
       `<w:p><w:pPr><w:pStyle w:val="${style}"/></w:pPr><w:r><w:t>${text}</w:t></w:r></w:p>`;

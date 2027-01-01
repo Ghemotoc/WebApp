@@ -4,11 +4,12 @@
  * The HTML comes from somebody's file, so it is not safe yet: manuscriptSections.ts cleans it the way a
  * paste is cleaned. Pictures stay out, and deleted words, comments, headers and footers too.
  * Who calls it: manuscriptWorker.ts, which loads this file and the Word reader only for a Word
- * file. What it calls: unpackWordFile.ts, hiddenWordText.ts, drawnLines.ts and mammoth (pinned,
- * Quinn and Sam, 31 Dec 2026). Mammoth's messages can quote the text, so they are never kept or logged.
+ * file. What it calls: unpackWordFile.ts, hiddenWordText.ts, drawnLines.ts, borderLines.ts and mammoth
+ * (pinned, Quinn and Sam, 31 Dec 2026). Mammoth's messages can quote the text, so they are never kept or logged.
  */
 import mammoth from 'mammoth';
 
+import { withBorderLinesAsText } from './borderLines';
 import { withDrawnLinesAsText, withLineStyleAsText } from './drawnLines';
 import { withoutHiddenText } from './hiddenWordText';
 import { MAXIMUM_TEXT_BYTES } from './importLimits';
@@ -70,7 +71,8 @@ export async function readWordFile(zip: ZipParts): Promise<{ html: string; leftO
   for (const [name, text] of parts) {
     if (name === mainName || NOTES.test(name)) parts.set(name, withoutHiddenText(text, styles));
   }
-  parts.set(mainName, withDrawnLinesAsText(parts.get(mainName) ?? ''));
+  const linesKept = withDrawnLinesAsText(parts.get(mainName) ?? '');
+  parts.set(mainName, withBorderLinesAsText(linesKept, styles));
   // Step 2: mammoth reads a new file with only those parts. It may open nothing outside it
   // (its externalFileAccess stays off), and every picture becomes nothing.
   const arrayBuffer = await packWordParts(parts);
