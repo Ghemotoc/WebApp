@@ -88,7 +88,7 @@
     <string name="accountDeletion__closing__logOut">Ausloggen</string>
     <string name="accountDeletion__closing__keepFailed">Das Konto konnte nicht behalten werden. Versuche es in einer Minute noch einmal.</string>
     <string name="accountDeletion__closing__kept">Willkommen zurück. Das Konto ist wieder offen.</string>
-    <string name="accountDeletion__closing__unusedChoices">Wenn du unten eine Kopie der Daten herunterlädst, behältst du damit nicht das Konto. Um es zu behalten, wähle „Konto behalten“ oder öffne eine andere Seite. Nach der Löschung liegen die Geschichten und ihr Story Atlas 5 Jahre lang in einem privaten Archiv. Ein neues Konto mit derselben E-Mail-Adresse kann sie über die Einstellungen zurückholen.</string>
+    <string name="accountDeletion__closing__unusedChoices">Wenn du unten eine Kopie der Daten herunterlädst, behältst du damit nicht das Konto. Um es zu behalten, wähle „Konto behalten“ oder öffne eine andere Seite. Nach der Löschung liegen die Geschichten und ihr Story Atlas 5 Jahre lang in einem Archiv. Andere Mitglieder können es nicht sehen. Ein neues Konto mit derselben E-Mail-Adresse kann sie über die Einstellungen zurückholen.</string>
     <string name="accountDeletion__closing__keeping">Das Konto wird wieder geöffnet …</string>
     <string name="accountDeletion__closing__title">Wird geschlossen.</string>
     <!-- %1 = date -->

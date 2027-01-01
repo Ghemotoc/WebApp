@@ -88,7 +88,7 @@
     <string name="accountDeletion__closing__logOut">Log ud</string>
     <string name="accountDeletion__closing__keepFailed">Kunne ikke beholde kontoen. Prøv igen om et minut.</string>
     <string name="accountDeletion__closing__kept">Velkommen tilbage. Kontoen er åben igen.</string>
-    <string name="accountDeletion__closing__unusedChoices">At downloade en kopi af dataene herunder er ikke nok til at beholde kontoen. For at beholde den skal du vælge Behold kontoen eller åbne en anden side. Efter sletningen ligger fortællingerne og deres Story Atlas i et privat arkiv i 5 år. En ny konto med den samme e-mail kan hente dem tilbage fra Indstillinger.</string>
+    <string name="accountDeletion__closing__unusedChoices">At downloade en kopi af dataene herunder er ikke nok til at beholde kontoen. For at beholde den skal du vælge Behold kontoen eller åbne en anden side. Efter sletningen ligger fortællingerne og deres Story Atlas i et arkiv i 5 år. Andre medlemmer kan ikke se det. En ny konto med den samme e-mail kan hente dem tilbage fra Indstillinger.</string>
     <string name="accountDeletion__closing__keeping">Åbner kontoen igen …</string>
     <string name="accountDeletion__closing__title">Lukker.</string>
     <!-- %1 = date -->

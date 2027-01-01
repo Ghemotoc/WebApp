@@ -77,7 +77,7 @@
     "logOut": "Se déconnecter",
     "keepFailed": "Impossible de garder le compte. Réessaie dans une minute.",
     "kept": "Contents de te revoir. Le compte est de nouveau ouvert.",
-    "unusedChoices": "Télécharger une copie des données plus bas ne garde pas le compte. Pour le garder, choisis Garder le compte ou ouvre une autre page. Après la suppression, les histoires et leur Story Atlas restent 5 ans dans une archive privée. Un nouveau compte avec la même adresse e-mail peut les récupérer depuis les Paramètres.",
+    "unusedChoices": "Télécharger une copie des données plus bas ne garde pas le compte. Pour le garder, choisis Garder le compte ou ouvre une autre page. Après la suppression, les histoires et leur Story Atlas restent 5 ans dans une archive. Les autres membres ne peuvent pas la voir. Un nouveau compte avec la même adresse e-mail peut les récupérer depuis les Paramètres.",
     "keeping": "Réouverture du compte…",
     "title": "Fermeture.",
     "lead": "Le compte est fermé. Connecte-toi avant le {{date}} pour le garder.",

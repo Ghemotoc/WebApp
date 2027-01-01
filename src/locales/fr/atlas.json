@@ -17,7 +17,7 @@
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Personnages, lieux, liens et ordre, à côté de chaque histoire. Tout reste privé tant qu’une partie n’est pas partagée avec le public.",
+    "lead": "Personnages, lieux, liens et ordre, à côté de chaque histoire. Les autres membres ne les voient pas tant qu’une partie n’est pas partagée avec le public.",
     "privateNote": "Les autres membres ne peuvent pas voir un plan, sauf les parties que tu partages.",
     "loadFailed": "Impossible de charger les plans. Réessaie.",
     "wordsOnly_one": "{{formatted}} mot",
@@ -62,7 +62,7 @@
   "signedOut": "Connecte-toi pour préparer des histoires.",
   "notFound": "Cette histoire est introuvable sur ce compte. Elle est peut-être supprimée.",
   "loadFailed": "Impossible de charger ton plan. Réessaie.",
-  "privateNote": "Privé tant qu’une partie n’est pas partagée avec le public.",
+  "privateNote": "Les autres membres ne le voient pas tant qu’une partie n’est pas partagée avec le public.",
   "save": {
     "saving": "Enregistrement…",
     "saved": "Enregistré",
@@ -71,7 +71,7 @@
   },
   "details": {
     "heading": "Détails de l’histoire",
-    "sharedHint": "Le titre, le genre et la classification changent aussi sur la page de l’histoire. Le reste demeure privé.",
+    "sharedHint": "Le titre, le genre et la classification changent aussi sur la page de l’histoire. Les autres membres ne voient pas le reste.",
     "title": "Titre",
     "titleRequired": "Donne un titre à l’histoire.",
     "genre": "Catégorie",
@@ -1009,7 +1009,7 @@
   "readers": {
     "documentTitle": "Ce que le public voit dans {{title}} : Story Atlas",
     "heading": "Ce que le public voit",
-    "intro": "Le plan reste privé tant qu’aucune partie n’est activée. Pour garder un personnage, une relation ou une fiche pour toi, choisis Garder privé sur sa page.",
+    "intro": "Les autres membres ne voient pas le plan tant qu’aucune partie n’est activée. Pour cacher un personnage, une relation ou une fiche, choisis Garder privé sur sa page.",
     "notPublished": "Pas encore publiée : le public ne voit donc rien de tout cela.",
     "previewLink": "Aperçu côté public",
     "areas": {

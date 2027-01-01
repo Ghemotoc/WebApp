@@ -7,7 +7,7 @@
  * - an account whose email has an archive sees the panel in Settings › Download data, which
  *   never says which stories wait;
  * - a wrong answer says so and how many tries are left; the right year of birth and a story's
- *   title bring the story back as a private draft, shown on the writing page;
+ *   title bring the story back as a draft, shown on the writing page;
  * - break test: an empty form is refused in the browser, and after three wrong tries the button
  *   is off, also after the page is opened again;
  * - axe at 390, 768 and 1440 px, light and night, ro and en, and no sideways scroll.
@@ -85,7 +85,7 @@ test.describe('Archived stories', () => {
     });
   }
 
-  test('a wrong answer is refused, the right one brings the story back as a private draft', async ({
+  test('a wrong answer is refused, the right one brings the story back as a draft', async ({
     browser,
   }) => {
     clearArchive();
@@ -111,7 +111,7 @@ test.describe('Archived stories', () => {
     await panel.getByLabel('Year of birth').fill('1990');
     await panel.getByLabel('Pen name, username or a story’s title').fill(storyTitle);
     await panel.getByRole('button', { name: 'Bring stories back' }).click();
-    await expect(panel.getByText('1 story is back as a private draft.')).toBeVisible();
+    await expect(panel.getByText('1 story is back as a draft.')).toBeVisible();
     // Step 4: it is adult_writer's now, private, and out of the archive.
     expect(
       runSql(

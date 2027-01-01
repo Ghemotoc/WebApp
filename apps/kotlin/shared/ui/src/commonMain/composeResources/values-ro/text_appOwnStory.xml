@@ -6,14 +6,14 @@
     <string name="appOwnStory__canvaLine">Coperțile Canva se fac pe site.</string>
     <string name="appOwnStory__hintPublic">Oricine o poate găsi.</string>
     <string name="appOwnStory__hintUnlisted">O citește doar cine are linkul.</string>
-    <string name="appOwnStory__hintPrivate">Doar tu o citești.</string>
+    <string name="appOwnStory__hintPrivate">Ceilalți membri nu o pot citi.</string>
     <string name="appOwnStory__readOn">Unde se citește</string>
     <string name="appOwnStory__hiddenIn">Ascunsă în</string>
     <string name="appOwnStory__noCountries">Nicio țară</string>
     <!-- %1 = text -->
     <string name="appOwnStory__noCountryMatch">Nicio țară nu se potrivește cu „%1$s”.</string>
     <string name="appOwnStory__otherPicture">Alege altă poză</string>
-    <string name="appOwnStory__privatePoems">Privată până la publicarea primei poezii.</string>
+    <string name="appOwnStory__privatePoems">Ceilalți membri nu o văd până la publicarea primei poezii.</string>
     <string name="appOwnStory__savedTitle">Poveste salvată</string>
     <string name="appOwnStory__savedBody">O setare nu s-a salvat. Verific-o în setările poveștii.</string>
     <!-- %1 = chapter -->

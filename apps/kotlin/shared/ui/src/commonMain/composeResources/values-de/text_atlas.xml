@@ -15,7 +15,7 @@
     <string name="atlas__empty__description">Im Story Atlas liegt der Plan jeder Geschichte direkt neben ihren Kapiteln: die Idee, die Ziellänge und der Fortschritt. Lesende sehen hier nichts, bis du ihnen einen Teil zeigst.</string>
     <string name="atlas__empty__action">Neue Geschichte</string>
     <string name="atlas__home__heading">Story Atlas</string>
-    <string name="atlas__home__lead">Figuren, Orte, Verbindungen und Reihenfolge, direkt neben jeder Geschichte. Privat, bis du einen Bereich mit Lesenden teilst.</string>
+    <string name="atlas__home__lead">Figuren, Orte, Verbindungen und Reihenfolge, direkt neben jeder Geschichte. Andere Mitglieder sehen sie nicht, bevor du einen Bereich mit Lesenden teilst.</string>
     <string name="atlas__home__privateNote">Andere Mitglieder können einen Plan nicht sehen, es sei denn, du teilst Teile davon.</string>
     <string name="atlas__home__loadFailed">Die Pläne konnten nicht geladen werden. Versuche es noch einmal.</string>
     <!-- %1 = when -->
@@ -72,13 +72,13 @@
     <string name="atlas__signedOut">Logge dich ein, um Geschichten zu planen.</string>
     <string name="atlas__notFound">Die Geschichte wurde in diesem Konto nicht gefunden. Vielleicht wurde sie gelöscht.</string>
     <string name="atlas__loadFailed">Der Plan konnte nicht geladen werden. Versuche es noch einmal.</string>
-    <string name="atlas__privateNote">Privat, bis du einen Bereich mit Lesenden teilst.</string>
+    <string name="atlas__privateNote">Andere Mitglieder sehen ihn nicht, bevor du einen Bereich mit Lesenden teilst.</string>
     <string name="atlas__save__saving">Wird gespeichert …</string>
     <string name="atlas__save__saved">Gespeichert</string>
     <string name="atlas__save__failed">Nicht gespeichert. Der Text ist noch da; bei der nächsten Änderung versuchen wir es wieder.</string>
     <string name="atlas__save__refused">Nicht gespeichert. Entferne HTML-Tags wie &lt;b&gt; und Links, die nicht mit https:// beginnen.</string>
     <string name="atlas__details__heading">Angaben zur Geschichte</string>
-    <string name="atlas__details__sharedHint">Titel, Genre und Altersfreigabe ändern sich auch auf der Seite der Geschichte. Der Rest bleibt privat.</string>
+    <string name="atlas__details__sharedHint">Titel, Genre und Altersfreigabe ändern sich auch auf der Seite der Geschichte. Den Rest sehen andere Mitglieder nicht.</string>
     <string name="atlas__details__title">Titel</string>
     <string name="atlas__details__titleRequired">Gib der Geschichte einen Titel.</string>
     <string name="atlas__details__genre">Kategorie</string>
@@ -1006,7 +1006,7 @@
     <!-- %1 = title -->
     <string name="atlas__readers__documentTitle">Was Lesende von %1$s sehen: Story Atlas</string>
     <string name="atlas__readers__heading">Was Lesende sehen</string>
-    <string name="atlas__readers__intro">Der Plan bleibt privat, bis du einen Bereich einschaltest. Einzelne Figuren, Beziehungen oder Einträge hältst du mit „Privat halten“ auf ihrer Seite zurück.</string>
+    <string name="atlas__readers__intro">Andere Mitglieder sehen den Plan nicht, bevor du einen Bereich einschaltest. Einzelne Figuren, Beziehungen oder Einträge hältst du mit „Privat halten“ auf ihrer Seite zurück.</string>
     <string name="atlas__readers__notPublished">Noch nicht veröffentlicht, deshalb sehen Lesende nichts davon.</string>
     <string name="atlas__readers__previewLink">Vorschau aus Lesesicht</string>
     <string name="atlas__readers__areas__legend">Bereiche, die Lesende sehen</string>

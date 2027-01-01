@@ -77,7 +77,7 @@
     "logOut": "Sair",
     "keepFailed": "Não foi possível manter a conta. Tente daqui a um minuto.",
     "kept": "Que bom ter você de volta. A conta está aberta de novo.",
-    "unusedChoices": "Baixar uma cópia dos dados abaixo não mantém a conta. Para manter, escolha Manter a conta ou abra qualquer outra página. Depois da exclusão, as histórias e o Story Atlas delas ficam em um arquivo privado por 5 anos; uma conta nova com o mesmo e-mail pode recuperá-las em Configurações.",
+    "unusedChoices": "Baixar uma cópia dos dados abaixo não mantém a conta. Para manter, escolha Manter a conta ou abra qualquer outra página. Depois da exclusão, as histórias e o Story Atlas delas ficam em um arquivo por 5 anos. Os outros membros não podem vê-lo. Uma conta nova com o mesmo e-mail pode recuperá-las em Configurações.",
     "keeping": "Reabrindo a conta…",
     "title": "Fechando.",
     "lead": "Conta encerrada. Entre antes de {{date}} para mantê-la.",

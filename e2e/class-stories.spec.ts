@@ -126,7 +126,9 @@ test.describe('class stories (CLASSES-c, S1-E8-11)', () => {
     await expect(card).toBeVisible();
     await card.getByLabel('Class').selectOption({ label: className });
     await card.getByRole('button', { name: 'Share only with this class' }).click();
-    await expect(card.getByText(`Only ${className} can read it now.`)).toBeVisible();
+    await expect(
+      card.getByText(`Only ${className} and our moderators can read it now.`),
+    ).toBeVisible();
     await page.context().close();
   });
 

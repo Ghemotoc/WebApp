@@ -40,7 +40,7 @@ function SharedState(props: {
 }) {
   const { share, change } = props;
   const { t } = useSpacesTranslation();
-  // The class may have been deleted: the story then stays private to the writer, never public.
+  // The class may have been deleted: other members then can't read the story, and it is never public.
   const text =
     share.sharedWith === null
       ? t('storyClass.sharedWithDeleted')

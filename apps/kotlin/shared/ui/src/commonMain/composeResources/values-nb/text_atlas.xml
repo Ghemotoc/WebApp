@@ -15,7 +15,7 @@
     <string name="atlas__empty__description">Story Atlas har planen for hver fortelling ved siden av kapitlene: ideen, ønsket lengde og hvor langt du har kommet. Leserne ser ingenting her før du viser dem en del.</string>
     <string name="atlas__empty__action">Ny fortelling</string>
     <string name="atlas__home__heading">Story Atlas</string>
-    <string name="atlas__home__lead">Karakterer, steder, relasjoner og rekkefølge, ved siden av hver fortelling. Privat til en del blir delt med leserne.</string>
+    <string name="atlas__home__lead">Karakterer, steder, relasjoner og rekkefølge, ved siden av hver fortelling. Andre medlemmer ser dem ikke før en del blir delt med leserne.</string>
     <string name="atlas__home__privateNote">Andre medlemmer kan ikke se en plan, hvis du ikke velger å dele noe av den.</string>
     <string name="atlas__home__loadFailed">Kunne ikke hente planene. Prøv igjen.</string>
     <!-- %1 = when -->
@@ -72,13 +72,13 @@
     <string name="atlas__signedOut">Logg inn for å planlegge fortellinger.</string>
     <string name="atlas__notFound">Fant ikke fortellingen på denne kontoen. Kanskje den er slettet.</string>
     <string name="atlas__loadFailed">Kunne ikke hente planen. Prøv igjen.</string>
-    <string name="atlas__privateNote">Privat til en del blir delt med leserne.</string>
+    <string name="atlas__privateNote">Andre medlemmer ser den ikke før en del blir delt med leserne.</string>
     <string name="atlas__save__saving">Lagrer …</string>
     <string name="atlas__save__saved">Lagret</string>
     <string name="atlas__save__failed">Ikke lagret. Teksten er her fortsatt, og vi prøver igjen ved neste endring.</string>
     <string name="atlas__save__refused">Ikke lagret. Fjern HTML-tagger, for eksempel &lt;b&gt;, og lenker som ikke begynner med https://.</string>
     <string name="atlas__details__heading">Om fortellingen</string>
-    <string name="atlas__details__sharedHint">Tittel, sjanger og aldersgrense endres også på siden til fortellingen. Resten er privat.</string>
+    <string name="atlas__details__sharedHint">Tittel, sjanger og aldersgrense endres også på siden til fortellingen. Andre medlemmer ser ikke resten.</string>
     <string name="atlas__details__title">Tittel</string>
     <string name="atlas__details__titleRequired">Gi fortellingen en tittel.</string>
     <string name="atlas__details__genre">Kategori</string>
@@ -1006,7 +1006,7 @@
     <!-- %1 = title -->
     <string name="atlas__readers__documentTitle">Hva leserne ser i %1$s: Story Atlas</string>
     <string name="atlas__readers__heading">Hva leserne ser</string>
-    <string name="atlas__readers__intro">Planen er privat til en del er slått på. Du kan holde én karakter, relasjon eller side tilbake med Hold privat på siden dens.</string>
+    <string name="atlas__readers__intro">Andre medlemmer ser ikke planen før en del er slått på. Du kan holde én karakter, relasjon eller side tilbake med Hold privat på siden dens.</string>
     <string name="atlas__readers__notPublished">Ikke publisert ennå, så leserne ser ingenting av dette.</string>
     <string name="atlas__readers__previewLink">Se det som en leser</string>
     <string name="atlas__readers__areas__legend">Deler leserne ser</string>

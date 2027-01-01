@@ -95,7 +95,7 @@
     <string name="accountDeletion__closing__logOut">Cerrar sesión</string>
     <string name="accountDeletion__closing__keepFailed">No se pudo conservar la cuenta. Inténtalo de nuevo en un minuto.</string>
     <string name="accountDeletion__closing__kept">Qué bueno tenerte de vuelta. La cuenta está abierta otra vez.</string>
-    <string name="accountDeletion__closing__unusedChoices">Descargar una copia de los datos aquí abajo no conserva la cuenta. Para conservarla, elige Conservar la cuenta o abre cualquier otra página. Después de la eliminación, las historias y su Story Atlas pasan 5 años en un archivo privado; una cuenta nueva con el mismo correo puede recuperarlas desde Configuración.</string>
+    <string name="accountDeletion__closing__unusedChoices">Descargar una copia de los datos aquí abajo no conserva la cuenta. Para conservarla, elige Conservar la cuenta o abre cualquier otra página. Después de la eliminación, las historias y su Story Atlas pasan 5 años en un archivo. Los demás miembros no pueden verlo. Una cuenta nueva con el mismo correo puede recuperarlas desde Configuración.</string>
     <string name="accountDeletion__closing__keeping">Abriendo la cuenta de nuevo…</string>
     <string name="accountDeletion__closing__title">Se cierra.</string>
     <!-- %1 = date -->

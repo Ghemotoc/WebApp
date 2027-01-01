@@ -579,7 +579,7 @@
     "publicNow": "Alla kan läsa den nu, inom dess åldersgräns.",
     "pick": "Klass",
     "share": "Dela bara med den här klassen",
-    "sharedWith": "Bara {{name}} kan läsa den nu.",
+    "sharedWith": "Bara {{name}} och våra moderatorer kan läsa den nu.",
     "sharedWithDeleted": "Klassen är raderad, så andra medlemmar kan inte läsa den.",
     "makePublic": "Gör den offentlig",
     "saved": "Sparat.",

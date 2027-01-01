@@ -15,7 +15,7 @@
     <string name="atlas__empty__description">Story Atlas keeps each story’s plan beside its chapters: the idea, target length and progress. Readers see nothing from it until you share a part with them.</string>
     <string name="atlas__empty__action">New story</string>
     <string name="atlas__home__heading">Story Atlas</string>
-    <string name="atlas__home__lead">Characters, places, connections and order, kept beside each story. Private until an area is shared with readers.</string>
+    <string name="atlas__home__lead">Characters, places, connections and order, kept beside each story. Other members can't see them until an area is shared with readers.</string>
     <string name="atlas__home__privateNote">Other members can't see a plan, unless you share parts.</string>
     <string name="atlas__home__loadFailed">The plans didn’t load. Try again.</string>
     <!-- %1 = when -->
@@ -72,13 +72,13 @@
     <string name="atlas__signedOut">Sign in to plan stories.</string>
     <string name="atlas__notFound">Story not found on this account. It may be deleted.</string>
     <string name="atlas__loadFailed">Your plan didn’t load. Try again.</string>
-    <string name="atlas__privateNote">Private until an area is shared with readers.</string>
+    <string name="atlas__privateNote">Other members can't see it until an area is shared with readers.</string>
     <string name="atlas__save__saving">Saving…</string>
     <string name="atlas__save__saved">Saved</string>
     <string name="atlas__save__failed">Not saved. The text is still here; we retry on the next change.</string>
     <string name="atlas__save__refused">Not saved. Take out HTML tags, such as &lt;b&gt;, and links that don’t start with https://.</string>
     <string name="atlas__details__heading">Story details</string>
-    <string name="atlas__details__sharedHint">Title, genre and rating also change on the story page. The rest stays private.</string>
+    <string name="atlas__details__sharedHint">Title, genre and rating also change on the story page. Other members can't see the rest.</string>
     <string name="atlas__details__title">Title</string>
     <string name="atlas__details__titleRequired">Give the story a title.</string>
     <string name="atlas__details__genre">Category</string>
@@ -1006,7 +1006,7 @@
     <!-- %1 = title -->
     <string name="atlas__readers__documentTitle">What readers see in %1$s: Story Atlas</string>
     <string name="atlas__readers__heading">What readers see</string>
-    <string name="atlas__readers__intro">The plan stays private until an area is on. Keep one character, relationship or entry back with Keep private on its page.</string>
+    <string name="atlas__readers__intro">Other members can't see the plan until an area is on. Keep one character, relationship or entry back with Keep private on its page.</string>
     <string name="atlas__readers__notPublished">Not published yet, so readers see none of this.</string>
     <string name="atlas__readers__previewLink">Preview as a reader</string>
     <string name="atlas__readers__areas__legend">Areas readers see</string>

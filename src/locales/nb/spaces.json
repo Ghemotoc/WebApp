@@ -579,7 +579,7 @@
     "publicNow": "Alle kan lese den nå, innenfor aldersgrensen.",
     "pick": "Klasse",
     "share": "Del bare med denne klassen",
-    "sharedWith": "Bare {{name}} kan lese den nå.",
+    "sharedWith": "Bare {{name}} og moderatorene våre kan lese den nå.",
     "sharedWithDeleted": "Klassen er slettet, så andre medlemmer kan ikke lese den.",
     "makePublic": "Gjør den offentlig",
     "saved": "Lagret.",

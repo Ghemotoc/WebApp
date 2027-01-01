@@ -6,14 +6,14 @@
     <string name="appOwnStory__canvaLine">Omslag i Canva lages på nettstedet.</string>
     <string name="appOwnStory__hintPublic">Alle kan finne den.</string>
     <string name="appOwnStory__hintUnlisted">Bare de som har lenken, kan lese den.</string>
-    <string name="appOwnStory__hintPrivate">Bare du kan lese den.</string>
+    <string name="appOwnStory__hintPrivate">Andre medlemmer kan ikke lese den.</string>
     <string name="appOwnStory__readOn">Leses</string>
     <string name="appOwnStory__hiddenIn">Skjult i</string>
     <string name="appOwnStory__noCountries">Ingen land</string>
     <!-- %1 = text -->
     <string name="appOwnStory__noCountryMatch">Ingen land passer til «%1$s».</string>
     <string name="appOwnStory__otherPicture">Velg et annet bilde</string>
-    <string name="appOwnStory__privatePoems">Privat til det første diktet er publisert.</string>
+    <string name="appOwnStory__privatePoems">Andre medlemmer ser den ikke før det første diktet er publisert.</string>
     <string name="appOwnStory__savedTitle">Fortellingen er lagret</string>
     <string name="appOwnStory__savedBody">Én innstilling ble ikke lagret. Se etter i innstillingene for fortellingen.</string>
     <!-- %1 = chapter -->

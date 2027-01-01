@@ -17,7 +17,7 @@
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Characters, places, connections and order, kept beside each story. Private until an area is shared with readers.",
+    "lead": "Characters, places, connections and order, kept beside each story. Other members can't see them until an area is shared with readers.",
     "privateNote": "Other members can't see a plan, unless you share parts.",
     "loadFailed": "The plans didn’t load. Try again.",
     "wordsOnly_one": "{{formatted}} word",
@@ -55,7 +55,7 @@
   "signedOut": "Sign in to plan stories.",
   "notFound": "Story not found on this account. It may be deleted.",
   "loadFailed": "Your plan didn’t load. Try again.",
-  "privateNote": "Private until an area is shared with readers.",
+  "privateNote": "Other members can't see it until an area is shared with readers.",
   "save": {
     "saving": "Saving…",
     "saved": "Saved",
@@ -64,7 +64,7 @@
   },
   "details": {
     "heading": "Story details",
-    "sharedHint": "Title, genre and rating also change on the story page. The rest stays private.",
+    "sharedHint": "Title, genre and rating also change on the story page. Other members can't see the rest.",
     "title": "Title",
     "titleRequired": "Give the story a title.",
     "genre": "Category",
@@ -987,7 +987,7 @@
   "readers": {
     "documentTitle": "What readers see in {{title}}: Story Atlas",
     "heading": "What readers see",
-    "intro": "The plan stays private until an area is on. Keep one character, relationship or entry back with Keep private on its page.",
+    "intro": "Other members can't see the plan until an area is on. Keep one character, relationship or entry back with Keep private on its page.",
     "notPublished": "Not published yet, so readers see none of this.",
     "previewLink": "Preview as a reader",
     "areas": {
