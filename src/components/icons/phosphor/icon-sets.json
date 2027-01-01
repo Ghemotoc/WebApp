@@ -124,6 +124,7 @@
       "tree": ["tree", "regular", "bold"],
       "treeStructure": ["tree-structure", "regular", "bold"],
       "trophy": ["trophy", "regular"],
+      "timer": ["timer", "regular"],
       "undo": ["arrow-u-up-left", "regular", "bold"],
       "video": ["video", "regular"],
       "write": ["pencil-simple", "regular"]

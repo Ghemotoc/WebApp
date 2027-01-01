@@ -1,0 +1,38 @@
+{
+  "button": "Timer",
+  "countdown": "Numărătoare inversă",
+  "stopwatch": "Cronometru",
+  "minutes": "Minute",
+  "wordTarget": "Ținta de cuvinte",
+  "optional": "Opțional",
+  "sound": "Sunet la final",
+  "start": "Pornește",
+  "closing": "Timerul se oprește când închizi pagina.",
+  "minutesProblem": "Scrie un număr de la 1 la 180.",
+  "targetProblem": "Scrie cel puțin 1 sau lasă câmpul gol.",
+  "left": "Au rămas {{time}}",
+  "wordsOfTarget": "Cuvinte: {{written}} din {{target}}",
+  "paused": "Pauză",
+  "pause": "Pauză",
+  "continue": "Continuă",
+  "stop": "Oprește",
+  "startAgain": "Pornește din nou",
+  "targetReached": "Ai atins ținta",
+  "underAMinute": "Mai puțin de un minut",
+  "reader": {
+    "close": "Închide timerul",
+    "started": "Timer pornit, {{minutes}}",
+    "ended": "Timpul s-a terminat. {{minutes}}, {{words}}."
+  },
+  "counted": {
+    "words_one": "{{formatted}} cuvânt",
+    "words_few": "{{formatted}} cuvinte",
+    "words_other": "{{formatted}} de cuvinte",
+    "minutes_one": "{{count}} minut",
+    "minutes_few": "{{count}} minute",
+    "minutes_other": "{{count}} de minute",
+    "wordsWritten_one": "{{formatted}} cuvânt scris",
+    "wordsWritten_few": "{{formatted}} cuvinte scrise",
+    "wordsWritten_other": "{{formatted}} de cuvinte scrise"
+  }
+}

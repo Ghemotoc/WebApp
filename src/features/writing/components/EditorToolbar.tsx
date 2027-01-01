@@ -90,6 +90,8 @@ export interface EditorToolbarProps {
   onOpenPlan: () => void;
   /** Opens History, the chapter's earlier versions (board D20, NEWLOOK-7b). */
   onOpenHistory: () => void;
+  /** The timer's button (TimerButton, S1-E3-30), right after History. */
+  timerButton?: ReactNode;
   /** The kind of play block the caret is in, or null when the chapter isn't a play (LAYOUTS-2). */
   playKind: PlayBlockKind | null;
   /** True when the chapter's layout is Play: the bar shows the play's buttons. */
@@ -384,6 +386,8 @@ export function EditorToolbar(props: EditorToolbarProps) {
       )}
       {/* History at the end of the bar, after a thin line (boards D05 and D20). */}
       <HistoryButton isPressed={false} onClick={props.onOpenHistory} />
+      {/* The timer, right after History (S1-E3-30, board D29). */}
+      {props.timerButton}
       {/* The plan: beside the paper from 1024 px, a sheet below (board D05, tablets and phones). */}
       <ToolButton label={t('toolbar.plan')} onClick={onOpenPlan} className="lg:hidden">
         <ActionIcon name="list" size={20} />
@@ -439,6 +443,8 @@ function ToolbarActionButton(props: {
       aria-label={name}
       // The name, with its shortcut, as the quick hover label (index.css; Robert, 13 Dec 2026).
       data-hover-label={buttonTitle(t, name, action)}
+      // The long footnote label ends at its button, or it makes a phone's page wider than the screen.
+      data-hover-label-align={action.key === 'footnote' ? 'end' : undefined}
       aria-keyshortcuts={action.keyshortcuts}
       aria-pressed={action.isOn === undefined ? undefined : isOn}
       tabIndex={props.isFocusTarget ? 0 : -1}

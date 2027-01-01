@@ -1,0 +1,35 @@
+{
+  "button": "Tidtaker",
+  "countdown": "Nedtelling",
+  "stopwatch": "Stoppeklokke",
+  "minutes": "Minutter",
+  "wordTarget": "Mål for antall ord",
+  "optional": "Valgfritt",
+  "sound": "Lyd når tiden er ute",
+  "start": "Start",
+  "closing": "Tidtakeren stopper hvis du lukker siden.",
+  "minutesProblem": "Skriv et tall fra 1 til 180.",
+  "targetProblem": "Skriv 1 eller mer, eller la feltet stå tomt.",
+  "left": "{{time}} igjen",
+  "wordsOfTarget": "{{written}} av {{target}} ord",
+  "paused": "På pause",
+  "pause": "Pause",
+  "continue": "Fortsett",
+  "stop": "Stopp",
+  "startAgain": "Start på nytt",
+  "targetReached": "Målet er nådd",
+  "underAMinute": "Mindre enn ett minutt",
+  "reader": {
+    "close": "Lukk tidtakeren",
+    "started": "Tidtakeren har startet, {{minutes}}",
+    "ended": "Tiden er ute. {{minutes}}, {{words}}."
+  },
+  "counted": {
+    "words_one": "{{formatted}} ord",
+    "words_other": "{{formatted}} ord",
+    "minutes_one": "{{count}} minutt",
+    "minutes_other": "{{count}} minutter",
+    "wordsWritten_one": "{{formatted}} ord skrevet",
+    "wordsWritten_other": "{{formatted}} ord skrevet"
+  }
+}

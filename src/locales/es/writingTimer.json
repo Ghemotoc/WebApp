@@ -1,0 +1,38 @@
+{
+  "button": "Temporizador",
+  "countdown": "Cuenta regresiva",
+  "stopwatch": "Cronómetro",
+  "minutes": "Minutos",
+  "wordTarget": "Meta de palabras",
+  "optional": "Opcional",
+  "sound": "Sonido al final",
+  "start": "Iniciar",
+  "closing": "Al cerrar la página se detiene el temporizador.",
+  "minutesProblem": "Escribe un número del 1 al 180.",
+  "targetProblem": "Escribe 1 o más, o déjalo vacío.",
+  "left": "Quedan {{time}}",
+  "wordsOfTarget": "{{written}} de {{target}} palabras",
+  "paused": "En pausa",
+  "pause": "Pausar",
+  "continue": "Continuar",
+  "stop": "Detener",
+  "startAgain": "Empezar de nuevo",
+  "targetReached": "Meta alcanzada",
+  "underAMinute": "Menos de un minuto",
+  "reader": {
+    "close": "Cerrar el temporizador",
+    "started": "Temporizador en marcha, {{minutes}}",
+    "ended": "Se acabó el tiempo. {{minutes}}, {{words}}."
+  },
+  "counted": {
+    "words_one": "{{formatted}} palabra",
+    "words_other": "{{formatted}} palabras",
+    "words_many": "{{formatted}} de palabras",
+    "minutes_one": "{{count}} minuto",
+    "minutes_other": "{{count}} minutos",
+    "minutes_many": "{{count}} de minutos",
+    "wordsWritten_one": "{{formatted}} palabra escrita",
+    "wordsWritten_other": "{{formatted}} palabras escritas",
+    "wordsWritten_many": "{{formatted}} de palabras escritas"
+  }
+}

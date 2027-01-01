@@ -24,6 +24,8 @@
  * Errors: a chapter that isn't the writer's shows "We can't find this chapter on this account"; a
  * failed load shows the plain message; a save the writer must act on shows above the paper
  * (SaveStatus), a failed one says "Not saved yet. Trying again" in the bar and on the paper.
+ * The writing timer (S1-E3-30, board D29): its button after History, its row over the text, and
+ * WritingTimerProvider around the page; all in src/features/writing-timer/.
  * Story Atlas's writing view (S1-E17-23 to S1-E17-26) gives the chapter list, the plan, the words
  * against the chapter's target with the long-chapter warning under the paper (ChapterWordsLine).
  */
@@ -44,6 +46,10 @@ import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { useOnlineStatus } from '@/features/offline/hooks/useOnlineStatus';
 import { HintSlot } from '@/features/tips/components/HintSlot';
+import { TimerButton } from '@/features/writing-timer/components/TimerButton';
+import { TimerRow } from '@/features/writing-timer/components/TimerRow';
+import { WritingTimerProvider } from '@/features/writing-timer/components/WritingTimerProvider';
+import { useTimedWords } from '@/features/writing-timer/hooks/useTimedWords';
 
 import type { MyChapter } from '../api/chapters';
 import type { MyStory } from '../api/stories';
@@ -91,6 +97,7 @@ import { RecipeFieldsEditor } from './RecipeFieldsEditor';
 import { RecipeTicksBox } from './RecipeTicksBox';
 import { markdownToPlainText } from '../lib/chapterMarkdown';
 import { publishChapterLine } from '../lib/publishChapterLine';
+import { writtenInBoxes } from '../lib/writtenInBoxes';
 import { SaveStatus } from './SaveStatus';
 
 /** Counts words the way the database does: runs of letters, digits or apostrophes. */
@@ -288,6 +295,22 @@ function plainTextOnScreen({ fields, editing }: ReturnType<typeof useLoadedEdito
   const boxes = fields.active();
   if (boxes !== null) return markdownToPlainText(boxes.readMarkdown());
   return editing.editor?.getText({ blockSeparator: '\n\n' }) ?? '';
+}
+
+/** Lets the timer count the words on the page, whatever the last save holds (S1-E3-30). */
+function useTimedChapter(chapter: MyChapter, loaded: ReturnType<typeof useLoadedEditor>) {
+  useTimedWords(chapter.code, () => {
+    // In boxes only what the writer typed counts, not the headings the chapter's text adds.
+    const boxes = loaded.fields.active();
+    if (boxes !== null) return countWords(writtenInBoxes(boxes.readFields()));
+    return loaded.editing.editor === null ? null : countWords(plainTextOnScreen(loaded));
+  });
+}
+
+/** Puts the cursor back in the text, or in the title over a recipe's or a how-to's boxes. */
+function focusTextOf({ fields, editing }: ReturnType<typeof useLoadedEditor>) {
+  if (fields.active() === null) editing.editor?.commands.focus();
+  else document.getElementById('chapter-title')?.focus();
 }
 
 /** The link dialog and the compare dialog, which sit outside the page's flow. */
@@ -495,6 +518,7 @@ function PaperToolbar(props: {
       onOpenHistory={props.onOpenHistory}
       isPlay={loaded.layout.layout === 'play'}
       playKind={loaded.playCaret.kind}
+      timerButton={<TimerButton focusText={() => focusTextOf(loaded)} />}
       poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
       nameBar={
         loaded.layout.layout === 'play' && <PlayNameBar editor={editor} caret={loaded.playCaret} />
@@ -505,12 +529,14 @@ function PaperToolbar(props: {
 
 /**
  * The top of a recipe's or a how-to's paper: only the History button, in the place it keeps while
- * History is open (ChapterHistoryPaper), because plain boxes have no formatting (S1-E3-18).
+ * History is open (ChapterHistoryPaper), and the timer, because plain boxes have no formatting
+ * (S1-E3-18, S1-E3-30).
  */
-function BoxesToolbar({ onOpenHistory }: { onOpenHistory: () => void }) {
+function BoxesToolbar(props: { onOpenHistory: () => void; focusText: () => void }) {
   return (
     <div className="flex items-center justify-center gap-1 p-2 lg:border-b lg:border-hairline">
-      <HistoryButton isPressed={false} isAlone onClick={onOpenHistory} />
+      <HistoryButton isPressed={false} isAlone onClick={props.onOpenHistory} />
+      <TimerButton isAlone focusText={props.focusText} />
     </div>
   );
 }
@@ -532,6 +558,7 @@ function PaperColumn(props: {
   const { chapter, loaded, conflict, restoredNotice } = props;
   // Under 1024 px the paper carries the heading, Kind and Layout itself (board D05, header A).
   const isWide = useIsWideEditor();
+  const focusText = () => focusTextOf(loaded);
   return (
     <div className="flex min-w-0 flex-col gap-4">
       {/* Board A16, H4: the hint for new members under the top bar, until a chapter is out. */}
@@ -560,9 +587,10 @@ function PaperColumn(props: {
               onOpenHistory={props.onOpenHistory}
             />
           ) : (
-            <BoxesToolbar onOpenHistory={props.onOpenHistory} />
+            <BoxesToolbar onOpenHistory={props.onOpenHistory} focusText={focusText} />
           )
         }
+        timerRow={<TimerRow focusText={focusText} />}
         hasChoices={!isWide}
         footnotes={loaded.footnotes}
         playCaret={loaded.playCaret}
@@ -874,6 +902,7 @@ function EditorColumns(props: EditorColumnsProps) {
 function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorStart }) {
   const loaded = useLoadedEditor(chapter, start);
   const conflict = useLoadedConflict(chapter.code, loaded);
+  useTimedChapter(chapter, loaded);
   const panels = usePanels();
   // A recipe or a how-to checks its own fields before going live; a refused publish closes the
   // dialog and lands on the list of what is missing (COOK-2a, COOK-3a, COOK-QA).
@@ -984,12 +1013,12 @@ function EditorPageMessage({ kind }: { kind: PageMessageKind }) {
 }
 
 /**
- * Renders the page.
+ * The open chapter.
  *
  * @returns the editor screen, a plain message while loading or not found, or the log-in page
  *   for a visitor
  */
-export function ChapterEditorPage() {
+function OpenChapter() {
   const { storySlug = '', chapterCode = '' } = useParams();
   const draft = useChapterDraft(chapterCode);
   // The device copy (S1-E3-02b) is read before the editor starts, so unsaved words show at once.
@@ -1010,5 +1039,20 @@ export function ChapterEditorPage() {
         start={editorStartFor(chapter, device.deviceDraft)}
       />
     </div>
+  );
+}
+
+/**
+ * Renders the page: the open chapter, with the writing timer around it, so the timer goes on from
+ * chapter to chapter and ends with the page or with another story (S1-E3-30).
+ *
+ * @returns the page
+ */
+export function ChapterEditorPage() {
+  const { storySlug } = useParams();
+  return (
+    <WritingTimerProvider key={storySlug}>
+      <OpenChapter />
+    </WritingTimerProvider>
   );
 }

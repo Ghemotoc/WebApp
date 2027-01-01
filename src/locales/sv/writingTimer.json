@@ -1,0 +1,35 @@
+{
+  "button": "Timer",
+  "countdown": "Nedräkning",
+  "stopwatch": "Tidtagarur",
+  "minutes": "Minuter",
+  "wordTarget": "Ordmål",
+  "optional": "Valfritt",
+  "sound": "Ljud när tiden är slut",
+  "start": "Starta",
+  "closing": "Timern stannar om du stänger sidan.",
+  "minutesProblem": "Skriv ett tal från 1 till 180.",
+  "targetProblem": "Skriv 1 eller mer, eller lämna tomt.",
+  "left": "{{time}} kvar",
+  "wordsOfTarget": "{{written}} av {{target}} ord",
+  "paused": "Pausad",
+  "pause": "Pausa",
+  "continue": "Fortsätt",
+  "stop": "Stoppa",
+  "startAgain": "Starta igen",
+  "targetReached": "Målet är nått",
+  "underAMinute": "Mindre än en minut",
+  "reader": {
+    "close": "Stäng timern",
+    "started": "Timern har startat, {{minutes}}",
+    "ended": "Tiden är slut. {{minutes}}, {{words}}."
+  },
+  "counted": {
+    "words_one": "{{formatted}} ord",
+    "words_other": "{{formatted}} ord",
+    "minutes_one": "{{count}} minut",
+    "minutes_other": "{{count}} minuter",
+    "wordsWritten_one": "{{formatted}} ord skrivet",
+    "wordsWritten_other": "{{formatted}} ord skrivna"
+  }
+}
