@@ -288,6 +288,7 @@ private fun readerActions(
         openText = { windows.show(ReaderOverlay.TEXT) },
         openLanguages = { windows.show(ReaderOverlay.LANGUAGES) },
         openStory = { navigator.open(AppRoute.Story(slug)) },
+        openBook = { book, code -> navigator.open(if (code == null) AppRoute.Story(book) else AppRoute.Chapter(book, code)) },
         share = { share(address.onTheWebsite) },
         // Without an account, the website's form takes the report (DSA art. 16: anyone can report).
         report = {

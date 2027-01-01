@@ -2821,5 +2821,201 @@
       "website_url": null,
       "initials_colour": "gold"
     }
-  ]
+  ],
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"choir-one\"}": {
+    "liked": false,
+    "like_count": 41
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"choir-one\"}": {
+    "id": "00000000-0000-4000-9600-000000000013",
+    "body": "Petru closed the hymnbook. Nobody moved until the lamps had stopped swinging.\n\nWhen the last note faded, the salt kept it, the way stone keeps warmth after the sun has gone.",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "choir-one",
+      "title": "The Salt Mine Choir",
+      "writer": {
+        "handle": "adult_writer",
+        "display_name": "Lia Scrie",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "The lamp room",
+    "total": 15,
+    "embeds": {},
+    "layout": "prose",
+    "number": 15,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {},
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": null,
+    "next_kind": null,
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 15,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": null,
+    "needs_sign_in": false,
+    "previous_code": null,
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 7,
+    "last_kind_number": null,
+    "next_kind_number": null,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": 15
+  },
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"choir-one\"}": null,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"choir-one\"}": true,
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"choir-one\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": "2026-12-30T17:00:00+00:00",
+    "can_resume_comments": true,
+    "total": 1,
+    "has_more": false,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000009",
+        "author": {
+          "handle": "teodor.reads",
+          "display_name": null
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-19T18:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "A strong end.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {},
+          "mine": null
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "paragraph_comment_counts {\"chapter_code\":\"rdr1\",\"story_slug\":\"choir-one\"}": {
+    "comments_enabled": true,
+    "paragraphs": [
+      {
+        "block": 1,
+        "count": 12
+      }
+    ],
+    "earlier": 0,
+    "parts": [],
+    "answered": [],
+    "chapter_comments": 0,
+    "readers_reached_end": 0
+  },
+  "paragraph_comments {\"block_number\":1,\"chapter_code\":\"rdr1\",\"story_slug\":\"choir-one\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": "2026-12-30T17:00:00+00:00",
+    "can_resume_comments": true,
+    "total": 12,
+    "has_more": false,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000009",
+        "author": {
+          "handle": "teodor.reads",
+          "display_name": null
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-19T18:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "A strong end.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {},
+          "mine": null
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"choir-one\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "story_series_line {\"story_slug\":\"choir-one\"}": {
+    "seriesSlug": "under-slanic",
+    "seriesName": "Under Slănic",
+    "bookNumber": 1
+  },
+  "public_series {\"series_slug\":\"under-slanic\"}": {
+    "outcome": "ok",
+    "series": {
+      "id": "00000000-0000-4000-9500-000000000001",
+      "slug": "under-slanic",
+      "name": "Under Slănic"
+    },
+    "writer": {
+      "handle": "inkwolf",
+      "penName": "inkwolf"
+    },
+    "books": [
+      {
+        "storyId": "00000000-0000-4000-9400-000000000001",
+        "slug": "choir-one",
+        "title": "The Salt Mine Choir",
+        "bookNumber": 1,
+        "blurb": "",
+        "completionStatus": "completed",
+        "rating": "all_ages",
+        "genreSlugs": [],
+        "languageCode": "en",
+        "chapterCount": 15,
+        "firstChapterCode": "one-1",
+        "coverKind": "automatic",
+        "coverStyle": "label",
+        "titleFont": "literata",
+        "drawnCover": null
+      },
+      {
+        "storyId": "00000000-0000-4000-9400-000000000002",
+        "slug": "long",
+        "title": "The Lift Goes Down",
+        "bookNumber": 2,
+        "blurb": "",
+        "completionStatus": "ongoing",
+        "rating": "13_plus",
+        "genreSlugs": [],
+        "languageCode": "en",
+        "chapterCount": 12,
+        "firstChapterCode": "long-1",
+        "coverKind": "automatic",
+        "coverStyle": "label",
+        "titleFont": "literata",
+        "drawnCover": null
+      }
+    ],
+    "isMine": false,
+    "inEveryBook": {
+      "characters": [],
+      "atlasStorySlug": "choir-one"
+    }
+  },
+  "story_series_line {\"story_slug\":\"last\"}": null
 }

@@ -3,7 +3,8 @@
  * the website's src/features/reading/api/chapter.ts and likes.ts, library/api/library.ts).
  * Who calls it: ReaderLoader.
  * What it calls next: get_chapter() through StoryRepository, my_place_in_chapter(),
- * save_reading_position(), record_chapter_read(), chapter_like_state() and like_chapter().
+ * save_reading_position(), record_chapter_read(), chapter_like_state() and like_chapter(), and
+ * nextBook() at the end of a story.
  */
 package tech.ghemotoc.ui.reader
 
@@ -42,6 +43,7 @@ sealed interface ReaderContent {
      * @property parts its text, ready to draw.
      * @property like null for a visitor, or when it couldn't be read.
      * @property savedPercent where a member stopped, when that is worth going back to.
+     * @property nextBook the next book of the series, after the last chapter of a finished one.
      */
     data class Chapter(
         val answer: ChapterAnswer,
@@ -49,6 +51,7 @@ sealed interface ReaderContent {
         val isMember: Boolean,
         val like: ChapterLike?,
         val savedPercent: Double?,
+        val nextBook: NextBook? = null,
     ) : ReaderContent
 
     /** This language doesn't have the chapter yet. */
@@ -80,12 +83,23 @@ class ReaderRepository(private val calls: DatabaseCalls) {
     private suspend fun withExtras(storySlug: String, answer: ChapterAnswer, isMember: Boolean): ReaderContent.Chapter =
         coroutineScope {
             val parts = chapterParts(answer.body.orEmpty())
-            if (!isMember || doorOf(answer) != ReaderDoor.OPEN) {
+            if (doorOf(answer) != ReaderDoor.OPEN) {
                 return@coroutineScope ReaderContent.Chapter(answer, parts, isMember, like = null, savedPercent = null)
+            }
+            val nextBook = async { if (answer.isStoryEnd && !answer.isFirstPartOnly) calls.nextBook(storySlug) else null }
+            if (!isMember) {
+                return@coroutineScope ReaderContent.Chapter(answer, parts, isMember, null, null, nextBook.await())
             }
             val like = async { like(storySlug, answer.code) }
             val place = async { place(storySlug, answer.code) }
-            ReaderContent.Chapter(answer, parts, isMember, like.await(), place.await()?.takeIf { isWorthGoingBackTo(it) })
+            ReaderContent.Chapter(
+                answer = answer,
+                parts = parts,
+                isMember = isMember,
+                like = like.await(),
+                savedPercent = place.await()?.takeIf { isWorthGoingBackTo(it) },
+                nextBook = nextBook.await(),
+            )
         }
 
     /** The likes, or null when they can't be read. */
