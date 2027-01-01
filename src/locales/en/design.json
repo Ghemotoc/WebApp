@@ -40,6 +40,8 @@
     "secondary": "Save draft",
     "text": "Cancel",
     "destructive": "Delete",
+    "small": "Small, 36 px",
+    "smallMain": "Small main, 36 px",
     "large": "Large, 48 px",
     "extraLarge": "Extra large, 52 px",
     "disabled": "Not available yet"

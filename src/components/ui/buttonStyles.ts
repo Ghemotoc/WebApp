@@ -40,12 +40,14 @@ export const buttonStyles = cva(
       // btn-s, btn-xs): 44 px for every ordinary button, 52 px for a hero's main button, 36 px
       // for a small one in a row or card, 24 px for a tiny one beside meta text, and the
       // footer's 32 px (sm: the Night mode button, Robert, 27 Nov 2026). Labels are Inter 600:
-      // 15/20 at 44 and 52 px, 13/18 below. lg and xl are kept as 44 px names so older calls
-      // keep working. Every height stays above WCAG 2.2's 24 px minimum target.
+      // 15/20 at 44 and 52 px, 13/18 below. Both label styles leave the colour to the variant,
+      // because the gray of type-meta makes a button look switched off (S1-E18-57). lg and xl are
+      // kept as 44 px names so older calls keep working. Every height stays above WCAG 2.2's
+      // 24 px minimum target.
       size: {
-        tiny: 'h-6 px-3 type-meta',
-        sm: 'h-8 px-3 type-meta',
-        small: 'h-9 px-4 type-meta',
+        tiny: 'h-6 px-3 type-label-small',
+        sm: 'h-8 px-3 type-label-small',
+        small: 'h-9 px-4 type-label-small',
         md: 'h-11 px-5 type-label',
         lg: 'h-11 px-6 type-label',
         xl: 'h-11 px-6 type-label',

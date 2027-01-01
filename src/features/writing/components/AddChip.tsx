@@ -31,7 +31,7 @@ export function AddChip({ label, accessibleName, onAdd }: AddChipProps) {
       type="button"
       aria-label={accessibleName}
       onClick={onAdd}
-      className="button-glass relative inline-flex h-9 max-w-full items-center gap-2 rounded-field border px-4 font-body type-meta leading-none font-semibold whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
+      className="button-glass relative inline-flex h-9 max-w-full items-center gap-2 rounded-field border px-4 type-label-small leading-none whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
     >
       <ActionIcon name="plus" size={14} />
       <span className="min-w-0 truncate py-1">{label}</span>

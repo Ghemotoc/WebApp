@@ -62,7 +62,8 @@ function EditDetailButton({ name, onOpen }: { name: string; onOpen: () => void }
   return (
     <Button
       variant="secondary"
-      className="h-8 self-start px-3 type-meta"
+      size="sm"
+      className="self-start"
       aria-label={t('marketing.details.editNamed', { name })}
       onClick={onOpen}
     >

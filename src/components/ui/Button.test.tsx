@@ -23,6 +23,27 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'New story' })).toHaveClass('button-glass');
   });
 
+  it('a small quiet button leaves the color of its words to the button, never to the gray caption style', () => {
+    render(
+      <>
+        <Button variant="secondary" size="tiny">
+          Pause
+        </Button>
+        <Button variant="secondary" size="sm">
+          Stop
+        </Button>
+        <Button variant="secondary" size="small">
+          Show more
+        </Button>
+      </>,
+    );
+    for (const name of ['Pause', 'Stop', 'Show more']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveClass('button-glass', 'type-label-small');
+      expect(button).not.toHaveClass('type-meta');
+    }
+  });
+
   it('keeps its label, shows a spinner and refuses a second click while it is loading', () => {
     const onClick = vi.fn();
     const { container } = render(

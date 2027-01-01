@@ -97,6 +97,7 @@
  *                    long comments, the story blurb, Help, Legal, question answers)
  *   type-body        Inter 15/24, 400: interface text, short blurbs, comments
  *   type-label       Inter 15/20, 600: buttons, tabs, names
+ *   type-label-small Inter 13/18, 600, with no colour: small buttons, which bring their own
  *   type-meta        Inter 13/18, 400, in the muted text colour: meta lines, captions, times
  *   type-kicker      Inter 12/16, 600, capitals, 0.18em: at most one per page, in the kicker colour
  *   type-reading     Literata 20/34, 400 (17/28 on phones): story text
@@ -255,6 +256,14 @@
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@utility type-label-small {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 600;
   letter-spacing: 0;
 }

@@ -52,6 +52,9 @@
  *      member screen gives the label style only to a real heading, a legend or a form label, the
  *      one name its block has. A plain paragraph or span in that style is refused; the places
  *      that still have one are listed, and the list only shrinks.
+ *  16. A button never takes the gray text style of dates and captions (type-meta), because gray words
+ *      make it look switched off (S1-E18-57; Sasha, DESIGN, 1 Jan 2027): a small button writes
+ *      type-label-small, which leaves the colour to the button.
  * Who runs it: Vitest (`npm test`), in CI on every pull request. Its sister guard is
  * src/test/noDoodles.test.ts.
  */
@@ -619,6 +622,19 @@ describe('the design rules are the defaults', () => {
   it('buttons and fields draw in the page font, never the browser default', () => {
     const base = styleSheets.find(([path]) => path.endsWith('/index.css'))?.[1] ?? '';
     expect(base).toMatch(/button,\s*input,\s*select,\s*textarea\s*\{\s*font: inherit;/);
+  });
+
+  it('a quiet or main button never takes the gray text style of dates and captions', () => {
+    // One class list that has both the button's look and the gray style, in either order.
+    const grayButton =
+      /['"`][^'"`\n]*(button-(glass|main)[^'"`\n]*type-meta|type-meta[^'"`\n]*button-(glass|main))/;
+    // A shared quiet button that is given the gray style from outside.
+    const grayShared =
+      /<Button\s[^>]*?variant="(secondary|primary)"[^>]*?className="[^"]*type-meta/;
+    const offenders = codeFiles()
+      .filter(([, text]) => grayButton.test(text) || grayShared.test(text))
+      .map(([path]) => path);
+    expect(offenders).toEqual([]);
   });
 
   it('no member form or dialog pushes its buttons to the right edge', () => {
