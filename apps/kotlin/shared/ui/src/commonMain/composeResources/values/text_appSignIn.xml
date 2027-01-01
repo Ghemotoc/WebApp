@@ -23,7 +23,7 @@
     <string name="appSignIn__continueWithEmail">Continue with email</string>
     <string name="appSignIn__openEmailApp">Open the email app</string>
     <string name="appSignIn__changeEmail">Change email</string>
-    <string name="appSignIn__confirmHelp">Not there? Check spam. The link works for an hour. Not confirmed in 30 days, the account is deleted.</string>
+    <string name="appSignIn__confirmHelp">Not there? Check spam. The link works for an hour. If the email isn’t confirmed in 30 days, we delete the account.</string>
     <string name="appSignIn__linkHour">The link works for an hour.</string>
     <string name="appSignIn__available">Available</string>
     <string name="appSignIn__discord">Joined with Discord? Log in with a code.</string>

@@ -26,7 +26,7 @@
   "continueWithEmail": "Continuar con el correo",
   "openEmailApp": "Abrir la aplicación de correo",
   "changeEmail": "Cambiar el correo",
-  "confirmHelp": "¿No llegó? Revisa el correo no deseado. El enlace funciona durante una hora. Si no se confirma en 30 días, la cuenta se elimina.",
+  "confirmHelp": "¿No llegó? Revisa el correo no deseado. El enlace funciona durante una hora. Si el correo no se confirma en 30 días, eliminamos la cuenta.",
   "linkHour": "El enlace funciona durante una hora.",
   "available": "Disponible",
   "discord": "¿Te registraste con Discord? Inicia sesión con un código.",

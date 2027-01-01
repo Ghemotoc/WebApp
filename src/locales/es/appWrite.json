@@ -26,7 +26,7 @@
   "off": {
     "staffTitle": "Las cuentas del equipo solo pueden leer",
     "staffBody": "Escribe con una cuenta personal.",
-    "waitlistBody": "Podrás escribir cuando llegue tu turno en la lista de espera. Te avisará un correo.",
+    "waitlistBody": "Te escribiremos un correo cuando haya un lugar.",
     "suspendedTitle": "Cuenta suspendida temporalmente",
     "decision": "Ver la decisión"
   },

@@ -26,7 +26,7 @@
   "off": {
     "staffTitle": "Teamkonten können nur lesen",
     "staffBody": "Schreibe mit einem privaten Konto.",
-    "waitlistBody": "Schreiben kannst du, sobald du auf der Warteliste an der Reihe bist. Dann bekommst du eine E-Mail.",
+    "waitlistBody": "Wir schreiben dir eine E-Mail, sobald ein Platz frei ist.",
     "suspendedTitle": "Konto vorübergehend gesperrt",
     "decision": "Entscheidung ansehen"
   },

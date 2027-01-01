@@ -24,7 +24,7 @@
     <string name="appWrite__emptyText">Ingen tekst ennå</string>
     <string name="appWrite__off__staffTitle">Teamets kontoer kan bare lese</string>
     <string name="appWrite__off__staffBody">Skriv med en privat konto.</string>
-    <string name="appWrite__off__waitlistBody">Du kan skrive når det blir din tur på ventelisten. Da får du en e-post.</string>
+    <string name="appWrite__off__waitlistBody">Vi sender en e-post når det er en ledig plass.</string>
     <string name="appWrite__off__suspendedTitle">Kontoen er midlertidig stengt</string>
     <string name="appWrite__off__decision">Se avgjørelsen</string>
     <string name="appWrite__compare__copy">Kopier teksten</string>

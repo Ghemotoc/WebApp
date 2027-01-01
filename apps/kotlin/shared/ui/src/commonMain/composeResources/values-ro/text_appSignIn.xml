@@ -23,7 +23,7 @@
     <string name="appSignIn__continueWithEmail">Continuă cu emailul</string>
     <string name="appSignIn__openEmailApp">Deschide aplicația de email</string>
     <string name="appSignIn__changeEmail">Schimbă emailul</string>
-    <string name="appSignIn__confirmHelp">Nu e acolo? Uită-te în spam. Linkul merge o oră. Neconfirmat în 30 de zile, contul se șterge.</string>
+    <string name="appSignIn__confirmHelp">Nu e acolo? Uită-te în spam. Linkul merge o oră. Dacă emailul nu e confirmat în 30 de zile, ștergem contul.</string>
     <string name="appSignIn__linkHour">Linkul merge o oră.</string>
     <string name="appSignIn__available">Disponibil</string>
     <string name="appSignIn__discord">Te-ai înscris cu Discord? Conectează-te cu un cod.</string>

@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Nulstil adgangskoden · %1$s</string>
     <string name="auth__forgot__heading">Nulstil adgangskoden</string>
-    <string name="auth__forgot__body">Skriv den e-mail, du blev medlem med, så sender vi et link til en ny adgangskode.</string>
+    <string name="auth__forgot__body">Skriv den e-mail, du brugte, da du blev medlem, så sender vi et link til en ny adgangskode.</string>
     <string name="auth__forgot__email">E-mail</string>
     <string name="auth__forgot__submit">Send linket</string>
     <string name="auth__forgot__submitting">Sender …</string>

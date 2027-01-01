@@ -260,7 +260,7 @@
     <string name="library__tabs__following">Folge ich</string>
     <string name="library__tabs__history">Verlauf</string>
     <string name="library__start__heading">Noch keine Bücherregale</string>
-    <string name="library__start__body">Stell Geschichten in ein Regal.</string>
+    <string name="library__start__body">Erstelle eins und stell dann Geschichten hinein.</string>
     <string name="library__start__findStory">Geschichte finden</string>
     <string name="library__start__makeBookshelf">Bücherregal erstellen</string>
     <string name="library__start__writersToTry">Schreibende zum Kennenlernen</string>

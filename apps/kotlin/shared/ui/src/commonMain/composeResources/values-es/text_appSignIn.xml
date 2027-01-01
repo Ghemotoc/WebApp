@@ -24,7 +24,7 @@
     <string name="appSignIn__continueWithEmail">Continuar con el correo</string>
     <string name="appSignIn__openEmailApp">Abrir la aplicación de correo</string>
     <string name="appSignIn__changeEmail">Cambiar el correo</string>
-    <string name="appSignIn__confirmHelp">¿No llegó? Revisa el correo no deseado. El enlace funciona durante una hora. Si no se confirma en 30 días, la cuenta se elimina.</string>
+    <string name="appSignIn__confirmHelp">¿No llegó? Revisa el correo no deseado. El enlace funciona durante una hora. Si el correo no se confirma en 30 días, eliminamos la cuenta.</string>
     <string name="appSignIn__linkHour">El enlace funciona durante una hora.</string>
     <string name="appSignIn__available">Disponible</string>
     <string name="appSignIn__discord">¿Te registraste con Discord? Inicia sesión con un código.</string>

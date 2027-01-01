@@ -25,7 +25,7 @@
   "continueWithEmail": "Continuă cu emailul",
   "openEmailApp": "Deschide aplicația de email",
   "changeEmail": "Schimbă emailul",
-  "confirmHelp": "Nu e acolo? Uită-te în spam. Linkul merge o oră. Neconfirmat în 30 de zile, contul se șterge.",
+  "confirmHelp": "Nu e acolo? Uită-te în spam. Linkul merge o oră. Dacă emailul nu e confirmat în 30 de zile, ștergem contul.",
   "linkHour": "Linkul merge o oră.",
   "available": "Disponibil",
   "discord": "Te-ai înscris cu Discord? Conectează-te cu un cod.",

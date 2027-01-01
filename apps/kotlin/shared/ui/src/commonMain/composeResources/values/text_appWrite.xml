@@ -24,7 +24,7 @@
     <string name="appWrite__emptyText">No text yet</string>
     <string name="appWrite__off__staffTitle">Staff accounts only read</string>
     <string name="appWrite__off__staffBody">Write with a personal account.</string>
-    <string name="appWrite__off__waitlistBody">Writing opens with the place. An email says when.</string>
+    <string name="appWrite__off__waitlistBody">We’ll email when there’s a place.</string>
     <string name="appWrite__off__suspendedTitle">Account suspended</string>
     <string name="appWrite__off__decision">See the decision</string>
     <string name="appWrite__compare__copy">Copy text</string>

@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Réinitialiser le mot de passe · %1$s</string>
     <string name="auth__forgot__heading">Réinitialiser le mot de passe</string>
-    <string name="auth__forgot__body">Saisis l’adresse e-mail de ton inscription pour recevoir un lien.</string>
+    <string name="auth__forgot__body">Saisis l’adresse e-mail de ton inscription, et nous t’enverrons un lien pour choisir un nouveau mot de passe.</string>
     <string name="auth__forgot__email">E-mail</string>
     <string name="auth__forgot__submit">Envoyer le lien</string>
     <string name="auth__forgot__submitting">Envoi…</string>

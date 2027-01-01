@@ -24,7 +24,7 @@
     <string name="appWrite__emptyText">Niciun text încă</string>
     <string name="appWrite__off__staffTitle">Conturile echipei doar citesc</string>
     <string name="appWrite__off__staffBody">Scrie cu un cont personal.</string>
-    <string name="appWrite__off__waitlistBody">Scrisul se deschide odată cu locul. Un e-mail anunță când.</string>
+    <string name="appWrite__off__waitlistBody">Îți scriem pe email când se eliberează un loc.</string>
     <string name="appWrite__off__suspendedTitle">Cont suspendat</string>
     <string name="appWrite__off__decision">Vezi decizia</string>
     <string name="appWrite__compare__copy">Copiază textul</string>

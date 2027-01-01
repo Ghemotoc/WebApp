@@ -26,7 +26,7 @@
   "off": {
     "staffTitle": "Teamets konton kan bara läsa",
     "staffBody": "Skriv med ett privat konto.",
-    "waitlistBody": "Du kan skriva när det blir din tur på väntelistan. Du får ett mejl då.",
+    "waitlistBody": "Vi mejlar när det finns en plats.",
     "suspendedTitle": "Kontot är tillfälligt avstängt",
     "decision": "Se beslutet"
   },

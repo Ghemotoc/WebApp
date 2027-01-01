@@ -24,7 +24,7 @@
     <string name="appWrite__emptyText">Ainda não há texto</string>
     <string name="appWrite__off__staffTitle">As contas da equipe só podem ler</string>
     <string name="appWrite__off__staffBody">Escreva com uma conta pessoal.</string>
-    <string name="appWrite__off__waitlistBody">Você poderá escrever quando chegar a sua vez na lista de espera. Um e-mail avisa.</string>
+    <string name="appWrite__off__waitlistBody">Mandamos um e-mail quando houver uma vaga.</string>
     <string name="appWrite__off__suspendedTitle">Conta suspensa</string>
     <string name="appWrite__off__decision">Ver a decisão</string>
     <string name="appWrite__compare__copy">Copiar texto</string>

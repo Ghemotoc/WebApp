@@ -26,7 +26,7 @@
   "off": {
     "staffTitle": "Staff accounts only read",
     "staffBody": "Write with a personal account.",
-    "waitlistBody": "Writing opens with the place. An email says when.",
+    "waitlistBody": "We’ll email when there’s a place.",
     "suspendedTitle": "Account suspended",
     "decision": "See the decision"
   },

@@ -26,7 +26,7 @@
   "off": {
     "staffTitle": "Conturile echipei doar citesc",
     "staffBody": "Scrie cu un cont personal.",
-    "waitlistBody": "Scrisul se deschide odată cu locul. Un e-mail anunță când.",
+    "waitlistBody": "Îți scriem pe email când se eliberează un loc.",
     "suspendedTitle": "Cont suspendat",
     "decision": "Vezi decizia"
   },
