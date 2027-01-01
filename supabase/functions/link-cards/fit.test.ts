@@ -3,7 +3,7 @@
  * canvas Version 96, Robert, 12 Dec 2026): widths come from the fonts' own letter widths, a title
  * steps down on one line to 72 px, then takes two balanced lines, then three cut lines; a word with
  * no spaces stays on one line to 56 px; the home headline takes one sentence a line; quotes keep 40
- * letters; the writer line never drops; the kicker and the facts give way in the board's order.
+ * letters; the writer line never drops; the quiet line and the facts give way in the board's order.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -11,8 +11,8 @@ import {
   balancedTwoLines,
   cutQuote,
   fitFacts,
-  fitKickerText,
   fitOtherLine,
+  fitQuietLine,
   fitQuote,
   fitPageTitle,
   fitTitle,
@@ -163,7 +163,7 @@ describe('the writer line (Version 96, rule 4)', () => {
   });
 });
 
-describe('other lines, the kicker and the facts', () => {
+describe('other lines, the quiet line and the facts', () => {
   it('takes at most two lines and ends with "…" when cut', () => {
     const blurb = 'A girl who keeps the last lantern on the coast hears a ship, that is not there at all, every single night of the winter';
     const fitted = fitOtherLine(blurb, 'inter-400', COLUMN);
@@ -173,9 +173,12 @@ describe('other lines, the kicker and the facts', () => {
     for (const line of fitted.lines) expect(textWidth(line, 'inter-400', 36)).toBeLessThanOrEqual(COLUMN);
   });
 
-  it('drops the kicker’s second part first', () => {
-    expect(fitKickerText('Story · Fantasy · Ongoing', 2000)).toBe('Story · Fantasy · Ongoing');
-    expect(fitKickerText('Chapter 12 · The Lantern House', 420)).toBe('Chapter 12');
+  it('keeps the quiet line on one line: whole at 36 px, a little smaller, then cut', () => {
+    expect(fitQuietLine('Fiction · Classic', COLUMN)).toMatchObject({ lines: ['Fiction · Classic'], fontSize: 36 });
+    expect(fitQuietLine('Magical realism and folklore tales', COLUMN).fontSize).toBeLessThan(36);
+    const cut = fitQuietLine('The very long circle of fantasy writers who meet on Thursdays', COLUMN);
+    expect(cut.lines).toHaveLength(1);
+    expect(cut.lines[0]).toMatch(/…$/);
   });
 
   it('drops facts last-first, and drops a lone fact cut under 12 letters', () => {

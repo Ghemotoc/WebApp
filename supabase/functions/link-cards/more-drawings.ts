@@ -1,5 +1,5 @@
 /**
- * The card drawings of NEWLOOK-13b part 2: a chapter (board P02, sky), a public space and a
+ * The card drawings of NEWLOOK-13b part 2: a chapter (in its cover's colors), a public space and a
  * thread in one (P04, green), and the two cards that name nothing, a private space (P04, the box
  * colour) and a class (P04, pink), with each card's alt text (P07: every card has one).
  *
@@ -13,19 +13,21 @@
  */
 import {
   bigCat,
+  bigCatIn,
   cardFoot,
   cardFrame,
+  COVER_WIDTH,
   coverOf,
   FACE_SIZE,
   iconCircle,
-  kickerFits,
+  MAIN_BUTTON,
   withoutEndStop,
   wordsColumn,
   wordsWidthBeside,
 } from './card-parts.ts';
+import { lookBesideCover } from './card-look.ts';
 import {
   cardColours,
-  countPhrase,
   fillIn,
   type CardBrand,
   type CardNode,
@@ -35,13 +37,11 @@ import {
   type SpaceCardDetails,
   type ThreadCardDetails,
 } from './cards.ts';
+import { fitsOneLine, QUIET_STYLE } from './fit.ts';
 import { fittedTop, type TopPart } from './top-fit.ts';
 
 /** The kinds this file draws. */
 export type MoreCardDetails = ChapterCardDetails | SpaceCardDetails | ThreadCardDetails | NoNameCardDetails;
-
-/** The cover's width on a chapter card (board P02, .lp-left .cv at 260 px). */
-const CHAPTER_COVER_WIDTH = 260;
 
 /**
  * The line icons of board P04, on a 24 px grid (the same shapes the site's NavIcon draws).
@@ -76,9 +76,9 @@ export function chapterPlace(details: ChapterCardDetails, cardWords: CardWords):
 }
 
 /**
- * A chapter's card (board P02, sky, canvas Version 48): the story's cover, the chapter's place, its
- * title, the story and writer, then Read chapter beside the minutes. A chapter with no title
- * shows its place as the title.
+ * A chapter's card (Robert, 1 Jan 2027; drawings 119 and 122): the story's cover, the chapter's title,
+ * the story, its writer, the chapter's place and Read chapter, in the same colors as the story's
+ * card. A chapter with no title shows its place as the title.
  *
  * @param details - the chapter's details
  * @param cardWords - the card's words
@@ -86,29 +86,24 @@ export function chapterPlace(details: ChapterCardDetails, cardWords: CardWords):
  * @returns the card
  */
 export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const width = wordsWidthBeside(CHAPTER_COVER_WIDTH);
+  const width = wordsWidthBeside(COVER_WIDTH);
+  const look = lookBesideCover(details);
   const place = chapterPlace(details, cardWords);
   // Version 95 (Robert, 12 Dec 2026): the story's name on one line, then "by @writer" on its own
   // line, never joined with "·".
-  const parts: TopPart[] =
-    details.title === null
-      ? [{ kind: 'title', text: place, colour: cardColours.ink }]
-      : [
-          { kind: 'kicker', text: place },
-          { kind: 'title', text: details.title, colour: cardColours.ink },
-        ];
-  parts.push({ kind: 'meta', text: details.story_title });
-  parts.push({ kind: 'writer', text: fillIn(cardWords.card.by, { writer: details.writer }), name: details.writer });
-  const top = fittedTop(parts, width, true);
-  const { minutes_one: one, minutes_few: few, minutes_other: other } = cardWords.card;
-  const minutes = countPhrase(details.language, { one, few, other }, details.minutes);
-  const foot = cardFoot(cardWords.card.actions.readChapter, minutes, false, width);
+  const parts: TopPart[] = [
+    { kind: 'title', text: details.title ?? place, colour: look.words },
+    { kind: 'line', text: details.story_title, colour: look.words },
+    { kind: 'writer', text: fillIn(cardWords.card.by, { writer: details.writer }), name: details.writer },
+  ];
+  if (details.title !== null) parts.push({ kind: 'quiet', text: place });
+  const foot = cardFoot(cardWords.card.actions.readChapter, '', look.button, width);
   const cover = { title: details.story_title, rating: details.rating, cover: details.cover, classicAuthor: null };
   return cardFrame(
-    cardColours.sky,
-    cardColours.ink,
-    [coverOf(cover, CHAPTER_COVER_WIDTH), wordsColumn(top, foot, CHAPTER_COVER_WIDTH)],
-    bigCat(brand, false),
+    look.background,
+    look.words,
+    [coverOf(cover, COVER_WIDTH), wordsColumn(fittedTop(parts, width, true), foot, COVER_WIDTH)],
+    bigCatIn(brand, look.cat),
   );
 }
 
@@ -154,13 +149,13 @@ export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand
   ];
   const top = fittedTop(parts, width, true);
   // Step 2: the button alone (V97: no facts beside Open space).
-  const foot = cardFoot(cardWords.card.actions.openSpace, '', false, width);
+  const foot = cardFoot(cardWords.card.actions.openSpace, '', MAIN_BUTTON, width);
   return circleCard({ background: cardColours.green, icon: icons.people, top, foot }, brand);
 }
 
 /**
- * A thread's card (board P04, green, Version 48): "Thread · <space>" on one line, the thread's
- * title and Join the talk. Never a post's words or who wrote it.
+ * A thread's card (board P04, green, Version 48): the thread's title, "Thread · <space>" under it
+ * and Join the talk. Never a post's words or who wrote it.
  *
  * @param details - the thread's details
  * @param cardWords - the card's words
@@ -172,10 +167,10 @@ export function threadCard(details: ThreadCardDetails, cardWords: CardWords, bra
   // "Thread · <space>" when it fits on one line; otherwise the space's name alone, so a long name
   // isn't cut after its first word (Mac job BT: "DISCUȚIE · FANTASY…").
   const threadIn = fillIn(cardWords.card.threadIn, { space: details.space_name });
-  const kickerText = kickerFits(threadIn, width) ? threadIn : details.space_name;
+  const spaceLine = fitsOneLine(threadIn, QUIET_STYLE, width) ? threadIn : details.space_name;
   const parts: TopPart[] = [
-    { kind: 'kicker', text: kickerText },
     { kind: 'title', text: details.title, colour: cardColours.ink, start: 'sentence' },
+    { kind: 'quiet', text: spaceLine },
   ];
   const top = fittedTop(parts, width, true);
   const foot = cardFoot(cardWords.card.actions.joinTalk, '');

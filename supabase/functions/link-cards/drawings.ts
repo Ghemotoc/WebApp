@@ -1,6 +1,6 @@
 /**
- * The card drawings of NEWLOOK-13b part 1: a story (board P02, lilac), a classic (P03, deep plum)
- * and a writer (P03, sky), each card's alt text (P07: every card has one), and the one place that
+ * The card drawings of NEWLOOK-13b part 1: a story and a classic in their cover's colors (Robert,
+ * 1 Jan 2027, card-look.ts) and a writer (P03, sky), each card's alt text (P07: every card has one), and the one place that
  * picks the drawing for any card (the chapter, space, thread and no-name cards of part 2 are in
  * more-drawings.ts, the website's cards of part 3 in website-drawings.ts).
  *
@@ -10,18 +10,20 @@
 import {
   backgroundQuoteMark,
   bigCat,
+  bigCatIn,
   cardFoot,
   cardFrame,
   COVER_WIDTH,
   coverOf,
   FACE_SIZE,
-  kickerFits,
+  MAIN_BUTTON,
   READING_FONT,
   storyCover,
   withoutEndStop,
   wordsColumn,
   wordsWidthBeside,
 } from './card-parts.ts';
+import { lookBesideCover, lookWithoutCover } from './card-look.ts';
 import {
   box,
   cardColours,
@@ -37,70 +39,69 @@ import {
   type StoryCardDetails,
   type WriterCardDetails,
 } from './cards.ts';
+import { fitsOneLine, QUIET_STYLE, writerFitsOneLine } from './fit.ts';
 import { moreCardAltText, moreCardTree } from './more-drawings.ts';
 import { openingLine } from './opening-line.ts';
 import { fittedTop, type TopPart } from './top-fit.ts';
 import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
 
 /**
- * The kicker of a story's card (board P02, Version 48): its genre (or category), then
- * "For mature readers" on an Adult story, or the story's state otherwise ("Mystery · Ongoing").
- * A historical document says only "Historical text" and "Adult" (HISTDOC-1, board B25).
+ * The quiet line of a story or a classic: its genre (or category), then "Ongoing", "Completed" or
+ * "Classic" ("Mystery · Ongoing"). An Adult work says "For mature readers" instead of its state, and
+ * a historical document says only "Historical text" and "Adult" (HISTDOC-1, board B25).
  *
- * @param details - the story's details
+ * @param details - the work's details
  * @param cardWords - the card's words
- * @param columnWidth - the room beside the cover
- * @returns the kicker's words
+ * @param columnWidth - the room the words have
+ * @returns the line, marked when its words may never be lost
  */
-function storyKicker(details: StoryCardDetails, cardWords: CardWords, columnWidth: number): string {
-  // HISTDOC-1 (board B25): a historical document names what it is, never its genre or state.
-  if (details.historical_document === true) return historicalKicker(cardWords, columnWidth).kicker;
-  return genreAndStateKicker(details, cardWords, columnWidth);
-}
-
-/**
- * The kicker of every story that is not a historical document: genre (or category), then the
- * state, or "For mature readers" on an Adult story (board P02, Version 48).
- *
- * @param details - the story's details
- * @param cardWords - the card's words
- * @param columnWidth - the room beside the cover
- * @returns the kicker's words
- */
-function genreAndStateKicker(details: StoryCardDetails, cardWords: CardWords, columnWidth: number): string {
-  const category = details.category_slug === null ? null : (cardWords.card.categories[details.category_slug] ?? null);
+function quietLine(details: StoryCardDetails, cardWords: CardWords, columnWidth: number): TopPart {
+  const { card } = cardWords;
+  // Step 1: a historical document names what it is, never its genre or state.
+  if (details.historical_document === true) {
+    return { kind: 'quiet', text: `${card.historicalDocument} · ${card.adult}`, mustStay: true };
+  }
+  // Step 2: the genre, else the category.
+  const category = details.category_slug === null ? null : (card.categories[details.category_slug] ?? null);
   const kind = details.genre !== null && details.genre !== '' ? details.genre : category;
+  // Step 3: too long for one line, an Adult work keeps "For mature readers", any other its genre.
   const isAdult = details.rating === '18_plus';
-  const state = isAdult ? cardWords.card.forMatureReaders : cardWords.card[details.completion];
-  const both = [kind, state].filter((part): part is string => part !== null && part !== '').join(' · ');
-  if (kickerFits(both, columnWidth)) return both;
-  // Too long for one line (Mac job BT: "FAMILY · FOR MATURE / READERS" wrapped): an Adult story
-  // keeps "For mature readers", which must never be lost; any other keeps its genre.
-  if (isAdult || kind === null || kind === '') return state;
-  return kind;
+  const state = stateWords(details, cardWords);
+  return { kind: 'quiet', text: joinedOrShorter(kind, state, isAdult, columnWidth), mustStay: isAdult };
 }
 
 /**
- * A historical document's kicker (HISTDOC-1, board B25): "Historical text · Adult" when the
- * line holds it all; otherwise "Historical text", and "Adult" moves to the foot so it is never
- * lost. ("Historical document" in capitals is wider than the 522 px kicker line, so the card says
- * "Historical text"; the reader's gate keeps the board's words.)
+ * What follows the genre on the quiet line.
  *
+ * @param details - the work's details
  * @param cardWords - the card's words
- * @param columnWidth - the room beside the cover
- * @returns the kicker and whether "Adult" goes in the foot instead
+ * @returns "For mature readers", "Classic", "Ongoing" or "Completed"
  */
-function historicalKicker(cardWords: CardWords, columnWidth: number): { kicker: string; adultInFoot: boolean } {
-  const both = `${cardWords.card.historicalDocument} · ${cardWords.card.adult}`;
-  if (kickerFits(both, columnWidth)) return { kicker: both, adultInFoot: false };
-  return { kicker: cardWords.card.historicalDocument, adultInFoot: true };
+function stateWords(details: StoryCardDetails, cardWords: CardWords): string {
+  if (details.rating === '18_plus') return cardWords.card.forMatureReaders;
+  return details.kind === 'classic' ? cardWords.card.classic : cardWords.card[details.completion];
 }
 
 /**
- * A story's card (board P02, canvas Version 48): genre and state, the title, "by" the writer, then
- * Start reading with the chapters beside it. The blurb goes in the page's description instead,
- * where it reads at any size. An Adult story's card says "For mature readers" and gives its state
- * in the foot.
+ * "Genre · state" when it fits on one line, else the one of the two that matters more.
+ *
+ * @param kind - the genre or category, or null
+ * @param state - the state
+ * @param stateMustStay - true when the state may never be lost
+ * @param columnWidth - the room
+ * @returns the words
+ */
+function joinedOrShorter(kind: string | null, state: string, stateMustStay: boolean, columnWidth: number): string {
+  if (kind === null || kind === '') return state;
+  const both = `${kind} · ${state}`;
+  if (fitsOneLine(both, QUIET_STYLE, columnWidth)) return both;
+  return stateMustStay ? state : kind;
+}
+
+/**
+ * A story's card (Robert, 1 Jan 2027; drawing 128): its cover, the title, "by" the writer, the quiet
+ * line and Start reading. The card takes the colors that go with its cover (card-look.ts).
+ * The blurb goes in the page's description instead, where it reads at any size.
  *
  * @param details - the story's details
  * @param cardWords - the card's words
@@ -109,39 +110,27 @@ function historicalKicker(cardWords: CardWords, columnWidth: number): { kicker: 
  */
 export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(COVER_WIDTH);
+  const look = lookBesideCover(details);
   // Version 94-96: "by @username" (or the pen name) on its own line, which never drops.
   const parts: TopPart[] = [
-    { kind: 'kicker', text: storyKicker(details, cardWords, width) },
-    { kind: 'title', text: details.title, colour: cardColours.ink },
+    { kind: 'title', text: details.title, colour: look.words },
     { kind: 'writer', text: fillIn(cardWords.card.by, { writer: details.writer }), name: details.writer },
+    quietLine(details, cardWords, width),
   ];
-  const top = fittedTop(parts, width, true);
-  const isAdult = details.rating === '18_plus';
-  // No "0 chapters" on a story whose chapters were all taken down again.
-  const footFacts = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
-  // HISTDOC-1: "Adult" leads the foot when the kicker had no room for it.
-  if (details.historical_document === true && historicalKicker(cardWords, width).adultInFoot) {
-    footFacts.unshift(cardWords.card.adult);
-  } else if (isAdult) {
-    footFacts.push(cardWords.card[details.completion]);
-  }
-  const foot = cardFoot(cardWords.card.actions.startReading, footFacts.join(' · '), false, width);
-  // P02: an Adult story's card sits on the Isabelline box colour, the others on lilac.
-  const background = isAdult ? cardColours.box : cardColours.lilac;
+  const foot = cardFoot(cardWords.card.actions.startReading, '', look.button, width);
   return cardFrame(
-    background,
-    cardColours.ink,
-    [coverOf(storyCover(details), COVER_WIDTH), wordsColumn(top, foot, COVER_WIDTH)],
-    bigCat(brand, false),
+    look.background,
+    look.words,
+    [coverOf(storyCover(details), COVER_WIDTH), wordsColumn(fittedTop(parts, width, true), foot, COVER_WIDTH)],
+    bigCatIn(brand, look.cat),
   );
 }
 
 /**
- * A classic's card (board P03, canvas Version 49, Robert, 11 Dec 2026): no cover; on deep plum,
- * the pink quote mark and the work's opening line big in white, then its title, then "by Author"
- * on its own line (Version 98, Robert, 12 Dec 2026, as with "by @writer"; the author is never
- * cut), then Read free; the cream cat in the corner. A classic whose first chapter has no prose to
- * quote shows its title big in the quote's place, then "by Author".
+ * A classic's card (Robert, 1 Jan 2027; drawing 117): no cover, so the card takes the cover's color,
+ * and the button and the cat its second one. The work's opening line stands big, then "Title by
+ * Author", the quiet line and Read free. A classic whose first chapter has no prose to quote shows
+ * its title big in the quote's place, then "by Author".
  *
  * @param details - the classic's details
  * @param cardWords - the card's words
@@ -150,25 +139,40 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
  */
 export function classicCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(0);
+  const look = lookWithoutCover(details);
   const opening = openingLine(details.opening);
-  const byAuthor: TopPart = { kind: 'source', text: fillIn(cardWords.card.by, { writer: details.writer }), whole: true };
+  const byAuthor = fillIn(cardWords.card.by, { writer: details.writer });
   const parts: TopPart[] =
     opening === null
       ? [
-          { kind: 'kicker', text: cardWords.card.classic },
-          { kind: 'title', text: details.title, colour: cardColours.white },
-          byAuthor,
+          { kind: 'title', text: details.title, colour: look.words },
+          { kind: 'writer', text: byAuthor, name: details.writer },
         ]
-      : [
-          { kind: 'quote', text: opening, colour: cardColours.white },
-          { kind: 'source', text: details.title },
-          byAuthor,
-        ];
-  const foot = cardFoot(cardWords.card.actions.readFree, '', false, width);
+      : [{ kind: 'quote', text: opening, colour: look.words }, ...quoteSource(details.title, byAuthor, width)];
+  parts.push(quietLine(details, cardWords, width));
+  const foot = cardFoot(cardWords.card.actions.readFree, '', look.button, width);
   const column = wordsColumn(fittedTop(parts, width, true), foot, 0);
   // Version 96: the quotation mark sits large and faint behind the quote.
-  const children = opening === null ? [column] : [backgroundQuoteMark(), column];
-  return cardFrame(cardColours.ink, cardColours.white, children, bigCat(brand, true));
+  const children = opening === null ? [column] : [backgroundQuoteMark(look.words), column];
+  return cardFrame(look.background, look.words, children, bigCatIn(brand, look.cat));
+}
+
+/**
+ * Where a quote is from: "Moby-Dick by Herman Melville" on one line, or the title and "by Author" on
+ * two when that is too long (Version 98: the author is never cut).
+ *
+ * @param title - the work's title
+ * @param byAuthor - "by Herman Melville", in the card's language
+ * @param width - the room
+ * @returns one or two parts
+ */
+function quoteSource(title: string, byAuthor: string, width: number): TopPart[] {
+  const oneLine = `${title} ${byAuthor}`;
+  if (writerFitsOneLine(oneLine, width)) return [{ kind: 'writer', text: oneLine, name: oneLine }];
+  return [
+    { kind: 'source', text: title },
+    { kind: 'source', text: byAuthor, whole: true },
+  ];
 }
 
 /**
@@ -191,7 +195,7 @@ export function writerCard(details: WriterCardDetails, cardWords: CardWords, bra
   const counts: string[] = [];
   if (details.story_count > 0) counts.push(storiesPhrase(details, cardWords));
   if (details.chapter_count > 0) counts.push(chaptersPhrase(details, cardWords));
-  const foot = cardFoot(cardWords.card.actions.seeStories, counts.join(' · '), false, width);
+  const foot = cardFoot(cardWords.card.actions.seeStories, counts.join(' · '), MAIN_BUTTON, width);
   return cardFrame(
     cardColours.sky,
     cardColours.ink,

@@ -18,7 +18,7 @@
  * - The writer line ("by @username") is 42, 36 or 30 px on its own line; a pen name then wraps to
  *   two lines, a username is cut with "…". It never drops.
  * - Other lines are 42 or 36 px on one line, then two lines at 36, cut with "…".
- * - The kicker's second part drops first; the facts beside the button drop last-first.
+ * - The quiet line under the writer stays on one line; the facts beside the button drop last-first.
  * Who calls it: card-parts.ts and top-fit.ts. What it calls: FONT_WIDTHS in font-widths.ts.
  */
 import { FONT_WIDTHS } from './font-widths.ts';
@@ -512,6 +512,17 @@ export function fitWriter(text: string, name: string, width: number): FittedLine
   return { lines, fontSize: WRITER_SMALLEST, lineHeight: WRITER_WRAP_HEIGHT };
 }
 
+/**
+ * Whether a writer line fits on one line at a size the writer line takes.
+ *
+ * @param text - the whole line
+ * @param width - the room in pixels
+ * @returns true when it needs no second line
+ */
+export function writerFitsOneLine(text: string, width: number): boolean {
+  return WRITER_SIZES.some((fontSize) => fitsOneLine(text.trim(), { font: 'inter-600', fontSize }, width));
+}
+
 /** The other lines' sizes (Version 96, rule 5): 42 or 36 px on one line (1.3), then two lines at 36/46. */
 const OTHER_LINE_SIZES = [42, 36];
 const OTHER_LINE_LEADING = 1.3;
@@ -539,26 +550,28 @@ export function fitOtherLine(text: string, font: CardFont, width: number, maxLin
   return { lines, fontSize: OTHER_LINE_SMALLEST, lineHeight: OTHER_LINE_WRAP_HEIGHT };
 }
 
-/** The kicker: Inter 600 capitals at 36/42 with 0.16 em spacing (board .lp-k, Version 88). */
-export const KICKER_FIT_STYLE: TextStyle = { font: 'inter-600', fontSize: 36, letterSpacing: 0.16 * 36 };
+/** The quiet line: Inter 400 at 36/44, in the card's own words color (Sasha, 1 Jan 2027). */
+export const QUIET_STYLE: TextStyle = { font: 'inter-400', fontSize: 36 };
+export const QUIET_LINE_HEIGHT = 44;
+/** The smallest the quiet line gets before it is cut. */
+const QUIET_SMALLEST = 28;
 
 /**
- * The kicker's words for one line (Version 96, rule 2): whole when they fit; else its second part
- * ("· Ongoing") drops; still too long, cut with "…". Measured in capitals, as drawn.
+ * The quiet line on one line ("Fiction · Classic"): at 36 px, smaller when it is a little too long,
+ * and cut with "…" only when it is too long at 28 px. Words that may never be lost ("For mature
+ * readers") are short in every language, and card-look.test.ts keeps them so.
  *
- * @param text - the kicker's words
+ * @param text - the words
  * @param width - the room in pixels
- * @returns the words to draw
+ * @returns the size and the line
  */
-export function fitKickerText(text: string, width: number): string {
-  const fits = (words: string) => fitsOneLine(words.toLocaleUpperCase(), KICKER_FIT_STYLE, width);
-  if (fits(text)) return text;
-  const firstPart = text.split(' · ')[0] ?? text;
-  if (fits(firstPart)) return firstPart;
-  // Measured in capitals, as drawn; the words keep their own case for the text-transform.
-  const cut = cutWithEllipsis(firstPart.toLocaleUpperCase(), KICKER_FIT_STYLE, width);
-  const keptLetters = [...cut].length - 1;
-  return `${[...firstPart].slice(0, keptLetters).join('').trimEnd()}…`;
+export function fitQuietLine(text: string, width: number): FittedLines {
+  const line = text.trim().replace(/\s+/gu, ' ');
+  let fontSize = QUIET_STYLE.fontSize;
+  while (fontSize > QUIET_SMALLEST && !fitsOneLine(line, { ...QUIET_STYLE, fontSize }, width)) fontSize -= 2;
+  const style = { ...QUIET_STYLE, fontSize };
+  const fitted = fitsOneLine(line, style, width) ? line : cutWithEllipsis(line, style, width);
+  return { lines: [fitted], fontSize, lineHeight: QUIET_LINE_HEIGHT };
 }
 
 /** A fact cut shorter than 12 letters says too little to keep (Version 96, rule 8). */
