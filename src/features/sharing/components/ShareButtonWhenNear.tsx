@@ -31,8 +31,8 @@ const fetchMargin = '800px';
 export function ShareButtonWhenNear({ chapter }: { chapter: SharedChapter }) {
   const marker = useRef<HTMLSpanElement>(null);
   const isNear = useIsNear(marker, fetchMargin);
-  // The tiny button's size (24 px tall, NEWLOOK-5b), so the meta line doesn't jump.
-  const place = <span aria-hidden="true" className="inline-block h-6 w-20" />;
+  // The button's height (44 px, S1-E4-17), so the row doesn't jump.
+  const place = <span aria-hidden="true" className="inline-block h-11 w-24" />;
   return (
     <span ref={marker} className="inline-flex">
       {isNear ? (

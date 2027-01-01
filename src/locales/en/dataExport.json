@@ -226,6 +226,7 @@
       "age_check_attempts": "Each age check: result and date, never a photo.",
       "appeals": "Appeals against moderation decisions.",
       "blocks": "The accounts you blocked.",
+      "case_messages": "Messages from the team. Deleted after 90 days.",
       "certificates": "Writing certificates.",
       "class_chapter_opens": "Classmates’ chapters opened in a class with points, so points follow reading.",
       "class_point_gifts": "Class points given to classmates’ chapters, with notes.",

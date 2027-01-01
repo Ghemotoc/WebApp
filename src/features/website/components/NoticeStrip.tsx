@@ -21,11 +21,12 @@ import { Link, useLocation } from 'react-router';
 import { CrossIcon } from '@/components/icons/CrossIcon';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { pathWithoutPlace } from '@/lib/websitePlace';
-import { noticeContentSchema, type NoticeContent, type NoticeType } from '@/schemas/websiteContent';
+import type { NoticeContent, NoticeType } from '@/schemas/websiteContent';
 
 import { useWebsiteContent, type ParsedEntry } from '../hooks/useWebsiteContent';
 import { withBrand } from '../lib/brandText';
 import { isNoticeClosed, rememberNoticeClosed } from '../lib/closedNotices';
+import { noticeCheck } from '../lib/readNotice';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** The pill colours per type: plum for news, gold for contests, blush for important. */
@@ -65,7 +66,7 @@ function noticeForPage(
 export function NoticeStrip() {
   const { t } = useTranslation();
   const location = useLocation();
-  const { entries } = useWebsiteContent('notice', noticeContentSchema);
+  const { entries } = useWebsiteContent('notice', noticeCheck);
   const { userId, isKnown } = useSession();
   const [closedNow, setClosedNow] = useState<string | null>(null);
   const notice = noticeForPage(

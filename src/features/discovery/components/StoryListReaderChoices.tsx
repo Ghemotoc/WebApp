@@ -21,7 +21,7 @@ import { Chip } from '@/components/ui/Chip';
 import { FactTip } from '@/components/ui/FactTip';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Select } from '@/components/ui/Select';
-import { isForEveryone, ratingChoices, storyRatingReasons } from '@/schemas/story';
+import { isForEveryone, ratingChoices, storyRatingReasons } from '@/schemas/storyRatings';
 
 import { storyLengths, type ListRequest, type StoryLength } from '../api/storyLists';
 import { toggledLabels } from '../lib/leftOutLabels';

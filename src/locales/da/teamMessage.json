@@ -1,0 +1,21 @@
+{
+  "heading": "Besked fra teamet",
+  "sent": "Sendt {{date}}",
+  "kept": "Vi sletter beskeden efter 90 dage. Du kan slette den før.",
+  "delete": "Slet beskeden",
+  "question": "Slet beskeden? Du kan ikke få den tilbage.",
+  "confirm": "Slet",
+  "keep": "Behold den",
+  "deleteFailed": "Beskeden kunne ikke slettes. Prøv igen.",
+  "loadFailed": "Beskeden kunne ikke hentes. Genindlæs siden for at prøve igen.",
+  "gone": "Beskeden er her ikke længere.",
+  "ready": {
+    "worried": "Vi har læst det, du skrev, og vi er bekymrede for dig.",
+    "nothingWrong": "Du har ikke gjort noget forkert.",
+    "emergency": "Hvis du kan komme til at skade dig selv i dag, så ring {{emergencyNumber}} nu.",
+    "emergencyUnknown": "Hvis du kan komme til at skade dig selv i dag, så ring til alarmnummeret, hvor du er.",
+    "helpline": "Hvis du vil tale med nogen, så ring til {{helplineName}}: {{helplineNumber}}.",
+    "directory": "Her kan du finde nogen at tale med: {{directoryLink}}.",
+    "trustedAdult": "Hvis der er en voksen, du stoler på, så vis dem denne besked."
+  }
+}

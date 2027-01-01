@@ -32,6 +32,7 @@ import { groupPlans, type PlanGroup } from '../lib/planGroups';
 import { storiesInPlanOrder } from '../lib/storiesInPlanOrder';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { AtlasLearnLink } from './AtlasLearnLink';
 import { MakeSeriesDialog } from './MakeSeriesDialog';
 import { PlanShelf, type PlanShelfItem } from './PlanShelf';
 
@@ -49,7 +50,7 @@ function NewStoryLink() {
   );
 }
 
-/** The trail, the title, the lead, the buttons and the series note (board E20's `.ptop`). */
+/** The trail, the title, the lead, the link to the Help page (S1-E21-04), the buttons and the series note (board E20's `.ptop`). */
 function HomeHeader() {
   const { t } = useAtlasTranslation();
   const [isMakingSeries, setIsMakingSeries] = useState(false);
@@ -62,6 +63,7 @@ function HomeHeader() {
       />
       <h1 className="m-0 type-title lg:type-display text-ink-heading">{t('home.heading')}</h1>
       <p className="m-0 type-lead text-ink">{t('home.lead')}</p>
+      <AtlasLearnLink page="help" />
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <NewStoryLink />
         {/* PREMIUM-2a, board E39. The quiet style: New story stays the one main button. */}

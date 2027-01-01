@@ -50,6 +50,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'firstReaders',
   'firstReading',
   'footerPages',
+  // The contents bar of a writing guide, on the website's guide page only (S1-E11-123).
+  'guidePage',
   'landingPages',
   'llms',
   // The pages with names for characters (S1-E3-28).
@@ -62,6 +64,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'promptLinks',
   'searchPages',
   'seo',
+  // The panel of a message from the team, on the website first (S1-E10-41); the apps show its row.
+  'teamMessage',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
   'translationCredit',
 ];

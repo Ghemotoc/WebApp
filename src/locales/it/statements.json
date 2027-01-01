@@ -103,6 +103,7 @@
       "acted": "Siamo intervenuti.",
       "no_action": "Controllato: non viola nessuna regola o legge, quindi resta visibile."
     },
+    "appeal": "Non sei d’accordo? <contact>Scrivi ai moderatori</contact> entro sei mesi e indica {{reference}}.",
     "unknownItem": "Un contenuto che hai segnalato",
     "reasons": {
       "illegal_content": "Contenuto illegale",

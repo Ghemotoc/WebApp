@@ -579,7 +579,7 @@
     "publicNow": "Im Moment können alle sie lesen, im Rahmen der Altersfreigabe.",
     "pick": "Klasse",
     "share": "Nur mit dieser Klasse teilen",
-    "sharedWith": "Jetzt kann nur {{name}} sie lesen.",
+    "sharedWith": "Jetzt können nur {{name}} und unser Moderationsteam sie lesen.",
     "sharedWithDeleted": "Die Klasse wurde gelöscht, deshalb können andere Mitglieder die Geschichte nicht lesen.",
     "makePublic": "Öffentlich machen",
     "saved": "Gespeichert.",

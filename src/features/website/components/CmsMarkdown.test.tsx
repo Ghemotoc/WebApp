@@ -19,7 +19,7 @@ describe('CmsMarkdown quoted passages', () => {
   it('a quoted scene in a guide is set in, in the story font, with 20 px between paragraphs', () => {
     const quote = drawQuote('Before.\n\n> "Is it far?"\n>\n> "No."\n\nAfter.', true);
 
-    expect(quote).toHaveClass('pl-6', 'font-story', 'text-story-ink', 'gap-5');
+    expect(quote).toHaveClass('ps-6', 'font-story', 'text-story-ink', 'gap-5');
     expect(quote.querySelectorAll('p')).toHaveLength(2);
     expect(quote).not.toHaveTextContent('Before.');
   });
@@ -45,5 +45,17 @@ describe('CmsMarkdown quoted passages', () => {
 
     expect(quote.querySelector('strong')).toHaveTextContent('Ines');
     expect(quote.querySelectorAll('li')).toHaveLength(2);
+  });
+
+  it.each([
+    [
+      '12 px apart when each item opens in bold',
+      '- **Want.** A seat.\n- **Fear.** The sea.',
+      'gap-3',
+    ],
+    ['8 px apart otherwise', '- **Want.** A seat.\n- The sea.', 'gap-2'],
+  ])('a guide’s list items stand %s (S1-E11-123)', (_name, markdown, gapClass) => {
+    render(<CmsMarkdown markdown={markdown} language="en" isArticle />);
+    expect(screen.getByRole('list')).toHaveClass(gapClass);
   });
 });

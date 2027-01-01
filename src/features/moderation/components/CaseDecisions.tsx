@@ -2,6 +2,8 @@
  * CaseDecisions: "Decisions", what staff decided on a case and the note each wrote (story
  * S1-E10-03a; board 8.3's case log).
  *
+ * On a safeguarding case it also says that a message went to the person, never its words (S1-E10-41).
+ *
  * Who shows it: CasePage. One decision closes a case today; appeals (S1-E10-07) will add more.
  */
 import { useTranslation } from 'react-i18next';
@@ -45,6 +47,7 @@ export function CaseDecisions({ actions }: { actions: CaseAction[] }) {
               })}
             </p>
             <p className="m-0 text-ink-muted">{action.note}</p>
+            {action.hasSentMessage && <p className="m-0 text-ink-muted">{t('case.messageSent')}</p>}
           </li>
         ))}
       </ul>

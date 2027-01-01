@@ -17,7 +17,7 @@
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Karaktärer, platser, samband och ordning, bredvid varje berättelse. Privat tills en del delas med läsarna.",
+    "lead": "Karaktärer, platser, samband och ordning, bredvid varje berättelse. Andra medlemmar ser dem inte förrän en del delas med läsarna.",
     "privateNote": "Andra medlemmar kan inte se en plan, om du inte väljer att visa delar av den.",
     "loadFailed": "Det gick inte att ladda planerna. Försök igen.",
     "wordsOnly_one": "{{formatted}} ord",
@@ -55,7 +55,7 @@
   "signedOut": "Logga in för att planera berättelser.",
   "notFound": "Berättelsen finns inte på det här kontot. Den kan vara raderad.",
   "loadFailed": "Det gick inte att ladda planen. Försök igen.",
-  "privateNote": "Privat tills en del delas med läsarna.",
+  "privateNote": "Andra medlemmar ser den inte förrän en del delas med läsarna.",
   "save": {
     "saving": "Sparar …",
     "saved": "Sparat",
@@ -64,7 +64,7 @@
   },
   "details": {
     "heading": "Om berättelsen",
-    "sharedHint": "Titel, genre och åldersgräns ändras också på berättelsens sida. Resten är privat.",
+    "sharedHint": "Titel, genre och åldersgräns ändras också på berättelsens sida. Andra medlemmar ser inte resten.",
     "title": "Titel",
     "titleRequired": "Ge berättelsen en titel.",
     "genre": "Kategori",
@@ -987,7 +987,7 @@
   "readers": {
     "documentTitle": "Vad läsarna ser i {{title}}: Story Atlas",
     "heading": "Vad läsarna ser",
-    "intro": "Planen är privat tills du slår på en del. Du kan hålla en enskild karaktär, relation eller post privat med Håll privat på dess sida.",
+    "intro": "Andra medlemmar ser inte planen förrän du slår på en del. Du kan dölja en enskild karaktär, relation eller post med Håll privat på dess sida.",
     "notPublished": "Inte publicerad än, så läsarna ser inget av det här.",
     "previewLink": "Förhandsvisa som läsare",
     "areas": {
@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} delar visas på bokens sida. Ändra dem under Läsare.",
       "some_other": "{{count}} delar visas på bokens sida. Ändra dem under Läsare."
     }
+  },
+  "learn": {
+    "help": "Så fungerar Story Atlas",
+    "characterGuide": "Så bygger du en karaktär"
   }
 }

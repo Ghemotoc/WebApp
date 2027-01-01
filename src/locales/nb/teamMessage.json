@@ -1,0 +1,21 @@
+{
+  "heading": "Melding fra teamet",
+  "sent": "Sendt {{date}}",
+  "kept": "Vi sletter meldingen etter 90 dager. Du kan slette den før.",
+  "delete": "Slett meldingen",
+  "question": "Slette meldingen? Du kan ikke få den tilbake.",
+  "confirm": "Slett",
+  "keep": "Behold den",
+  "deleteFailed": "Meldingen kunne ikke slettes. Prøv igjen.",
+  "loadFailed": "Meldingen kunne ikke lastes inn. Last inn siden på nytt for å prøve igjen.",
+  "gone": "Meldingen er ikke her lenger.",
+  "ready": {
+    "worried": "Vi har lest det du skrev, og vi er bekymret for deg.",
+    "nothingWrong": "Du har ikke gjort noe galt.",
+    "emergency": "Hvis du kan komme til å skade deg selv i dag, ring {{emergencyNumber}} nå.",
+    "emergencyUnknown": "Hvis du kan komme til å skade deg selv i dag, ring nødnummeret der du er.",
+    "helpline": "Hvis du vil snakke med noen, ring {{helplineName}}: {{helplineNumber}}.",
+    "directory": "Her finner du noen å snakke med: {{directoryLink}}.",
+    "trustedAdult": "Hvis det finnes en voksen du stoler på, vis dem denne meldingen."
+  }
+}

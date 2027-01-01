@@ -15,7 +15,7 @@
     <string name="atlas__empty__description">Atlasul poveștii ține planul fiecărei povești lângă capitole: ideea, lungimea dorită și progresul. Cititorii nu văd nimic de aici până nu le arăți o parte.</string>
     <string name="atlas__empty__action">Poveste nouă</string>
     <string name="atlas__home__heading">Atlasul poveștii</string>
-    <string name="atlas__home__lead">Personaje, locuri, legături și ordine, lângă fiecare poveste. Private până arăți o parte cititorilor.</string>
+    <string name="atlas__home__lead">Personaje, locuri, legături și ordine, lângă fiecare poveste. Ceilalți membri nu le văd până arăți o parte cititorilor.</string>
     <string name="atlas__home__privateNote">Ceilalți membri nu văd planul, dacă nu arăți anumite părți.</string>
     <string name="atlas__home__loadFailed">Planurile nu s-au încărcat. Încearcă din nou.</string>
     <!-- %1 = when -->
@@ -72,13 +72,13 @@
     <string name="atlas__signedOut">Intră în cont ca să plănuiești povești.</string>
     <string name="atlas__notFound">Povestea nu e în cont. Poate a fost ștearsă.</string>
     <string name="atlas__loadFailed">Planul nu s-a încărcat. Încearcă din nou.</string>
-    <string name="atlas__privateNote">Privat până arăți o parte cititorilor.</string>
+    <string name="atlas__privateNote">Ceilalți membri nu îl văd până arăți o parte cititorilor.</string>
     <string name="atlas__save__saving">Se salvează…</string>
     <string name="atlas__save__saved">Salvat</string>
     <string name="atlas__save__failed">Nesalvat. Textul e tot aici; reîncercăm la următoarea schimbare.</string>
     <string name="atlas__save__refused">Nesalvat. Scoate etichetele HTML, de exemplu &lt;b&gt;, și linkurile care nu încep cu https://.</string>
     <string name="atlas__details__heading">Detaliile poveștii</string>
-    <string name="atlas__details__sharedHint">Titlul, genul și clasificarea se schimbă și pe pagina poveștii. Restul rămâne privat.</string>
+    <string name="atlas__details__sharedHint">Titlul, genul și clasificarea se schimbă și pe pagina poveștii. Ceilalți membri nu văd restul.</string>
     <string name="atlas__details__title">Titlu</string>
     <string name="atlas__details__titleRequired">Dă-i poveștii un titlu.</string>
     <string name="atlas__details__genre">Categorie</string>
@@ -1006,7 +1006,7 @@
     <!-- %1 = title -->
     <string name="atlas__readers__documentTitle">Ce văd cititorii în %1$s: Story Atlas</string>
     <string name="atlas__readers__heading">Ce văd cititorii</string>
-    <string name="atlas__readers__intro">Planul rămâne privat până pornești o zonă. Ține deoparte un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.</string>
+    <string name="atlas__readers__intro">Ceilalți membri nu văd planul până pornești o zonă. Ține deoparte un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.</string>
     <string name="atlas__readers__notPublished">Nepublicată încă, deci cititorii nu văd nimic din toate acestea.</string>
     <string name="atlas__readers__previewLink">Vezi ca un cititor</string>
     <string name="atlas__readers__areas__legend">Zone pe care le văd cititorii</string>
@@ -1561,4 +1561,6 @@
         <item quantity="few">%1$s ciorne</item>
         <item quantity="other">%1$s de ciorne</item>
     </plurals>
+    <string name="atlas__learn__help">Cum funcționează Atlasul poveștii</string>
+    <string name="atlas__learn__characterGuide">Cum construiești un personaj</string>
 </resources>

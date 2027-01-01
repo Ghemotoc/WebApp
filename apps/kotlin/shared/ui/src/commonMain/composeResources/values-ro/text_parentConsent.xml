@@ -87,7 +87,7 @@
     <string name="parentConsent__parent__goneBody">Înlocuit de un email mai nou sau contul a fost șters. E o greșeală? Scrie-ne.</string>
     <string name="parentConsent__parent__loading">Se încarcă…</string>
     <string name="parentConsent__parent__spotlightBox">Opțional: recomandați copilul meu și poveștile sale altor cititori.</string>
-    <string name="parentConsent__parent__spotlightHint">De pildă în Scriitori noi în ascensiune. Nebifat, nu se schimbă nimic. Puteți spune da mai târziu sau retrage oricând.</string>
+    <string name="parentConsent__parent__spotlightHint">De pildă în Scriitori noi și în ascensiune. Nebifat, nu se schimbă nimic. Poți spune da mai târziu sau îți poți retrage acordul oricând.</string>
     <string name="parentConsent__summary__heading">La ce și-a dat acordul părintele sau tutorele tău</string>
     <!-- %1 = date -->
     <string name="parentConsent__summary__agreedOn">Părintele sau tutorele tău și-a dat acordul pe %1$s.</string>
@@ -107,15 +107,15 @@
     <string name="parentConsent__spotlight__band__title2">cititorilor?</string>
     <string name="parentConsent__spotlight__band__lead">Recomandările arată numele de utilizator sau pseudonimul, avatarul și poveștile publicate. Niciodată emailul sau vârsta.</string>
     <string name="parentConsent__spotlight__documentTitle">Recomandări către alți cititori</string>
-    <string name="parentConsent__spotlight__heading">Putem recomanda contul copilului dvs. altor cititori?</string>
+    <string name="parentConsent__spotlight__heading">Putem recomanda contul copilului tău altor cititori?</string>
     <!-- %1 = handle -->
     <string name="parentConsent__spotlight__intro">@%1$s vrea să fie recomandat altor cititori. O facem doar cu acordul tău.</string>
-    <string name="parentConsent__spotlight__whereShown">Unde: liste ca Scriitori noi în ascensiune și Scriitori de urmărit.</string>
+    <string name="parentConsent__spotlight__whereShown">Unde: liste ca Scriitori noi și în ascensiune și Scriitori de urmărit.</string>
     <string name="parentConsent__spotlight__whatShown">Ce văd cititorii: numele de utilizator sau pseudonimul, avatarul și poveștile publicate.</string>
     <string name="parentConsent__spotlight__whatNot">Niciodată emailul, vârsta sau ceva privat. Un nu nu schimbă nimic altceva.</string>
     <string name="parentConsent__spotlight__agree">Da, puteți recomanda contul</string>
     <string name="parentConsent__spotlight__withdraw">Nu mai recomandați contul</string>
     <!-- %1 = handle -->
-    <string name="parentConsent__spotlight__agreedNow">Ați spus da. Cititorii pot vedea @%1$s în recomandări.</string>
-    <string name="parentConsent__spotlight__noAnswer">Vă puteți răzgândi oricând, de aici.</string>
+    <string name="parentConsent__spotlight__agreedNow">Ai spus da. Cititorii pot vedea @%1$s în recomandări.</string>
+    <string name="parentConsent__spotlight__noAnswer">Te poți răzgândi oricând, de aici.</string>
 </resources>

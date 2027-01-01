@@ -88,7 +88,7 @@
     <string name="accountDeletion__closing__logOut">Logga ut</string>
     <string name="accountDeletion__closing__keepFailed">Det gick inte att behålla kontot. Försök igen om en minut.</string>
     <string name="accountDeletion__closing__kept">Välkommen tillbaka. Kontot är öppet igen.</string>
-    <string name="accountDeletion__closing__unusedChoices">Att ladda ner en kopia av uppgifterna här nedanför räcker inte för att behålla kontot. Välj Behåll kontot eller öppna en annan sida för att behålla det. Efter raderingen ligger berättelserna och deras Story Atlas i ett privat arkiv i 5 år. Ett nytt konto med samma e-post kan återställa dem från Inställningar.</string>
+    <string name="accountDeletion__closing__unusedChoices">Att ladda ner en kopia av uppgifterna här nedanför räcker inte för att behålla kontot. Välj Behåll kontot eller öppna en annan sida för att behålla det. Efter raderingen ligger berättelserna och deras Story Atlas kvar i ett arkiv i 5 år. Andra medlemmar kan inte se det. Ett nytt konto med samma e-post kan återställa dem från Inställningar.</string>
     <string name="accountDeletion__closing__keeping">Öppnar kontot igen …</string>
     <string name="accountDeletion__closing__title">Stängs.</string>
     <!-- %1 = date -->

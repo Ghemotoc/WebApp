@@ -24,6 +24,12 @@ import { useChapterLike } from '../hooks/useChapterLike';
 const quietButton = buttonClassName({ variant: 'secondary' });
 
 /**
+ * The visitor's button has more words. On a narrow phone they take two lines, so the button grows
+ * with them and keeps 12 px above and under the words (S1-E4-17; DESIGN, 1 January 2027).
+ */
+const visitorButton = cn(quietButton, 'h-auto min-h-11 py-3');
+
+/**
  * "Like · 64" on screen, "Like this chapter 64 likes" to a screen reader (board B02); once liked,
  * "Liked · 65" and "Liked 65 likes".
  *
@@ -61,9 +67,9 @@ export function LikeButton({ address }: { address: ChapterAddress }) {
   const count = like.state.likeCount;
   if (!like.isSignedIn) {
     return (
-      <Link to="/sign-in" className={quietButton}>
+      <Link to="/sign-in" className={visitorButton}>
         {t('likes.logIn')}
-        <span className="font-normal">{t('likes.count', { count })}</span>
+        <span className="font-normal whitespace-nowrap">{t('likes.count', { count })}</span>
       </Link>
     );
   }

@@ -8,12 +8,8 @@
  * the line has ended, so the banner hides itself after its end date. Staff write the line in
  * Staff › Website › Offer banner. The answer holds nothing private: a visitor reads it signed out.
  */
-import { z } from 'zod';
-
+import { isTextOrNull } from '@/lib/plainChecks';
 import type { AppSupabaseClient } from '@/lib/supabase';
-
-/** The answer: the words, or null when no banner line is live. */
-const offerBannerSchema = z.string().nullable();
 
 /**
  * Reads the banner line live now in one interface language.
@@ -30,7 +26,8 @@ export async function fetchOfferBanner(
   // Step 1: ask the database; it applies the start and end dates and the English fallback.
   const { data, error } = await client.rpc('offer_banner_now', { wanted_language: languageCode });
   if (error !== null) throw new Error(error.message);
-  // Step 2: an empty line is no line.
-  const words = offerBannerSchema.parse(data);
+  // Step 2: the answer is the words, or null when no banner line is live; an empty line is no line.
+  const words: unknown = data;
+  if (!isTextOrNull(words)) throw new Error('The offer banner has an unexpected shape.');
   return words === null || words.trim() === '' ? null : words;
 }

@@ -95,7 +95,7 @@
     <string name="accountDeletion__closing__logOut">Esci</string>
     <string name="accountDeletion__closing__keepFailed">Impossibile tenere l’account. Riprova tra un minuto.</string>
     <string name="accountDeletion__closing__kept">Che bello rivederti. L’account è di nuovo aperto.</string>
-    <string name="accountDeletion__closing__unusedChoices">Scaricare una copia dei dati qui sotto non basta a tenere l’account. Per tenerlo, scegli Tieni l’account o apri un’altra pagina qualsiasi. Dopo l’eliminazione, le storie e il loro Story Atlas restano in un archivio privato per 5 anni; un nuovo account con la stessa email può recuperarli dalle Impostazioni.</string>
+    <string name="accountDeletion__closing__unusedChoices">Scaricare una copia dei dati qui sotto non basta a tenere l’account. Per tenerlo, scegli Tieni l’account o apri un’altra pagina qualsiasi. Dopo l’eliminazione, le storie e il loro Story Atlas restano in un archivio per 5 anni. Gli altri membri non possono vederlo. Un nuovo account con la stessa email può recuperarli dalle Impostazioni.</string>
     <string name="accountDeletion__closing__keeping">Riapertura dell’account…</string>
     <string name="accountDeletion__closing__title">Chiusura in corso.</string>
     <!-- %1 = date -->

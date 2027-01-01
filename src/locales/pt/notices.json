@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Ordem de remoção",
-    "intro": "Para autoridades competentes que enviam uma ordem de remoção nos termos do Regulamento (UE) 2021/784. Ela chega na hora à pessoa de plantão; agimos em até uma hora depois do recebimento.",
+    "intro": "Para autoridades competentes que enviam uma ordem de remoção nos termos do Regulamento (UE) 2021/784. Ela chega imediatamente à nossa equipe. Agimos em até uma hora depois do recebimento.",
     "authority": "Autoridade emissora",
     "orderReference": "Referência da ordem",
     "orderText": "A ordem, ou um resumo dela",
@@ -56,7 +56,7 @@
     "emailed": "Confirmação enviada para {{email}}. Uma pessoa vai ler a denúncia e enviar a nossa decisão por e-mail.",
     "noEmail": "Uma pessoa vai ler a denúncia. Sem um e-mail, não podemos responder.",
     "unsent": "A denúncia foi salva, mas a confirmação não foi enviada. Guarde a referência acima. Para acrescentar algo, escreva para {{supportEmail}}.",
-    "orderBody": "Referência {{reference}}. Recebida em: {{time}}. A pessoa de plantão foi avisada.",
+    "orderBody": "Referência {{reference}}. Recebida em: {{time}}. Nossa equipe foi avisada.",
     "again": "Enviar outra denúncia",
     "home": "Voltar ao {{productName}}"
   },

@@ -8,7 +8,7 @@
  * by the one-time link to the parent, through api/dataRequestParent.ts. The Word files' words come from Download my data's
  * hooks, in the person's language, so the person reads their own files in it.
  */
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
   useExportGuideWords,
@@ -19,7 +19,7 @@ import {
 import { formatLocalDate } from '@/lib/local-time';
 import { getSupabaseClient } from '@/lib/supabase';
 
-import { openDataRequestFileAddress } from '../api/dataRequestCopy';
+import { fetchLeftOutReason, openDataRequestFileAddress } from '../api/dataRequestCopy';
 import { postParentLink } from '../api/dataRequestParent';
 import { DataRequestError, type DataRequestDetail } from '../api/dataRequests';
 import type { DataRequestCopyFormat } from '../lib/runDataRequestCopy';
@@ -43,7 +43,8 @@ async function requireClient() {
  *
  * @param request - the request, with the person's language
  * @returns send(format), whether it runs and why it failed; openFile(file), and why it failed;
- *   resendParentLink(), whether it runs, whether it worked and why it failed
+ *   resendParentLink(), whether it runs, whether it worked and why it failed; leftOutReason, for
+ *   safeguarding staff only (S1-E10-41)
  */
 export function useDataRequestCopy(request: DataRequestDetail) {
   const queryClient = useQueryClient();
@@ -51,6 +52,10 @@ export function useDataRequestCopy(request: DataRequestDetail) {
   const planText = usePlanText(request.language);
   const libraryLabels = useLibraryLabels(request.language);
   const guideWords = useExportGuideWords(request.language);
+  const leftOut = useQuery({
+    queryKey: [dataRequestsKey, 'left-out', request.id],
+    queryFn: async () => fetchLeftOutReason(await requireClient(), request.id),
+  });
   const sending = useMutation({
     mutationFn: async (format: DataRequestCopyFormat) => {
       // The builders load only now, so the staff pages don't carry the Word and ZIP libraries.
@@ -90,6 +95,7 @@ export function useDataRequestCopy(request: DataRequestDetail) {
     },
   });
   return {
+    leftOutReason: leftOut.data ?? null,
     send: sending.mutate,
     isSending: sending.isPending,
     hasSent: sending.isSuccess,

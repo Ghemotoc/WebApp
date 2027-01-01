@@ -18,6 +18,7 @@
  * shows the emblem alone (FooterEmblem, S1-E20-24). What it calls: useBrandAssets().
  */
 import { brand } from '@/config/brand';
+import { cn } from '@/lib/utils';
 
 import { useBrandAssets } from '../hooks/useBrandAssets';
 import { defaultBrandPicture } from '../lib/brandDefaults';
@@ -163,31 +164,41 @@ function NameOrLogo({ logo, size }: { logo: string | null; size: WordmarkSize })
   return <img src={logo} alt={brand.productName} className="h-8 w-auto max-w-[200px]" />;
 }
 
+/** What the mark takes. */
+interface BrandMarkProps {
+  wordmarkSize?: WordmarkSize;
+  hidesNameWhenNarrow?: boolean;
+}
+
 /**
  * Renders the mark.
  *
  * @param props.wordmarkSize - 'bar' on the top bar (24/28), 'small' elsewhere (the default, 20/24)
+ * @param props.hidesNameWhenNarrow - true where the name has no room under 360 px: the emblem
+ *   stands alone there, and the link around it needs a name of its own
  * @returns the emblem and the name or logo
  */
-export function BrandMark({ wordmarkSize = 'small' }: { wordmarkSize?: WordmarkSize }) {
+export function BrandMark({ wordmarkSize = 'small', hidesNameWhenNarrow = false }: BrandMarkProps) {
   const pictures = useBrandAssets();
   const hasAnyLogo = pictures.logo_light !== null || pictures.logo_dark !== null;
   return (
     <span className="inline-flex items-center gap-2">
       <Emblems light={pictures.emblem_light} dark={pictures.emblem_dark} size="bar" />
       {/* The name: once as text by default; per theme once a logo is uploaded. */}
-      {hasAnyLogo ? (
-        <>
-          <span className="tmc-light-only inline-flex">
-            <NameOrLogo logo={pictures.logo_light} size={wordmarkSize} />
-          </span>
-          <span className="tmc-night-only inline-flex">
-            <NameOrLogo logo={pictures.logo_dark} size={wordmarkSize} />
-          </span>
-        </>
-      ) : (
-        <Wordmark size={wordmarkSize} />
-      )}
+      <span className={cn('inline-flex', hidesNameWhenNarrow && 'max-[360px]:hidden')}>
+        {hasAnyLogo ? (
+          <>
+            <span className="tmc-light-only inline-flex">
+              <NameOrLogo logo={pictures.logo_light} size={wordmarkSize} />
+            </span>
+            <span className="tmc-night-only inline-flex">
+              <NameOrLogo logo={pictures.logo_dark} size={wordmarkSize} />
+            </span>
+          </>
+        ) : (
+          <Wordmark size={wordmarkSize} />
+        )}
+      </span>
     </span>
   );
 }

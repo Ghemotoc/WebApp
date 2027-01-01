@@ -91,7 +91,7 @@ export function HouseAdCreative({ ad, isStacked }: { ad: SlotAd; isStacked: bool
       </span>
       <Link
         to={words.address}
-        className="inline-flex h-10 flex-none items-center rounded-full border border-control-border bg-surface px-4 type-body font-semibold text-ink-heading no-underline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="inline-flex h-10 flex-none items-center rounded-field border border-control-border bg-surface px-4 type-body font-semibold text-ink-heading no-underline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {words.action}
       </Link>

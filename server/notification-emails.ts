@@ -68,6 +68,7 @@ export interface EmailNotificationItem {
     | 'comment_reactions'
     | 'new_follower'
     | 'moderation_decision'
+    | 'team_message'
     | 'login_method_added'
     | 'login_method_removed'
     | 'class_archived'
@@ -149,6 +150,8 @@ const lineKeys: Record<EmailNotificationItem['kind'], string> = {
   comment_reactions: 'commentReactions',
   new_follower: 'newFollower',
   moderation_decision: 'moderationDecision',
+  // The email says that there is a message, never its words (S1-E10-41).
+  team_message: 'teamMessage',
   login_method_added: 'loginMethodAdded',
   login_method_removed: 'loginMethodRemoved',
   class_archived: 'classArchived',
@@ -176,6 +179,7 @@ const lineKeys: Record<EmailNotificationItem['kind'], string> = {
  */
 const accountKinds = new Set<EmailNotificationItem['kind']>([
   'moderation_decision',
+  'team_message',
   'login_method_added',
   'login_method_removed',
   'class_archived',
@@ -195,6 +199,7 @@ const accountKinds = new Set<EmailNotificationItem['kind']>([
 /** The subject of each kind that is always sent (delivery 'required'), by its email.json key. */
 const requiredSubjectKeys: Partial<Record<EmailNotificationItem['kind'], string>> = {
   moderation_decision: 'subjectDecision',
+  team_message: 'subjectTeamMessage',
   login_method_added: 'subjectLoginMethod',
   login_method_removed: 'subjectLoginMethod',
   class_archived: 'subjectClassArchived',

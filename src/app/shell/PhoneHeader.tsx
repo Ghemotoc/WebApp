@@ -20,6 +20,7 @@ import { Link } from 'react-router';
 
 import { brand } from '@/config/brand';
 import { AccountLinks } from '@/features/auth/components/AccountLinks';
+import { useSession } from '@/features/auth/hooks/useSession';
 import { BrandMark } from '@/features/branding/components/BrandMark';
 import { InboxHeaderLink } from '@/features/inbox/components/InboxHeaderLink';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
@@ -39,6 +40,7 @@ export function PhoneHeader({ isLogoOnly = false }: PhoneHeaderProps) {
   const { t } = useTranslation();
   // The logo opens Home at "/": the member's Home signed in, the public home page signed out (1.1).
   const homeAddress = useHomeAddress();
+  const isSignedIn = useSession().userId !== null;
   return (
     // One flat matte lilac strip across the screen, like the website top bar (site-bar): the page
     // never shows behind or between the logo and the account tools. It replaces NAV-1's floating
@@ -47,14 +49,16 @@ export function PhoneHeader({ isLogoOnly = false }: PhoneHeaderProps) {
     // The page draws under a phone's status bar (viewport-fit=cover, bundle CALM-1), so the strip
     // starts 8 px below the notch or status bar, not under it (env() is 0 where there is none).
     <header className="site-bar sticky top-0 z-30 flex items-center justify-between gap-2 border-b px-4 pt-[calc(8px+env(safe-area-inset-top))] pb-2">
-      {/* The logo pill: the way home, named for screen readers as on the board. On the narrowest
-          phones it gives up its side room, so the longer Romanian "Log in" fits (S1-E11-86). */}
+      {/* The logo pill: the way home, named for screen readers as on the board. Under
+          400 px it gives up its side room, so the longer Romanian "Log in" fits (S1-E11-86). Under
+          360 px a member sees the cat alone, so Inbox and the account stay on one line in every
+          language (S1-E4-17). */}
       <Link
         to={homeAddress}
         aria-label={t('shell.home', { productName: brand.productName })}
-        className="inline-flex h-13 items-center rounded-field pr-4 pl-3 max-[359px]:px-0 font-heading type-subheading font-bold text-ink-heading no-underline"
+        className="inline-flex h-13 items-center rounded-field pr-4 pl-3 max-[400px]:px-0 font-heading type-subheading font-bold text-ink-heading no-underline"
       >
-        <BrandMark />
+        <BrandMark hidesNameWhenNarrow={!isLogoOnly && isSignedIn} />
       </Link>
       {/* The account pill. A group with a name, so a screen reader hears what the round buttons
           are for before it reaches them. It wraps rather than pushing the page sideways when

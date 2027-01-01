@@ -212,6 +212,8 @@ export function inboxHref(place: InboxPlace): string {
  */
 export function opensInPanel(notification: AppNotification): boolean {
   if (notification.kind === 'moderation_decision') return true;
+  // A message from the team shows its words only there (S1-E10-41).
+  if (notification.kind === 'team_message') return true;
   if (notification.firstReader?.isAsked === true) return true;
   const isNote =
     notification.kind === 'comment_on_chapter' || notification.kind === 'comment_reply';

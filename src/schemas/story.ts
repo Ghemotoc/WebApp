@@ -15,8 +15,28 @@ import {
   writerCoverDesignKeys,
   type CoverColourKey,
 } from '@/components/covers/coverDesigns';
+import { MAXIMUM_STORY_MOODS } from '@/features/writing/lib/moodChoices';
 import { MAXIMUM_TAG_LENGTH, MAXIMUM_TAGS, normaliseTag } from '@/features/writing/lib/tags';
 import type { Database } from '@/lib/database.types';
+
+import {
+  storyRatingReasons,
+  storyRatings,
+  type StoryRating,
+  type StoryRatingReason,
+} from './storyRatings';
+
+// The ratings live in a file of their own, free of zod, for the lists every page loads (S1-E1-29).
+export {
+  isForEveryone,
+  ratingChoices,
+  ratingChoicesFor,
+  ratingMinimumAge,
+  storyRatingReasons,
+  storyRatings,
+  type StoryRating,
+  type StoryRatingReason,
+} from './storyRatings';
 
 /** The title's limit: 200 characters with spaces, as on Amazon KDP (Robert, 11 Dec 2026, TITLES-1; board 4.2 said 120). */
 export const MAXIMUM_TITLE_LENGTH = 200;
@@ -44,85 +64,11 @@ export const storyCoverSchema = z.discriminatedUnion('kind', [
 /** A cover choice as the form keeps it. */
 export type StoryCoverChoice = z.infer<typeof storyCoverSchema>;
 
-/**
- * The cover as create_story() and update_my_story() read it: an upload's path travels as
- * tall_path (the database's name); the other kinds go as they are.
- *
- * @param cover - the form's choice
- * @returns the JSON for the database
- */
-export function coverJsonFor(cover: StoryCoverChoice): Record<string, string> {
-  if (cover.kind === 'upload') return { kind: 'upload', tall_path: cover.tallPath };
-  return { ...cover };
-}
-
-/** The four ratings, youngest first (Q17; the database enum story_rating). */
-export const storyRatings = ['all_ages', '13_plus', '16_plus', '18_plus'] as const;
-
-/** A rating as stored. */
-export type StoryRating = Database['public']['Enums']['story_rating'];
-
-/**
- * The three ratings people see and pick (S1-E3-15; Robert, 3 Dec 2026): Everyone, Young Adult and
- * Adult. Everyone stands for two stored ratings, all_ages and 13_plus, because both are open to
- * every member and visitor (rating_allows()). A new choice of Everyone saves all_ages.
- */
-export const ratingChoices = ['all_ages', '16_plus', '18_plus'] as const;
-
-/**
- * Whether a stored rating is shown as Everyone (S1-E3-15).
- *
- * @param rating - the stored rating
- * @returns true for all_ages and 13_plus
- */
-export function isForEveryone(rating: StoryRating): boolean {
-  return rating === 'all_ages' || rating === '13_plus';
-}
-
-/**
- * The three choices for a field that already holds a rating (S1-E3-15). A story saved as 13_plus
- * keeps that value under the name Everyone until its writer picks again, so opening and saving
- * the form changes nothing.
- *
- * @param stored - the rating in the field now, or null while none is picked
- * @returns the ratings to offer, youngest first, never two that are both called Everyone
- */
-export function ratingChoicesFor(stored: StoryRating | null): StoryRating[] {
-  return ratingChoices.map((choice) =>
-    choice === 'all_ages' && stored === '13_plus' ? '13_plus' : choice,
-  );
-}
-
-/** The youngest reader each rating allows; the copy says "hidden from anyone under N". */
-export const ratingMinimumAge: Record<StoryRating, number> = {
-  all_ages: 0,
-  '13_plus': 13,
-  '16_plus': 16,
-  '18_plus': 18,
-};
-
 /** The writer's AI answers (Q24; the database enum ai_disclosure). */
 export const aiDisclosures = ['no_ai', 'ai_brainstorming', 'partly_ai_written'] as const;
 
 /** An AI answer as stored. */
 export type AiDisclosure = Database['public']['Enums']['ai_disclosure'];
-
-/**
- * Why a story is 16+ or 18+ (SPONSORS-f; Robert, 2 Nov 2026), in the form's order. The database
- * enum story_rating_reason holds the same list.
- */
-export const storyRatingReasons = [
-  'sexual_content',
-  'nudity',
-  'graphic_violence',
-  'strong_language',
-  'drugs',
-  'self_harm',
-  'dark_themes',
-] as const satisfies readonly Database['public']['Enums']['story_rating_reason'][];
-
-/** One reason as stored. */
-export type StoryRatingReason = Database['public']['Enums']['story_rating_reason'];
 
 /** The ratings that need reasons (SPONSORS-f). */
 export const ratingsWithReasons: readonly StoryRating[] = ['16_plus', '18_plus'];
@@ -193,9 +139,6 @@ export const MAXIMUM_SET_IN_COUNTRIES = 5;
 
 /** At most this many genres per story (S1-E3-01; stories_genre_slugs_are_keys). */
 export const MAXIMUM_GENRES = 3;
-
-/** At most this many moods per story (MOODS-1; stories_mood_slugs_are_keys). */
-export const MAXIMUM_STORY_MOODS = 2;
 
 /** The answers on the new story form, before the rules that span fields. */
 const newStoryShape = z.object({

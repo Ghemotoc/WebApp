@@ -222,6 +222,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Chaque vérification de l’âge : le résultat et la date, jamais de photo.</string>
     <string name="dataExport__guide__tables__appeals">Les réclamations contre des décisions de modération.</string>
     <string name="dataExport__guide__tables__blocks">Les comptes que tu as bloqués.</string>
+    <string name="dataExport__guide__tables__case_messages">Messages de l’équipe. Supprimés après 90 jours.</string>
     <string name="dataExport__guide__tables__certificates">Les diplômes d’écriture.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">Les chapitres de camarades ouverts dans une classe avec des points, pour que les points suivent la lecture.</string>
     <string name="dataExport__guide__tables__class_point_gifts">Les points de classe donnés aux chapitres de camarades, avec les commentaires.</string>

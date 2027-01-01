@@ -171,6 +171,25 @@ function decisionText(t: TFunction, notification: AppNotification): Notification
 }
 
 /**
+ * A message from the team on a safeguarding case (S1-E10-41). The row says only that there is one: its
+ * words show after opening it in the Inbox, never in a list (PRIVACY, 1 January 2027).
+ *
+ * @param t - the notifications translation function
+ * @param notification - a team_message row
+ * @returns the row's words
+ */
+function teamMessageText(t: TFunction, notification: AppNotification): NotificationText {
+  return {
+    who: t('who.ourTeam'),
+    what: t('what.teamMessage'),
+    quote: null,
+    grouped: null,
+    actionLabel: t('actions.openMessage'),
+    href: `/inbox?note=${notification.id}`,
+  };
+}
+
+/**
  * A report's outcome, for the person who sent it (S1-E10-04 criterion 2; DSA art. 16(5)): what
  * came of it in plain words, never which sanction someone else got.
  *
@@ -716,6 +735,7 @@ const teamTextFor: Partial<
   Record<AppNotification['kind'], (t: TFunction, notification: AppNotification) => NotificationText>
 > = {
   moderation_decision: decisionText,
+  team_message: teamMessageText,
   report_outcome: reportOutcomeText,
   appeal_decided: appealText,
   moderator_mail_reply: mailReplyText,

@@ -10,14 +10,9 @@
  * reader).
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
-import {
-  pageAdsSchema,
-  sponsorCreditSchema,
-  type AdPageContext,
-  type AdPageKey,
-  type PageAdSlot,
-  type SponsorCredit,
-} from '@/schemas/ads';
+import type { AdPageContext, AdPageKey, PageAdSlot, SponsorCredit } from '@/schemas/ads';
+
+import { readPageAds, readSponsorCredit } from '../lib/readAds';
 
 /**
  * Turns the page's context into what page_ads() takes, leaving out empty values.
@@ -60,7 +55,7 @@ export async function fetchPageAds(
     context: adContextFor(context),
   });
   if (error !== null) throw new Error(`The ads for this page could not be read: ${error.message}`);
-  return pageAdsSchema.parse(data);
+  return readPageAds(data);
 }
 
 /** What a "Sponsored by" line can belong to: a category's list or a contest's own page. */
@@ -85,7 +80,7 @@ export async function fetchSponsorCredit(
     credit_key: key,
   });
   if (error !== null) throw new Error(`The sponsor could not be read: ${error.message}`);
-  return sponsorCreditSchema.parse(data);
+  return readSponsorCredit(data);
 }
 
 /** What can be counted for a sponsor: being shown, or its link being followed. */

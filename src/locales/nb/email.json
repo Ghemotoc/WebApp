@@ -113,7 +113,7 @@
     "waitlistSignIn": "Logg inn for å begynne: {{link}}",
     "accountUnusedNudge": "Det er lenge siden noen logget inn på denne {{productName}}-kontoen. Logg inn for å beholde den. Kontoer som ikke er brukt på 5 år, stenges og slettes deretter, med fortellinger, kommentarer og innlegg.",
     "accountUnusedMonth": "Ingen har logget inn på denne {{productName}}-kontoen på 5 år, så den stenges om 30 dager. Logg inn før det for å beholde den. Den dagen den stenges, sender vi en lenke på e-post for å laste ned fortellingene og de andre dataene. Lenken virker i 14 dager, og du må logge inn.",
-    "accountUnusedClosed": "Vi har stengt denne {{productName}}-kontoen i dag, fordi ingen har logget inn på 5 år. I 14 dager kan du logge inn og laste ned fortellingene og de andre dataene. Nedlasting er ikke nok til å beholde kontoen. Etter 14 dager slettes den for godt. For å beholde den må du logge inn og åpne en annen side, eller velge Behold kontoen. Hvis den slettes, blir fortellingene og Story Atlas liggende i et privat arkiv i 5 år: Opprett en ny konto med denne e-postadressen, og hent dem tilbake fra Innstillinger.",
+    "accountUnusedClosed": "Vi har stengt denne {{productName}}-kontoen i dag, fordi ingen har logget inn på 5 år. I 14 dager kan du logge inn og laste ned fortellingene og de andre dataene. Nedlasting er ikke nok til å beholde kontoen. Etter 14 dager slettes den for godt. For å beholde den må du logge inn og åpne en annen side, eller velge Behold kontoen. Hvis den slettes, blir fortellingene og Story Atlas liggende i et arkiv i 5 år. Andre medlemmer kan ikke se det. En ny konto med denne e-postadressen kan hente dem tilbake fra Innstillinger.",
     "subjectAccountUnusedNudge": "{{productName}}-kontoen har ikke vært brukt på en stund",
     "subjectAccountUnusedMonth": "{{productName}}-kontoen stenges om 30 dager",
     "subjectAccountUnusedClosed": "{{productName}}-kontoen er stengt: Last ned dataene innen 14 dager",
@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Kontoen ble stengt på grunn av aldersreglene. Innholdet beholdes i {{days}} dager. Den tiden går ut {{date}}.",
     "accountDeletionWaitsFully": "Det finnes en åpen klage på at kontoen ble stengt. Ingenting slettes før den er avgjort.",
     "accountDeletionKeptUntil": "Dette beholder vi: utestengelsen og en omkodet form av e-postadressen. Vi beholder dem til {{date}}. De hindrer en utestengt person i å bli med igjen.",
-    "accountDeletionBanToo": "Utestengelsen og den omkodede formen av e-postadressen slettes samme dag."
+    "accountDeletionBanToo": "Utestengelsen og den omkodede formen av e-postadressen slettes samme dag.",
+    "subjectTeamMessage": "Du har en melding fra teamet",
+    "teamMessage": "Du har en melding fra teamet. Åpne varslene for å lese den."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} trenger samtykke fra deg til {{productName}}-kontoen sin",
@@ -217,12 +219,12 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Vi har fått henvendelsen [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Takk for at du skrev. Henvendelsen din har nummer #{{number}}: «{{subject}}».\n\nEt menneske leser hver henvendelse. Vi svarer som regel innen én virkedag, og alltid innen en måned.\n\nVil du legge til noe, kan du svare og beholde [#{{number}}] i emnefeltet.",
+    "acknowledgementBody": "Takk for at du skrev. Henvendelsen din har nummer #{{number}}: «{{subject}}».\n\nEt menneske leser hver henvendelse. Vi svarer innen én måned, som regel mye raskere.\n\nVil du legge til noe, kan du svare og beholde [#{{number}}] i emnefeltet.",
     "acknowledgementInApp": "Du kan også lese og svare under Henvendelser: {{link}}",
     "replySubject": "SV: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Svar på denne e-posten, og behold [#{{number}}] i emnefeltet.",
     "replyInApp": "Les hele samtalen under Henvendelser: {{link}}",
-    "safetyLine": "Er noen i fare? Ring nødnummeret der du er. I Norge er det 113 for ambulanse, 112 for politi og 110 for brann. Vil du rapportere noe på {{productName}}, bruker du Rapporter der det står, ikke denne e-posten.",
+    "safetyLine": "Er noen i fare? Ring nødnummeret der du er. I Norge er det 113 for ambulanse, 112 for politi og 110 for brann. Vil du rapportere noe på {{productName}}, går du til siden der det ligger og velger Rapporter, i stedet for å svare på denne e-posten.",
     "signOff": "Hilsen hjelpeteamet på {{productName}}",
     "autoSolvedSubject": "Henvendelsen er lukket [#{{number}}] · {{productName}}",
     "autoSolvedBody": "Vi har ikke fått svar om #{{number}}: «{{subject}}», så vi har lukket henvendelsen.\n\nTrenger du fortsatt hjelp? Svar og behold [#{{number}}] i emnefeltet, så åpnes henvendelsen igjen.",
@@ -263,7 +265,7 @@
   "noticeReceived": {
     "subject": "Vi har mottatt rapporten din ({{reference}}) · {{productName}}",
     "notice": "Takk for rapporten.\n\nReferansen din er {{reference}}. Vi mottok den {{time}} (rumensk tid).\n\nEt menneske i moderatorteamet vårt kontrollerer hver rapport. Vi skriver til deg igjen med avgjørelsen vår.",
-    "order": "Vi bekrefter at vi har mottatt pålegget om fjerning.\n\nVår referanse: {{reference}}\nTidspunkt for mottak: {{time}} (rumensk tid)\n\nPålegget er sendt videre til vakthavende. Vi handler innen én time etter at vi har mottatt et pålegg om fjerning, slik forordning (EU) 2021/784 krever, og bekrefter hva vi har gjort."
+    "order": "Vi bekrefter at vi har mottatt pålegget om fjerning.\n\nVår referanse: {{reference}}\nTidspunkt for mottak: {{time}} (rumensk tid)\n\nPålegget er sendt videre til teamet vårt. Vi handler innen én time etter at vi har mottatt et pålegg om fjerning, slik forordning (EU) 2021/784 krever, og bekrefter hva vi har gjort."
   },
   "noticeDecision": {
     "subject": "Avgjørelsen vår om rapporten din ({{reference}}) · {{productName}}",

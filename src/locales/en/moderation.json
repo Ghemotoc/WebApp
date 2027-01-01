@@ -151,6 +151,7 @@
       "sending": "Sending…",
       "sent": "Decision saved. Case and its reports closed.",
       "nextSteps": "The action applies at once: warning, suspension, ban, hiding or removal. The person gets a statement of reasons, each reporter hears the outcome and public-form users get an email.",
+      "nextStepsNoAction": "Nothing is hidden and nobody gets a strike or a statement of reasons. A message from the team replaces the usual notice. Each reporter hears the outcome, and public-form users get an email.",
       "suspensionDays": "For how long?",
       "days_1": "1 day",
       "days_7": "7 days",
@@ -161,7 +162,12 @@
       "messageHint": "Goes into their statement of reasons: what happened and why, in plain words. Don’t name the reporter.",
       "messageMissing": "Write what we tell the person. Every decision but “No action” sends a statement of reasons.",
       "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it. Don’t quote a private message.",
-      "banMessageMissing": "Write the reason for the person first."
+      "banMessageMissing": "Write the reason for the person first.",
+      "personMessage": "Message to the person",
+      "personMessageHint": "This is no warning and no strike. Don't name who reported it. Don't guess at an illness.",
+      "addReadyMessage": "Add the ready message",
+      "noMessageQuestion": "Send no message? The person still gets a notice that the case is decided.",
+      "sendWithoutMessage": "Send without a message"
     },
     "summary": "{{what}}. Reports: {{count}}, first received {{when}}. Reports on the same item are grouped here.",
     "statementsHeading": "Statement of reasons",
@@ -185,7 +191,8 @@
       "sanctionsSummary_other": "{{count}} sanctions",
       "statementSummary": "What the person was told",
       "nothingToDo": "Nothing left to do here: the case is decided."
-    }
+    },
+    "messageSent": "A message from the team went to the person."
   },
   "failures": {
     "not_allowed": "You can’t do this. Only moderation staff can, and safeguarding cases need the safeguarding permission.",
@@ -335,7 +342,7 @@
     "heading": "Safeguarding",
     "steps": {
       "risk": "Read the reports and the content. Is anyone at risk right now?",
-      "emergency": "If a life is at risk, call 112 first and say which country the person is in. Then carry on here.",
+      "emergency": "If a life is at risk, call 112 first. You reach the emergency center of the country you call from. Say which country the person is in and ask them to pass it on. If they can't, call the police where you are.",
       "contacts": "Give the person the helpline below in your message, in their language.",
       "evidence": "Build the evidence pack if the police or a helpline will need it.",
       "refer": "Report a sexual image of a child the same day to the police of the country concerned. If the country is unclear, call the Swedish police on 114 14. The steps are below, under “Report to the police today”. Log every referral to an authority, with their reference.",

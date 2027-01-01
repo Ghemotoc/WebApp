@@ -229,6 +229,10 @@
       "sent": "Emailed {{sent}}. Not opened yet. It works once: one hour from the first opening.",
       "opened": "Emailed {{sent}}, first opened {{opened}}. It worked for one hour from then.",
       "resend": "Send the link again"
+    },
+    "leftOut": {
+      "goes_to_parent": "A message from the team isn't in this copy, because it goes to a parent or guardian. The answer to any question about it is the same for every account: “We can't tell you more about what safety data exists, for any account.”",
+      "made_without_permission": "A message from the team isn't in this copy, because whoever made it doesn't have the safeguarding permission."
     }
   },
   "parent": {

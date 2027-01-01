@@ -1,0 +1,21 @@
+{
+  "heading": "Meddelande från teamet",
+  "sent": "Skickat {{date}}",
+  "kept": "Vi raderar meddelandet efter 90 dagar. Du kan radera det tidigare.",
+  "delete": "Radera meddelandet",
+  "question": "Radera meddelandet? Det går inte att få tillbaka.",
+  "confirm": "Radera",
+  "keep": "Behåll det",
+  "deleteFailed": "Meddelandet gick inte att radera. Försök igen.",
+  "loadFailed": "Meddelandet gick inte att ladda. Ladda om sidan och försök igen.",
+  "gone": "Meddelandet finns inte kvar här.",
+  "ready": {
+    "worried": "Vi har läst det du skrev och vi är oroliga för dig.",
+    "nothingWrong": "Du har inte gjort något fel.",
+    "emergency": "Om du kan komma att skada dig själv i dag, ring {{emergencyNumber}} nu.",
+    "emergencyUnknown": "Om du kan komma att skada dig själv i dag, ring nödnumret där du är.",
+    "helpline": "Om du vill prata med någon, ring {{helplineName}}: {{helplineNumber}}.",
+    "directory": "Här hittar du någon att prata med: {{directoryLink}}.",
+    "trustedAdult": "Om det finns en vuxen du litar på, visa dem det här meddelandet."
+  }
+}

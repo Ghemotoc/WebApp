@@ -131,7 +131,8 @@
     "seriesNewBook_few": "la til {{story}} i en serie du følger.",
     "firstReaderAsked": "spurte om du vil lese et kapittel av {{story}} før det blir publisert.",
     "firstReaderShared": "delte et kapittel av {{story}} med deg før det blir publisert.",
-    "firstReaderAnswered": "svarte på spørsmålene om {{where}}."
+    "firstReaderAnswered": "svarte på spørsmålene om {{where}}.",
+    "teamMessage": "Du har en melding fra teamet."
   },
   "grouped": {
     "reactions_one": "{{count}} reaksjon",
@@ -209,7 +210,8 @@
     "seePrivacy": "Se personverninnstillingene",
     "startExploring": "Se deg rundt",
     "openThread": "Åpne tråden",
-    "openSettings": "Åpne Innstillinger"
+    "openSettings": "Åpne Innstillinger",
+    "openMessage": "Åpne meldingen"
   },
   "unread": "Ulest",
   "empty": {

@@ -77,7 +77,7 @@
     "logOut": "Esci",
     "keepFailed": "Impossibile tenere l’account. Riprova tra un minuto.",
     "kept": "Che bello rivederti. L’account è di nuovo aperto.",
-    "unusedChoices": "Scaricare una copia dei dati qui sotto non basta a tenere l’account. Per tenerlo, scegli Tieni l’account o apri un’altra pagina qualsiasi. Dopo l’eliminazione, le storie e il loro Story Atlas restano in un archivio privato per 5 anni; un nuovo account con la stessa email può recuperarli dalle Impostazioni.",
+    "unusedChoices": "Scaricare una copia dei dati qui sotto non basta a tenere l’account. Per tenerlo, scegli Tieni l’account o apri un’altra pagina qualsiasi. Dopo l’eliminazione, le storie e il loro Story Atlas restano in un archivio per 5 anni. Gli altri membri non possono vederlo. Un nuovo account con la stessa email può recuperarli dalle Impostazioni.",
     "keeping": "Riapertura dell’account…",
     "title": "Chiusura in corso.",
     "lead": "Account chiuso. Accedi prima del {{date}} per tenerlo.",

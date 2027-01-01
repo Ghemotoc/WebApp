@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Arkiverede fortællinger</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">En lukket konto med denne e-mail har fortællinger i arkivet indtil %1$s. Skriv kontoens oplysninger for at hente dem tilbage som private kladder.</string>
+    <string name="storyArchive__intro">En lukket konto med denne e-mail har fortællinger i arkivet indtil %1$s. Skriv kontoens oplysninger for at hente dem tilbage som kladder. Andre medlemmer kan ikke se en kladde.</string>
     <string name="storyArchive__pictures">Billeder bliver ikke arkiveret. Tilføj omslag og billeder af karakterer igen.</string>
     <string name="storyArchive__birthYear">Fødselsår</string>
     <string name="storyArchive__birthYearHint">Det år, der blev oplyst, da kontoen blev oprettet.</string>
@@ -21,9 +21,9 @@
     <string name="storyArchive__nameMissing">Skriv et pseudonym, et brugernavn eller titlen på en fortælling.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s fortælling er tilbage som privat kladde.</item>
-        <item quantity="few">%1$s fortællinger er tilbage som private kladder.</item>
-        <item quantity="other">%1$s fortællinger er tilbage som private kladder.</item>
+        <item quantity="one">%1$s fortælling er tilbage som kladde.</item>
+        <item quantity="few">%1$s fortællinger er tilbage som kladder.</item>
+        <item quantity="other">%1$s fortællinger er tilbage som kladder.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

@@ -17,7 +17,7 @@
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Karakterer, steder, relationer og rækkefølge, samlet ved siden af hver fortælling. Privat, indtil du deler et område med læserne.",
+    "lead": "Karakterer, steder, relationer og rækkefølge, samlet ved siden af hver fortælling. Andre medlemmer kan ikke se dem, før du deler et område med læserne.",
     "privateNote": "Andre medlemmer kan ikke se en plan, medmindre du deler dele af den.",
     "loadFailed": "Kunne ikke hente planerne. Prøv igen.",
     "wordsOnly_one": "{{formatted}} ord",
@@ -55,7 +55,7 @@
   "signedOut": "Log ind for at planlægge fortællinger.",
   "notFound": "Fortællingen findes ikke på denne konto. Måske er den slettet.",
   "loadFailed": "Kunne ikke hente planen. Prøv igen.",
-  "privateNote": "Privat, indtil du deler et område med læserne.",
+  "privateNote": "Andre medlemmer kan ikke se den, før du deler et område med læserne.",
   "save": {
     "saving": "Gemmer …",
     "saved": "Gemt",
@@ -64,7 +64,7 @@
   },
   "details": {
     "heading": "Om fortællingen",
-    "sharedHint": "Titel, genre og aldersgrænse ændres også på fortællingens side. Resten er stadig privat.",
+    "sharedHint": "Titel, genre og aldersgrænse ændres også på fortællingens side. Andre medlemmer kan ikke se resten.",
     "title": "Titel",
     "titleRequired": "Giv fortællingen en titel.",
     "genre": "Kategori",
@@ -987,7 +987,7 @@
   "readers": {
     "documentTitle": "Det ser læserne i {{title}}: Story Atlas",
     "heading": "Det ser læserne",
-    "intro": "Planen er privat, indtil et område er slået til. Hold en enkelt karakter, relation eller et opslag tilbage med Hold privat på siden for den.",
+    "intro": "Andre medlemmer kan ikke se planen, før et område er slået til. Hold en enkelt karakter, relation eller et opslag tilbage med Hold privat på siden for den.",
     "notPublished": "Ikke publiceret endnu, så læserne ser intet af dette.",
     "previewLink": "Se det som læser",
     "areas": {
@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} områder er på bogens side. Skift dem under Læsere.",
       "some_other": "{{count}} områder er på bogens side. Skift dem under Læsere."
     }
+  },
+  "learn": {
+    "help": "Sådan fungerer Story Atlas",
+    "characterGuide": "Sådan bygger du en karakter"
   }
 }

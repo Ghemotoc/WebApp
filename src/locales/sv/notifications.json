@@ -131,7 +131,8 @@
     "seriesNewBook_few": "la till {{story}} i en serie du följer.",
     "firstReaderAsked": "bad dig läsa ett kapitel ur {{story}} innan det publiceras.",
     "firstReaderShared": "delade ett kapitel ur {{story}} med dig innan det publiceras.",
-    "firstReaderAnswered": "svarade på frågorna om {{where}}."
+    "firstReaderAnswered": "svarade på frågorna om {{where}}.",
+    "teamMessage": "Du har ett meddelande från teamet."
   },
   "grouped": {
     "reactions_one": "{{count}} reaktion",
@@ -209,7 +210,8 @@
     "seePrivacy": "Se integritetsinställningar",
     "startExploring": "Börja utforska",
     "openThread": "Öppna tråden",
-    "openSettings": "Öppna Inställningar"
+    "openSettings": "Öppna Inställningar",
+    "openMessage": "Öppna meddelandet"
   },
   "unread": "Oläst",
   "empty": {

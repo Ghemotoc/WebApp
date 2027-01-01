@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Storie archiviate</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">Un account chiuso con questa email ha delle storie in archivio fino al %1$s. Inserisci i dati di quell’account per riaverle come bozze private.</string>
+    <string name="storyArchive__intro">Un account chiuso con questa email ha delle storie in archivio fino al %1$s. Inserisci i dati di quell’account per riaverle come bozze. Gli altri membri non possono vedere una bozza.</string>
     <string name="storyArchive__pictures">Le immagini non vengono archiviate: aggiungi di nuovo copertine e immagini dei personaggi.</string>
     <string name="storyArchive__birthYear">Anno di nascita</string>
     <string name="storyArchive__birthYearHint">L’anno indicato quando è stato creato quell’account.</string>
@@ -21,10 +21,10 @@
     <string name="storyArchive__nameMissing">Scrivi uno pseudonimo, un nome utente o il titolo di una storia.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s storia recuperata come bozza privata.</item>
-        <item quantity="few">%1$s storie recuperate come bozze private.</item>
-        <item quantity="many">%1$s di storie recuperate come bozze private.</item>
-        <item quantity="other">%1$s storie recuperate come bozze private.</item>
+        <item quantity="one">%1$s storia recuperata come bozza.</item>
+        <item quantity="few">%1$s storie recuperate come bozze.</item>
+        <item quantity="many">%1$s di storie recuperate come bozze.</item>
+        <item quantity="other">%1$s storie recuperate come bozze.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

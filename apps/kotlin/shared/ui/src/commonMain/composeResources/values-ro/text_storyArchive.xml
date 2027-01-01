@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Povești arhivate</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">Un cont închis cu acest e-mail are povești în arhivă până la %1$s. Introdu datele lui ca să le aduci înapoi ca ciorne private.</string>
+    <string name="storyArchive__intro">Un cont închis cu acest e-mail are povești în arhivă până la %1$s. Introdu datele lui ca să le aduci înapoi ca ciorne. Ceilalți membri nu pot vedea o ciornă.</string>
     <string name="storyArchive__pictures">Imaginile nu sunt arhivate: adaugă din nou copertele și imaginile personajelor.</string>
     <string name="storyArchive__birthYear">Anul nașterii</string>
     <string name="storyArchive__birthYearHint">Anul dat la crearea acelui cont.</string>
@@ -21,9 +21,9 @@
     <string name="storyArchive__nameMissing">Scrie un pseudonim, un nume de utilizator sau titlul unei povești.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s poveste e înapoi, ca ciornă privată.</item>
-        <item quantity="few">%1$s povești sunt înapoi, ca ciorne private.</item>
-        <item quantity="other">%1$s de povești sunt înapoi, ca ciorne private.</item>
+        <item quantity="one">%1$s poveste e înapoi, ca ciornă.</item>
+        <item quantity="few">%1$s povești sunt înapoi, ca ciorne.</item>
+        <item quantity="other">%1$s de povești sunt înapoi, ca ciorne.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

@@ -9,7 +9,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { Select } from '@/components/ui/Select';
-import type { StaffWaitlist, WaitlistFilter } from '@/features/waitlist/api/waitlist';
+import type { StaffWaitlist, WaitlistFilter } from '@/features/waitlist/api/staffWaitlist';
 
 import { countryName } from './countryName';
 

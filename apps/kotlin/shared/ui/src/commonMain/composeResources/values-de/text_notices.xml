@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Nenne die Behörde, die die Anordnung sendet.</string>
     <string name="notices__form__kindPlaceholder">Auswählen</string>
     <string name="notices__order__heading">Entfernungsanordnung</string>
-    <string name="notices__order__intro">Für zuständige Behörden, die eine Entfernungsanordnung nach der Verordnung (EU) 2021/784 senden. Sie erreicht sofort die Person in Bereitschaft. Wir handeln innerhalb einer Stunde nach Erhalt.</string>
+    <string name="notices__order__intro">Für zuständige Behörden, die eine Entfernungsanordnung nach der Verordnung (EU) 2021/784 senden. Sie erreicht sofort unser Team. Wir handeln innerhalb einer Stunde nach Erhalt.</string>
     <string name="notices__order__authority">Ausstellende Behörde</string>
     <string name="notices__order__orderReference">Aktenzeichen der Anordnung</string>
     <string name="notices__order__orderText">Die Anordnung oder eine Zusammenfassung</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">Die Meldung ist gespeichert, aber die Empfangsbestätigung wurde nicht gesendet. Bewahre die Referenznummer oben auf. Wenn du etwas ergänzen möchtest, schreibe an %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Referenznummer %1$s. Eingegangen: %2$s. Die Person in Bereitschaft ist benachrichtigt.</string>
+    <string name="notices__received__orderBody">Referenznummer %1$s. Eingegangen: %2$s. Unser Team ist benachrichtigt.</string>
     <string name="notices__received__again">Weitere Meldung senden</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Zurück zu %1$s</string>

@@ -77,11 +77,12 @@ select is(
                  where target.entry_key = related.entry_key)),
   3::bigint, 'its three related guides are live');
 
+-- S1-E21-04 added the link to the Story Atlas page, as a second version.
 select is(
   (select count(*) from public.cms_versions as versions
    where versions.content_kind = 'guide' and versions.entry_key = 'keeping-a-character-consistent'
      and versions.language_code = 'en'),
-  1::bigint, 'there is one English version of the guide');
+  2::bigint, 'there are two English versions of the guide: the first and the one with the link');
 
 select * from finish();
 rollback;

@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Skriv vilken myndighet som skickar ordern.</string>
     <string name="notices__form__kindPlaceholder">Välj</string>
     <string name="notices__order__heading">Avlägsnandeorder</string>
-    <string name="notices__order__intro">För behöriga myndigheter som skickar en avlägsnandeorder enligt förordning (EU) 2021/784. Den når den som har jour direkt; vi agerar inom en timme från mottagandet.</string>
+    <string name="notices__order__intro">För behöriga myndigheter som skickar en avlägsnandeorder enligt förordning (EU) 2021/784. Den når vårt team direkt. Vi agerar inom en timme från mottagandet.</string>
     <string name="notices__order__authority">Utfärdande myndighet</string>
     <string name="notices__order__orderReference">Orderns referens</string>
     <string name="notices__order__orderText">Ordern, eller en sammanfattning av den</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">Anmälan är sparad, men kvittot gick inte att skicka. Spara referensen ovan. Vill du lägga till något, mejla %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Referens %1$s. Mottaget: %2$s. Den som har jour är larmad.</string>
+    <string name="notices__received__orderBody">Referens %1$s. Mottaget: %2$s. Vårt team har larmats.</string>
     <string name="notices__received__again">Skicka en till anmälan</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Tillbaka till %1$s</string>

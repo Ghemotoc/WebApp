@@ -113,7 +113,7 @@
     "waitlistSignIn": "Logga in för att börja: {{link}}",
     "accountUnusedNudge": "Ingen har loggat in på det här kontot på {{productName}} på länge. Logga in för att behålla det. Konton som inte använts på 5 år stängs och raderas sedan, med sina berättelser, kommentarer och inlägg.",
     "accountUnusedMonth": "Ingen har loggat in på det här kontot på {{productName}} på 5 år, så det stängs om 30 dagar. Logga in före dess för att behålla det. Den dag kontot stängs mejlar vi en länk för att ladda ner berättelserna och andra uppgifter. Den fungerar i 14 dagar och kräver inloggning.",
-    "accountUnusedClosed": "Vi stängde det här kontot på {{productName}} i dag: ingen har loggat in på 5 år. I 14 dagar kan du logga in och ladda ner berättelserna och andra uppgifter. Att ladda ner räcker inte för att behålla kontot. Efter 14 dagar raderas det för gott. För att behålla det, logga in och öppna en annan sida, eller välj Behåll kontot. Om det raderas ligger berättelserna och deras Story Atlas kvar i ett privat arkiv i 5 år: öppna ett nytt konto med den här e-postadressen och återställ dem från Inställningar.",
+    "accountUnusedClosed": "Vi stängde det här kontot på {{productName}} i dag: ingen har loggat in på 5 år. I 14 dagar kan du logga in och ladda ner berättelserna och andra uppgifter. Att ladda ner räcker inte för att behålla kontot. Efter 14 dagar raderas det för gott. För att behålla det, logga in och öppna en annan sida, eller välj Behåll kontot. Om det raderas ligger berättelserna och deras Story Atlas kvar i ett arkiv i 5 år. Andra medlemmar kan inte se det. Ett nytt konto med den här e-postadressen kan återställa dem från Inställningar.",
     "subjectAccountUnusedNudge": "Kontot på {{productName}} har inte använts på ett tag",
     "subjectAccountUnusedMonth": "Kontot på {{productName}} stängs om 30 dagar",
     "subjectAccountUnusedClosed": "Kontot på {{productName}} är stängt: ladda ner uppgifterna inom 14 dagar",
@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Kontot stängdes på grund av åldersreglerna. Innehållet sparas i {{days}} dagar. Den tiden går ut {{date}}.",
     "accountDeletionWaitsFully": "Det finns ett öppet överklagande av att kontot stängdes. Inget raderas förrän det är avgjort.",
     "accountDeletionKeptUntil": "Det här sparar vi: spärren och en omkodad form av e-postadressen. Vi sparar dem till {{date}}. De hindrar en spärrad person från att gå med igen.",
-    "accountDeletionBanToo": "Spärren och den omkodade formen av e-postadressen raderas samma dag."
+    "accountDeletionBanToo": "Spärren och den omkodade formen av e-postadressen raderas samma dag.",
+    "subjectTeamMessage": "Du har ett meddelande från teamet",
+    "teamMessage": "Du har ett meddelande från teamet. Öppna notiserna för att läsa det."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} ber dig godkänna sitt konto på {{productName}}",
@@ -217,12 +219,12 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Vi har tagit emot ditt ärende [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Tack för att du skrev. Ditt ärende är #{{number}}: ”{{subject}}”.\n\nEn människa läser varje ärende. Vi svarar oftast inom en arbetsdag, alltid inom en månad.\n\nVill du lägga till något? Svara och behåll [#{{number}}] i ämnesraden.",
+    "acknowledgementBody": "Tack för att du skrev. Ditt ärende är #{{number}}: ”{{subject}}”.\n\nEn människa läser varje ärende. Vi svarar inom en månad, oftast mycket snabbare.\n\nVill du lägga till något? Svara och behåll [#{{number}}] i ämnesraden.",
     "acknowledgementInApp": "Du kan också läsa och svara under Supportärenden: {{link}}",
     "replySubject": "Sv: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Svara på mejlet och behåll [#{{number}}] i ämnesraden.",
     "replyInApp": "Läs hela konversationen under Supportärenden: {{link}}",
-    "safetyLine": "Är någon i fara? Ring det lokala nödnumret (112 i EU). Vill du anmäla något på {{productName}}? Använd Anmäl där det finns, inte det här mejlet.",
+    "safetyLine": "Är någon i fara? Ring det lokala nödnumret (112 i EU). Vill du anmäla något på {{productName}}? Gå till sidan där det finns och välj Anmäl, i stället för att svara på det här mejlet.",
     "signOff": "Supporten på {{productName}}",
     "autoSolvedSubject": "Ärendet är avslutat [#{{number}}] · {{productName}}",
     "autoSolvedBody": "Vi har inte fått något svar om #{{number}}: ”{{subject}}”, så vi har avslutat ärendet.\n\nBehöver du fortfarande hjälp? Svara och behåll [#{{number}}] i ämnesraden, så öppnas ärendet igen.",
@@ -263,7 +265,7 @@
   "noticeReceived": {
     "subject": "Vi har fått din anmälan ({{reference}}) · {{productName}}",
     "notice": "Tack för din anmälan.\n\nDin referens är {{reference}}. Vi fick den {{time}} (rumänsk tid).\n\nEn person i vårt modereringsteam kontrollerar varje anmälan. Vi skriver till dig igen med vårt beslut.",
-    "order": "Vi bekräftar att vi har tagit emot er avlägsnandeorder.\n\nVår referens: {{reference}}\nTid för mottagandet: {{time}} (rumänsk tid)\n\nOrdern har skickats vidare till den som har jour. Vi agerar på avlägsnandeordrar inom en timme från mottagandet, som förordning (EU) 2021/784 kräver, och bekräftar vad vi har gjort."
+    "order": "Vi bekräftar att vi har tagit emot er avlägsnandeorder.\n\nVår referens: {{reference}}\nTid för mottagandet: {{time}} (rumänsk tid)\n\nOrdern har skickats vidare till vårt team. Vi agerar på avlägsnandeordrar inom en timme från mottagandet, som förordning (EU) 2021/784 kräver, och bekräftar vad vi har gjort."
   },
   "noticeDecision": {
     "subject": "Vårt beslut om din anmälan ({{reference}}) · {{productName}}",

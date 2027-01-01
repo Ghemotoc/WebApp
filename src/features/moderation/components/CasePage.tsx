@@ -170,6 +170,20 @@ interface CaseParts {
 }
 
 /**
+ * Who a message from the team would go to: only a safeguarding case offers one (S1-E10-41).
+ *
+ * @returns what the message field needs to know about the person; null for any other case
+ */
+function messagePersonOf({ theCase, caseState }: Pick<CaseParts, 'theCase' | 'caseState'>) {
+  if (!theCase.isSafeguarding) return null;
+  return {
+    caseId: theCase.id,
+    isAdult: theCase.reportedAgeBand === '18_plus',
+    mayHurtThemselves: caseState.reports.some((report) => report.reason === 'self_harm'),
+  };
+}
+
+/**
  * The Decide section: the removal order or safeguarding panel when the case is one, then the
  * Decision form, or the decided notice.
  *
@@ -185,6 +199,7 @@ function DecidePart(parts: Omit<CaseParts, 'sanctions'>) {
     isDeciding: caseState.isDeciding,
     failure: caseState.decideFailure,
     quotable: quotableTextOf(theCase, kept.text),
+    messageTo: messagePersonOf(parts),
   };
   return (
     <>

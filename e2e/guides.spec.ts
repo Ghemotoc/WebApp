@@ -7,6 +7,10 @@
  * - a signed-out visitor reads a guide at /ro/en/guides/start/how-to-start-a-story with its byline,
  *   steps, classic example, Try it, Next and the sign-up band, and the first HTML carries the
  *   search title (brand last), the canonical address, hreflang and the Article data;
+ * - the contents stay beside the steps and mark the one being read, then leave (1440 px); on a
+ *   phone the bar opens them, and a picked step stops under it (S1-E11-123);
+ * - the page stays whole with the text running right to left, the contents on the right;
+ * - every live guide opens with its steps, its exercise and no sideways scroll at 390 px;
  * - the Guides home, an area and the author page show, and an unknown guide says it isn't here;
  * - a first-story help page's old address forwards with a 301 to the Start guide it became
  *   (GUIDES-6 criterion 1);
@@ -15,16 +19,77 @@
  * - every Guides page passes axe and doesn't scroll sideways at 390, 768 and 1440 px, by day and
  *   at night, and keeps the look rules.
  * "How to start a story" shows its full text (S1-E11-65), open since S1-E11-124.
- * Test data: the launch guides, areas and author the migration guides6_launch_guides publishes;
- * nothing is added or removed here.
+ * Test data: the launch guides, areas and author the migration guides6_launch_guides publishes. The
+ * guide's book box shows only a book the reader can open, so one test adds a small "Jane Eyre" at
+ * the address the guide links to and removes it after.
  */
+import type { Locator, Page } from '@playwright/test';
+
 import { expect, test } from './support/test';
 
 import { checkScreen, screenWidths } from './support/accessibility';
+import { runSql } from './support/database';
 import { expectLookRules } from './support/lookCheck';
 
 const guideAddress = '/guides/start/how-to-start-a-story';
 const guidePages = [guideAddress, '/guides', '/guides/start', '/guides/authors/robert'];
+
+/** The book "How to start a story" links to, and the seed's adult writer, who owns the test's copy. */
+const bookSlug = 'jane-eyre-dyogyg';
+const adultWriterId = '00000000-0000-4000-8000-000000000001';
+
+/** Takes the test's book away. */
+function removeBook(): void {
+  runSql(`delete from public.chapters where story_id in
+      (select id from public.stories where slug = '${bookSlug}');
+    delete from public.stories where slug = '${bookSlug}';`);
+}
+
+/** Adds the book with one published chapter, so a visitor can open it. */
+function addBook(): void {
+  removeBook();
+  runSql(`with book as (
+      insert into public.stories (user_id, title, slug, language_code, category_id, rating,
+        first_published_at, last_chapter_published_at)
+      values ('${adultWriterId}', 'Jane Eyre', '${bookSlug}', 'en',
+        (select id from public.categories where slug = 'fiction'), 'all_ages', now(), now())
+      returning id)
+    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+      word_count, status, published_title, published_body, published_word_count, first_published_at)
+    select id, '${adultWriterId}', 'guidebk1', 1, 'One', 'Rain.', 1, 'published', 'One', 'Rain.', 1,
+      now() from book;`);
+}
+
+/**
+ * The addresses of the page's links that match a pattern, each once.
+ *
+ * @returns the paths, once the page has drawn its links
+ */
+async function linksMatching(page: Page, pattern: RegExp): Promise<string[]> {
+  await expect(page.getByRole('main').getByRole('link', { name: /./ }).nth(2)).toBeVisible();
+  const paths = await page
+    .getByRole('main')
+    .getByRole('link')
+    .evaluateAll((links) =>
+      links.map((link) => new URL((link as HTMLAnchorElement).href).pathname),
+    );
+  return [...new Set(paths)].filter((path) => pattern.test(path));
+}
+
+/** Where an element stands on the screen; a test stops when it isn't drawn. */
+async function boxOf(element: Locator) {
+  const box = await element.boundingBox();
+  if (box === null) throw new Error('The element is not drawn.');
+  return box;
+}
+
+/** Checks that the page is no wider than its window. */
+async function expectNoSidewaysScroll(page: Page): Promise<void> {
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(extra).toBeLessThanOrEqual(0);
+}
 
 test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
   // English pages at their plain addresses: an English browser stays there (LANG-3).
@@ -44,12 +109,125 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'Take a famous opening apart: Jane Eyre' }),
     ).toBeVisible();
-    await expect(page.getByRole('complementary', { name: 'Classic example' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Join to try it' })).toBeVisible();
     await expect(
       page.getByRole('link', { name: 'How to come up with a story idea' }),
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Write the next chapter here' })).toBeVisible();
+  });
+
+  test('the book box shows a book the visitor can open, and nothing when it is not there (S1-E11-123)', async ({
+    page,
+  }) => {
+    const box = page.getByRole('complementary', { name: 'Classic example' });
+    // Step 1: with the book on the site, the box names it and its button opens it.
+    addBook();
+    try {
+      await page.goto(guideAddress);
+      await expect(box.getByRole('heading', { level: 2 })).toContainText('Jane Eyre');
+      await expect(box.getByRole('link')).toHaveAttribute('href', `/s/${bookSlug}`);
+    } finally {
+      removeBook();
+    }
+    // Step 2: without it there is no box, and the guide still ends with its exercise.
+    await page.goto(guideAddress);
+    await expect(page.getByRole('link', { name: 'Join to try it' })).toBeVisible();
+    await expect(box).toHaveCount(0);
+  });
+
+  test('the contents stay beside the steps, mark the one being read and leave with the last (S1-E11-123)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(guideAddress);
+    const contents = page.getByRole('navigation', { name: 'In this guide' });
+    const steps = page.getByRole('list', { name: 'Steps' }).locator(':scope > li');
+    // Step 1: a press on step 4 goes there; the contents are still in sight and mark it.
+    const fourth = contents.getByRole('link').nth(3);
+    await fourth.click();
+    await expect(steps.nth(3)).toBeInViewport();
+    await expect(contents).toBeInViewport({ ratio: 1 });
+    await expect(contents.locator('[aria-current="true"]')).toHaveCount(1);
+    await expect(fourth).toHaveAttribute('aria-current', 'true');
+    // Step 2: at the exercise the contents are gone and it has the page's whole width.
+    const exercise = page.getByRole('region').filter({
+      has: page.getByRole('link', { name: 'Join to try it' }),
+    });
+    await exercise.evaluate((box) => box.scrollIntoView({ block: 'start' }));
+    const exerciseBox = await boxOf(exercise);
+    const contentsBox = await boxOf(contents);
+    expect(contentsBox.y + contentsBox.height).toBeLessThan(exerciseBox.y);
+    expect(exerciseBox.width).toBeGreaterThan(1200);
+  });
+
+  test('on a phone the bar opens the contents, and a picked step stops under it (S1-E11-123)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(guideAddress);
+    const nav = page.getByRole('navigation', { name: 'In this guide' });
+    const bar = nav.getByRole('button');
+    await expect(bar).toHaveAccessibleName(/^1 of \d+ · /);
+    // Step 1: open the list and pick the fourth step.
+    await bar.click();
+    await nav.getByRole('link').nth(3).click();
+    await expect(bar).toHaveAttribute('aria-expanded', 'false');
+    await expect(bar).toHaveAccessibleName(/^4 of \d+ · /);
+    // Step 2: its heading shows whole, under the bar.
+    const heading = page
+      .getByRole('list', { name: 'Steps' })
+      .locator(':scope > li')
+      .nth(3)
+      .getByRole('heading', { level: 2 });
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    const barBox = await boxOf(bar);
+    const headingBox = await boxOf(heading);
+    expect(headingBox.y).toBeGreaterThanOrEqual(barBox.y + barBox.height);
+    expect(headingBox.y).toBeLessThan(barBox.y + barBox.height + 80);
+  });
+
+  test('with text from right to left the contents stand on the right (S1-E11-123)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(guideAddress);
+    const contents = page.getByRole('navigation', { name: 'In this guide' });
+    await expect(contents).toBeVisible();
+    await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+    const steps = page.getByRole('list', { name: 'Steps' });
+    await expect.poll(async () => (await boxOf(contents)).x > (await boxOf(steps)).x).toBe(true);
+    await expectNoSidewaysScroll(page);
+  });
+
+  test('every live guide opens in the new page as it is (S1-E11-123)', async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 390, height: 844 });
+    // Step 1: the addresses of every live guide, from the areas' pages.
+    await page.goto('/guides');
+    const areas = await linksMatching(page, /\/guides\/[a-z0-9-]+$/);
+    const guides = new Set<string>();
+    for (const area of areas) {
+      await page.goto(area);
+      for (const guide of await linksMatching(
+        page,
+        /\/guides\/(?!authors)[a-z0-9-]+\/[a-z0-9-]+$/,
+      )) {
+        guides.add(guide);
+      }
+    }
+    expect(guides.size).toBeGreaterThan(5);
+    // Step 2: each has its title, its steps and its exercise, no empty box and no sideways scroll.
+    for (const guide of guides) {
+      await test.step(guide, async () => {
+        await page.goto(guide);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Join to try it' })).toBeVisible();
+        const steps = page.getByRole('list', { name: 'Steps' }).locator(':scope > li');
+        expect(await steps.count()).toBeGreaterThan(0);
+        for (const text of await steps.allInnerTexts()) expect(text.trim()).not.toBe('');
+        await expectNoSidewaysScroll(page);
+      });
+    }
   });
 
   test('a guide’s page loads that guide alone, and a card asks for its guide early (S1-E5-42)', async ({

@@ -50,13 +50,16 @@ export function arrangeGuides(lists: {
   return { areas, home, guides, authors: lists.authors };
 }
 
+/** How many guides "Next" shows at most: one row on a desktop (S1-E11-123). */
+const nextGuidesCount = 3;
+
 /**
  * The guides to show under "Next" (board A13): the guide's own related guides when staff picked
- * them, else the guides after it in its area, then before it, two at most.
+ * them, else the guides after it in its area, then before it, three at most (S1-E11-123).
  *
  * @param guide - the guide being read
  * @param guides - every live guide's card, arranged
- * @returns up to two other guides
+ * @returns up to three other guides
  */
 export function nextGuidesFor(guide: GuideCardEntry, guides: GuideCardEntry[]): GuideCardEntry[] {
   const others = guides.filter((candidate) => candidate.entryKey !== guide.entryKey);
@@ -64,12 +67,12 @@ export function nextGuidesFor(guide: GuideCardEntry, guides: GuideCardEntry[]): 
   const picked = guide.content.related
     .map((key) => others.find((candidate) => candidate.entryKey === key))
     .filter((candidate): candidate is GuideCardEntry => candidate !== undefined);
-  if (picked.length > 0) return picked.slice(0, 2);
+  if (picked.length > 0) return picked.slice(0, nextGuidesCount);
   // Step 2: otherwise the area's next guides, wrapping round to its first ones.
   const sameArea = guides.filter((candidate) => candidate.content.area === guide.content.area);
   const place = sameArea.findIndex((candidate) => candidate.entryKey === guide.entryKey);
   const wrapped = [...sameArea.slice(place + 1), ...sameArea.slice(0, Math.max(place, 0))];
-  return wrapped.slice(0, 2);
+  return wrapped.slice(0, nextGuidesCount);
 }
 
 /**

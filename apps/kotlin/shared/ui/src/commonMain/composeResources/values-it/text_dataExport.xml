@@ -222,6 +222,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Ogni verifica dell’età: risultato e data, mai una foto.</string>
     <string name="dataExport__guide__tables__appeals">Reclami contro le decisioni di moderazione.</string>
     <string name="dataExport__guide__tables__blocks">Gli account che hai bloccato.</string>
+    <string name="dataExport__guide__tables__case_messages">Messaggi dal team. Eliminati dopo 90 giorni.</string>
     <string name="dataExport__guide__tables__certificates">Attestati di scrittura.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">I capitoli dei compagni aperti in una classe con i punti, perché i punti seguano la lettura.</string>
     <string name="dataExport__guide__tables__class_point_gifts">I punti di classe dati ai capitoli dei compagni, con i messaggi.</string>

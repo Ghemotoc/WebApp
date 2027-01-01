@@ -579,7 +579,7 @@
     "publicNow": "Anyone can read it now, within its rating.",
     "pick": "Class",
     "share": "Share only with this class",
-    "sharedWith": "Only {{name}} can read it now.",
+    "sharedWith": "Only {{name}} and our moderators can read it now.",
     "sharedWithDeleted": "Its class was deleted, so other members can't read it.",
     "makePublic": "Make it public",
     "saved": "Saved.",

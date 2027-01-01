@@ -94,6 +94,11 @@ import { gzipSync } from 'node:zlib';
  * larger language. The people and library texts load with their own components, and each page's
  * list no longer names the files every page has (server/entry-preloads.ts), so it measures 282 and
  * 353 and the budgets stay as they were. The trim to make next is the zod schemas chunk.
+ * S1-E1-29, 1 Jan 2027: that chunk is out. What every page reads first is checked by small plain
+ * checks (src/lib/plainChecks.ts) or loads its schema with the action that needs it, so main goes
+ * from 285 and 360 to 257 and 333; the budgets stay. If 25 KB come back at once, look for a new
+ * `import { z } from 'zod'` behind something the shell or the reader imports. The trim to make next
+ * is the account texts (about 14 KB, which only the account screens and four notices use).
  */
 export const budgetsInKilobytes = { firstLoad: 285, chapterReader: 360 };
 

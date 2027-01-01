@@ -10,14 +10,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import {
-  admitFromWaitlist,
-  admitWaitlistWave,
-  fetchMyWaitlist,
-  fetchStaffWaitlist,
-  saveMyWaitlistInterest,
-  WaitlistError,
-} from './waitlist';
+import { admitFromWaitlist, admitWaitlistWave, fetchStaffWaitlist } from './staffWaitlist';
+import { fetchMyWaitlist, saveMyWaitlistInterest, WaitlistError } from './waitlist';
 
 /**
  * A fake client whose rpc() answers once with the given data or error.

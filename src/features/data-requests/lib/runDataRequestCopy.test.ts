@@ -231,6 +231,14 @@ describe('makeDataRequestCopy', () => {
     ]);
   });
 
+  it('says in the data file what no copy holds, because these files come without the guide', async () => {
+    const fake = fakeClient();
+    await makeDataRequestCopy(runOptions(fake.client, 'separate'));
+    const data = [...fake.uploads.values()][0];
+    const text = new TextDecoder().decode(data?.bytes as Uint8Array);
+    expect(JSON.parse(text)).toMatchObject({ about_this_copy: guideWords('').leftOut });
+  });
+
   it('stops at the database’s refusal and sends nothing', async () => {
     const fake = fakeClient({ refuse: 'admin_data_request_export' });
     await expect(makeDataRequestCopy(runOptions(fake.client, 'zip'))).rejects.toEqual(

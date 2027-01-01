@@ -103,6 +103,7 @@
       "acted": "Wir haben eine Maßnahme ergriffen.",
       "no_action": "Geprüft: Es verstößt gegen keine Regel und kein Gesetz, deshalb bleibt es online."
     },
+    "appeal": "Nicht einverstanden? <contact>Schreib dem Moderationsteam</contact> innerhalb von sechs Monaten und nenne {{reference}}.",
     "unknownItem": "Etwas, das du gemeldet hast",
     "reasons": {
       "illegal_content": "Rechtswidrige Inhalte",

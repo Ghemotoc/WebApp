@@ -136,6 +136,7 @@
     <string name="notifications__what__firstReaderShared">hat ein Kapitel aus %1$s vor der Veröffentlichung mit dir geteilt.</string>
     <!-- %1 = where -->
     <string name="notifications__what__firstReaderAnswered">hat die Fragen beantwortet: %1$s.</string>
+    <string name="notifications__what__teamMessage">Du hast eine Nachricht vom Team.</string>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">möchte %1$s beitreten.</item>
@@ -276,6 +277,7 @@
     <string name="notifications__actions__startExploring">Umsehen</string>
     <string name="notifications__actions__openThread">Thread öffnen</string>
     <string name="notifications__actions__openSettings">Einstellungen öffnen</string>
+    <string name="notifications__actions__openMessage">Nachricht öffnen</string>
     <string name="notifications__unread">Ungelesen</string>
     <string name="notifications__empty__body">Nichts Neues. Hier stehen Benachrichtigungen zu Geschichten, Antworten und Followern.</string>
     <string name="notifications__decisionsCard__heading">Entscheidungen über Beiträge</string>

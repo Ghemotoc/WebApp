@@ -5,6 +5,7 @@
  *
  * Who shows it: StaffDataRequestPage, for a request for a copy or to move the data. What it calls:
  * useDataRequestCopy (build, send, open a file, resend the parent's link) and the parts beside it.
+ * Safeguarding staff also read when a message from the team isn't in the copy (S1-E10-41).
  * On the parent's path (part c3) the files go to the parent by a one-time link, not to the person.
  */
 import { Notice } from '@/components/ui/Notice';
@@ -89,6 +90,9 @@ export function DataRequestCopyPanel({ request }: { request: DataRequestDetail }
     <DataRequestSection id="data-request-copy" heading={t('copy.heading')}>
       <CopyNotices request={request} copy={copy} blocked={blocked} />
       {blocked === null && <DataRequestCopyForm isSending={copy.isSending} onSend={copy.send} />}
+      {copy.leftOutReason !== null && (
+        <Notice tone="info">{t(`copy.leftOut.${copy.leftOutReason}`)}</Notice>
+      )}
       <DataRequestFiles
         files={request.files}
         forParent={request.goesToParent}

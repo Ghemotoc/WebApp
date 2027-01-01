@@ -131,7 +131,8 @@
     "seriesNewBook_few": "haben {{story}} in eine Reihe aufgenommen, der du folgst.",
     "firstReaderAsked": "bittet dich, ein Kapitel aus {{story}} vor der Veröffentlichung zu lesen.",
     "firstReaderShared": "hat ein Kapitel aus {{story}} vor der Veröffentlichung mit dir geteilt.",
-    "firstReaderAnswered": "hat die Fragen beantwortet: {{where}}."
+    "firstReaderAnswered": "hat die Fragen beantwortet: {{where}}.",
+    "teamMessage": "Du hast eine Nachricht vom Team."
   },
   "grouped": {
     "reactions_one": "{{count}} Reaktion",
@@ -209,7 +210,8 @@
     "seePrivacy": "Einstellungen zur Privatsphäre ansehen",
     "startExploring": "Umsehen",
     "openThread": "Thread öffnen",
-    "openSettings": "Einstellungen öffnen"
+    "openSettings": "Einstellungen öffnen",
+    "openMessage": "Nachricht öffnen"
   },
   "unread": "Ungelesen",
   "empty": {

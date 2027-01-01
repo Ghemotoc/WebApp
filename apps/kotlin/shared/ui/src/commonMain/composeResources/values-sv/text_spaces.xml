@@ -633,7 +633,7 @@
     <string name="spaces__storyClass__pick">Klass</string>
     <string name="spaces__storyClass__share">Dela bara med den här klassen</string>
     <!-- %1 = name -->
-    <string name="spaces__storyClass__sharedWith">Bara %1$s kan läsa den nu.</string>
+    <string name="spaces__storyClass__sharedWith">Bara %1$s och våra moderatorer kan läsa den nu.</string>
     <string name="spaces__storyClass__sharedWithDeleted">Klassen är raderad, så andra medlemmar kan inte läsa den.</string>
     <string name="spaces__storyClass__makePublic">Gör den offentlig</string>
     <string name="spaces__storyClass__saved">Sparat.</string>

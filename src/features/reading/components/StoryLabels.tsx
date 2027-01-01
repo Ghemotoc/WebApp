@@ -25,7 +25,7 @@ import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { runningPauseEnd } from '@/lib/comment-pause';
 import { languageMenuName } from '@/lib/language-names';
 import { formatLocalDayAndTime } from '@/lib/local-time';
-import { isForEveryone, ratingMinimumAge } from '@/schemas/story';
+import { isForEveryone, ratingMinimumAge } from '@/schemas/storyRatings';
 
 import type { StoryPageData } from '../api/storyPage';
 import { languageAttributes } from '@/lib/text-direction';

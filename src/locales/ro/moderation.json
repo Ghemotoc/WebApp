@@ -151,6 +151,7 @@
       "sending": "Se trimite…",
       "sent": "Decizie salvată. Cazul și raportările lui s-au închis.",
       "nextSteps": "Măsura se aplică imediat: avertisment, suspendare, blocare, ascundere sau eliminare. Persoana primește motivarea, fiecare raportor află rezultatul, iar cei din formularul public primesc un email.",
+      "nextStepsNoAction": "Nu se ascunde nimic și nimeni nu primește un avertisment sau o motivare. Un mesaj de la echipă înlocuiește notificarea obișnuită. Fiecare raportor află rezultatul, iar cei din formularul public primesc un email.",
       "suspensionDays": "Pentru cât timp?",
       "days_1": "1 zi",
       "days_7": "7 zile",
@@ -161,7 +162,12 @@
       "messageHint": "Intră în motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Nu numi raportorul.",
       "messageMissing": "Scrie ce îi spunem persoanei. Orice decizie în afară de „Fără acțiune” trimite o motivare.",
       "banMessageHint": "Spune ce a postat sau a făcut persoana și când. Primește aceste cuvinte pe email. Nu spune cine a raportat. Nu cita un mesaj privat.",
-      "banMessageMissing": "Scrie întâi motivul pentru persoană."
+      "banMessageMissing": "Scrie întâi motivul pentru persoană.",
+      "personMessage": "Mesaj pentru persoană",
+      "personMessageHint": "Nu este un avertisment și nu se adaugă la abateri. Nu spune cine a raportat. Nu presupune o boală.",
+      "addReadyMessage": "Adaugă mesajul pregătit",
+      "noMessageQuestion": "Nu trimiți niciun mesaj? Persoana primește totuși o notificare că s-a luat o decizie în acest caz.",
+      "sendWithoutMessage": "Trimite fără mesaj"
     },
     "summary": "{{what}}. Raportări: {{count}}, prima primită {{when}}. Raportările despre același lucru sunt grupate aici.",
     "statementsHeading": "Motivarea deciziei",
@@ -185,7 +191,8 @@
       "sanctionsSummary_other": "{{count}} de sancțiuni",
       "statementSummary": "Ce i s-a spus persoanei",
       "nothingToDo": "Nu mai e nimic de făcut aici: cazul e decis."
-    }
+    },
+    "messageSent": "Persoana a primit un mesaj de la echipă."
   },
   "failures": {
     "not_allowed": "Nu poți face asta. Doar echipa de moderare poate, iar cazurile de protecția copilului cer permisiunea de protecție.",
@@ -335,7 +342,7 @@
     "heading": "Protecția copilului",
     "steps": {
       "risk": "Citește raportările și conținutul. Este cineva în pericol chiar acum?",
-      "emergency": "Dacă o viață este în pericol, sună întâi la 112 și spune în ce țară e persoana. Apoi continuă aici.",
+      "emergency": "Dacă viața cuiva este în pericol, sună întâi la 112. Ajungi la centrul de urgență din țara din care suni. Spune în ce țară se află persoana și roagă-i să transmită mai departe. Dacă nu pot, sună la poliția din țara în care ești.",
       "contacts": "Dă-i persoanei linia de ajutor de mai jos în mesajul tău, în limba ei.",
       "evidence": "Pregătește pachetul de probe dacă poliția sau o linie de ajutor va avea nevoie de el.",
       "refer": "O imagine sexuală cu un copil se sesizează în aceeași zi la poliția din țara în cauză. Dacă țara nu e clară, sună la poliția suedeză, 114 14. Pașii sunt mai jos, la „Sesizează poliția azi”. Notează fiecare sesizare către o autoritate, cu referința ei.",

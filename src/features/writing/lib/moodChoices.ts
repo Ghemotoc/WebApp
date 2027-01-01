@@ -2,9 +2,12 @@
  * moodChoices: what pressing a mood chip does to the story's moods (MOODS-1): untick it, or tick
  * it while fewer than two are ticked.
  *
- * Who calls it: components/MoodPickerField.tsx. What it calls: nothing.
+ * Who calls it: components/MoodPickerField.tsx; src/schemas/story.ts takes the limit from here, so
+ * the story lists that read moods don't load the form's schemas (S1-E1-29). What it calls: nothing.
  */
-import { MAXIMUM_STORY_MOODS } from '@/schemas/story';
+
+/** At most this many moods per story (MOODS-1; stories_mood_slugs_are_keys). */
+export const MAXIMUM_STORY_MOODS = 2;
 
 /**
  * The list after a chip is pressed: untick it, or tick it while there is room.

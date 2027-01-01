@@ -218,6 +218,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Varje ålderskontroll: resultat och datum, aldrig ett foto.</string>
     <string name="dataExport__guide__tables__appeals">Överklaganden av moderatorernas beslut.</string>
     <string name="dataExport__guide__tables__blocks">Kontona du har blockerat.</string>
+    <string name="dataExport__guide__tables__case_messages">Meddelanden från teamet. Raderas efter 90 dagar.</string>
     <string name="dataExport__guide__tables__certificates">Diplom för skrivande.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">Klasskamraters kapitel som du har öppnat i en klass med poäng, så att poäng ges efter läsning.</string>
     <string name="dataExport__guide__tables__class_point_gifts">Klasspoäng du har gett till klasskamraters kapitel, med anteckningar.</string>

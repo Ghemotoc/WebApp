@@ -588,7 +588,7 @@
     "publicNow": "Agora qualquer pessoa pode ler, dentro da classificação.",
     "pick": "Turma",
     "share": "Compartilhar só com esta turma",
-    "sharedWith": "Agora só {{name}} pode ler.",
+    "sharedWith": "Agora só {{name}} e nossa equipe de moderação podem ler.",
     "sharedWithDeleted": "A turma foi excluída, por isso outros membros não podem ler a história.",
     "makePublic": "Tornar pública",
     "saved": "Salvo.",

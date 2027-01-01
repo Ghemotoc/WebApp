@@ -103,6 +103,7 @@
       "acted": "Vi har grebet ind over for det.",
       "no_action": "Undersøgt: Det bryder hverken regler eller lov, så det bliver stående."
     },
+    "appeal": "Er du uenig? <contact>Skriv til moderatorerne</contact> inden for seks måneder, og angiv {{reference}}.",
     "unknownItem": "Noget, du har rapporteret",
     "reasons": {
       "illegal_content": "Ulovligt indhold",

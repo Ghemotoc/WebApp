@@ -153,5 +153,6 @@ describe('opensInPanel', () => {
 
   it('a decision about a post opens beside the list, with its reasons (board E17)', () => {
     expect(opensInPanel({ ...note, kind: 'moderation_decision', commentId: null })).toBe(true);
+    expect(opensInPanel({ ...note, kind: 'team_message', commentId: null })).toBe(true);
   });
 });

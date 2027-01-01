@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Diga qual autoridade envia a ordem.</string>
     <string name="notices__form__kindPlaceholder">Escolha uma opção</string>
     <string name="notices__order__heading">Ordem de remoção</string>
-    <string name="notices__order__intro">Para autoridades competentes que enviam uma ordem de remoção nos termos do Regulamento (UE) 2021/784. Ela chega na hora à pessoa de plantão; agimos em até uma hora depois do recebimento.</string>
+    <string name="notices__order__intro">Para autoridades competentes que enviam uma ordem de remoção nos termos do Regulamento (UE) 2021/784. Ela chega imediatamente à nossa equipe. Agimos em até uma hora depois do recebimento.</string>
     <string name="notices__order__authority">Autoridade emissora</string>
     <string name="notices__order__orderReference">Referência da ordem</string>
     <string name="notices__order__orderText">A ordem, ou um resumo dela</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">A denúncia foi salva, mas a confirmação não foi enviada. Guarde a referência acima. Para acrescentar algo, escreva para %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Referência %1$s. Recebida em: %2$s. A pessoa de plantão foi avisada.</string>
+    <string name="notices__received__orderBody">Referência %1$s. Recebida em: %2$s. Nossa equipe foi avisada.</string>
     <string name="notices__received__again">Enviar outra denúncia</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Voltar ao %1$s</string>

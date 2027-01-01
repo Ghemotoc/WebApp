@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Scrie numele autorității care trimite ordinul.</string>
     <string name="notices__form__kindPlaceholder">Alege una</string>
     <string name="notices__order__heading">Ordin de eliminare</string>
-    <string name="notices__order__intro">Pentru autoritățile competente care trimit un ordin de eliminare conform Regulamentului (UE) 2021/784. Ajunge imediat la persoana de gardă; acționăm în cel mult o oră de la primire.</string>
+    <string name="notices__order__intro">Pentru autoritățile competente care trimit un ordin de eliminare conform Regulamentului (UE) 2021/784. Ajunge imediat la echipa noastră. Acționăm în cel mult o oră de la primire.</string>
     <string name="notices__order__authority">Autoritatea emitentă</string>
     <string name="notices__order__orderReference">Numărul ordinului</string>
     <string name="notices__order__orderText">Ordinul sau un rezumat al lui</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">Raportare salvată, dar confirmarea nu s-a trimis. Păstrează referința de mai sus. Pentru completări, scrie la %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Referința %1$s. Primit: %2$s. Persoana de gardă a fost alertată.</string>
+    <string name="notices__received__orderBody">Referința %1$s. Primit: %2$s. Echipa noastră a fost alertată.</string>
     <string name="notices__received__again">Trimite altă raportare</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Înapoi la %1$s</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Archivierte Geschichten</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">Ein geschlossenes Konto mit dieser E-Mail-Adresse hat bis %1$s Geschichten im Archiv. Gib die Angaben zu diesem Konto ein, um sie als private Entwürfe zurückzuholen.</string>
+    <string name="storyArchive__intro">Ein geschlossenes Konto mit dieser E-Mail-Adresse hat bis %1$s Geschichten im Archiv. Gib die Angaben zu diesem Konto ein, um sie als Entwürfe zurückzuholen. Andere Mitglieder können einen Entwurf nicht sehen.</string>
     <string name="storyArchive__pictures">Bilder werden nicht archiviert. Füge Cover und Bilder von Figuren neu hinzu.</string>
     <string name="storyArchive__birthYear">Geburtsjahr</string>
     <string name="storyArchive__birthYearHint">Das Jahr, das beim Erstellen des Kontos angegeben wurde.</string>
@@ -21,9 +21,9 @@
     <string name="storyArchive__nameMissing">Gib ein Pseudonym, einen Benutzernamen oder den Titel einer Geschichte ein.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s Geschichte ist als privater Entwurf zurück.</item>
-        <item quantity="few">%1$s Geschichten sind als private Entwürfe zurück.</item>
-        <item quantity="other">%1$s Geschichten sind als private Entwürfe zurück.</item>
+        <item quantity="one">%1$s Geschichte ist als Entwurf zurück.</item>
+        <item quantity="few">%1$s Geschichten sind als Entwürfe zurück.</item>
+        <item quantity="other">%1$s Geschichten sind als Entwürfe zurück.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

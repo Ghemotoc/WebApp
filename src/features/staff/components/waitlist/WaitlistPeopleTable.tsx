@@ -10,7 +10,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import type { WaitingPerson } from '@/features/waitlist/api/waitlist';
+import type { WaitingPerson } from '@/features/waitlist/api/staffWaitlist';
 
 import { countryName } from './countryName';
 import { dateLocaleFor } from '../../../../lib/romania-time';

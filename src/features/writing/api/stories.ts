@@ -22,17 +22,17 @@
 import type { CoverColourKey, CoverDesignKey } from '@/components/covers/coverDesigns';
 import type { Database } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
-import {
-  coverJsonFor,
-  type AiDisclosure,
-  type CommentAudience,
-  type NewStoryInput,
-  type StoryRating,
-  type StoryRatingReason,
-  type StorySettingsInput,
-  type StoryVisibility,
+import type {
+  AiDisclosure,
+  CommentAudience,
+  NewStoryInput,
+  StoryRating,
+  StoryRatingReason,
+  StorySettingsInput,
+  StoryVisibility,
 } from '@/schemas/story';
 
+import { coverJsonFor } from '../lib/coverJson';
 import { setMyStoryMoods } from './moods';
 
 /** A category as the form shows it: its key (translated by the screen) and its order. */

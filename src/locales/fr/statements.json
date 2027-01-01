@@ -103,6 +103,7 @@
       "acted": "Nous avons pris une mesure.",
       "no_action": "Nous avons vérifié : ce n’est contraire ni à nos règles ni à la loi. Cela reste donc en ligne."
     },
+    "appeal": "Pas d’accord ? <contact>Écris à l’équipe de modération</contact> dans les six mois et indique {{reference}}.",
     "unknownItem": "Quelque chose que tu as signalé",
     "reasons": {
       "illegal_content": "Contenu illégal",

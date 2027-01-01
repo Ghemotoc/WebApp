@@ -17,7 +17,7 @@
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Personagens, lugares, ligações e ordem, ao lado de cada história. Tudo é privado até você compartilhar uma área com os leitores.",
+    "lead": "Personagens, lugares, ligações e ordem, ao lado de cada história. Os outros membros não veem nada disso até você compartilhar uma área com os leitores.",
     "privateNote": "Outros membros não podem ver um plano, a menos que você compartilhe partes dele.",
     "loadFailed": "Não foi possível carregar os planos. Tente de novo.",
     "wordsOnly_one": "{{formatted}} palavra",
@@ -62,7 +62,7 @@
   "signedOut": "Entre para planejar histórias.",
   "notFound": "História não encontrada nesta conta. Pode ter sido excluída.",
   "loadFailed": "Não foi possível carregar o plano. Tente de novo.",
-  "privateNote": "Privado até você compartilhar uma área com os leitores.",
+  "privateNote": "Os outros membros não o veem até você compartilhar uma área com os leitores.",
   "save": {
     "saving": "Salvando…",
     "saved": "Salvo",
@@ -71,7 +71,7 @@
   },
   "details": {
     "heading": "Detalhes da história",
-    "sharedHint": "O título, o gênero e a classificação também mudam na página da história. O resto continua privado.",
+    "sharedHint": "O título, o gênero e a classificação também mudam na página da história. Os outros membros não veem o resto.",
     "title": "Título",
     "titleRequired": "Dê um título à história.",
     "genre": "Categoria",
@@ -1009,7 +1009,7 @@
   "readers": {
     "documentTitle": "O que os leitores veem de {{title}}: Story Atlas",
     "heading": "O que os leitores veem",
-    "intro": "O plano é privado até uma área ser ativada. Para guardar um personagem, uma relação ou uma ficha só para você, use Manter privado na página deles.",
+    "intro": "Os outros membros não veem o plano até uma área ser ativada. Para esconder um personagem, uma relação ou uma ficha, use Manter privado na página deles.",
     "notPublished": "Ainda não publicada, por isso os leitores não veem nada disto.",
     "previewLink": "Ver como leitor",
     "areas": {
@@ -1555,5 +1555,9 @@
       "some_many": "{{count}} de áreas estão na página do livro. Mude em Leitores.",
       "some_other": "{{count}} áreas estão na página do livro. Mude em Leitores."
     }
+  },
+  "learn": {
+    "help": "Como funciona o Story Atlas",
+    "characterGuide": "Como criar um personagem"
   }
 }

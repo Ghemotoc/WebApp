@@ -3,7 +3,7 @@
 <resources>
     <string name="storyArchive__heading">Arkiverade berättelser</string>
     <!-- %1 = date -->
-    <string name="storyArchive__intro">Ett avslutat konto med den här e-postadressen har berättelser i arkivet till %1$s. Ange kontots uppgifter för att hämta tillbaka dem som privata utkast.</string>
+    <string name="storyArchive__intro">Ett avslutat konto med den här e-postadressen har berättelser i arkivet till %1$s. Ange kontots uppgifter för att hämta tillbaka dem som utkast. Andra medlemmar kan inte se ett utkast.</string>
     <string name="storyArchive__pictures">Bilder arkiveras inte: lägg till omslag och bilder på karaktärer igen.</string>
     <string name="storyArchive__birthYear">Födelseår</string>
     <string name="storyArchive__birthYearHint">Året som angavs när kontot skapades.</string>
@@ -21,9 +21,9 @@
     <string name="storyArchive__nameMissing">Ange en pseudonym, ett användarnamn eller titeln på en berättelse.</string>
     <!-- %1 = count -->
     <plurals name="storyArchive__restored">
-        <item quantity="one">%1$s berättelse är tillbaka som privat utkast.</item>
-        <item quantity="few">%1$s berättelser är tillbaka som privata utkast.</item>
-        <item quantity="other">%1$s berättelser är tillbaka som privata utkast.</item>
+        <item quantity="one">%1$s berättelse är tillbaka som utkast.</item>
+        <item quantity="few">%1$s berättelser är tillbaka som utkast.</item>
+        <item quantity="other">%1$s berättelser är tillbaka som utkast.</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="storyArchive__notRestored">

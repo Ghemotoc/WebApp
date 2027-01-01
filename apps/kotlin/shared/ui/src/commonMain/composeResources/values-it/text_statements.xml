@@ -99,6 +99,8 @@
     <string name="statements__reports__explain__removed">Violava le nostre regole o la legge, quindi l’abbiamo rimosso.</string>
     <string name="statements__reports__explain__acted">Siamo intervenuti.</string>
     <string name="statements__reports__explain__no_action">Controllato: non viola nessuna regola o legge, quindi resta visibile.</string>
+    <!-- %1 = reference -->
+    <string name="statements__reports__appeal">Non sei d’accordo? &lt;contact&gt;Scrivi ai moderatori&lt;/contact&gt; entro sei mesi e indica %1$s.</string>
     <string name="statements__reports__unknownItem">Un contenuto che hai segnalato</string>
     <string name="statements__reports__reasons__illegal_content">Contenuto illegale</string>
     <string name="statements__reports__reasons__harassment">Molestie</string>
