@@ -92,6 +92,7 @@ test.describe('links that name a language (S1-E18-25)', () => {
     '/ro/settings',
     '/ro/discover',
     '/ro/forums',
+    '/ro/prompts',
     '/ro/contact',
     '/ro/legal/terms',
   ]) {
