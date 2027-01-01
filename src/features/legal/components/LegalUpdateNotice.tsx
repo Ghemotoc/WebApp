@@ -14,7 +14,6 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -54,7 +53,6 @@ export function LegalUpdateNotice() {
         aria-labelledby="legal-update-title"
         className="flex flex-col gap-3 rounded-card border border-border bg-tint p-6"
       >
-        <Eyebrow>{t('update.eyebrow')}</Eyebrow>
         <h2
           id="legal-update-title"
           className="m-0 font-heading type-heading font-bold text-ink-heading"

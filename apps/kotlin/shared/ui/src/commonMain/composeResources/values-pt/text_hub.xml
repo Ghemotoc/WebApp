@@ -56,7 +56,7 @@
     <string name="hub__hub__prompt__eyebrow">Ideia da semana</string>
     <string name="hub__hub__prompt__earlierEyebrow">Ideia anterior</string>
     <string name="hub__hub__prompt__endsToday">termina hoje</string>
-    <string name="hub__hub__prompt__write">Escrever a partir desta ideia</string>
+    <string name="hub__hub__prompt__write">Escrever com esta ideia</string>
     <string name="hub__hub__prompt__another">Outra ideia</string>
     <string name="hub__hub__prompt__writingFrom">Escrevendo a partir desta ideia</string>
     <string name="hub__hub__prompt__loadFailed">Não foi possível carregar a ideia para escrever. Tente de novo.</string>
@@ -66,7 +66,6 @@
     <string name="hub__hub__prompt__storiesHeading">Histórias desta ideia</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Histórias da ideia “%1$s”</string>
-    <string name="hub__hub__prompt__noStories">Ainda não há histórias desta ideia.</string>
     <string name="hub__hub__prompt__storiesFailed">Não foi possível carregar as histórias desta ideia. Tente de novo.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -501,6 +500,8 @@
     <string name="hub__promptsPage__helpHeading">Ajuda para escrever</string>
     <string name="hub__promptsPage__pathLine">Uma lição curta e uma pequena tarefa por dia</string>
     <string name="hub__promptsPage__guidesLine">Como planejar, escrever e revisar</string>
+    <string name="hub__promptsPage__thisWeek">A ideia desta semana</string>
+    <string name="hub__promptsPage__earlier">Ideias anteriores</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Caminho de aprendizado · %1$s</string>
     <string name="hub__path__backToHub">Voltar ao Cantinho da escrita</string>

@@ -84,7 +84,6 @@
   "block": {
     "button": "Blockera",
     "open": "Blockera {{name}}",
-    "eyebrow": "Blockera",
     "title": "Blockera {{name}}?",
     "body": "Ingen av er kan skicka meddelanden till eller följa den andra. {{name}} får inte veta det.",
     "confirm": "Blockera {{name}}",

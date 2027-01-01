@@ -1,9 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} tråd",
-  "eyebrow_few": "{{count, number}} tråder",
-  "eyebrow_other": "{{count, number}} tråder",
   "title": "Sammen",
-  "intro": "Spør om skriving, bytt tilbakemeldinger og møt andre som skriver. Det er gratis å lese, men du trenger en konto for å skrive innlegg.",
+  "intro": "Skriveforum for spørsmål, tilbakemeldinger og bokprat.",
   "loadFailed": "Kunne ikke hente forumene. Prøv igjen.",
   "empty": "Det finnes ingen forum ennå.",
   "forumCount_one": "{{count}} forum",
@@ -243,7 +240,6 @@
   "unread": {
     "new": "Nye innlegg siden sist",
     "none": "Ingen nye innlegg",
-    "markAll": "Merk alt som lest",
     "mark": "Merk som lest",
     "markLabel": "Merk som lest: {{name}}",
     "markFailed": "Kunne ikke merke som lest. Prøv igjen.",

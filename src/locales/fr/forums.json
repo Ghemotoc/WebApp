@@ -1,10 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} discussion",
-  "eyebrow_few": "{{count, number}} discussions",
-  "eyebrow_many": "{{count, number}} de discussions",
-  "eyebrow_other": "{{count, number}} discussions",
   "title": "Ensemble",
-  "intro": "Pose des questions sur l’écriture, échange des avis et rencontre d’autres plumes. La lecture est libre. Pour écrire, il faut un compte.",
+  "intro": "Des forums d’écriture pour les questions, les avis et les livres.",
   "loadFailed": "Impossible de charger les forums. Réessaie.",
   "empty": "Il n’y a pas encore de forums.",
   "forumCount_one": "{{count}} forum",
@@ -254,7 +250,6 @@
   "unread": {
     "new": "De nouveaux messages depuis ta dernière visite",
     "none": "Pas de nouveaux messages",
-    "markAll": "Tout marquer comme lu",
     "mark": "Marquer comme lu",
     "markLabel": "Marquer comme lu : {{name}}",
     "markFailed": "Impossible de marquer comme lu. Réessaie.",

@@ -193,7 +193,7 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await chapterNav(page).scrollIntoViewIfNeeded();
     const about = page.getByTestId('chapter-end-about');
-    await expect(about.getByRole('heading', { name: 'About this story' })).toBeVisible();
+    await expect(about.getByRole('heading', { name: 'Stația meteo' })).toBeVisible();
     // The story's part: the title and "Story page" open the story, then the facts.
     await expect(about.getByRole('link', { name: 'Stația meteo' })).toHaveAttribute(
       'href',
@@ -232,10 +232,9 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     // The first chapter's published text counts 2,140 words; the second, 3 (seedChapters).
     runSql(`update public.chapters set published_word_count = 2140 where code = 'readera1';`);
     const page = await openAsPersona(browser, 'teacher', `/s/${slug}`);
-    // Board B01: Words after Chapters, the published chapters' words added up.
-    const numbers = page.getByRole('group', { name: 'Story numbers' });
-    await expect(numbers.getByText('Words', { exact: true })).toBeVisible();
-    await expect(numbers.getByText('2,143', { exact: true })).toBeVisible();
+    // The published chapters' words added up, in the line of facts (S1-E20-02).
+    const facts = page.getByRole('list', { name: 'About this story' });
+    await expect(facts.getByText('2,143 words', { exact: true })).toBeVisible();
     // Board B01: each chapter row shows its words under the title, in the muted meta type.
     const firstWords = page.locator('[data-chapter-words]').first();
     await expect(firstWords).toHaveText('2,140 words');

@@ -14,13 +14,14 @@ import { namesLanguageWords, namesMainWords, type NamesAddress } from '@/lib/cha
 
 import type { NamesList } from '../api/characterNames';
 import { useNamesList } from '../hooks/useCharacterNames';
+import { useNamesKind } from '../hooks/useNamesKind';
 import { useNamesLinks } from '../hooks/useNamesLinks';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
 import { LetterLinks } from './LetterLinks';
 import { ListPageLinks, NameRows } from './NameRows';
 import { NamesClosing } from './NamesClosing';
-import { NamesState } from './NamesState';
+import { PageState } from '@/app/shell/PageState';
 
 /**
  * The green box: the title, the note about missing meanings and the links to the other lists.
@@ -29,7 +30,9 @@ import { NamesState } from './NamesState';
  */
 function ListHeader({ list }: { list: NamesList }) {
   const { t, i18n } = useNamesTranslation();
+  const kind = useNamesKind();
   const head = namesLanguageWords(i18n.language, list.language, {
+    kind,
     letter: list.letter,
     page: list.page,
     isWorthListing: list.is_worth_listing,
@@ -68,13 +71,19 @@ export function NamesListPage({ place }: { place: NamesAddress & { languageSlug:
   const linkTo = useNamesLinks();
   const { data, isError } = useNamesList(place);
   if (isError || data === undefined || data === null) {
-    return <NamesState isError={isError} isMissing={data === null} />;
+    return <PageState isError={isError} isMissing={data === null} />;
   }
   return (
     <PageContainer className="flex flex-col gap-4 pt-6 pb-16">
       <p className="m-0">
         <Link to={linkTo()} className="font-semibold text-link">
-          {namesMainWords(i18n.language, { languageCount: 0, hasMeanings: false }).heading}
+          {
+            namesMainWords(i18n.language, {
+              kind: place.kind,
+              languageCount: 0,
+              hasMeanings: false,
+            }).heading
+          }
         </Link>
       </p>
       <ListHeader list={data} />

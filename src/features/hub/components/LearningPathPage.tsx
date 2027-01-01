@@ -83,16 +83,16 @@ function DayLesson({ step, path }: { step: LearningStep; path: LearningPathState
       className="flex min-w-0 flex-[999_1_480px] flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card md:p-8"
     >
       <div className="flex flex-col gap-2">
-        <p className="eyebrow m-0">
-          {t('path.dayOf', { day: step.day, total: path.steps.length })}
-          {step.isDone && ` · ${t('hub.path.done')}`}
-        </p>
         <h2
           id="path-day"
           className="m-0 font-heading type-heading leading-tight font-bold wrap-anywhere text-ink-heading"
         >
           {isRomanian ? step.titleRo : step.titleEn}
         </h2>
+        <p className="m-0 type-meta">
+          {t('path.dayOf', { day: step.day, total: path.steps.length })}
+          {step.isDone && ` · ${t('hub.path.done')}`}
+        </p>
       </div>
       <div className="flex flex-col gap-3">
         {lessonParagraphs(lesson).map((paragraph) => (

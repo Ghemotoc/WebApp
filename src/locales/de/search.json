@@ -34,9 +34,7 @@
     }
   },
   "seeAll": {
-    "writersEyebrow": "Suche",
     "writersTitle": "Schreibende zu „{{term}}“",
-    "tagsEyebrow": "Suche",
     "tagsTitle": "Schlagwörter zu „{{term}}“",
     "backToSearch": "Zurück zur Suche",
     "loadMore": "Mehr laden",

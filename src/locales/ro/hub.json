@@ -53,7 +53,6 @@
       "storyTag": "După publicare, povestea poartă eticheta „{{name}}” și apare lângă celelalte pornite de la tema asta.",
       "storiesHeading": "Povești pornite de la tema asta",
       "storiesOfNamed": "Povești pornite de la tema „{{name}}”",
-      "noStories": "Încă nicio poveste pornită de la tema asta.",
       "storiesFailed": "Poveștile pornite de la tema asta nu s-au putut încărca. Încearcă din nou."
     },
     "campaign": {
@@ -579,7 +578,9 @@
     "empty": "Încă n-a scris nimeni pornind de la tema asta. Începi tu?",
     "helpHeading": "Ajutor la scris",
     "pathLine": "O lecție scurtă și o sarcină mică în fiecare zi",
-    "guidesLine": "Cum plănuiești, scrii și corectezi"
+    "guidesLine": "Cum plănuiești, scrii și corectezi",
+    "thisWeek": "Tema din săptămâna asta",
+    "earlier": "Teme mai vechi"
   },
   "path": {
     "documentTitle": "Traseu de învățare · {{productName}}",

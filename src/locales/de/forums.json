@@ -1,9 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} Thread",
-  "eyebrow_few": "{{count, number}} Threads",
-  "eyebrow_other": "{{count, number}} Threads",
   "title": "Gemeinsam",
-  "intro": "Frag etwas zum Schreiben, tausche Feedback aus und lerne andere Schreibende kennen. Lesen ist frei; zum Posten brauchst du ein Konto.",
+  "intro": "Schreibforen für Fragen, Feedback und Gespräche über Bücher.",
   "loadFailed": "Die Foren konnten nicht geladen werden. Versuche es noch einmal.",
   "empty": "Es gibt noch keine Foren.",
   "forumCount_one": "{{count}} Forum",
@@ -243,7 +240,6 @@
   "unread": {
     "new": "Neue Beiträge seit deinem letzten Besuch",
     "none": "Keine neuen Beiträge",
-    "markAll": "Alles als gelesen markieren",
     "mark": "Als gelesen markieren",
     "markLabel": "Als gelesen markieren: {{name}}",
     "markFailed": "Das Markieren als gelesen hat nicht geklappt. Versuche es noch einmal.",

@@ -107,7 +107,7 @@ test.describe('epic check: comments, reactions and follows (S1-E6-QA)', () => {
   }) => {
     const page = await openAs(browser, 'teacher', chapterAddress);
     // Step 1: the like (S1-E6-03).
-    await page.getByRole('button', { name: 'Like this chapter 0 likes' }).click();
+    await page.getByRole('button', { name: 'Like this chapter', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Liked 1 like' })).toBeVisible();
     // Step 2: a comment (S1-E6-01).
     await page.getByLabel('Add a comment').fill('Un început bun.');

@@ -55,12 +55,12 @@ function HubHeader({ now }: { now: Date }) {
   const { t, i18n } = useHubTranslation();
   return (
     <header className="flex flex-col gap-2">
-      <p className="eyebrow m-0">
-        {t('hub.writersHub.place')} · {formatHubDay(now, i18n.language)}
-      </p>
       <h1 id="hub-heading" className="m-0 type-title break-words lg:type-display">
         {t('hub.writersHub.titleFirst')} {t('hub.writersHub.titleSecond')}
       </h1>
+      <p className="m-0 type-meta">
+        {t('hub.writersHub.place')} · {formatHubDay(now, i18n.language)}
+      </p>
     </header>
   );
 }

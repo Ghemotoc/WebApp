@@ -16,6 +16,7 @@ import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { cn } from '@/lib/utils';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { ChapterAddress } from '../api/likes';
 import { useChapterLike } from '../hooks/useChapterLike';
@@ -46,11 +47,16 @@ function LikeWords({ count, isLiked }: { count: number; isLiked: boolean }) {
     <span>
       {isLiked ? t('likes.liked') : t('likes.likeWord')}
       {!isLiked && <span className="sr-only"> {t('likes.likeRest')}</span>}
-      <span aria-hidden="true" className="font-normal">
-        {' · '}
-        {shownCount}
-      </span>
-      <span className="sr-only"> {t('likes.count', { count })}</span>
+      {/* The number shows from the first like on (S1-E20-02). */}
+      {hasSome(count) && (
+        <>
+          <span aria-hidden="true" className="font-normal">
+            {' · '}
+            {shownCount}
+          </span>
+          <span className="sr-only"> {t('likes.count', { count })}</span>
+        </>
+      )}
     </span>
   );
 }
@@ -69,7 +75,9 @@ export function LikeButton({ address }: { address: ChapterAddress }) {
     return (
       <Link to="/sign-in" className={visitorButton}>
         {t('likes.logIn')}
-        <span className="font-normal whitespace-nowrap">{t('likes.count', { count })}</span>
+        {hasSome(count) && (
+          <span className="font-normal whitespace-nowrap">{t('likes.count', { count })}</span>
+        )}
       </Link>
     );
   }

@@ -6,7 +6,7 @@
  * Layout (kit `.hm`): two columns from 1200 px, the rows on the left and a 400 px side column
  * 48 px to the right (ReadSideColumn: the Writing card, Continue reading, Writers to follow this
  * week); under 1200 px the side column follows the rows. The main column, 40 px between parts:
- * - ReadHeader ("Read · Friday 20 November", "Stories, poems, plays and essays." and the lead line
+ * - ReadHeader ("Stories, poems, plays and essays" and the lead line
  *   with the classics count and "How ranking works", DSA art. 27; S1-E5-03), 24 px above
  * - Featured this week (S1-E5-10): the sky block with "1 of 3" and its arrows, when staff picked
  *   stories this reader may see;
@@ -303,7 +303,6 @@ function DiscoverShelves() {
     return (
       <EmptyState
         title={t('seeAll.empty')}
-        description={t('discover.empty')}
         action={<Link to="/write/new">{t('discover.writeLink')}</Link>}
       />
     );

@@ -22,7 +22,6 @@ import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 
-import { Eyebrow } from './Eyebrow';
 import { ShelfArrows } from './ShelfArrows';
 import { ShelfRow } from './ShelfRow';
 import { useShelfScroll } from './useShelfScroll';
@@ -41,7 +40,6 @@ export interface ShelfItem {
 /** What a Shelf needs. */
 export interface ShelfProps {
   title: string;
-  eyebrow?: string;
   items: ShelfItem[];
   /** The See all page for this row (S1-E5-09); left out for a row that never holds more than 20. */
   seeAllHref?: string;
@@ -71,6 +69,11 @@ export interface ShelfProps {
    * was squeezed into one cover's column).
    */
   emptyNote?: string;
+  /**
+   * True for a row that stands under a heading of its own group, such as "Earlier prompts": its
+   * title is then one level and one size smaller (S1-E20-02).
+   */
+  isInGroup?: boolean;
 }
 
 /** The "View 54" link beside the arrows; its full name says which row it opens. */
@@ -91,8 +94,8 @@ function SeeAllLink({ href, count, title }: { href: string; count: number; title
 interface ShelfHeaderProps {
   headingId: string;
   title: string;
-  eyebrow: string | undefined;
   headerAction: ReactNode;
+  isInGroup: boolean;
   /** The View link and the arrows. */
   children: ReactNode;
 }
@@ -109,16 +112,16 @@ interface ShelfHeaderProps {
  *
  * @returns the heading and the controls
  */
-function ShelfHeader({ headingId, title, eyebrow, headerAction, children }: ShelfHeaderProps) {
+function ShelfHeader({ headingId, title, headerAction, isInGroup, children }: ShelfHeaderProps) {
+  const Heading = isInGroup ? 'h3' : 'h2';
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
       {/* Without a control the heading starts from its longest word: View stays beside a heading of
           two lines and goes under it only when that word leaves no room. */}
       <div className={cn('min-w-0', headerAction === undefined && 'grow basis-[min-content]')}>
-        {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h2 id={headingId} className="m-0 type-h2">
+        <Heading id={headingId} className={cn('m-0', isInGroup ? 'type-heading' : 'type-h2')}>
           {title}
-        </h2>
+        </Heading>
       </div>
       <div
         className={cn(
@@ -140,7 +143,6 @@ function ShelfHeader({ headingId, title, eyebrow, headerAction, children }: Shel
  */
 export function Shelf({
   title,
-  eyebrow,
   items,
   seeAllHref,
   totalCount,
@@ -150,6 +152,7 @@ export function Shelf({
   headerAction,
   coversPerRow = 5,
   emptyNote,
+  isInGroup = false,
 }: ShelfProps) {
   const headingId = useId();
   const rowRef = useRef<HTMLDivElement>(null);
@@ -165,8 +168,8 @@ export function Shelf({
       <ShelfHeader
         headingId={headingId}
         title={title}
-        eyebrow={eyebrow}
         headerAction={headerAction}
+        isInGroup={isInGroup}
       >
         {hasMore && <SeeAllLink href={seeAllHref} count={listSize} title={title} />}
         {state.overflows && (

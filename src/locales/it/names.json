@@ -11,7 +11,10 @@
     "letter": "Con quale lettera comincia?",
     "anyLetter": "Qualsiasi lettera",
     "back": "Indietro",
-    "again": "Ricomincia"
+    "again": "Ricomincia",
+    "missing": "Che cosa manca?",
+    "missingFirst": "Un nome",
+    "missingLast": "Un cognome"
   },
   "list": {
     "title": "Nomi e significati",
@@ -29,12 +32,17 @@
     "firstName": "Nome",
     "languagesFound_one": "{{count}} lingua",
     "languagesFound_many": "{{count}} di lingue",
-    "languagesFound_other": "{{count}} lingue"
+    "languagesFound_other": "{{count}} lingue",
+    "lastTitle": "Cognomi e significati",
+    "notSureLast": "Lingua incerta: cognomi senza lingua",
+    "lastName": "Cognome"
   },
   "letters": {
     "title": "{{first_many}} per lettera",
     "label": "Nomi che cominciano con {{letter}}",
-    "more": "Altri nomi"
+    "more": "Altri nomi",
+    "lastTitle": "{{last_many}} per lettera",
+    "lastLabel": "Cognomi che cominciano con {{letter}}"
   },
   "tips": {
     "title": "Come dare un nome a un personaggio",
@@ -82,6 +90,10 @@
     "saved": {
       "question": "Salvate i nomi che guardo?",
       "answer": "No, quindi segnati quelli che ti piacciono."
+    },
+    "useLast": {
+      "question": "Posso usare un cognome nella mia storia?",
+      "answer": "Sì. Prima di usarne uno raro con un nome, cercali insieme, perché una persona reale potrebbe chiamarsi così."
     }
   },
   "closing": {
@@ -112,5 +124,25 @@
     "simpler": "Prova una parola più semplice, come stella.",
     "more": "Potrebbero essercene altri, perché non conosciamo il significato di ogni nome.",
     "clear": "Cancella la ricerca"
+  },
+  "kind": {
+    "label": "Nome o cognome?",
+    "first": "Nomi",
+    "last": "Cognomi"
+  },
+  "lastTips": {
+    "title": "Come scegliere il cognome di un personaggio",
+    "say": {
+      "title": "Dillo insieme al nome",
+      "body": "Se ci inciampi tu, ci inciampano anche i lettori."
+    },
+    "place": {
+      "title": "Pensa al luogo",
+      "body": "Un cognome può far capire da dove viene una famiglia."
+    },
+    "meaning": {
+      "title": "Guarda il significato",
+      "body": "Molti cognomi un tempo erano mestieri. Immagina una famiglia Sartori in cui nessuno sa attaccare un bottone."
+    }
   }
 }

@@ -1,7 +1,7 @@
 /**
  * ShareDialog: "Share this chapter" on a computer (story S1-E4-05; board 3.6 Share).
  *
- * Board values: the eyebrow "Share", the heading, "<story> · Chapter n: <title>", the link in a
+ * Board values: the heading, "<story> · Chapter n: <title>", the link in a
  * read-only field with "Copy link", the privacy line with its shield ("The link doesn't include
  * your name or any tracking code…"), "Other ways", the note on phones, "How the link looks in a
  * chat" and Done.
@@ -79,7 +79,6 @@ export function ShareDialog({ isOpen, onClose, chapter, wasCopied }: ShareDialog
     <SharingModal
       isOpen={isOpen}
       onClose={onClose}
-      eyebrow={t('dialog.eyebrow')}
       title={t('dialog.title')}
       description={chapterPhrase(
         t,

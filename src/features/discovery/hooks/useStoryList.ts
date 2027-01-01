@@ -90,8 +90,6 @@ export function useStoryList(request: ListRequest, isReady = true, startPage: nu
   const firstPage: StoryListPage | undefined = loadedPages[0];
   return {
     total: firstPage === undefined ? null : firstPage.total,
-    /** The country that ranked a popular list (MARKETS-2d): undefined while loading. */
-    popularIn: firstPage === undefined ? undefined : firstPage.popularIn,
     stories,
     hasMore: pages.hasNextPage,
     loadMore: () => void pages.fetchNextPage(),

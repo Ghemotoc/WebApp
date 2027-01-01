@@ -18,6 +18,7 @@ const swedish = {
   label: 'Swedish',
   names: 'Swedish names',
   first_many: 'Swedish first names',
+  last_many: 'Swedish last names',
 };
 
 /** A list as character_names_list() answers it. */
@@ -80,6 +81,7 @@ describe("the first HTML of the names' pages", () => {
 
   it('reads the page and its language from the address', () => {
     expect(parseNamesAddress('/ro/character-names/swedish/t/2')).toEqual({
+      kind: 'first',
       languageSlug: 'swedish',
       letter: 't',
       page: 2,
@@ -144,5 +146,16 @@ describe("the first HTML of the names' pages", () => {
   it('leads a closed language to the plain page', async () => {
     const answer = await answerFor('/fr/character-names/swedish', mainPage);
     expect(answer.headers.get('Location')).toContain('/character-names/swedish');
+  });
+
+  it('gives last names their own addresses, words and question (S1-E3-34)', async () => {
+    const html = await (await answerFor('/character-last-names', mainPage)).text();
+    expect(html).toContain('<a href="/character-last-names/swedish">Swedish</a>');
+    expect(html).toContain('href="https://site.example/ro/character-last-names"');
+    expect(html).toContain('Can I use a surname in my story?');
+    expect(html).not.toContain('Can I use a name in my story?');
+    const letter = await (await answerFor('/character-last-names/swedish/y', letterList)).text();
+    expect(letter).toContain('Swedish last names that start with Y');
+    expect(letter).toContain('<a href="/character-last-names/swedish/y/2">Yv</a>');
   });
 });

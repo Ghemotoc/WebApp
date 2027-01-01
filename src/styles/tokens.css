@@ -111,18 +111,13 @@
   --sdg-16: #13689e;
   --on-card: #2a0e33;
   /* The lilac hero box and its edge (NEWLOOK-4d; kit --hero, --hero-line): the visitor's sign-up
-     band at the foot of a guide (board A14 .vband), the same lilac as the top bar. */
+     band at the foot of a guide (board A14 .vband) and the band that opens Classics and Help
+     (S1-E20-01), the same lilac as the top bar. */
   --hero: #f6f1fb;
   /* The chapter being read in the reader's Contents (S1-E21-11): the hero lilac by day. At night
      the hero is as dark as the panel, so the row takes the lighter card color there. */
   --row-current: var(--hero);
   --hero-line: #e6dcef;
-  /* The dark hero band at the top of the Classics page (NEWLOOK-4e; board A18 .clhero): Revolver
-     by day (the footer's band, so high contrast swaps it with the footer) with white words; the
-     night band (kit night --band) after dark. */
-  --hero-deep: var(--footer-band);
-  /* The passage card on that band (kit --paper by day, #1c1c20 at night, board A18 .clpass). */
-  --hero-card: #fffdf8;
   /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
   --bug-tab-ink: #5b2a6e;
   --nav-glass: #f6f1fb;
@@ -453,8 +448,6 @@
   --hero: #141416;
   --row-current: #232327;
   --hero-line: #2a2a2f;
-  --hero-deep: #26262b;
-  --hero-card: #1c1c20;
   --bug-tab-ink: #d9b8e6;
   /* The box edge: a solid grey line (NIGHT-2). */
   --glass-border: #2a2a2f;
@@ -1635,8 +1628,6 @@
   --color-hero: var(--hero);
   --color-row-current: var(--row-current);
   --color-hero-line: var(--hero-line);
-  --color-hero-deep: var(--hero-deep);
-  --color-hero-card: var(--hero-card);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
   --color-ink: var(--ink);

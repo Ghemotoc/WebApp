@@ -18,7 +18,7 @@
  * words from server/page-texts.ts (server/app-page-language.ts). Staff overrides of interface text
  * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
  * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts, functions/contact.ts,
- * functions/classics.ts, functions/prompts.ts and functions/spaces/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
+ * functions/classics.ts, functions/prompts/[[path]].ts and functions/spaces/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: nothing outside the page; it reuses the tag writers in server/website-head.ts and
  * server/link-preview.ts. It needs no database, so it can't fail on one.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
@@ -57,7 +57,16 @@ import {
 
 /** The app pages this file writes a head for (contact since SEO-FIX-5, classics since H1-1, spaces since
  * S1-E11-58, the writing prompts since S1-E11-107). */
-export type AppPage = 'discover' | 'forums' | 'contact' | 'classics' | 'spaces' | 'prompts';
+export type AppPage =
+  | 'discover'
+  | 'forums'
+  | 'contact'
+  | 'classics'
+  | 'spaces'
+  /** /prompts while the library of prompts is empty; server/prompts-head.ts writes it otherwise. */
+  | 'prompts'
+  /** The prompts of the past weeks with their stories (S1-E11-129). */
+  | 'earlierPrompts';
 
 /** Each page's own address: the canonical link always points here, never at a copy with a query. */
 const appPagePaths: Record<AppPage, string> = {
@@ -67,6 +76,7 @@ const appPagePaths: Record<AppPage, string> = {
   classics: '/classics',
   spaces: '/spaces',
   prompts: '/prompts',
+  earlierPrompts: '/prompts/earlier',
 };
 
 /**
@@ -85,7 +95,7 @@ export interface AppPageHeadHost extends OpenLanguagesHost {
  * Reads which app page a path is.
  *
  * @param pathname - the request's path, for example "/discover", "/ro/discover" or "/forums/"
- * @returns "discover", "forums", "contact", "classics", "spaces" or "prompts" for those addresses exactly (in English or under
+ * @returns "discover", "forums", "contact", "classics", "spaces", "prompts" or "earlierPrompts" for those addresses exactly (in English or under
  *   "/ro", LANG-2), or null for anything else (a forum, a thread, a category list: they keep
  *   their own handling or none)
  */
@@ -101,6 +111,7 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
   if (trimmed === appPagePaths.classics) return 'classics';
   if (trimmed === appPagePaths.spaces) return 'spaces';
   if (trimmed === appPagePaths.prompts) return 'prompts';
+  if (trimmed === appPagePaths.earlierPrompts) return 'earlierPrompts';
   return null;
 }
 
@@ -144,7 +155,7 @@ function discoveryWordsIn(language: AppPageLanguage) {
 }
 
 /**
- * The words of the writing prompts' page (S1-E11-107). Its title in search is a sentence of its own
+ * The words of the page with the weekly prompts and their stories (S1-E11-107). Its title in search is a sentence of its own
  * ("Writing prompts and the stories people wrote from them"), as PromptsPage's tab shows it.
  *
  * @param language - the page's language
@@ -203,14 +214,14 @@ function appPageWords(page: AppPage, language: AppPageLanguage): AppPageWords {
     });
     return { title, heading: title, intro, more: [] };
   }
-  if (page === 'prompts') return promptsWordsIn(language);
+  if (page === 'prompts' || page === 'earlierPrompts') return promptsWordsIn(language);
   // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
-  // <h1>. Its heading here is the one ClassicsHero shows without the count, which only the live
-  // page knows ("Books free and complete"), and its lead line, in the page's language (English
+  // <h1>. Its heading here is the one ClassicsHero shows, and its lead line is the one without the
+  // count, which only the live page knows (S1-E20-01), in the page's language (English
   // at the plain address since LANG-1).
   if (page === 'classics') {
     const words = discoveryWordsIn(language).classicsPage;
-    return { title: words.kicker, heading: words.titleNoCount, intro: words.lead, more: [] };
+    return { title: words.kicker, heading: words.title, intro: words.leadNoCount, more: [] };
   }
   // SEO-FIX-5: the contact page's name, its two-line heading as one and
   // its two notes (reporting and how long a reply takes), as ContactPage shows them.
@@ -245,7 +256,8 @@ function withSiteName(head: WebsiteHead, siteName: string): WebsiteHead {
  * @returns the words of seo.json; none for the writing prompts, whose title is a sentence already
  */
 function titleExtrasOf(page: AppPage, language: string): string[] {
-  return page === 'prompts' ? [] : searchTitleExtras(page, language);
+  if (page === 'prompts' || page === 'earlierPrompts') return [];
+  return searchTitleExtras(page, language);
 }
 
 /**

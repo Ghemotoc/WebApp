@@ -149,7 +149,6 @@
     "updatesLabel": "Atualização",
     "updatesLabel_poem": "Atualização",
     "lastUpdateLabel": "Último capítulo",
-    "wordsLabel": "Palavras",
     "readsLabel": "Leituras",
     "likesLabel": "Curtidas",
     "updatesOn": {
@@ -168,8 +167,6 @@
     "rankOf": "de {{value}}",
     "rankedHeading": "Posição",
     "classicTranslatedBy": "Tradução de {{name}}",
-    "inLibraryLabel": "Na biblioteca",
-    "inLibraryValue": "{{have}} de {{count}}",
     "sourceLabel": "Fonte",
     "classicFact": "Clássico",
     "anthemFact": "Hino nacional",
@@ -183,7 +180,11 @@
     "moreLikeThis": "Histórias parecidas",
     "promptTagLabel": "Histórias da ideia “{{name}}”",
     "weeklyPrompt": "Ideia da semana",
-    "campaignPrompt": "Ideia para escrever"
+    "campaignPrompt": "Ideia para escrever",
+    "inLibraries_one": "Em {{formatted}} biblioteca",
+    "inLibraries_few": "Em {{formatted}} bibliotecas",
+    "inLibraries_other": "Em {{formatted}} bibliotecas",
+    "inLibraries_many": "Em {{formatted}} bibliotecas"
   },
   "reader": {
     "next": "Próximo capítulo",
@@ -261,7 +262,6 @@
     "nextChapterNamed": "Próximo capítulo: {{title}}",
     "tools": "Ferramentas de leitura",
     "about": {
-      "title": "Sobre esta história",
       "chapters_one": "capítulo",
       "chapters_few": "capítulos",
       "chapters_many": "capítulos",
@@ -354,7 +354,7 @@
       "video": "Reproduzir vídeo: {{title}}. É reproduzido a partir do {{service}}"
     },
     "playerTitle": "{{title}}, em reprodução a partir do {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Música · {{service}}",
       "video": "Vídeo · {{service}}"
     },

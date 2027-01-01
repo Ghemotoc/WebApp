@@ -15,7 +15,6 @@
     "discussFromNamed": "From {{kindInSentence}} of “{{title}}”"
   },
   "dialog": {
-    "eyebrow": "Share",
     "title": "Share this chapter",
     "subtitle": "{{story}} · Chapter {{number}}: {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Close"
   },
   "quote": {
-    "eyebrow": "Share a quote",
     "title": "Quote card",
     "made": "Made from the text you selected. {{count}} of 280 characters.",
     "background": "Background",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Share picture",
     "buttonLabel": "Share picture: {{alt}}",
-    "eyebrow": "Share a picture",
     "title": "Picture card",
     "description": "The picture with the story title, writer and a link to this spot.",
     "altLabel": "Alt text for the image",

@@ -49,7 +49,6 @@ export function BlockDialog({ isOpen, onClose, handle }: BlockDialogProps) {
     <PeopleDialog
       isOpen={isOpen}
       onClose={handleClose}
-      eyebrow={t('blockDialog.eyebrow')}
       title={t('blockDialog.title', { handle })}
       closeLabel={t('blockDialog.close')}
     >

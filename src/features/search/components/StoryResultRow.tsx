@@ -22,6 +22,7 @@ import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
 import { authorPagePath } from '@/features/authors/lib/authorAddress';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { hasSome } from '@/lib/publicCounts';
 
 import { useSearchTranslation } from '../registerSearchTranslations';
 
@@ -101,8 +102,9 @@ function storyFacts(
   facts.push({
     text: tWriting(`categories.${story.categorySlug}`, { defaultValue: story.categorySlug }),
   });
-  // "18K" rather than "18,000", as the story page shows it; a list without reads leaves them out.
-  if (story.reads != null) {
+  // "18K" rather than "18,000", as the story page shows it; shown from the first read on
+  // (S1-E20-02).
+  if (hasSome(story.reads)) {
     const shortNumber = new Intl.NumberFormat(language, { notation: 'compact' });
     facts.push({
       text: t('results.reads', { count: story.reads, value: shortNumber.format(story.reads) }),

@@ -139,7 +139,6 @@
     "updatesLabel": "Opdateres",
     "updatesLabel_poem": "Opdateres",
     "lastUpdateLabel": "Seneste kapitel",
-    "wordsLabel": "Ord",
     "readsLabel": "Læsninger",
     "likesLabel": "Likes",
     "updatesOn": {
@@ -158,8 +157,6 @@
     "rankOf": "af {{value}}",
     "rankedHeading": "Placering",
     "classicTranslatedBy": "Oversat af {{name}}",
-    "inLibraryLabel": "I biblioteket",
-    "inLibraryValue": "{{have}} af {{count}}",
     "sourceLabel": "Kilde",
     "classicFact": "Klassiker",
     "anthemFact": "Nationalsang",
@@ -172,7 +169,10 @@
     "moreLikeThis": "Flere af samme slags",
     "promptTagLabel": "Fortællinger ud fra skriveidéen »{{name}}«",
     "weeklyPrompt": "Ugens skriveidé",
-    "campaignPrompt": "Skriveidé"
+    "campaignPrompt": "Skriveidé",
+    "inLibraries_one": "I {{formatted}} bibliotek",
+    "inLibraries_few": "I {{formatted}} biblioteker",
+    "inLibraries_other": "I {{formatted}} biblioteker"
   },
   "reader": {
     "next": "Næste kapitel",
@@ -246,7 +246,6 @@
     "nextChapterNamed": "Næste kapitel: {{title}}",
     "tools": "Læseværktøjer",
     "about": {
-      "title": "Om denne fortælling",
       "chapters_one": "kapitel",
       "chapters_few": "kapitler",
       "chapters_other": "kapitler",
@@ -330,7 +329,7 @@
       "video": "Afspil video: {{title}}. Afspilles fra {{service}}"
     },
     "playerTitle": "{{title}}, afspilles fra {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Musik · {{service}}",
       "video": "Video · {{service}}"
     },

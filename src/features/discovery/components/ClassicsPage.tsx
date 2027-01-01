@@ -6,7 +6,8 @@
  * The full list of every classic, with filters, stays at /discover/all/classics (each shelf's
  * View opens it with that shelf's filters).
  * Layout, top to bottom:
- * - ClassicsHero: the dark band with the count, the lead, the link to the steps and the passage;
+ * - ClassicsHero: the lilac band with the title, the count, the link to the steps and the
+ *   passage (S1-E20-01);
  * - ClassicsShelves: the language chips (kept in ?language=, so a shared address opens on the
  *   same shelves) and four shelves of six covers, with the wide ad slot after the second;
  * - ClassicsSteps: "How a classic gets here", 72 px lower;

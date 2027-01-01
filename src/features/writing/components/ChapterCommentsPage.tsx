@@ -14,7 +14,6 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Select } from '@/components/ui/Select';
@@ -30,7 +29,7 @@ import { WriterCommentCard } from './WriterCommentCard';
 /** The drop-down's value for "every story". */
 const everyStory = '';
 
-/** The link back, the eyebrow, the heading and one line on what the list holds. */
+/** The link back, the heading and one line on what the list holds. */
 function CommentsHeader() {
   const { t } = useYourWritingTranslation();
   return (
@@ -43,7 +42,6 @@ function CommentsHeader() {
         {t('allComments.back')}
       </Link>
       <div className="flex max-w-[640px] flex-col gap-2">
-        <Eyebrow>{t('allComments.eyebrow')}</Eyebrow>
         <h1 className="page-title">{t('allComments.heading')}</h1>
         <p className="m-0 type-long leading-relaxed text-ink-muted">{t('allComments.lead')}</p>
       </div>

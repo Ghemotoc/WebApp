@@ -41,7 +41,7 @@ function classicWith({ sourceUrl, isOriginal = true, rights = null }: ClassicFac
     isPublic: true,
     chapters: [],
     labels: { rating: 'all_ages' },
-    stats: { reads: 0, likes: 0, comments: 0 },
+    stats: { reads: 0, likes: 0, comments: 0, libraries: 0 },
     writer: {
       displayName: 'William Shakespeare',
       handle: 'classics',
@@ -73,8 +73,9 @@ const wikisource = 'https://en.wikisource.org/wiki/Hamlet';
 
 describe('a classic’s source and license', () => {
   it('are not in the numbers, because the line under the blurb has them', () => {
-    draw(<StoryAtGlance story={classicWith({ sourceUrl: standardEbooks })} />);
-    expect(screen.getByText('In the library')).toBeInTheDocument();
+    const story = classicWith({ sourceUrl: standardEbooks });
+    draw(<StoryAtGlance story={{ ...story, stats: { ...story.stats, reads: 3 } }} />);
+    expect(screen.getByText('Reads')).toBeInTheDocument();
     expect(screen.queryByText('Source')).not.toBeInTheDocument();
     expect(screen.queryByText('Standard Ebooks')).not.toBeInTheDocument();
   });

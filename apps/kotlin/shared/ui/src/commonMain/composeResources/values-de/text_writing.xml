@@ -466,7 +466,6 @@
     </plurals>
     <string name="writing__allComments__documentTitle">Kommentare zu den Kapiteln</string>
     <string name="writing__allComments__back">Schreiben</string>
-    <string name="writing__allComments__eyebrow">Schreiben · Kommentare</string>
     <string name="writing__allComments__heading">Kommentare zu den Kapiteln</string>
     <string name="writing__allComments__lead">Kommentare von Lesenden zu jedem Kapitel, die neuesten zuerst.</string>
     <string name="writing__allComments__storyLabel">Geschichte</string>

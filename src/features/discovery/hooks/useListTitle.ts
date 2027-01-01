@@ -1,5 +1,5 @@
 /**
- * useListTitle: the eyebrow, title and lead of a story list page (story S1-E5-09; board 3.10;
+ * useListTitle: the title and lead of a story list page (story S1-E5-09; board 3.10;
  * the lead sentence since board A05, NEWLOOK-4b).
  *
  * Who calls it: StoryListPage and StoryListHeader. A category page is named after its category
@@ -15,7 +15,6 @@ import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 /** The words above the list. */
 export interface ListTitle {
-  eyebrow: string;
   title: string;
   /**
    * One sentence on what the list holds, under the title (board A05: "Stories readers opened
@@ -27,19 +26,18 @@ export interface ListTitle {
 }
 
 /**
- * The eyebrow and title of a list named by its kind alone (Discover's shelves), or of a library
+ * The title of a list named by its kind alone (Discover's shelves), or of a library
  * shelf (S1-E4-03), whose key is the shelf, or of someone's library (S1-E13-01), whose key is
  * their username.
  *
  * @param kind - the list
  * @param key - the shelf, for a library list
  * @param t - the discovery translations
- * @returns the eyebrow and title
+ * @returns the title and lead
  */
 function namedListTitle(kind: ListKind, key: string, t: TFunction<'discovery'>): ListTitle {
   if (kind === 'library') {
     return {
-      eyebrow: t('lists.libraryEyebrow'),
       title: t(`lists.libraryShelves.${key}`, { defaultValue: '' }),
       lead: null,
       isUnknown: false,
@@ -48,7 +46,6 @@ function namedListTitle(kind: ListKind, key: string, t: TFunction<'discovery'>):
   // S1-E13-01: someone's library, named by their username (the cards carry only the writers').
   if (kind === 'reader_library') {
     return {
-      eyebrow: t('lists.readerLibraryEyebrow'),
       title: t('lists.readerLibrary', { name: `@${key}` }),
       lead: null,
       isUnknown: false,
@@ -57,7 +54,6 @@ function namedListTitle(kind: ListKind, key: string, t: TFunction<'discovery'>):
   // The lead: one sentence per list in the locale files; a list without one gets none.
   const lead = t(`lists.${kind}Lead`, { defaultValue: '' });
   return {
-    eyebrow: t(`lists.${kind}Eyebrow`),
     title: t(`lists.${kind}`),
     lead: lead === '' ? null : lead,
     isUnknown: false,
@@ -65,11 +61,11 @@ function namedListTitle(kind: ListKind, key: string, t: TFunction<'discovery'>):
 }
 
 /**
- * Works out the eyebrow and title.
+ * Works out the title and lead.
  *
  * @param request - the list
  * @param stories - the stories loaded so far (for the writer's name)
- * @returns the eyebrow, the title and whether the list exists
+ * @returns the title, the lead and whether the list exists
  */
 export function useListTitle(request: ListRequest, stories: ListedStory[]): ListTitle {
   const { t } = useDiscoveryTranslation();
@@ -80,7 +76,6 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
       // Step 1: a category page needs a real category; until the list loads, the slug's name.
       const isKnown = categories.some((category) => category.slug === key);
       return {
-        eyebrow: t('lists.categoryEyebrow'),
         title: isKnown ? t(`categories.${key}`, { ns: 'writing' }) : '',
         lead: null,
         isUnknown: isLoaded && !isKnown,
@@ -88,7 +83,6 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
     }
     case 'tag':
       return {
-        eyebrow: t('lists.tagEyebrow'),
         title: t('lists.tag', { tag: key }),
         lead: null,
         isUnknown: false,
@@ -97,7 +91,6 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
       // Step 2: the writer's name comes with their stories; the username stands in before that.
       const name = stories[0]?.writer.displayName ?? `@${key}`;
       return {
-        eyebrow: t('lists.writerEyebrow'),
         title: t('lists.writer', { name }),
         lead: null,
         isUnknown: false,
@@ -106,7 +99,6 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
     case 'search':
       // S1-E5-04: the search page's "View more" for stories.
       return {
-        eyebrow: t('lists.searchEyebrow'),
         title: t('lists.search', { term: key }),
         lead: null,
         isUnknown: false,

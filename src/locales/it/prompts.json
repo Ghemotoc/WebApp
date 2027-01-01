@@ -1,0 +1,359 @@
+{
+  "google": {
+    "main": "Spunti di scrittura e idee per storie, uno nuovo ogni settimana",
+    "story": {
+      "title": "Spunti per racconti, dal fantasy alle prime righe",
+      "description": "Spunti per racconti fantasy, romantici, gialli, horror e altro. Scegli un tema, leggi gli spunti e comincia a scrivere. Si leggono senza registrazione."
+    },
+    "poem": {
+      "title": "Idee per poesie, dall’amore alla natura",
+      "description": "Idee per poesie su amore, natura, famiglia, casa e altro. Scegli un tema e comincia una poesia. Si leggono senza registrazione."
+    },
+    "play": {
+      "title": "Spunti di scene per teatro, monologhi e dialoghi",
+      "description": "Spunti di scene per due persone, monologhi, testi brevi e scene divertenti. Scegli un tema e comincia un testo. Si leggono senza registrazione."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} da provare",
+      "story": "{{heading}}, gratis. Qui ce ne sono {{count}}: scegli e comincia la tua storia. Si leggono senza registrazione e puoi cambiare tutto.",
+      "poem": "{{heading}}, gratis. Qui ce ne sono {{count}}: scegli e comincia la tua poesia. Si leggono senza registrazione e puoi cambiare tutto.",
+      "play": "{{heading}}, gratis. Qui ce ne sono {{count}}: scegli e comincia il tuo testo. Si leggono senza registrazione e puoi cambiare tutto."
+    }
+  },
+  "main": {
+    "title": "Spunti di scrittura per storie, poesie e testi teatrali",
+    "intro": "Ne arriva uno nuovo ogni lunedì, e qui sotto ce ne sono molti altri se non sai aspettare."
+  },
+  "card": {
+    "label": "Scrivi di questo",
+    "announced": "Nuovo spunto: {{name}}"
+  },
+  "start": {
+    "story": "Comincia una storia",
+    "poem": "Comincia una poesia",
+    "play": "Comincia un testo teatrale"
+  },
+  "surprise": "Sorprendimi",
+  "week": {
+    "title": "Lo spunto della settimana",
+    "write": "Scrivi partendo da questo spunto",
+    "earlier": "Spunti precedenti",
+    "stories": "Storie nate dallo spunto della settimana",
+    "empty": "Nessuno ne ha ancora pubblicata una, quindi la tua sarebbe la prima."
+  },
+  "find": {
+    "title": "Trova uno spunto",
+    "question": "Che cosa stai scrivendo?",
+    "story": "Storie e romanzi",
+    "poem": "Poesie",
+    "play": "Teatro e copioni",
+    "help": "Aiutami a scegliere"
+  },
+  "helper": {
+    "mood": "Di che cosa hai voglia?",
+    "story": "Una storia",
+    "poem": "Una poesia",
+    "play": "Un testo teatrale",
+    "kindStory": "Che tipo di storia?",
+    "kindPoem": "Che tipo di poesia?",
+    "kindPlay": "Che tipo di testo teatrale?",
+    "anyKind": "Qualsiasi tipo",
+    "step": "{{n}} di {{m}}",
+    "back": "Indietro",
+    "again": "Ricomincia"
+  },
+  "band": {
+    "story": "Spunti per racconti",
+    "poem": "Idee per poesie",
+    "poemsLine": "Spunti per scrivere poesie",
+    "play": "Spunti di scene per il teatro",
+    "more": "Vedi altri",
+    "fromPrompt": "da {{title}}"
+  },
+  "read": {
+    "story_one": "Leggi {{count}} storia",
+    "story_other": "Leggi {{count}} storie",
+    "poem_one": "Leggi {{count}} poesia",
+    "poem_other": "Leggi {{count}} poesie",
+    "play_one": "Leggi {{count}} testo teatrale",
+    "play_other": "Leggi {{count}} testi teatrali",
+    "mixed": "Leggi che cosa hanno scritto gli altri",
+    "story_many": "Leggi {{count}} di storie",
+    "poem_many": "Leggi {{count}} di poesie",
+    "play_many": "Leggi {{count}} di testi teatrali"
+  },
+  "more": {
+    "title": "Altro da provare",
+    "idea": {
+      "title": "Trovare un’idea per una storia",
+      "body": "Una guida per i giorni in cui non viene niente.",
+      "link": "Leggi la guida"
+    },
+    "write": {
+      "title": "Scrivere",
+      "body": "Poesie e testi teatrali hanno un’impaginazione propria, così si vedono come li hai scritti.",
+      "link": "Informazioni sulla scrittura"
+    },
+    "where": {
+      "title": "Dove pubblicare i tuoi testi",
+      "body": "Controlla quattro cose prima di pubblicare da qualsiasi parte.",
+      "link": "Vedi le quattro cose"
+    }
+  },
+  "questions": {
+    "title": "Domande",
+    "how": {
+      "question": "Come si usa uno spunto di scrittura?",
+      "answer": "Scegline uno, comincia una storia e guarda dove va. Non c’è scadenza, e puoi cambiare tutto quello che vuoi."
+    },
+    "owner": {
+      "question": "Di chi è la storia?",
+      "answer": "Tua, e puoi pubblicarla anche da qualsiasi altra parte."
+    },
+    "free": {
+      "question": "Gli spunti sono gratis?",
+      "answer": "Sì, e anche pubblicare."
+    },
+    "ai": {
+      "question": "I miei testi servono ad addestrare l’IA?",
+      "answer": "No, non usiamo mai le tue storie per addestrare l’IA. Nemmeno l’editor ha un’IA che scrive al posto tuo, perché ci piacerebbe vedere che cosa inventa la tua immaginazione. Ma sappiamo che l’IA è uno strumento e che aiuta ogni persona in modo diverso. Quindi, se ti ha dato una mano con una storia, dillo quando la pubblichi e i lettori lo vedono sull’etichetta."
+    }
+  },
+  "closing": {
+    "title": "Scegline uno e comincia",
+    "body": "La prima riga è la più difficile, quindi scrivine una qualsiasi e cambiala domani."
+  },
+  "topic": {
+    "back": "Spunti di scrittura",
+    "line": "Non sai scegliere? Chiudi gli occhi e punta il dito.",
+    "topics": "Temi",
+    "showMore": "Mostra altri",
+    "shown": "{{shown}} di {{total}}"
+  },
+  "one": {
+    "written": "Scritto partendo da questo spunto",
+    "empty": "Nessuno ha ancora scritto partendo da questo spunto. Cominci tu?",
+    "moreLike": "Altri spunti come questo",
+    "googleTitle": "{{title}}: uno spunto di scrittura e le sue storie"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Spunti di scrittura fantasy"
+      },
+      "romance": {
+        "label": "Romantico",
+        "heading": "Spunti per storie d’amore"
+      },
+      "dialogue": {
+        "label": "Dialogo",
+        "heading": "Spunti per dialoghi"
+      },
+      "comedy": {
+        "label": "Divertente",
+        "heading": "Spunti di scrittura divertenti"
+      },
+      "mystery": {
+        "label": "Mistero",
+        "heading": "Spunti per storie di mistero"
+      },
+      "horror": {
+        "label": "Horror",
+        "heading": "Spunti di scrittura horror"
+      },
+      "sci-fi": {
+        "label": "Fantascienza",
+        "heading": "Spunti per storie di fantascienza"
+      },
+      "characters": {
+        "label": "Personaggi",
+        "heading": "Spunti per personaggi"
+      },
+      "first-lines": {
+        "label": "Prime righe",
+        "heading": "Prime righe da continuare"
+      },
+      "your-novel": {
+        "label": "Il tuo romanzo",
+        "heading": "Spunti per un romanzo"
+      },
+      "adventure": {
+        "label": "Avventura",
+        "heading": "Spunti per storie di avventura"
+      },
+      "fairy-tales": {
+        "label": "Fiabe",
+        "heading": "Spunti per fiabe"
+      },
+      "family": {
+        "label": "Famiglia",
+        "heading": "Spunti per storie di famiglia"
+      },
+      "friends": {
+        "label": "Amicizia",
+        "heading": "Spunti per storie di amicizia"
+      },
+      "school": {
+        "label": "Scuola",
+        "heading": "Spunti per storie a scuola"
+      },
+      "history": {
+        "label": "Storia",
+        "heading": "Spunti per racconti storici"
+      },
+      "animals": {
+        "label": "Animali",
+        "heading": "Spunti per storie di animali"
+      },
+      "twists": {
+        "label": "Colpi di scena",
+        "heading": "Spunti per storie con un colpo di scena"
+      },
+      "everyday-life": {
+        "label": "Vita quotidiana",
+        "heading": "Spunti per storie di tutti i giorni"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Amore",
+        "heading": "Idee per poesie d’amore"
+      },
+      "sad": {
+        "label": "Tristi",
+        "heading": "Idee per poesie tristi"
+      },
+      "nature": {
+        "label": "Natura",
+        "heading": "Idee per poesie sulla natura"
+      },
+      "friendship": {
+        "label": "Amicizia",
+        "heading": "Idee per poesie sull’amicizia"
+      },
+      "family": {
+        "label": "Famiglia",
+        "heading": "Idee per poesie sulla famiglia"
+      },
+      "short-poems": {
+        "label": "Poesie brevi",
+        "heading": "Idee per poesie brevi"
+      },
+      "feelings": {
+        "label": "Emozioni",
+        "heading": "Idee per poesie sulle emozioni"
+      },
+      "missing-you": {
+        "label": "Mi manchi",
+        "heading": "Idee per poesie sulla mancanza"
+      },
+      "for-somebody": {
+        "label": "Per qualcuno",
+        "heading": "Idee per una poesia per qualcuno"
+      },
+      "animals": {
+        "label": "Animali",
+        "heading": "Idee per poesie sugli animali"
+      },
+      "childhood": {
+        "label": "Infanzia",
+        "heading": "Idee per poesie sull’infanzia"
+      },
+      "home": {
+        "label": "Casa",
+        "heading": "Idee per poesie sulla casa"
+      },
+      "food": {
+        "label": "Cibo",
+        "heading": "Idee per poesie sul cibo"
+      },
+      "city": {
+        "label": "Città",
+        "heading": "Idee per poesie sulla città"
+      },
+      "night": {
+        "label": "Notte",
+        "heading": "Idee per poesie sulla notte"
+      },
+      "time": {
+        "label": "Tempo",
+        "heading": "Idee per poesie sul tempo"
+      },
+      "small-things": {
+        "label": "Piccole cose",
+        "heading": "Idee per poesie sulle piccole cose"
+      },
+      "people": {
+        "label": "Persone",
+        "heading": "Idee per poesie sulle persone"
+      },
+      "work": {
+        "label": "Lavoro",
+        "heading": "Idee per poesie sul lavoro"
+      },
+      "the-world": {
+        "label": "Il mondo",
+        "heading": "Idee per poesie sul mondo"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "Due persone",
+        "heading": "Spunti di scene per due persone"
+      },
+      "monologue": {
+        "label": "Monologo",
+        "heading": "Spunti per monologhi"
+      },
+      "short-plays": {
+        "label": "Testi brevi",
+        "heading": "Idee per testi teatrali brevi"
+      },
+      "comedy": {
+        "label": "Commedia",
+        "heading": "Spunti di scene divertenti"
+      },
+      "love": {
+        "label": "Amore",
+        "heading": "Spunti di scene romantiche"
+      },
+      "mystery": {
+        "label": "Mistero",
+        "heading": "Spunti di scene di mistero"
+      },
+      "family": {
+        "label": "Famiglia",
+        "heading": "Spunti di scene di famiglia"
+      },
+      "friends": {
+        "label": "Amicizia",
+        "heading": "Spunti di scene tra amici"
+      },
+      "school": {
+        "label": "Scuola",
+        "heading": "Spunti di scene a scuola"
+      },
+      "work": {
+        "label": "Lavoro",
+        "heading": "Spunti di scene al lavoro"
+      },
+      "strangers": {
+        "label": "Sconosciuti",
+        "heading": "Spunti di scene tra sconosciuti"
+      },
+      "one-room": {
+        "label": "Una stanza",
+        "heading": "Spunti di scene in una sola stanza"
+      },
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Spunti di scene fantasy"
+      },
+      "history": {
+        "label": "Storia",
+        "heading": "Spunti di scene storiche"
+      }
+    }
+  }
+}

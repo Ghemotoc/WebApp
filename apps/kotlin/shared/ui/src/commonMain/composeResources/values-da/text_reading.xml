@@ -128,7 +128,6 @@
     <string name="reading__storyPage__updatesLabel">Opdateres</string>
     <string name="reading__storyPage__updatesLabel_poem">Opdateres</string>
     <string name="reading__storyPage__lastUpdateLabel">Seneste kapitel</string>
-    <string name="reading__storyPage__wordsLabel">Ord</string>
     <string name="reading__storyPage__readsLabel">Læsninger</string>
     <string name="reading__storyPage__likesLabel">Likes</string>
     <string name="reading__storyPage__updatesOn__0">om søndagen</string>
@@ -151,9 +150,6 @@
     <string name="reading__storyPage__rankedHeading">Placering</string>
     <!-- %1 = name -->
     <string name="reading__storyPage__classicTranslatedBy">Oversat af %1$s</string>
-    <string name="reading__storyPage__inLibraryLabel">I biblioteket</string>
-    <!-- %1 = have, %2 = count -->
-    <string name="reading__storyPage__inLibraryValue">%1$s af %2$s</string>
     <string name="reading__storyPage__sourceLabel">Kilde</string>
     <string name="reading__storyPage__classicFact">Klassiker</string>
     <string name="reading__storyPage__anthemFact">Nationalsang</string>
@@ -231,6 +227,12 @@
         <item quantity="one">%1$s af %2$s del</item>
         <item quantity="few">%1$s af %2$s dele</item>
         <item quantity="other">%1$s af %2$s dele</item>
+    </plurals>
+    <!-- %1 = formatted -->
+    <plurals name="reading__storyPage__inLibraries">
+        <item quantity="one">I %1$s bibliotek</item>
+        <item quantity="few">I %1$s biblioteker</item>
+        <item quantity="other">I %1$s biblioteker</item>
     </plurals>
     <string name="reading__reader__next">Næste kapitel</string>
     <!-- %1 = number, %2 = total -->
@@ -318,7 +320,6 @@
     <!-- %1 = title -->
     <string name="reading__reader__nextChapterNamed">Næste kapitel: %1$s</string>
     <string name="reading__reader__tools">Læseværktøjer</string>
-    <string name="reading__reader__about__title">Om denne fortælling</string>
     <plurals name="reading__reader__about__chapters">
         <item quantity="one">kapitel</item>
         <item quantity="few">kapitler</item>
@@ -432,9 +433,9 @@
     <!-- %1 = title, %2 = service -->
     <string name="reading__embed__playerTitle">%1$s, afspilles fra %2$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__music">Musik · %1$s</string>
+    <string name="reading__embed__source__music">Musik · %1$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__video">Video · %1$s</string>
+    <string name="reading__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="reading__embed__cookies">Afspilles fra %1$s. %1$s kan bruge cookies.</string>
     <!-- %1 = service -->

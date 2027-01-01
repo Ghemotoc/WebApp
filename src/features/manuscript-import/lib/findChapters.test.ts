@@ -5,6 +5,7 @@ import { editorDocumentToMarkdown } from '@/features/writing/lib/chapterMarkdown
 
 import { chapterWordsFor, readChapterLine } from './chapterLine';
 import { findChapters } from './findChapters';
+import { nothingLeftOut } from './manuscriptFile';
 import { manuscriptSections } from './manuscriptSections';
 import { markdownSections, picturesIn, plainTextSections } from './textSections';
 
@@ -20,8 +21,9 @@ function chaptersOf(text: string, languageCode = 'en') {
 }
 
 /** The chapters of a Word file's HTML as [title, text]. */
-function chaptersOfHtml(html: string, languageCode = 'en') {
-  const sections = manuscriptSections({ form: 'html', html });
+async function chaptersOfHtml(html: string, languageCode = 'en') {
+  const rest = () => Promise.resolve();
+  const { sections } = await manuscriptSections({ form: 'html', html }, nothingLeftOut, rest);
   return asText(findChapters(sections, languageCode).chapters);
 }
 
@@ -134,57 +136,59 @@ describe('the chapters of a text file', () => {
 });
 
 describe('the chapters of a Word file', () => {
-  it('start at each Heading 1', () => {
-    expect(chaptersOfHtml('<h1>Rain</h1><p>One.</p><h1>Chapter 2: Sun</h1><p>Two.</p>')).toEqual([
+  it('start at each Heading 1', async () => {
+    expect(
+      await chaptersOfHtml('<h1>Rain</h1><p>One.</p><h1>Chapter 2: Sun</h1><p>Two.</p>'),
+    ).toEqual([
       ['Rain', 'One.'],
       ['Sun', 'Two.'],
     ]);
   });
 
-  it('take the title from the heading under "Chapter 1"', () => {
+  it('take the title from the heading under "Chapter 1"', async () => {
     const html =
       '<p>Chapter 1</p><h1>Rain</h1><p>One.</p><h1>Chapter 2</h1><h2>Sun</h2><p>Two.</p>';
-    expect(chaptersOfHtml(html)).toEqual([
+    expect(await chaptersOfHtml(html)).toEqual([
       ['Rain', 'One.'],
       ['Sun', 'Two.'],
     ]);
   });
 
-  it('keep the words of a heading that has no text', () => {
+  it('keep the words of a heading that has no text', async () => {
     const html = '<h1>Part one</h1><h1>Rain</h1><p>One.</p><h1>The end</h1>';
-    expect(chaptersOfHtml(html)).toEqual([['Rain', '## Part one\n\nOne.\n\n## The end']]);
+    expect(await chaptersOfHtml(html)).toEqual([['Rain', '## Part one\n\nOne.\n\n## The end']]);
   });
 
-  it('keep "Part one" in the text of the chapter under it', () => {
+  it('keep "Part one" in the text of the chapter under it', async () => {
     const html = '<h1>Part one</h1><h1>Chapter 1</h1><p>One.</p>';
-    expect(chaptersOfHtml(html)).toEqual([['', '## Part one\n\nOne.']]);
+    expect(await chaptersOfHtml(html)).toEqual([['', '## Part one\n\nOne.']]);
   });
 
-  it('cut a very long title and keep the whole heading in the text', () => {
+  it('cut a very long title and keep the whole heading in the text', async () => {
     const heading = 'word '.repeat(60).trim();
-    const [chapter] = chaptersOfHtml(`<h1>${heading}</h1><p>One.</p>`);
+    const [chapter] = await chaptersOfHtml(`<h1>${heading}</h1><p>One.</p>`);
     expect(chapter?.[0]?.length).toBeLessThanOrEqual(200);
     expect(chapter?.[1]).toContain(heading);
   });
 
-  it('keep each footnote in its own chapter', () => {
+  it('keep each footnote in its own chapter', async () => {
     const html =
       '<h1>Rain<sup><a href="#footnote-1" id="footnote-ref-1">[1]</a></sup></h1><p>One.</p>' +
       '<h1>Sun</h1><p>Two<sup><a href="#footnote-2" id="footnote-ref-2">[2]</a></sup>.</p>' +
       '<ol><li id="footnote-1"><p>First note. <a href="#footnote-ref-1">↑</a></p></li>' +
       '<li id="footnote-2"><p>Second note. <a href="#footnote-ref-2">↑</a></p></li></ol>';
-    const [rain, sun] = chaptersOfHtml(html);
+    const [rain, sun] = await chaptersOfHtml(html);
     expect(rain?.[0]).toBe('Rain');
     expect(rain?.[1]).toContain('First note.');
     expect(sun?.[1]).toContain('Second note.');
     expect(sun?.[1]).not.toContain('↑');
   });
 
-  it('drop a script link and a linked picture, and keep their words', () => {
+  it('drop a script link and a linked picture, and keep their words', async () => {
     const html =
       '<h1>Rain</h1><p><a href="javascript:alert(1)">Press</a> 1 &lt; 2 ' +
       '<img src="https://example.com/a.png" onerror="alert(1)"></p><script>alert(1)</script>';
-    const [chapter] = chaptersOfHtml(html);
+    const [chapter] = await chaptersOfHtml(html);
     expect(chapter?.[1]).toContain('Press 1');
     expect(chapter?.[1]).not.toMatch(/javascript|example\.com|alert/);
   });

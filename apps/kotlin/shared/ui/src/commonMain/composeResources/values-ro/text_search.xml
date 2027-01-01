@@ -40,10 +40,8 @@
         <item quantity="few">%1$s citiri</item>
         <item quantity="other">%1$s de citiri</item>
     </plurals>
-    <string name="search__seeAll__writersEyebrow">Căutare</string>
     <!-- %1 = term -->
     <string name="search__seeAll__writersTitle">Scriitori pentru „%1$s”</string>
-    <string name="search__seeAll__tagsEyebrow">Căutare</string>
     <!-- %1 = term -->
     <string name="search__seeAll__tagsTitle">Etichete pentru „%1$s”</string>
     <string name="search__seeAll__backToSearch">Înapoi la căutare</string>

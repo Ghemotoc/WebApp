@@ -20,7 +20,6 @@
  * useAppearance, LookTiles, ModeChoice, LessMotionRow and HighContrastRow.
  */
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { isLookPickerOn } from '@/lib/looks';
 
 import { useAppearanceTranslation } from '../registerAppearanceTranslations';
@@ -54,7 +53,6 @@ export function AppearanceSettingsSection() {
       className="flex scroll-mt-24 flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
     >
       <div className="flex flex-col gap-2">
-        <Eyebrow>{t('eyebrow')}</Eyebrow>
         <h2
           id="settings-appearance-heading"
           className="m-0 font-heading type-heading font-bold text-ink-heading"

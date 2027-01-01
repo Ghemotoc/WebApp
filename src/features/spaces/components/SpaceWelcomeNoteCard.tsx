@@ -49,7 +49,6 @@ export function SpaceWelcomeNoteCard({ space }: { space: Space }) {
 
   return (
     <SpaceFormCard
-      eyebrow={t('welcome.eyebrow')}
       title={t('welcome.title')}
       intro={t('welcome.intro')}
       headingLevel="h2"

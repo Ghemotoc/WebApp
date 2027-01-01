@@ -107,7 +107,6 @@ export function ClassInviteCard({ space }: { space: Space }) {
 
   return (
     <SpaceFormCard
-      eyebrow={t('classInvite.eyebrow')}
       title={t('classInvite.title')}
       intro={t('classInvite.intro')}
       headingLevel="h2"

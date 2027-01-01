@@ -6,18 +6,21 @@
  * here the name's first letter. The first name arrives with the page. "Surprise me" swaps it in
  * place: no reload, no new address, a short fade and a line for screen readers. The page's
  * language decides which names it picks from.
- * Who shows it: NamesPage. What it calls: useRandomNames → random_character_names().
+ * Who shows it: NamesPage. What it calls: PaperCard and useRandomNames →
+ * random_character_names().
  */
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { LoadFailedLine } from '@/components/ui/LoadFailedLine';
+import { PaperCard } from '@/components/ui/PaperCard';
 import { cn } from '@/lib/utils';
 
 import type { NameCardData, NameLanguage } from '../api/characterNames';
 import { useRandomNames } from '../hooks/useCharacterNames';
-import { spokenLanguageOf, useNameOrigin } from '../hooks/useNameOrigin';
+import { oneNameIn, spokenLanguageOf, useNameOrigin } from '../hooks/useNameOrigin';
+import { useNamesKind } from '../hooks/useNamesKind';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
-import { LoadFailedLine } from './LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
 import { UseNameLink } from './UseNameLink';
 
@@ -51,6 +54,7 @@ interface NameCardProps {
  */
 function NameOnCard({ card, language }: { card: NameCardData; language: NameLanguage | null }) {
   const originOf = useNameOrigin();
+  const kind = useNamesKind();
   return (
     <div className="relative flex flex-col pt-12 transition-opacity duration-150 motion-reduce:transition-none sm:pt-18 starting:opacity-0">
       {/* bdi: a name that runs from right to left still stands at the card's left edge. */}
@@ -59,7 +63,9 @@ function NameOnCard({ card, language }: { card: NameCardData; language: NameLang
       </p>
       <NameMeaning name={card} className="mt-3 type-lead text-ink-heading" />
       {/* On a language's own page a name is that language's, also when others use it too. */}
-      <p className="m-0 mt-3 type-meta text-ink-muted">{language?.first_one ?? originOf(card)}</p>
+      <p className="m-0 mt-3 type-meta text-ink-muted">
+        {(language === null ? undefined : oneNameIn(language, kind)) ?? originOf(card)}
+      </p>
     </div>
   );
 }
@@ -75,26 +81,11 @@ export function NameCard({ first, language }: NameCardProps) {
   // While the next name is on its way, the one on the card stays.
   const card = surprise.data?.[0] ?? first;
   return (
-    <section
-      aria-label={t('card.label')}
-      className="relative min-w-0 self-center overflow-hidden rounded-card bg-story-paper px-5 pt-6 pb-4 sm:p-8"
+    <PaperCard
+      label={t('card.label')}
+      mark={Array.from(card.name)[0] ?? ''}
+      className="self-center"
     >
-      {/* The bookmark, as on the home page's card. It and the letter are raspberry, as drawn: a link's
-          color would turn dark inside the pink box. */}
-      <span
-        aria-hidden="true"
-        className="absolute top-0 right-5 h-[43px] w-4 bg-plum-to [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-7px),0_100%)] sm:right-8"
-      />
-      {/* The pale first letter is a picture, so screen readers skip it. It has no type step:
-          200 px on a phone and 260 px in wider windows, like the quote mark on the home page's card. */}
-      <span
-        aria-hidden="true"
-        data-look-exempt
-        style={{ fontSize: 'var(--letter-size)' }}
-        className="pointer-events-none absolute -top-6 left-3 [--letter-size:200px] font-story leading-none font-semibold text-plum-to opacity-15 in-data-[theme=night]:opacity-40 select-none sm:-top-8 sm:left-5 sm:[--letter-size:260px]"
-      >
-        {Array.from(card.name)[0]}
-      </span>
       <NameOnCard key={card.name} card={card} language={language} />
       {/* Read out after a press only: on arrival the page is read from its heading. */}
       <p aria-live="polite" className="sr-only">
@@ -119,6 +110,6 @@ export function NameCard({ first, language }: NameCardProps) {
         </div>
         {surprise.isError && <LoadFailedLine />}
       </div>
-    </section>
+    </PaperCard>
   );
 }

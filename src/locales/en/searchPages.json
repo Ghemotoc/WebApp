@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} for characters",
       "languageDescriptionPlain": "Real {{first_many}} for the characters in your story. See ten, then ten new ones.",
       "letterDescriptionPlain": "{{first_many}} that start with {{letter}}, for the characters in your story. Free to read, no sign-up."
+    },
+    "characterLastNames": {
+      "mainHeading": "Last names for characters",
+      "mainTitle": "Last name generator: real last names for characters",
+      "mainDescriptionOne": "Real last names from {{count}} languages, for the characters in your story. Pick a language and see ten, then ten new ones. No sign-up.",
+      "mainDescriptionFew": "Real last names from {{count}} languages, for the characters in your story. Pick a language and see ten, then ten new ones. No sign-up.",
+      "mainDescriptionMany": "Real last names from {{count}} languages, for the characters in your story. Pick a language and see ten, then ten new ones. No sign-up.",
+      "languageHeading": "{{last_many}} and meanings",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} for characters",
+      "languageTitlePlain": "{{last_many}} for characters",
+      "languageDescription": "Real {{last_many}} for the characters in your story, with the meaning when we know it. See ten, then look through every letter.",
+      "languageDescriptionPlain": "Real {{last_many}} for the characters in your story. See ten, then ten new ones.",
+      "letterHeading": "{{last_many}} that start with {{letter}}",
+      "letterTitle": "{{last_many}} that start with {{letter}}",
+      "letterTitlePlain": "{{last_many}} that start with {{letter}}",
+      "letterDescription": "{{last_many}} that start with {{letter}}, for the characters in your story, with the meaning when we know it. Free to read, no sign-up.",
+      "letterDescriptionPlain": "{{last_many}} that start with {{letter}}, for the characters in your story. Free to read, no sign-up.",
+      "notKnownTitle": "Real last names for characters, A to Z"
     }
   }
 }

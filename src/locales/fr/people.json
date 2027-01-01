@@ -36,7 +36,6 @@
     "youBlockTitle": "Tu as bloqué @{{handle}}",
     "youBlockBody": "Vous ne voyez plus vos histoires respectives. Cette personne ne peut ni te trouver ni te suivre, et elle ne sait pas que tu l’as bloquée.",
     "limitedNote": "{{name}} partage le reste du profil avec moins de monde.",
-    "libraryEyebrow": "Bibliothèque",
     "libraryHeading": "Sur les étagères",
     "libraryVisibleTo": "Qui peut voir cela : {{audience}}.",
     "libraryChange": "Modifier",
@@ -57,7 +56,6 @@
     "blockShort": "Bloquer"
   },
   "blockDialog": {
-    "eyebrow": "Bloquer",
     "title": "Bloquer @{{handle}} ?",
     "body": "Vous ne verrez plus vos profils, vos histoires ni vos chapitres respectifs, et vous ne vous suivrez plus. Cette personne ne le saura pas. Tu peux la débloquer à tout moment depuis son profil ou les Paramètres.",
     "confirm": "Bloquer",
@@ -84,7 +82,7 @@
     "storyWord": "histoire"
   },
   "followers": {
-    "eyebrow": "Personne d’autre ne le voit",
+    "onlyYou": "Personne d’autre ne le voit",
     "title": "Abonnés",
     "empty": "Personne ne te suit pour l’instant.",
     "loadFailed": "Impossible de charger les abonnés. Réessaie.",

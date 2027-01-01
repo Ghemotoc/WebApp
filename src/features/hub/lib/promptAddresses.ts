@@ -1,23 +1,22 @@
 /**
- * The addresses of writing prompts (S1-E11-107): a prompt's place on the page /prompts, and where
- * "Write from this prompt" goes.
+ * The addresses of writing prompts (S1-E11-107): a weekly prompt's place on the page with the
+ * earlier prompts, and where "Write from this prompt" goes.
  *
- * Who calls it: PromptStories, PromptWriteLink and PromptsPage. The story page's tag
- * (StoryTagChips) writes the first address itself, so the reader doesn't load the hub's code.
- * It calls nothing.
+ * Who calls it: PromptStories, PromptWriteLink and the library of prompts (src/features/prompts).
+ * The story page's tag (StoryTagChips) writes the first address itself, so the reader doesn't load
+ * the hub's code. It calls nothing.
  */
-
-/** The page with every prompt and its stories. */
-export const promptsPath = '/prompts';
+import { earlierPromptsPath } from '@/lib/promptLibrary';
 
 /**
  * A prompt's own place on the page.
  *
  * @param promptId - the prompt
- * @returns for example "/prompts#3f2b8c1e-…"; the page scrolls to it once the prompts are there
+ * @returns for example "/prompts/earlier#3f2b8c1e-…"; the page scrolls to it
+ *   once the prompts are there
  */
 export function promptPlacePath(promptId: string): string {
-  return `${promptsPath}#${promptId}`;
+  return `${earlierPromptsPath}#${promptId}`;
 }
 
 /**

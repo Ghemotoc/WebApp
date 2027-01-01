@@ -96,7 +96,7 @@ function RoleGroup({
   const { t } = useAtlasTranslation();
   return (
     <li className="flex flex-col gap-1 not-first:pt-4">
-      <p className="m-0 eyebrow px-3">{t(`characters.role.${group.role}`)}</p>
+      <h3 className="m-0 eyebrow px-3">{t(`characters.role.${group.role}`)}</h3>
       <ul className="m-0 flex list-none flex-col p-0">
         {group.characters.map((character) => (
           <CastRow

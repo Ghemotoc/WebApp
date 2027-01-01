@@ -53,7 +53,7 @@
     <string name="hub__hub__prompt__eyebrow">Schreibimpuls der Woche</string>
     <string name="hub__hub__prompt__earlierEyebrow">Früherer Schreibimpuls</string>
     <string name="hub__hub__prompt__endsToday">endet heute</string>
-    <string name="hub__hub__prompt__write">Zu diesem Impuls schreiben</string>
+    <string name="hub__hub__prompt__write">Zum Impuls schreiben</string>
     <string name="hub__hub__prompt__another">Anderer Schreibimpuls</string>
     <string name="hub__hub__prompt__writingFrom">Du schreibst zu diesem Impuls</string>
     <string name="hub__hub__prompt__loadFailed">Der Schreibimpuls konnte nicht geladen werden. Versuche es noch einmal.</string>
@@ -63,7 +63,6 @@
     <string name="hub__hub__prompt__storiesHeading">Geschichten zu diesem Impuls</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Geschichten zum Schreibimpuls „%1$s“</string>
-    <string name="hub__hub__prompt__noStories">Noch keine Geschichten zu diesem Impuls.</string>
     <string name="hub__hub__prompt__storiesFailed">Die Geschichten zu diesem Impuls konnten nicht geladen werden. Versuche es noch einmal.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -475,6 +474,8 @@
     <string name="hub__promptsPage__helpHeading">Hilfe beim Schreiben</string>
     <string name="hub__promptsPage__pathLine">Jeden Tag eine kurze Lektion und eine kleine Aufgabe</string>
     <string name="hub__promptsPage__guidesLine">Planen, schreiben und überarbeiten</string>
+    <string name="hub__promptsPage__thisWeek">Der Schreibimpuls dieser Woche</string>
+    <string name="hub__promptsPage__earlier">Frühere Schreibimpulse</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Lernpfad · %1$s</string>
     <string name="hub__path__backToHub">Zurück zum Schreib-Hub</string>

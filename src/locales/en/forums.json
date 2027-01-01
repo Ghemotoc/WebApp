@@ -1,9 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} thread",
-  "eyebrow_few": "{{count, number}} threads",
-  "eyebrow_other": "{{count, number}} threads",
   "title": "Together",
-  "intro": "Ask about writing, swap feedback and meet writers. Free to read; posting needs an account.",
+  "intro": "Writing forums for questions, feedback and book talk.",
   "loadFailed": "Couldn’t load the forums. Try again.",
   "empty": "There are no forums yet.",
   "forumCount_one": "{{count}} forum",
@@ -243,7 +240,6 @@
   "unread": {
     "new": "New posts since the last visit",
     "none": "No new posts",
-    "markAll": "Mark all as read",
     "mark": "Mark as read",
     "markLabel": "Mark as read: {{name}}",
     "markFailed": "Couldn’t mark as read. Try again.",

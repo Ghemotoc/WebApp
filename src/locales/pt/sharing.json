@@ -15,7 +15,6 @@
     "discussFromNamed": "De “{{title}}”: {{kindInSentence}}"
   },
   "dialog": {
-    "eyebrow": "Compartilhar",
     "title": "Compartilhar este capítulo",
     "subtitle": "{{story}} · Capítulo {{number}}: {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Fechar"
   },
   "quote": {
-    "eyebrow": "Compartilhar uma citação",
     "title": "Cartão com citação",
     "made": "Feito com o texto que você selecionou. {{count}} de 280 caracteres.",
     "background": "Fundo",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Compartilhar imagem",
     "buttonLabel": "Compartilhar imagem: {{alt}}",
-    "eyebrow": "Compartilhar uma imagem",
     "title": "Cartão com imagem",
     "description": "A imagem com o título da história, quem escreveu e um link para este ponto.",
     "altLabel": "Texto alternativo da imagem",

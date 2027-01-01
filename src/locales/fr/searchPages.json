@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} pour tes personnages",
       "languageDescriptionPlain": "{{first_many}} réels pour les personnages de ton histoire. Vois-en dix, puis dix autres.",
       "letterDescriptionPlain": "{{first_many}} qui commencent par {{letter}}, pour les personnages de ton histoire. Gratuit et sans compte."
+    },
+    "characterLastNames": {
+      "mainHeading": "Noms de famille pour personnages",
+      "mainTitle": "Générateur de noms de famille réels pour personnages",
+      "mainDescriptionOne": "De vrais noms de famille de {{count}} langues, pour les personnages de ton histoire. Choisis une langue et vois-en dix, puis dix autres. Sans compte.",
+      "mainDescriptionFew": "De vrais noms de famille de {{count}} langues, pour les personnages de ton histoire. Choisis une langue et vois-en dix, puis dix autres. Sans compte.",
+      "mainDescriptionMany": "De vrais noms de famille de {{count}} langues, pour les personnages de ton histoire. Choisis une langue et vois-en dix, puis dix autres. Sans compte.",
+      "languageHeading": "{{last_many}} et leur sens",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} pour personnages",
+      "languageTitlePlain": "{{last_many}} pour personnages",
+      "languageDescription": "{{last_many}} réels pour les personnages de ton histoire, avec leur sens quand on le connaît. Vois-en dix, puis parcours chaque lettre.",
+      "languageDescriptionPlain": "{{last_many}} réels pour les personnages de ton histoire. Vois-en dix, puis dix autres.",
+      "letterHeading": "{{last_many}} qui commencent par {{letter}}",
+      "letterTitle": "{{last_many}} qui commencent par {{letter}}",
+      "letterTitlePlain": "{{last_many}} qui commencent par {{letter}}",
+      "letterDescription": "{{last_many}} qui commencent par {{letter}}, pour les personnages de ton histoire, avec leur sens quand on le connaît. Gratuit et sans compte.",
+      "letterDescriptionPlain": "{{last_many}} qui commencent par {{letter}}, pour les personnages de ton histoire. Gratuit et sans compte.",
+      "notKnownTitle": "Vrais noms de famille pour personnages, de A à Z"
     }
   }
 }

@@ -12,9 +12,9 @@ import { letterOfSlug } from '@/lib/characterNames';
 import { cn } from '@/lib/utils';
 
 import type { NameLanguage } from '../api/characterNames';
+import { useKindWords } from '../hooks/useKindWords';
 import { useNamesLinks } from '../hooks/useNamesLinks';
 import { letterClass, letterGridClass, letterLines } from '../lib/letterGrid';
-import { useNamesTranslation } from '../registerNamesTranslations';
 
 /** What the links need. */
 interface LetterLinksProps {
@@ -31,19 +31,16 @@ interface LetterLinksProps {
  * @returns the navigation
  */
 export function LetterLinks({ language, letters, current, className }: LetterLinksProps) {
-  const { t } = useNamesTranslation();
+  const words = useKindWords();
   const linkTo = useNamesLinks();
-  const label =
-    language.first_many === undefined
-      ? t('list.notSureLabel')
-      : t('letters.title', { first_many: language.first_many });
+  const label = words.lettersTitle(language) ?? words.notSureLabel;
   return (
     <nav aria-label={label} className={cn(letterGridClass, className)} style={letterLines(letters)}>
       {letters.map((letter) => (
         <Link
           key={letter}
           to={linkTo({ languageSlug: language.slug, letter })}
-          aria-label={t('letters.label', { letter: letterOfSlug(letter) })}
+          aria-label={words.letterLabel(letterOfSlug(letter))}
           aria-current={letter === current ? 'page' : undefined}
           className={letterClass}
         >

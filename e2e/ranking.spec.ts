@@ -151,11 +151,13 @@ test.describe('popularity ranking (S1-E5-03)', () => {
     await expect(page.locator('#section-10')).toContainText(/rank/i);
   });
 
-  // Board B01 lists Chapters, Readers (Reads here: the platform keeps read totals, never who
-  // read), Likes and Updates; the comment count left the story page with NEWLOOK-5a.
+  // The chapters stand in the line of facts (S1-E20-02); the numbers are Readers (Reads here: the
+  // platform keeps read totals, never who read), Likes and Updates; the comment count left the story page with NEWLOOK-5a.
   test('the story page shows its chapters, reads and likes', async ({ browser }) => {
     const page = await openAsVisitor(browser, '/s/rank-e2e-liked');
-    await expect(storyNumber(page, 'Chapters')).toHaveText('1');
+    await expect(
+      page.getByRole('list', { name: 'About this story' }).getByText('1 chapter', { exact: true }),
+    ).toBeVisible();
     await expect(storyNumber(page, 'Reads')).toHaveText('3');
     await expect(storyNumber(page, 'Likes')).toHaveText('2');
   });

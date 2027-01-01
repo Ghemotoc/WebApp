@@ -18,6 +18,7 @@ import { BookshelfBook } from '@/features/library/components/BookshelfPlaces';
 import { bookshelfPlacesGrid } from '@/features/library/components/AddStoryPlace';
 import { bookshelfBandColour } from '@/features/library/lib/bookshelfBandColours';
 import { readingListAddress } from '@/features/library/lib/readingListAddress';
+import { hasSome } from '@/lib/publicCounts';
 import { cn } from '@/lib/utils';
 
 import { usePeopleTranslation } from '../registerPeopleTranslations';
@@ -55,9 +56,12 @@ export function PublicBookshelfBand({ list, places, index }: PublicBookshelfBand
             {list.name}
           </Link>
         </h3>
-        <span className="type-meta text-ink-muted">
-          {t('bookshelves.books', { count: list.storyCount })}
-        </span>
+        {/* From the first book on (S1-E20-02). */}
+        {hasSome(list.storyCount) && (
+          <span className="type-meta text-ink-muted">
+            {t('bookshelves.books', { count: list.storyCount })}
+          </span>
+        )}
       </div>
       {/* Step 3: the band with the books face-out. */}
       <ul className={cn(bookshelfPlacesGrid, colour)}>

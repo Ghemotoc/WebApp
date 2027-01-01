@@ -139,6 +139,8 @@ export const storyMoodAnswerSchema = z.object({
 export const storyPromptAnswerSchema = z.object({
   prompt_id: z.string(),
   prompt_kind: z.string(),
+  /** Only a prompt of the library: the name and number of its page (S1-E11-129). */
+  address: z.string().optional(),
   names: z.record(z.string(), z.string()),
 });
 
@@ -189,6 +191,8 @@ export const storyPageAnswerSchema = z.object({
       reads: wholeNumber().optional(),
       likes: wholeNumber(),
       comments: wholeNumber(),
+      // S1-E20-02: readers who have it in their library; older answers leave it out.
+      libraries: wholeNumber().optional(),
     })
     .optional(),
   labels: z.object({

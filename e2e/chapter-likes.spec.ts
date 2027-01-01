@@ -67,7 +67,7 @@ test.describe('liking a chapter (S1-E6-03)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'teacher', chapterAddress);
-    const like = page.getByRole('button', { name: 'Like this chapter 0 likes' });
+    const like = page.getByRole('button', { name: 'Like this chapter', exact: true });
     await expect(like).toHaveAttribute('aria-pressed', 'false');
     await like.click();
     const liked = page.getByRole('button', { name: 'Liked 1 like' });
@@ -81,7 +81,9 @@ test.describe('liking a chapter (S1-E6-03)', () => {
       )
       .toBe('1');
     await liked.click();
-    await expect(page.getByRole('button', { name: 'Like this chapter 0 likes' })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Like this chapter', exact: true }),
+    ).toBeVisible();
     await page.context().close();
   });
 
@@ -94,11 +96,13 @@ test.describe('liking a chapter (S1-E6-03)', () => {
       await new Promise((resolve) => setTimeout(resolve, 1000));
       await route.fulfill({ status: 500, body: '{"message":"broken on purpose"}' });
     });
-    await page.getByRole('button', { name: 'Like this chapter 0 likes' }).click();
+    await page.getByRole('button', { name: 'Like this chapter', exact: true }).click();
     // Within the held second the button already says Liked (design books 13: within 100 ms).
     await expect(page.getByRole('button', { name: 'Liked 1 like' })).toBeVisible({ timeout: 500 });
     await expect(page.getByRole('alert')).toHaveText('Couldn’t save the like. Try again.');
-    await expect(page.getByRole('button', { name: 'Like this chapter 0 likes' })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Like this chapter', exact: true }),
+    ).toBeVisible();
     await page.context().close();
   });
 
@@ -112,7 +116,7 @@ test.describe('liking a chapter (S1-E6-03)', () => {
 
   test('a read-only account is told it can’t like yet', async ({ browser }) => {
     const page = await openAs(browser, 'kid_14_ok', chapterAddress);
-    await page.getByRole('button', { name: 'Like this chapter 0 likes' }).click();
+    await page.getByRole('button', { name: 'Like this chapter', exact: true }).click();
     await expect(page.getByRole('alert')).toHaveText('This account can’t like chapters yet.');
     await page.context().close();
   });

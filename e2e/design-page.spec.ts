@@ -8,7 +8,8 @@
  * device and the footer drop-down overrides it; reduce motion removes animations; the fonts are
  * the four the DoD names; shelves show arrows only when they overflow and disable them at the
  * ends, show 5 whole 2:3 covers on a desktop, 4 on a tablet and 2 and an edge on a phone, and
- * quick presses of Next add up (CALM-4); drop-downs are only as wide as their longest option.
+ * quick presses of Next add up (CALM-4); small quiet buttons and filters have ink words by day and
+ * white ones at night (S1-E18-57); drop-downs are only as wide as their longest option.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { type Page } from '@playwright/test';
@@ -88,6 +89,32 @@ test('turning Night mode off wins over a device in dark mode', async ({ page }) 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.getByRole('button', { name: 'Noapte', exact: true })).toBeVisible();
 });
+
+for (const { colorScheme, words } of [
+  { colorScheme: 'light', words: 'rgb(42, 14, 51)' },
+  { colorScheme: 'dark', words: 'rgb(255, 255, 255)' },
+] as const) {
+  test(`small quiet buttons and filters have the words of a large one, device in ${colorScheme} mode (S1-E18-57)`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/design');
+    const buttons = page.locator('#main button');
+    // Ink by day and white at night, so that the button never looks switched off.
+    await expect(buttons.filter({ hasText: /^Mic, 36 px$/ })).toHaveCSS('color', words);
+    await expect(buttons.filter({ hasText: /^Salvează ciorna$/ }).first()).toHaveCSS(
+      'color',
+      words,
+    );
+    const openChip = page.locator('button[aria-pressed="false"].button-glass').first();
+    await expect(openChip).toHaveCSS('color', words);
+    // The small main button keeps its white words on the raspberry fill.
+    await expect(buttons.filter({ hasText: /^Principal mic, 36 px$/ })).toHaveCSS(
+      'color',
+      'rgb(255, 255, 255)',
+    );
+  });
+}
 
 test('reduce motion removes the entrance animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

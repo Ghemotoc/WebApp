@@ -29,7 +29,6 @@
     <string name="people__profile__youBlockBody">Niciunul nu vede poveștile celuilalt; persoana nu te poate găsi sau urmări. Nu i se spune.</string>
     <!-- %1 = name -->
     <string name="people__profile__limitedNote">%1$s arată restul profilului doar unor oameni anume.</string>
-    <string name="people__profile__libraryEyebrow">Bibliotecă</string>
     <string name="people__profile__libraryHeading">Pe rafturi</string>
     <!-- %1 = audience -->
     <string name="people__profile__libraryVisibleTo">Cine vede asta: %1$s.</string>
@@ -72,7 +71,6 @@
     <string name="people__safety__unblock">Deblochează %1$s</string>
     <string name="people__safety__unblockFailed">Nu am putut debloca persoana. Încearcă din nou.</string>
     <string name="people__safety__blockShort">Blochează</string>
-    <string name="people__blockDialog__eyebrow">Blocare</string>
     <!-- %1 = handle -->
     <string name="people__blockDialog__title">Blochezi contul @%1$s?</string>
     <string name="people__blockDialog__body">Niciunul nu mai vede profilul, poveștile sau capitolele celuilalt, iar urmăririle dintre voi se încheie. Persoanei nu i se spune. Deblochezi oricând din profil sau din Setări.</string>
@@ -99,7 +97,7 @@
     <string name="people__follow__followTag">Urmărește eticheta</string>
     <string name="people__follow__followingTag">Urmărești eticheta</string>
     <string name="people__follow__storyWord">povestea</string>
-    <string name="people__followers__eyebrow">Doar tu vezi asta</string>
+    <string name="people__followers__onlyYou">Doar tu vezi asta</string>
     <string name="people__followers__title">Urmăritori</string>
     <string name="people__followers__empty">Încă nu te urmărește nimeni.</string>
     <string name="people__followers__loadFailed">Nu am putut încărca urmăritorii. Încearcă din nou.</string>

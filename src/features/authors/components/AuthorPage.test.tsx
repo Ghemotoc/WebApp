@@ -89,7 +89,6 @@ function open(answer: AuthorPageData | null, language: 'en' | 'ro' = 'en') {
 beforeEach(() => {
   vi.mocked(useAuthorWorks).mockReturnValue({
     total: 3,
-    popularIn: null,
     stories: [work('ursul', 'Ursul', 'fairy_tale')],
     hasMore: true,
     loadMore: vi.fn(),

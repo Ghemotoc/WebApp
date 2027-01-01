@@ -158,8 +158,8 @@ export function ChapterEmbed(props: ChapterEmbedProps) {
         onPlay={play}
       />
       <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2 px-4 py-4">
-        <p className="m-0 eyebrow">{t(`embed.eyebrow.${kind}`, { service })}</p>
         <p className="m-0 font-heading type-subheading leading-tight font-bold text-ink">{title}</p>
+        <p className="m-0 type-meta text-ink-muted">{t(`embed.source.${kind}`, { service })}</p>
         <p className="m-0 type-body text-ink-muted">{t('embed.cookies', { service })}</p>
         <p className="m-0 type-meta text-ink-muted">{t('embed.terms', { service })}</p>
         <EmbedActions

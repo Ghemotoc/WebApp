@@ -172,8 +172,7 @@
     "regionLabel": "Werbung",
     "labelAd": "Anzeige",
     "labelSponsored": "Gesponsert",
-    "whyThisAd": "Warum diese Anzeige?",
-    "labelHouse": "Von uns"
+    "whyThisAd": "Warum diese Anzeige?"
   },
   "notFound": {
     "documentTitle": "Seite nicht gefunden",
@@ -271,7 +270,7 @@
       "notFoundHeading": "Hilfeseite nicht gefunden",
       "notFound": "Verschoben oder entfernt. Jede Hilfeseite steht auf der Seite „Hilfe“.",
       "searchLabel": "Hilfe durchsuchen",
-      "searchPlaceholder": "Hilfe durchsuchen",
+      "searchPlaceholder": "Hilfe durchsuchen, zum Beispiel „Kapitel planen“",
       "searchResults_one": "{{count}} Hilfeseite oder Frage passt.",
       "searchResults_few": "{{count}} Hilfeseiten und Fragen passen.",
       "searchResults_other": "{{count}} Hilfeseiten und Fragen passen.",

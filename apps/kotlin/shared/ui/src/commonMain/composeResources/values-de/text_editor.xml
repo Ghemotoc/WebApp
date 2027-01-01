@@ -231,9 +231,9 @@
     <string name="editor__embed__removedNote">Lesende sehen hier „[Vom Moderationsteam entfernt]“. Entferne die Karte oder lass sie stehen.</string>
     <string name="editor__embed__notLoaded">Diese Karte konnte nicht geladen werden. Versuche es noch einmal.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Musik · %1$s</string>
+    <string name="editor__embed__source__music">Musik · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Video · %1$s</string>
+    <string name="editor__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Lesende sehen diese Karte. Die Musik wird von %1$s abgespielt; der Dienst verwendet vielleicht Cookies.</string>
     <!-- %1 = service -->

@@ -13,6 +13,7 @@ import { fileEnding } from '../lib/fileKind';
 import { MAXIMUM_CHAPTERS } from '../lib/importLimits';
 import type { FileProblem, LeftOut } from '../lib/manuscriptFile';
 import { readManuscript } from '../lib/readManuscript';
+import { restingPoints } from '../lib/restingPoints';
 import { makeReviewChapter, type ReviewChapter } from '../lib/reviewChapters';
 
 /** A manuscript that was read. */
@@ -44,17 +45,19 @@ async function chaptersOfFile(
     import('../lib/findChapters'),
   ]);
   signal.throwIfAborted();
-  const sections = manuscriptSections(answer.manuscript);
+  const rest = restingPoints(signal);
+  const { sections, leftOut } = await manuscriptSections(answer.manuscript, answer.leftOut, rest);
   const { chapters, hasHeadings } = findChapters(sections, languageCode);
   // Step 3: a file without text, and one with too many chapters, stop here.
   if (chapters.length === 0) return { kind: 'empty', extension };
   if (chapters.length > MAXIMUM_CHAPTERS) return { kind: 'tooMany', count: chapters.length };
-  return {
-    fileName: file.name,
-    chapters: chapters.map(({ title, blocks }) => makeReviewChapter(title, blocks)),
-    leftOut: answer.leftOut,
-    hasHeadings,
-  };
+  // Step 4: each chapter is written as it will be saved.
+  const reviewChapters: ReviewChapter[] = [];
+  for (const { title, blocks } of chapters) {
+    await rest();
+    reviewChapters.push(makeReviewChapter(title, blocks));
+  }
+  return { fileName: file.name, chapters: reviewChapters, leftOut, hasHeadings };
 }
 
 /**

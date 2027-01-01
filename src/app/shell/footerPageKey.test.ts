@@ -33,6 +33,8 @@ describe('footerPageKeyFor', () => {
     const cases: Array<[string, FooterPageKey]> = [
       ['/c/write', 'write'],
       ['/character-names', 'write'],
+      ['/character-last-names', 'write'],
+      ['/character-last-names/swedish/a-ring/2', 'write'],
       ['/character-names/swedish/a-ring/2', 'write'],
       ['/discover/c/poetry', 'poetry'],
       ['/discover/g/fantasy', 'list'],

@@ -1,7 +1,7 @@
 /**
  * The head and first words of the names for characters: "/character-names", a language
  * ("/character-names/swedish"), a letter and the later pages of a list, in every open language
- * (S1-E3-28).
+ * (S1-E3-28), and the same pages for last names, "/character-last-names" (S1-E3-34).
  *
  * It writes into the app's index.html, before any script runs:
  * - the title and description, the same words the screens use (src/lib/characterNames.ts);
@@ -13,7 +13,8 @@
  * - the questions, on the main page and a language's page.
  * An address without names answers 404, and so does every address until the names are loaded.
  *
- * Who calls it: functions/character-names/[[path]].ts on Cloudflare Pages,
+ * Who calls it: functions/character-names/[[path]].ts and functions/character-last-names/[[path]].ts
+ * on Cloudflare Pages,
  * server/language-pages-function.ts through it, and server/pages-functions-plugin.ts locally. What
  * it calls: character_names_page() and character_names_list() with the public anon key, and the
  * shared tag writers. Never logged: the request or the visitor (CLAUDE.md rule 12).
@@ -29,6 +30,7 @@ import {
   parseCharacterNamesPath,
   type LanguageNameWords,
   type NamesAddress,
+  type NamesKind,
 } from '../src/lib/characterNames.ts';
 import type { PageHeadWords } from '../src/lib/pageHeadWords.ts';
 import {
@@ -82,6 +84,7 @@ export interface NamesHead {
 
 /** What decides which questions show, as on the screen (NameQuestions.tsx). */
 interface NamesQuestionFacts {
+  kind: NamesKind;
   hasMeanings: boolean;
   hasUncertain: boolean;
 }
@@ -146,18 +149,19 @@ function nameLine({ name, meaning }: NameRow): string {
  * The links of a list: its letters, then its other pages.
  *
  * @param list - the list
+ * @param kind - first or last names
  * @returns the links
  */
-function listLinks(list: ListRow): NamesLink[] {
+function listLinks(list: ListRow, kind: NamesKind): NamesLink[] {
   const { slug } = list.language;
   const letters = list.letters.map((letter) => ({
-    path: characterNamesPath({ languageSlug: slug, letter, page: 1 }),
+    path: characterNamesPath({ kind, languageSlug: slug, letter, page: 1 }),
     text: letterOfSlug(letter),
   }));
   const pages = (list.pages ?? [])
     .filter(({ page }) => page !== list.page)
     .map(({ page, starts_with: startsWith }) => ({
-      path: characterNamesPath({ languageSlug: slug, letter: list.letter, page }),
+      path: characterNamesPath({ kind, languageSlug: slug, letter: list.letter, page }),
       text: startsWith,
     }));
   return [...letters, ...pages];
@@ -167,29 +171,29 @@ function listLinks(list: ListRow): NamesLink[] {
  * The head of the main page or a language's page.
  *
  * @param row - the database's answer
- * @param language - the page's language
+ * @param place - first or last names, and the page's language
  * @returns the head
  */
-function headOfPage(row: PageRow, language: AppPageLanguage): NamesHead {
+function headOfPage(row: PageRow, { kind, language }: NamesPageAddress): NamesHead {
   const { list } = row;
   const hasMeanings = row.has_meanings;
-  const firstPage = { letter: '', page: 1, isWorthListing: false, hasMeanings };
+  const firstPage = { kind, letter: '', page: 1, isWorthListing: false, hasMeanings };
   const words =
     row.language === null
-      ? namesMainWords(language, { languageCount: row.language_count, hasMeanings })
+      ? namesMainWords(language, { kind, languageCount: row.language_count, hasMeanings })
       : namesLanguageWords(language, row.language, firstPage);
   // A language with one list shows it here; the others show ten names and their letters.
   const names = list?.names ?? [row.card, ...row.names];
   const languages = row.languages.map(({ slug, label }) => ({
-    path: characterNamesPath({ languageSlug: slug, letter: '', page: 1 }),
+    path: characterNamesPath({ kind, languageSlug: slug, letter: '', page: 1 }),
     text: label ?? namesLanguageWords(language, {}, firstPage).heading,
   }));
   return {
     words,
     names: names.map(nameLine),
-    links: list === null ? languages : listLinks(list),
+    links: list === null ? languages : listLinks(list, kind),
     isWorthListing: true,
-    questions: { hasMeanings, hasUncertain: row.has_uncertain },
+    questions: { kind, hasMeanings, hasUncertain: row.has_uncertain },
   };
 }
 
@@ -197,19 +201,20 @@ function headOfPage(row: PageRow, language: AppPageLanguage): NamesHead {
  * The head of a letter's page or a later page of a list.
  *
  * @param row - the database's answer
- * @param language - the page's language
+ * @param place - first or last names, and the page's language
  * @returns the head
  */
-function headOfList(row: ListRow, language: AppPageLanguage): NamesHead {
+function headOfList(row: ListRow, { kind, language }: NamesPageAddress): NamesHead {
   return {
     words: namesLanguageWords(language, row.language, {
+      kind,
       letter: row.letter,
       page: row.page,
       isWorthListing: row.is_worth_listing,
       hasMeanings: row.has_meanings,
     }),
     names: (row.names ?? []).map(nameLine),
-    links: listLinks(row),
+    links: listLinks(row, kind),
     isWorthListing: row.is_worth_listing,
     questions: null,
   };
@@ -240,20 +245,18 @@ export async function fetchNamesHead(
   if (!response.ok) throw new Error(`${target} answered ${response.status}`);
   const answer = (await response.json()) as PageRow | ListRow | null;
   if (answer === null) return null;
-  return 'languages' in answer
-    ? headOfPage(answer, address.language)
-    : headOfList(answer, address.language);
+  return 'languages' in answer ? headOfPage(answer, address) : headOfList(answer, address);
 }
 
 /**
  * The questions in the page's order, the same ones as on the screen.
  *
  * @param language - the page's language
- * @param facts - whether any name has a meaning or an uncertain origin
+ * @param facts - first or last names, and whether any name has a meaning or an uncertain origin
  * @returns the heading and the questions with their answers
  */
 function questionsIn(language: AppPageLanguage, facts: NamesQuestionFacts) {
-  const { title, real, uncertain, ai, use, saved } = pageTextsIn(language, 'names', {
+  const { title, real, uncertain, ai, use, useLast, saved } = pageTextsIn(language, 'names', {
     en: englishNames,
     ro: romanianNames,
   }).questions;
@@ -261,7 +264,8 @@ function questionsIn(language: AppPageLanguage, facts: NamesQuestionFacts) {
     question: ai.question,
     answer: facts.hasMeanings ? ai.answer : ai.answerPlain,
   };
-  const items = [real, ...(facts.hasUncertain ? [uncertain] : []), aboutAi, use, saved];
+  const aboutUse = facts.kind === 'last' ? useLast : use;
+  const items = [real, ...(facts.hasUncertain ? [uncertain] : []), aboutAi, aboutUse, saved];
   return { heading: title, items };
 }
 

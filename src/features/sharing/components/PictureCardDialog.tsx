@@ -134,7 +134,6 @@ export function PictureCardDialog({
     <SharingModal
       isOpen={isOpen}
       onClose={onClose}
-      eyebrow={t('picture.eyebrow')}
       title={t('picture.title')}
       description={t('picture.description')}
       closeLabel={t('picture.close')}

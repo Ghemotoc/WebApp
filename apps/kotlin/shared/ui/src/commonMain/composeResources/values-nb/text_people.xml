@@ -29,7 +29,6 @@
     <string name="people__profile__youBlockBody">Ingen av dere ser den andres fortellinger, og personen kan verken finne eller følge deg. Personen får ikke vite det.</string>
     <!-- %1 = name -->
     <string name="people__profile__limitedNote">%1$s deler resten av profilen med færre.</string>
-    <string name="people__profile__libraryEyebrow">Bibliotek</string>
     <string name="people__profile__libraryHeading">På hyllene</string>
     <!-- %1 = audience -->
     <string name="people__profile__libraryVisibleTo">Hvem kan se dette: %1$s.</string>
@@ -72,7 +71,6 @@
     <string name="people__safety__unblock">Opphev blokkeringen av %1$s</string>
     <string name="people__safety__unblockFailed">Kunne ikke oppheve blokkeringen. Prøv igjen.</string>
     <string name="people__safety__blockShort">Blokker</string>
-    <string name="people__blockDialog__eyebrow">Blokker</string>
     <!-- %1 = handle -->
     <string name="people__blockDialog__title">Blokkere @%1$s?</string>
     <string name="people__blockDialog__body">Ingen av dere ser den andres profil, fortellinger eller kapitler, og dere slutter å følge hverandre. Personen får ikke vite det. Du kan oppheve blokkeringen når som helst fra profilen eller Innstillinger.</string>
@@ -99,7 +97,7 @@
     <string name="people__follow__followTag">Følg dette emneordet</string>
     <string name="people__follow__followingTag">Følger dette emneordet</string>
     <string name="people__follow__storyWord">fortelling</string>
-    <string name="people__followers__eyebrow">Bare du ser dette</string>
+    <string name="people__followers__onlyYou">Bare du ser dette</string>
     <string name="people__followers__title">Følgere</string>
     <string name="people__followers__empty">Ingen følger deg ennå.</string>
     <string name="people__followers__loadFailed">Kunne ikke hente følgerne. Prøv igjen.</string>

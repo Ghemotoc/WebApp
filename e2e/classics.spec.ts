@@ -98,9 +98,9 @@ test.describe('staff Classics (S1-E11-16)', () => {
     // Board B21: the author in the hero. The source stands once, under the blurb, and not in the
     // numbers (S1-E5-44); the link below is found only when there is exactly one.
     await expect(reader.getByText(authorName, { exact: true }).first()).toBeVisible();
-    const numbers = reader.getByRole('group', { name: 'Story numbers' });
-    await expect(numbers).toContainText('In the library');
-    await expect(numbers).not.toContainText('Wikisource');
+    const facts = reader.getByRole('list', { name: 'About this story' });
+    await expect(facts).toContainText('Classic');
+    await expect(facts).not.toContainText('Wikisource');
     await expect(reader.getByRole('link', { name: 'Wikisource, ediția 1892' })).toHaveAttribute(
       'href',
       'https://ro.wikisource.org/wiki/Test',

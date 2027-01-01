@@ -3,8 +3,8 @@
  * 4.3, the "Video from YouTube" card).
  *
  * Board values: a white card with a 1 px border and 16 px corners; on the left a dark panel with
- * a play mark (decorative here: nothing plays in the editor); on the right the eyebrow
- * ("Video · YouTube"), the title, "Readers see this card. The video plays from YouTube, which may
+ * a play mark (decorative here: nothing plays in the editor); on the right the title,
+ * "Video · YouTube" under it (S1-E20-21), "Readers see this card. The video plays from YouTube, which may
  * use cookies.", "Nothing loads from YouTube until the reader presses play.", "Change link"
  * (bundle GAPS-8: our server looks the new link up, as for a new card) and Remove.
  * Who uses it: the chapterEmbed node (lib/chapterEmbedNode.ts) through TipTap's React node views.
@@ -42,10 +42,10 @@ function CardDetails({ view, title }: { view: EmbedView | undefined; title: stri
   const kind = embedKindOf(view.service);
   return (
     <>
-      <p className="m-0 eyebrow">{t(`embed.eyebrow.${kind}`, { service })}</p>
       <p className="m-0 font-heading type-subheading leading-tight font-bold text-ink">
         {view.title ?? (title === '' ? service : title)}
       </p>
+      <p className="m-0 type-meta text-ink-muted">{t(`embed.source.${kind}`, { service })}</p>
       <p className="m-0 type-body text-ink-muted">{t(`embed.readersSee.${kind}`, { service })}</p>
       <p className="m-0 type-meta text-ink-muted">{t('embed.nothingLoads', { service })}</p>
     </>

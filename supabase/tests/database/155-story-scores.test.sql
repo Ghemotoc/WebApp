@@ -129,7 +129,7 @@ select is(jsonb_array_length(public.browse_stories('rising') -> 'stories'), 0,
 insert into public.story_likes (user_id, story_id) values
   ('00000000-0000-4000-8000-000000000007', '00000000-0000-4000-9000-000000000001'),
   ('00000000-0000-4000-8000-000000000015', '00000000-0000-4000-9000-000000000001');
-select is((public.get_story_page('statia-meteo-seed01') -> 'stats') - 'reads',
+select is((public.get_story_page('statia-meteo-seed01') -> 'stats') - 'reads' - 'libraries',
   jsonb_build_object('likes', 2, 'comments', 1), 'the story page''s stats row gets its likes and comments');
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');

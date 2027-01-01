@@ -249,7 +249,6 @@
     "invite_missing": "O convite foi retirado ou já foi respondido."
   },
   "moderators": {
-    "eyebrow": "Configurações do espaço",
     "title": "Moderadores",
     "intro": "Os moderadores ajudam a cuidar do espaço; escolha os poderes de cada um. Só você adiciona ou tira moderadores, e a nossa equipe de moderação sempre pode agir em qualquer lugar.",
     "none": "Ainda não há moderadores.",
@@ -423,7 +422,6 @@
     "removedNotice": "O espaço usa de novo a cor dele."
   },
   "classInvite": {
-    "eyebrow": "Convite da turma",
     "title": "Convidar a turma",
     "intro": "Os estudantes entram com um código. Qualquer pessoa que tenha o código pode entrar, por isso compartilhe só com a turma.",
     "resetNote": "Um código novo desativa o antigo na hora.",
@@ -511,7 +509,6 @@
     "teacherBoxLineWithBadge": "Abra um espaço privado para a turma."
   },
   "classLock": {
-    "eyebrow": "Fim do ano letivo",
     "title": "Quando a turma é bloqueada",
     "intro": "O espaço é bloqueado no fim do ano letivo: não há mais posts. Os membros ainda podem ler enquanto tiverem uma conta.",
     "locksOn": "O espaço é bloqueado em {{date}}.",
@@ -599,7 +596,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Encerrar a turma",
     "title": "Arquivar a turma",
     "intro": "Arquive a turma quando ela terminar. Ela é bloqueada definitivamente: sem posts, reações, entradas nem convites, e sem desbloqueio. Os membros ainda podem ler enquanto tiverem uma conta; os estudantes mantêm suas histórias e rascunhos.",
     "archive": "Arquivar a turma",
@@ -644,7 +640,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "Para novos membros",
     "title": "Nota de boas-vindas",
     "intro": "Os novos membros veem isto uma vez, no topo, até escolherem “Entendi”. Deixe vazio para não ter nenhuma.",
     "label": "Nota de boas-vindas",
@@ -667,7 +662,6 @@
     "cancel": "Cancelar"
   },
   "handover": {
-    "eyebrow": "Responsável",
     "title": "Passar este espaço",
     "intro": "Ofereça o espaço a um moderador. Quando a oferta for aceita, essa pessoa passa a ser responsável e você continua na moderação com todos os poderes.",
     "label": "O moderador que recebe a oferta",

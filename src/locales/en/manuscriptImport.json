@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Drop a file here",
-      "kinds": "Word (.docx), plain text (.txt) or Markdown (.md)",
+      "kinds": "Word (.docx), LibreOffice (.odt), rich text (.rtf), EPUB (.epub), web page (.html), plain text (.txt) or Markdown (.md)",
       "rights": "Import only what you wrote or have the right to share.",
       "kept": "We don’t keep the file. The chapters are saved as drafts, and other members can’t see them until you publish."
     },
@@ -60,6 +60,8 @@
   "saving": {
     "progress": "Saving chapter {{number}} of {{total}}",
     "stoppedNone": "Saving stopped. Nothing is saved yet. Keep this page open and try again.",
+    "refused": "“{{title}}” couldn’t be saved.",
+    "refusedHint": "Leave it out to save the rest.",
     "tryAgain": "Try again",
     "openStory": "Open the story",
     "rowSaved": "Saved",
@@ -67,8 +69,9 @@
   },
   "problems": {
     "kind": "We can’t read {{extension}} files. Save it as .docx, .txt or .md and choose the new file.",
-    "unknown": "We can’t read this file. Choose a .docx, .txt or .md file.",
+    "unknown": "We can’t read this file. Choose a .docx, .odt, .rtf, .epub, .html, .txt or .md file.",
     "password": "This file has a password. Save a copy without it and choose the copy.",
+    "locked": "This book is locked against copying, so we can’t open it. Choose another file.",
     "broken": "We couldn’t read this file. Save it again as .docx and choose the new file.",
     "empty": "There’s no text in this file. Choose another one.",
     "tooBig": "This file is over 50 MB. Save a copy without pictures and choose the copy.",

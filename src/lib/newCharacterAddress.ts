@@ -4,8 +4,8 @@
  * story for it.
  *
  * Who calls it: UseNameLink (names), NewCharacterPage (Story Atlas) and useNewStoryForm (Write).
- * It calls nothing. The name is a real first name from
- * our public list or what the writer typed over it on that page; it is never saved here.
+ * It calls nothing. The name is a real first or last name
+ * from our public list, never the two together, or what the writer typed over it on that page; it is never saved here.
  */
 
 /** The page with the name, the story and "Create character". */

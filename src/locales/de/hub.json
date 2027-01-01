@@ -45,7 +45,7 @@
       "endsIn_one": "endet in {{count}} Tag",
       "endsIn_few": "endet in {{count}} Tagen",
       "endsIn_other": "endet in {{count}} Tagen",
-      "write": "Zu diesem Impuls schreiben",
+      "write": "Zum Impuls schreiben",
       "another": "Anderer Schreibimpuls",
       "writingFrom": "Du schreibst zu diesem Impuls",
       "loadFailed": "Der Schreibimpuls konnte nicht geladen werden. Versuche es noch einmal.",
@@ -53,7 +53,6 @@
       "storyTag": "Sobald die Geschichte veröffentlicht ist, trägt sie das Schlagwort „{{name}}“ und erscheint bei den anderen zu diesem Impuls.",
       "storiesHeading": "Geschichten zu diesem Impuls",
       "storiesOfNamed": "Geschichten zum Schreibimpuls „{{name}}“",
-      "noStories": "Noch keine Geschichten zu diesem Impuls.",
       "storiesFailed": "Die Geschichten zu diesem Impuls konnten nicht geladen werden. Versuche es noch einmal."
     },
     "campaign": {
@@ -415,7 +414,9 @@
     "empty": "Hierzu hat noch niemand geschrieben. Machst du den Anfang?",
     "helpHeading": "Hilfe beim Schreiben",
     "pathLine": "Jeden Tag eine kurze Lektion und eine kleine Aufgabe",
-    "guidesLine": "Planen, schreiben und überarbeiten"
+    "guidesLine": "Planen, schreiben und überarbeiten",
+    "thisWeek": "Der Schreibimpuls dieser Woche",
+    "earlier": "Frühere Schreibimpulse"
   },
   "path": {
     "documentTitle": "Lernpfad · {{productName}}",

@@ -251,7 +251,7 @@
     "removed": "Removed by the moderation team",
     "removedNote": "Readers see “[Removed by the moderation team]” here. Remove the card or leave it.",
     "notLoaded": "Couldn’t load this card. Try again.",
-    "eyebrow": {
+    "source": {
       "music": "Music · {{service}}",
       "video": "Video · {{service}}"
     },

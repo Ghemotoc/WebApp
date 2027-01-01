@@ -22,6 +22,8 @@ export interface HubPromptsState {
   prompts: HubPrompt[];
   /** The campaign prompt that runs today or that a link asks for, or null. */
   campaign: HubPrompt | null;
+  /** The prompt of the library that a link asks for, or null (S1-E11-129). */
+  fromLibrary: HubPrompt | null;
   loadFailed: boolean;
 }
 
@@ -30,7 +32,7 @@ export interface HubPromptsState {
  *
  * @param linkedPromptId - the prompt a link asks for (S1-E11-105), also when it is an older one;
  *   left out, only the prompts every hub shows
- * @returns the weekly prompts, the campaign prompt and whether the read failed
+ * @returns the weekly prompts, the campaign prompt, the library's prompt and whether the read failed
  */
 export function useHubPrompts(linkedPromptId: string | null = null): HubPromptsState {
   const { userId } = useSession();
@@ -48,6 +50,7 @@ export function useHubPrompts(linkedPromptId: string | null = null): HubPromptsS
     // A link to a campaign that is over wins over the one that runs today.
     campaign:
       campaigns.find((prompt) => prompt.promptId === linkedPromptId) ?? campaigns[0] ?? null,
+    fromLibrary: data.find((prompt) => prompt.kind === 'library') ?? null,
     loadFailed: isError,
   };
 }

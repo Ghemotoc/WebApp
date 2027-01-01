@@ -1,10 +1,11 @@
 /**
  * useAnswerOnPress: asks for something new at each press and keeps the last answer on screen until
- * the next one is here (S1-E3-28).
+ * the next one is here (S1-E11-129).
  *
  * Why: a plain mutation empties its answer the moment it is asked again, so a card that shows
  * "the newest answer, or else the first one" went back to the first one for a moment at every press.
- * Who calls it: useRandomNames (names for characters). What it calls: useMutation.
+ * Who calls it: useRandomNames (names for characters) and useRandomPrompt (writing prompts). What it
+ * calls: useMutation.
  */
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';

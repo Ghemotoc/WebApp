@@ -11,7 +11,10 @@
     "letter": "Hvilket bogstav begynder det med?",
     "anyLetter": "Lige meget hvilket",
     "back": "Tilbage",
-    "again": "Begynd igen"
+    "again": "Begynd igen",
+    "missing": "Hvad mangler?",
+    "missingFirst": "Et fornavn",
+    "missingLast": "Et efternavn"
   },
   "list": {
     "title": "Navne og betydninger",
@@ -28,12 +31,17 @@
     "notSureLabel": "Vi er ikke sikre: fornavne uden sprog",
     "firstName": "Fornavn",
     "languagesFound_one": "{{count}} sprog",
-    "languagesFound_other": "{{count}} sprog"
+    "languagesFound_other": "{{count}} sprog",
+    "lastTitle": "Efternavne og betydninger",
+    "notSureLast": "Vi er ikke sikre: efternavne uden sprog",
+    "lastName": "Efternavn"
   },
   "letters": {
     "title": "{{first_many}} efter bogstav",
     "label": "Fornavne med {{letter}}",
-    "more": "Flere navne"
+    "more": "Flere navne",
+    "lastTitle": "{{last_many}} efter bogstav",
+    "lastLabel": "Efternavne med {{letter}}"
   },
   "tips": {
     "title": "Sådan giver du en karakter et navn",
@@ -81,6 +89,10 @@
     "saved": {
       "question": "Gemmer I de navne, jeg kigger på?",
       "answer": "Nej, så skriv dem ned, du kan lide."
+    },
+    "useLast": {
+      "question": "Må jeg bruge et efternavn i min fortælling?",
+      "answer": "Ja. Før du bruger et sjældent efternavn sammen med et fornavn, så søg på begge på én gang, for en virkelig person kan hedde det."
     }
   },
   "closing": {
@@ -111,5 +123,25 @@
     "simpler": "Prøv et enklere ord, for eksempel stjerne.",
     "more": "Der kan være flere, for vi ved ikke, hvad alle navne betyder.",
     "clear": "Ryd søgningen"
+  },
+  "kind": {
+    "label": "Fornavn eller efternavn?",
+    "first": "Fornavne",
+    "last": "Efternavne"
+  },
+  "lastTips": {
+    "title": "Sådan vælger du et efternavn til en karakter",
+    "say": {
+      "title": "Sig det sammen med fornavnet",
+      "body": "Hvis du snubler over det, gør læserne det også."
+    },
+    "place": {
+      "title": "Tænk på stedet",
+      "body": "Et efternavn kan vise læserne, hvor en familie kommer fra."
+    },
+    "meaning": {
+      "title": "Se på betydningen",
+      "body": "Mange efternavne var engang et erhverv. Forestil dig en familie, der hedder Fisker, og ingen af dem kan lide fisk."
+    }
   }
 }

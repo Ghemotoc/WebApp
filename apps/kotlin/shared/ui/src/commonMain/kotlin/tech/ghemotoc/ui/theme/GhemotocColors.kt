@@ -36,8 +36,6 @@ interface GhemotocColors {
     val hero: Color
     val rowCurrent: Color
     val heroLine: Color
-    val heroDeep: Color
-    val heroCard: Color
     val bugTabInk: Color
     val navGlass: Color
     val glassBorder: Color
@@ -200,8 +198,6 @@ object GhemotocLightColors : GhemotocColors {
     override val hero = Color(0xFFF6F1FB)
     override val rowCurrent = Color(0xFFF6F1FB)
     override val heroLine = Color(0xFFE6DCEF)
-    override val heroDeep = Color(0xFF2A0E33)
-    override val heroCard = Color(0xFFFFFDF8)
     override val bugTabInk = Color(0xFF5B2A6E)
     override val navGlass = Color(0xFFF6F1FB)
     override val glassBorder = Color(0xFFE6DCEF)
@@ -364,8 +360,6 @@ object GhemotocNightColors : GhemotocColors {
     override val hero = Color(0xFF141416)
     override val rowCurrent = Color(0xFF232327)
     override val heroLine = Color(0xFF2A2A2F)
-    override val heroDeep = Color(0xFF26262B)
-    override val heroCard = Color(0xFF1C1C20)
     override val bugTabInk = Color(0xFFD9B8E6)
     override val navGlass = Color(0xFF141416)
     override val glassBorder = Color(0xFF2A2A2F)

@@ -12,10 +12,10 @@
  * Who shows it: SignatureBlockView. What it calls: wordsOf, entriesOf, tintClassOf, PhoneFold and PlaceIcon.
  */
 import { PlaceIcon } from '@/components/icons/PlaceIcon';
+import { useIsPhoneWidth } from '@/components/ui/useIsPhoneWidth';
 import { parseRowIcons, type PlaceIconName } from '@/lib/place-icons';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
-import { useIsPhoneWidth } from '../hooks/useIsPhoneWidth';
 import { wordsOf } from '../lib/blocks';
 import { entriesOf } from '../lib/entries';
 import { tintClassOf } from '../lib/tints';

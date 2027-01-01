@@ -249,7 +249,6 @@
     "invite_missing": "La invitación se retiró o ya tiene respuesta."
   },
   "moderators": {
-    "eyebrow": "Configuración del espacio",
     "title": "Moderación",
     "intro": "Quienes moderan ayudan a dirigir el espacio; tú eliges los permisos de cada persona. Solo tú las agregas o las quitas, y nuestro equipo de moderación puede actuar en cualquier parte.",
     "none": "Todavía no modera nadie.",
@@ -423,7 +422,6 @@
     "removedNotice": "El espacio vuelve a usar su color."
   },
   "classInvite": {
-    "eyebrow": "Invitación a la clase",
     "title": "Invitar a la clase",
     "intro": "Los estudiantes entran con un código. Cualquiera que lo tenga puede entrar, así que compártelo solo con la clase.",
     "resetNote": "Un código nuevo anula el anterior al momento.",
@@ -511,7 +509,6 @@
     "teacherBoxLineWithBadge": "Abre un espacio privado para la clase."
   },
   "classLock": {
-    "eyebrow": "Fin del año escolar",
     "title": "Cuándo se bloquea la clase",
     "intro": "El espacio se bloquea al final del año escolar: no se puede publicar más. Los miembros pueden seguir leyéndolo mientras tengan una cuenta.",
     "locksOn": "El espacio se bloquea el {{date}}.",
@@ -599,7 +596,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Cerrar la clase",
     "title": "Archivar la clase",
     "intro": "Archiva la clase cuando termine. Queda bloqueada para siempre: sin mensajes, reacciones, entradas ni invitaciones, y sin poder desbloquearla. Los miembros siguen leyéndola mientras tengan una cuenta; los estudiantes conservan sus historias y borradores.",
     "archive": "Archivar la clase",
@@ -644,7 +640,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "Para miembros nuevos",
     "title": "Nota de bienvenida",
     "intro": "Los miembros nuevos la ven una vez, arriba, hasta que pulsan “Entendido”. Déjala vacía si no quieres ninguna.",
     "label": "Nota de bienvenida",
@@ -667,7 +662,6 @@
     "cancel": "Cancelar"
   },
   "handover": {
-    "eyebrow": "A cargo del espacio",
     "title": "Traspasar este espacio",
     "intro": "Ofrece el espacio a alguien que lo modera. Cuando acepte, lo dirigirá y tú seguirás moderando con todos los permisos.",
     "label": "A quién se lo ofreces",

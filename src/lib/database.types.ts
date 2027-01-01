@@ -14324,31 +14324,44 @@ export type Database = {
           deleted_at: string | null;
           ends_on: string | null;
           id: string;
+          is_first_view: boolean;
+          is_listed: boolean;
+          library_number: number | null;
           other_words: NonNullable<Json>;
           prompt_en: string;
           prompt_kind: string;
           prompt_ro: string | null;
           starts_on: string;
           tag_names: NonNullable<Json>;
+          topic: string | null;
           updated_at: string;
           updated_by_user_id: string | null;
+          writing_kind: string | null;
+          is_open_library_prompt: boolean | null;
+          library_prompt_address: string | null;
           writing_prompt_log_values: Json | null;
         };
-        ComputedFields: 'writing_prompt_log_values';
+        ComputedFields:
+          'is_open_library_prompt' | 'library_prompt_address' | 'writing_prompt_log_values';
         Insert: {
           campaign_slug?: string | null;
           created_at?: string;
           deleted_at?: string | null;
           ends_on?: string | null;
           id?: string;
+          is_first_view?: boolean;
+          is_listed?: boolean;
+          library_number?: number | null;
           other_words?: NonNullable<Json>;
           prompt_en: string;
           prompt_kind?: string;
           prompt_ro?: string | null;
           starts_on: string;
           tag_names?: NonNullable<Json>;
+          topic?: string | null;
           updated_at?: string;
           updated_by_user_id?: string | null;
+          writing_kind?: string | null;
         };
         Update: {
           campaign_slug?: string | null;
@@ -14356,14 +14369,19 @@ export type Database = {
           deleted_at?: string | null;
           ends_on?: string | null;
           id?: string;
+          is_first_view?: boolean;
+          is_listed?: boolean;
+          library_number?: number | null;
           other_words?: NonNullable<Json>;
           prompt_en?: string;
           prompt_kind?: string;
           prompt_ro?: string | null;
           starts_on?: string;
           tag_names?: NonNullable<Json>;
+          topic?: string | null;
           updated_at?: string;
           updated_by_user_id?: string | null;
+          writing_kind?: string | null;
         };
         Relationships: [
           {
@@ -20182,6 +20200,15 @@ export type Database = {
       };
       is_on_waitlist: { Args: { target_user_id: string }; Returns: boolean };
       is_open_interface_language: { Args: { code: string }; Returns: boolean };
+      is_open_library_prompt: {
+        Args: {
+          prompt: Omit<
+            Database['public']['Tables']['writing_prompts']['Row'],
+            Database['public']['Tables']['writing_prompts']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       is_personal_email_domain: { Args: { domain: string }; Returns: boolean };
       is_picture_reviewer: { Args: { person_id: string }; Returns: boolean };
       is_popular_in_country: { Args: { country: string }; Returns: boolean };
@@ -20598,6 +20625,34 @@ export type Database = {
             Database['public']['Tables']['profiles']['ComputedFields']
           >;
           viewer_id: string;
+        };
+        Returns: boolean;
+      };
+      library_languages: { Args: { wanted_kind?: string; wanted_topic?: string }; Returns: Json };
+      library_prompt_address: {
+        Args: {
+          prompt: Omit<
+            Database['public']['Tables']['writing_prompts']['Row'],
+            Database['public']['Tables']['writing_prompts']['ComputedFields']
+          >;
+        };
+        Returns: string;
+      };
+      library_prompt_cards: {
+        Args: { prompt_ids: string[]; wanted_language: string };
+        Returns: Json;
+      };
+      library_prompt_page: {
+        Args: { prompt_number: number; wanted_language: string };
+        Returns: Json;
+      };
+      library_prompt_speaks: {
+        Args: {
+          prompt: Omit<
+            Database['public']['Tables']['writing_prompts']['Row'],
+            Database['public']['Tables']['writing_prompts']['ComputedFields']
+          >;
+          wanted_language: string;
         };
         Returns: boolean;
       };
@@ -22360,6 +22415,19 @@ export type Database = {
         Args: { wanted_language: string; wanted_placement: string };
         Returns: string;
       };
+      prompt_library_list: {
+        Args: { wanted_kind: string; wanted_language: string; wanted_topic?: string };
+        Returns: Json;
+      };
+      prompt_library_page: { Args: { wanted_language: string }; Returns: Json };
+      prompt_library_sitemap_paths: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          changed_on: string;
+          path: string;
+        }[];
+      };
+      prompt_library_topics: { Args: { wanted_language: string }; Returns: Json };
       prompt_pick_refusal: {
         Args: { target_prompt_id: string; target_story_id: string };
         Returns: string;
@@ -22554,6 +22622,15 @@ export type Database = {
         Returns: Json;
       };
       random_initials_colour: { Args: Record<PropertyKey, never>; Returns: string };
+      random_library_prompt: {
+        Args: {
+          but_not?: number;
+          wanted_kind?: string;
+          wanted_language: string;
+          wanted_topic?: string;
+        };
+        Returns: Json;
+      };
       rank_for: {
         Args: { chapter_count: number; word_count: number };
         Returns: Database['public']['Enums']['writer_rank'];
@@ -24781,6 +24858,10 @@ export type Database = {
         Returns: boolean;
       };
       started_abuse_file_delete: { Args: { target_evidence_id: string }; Returns: boolean };
+      started_prompts: {
+        Args: { only_weekly_now: boolean; wanted_language: string };
+        Returns: Json;
+      };
       statement_ground_for_case: {
         Args: {
           target: Omit<
@@ -25062,6 +25143,7 @@ export type Database = {
       story_last_kind_number: { Args: { target_story_id: string }; Returns: number };
       story_layout_search_text: { Args: { target_story_id: string }; Returns: string };
       story_library_state: { Args: { story_slug: string }; Returns: Json };
+      story_library_total: { Args: { target_story_id: string }; Returns: number };
       story_like_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state_of: { Args: { target_story_id: string }; Returns: Json };
       story_like_total: { Args: { target_story_id: string }; Returns: number };

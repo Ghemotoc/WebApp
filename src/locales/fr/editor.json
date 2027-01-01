@@ -246,7 +246,7 @@
     "removed": "Retirée par l’équipe de modération",
     "removedNote": "Le public voit « [Retiré par l’équipe de modération] » ici. Retire la carte ou laisse-la.",
     "notLoaded": "Impossible de charger cette carte. Réessaie.",
-    "eyebrow": {
+    "source": {
       "music": "Musique · {{service}}",
       "video": "Vidéo · {{service}}"
     },

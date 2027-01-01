@@ -9,6 +9,7 @@
 import { Link } from 'react-router';
 
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { FoundWriter } from '../api/search';
 import { useSearchTranslation } from '../registerSearchTranslations';
@@ -39,9 +40,12 @@ export function WriterResultCard({ writer }: { writer: FoundWriter }) {
       {writer.bio !== '' && (
         <span className="line-clamp-3 type-body leading-normal">{writer.bio}</span>
       )}
-      <span className="mt-auto type-body font-semibold text-ink-heading">
-        {t('results.stories', { count: writer.storyCount })}
-      </span>
+      {/* From the first story on (S1-E20-02). */}
+      {hasSome(writer.storyCount) && (
+        <span className="mt-auto type-body font-semibold text-ink-heading">
+          {t('results.stories', { count: writer.storyCount })}
+        </span>
+      )}
     </Link>
   );
 }

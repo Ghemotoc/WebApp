@@ -23,8 +23,10 @@ import { Link, Navigate, useParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import { forumShowsCounts } from '@/lib/publicCounts';
 
 import type { ForumEntry } from '../api/forumIndex';
 import { useForumIndex } from '../hooks/useForumIndex';
@@ -40,7 +42,8 @@ import { NewThreadLink } from './NewThreadLink';
 import { ThreadList } from './ThreadList';
 
 /**
- * The small line under the forum's description: how many threads and posts it holds.
+ * The small line under the forum's description: how many threads and posts it holds,
+ * from five threads on (S1-E20-02).
  *
  * @returns "312 threads · 4.1k posts"
  */
@@ -65,19 +68,18 @@ function ForumHeader({ path, forum }: { path: ForumEntry[]; forum: ForumEntry })
   // A category holds forums, not threads, so New thread opens the forum picker there.
   const newThreadAddress = forum.level > 0 ? `/forums/${forum.slug}/new` : '/forums/new';
   return (
-    <header className="flex flex-col items-start gap-3">
-      <ForumBreadcrumb path={path} />
-      {/* 34 px under 1024 px, and a long word may break: "Schreibhandwerk" (S1-E18-37). */}
-      <h1 className="m-0 max-w-full type-title wrap-break-word min-[1024px]:type-display">
-        {forum.name}
-      </h1>
-      {forum.description !== '' && <p className="m-0 type-lead">{forum.description}</p>}
-      {forum.threadCount > 0 && <p className="m-0 type-meta">{countLine}</p>}
-      <div className="mt-1 flex flex-wrap items-center gap-3">
-        <NewThreadLink to={newThreadAddress} />
-        <MarkReadButton forumSlug={forum.slug} forumName={forum.name} />
-      </div>
-    </header>
+    <PageHeader
+      path={<ForumBreadcrumb path={path} />}
+      title={forum.name}
+      line={forum.description === '' ? undefined : forum.description}
+      facts={forumShowsCounts(forum.threadCount) ? countLine : undefined}
+      action={
+        <>
+          <NewThreadLink to={newThreadAddress} />
+          <MarkReadButton forumSlug={forum.slug} forumName={forum.name} />
+        </>
+      }
+    />
   );
 }
 

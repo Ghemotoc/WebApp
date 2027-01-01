@@ -21,7 +21,7 @@ The shared building blocks every screen uses, one component per file. Built by S
 | `Chip` | A switchable filter (chips do): grey glass, tick plus aria-pressed when selected |
 | `ChoiceChips` | Pick one of a few choices: a radiogroup of chips with arrow-key moves, a tick on the chosen one, dashed when disabled (S1-E3-01) |
 | `LabelRows` is used by the story page's "Labels from the writer" (S1-E3-05) |
-| `Card`, `LabelRows`, `Eyebrow`, `EmptyState`, `Notice` | Glass panels (every `rounded-card bg-surface border-border` gets the glass rim, G3), label and value rows with fine lines, eyebrow labels, empty states, coloured messages |
+| `Card`, `LabelRows`, `Eyebrow`, `EmptyState`, `Notice` | Glass panels (every `rounded-card bg-surface border-border` gets the glass rim, G3), label and value rows with fine lines, the small label style for the design page (member pages put no small label above a heading, S1-E20-21), empty states, coloured messages |
 | `SettingsPageHead` | The title row of a page inside Settings' frame with its own address (support requests, moderator mail; NEWLOOK-12b): an h2 title, an optional main button beside it and one meta line under them |
 | `BoxNote` | A short note on the box surface with an info icon and an optional action at its end (the kit's `.notice`, NEWLOOK-12b): "To report a story… [Report something]", the 112 note under Ask for help |
 | `Badge` | An earned or identity mark (writing rank, reading level): a flat 28 px pill on the box surface with an optional 14 px icon, the name and a hidden prefix for screen readers (CALM-7a; replaces the G7a glass tag) |
@@ -32,6 +32,7 @@ The shared building blocks every screen uses, one component per file. Built by S
 | `Switch` | The one on and off switch: `role="switch"`, a 52 × 32 px track, a 26 px knob, primary when on; `SwitchButton` draws it (CALM-4) |
 | `Shelf` (+ `useShelfScroll`, `ShelfArrows`, `ViewMoreCard`) | One sideways line of at most 20 stories: 5 whole covers from 1024 px, 4 from 600 px, 2.3 on phones, no fade, no scrollbar; Previous and Next beside "View 54" only when it overflows, aria-disabled at the ends; phones swipe and snap (CALM-4) |
 | `AdSlot` | Banner, portrait, side box and in-list card ad slots, labelled "Ad" or "Sponsored" |
+| `PageHeader` (+ `pageHeaderStyles.ts`) | The one way a member page starts (S1-E20-01): Plain (the path, the title, one line, facts, a main action at the right from 768 px, then a link or a search) or Band (the same on the lilac band across the page, with one card at the right from 1200 px). No small label above the title and no count in it. `designRules.test.ts` fails when a page writes an h1 of its own |
 | `PageContainer` | The centred column (at most 1312 px, so at 1440 px it lines up with the bar 64 px from the window, as the new-look boards draw it; NEWLOOK-4b) |
 | `MetaLine` | A line of facts joined by middots, a state first in bold, in place of information pills (CALM-2) |
 | `PassageLines` | A passage taken out of a chapter: prose as one paragraph, a poem with each line on its own line and a gap between stanzas (S1-E5-20). Use it wherever a passage is shown |

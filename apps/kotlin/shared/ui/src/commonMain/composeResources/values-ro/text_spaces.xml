@@ -234,7 +234,6 @@
         <item quantity="few">Limita pe oră atinsă. Încearcă din nou peste %1$s minute.</item>
         <item quantity="other">Limita pe oră atinsă. Încearcă din nou peste %1$s de minute.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Setările spațiului</string>
     <string name="spaces__moderators__title">Moderare</string>
     <string name="spaces__moderators__intro">Moderatorii te ajută să conduci spațiul; alege ce poate face fiecare. Doar tu îi adaugi sau îi scoți, iar echipa noastră de moderare poate interveni oriunde.</string>
     <string name="spaces__moderators__none">Nu moderează nimeni încă.</string>
@@ -473,7 +472,6 @@
     <string name="spaces__bannerPicture__remove">Folosește culoarea</string>
     <string name="spaces__bannerPicture__removeFailed">Nu am putut scoate imaginea. Încearcă din nou.</string>
     <string name="spaces__bannerPicture__removedNotice">Spațiul își folosește din nou culoarea.</string>
-    <string name="spaces__classInvite__eyebrow">Invitație pentru clasă</string>
     <string name="spaces__classInvite__title">Invită clasa</string>
     <string name="spaces__classInvite__intro">Elevii intră cu un cod. Oricine îl are poate intra, deci dă-l doar clasei.</string>
     <string name="spaces__classInvite__resetNote">Un cod nou îl oprește imediat pe cel vechi.</string>
@@ -558,7 +556,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Creează un spațiu al clasei</string>
     <string name="spaces__joinClass__teacherBoxWrite">Scrie-ne</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Deschide un spațiu privat pentru clasă.</string>
-    <string name="spaces__classLock__eyebrow">Sfârșitul anului școlar</string>
     <string name="spaces__classLock__title">Când se închide clasa</string>
     <string name="spaces__classLock__intro">Spațiul se închide la sfârșitul anului școlar: fără postări noi. Membrii îl citesc în continuare cât au cont.</string>
     <!-- %1 = date -->
@@ -640,7 +637,6 @@
     <string name="spaces__storyClass__failures__missing">Povestea nu e în acest cont.</string>
     <string name="spaces__storyClass__failures__not_yours">Împarte doar cu o clasă deschisă din care faci parte.</string>
     <string name="spaces__storyClass__failures__unreachable">Nu am putut ajunge la server. Încearcă din nou.</string>
-    <string name="spaces__classArchive__eyebrow">Închiderea clasei</string>
     <string name="spaces__classArchive__title">Arhivează clasa</string>
     <string name="spaces__classArchive__intro">Arhivează clasa când se încheie. Se închide definitiv: fără postări, reacții, intrări sau invitații și fără deblocare. Membrii o citesc în continuare cât au cont; elevii își păstrează poveștile și ciornele.</string>
     <string name="spaces__classArchive__archive">Arhivează clasa</string>
@@ -684,7 +680,6 @@
         <item quantity="few">Încă nu (%1$s)</item>
         <item quantity="other">Încă nu (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">Pentru membrii noi</string>
     <string name="spaces__welcome__title">Mesaj de bun venit</string>
     <string name="spaces__welcome__intro">Membrii noi îl văd o dată, sus, până apasă „Am înțeles”. Lasă gol dacă nu vrei.</string>
     <string name="spaces__welcome__label">Mesaj de bun venit</string>
@@ -708,7 +703,6 @@
         <item quantity="few">%1$s din %2$s de caractere. Spune de ce vrei să intri.</item>
         <item quantity="other">%1$s din %2$s de caractere. Spune de ce vrei să intri.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Proprietar</string>
     <string name="spaces__handover__title">Predă acest spațiu</string>
     <string name="spaces__handover__intro">Oferă spațiul unui moderator. După ce acceptă, devine proprietar, iar tu rămâi moderator cu toate drepturile.</string>
     <string name="spaces__handover__label">Moderatorul căruia îi oferi spațiul</string>

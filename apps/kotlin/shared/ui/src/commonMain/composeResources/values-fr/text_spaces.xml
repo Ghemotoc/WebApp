@@ -238,7 +238,6 @@
         <item quantity="many">Tu as atteint la limite de cette heure. Réessaie dans %1$s de minutes.</item>
         <item quantity="other">Tu as atteint la limite de cette heure. Réessaie dans %1$s minutes.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Paramètres de l’espace</string>
     <string name="spaces__moderators__title">Modération</string>
     <string name="spaces__moderators__intro">Des membres peuvent t’aider à gérer l’espace. Choisis les droits de chaque personne. Personne d’autre ne peut les ajouter ni les retirer, et notre équipe de modération peut toujours agir partout.</string>
     <string name="spaces__moderators__none">Personne à la modération pour l’instant.</string>
@@ -478,7 +477,6 @@
     <string name="spaces__bannerPicture__remove">Utiliser plutôt la couleur</string>
     <string name="spaces__bannerPicture__removeFailed">Impossible de retirer l’image. Réessaie.</string>
     <string name="spaces__bannerPicture__removedNotice">L’espace utilise de nouveau sa couleur.</string>
-    <string name="spaces__classInvite__eyebrow">Invitation de la classe</string>
     <string name="spaces__classInvite__title">Inviter la classe</string>
     <string name="spaces__classInvite__intro">Les élèves entrent avec un code. Toute personne qui a le code peut entrer : partage-le donc seulement avec la classe.</string>
     <string name="spaces__classInvite__resetNote">Un nouveau code arrête aussitôt l’ancien.</string>
@@ -565,7 +563,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Créer un espace de classe</string>
     <string name="spaces__joinClass__teacherBoxWrite">Écris-nous</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Ouvre un espace privé pour la classe.</string>
-    <string name="spaces__classLock__eyebrow">Fin de l’année scolaire</string>
     <string name="spaces__classLock__title">Quand la classe est verrouillée</string>
     <string name="spaces__classLock__intro">L’espace est verrouillé à la fin de l’année scolaire : on ne peut plus écrire. Les membres peuvent toujours le lire tant qu’ils ont un compte.</string>
     <!-- %1 = date -->
@@ -648,7 +645,6 @@
     <string name="spaces__storyClass__failures__missing">Cette histoire est introuvable sur ce compte.</string>
     <string name="spaces__storyClass__failures__not_yours">Partage seulement avec une classe non verrouillée dont tu fais partie.</string>
     <string name="spaces__storyClass__failures__unreachable">Le serveur ne répond pas. Réessaie.</string>
-    <string name="spaces__classArchive__eyebrow">Fermer la classe</string>
     <string name="spaces__classArchive__title">Archiver la classe</string>
     <string name="spaces__classArchive__intro">Archive la classe quand elle se termine. Elle est alors verrouillée définitivement : pas de messages, de réactions, d’entrées ni d’invitations, et on ne peut plus la déverrouiller. Les membres peuvent toujours la lire tant qu’ils ont un compte. Les élèves gardent leurs histoires et leurs brouillons.</string>
     <string name="spaces__classArchive__archive">Archiver la classe</string>
@@ -694,7 +690,6 @@
         <item quantity="many">Pas encore (%1$s)</item>
         <item quantity="other">Pas encore (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">Pour les nouveaux membres</string>
     <string name="spaces__welcome__title">Mot de bienvenue</string>
     <string name="spaces__welcome__intro">Les nouveaux membres le voient une fois, en haut, jusqu’à ce qu’ils appuient sur « J’ai compris ». Laisse le champ vide pour ne pas en mettre.</string>
     <string name="spaces__welcome__label">Mot de bienvenue</string>
@@ -720,7 +715,6 @@
         <item quantity="many">%1$s de caractères sur %2$s. Dis pourquoi tu aimerais entrer.</item>
         <item quantity="other">%1$s caractères sur %2$s. Dis pourquoi tu aimerais entrer.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Responsable</string>
     <string name="spaces__handover__title">Transmettre cet espace</string>
     <string name="spaces__handover__intro">Propose l’espace à une personne de la modération. Si elle accepte, elle en devient responsable et tu restes à la modération avec tous les droits.</string>
     <string name="spaces__handover__label">La personne à qui le proposer</string>

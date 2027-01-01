@@ -86,7 +86,6 @@
     <string name="messages__block__button">Block</string>
     <!-- %1 = name -->
     <string name="messages__block__open">Block %1$s</string>
-    <string name="messages__block__eyebrow">Block</string>
     <!-- %1 = name -->
     <string name="messages__block__title">Block %1$s?</string>
     <!-- %1 = name -->

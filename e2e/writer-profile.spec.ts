@@ -85,7 +85,9 @@ test.describe('writer profile and blocks (S1-E5-05)', () => {
     await expect(page.getByText(seedBio)).toBeVisible();
     // "In numbers" is the description list with Chapters published.
     const numbers = page.locator('dl').filter({ hasText: 'Chapter published' });
-    await expect(numbers).toContainText('Following');
+    await expect(numbers).toBeVisible();
+    // Lia follows nobody, and a reader never sees a zero or its label (S1-E20-02).
+    await expect(numbers).not.toContainText(/Following\s*0/);
     await expect(page.getByText(/only Lia Scrie sees who\./)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Stories', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: /Stația meteo/ })).toBeVisible();

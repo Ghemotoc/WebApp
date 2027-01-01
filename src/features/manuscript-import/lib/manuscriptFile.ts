@@ -14,10 +14,21 @@ export interface LeftOut {
   hasDeletedText: boolean;
 }
 
+/** One page of a book, or a saved web page. */
+export interface WebPage {
+  /** Its place in the book, for links from page to page; '' for a page on its own. */
+  name: string;
+  html: string;
+  /** True for a page the book keeps out of the reading order, such as its notes. */
+  isAside: boolean;
+}
+
 /** The text of a file, in the form its kind gives. */
 export type ManuscriptText =
-  /** A Word file as HTML, not cleaned yet, with its footnotes in place (footnotePlaces.ts). */
+  /** A Word, OpenDocument or RTF file as HTML, not cleaned yet, its footnotes in a list at the end. */
   | { form: 'html'; html: string }
+  /** A web page or the pages of a book, as their file wrote them (pagesHtml.ts). */
+  | { form: 'pages'; pages: WebPage[]; styles: string[] }
   /** A Markdown or plain text file, already cut into editor blocks. */
   | { form: 'sections'; sections: ManuscriptSection[] };
 
@@ -28,6 +39,8 @@ export type FileProblem =
   /** No ending we can name, or a content that doesn't match any kind. */
   | 'unknown'
   | 'password'
+  /** A book that is locked against copying. */
+  | 'locked'
   | 'broken'
   | 'empty'
   /** Over 50 MB. */

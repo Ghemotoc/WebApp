@@ -232,9 +232,9 @@
     <string name="editor__embed__removedNote">Aqui os leitores veem “[Removido pela equipe de moderação]”. Tire o cartão ou deixe como está.</string>
     <string name="editor__embed__notLoaded">Não foi possível carregar este cartão. Tente de novo.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Música · %1$s</string>
+    <string name="editor__embed__source__music">Música · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Vídeo · %1$s</string>
+    <string name="editor__embed__source__video">Vídeo · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Os leitores veem este cartão. A música toca a partir do %1$s, que pode usar cookies.</string>
     <!-- %1 = service -->

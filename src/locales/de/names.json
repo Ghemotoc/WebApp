@@ -11,7 +11,10 @@
     "letter": "Mit welchem Buchstaben fängt der Name an?",
     "anyLetter": "Egal, welcher",
     "back": "Zurück",
-    "again": "Neu anfangen"
+    "again": "Neu anfangen",
+    "missing": "Was fehlt noch?",
+    "missingFirst": "Ein Vorname",
+    "missingLast": "Ein Nachname"
   },
   "list": {
     "title": "Namen und Bedeutungen",
@@ -28,12 +31,17 @@
     "notSureLabel": "Nicht sicher: Vornamen ohne Sprache",
     "firstName": "Vorname",
     "languagesFound_one": "{{count}} Sprache",
-    "languagesFound_other": "{{count}} Sprachen"
+    "languagesFound_other": "{{count}} Sprachen",
+    "lastTitle": "Nachnamen und Bedeutungen",
+    "notSureLast": "Nicht sicher: Nachnamen ohne Sprache",
+    "lastName": "Nachname"
   },
   "letters": {
     "title": "{{first_many}} nach Buchstaben",
     "label": "Vornamen mit {{letter}}",
-    "more": "Mehr Namen"
+    "more": "Mehr Namen",
+    "lastTitle": "{{last_many}} nach Buchstaben",
+    "lastLabel": "Nachnamen mit {{letter}}"
   },
   "tips": {
     "title": "So findest du einen Namen für eine Figur",
@@ -81,6 +89,10 @@
     "saved": {
       "question": "Speichert ihr die Namen, die ich mir ansehe?",
       "answer": "Nein, also schreib dir die auf, die dir gefallen."
+    },
+    "useLast": {
+      "question": "Darf ich einen Nachnamen in meiner Geschichte verwenden?",
+      "answer": "Ja. Bevor du einen seltenen Nachnamen mit einem Vornamen verwendest, such nach beiden zusammen, denn eine echte Person könnte so heißen."
     }
   },
   "closing": {
@@ -111,5 +123,25 @@
     "simpler": "Versuch es mit einem einfacheren Wort wie Stern.",
     "more": "Es kann mehr geben, denn wir kennen nicht die Bedeutung jedes Namens.",
     "clear": "Suche löschen"
+  },
+  "kind": {
+    "label": "Vorname oder Nachname?",
+    "first": "Vornamen",
+    "last": "Nachnamen"
+  },
+  "lastTips": {
+    "title": "So findest du einen Nachnamen für eine Figur",
+    "say": {
+      "title": "Sag ihn mit dem Vornamen",
+      "body": "Wenn du darüber stolperst, geht es anderen beim Lesen genauso."
+    },
+    "place": {
+      "title": "Denk an den Ort",
+      "body": "Ein Nachname kann verraten, woher eine Familie kommt."
+    },
+    "meaning": {
+      "title": "Achte auf die Bedeutung",
+      "body": "Viele Nachnamen waren früher Berufe. Stell dir Familie Becker vor, und keiner kann backen."
+    }
   }
 }

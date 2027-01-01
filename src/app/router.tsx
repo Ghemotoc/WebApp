@@ -747,15 +747,16 @@ const appPageRoutes: RouteObject[] = [
           return { Component: ForumsPage };
         },
       },
-      // Every writing prompt and the stories written from it (S1-E11-107). Anyone can read them.
-      {
-        path: '/prompts',
+      // The writing prompts: the library, a page for each kind, topic and prompt, and the earlier
+      // weekly ones with their stories (S1-E11-107, S1-E11-129). Anyone can read them.
+      ...['/prompts', '/prompts/:first', '/prompts/:first/:second'].map((path): RouteObject => ({
+        path,
         HydrateFallback: PageFallback,
         lazy: async () => {
-          const { PromptsPage } = await import('@/features/hub/components/PromptsPage');
-          return { Component: PromptsPage };
+          const { PromptsRoute } = await import('@/features/prompts/components/PromptsRoute');
+          return { Component: PromptsRoute };
         },
-      },
+      })),
       // The names for characters: the generator, a page for each language and the lists by letter
       // (S1-E3-28). Anyone can read them.
       ...[
@@ -763,6 +764,11 @@ const appPageRoutes: RouteObject[] = [
         '/character-names/:languageSlug',
         '/character-names/:languageSlug/:letter',
         '/character-names/:languageSlug/:letter/:page',
+        // The same pages for last names (S1-E3-34).
+        '/character-last-names',
+        '/character-last-names/:languageSlug',
+        '/character-last-names/:languageSlug/:letter',
+        '/character-last-names/:languageSlug/:letter/:page',
       ].map((path): RouteObject => ({
         path,
         HydrateFallback: PageFallback,

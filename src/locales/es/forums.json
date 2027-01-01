@@ -1,10 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} hilo",
-  "eyebrow_few": "{{count, number}} hilos",
-  "eyebrow_many": "{{count, number}} de hilos",
-  "eyebrow_other": "{{count, number}} hilos",
   "title": "Comunidad",
-  "intro": "Pregunta sobre la escritura, intercambia opiniones y conoce a quienes escriben. Leer es libre; para participar hace falta una cuenta.",
+  "intro": "Foros de escritura para preguntas, opiniones y charlas de libros.",
   "loadFailed": "No se pudieron cargar los foros. Inténtalo de nuevo.",
   "empty": "Todavía no hay foros.",
   "forumCount_one": "{{count}} foro",
@@ -254,7 +250,6 @@
   "unread": {
     "new": "Mensajes nuevos desde la última visita",
     "none": "No hay mensajes nuevos",
-    "markAll": "Marcar todo como leído",
     "mark": "Marcar como leído",
     "markLabel": "Marcar como leído: {{name}}",
     "markFailed": "No se pudo marcar como leído. Inténtalo de nuevo.",

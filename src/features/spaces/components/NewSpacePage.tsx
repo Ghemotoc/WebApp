@@ -168,7 +168,7 @@ function NewSpaceBody() {
   if (ageGroup.data === undefined) return null;
   if (ageGroup.data === null)
     return (
-      <SpaceFormCard eyebrow={t('form.eyebrow')} title={t('form.title')}>
+      <SpaceFormCard title={t('form.title')}>
         <Notice tone="info">{t('form.introUnknown')}</Notice>
       </SpaceFormCard>
     );

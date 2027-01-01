@@ -5,5 +5,5 @@
   "moreStories_few": "Ancora {{count}} storie",
   "moreStories_many": "Ancora {{count}} di storie",
   "moreStories_other": "Ancora {{count}} storie",
-  "noStories": "Nessuna storia per ora. Scrivi la prima."
+  "noStories": "Qui appare la prima storia nata da questo spunto."
 }

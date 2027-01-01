@@ -1,9 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} tråd",
-  "eyebrow_few": "{{count, number}} tråde",
-  "eyebrow_other": "{{count, number}} tråde",
   "title": "Sammen",
-  "intro": "Spørg om at skrive, giv og få respons, og mød andre skribenter. Det er gratis at læse. Du skal have en konto for at skrive indlæg.",
+  "intro": "Skriveforummer til spørgsmål, feedback og bogsnak.",
   "loadFailed": "Kunne ikke hente forummerne. Prøv igen.",
   "empty": "Der er ingen forummer endnu.",
   "forumCount_one": "{{count}} forum",
@@ -243,7 +240,6 @@
   "unread": {
     "new": "Nye indlæg siden sidste besøg",
     "none": "Ingen nye indlæg",
-    "markAll": "Marker alle som læst",
     "mark": "Marker som læst",
     "markLabel": "Marker som læst: {{name}}",
     "markFailed": "Kunne ikke markere som læst. Prøv igen.",

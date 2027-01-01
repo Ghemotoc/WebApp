@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { SearchTitle } from '@/components/ui/SearchTitle';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { HubPath } from '@/features/hub/components/HubPath';
 import { withBrand } from '@/features/website/lib/brandText';
@@ -43,14 +44,12 @@ import { GuidesStartHere } from './GuidesStartHere';
  */
 function GuidesHomeHeader({ home, title }: { home: GuideAreaEntry | undefined; title: string }) {
   return (
-    <header {...languageAttributes(home?.languageCode)} className="flex flex-col gap-3">
-      <GuidesBreadcrumb steps={[]} isFromHub homeTitle={title} />
-      {/* Smaller on phones: "Schreibratgeber" at 48 px is wider than the screen (S1-E18-08). */}
-      <h1 className="m-0 type-title text-ink-heading min-[600px]:type-display">{title}</h1>
-      {home !== undefined && (
-        <p className="m-0 type-lead text-ink">{withBrand(home.content.summary)}</p>
-      )}
-    </header>
+    <PageHeader
+      languageProps={languageAttributes(home?.languageCode)}
+      path={<GuidesBreadcrumb steps={[]} isFromHub homeTitle={title} />}
+      title={title}
+      line={home === undefined ? undefined : withBrand(home.content.summary)}
+    />
   );
 }
 

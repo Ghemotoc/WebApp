@@ -4,5 +4,5 @@
   "moreStories_one": "Încă {{count}} poveste",
   "moreStories_few": "Încă {{count}} povești",
   "moreStories_other": "Încă {{count}} de povești",
-  "noStories": "Încă nicio poveste. Scrie-o pe prima."
+  "noStories": "Aici apare prima poveste pornită de la tema asta."
 }

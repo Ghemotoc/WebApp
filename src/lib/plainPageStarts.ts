@@ -23,6 +23,7 @@ export const plainPageStarts: ReadonlySet<string> = new Set([
   'authors',
   'canva',
   'certificates',
+  'character-last-names',
   'character-names',
   'class',
   'classics',

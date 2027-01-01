@@ -25,6 +25,10 @@ export function ButtonSection() {
         <Button variant="destructive">{t('buttons.destructive')}</Button>
       </div>
       <div className="flex flex-wrap items-center gap-3">
+        <Button size="small">{t('buttons.smallMain')}</Button>
+        <Button size="small" variant="secondary">
+          {t('buttons.small')}
+        </Button>
         <Button size="lg">{t('buttons.large')}</Button>
         <Button size="xl" variant="secondary">
           {t('buttons.extraLarge')}

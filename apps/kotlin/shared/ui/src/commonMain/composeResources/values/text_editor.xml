@@ -239,9 +239,9 @@
     <string name="editor__embed__removedNote">Readers see “[Removed by the moderation team]” here. Remove the card or leave it.</string>
     <string name="editor__embed__notLoaded">Couldn’t load this card. Try again.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Music · %1$s</string>
+    <string name="editor__embed__source__music">Music · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Video · %1$s</string>
+    <string name="editor__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Readers see this card. Music plays from %1$s, which may use cookies.</string>
     <!-- %1 = service -->

@@ -46,7 +46,6 @@
   },
   "update": {
     "regionLabel": "Reguli actualizate",
-    "eyebrow": "Citește schimbările",
     "titleOne": "Am actualizat {{document}}",
     "titleMany": "Am actualizat regulile",
     "change": "Versiunea {{version}} pentru {{document}}: {{summary}}",

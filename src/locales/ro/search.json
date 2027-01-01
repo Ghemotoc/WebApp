@@ -35,9 +35,7 @@
     }
   },
   "seeAll": {
-    "writersEyebrow": "Căutare",
     "writersTitle": "Scriitori pentru „{{term}}”",
-    "tagsEyebrow": "Căutare",
     "tagsTitle": "Etichete pentru „{{term}}”",
     "backToSearch": "Înapoi la căutare",
     "loadMore": "Încarcă mai multe",

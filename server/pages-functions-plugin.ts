@@ -56,7 +56,7 @@
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
  * and share tags, the same way; the country is LOCAL_FAKE_COUNTRY or the X-Fake-Country header).
  * GET /sitemap.xml and GET /robots.txt (server/sitemap.ts, S1-E11-38), from the local Supabase.
- * GET /search, /series/<slug>, /authors/<slug> (S1-E5-17), /character-names and under it (S1-E3-28) and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
+ * GET /search, /series/<slug>, /authors/<slug> (S1-E5-17), /character-names and /character-last-names and under them (S1-E3-28, S1-E3-34), /prompts and under it (S1-E11-129) and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
  *   server/series-head.ts and server/sample-atlas-head.ts, FOOTER-SEO-1: their titles and
  *   descriptions, the series and plans read from the local Supabase).
  * Stand-ins:
@@ -110,6 +110,7 @@ import { fetchForumHead, handleForumPage, parseForumAddress } from './forum-head
 import { handleSearchPage, isSearchPageAddress } from './search-page-head.ts';
 import { fetchAuthorHead, handleAuthorPage, parseAuthorAddress } from './author-head.ts';
 import { fetchNamesHead, handleNamesPage, parseNamesAddress } from './names-head.ts';
+import { fetchPromptsHead, handlePromptsPage, parsePromptsAddress } from './prompts-head.ts';
 import { fetchSeriesHead, handleSeriesPage, parseSeriesAddress } from './series-head.ts';
 import { fetchLegalHead, handleLegalPage, parseLegalAddress } from './legal-head.ts';
 import { fetchBookContents } from './book-contents-html.ts';
@@ -370,6 +371,14 @@ function appOrListOrLegalAnswer(
   const pathname = new URL(request.url).pathname;
   // Read fresh each time, so a test can open a language (Cloudflare keeps it ten minutes).
   const findOpenLanguages = () => fetchOpenLanguages(settings);
+  // The writing prompts (S1-E11-129).
+  if (parsePromptsAddress(pathname) !== null) {
+    return handlePromptsPage(request, {
+      fetchIndexHtml,
+      findHead: (address) => fetchPromptsHead(settings, address),
+      findOpenLanguages,
+    });
+  }
   if (parseAppPageAddress(pathname) !== null) {
     return handleAppPage(request, { fetchIndexHtml, findOpenLanguages });
   }
@@ -511,6 +520,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   parseSeriesAddress,
   parseAuthorAddress,
   parseNamesAddress,
+  parsePromptsAddress,
   parseSampleAtlasAddress,
   // GEO-1: /llms.txt reads index.html for the site's name, so it shares this handler.
   (pathname: string) => (pathname === '/llms.txt' ? pathname : null),

@@ -24,7 +24,7 @@ const guideKeyPattern = /^[a-z0-9][a-z0-9-]{0,59}$/;
 /**
  * Renders the note.
  *
- * @returns the exercise under a small label, or nothing
+ * @returns the exercise under its title, or nothing
  */
 export function GuideExerciseNote() {
   const { t } = useGuidesTranslation();
@@ -40,11 +40,11 @@ export function GuideExerciseNote() {
       {...languageAttributes(guide.languageCode)}
       className="flex max-w-[640px] flex-col gap-2 rounded-card bg-tint p-4"
     >
-      <p className="eyebrow m-0">
-        {t('guides.exerciseFrom', { title: withBrand(guide.content.title) })}
-      </p>
-      <p className="m-0 font-semibold type-long text-ink-heading">
+      <h2 className="m-0 type-long font-semibold text-ink-heading">
         {withBrand(guide.content.tryIt.title)}
+      </h2>
+      <p className="m-0 type-meta text-ink-muted">
+        {t('guides.exerciseFrom', { title: withBrand(guide.content.title) })}
       </p>
       {/* The words with their lists, paragraphs, links and italics. */}
       <CmsMarkdown markdown={guide.content.tryIt.text} language={guide.languageCode} isArticle />

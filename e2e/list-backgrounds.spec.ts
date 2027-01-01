@@ -49,7 +49,7 @@ async function bandToneAt(browser: Browser, address: string): Promise<string | n
   const visitor = await openAs(browser, null, address);
   await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
   const tone = await visitor
-    .locator('header[data-band-tone]')
+    .locator('[data-band-tone]')
     .getAttribute('data-band-tone', {
       timeout: 3000,
     })

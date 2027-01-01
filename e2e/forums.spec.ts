@@ -86,7 +86,8 @@ test.describe('forum categories and subforums (FORUMS-1a, S1-E8-01)', () => {
     await expect(
       firstChapters.getByRole('link', { name: 'School and everyday life' }),
     ).toBeVisible();
-    await expect(firstChapters.getByText('0 threads')).toBeVisible();
+    // A forum says how many threads it has from five on (S1-E20-02).
+    await expect(firstChapters.getByText('0 threads')).toHaveCount(0);
     await expect(firstChapters.getByText('No posts yet')).toBeVisible();
     await expect(
       page.getByText('Threads never close on their own', { exact: false }),

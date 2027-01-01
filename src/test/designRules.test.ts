@@ -45,6 +45,16 @@
  *      keep their behaviour until Robert decides (staff redesign, open question 3; S1-E11-40).
  *  13. Where a line ends is said once, in the base styles (S1-E20-20a): no component picks
  *      its own line rule in a class, and no stylesheet uses the short form of the property.
+ *  14. A member page starts with the shared PageHeader (src/components/ui/PageHeader.tsx;
+ *      S1-E20-01): no page writes an h1 of its own. The pages that still do are listed, and the
+ *      list only shrinks. Staff pages have their own heads.
+ *  15. No small capital label above a heading (Robert, 14 Dec 2026, EYEBROWS-1; S1-E20-21): a
+ *      member screen gives the label style only to a real heading, a legend or a form label, the
+ *      one name its block has. A plain paragraph or span in that style is refused; the places
+ *      that still have one are listed, and the list only shrinks.
+ *  16. A button never takes the gray text style of dates and captions (type-meta), because gray words
+ *      make it look switched off (S1-E18-57; Sasha, DESIGN, 1 Jan 2027): a small button writes
+ *      type-label-small, which leaves the colour to the button.
  * Who runs it: Vitest (`npm test`), in CI on every pull request. Its sister guard is
  * src/test/noDoodles.test.ts.
  */
@@ -206,6 +216,176 @@ const infoPillUsers = new Set([
 ]);
 
 /**
+ * A small label that is no heading: a paragraph, span or block in the label style, the shared
+ * Eyebrow component, or a component handed its words as `eyebrow`.
+ */
+const smallLabel =
+  /<(p|span|div|strong|em)\s[^>]*["'`\s](eyebrow|eyebrow-type)(?=[\s"'`])|<p\s[^>]*\btype-kicker\b|<Eyebrow[\s>]|\seyebrow=/;
+
+/** Files whose label in this style names nothing under it, with why. These stay. */
+const smallLabelExceptions = new Set([
+  '/src/components/ui/Eyebrow.tsx', // the style itself, for the design page
+  '/src/features/design-system/DesignPage.tsx', // shows the style
+  '/src/features/design-system/components/TypeSection.tsx', // shows the style
+  '/src/features/certificates/components/CertificateLookPreview.tsx', // printed on paper
+  '/src/features/atlas/components/BackCoverPreview.tsx', // words on a drawn back cover
+  '/src/features/data-export/components/DownloadMyStoriesBlock.tsx', // the drop-down's own label
+  '/src/features/moderation/components/TierSummary.tsx', // staff: the name of a number
+]);
+
+/**
+ * The member screens that still put a small label above a heading (1 Jan 2027, S1-E20-21). The
+ * list only shrinks.
+ */
+const smallLabelUsers = new Set([
+  '/src/features/discovery/components/FeaturedSlide.tsx', // goes with the Read page (S1-E20-10)
+  '/src/features/hub/components/HomeHubCard.tsx', // goes with Home (S1-E20-11)
+  '/src/features/hub/components/HomeNewChapter.tsx', // goes with Home (S1-E20-11)
+  '/src/features/hub/components/HomeWritingCard.tsx', // goes with Home (S1-E20-11)
+  // Lines that staff write in the CMS; they show only when somebody fills them in.
+  '/src/features/landing-pages/components/FirstChapterBlock.tsx',
+  '/src/features/landing-pages/components/HeroText.tsx',
+  '/src/features/landing-pages/components/TryEditorBlock.tsx',
+  '/src/features/website/components/landing/LandingHero.tsx',
+  '/src/features/landing-pages/components/LandingHero.tsx', // "Live count" on a landing page
+]);
+
+/** An h1 drawn by hand: the tag itself, or a heading part told to be one. */
+const handWrittenTitle = /<h1[\s>]|as="h1"/;
+
+/** Files whose title is not a page header's, with why. These stay. */
+const ownTitleExceptions = new Set([
+  '/src/components/ui/PageHeader.tsx', // the shared header itself
+  '/src/features/landing-pages/components/HeroText.tsx', // the hero of a landing page
+  '/src/features/website/components/landing/LandingHero.tsx', // the home page's hero
+  '/src/components/ui/JoinBandTitle.tsx', // the joining pages, which have no site header (boards H01d, G01)
+  '/src/components/ui/JoinHeroWithBubbles.tsx', // the same, with the speech bubbles
+  '/src/features/reading/components/StoryHero.tsx', // a story's own title beside its cover
+  '/src/features/reading/components/ChapterReaderHeader.tsx', // a chapter's own title, in the reader's font
+  '/src/features/certificates/components/CertificatePage.tsx', // printed on paper
+  '/src/features/reading/recipe/BookPrintSheet.tsx', // printed on paper
+  '/src/features/reading/recipe/HowToSheet.tsx', // printed on paper
+  '/src/features/reading/recipe/RecipeSheet.tsx', // printed on paper
+]);
+
+/**
+ * The pages that still write an h1 of their own (1 Jan 2027, S1-E20-01). Read, the story lists,
+ * Together, Classics, Help, the Guides home and Stories from prompts use PageHeader; the others
+ * move area by area, and the list only shrinks.
+ */
+const handWrittenTitlePages = new Set([
+  '/src/components/ui/MessagePage.tsx',
+  '/src/components/ui/NoticeCard.tsx',
+  '/src/features/account/components/SettingsPage.tsx',
+  '/src/features/account/components/SettingsSideMenu.tsx',
+  '/src/features/atlas/components/AtlasHomePage.tsx',
+  '/src/features/atlas/components/AtlasPageHeading.tsx',
+  '/src/features/atlas/components/PublicPlanHero.tsx',
+  '/src/features/atlas/components/PublicSeriesHero.tsx',
+  '/src/features/atlas/components/SeriesAtlasPage.tsx',
+  '/src/features/atlas/components/SeriesJoinPage.tsx',
+  '/src/features/auth/components/SignInPage.tsx',
+  '/src/features/authors/components/AuthorHero.tsx',
+  '/src/features/canva/components/CanvaTripPage.tsx',
+  '/src/features/certificates/components/ClassCertificatesPage.tsx',
+  '/src/features/certificates/components/MyCertificatesPage.tsx',
+  '/src/features/certificates/components/VerifyCertificatePage.tsx',
+  '/src/features/class-competitions/components/CompetitionForm.tsx',
+  '/src/features/class-competitions/components/CompetitionFormPage.tsx',
+  '/src/features/class-competitions/components/CompetitionResultsPage.tsx',
+  '/src/features/class-competitions/components/CriteriaTemplatesPage.tsx',
+  '/src/features/class-points/components/ClassPointsPage.tsx',
+  '/src/features/design-system/DesignPage.tsx',
+  '/src/features/errors/components/ErrorPage.tsx',
+  '/src/features/first-readers/components/ClosedReading.tsx',
+  '/src/features/first-readers/components/FirstReadersPage.tsx',
+  '/src/features/first-readers/components/FirstReadingPage.tsx',
+  '/src/features/first-readers/components/SharedChapterReading.tsx',
+  '/src/features/forums/components/ForumPage.tsx',
+  '/src/features/forums/components/ForumSearchPage.tsx',
+  '/src/features/forums/components/NewThreadPage.tsx',
+  '/src/features/forums/components/ThreadHeader.tsx',
+  '/src/features/forums/components/ThreadPage.tsx',
+  '/src/features/guides/components/GuideAreaPage.tsx',
+  '/src/features/guides/components/GuideAuthorPage.tsx',
+  '/src/features/guides/components/GuideMissing.tsx',
+  '/src/features/guides/components/GuidePage.tsx',
+  '/src/features/hub/components/ContestsPage.tsx',
+  '/src/features/hub/components/HomeGreeting.tsx',
+  '/src/features/hub/components/LearningPathPage.tsx',
+  '/src/features/hub/components/ResourcesPage.tsx',
+  '/src/features/hub/components/WritersHubPage.tsx',
+  '/src/features/inbox/components/InboxListColumn.tsx',
+  '/src/features/inbox/components/InboxPage.tsx',
+  '/src/features/inbox/components/InboxPanel.tsx',
+  '/src/features/legal/components/LegalCentrePage.tsx',
+  '/src/features/legal/components/LegalDocumentView.tsx',
+  '/src/features/library/components/LibraryHeader.tsx',
+  '/src/features/library/components/ReadingListPage.tsx',
+  '/src/features/maintenance/components/MaintenancePage.tsx',
+  '/src/features/moderation/components/AppealsPage.tsx',
+  '/src/features/moderation/components/ModerationQueuePage.tsx',
+  '/src/features/moderation/components/OnCallRotaPage.tsx',
+  '/src/features/moderation/components/PicturesToCheckPage.tsx',
+  '/src/features/moderator-mail/components/StaffMailInboxPage.tsx',
+  '/src/features/moderator-mail/components/StaffMailThreadPage.tsx',
+  '/src/features/onboarding/components/OnboardingPage.tsx',
+  '/src/features/people/components/ProfileBand.tsx',
+  '/src/features/people/components/ProfileUnavailable.tsx',
+  '/src/features/reading/components/AdultQuestionNotice.tsx',
+  '/src/features/reading/components/AppOnlyNotice.tsx',
+  '/src/features/reading/components/ChapterMissing.tsx',
+  '/src/features/reading/components/MissingTranslationNotice.tsx',
+  '/src/features/reading/components/NoPreviewNotice.tsx',
+  '/src/features/reading/components/StoryPage.tsx',
+  '/src/features/reading/components/TeaserStoryCard.tsx',
+  '/src/features/safety/components/SafetyContactsAdminPage.tsx',
+  '/src/features/search/components/SearchGroupPage.tsx',
+  '/src/features/search/components/SearchPage.tsx',
+  '/src/features/settings/components/SettingsPage.tsx',
+  '/src/features/spaces/components/ClassInviteTitle.tsx',
+  '/src/features/spaces/components/ClassSpaceHeader.tsx',
+  '/src/features/spaces/components/ClassStoriesPage.tsx',
+  '/src/features/spaces/components/JoinClassPage.tsx',
+  '/src/features/spaces/components/NewClassSpaceForm.tsx',
+  '/src/features/spaces/components/NewSpaceSide.tsx',
+  '/src/features/spaces/components/SpaceFormCard.tsx',
+  '/src/features/spaces/components/SpaceHeaderCard.tsx',
+  '/src/features/spaces/components/SpaceNewThreadPage.tsx',
+  '/src/features/spaces/components/SpaceNotFound.tsx',
+  '/src/features/spaces/components/SpaceToolsLayout.tsx',
+  '/src/features/spaces/components/SpacesPage.tsx',
+  '/src/features/statements/components/MyReportsPage.tsx',
+  '/src/features/story-languages/components/StoryLanguagesPage.tsx',
+  '/src/features/story-languages/components/TranslateChaptersPage.tsx',
+  '/src/features/story-languages/components/TranslationEditorHeader.tsx',
+  '/src/features/story-stats/components/StoryStatsPage.tsx',
+  '/src/features/support/components/CannedRepliesPage.tsx',
+  '/src/features/support/components/StaffSupportInboxPage.tsx',
+  '/src/features/support/components/StaffSupportTicketPage.tsx',
+  '/src/features/trial/components/ComputerOnlyPage.tsx',
+  '/src/features/waitlist/components/WaitlistHoldingPage.tsx',
+  '/src/features/website/components/HelpPageView.tsx',
+  '/src/features/website/components/WebsiteHomePage.tsx',
+  '/src/features/writing/components/ChapterCommentsPage.tsx',
+  '/src/features/writing/components/ChapterEditorPage.tsx',
+  '/src/features/writing/components/ManageChaptersPage.tsx',
+  '/src/features/writing/components/NewStoryPage.tsx',
+  '/src/features/writing/components/StorySettingsPage.tsx',
+  '/src/features/writing/components/StorySettingsSide.tsx',
+  '/src/features/writing/components/WriteEmptyState.tsx',
+  '/src/features/writing/components/WritingHeader.tsx',
+  // Built in the same days as PageHeader (S1-E3-28, S1-E21-10, S1-E3-31, S1-E11-129); they move next.
+  '/src/features/atlas/components/NewCharacterPage.tsx',
+  '/src/features/manuscript-import/components/ImportManuscriptPage.tsx',
+  '/src/features/names/components/NamesListPage.tsx',
+  '/src/features/names/components/NamesPage.tsx',
+  '/src/features/prompts/components/OnePromptPage.tsx',
+  '/src/features/prompts/components/PromptLibraryPage.tsx',
+  '/src/features/prompts/components/PromptListPage.tsx',
+]);
+
+/**
  * The member files whose code matches a pattern (staff screens, the certificates and the
  * provider's own sign-in buttons keep their own look).
  *
@@ -282,6 +462,34 @@ describe('the design rules are the defaults', () => {
       return text === undefined || !infoPillImport.test(withoutComments(text));
     });
     expect(stale).toEqual([]);
+  });
+
+  it('no page writes a title of its own: PageHeader draws it', () => {
+    const newPages = codeFiles()
+      .filter(([path]) => path.endsWith('.tsx') && !isStaffFile(path))
+      .filter(([path, text]) => handWrittenTitle.test(text) && !ownTitleExceptions.has(path))
+      .map(([path]) => path)
+      .filter((path) => !handWrittenTitlePages.has(path));
+    expect(newPages).toEqual([]);
+  });
+
+  it('a page that moves to PageHeader leaves the list, so the list only shrinks', () => {
+    const stale = [...handWrittenTitlePages, ...ownTitleExceptions].filter((path) => {
+      const text = sourceFiles[path];
+      return text === undefined || !handWrittenTitle.test(withoutComments(text));
+    });
+    expect(stale).toEqual([]);
+  });
+
+  it('a member screen puts no small label above a heading', () => {
+    const users = codeFiles()
+      .filter(([path]) => path.endsWith('.tsx') && !isStaffFile(path))
+      .filter(([path]) => !smallLabelExceptions.has(path))
+      .filter(([, text]) => smallLabel.test(text))
+      .map(([path]) => path);
+    expect(users.filter((path) => !smallLabelUsers.has(path))).toEqual([]);
+    // The list only shrinks: a file that lost its label leaves it.
+    expect([...smallLabelUsers].filter((path) => !users.includes(path))).toEqual([]);
   });
 
   it('where a line ends is said once, in the base styles', () => {
@@ -414,6 +622,19 @@ describe('the design rules are the defaults', () => {
   it('buttons and fields draw in the page font, never the browser default', () => {
     const base = styleSheets.find(([path]) => path.endsWith('/index.css'))?.[1] ?? '';
     expect(base).toMatch(/button,\s*input,\s*select,\s*textarea\s*\{\s*font: inherit;/);
+  });
+
+  it('a quiet or main button never takes the gray text style of dates and captions', () => {
+    // One class list that has both the button's look and the gray style, in either order.
+    const grayButton =
+      /['"`][^'"`\n]*(button-(glass|main)[^'"`\n]*type-meta|type-meta[^'"`\n]*button-(glass|main))/;
+    // A shared quiet button that is given the gray style from outside.
+    const grayShared =
+      /<Button\s[^>]*?variant="(secondary|primary)"[^>]*?className="[^"]*type-meta/;
+    const offenders = codeFiles()
+      .filter(([, text]) => grayButton.test(text) || grayShared.test(text))
+      .map(([path]) => path);
+    expect(offenders).toEqual([]);
   });
 
   it('no member form or dialog pushes its buttons to the right edge', () => {

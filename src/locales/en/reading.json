@@ -139,7 +139,6 @@
     "updatesLabel": "Updates",
     "updatesLabel_poem": "Updates",
     "lastUpdateLabel": "Last chapter",
-    "wordsLabel": "Words",
     "readsLabel": "Reads",
     "likesLabel": "Likes",
     "updatesOn": {
@@ -158,8 +157,6 @@
     "rankOf": "of {{value}}",
     "rankedHeading": "Ranked",
     "classicTranslatedBy": "Translated by {{name}}",
-    "inLibraryLabel": "In the library",
-    "inLibraryValue": "{{have}} of {{count}}",
     "sourceLabel": "Source",
     "classicFact": "Classic",
     "anthemFact": "National anthem",
@@ -172,7 +169,10 @@
     "moreLikeThis": "More like this",
     "promptTagLabel": "Stories from the prompt “{{name}}”",
     "weeklyPrompt": "Prompt of the week",
-    "campaignPrompt": "Writing prompt"
+    "campaignPrompt": "Writing prompt",
+    "inLibraries_one": "In {{formatted}} library",
+    "inLibraries_few": "In {{formatted}} libraries",
+    "inLibraries_other": "In {{formatted}} libraries"
   },
   "reader": {
     "next": "Next chapter",
@@ -246,7 +246,6 @@
     "nextChapterNamed": "Next chapter: {{title}}",
     "tools": "Reading tools",
     "about": {
-      "title": "About this story",
       "chapters_one": "chapter",
       "chapters_few": "chapters",
       "chapters_other": "chapters",
@@ -330,7 +329,7 @@
       "video": "Play video: {{title}}. Plays from {{service}}"
     },
     "playerTitle": "{{title}}, playing from {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Music · {{service}}",
       "video": "Video · {{service}}"
     },

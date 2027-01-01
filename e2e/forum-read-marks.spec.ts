@@ -138,7 +138,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
     await page.context().close();
   });
 
-  test('Mark as read on a forum, and Mark all as read on the index', async ({ browser }) => {
+  test('Mark as read on a forum, and on the whole index', async ({ browser }) => {
     addReply('Fourth post.');
     const page = await openAs(browser, 'teacher', '/forums/first-chapters');
     await expect(threadRow(page).getByText(/^(\d+ new|New posts)$/)).toBeAttached();
@@ -148,7 +148,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
     addReply('Fifth post.');
     await page.goto('/forums');
     await expect(forumRow(page).getByText('New posts', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Mark all as read', exact: true }).click();
+    await page.getByRole('button', { name: 'Mark as read', exact: true }).click();
     await expect(forumRow(page).getByText('No new posts')).toBeAttached();
     await expect(
       page.getByRole('region', { name: 'New for you' }).getByText('You’re up to date.'),

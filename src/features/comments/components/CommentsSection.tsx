@@ -21,6 +21,7 @@ import { PlaceholderComments } from '@/components/ui/PlaceholderComments';
 import { useSession } from '@/features/auth/hooks/useSession';
 import type { ChapterAddress } from '@/features/reading/api/likes';
 import { runningPauseEnd } from '@/lib/comment-pause';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { CommentOrder, CommentsPage } from '../api/comments';
 import { useChapterComments } from '../hooks/useChapterComments';
@@ -147,7 +148,10 @@ export function CommentsSection({ address }: { address: ChapterAddress }) {
           above, then the box to write in, the comments 24 px apart and Show more. */}
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="comments-heading" className="m-0 type-h2 text-ink-heading">
-          {t('section.heading', { count: firstPage.total })}
+          {/* Without a comment the heading has no number (S1-E20-02). */}
+          {hasSome(firstPage.total)
+            ? t('section.heading', { count: firstPage.total })
+            : t('section.eyebrow')}
         </h2>
         {firstPage.total > 1 && <CommentOrderSelect order={order} onChange={setOrder} />}
       </div>

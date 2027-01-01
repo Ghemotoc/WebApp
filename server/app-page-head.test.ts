@@ -131,7 +131,7 @@ describe('the classics page (H1-1)', () => {
     // S1-E1-13: there is no /ro/classics, so the page names no other language.
     expect(html).not.toContain('hreflang');
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
-    expect(html).toContain(`<h1>${words.titleNoCount}</h1><p>${words.lead}</p>`);
+    expect(html).toContain(`<h1>${words.title}</h1><p>${words.leadNoCount}</p>`);
   });
 });
 

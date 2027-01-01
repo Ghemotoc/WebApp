@@ -36,7 +36,6 @@
     "youBlockTitle": "Hai bloccato @{{handle}}",
     "youBlockBody": "Nessuno dei due vede le storie dell’altro; questa persona non può trovarti né seguirti. Non lo viene a sapere.",
     "limitedNote": "{{name}} mostra il resto del profilo a meno persone.",
-    "libraryEyebrow": "Biblioteca",
     "libraryHeading": "Sugli scaffali",
     "libraryVisibleTo": "Chi può vederla: {{audience}}.",
     "libraryChange": "Cambia",
@@ -57,7 +56,6 @@
     "blockShort": "Blocca"
   },
   "blockDialog": {
-    "eyebrow": "Blocca",
     "title": "Bloccare @{{handle}}?",
     "body": "Nessuno dei due vede il profilo, le storie o i capitoli dell’altro, e se vi seguite, smettete di farlo. Questa persona non lo viene a sapere. Puoi sbloccarla quando vuoi dal profilo o dalle Impostazioni.",
     "confirm": "Blocca",
@@ -84,7 +82,7 @@
     "storyWord": "storia"
   },
   "followers": {
-    "eyebrow": "Questo lo vedi solo tu",
+    "onlyYou": "Questo lo vedi solo tu",
     "title": "Follower",
     "empty": "Ancora nessuno ti segue.",
     "loadFailed": "Impossibile caricare i follower. Riprova.",

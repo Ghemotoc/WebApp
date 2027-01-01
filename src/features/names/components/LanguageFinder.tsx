@@ -14,6 +14,7 @@ import { SearchIcon } from '@/components/icons/SearchIcon';
 import { cn } from '@/lib/utils';
 
 import type { ListedLanguage } from '../api/characterNames';
+import { useKindWords } from '../hooks/useKindWords';
 import { findLanguages } from '../lib/findLanguages';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
@@ -130,6 +131,7 @@ function FinderField({ typed, onType, onKeyDown }: FinderFieldProps) {
  */
 export function LanguageFinder(props: LanguageFinderProps) {
   const { t } = useNamesTranslation();
+  const { notSureLabel } = useKindWords();
   const [typed, setTyped] = useState('');
   const boxRef = useRef<HTMLDivElement>(null);
   const matches = findLanguages(props.languages, typed);
@@ -166,7 +168,7 @@ export function LanguageFinder(props: LanguageFinderProps) {
             key={slug}
             slug={slug}
             label={label ?? t('list.notSure')}
-            spokenLabel={label === null ? t('list.notSureLabel') : undefined}
+            spokenLabel={label === null ? notSureLabel : undefined}
             finder={props}
           />
         ))}

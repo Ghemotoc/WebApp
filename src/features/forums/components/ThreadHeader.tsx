@@ -18,6 +18,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 import { dueMomentText } from '@/features/spaces/lib/assignmentDue';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { ForumEntry } from '../api/forumIndex';
 import type { ForumThreadHeader } from '../api/forumThreads';
@@ -54,10 +55,9 @@ function StartedByLine({ thread }: { thread: ForumThreadHeader }) {
         }}
         components={{ author: nameElement }}
       />
-      {' · '}
-      {t('thread.replies', { count: thread.replyCount })}
-      {' · '}
-      {t('thread.views', { count: thread.viewCount })}
+      {/* S1-E20-02: each total shows from the first one. */}
+      {hasSome(thread.replyCount) && ` · ${t('thread.replies', { count: thread.replyCount })}`}
+      {hasSome(thread.viewCount) && ` · ${t('thread.views', { count: thread.viewCount })}`}
     </p>
   );
 }

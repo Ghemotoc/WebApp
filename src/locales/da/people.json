@@ -32,7 +32,6 @@
     "youBlockTitle": "Du har blokeret @{{handle}}",
     "youBlockBody": "Ingen af jer ser den andens fortællinger, og du kan ikke blive fundet eller fulgt. Personen får det ikke at vide.",
     "limitedNote": "{{name}} deler resten af profilen med færre.",
-    "libraryEyebrow": "Bibliotek",
     "libraryHeading": "På hylderne",
     "libraryVisibleTo": "Hvem kan se dette: {{audience}}.",
     "libraryChange": "Ret",
@@ -53,7 +52,6 @@
     "blockShort": "Bloker"
   },
   "blockDialog": {
-    "eyebrow": "Bloker",
     "title": "Vil du blokere @{{handle}}?",
     "body": "Ingen af jer ser den andens profil, fortællinger eller kapitler, og I følger ikke længere hinanden. Personen får det ikke at vide. Du kan altid ophæve blokeringen fra profilen eller i Indstillinger.",
     "confirm": "Bloker",
@@ -80,7 +78,7 @@
     "storyWord": "fortælling"
   },
   "followers": {
-    "eyebrow": "Kun du ser dette",
+    "onlyYou": "Kun du ser dette",
     "title": "Følgere",
     "empty": "Ingen følger dig endnu.",
     "loadFailed": "Kunne ikke hente følgerne. Prøv igen.",

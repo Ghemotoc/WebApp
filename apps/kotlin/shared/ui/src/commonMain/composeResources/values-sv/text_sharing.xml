@@ -20,7 +20,6 @@
     <string name="sharing__button__discussFrom">Från kapitel %1$s i ”%2$s”</string>
     <!-- %1 = kindInSentence, %2 = title -->
     <string name="sharing__button__discussFromNamed">Från %1$s i ”%2$s”</string>
-    <string name="sharing__dialog__eyebrow">Dela</string>
     <string name="sharing__dialog__title">Dela kapitlet</string>
     <!-- %1 = story, %2 = number, %3 = chapter -->
     <string name="sharing__dialog__subtitle">%1$s · Kapitel %2$s: %3$s</string>
@@ -45,7 +44,6 @@
     <string name="sharing__dialog__friendNote">Vänner ser början av kapitlet och kan gå med gratis för att läsa vidare.</string>
     <string name="sharing__dialog__done">Klart</string>
     <string name="sharing__dialog__close">Stäng</string>
-    <string name="sharing__quote__eyebrow">Dela ett citat</string>
     <string name="sharing__quote__title">Citatkort</string>
     <!-- %1 = count -->
     <string name="sharing__quote__made">Gjort av texten du markerade. %1$s av 280 tecken.</string>
@@ -99,7 +97,6 @@
     <string name="sharing__picture__button">Dela bilden</string>
     <!-- %1 = alt -->
     <string name="sharing__picture__buttonLabel">Dela bilden: %1$s</string>
-    <string name="sharing__picture__eyebrow">Dela en bild</string>
     <string name="sharing__picture__title">Bildkort</string>
     <string name="sharing__picture__description">Bilden med berättelsens titel, skribenten och en länk till det här stället.</string>
     <string name="sharing__picture__altLabel">Alternativtext till bilden</string>

@@ -238,7 +238,6 @@
         <item quantity="many">Hai raggiunto il limite di quest’ora. Riprova tra %1$s di minuti.</item>
         <item quantity="other">Hai raggiunto il limite di quest’ora. Riprova tra %1$s minuti.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Impostazioni dello spazio</string>
     <string name="spaces__moderators__title">Moderatori</string>
     <string name="spaces__moderators__intro">I moderatori aiutano a gestire lo spazio; scegli tu i permessi di ognuno. Solo tu li aggiungi o li togli, e il nostro team di moderazione può comunque intervenire ovunque.</string>
     <string name="spaces__moderators__none">Ancora nessun moderatore.</string>
@@ -478,7 +477,6 @@
     <string name="spaces__bannerPicture__remove">Usa invece il colore</string>
     <string name="spaces__bannerPicture__removeFailed">Impossibile togliere l’immagine. Riprova.</string>
     <string name="spaces__bannerPicture__removedNotice">Lo spazio usa di nuovo il suo colore.</string>
-    <string name="spaces__classInvite__eyebrow">Invito alla classe</string>
     <string name="spaces__classInvite__title">Invita la classe</string>
     <string name="spaces__classInvite__intro">Gli studenti entrano con un codice. Chiunque lo abbia può entrare, quindi condividilo solo con la classe.</string>
     <string name="spaces__classInvite__resetNote">Un codice nuovo ferma subito quello vecchio.</string>
@@ -565,7 +563,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Crea uno spazio classe</string>
     <string name="spaces__joinClass__teacherBoxWrite">Scrivici</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Apri uno spazio privato per la classe.</string>
-    <string name="spaces__classLock__eyebrow">Fine dell’anno scolastico</string>
     <string name="spaces__classLock__title">Quando si blocca la classe</string>
     <string name="spaces__classLock__intro">Alla fine dell’anno scolastico lo spazio si blocca: niente più post. I membri possono ancora leggerlo finché hanno un account.</string>
     <!-- %1 = date -->
@@ -648,7 +645,6 @@
     <string name="spaces__storyClass__failures__missing">Storia non trovata in questo account.</string>
     <string name="spaces__storyClass__failures__not_yours">Condividi solo con una classe non bloccata di cui fai parte.</string>
     <string name="spaces__storyClass__failures__unreachable">Impossibile raggiungere il server. Riprova.</string>
-    <string name="spaces__classArchive__eyebrow">Chiusura della classe</string>
     <string name="spaces__classArchive__title">Archivia la classe</string>
     <string name="spaces__classArchive__intro">Archivia la classe quando finisce. Si blocca definitivamente: niente post, reazioni, ingressi o inviti, e non si può sbloccare. I membri la leggono ancora finché hanno un account; gli studenti tengono le proprie storie e bozze.</string>
     <string name="spaces__classArchive__archive">Archivia la classe</string>
@@ -694,7 +690,6 @@
         <item quantity="many">Non ancora (%1$s)</item>
         <item quantity="other">Non ancora (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">Per i nuovi membri</string>
     <string name="spaces__welcome__title">Nota di benvenuto</string>
     <string name="spaces__welcome__intro">I nuovi membri la vedono una volta, in alto, finché non premono “Ho capito”. Lascia vuoto per non averla.</string>
     <string name="spaces__welcome__label">Nota di benvenuto</string>
@@ -720,7 +715,6 @@
         <item quantity="many">%1$s di %2$s caratteri. Di’ perché vuoi entrare.</item>
         <item quantity="other">%1$s di %2$s caratteri. Di’ perché vuoi entrare.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Responsabile</string>
     <string name="spaces__handover__title">Affida questo spazio a un’altra persona</string>
     <string name="spaces__handover__intro">Offri lo spazio a un moderatore. Quando accetta, diventa responsabile e tu continui a moderare con tutti i permessi.</string>
     <string name="spaces__handover__label">Il moderatore a cui offrirlo</string>

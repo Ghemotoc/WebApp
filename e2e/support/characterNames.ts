@@ -2,7 +2,8 @@
  * Names for the browser tests of the names' pages (S1-E3-28). A new database holds no names: the real
  * 94,000 come later, from the workflow "Load names".
  *
- * Who calls it: character-names.spec.ts, use-this-name.spec.ts and names-search.spec.ts. What it calls: runSql, on the local database only.
+ * Who calls it: character-names.spec.ts, character-last-names.spec.ts, use-this-name.spec.ts and
+ * names-search.spec.ts. What it calls: runSql, on the local database only.
  */
 import { readFileSync } from 'node:fs';
 
@@ -62,5 +63,23 @@ export function seedNameMeanings(): void {
     select names.id, words.id from public.character_names as names
     join public.name_meaning_words as words on words.texts ->> 'en' =
       case when names.name = 'Öjvind' then 'brave' when names.name ~ '^Sa[a-j]$|^さあ$' then 'star' end;
+    select public.refresh_character_names();`);
+}
+
+/**
+ * Adds last names to the names above (S1-E3-34): 24 Swedish ones with letter pages, none in Japanese.
+ * "Rosenqvist" is the only one with R and the only one with a meaning.
+ */
+export function seedLastNames(): void {
+  runSql(`
+    insert into public.character_names (kind, name)
+    select 'last', name from unnest(array['Rosenqvist', 'Åberg', 'Öhman', 'Wachtenbergstrandholmen']) as name
+    union all select 'last', 'Lind' || chr(97 + place) from generate_series(0, 19) as place;
+    insert into public.character_name_languages (name_id, language_slug, kind)
+    select id, 'swedish', kind from public.character_names where kind = 'last';
+    insert into public.name_meaning_words (texts) values ('{"en": "rose twig", "ro": "crenguță de trandafir"}');
+    insert into public.character_name_meanings (name_id, word_id)
+    select names.id, words.id from public.character_names as names, public.name_meaning_words as words
+    where names.name = 'Rosenqvist' and words.texts ->> 'en' = 'rose twig';
     select public.refresh_character_names();`);
 }

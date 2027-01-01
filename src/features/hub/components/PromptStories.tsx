@@ -22,6 +22,7 @@ import { usePromptStories } from '../hooks/usePromptStories';
 import { promptPlacePath } from '../lib/promptAddresses';
 import { promptShelfItems } from '../lib/promptShelfItems';
 import { useHubTranslation } from '../registerHubTranslations';
+import { usePromptBoxTranslation } from '../registerPromptBoxTranslations';
 
 /**
  * "View more" beside the heading of a row that fits in one shelf; a longer row brings its own.
@@ -49,13 +50,14 @@ function ViewMoreLink({ address, title }: { address: string; title: string }) {
  */
 export function PromptStories({ prompt }: { prompt: HubPrompt }) {
   const { t } = useHubTranslation();
+  const { t: tBox } = usePromptBoxTranslation();
   const { data, isError } = usePromptStories(prompt.promptId);
   if (isError) return <Notice tone="error">{t('hub.prompt.storiesFailed')}</Notice>;
   // While it loads the row keeps the height of its quiet line, so the page moves less.
   if (data === undefined) return <div aria-hidden="true" className="min-h-6" />;
   // Without a story there is no heading either: one quiet line says it.
   if (data.stories.length === 0) {
-    return <p className="m-0 type-body text-ink-muted">{t('hub.prompt.noStories')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{tBox('noStories')}</p>;
   }
   // The short name tells the weekly row and the campaign row apart.
   const title =

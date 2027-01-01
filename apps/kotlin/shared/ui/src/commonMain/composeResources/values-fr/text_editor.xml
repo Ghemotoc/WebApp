@@ -232,9 +232,9 @@
     <string name="editor__embed__removedNote">Le public voit « [Retiré par l’équipe de modération] » ici. Retire la carte ou laisse-la.</string>
     <string name="editor__embed__notLoaded">Impossible de charger cette carte. Réessaie.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Musique · %1$s</string>
+    <string name="editor__embed__source__music">Musique · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Vidéo · %1$s</string>
+    <string name="editor__embed__source__video">Vidéo · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Le public voit cette carte. La musique vient de %1$s, qui peut utiliser des cookies.</string>
     <!-- %1 = service -->

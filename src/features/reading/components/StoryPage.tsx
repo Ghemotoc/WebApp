@@ -6,7 +6,7 @@
  * Who shows it: the router, at /s/:storySlug; shared links, story cards and Your writing's "See
  * story page" lead here.
  * What it shows, top to bottom (board B01, redrawn in NEWLOOK-5a): the hero band across the
- * window (StoryHero: cover, fact boxes, title, the writer's row and the read buttons); then three
+ * window (StoryHero: cover, title, the writer's row, the line of facts and the read buttons); then three
  * columns from 1200 px, 260 px, the rest and 380 px (`.scols`): the numbers and Share, Report and
  * Block under the hanging cover (StoryAtGlance), the blurb, and the chapters (StoryChapterList;
  * for a classic with missing parts ClassicContentsList, board B21). From 1024 px the first column

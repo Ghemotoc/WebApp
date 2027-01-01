@@ -175,8 +175,7 @@
     "regionLabel": "Publicidad",
     "labelAd": "Anuncio",
     "labelSponsored": "Patrocinado",
-    "whyThisAd": "¿Por qué veo este anuncio?",
-    "labelHouse": "De nuestra parte"
+    "whyThisAd": "¿Por qué veo este anuncio?"
   },
   "notFound": {
     "documentTitle": "Página no encontrada",
@@ -274,7 +273,7 @@
       "notFoundHeading": "Página de ayuda no encontrada",
       "notFound": "Cambió de lugar o ya no está. Todas las páginas de ayuda están en Ayuda.",
       "searchLabel": "Buscar en la ayuda",
-      "searchPlaceholder": "Buscar en la ayuda",
+      "searchPlaceholder": "Buscar en la ayuda, por ejemplo “programar un capítulo”",
       "searchResults_one": "Coincide {{count}} página de ayuda o pregunta.",
       "searchResults_few": "Coinciden {{count}} páginas de ayuda y preguntas.",
       "searchResults_many": "Coinciden {{count}} de páginas de ayuda y preguntas.",

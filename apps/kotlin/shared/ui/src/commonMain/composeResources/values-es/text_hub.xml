@@ -66,7 +66,6 @@
     <string name="hub__hub__prompt__storiesHeading">Historias de esta idea</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Historias de la idea “%1$s”</string>
-    <string name="hub__hub__prompt__noStories">Todavía no hay historias de esta idea.</string>
     <string name="hub__hub__prompt__storiesFailed">No se pudieron cargar las historias de esta idea. Inténtalo de nuevo.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -501,6 +500,8 @@
     <string name="hub__promptsPage__helpHeading">Ayuda para escribir</string>
     <string name="hub__promptsPage__pathLine">Una lección breve y una pequeña tarea cada día</string>
     <string name="hub__promptsPage__guidesLine">Cómo planear, escribir y corregir</string>
+    <string name="hub__promptsPage__thisWeek">La idea de esta semana</string>
+    <string name="hub__promptsPage__earlier">Ideas anteriores</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Ruta de aprendizaje · %1$s</string>
     <string name="hub__path__backToHub">Volver al Rincón de escritura</string>

@@ -52,7 +52,7 @@
   },
   "chapters": {
     "documentTitle": "Oversett · {{story}}",
-    "eyebrow": "Oversettelse · {{language}}",
+    "translationInto": "Oversettelse · {{language}}",
     "intro": "Oversett ett kapittel om gangen, ved siden av originalen. Du kan publisere det når originalen er ute.",
     "listHeading": "Kapitler",
     "chapterNumber": "Kapittel {{number}}",

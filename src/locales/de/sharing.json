@@ -15,7 +15,6 @@
     "discussFromNamed": "Aus „{{title}}“, {{kindInSentence}}"
   },
   "dialog": {
-    "eyebrow": "Teilen",
     "title": "Dieses Kapitel teilen",
     "subtitle": "{{story}} · Kapitel {{number}}: {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Schließen"
   },
   "quote": {
-    "eyebrow": "Ein Zitat teilen",
     "title": "Zitatkarte",
     "made": "Aus dem markierten Text gemacht. {{count}} von 280 Zeichen.",
     "background": "Hintergrund",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Bild teilen",
     "buttonLabel": "Bild teilen: {{alt}}",
-    "eyebrow": "Ein Bild teilen",
     "title": "Bildkarte",
     "description": "Das Bild mit Titel der Geschichte, Namen und einem Link zu dieser Stelle.",
     "altLabel": "Alternativtext für das Bild",

@@ -15,7 +15,6 @@
     "discussFromNamed": "Från {{kindInSentence}} i ”{{title}}”"
   },
   "dialog": {
-    "eyebrow": "Dela",
     "title": "Dela kapitlet",
     "subtitle": "{{story}} · Kapitel {{number}}: {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Stäng"
   },
   "quote": {
-    "eyebrow": "Dela ett citat",
     "title": "Citatkort",
     "made": "Gjort av texten du markerade. {{count}} av 280 tecken.",
     "background": "Bakgrund",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Dela bilden",
     "buttonLabel": "Dela bilden: {{alt}}",
-    "eyebrow": "Dela en bild",
     "title": "Bildkort",
     "description": "Bilden med berättelsens titel, skribenten och en länk till det här stället.",
     "altLabel": "Alternativtext till bilden",

@@ -1,9 +1,9 @@
--- Load the names for characters into a Supabase database (S1-E3-28).
+-- Load the names for characters into a Supabase database (S1-E3-28, last names S1-E3-34).
 --
 -- Who runs it: the workflow "Load names" (.github/workflows/load-names.yml), from the repository's
 -- root, after scripts/names/check-names.py found no problem; or a person, on a local database:
 --   psql "$DATABASE" -v ON_ERROR_STOP=1 --file scripts/names/load-names.sql
--- What it reads: the six files in content/names/. A name is always text here, never a part of a
+-- What it reads: the seven files in content/names/. A name is always text here, never a part of a
 -- command: psql copies the files into temporary tables first (Quinn, 31 Dec 2026).
 -- What it writes: new names, new languages, and changed words, marks and meanings. Running it twice
 -- changes nothing. A language that wrong-languages.csv names leaves its name. It never takes a name
@@ -18,7 +18,7 @@ begin;
 select pg_advisory_xact_lock(hashtext('load-names')) as waited \gset
 
 -- Step 1: the files, as they are.
-create temporary table loaded_names (name text, languages text, never_random text) on commit drop;
+create temporary table loaded_names (name text, languages text, never_random text, kind text default 'first') on commit drop;
 create temporary table loaded_languages (language jsonb) on commit drop;
 create temporary table loaded_words (texts jsonb) on commit drop;
 create temporary table loaded_meanings (name text, meaning text, is_uncertain text, source text) on commit drop;
@@ -26,7 +26,10 @@ create temporary table loaded_wrong (name text, label text) on commit drop;
 create temporary table loaded_search (meaning text, language text, words text) on commit drop;
 \copy loaded_search from 'content/names/search-words.csv' with (format csv, header true)
 \copy loaded_wrong from 'content/names/wrong-languages.csv' with (format csv, header true)
-\copy loaded_names from 'content/names/first-names.csv' with (format csv, header true)
+\copy loaded_names (name, languages, never_random) from 'content/names/first-names.csv' with (format csv, header true)
+-- The rows of the next file are last names (S1-E3-34). The two kinds never stand in one row.
+alter table loaded_names alter column kind set default 'last';
+\copy loaded_names (name, languages, never_random) from 'content/names/last-names.csv' with (format csv, header true)
 \copy loaded_meanings from 'content/names/first-name-meanings.csv' with (format csv, header true)
 -- One JSON object a line: signs that no line holds stand for the quote and the comma.
 \copy loaded_languages from 'content/names/languages.jsonl' with (format csv, quote e'\x01', delimiter e'\x02')
@@ -53,7 +56,7 @@ on conflict (slug) do update
 
 -- Step 3: the names.
 insert into public.character_names as known (kind, name, never_random)
-select 'first', name, coalesce(never_random, '') = 'yes' from loaded_names
+select kind, name, coalesce(never_random, '') = 'yes' from loaded_names
 on conflict (kind, name) do update set never_random = excluded.never_random
   where known.never_random is distinct from excluded.never_random;
 
@@ -62,7 +65,7 @@ on conflict (kind, name) do update set never_random = excluded.never_random
 insert into public.character_name_languages (name_id, language_slug, kind)
 select distinct known.id, coalesce(spoken.slug, 'not-known'), known.kind
 from loaded_names as loaded
-join public.character_names as known on known.kind = 'first' and known.name = loaded.name
+join public.character_names as known on known.kind = loaded.kind and known.name = loaded.name
 left join lateral unnest(string_to_array(loaded.languages, ';')) as used (label) on true
 left join public.name_languages as spoken on spoken.label = used.label
 where spoken.slug is not null or coalesce(loaded.languages, '') = ''
@@ -70,7 +73,7 @@ on conflict do nothing;
 -- A name whose language was found since the last load leaves "not-known".
 delete from public.character_name_languages as links
 using public.character_names as known, loaded_names as loaded
-where links.language_slug = 'not-known' and known.id = links.name_id and known.kind = 'first'
+where links.language_slug = 'not-known' and known.id = links.name_id and known.kind = loaded.kind
   and loaded.name = known.name and coalesce(loaded.languages, '') <> '';
 
 -- A language that was found to be wrong leaves its name.
@@ -130,6 +133,7 @@ analyze public.character_names, public.name_languages, public.character_name_lan
 
 -- Step 7: what the database holds now.
 select (select count(*) from public.character_names where kind = 'first') as first_names,
+  (select count(*) from public.character_names where kind = 'last') as last_names,
   (select count(*) from public.character_names where kind = 'first' and has_meaning) as say_something,
   (select count(*) from public.name_languages as spoken
    where spoken.slug <> 'not-known' and public.name_language_is_open(spoken, 'first')) as languages_with_a_page,

@@ -136,6 +136,7 @@ data class StoryMoodAnswer(
 data class StoryPromptAnswer(
     @SerialName("prompt_id") val promptId: String,
     @SerialName("prompt_kind") val promptKind: String,
+    val address: String? = null,
     val names: Map<String, String>,
 )
 
@@ -221,6 +222,7 @@ data class StoryPageAnswer(
         val reads: Int? = null,
         val likes: Int,
         val comments: Int,
+        val libraries: Int? = null,
     )
 
     /**

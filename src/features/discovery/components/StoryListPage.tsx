@@ -61,7 +61,6 @@ import { DiscoverShelf } from './DiscoverShelf';
 import { OtherLists } from './OtherLists';
 import { PageNumbers } from './PageNumbers';
 import { StoryGrid, type StoryGridAd } from './StoryGrid';
-import { PopularInNote } from './PopularInNote';
 import { StoryListFilters } from './StoryListFilters';
 import { StoryListHeader } from './StoryListHeader';
 import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
@@ -217,7 +216,13 @@ function ListResults({
       />
     );
   }
-  return <EmptyState title={t('seeAll.empty')} description={t('discover.empty')} />;
+  // One sentence and one thing to do (S1-E20-02).
+  return (
+    <EmptyState
+      title={t('seeAll.empty')}
+      action={<Link to="/write/new">{t('discover.writeLink')}</Link>}
+    />
+  );
 }
 
 /**
@@ -295,7 +300,7 @@ function GenreTop({ request, genreName }: { request: ListRequest; genreName: str
 
 /**
  * Everything under the header once the list can show: a genre's top, the filter bar, the
- * "Popular in" note, the classics banner and the stories.
+ * classics banner and the stories.
  *
  * @param props.request - the list with its filters
  * @param props.sortOrder - the sort in use
@@ -328,7 +333,6 @@ function ListBody({
         <CookbookChipRow request={request} onChange={onChange} />
       )}
       <StoryListFilters request={request} sortOrder={sortOrder} onChange={onChange} />
-      <PopularInNote request={request} rankedCountry={list.popularIn} />
       {/* The classics list's wide banner sits high, above the stories (G7e). */}
       {request.kind === 'classics' && listAdSlot(request, true)}
       <ListResults

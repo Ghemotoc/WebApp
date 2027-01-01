@@ -143,6 +143,8 @@ test.describe('the last chapter (CALM-6)', () => {
     await expect(whatNext).toContainText(
       'Stația meteo moves to Finished in the Library. Followers get one last notification.',
     );
+    // The edge shows the box at night too, where its fill is almost the color of the page.
+    await expect(whatNext).toHaveCSS('border-top-width', '1px');
     const about = reader.getByTestId('chapter-end-about');
     await about.scrollIntoViewIfNeeded();
     await expect(about.getByRole('button', { name: /^Follow/ })).toBeVisible();

@@ -226,7 +226,8 @@
       "properties": {
         "reads": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
         "likes": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
-        "comments": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 }
+        "comments": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+        "libraries": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 }
       },
       "required": ["likes", "comments"]
     },
@@ -292,6 +293,7 @@
           "properties": {
             "prompt_id": { "type": "string" },
             "prompt_kind": { "type": "string" },
+            "address": { "type": "string" },
             "names": {
               "type": "object",
               "propertyNames": { "type": "string" },

@@ -84,7 +84,6 @@
   "block": {
     "button": "Blokker",
     "open": "Blokker {{name}}",
-    "eyebrow": "Blokker",
     "title": "Blokkere {{name}}?",
     "body": "Ingen av dere kan sende meldinger til eller følge den andre. {{name}} får ikke vite det.",
     "confirm": "Blokker {{name}}",

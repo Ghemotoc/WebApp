@@ -1,8 +1,8 @@
 /**
- * useIsPhoneWidth: whether the window is narrower than 600 px, where the names' pages fold their
- * long parts into rows that open (the approved drawing of 31 Dec 2026).
+ * useIsPhoneWidth: whether the window is narrower than 600 px, where public pages fold their cards
+ * and long parts into rows that open (S1-E20-22 and S1-E3-28).
  *
- * Who calls it: PhoneFold. What it calls: window.matchMedia, so a turned phone changes at once.
+ * Who calls it: PhoneFold, the landing pages' blocks and the prompts. What it calls: window.matchMedia, so a turned phone changes at once.
  */
 import { useSyncExternalStore } from 'react';
 

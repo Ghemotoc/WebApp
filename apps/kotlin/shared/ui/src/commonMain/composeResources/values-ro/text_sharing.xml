@@ -20,7 +20,6 @@
     <string name="sharing__button__discussFrom">Din capitolul %1$s din „%2$s”</string>
     <!-- %1 = kindInSentence, %2 = title -->
     <string name="sharing__button__discussFromNamed">Din %1$s din „%2$s”</string>
-    <string name="sharing__dialog__eyebrow">Distribuie</string>
     <string name="sharing__dialog__title">Distribuie acest capitol</string>
     <!-- %1 = story, %2 = number, %3 = chapter -->
     <string name="sharing__dialog__subtitle">%1$s · Capitolul %2$s: %3$s</string>
@@ -45,7 +44,6 @@
     <string name="sharing__dialog__friendNote">Prietenii văd începutul capitolului și se pot înscrie gratuit ca să citească mai departe.</string>
     <string name="sharing__dialog__done">Gata</string>
     <string name="sharing__dialog__close">Închide</string>
-    <string name="sharing__quote__eyebrow">Distribuie un citat</string>
     <string name="sharing__quote__title">Card cu citat</string>
     <!-- %1 = count -->
     <string name="sharing__quote__made">Făcut din textul selectat. %1$s din 280 de caractere.</string>
@@ -99,7 +97,6 @@
     <string name="sharing__picture__button">Distribuie imaginea</string>
     <!-- %1 = alt -->
     <string name="sharing__picture__buttonLabel">Distribuie imaginea: %1$s</string>
-    <string name="sharing__picture__eyebrow">Distribuie o imagine</string>
     <string name="sharing__picture__title">Card cu imagine</string>
     <string name="sharing__picture__description">Imaginea cu titlul poveștii, autorul și un link către acest loc.</string>
     <string name="sharing__picture__altLabel">Text alternativ pentru imagine</string>

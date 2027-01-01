@@ -70,10 +70,10 @@ export function FollowersDialog({ isOpen, onClose }: FollowersDialogProps) {
     <PeopleDialog
       isOpen={isOpen}
       onClose={onClose}
-      eyebrow={t('followers.eyebrow')}
       title={t('followers.title')}
       closeLabel={t('followers.close')}
     >
+      <p className="m-0 type-meta text-ink-muted">{t('followers.onlyYou')}</p>
       <FollowersList />
     </PeopleDialog>
   );

@@ -61,7 +61,6 @@ export function ClassWaitingCard({ space }: { space: Space }) {
   const { t } = useSpacesTranslation();
   return (
     <SpaceFormCard
-      eyebrow={t('classInvite.eyebrow')}
       title={t('classWaiting.title')}
       headingLevel="h2"
       headingId="class-waiting-heading"

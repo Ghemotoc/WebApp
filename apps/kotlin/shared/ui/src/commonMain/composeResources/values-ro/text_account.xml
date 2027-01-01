@@ -149,7 +149,6 @@
     <string name="account__ageCheck__startHint">Deschide pagina Didit, apoi te aduce înapoi.</string>
     <string name="account__ageCheck__keptLabel">Ce păstrăm:</string>
     <string name="account__ageCheck__keptBody">rezultatul (de pildă „13 ani sau mai mult”), data și metoda. Niciodată fotografia.</string>
-    <string name="account__ageCheck__howEyebrow">Cum funcționează</string>
     <string name="account__ageCheck__howHeading">Trei pași scurți</string>
     <string name="account__ageCheck__step1">Se deschide pagina Didit.</string>
     <string name="account__ageCheck__step2">Fă un selfie.</string>

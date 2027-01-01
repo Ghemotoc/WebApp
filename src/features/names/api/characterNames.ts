@@ -6,6 +6,7 @@
  * random_character_names(). The database picks the random names and sorts each list by the
  * language's own alphabet. Nothing about the reader or the names they look at is kept.
  */
+import type { NamesKind } from '@/lib/characterNames';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** A language with names, worded in the page's language. */
@@ -21,6 +22,10 @@ export interface NameLanguage {
   first_one?: string;
   /** "Swedish first names". */
   first_many?: string;
+  /** "Swedish last name". */
+  last_one?: string;
+  /** "Swedish last names". */
+  last_many?: string;
 }
 
 /** A language in the list of languages. */
@@ -68,6 +73,10 @@ export interface NamesPageData {
   language: NameLanguage | null;
   languages: ListedLanguage[];
   language_count: number;
+  /** Whether the last names have pages; until then nothing leads to them. */
+  has_last_names: boolean;
+  /** Whether this language has a page in the other kind too; false on the main page. */
+  has_other_kind: boolean;
   /** The name on the large card. */
   card: NameCardData;
   /** The ten names under it. */
@@ -82,6 +91,7 @@ export interface NamesPageData {
 
 /** Which names to pick from. */
 export interface RandomNamesChoice {
+  kind: NamesKind;
   /** The page's language. */
   language: string;
   /** A language's address name, or null for any language. */
@@ -96,20 +106,20 @@ export interface RandomNamesChoice {
  *
  * @param client - the shared Supabase client
  * @param language - the page's language
- * @param languageSlug - the language of the names, or null for the main page
+ * @param place - first or last names, and their language, or null for the main page
  * @returns the page, or null when there is none
  * @throws when the database can't be reached
  */
 export async function fetchNamesPage(
   client: AppSupabaseClient,
   language: string,
-  languageSlug: string | null,
+  place: { kind: NamesKind; languageSlug: string | null },
 ): Promise<NamesPageData | null> {
   const { data, error } = await client.rpc('character_names_page', {
-    wanted_kind: 'first',
+    wanted_kind: place.kind,
     wanted_language: language,
     // The generated types leave out that null means "every language".
-    name_language: languageSlug as string,
+    name_language: place.languageSlug as string,
   });
   if (error) throw new Error(error.message);
   return data as unknown as NamesPageData | null;
@@ -120,17 +130,17 @@ export async function fetchNamesPage(
  *
  * @param client - the shared Supabase client
  * @param language - the page's language
- * @param place - the language of the names, the letter (empty for one list) and the page
+ * @param place - first or last names, their language, the letter (empty for one list) and the page
  * @returns the list, or null when there is none
  * @throws when the database can't be reached
  */
 export async function fetchNamesList(
   client: AppSupabaseClient,
   language: string,
-  place: { languageSlug: string; letter: string; page: number },
+  place: { kind: NamesKind; languageSlug: string; letter: string; page: number },
 ): Promise<NamesList | null> {
   const { data, error } = await client.rpc('character_names_list', {
-    wanted_kind: 'first',
+    wanted_kind: place.kind,
     wanted_language: language,
     name_language: place.languageSlug,
     name_letter: place.letter,
@@ -144,7 +154,7 @@ export async function fetchNamesList(
  * Picks random names.
  *
  * @param client - the shared Supabase client
- * @param choice - the language, the letter and how many (1 to 10)
+ * @param choice - the kind, the language, the letter and how many (1 to 10)
  * @returns the names; fewer than asked when the list is that short
  * @throws when the database can't be reached
  */
@@ -153,7 +163,7 @@ export async function fetchRandomNames(
   choice: RandomNamesChoice,
 ): Promise<NameCardData[]> {
   const { data, error } = await client.rpc('random_character_names', {
-    wanted_kind: 'first',
+    wanted_kind: choice.kind,
     wanted_language: choice.language,
     name_language: choice.languageSlug as string,
     name_letter: choice.letter as string,
@@ -176,16 +186,16 @@ export interface FoundNames {
  * address, and nobody keeps or counts it (LEGAL and PRIVACY, 31 Dec 2026).
  *
  * @param client - the shared Supabase client
- * @param wish - the page's language, the typed word and a language's address name, or null for any
+ * @param wish - first or last names, the page's language, the typed word and a language's address name, or null for any
  * @returns the names
  * @throws when the database can't be reached
  */
 export async function fetchNamesByMeaning(
   client: AppSupabaseClient,
-  wish: { language: string; word: string; languageSlug: string | null },
+  wish: { kind: NamesKind; language: string; word: string; languageSlug: string | null },
 ): Promise<FoundNames> {
   const { data, error } = await client.rpc('search_character_names', {
-    wanted_kind: 'first',
+    wanted_kind: wish.kind,
     wanted_language: wish.language,
     typed_words: wish.word,
     name_language: wish.languageSlug as string,

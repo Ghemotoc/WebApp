@@ -58,7 +58,6 @@ export function ShelfSection() {
       </div>
       <div data-testid="long-shelf">
         <Shelf
-          eyebrow={t('shelves.eyebrow')}
           title={t('shelves.longTitle')}
           items={sampleItems(25, titles, metaLine)}
           seeAllHref="/design#shelves"

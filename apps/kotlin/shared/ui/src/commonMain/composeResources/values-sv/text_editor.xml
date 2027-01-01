@@ -231,9 +231,9 @@
     <string name="editor__embed__removedNote">Läsarna ser ”[Borttaget av moderatorerna]” här. Ta bort kortet eller låt det vara.</string>
     <string name="editor__embed__notLoaded">Det gick inte att ladda kortet. Försök igen.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Musik · %1$s</string>
+    <string name="editor__embed__source__music">Musik · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Video · %1$s</string>
+    <string name="editor__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Läsarna ser det här kortet. Musiken spelas från %1$s, som kan använda cookies.</string>
     <!-- %1 = service -->

@@ -18,7 +18,13 @@ import { interfaceLanguages } from '@/schemas/interfaceLanguages';
 const swedish = { names: 'Swedish names', first_many: 'Swedish first names' };
 
 /** The first page of a letter's list. */
-const letterT = { letter: 't', page: 1, isWorthListing: true, hasMeanings: true };
+const letterT = {
+  kind: 'first' as const,
+  letter: 't',
+  page: 1,
+  isWorthListing: true,
+  hasMeanings: true,
+};
 
 describe("the addresses of the names' pages", () => {
   it('reads the language, the letter and the page, and writes the same address back', () => {
@@ -28,6 +34,8 @@ describe("the addresses of the names' pages", () => {
       '/character-names/swedish/a-ring',
       '/character-names/swedish/t/3',
       '/character-names/japanese/2',
+      '/character-last-names',
+      '/character-last-names/swedish/a-ring/2',
     ];
     for (const address of addresses) {
       const read = parseCharacterNamesPath(address);
@@ -35,6 +43,7 @@ describe("the addresses of the names' pages", () => {
       if (read !== null) expect(characterNamesPath(read)).toBe(address);
     }
     expect(parseCharacterNamesPath('/character-names/swedish/t/3')).toEqual({
+      kind: 'first',
       languageSlug: 'swedish',
       letter: 't',
       page: 3,
@@ -48,6 +57,7 @@ describe("the addresses of the names' pages", () => {
       '/character-names/Swedish',
       '/character-names/swedish/t/2/more',
       '/character-namesake',
+      '/character-lastnames',
     ]) {
       expect(parseCharacterNamesPath(address), address).toBeNull();
     }
@@ -61,9 +71,15 @@ describe("the addresses of the names' pages", () => {
   });
 
   it('asks for a whole page at a language and for a list at a letter', () => {
-    const language = namesReadOf({ languageSlug: 'swedish', letter: '', page: 1 }, 'ro');
+    const language = namesReadOf(
+      { kind: 'first', languageSlug: 'swedish', letter: '', page: 1 },
+      'ro',
+    );
     expect(language.target).toBe('rpc/character_names_page');
-    const letter = namesReadOf({ languageSlug: 'swedish', letter: 't', page: 2 }, 'ro');
+    const letter = namesReadOf(
+      { kind: 'first', languageSlug: 'swedish', letter: 't', page: 2 },
+      'ro',
+    );
     expect(letter.target).toBe('rpc/character_names_list');
     expect(letter.body).toEqual({
       wanted_kind: 'first',
@@ -77,15 +93,15 @@ describe("the addresses of the names' pages", () => {
 
 describe("the words of the names' pages", () => {
   it('counts the languages with the right Romanian plural', () => {
-    expect(namesMainWords('ro', { languageCount: 3, hasMeanings: true }).description).toContain(
-      '3 limbi',
-    );
-    expect(namesMainWords('ro', { languageCount: 89, hasMeanings: true }).description).toContain(
-      '89 de limbi',
-    );
-    expect(namesMainWords('ro', { languageCount: 3, hasMeanings: false }).description).toContain(
-      '3 limbi',
-    );
+    expect(
+      namesMainWords('ro', { kind: 'first', languageCount: 3, hasMeanings: true }).description,
+    ).toContain('3 limbi');
+    expect(
+      namesMainWords('ro', { kind: 'first', languageCount: 89, hasMeanings: true }).description,
+    ).toContain('89 de limbi');
+    expect(
+      namesMainWords('ro', { kind: 'first', languageCount: 3, hasMeanings: false }).description,
+    ).toContain('3 limbi');
   });
 
   it('promises meanings in a letter title only when enough names have one', () => {
@@ -101,9 +117,10 @@ describe("the words of the names' pages", () => {
     const aboutMeanings = /meaning|semnifica|betyd|bedeut|sens|signifi/i;
     for (const language of interfaceLanguages) {
       const pages = [
-        namesMainWords(language, { languageCount: 89, hasMeanings: false }),
+        namesMainWords(language, { kind: 'first', languageCount: 89, hasMeanings: false }),
         ...['', 't'].map((letter) =>
           namesLanguageWords(language, swedish, {
+            kind: 'first',
             letter,
             page: 1,
             isWorthListing: false,
@@ -115,9 +132,40 @@ describe("the words of the names' pages", () => {
     }
   });
 
+  it('has words of its own for last names, in every language (S1-E3-34)', () => {
+    const named = { ...swedish, last_many: 'Swedish last names' };
+    const last = { ...letterT, kind: 'last' as const };
+    expect(namesLanguageWords('en', named, { ...last, letter: '' }).heading).toBe(
+      'Swedish last names and meanings',
+    );
+    expect(namesLanguageWords('en', named, last).heading).toBe(
+      'Swedish last names that start with T',
+    );
+    for (const language of interfaceLanguages) {
+      for (const hasMeanings of [true, false]) {
+        const pages = (['first', 'last'] as const).map((kind) => [
+          namesMainWords(language, { kind, languageCount: 81, hasMeanings }),
+          namesLanguageWords(language, named, { ...letterT, kind, letter: '', hasMeanings }),
+          namesLanguageWords(language, named, { ...letterT, kind, hasMeanings }),
+        ]);
+        const [firstPages = [], lastPages = []] = pages;
+        lastPages.forEach((words, place) => {
+          // No gap is left open, and no page of last names says what its first names' page says.
+          expect(Object.values(words).join(' '), language).not.toMatch(/[{}]|undefined/);
+          expect(words.title, language).not.toBe(firstPages[place]?.title);
+          expect(words.heading, language).not.toBe(firstPages[place]?.heading);
+        });
+      }
+    }
+  });
+
   it('never gives two pages the same title', () => {
-    const lists = [letterT, { ...letterT, page: 2 }, { ...letterT, letter: 'a' }];
-    const titles = [swedish, {}].flatMap((named) =>
+    const lists = (['first', 'last'] as const).flatMap((kind) => [
+      { ...letterT, kind },
+      { ...letterT, kind, page: 2 },
+      { ...letterT, kind, letter: 'a' },
+    ]);
+    const titles = [{ ...swedish, last_many: 'Swedish last names' }, {}].flatMap((named) =>
       lists.map((list) => namesLanguageWords('en', named, list).title),
     );
     expect(new Set(titles).size).toBe(titles.length);

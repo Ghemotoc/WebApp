@@ -244,7 +244,6 @@
     "invite_missing": "Die Einladung wurde zurückgezogen oder schon beantwortet."
   },
   "moderators": {
-    "eyebrow": "Einstellungen des Raums",
     "title": "Moderation",
     "intro": "Wer moderiert, hilft dir mit dem Raum; die Rechte legst du für jede Person einzeln fest. Nur du fügst jemanden hinzu oder entfernst jemanden, und unser Moderationsteam kann weiterhin überall eingreifen.",
     "none": "Noch niemand moderiert.",
@@ -417,7 +416,6 @@
     "removedNotice": "Der Raum nutzt wieder seine Farbe."
   },
   "classInvite": {
-    "eyebrow": "Einladung zur Klasse",
     "title": "Klasse einladen",
     "intro": "Lernende treten mit einem Code bei. Wer ihn hat, kann beitreten, also teile ihn nur mit der Klasse.",
     "resetNote": "Ein neuer Code beendet den alten sofort.",
@@ -503,7 +501,6 @@
     "teacherBoxLineWithBadge": "Eröffne einen privaten Raum für die Klasse."
   },
   "classLock": {
-    "eyebrow": "Ende des Schuljahres",
     "title": "Wann die Klasse gesperrt wird",
     "intro": "Am Ende des Schuljahres wird der Raum gesperrt: Es gibt keine neuen Beiträge mehr. Mitglieder können ihn weiter lesen, solange sie ein Konto haben.",
     "locksOn": "Der Raum wird am {{date}} gesperrt.",
@@ -590,7 +587,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Klasse abschließen",
     "title": "Klasse archivieren",
     "intro": "Archiviere die Klasse, wenn sie zu Ende ist. Sie wird für immer gesperrt: keine Beiträge, Reaktionen, Beitritte oder Einladungen mehr, und sie lässt sich nicht entsperren. Mitglieder können sie weiter lesen, solange sie ein Konto haben; Lernende behalten ihre Geschichten und Entwürfe.",
     "archive": "Klasse archivieren",
@@ -633,7 +629,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "Für neue Mitglieder",
     "title": "Willkommensgruß",
     "intro": "Neue Mitglieder sehen ihn einmal, ganz oben, bis sie „Alles klar“ drücken. Lass das Feld leer, wenn du keinen willst.",
     "label": "Willkommensgruß",
@@ -654,7 +649,6 @@
     "cancel": "Abbrechen"
   },
   "handover": {
-    "eyebrow": "Leitung",
     "title": "Diesen Raum übergeben",
     "intro": "Biete den Raum jemandem aus der Moderation an. Nach der Annahme leitet diese Person den Raum, und du bleibst mit allen Rechten in der Moderation.",
     "label": "Wem du den Raum anbietest",

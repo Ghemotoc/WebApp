@@ -244,7 +244,7 @@
     "removed": "Vom Moderationsteam entfernt",
     "removedNote": "Lesende sehen hier „[Vom Moderationsteam entfernt]“. Entferne die Karte oder lass sie stehen.",
     "notLoaded": "Diese Karte konnte nicht geladen werden. Versuche es noch einmal.",
-    "eyebrow": {
+    "source": {
       "music": "Musik · {{service}}",
       "video": "Video · {{service}}"
     },

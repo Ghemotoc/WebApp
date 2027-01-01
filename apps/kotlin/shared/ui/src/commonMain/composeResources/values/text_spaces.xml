@@ -234,7 +234,6 @@
         <item quantity="few">Hourly limit reached. Try again in %1$s minutes.</item>
         <item quantity="other">Hourly limit reached. Try again in %1$s minutes.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Space settings</string>
     <string name="spaces__moderators__title">Moderators</string>
     <string name="spaces__moderators__intro">Moderators help run the space; choose each one’s powers. Only you add or remove them, and our moderation team can still act anywhere.</string>
     <string name="spaces__moderators__none">No moderators yet.</string>
@@ -473,7 +472,6 @@
     <string name="spaces__bannerPicture__remove">Use the color instead</string>
     <string name="spaces__bannerPicture__removeFailed">Couldn’t remove the picture. Try again.</string>
     <string name="spaces__bannerPicture__removedNotice">The space uses its color again.</string>
-    <string name="spaces__classInvite__eyebrow">Class invite</string>
     <string name="spaces__classInvite__title">Invite the class</string>
     <string name="spaces__classInvite__intro">Students join with a code. Anyone with it can join, so share it only with the class.</string>
     <string name="spaces__classInvite__resetNote">A new code stops the old one at once.</string>
@@ -558,7 +556,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Create a class space</string>
     <string name="spaces__joinClass__teacherBoxWrite">Write to us</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Open a private space for the class.</string>
-    <string name="spaces__classLock__eyebrow">End of the school year</string>
     <string name="spaces__classLock__title">When the class locks</string>
     <string name="spaces__classLock__intro">The space locks at the end of the school year: no more posts. Members can still read it while they have an account.</string>
     <!-- %1 = date -->
@@ -640,7 +637,6 @@
     <string name="spaces__storyClass__failures__missing">Story not found on this account.</string>
     <string name="spaces__storyClass__failures__not_yours">Share only with an unlocked class you’re in.</string>
     <string name="spaces__storyClass__failures__unreachable">Couldn’t reach the server. Try again.</string>
-    <string name="spaces__classArchive__eyebrow">Closing the class</string>
     <string name="spaces__classArchive__title">Archive the class</string>
     <string name="spaces__classArchive__intro">Archive the class when it ends. It locks for good: no posts, reactions, joins or invites, and no unlocking. Members still read it while they have an account; students keep their stories and drafts.</string>
     <string name="spaces__classArchive__archive">Archive the class</string>
@@ -684,7 +680,6 @@
         <item quantity="few">Not yet (%1$s)</item>
         <item quantity="other">Not yet (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">For new members</string>
     <string name="spaces__welcome__title">Welcome note</string>
     <string name="spaces__welcome__intro">New members see this once, at the top, until they press “Got it”. Leave empty for none.</string>
     <string name="spaces__welcome__label">Welcome note</string>
@@ -708,7 +703,6 @@
         <item quantity="few">%1$s of %2$s characters. Say why you’d like to join.</item>
         <item quantity="other">%1$s of %2$s characters. Say why you’d like to join.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Owner</string>
     <string name="spaces__handover__title">Hand over this space</string>
     <string name="spaces__handover__intro">Offer the space to a moderator. Once they accept, they own it and you stay a moderator with every power.</string>
     <string name="spaces__handover__label">The moderator to offer it to</string>

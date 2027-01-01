@@ -11,7 +11,10 @@
     "letter": "Hvilken bokstav begynner det på?",
     "anyLetter": "Hvilken som helst bokstav",
     "back": "Tilbake",
-    "again": "Begynn på nytt"
+    "again": "Begynn på nytt",
+    "missing": "Hva mangler?",
+    "missingFirst": "Et fornavn",
+    "missingLast": "Et etternavn"
   },
   "list": {
     "title": "Navn og betydninger",
@@ -28,12 +31,17 @@
     "notSureLabel": "Vi er ikke sikre: fornavn uten språk",
     "firstName": "Fornavn",
     "languagesFound_one": "{{count}} språk",
-    "languagesFound_other": "{{count}} språk"
+    "languagesFound_other": "{{count}} språk",
+    "lastTitle": "Etternavn og betydninger",
+    "notSureLast": "Vi er ikke sikre: etternavn uten språk",
+    "lastName": "Etternavn"
   },
   "letters": {
     "title": "{{first_many}} etter bokstav",
     "label": "Fornavn på {{letter}}",
-    "more": "Flere navn"
+    "more": "Flere navn",
+    "lastTitle": "{{last_many}} etter bokstav",
+    "lastLabel": "Etternavn på {{letter}}"
   },
   "tips": {
     "title": "Slik gir du en karakter navn",
@@ -81,6 +89,10 @@
     "saved": {
       "question": "Lagrer dere navnene jeg ser på?",
       "answer": "Nei, så skriv ned dem du liker."
+    },
+    "useLast": {
+      "question": "Kan jeg bruke et etternavn i fortellingen min?",
+      "answer": "Ja. Før du bruker et sjeldent etternavn med et fornavn, søk på begge sammen, for en virkelig person kan hete det."
     }
   },
   "closing": {
@@ -111,5 +123,25 @@
     "simpler": "Prøv et enklere ord, som stjerne.",
     "more": "Det kan finnes flere, for vi vet ikke hva alle navn betyr.",
     "clear": "Tøm søket"
+  },
+  "kind": {
+    "label": "Fornavn eller etternavn?",
+    "first": "Fornavn",
+    "last": "Etternavn"
+  },
+  "lastTips": {
+    "title": "Slik velger du etternavn til en karakter",
+    "say": {
+      "title": "Si det sammen med fornavnet",
+      "body": "Hvis du snubler i det, gjør leserne det også."
+    },
+    "place": {
+      "title": "Tenk på stedet",
+      "body": "Et etternavn kan vise leserne hvor en familie kommer fra."
+    },
+    "meaning": {
+      "title": "Se på betydningen",
+      "body": "Mange etternavn var yrker en gang. Se for deg en familie som heter Fisker, og ingen liker fisk."
+    }
   }
 }

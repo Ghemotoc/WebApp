@@ -40,6 +40,7 @@ object GhemotocTypeScale {
     val long = GhemotocTextStyle(GhemotocFontRole.Body, size = 17, lineHeight = 28, weight = 400, letterSpacingEm = 0.0, isCapitals = false)
     val body = GhemotocTextStyle(GhemotocFontRole.Body, size = 15, lineHeight = 24, weight = 400, letterSpacingEm = 0.0, isCapitals = false)
     val label = GhemotocTextStyle(GhemotocFontRole.Body, size = 15, lineHeight = 20, weight = 600, letterSpacingEm = 0.0, isCapitals = false)
+    val labelSmall = GhemotocTextStyle(GhemotocFontRole.Body, size = 13, lineHeight = 18, weight = 600, letterSpacingEm = 0.0, isCapitals = false)
     val meta = GhemotocTextStyle(GhemotocFontRole.Body, size = 13, lineHeight = 18, weight = 400, letterSpacingEm = 0.0, isCapitals = false)
     val kicker = GhemotocTextStyle(GhemotocFontRole.Body, size = 12, lineHeight = 16, weight = 600, letterSpacingEm = 0.18, isCapitals = true)
     val reading = GhemotocTextStyle(GhemotocFontRole.Story, size = 20, lineHeight = 34, weight = 400, letterSpacingEm = 0.0, isCapitals = false)

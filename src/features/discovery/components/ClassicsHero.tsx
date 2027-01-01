@@ -1,14 +1,16 @@
 /**
- * ClassicsHero: the dark band at the top of the Classics page (NEWLOOK-4e; board A18 `.clhero`).
+ * ClassicsHero: the lilac band at the top of the Classics page (S1-E20-01, board R11-Classics;
+ * approved by Robert, 31 Dec 2026; it replaces the dark band of NEWLOOK-4e).
  *
- * On the left, white on Revolver (the night band after dark): the "Classics" kicker, the title
- * with how many classics this reader can open ("1,084 books, free and complete"), the lead line
- * and a link down to "How a classic gets here". On the right, from 1200 px, the passage card;
- * under that width the card follows the words.
- * Who shows it: ClassicsPage. What it calls: useStoryShelf (the classics list in every language,
- * for its total) and ClassicsPassageCard.
+ * On the left: the title, which says in plain words what is here, one line with how many classics
+ * this reader can open and what each book names, and the link down to "How a classic gets here".
+ * On the right, from 1200 px, the passage card; under that width the card follows the words.
+ * The small "Classics" label and the number inside the title are gone.
+ * Who shows it: ClassicsPage. What it calls: PageHeader (its band), useStoryShelf (the classics
+ * list in every language, for its total) and ClassicsPassageCard.
  */
-import { PageContainer } from '@/components/ui/PageContainer';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { headerLinkClassName } from '@/components/ui/pageHeaderStyles';
 import { everyLanguage } from '@/lib/storyListQuestion';
 
 import { useStoryShelf } from '../hooks/useStoryShelf';
@@ -21,26 +23,19 @@ import { ClassicsPassageCard } from './ClassicsPassageCard';
 export const classicsStepsAnchor = 'classics-steps';
 
 /**
- * The title: the number of classics this reader can open, or plain words while it loads.
+ * The line under the title: "1,084 classics. Each book names where it came from and its license."
  *
- * @returns the h1
+ * @returns the line, without the number while it loads or when there are no classics
  */
-function ClassicsTitle() {
+function useClassicsLine(): string {
   const { t, i18n } = useDiscoveryTranslation();
   // Every language, so the count is the whole collection, not one chip's share of it.
   const { shelf } = useStoryShelf({ ...plainList('classics'), languageCode: everyLanguage });
-  const title =
-    shelf === null || shelf.total === 0
-      ? t('classicsPage.titleNoCount')
-      : t('classicsPage.title', {
-          count: shelf.total,
-          formatted: new Intl.NumberFormat(i18n.language).format(shelf.total),
-        });
-  return (
-    <h1 className="m-0 mt-3 mb-4 type-title min-[600px]:type-display min-[1200px]:type-display-2">
-      {title}
-    </h1>
-  );
+  if (shelf === null || shelf.total === 0) return t('classicsPage.leadNoCount');
+  return t('classicsPage.lead', {
+    count: shelf.total,
+    formatted: new Intl.NumberFormat(i18n.language).format(shelf.total),
+  });
 }
 
 /**
@@ -52,26 +47,17 @@ function ClassicsTitle() {
 export function ClassicsHero({ passageLanguage }: { passageLanguage: string }) {
   const { t } = useDiscoveryTranslation();
   return (
-    <section aria-labelledby="classics-kicker" className="bg-hero-deep">
-      <PageContainer className="grid grid-cols-1 items-center gap-10 py-10 min-[1200px]:grid-cols-[minmax(0,1fr)_520px] min-[1200px]:gap-14 min-[1200px]:py-12">
-        {/* genre-band turns every word and link in this column white (index.css). */}
-        <div className="genre-band min-w-0">
-          <p id="classics-kicker" className="eyebrow m-0">
-            {t('classicsPage.kicker')}
-          </p>
-          <ClassicsTitle />
-          <p className="m-0 max-w-[52ch] type-lead">{t('classicsPage.lead')}</p>
-          <p className="m-0 mt-5">
-            <a
-              href={`#${classicsStepsAnchor}`}
-              className="font-semibold text-link underline underline-offset-[3px]"
-            >
-              {t('classicsPage.howLink')}
-            </a>
-          </p>
-        </div>
-        <ClassicsPassageCard language={passageLanguage} />
-      </PageContainer>
-    </section>
+    <PageHeader
+      kind="band"
+      title={t('classicsPage.title')}
+      line={useClassicsLine()}
+      card={<ClassicsPassageCard language={passageLanguage} />}
+    >
+      <p className="m-0">
+        <a href={`#${classicsStepsAnchor}`} className={headerLinkClassName}>
+          {t('classicsPage.howLink')}
+        </a>
+      </p>
+    </PageHeader>
   );
 }

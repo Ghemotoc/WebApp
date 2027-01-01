@@ -20,7 +20,6 @@
     <string name="sharing__button__discussFrom">From chapter %1$s of “%2$s”</string>
     <!-- %1 = kindInSentence, %2 = title -->
     <string name="sharing__button__discussFromNamed">From %1$s of “%2$s”</string>
-    <string name="sharing__dialog__eyebrow">Share</string>
     <string name="sharing__dialog__title">Share this chapter</string>
     <!-- %1 = story, %2 = number, %3 = chapter -->
     <string name="sharing__dialog__subtitle">%1$s · Chapter %2$s: %3$s</string>
@@ -45,7 +44,6 @@
     <string name="sharing__dialog__friendNote">Friends see the start of the chapter and can join free to read on.</string>
     <string name="sharing__dialog__done">Done</string>
     <string name="sharing__dialog__close">Close</string>
-    <string name="sharing__quote__eyebrow">Share a quote</string>
     <string name="sharing__quote__title">Quote card</string>
     <!-- %1 = count -->
     <string name="sharing__quote__made">Made from the text you selected. %1$s of 280 characters.</string>
@@ -99,7 +97,6 @@
     <string name="sharing__picture__button">Share picture</string>
     <!-- %1 = alt -->
     <string name="sharing__picture__buttonLabel">Share picture: %1$s</string>
-    <string name="sharing__picture__eyebrow">Share a picture</string>
     <string name="sharing__picture__title">Picture card</string>
     <string name="sharing__picture__description">The picture with the story title, writer and a link to this spot.</string>
     <string name="sharing__picture__altLabel">Alt text for the image</string>

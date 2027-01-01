@@ -19,6 +19,7 @@ import { useProfileRank } from '@/features/forums/hooks/useWriterRank';
 import { useForumsTranslation } from '@/features/forums/registerForumsTranslations';
 import { useOnlineHandles } from '@/features/privacy/hooks/useOnlineStatus';
 import { TeacherBadgePill } from '@/features/teacher-badge/components/TeacherBadgePill';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { WriterProfile } from '../api/writerProfile';
 import { useFollow } from '../hooks/useFollow';
@@ -96,23 +97,27 @@ function Marks({ profile }: { profile: WriterProfile }) {
   );
 }
 
-/** "1,284 followers · 7 stories · 43 chapters", in bold. */
+/**
+ * "1,284 followers · 7 stories · 43 chapters", in bold. Readers see each from the first one on;
+ * the owner sees them exactly, zero included (S1-E20-02).
+ *
+ * @returns the line, or nothing while a reader has no number to see
+ */
 function NumbersLine({ profile }: { profile: WriterProfile }) {
   const { t, i18n } = usePeopleTranslation();
   const follow = useFollow({ kind: 'writer', handle: profile.handle });
   const numbers = new Intl.NumberFormat(i18n.language);
   const followers = follow.state?.followerCount ?? 0;
-  const parts = [
-    t('band.followers', { count: followers, shown: numbers.format(followers) }),
-    t('band.stories', {
-      count: profile.counts.stories,
-      shown: numbers.format(profile.counts.stories),
-    }),
-    t('band.chapters', {
-      count: profile.counts.chapters,
-      shown: numbers.format(profile.counts.chapters),
-    }),
+  const { stories, chapters } = profile.counts;
+  const counted = [
+    { count: followers, words: 'band.followers' as const },
+    { count: stories, words: 'band.stories' as const },
+    { count: chapters, words: 'band.chapters' as const },
   ];
+  const parts = counted
+    .filter(({ count }) => profile.isMe || hasSome(count))
+    .map(({ count, words }) => t(words, { count, shown: numbers.format(count) }));
+  if (parts.length === 0) return null;
   return <p className="m-0 type-label font-semibold text-on-card">{parts.join(' · ')}</p>;
 }
 

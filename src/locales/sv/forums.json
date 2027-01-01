@@ -1,9 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} tråd",
-  "eyebrow_few": "{{count, number}} trådar",
-  "eyebrow_other": "{{count, number}} trådar",
   "title": "Tillsammans",
-  "intro": "Fråga om skrivande, byt feedback och träffa skribenter. Gratis att läsa. För att skriva inlägg behövs ett konto.",
+  "intro": "Skrivforum för frågor, feedback och bokprat.",
   "loadFailed": "Det gick inte att ladda forumen. Försök igen.",
   "empty": "Det finns inga forum än.",
   "forumCount_one": "{{count}} forum",
@@ -243,7 +240,6 @@
   "unread": {
     "new": "Nya inlägg sedan förra besöket",
     "none": "Inga nya inlägg",
-    "markAll": "Markera allt som läst",
     "mark": "Markera som läst",
     "markLabel": "Markera som läst: {{name}}",
     "markFailed": "Det gick inte att markera som läst. Försök igen.",

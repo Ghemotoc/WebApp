@@ -127,9 +127,10 @@ export interface StoryPageData {
   edition: EditionFacts | null;
   /**
    * The stats row's totals: the public reads total (bundle 2, board B01; it was private under
-   * S1-E5-03), the story's own Likes (story_likes) and live comments.
+   * S1-E5-03), the story's own Likes (story_likes), live comments and how many readers have the
+   * story in their library (S1-E20-02).
    */
-  stats: { reads: number; likes: number; comments: number };
+  stats: { reads: number; likes: number; comments: number; libraries: number };
   /** The labels (S1-E3-06); a stored story always has a rating and an AI answer. */
   labels: {
     rating: StoryRating;
@@ -242,10 +243,15 @@ function lastChapterFactsFrom(
  * The stats row's totals, with 0 for any an older answer leaves out.
  *
  * @param stats - the answer's stats, if any
- * @returns reads, likes and comments
+ * @returns reads, likes, comments and libraries
  */
 function statsFrom(stats: StoryPageAnswer['stats']): StoryPageData['stats'] {
-  return { reads: stats?.reads ?? 0, likes: stats?.likes ?? 0, comments: stats?.comments ?? 0 };
+  return {
+    reads: stats?.reads ?? 0,
+    likes: stats?.likes ?? 0,
+    comments: stats?.comments ?? 0,
+    libraries: stats?.libraries ?? 0,
+  };
 }
 
 /**

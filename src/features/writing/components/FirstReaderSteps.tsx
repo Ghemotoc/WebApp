@@ -53,7 +53,7 @@ export function FirstReaderSteps() {
       className="flex min-w-0 flex-col gap-5"
     >
       <section className="flex flex-col gap-3 rounded-card border border-border bg-page p-6">
-        <p className="m-0 type-kicker">{t('yourWriting:firstStory.steps.kicker')}</p>
+        <h2 className="m-0 eyebrow">{t('yourWriting:firstStory.steps.kicker')}</h2>
         <ol className="m-0 flex list-none flex-col gap-3 p-0">
           {stepKeys.map((stepKey, index) => (
             <Step key={stepKey} number={index + 1} stepKey={stepKey} />

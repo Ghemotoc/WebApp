@@ -4,16 +4,18 @@
  * The HTML comes from somebody's file, so it is not safe yet: manuscriptSections.ts cleans it the way a
  * paste is cleaned. Pictures stay out, and deleted words, comments, headers and footers too.
  * Who calls it: manuscriptWorker.ts, which loads this file and the Word reader only for a Word
- * file. What it calls: unpackWordFile.ts, hiddenWordText.ts, drawnLines.ts and mammoth (pinned,
- * Quinn and Sam, 31 Dec 2026). Mammoth's messages can quote the text, so they are never kept or logged.
+ * file. What it calls: unpackWordFile.ts, hiddenWordText.ts, drawnLines.ts, borderLines.ts and mammoth
+ * (pinned, Quinn and Sam, 31 Dec 2026). Mammoth's messages can quote the text, so they are never kept or logged.
  */
 import mammoth from 'mammoth';
 
+import { withBorderLinesAsText } from './borderLines';
 import { withDrawnLinesAsText, withLineStyleAsText } from './drawnLines';
 import { withoutHiddenText } from './hiddenWordText';
 import { MAXIMUM_TEXT_BYTES } from './importLimits';
 import { ManuscriptProblem, type LeftOut } from './manuscriptFile';
 import { packWordParts, unpackWordFile } from './unpackWordFile';
+import type { ZipParts } from './zipParts';
 
 /** Lines of Word's own contents list and the styles of titles, which mammoth doesn't know. */
 const STYLES = [
@@ -57,19 +59,20 @@ function leftOutOf(mainText: string): LeftOut {
 /**
  * Reads the file.
  *
- * @param bytes - the file
+ * @param zip - the opened file
  * @returns its text as HTML, and what was left out
  * @throws ManuscriptProblem for a file that can't be read
  */
-export async function readWordFile(bytes: Uint8Array): Promise<{ html: string; leftOut: LeftOut }> {
+export async function readWordFile(zip: ZipParts): Promise<{ html: string; leftOut: LeftOut }> {
   // Step 1: the text parts, counted, without hidden words and with drawn lines as scene breaks.
-  const { mainName, parts } = await unpackWordFile(bytes);
+  const { mainName, parts } = await unpackWordFile(zip);
   const mainText = parts.get(mainName) ?? '';
   const styles = Array.from(parts).find(([name]) => name.startsWith('word/styles'))?.[1] ?? '';
   for (const [name, text] of parts) {
     if (name === mainName || NOTES.test(name)) parts.set(name, withoutHiddenText(text, styles));
   }
-  parts.set(mainName, withDrawnLinesAsText(parts.get(mainName) ?? ''));
+  const linesKept = withDrawnLinesAsText(parts.get(mainName) ?? '');
+  parts.set(mainName, withBorderLinesAsText(linesKept, styles));
   // Step 2: mammoth reads a new file with only those parts. It may open nothing outside it
   // (its externalFileAccess stays off), and every picture becomes nothing.
   const arrayBuffer = await packWordParts(parts);

@@ -82,7 +82,8 @@ test.describe('The ad network (S1-E12-04)', () => {
     const googleRequests = await openDiscover(page);
     const banner = page.locator('[data-ad="wide"]').first();
     await banner.scrollIntoViewIfNeeded();
-    await expect(banner.getByText('From us', { exact: true })).toBeVisible();
+    await expect(banner.getByRole('button', { name: 'Why this ad?' })).toBeVisible();
+    await expect(banner.getByText('Ad', { exact: true })).toHaveCount(0);
     expect(googleRequests).toEqual([]);
   });
 

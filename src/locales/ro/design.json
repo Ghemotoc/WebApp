@@ -40,6 +40,8 @@
     "secondary": "Salvează ciorna",
     "text": "Anulează",
     "destructive": "Șterge",
+    "small": "Mic, 36 px",
+    "smallMain": "Principal mic, 36 px",
     "large": "Mare, 48 px",
     "extraLarge": "Foarte mare, 52 px",
     "disabled": "Încă indisponibil"
@@ -80,7 +82,6 @@
     "valueChapters": "14"
   },
   "shelves": {
-    "eyebrow": "Pentru tine",
     "shortTitle": "Clasici românești",
     "longTitle": "În tendințe",
     "metaLine": "{{author}} · {{reads}} citiri",

@@ -246,7 +246,7 @@
     "removed": "Rimosso dal team di moderazione",
     "removedNote": "Qui i lettori vedono “[Rimosso dal team di moderazione]”. Togli il riquadro o lascialo.",
     "notLoaded": "Impossibile caricare questo riquadro. Riprova.",
-    "eyebrow": {
+    "source": {
       "music": "Musica · {{service}}",
       "video": "Video · {{service}}"
     },

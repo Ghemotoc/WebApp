@@ -4,5 +4,5 @@
   "moreStories_one": "{{count}} more story",
   "moreStories_few": "{{count}} more stories",
   "moreStories_other": "{{count}} more stories",
-  "noStories": "No stories yet. Be the first to write one."
+  "noStories": "The first story from this prompt shows here."
 }

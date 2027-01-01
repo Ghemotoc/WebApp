@@ -58,7 +58,6 @@
       "storyTag": "Una vez publicada, la historia lleva la etiqueta “{{name}}” y aparece con las demás de esta idea.",
       "storiesHeading": "Historias de esta idea",
       "storiesOfNamed": "Historias de la idea “{{name}}”",
-      "noStories": "Todavía no hay historias de esta idea.",
       "storiesFailed": "No se pudieron cargar las historias de esta idea. Inténtalo de nuevo."
     },
     "campaign": {
@@ -441,7 +440,9 @@
     "empty": "Nadie ha escrito todavía con esta idea. ¿Empiezas tú?",
     "helpHeading": "Ayuda para escribir",
     "pathLine": "Una lección breve y una pequeña tarea cada día",
-    "guidesLine": "Cómo planear, escribir y corregir"
+    "guidesLine": "Cómo planear, escribir y corregir",
+    "thisWeek": "La idea de esta semana",
+    "earlier": "Ideas anteriores"
   },
   "path": {
     "documentTitle": "Ruta de aprendizaje · {{productName}}",

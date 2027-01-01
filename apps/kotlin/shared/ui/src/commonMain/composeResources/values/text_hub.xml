@@ -63,7 +63,6 @@
     <string name="hub__hub__prompt__storiesHeading">Stories from this prompt</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Stories from the prompt “%1$s”</string>
-    <string name="hub__hub__prompt__noStories">No stories from this prompt yet.</string>
     <string name="hub__hub__prompt__storiesFailed">Couldn’t load the stories from this prompt. Try again.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -475,6 +474,8 @@
     <string name="hub__promptsPage__helpHeading">Help with writing</string>
     <string name="hub__promptsPage__pathLine">One short lesson and one small task a day</string>
     <string name="hub__promptsPage__guidesLine">How to plan, write and edit</string>
+    <string name="hub__promptsPage__thisWeek">The prompt of this week</string>
+    <string name="hub__promptsPage__earlier">Earlier prompts</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Learning path · %1$s</string>
     <string name="hub__path__backToHub">Back to the Writers’ hub</string>

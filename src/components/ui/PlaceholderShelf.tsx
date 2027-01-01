@@ -8,14 +8,13 @@
  * (holdsSpace), so the rows under it never move. The shapes are hidden from screen readers; one short "Loading…" line says it
  * instead, inside an aria-busy section. Never a whole-page spinner.
  * Who uses it: DiscoverShelf (Home and Discover rows) and LibraryShelves.
- * What it calls: useShowAfter, Eyebrow, ShelfToolbar and shelfRowStyles.
+ * What it calls: useShowAfter, ShelfToolbar and shelfRowStyles.
  */
 import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useShowAfter } from '@/lib/loading/useShowAfter';
 
-import { Eyebrow } from './Eyebrow';
 import { coversInViewClasses, rowGridClasses } from './shelfRowStyles';
 import { ShelfToolbar, type ShelfToolbarPlacement } from './ShelfToolbar';
 
@@ -26,7 +25,6 @@ const SHAPE_COUNT = 6;
 export interface PlaceholderShelfProps {
   /** The row's heading, shown as it will be, or left out when the caller draws its own. */
   title?: string;
-  eyebrow?: string;
   /** Anything the caller keeps above the row while it loads, such as the Library's tabs. */
   toolbar?: ReactNode;
   /**
@@ -48,7 +46,6 @@ export interface PlaceholderShelfProps {
  */
 export function PlaceholderShelf({
   title,
-  eyebrow,
   toolbar,
   toolbarPlacement = 'above',
   holdsSpace = false,
@@ -66,7 +63,6 @@ export function PlaceholderShelf({
     >
       {title !== undefined && (
         <div className="mb-4 min-w-0">
-          {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
           <h2 id={headingId} className="m-0 type-heading">
             {title}
           </h2>

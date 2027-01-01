@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Trascina qui un file",
-      "kinds": "Word (.docx), testo semplice (.txt) o Markdown (.md)",
+      "kinds": "Word (.docx), LibreOffice (.odt), testo RTF (.rtf), EPUB (.epub), pagina web (.html), testo semplice (.txt) o Markdown (.md)",
       "rights": "Importa solo quello che hai scritto o che hai il diritto di condividere.",
       "kept": "Non conserviamo il file. I capitoli vengono salvati come bozze e gli altri membri non possono vederli finché non li pubblichi."
     },
@@ -60,6 +60,8 @@
   "saving": {
     "progress": "Salvataggio del capitolo {{number}} di {{total}}",
     "stoppedNone": "Il salvataggio si è fermato. Non è ancora salvato niente. Tieni aperta questa pagina e riprova.",
+    "refused": "Non è stato possibile salvare “{{title}}”.",
+    "refusedHint": "Escludilo per salvare il resto.",
     "tryAgain": "Riprova",
     "openStory": "Apri la storia",
     "rowSaved": "Salvato",
@@ -67,8 +69,9 @@
   },
   "problems": {
     "kind": "Non possiamo leggere i file {{extension}}. Salvalo come .docx, .txt o .md e scegli il nuovo file.",
-    "unknown": "Non possiamo leggere questo file. Scegli un file .docx, .txt o .md.",
+    "unknown": "Non possiamo leggere questo file. Scegli un file .docx, .odt, .rtf, .epub, .html, .txt o .md.",
     "password": "Questo file ha una password. Salva una copia senza password e scegli la copia.",
+    "locked": "Questo libro è protetto dalla copia, quindi non possiamo aprirlo. Scegli un altro file.",
     "broken": "Non siamo riusciti a leggere questo file. Salvalo di nuovo come .docx e scegli il nuovo file.",
     "empty": "In questo file non c’è testo. Scegline un altro.",
     "tooBig": "Questo file supera i 50 MB. Salva una copia senza immagini e scegli la copia.",

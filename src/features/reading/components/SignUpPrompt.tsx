@@ -14,7 +14,6 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { brand } from '@/config/brand';
 
 import { useSharedLinkTranslation } from '../registerSharedLinkTranslations';
@@ -40,15 +39,17 @@ export function SignUpPrompt({ storySlug, chaptersAfter }: SignUpPromptProps) {
       className="relative flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-[0_8px_24px_rgba(72,28,95,0.08)] sm:p-8"
     >
       <div className="flex flex-col gap-3">
-        {chaptersAfter > 0 && (
-          <Eyebrow>{tSharedLink('teaser.moreChapters', { count: chaptersAfter })}</Eyebrow>
-        )}
         <h2
           id="teaser-prompt-title"
           className="m-0 font-heading type-heading font-bold text-ink-heading"
         >
           {tSharedLink('teaser.promptTitle')}
         </h2>
+        {chaptersAfter > 0 && (
+          <p className="m-0 type-meta">
+            {tSharedLink('teaser.moreChapters', { count: chaptersAfter })}
+          </p>
+        )}
         <p className="m-0 type-body leading-[1.6] text-ink-muted">
           {tSharedLink('teaser.promptBody', { productName: brand.productName })}
         </p>

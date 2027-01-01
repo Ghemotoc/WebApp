@@ -46,7 +46,6 @@
   },
   "update": {
     "regionLabel": "Règles mises à jour",
-    "eyebrow": "Lis les changements",
     "titleOne": "Nous avons mis à jour ce document : {{document}}",
     "titleMany": "Nous avons mis nos règles à jour",
     "change": "{{document}}, version {{version}} : {{summary}}",

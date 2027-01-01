@@ -128,7 +128,6 @@
     <string name="reading__storyPage__updatesLabel">Atualização</string>
     <string name="reading__storyPage__updatesLabel_poem">Atualização</string>
     <string name="reading__storyPage__lastUpdateLabel">Último capítulo</string>
-    <string name="reading__storyPage__wordsLabel">Palavras</string>
     <string name="reading__storyPage__readsLabel">Leituras</string>
     <string name="reading__storyPage__likesLabel">Curtidas</string>
     <string name="reading__storyPage__updatesOn__0">Aos domingos</string>
@@ -151,9 +150,6 @@
     <string name="reading__storyPage__rankedHeading">Posição</string>
     <!-- %1 = name -->
     <string name="reading__storyPage__classicTranslatedBy">Tradução de %1$s</string>
-    <string name="reading__storyPage__inLibraryLabel">Na biblioteca</string>
-    <!-- %1 = have, %2 = count -->
-    <string name="reading__storyPage__inLibraryValue">%1$s de %2$s</string>
     <string name="reading__storyPage__sourceLabel">Fonte</string>
     <string name="reading__storyPage__classicFact">Clássico</string>
     <string name="reading__storyPage__anthemFact">Hino nacional</string>
@@ -243,6 +239,13 @@
         <item quantity="many">%1$s de %2$s de partes</item>
         <item quantity="other">%1$s de %2$s partes</item>
     </plurals>
+    <!-- %1 = formatted -->
+    <plurals name="reading__storyPage__inLibraries">
+        <item quantity="one">Em %1$s biblioteca</item>
+        <item quantity="few">Em %1$s bibliotecas</item>
+        <item quantity="other">Em %1$s bibliotecas</item>
+        <item quantity="many">Em %1$s bibliotecas</item>
+    </plurals>
     <string name="reading__reader__next">Próximo capítulo</string>
     <!-- %1 = number, %2 = total -->
     <string name="reading__reader__kicker">Capítulo %1$s de %2$s</string>
@@ -331,7 +334,6 @@
     <!-- %1 = title -->
     <string name="reading__reader__nextChapterNamed">Próximo capítulo: %1$s</string>
     <string name="reading__reader__tools">Ferramentas de leitura</string>
-    <string name="reading__reader__about__title">Sobre esta história</string>
     <plurals name="reading__reader__about__chapters">
         <item quantity="one">capítulo</item>
         <item quantity="few">capítulos</item>
@@ -456,9 +458,9 @@
     <!-- %1 = title, %2 = service -->
     <string name="reading__embed__playerTitle">%1$s, em reprodução a partir do %2$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__music">Música · %1$s</string>
+    <string name="reading__embed__source__music">Música · %1$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__video">Vídeo · %1$s</string>
+    <string name="reading__embed__source__video">Vídeo · %1$s</string>
     <!-- %1 = service -->
     <string name="reading__embed__cookies">Reprodução a partir do %1$s. O %1$s pode usar cookies.</string>
     <!-- %1 = service -->

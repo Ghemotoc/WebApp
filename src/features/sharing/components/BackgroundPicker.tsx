@@ -81,9 +81,9 @@ export function BackgroundPicker({ chosen, onChoose, pictures }: BackgroundPicke
   const coloursId = useId();
   return (
     <div role="group" aria-labelledby={headingId} className="flex flex-col gap-3">
-      <p id={headingId} className="m-0 eyebrow">
+      <h3 id={headingId} className="m-0 eyebrow">
         {t('quote.background')}
-      </p>
+      </h3>
       <div className="flex flex-wrap items-center gap-3">
         <Chip
           isPressed={chosen.key === purpleBackground.key}

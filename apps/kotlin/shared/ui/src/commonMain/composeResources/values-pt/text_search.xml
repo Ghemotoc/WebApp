@@ -43,10 +43,8 @@
         <item quantity="many">%1$s de leituras</item>
         <item quantity="other">%1$s leituras</item>
     </plurals>
-    <string name="search__seeAll__writersEyebrow">Busca</string>
     <!-- %1 = term -->
     <string name="search__seeAll__writersTitle">Escritores para “%1$s”</string>
-    <string name="search__seeAll__tagsEyebrow">Busca</string>
     <!-- %1 = term -->
     <string name="search__seeAll__tagsTitle">Tags para “%1$s”</string>
     <string name="search__seeAll__backToSearch">Voltar à busca</string>

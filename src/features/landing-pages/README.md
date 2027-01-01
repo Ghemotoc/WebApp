@@ -75,7 +75,7 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   page, a story's lines with their comments and two lists side by side (S1-E11-95), a class, class
   points and a certificate to change (S1-E11-96), and a space to name and color (S1-E11-98).
 - `components/SideCardHero.tsx`, `components/showcase/WhoCanReadCard.tsx`,
-  `components/tools/IconCardsBlock.tsx`, `components/PhoneFold.tsx`, `hooks/useIsPhoneWidth.ts` and
+  `components/tools/IconCardsBlock.tsx`, `components/PhoneFold.tsx`, `src/components/ui/useIsPhoneWidth.ts` and
   `lib/iconCardLines.ts`: the page on where to post, with a card beside the title and cards with an
   icon that fold into rows on a phone (S1-E20-22). The card's three choices work, and the line
   below says who can read the story then (S1-E20-26).

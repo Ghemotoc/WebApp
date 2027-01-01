@@ -21,6 +21,8 @@ import { expect, test } from './support/test';
 
 const languages = ['en', 'ro', 'sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt'];
 const writerId = '00000000-0000-4000-8000-000000000001';
+/** teacher, whose like puts a number beside the heart (no number shows at zero, S1-E20-02). */
+const readerId = '00000000-0000-4000-8000-000000000007';
 const slug = 'narrow-phones-e2e';
 const authorName = 'Testa Ingusta';
 
@@ -35,7 +37,7 @@ function cleanUp() {
     delete from public.classic_authors where name = '${authorName}';`);
 }
 
-/** A classic of one short chapter, because a visitor reads a classic to its end. */
+/** A classic of one short chapter with one like, because a visitor reads a classic to its end. */
 function seedStory() {
   cleanUp();
   runSql(`insert into public.classic_authors (name, died_year) values ('${authorName}', 1890);
@@ -49,7 +51,9 @@ function seedStory() {
       word_count, status, published_title, published_body, published_word_count, first_published_at)
     select id, user_id, 'narrow01', 1, 'One', 'x', 2, 'published', 'One', 'Ring ring.', 2,
       first_published_at
-    from public.stories where slug = '${slug}';`);
+    from public.stories where slug = '${slug}';
+    insert into public.chapter_likes (user_id, chapter_id)
+    select '${readerId}', id from public.chapters where code = 'narrow01';`);
 }
 
 /** The space between each two words of the bottom bar and at its two ends, and the tops of the header's two buttons. */

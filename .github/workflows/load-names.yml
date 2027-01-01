@@ -1,7 +1,7 @@
-# Load the names for characters into the database, at the press of a button (S1-E3-28).
+# Load the names for characters into the database, at the press of a button (S1-E3-28, last names S1-E3-34).
 #
-# What it is for: the page "Character names" shows more than 90,000 names. They are in
-# content/names/, too many for a migration, so this workflow copies them in with psql.
+# What it is for: the pages with names for characters show more than 90,000 first names and
+# 170,000 last names. They are in content/names/, too many for a migration, so this workflow copies them in with psql.
 # Who starts it: a person, from Actions > "Load names" > Run workflow (it never runs on its own).
 # When: between two loads of classics and outside a release (TECHNOLOGY, 31 Dec 2026).
 # What it needs: the secret CLASSICS_DATABASE_URL, the same one "Load classics" uses. This file

@@ -172,10 +172,10 @@ test.describe('the wide reader (boards B02, B03 and B18)', () => {
     await page.keyboard.press('Escape');
     await expect(sideColumn(page)).toHaveCount(0);
     await expect(contentsButton(page)).toBeFocused();
-    // Step 5: About this story is at the end of the chapter (WIDE-4).
+    // Step 5: the box about the story, named by its title, is at the end of the chapter (WIDE-4).
     const endAbout = page.getByTestId('chapter-end-about');
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(endAbout.getByRole('heading', { name: 'About this story' })).toBeVisible();
+    await expect(endAbout.getByRole('heading', { name: 'Sala de lectură' })).toBeVisible();
     await page.context().close();
   });
 

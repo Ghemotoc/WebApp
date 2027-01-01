@@ -4,14 +4,11 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Læs · %1$s</string>
     <string name="discovery__discover__loadFailed">Kunne ikke hente fortællingerne. Prøv igen.</string>
-    <string name="discovery__discover__empty">Ingen fortællinger endnu. Skriv den første.</string>
     <string name="discovery__discover__writeLink">Begynd at skrive</string>
     <string name="discovery__discover__howRanking">Sådan sorterer vi</string>
-    <!-- %1 = date -->
-    <string name="discovery__discover__eyebrow">Læs · %1$s</string>
-    <string name="discovery__discover__heading">Fortællinger, digte, skuespil og essays.</string>
+    <string name="discovery__discover__heading">Fortællinger, digte, skuespil og essays</string>
     <!-- %1 = productName -->
-    <string name="discovery__discover__introNoClassics">Nye kapitler fra skribenter på %1$s, efter genre og emneord.</string>
+    <string name="discovery__discover__introNoClassics">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s, efter genre og emneord.</string>
     <string name="discovery__discover__everyShelf">Det var alle hylderne</string>
     <string name="discovery__discover__everyShelfMore">Der er mere i</string>
     <string name="discovery__discover__everyShelfLink">Søg og på hver genres side.</string>
@@ -19,9 +16,9 @@
     <string name="discovery__discover__title">Læs</string>
     <!-- %1 = productName, %2 = formatted -->
     <plurals name="discovery__discover__introClassics">
-        <item quantity="one">Nye kapitler fra skribenter på %1$s og %2$s gratis klassiker, efter genre og emneord.</item>
-        <item quantity="few">Nye kapitler fra skribenter på %1$s og %2$s gratis klassikere, efter genre og emneord.</item>
-        <item quantity="other">Nye kapitler fra skribenter på %1$s og %2$s gratis klassikere, efter genre og emneord.</item>
+        <item quantity="one">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s og %2$s klassiker, efter genre og emneord.</item>
+        <item quantity="few">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s og %2$s klassikere, efter genre og emneord.</item>
+        <item quantity="other">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s og %2$s klassikere, efter genre og emneord.</item>
     </plurals>
     <string name="discovery__lists__following">Nyt fra skribenter, du følger</string>
     <string name="discovery__lists__followingEyebrow">Følger</string>
@@ -33,29 +30,23 @@
     <string name="discovery__lists__newEyebrow">Nyt</string>
     <string name="discovery__lists__completed">Afsluttede</string>
     <string name="discovery__lists__completedEyebrow">Læs til ende</string>
-    <string name="discovery__lists__categoryEyebrow">Kategori</string>
     <!-- %1 = tag -->
     <string name="discovery__lists__tag">#%1$s</string>
-    <string name="discovery__lists__tagEyebrow">Emneord</string>
     <!-- %1 = name -->
     <string name="discovery__lists__writer">Fortællinger af %1$s</string>
-    <string name="discovery__lists__writerEyebrow">Skribent</string>
     <string name="discovery__lists__popular">Populært</string>
     <string name="discovery__lists__popularEyebrow">Mest læst og flest likes</string>
     <string name="discovery__lists__rising">Nye og på vej frem</string>
     <string name="discovery__lists__risingEyebrow">Nye skribenter</string>
-    <string name="discovery__lists__searchEyebrow">Søgning</string>
     <!-- %1 = term -->
     <string name="discovery__lists__search">Fortællinger til »%1$s«</string>
     <string name="discovery__lists__classics">Klassikere fri af ophavsret</string>
     <string name="discovery__lists__classicsEyebrow">Gratis at læse, for altid</string>
-    <string name="discovery__lists__libraryEyebrow">Bibliotek</string>
     <string name="discovery__lists__libraryShelves__reading">Læser nu</string>
     <string name="discovery__lists__libraryShelves__saved">Gemt til senere</string>
     <string name="discovery__lists__libraryShelves__finished">Læst færdig</string>
     <!-- %1 = name -->
     <string name="discovery__lists__readerLibrary">%1$s</string>
-    <string name="discovery__lists__readerLibraryEyebrow">Bibliotek</string>
     <string name="discovery__lists__shared">Mest delt denne uge</string>
     <string name="discovery__lists__sharedEyebrow">Sendt videre af læserne</string>
     <string name="discovery__lists__followingLead">Nyt fra skribenter, du følger, det nyeste først.</string>
@@ -271,8 +262,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Populært i</string>
     <string name="discovery__popularIn__everywhere">Alle lande</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s har for få fortællinger på listen endnu. Viser den samlede rækkefølge.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">Mere af %1$s</string>
     <string name="discovery__suggestions__likeThis">Fortællinger, der ligner</string>
@@ -289,9 +278,9 @@
     <!-- %1 = productName -->
     <string name="discovery__classicsPage__documentTitle">Klassikere · %1$s</string>
     <string name="discovery__classicsPage__kicker">Klassikere</string>
-    <string name="discovery__classicsPage__titleNoCount">Gratis og komplette bøger</string>
-    <string name="discovery__classicsPage__lead">Gratis at læse fra ende til anden, med kilde og licens angivet ved hver klassiker.</string>
-    <string name="discovery__classicsPage__howLink">Sådan bliver klassikerne valgt</string>
+    <string name="discovery__classicsPage__title">Gratis klassikere at læse online</string>
+    <string name="discovery__classicsPage__leadNoCount">Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</string>
+    <string name="discovery__classicsPage__howLink">Sådan vælger og tjekker vi klassikerne</string>
     <string name="discovery__classicsPage__passageLabel">En passage fra klassikerne</string>
     <string name="discovery__classicsPage__readFromHere">Læs videre herfra</string>
     <!-- %1 = title -->
@@ -320,10 +309,10 @@
     <string name="discovery__classicsPage__endSearch">Søg</string>
     <string name="discovery__classicsPage__endRest">og på hver genres side.</string>
     <!-- %1 = formatted -->
-    <plurals name="discovery__classicsPage__title">
-        <item quantity="one">%1$s bog, gratis og komplet</item>
-        <item quantity="few">%1$s bøger, gratis og komplette</item>
-        <item quantity="other">%1$s bøger, gratis og komplette</item>
+    <plurals name="discovery__classicsPage__lead">
+        <item quantity="one">%1$s klassiker. Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</item>
+        <item quantity="few">%1$s klassikere. Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</item>
+        <item quantity="other">%1$s klassikere. Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</item>
     </plurals>
     <string name="discovery__cookbooks__doorsLabel">Genrer for kogebøger</string>
     <string name="discovery__cookbooks__chipsLabel">Vis kun</string>

@@ -4,6 +4,7 @@
  *
  * "Show new names" swaps the ten in place. A phone shows three of them. On a language's own page
  * the heading is the page's title, so this box only has a name for screen readers.
+ * The bar over them also leads from first names to last names and back (S1-E3-34).
  * "Search by meaning" puts the names it finds in their place, until "Clear search" (S1-E3-35).
  * Who shows it: NamesPage. What it calls: useRandomNames → random_character_names(), and
  * useNamesSearch → search_character_names().
@@ -15,12 +16,14 @@ import { cn } from '@/lib/utils';
 
 import type { NameCardData, NamesPageData } from '../api/characterNames';
 import { useRandomNames } from '../hooks/useCharacterNames';
+import { useKindWords } from '../hooks/useKindWords';
 import { spokenLanguageOf, useLanguagesLine } from '../hooks/useNameOrigin';
 import { useNamesSearch, type NamesSearch } from '../hooks/useNamesSearch';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
+import { KindSwitch } from './KindSwitch';
 import { LanguageMenu } from './LanguageMenu';
-import { LoadFailedLine } from './LoadFailedLine';
+import { LoadFailedLine } from '@/components/ui/LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
 import { NamesSearchForm } from './NamesSearchForm';
 import { UseNameLink } from './UseNameLink';
@@ -156,8 +159,9 @@ function FoundNames(props: {
  */
 function useBoxWords(page: NamesPageData, found: NamesSearch['found']) {
   const { t } = useNamesTranslation();
+  const { listTitle } = useKindWords();
   if (found === null) {
-    const heading = t(page.has_meanings ? 'list.title' : 'list.titlePlain');
+    const heading = listTitle(page.has_meanings);
     return { heading, isShown: page.language === null, line: null };
   }
   const { word, isSpelling, names } = found;
@@ -166,6 +170,25 @@ function useBoxWords(page: NamesPageData, found: NamesSearch['found']) {
   }
   const line = t(isSpelling ? 'search.similar' : 'search.simpler');
   return { heading: t('search.none', { word }), isShown: true, line };
+}
+
+/**
+ * The bar over the names: first or last, the language, and the search where names have meanings.
+ *
+ * @param props.page - the page
+ * @param props.search - the search of the page
+ * @returns the bar
+ */
+function NamesBar({ page, search }: { page: NamesPageData; search: NamesSearch }) {
+  return (
+    <div className="flex gap-2 rounded-card bg-surface-inner p-2 max-xl:flex-col sm:p-3">
+      {page.has_last_names && (
+        <KindSwitch languageSlug={page.language?.slug ?? null} hasOtherKind={page.has_other_kind} />
+      )}
+      <LanguageMenu languages={page.languages} language={page.language} />
+      {page.has_meanings && <NamesSearchForm search={search} />}
+    </div>
+  );
 }
 
 /** What the box needs. */
@@ -195,10 +218,7 @@ export function TenNames({ page, children }: TenNamesProps) {
       >
         {words.heading}
       </h2>
-      <div className="flex gap-2 rounded-card bg-surface-inner p-2 max-xl:flex-col sm:p-3">
-        <LanguageMenu languages={page.languages} language={page.language} />
-        {page.has_meanings && <NamesSearchForm search={search} />}
-      </div>
+      <NamesBar page={page} search={search} />
       <div aria-live="polite">
         {words.line !== null && <p className="m-0 mt-4 type-body text-on-card">{words.line}</p>}
         {search.hasFailed && <LoadFailedLine />}

@@ -1,0 +1,356 @@
+{
+  "google": {
+    "main": "Schreibimpulse und Ideen für Geschichten, jede Woche neu",
+    "story": {
+      "title": "Schreibimpulse für Kurzgeschichten, von Fantasy bis erster Satz",
+      "description": "Schreibimpulse für Fantasy, Liebe, Krimi, Horror und mehr. Such dir ein Thema aus, lies die Impulse und schreib los. Lesen geht ohne Anmeldung."
+    },
+    "poem": {
+      "title": "Ideen für Gedichte, von Liebe bis Natur",
+      "description": "Ideen für Gedichte über Liebe, Natur, Familie, Zuhause und mehr. Such dir ein Thema aus, lies die Ideen und beginne ein Gedicht. Lesen geht ohne Anmeldung."
+    },
+    "play": {
+      "title": "Szenenideen für Theaterstücke, Monologe und Dialoge",
+      "description": "Szenenideen für zwei Personen, Monologe, kurze Stücke und lustige Szenen. Such dir ein Thema aus und beginne ein Stück. Lesen geht ohne Anmeldung."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} zum Ausprobieren",
+      "story": "{{heading}}, kostenlos. Hier sind {{count}}: Such dir etwas aus und beginne deine Geschichte. Lies ohne Anmeldung und ändere, was du willst.",
+      "poem": "{{heading}}, kostenlos. Hier sind {{count}}: Such dir etwas aus und beginne dein Gedicht. Lies ohne Anmeldung und ändere, was du willst.",
+      "play": "{{heading}}, kostenlos. Hier sind {{count}}: Such dir etwas aus und beginne dein Stück. Lies ohne Anmeldung und ändere, was du willst."
+    }
+  },
+  "main": {
+    "title": "Schreibimpulse für Geschichten, Gedichte und Theaterstücke",
+    "intro": "Jeden Montag kommt ein neuer dazu, und unten warten noch viele, falls dir das zu lange dauert."
+  },
+  "card": {
+    "label": "Schreib darüber",
+    "announced": "Neuer Schreibimpuls: {{name}}"
+  },
+  "start": {
+    "story": "Geschichte beginnen",
+    "poem": "Gedicht beginnen",
+    "play": "Theaterstück beginnen"
+  },
+  "surprise": "Überrasch mich",
+  "week": {
+    "title": "Der Impuls der Woche",
+    "write": "Zu diesem Impuls schreiben",
+    "earlier": "Frühere Impulse",
+    "stories": "Geschichten zum Impuls der Woche",
+    "empty": "Noch hat niemand eine veröffentlicht, deine wäre also die erste."
+  },
+  "find": {
+    "title": "Finde einen Schreibimpuls",
+    "question": "Was schreibst du?",
+    "story": "Geschichten und Romane",
+    "poem": "Gedichte",
+    "play": "Theaterstücke und Drehbücher",
+    "help": "Hilf mir beim Aussuchen"
+  },
+  "helper": {
+    "mood": "Worauf hast du Lust?",
+    "story": "Eine Geschichte",
+    "poem": "Ein Gedicht",
+    "play": "Ein Theaterstück",
+    "kindStory": "Was für eine Geschichte?",
+    "kindPoem": "Was für ein Gedicht?",
+    "kindPlay": "Was für ein Stück?",
+    "anyKind": "Ganz egal",
+    "step": "{{n}} von {{m}}",
+    "back": "Zurück",
+    "again": "Neu anfangen"
+  },
+  "band": {
+    "story": "Schreibimpulse für Kurzgeschichten",
+    "poem": "Ideen für Gedichte",
+    "poemsLine": "Schreibimpulse für Gedichte",
+    "play": "Szenenideen für Theaterstücke",
+    "more": "Mehr ansehen",
+    "fromPrompt": "aus {{title}}"
+  },
+  "read": {
+    "story_one": "{{count}} Geschichte lesen",
+    "story_other": "{{count}} Geschichten lesen",
+    "poem_one": "{{count}} Gedicht lesen",
+    "poem_other": "{{count}} Gedichte lesen",
+    "play_one": "{{count}} Stück lesen",
+    "play_other": "{{count}} Stücke lesen",
+    "mixed": "Lies, was andere geschrieben haben"
+  },
+  "more": {
+    "title": "Noch mehr zum Ausprobieren",
+    "idea": {
+      "title": "Eine Idee für eine Geschichte finden",
+      "body": "Ein Ratgeber für Tage, an denen einfach nichts kommt.",
+      "link": "Ratgeber lesen"
+    },
+    "write": {
+      "title": "Schreiben",
+      "body": "Gedichte und Theaterstücke haben ihr eigenes Layout. So sehen sie aus, wie du sie geschrieben hast.",
+      "link": "Mehr zum Schreiben"
+    },
+    "where": {
+      "title": "Wo du deine Texte veröffentlichen kannst",
+      "body": "Prüfe vier Dinge, bevor du irgendwo veröffentlichst.",
+      "link": "Die vier Dinge ansehen"
+    }
+  },
+  "questions": {
+    "title": "Fragen",
+    "how": {
+      "question": "Wie benutze ich einen Schreibimpuls?",
+      "answer": "Such dir einen aus, beginne eine Geschichte und sieh, wohin sie führt. Es gibt keine Frist, und du kannst daran ändern, was du willst."
+    },
+    "owner": {
+      "question": "Wem gehört die Geschichte?",
+      "answer": "Dir, und du kannst sie auch überall sonst veröffentlichen."
+    },
+    "free": {
+      "question": "Sind die Schreibimpulse kostenlos?",
+      "answer": "Ja, und das Veröffentlichen auch."
+    },
+    "ai": {
+      "question": "Wird mit meinen Texten KI trainiert?",
+      "answer": "Nein, wir nutzen deine Geschichten nie, um KI zu trainieren. Auch im Editor gibt es keine KI, die für dich schreibt, denn wir möchten sehen, was deine eigene Fantasie sich ausdenkt. Aber wir wissen, dass KI ein Werkzeug ist und Menschen auf ganz unterschiedliche Weise hilft. Wenn sie dir also bei einer Geschichte geholfen hat, sag es beim Veröffentlichen, dann steht es in der Kennzeichnung und alle sehen es beim Lesen."
+    }
+  },
+  "closing": {
+    "title": "Such dir einen aus und fang an",
+    "body": "Die erste Zeile ist die schwerste. Schreib also irgendeine und ändere sie morgen."
+  },
+  "topic": {
+    "back": "Schreibimpulse",
+    "line": "Schwer zu entscheiden? Augen zu und mit dem Finger drauf.",
+    "topics": "Themen",
+    "showMore": "Mehr zeigen",
+    "shown": "{{shown}} von {{total}}"
+  },
+  "one": {
+    "written": "Zu diesem Impuls geschrieben",
+    "empty": "Hierzu hat noch niemand geschrieben. Machst du den Anfang?",
+    "moreLike": "Ähnliche Impulse",
+    "googleTitle": "{{title}}: ein Schreibimpuls und seine Geschichten"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Fantasy-Schreibimpulse"
+      },
+      "romance": {
+        "label": "Liebe",
+        "heading": "Schreibimpulse für Liebesgeschichten"
+      },
+      "dialogue": {
+        "label": "Dialog",
+        "heading": "Schreibimpulse für Dialoge"
+      },
+      "comedy": {
+        "label": "Lustiges",
+        "heading": "Lustige Schreibimpulse"
+      },
+      "mystery": {
+        "label": "Rätsel und Krimi",
+        "heading": "Schreibimpulse für Krimis"
+      },
+      "horror": {
+        "label": "Horror",
+        "heading": "Horror-Schreibimpulse"
+      },
+      "sci-fi": {
+        "label": "Science-Fiction",
+        "heading": "Science-Fiction-Schreibimpulse"
+      },
+      "characters": {
+        "label": "Figuren",
+        "heading": "Schreibimpulse für Figuren"
+      },
+      "first-lines": {
+        "label": "Erste Sätze",
+        "heading": "Erste Sätze zum Weiterschreiben"
+      },
+      "your-novel": {
+        "label": "Dein Roman",
+        "heading": "Schreibimpulse für einen Roman"
+      },
+      "adventure": {
+        "label": "Abenteuer",
+        "heading": "Abenteuer-Schreibimpulse"
+      },
+      "fairy-tales": {
+        "label": "Märchen",
+        "heading": "Schreibimpulse für Märchen"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Schreibimpulse über Familie"
+      },
+      "friends": {
+        "label": "Freundschaft",
+        "heading": "Schreibimpulse über Freundschaft"
+      },
+      "school": {
+        "label": "Schule",
+        "heading": "Schreibimpulse über die Schule"
+      },
+      "history": {
+        "label": "Früher",
+        "heading": "Schreibimpulse für historische Geschichten"
+      },
+      "animals": {
+        "label": "Tiere",
+        "heading": "Schreibimpulse über Tiere"
+      },
+      "twists": {
+        "label": "Wendungen",
+        "heading": "Ideen für Geschichten mit einer Wendung"
+      },
+      "everyday-life": {
+        "label": "Alltag",
+        "heading": "Schreibimpulse über den Alltag"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Liebe",
+        "heading": "Ideen für Liebesgedichte"
+      },
+      "sad": {
+        "label": "Traurig",
+        "heading": "Ideen für traurige Gedichte"
+      },
+      "nature": {
+        "label": "Natur",
+        "heading": "Ideen für Naturgedichte"
+      },
+      "friendship": {
+        "label": "Freundschaft",
+        "heading": "Ideen für Gedichte über Freundschaft"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Ideen für Gedichte über Familie"
+      },
+      "short-poems": {
+        "label": "Kurze Gedichte",
+        "heading": "Ideen für kurze Gedichte"
+      },
+      "feelings": {
+        "label": "Gefühle",
+        "heading": "Ideen für Gedichte über Gefühle"
+      },
+      "missing-you": {
+        "label": "Vermissen",
+        "heading": "Ideen für Gedichte über das Vermissen"
+      },
+      "for-somebody": {
+        "label": "Für jemanden",
+        "heading": "Ideen für ein Gedicht für jemanden"
+      },
+      "animals": {
+        "label": "Tiere",
+        "heading": "Ideen für Gedichte über Tiere"
+      },
+      "childhood": {
+        "label": "Kindheit",
+        "heading": "Ideen für Gedichte über die Kindheit"
+      },
+      "home": {
+        "label": "Zuhause",
+        "heading": "Ideen für Gedichte über das Zuhause"
+      },
+      "food": {
+        "label": "Essen",
+        "heading": "Ideen für Gedichte über Essen"
+      },
+      "city": {
+        "label": "Stadt",
+        "heading": "Ideen für Gedichte über die Stadt"
+      },
+      "night": {
+        "label": "Nacht",
+        "heading": "Ideen für Gedichte über die Nacht"
+      },
+      "time": {
+        "label": "Zeit",
+        "heading": "Ideen für Gedichte über die Zeit"
+      },
+      "small-things": {
+        "label": "Kleine Dinge",
+        "heading": "Ideen für Gedichte über kleine Dinge"
+      },
+      "people": {
+        "label": "Menschen",
+        "heading": "Ideen für Gedichte über Menschen"
+      },
+      "work": {
+        "label": "Arbeit",
+        "heading": "Ideen für Gedichte über die Arbeit"
+      },
+      "the-world": {
+        "label": "Die Welt",
+        "heading": "Ideen für Gedichte über die Welt"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "Zwei Personen",
+        "heading": "Szenenideen für zwei Personen"
+      },
+      "monologue": {
+        "label": "Monolog",
+        "heading": "Ideen für Monologe"
+      },
+      "short-plays": {
+        "label": "Kurze Stücke",
+        "heading": "Ideen für kurze Theaterstücke"
+      },
+      "comedy": {
+        "label": "Komödie",
+        "heading": "Ideen für lustige Szenen"
+      },
+      "love": {
+        "label": "Liebe",
+        "heading": "Ideen für romantische Szenen"
+      },
+      "mystery": {
+        "label": "Rätsel und Krimi",
+        "heading": "Ideen für rätselhafte Szenen"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Szenenideen über Familie"
+      },
+      "friends": {
+        "label": "Freundschaft",
+        "heading": "Szenenideen über Freundschaft"
+      },
+      "school": {
+        "label": "Schule",
+        "heading": "Szenenideen über die Schule"
+      },
+      "work": {
+        "label": "Arbeit",
+        "heading": "Szenenideen über die Arbeit"
+      },
+      "strangers": {
+        "label": "Fremde",
+        "heading": "Szenenideen mit Fremden"
+      },
+      "one-room": {
+        "label": "Ein Raum",
+        "heading": "Szenenideen in einem einzigen Raum"
+      },
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Szenenideen für Fantasy"
+      },
+      "history": {
+        "label": "Früher",
+        "heading": "Ideen für historische Szenen"
+      }
+    }
+  }
+}

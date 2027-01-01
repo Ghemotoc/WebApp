@@ -234,7 +234,6 @@
         <item quantity="few">Du har nådd grensen for denne timen. Prøv igjen om %1$s minutter.</item>
         <item quantity="other">Du har nådd grensen for denne timen. Prøv igjen om %1$s minutter.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Innstillinger for rommet</string>
     <string name="spaces__moderators__title">Moderatorer</string>
     <string name="spaces__moderators__intro">Moderatorer er med på å drive rommet. Du velger hva hver av dem kan gjøre. Bare du kan legge dem til eller fjerne dem, og moderatorene våre kan fortsatt gripe inn overalt.</string>
     <string name="spaces__moderators__none">Ingen moderatorer ennå.</string>
@@ -473,7 +472,6 @@
     <string name="spaces__bannerPicture__remove">Bruk fargen i stedet</string>
     <string name="spaces__bannerPicture__removeFailed">Kunne ikke fjerne bildet. Prøv igjen.</string>
     <string name="spaces__bannerPicture__removedNotice">Rommet bruker fargen sin igjen.</string>
-    <string name="spaces__classInvite__eyebrow">Invitasjon til klassen</string>
     <string name="spaces__classInvite__title">Inviter klassen</string>
     <string name="spaces__classInvite__intro">Elevene blir med ved hjelp av en kode. Alle som har den, kan bli med, så del den bare med klassen.</string>
     <string name="spaces__classInvite__resetNote">En ny kode stopper den gamle med en gang.</string>
@@ -558,7 +556,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Lag et klasserom</string>
     <string name="spaces__joinClass__teacherBoxWrite">Skriv til oss</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Åpne et privat rom for klassen.</string>
-    <string name="spaces__classLock__eyebrow">Slutten av skoleåret</string>
     <string name="spaces__classLock__title">Når klassen låses</string>
     <string name="spaces__classLock__intro">Rommet låses når skoleåret er slutt: Da kan ingen skrive flere innlegg. Medlemmene kan fortsatt lese det så lenge de har en konto.</string>
     <!-- %1 = date -->
@@ -640,7 +637,6 @@
     <string name="spaces__storyClass__failures__missing">Fant ikke fortellingen på denne kontoen.</string>
     <string name="spaces__storyClass__failures__not_yours">Du kan bare dele med en klasse du er med i, og som ikke er låst.</string>
     <string name="spaces__storyClass__failures__unreachable">Fikk ikke kontakt med serveren. Prøv igjen.</string>
-    <string name="spaces__classArchive__eyebrow">Avslutt klassen</string>
     <string name="spaces__classArchive__title">Arkiver klassen</string>
     <string name="spaces__classArchive__intro">Arkiver klassen når den er slutt. Den låses for godt: ingen innlegg, reaksjoner, nye medlemmer eller invitasjoner, og den kan ikke låses opp. Medlemmene kan fortsatt lese den så lenge de har en konto, og elevene beholder fortellingene og utkastene sine.</string>
     <string name="spaces__classArchive__archive">Arkiver klassen</string>
@@ -684,7 +680,6 @@
         <item quantity="few">Ikke ennå (%1$s)</item>
         <item quantity="other">Ikke ennå (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">For nye medlemmer</string>
     <string name="spaces__welcome__title">Velkomsthilsen</string>
     <string name="spaces__welcome__intro">Nye medlemmer ser denne én gang, øverst, til de trykker på «Skjønner». La feltet stå tomt hvis du ikke vil ha noen.</string>
     <string name="spaces__welcome__label">Velkomsthilsen</string>
@@ -708,7 +703,6 @@
         <item quantity="few">%1$s av %2$s tegn. Si hvorfor du har lyst til å bli med.</item>
         <item quantity="other">%1$s av %2$s tegn. Si hvorfor du har lyst til å bli med.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Eier</string>
     <string name="spaces__handover__title">La noen overta dette rommet</string>
     <string name="spaces__handover__intro">Tilby rommet til en moderator. Når tilbudet er godtatt, eier den personen rommet, og du er fortsatt moderator med alle tillatelser.</string>
     <string name="spaces__handover__label">Moderatoren som skal få tilbudet</string>

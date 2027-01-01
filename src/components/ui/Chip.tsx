@@ -6,13 +6,14 @@
  * rectangle 36 px tall with a 44 px touch target, the white field fill (button-glass) with the
  * 3:1 control edge, Inter 600 13/18; selected, it turns Revolver with white words (violet #7F319A
  * at night) and shows a tick, with aria-pressed, never colour alone. A visible focus ring for the
- * keyboard.
+ * keyboard. The words are ink by day and white at night, as on the quiet button (S1-E18-57).
  * Who uses it: filters on Discover and Search, tabs in the admin site.
  */
 import type { ReactNode } from 'react';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
-import { cn } from '@/lib/utils';
+
+import { chipClassName } from './chipStyles';
 
 /** What a Chip needs. */
 export interface ChipProps {
@@ -48,14 +49,7 @@ export function Chip({
       aria-label={accessibleName}
       disabled={isDisabled}
       onClick={() => onPressedChange(!isPressed)}
-      className={cn(
-        // max-w-full with the truncating span below: a chip whose text a member typed as one very
-        // long word (a detail's name) shortens with an ellipsis and never pushes the page
-        // sideways (rule 21; GAPS-1 break test). Its full text stays the accessible name.
-        "relative inline-flex h-9 max-w-full items-center justify-center gap-2 rounded-field border px-4 font-body type-meta leading-none font-semibold whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']",
-        isDisabled && 'cursor-not-allowed opacity-60',
-        isPressed ? 'border-chip-on bg-chip-on text-chip-on-text' : 'button-glass',
-      )}
+      className={chipClassName(isPressed, isDisabled ? 'cursor-not-allowed opacity-60' : undefined)}
     >
       {isPressed && <CheckIcon />}
       <span className="min-w-0 truncate py-1">{children}</span>

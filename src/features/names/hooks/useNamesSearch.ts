@@ -14,6 +14,8 @@ import { requireClient } from '@/features/account/hooks/useMyNames';
 
 import { fetchNamesByMeaning } from '../api/characterNames';
 
+import { useNamesKind } from './useNamesKind';
+
 /** How many names show at first, and how many more each press of "More names" adds. */
 const firstNames = 10;
 const moreNames = 20;
@@ -30,6 +32,7 @@ export const namesSearchFieldId = 'names-search';
  */
 export function useNamesSearch(languageSlug: string | null) {
   const { i18n } = useTranslation();
+  const kind = useNamesKind();
   const [typed, setTyped] = useState('');
   const [shownCount, setShownCount] = useState(firstNames);
   const answer = useMutation({
@@ -37,6 +40,7 @@ export function useNamesSearch(languageSlug: string | null) {
     gcTime: 0,
     mutationFn: async (word: string) => {
       const found = await fetchNamesByMeaning(await requireClient(), {
+        kind,
         language: i18n.language,
         word,
         languageSlug,

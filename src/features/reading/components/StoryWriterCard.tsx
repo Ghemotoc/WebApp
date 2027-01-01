@@ -22,6 +22,7 @@ import { useProfileRank } from '@/features/forums/hooks/useWriterRank';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { useFollow } from '@/features/people/hooks/useFollow';
 import { useWriterProfile } from '@/features/people/hooks/useWriterProfile';
+import { hasSome } from '@/lib/publicCounts';
 
 import type { StoryPageData } from '../api/storyPage';
 import { writesLine } from '../lib/writerCategories';
@@ -30,7 +31,8 @@ import { writesLine } from '../lib/writerCategories';
 type StoryWriter = StoryPageData['writer'];
 
 /**
- * "1,284 followers · 19.5k reads": the public totals, each once its answer is in.
+ * "1,284 followers · 19.5k reads": the public totals, each once its answer is in
+ * and from the first one on (S1-E20-02).
  *
  * @returns the line
  */
@@ -41,12 +43,12 @@ function WriterTotals({ handle, reads }: { handle: string; reads: number | null 
   const whole = new Intl.NumberFormat(i18n.language);
   const facts: MetaFact[] = [];
   const followers = follow.state?.followerCount ?? null;
-  if (followers !== null) {
+  if (hasSome(followers)) {
     facts.push({
       text: t('storyPage.writerFollowers', { count: followers, value: whole.format(followers) }),
     });
   }
-  if (reads !== null) {
+  if (hasSome(reads)) {
     facts.push({
       text: t('storyPage.writerReads', { count: reads, value: compact.format(reads) }),
     });

@@ -9,6 +9,8 @@
  * - a save that stops in the middle says what is saved, and the second press saves the rest with no
  *   chapter twice, also when a chapter was saved but its answer got lost;
  * - a file that doesn't work gets a plain message and the focus goes back to the button;
+ * - a chapter that the database doesn't accept is named, and leaving it out saves the others;
+ * - an .odt, .rtf, .epub and .html file are read, and a locked EPUB says so;
  * - a file dropped on the page is read, and one dropped while reviewing changes nothing;
  * - "Create and import a file" makes the story without a first chapter and opens the import;
  * - a visitor is asked to log in, and a story of somebody else can't be found;
@@ -92,6 +94,60 @@ const fourChapters = () =>
     wordParagraph('Note', 'Heading1'),
     wordParagraph('De verificat anul.'),
   ]);
+
+/** A small EPUB book with two chapters; other parts can lock it. */
+async function epubFile(otherParts: Record<string, string> = {}) {
+  const zip = new JSZip();
+  const page = (title: string, words: string) =>
+    `<html><body><h1>${title}</h1><p>${words}</p></body></html>`;
+  const parts = {
+    mimetype: 'application/epub+zip',
+    'META-INF/container.xml':
+      '<container><rootfiles><rootfile full-path="book.opf"/></rootfiles></container>',
+    'book.opf':
+      '<package><manifest><item id="a" href="a.xhtml" media-type="application/xhtml+xml"/><item id="b" href="b.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="a"/><itemref idref="b"/></spine></package>',
+    'a.xhtml': page('Ploaia', 'A plouat <b>tare</b>.'),
+    'b.xhtml': page('Soarele', 'Apoi a ieșit soarele.'),
+    ...otherParts,
+  };
+  for (const [name, text] of Object.entries(parts)) zip.file(name, text);
+  return {
+    name: 'carte.epub',
+    mimeType: 'application/epub+zip',
+    buffer: await zip.generateAsync({ type: 'nodebuffer' }),
+  };
+}
+
+/** A small OpenDocument text with two chapters. */
+async function odtFile() {
+  const zip = new JSZip();
+  zip.file('mimetype', 'application/vnd.oasis.opendocument.text');
+  zip.file(
+    'content.xml',
+    '<office:document-content><office:body><office:text><text:h text:outline-level="1">Ploaia</text:h><text:p>A plouat tare.</text:p><text:h text:outline-level="1">Soarele</text:h><text:p>Apoi a ieșit soarele.</text:p></office:text></office:body></office:document-content>',
+  );
+  return {
+    name: 'carte.odt',
+    mimeType: 'application/vnd.oasis.opendocument.text',
+    buffer: await zip.generateAsync({ type: 'nodebuffer' }),
+  };
+}
+
+/** Two chapters as rich text and as a web page. */
+const rtfFile = {
+  name: 'carte.rtf',
+  mimeType: 'application/rtf',
+  buffer: Buffer.from(
+    '{\\rtf1\\ansi{\\stylesheet{\\s1 heading 1;}}\\pard\\s1 Ploaia\\par\\pard\\plain A plouat tare.\\par\\pard\\s1 Soarele\\par\\pard\\plain Apoi a ie\\u537?it soarele.\\par}',
+  ),
+};
+const htmlFile = {
+  name: 'carte.html',
+  mimeType: 'text/html',
+  buffer: Buffer.from(
+    '<!doctype html><h1>Ploaia</h1><p>A plouat tare.</p><img src="https://example.com/a.png"><script>document.title = "x"</script><h1>Soarele</h1><p>Apoi a ieșit soarele.</p>',
+  ),
+};
 
 /** Opens an address in English as adult_writer. */
 async function openAsWriter(browser: Browser, path: string, width = 1440): Promise<Page> {
@@ -228,6 +284,31 @@ test.describe('import a manuscript (S1-E3-31)', () => {
     await page.context().close();
   });
 
+  test('a chapter the database does not accept is named, and leaving it out saves the rest', async ({
+    browser,
+  }) => {
+    const page = await openAsWriter(browser, address);
+    await chooseFile(page, await fourChapters());
+    // The answer the database gives for a text that it doesn't accept.
+    await page.route('**/rest/v1/rpc/import_chapter', async (route) => {
+      const { title } = route.request().postDataJSON() as { title: string };
+      if (title !== 'Radioul') return route.continue();
+      return route.fulfill({
+        status: 400,
+        json: { code: '23514', message: 'Not accepted.', details: null, hint: null },
+      });
+    });
+    await page.getByRole('button', { name: 'Save 4 drafts' }).click();
+    await expect(page.getByRole('alert')).toHaveText(
+      '“Radioul” couldn’t be saved. Leave it out to save the rest.',
+    );
+    await checkStep(page, 'step 3, one chapter refused');
+    await page.getByRole('button', { name: 'Leave out' }).click();
+    await expect(page.getByText('3 chapters saved as drafts.')).toBeVisible();
+    expect(savedChapters()).not.toContain('Radioul');
+    await page.context().close();
+  });
+
   test('a file that does not work says why, and the next one is a press away', async ({
     browser,
   }) => {
@@ -251,6 +332,31 @@ test.describe('import a manuscript (S1-E3-31)', () => {
     await expect(page.getByRole('alert')).toContainText('We can’t read this file.');
     await chooseFile(page, { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('  \n') });
     await expect(page.getByRole('alert')).toContainText('There’s no text in this file.');
+    await page.context().close();
+  });
+
+  test('an EPUB, OpenDocument, rich text or web page file is read, and a locked EPUB is not', async ({
+    browser,
+  }) => {
+    const page = await openAsWriter(browser, address);
+    // Whatever a file points at, the page never asks for it.
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('example.com')) asked.push(request.url());
+    });
+    for (const file of [await epubFile(), await odtFile(), rtfFile, htmlFile]) {
+      await chooseFile(page, file);
+      await expect(rows(page), file.name).toHaveCount(2);
+      await expect(rows(page).nth(0), file.name).toContainText('Ploaia');
+      await expect(rows(page).nth(0), file.name).toContainText('A plouat tare.');
+      await expect(rows(page).nth(1), file.name).toContainText('Apoi a ieșit soarele.');
+      await page.getByRole('button', { name: 'Choose another file' }).click();
+    }
+    expect(asked).toEqual([]);
+    await chooseFile(page, await epubFile({ 'META-INF/rights.xml': '<rights/>' }));
+    await expect(page.getByRole('alert')).toHaveText(
+      'This book is locked against copying, so we can’t open it. Choose another file.',
+    );
     await page.context().close();
   });
 

@@ -20,7 +20,6 @@
     <string name="sharing__button__discussFrom">Fra kapitel %1$s af »%2$s«</string>
     <!-- %1 = kindInSentence, %2 = title -->
     <string name="sharing__button__discussFromNamed">Fra %1$s af »%2$s«</string>
-    <string name="sharing__dialog__eyebrow">Del</string>
     <string name="sharing__dialog__title">Del dette kapitel</string>
     <!-- %1 = story, %2 = number, %3 = chapter -->
     <string name="sharing__dialog__subtitle">%1$s · Kapitel %2$s: %3$s</string>
@@ -45,7 +44,6 @@
     <string name="sharing__dialog__friendNote">Vennerne ser begyndelsen af kapitlet og kan blive medlem gratis for at læse videre.</string>
     <string name="sharing__dialog__done">Færdig</string>
     <string name="sharing__dialog__close">Luk</string>
-    <string name="sharing__quote__eyebrow">Del et citat</string>
     <string name="sharing__quote__title">Citatkort</string>
     <!-- %1 = count -->
     <string name="sharing__quote__made">Lavet af den tekst, du markerede. %1$s af 280 tegn.</string>
@@ -99,7 +97,6 @@
     <string name="sharing__picture__button">Del billedet</string>
     <!-- %1 = alt -->
     <string name="sharing__picture__buttonLabel">Del billedet: %1$s</string>
-    <string name="sharing__picture__eyebrow">Del et billede</string>
     <string name="sharing__picture__title">Billedkort</string>
     <string name="sharing__picture__description">Billedet med fortællingens titel, skribenten og et link hertil.</string>
     <string name="sharing__picture__altLabel">Alternativ tekst til billedet</string>

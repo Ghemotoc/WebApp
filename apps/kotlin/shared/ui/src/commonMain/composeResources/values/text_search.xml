@@ -40,10 +40,8 @@
         <item quantity="few">%1$s reads</item>
         <item quantity="other">%1$s reads</item>
     </plurals>
-    <string name="search__seeAll__writersEyebrow">Search</string>
     <!-- %1 = term -->
     <string name="search__seeAll__writersTitle">Writers for “%1$s”</string>
-    <string name="search__seeAll__tagsEyebrow">Search</string>
     <!-- %1 = term -->
     <string name="search__seeAll__tagsTitle">Tags for “%1$s”</string>
     <string name="search__seeAll__backToSearch">Back to the search</string>

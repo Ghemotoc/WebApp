@@ -70,7 +70,7 @@ function PromptBody({ prompt, name, now }: PromptPartProps) {
  * @param props.prompt - the prompt and its stories
  * @param props.name - its heading
  * @param props.now - today, for the days it ran
- * @returns the section; its id is the prompt's ID, which "/prompts#<ID>" points to
+ * @returns the section; its id is the prompt's ID, which "/prompts/earlier#<ID>" points to
  */
 export function PromptSection({ prompt, name, now }: PromptPartProps) {
   const { t } = usePromptBoxTranslation();
@@ -82,6 +82,8 @@ export function PromptSection({ prompt, name, now }: PromptPartProps) {
       items={promptShelfItems(prompt.stories)}
       totalCount={prompt.total}
       emptyNote={t('noStories')}
+      // A prompt that has ended stands under "Earlier prompts" on the page (S1-E20-02).
+      isInGroup={!prompt.isCurrent}
     />
   );
 }

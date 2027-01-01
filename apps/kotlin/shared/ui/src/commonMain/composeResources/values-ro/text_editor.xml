@@ -239,9 +239,9 @@
     <string name="editor__embed__removedNote">Cititorii văd aici „[Scos de echipa de moderare]”. Scoate cardul sau lasă-l.</string>
     <string name="editor__embed__notLoaded">Nu am putut încărca acest card. Încearcă din nou.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Muzică · %1$s</string>
+    <string name="editor__embed__source__music">Muzică · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Video · %1$s</string>
+    <string name="editor__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Cititorii văd acest card. Muzica pornește de pe %1$s, care poate folosi cookie-uri.</string>
     <!-- %1 = service -->

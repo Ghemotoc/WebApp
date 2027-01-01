@@ -1,9 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} discuție",
-  "eyebrow_few": "{{count, number}} discuții",
-  "eyebrow_other": "{{count, number}} de discuții",
   "title": "Împreună",
-  "intro": "Întreabă despre scris, fă schimb de păreri și cunoaște scriitori. Gratuit de citit; ca să postezi, ai nevoie de cont.",
+  "intro": "Forumuri de scris pentru întrebări, păreri și discuții despre cărți.",
   "loadFailed": "Nu am putut încărca forumurile. Încearcă din nou.",
   "empty": "Încă nu există forumuri.",
   "forumCount_one": "{{count}} forum",
@@ -243,7 +240,6 @@
   "unread": {
     "new": "Postări noi de la ultima vizită",
     "none": "Nicio postare nouă",
-    "markAll": "Marchează tot ca citit",
     "mark": "Marchează ca citit",
     "markLabel": "Marchează ca citit: {{name}}",
     "markFailed": "Nu am putut marca drept citit. Încearcă din nou.",

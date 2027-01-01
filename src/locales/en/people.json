@@ -32,7 +32,6 @@
     "youBlockTitle": "You block @{{handle}}",
     "youBlockBody": "Neither of you sees the other’s stories; they can’t find or follow you. They aren’t told.",
     "limitedNote": "{{name}} shares the rest of the profile with fewer people.",
-    "libraryEyebrow": "Library",
     "libraryHeading": "On the shelves",
     "libraryVisibleTo": "Who can see this: {{audience}}.",
     "libraryChange": "Change",
@@ -53,7 +52,6 @@
     "blockShort": "Block"
   },
   "blockDialog": {
-    "eyebrow": "Block",
     "title": "Block @{{handle}}?",
     "body": "Neither of you sees the other’s profile, stories or chapters, and any follow between you ends. They aren’t told. Unblock any time from the profile or Settings.",
     "confirm": "Block",
@@ -80,7 +78,7 @@
     "storyWord": "story"
   },
   "followers": {
-    "eyebrow": "Only you see this",
+    "onlyYou": "Only you see this",
     "title": "Followers",
     "empty": "Nobody follows you yet.",
     "loadFailed": "Couldn’t load followers. Try again.",

@@ -63,7 +63,6 @@
     <string name="hub__hub__prompt__storiesHeading">Povești pornite de la tema asta</string>
     <!-- %1 = name -->
     <string name="hub__hub__prompt__storiesOfNamed">Povești pornite de la tema „%1$s”</string>
-    <string name="hub__hub__prompt__noStories">Încă nicio poveste pornită de la tema asta.</string>
     <string name="hub__hub__prompt__storiesFailed">Poveștile pornite de la tema asta nu s-au putut încărca. Încearcă din nou.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
@@ -475,6 +474,8 @@
     <string name="hub__promptsPage__helpHeading">Ajutor la scris</string>
     <string name="hub__promptsPage__pathLine">O lecție scurtă și o sarcină mică în fiecare zi</string>
     <string name="hub__promptsPage__guidesLine">Cum plănuiești, scrii și corectezi</string>
+    <string name="hub__promptsPage__thisWeek">Tema din săptămâna asta</string>
+    <string name="hub__promptsPage__earlier">Teme mai vechi</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Traseu de învățare · %1$s</string>
     <string name="hub__path__backToHub">Înapoi la Spațiul scriitorilor</string>

@@ -86,7 +86,6 @@
     <string name="messages__block__button">Bloker</string>
     <!-- %1 = name -->
     <string name="messages__block__open">Bloker %1$s</string>
-    <string name="messages__block__eyebrow">Bloker</string>
     <!-- %1 = name -->
     <string name="messages__block__title">Vil du blokere %1$s?</string>
     <!-- %1 = name -->

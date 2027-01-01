@@ -181,7 +181,6 @@
     <string name="common__ads__labelAd">Reclamă</string>
     <string name="common__ads__labelSponsored">Sponsorizat</string>
     <string name="common__ads__whyThisAd">De ce văd asta?</string>
-    <string name="common__ads__labelHouse">De la noi</string>
     <string name="common__notFound__documentTitle">Pagina nu a fost găsită</string>
     <string name="common__notFound__titleLine1">Ai pierdut</string>
     <string name="common__notFound__titleLine2">firul.</string>
@@ -265,7 +264,7 @@
     <string name="common__website__help__notFoundHeading">Nu găsim pagina de ajutor</string>
     <string name="common__website__help__notFound">Mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.</string>
     <string name="common__website__help__searchLabel">Caută în ajutor</string>
-    <string name="common__website__help__searchPlaceholder">Caută în Ajutor</string>
+    <string name="common__website__help__searchPlaceholder">Caută în ajutor, de exemplu „programează un capitol”</string>
     <string name="common__website__help__searchResults_zero">Nicio potrivire. Încearcă alte cuvinte sau scrie-ne mai jos.</string>
     <string name="common__website__help__breadcrumb">Firul de navigare</string>
     <string name="common__website__help__stillStuck__heading">Tot nu ai găsit?</string>

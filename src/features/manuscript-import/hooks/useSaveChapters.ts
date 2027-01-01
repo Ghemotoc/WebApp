@@ -17,8 +17,19 @@ import { myStoriesKey } from '@/features/writing/hooks/useMyStories';
 import { importChapter, type ImportOutcome } from '../api/importChapter';
 import type { ReviewChapter } from '../lib/reviewChapters';
 
-/** Why the saving stopped: the account may only read, or anything else. */
-export type SaveProblem = 'notActive' | 'stopped';
+/**
+ * Why the saving stopped: the account may only read, the database refused one chapter (S1-E3-39),
+ * or anything else.
+ */
+export type SaveProblem =
+  { why: 'notActive' } | { why: 'refused'; chapterId: string } | { why: 'stopped' };
+
+/** Turns the answer for a chapter that wasn't saved into the reason the page shows. */
+function problemOf(outcome: ImportOutcome | null, chapterId: string): SaveProblem {
+  if (outcome === 'not_active') return { why: 'notActive' };
+  if (outcome === 'refused') return { why: 'refused', chapterId };
+  return { why: 'stopped' };
+}
 
 /** Saves one chapter; a lost connection counts as not saved. */
 async function saveOne(storySlug: string, chapter: ReviewChapter): Promise<ImportOutcome | null> {
@@ -63,7 +74,7 @@ export function useSaveChapters(storySlug: string, onDone: (count: number) => vo
       if (hasLeft.current) break;
       const outcome = await saveOne(storySlug, chapter);
       if (outcome !== 'ok') {
-        stoppedBy = outcome === 'not_active' ? 'notActive' : 'stopped';
+        stoppedBy = problemOf(outcome, chapter.id);
         break;
       }
       saved.add(chapter.id);

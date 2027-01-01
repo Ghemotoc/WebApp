@@ -107,7 +107,6 @@ export function StoryShareDialog({ isOpen, onClose, story, wasCopied }: StorySha
     <SharingModal
       isOpen={isOpen}
       onClose={onClose}
-      eyebrow={t('dialog.eyebrow')}
       title={t('story.title')}
       description={story.title}
       closeLabel={t('dialog.close')}

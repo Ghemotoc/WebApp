@@ -4,14 +4,11 @@
     <!-- %1 = productName -->
     <string name="discovery__discover__documentTitle">Read · %1$s</string>
     <string name="discovery__discover__loadFailed">Couldn’t load the stories. Try again.</string>
-    <string name="discovery__discover__empty">No stories yet. Write the first one.</string>
     <string name="discovery__discover__writeLink">Start writing</string>
     <string name="discovery__discover__howRanking">How ranking works</string>
-    <!-- %1 = date -->
-    <string name="discovery__discover__eyebrow">Read · %1$s</string>
-    <string name="discovery__discover__heading">Stories, poems, plays and essays.</string>
+    <string name="discovery__discover__heading">Stories, poems, plays and essays</string>
     <!-- %1 = productName -->
-    <string name="discovery__discover__introNoClassics">New chapters from writers on %1$s, by genre and tag.</string>
+    <string name="discovery__discover__introNoClassics">Free stories, poems, plays and classic books to read online. New chapters from writers on %1$s, by genre and tag.</string>
     <string name="discovery__discover__everyShelf">That’s every shelf</string>
     <string name="discovery__discover__everyShelfMore">More in</string>
     <string name="discovery__discover__everyShelfLink">Search and on each genre page.</string>
@@ -19,9 +16,9 @@
     <string name="discovery__discover__title">Read</string>
     <!-- %1 = productName, %2 = formatted -->
     <plurals name="discovery__discover__introClassics">
-        <item quantity="one">New chapters from writers on %1$s and %2$s free classic, by genre and tag.</item>
-        <item quantity="few">New chapters from writers on %1$s and %2$s free classics, by genre and tag.</item>
-        <item quantity="other">New chapters from writers on %1$s and %2$s free classics, by genre and tag.</item>
+        <item quantity="one">Free stories, poems, plays and classic books to read online. New chapters from writers on %1$s and %2$s classic, by genre and tag.</item>
+        <item quantity="few">Free stories, poems, plays and classic books to read online. New chapters from writers on %1$s and %2$s classics, by genre and tag.</item>
+        <item quantity="other">Free stories, poems, plays and classic books to read online. New chapters from writers on %1$s and %2$s classics, by genre and tag.</item>
     </plurals>
     <string name="discovery__lists__following">New from writers you follow</string>
     <string name="discovery__lists__followingEyebrow">Following</string>
@@ -33,29 +30,23 @@
     <string name="discovery__lists__newEyebrow">New</string>
     <string name="discovery__lists__completed">Completed</string>
     <string name="discovery__lists__completedEyebrow">Read to the end</string>
-    <string name="discovery__lists__categoryEyebrow">Category</string>
     <!-- %1 = tag -->
     <string name="discovery__lists__tag">#%1$s</string>
-    <string name="discovery__lists__tagEyebrow">Tag</string>
     <!-- %1 = name -->
     <string name="discovery__lists__writer">Stories by %1$s</string>
-    <string name="discovery__lists__writerEyebrow">Writer</string>
     <string name="discovery__lists__popular">Popular</string>
     <string name="discovery__lists__popularEyebrow">Most read and liked</string>
     <string name="discovery__lists__rising">New and rising</string>
     <string name="discovery__lists__risingEyebrow">New writers</string>
-    <string name="discovery__lists__searchEyebrow">Search</string>
     <!-- %1 = term -->
     <string name="discovery__lists__search">Stories for “%1$s”</string>
     <string name="discovery__lists__classics">Public-domain classics</string>
     <string name="discovery__lists__classicsEyebrow">Free to read, for good</string>
-    <string name="discovery__lists__libraryEyebrow">Library</string>
     <string name="discovery__lists__libraryShelves__reading">Reading</string>
     <string name="discovery__lists__libraryShelves__saved">Saved for later</string>
     <string name="discovery__lists__libraryShelves__finished">Finished</string>
     <!-- %1 = name -->
     <string name="discovery__lists__readerLibrary">%1$s</string>
-    <string name="discovery__lists__readerLibraryEyebrow">Library</string>
     <string name="discovery__lists__shared">Most shared this week</string>
     <string name="discovery__lists__sharedEyebrow">Passed on by readers</string>
     <string name="discovery__lists__followingLead">New from writers you follow, newest first.</string>
@@ -271,8 +262,6 @@
     </plurals>
     <string name="discovery__popularIn__label">Popular in</string>
     <string name="discovery__popularIn__everywhere">Everywhere</string>
-    <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s has too few ranked stories yet. Showing the overall ranking.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">More by %1$s</string>
     <string name="discovery__suggestions__likeThis">Stories like this</string>
@@ -289,9 +278,9 @@
     <!-- %1 = productName -->
     <string name="discovery__classicsPage__documentTitle">Classics · %1$s</string>
     <string name="discovery__classicsPage__kicker">Classics</string>
-    <string name="discovery__classicsPage__titleNoCount">Books free and complete</string>
-    <string name="discovery__classicsPage__lead">Free to read in full, with the source and license named on every one.</string>
-    <string name="discovery__classicsPage__howLink">How classics are chosen</string>
+    <string name="discovery__classicsPage__title">Free classic books to read online</string>
+    <string name="discovery__classicsPage__leadNoCount">Each book names where it came from and its license.</string>
+    <string name="discovery__classicsPage__howLink">How classics are chosen and checked</string>
     <string name="discovery__classicsPage__passageLabel">A passage from the classics</string>
     <string name="discovery__classicsPage__readFromHere">Read from here</string>
     <!-- %1 = title -->
@@ -320,10 +309,10 @@
     <string name="discovery__classicsPage__endSearch">Search</string>
     <string name="discovery__classicsPage__endRest">and on each genre page.</string>
     <!-- %1 = formatted -->
-    <plurals name="discovery__classicsPage__title">
-        <item quantity="one">%1$s book, free and complete</item>
-        <item quantity="few">%1$s books, free and complete</item>
-        <item quantity="other">%1$s books, free and complete</item>
+    <plurals name="discovery__classicsPage__lead">
+        <item quantity="one">%1$s classic. Each book names where it came from and its license.</item>
+        <item quantity="few">%1$s classics. Each book names where it came from and its license.</item>
+        <item quantity="other">%1$s classics. Each book names where it came from and its license.</item>
     </plurals>
     <string name="discovery__cookbooks__doorsLabel">Cookbook genres</string>
     <string name="discovery__cookbooks__chipsLabel">Show only</string>

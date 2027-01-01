@@ -119,7 +119,10 @@ test.describe('the profile’s activity and public bookshelves (boards C04 to C0
     const followingStat = page
       .locator('dl > div')
       .filter({ has: page.locator('dt', { hasText: /^Following$/ }) });
-    await expect(followingStat.locator('dd')).toHaveText(following);
+    // A reader sees the number from the first one on, and never a zero (S1-E20-02), so for a
+    // zero the list of places is empty.
+    await expect(page.getByRole('heading', { name: 'Recent posts in Together' })).toBeVisible();
+    await expect(followingStat.locator('dd')).toHaveText(following === '0' ? [] : [following]);
     // Recent posts in Together: the thread's title, linking to the post in its thread.
     const posts = page.getByRole('region', { name: 'Recent posts in Together' });
     await expect(posts.getByRole('link', { name: threadTitle })).toHaveAttribute(

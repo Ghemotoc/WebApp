@@ -32,7 +32,6 @@
     "youBlockTitle": "Du blockierst @{{handle}}",
     "youBlockBody": "Ihr seht die Geschichten des anderen nicht, und du kannst von diesem Konto nicht gefunden oder gefolgt werden. Die Person erfährt es nicht.",
     "limitedNote": "{{name}} teilt den Rest des Profils mit weniger Menschen.",
-    "libraryEyebrow": "Bibliothek",
     "libraryHeading": "In den Regalen",
     "libraryVisibleTo": "Wer das sehen kann: {{audience}}.",
     "libraryChange": "Ändern",
@@ -53,7 +52,6 @@
     "blockShort": "Blockieren"
   },
   "blockDialog": {
-    "eyebrow": "Blockieren",
     "title": "@{{handle}} blockieren?",
     "body": "Ihr seht Profil, Geschichten und Kapitel des anderen nicht mehr, und ihr folgt einander nicht mehr. Die Person erfährt es nicht. Du kannst die Blockierung jederzeit im Profil oder in den Einstellungen aufheben.",
     "confirm": "Blockieren",
@@ -80,7 +78,7 @@
     "storyWord": "Geschichte"
   },
   "followers": {
-    "eyebrow": "Nur du siehst das",
+    "onlyYou": "Nur du siehst das",
     "title": "Follower",
     "empty": "Noch folgt dir niemand.",
     "loadFailed": "Die Follower konnten nicht geladen werden. Versuche es noch einmal.",

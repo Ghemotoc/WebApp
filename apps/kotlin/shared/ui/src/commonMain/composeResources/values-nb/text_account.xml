@@ -149,7 +149,6 @@
     <string name="account__ageCheck__startHint">Åpner siden til Didit og tar deg tilbake hit etterpå.</string>
     <string name="account__ageCheck__keptLabel">Dette lagrer vi:</string>
     <string name="account__ageCheck__keptBody">resultatet (for eksempel «13 år eller eldre»), datoen og metoden. Aldri bildet.</string>
-    <string name="account__ageCheck__howEyebrow">Slik virker det</string>
     <string name="account__ageCheck__howHeading">Tre korte trinn</string>
     <string name="account__ageCheck__step1">Siden til Didit åpnes.</string>
     <string name="account__ageCheck__step2">Ta en selfie.</string>

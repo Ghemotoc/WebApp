@@ -184,7 +184,6 @@
     <string name="common__ads__labelAd">Anúncio</string>
     <string name="common__ads__labelSponsored">Patrocinado</string>
     <string name="common__ads__whyThisAd">Por que este anúncio?</string>
-    <string name="common__ads__labelHouse">Do site</string>
     <string name="common__notFound__documentTitle">Página não encontrada</string>
     <string name="common__notFound__titleLine1">Perdemos</string>
     <string name="common__notFound__titleLine2">o fio.</string>
@@ -268,7 +267,7 @@
     <string name="common__website__help__notFoundHeading">Página de ajuda não encontrada</string>
     <string name="common__website__help__notFound">Mudou de lugar ou foi retirada. Todas as páginas de ajuda estão em Ajuda.</string>
     <string name="common__website__help__searchLabel">Buscar na ajuda</string>
-    <string name="common__website__help__searchPlaceholder">Buscar na ajuda</string>
+    <string name="common__website__help__searchPlaceholder">Buscar na ajuda, por exemplo “programar um capítulo”</string>
     <string name="common__website__help__searchResults_zero">Nada encontrado. Tente outras palavras, ou pergunte abaixo.</string>
     <string name="common__website__help__breadcrumb">Caminho até esta página</string>
     <string name="common__website__help__stillStuck__heading">Ainda com dúvidas?</string>

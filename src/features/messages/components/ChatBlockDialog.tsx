@@ -71,7 +71,6 @@ export function ChatBlockDialog({
     <PeopleDialog
       isOpen={isOpen}
       onClose={handleClose}
-      eyebrow={t('block.eyebrow')}
       title={t('block.title', { name })}
       closeLabel={t('block.close')}
     >

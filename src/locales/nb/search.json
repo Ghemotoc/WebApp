@@ -34,9 +34,7 @@
     }
   },
   "seeAll": {
-    "writersEyebrow": "Søk",
     "writersTitle": "Skribenter for «{{term}}»",
-    "tagsEyebrow": "Søk",
     "tagsTitle": "Emneord for «{{term}}»",
     "backToSearch": "Tilbake til søket",
     "loadMore": "Last inn flere",

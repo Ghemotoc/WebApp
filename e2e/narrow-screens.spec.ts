@@ -36,6 +36,7 @@ const visitorPages = [
   '/verify',
   '/discover',
   '/prompts',
+  '/prompts/earlier',
   '/search',
   '/forums',
   '/forums/writing-craft',

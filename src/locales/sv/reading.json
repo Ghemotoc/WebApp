@@ -139,7 +139,6 @@
     "updatesLabel": "Uppdateras",
     "updatesLabel_poem": "Uppdateras",
     "lastUpdateLabel": "Senaste kapitlet",
-    "wordsLabel": "Ord",
     "readsLabel": "Läsningar",
     "likesLabel": "Gilla-markeringar",
     "updatesOn": {
@@ -158,8 +157,6 @@
     "rankOf": "av {{value}}",
     "rankedHeading": "Placering",
     "classicTranslatedBy": "Översatt av {{name}}",
-    "inLibraryLabel": "I biblioteket",
-    "inLibraryValue": "{{have}} av {{count}}",
     "sourceLabel": "Källa",
     "classicFact": "Klassiker",
     "anthemFact": "Nationalsång",
@@ -172,7 +169,10 @@
     "moreLikeThis": "Liknande berättelser",
     "promptTagLabel": "Berättelser från skrivövningen ”{{name}}”",
     "weeklyPrompt": "Veckans skrivövning",
-    "campaignPrompt": "Skrivövning"
+    "campaignPrompt": "Skrivövning",
+    "inLibraries_one": "I {{formatted}} bibliotek",
+    "inLibraries_few": "I {{formatted}} bibliotek",
+    "inLibraries_other": "I {{formatted}} bibliotek"
   },
   "reader": {
     "next": "Nästa kapitel",
@@ -246,7 +246,6 @@
     "nextChapterNamed": "Nästa kapitel: {{title}}",
     "tools": "Läsverktyg",
     "about": {
-      "title": "Om berättelsen",
       "chapters_one": "kapitel",
       "chapters_few": "kapitel",
       "chapters_other": "kapitel",
@@ -330,7 +329,7 @@
       "video": "Spela video: {{title}}. Spelas från {{service}}"
     },
     "playerTitle": "{{title}}, spelas från {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Musik · {{service}}",
       "video": "Video · {{service}}"
     },
