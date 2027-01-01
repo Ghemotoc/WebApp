@@ -9,7 +9,8 @@
  * The interface itself (Romanian and English) stays left to right, so only the story's own words
  * turn: menus and buttons around them keep the interface's direction.
  * Who calls it: every component that sets a story or edition language on its words (the reader,
- * the story page, cards, the editor, the Atlas). What it calls: loadFontsForLanguage()
+ * the story page, cards, the editor, the Atlas). SafeMarkdown and i18n.ts ask by the letters, for
+ * words without a language. What it calls: loadFontsForLanguage()
  * (src/lib/scriptFonts.ts), which fetches the Chinese, Japanese and Korean story fonts the first
  * time a page shows those languages (FONTS-SCRIPTS).
  */
@@ -92,4 +93,34 @@ export function languageAttributes(languageTag: string | null | undefined): Lang
     lang: languageTag ?? undefined,
     dir: textDirectionOf(languageTag) === 'rtl' ? 'rtl' : undefined,
   };
+}
+
+/** The first letter of a text, past quotes, numbers, spaces and emoji. */
+const firstLetter = /\p{L}/u;
+
+/** A letter of an alphabet that runs from right to left. */
+const rightToLeftLetter =
+  /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u;
+
+/**
+ * Says which way a text runs when nobody told us its language, such as a comment (S1-E18-45). Its
+ * first letter decides, which is the rule a browser follows for dir="auto".
+ *
+ * @param text - the words as a member wrote them
+ * @returns "rtl" when the first letter is Hebrew, Arabic or another right-to-left letter
+ */
+export function textDirectionFromLetters(text: string): TextDirection {
+  return rightToLeftLetter.test(firstLetter.exec(text)?.[0] ?? '') ? 'rtl' : 'ltr';
+}
+
+/**
+ * Keeps a name or a title apart from the sentence around it (S1-E18-45). Without it, an Arabic pen
+ * name pulls the number or the dot after it to its wrong side. Two invisible signs do it, the same
+ * thing <bdi> does in HTML: U+2068 opens and U+2069 closes (Unicode Standard Annex 9).
+ *
+ * @param value - the words that a sentence is filled in with
+ * @returns the same words, between the two signs only when they hold a right-to-left letter
+ */
+export function keptApart(value: string): string {
+  return rightToLeftLetter.test(value) ? `\u2068${value}\u2069` : value;
 }

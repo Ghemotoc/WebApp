@@ -22,7 +22,11 @@ const LONG_COMMENT_CHARACTERS = 280;
 
 /** How a comment's paragraphs look; links are SafeMarkdown's own (SafeLink). */
 const components: Components = {
-  p: ({ children }) => <p className="m-0 mt-2 first:mt-0">{children}</p>,
+  p: ({ children, dir }) => (
+    <p dir={dir} className="m-0 mt-2 first:mt-0">
+      {children}
+    </p>
+  ),
 };
 
 /**
@@ -38,7 +42,7 @@ export function CommentText({ text }: { text: string }) {
   // break, and only "anywhere" lets the boxes around the comment shrink below the word's width,
   // so the reader never runs past a 320 px window (size and fit rules, rule 21; break test).
   return (
-    <div className={`mt-2 ${typeStyle} text-ink wrap-anywhere`}>
+    <div className={`member-words mt-2 ${typeStyle} text-ink wrap-anywhere`}>
       <SafeMarkdown text={text} elements={safeMarkdownElements.comment} components={components} />
     </div>
   );

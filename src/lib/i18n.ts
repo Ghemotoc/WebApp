@@ -42,6 +42,7 @@ import {
   PSEUDO_LOCALE_PROCESSOR_NAME,
   pseudoLocalePostProcessor,
 } from '@/lib/pseudo-locale';
+import { keptApart } from '@/lib/text-direction';
 
 /**
  * The languages the interface knows (the one list in src/schemas/interfaceLanguages.ts). Open or
@@ -120,8 +121,11 @@ export function createI18n(language: SupportedLanguage = defaultLanguage): I18nI
     ns: ['common', 'legal', 'account'],
     initAsync: false,
     interpolation: {
-      // React already escapes text it renders, so i18next must not escape it a second time.
-      escapeValue: false,
+      // React already escapes text it renders, so i18next must not escape it a second time. Its
+      // "escape" step does another job here: a name in Arabic or Hebrew inside an English sentence
+      // is kept apart, so the words around it keep their order (S1-E18-45).
+      escapeValue: true,
+      escape: keptApart,
       // {{productName}} and {{companyName}} are filled in from the brand config in every string.
       defaultVariables: { productName: brand.productName, companyName: brand.companyName },
     },

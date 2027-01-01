@@ -49,7 +49,7 @@ function RequestNote({ note, name }: { note: SpaceJoinNote; name: string }) {
     <div className="flex flex-col items-start gap-1">
       <blockquote
         aria-label={t('requests.noteLabel', { name })}
-        className="m-0 rounded-field bg-tint px-3 py-2 type-body break-words whitespace-pre-line text-ink-muted"
+        className="member-words m-0 rounded-field bg-tint px-3 py-2 type-body break-words whitespace-pre-line text-ink-muted"
       >
         {note.text}
       </blockquote>

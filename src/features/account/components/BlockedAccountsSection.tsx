@@ -38,7 +38,8 @@ function BlockedList() {
               to={`/u/${encodeURIComponent(account.handle)}`}
               className="text-link underline hover:text-link-hover"
             >
-              {account.displayName} <span className="text-ink-muted">@{account.handle}</span>
+              <bdi>{account.displayName}</bdi>{' '}
+              <span className="text-ink-muted">@{account.handle}</span>
             </Link>
             <Button
               variant="secondary"

@@ -65,7 +65,7 @@ export function WriterCommentCard({
           <span className="type-meta break-words text-ink-muted">{where}</span>
         </span>
       </span>
-      <p className="m-0 type-body leading-[1.6] break-words whitespace-pre-line text-ink">
+      <p className="member-words m-0 type-body leading-[1.6] break-words whitespace-pre-line text-ink">
         {comment.body}
         {isShortened && '…'}
       </p>

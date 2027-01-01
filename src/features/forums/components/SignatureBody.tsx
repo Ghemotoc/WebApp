@@ -61,7 +61,7 @@ export function SignatureBody(props: SignatureBodyProps) {
     <div className={`flex items-start gap-4 ${boxClass}`}>
       <SignaturePicture {...props} />
       {signature.text !== null && (
-        <p className={`m-0 min-w-0 break-words whitespace-pre-line ${textClass}`}>
+        <p className={`member-words m-0 min-w-0 break-words whitespace-pre-line ${textClass}`}>
           {signature.text}
         </p>
       )}

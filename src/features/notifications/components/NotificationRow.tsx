@@ -74,7 +74,9 @@ export function RowWords({
     <>
       <Sentence text={text} notification={notification} />
       {text.quote !== null && text.quote !== '' && (
-        <span className="font-story type-body text-ink-muted italic">“{text.quote}”</span>
+        <span className="member-words font-story type-body text-ink-muted italic [font-synthesis-style:none]">
+          “{text.quote}”
+        </span>
       )}
       <span className="flex flex-wrap items-center gap-x-3 gap-y-2 type-meta">
         <time dateTime={notification.at}>{timeAgo(notification.at, i18n.language)}</time>
