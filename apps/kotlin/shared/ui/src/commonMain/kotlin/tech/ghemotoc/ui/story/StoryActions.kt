@@ -13,6 +13,7 @@ import tech.ghemotoc.ui.reader.minutesLeft
 /**
  * The actions.
  *
+ * @property continueChapter opens a chapter where the reader stopped.
  * @property openDetails opens the Details window.
  * @property openEdition shows the same story in another language, by that edition's address.
  * @property openWriter opens the writer's page; a classic's author has none.
@@ -22,6 +23,7 @@ import tech.ghemotoc.ui.reader.minutesLeft
  */
 class StoryActions(
     val openChapter: (chapterCode: String) -> Unit,
+    val continueChapter: (chapterCode: String) -> Unit,
     val openDetails: () -> Unit,
     val openContents: () -> Unit,
     val openEdition: (storySlug: String) -> Unit,

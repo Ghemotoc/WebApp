@@ -94,7 +94,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
     when (route) {
         is AppRoute.Story -> StoryScreen(route.storySlug, modifier)
         is AppRoute.StoryContents -> ContentsScreen(route.storySlug, modifier)
-        is AppRoute.Chapter -> ReaderScreen(route.storySlug, route.chapterCode, modifier)
+        is AppRoute.Chapter -> ReaderScreen(route.storySlug, route.chapterCode, route.atPlace, modifier)
         is AppRoute.ChapterComments ->
             CommentsScreen(CommentedChapter(route.storySlug, route.chapterCode), route.commentId, modifier)
         is AppRoute.Writer -> WriterScreen(route.handle, modifier)
