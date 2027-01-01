@@ -1555,5 +1555,9 @@
       "some_many": "{{count}} de partes están en la página del libro. Cámbialas en Lectores.",
       "some_other": "{{count}} partes están en la página del libro. Cámbialas en Lectores."
     }
+  },
+  "learn": {
+    "help": "Cómo funciona el Story Atlas",
+    "characterGuide": "Cómo crear un personaje"
   }
 }

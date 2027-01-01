@@ -15,7 +15,7 @@
  * Who uses it: StoryAtlasPage, CharactersPage, ConnectionsPage, BiblePage, StorylinePage,
  * IdeasPage, MarketingPage, ReaderViewPage, PlanPreviewPage and AtlasSearchPage. What it calls:
  * PageContainer, useMyStories for the story's language (every box on the page carries it,
- * S1-E3-29), AtlasTopBar, StorySwitcher, AtlasSectionNav and AtlasWordsCard; useRememberAtlasSection keeps
+ * S1-E3-29), AtlasTopBar, StorySwitcher, AtlasSectionNav, AtlasWordsCard and AtlasLearnLink; useRememberAtlasSection keeps
  * the open section for the story, so links into the Atlas come back to it (design books item 17).
  */
 import type { ReactNode } from 'react';
@@ -28,6 +28,7 @@ import { WritingLanguageContext } from '@/lib/writing-language';
 import { useRememberAtlasSection } from '../hooks/useLastAtlasSection';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { AtlasLearnLink } from './AtlasLearnLink';
 import { AtlasSectionNav, type AtlasSection } from './AtlasSectionNav';
 import { AtlasTopBar } from './AtlasTopBar';
 import { AtlasWordsCard } from './AtlasWordsCard';
@@ -103,7 +104,8 @@ export function AtlasFrame({
  * but a novel's At a glance (which shows the words in its own hero; a book of poems keeps the
  * card there, board E38). From 1024 px the sections are a list
  * down the column; under it they are one sideways line and the Words card stays out (the paper
- * follows straight away). One picker serves both, so a page never has two fields named "Story".
+ * follows straight away). The link to the Help page ends the column, also from 1024 px only
+ * (S1-E21-04). One picker serves both, so a page never has two fields named "Story".
  */
 function PlanColumn({ slug, section }: { slug: string; section: AtlasSection | null }) {
   return (
@@ -117,6 +119,7 @@ function PlanColumn({ slug, section }: { slug: string; section: AtlasSection | n
       </div>
       {/* Desktop only: under 1024 px the paper follows the sections straight away. */}
       <AtlasWordsCard slug={slug} isOnGlance={section === 'glance'} />
+      <AtlasLearnLink page="help" className="hidden min-[1024px]:block" />
     </div>
   );
 }

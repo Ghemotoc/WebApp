@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} deler vises på siden til boka. Endre det under Lesere.",
       "some_other": "{{count}} deler vises på siden til boka. Endre det under Lesere."
     }
+  },
+  "learn": {
+    "help": "Slik fungerer Story Atlas",
+    "characterGuide": "Slik bygger du en karakter"
   }
 }

@@ -1555,5 +1555,9 @@
       "some_many": "{{count}} de parties sont sur la page du livre. Change-les dans Public.",
       "some_other": "{{count}} parties sont sur la page du livre. Change-les dans Public."
     }
+  },
+  "learn": {
+    "help": "Comment fonctionne le Story Atlas",
+    "characterGuide": "Construire un personnage"
   }
 }

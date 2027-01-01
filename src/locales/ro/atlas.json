@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} zone apar pe pagina cărții. Schimbă-le la Cititori.",
       "some_other": "{{count}} de zone apar pe pagina cărții. Schimbă-le la Cititori."
     }
+  },
+  "learn": {
+    "help": "Cum funcționează Atlasul poveștii",
+    "characterGuide": "Cum construiești un personaj"
   }
 }

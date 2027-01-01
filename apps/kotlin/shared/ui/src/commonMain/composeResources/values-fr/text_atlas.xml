@@ -1604,4 +1604,6 @@
         <item quantity="many">%1$s de brouillons</item>
         <item quantity="other">%1$s brouillons</item>
     </plurals>
+    <string name="atlas__learn__help">Comment fonctionne le Story Atlas</string>
+    <string name="atlas__learn__characterGuide">Construire un personnage</string>
 </resources>

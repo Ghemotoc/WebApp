@@ -1604,4 +1604,6 @@
         <item quantity="many">%1$s di bozze</item>
         <item quantity="other">%1$s bozze</item>
     </plurals>
+    <string name="atlas__learn__help">Come funziona lo Story Atlas</string>
+    <string name="atlas__learn__characterGuide">Come costruire un personaggio</string>
 </resources>

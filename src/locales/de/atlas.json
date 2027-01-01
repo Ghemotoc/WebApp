@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} Bereiche sind auf der Seite des Buches zu sehen. Ändern kannst du das unter „Lesende“.",
       "some_other": "{{count}} Bereiche sind auf der Seite des Buches zu sehen. Ändern kannst du das unter „Lesende“."
     }
+  },
+  "learn": {
+    "help": "So funktioniert der Story Atlas",
+    "characterGuide": "Wie du eine Figur entwickelst"
   }
 }

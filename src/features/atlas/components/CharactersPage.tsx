@@ -37,6 +37,7 @@ import { writeAddressFor } from '../lib/writeAddress';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AddFromSeriesButton } from './AddFromSeriesDialog';
+import { AtlasLearnLink } from './AtlasLearnLink';
 import { AtlasPageHeading } from './AtlasPageHeading';
 import { AtlasEmptyBox } from './AtlasEmptyBox';
 import { AtlasFrame } from './AtlasFrame';
@@ -87,6 +88,7 @@ function OpenCharacter({
 /**
  * The dashed box while no character is open (board E22): beside the list it says to choose one, and
  * with nobody in the story yet it stands alone, across the page, and says how to start (S1-E3-23).
+ * Both lead to the guide about building a character (S1-E21-04).
  */
 function NobodyOpen({ hasCharacters }: { hasCharacters: boolean }) {
   const { t } = useAtlasTranslation();
@@ -95,6 +97,7 @@ function NobodyOpen({ hasCharacters }: { hasCharacters: boolean }) {
       icon="person"
       title={t(hasCharacters ? 'characters.choose' : 'characters.none')}
       note={t(hasCharacters ? 'characters.chooseNote' : 'characters.noneNote')}
+      link={<AtlasLearnLink page="characterGuide" />}
     />
   );
 }

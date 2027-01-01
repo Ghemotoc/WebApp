@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} områder er på bogens side. Skift dem under Læsere.",
       "some_other": "{{count}} områder er på bogens side. Skift dem under Læsere."
     }
+  },
+  "learn": {
+    "help": "Sådan fungerer Story Atlas",
+    "characterGuide": "Sådan bygger du en karakter"
   }
 }

@@ -1561,4 +1561,6 @@
         <item quantity="few">%1$s kladder</item>
         <item quantity="other">%1$s kladder</item>
     </plurals>
+    <string name="atlas__learn__help">Sådan fungerer Story Atlas</string>
+    <string name="atlas__learn__characterGuide">Sådan bygger du en karakter</string>
 </resources>

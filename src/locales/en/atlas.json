@@ -1512,5 +1512,9 @@
       "some_few": "{{count}} areas are on the book’s page. Change them under Readers.",
       "some_other": "{{count}} areas are on the book’s page. Change them under Readers."
     }
+  },
+  "learn": {
+    "help": "How the Story Atlas works",
+    "characterGuide": "How to build a character"
   }
 }

@@ -9,7 +9,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(12);
+select plan(18);
 
 -- 1. The field rules, so the editor draws the fields.
 select is(
@@ -62,7 +62,22 @@ select is(
   array[array[true, false], array[true, false]],
   'the Write and Plays pages link to it, not to the Help page');
 
--- 6 to 10. The sample plan.
+-- The ways on, in every language (S1-E21-04): the guide about a character, and the Help page.
+select is(
+  (select array_agg(languages.code) from atlas_live, unnest(public.interface_language_codes()) as languages (code)
+   where not exists (
+     select 1 from jsonb_array_elements(atlas_live.content -> 'blocks') as blocks (block)
+     where blocks.block ->> 'kind' = 'more_links' and blocks.block -> languages.code ->> 'links'
+       like '%| /guides/characters/making-characters-people-care-about')), null,
+  'every language leads to the guide about building a character');
+select is(
+  (select array_agg(languages.code) from atlas_live, unnest(public.interface_language_codes()) as languages (code)
+   where not exists (
+     select 1 from jsonb_array_elements(atlas_live.content -> 'blocks') as blocks (block)
+     where blocks.block -> languages.code ->> 'note' like '%/help/how-to-story-atlas)')), null,
+  'and to the Help page');
+
+-- The sample plan.
 select ok('blocks.1.en.areas:count' = any(pg_temp.problems_with('try_atlas', array['en', 'areas'],
     E'Characters | 10\nRelationships | 11')),
   'the plan has its five parts');
@@ -87,6 +102,26 @@ select ok(exists (select 1 from unnest(pg_temp.problems_with('plan_share', array
 select ok(exists (select 1 from unnest(pg_temp.problems_with('picture_cards', array['en', 'cards'],
     'One | Two | sculpture | Three | pink')) as found where found like 'blocks.3.en.cards%'),
   'Publish refuses a picture that does not exist');
+
+-- 15 to 18. The guides lead here, and one of them to the prompts (S1-E21-04).
+create temporary table newest_guides on commit drop as
+  select distinct on (versions.entry_key, versions.language_code)
+    versions.entry_key, versions.language_code, versions.content, public.cms_content_problems(versions) as problems
+  from public.cms_versions as versions
+  where versions.content_kind = 'guide' and versions.market_code is null and versions.status = 'published'
+  order by versions.entry_key, versions.language_code, versions.show_from desc, versions.published_at desc;
+select is((select array_agg(distinct linked.languages) from (
+    select count(*)::integer as languages from newest_guides
+    where regexp_count(content::text, '\]\(/c/story-atlas\)') = 1 group by entry_key) as linked),
+  array[cardinality(public.interface_language_codes())], 'a guide that links to the Story Atlas page does so in every language');
+select is((select count(distinct entry_key)::integer from newest_guides
+           where content::text like '%](/c/story-atlas)%'), 10, 'ten guides link to it');
+select is((select count(*)::integer from newest_guides where entry_key = 'finding-a-story-idea'
+             and regexp_count(content #>> '{steps,7,body}', '\]\(/prompts\)') = 1),
+  cardinality(public.interface_language_codes()), 'the guide on story ideas links to the prompts in every language');
+select is((select array_agg(entry_key || ' ' || language_code) from newest_guides
+           where cardinality(problems) > 0 and content::text ~ '\]\(/(c/story-atlas|prompts)\)'), null,
+  'and every guide with a new link passes Publish in the editor');
 
 select * from finish();
 rollback;

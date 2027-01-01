@@ -1561,4 +1561,6 @@
         <item quantity="few">%1$s utkast</item>
         <item quantity="other">%1$s utkast</item>
     </plurals>
+    <string name="atlas__learn__help">Så fungerar Story Atlas</string>
+    <string name="atlas__learn__characterGuide">Så bygger du en karaktär</string>
 </resources>

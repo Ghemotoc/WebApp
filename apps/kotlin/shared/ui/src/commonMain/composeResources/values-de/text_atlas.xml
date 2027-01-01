@@ -1561,4 +1561,6 @@
         <item quantity="few">%1$s Entwürfe</item>
         <item quantity="other">%1$s Entwürfe</item>
     </plurals>
+    <string name="atlas__learn__help">So funktioniert der Story Atlas</string>
+    <string name="atlas__learn__characterGuide">Wie du eine Figur entwickelst</string>
 </resources>

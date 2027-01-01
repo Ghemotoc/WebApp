@@ -1555,5 +1555,9 @@
       "some_many": "{{count}} de áreas estão na página do livro. Mude em Leitores.",
       "some_other": "{{count}} áreas estão na página do livro. Mude em Leitores."
     }
+  },
+  "learn": {
+    "help": "Como funciona o Story Atlas",
+    "characterGuide": "Como criar um personagem"
   }
 }

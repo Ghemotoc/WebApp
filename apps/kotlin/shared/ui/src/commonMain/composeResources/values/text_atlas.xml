@@ -1561,4 +1561,6 @@
         <item quantity="few">%1$s drafts</item>
         <item quantity="other">%1$s drafts</item>
     </plurals>
+    <string name="atlas__learn__help">How the Story Atlas works</string>
+    <string name="atlas__learn__characterGuide">How to build a character</string>
 </resources>
