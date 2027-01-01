@@ -101,5 +101,16 @@
     "noStory": "Un personnage a d’abord besoin d’une histoire. Le nom t’attend ici.",
     "startStory": "Commencer une histoire",
     "findName": "Trouver un nom"
+  },
+  "search": {
+    "label": "Chercher par sens",
+    "placeholder": "étoile, loup, hiver",
+    "button": "Rechercher",
+    "found": "Noms qui veulent dire {{word}}",
+    "none": "Aucun nom ici ne veut dire {{word}}",
+    "similar": "Mais ceux-ci s’écrivent presque pareil.",
+    "simpler": "Essaie un mot plus simple, comme étoile.",
+    "more": "Il y en a peut-être d’autres, car nous ne connaissons pas le sens de chaque nom.",
+    "clear": "Effacer la recherche"
   }
 }

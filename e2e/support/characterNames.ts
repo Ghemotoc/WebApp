@@ -2,7 +2,7 @@
  * Names for the browser tests of the names' pages (S1-E3-28). A new database holds no names: the real
  * 94,000 come later, from the workflow "Load names".
  *
- * Who calls it: character-names.spec.ts. What it calls: runSql, on the local database only.
+ * Who calls it: character-names.spec.ts, use-this-name.spec.ts and names-search.spec.ts. What it calls: runSql, on the local database only.
  */
 import { readFileSync } from 'node:fs';
 
@@ -47,5 +47,20 @@ export function seedCharacterNames(): void {
     insert into public.character_name_meanings (name_id, word_id)
     select names.id, words.id from public.character_names as names, public.name_meaning_words as words
     where names.name = 'Ylva';
+    select public.refresh_character_names();`);
+}
+
+/**
+ * Gives twelve of the names above a meaning, for the search (S1-E3-35): eleven mean "star", one of
+ * them Japanese, and "Öjvind" means "brave", which "curajos" finds in Romanian.
+ */
+export function seedNameMeanings(): void {
+  runSql(`
+    insert into public.name_meaning_words (texts, search_words) values
+      ('{"en": "star", "ro": "stea"}', '{}'), ('{"en": "brave", "ro": "curaj"}', '{"ro": "curajos"}');
+    insert into public.character_name_meanings (name_id, word_id)
+    select names.id, words.id from public.character_names as names
+    join public.name_meaning_words as words on words.texts ->> 'en' =
+      case when names.name = 'Öjvind' then 'brave' when names.name ~ '^Sa[a-j]$|^さあ$' then 'star' end;
     select public.refresh_character_names();`);
 }

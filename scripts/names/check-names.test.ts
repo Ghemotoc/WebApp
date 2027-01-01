@@ -28,6 +28,7 @@ const goodFiles: Record<string, string> = {
   'first-names.csv': 'name,languages,never_random\nStella,Afrikaans,\nMatei,,yes\n',
   'languages.jsonl': `${oneLanguage}\n`,
   'meaning-words.jsonl': '{"en":"star","ro":"stea"}\n',
+  'search-words.csv': 'meaning,language,words\nstar,ro,steluță astru\n',
   'wrong-languages.csv': 'name,language\nStella,Arabic\n',
   'first-name-meanings.csv':
     'name,meaning,is_uncertain,source\nStella,star,,https://example.org/stella\n',
@@ -114,6 +115,18 @@ describe('the names for characters, before they are loaded', () => {
       'first-name-meanings.csv',
       'name,meaning,is_uncertain,source\nStella,star,yes,https://example.org\n',
       'never both',
+    ],
+    [
+      'search words for an unknown meaning',
+      'search-words.csv',
+      'meaning,language,words\nmoon,ro,lunar\n',
+      'search-words.csv, line 2: the meaning is not in meaning-words.jsonl',
+    ],
+    [
+      'search words with a comma',
+      'search-words.csv',
+      'meaning,language,words\nstar,ro,"astru, stelar"\n',
+      'one space between them, without commas',
     ],
   ])('stops at %s and says where', (_damage, fileName, text, message) => {
     const answer = checkWith(fileName, text);

@@ -1,0 +1,1020 @@
+meaning,language,words
+star,en,starry stellar
+star,ro,stele înstelat stelar
+star,sv,stjärnor stjärnklar
+star,nb,stjerneklar
+star,da,stjerneklar
+star,de,Sternchen sternenklar
+star,fr,stellaire
+star,es,estrellado lucero
+star,it,stellare stellato astro
+star,pt,estrelado astro
+moon,en,lunar moonlight
+moon,ro,lunar selenar
+moon,sv,månsken månljus
+moon,nb,måneskinn månelys
+moon,da,måneskin månelys
+moon,de,Mondschein Mondlicht
+moon,fr,lunaire
+moon,es,lunar
+moon,it,lunare
+moon,pt,lunar luar
+sun,en,sunny sunshine solar
+sun,ro,sori însorit solar
+sun,sv,solsken solig
+sun,nb,solskinn solfylt
+sun,da,solskin solrig
+sun,de,sonnig Sonnenschein
+sun,fr,ensoleillé solaire
+sun,es,soleado solar
+sun,it,soleggiato solare
+sun,pt,ensolarado solar
+sky,en,heaven heavenly celestial
+sky,ro,ceruri ceresc rai celest
+sky,sv,himmelsk
+sky,nb,himmelsk
+sky,da,himmelsk
+sky,de,himmlisch
+sky,fr,cieux céleste paradis
+sky,es,celeste celestial paraíso
+sky,it,celeste paradiso
+sky,pt,celeste celestial paraíso
+light,en,shine glow lamp
+light,ro,lumini luminos
+light,sv,ljust sken
+light,nb,lyset skinn
+light,da,lyset skin
+light,de,hell Schein leuchten
+light,fr,lumineux lueur
+light,es,luminoso
+light,it,luminoso
+light,pt,luminoso
+dawn,en,daybreak sunrise morning
+dawn,ro,zoră auroră răsărit dimineață
+dawn,sv,soluppgång morgon morgonrodnad
+dawn,nb,soloppgang morgen morgenrøde
+dawn,da,solopgang morgen morgenrøde
+dawn,de,Sonnenaufgang Morgenröte Morgen
+dawn,fr,aurore matin
+dawn,es,alba aurora madrugada mañana
+dawn,it,aurora mattino
+dawn,pt,aurora alvorada manhã madrugada
+night,en,nocturnal dark darkness
+night,ro,nopți nocturn întuneric
+night,sv,nätter mörker mörk
+night,nb,netter mørke mørk
+night,da,nætter mørke mørk
+night,de,Nächte nächtlich Dunkelheit dunkel
+night,fr,nocturne obscurité sombre
+night,es,nocturno oscuridad oscuro
+night,it,notturno oscurità buio
+night,pt,noturno escuridão escuro
+fire,en,flame burning blaze fiery
+fire,ro,focuri flacără înflăcărat
+fire,sv,låga flamma brinnande
+fire,nb,flamme brennende
+fire,da,flamme brændende
+fire,de,Flamme feurig brennend
+fire,fr,flamme ardent brûlant
+fire,es,llama ardiente
+fire,it,fiamma ardente
+fire,pt,chama ardente
+snow,en,snowy snowflake winter
+snow,ro,zăpezi nea ninsoare omăt fulg iarnă
+snow,sv,snöflinga snöig vinter
+snow,nb,snøfnugg vinter
+snow,da,snefnug vinter
+snow,de,Schneeflocke verschneit Winter
+snow,fr,flocon enneigé hiver
+snow,es,copo nevado invierno
+snow,it,fiocco nevoso inverno
+snow,pt,floco inverno
+rain,en,rainy storm
+rain,ro,ploi ploios furtună
+rain,sv,regnig storm
+rain,nb,regnfull storm
+rain,da,regnfuld storm
+rain,de,regnerisch Sturm
+rain,fr,pluvieux averse tempête
+rain,es,lluvioso tormenta
+rain,it,piovoso tempesta
+rain,pt,chuvoso tempestade
+wind,en,breeze windy air
+wind,ro,vânturi briză adiere
+wind,sv,bris blåst luft
+wind,nb,bris luft
+wind,da,brise blæst luft
+wind,de,Brise windig Luft
+wind,fr,brise souffle air
+wind,es,brisa aire
+wind,it,brezza aria
+wind,pt,brisa ar
+sea,en,ocean marine wave
+sea,ro,mări ocean marin val
+sea,sv,ocean vågor sjö
+sea,nb,ocean bølger sjø
+sea,da,ocean bølger sø
+sea,de,Ozean See Welle
+sea,fr,océan marin vague
+sea,es,océano marino ola
+sea,it,oceano marino onda
+sea,pt,oceano marinho onda
+river,en,stream brook
+river,ro,râuri fluviu pârâu
+river,sv,bäck ström
+river,nb,flod bekk strøm
+river,da,å bæk strøm
+river,de,Strom Bach
+river,fr,fleuve ruisseau
+river,es,arroyo riachuelo
+river,it,ruscello torrente
+river,pt,riacho ribeiro
+water,en,aqua
+water,ro,ape acvatic
+water,sv,vattnet vattnig
+water,nb,vannet vannrik
+water,da,vandet vandrig
+water,de,Gewässer
+water,fr,aquatique
+water,es,aguas acuático
+water,it,acquatico
+water,pt,aquático
+forest,en,woods woodland wood
+forest,ro,păduri codru crâng
+forest,sv,skogar trä
+forest,nb,skoger tre
+forest,da,skove træ
+forest,de,Wälder Forst
+forest,fr,bois sylvestre
+forest,es,selva silvestre
+forest,it,foresta selva silvestre
+forest,pt,bosque mata selva silvestre
+tree,en,oak trees
+tree,ro,copaci arbore pom
+tree,sv,träden ek
+tree,nb,trær eik
+tree,da,træer eg
+tree,de,Bäume Eiche
+tree,fr,arbres chêne
+tree,es,árboles roble
+tree,it,alberi quercia
+tree,pt,árvores carvalho
+flower,en,blossom bloom floral
+flower,ro,flori înflorit floral boboc
+flower,sv,blommor blommande
+flower,nb,blomster blomstrende
+flower,da,blomster blomstrende
+flower,de,Blüte blühen blumig
+flower,fr,fleuri floral éclosion
+flower,es,flores florecer florido
+flower,it,fiori fiorito bocciolo
+flower,pt,flores florido florescer
+rose,en,roses rosebud
+rose,ro,trandafiri roză
+rose,sv,rosor rosenknopp
+rose,nb,roser rosenknopp
+rose,da,roser rosenknop
+rose,de,Rosen Rosenknospe
+rose,fr,rosier roses
+rose,es,rosal rosas
+rose,it,rosaio rose
+rose,pt,roseira rosas
+stone,en,rock pebble
+stone,ro,pietre stâncă
+stone,sv,stenar klippa
+stone,nb,steiner klippe
+stone,da,klippe
+stone,de,Steine Fels Kiesel
+stone,fr,roche caillou rocher
+stone,es,roca guijarro
+stone,it,roccia sasso
+stone,pt,rocha seixo
+rock,en,stone cliff
+rock,ro,stânci piatră
+rock,sv,klippor sten
+rock,nb,klipper stein
+rock,da,klipper sten
+rock,de,Felsen Stein Klippe
+rock,fr,roche pierre falaise
+rock,es,piedra peñasco
+rock,it,pietra rupe
+rock,pt,pedra penhasco
+mountain,en,hill peak
+mountain,ro,munți deal vârf
+mountain,sv,kulle topp fjäll
+mountain,nb,berg ås topp
+mountain,da,bakke top
+mountain,de,Gebirge Hügel Gipfel
+mountain,fr,mont colline sommet
+mountain,es,monte colina cima
+mountain,it,monte collina cima
+mountain,pt,monte colina cume
+earth,en,land soil ground world
+earth,ro,pământuri glie țărână lume
+earth,sv,mark värld
+earth,nb,mark verden
+earth,da,mark verden
+earth,de,Erdboden Land Boden Welt
+earth,fr,sol monde
+earth,es,suelo mundo
+earth,it,suolo mondo
+earth,pt,solo chão mundo
+meadow,en,field pasture clearing
+meadow,ro,pajiști luncă câmp poiană
+meadow,sv,ängar fält hage
+meadow,nb,enger mark
+meadow,da,enge mark
+meadow,de,Wiesen Feld Weide
+meadow,fr,prairie champ clairière
+meadow,es,pradera campo
+meadow,it,campo pascolo radura
+meadow,pt,campina campo pradaria
+bear,en,bears cub
+bear,ro,urși ursoaică
+bear,sv,björnar björnhona
+bear,nb,bjørner binne
+bear,da,bjørne hunbjørn
+bear,de,Bären Bärin
+bear,fr,ourse ourson
+bear,es,osa osezno
+bear,it,orsa orsetto
+bear,pt,ursa
+wolf,en,wolves she-wolf
+wolf,ro,lupi lupoaică
+wolf,sv,vargar ulv varghona varginna
+wolf,nb,ulver varg ulvinne
+wolf,da,ulve varg hunulv
+wolf,de,Wölfe Wölfin
+wolf,fr,louve
+wolf,es,loba
+wolf,it,lupa
+wolf,pt,loba
+lion,en,lioness lions
+lion,ro,lei leoaică
+lion,sv,lejoninna
+lion,nb,løvinne
+lion,da,løvinde
+lion,de,Löwin
+lion,fr,lionne
+lion,es,leona
+lion,it,leonessa
+lion,pt,leoa
+eagle,en,falcon hawk
+eagle,ro,vulturi acvilă șoim
+eagle,sv,örnar falk hök
+eagle,nb,ørner falk hauk
+eagle,da,ørne falk høg
+eagle,de,Falke Habicht
+eagle,fr,faucon épervier
+eagle,es,halcón
+eagle,it,falco
+eagle,pt,falcão gavião
+bird,en,birds feathered
+bird,ro,păsări pasărea
+bird,sv,fåglar
+bird,nb,fugler
+bird,da,fugle
+bird,de,Vöglein
+bird,fr,oiseaux
+bird,es,ave pajarito
+bird,it,uccelli uccellino
+bird,pt,ave passarinho
+deer,en,stag doe fawn
+deer,ro,cerbi căprioară ciută
+deer,sv,rådjur hind
+deer,nb,rådyr hind dådyr
+deer,da,rådyr hind dådyr
+deer,de,Reh Hirschkuh
+deer,fr,biche daim chevreuil
+deer,es,cierva venado
+deer,it,cerbiatto cerva daino
+deer,pt,cerva veado corça
+horse,en,mare stallion horses
+horse,ro,cai iapă armăsar
+horse,sv,sto hingst hästar
+horse,nb,hoppe hingst hester
+horse,da,hoppe hingst heste
+horse,de,Pferde Stute Hengst Ross
+horse,fr,jument chevaux étalon
+horse,es,yegua corcel
+horse,it,cavalla cavalli destriero
+horse,pt,égua corcel
+bee,en,bees honeybee
+bee,ro,albine
+bee,sv,bina honungsbi
+bee,nb,bier honningbie
+bee,da,bier honningbi
+bee,de,Bienen Honigbiene
+bee,fr,abeilles
+bee,es,abejas
+bee,it,api
+bee,pt,abelhas
+brave,en,courage courageous bold fearless daring
+brave,ro,curajos viteaz îndrăzneț brav neînfricat vitejie
+brave,sv,mod tapper orädd djärv
+brave,nb,mot tapper dristig fryktløs
+brave,da,mod tapper dristig frygtløs
+brave,de,Mut tapfer kühn furchtlos
+brave,fr,courageux brave hardi audacieux bravoure intrépide
+brave,es,valiente valor coraje valeroso audaz
+brave,it,coraggioso audace valoroso intrepido
+brave,pt,corajoso valente valentia ousado bravura
+strong,en,strength power powerful mighty
+strong,ro,puternic tare forță tărie
+strong,sv,styrka kraft kraftfull mäktig
+strong,nb,styrke kraft kraftig mektig
+strong,da,styrke kraft kraftfuld mægtig
+strong,de,Stärke Kraft kräftig mächtig
+strong,fr,fort forte puissant puissance
+strong,es,fuerte poder poderoso vigor
+strong,it,forte potente potenza
+strong,pt,forte poder poderoso vigor
+wise,en,wisdom clever smart intelligent
+wise,ro,înțelept deștept isteț inteligent
+wise,sv,vishet klok klokhet smart
+wise,nb,visdom klok smart
+wise,da,visdom klog klogskab
+wise,de,Weisheit klug schlau
+wise,fr,sage intelligent malin
+wise,es,sabio sabia inteligente listo
+wise,it,saggio intelligente
+wise,pt,sábio inteligente esperto
+kind,en,kindness good gentle goodness
+kind,ro,bun bună blând blândețe
+kind,sv,vänlig snällhet god mild
+kind,nb,vennlig snillhet god mild
+kind,da,venlighed god rar mild
+kind,de,Güte gut freundlich lieb sanft
+kind,fr,bon bonne gentil gentillesse doux
+kind,es,bueno amable dulce
+kind,it,buono gentile gentilezza dolce
+kind,pt,bom boa gentil doce amável
+noble,en,nobility highborn
+noble,ro,nobil nobilă
+noble,sv,adlig ädelhet
+noble,nb,adelig adel
+noble,da,adelig adel
+noble,de,adlig Adel
+noble,fr,noble
+noble,es,noble
+noble,it,nobile
+noble,pt,nobre
+free,en,freedom liberty
+free,ro,liber liberă
+free,sv,frihet
+free,nb,frihet
+free,da,frihed
+free,de,Freiheit
+free,fr,libre
+free,es,libre
+free,it,libero libera
+free,pt,livre
+faithful,en,loyal loyalty true devoted
+faithful,ro,fidel credincios loial devotat
+faithful,sv,lojal trohet trogenhet
+faithful,nb,lojal troskap tro
+faithful,da,loyal troskab tro
+faithful,de,Treue loyal ergeben
+faithful,fr,fidèle loyal loyauté dévoué
+faithful,es,fiel leal lealtad
+faithful,it,fedele leale lealtà
+faithful,pt,fiel leal lealdade
+peaceful,en,peace calm quiet serene
+peaceful,ro,liniștit pașnic calm pace senin
+peaceful,sv,lugn stilla fred stillsam
+peaceful,nb,rolig stille fred
+peaceful,da,rolig stille fred
+peaceful,de,ruhig Frieden still sanft
+peaceful,fr,tranquille calme paisible paix serein
+peaceful,es,tranquilo calma pacífico sereno paz
+peaceful,it,tranquillo calmo pacifico sereno pace
+peaceful,pt,tranquilo calmo pacífico sereno paz
+pure,en,purity clean innocent
+pure,ro,pur pură curat neprihănit
+pure,sv,renhet oskyldig
+pure,nb,renhet uskyldig
+pure,da,renhed uskyldig
+pure,de,Reinheit unschuldig
+pure,fr,pur pure innocent
+pure,es,puro pura limpio inocente
+pure,it,puro pura innocente
+pure,pt,puro pura limpo inocente
+bright,en,brilliant shining radiant glowing
+bright,ro,strălucitor luminos radiant
+bright,sv,lysande skinande klar
+bright,nb,lysende skinnende klar
+bright,da,lysende skinnende klar
+bright,de,hell leuchtend glänzend
+bright,fr,brillant lumineux éclatant radieux
+bright,es,brillante luminoso radiante
+bright,it,brillante luminoso splendente radioso
+bright,pt,brilhante luminoso radiante
+famous,en,fame renowned glory well-known
+famous,ro,faimos celebru renumit vestit glorie
+famous,sv,känd ryktbar berömmelse ära
+famous,nb,kjent berømmelse ære
+famous,da,kendt berømmelse ære
+famous,de,bekannt Ruhm ruhmreich
+famous,fr,célèbre renommé connu gloire
+famous,es,famoso célebre conocido gloria
+famous,it,famoso celebre noto gloria
+famous,pt,famoso célebre conhecido glória
+beloved,en,loved dear darling
+beloved,ro,iubit drag dragă
+beloved,sv,kär käraste
+beloved,nb,kjær kjæreste
+beloved,da,kær kæreste
+beloved,de,Geliebte lieb teuer
+beloved,fr,aimé bien-aimée chéri chérie
+beloved,es,amado querido querida
+beloved,it,amato caro cara
+beloved,pt,amado querido querida
+love,en,loving romance heart
+love,ro,dragoste amor iubitor inimă
+love,sv,kärleksfull älska hjärta
+love,nb,kjærlig elske hjerte
+love,da,kærlig elske hjerte
+love,de,lieben liebevoll Herz
+love,fr,aimer amoureux cœur
+love,es,amar cariño amoroso corazón
+love,it,amare affetto cuore
+love,pt,amar carinho amoroso coração
+joy,en,happy happiness cheerful joyful
+joy,ro,bucuros fericit fericire vesel veselie
+joy,sv,glad lycka lycklig
+joy,nb,glad lykke lykkelig
+joy,da,glad lykke lykkelig
+joy,de,fröhlich glücklich Glück froh
+joy,fr,joyeux heureux bonheur gai
+joy,es,alegre feliz felicidad gozo
+joy,it,gioioso felice felicità allegro allegria
+joy,pt,alegre feliz felicidade
+hope,en,hopeful wish
+hope,ro,speranțe nădejde încredere
+hope,sv,hoppfull förhoppning
+hope,nb,håpefull
+hope,da,håbefuld
+hope,de,hoffen hoffnungsvoll
+hope,fr,espérance espérer
+hope,es,esperar ilusión
+hope,it,sperare speranzoso
+hope,pt,esperançoso esperar
+peace,en,peaceful calm
+peace,ro,pașnic liniște împăcare
+peace,sv,fridfull frid lugn
+peace,nb,fredelig ro
+peace,da,fredelig ro
+peace,de,friedlich Friede Ruhe
+peace,fr,paisible calme tranquillité
+peace,es,pacífico calma tranquilidad
+peace,it,pacifico calma tranquillità
+peace,pt,pacífico calma tranquilidade
+life,en,alive living lively
+life,ro,vieți viu trăi
+life,sv,levande leva
+life,nb,levende leve
+life,da,levende leve
+life,de,lebendig lebhaft
+life,fr,vivant vivre
+life,es,vivo viva vivir
+life,it,vivo viva vivere
+life,pt,vivo viva viver
+victory,en,win winner victorious triumph
+victory,ro,victorios învingător triumf biruință
+victory,sv,segrare vinnare triumf
+victory,nb,seierrik vinner triumf
+victory,da,sejrrig vinder triumf
+victory,de,Sieger siegreich Triumph
+victory,fr,victorieux vainqueur triomphe gagner
+victory,es,victorioso vencedor triunfo ganar
+victory,it,vittorioso vincitore trionfo
+victory,pt,vitorioso vencedor triunfo
+gift,en,present blessing
+gift,ro,daruri cadou dăruit
+gift,sv,present skänk
+gift,nb,present
+gift,da,present
+gift,de,Gabe geschenkt
+gift,fr,don présent
+gift,es,don obsequio
+gift,it,regalo
+gift,pt,dom dádiva
+grace,en,gracious mercy favor
+grace,ro,grație milă îndurare
+grace,sv,nådig barmhärtighet gunst
+grace,nb,nådig barmhjertighet gunst
+grace,da,nådig barmhjertighed gunst
+grace,de,gnädig Barmherzigkeit Gunst Anmut
+grace,fr,gracieux miséricorde faveur
+grace,es,misericordia favor
+grace,it,misericordia favore
+grace,pt,misericórdia favor
+king,en,royal monarch prince kingdom
+king,ro,regi regal regat prinț crai domnitor
+king,sv,kunglig prins kungarike
+king,nb,kongelig prins kongerike
+king,da,kongelig prins kongerige
+king,de,königlich Prinz Königreich
+king,fr,royal prince royaume
+king,es,real príncipe reino
+king,it,reale principe regno
+king,pt,real príncipe reino
+queen,en,royal princess
+queen,ro,regine regal prințesă crăiasă
+queen,sv,kunglig prinsessa
+queen,nb,kongelig prinsesse
+queen,da,kongelig prinsesse
+queen,de,königlich Prinzessin
+queen,fr,royale princesse
+queen,es,real princesa
+queen,it,reale principessa
+queen,pt,real princesa
+ruler,en,king queen leader power rule
+ruler,ro,domnitor conducător stăpân rege regină conduce
+ruler,sv,härskarinna ledare regera makt kung
+ruler,nb,herskerinne leder regjere makt konge
+ruler,da,herskerinde leder regere magt konge
+ruler,de,Herrscher Herrscherin regieren Macht Anführer König
+ruler,fr,souverain souveraine gouverner chef roi
+ruler,es,gobernante soberano líder reinar rey
+ruler,it,sovrano sovrana regnare capo re
+ruler,pt,governante soberano líder reinar rei
+warrior,en,fighter soldier knight war
+warrior,ro,războinic luptător soldat cavaler război
+warrior,sv,krigarinna kämpe soldat riddare krig
+warrior,nb,krigerinne kjemper soldat ridder krig
+warrior,da,krigerinde kæmper soldat ridder krig
+warrior,de,Krieger Kriegerin Kämpfer Soldat Ritter Krieg
+warrior,fr,guerrier guerrière combattant soldat chevalier guerre
+warrior,es,guerrero guerrera soldado caballero guerra
+warrior,it,guerriero guerriera soldato cavaliere guerra
+warrior,pt,guerreiro guerreira soldado cavaleiro guerra
+protector,en,guard guardian defender protect shield
+protector,ro,protector apărător ocrotitor păzitor scut
+protector,sv,skydda försvarare väktare sköld
+protector,nb,beskytte forsvarer vokter skjold
+protector,da,beskytte forsvarer vogter skjold
+protector,de,Beschützer Beschützerin Schutz Verteidiger Hüter Schild
+protector,fr,protecteur protectrice défenseur gardien bouclier
+protector,es,protector protectora defensor guardián escudo
+protector,it,protettore protettrice difensore guardiano scudo
+protector,pt,protetor protetora defensor guardião escudo
+farmer,en,farm peasant earth
+farmer,ro,fermier țăran agricultor
+farmer,sv,bönder lantbrukare gård
+farmer,nb,bønder gårdbruker gård
+farmer,da,bønder bonde gård
+farmer,de,Bauer Bäuerin Landwirt Hof
+farmer,fr,agriculteur agricultrice paysan ferme
+farmer,es,agricultor campesino granjero granja
+farmer,it,agricoltore contadino contadina fattoria
+farmer,pt,agricultor camponês lavrador fazenda
+twin,en,twins double
+twin,ro,gemeni geamănă
+twin,sv,tvillingar
+twin,nb,tvillinger
+twin,da,tvillinger
+twin,de,Zwillinge
+twin,fr,jumelle jumeaux
+twin,es,gemela mellizo
+twin,it,gemella gemelli
+twin,pt,gêmea gêmeos
+battle,en,fight war combat
+battle,ro,bătălii luptă război
+battle,sv,slag kamp krig
+battle,nb,slag strid krig
+battle,da,slag strid krig
+battle,de,Schlacht Krieg kämpfen
+battle,fr,combat guerre lutte
+battle,es,combate guerra lucha
+battle,it,combattimento guerra lotta
+battle,pt,combate guerra luta
+army,en,soldiers troops war
+army,ro,armate oaste oștire soldați
+army,sv,armé soldater trupp
+army,nb,armé soldater tropp
+army,da,soldater tropper
+army,de,Armee Soldaten Truppe
+army,fr,soldats troupe
+army,es,armada soldados tropa
+army,it,armata soldati truppa
+army,pt,soldados tropa
+spear,en,lance weapon
+spear,ro,sulițe lance armă
+spear,sv,lans vapen
+spear,nb,lanse våpen
+spear,da,lanse våben
+spear,de,Lanze Waffe
+spear,fr,javelot arme
+spear,es,jabalina arma
+spear,it,giavellotto arma
+spear,pt,arma dardo
+helmet,en,armor protection
+helmet,ro,căști cască armură
+helmet,sv,rustning
+helmet,nb,rustning
+helmet,da,rustning
+helmet,de,Helme Rüstung
+helmet,fr,heaume armure
+helmet,es,casco armadura
+helmet,it,casco armatura
+helmet,pt,capacete armadura
+crown,en,crowned wreath
+crown,ro,coroane încoronat cunună
+crown,sv,krönt krans
+crown,nb,kronet krans
+crown,da,kronet krans
+crown,de,gekrönt Kranz
+crown,es,coronado
+crown,it,coronato ghirlanda
+crown,pt,coroado grinalda
+pearl,en,gem jewel
+pearl,ro,perle giuvaier bijuterie
+pearl,sv,pärlor juvel
+pearl,nb,juvel
+pearl,da,juvel
+pearl,de,Juwel Perlen
+pearl,fr,joyau bijou
+pearl,es,joya
+pearl,it,gioiello
+pearl,pt,joia
+song,en,singing music melody
+song,ro,cântece cânta muzică melodie
+song,sv,sjunga musik melodi visa
+song,nb,synge musikk melodi vise
+song,da,synge musik melodi vise
+song,de,singen Musik Melodie Gesang
+song,fr,chant chanter musique mélodie
+song,es,canto cantar música melodía
+song,it,canto cantare musica melodia
+song,pt,canto cantar música melodia
+gold,en,golden
+gold,ro,auriu aurit
+gold,sv,gyllene
+gold,nb,gyllen
+gold,da,gylden gyldent
+gold,de,golden
+gold,fr,doré
+gold,es,dorado
+gold,it,dorato
+gold,pt,dourado
+honey,en,sweet sweetness
+honey,ro,dulce dulceață
+honey,sv,söt sötma
+honey,nb,søt sødme
+honey,da,sød sødme
+honey,de,süß
+honey,fr,sucré doux
+honey,es,dulce dulzura
+honey,it,dolce dolcezza
+honey,pt,doce doçura
+defends people,en,protector guard guardian defender protect shield
+defends people,ro,ocrotește protector apărător ocrotitor păzitor scut
+defends people,sv,beskyddare skydda försvarare väktare sköld
+defends people,nb,beskytter beskytte vokter skjold
+defends people,da,beskytter beskytte vogter skjold
+defends people,de,beschützt Beschützer Beschützerin Schutz Verteidiger Hüter Schild
+defends people,fr,protège protecteur protectrice défenseur gardien bouclier
+defends people,es,protege protector protectora defensor guardián escudo
+defends people,it,protegge protettore protettrice difensore guardiano scudo
+defends people,pt,protege protetor protetora defensor guardião escudo
+gift of God,en,present blessing
+gift of God,ro,daruri cadou dăruit
+gift of God,sv,present skänk
+gift of God,nb,present
+gift of God,da,present
+gift of God,de,Gabe geschenkt
+gift of God,fr,cadeau présent
+gift of God,es,don obsequio
+gift of God,it,regalo
+gift of God,pt,dom dádiva
+God is gracious,en,grace mercy favor
+God is gracious,ro,har grație milă îndurare
+God is gracious,sv,nåd barmhärtighet gunst
+God is gracious,nb,nåde barmhjertighet gunst
+God is gracious,da,nåde barmhjertighed gunst
+God is gracious,de,Gnade Barmherzigkeit Gunst Anmut
+God is gracious,fr,gracieux miséricorde faveur
+God is gracious,es,gracia misericordia favor
+God is gracious,it,grazia misericordia favore
+God is gracious,pt,graça misericórdia favor
+follower of Christ,en,Christian disciple Jesus
+follower of Christ,ro,creștin creștină ucenic Iisus
+follower of Christ,sv,kristen lärjunge Jesus
+follower of Christ,nb,kristen disippel Jesus
+follower of Christ,da,kristen discipel Jesus
+follower of Christ,de,Christ Christin christlich Jünger Jesus
+follower of Christ,fr,chrétien chrétienne disciple Jésus
+follower of Christ,es,cristiano cristiana discípulo Jesús
+follower of Christ,it,cristiano cristiana discepolo Gesù
+follower of Christ,pt,cristão cristã discípulo Jesus
+humble,en,humility modest
+humble,ro,modest umil smerit smerenie
+humble,sv,ödmjukhet anspråkslös
+humble,nb,ydmykhet beskjeden
+humble,da,ydmyghed beskeden
+humble,de,Demut bescheiden
+humble,fr,humble modeste modestie
+humble,es,humilde modesto
+humble,it,umile modesto modestia
+humble,pt,humilde modesto modéstia
+man,en,male masculine men
+man,ro,bărbați masculin
+man,sv,manlig
+man,nb,menn mannlig
+man,da,mænd mandlig
+man,de,Männer männlich
+man,fr,masculin
+man,es,masculino varón
+man,it,maschile uomini
+man,pt,homens masculino
+small,en,little tiny short
+small,ro,mic micuț scund
+small,sv,små lilla pytteliten kort
+small,nb,små lita bitteliten kort
+small,da,små lillebitte kort
+small,de,winzig kurz
+small,fr,petit minuscule
+small,es,pequeño diminuto bajo
+small,it,piccolo minuscolo basso
+small,pt,pequeno pequena minúsculo baixo
+victory of the people,en,win winner victorious triumph
+victory of the people,ro,victorie victorios învingător triumf biruință
+victory of the people,sv,segrare vinnare triumf
+victory of the people,nb,seierrik vinner triumf
+victory of the people,da,sejrrig vinder triumf
+victory of the people,de,Sieger siegreich Triumph
+victory of the people,fr,victorieux vainqueur triomphe gagner
+victory of the people,es,victorioso vencedor triunfo ganar
+victory of the people,it,vittorioso vincitore trionfo
+victory of the people,pt,vitorioso vencedor triunfo
+wisdom,en,wise clever smart intelligent
+wisdom,ro,înțelept deștept isteț inteligent
+wisdom,sv,vis klok klokhet smart
+wisdom,nb,vis klok smart
+wisdom,da,vis klog klogskab
+wisdom,de,weise klug schlau
+wisdom,fr,sage intelligent malin
+wisdom,es,sabio sabia inteligente listo
+wisdom,it,saggio intelligente
+wisdom,pt,sábio inteligente esperto
+famous in battle,en,fame renowned glory well-known fight war combat
+famous in battle,ro,bătălie faimos celebru renumit vestit glorie bătălii război
+famous in battle,sv,känd ryktbar berömmelse ära slag kamp krig
+famous in battle,nb,kamp kjent berømmelse ære slag krig
+famous in battle,da,kendt berømmelse ære slag strid krig
+famous in battle,de,bekannt Ruhm ruhmreich Schlacht Krieg kämpfen
+famous in battle,fr,bataille célèbre renommé connu gloire guerre lutte
+famous in battle,es,famoso célebre conocido gloria combate guerra lucha
+famous in battle,it,famoso celebre noto gloria combattimento guerra lotta
+famous in battle,pt,famoso célebre conhecido glória combate guerra luta
+beautiful,en,beauty pretty lovely handsome
+beautiful,ro,frumos frumoasă chipeș minunat
+beautiful,sv,skönhet skön fin snygg
+beautiful,nb,skjønnhet pen nydelig
+beautiful,da,skønhed skøn køn dejlig
+beautiful,de,Schönheit hübsch
+beautiful,fr,beau belle joli jolie
+beautiful,es,bello bella hermoso hermosa guapo
+beautiful,it,bello bella bellissimo
+beautiful,pt,belo bela bonito bonita lindo linda
+blessed,en,blessing bless
+blessed,ro,binecuvântat binecuvântată
+blessed,sv,välsignelse
+blessed,nb,velsignelse
+blessed,da,velsignelse
+blessed,de,Segen segnen
+blessed,fr,béni bénie bénir
+blessed,es,bendito bendecido
+blessed,it,benedetto benedetta
+blessed,pt,abençoado abençoada bendito
+divinely beautiful,en,beauty pretty lovely handsome
+divinely beautiful,ro,frumos frumoasă chipeș minunat
+divinely beautiful,sv,skönhet skön fin snygg
+divinely beautiful,nb,skjønnhet pen nydelig
+divinely beautiful,da,skønhed skøn køn dejlig
+divinely beautiful,de,Schönheit hübsch
+divinely beautiful,fr,beau belle joli jolie
+divinely beautiful,es,bello bella hermoso hermosa guapo
+divinely beautiful,it,bello bella bellissimo
+divinely beautiful,pt,belo bela bonito bonita lindo linda
+holy,en,saint sacred
+holy,ro,sfânt sfântă sacru
+holy,sv,helgon sankt helighet
+holy,nb,helgen sankt
+holy,da,helgen sankt
+holy,de,Heilige Sankt
+holy,fr,saint sainte sacré
+holy,es,santo santa sagrado san
+holy,it,santo santa sacro san
+holy,pt,santo santa sagrado
+mighty in battle,en,strong strength power powerful fight war combat
+mighty in battle,ro,bătălie puternic tare forță tărie bătălii război
+mighty in battle,sv,stark styrka kraft kraftfull slag kamp krig
+mighty in battle,nb,sterk kamp styrke kraft kraftig slag krig
+mighty in battle,da,stærk styrke kraft kraftfuld slag strid krig
+mighty in battle,de,stark Stärke Kraft kräftig Schlacht Krieg kämpfen
+mighty in battle,fr,force bataille fort forte puissant guerre lutte
+mighty in battle,es,fuerza fuerte poderoso vigor combate guerra lucha
+mighty in battle,it,forza forte potente combattimento guerra lotta
+mighty in battle,pt,força forte poderoso vigor combate guerra luta
+ruler of the home,en,king queen leader power rule
+ruler of the home,ro,domnește domnitor conducător stăpân rege regină
+ruler of the home,sv,härskare härskarinna ledare regera makt kung
+ruler of the home,nb,hersker herskerinne leder regjere makt konge
+ruler of the home,da,hersker herskerinde leder regere magt konge
+ruler of the home,de,Herrscher Herrscherin regieren Macht Anführer König
+ruler of the home,fr,souverain souveraine gouverner chef roi
+ruler of the home,es,gobernante soberano líder reinar rey
+ruler of the home,it,sovrano sovrana regnare capo re
+ruler of the home,pt,governante soberano líder reinar rei
+wild,en,untamed wilderness
+wild,ro,sălbatică nestăpânit sălbăticie
+wild,sv,vildmark otämd
+wild,nb,villmark utemmet
+wild,da,vildmark utæmmet
+wild,de,ungezähmt Wildnis
+wild,fr,indompté
+wild,es,indómito
+wild,it,indomito
+wild,pt,indomável
+guardian,en,guard keeper watchman protect
+guardian,ro,paznic păzitor gardian veghe ocrotește
+guardian,sv,vakt väktarinna skydda
+guardian,nb,vakt beskytte
+guardian,da,vagt beskytte
+guardian,de,Hüter Hüterin Wächter Wächterin wachen Schutz
+guardian,fr,gardien gardienne garde veiller protéger
+guardian,es,guardián guardiana guarda cuidar proteger
+guardian,it,guardiano guardiana custode proteggere
+guardian,pt,guardião guardiã vigia proteger
+wealth,en,rich riches fortune prosperity wealthy
+wealth,ro,bogat bogată avere avuție prosper
+wealth,sv,rik förmögenhet välstånd
+wealth,nb,rik formue velstand
+wealth,da,rig formue velstand
+wealth,de,reich Vermögen Wohlstand
+wealth,fr,riche fortune prospérité
+wealth,es,rico rica fortuna prosperidad
+wealth,it,ricco ricca fortuna prosperità
+wealth,pt,rico rica fortuna prosperidade
+noble birth,en,nobility aristocrat highborn well-born
+noble birth,ro,nobil noblețe viță
+noble birth,sv,adlig
+noble birth,nb,adelig adel
+noble birth,da,adelig adel
+noble birth,de,adlig Adel edel Geburt
+noble birth,fr,noblesse lignée
+noble birth,es,nobleza linaje nacimiento
+noble birth,it,nobiltà stirpe
+noble birth,pt,nobreza linhagem
+happy,en,happiness joy lucky cheerful
+happy,ro,fericit fericită bucurie noroc vesel
+happy,sv,lycka glad glädje
+happy,nb,lykke glad glede
+happy,da,lykke glad glæde
+happy,de,Glück fröhlich Freude froh
+happy,fr,heureux heureuse joie joyeux
+happy,es,feliz alegre alegría
+happy,it,felice gioia allegro
+happy,pt,feliz alegre alegria
+friend of horses,en,horse rider
+friend of horses,ro,cal prieten călăreț
+friend of horses,sv,häst ryttare
+friend of horses,nb,hest rytter
+friend of horses,da,hest rytter
+friend of horses,de,Pferd Freund Reiter
+friend of horses,fr,cheval ami cavalier
+friend of horses,es,caballo amigo jinete
+friend of horses,it,cavallo amico cavaliere
+friend of horses,pt,cavalo amigo cavaleiro
+man of God,en,men
+man of God,ro,bărbat
+man of God,sv,man
+man of God,nb,mann
+man of God,da,mand
+man of God,de,Männer
+man of God,fr,hommes
+man of God,es,hombres
+man of God,it,uomini
+man of God,pt,homens
+divine knowledge,en,wisdom secret know
+divine knowledge,ro,înțelepciune secret știință
+divine knowledge,sv,vishet hemlighet
+divine knowledge,nb,visdom hemmelighet
+divine knowledge,da,visdom hemmelighed
+divine knowledge,de,Weisheit Geheimnis
+divine knowledge,fr,connaissance sagesse secret
+divine knowledge,es,conocimiento sabiduría secreto
+divine knowledge,it,conoscenza saggezza segreto
+divine knowledge,pt,conhecimento sabedoria segredo
+army leader,en,general commander warrior chief soldiers
+army leader,ro,conducător comandant general oaste căpetenie
+army leader,sv,ledare befälhavare general här krigare
+army leader,nb,leder general hær kriger
+army leader,da,leder general hær kriger
+army leader,de,Heerführer Heerführerin Anführer General Krieger Armee
+army leader,fr,chef général commandant guerrier
+army leader,es,líder general comandante guerrero
+army leader,it,capo generale comandante guerriero
+army leader,pt,líder general comandante guerreiro
+violet,en,violets flower purple
+violet,ro,violete viorea toporaș floare mov
+violet,sv,violer blomma lila
+violet,nb,fioler blomst lilla
+violet,da,violer blomst lilla
+violet,de,Blume lila
+violet,fr,fleur violettes
+violet,es,flor violetas morado
+violet,it,fiore viole
+violet,pt,flor violetas roxo
+knot,en,rope tie
+knot,ro,noduri legătură
+knot,sv,knutar rep
+knot,nb,knuter tau
+knot,da,knuder reb
+knot,de,Seil
+knot,fr,corde lien
+knot,es,cuerda lazo
+knot,it,corda legame
+knot,pt,corda laço
+protection,en,protect shelter guard shield
+protection,ro,protecție apărare adăpost scut
+protection,sv,beskydd skydda sköld
+protection,nb,vern beskytte skjold
+protection,da,værn beskytte skjold
+protection,de,beschützen Schild
+protection,fr,protéger abri bouclier
+protection,es,proteger refugio escudo
+protection,it,proteggere riparo scudo
+protection,pt,proteger abrigo escudo
+counsel,en,advice advise wise guidance
+counsel,ro,sfaturi sfătuitor înțelept povață
+counsel,sv,rådgivare vis
+counsel,nb,rådgiver vis
+counsel,da,rådgiver vis
+counsel,de,Ratgeber Ratschlag weise
+counsel,fr,conseiller conseillère sage
+counsel,es,consejero consejera sabio
+counsel,it,consigliere consigliera saggio
+counsel,pt,conselheiro conselheira sábio
+fame,en,famous glory renown well-known
+fame,ro,faimos celebru renumit vestit glorie
+fame,sv,berömd känd ära ryktbar
+fame,nb,berømt kjent ære
+fame,da,berømt kendt ære
+fame,de,berühmt bekannt ruhmreich
+fame,fr,célèbre renommé gloire connu
+fame,es,famoso famosa célebre gloria
+fame,it,famoso famosa celebre gloria
+fame,pt,famoso famosa célebre glória
+serious,en,earnest strict stern severe
+serious,ro,serios serioasă sever grav
+serious,sv,allvar sträng
+serious,nb,alvor streng
+serious,da,alvor streng
+serious,de,ernsthaft streng
+serious,fr,sérieuse sévère grave
+serious,es,serio seria severo
+serious,it,serio seria severo
+serious,pt,sério séria severo
+listening,en,listen hear hearing listener
+listening,ro,asculta auzi aude atent
+listening,sv,lyssna höra
+listening,nb,lytte høre
+listening,da,lytte høre
+listening,de,hören lauschen
+listening,fr,écouter entendre
+listening,es,escuchar oír
+listening,it,ascoltare sentire udire
+listening,pt,escutar ouvir
+new,en,fresh beginning start
+new,ro,nou nouă început
+new,sv,nytt början
+new,nb,nytt begynnelse
+new,da,nyt begyndelse
+new,de,Anfang Neubeginn
+new,fr,nouveau nouvelle début
+new,es,nuevo nueva comienzo
+new,it,nuovo nuova inizio
+new,pt,novo nova começo
+new victory,en,win winner victorious triumph fresh beginning start
+new victory,ro,noutate victorios învingător triumf biruință nou început
+new victory,sv,segrare vinnare triumf nytt början
+new victory,nb,seierrik vinner triumf nytt begynnelse
+new victory,da,sejrrig vinder triumf nyt begyndelse
+new victory,de,neu Sieger siegreich Triumph Anfang Neubeginn
+new victory,fr,nouveauté victorieux vainqueur triomphe gagner nouveau début
+new victory,es,novedad victorioso vencedor triunfo ganar nuevo comienzo
+new victory,it,novità vittorioso vincitore trionfo nuovo inizio
+new victory,pt,novidade vitorioso vencedor triunfo novo começo
+thunder,en,storm lightning thor
+thunder,ro,tunete furtună fulger
+thunder,sv,storm blixt tordön
+thunder,nb,storm lyn
+thunder,da,storm lyn
+thunder,de,Gewitter Sturm Blitz
+thunder,fr,orage foudre éclair tempête
+thunder,es,tormenta rayo relámpago
+thunder,it,tempesta fulmine lampo
+thunder,pt,tempestade raio relâmpago

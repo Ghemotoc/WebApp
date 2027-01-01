@@ -100,5 +100,16 @@
     "noStory": "Eine Figur braucht zuerst eine Geschichte. Der Name wartet hier.",
     "startStory": "Geschichte beginnen",
     "findName": "Namen finden"
+  },
+  "search": {
+    "label": "Nach Bedeutung suchen",
+    "placeholder": "Stern, Wolf, Winter",
+    "button": "Suchen",
+    "found": "Namen mit der Bedeutung {{word}}",
+    "none": "Kein Name hier bedeutet {{word}}",
+    "similar": "Aber diese schreibt man fast so.",
+    "simpler": "Versuch es mit einem einfacheren Wort wie Stern.",
+    "more": "Es kann mehr geben, denn wir kennen nicht die Bedeutung jedes Namens.",
+    "clear": "Suche löschen"
   }
 }

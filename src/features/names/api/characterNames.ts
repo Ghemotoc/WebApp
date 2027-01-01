@@ -162,3 +162,34 @@ export async function fetchRandomNames(
   if (error) throw new Error(error.message);
   return (data as unknown as NameCardData[] | null) ?? [];
 }
+
+/** What a search by meaning found. */
+export interface FoundNames {
+  /** The best first: at most 200 by meaning, or ten by spelling. */
+  names: NameCardData[];
+  /** True when no name means the word, and these are only spelled almost like it. */
+  is_spelling: boolean;
+}
+
+/**
+ * Searches for names that mean a word (S1-E3-35). The word goes in the request's body, never in an
+ * address, and nobody keeps or counts it (LEGAL and PRIVACY, 31 Dec 2026).
+ *
+ * @param client - the shared Supabase client
+ * @param wish - the page's language, the typed word and a language's address name, or null for any
+ * @returns the names
+ * @throws when the database can't be reached
+ */
+export async function fetchNamesByMeaning(
+  client: AppSupabaseClient,
+  wish: { language: string; word: string; languageSlug: string | null },
+): Promise<FoundNames> {
+  const { data, error } = await client.rpc('search_character_names', {
+    wanted_kind: 'first',
+    wanted_language: wish.language,
+    typed_words: wish.word,
+    name_language: wish.languageSlug as string,
+  });
+  if (error) throw new Error(error.message);
+  return data as unknown as FoundNames;
+}

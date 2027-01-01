@@ -7881,6 +7881,7 @@ export type Database = {
         Row: {
           created_at: string;
           id: number;
+          search_words: NonNullable<Json>;
           texts: NonNullable<Json>;
           updated_at: string;
         };
@@ -7888,12 +7889,14 @@ export type Database = {
         Insert: {
           created_at?: string;
           id?: never;
+          search_words?: NonNullable<Json>;
           texts: NonNullable<Json>;
           updated_at?: string;
         };
         Update: {
           created_at?: string;
           id?: never;
+          search_words?: NonNullable<Json>;
           texts?: NonNullable<Json>;
           updated_at?: string;
         };
@@ -21646,10 +21649,22 @@ export type Database = {
       };
       name_public_domain_tag: { Args: Record<PropertyKey, never>; Returns: number };
       name_reserved_reason: { Args: { name: string }; Returns: string };
+      name_search_fold: { Args: { value: string }; Returns: string };
       name_slug: { Args: { name: string }; Returns: string };
       name_word_check: {
         Args: { name: string; name_kind: string; target_user_id: string };
         Returns: string;
+      };
+      name_word_fit: {
+        Args: {
+          folded_word: string;
+          meant: Omit<
+            Database['public']['Tables']['name_meaning_words']['Row'],
+            Database['public']['Tables']['name_meaning_words']['ComputedFields']
+          >;
+          wanted_language: string;
+        };
+        Returns: number;
       };
       names_by_language: {
         Args: { english: string; other_names: Json; romanian: string };
@@ -21664,6 +21679,19 @@ export type Database = {
           kind: string;
           romanian: string;
         }[];
+      };
+      names_spelled_like: {
+        Args: { folded_word: string; name_language: string; wanted_kind: string };
+        Returns: number[];
+      };
+      names_that_mean: {
+        Args: {
+          folded_words: string[];
+          name_language: string;
+          wanted_kind: string;
+          wanted_language: string;
+        };
+        Returns: number[];
       };
       needs_country_consent: { Args: { target_user_id: string }; Returns: boolean };
       needs_legal_acceptance: { Args: { target_user_id: string }; Returns: boolean };
@@ -23634,6 +23662,15 @@ export type Database = {
       };
       scrub_error_text: { Args: { max_length: number; raw_text: string }; Returns: string };
       scrub_route_path: { Args: { raw_path: string }; Returns: string };
+      search_character_names: {
+        Args: {
+          name_language?: string;
+          typed_words: string;
+          wanted_kind: string;
+          wanted_language: string;
+        };
+        Returns: Json;
+      };
       search_dictionary_for: { Args: { language_code: string }; Returns: unknown };
       search_filter_phrases_in: {
         Args: { folded_words: string[] };

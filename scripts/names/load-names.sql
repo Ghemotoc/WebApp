@@ -3,7 +3,7 @@
 -- Who runs it: the workflow "Load names" (.github/workflows/load-names.yml), from the repository's
 -- root, after scripts/names/check-names.py found no problem; or a person, on a local database:
 --   psql "$DATABASE" -v ON_ERROR_STOP=1 --file scripts/names/load-names.sql
--- What it reads: the five files in content/names/. A name is always text here, never a part of a
+-- What it reads: the six files in content/names/. A name is always text here, never a part of a
 -- command: psql copies the files into temporary tables first (Quinn, 31 Dec 2026).
 -- What it writes: new names, new languages, and changed words, marks and meanings. Running it twice
 -- changes nothing. A language that wrong-languages.csv names leaves its name. It never takes a name
@@ -23,6 +23,8 @@ create temporary table loaded_languages (language jsonb) on commit drop;
 create temporary table loaded_words (texts jsonb) on commit drop;
 create temporary table loaded_meanings (name text, meaning text, is_uncertain text, source text) on commit drop;
 create temporary table loaded_wrong (name text, label text) on commit drop;
+create temporary table loaded_search (meaning text, language text, words text) on commit drop;
+\copy loaded_search from 'content/names/search-words.csv' with (format csv, header true)
 \copy loaded_wrong from 'content/names/wrong-languages.csv' with (format csv, header true)
 \copy loaded_names from 'content/names/first-names.csv' with (format csv, header true)
 \copy loaded_meanings from 'content/names/first-name-meanings.csv' with (format csv, header true)
@@ -81,6 +83,15 @@ where known.kind = 'first' and known.name = wrong.name and spoken.label = wrong.
 insert into public.name_meaning_words as known (texts)
 select texts from loaded_words
 on conflict ((texts ->> 'en')) do update set texts = excluded.texts where known.texts is distinct from excluded.texts;
+-- The other words that find a meaning (S1-E3-35). One that left the file leaves the search.
+update public.name_meaning_words as known set search_words = fresh.search_words
+from (
+  select words.id, coalesce(jsonb_object_agg(loaded.language, loaded.words)
+    filter (where loaded.language is not null), '{}'::jsonb) as search_words
+  from public.name_meaning_words as words
+  left join loaded_search as loaded on loaded.meaning = words.texts ->> 'en'
+  group by words.id) as fresh
+where known.id = fresh.id and known.search_words is distinct from fresh.search_words;
 update public.character_names as known
 set is_origin_uncertain = coalesce(loaded.is_uncertain, '') = 'yes', meaning_source = loaded.source
 from loaded_meanings as loaded

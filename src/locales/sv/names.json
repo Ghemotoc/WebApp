@@ -100,5 +100,16 @@
     "noStory": "En karaktär behöver en berättelse först. Namnet väntar här.",
     "startStory": "Börja på en berättelse",
     "findName": "Hitta ett namn"
+  },
+  "search": {
+    "label": "Sök på betydelse",
+    "placeholder": "stjärna, varg, vinter",
+    "button": "Sök",
+    "found": "Namn som betyder {{word}}",
+    "none": "Inget namn här betyder {{word}}",
+    "similar": "Men de här stavas nästan så.",
+    "simpler": "Prova ett enklare ord, som stjärna.",
+    "more": "Det kan finnas fler, för vi vet inte vad alla namn betyder.",
+    "clear": "Rensa sökningen"
   }
 }

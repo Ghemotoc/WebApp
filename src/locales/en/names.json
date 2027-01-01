@@ -101,5 +101,16 @@
     "noStory": "A character needs a story first. The name will wait here.",
     "startStory": "Start a story",
     "findName": "Find a name"
+  },
+  "search": {
+    "label": "Search by meaning",
+    "placeholder": "star, wolf, winter",
+    "button": "Search",
+    "found": "Names that mean {{word}}",
+    "none": "No name here means {{word}}",
+    "similar": "But these are spelled almost like it.",
+    "simpler": "Try a simpler word, like star.",
+    "more": "There may be more, because we don’t know the meaning of every name.",
+    "clear": "Clear search"
   }
 }

@@ -9,7 +9,7 @@ What can go wrong: any problem ends the run with exit code 1 and one line for ea
 twenty. Nothing is ever written.
 
 The files, described in content/names/README.md: first-names.csv, languages.jsonl,
-first-name-meanings.csv, meaning-words.jsonl and wrong-languages.csv.
+first-name-meanings.csv, meaning-words.jsonl, search-words.csv and wrong-languages.csv.
 """
 import csv
 import json
@@ -121,8 +121,24 @@ def check_meanings(rows, words, names, problems):
         seen.add(row["name"])
 
 
+def check_search_words(rows, words, problems):
+    """Check the other words that find a meaning: a known meaning, a language and one row for both."""
+    known = {word.get("en") for word in words}
+    seen = set()
+    for number, row in enumerate(rows, 2):
+        where = f"search-words.csv, line {number}"
+        if row["meaning"] not in known or row["language"] not in SITE_LANGUAGES:
+            problems.append(f"{where}: the meaning is not in meaning-words.jsonl, or the language is unknown.")
+        if (row["meaning"], row["language"]) in seen:
+            problems.append(f"{where}: {row['meaning']} has two rows in {row['language']}.")
+        # The loader splits at single spaces, so a comma would become a part of a word.
+        if not row["words"] or " ".join(row["words"].split()) != row["words"] or "," in row["words"]:
+            problems.append(f"{where}: write the words with one space between them, without commas.")
+        seen.add((row["meaning"], row["language"]))
+
+
 def main():
-    """Check the five files and say what is wrong, or how many names are ready."""
+    """Check the six files and say what is wrong, or how many names are ready."""
     folder = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_FOLDER
     fewest = int(sys.argv[2]) if len(sys.argv) > 2 else FEWEST_NAMES
     problems = []
@@ -136,6 +152,8 @@ def main():
     meanings = read_table(folder, "first-name-meanings.csv",
                           ["name", "meaning", "is_uncertain", "source"], problems)
     check_meanings(meanings, words, names, problems)
+    search_words = read_table(folder, "search-words.csv", ["meaning", "language", "words"], problems)
+    check_search_words(search_words, words, problems)
     if problems:
         print("\n".join(problems[:MOST_MESSAGES]), file=sys.stderr)
         print(f"{len(problems)} problems. Nothing was loaded.", file=sys.stderr)

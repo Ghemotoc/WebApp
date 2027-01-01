@@ -101,5 +101,16 @@
     "noStory": "Un personaggio ha prima bisogno di una storia. Il nome ti aspetta qui.",
     "startStory": "Comincia una storia",
     "findName": "Trova un nome"
+  },
+  "search": {
+    "label": "Cerca per significato",
+    "placeholder": "stella, lupo, inverno",
+    "button": "Cerca",
+    "found": "Nomi che significano {{word}}",
+    "none": "Nessun nome qui significa {{word}}",
+    "similar": "Ma questi si scrivono quasi allo stesso modo.",
+    "simpler": "Prova una parola più semplice, come stella.",
+    "more": "Potrebbero essercene altri, perché non conosciamo il significato di ogni nome.",
+    "clear": "Cancella la ricerca"
   }
 }

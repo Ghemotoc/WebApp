@@ -101,5 +101,16 @@
     "noStory": "Un personaj are nevoie mai întâi de o poveste. Numele te așteaptă aici.",
     "startStory": "Începe o poveste",
     "findName": "Găsește un nume"
+  },
+  "search": {
+    "label": "Caută după semnificație",
+    "placeholder": "stea, lup, iarnă",
+    "button": "Caută",
+    "found": "Nume care înseamnă {{word}}",
+    "none": "Niciun nume de aici nu înseamnă {{word}}",
+    "similar": "Dar acestea se scriu aproape la fel.",
+    "simpler": "Încearcă un cuvânt mai simplu, ca stea.",
+    "more": "Pot fi mai multe, pentru că nu știm semnificația fiecărui nume.",
+    "clear": "Șterge căutarea"
   }
 }

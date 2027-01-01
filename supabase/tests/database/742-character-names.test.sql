@@ -44,6 +44,7 @@ $$;
 -- Step 1: nothing is loaded yet.
 delete from public.character_names;
 delete from public.name_languages;
+delete from public.name_meaning_words;
 select public.refresh_character_names();
 select is(public.character_names_page('first', 'en'), null, 'without names there is no page');
 select is((select count(*)::integer from public.character_name_sitemap_paths()), 0, 'and no address for search engines');

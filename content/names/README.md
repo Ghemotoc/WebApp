@@ -8,6 +8,7 @@ The names on the page "Character names" (S1-E3-28). The database holds them. The
 | `languages.jsonl` | One language a line: its label, its address (`slug`), its letters in order, its own letters, and its words in the ten languages of the website |
 | `first-name-meanings.csv` | `name`; `meaning`, English words from `meaning-words.jsonl` with `;` between them; `is_uncertain`, `yes` when good sources disagree, and then no meaning; `source`, one link |
 | `meaning-words.jsonl` | One short meaning a line, in the languages of the website: `{"en": "star", "ro": "stea"}`. English has to be there |
+| `search-words.csv` | `meaning`, the English word from `meaning-words.jsonl`; `language`; `words`, other words that find the same meaning, with a space between them: `brave,ro,curajos`. The page never shows them |
 | `wrong-languages.csv` | `name` and `language`: a language that the source gave and that is wrong, such as Arabic for the Finnish name Juhani. `check-names.py` stops when one comes back |
 
 ## Where the names come from

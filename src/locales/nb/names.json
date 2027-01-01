@@ -100,5 +100,16 @@
     "noStory": "En karakter trenger en fortelling først. Navnet venter her.",
     "startStory": "Begynn på en fortelling",
     "findName": "Finn et navn"
+  },
+  "search": {
+    "label": "Søk på betydning",
+    "placeholder": "stjerne, ulv, vinter",
+    "button": "Søk",
+    "found": "Navn som betyr {{word}}",
+    "none": "Ingen navn her betyr {{word}}",
+    "similar": "Men disse skrives nesten slik.",
+    "simpler": "Prøv et enklere ord, som stjerne.",
+    "more": "Det kan finnes flere, for vi vet ikke hva alle navn betyr.",
+    "clear": "Tøm søket"
   }
 }
