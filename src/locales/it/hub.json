@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Laboratorio · {{productName}}",
     "heading": "Tutto per il prossimo capitolo.",
-    "signedOut": "Accedi per vedere concorsi, guide e strumenti di scrittura.",
     "logIn": "Accedi",
     "contests": {
       "closesToday": "Chiude oggi",
@@ -392,7 +391,6 @@
       "documentTitle": "Concorsi e risultati · {{productName}}",
       "backToHub": "Torna all’Angolo della scrittura",
       "intro": "Concorsi aperti, concorsi di classe e risultati, ognuno con le sue regole e i piazzamenti completi.",
-      "signedOut": "Accedi per vedere i concorsi aperti.",
       "openHeading": "Aperti adesso",
       "classesHeading": "Nelle classi",
       "resultsHeading": "Risultati",
@@ -456,7 +454,6 @@
     "goWrite": "Apri Scrivi",
     "markFailed": "Impossibile salvare. Riprova.",
     "loading": "Caricamento…",
-    "daysLabel": "I giorni del percorso di scrittura",
-    "signedOut": "Accedi per seguire il percorso di scrittura."
+    "daysLabel": "I giorni del percorso di scrittura"
   }
 }

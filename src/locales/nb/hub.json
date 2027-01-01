@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Skribenthuben · {{productName}}",
     "heading": "Alt til neste kapittel.",
-    "signedOut": "Logg inn for å se konkurranser, guider og skriveverktøy.",
     "logIn": "Logg inn",
     "contests": {
       "closesToday": "Stenger i dag",
@@ -367,7 +366,6 @@
       "documentTitle": "Konkurranser og resultater · {{productName}}",
       "backToHub": "Tilbake til Skribenthuben",
       "intro": "Åpne konkurranser, klassekonkurranser og resultater, hver med regler og alle plasseringene.",
-      "signedOut": "Logg inn for å se åpne konkurranser.",
       "openHeading": "Åpent for bidrag",
       "classesHeading": "I klasser",
       "resultsHeading": "Resultater",
@@ -430,7 +428,6 @@
     "goWrite": "Åpne Skriv",
     "markFailed": "Kunne ikke lagre. Prøv igjen.",
     "loading": "Laster inn …",
-    "daysLabel": "Dagene i læringsløpet",
-    "signedOut": "Logg inn for å følge læringsløpet."
+    "daysLabel": "Dagene i læringsløpet"
   }
 }

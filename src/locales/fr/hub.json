@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Atelier · {{productName}}",
     "heading": "Tout pour le prochain chapitre.",
-    "signedOut": "Connecte-toi pour voir les concours, les guides et les outils d’écriture.",
     "logIn": "Se connecter",
     "contests": {
       "closesToday": "Ferme aujourd’hui",
@@ -392,7 +391,6 @@
       "documentTitle": "Concours et résultats · {{productName}}",
       "backToHub": "Retour au Coin écriture",
       "intro": "Les concours ouverts, les concours de classe et les résultats, avec leur règlement et tout le classement.",
-      "signedOut": "Connecte-toi pour voir les concours ouverts.",
       "openHeading": "Participations ouvertes",
       "classesHeading": "Dans les classes",
       "resultsHeading": "Résultats",
@@ -456,7 +454,6 @@
     "goWrite": "Ouvrir Écrire",
     "markFailed": "Impossible d’enregistrer. Réessaie.",
     "loading": "Chargement…",
-    "daysLabel": "Jours du parcours d’apprentissage",
-    "signedOut": "Connecte-toi pour suivre le parcours d’apprentissage."
+    "daysLabel": "Jours du parcours d’apprentissage"
   }
 }
