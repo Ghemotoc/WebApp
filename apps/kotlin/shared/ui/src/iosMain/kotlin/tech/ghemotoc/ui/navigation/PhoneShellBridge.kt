@@ -40,6 +40,9 @@ import tech.ghemotoc.ui.data.backendForScreens
 import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.platform.returnedFromAddress
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.search.AppleSearch
+import tech.ghemotoc.ui.search.AppleSearchShown
+import tech.ghemotoc.ui.search.LocalAppleSearch
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -225,6 +228,8 @@ fun TabRootViewController(
  *
  * @param openRouteKey pushes a screen onto Search's stack, given its route key.
  * @param goBack pops the top screen off Search's stack.
+ * @param appleSearch Apple's own field at the foot of an iPhone, or null on an iPad, where the page draws ours.
+ * @param onSearch hears what Apple's field shows now and each time the page changes it.
  * @return the view controller hosting [SearchRoot].
  */
 fun SearchRootViewController(
@@ -232,8 +237,11 @@ fun SearchRootViewController(
     goBack: () -> Unit,
     appleBar: AppleBar,
     onBar: (AppleBarShown) -> Unit,
+    appleSearch: AppleSearch?,
+    onSearch: (AppleSearchShown) -> Unit,
 ): UIViewController = hostedPlace(PhoneNavigator(openRouteKey, goBack), appleBar, onBar) {
-    SearchRoot(modifier = Modifier.fillMaxSize())
+    LaunchedEffect(appleSearch) { appleSearch?.let { search -> snapshotFlow { search.shown }.collect { onSearch(it) } } }
+    CompositionLocalProvider(LocalAppleSearch provides appleSearch) { SearchRoot(modifier = Modifier.fillMaxSize()) }
 }
 
 /**
