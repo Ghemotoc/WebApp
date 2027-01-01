@@ -3,7 +3,7 @@
 -- members only and links to the Privacy notice; a member reads it in the language of the page; and it
 -- comes before the switch keep_reported_text goes on.
 -- Who runs it: CI's database job. What it checks: the row of migration
--- 20270205101653_s1_e10_40_notice_reports_keep_the_text.sql. The seed ends the notice, so this test
+-- 20270205101701_s1_e10_40_notice_reports_keep_the_text.sql. The seed ends the notice, so this test
 -- brings it back inside its own transaction.
 begin;
 

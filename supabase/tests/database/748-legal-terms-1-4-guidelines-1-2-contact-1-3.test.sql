@@ -5,7 +5,7 @@
 -- apps; the guidelines have one new paragraph before the one on pictures; the Contact page no longer
 -- says that somebody is always on call and keeps the one hour; nothing else on the pages changed.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
--- 20270205101652_s1_e14_24_terms_1_4_guidelines_1_2_contact_1_3.sql. Personas: none; reads only.
+-- 20270205101700_s1_e14_24_terms_1_4_guidelines_1_2_contact_1_3.sql. Personas: none; reads only.
 begin;
 
 create extension if not exists pgtap with schema extensions;
