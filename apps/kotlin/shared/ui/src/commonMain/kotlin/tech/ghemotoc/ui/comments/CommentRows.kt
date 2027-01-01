@@ -31,6 +31,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.core.rules.keptApart
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.HintLine
@@ -214,7 +215,7 @@ private fun aboutWords(comment: CommentAnswer, isBesideText: Boolean): String? {
         CommentPlace.Earlier -> stringResource(Res.string.comments__comment__onEarlierVersion)
         null -> null
     }
-    val quote = comment.quote?.let { stringResource(Res.string.comments__paragraph__quotedWords, oneLine(it.text)) }
+    val quote = comment.quote?.let { stringResource(Res.string.comments__paragraph__quotedWords, keptApart(oneLine(it.text))) }
     return metaLine(place.takeUnless { isBesideText }, quote).takeIf { it.isNotEmpty() }
 }
 

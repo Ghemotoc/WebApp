@@ -1,5 +1,5 @@
 {
-  "$comment": "Shared cases for textDirectionOf() in src/lib/text-direction.ts and isRightToLeft() in the apps (S1-E16-32).",
+  "$comment": "Shared cases for textDirectionOf(), textDirectionFromLetters() and keptApart() in src/lib/text-direction.ts and isRightToLeft(), startsRightToLeft() and keptApart() in the apps (S1-E16-32, S1-E16-62).",
   "rightToLeft": [
     "ar",
     "he",
@@ -19,5 +19,19 @@
     "ku-Arab-IQ",
     "az-Arab"
   ],
-  "leftToRight": ["en", "ro", "ku", "ku-Latn", "ar-Latn", "zh-Hant", "ja", "grc", "en-GB", ""]
+  "leftToRight": ["en", "ro", "ku", "ku-Latn", "ar-Latn", "zh-Hant", "ja", "grc", "en-GB", ""],
+  "wordsFromTheRight": [
+    "שלום לכולם.",
+    "«كانت المحطة هادئة.»",
+    "12. سلام",
+    "اردو and English",
+    "🌙 שלום"
+  ],
+  "wordsFromTheLeft": ["I read it.", "He said שלום", "Привет", "你好", "नमस्ते", "12:30", "🌙", ""],
+  "keptApart": [
+    { "words": "نور", "expected": "\u2068نور\u2069" },
+    { "words": "Lia and نور", "expected": "\u2068Lia and نور\u2069" },
+    { "words": "Lia", "expected": "Lia" },
+    { "words": "春樹", "expected": "春樹" }
+  ]
 }

@@ -34,7 +34,7 @@ import {
   type CoverTitleFontKey,
   type CoverTitleLook,
 } from '../../src/lib/cover-title';
-import { textDirectionOf } from '../../src/lib/text-direction';
+import { keptApart, textDirectionFromLetters, textDirectionOf } from '../../src/lib/text-direction';
 
 /** Reads one case file. */
 function cases<Shape>(name: string): Shape {
@@ -195,7 +195,13 @@ describe('shared contact detail cases', () => {
 });
 
 describe('the shared cases of which way a language runs', () => {
-  const file = cases<{ rightToLeft: string[]; leftToRight: string[] }>('text-direction');
+  const file = cases<{
+    rightToLeft: string[];
+    leftToRight: string[];
+    wordsFromTheRight: string[];
+    wordsFromTheLeft: string[];
+    keptApart: { words: string; expected: string }[];
+  }>('text-direction');
 
   it.each(file.rightToLeft)('runs "%s" from right to left', (languageTag) => {
     expect(textDirectionOf(languageTag)).toBe('rtl');
@@ -203,6 +209,18 @@ describe('the shared cases of which way a language runs', () => {
 
   it.each(file.leftToRight)('runs "%s" from left to right', (languageTag) => {
     expect(textDirectionOf(languageTag)).toBe('ltr');
+  });
+
+  it.each(file.wordsFromTheRight)('starts the words "%s" at the right', (words) => {
+    expect(textDirectionFromLetters(words)).toBe('rtl');
+  });
+
+  it.each(file.wordsFromTheLeft)('starts the words "%s" at the left', (words) => {
+    expect(textDirectionFromLetters(words)).toBe('ltr');
+  });
+
+  it.each(file.keptApart)('keeps "$words" apart only when it must', ({ words, expected }) => {
+    expect(keptApart(words)).toBe(expected);
   });
 });
 

@@ -10,6 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.TextDirection
+import tech.ghemotoc.core.rules.isRightToLeft
+import tech.ghemotoc.core.rules.keptApart
 import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.RowEnd
@@ -18,12 +21,21 @@ import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.theme.GhemotocText
 
-/** Text in the story's own language, so screen readers pronounce it right (WCAG 2.2, 3.1.2). */
-fun TextStyle.inLanguage(languageCode: String?): TextStyle =
-    if (languageCode.isNullOrBlank()) this else copy(localeList = LocaleList(languageCode))
+/**
+ * Text in the story's own language, so screen readers pronounce it right (WCAG 2.2, 3.1.2) and
+ * Arabic, Hebrew, Persian and Urdu run from right to left (S1-E16-62).
+ */
+fun TextStyle.inLanguage(languageCode: String?): TextStyle {
+    if (languageCode.isNullOrBlank()) return this
+    return copy(
+        localeList = LocaleList(languageCode),
+        textDirection = if (isRightToLeft(languageCode)) TextDirection.Rtl else textDirection,
+    )
+}
 
-/** Facts joined by middots, without the missing ones. */
-fun metaLine(vararg facts: String?): String = facts.filterNot { it.isNullOrBlank() }.joinToString(FACT_DOT)
+/** Facts joined by middots, without the missing ones. A name in Arabic or Hebrew keeps the order of the others. */
+fun metaLine(vararg facts: String?): String =
+    facts.filterNot { it.isNullOrBlank() }.joinToString(FACT_DOT) { keptApart(it.orEmpty()) }
 
 /** Words that stay on one line together, such as "All ages": the spaces between them don't break. */
 fun String.keptTogether(): String = replace(' ', NO_BREAK_SPACE)

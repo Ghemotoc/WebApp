@@ -187,6 +187,8 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
+            Shot("reader-hebrew", route = chapterOf("hebrew")),
+            Shot("comments-hebrew", route = AppRoute.ChapterComments("hebrew", "rdr1")),
         ) + commentShots() + noteShots()
     }
 

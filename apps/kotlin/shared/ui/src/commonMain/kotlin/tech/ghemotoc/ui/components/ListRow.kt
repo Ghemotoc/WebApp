@@ -132,6 +132,8 @@ internal fun ListRow(
 private fun RowWords(title: String, line: AnnotatedString?, look: RowLook, isLarge: Boolean, isNew: Boolean) {
     Text(
         title,
+        // The whole width, so that a title in Arabic or Hebrew starts at the right.
+        Modifier.fillMaxWidth(),
         style = look.title,
         color = look.color,
         // Cut text keeps its whole wording for screen readers.

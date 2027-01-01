@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.help
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -46,6 +47,7 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.byItsLetters
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
 import tech.ghemotoc.ui.library.LibraryPageLoader
@@ -152,7 +154,7 @@ private fun MessageBlock(message: SupportMessage) {
         val who = if (message.isFromTeam) Res.string.support__ticket__team else Res.string.support__ticket__you
         Text(stringResource(who), style = GhemotocText.label, color = GhemotocTokens.colors.heading)
         Instant.parseOrNull(message.at)?.let { HintLine(momentText(it)) }
-        Text(message.body, style = GhemotocText.body, color = GhemotocTokens.colors.body)
+        Text(message.body, Modifier.fillMaxWidth(), style = GhemotocText.body.byItsLetters(), color = GhemotocTokens.colors.body)
     }
 }
 
