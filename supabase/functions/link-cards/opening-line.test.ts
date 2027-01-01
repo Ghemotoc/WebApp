@@ -30,6 +30,10 @@ describe('a classic’s opening line', () => {
     expect(openingLine(chapter)).toBe('In plenty and in time of need');
   });
 
+  it('doesn’t quote a line with a sign the card’s fonts lack (S1-E5-56)', () => {
+    expect(openingLine('Follow the \u2192 to the old mill house.')).toBeNull();
+  });
+
   it('gives nothing to quote when the chapter has no prose', () => {
     expect(openingLine('I.\n\nII.')).toBeNull();
     expect(openingLine(null)).toBeNull();

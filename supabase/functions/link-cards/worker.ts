@@ -26,6 +26,7 @@
  */
 import { cardAltText, cardTreeFor } from './drawings.ts';
 import { canDrawCard } from './cards.ts';
+import { drawableSigns } from './drawable-signs.ts';
 import type { CardBrand, CardDetails, CardNode, CardWordsByLanguage } from './cards.ts';
 
 /** The public bucket the cards live in (migration 20270205101029). */
@@ -291,6 +292,16 @@ export function withProductName(due: DueCard, productName: string): DueCard {
   return { ...due, details: JSON.parse(filled) as CardDetails };
 }
 
+/**
+ * Writes a card's words with signs that the fonts can draw, so no empty box shows (S1-E5-56).
+ *
+ * @param due - one due card
+ * @returns the card, with its signs ready for the drawing and the alt text
+ */
+export function withDrawableSigns(due: DueCard): DueCard {
+  return { ...due, details: JSON.parse(drawableSigns(JSON.stringify(due.details))) as CardDetails };
+}
+
 /** What drawing one claim's cards gave, before saving. */
 interface DrawingOutcome {
   drawn: DrawnCard[];
@@ -338,7 +349,7 @@ async function drawDueCards(
   brand: CardBrand,
   claimedCards: DueCard[],
 ): Promise<Omit<WorkerResult, 'withdrawn'>> {
-  const dueCards = claimedCards.map((due) => withProductName(due, brand.name));
+  const dueCards = claimedCards.map((due) => withDrawableSigns(withProductName(due, brand.name)));
   // Step 1: set aside the cards whose letters the fonts lack; they keep the colour square.
   const undrawable: UndrawableCard[] = dueCards
     .filter((due) => !canDrawCard(due.details))
