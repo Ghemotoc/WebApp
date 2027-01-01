@@ -1,7 +1,7 @@
 // The iPhone and iPad app's frame: Apple's own tab bar and menu (APPS-IOS-1, APPS Apple).
 // iPhone: Home, Library, Write and Profile as icons, with Search apart (S1-E16-60). iPad: the same
-// places with their names in Apple's menu at the left, in pairs, with Inbox and Together, the shelves
-// opened last and a foot (S1-E16-53, 57). The member can close the menu; iOS remembers that, and then
+// places with their names in Apple's menu at the left, with Inbox and Together, the shelves opened
+// last and a foot (S1-E16-53, 57). The member can close the menu; iOS remembers that, and then
 // the places stand at the top (S1-E16-18g; Robert, 23 Dec 2026).
 // Who calls it: ContentView.swift.
 // What it calls next: PhoneShellBridgeKt and MenuBridgeKt in the SharedUi framework for the places, what
@@ -39,6 +39,13 @@ struct RootTabView: View {
 
     /// How high the foot of the menu is; the foot tells it.
     @State private var footHeight: CGFloat = 132
+
+    /// The least room kept for the foot. Apple measures it only once, when the menu opens, so a foot that
+    /// grew later ran off the screen (iOS 27.3). The foot stands at the bottom of this room.
+    private static let footRoom: CGFloat = 210
+
+    /// True while the places stand in the menu, false while they stand at the top.
+    @State private var isMenuOpen = true
 
     /// Very large text leaves no room for the shelves over the foot (design rule 11).
     @Environment(\.dynamicTypeSize) private var textSize
@@ -103,8 +110,8 @@ private extension RootTabView {
             .accessibilityLabel(Text(LocalizedStringKey(Place.search.titleKey)))
     }
 
-    /// The places of an iPad's menu. Home and Search, Library and Write, Inbox and Together stand
-    /// together; Profile is at the foot, and only among the tabs when the menu is closed.
+    /// The places of an iPad's menu. Home, Search, Library, Write, Inbox and Together stand
+    /// in one list; Profile is at the foot, and only among the tabs when the menu is closed.
     @TabContentBuilder<String> var padPlaces: some TabContent<String> {
         padTab(.home)
         // Without Apple's search role, so the icon stands in line with the others.
@@ -114,20 +121,21 @@ private extension RootTabView {
         padTab(.profile)
             .customizationID("ghemotoc.profile")
             .customizationBehavior(.disabled, for: .sidebar, .tabBar)
-            .defaultVisibility(.hidden, for: .sidebar)
+            // Apple hides a tab in both places at once, so it is hidden only while the menu is open.
+            .defaultVisibility(isMenuOpen ? .hidden : .visible, for: .sidebar)
         if !isVisitor {
-            TabSection {
-                ForEach(PhoneShellBridgeKt.menuOnlyPages(), id: \.route) { page in
-                    Tab(value: page.route) {
-                        menuPageScreen(page)
-                    } label: {
-                        PadPlaceLabel(place: Place(menuPage: page), isOpen: openPlace == page.route)
-                    }
-                    .badge(page == .inbox ? menu?.inboxBadge.map { Text(verbatim: $0) } : nil)
-                    .customizationID("ghemotoc.\(page.route)")
-                    .customizationBehavior(.disabled, for: .sidebar, .tabBar)
-                    .defaultVisibility(.hidden, for: .tabBar)
+            // No TabSection: without a name Apple still draws an empty heading with an arrow.
+            ForEach(PhoneShellBridgeKt.menuOnlyPages(), id: \.route) { page in
+                Tab(value: page.route) {
+                    menuPageScreen(page)
+                } label: {
+                    PadPlaceLabel(place: Place(menuPage: page), isOpen: openPlace == page.route)
                 }
+                .badge(page == .inbox ? menu?.inboxBadge.map { Text(verbatim: $0) } : nil)
+                .customizationID("ghemotoc.\(page.route)")
+                .customizationBehavior(.disabled, for: .sidebar, .tabBar)
+                // Only in the menu. Hiding it from the tab bar with defaultVisibility brings Apple's Edit button.
+                .tabPlacement(.sidebarOnly)
             }
         }
         if !shelves.isEmpty {
@@ -145,7 +153,7 @@ private extension RootTabView {
             }
             .customizationID("ghemotoc.shelves")
             .customizationBehavior(.disabled, for: .sidebar, .tabBar)
-            .defaultVisibility(.hidden, for: .tabBar)
+            .tabPlacement(.sidebarOnly)
         }
     }
 
@@ -207,7 +215,7 @@ private extension RootTabView {
         makeRoot: @escaping (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
     ) -> some View {
         NavigationHost(storageKey: route, titleKey: titleKey, stack: stacks.stack(for: route), makeRoot: makeRoot)
-            .tellingWhereTabsStand()
+            .tellingWhereTabsStand { isMenuOpen = $0 }
     }
 
     /// The foot of the menu: the story to continue, the account, Settings and Log out.
@@ -223,6 +231,7 @@ private extension RootTabView {
         .frame(height: footHeight)
         // The foot never touches the menu's edge (design rule 9).
         .padding(PadMenuHead.inside)
+        .frame(height: max(Self.footRoom, footHeight + 2 * PadMenuHead.inside), alignment: .bottom)
     }
 }
 
@@ -296,6 +305,8 @@ private extension RootTabView {
 /// Tells the shared Kotlin screens where Apple's tabs stand, so Home leaves out what the iPad's menu
 /// already shows. iOS says it only to the views inside a tab, so each tab carries this.
 private struct TabsPlaceReporter: ViewModifier {
+    /// Hears true when the menu opens and false when it closes.
+    let menuOpened: (Bool) -> Void
     @Environment(\.tabBarPlacement) private var placement
 
     func body(content: Content) -> some View {
@@ -307,13 +318,14 @@ private struct TabsPlaceReporter: ViewModifier {
     /// Passes the place on; a tab that isn't in sight has none and says nothing.
     private func report() {
         guard let placement else { return }
+        menuOpened(placement == .sidebar)
         PhoneShellBridgeKt.tabsMoved(isInMenu: placement == .sidebar, isAtTop: placement == .topBar)
     }
 }
 
 private extension View {
     /// See ``TabsPlaceReporter``.
-    func tellingWhereTabsStand() -> some View {
-        modifier(TabsPlaceReporter())
+    func tellingWhereTabsStand(menuOpened: @escaping (Bool) -> Void) -> some View {
+        modifier(TabsPlaceReporter(menuOpened: menuOpened))
     }
 }
