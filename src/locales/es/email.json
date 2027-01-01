@@ -217,7 +217,7 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Solicitud recibida [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Gracias por escribir. Tu solicitud es la #{{number}}: “{{subject}}”.\n\nUna persona lee cada solicitud. Solemos responder en un día laborable, siempre en un mes como máximo.\n\nPara agregar algo, responde y deja [#{{number}}] en el asunto.",
+    "acknowledgementBody": "Gracias por escribir. Tu solicitud es la #{{number}}: “{{subject}}”.\n\nUna persona lee cada solicitud. Respondemos en el plazo de un mes, normalmente mucho antes.\n\nPara agregar algo, responde y deja [#{{number}}] en el asunto.",
     "acknowledgementInApp": "También puedes leerla y responder en Solicitudes de ayuda: {{link}}",
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Para contestar, responde y deja [#{{number}}] en el asunto.",

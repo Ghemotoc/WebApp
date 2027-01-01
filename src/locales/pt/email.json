@@ -217,7 +217,7 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Pedido recebido [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Agradecemos a mensagem. Seu pedido é o #{{number}}: “{{subject}}”.\n\nUma pessoa lê cada pedido. Em geral respondemos em um dia útil, e sempre em até um mês.\n\nPara acrescentar algo, responda e mantenha [#{{number}}] no assunto.",
+    "acknowledgementBody": "Agradecemos a mensagem. Seu pedido é o #{{number}}: “{{subject}}”.\n\nUma pessoa lê cada pedido. Respondemos em até um mês, em geral bem antes.\n\nPara acrescentar algo, responda e mantenha [#{{number}}] no assunto.",
     "acknowledgementInApp": "Também dá para ler e responder em Pedidos de suporte: {{link}}",
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Para responder, use Responder e mantenha [#{{number}}] no assunto.",

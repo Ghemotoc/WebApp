@@ -217,7 +217,7 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Richiesta ricevuta [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Grazie per averci scritto. La richiesta è la n. {{number}}: “{{subject}}”.\n\nUna persona legge ogni richiesta. Di solito rispondiamo entro un giorno lavorativo, sempre entro un mese.\n\nPer aggiungere qualcosa, rispondi e lascia [#{{number}}] nell’oggetto.",
+    "acknowledgementBody": "Grazie per averci scritto. La richiesta è la n. {{number}}: “{{subject}}”.\n\nUna persona legge ogni richiesta. Rispondiamo entro un mese, di solito molto prima.\n\nPer aggiungere qualcosa, rispondi e lascia [#{{number}}] nell’oggetto.",
     "acknowledgementInApp": "Puoi anche leggerla e rispondere in Richieste di assistenza: {{link}}",
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Rispondi a questa email e lascia [#{{number}}] nell’oggetto.",

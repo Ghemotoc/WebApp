@@ -217,7 +217,7 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Demande reçue [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Merci pour ton message. Ta demande porte le numéro #{{number}} : « {{subject}} ».\n\nUne personne lit chaque demande. Nous répondons en général en un jour ouvré, et toujours en un mois au plus.\n\nPour ajouter quelque chose, réponds et garde [#{{number}}] dans l’objet.",
+    "acknowledgementBody": "Merci pour ton message. Ta demande porte le numéro #{{number}} : « {{subject}} ».\n\nUne personne lit chaque demande. Nous répondons dans un délai d’un mois, et en général bien plus vite.\n\nPour ajouter quelque chose, réponds et garde [#{{number}}] dans l’objet.",
     "acknowledgementInApp": "Tu peux aussi la lire et y répondre dans Demandes d’aide : {{link}}",
     "replySubject": "Re : {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Pour nous répondre, réponds à cet e-mail et garde [#{{number}}] dans l’objet.",
