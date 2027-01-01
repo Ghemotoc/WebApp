@@ -103,6 +103,12 @@ android {
     // The pictures of the screens (APPS-SHOTS-1) draw the real app, so they need its texts and fonts.
     testOptions.unitTests.isIncludeAndroidResources = true
 
+    // A test that fails now and then, only on GitHub, can't be looked at afterwards: its reason has to
+    // stand in the log (S1-E16-39, the quote card on 1 Jan 2027).
+    testOptions.unitTests.all { test ->
+        test.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
