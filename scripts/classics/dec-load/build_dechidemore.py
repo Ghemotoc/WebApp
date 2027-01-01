@@ -18,7 +18,8 @@ IDS = ['en-dec-the-satyricon-complete',
        'en-dec-the-book-of-the-thousand-nights-and-a-night-10',
        'fr-dangerous-liaisons',
        'fr-the-diary-of-a-chambermaid',
-       'de-dream-story']
+       'de-dream-story',
+       'ru-yama-the-pit']
 EVERY = next(json.loads(x)['hidden_in_countries'] for x in gzip.open(f'{P}/works-dechidesa.jsonl.gz', 'rt', encoding='utf-8')
              if len(json.loads(x).get('hidden_in_countries', [])) > 200)
 latest = {}

@@ -24,3 +24,4 @@ en-dec-the-book-of-the-thousand-nights-and-a-night-10 https://www.gutenberg.org/
 fr-dangerous-liaisons https://fr.wikisource.org/w/index.php?oldid=13888940 zlmujb
 fr-the-diary-of-a-chambermaid https://fr.wikisource.org/w/index.php?oldid=13645239 qiv163
 de-dream-story https://de.wikisource.org/w/index.php?oldid=4424317 zqi2kw
+ru-yama-the-pit https://ru.wikisource.org/w/index.php?oldid=5828816 -
