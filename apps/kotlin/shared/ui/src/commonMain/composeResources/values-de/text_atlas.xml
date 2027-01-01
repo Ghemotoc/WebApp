@@ -427,6 +427,10 @@
     <string name="atlas__connections__add__firstStandIn">die erste Figur</string>
     <string name="atlas__connections__add__secondStandIn">die andere Figur</string>
     <string name="atlas__connections__add__open">Beziehung hinzufügen</string>
+    <string name="atlas__connections__change__open">Ändern</string>
+    <string name="atlas__connections__change__heading">Beziehung ändern</string>
+    <string name="atlas__connections__change__save">Speichern</string>
+    <string name="atlas__connections__change__changedUndo">Beziehung geändert.</string>
     <string name="atlas__connections__list__heading">Beziehungen</string>
     <string name="atlas__connections__list__sheetHeading">Beziehungen</string>
     <string name="atlas__connections__list__none">Noch keine Beziehungen.</string>

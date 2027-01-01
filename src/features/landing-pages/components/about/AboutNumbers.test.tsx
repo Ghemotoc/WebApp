@@ -137,17 +137,26 @@ describe('the numbers of the About us page', () => {
     expect(screen.queryByText(/works by members/)).not.toBeInTheDocument();
   });
 
-  it('leaves the section out with fewer than three cards', () => {
-    const almostEmpty = {
-      ...numbers,
+  it('shows the section with one or two cards, and leaves it out with none', () => {
+    const none = {
+      members: 0,
       countries: [],
       memberWorks: 0,
       languages: 0,
       classicAuthors: 0,
+      classicWorks: 0,
     };
-    vi.mocked(useAboutNumbers).mockReturnValue(almostEmpty);
-    renderWithProviders(<AboutNumbers language="en" />, 'en');
-    expect(screen.queryByRole('region')).not.toBeInTheDocument();
+    /** How many cards the page draws for these numbers. */
+    const cardsFor = (shown: Partial<typeof numbers>) => {
+      vi.mocked(useAboutNumbers).mockReturnValue({ ...none, ...shown });
+      const { unmount } = renderWithProviders(<AboutNumbers language="en" />, 'en');
+      const drawn = screen.queryAllByRole('listitem').length;
+      unmount();
+      return drawn;
+    };
+    expect(cardsFor({ members: 312, classicWorks: 24150 })).toBe(2);
+    expect(cardsFor({ classicWorks: 24150 })).toBe(1);
+    expect(cardsFor({})).toBe(0);
   });
 
   it('leaves the section out when there are no numbers to show', () => {

@@ -20,6 +20,12 @@
       "nonfiction": "Essays und Memoiren",
       "any": "Geschichten und Gedichte"
     },
+    "formNouns": {
+      "fiction": "geschichten, märchen, novellen, romane, roman",
+      "poetry": "gedichte, verse, poesie, lyrik",
+      "drama": "stücke, skripte",
+      "nonfiction": "essays, memoiren"
+    },
     "genreWords": {
       "action_adventure": "Abenteuergeschichten und Actionromane",
       "bedtime_stories": "Gutenachtgeschichten und kurze Geschichten für Kinder",
