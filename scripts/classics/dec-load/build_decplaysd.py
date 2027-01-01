@@ -109,6 +109,25 @@ BOOKS = {
 }
 
 
+# a front or back piece by the translator that stays out (the rule on introductions): one plain sentence at the end
+# of the blurb says so, in the blurb's language
+BLURB_NOTE = {
+    "es-dec-comedias-tomo-1-de-3": "La introducción del traductor, que abre la edición original, no se incluye aquí.",
+    "es-dec-obras-dramaticas-de-euripides-1-de-3":
+        "El prólogo y la introducción del traductor, que abren la edición original, no se incluyen aquí.",
+    "fr-dec-aristophane-traduction-nouvelle-tome-premier":
+        "La préface de Sully Prudhomme, qui ouvre l'édition d'origine, n'est pas reprise ici.",
+    "fr-dec-aristophane-traduction-nouvelle-tome-second":
+        "La préface de Sully Prudhomme, qui ouvre l'édition d'origine, n'est pas reprise ici.",
+    "en-dec-specimens-of-greek-tragedy-aeschylus-and-sophocles":
+        "The translator's preface to the original edition is not included here.",
+    "en-dec-faust-part-1-translated-into-english-in-the-original-metres":
+        "The translator's preface and his poem to Goethe, which open the original edition, are not included here.",
+    "es-dec-fausto-primera-parte": "La carta-prólogo del traductor y la reseña de la segunda parte, que acompañan "
+                                   "la edición original, no se incluyen aquí.",
+}
+
+
 def no_footnotes(line):
     """A source line without its inline notes ("[Footnote: ... [Greek: ...] ...]"), brackets counted."""
     out, depth, k = [], 0, 0
@@ -297,6 +316,8 @@ def main():
         assert max(len(b) for _, b in chapters) <= LIMIT, i
         out = dict(old_row); out["chapters"] = [dict(title=t, body=b) for t, b in chapters]
         out["moves_from"] = 1; out["moves_md5"] = md5(as_stored(chapters[0][1], lang))
+        if i in BLURB_NOTE:
+            assert BLURB_NOTE[i] not in out["blurb"]; out["blurb"] = out["blurb"].rstrip() + " " + BLURB_NOTE[i]
         rows.append(out); before.append(old_row)
         report[i] = {"old": [c["title"] for c in old_row["chapters"]], "new": [(t, len(b)) for t, b in chapters],
                      "back": back, "skipped": skipped, "unsure": unsure, "joined": joined}
