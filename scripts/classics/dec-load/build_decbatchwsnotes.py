@@ -51,7 +51,8 @@ FILES = {
     "wsnotese": {
         "fr-dec-voyage-dun-naturaliste-autour-du-monde": {"keep": "all"},
         "de-dec-charles-darwin-uber-die-entstehung-der-arten-im-thier-und-pf": {"keep": DE_SIGNED},
-        "es-dec-vida-y-escritos-del-dr-jose-rizal": {"keep": "all"},
+        "es-dec-vida-y-escritos-del-dr-jose-rizal": {"keep": "all", "number": "order",  # the text cites notes by these numbers
+            "fix": [("{{may|Rizal}", "Rizal")]},
         "ro-dec-romanii-supt-mihai-voievod-viteazul-introducere": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130326.json"},
     },
 }
@@ -172,6 +173,14 @@ def build(o, pages, spec):
         if not note or EDITOR.search(note): continue
         if spec["keep"] != "all" and not spec["keep"](note): continue
         keep.append(k)
+    for k, snippet in spec.get("manual", {}).items():  # mark k (0-based) right after this text, which must occur once
+        hits = [(w, ci) for w, (_, ci, end) in enumerate(lw)
+                if ch[ci]["body"].count(snippet) == 1 and ch[ci]["body"].find(snippet) + len(snippet) == end]
+        assert len(hits) == 1 and pl.get(k) is None, (k, snippet, len(hits))
+        pl[k] = hits[0][0]
+    for old, new in spec.get("fix", []):  # source faults in a note's text, the same note only
+        hit = [k for k in keep if old in notes[marks[k]]]; assert len(hit) == 1, old
+        notes[marks[hit[0]]] = notes[marks[hit[0]]].replace(old, new)
     unplaced = [k for k in keep if pl.get(k) is None]
     byc = {}
     for k in keep:
@@ -182,7 +191,7 @@ def build(o, pages, spec):
         body = ch[ci]["body"]; items.sort()
         ins, n, notes_at = [], 0, {}
         for end, k in items:
-            n += 1
+            n = k + 1 if spec.get("number") == "order" else n + 1
             at = end
             while at < len(body) and body[at] in "»”’\")]*_" and body[at] != "\n": at += 1
             j = at
