@@ -37,6 +37,13 @@ describe("the apps' languages", () => {
     expect(project).toContain(`developmentRegion = ${defaultLanguage};`);
   });
 
+  it('are the languages Android keeps in the package, with the one for Portugal', () => {
+    const build = readFileSync(join(root, 'apps/kotlin/androidApp/build.gradle.kts'), 'utf8');
+    const list = /localeFilters \+= listOf\(([^)]*)\)/.exec(build)?.[1] ?? '';
+    const codes = [...list.matchAll(/"([\w-]+)"/g)].map(([, code]) => code);
+    expect(codes).toEqual([...appLanguages, 'pt-rPT']);
+  });
+
   it("are written into Android's own list and the shared code", () => {
     for (const contents of buildLanguageFiles().values()) {
       for (const code of appLanguages) expect(contents).toContain(`"${code}"`);

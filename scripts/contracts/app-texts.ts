@@ -8,7 +8,8 @@
  * What it writes: one Compose Multiplatform strings file per locale file, in
  * apps/kotlin/shared/ui/src/commonMain/composeResources/values[-<language>]/text_<file>.xml,
  * and the iPhone shell's string catalog (iosApp/iosApp/Localizable.xcstrings) for the few texts
- * SwiftUI draws itself, such as the tab bar.
+ * SwiftUI draws itself, such as the tab bar. Android gets one small file per language with our own
+ * words for the few texts its screen library brings along (S1-E16-39).
  * English is the default folder (`values/`), because an app opens in the phone's language when we
  * have it and in English otherwise, like the website (LANG-3; S1-E18-15). The list of languages and
  * the files that name them come from app-languages.ts.
@@ -222,6 +223,24 @@ export const iosStringCatalog = 'apps/kotlin/iosApp/iosApp/Localizable.xcstrings
 
 /** Where the sentences iOS shows for {@link iosPermissionKeys} go; Apple fixes the file's name. */
 export const iosPermissionCatalog = 'apps/kotlin/iosApp/iosApp/InfoPlist.xcstrings';
+
+/**
+ * Texts of Android's own screen library that are wrong in some languages, and the text of ours that
+ * takes their place (S1-E16-39). A screen reader says `close_sheet` on the dimmed page behind a
+ * window; the library's German, Swedish and Portuguese words for it are "close the spreadsheet".
+ */
+export const androidLibraryKeys: Readonly<Record<string, string>> = {
+  close_sheet: 'appLibrary:close',
+};
+
+/** Where Android's files for {@link androidLibraryKeys} go, one folder per language. */
+export const androidResourcesFolder = 'apps/kotlin/androidApp/src/main/res';
+
+/**
+ * Folders that need a file of their own although the app has no such language: the library has words
+ * for Portugal, and on a phone from Portugal those would win over ours for Portuguese.
+ */
+const androidRegionFolders: Readonly<Record<string, readonly string[]>> = { pt: ['pt-rPT'] };
 
 /** A translation file: text, lists of text, or nested groups of them. */
 export type TranslationNode = string | string[] | { [key: string]: TranslationNode };
@@ -564,6 +583,40 @@ export function buildAppTextFiles(root: string): Map<string, string> {
   const shellTexts = Object.fromEntries(iosShellKeys.map((key) => [key, key]));
   files.set(iosStringCatalog, iosStringCatalogFile(root, appLanguages, shellTexts));
   files.set(iosPermissionCatalog, iosStringCatalogFile(root, appLanguages, iosPermissionKeys));
+  for (const [path, contents] of androidLibraryFiles(root, appLanguages)) files.set(path, contents);
+  return files;
+}
+
+/**
+ * Builds Android's files with our words for the texts of its screen library.
+ *
+ * @param root the repository root.
+ * @param languages the languages the apps have.
+ * @returns a map from path (relative to the root) to contents.
+ * @throws Error when one of our texts is missing in a language.
+ */
+export function androidLibraryFiles(
+  root: string,
+  languages: readonly string[],
+): Map<string, string> {
+  const files = new Map<string, string>();
+  for (const language of languages) {
+    const texts = Object.entries(androidLibraryKeys).map(([name, key]): AppText => ({
+      kind: 'string',
+      name,
+      text: lookUpText(root, language, key),
+    }));
+    // Android, unlike Compose, drops a bare apostrophe, so it gets a backslash.
+    const contents = stringsFile(`${localesFolder}/${language}`, texts).replace(
+      /<string .*/g,
+      (line) => line.replace(/'/g, "\\'"),
+    );
+    const ownFolder = language === defaultLanguage ? 'values' : `values-${language}`;
+    const regionFolders = (androidRegionFolders[language] ?? []).map((code) => `values-${code}`);
+    for (const folder of [ownFolder, ...regionFolders]) {
+      files.set(`${androidResourcesFolder}/${folder}/text_library.xml`, contents);
+    }
+  }
   return files;
 }
 

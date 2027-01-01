@@ -79,6 +79,8 @@ class ScreenPicturesTest {
         walkThroughStoryStats()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()
+        assertEquals(emptySet(), SpokenNames.missing, "Controls that a screen reader can't name")
+        assertEquals(emptySet(), SpokenNames.tooSmall, "Controls smaller than WCAG 2.2 allows")
         assertEquals(emptySet(), LinesOfFacts.found, "Facts that wrapped and kept their dots (S1-E16-49)")
     }
 

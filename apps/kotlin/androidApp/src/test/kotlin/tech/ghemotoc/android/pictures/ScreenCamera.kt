@@ -286,6 +286,10 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         val picture = emptyPicture()
         WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
         WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).forEach { LinesOfFacts.lookAt(it.semanticsOwner.unmergedRootSemanticsNode, name) }
+        val density = controller.get().resources.displayMetrics.density
+        WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).forEach { app ->
+            SpokenNames.lookAt(app.semanticsOwner.rootSemanticsNode, name, density)
+        }
         val file = File(PICTURES_FOLDER, "$name.png").apply { parentFile.mkdirs() }
         file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

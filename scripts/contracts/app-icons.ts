@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readAppOnlyIcons, readIconSets } from '../icons/phosphor-sets';
 import { phosphorGrid, phosphorPath, type IconWeight } from './phosphor-icons';
+import { fixedMoves } from './svg-moves';
 
 /**
  * The file with our own drawings that only the apps show (S1-E16-33), so that the website's pages
@@ -339,8 +340,9 @@ const kotlinIconsHeader: readonly string[] = [
 function kotlinIconProperty(name: string, shapes: IconShape[]): string {
   const isPhosphor = shapes.some((shape) => shape.grid === phosphorGrid);
   const shapeLines = shapes.map((shape) => {
-    if (isPhosphor) return `            "${shape.pathData}",`;
-    return `            ${shape.filled ? 'Dot' : 'Line'}("${shape.pathData}"),`;
+    const pathData = fixedMoves(shape.pathData);
+    if (isPhosphor) return `            "${pathData}",`;
+    return `            ${shape.filled ? 'Dot' : 'Line'}("${pathData}"),`;
   });
   return [
     `    val ${kotlinIconName(name)}: ImageVector by lazy {`,
@@ -407,7 +409,7 @@ export function kotlinLogosSource(logos: Map<string, BrandLogo>): string {
       `    val ${kotlinIconName(name)}: ImageVector by lazy {`,
       `        logo("${name}", ${logo.width}f, ${logo.height}f, listOf(`,
       ...logo.shapes.map(
-        (shape) => `            Color(0xFF${shape.colour}) to "${shape.pathData}",`,
+        (shape) => `            Color(0xFF${shape.colour}) to "${fixedMoves(shape.pathData)}",`,
       ),
       '        ))',
       '    }',
