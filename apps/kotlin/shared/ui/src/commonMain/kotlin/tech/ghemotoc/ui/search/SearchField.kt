@@ -32,6 +32,7 @@ import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.IconButtonBox
 import tech.ghemotoc.ui.components.ProblemLine
+import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.components.plainBar
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
@@ -39,6 +40,7 @@ import tech.ghemotoc.ui.navigation.LocalIsMenuPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.search__form__clearLabel
+import tech.ghemotoc.ui.resources.search__form__submit
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -51,7 +53,10 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @property placeholder the example in the empty field.
  * @property tooShort what to say about a search for a single letter.
  */
-class SearchFieldWords(val name: String, val placeholder: String, val tooShort: String)
+class SearchFieldWords(val name: String, val placeholder: String, val tooShort: String) {
+    /** The name and the example, said once where they are the same words. */
+    internal fun nameWithExample(): String = listOf(name, placeholder).distinct().joinToString()
+}
 
 /** What the field can do. */
 class SearchFieldActions(val type: (String) -> Unit, val search: () -> Unit, val clear: () -> Unit)
@@ -80,17 +85,19 @@ internal fun SearchBar(
             .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.medium),
         contentAlignment = Alignment.TopCenter,
     ) {
+        val isLarge = hasLargeText()
         val tooShort = words.tooShort.takeIf { isTooShort }
         Column(Modifier.widthIn(max = GhemotocSize.columnMax), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
             SearchRow(typed, actions.search) {
                 FieldBox(
                     typed,
                     onValueChange = { actions.type(it.take(LONGEST_TERM)) },
-                    words.name,
+                    if (isLarge) words.nameWithExample() else words.name,
                     modifier,
                     FieldTyping(KeyboardOptions(imeAction = ImeAction.Search), onKeyboardDone = actions.search),
                     problem = tooShort,
-                    placeholder = words.placeholder,
+                    // Large text has room for one word, so the example goes into the spoken name (Sasha, 1 January 2027).
+                    placeholder = if (isLarge) stringResource(Res.string.search__form__submit) else words.placeholder,
                     leading = { LeadingButton() },
                     trailing = if (typed.isEmpty()) null else ({ ClearButton(actions.clear) }),
                 )

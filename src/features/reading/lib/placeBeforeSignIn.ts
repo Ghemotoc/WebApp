@@ -8,8 +8,10 @@
  * screen) and when it was kept, in localStorage, so a sign-in finished in another tab (the email
  * link) still finds it. Nothing about the person: no account, no address. A place older than a day
  * is dropped, and taking it clears it, so it is saved once only.
- * Who calls it: useSavedPlace (keeps it while signed out) and useCarryPlaceAfterSignIn (takes it
- * after the sign-in). What it calls: localStorage only, inside try/catch, because storage can be
+ * The same kept place brings a visitor back from the writer's shared characters or map to the
+ * chapter they were in (S1-E21-05).
+ * Who calls it: useSavedPlace (keeps it while signed out), useCarryPlaceAfterSignIn (takes it
+ * after the sign-in) and PublicPlanStoryCard (reads it for a visitor). What it calls: localStorage only, inside try/catch, because storage can be
  * blocked (a private window, cleared site data); then the place is simply not carried over.
  */
 import type { PlaceToSave } from '@/features/library/api/library';
@@ -55,6 +57,23 @@ function isRecentPlace(value: unknown): value is KeptPlace {
     typeof place.deviceKind === 'string' &&
     typeof place.keptAt === 'number';
   return hasFields && Date.now() - (place.keptAt ?? 0) < keptForMilliseconds;
+}
+
+/**
+ * The chapter of a story a signed-out visitor was reading, without forgetting it.
+ *
+ * @param storySlug - the story's address
+ * @returns the chapter's code, or null when nothing recent is kept for this story or storage
+ *   can't be read
+ */
+export function chapterKeptForVisitor(storySlug: string): string | null {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+    return isRecentPlace(parsed) && parsed.storySlug === storySlug ? parsed.chapterCode : null;
+  } catch (error) {
+    console.warn('The reading place kept in this browser could not be read.', error);
+    return null;
+  }
 }
 
 /**

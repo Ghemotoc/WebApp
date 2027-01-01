@@ -33,7 +33,6 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.ReadingBar
-import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.home.continueTarget
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.resources.hub__hub__continue__continueLabel
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.stories.withoutLastWordAlone
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -98,7 +98,7 @@ fun ContinueBox(reading: ContinueReadingAnswer, navigator: AppNavigator, modifie
     }
 }
 
-/** The most lines the title takes, one where text is large: a long title must not push the pages out of the menu. */
+/** The most lines the title takes, at every text size (Sasha, 1 January 2027): more would push the pages out of the menu. */
 private const val BOX_LINES = 2
 
 /** The title over the place. */
@@ -106,10 +106,10 @@ private const val BOX_LINES = 2
 private fun BoxWords(story: StoryCardAnswer, facts: String, modifier: Modifier) {
     Column(modifier) {
         Text(
-            story.title,
+            story.title.withoutLastWordAlone(),
             style = GhemotocText.titleMenuStory.inLanguage(story.languageCode),
             color = GhemotocTokens.colors.onCard,
-            maxLines = if (hasLargeText()) 1 else BOX_LINES,
+            maxLines = BOX_LINES,
             overflow = TextOverflow.Ellipsis,
         )
         FactsText(facts, style = GhemotocText.meta, color = GhemotocTokens.colors.onCard)
