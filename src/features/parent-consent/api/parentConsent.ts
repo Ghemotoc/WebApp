@@ -16,13 +16,12 @@
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import {
-  consentFailureSchema,
-  type ConsentAnswer,
-  type ConsentFailure,
-  type ConsentLanguage,
-  type ConsentRequest,
-  type SpotlightAnswer,
+import type {
+  ConsentAnswer,
+  ConsentFailure,
+  ConsentLanguage,
+  ConsentRequest,
+  SpotlightAnswer,
 } from '../../../schemas/parentConsent';
 
 /** Where a request stands: waiting for the parent, or what they answered. */
@@ -180,8 +179,10 @@ async function postToServer(path: string, body: unknown, token?: string): Promis
   }).catch(() => null);
   if (response === null) throw new ParentConsentError('unavailable');
   if (response.ok) return;
-  const failed = consentFailureSchema.safeParse(await response.json().catch(() => null));
-  throw new ParentConsentError(failed.success ? failed.data.error : 'unavailable');
+  // The contract's schema loads only for a refusal: this file is on every page (S1-E1-29).
+  const schemas = await import('../../../schemas/parentConsent').catch(() => null);
+  const failed = schemas?.consentFailureSchema.safeParse(await response.json().catch(() => null));
+  throw new ParentConsentError(failed?.success === true ? failed.data.error : 'unavailable');
 }
 
 /**

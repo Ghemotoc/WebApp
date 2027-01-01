@@ -18,7 +18,7 @@ import type {
 import { writerNameOnPage } from '@/lib/classicAuthorName';
 import { storyListQuestion, type ReaderLanguages } from '@/lib/storyListQuestion';
 import type { AppSupabaseClient } from '@/lib/supabase';
-import { isForEveryone, type StoryRating, type StoryRatingReason } from '@/schemas/story';
+import { isForEveryone, type StoryRating, type StoryRatingReason } from '@/schemas/storyRatings';
 import type { WriterRank } from '@/features/forums/lib/writerRanks';
 
 import type { CookbookChip } from '../lib/cookbookChips';

@@ -4,7 +4,7 @@
  * Who calls it: StoryListReaderChoices, when a chip is pressed.
  * What it calls next: nothing; the new list goes into the list's request and its address.
  */
-import { storyRatingReasons, type StoryRatingReason } from '@/schemas/story';
+import { storyRatingReasons, type StoryRatingReason } from '@/schemas/storyRatings';
 
 /**
  * The labels with one switched on or off, kept in the form's order.

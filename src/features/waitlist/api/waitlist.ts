@@ -1,25 +1,19 @@
 /**
- * The waiting list's calls: the holding page's own place, and Staff › Waitlist (bundle WAITLIST-1,
- * story S1-E2-24).
+ * The waiting list's calls for the person waiting: their own place and their answer (bundle
+ * WAITLIST-1, story S1-E2-24).
  *
- * Who calls it: hooks/useMyWaitlist.ts and hooks/useStaffWaitlist.ts.
- * What it calls next: my_waitlist(), set_my_waitlist_interest(), admin_waitlist(),
- * admin_admit_from_waitlist() and admin_admit_waitlist_wave() (…_waitlist1_02_waitlist.sql). The
- * database checks who may ask and writes the audit log; this file only passes the answers on and
- * reads them with zod, so a changed answer fails loudly instead of drawing nonsense.
- * Privacy: the staff list carries an entry ID, the username and the country, never the user ID or
- * the email (CLAUDE.md rule 15).
+ * Who calls it: hooks/useMyWaitlist.ts; staffWaitlist.ts beside it holds the staff half and shares
+ * the reasons a call can fail.
+ * What it calls next: my_waitlist() and set_my_waitlist_interest() (…_waitlist1_02_waitlist.sql).
+ * The database checks who may ask; this file checks the answer's shape, so a changed answer fails
+ * loudly instead of drawing nonsense.
  */
-import { z } from 'zod';
-
 import type { Enums } from '@/lib/database.types';
+import { hasFields, isOneOf, isText, isTextOrNull } from '@/lib/plainChecks';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** What a person comes for: write, read or both (the database's waitlist_interest). */
 export type WaitlistInterest = Enums<'waitlist_interest'>;
-
-/** The staff filters: writers ('write', which includes both), readers, or everyone (null). */
-export type WaitlistFilter = 'write' | 'read' | null;
 
 /**
  * Why a call didn't work, in words the page can explain. market_closed and under_market_age come
@@ -46,62 +40,46 @@ const namedRefusals: readonly WaitlistFailure[] = ['market_closed', 'under_marke
  * @returns not_allowed (42501); for a refusal (23514), the named refusal in the hint or refused;
  *   otherwise unreachable
  */
-function failureFromError(error: { code?: string; hint?: string }): WaitlistFailure {
+export function failureFromError(error: { code?: string; hint?: string }): WaitlistFailure {
   if (error.code === '42501') return 'not_allowed';
   if (error.code !== '23514') return 'unreachable';
   const named = namedRefusals.find((refusal) => refusal === error.hint);
   return named ?? 'refused';
 }
 
-/** The answers' shapes, as the functions return them. */
-const interestSchema = z.enum(['write', 'read', 'both']);
-const myWaitlistSchema = z.union([
-  z.object({ on_list: z.literal(false) }),
-  z.object({
-    on_list: z.literal(true),
-    waiting: z.boolean(),
-    interest: interestSchema,
-    joined_at: z.string(),
-    admitted_at: z.string().nullable(),
-    // The person's country and whether it is open yet (MARKETS-2b): the holding page says when
-    // they wait for their country rather than for a place.
-    country: z.string().nullable(),
-    market_open: z.boolean(),
-  }),
-]);
-const staffWaitlistSchema = z.object({
-  counts: z.object({
-    waiting: z.number(),
-    write: z.number(),
-    read: z.number(),
-    both: z.number(),
-    admitted: z.number(),
-  }),
-  // 'open' says whether the country's market is open yet (MARKETS-2b); ZZ is "no country".
-  countries: z.array(z.object({ country: z.string(), waiting: z.number(), open: z.boolean() })),
-  matching: z.number(),
-  people: z.array(
-    z.object({
-      entry_id: z.string(),
-      handle: z.string().nullable(),
-      display_name: z.string().nullable(),
-      interest: interestSchema,
-      country: z.string().nullable(),
-      joined_at: z.string(),
-      email_confirmed: z.boolean(),
-      market_open: z.boolean(),
-    }),
-  ),
-});
-
 /** The caller's place: not on the list, or on it (waiting or let in). */
-export type MyWaitlist = z.infer<typeof myWaitlistSchema>;
+export type MyWaitlist =
+  | { on_list: false }
+  | {
+      on_list: true;
+      waiting: boolean;
+      interest: WaitlistInterest;
+      joined_at: string;
+      admitted_at: string | null;
+      // The person's country and whether it is open yet (MARKETS-2b): the holding page says when
+      // they wait for their country rather than for a place.
+      country: string | null;
+      market_open: boolean;
+    };
 
-/** Staff › Waitlist's answer: counts, countries and one page of people. */
-export type StaffWaitlist = z.infer<typeof staffWaitlistSchema>;
+const interests: readonly WaitlistInterest[] = ['write', 'read', 'both'];
 
-/** One person waiting, as the staff list shows them. */
-export type WaitingPerson = StaffWaitlist['people'][number];
+/**
+ * Reads my_waitlist()'s answer. Every page asks it, so this check stays free of zod
+ * (src/lib/plainChecks.ts says why).
+ *
+ * @param answer - what the database answered
+ * @returns the place, or null for an unknown shape
+ */
+function readMyWaitlist(answer: unknown): MyWaitlist | null {
+  if (!hasFields(answer)) return null;
+  if (answer.on_list === false) return { on_list: false };
+  const { on_list, waiting, interest, joined_at, admitted_at, country, market_open } = answer;
+  const hasTexts = isText(joined_at) && isTextOrNull(admitted_at) && isTextOrNull(country);
+  if (on_list !== true || !hasTexts || !isOneOf(interests, interest)) return null;
+  if (typeof waiting !== 'boolean' || typeof market_open !== 'boolean') return null;
+  return { on_list, waiting, interest, joined_at, admitted_at, country, market_open };
+}
 
 /**
  * Reads the caller's place on the list.
@@ -113,9 +91,9 @@ export type WaitingPerson = StaffWaitlist['people'][number];
 export async function fetchMyWaitlist(client: AppSupabaseClient): Promise<MyWaitlist> {
   const { data, error } = await client.rpc('my_waitlist');
   if (error !== null) throw new WaitlistError(failureFromError(error));
-  const parsed = myWaitlistSchema.safeParse(data);
-  if (!parsed.success) throw new WaitlistError('unreachable');
-  return parsed.data;
+  const place = readMyWaitlist(data);
+  if (place === null) throw new WaitlistError('unreachable');
+  return place;
 }
 
 /**
@@ -131,82 +109,4 @@ export async function saveMyWaitlistInterest(
 ): Promise<void> {
   const { error } = await client.rpc('set_my_waitlist_interest', { wanted });
   if (error !== null) throw new WaitlistError(failureFromError(error));
-}
-
-/** What the staff list asks for. */
-export interface StaffWaitlistQuery {
-  interest: WaitlistFilter;
-  /** Two letters, or null for every country. */
-  country: string | null;
-  pageSize: number;
-  pageOffset: number;
-}
-
-/**
- * Reads the people waiting, with the counts (owner and admin only).
- *
- * @param client - the shared Supabase client
- * @param query - the filters and the page
- * @returns the counts, the countries and one page of people
- * Errors: throws WaitlistError ('not_allowed' for anyone but owner and admin).
- */
-export async function fetchStaffWaitlist(
-  client: AppSupabaseClient,
-  query: StaffWaitlistQuery,
-): Promise<StaffWaitlist> {
-  const { data, error } = await client.rpc('admin_waitlist', {
-    wanted_interest: query.interest ?? undefined,
-    wanted_country: query.country ?? undefined,
-    page_size: query.pageSize,
-    page_offset: query.pageOffset,
-  });
-  if (error !== null) throw new WaitlistError(failureFromError(error));
-  const parsed = staffWaitlistSchema.safeParse(data);
-  if (!parsed.success) throw new WaitlistError('unreachable');
-  return parsed.data;
-}
-
-/**
- * Lets the ticked people in; each gets the "You're in" email.
- *
- * @param client - the shared Supabase client
- * @param entryIds - the ticked entries (1 to 100)
- * @returns how many were let in
- * Errors: throws WaitlistError.
- */
-export async function admitFromWaitlist(
-  client: AppSupabaseClient,
-  entryIds: string[],
-): Promise<number> {
-  const { data, error } = await client.rpc('admin_admit_from_waitlist', { entry_ids: entryIds });
-  if (error !== null) throw new WaitlistError(failureFromError(error));
-  return data;
-}
-
-/** A wave: who and how many. */
-export interface WaitlistWave {
-  interest: WaitlistFilter;
-  country: string | null;
-  howMany: number;
-}
-
-/**
- * Lets the next confirmed people in, oldest first, by interest and country.
- *
- * @param client - the shared Supabase client
- * @param wave - the filters and the size (1 to 1,000)
- * @returns how many were let in
- * Errors: throws WaitlistError ('refused' for a size outside 1 to 1,000).
- */
-export async function admitWaitlistWave(
-  client: AppSupabaseClient,
-  wave: WaitlistWave,
-): Promise<number> {
-  const { data, error } = await client.rpc('admin_admit_waitlist_wave', {
-    wanted_interest: wave.interest ?? '',
-    wanted_country: wave.country ?? '',
-    how_many: wave.howMany,
-  });
-  if (error !== null) throw new WaitlistError(failureFromError(error));
-  return data;
 }

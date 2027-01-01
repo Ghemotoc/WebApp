@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { FactTip } from '@/components/ui/FactTip';
 import { storyLengths } from '@/features/discovery/api/storyLists';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
-import { isForEveryone, ratingChoices } from '@/schemas/story';
+import { isForEveryone, ratingChoices } from '@/schemas/storyRatings';
 
 import { useSearchTranslation } from '../registerSearchTranslations';
 

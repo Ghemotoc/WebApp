@@ -8,12 +8,10 @@
  * reader.
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
-import { slotAdSchema, type AdPageContext, type SlotAd } from '@/schemas/ads';
+import type { AdPageContext, SlotAd } from '@/schemas/ads';
 
+import { readSlotAd } from '../lib/readAds';
 import { adContextFor } from './ads';
-
-/** The function's answer: the network's ad, or null when no rail may show. */
-const railAdSchema = slotAdSchema.nullable();
 
 /**
  * The rails' ad for one chapter's page.
@@ -29,5 +27,5 @@ export async function fetchRailAd(
 ): Promise<SlotAd | null> {
   const { data, error } = await client.rpc('reader_rail_ad', { context: adContextFor(context) });
   if (error !== null) throw new Error(`The reader's rail ads could not be read: ${error.message}`);
-  return railAdSchema.parse(data);
+  return readSlotAd(data);
 }

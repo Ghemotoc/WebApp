@@ -16,7 +16,6 @@
  */
 import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
-import { pictureCheckResponseSchema } from '@/schemas/pictureCheck';
 
 /** How a screen draws a picture. */
 export type PictureState = 'visible' | 'checking' | 'waiting_for_person' | 'removed';
@@ -154,8 +153,11 @@ export async function requestPictureCheck(
     body: JSON.stringify({ pictureId, originalName: originalName.slice(0, 200) }),
   }).catch(() => null);
   if (response === null || !response.ok) return 'pending';
-  const parsed = pictureCheckResponseSchema.safeParse(await response.json().catch(() => null));
-  return parsed.success ? parsed.data.status : 'pending';
+  // The contract's schema loads only for an answer: this file is on every page (S1-E1-29).
+  const schemas = await import('@/schemas/pictureCheck').catch(() => null);
+  const answer: unknown = await response.json().catch(() => null);
+  const parsed = schemas?.pictureCheckResponseSchema.safeParse(answer);
+  return parsed?.success === true ? parsed.data.status : 'pending';
 }
 
 /**
