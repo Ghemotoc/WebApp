@@ -78,6 +78,7 @@ import tech.ghemotoc.ui.resources.notifications__what__storyFinished
 import tech.ghemotoc.ui.resources.notifications__what__tagRejected
 import tech.ghemotoc.ui.resources.notifications__what__teacherBadgeRemoved
 import tech.ghemotoc.ui.resources.notifications__what__teacherCheckDecided
+import tech.ghemotoc.ui.resources.notifications__what__teamMessage
 import tech.ghemotoc.ui.resources.notifications__what__waitlistAdmitted
 import tech.ghemotoc.ui.resources.notifications__who__many
 import tech.ghemotoc.ui.resources.notifications__who__moderationTeam
