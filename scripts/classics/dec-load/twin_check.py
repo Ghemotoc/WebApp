@@ -95,6 +95,18 @@ def key(row):
     return (row["title"].strip(), (row.get("author") or "").strip(), row.get("language"))
 
 
+def own_key(row, live_books):
+    """The live book a full row stands for. A whole row with "was_title" renames a live book (the loader finds
+    it by the old title, load-classic.sql): it is that book only when exactly one live book has the old title,
+    author and language, and no live book has the new title by the same author. Otherwise its own key."""
+    k = key(row)
+    if row.get("was_title"):
+        old = (row["was_title"].strip(), k[1], k[2])
+        if len(live_books.get(old, ())) == 1 and k not in live_books:
+            return old
+    return k
+
+
 def loaded_packs():
     """The packs already on the site: the file named by CLASSICS_LOADED_PACKS (one per line, kept by
     the night loader), else every pack not in labels.NOT_LOADED."""
@@ -146,12 +158,19 @@ def main(argv):
                 by_text.setdefault(checksum(row), set()).add(entry)
             by_lang.setdefault(("zh" if (row.get("language") or "").split("-")[0] in ("zh", "lzh") else (row.get("language") or "").split("-")[0]), []).append((pack, {"title": row["title"], "language": row.get("language"), "author": row.get("author"),
                                                                         "_size": size(row), "id": row["id"]}, live_key(key(row))))
+    # The live books by title, author and language (their ids), for the rename test below.
+    live_books = {}
+    for pack in loaded:
+        for row in rows_of(pack):
+            if full(row):
+                live_books.setdefault(live_key(key(row)), set()).add(row["id"])
     risky = 0
     for pack in checked:
         count = 0
         for row in rows_of(pack):
             if not full(row):
                 continue
+            mine = own_key(row, live_books)
             seen = {}
             for how, found in (("id", by_id.get(row["id"], ())),
                                ("source", by_source.get((row.get("source_url"), row.get("language")), ())),
@@ -159,10 +178,10 @@ def main(argv):
                 for other_pack, other_key in found:
                     seen.setdefault(other_key, set()).add(f"{how}:{other_pack}")
             for other_pack, other, other_key in by_lang.get(("zh" if (row.get("language") or "").split("-")[0] in ("zh", "lzh") else (row.get("language") or "").split("-")[0]), ()):
-                if other_key != key(row) and frozenset((row["id"], other["id"])) not in DIFFERENT_WORKS and same_work(row, other):
+                if other_key != mine and frozenset((row["id"], other["id"])) not in DIFFERENT_WORKS and same_work(row, other):
                     seen.setdefault(other_key, set()).add(f"work:{other_pack}")
             # A source shared by several books (a collection page) is only a risk with the same text.
-            if seen and key(row) not in seen:
+            if seen and mine not in seen:
                 for other_key, hows in seen.items():
                     if any(h.startswith(("id:", "text:", "work:")) for h in hows):
                         count += 1
