@@ -25680,21 +25680,24 @@ CREATE OR REPLACE FUNCTION "public"."character_name_sitemap_paths"() RETURNS TAB
   with site as (
     select languages.code, case when languages.code = 'en' then '' else '/' || languages.code end as prefix
     from public.languages where public.is_open_interface_language(languages.code)),
+  kinds (kind, main_page) as (
+    values ('first', '/character-names'), ('last', '/character-last-names')),
   listed as (
-    select pages.*, spoken.has_letter_pages from public.character_name_pages as pages
+    select pages.*, kinds.main_page from public.character_name_pages as pages
+    join kinds on kinds.kind = pages.kind
     join public.name_languages as spoken on spoken.slug = pages.language_slug
-    where pages.kind = 'first' and public.name_language_is_open(spoken, 'first'))
-  -- Step 1: the main page, as soon as there are names.
-  select '/character-names', max(listed.updated_at)::date from listed having count(*) > 0
+    where public.name_language_is_open(spoken, pages.kind))
+  -- Step 1: the main page of each kind, as soon as it has names.
+  select listed.main_page, max(listed.updated_at)::date from listed group by listed.main_page
   union all
   -- Step 2: the page of each language with ten names that say something in this language.
-  select site.prefix || '/character-names/' || listed.language_slug, max(listed.updated_at)::date
+  select site.prefix || listed.main_page || '/' || listed.language_slug, max(listed.updated_at)::date
   from listed cross join site
-  group by site.prefix, site.code, listed.language_slug
+  group by site.prefix, site.code, listed.main_page, listed.language_slug
   having sum(coalesce((listed.meanings ->> site.code)::integer, 0) + listed.uncertain_names) >= 10
   union all
   -- Step 3: each page of a letter, and each later page of a list without letters.
-  select site.prefix || '/character-names/' || listed.language_slug
+  select site.prefix || listed.main_page || '/' || listed.language_slug
       || case when listed.letter = '' then '' else '/' || listed.letter end
       || case when listed.page = 1 then '' else '/' || listed.page end,
     listed.updated_at::date
@@ -25804,6 +25807,9 @@ begin
                        where listed ->> 'slug' <> 'not-known'),
     'has_last_names', exists (select 1 from public.name_languages as spoken
                               where public.name_language_is_open(spoken, 'last')),
+    -- The switch "First names | Last names" keeps the language where the other kind has its page.
+    'has_other_kind', here.slug is not null and public.name_language_is_open(
+      here, case wanted_kind when 'last' then 'first' else 'last' end),
     'card', public.random_character_names(wanted_kind, wanted_language, name_language, null, 1) -> 0,
     'names', ten_names,
     'list', list,

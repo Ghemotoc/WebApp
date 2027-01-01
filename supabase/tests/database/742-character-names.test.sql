@@ -131,14 +131,14 @@ select is(public.character_names_page('first', 'en', 'swedish') -> 'has_meanings
 select is(public.character_names_list('first', 'en', 'swedish', 'b', 1) -> 'has_meanings', 'false'::jsonb,
   'and so does one page of a list');
 select is(public.character_names_page('first', 'en') - 'languages' - 'names' - 'card' - 'list' - 'language'
-    - 'language_count' - 'has_last_names' - 'is_worth_listing',
+    - 'language_count' - 'has_last_names' - 'has_other_kind' - 'is_worth_listing',
   '{"has_meanings": true, "has_uncertain": false}'::jsonb, 'the main page speaks for every name');
 
 -- Step 5: the sitemap.
 select pg_temp.become('postgres');
 select is((select string_agg(path, ' ' order by path) from public.character_name_sitemap_paths()
-           where path not like '/ro/%'), '/character-names /character-names/japanese',
-  'the sitemap has the main page and the language whose names say something');
+           where path not like '/ro/%'), '/character-last-names /character-names /character-names/japanese',
+  'the sitemap has each kind''s main page and the language whose names say something');
 select is((select count(*)::integer from public.character_name_sitemap_paths() where path like '/ro/%'), 0,
   'and no page in a language its meanings aren''t translated into');
 

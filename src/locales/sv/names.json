@@ -11,7 +11,10 @@
     "letter": "Vilken bokstav börjar det på?",
     "anyLetter": "Vilken bokstav som helst",
     "back": "Tillbaka",
-    "again": "Börja om"
+    "again": "Börja om",
+    "missing": "Vad saknas?",
+    "missingFirst": "Ett förnamn",
+    "missingLast": "Ett efternamn"
   },
   "list": {
     "title": "Namn och betydelser",
@@ -28,12 +31,17 @@
     "notSureLabel": "Vi är inte säkra: förnamn utan språk",
     "firstName": "Förnamn",
     "languagesFound_one": "{{count}} språk",
-    "languagesFound_other": "{{count}} språk"
+    "languagesFound_other": "{{count}} språk",
+    "lastTitle": "Efternamn och betydelser",
+    "notSureLast": "Vi är inte säkra: efternamn utan språk",
+    "lastName": "Efternamn"
   },
   "letters": {
     "title": "{{first_many}} efter bokstav",
     "label": "Förnamn på {{letter}}",
-    "more": "Fler namn"
+    "more": "Fler namn",
+    "lastTitle": "{{last_many}} efter bokstav",
+    "lastLabel": "Efternamn på {{letter}}"
   },
   "tips": {
     "title": "Så namnger du en karaktär",
@@ -81,6 +89,10 @@
     "saved": {
       "question": "Sparar ni namnen jag tittar på?",
       "answer": "Nej, så skriv upp dem du gillar."
+    },
+    "useLast": {
+      "question": "Får jag använda ett efternamn i min berättelse?",
+      "answer": "Ja. Innan du använder ett ovanligt efternamn med ett förnamn, sök på båda tillsammans, för en verklig person kan heta så."
     }
   },
   "closing": {
@@ -111,5 +123,25 @@
     "simpler": "Prova ett enklare ord, som stjärna.",
     "more": "Det kan finnas fler, för vi vet inte vad alla namn betyder.",
     "clear": "Rensa sökningen"
+  },
+  "kind": {
+    "label": "Förnamn eller efternamn?",
+    "first": "Förnamn",
+    "last": "Efternamn"
+  },
+  "lastTips": {
+    "title": "Så väljer du efternamn till en karaktär",
+    "say": {
+      "title": "Säg det ihop med förnamnet",
+      "body": "Om du snubblar på det gör läsarna det också."
+    },
+    "place": {
+      "title": "Tänk på platsen",
+      "body": "Ett efternamn kan visa läsarna var en familj kommer ifrån."
+    },
+    "meaning": {
+      "title": "Titta på betydelsen",
+      "body": "Många efternamn var yrken en gång. Tänk dig en familj som heter Smed, och ingen kan slå i en spik."
+    }
   }
 }

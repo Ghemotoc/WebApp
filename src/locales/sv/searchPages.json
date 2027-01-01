@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} till karaktärer",
       "languageDescriptionPlain": "{{first_many}} som finns på riktigt, till karaktärerna i din berättelse. Se tio, och sedan tio nya.",
       "letterDescriptionPlain": "{{first_many}} som börjar på {{letter}}, till karaktärerna i din berättelse. Gratis att läsa, utan konto."
+    },
+    "characterLastNames": {
+      "mainHeading": "Efternamn till karaktärer",
+      "mainTitle": "Efternamnsgenerator: riktiga efternamn till karaktärer",
+      "mainDescriptionOne": "Riktiga efternamn från {{count}} språk, till karaktärerna i din berättelse. Välj ett språk och se tio, och sedan tio nya. Utan konto.",
+      "mainDescriptionFew": "Riktiga efternamn från {{count}} språk, till karaktärerna i din berättelse. Välj ett språk och se tio, och sedan tio nya. Utan konto.",
+      "mainDescriptionMany": "Riktiga efternamn från {{count}} språk, till karaktärerna i din berättelse. Välj ett språk och se tio, och sedan tio nya. Utan konto.",
+      "languageHeading": "{{last_many}} och betydelser",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} till karaktärer",
+      "languageTitlePlain": "{{last_many}} till karaktärer",
+      "languageDescription": "{{last_many}} som finns på riktigt, till karaktärerna i din berättelse, med betydelsen när vi känner till den. Se tio, och gå sedan igenom varje bokstav.",
+      "languageDescriptionPlain": "{{last_many}} som finns på riktigt, till karaktärerna i din berättelse. Se tio, och sedan tio nya.",
+      "letterHeading": "{{last_many}} som börjar på {{letter}}",
+      "letterTitle": "{{last_many}} som börjar på {{letter}}",
+      "letterTitlePlain": "{{last_many}} som börjar på {{letter}}",
+      "letterDescription": "{{last_many}} som börjar på {{letter}}, till karaktärerna i din berättelse, med betydelsen när vi känner till den. Gratis att läsa, utan konto.",
+      "letterDescriptionPlain": "{{last_many}} som börjar på {{letter}}, till karaktärerna i din berättelse. Gratis att läsa, utan konto.",
+      "notKnownTitle": "Riktiga efternamn till karaktärer, A till Ö"
     }
   }
 }

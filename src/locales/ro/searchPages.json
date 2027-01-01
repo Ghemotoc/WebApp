@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} pentru personaje",
       "languageDescriptionPlain": "{{first_many}} reale pentru personajele din povestea ta. Vezi zece, apoi alte zece.",
       "letterDescriptionPlain": "{{first_many}} care încep cu {{letter}}, pentru personajele din povestea ta. Gratuit, fără cont."
+    },
+    "characterLastNames": {
+      "mainHeading": "Nume de familie pentru personaje",
+      "mainTitle": "Generator de nume de familie reale pentru personaje",
+      "mainDescriptionOne": "Nume de familie reale din {{count}} de limbi, pentru personajele din povestea ta. Alege o limbă și vezi zece, apoi alte zece. Fără cont.",
+      "mainDescriptionFew": "Nume de familie reale din {{count}} limbi, pentru personajele din povestea ta. Alege o limbă și vezi zece, apoi alte zece. Fără cont.",
+      "mainDescriptionMany": "Nume de familie reale din {{count}} de limbi, pentru personajele din povestea ta. Alege o limbă și vezi zece, apoi alte zece. Fără cont.",
+      "languageHeading": "{{last_many}} și semnificații",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} pentru personaje",
+      "languageTitlePlain": "{{last_many}} pentru personaje",
+      "languageDescription": "{{last_many}} reale pentru personajele din povestea ta, cu semnificația lor când o știm. Vezi zece, apoi caută la fiecare literă.",
+      "languageDescriptionPlain": "{{last_many}} reale pentru personajele din povestea ta. Vezi zece, apoi alte zece.",
+      "letterHeading": "{{last_many}} care încep cu {{letter}}",
+      "letterTitle": "{{last_many}} care încep cu {{letter}}",
+      "letterTitlePlain": "{{last_many}} care încep cu {{letter}}",
+      "letterDescription": "{{last_many}} care încep cu {{letter}}, pentru personajele din povestea ta, cu semnificația lor când o știm. Gratuit, fără cont.",
+      "letterDescriptionPlain": "{{last_many}} care încep cu {{letter}}, pentru personajele din povestea ta. Gratuit, fără cont.",
+      "notKnownTitle": "Nume de familie reale pentru personaje, de la A la Z"
     }
   }
 }

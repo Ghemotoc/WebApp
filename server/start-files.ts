@@ -149,7 +149,7 @@ export const startPages: StartPage[] = [
     modules: [forEveryone('src/features/authors/components/AuthorPage.tsx')],
   },
   {
-    address: '^/character-names(/|$)',
+    address: '^/character-(last-)?names(/|$)',
     modules: [forEveryone('src/features/names/components/NamesRoute.tsx')],
   },
   {

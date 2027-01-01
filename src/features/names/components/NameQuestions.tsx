@@ -8,6 +8,7 @@
  */
 import { PageQuestions } from '@/features/website/components/PageQuestions';
 
+import { useNamesKind } from '../hooks/useNamesKind';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
 /** What the names on the page say about themselves. */
@@ -19,7 +20,7 @@ interface NameQuestionsProps {
 }
 
 /** The questions in the page's order. */
-const questionKeys = ['real', 'uncertain', 'ai', 'use', 'saved'] as const;
+const questionKeys = ['real', 'uncertain', 'ai', 'use', 'useLast', 'saved'] as const;
 
 /**
  * Renders the questions.
@@ -28,8 +29,11 @@ const questionKeys = ['real', 'uncertain', 'ai', 'use', 'saved'] as const;
  */
 export function NameQuestions({ hasMeanings, hasUncertain }: NameQuestionsProps) {
   const { t } = useNamesTranslation();
+  const kind = useNamesKind();
+  // Only one of the two questions about using a name fits the page (S1-E3-34).
+  const hidden = kind === 'last' ? 'use' : 'useLast';
   const items = questionKeys
-    .filter((key) => key !== 'uncertain' || hasUncertain)
+    .filter((key) => key !== hidden && (key !== 'uncertain' || hasUncertain))
     .map((key) => ({
       question: t(`questions.${key}.question`),
       answer:

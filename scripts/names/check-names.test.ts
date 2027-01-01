@@ -26,6 +26,8 @@ const oneLanguage = readFileSync(
 /** Small files without a problem; each test damages one of them. */
 const goodFiles: Record<string, string> = {
   'first-names.csv': 'name,languages,never_random\nStella,Afrikaans,\nMatei,,yes\n',
+  'last-names.csv': 'name,languages,never_random\nvon der Mühll,German,\nPopescu,Romanian,\n',
+  'removed-last-names.csv': 'name\nExampleson\n',
   'languages.jsonl': `${oneLanguage}\n`,
   'meaning-words.jsonl': '{"en":"star","ro":"stea"}\n',
   'search-words.csv': 'meaning,language,words\nstar,ro,steluță astru\n',
@@ -71,7 +73,24 @@ describe('the names for characters, before they are loaded', () => {
     expect(checkWith('first-names.csv', goodFiles['first-names.csv'] ?? '').status).toBe(0);
   });
 
+  it('takes Georgian first names, whose alphabet has no capitals (S1-E3-34)', () => {
+    const names = 'name,languages,never_random\nStella,Afrikaans,\nნინო,Georgian,\n';
+    expect(checkWith('first-names.csv', names).status).toBe(0);
+  });
+
   it.each([
+    [
+      'a last name that was taken out and came back',
+      'last-names.csv',
+      'name,languages,never_random\nPopescu,Romanian,\nEXAMPLESON,English,\n',
+      'line 3: EXAMPLESON was taken out',
+    ],
+    [
+      'a list of last names that was cut off',
+      'last-names.csv',
+      'name,languages,never_random\nPopescu,Romanian,\n',
+      'last-names.csv: 1 names, expected at least 2',
+    ],
     [
       'a name that is there twice',
       'first-names.csv',

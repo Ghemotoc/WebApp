@@ -11,7 +11,10 @@
     "letter": "Par quelle lettre commence-t-il ?",
     "anyLetter": "N’importe quelle lettre",
     "back": "Retour",
-    "again": "Recommencer"
+    "again": "Recommencer",
+    "missing": "Que manque-t-il ?",
+    "missingFirst": "Un prénom",
+    "missingLast": "Un nom de famille"
   },
   "list": {
     "title": "Prénoms et sens",
@@ -29,12 +32,17 @@
     "firstName": "Prénom",
     "languagesFound_one": "{{count}} langue",
     "languagesFound_many": "{{count}} langues",
-    "languagesFound_other": "{{count}} langues"
+    "languagesFound_other": "{{count}} langues",
+    "lastTitle": "Noms de famille et sens",
+    "notSureLast": "Langue incertaine : noms de famille sans langue",
+    "lastName": "Nom de famille"
   },
   "letters": {
     "title": "{{first_many}} par lettre",
     "label": "Prénoms en {{letter}}",
-    "more": "Plus de noms"
+    "more": "Plus de noms",
+    "lastTitle": "{{last_many}} par lettre",
+    "lastLabel": "Noms de famille en {{letter}}"
   },
   "tips": {
     "title": "Comment nommer un personnage",
@@ -82,6 +90,10 @@
     "saved": {
       "question": "Gardez-vous les noms que je regarde ?",
       "answer": "Non, alors note ceux qui te plaisent."
+    },
+    "useLast": {
+      "question": "Puis-je utiliser un nom de famille dans mon histoire ?",
+      "answer": "Oui. Avant d’en utiliser un rare avec un prénom, cherche les deux ensemble, car une vraie personne porte peut-être ce nom."
     }
   },
   "closing": {
@@ -112,5 +124,25 @@
     "simpler": "Essaie un mot plus simple, comme étoile.",
     "more": "Il y en a peut-être d’autres, car nous ne connaissons pas le sens de chaque nom.",
     "clear": "Effacer la recherche"
+  },
+  "kind": {
+    "label": "Prénom ou nom de famille ?",
+    "first": "Prénoms",
+    "last": "Noms de famille"
+  },
+  "lastTips": {
+    "title": "Comment choisir le nom de famille d’un personnage",
+    "say": {
+      "title": "Dis-le avec le prénom",
+      "body": "Si tu trébuches dessus, les autres aussi."
+    },
+    "place": {
+      "title": "Pense au lieu",
+      "body": "Un nom de famille peut dire d’où vient une famille."
+    },
+    "meaning": {
+      "title": "Regarde le sens",
+      "body": "Beaucoup de noms de famille étaient autrefois des métiers. Imagine une famille Boulanger où personne ne sait faire de pain."
+    }
   }
 }

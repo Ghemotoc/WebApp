@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} til karakterer",
       "languageDescriptionPlain": "{{first_many}}, der findes i virkeligheden, til karaktererne i din fortælling. Se ti, og så ti nye.",
       "letterDescriptionPlain": "{{first_many}}, der begynder med {{letter}}, til karaktererne i din fortælling. Gratis at læse, uden konto."
+    },
+    "characterLastNames": {
+      "mainHeading": "Efternavne til karakterer",
+      "mainTitle": "Efternavnegenerator: rigtige efternavne til karakterer",
+      "mainDescriptionOne": "Rigtige efternavne fra {{count}} sprog til karaktererne i din fortælling. Vælg et sprog, og se ti, og så ti nye. Uden konto.",
+      "mainDescriptionFew": "Rigtige efternavne fra {{count}} sprog til karaktererne i din fortælling. Vælg et sprog, og se ti, og så ti nye. Uden konto.",
+      "mainDescriptionMany": "Rigtige efternavne fra {{count}} sprog til karaktererne i din fortælling. Vælg et sprog, og se ti, og så ti nye. Uden konto.",
+      "languageHeading": "{{last_many}} og betydninger",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} til karakterer",
+      "languageTitlePlain": "{{last_many}} til karakterer",
+      "languageDescription": "{{last_many}}, der findes i virkeligheden, til karaktererne i din fortælling, med betydningen, når vi kender den. Se ti, og gå så hvert bogstav igennem.",
+      "languageDescriptionPlain": "{{last_many}}, der findes i virkeligheden, til karaktererne i din fortælling. Se ti, og så ti nye.",
+      "letterHeading": "{{last_many}}, der begynder med {{letter}}",
+      "letterTitle": "{{last_many}}, der begynder med {{letter}}",
+      "letterTitlePlain": "{{last_many}}, der begynder med {{letter}}",
+      "letterDescription": "{{last_many}}, der begynder med {{letter}}, til karaktererne i din fortælling, med betydningen, når vi kender den. Gratis at læse, uden konto.",
+      "letterDescriptionPlain": "{{last_many}}, der begynder med {{letter}}, til karaktererne i din fortælling. Gratis at læse, uden konto.",
+      "notKnownTitle": "Rigtige efternavne til karakterer, A til Å"
     }
   }
 }

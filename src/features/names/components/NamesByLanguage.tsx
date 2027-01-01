@@ -8,6 +8,7 @@
 import { Link } from 'react-router';
 
 import type { ListedLanguage } from '../api/characterNames';
+import { useKindWords } from '../hooks/useKindWords';
 import { useNamesLinks } from '../hooks/useNamesLinks';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
@@ -25,6 +26,7 @@ export const underTheNamesClass =
  */
 export function NamesByLanguage({ languages }: { languages: ListedLanguage[] }) {
   const { t } = useNamesTranslation();
+  const { notSureLabel } = useKindWords();
   const linkTo = useNamesLinks();
   return (
     <PhoneFold
@@ -38,7 +40,7 @@ export function NamesByLanguage({ languages }: { languages: ListedLanguage[] }) 
             <li key={slug} className="break-inside-avoid">
               <Link
                 to={linkTo({ languageSlug: slug })}
-                aria-label={label === null ? t('list.notSureLabel') : undefined}
+                aria-label={label === null ? notSureLabel : undefined}
                 className="flex min-h-11 items-center type-label text-ink-heading no-underline wrap-anywhere hover:text-ink-heading hover:underline"
               >
                 {label ?? t('list.notSure')}

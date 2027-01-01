@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} für Figuren",
       "languageDescriptionPlain": "{{first_many}}, die es wirklich gibt, für die Figuren in deiner Geschichte. Sieh dir zehn an und dann zehn neue.",
       "letterDescriptionPlain": "{{first_many}} mit {{letter}} für die Figuren in deiner Geschichte. Kostenlos und ohne Anmeldung."
+    },
+    "characterLastNames": {
+      "mainHeading": "Nachnamen für Figuren",
+      "mainTitle": "Nachnamen-Generator: echte Nachnamen für Figuren",
+      "mainDescriptionOne": "Echte Nachnamen aus {{count}} Sprachen für die Figuren in deiner Geschichte. Such dir eine Sprache aus und sieh zehn, dann zehn neue. Ohne Anmeldung.",
+      "mainDescriptionFew": "Echte Nachnamen aus {{count}} Sprachen für die Figuren in deiner Geschichte. Such dir eine Sprache aus und sieh zehn, dann zehn neue. Ohne Anmeldung.",
+      "mainDescriptionMany": "Echte Nachnamen aus {{count}} Sprachen für die Figuren in deiner Geschichte. Such dir eine Sprache aus und sieh zehn, dann zehn neue. Ohne Anmeldung.",
+      "languageHeading": "{{last_many}} und ihre Bedeutung",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} für Figuren",
+      "languageTitlePlain": "{{last_many}} für Figuren",
+      "languageDescription": "{{last_many}}, die es wirklich gibt, für die Figuren in deiner Geschichte, mit der Bedeutung, wenn wir sie kennen. Sieh dir zehn an und dann jeden Buchstaben.",
+      "languageDescriptionPlain": "{{last_many}}, die es wirklich gibt, für die Figuren in deiner Geschichte. Sieh dir zehn an und dann zehn neue.",
+      "letterHeading": "{{last_many}} mit {{letter}}",
+      "letterTitle": "{{last_many}} mit {{letter}}",
+      "letterTitlePlain": "{{last_many}} mit {{letter}}",
+      "letterDescription": "{{last_many}} mit {{letter}} für die Figuren in deiner Geschichte, mit der Bedeutung, wenn wir sie kennen. Kostenlos und ohne Anmeldung.",
+      "letterDescriptionPlain": "{{last_many}} mit {{letter}} für die Figuren in deiner Geschichte. Kostenlos und ohne Anmeldung.",
+      "notKnownTitle": "Echte Nachnamen für Figuren, A bis Z"
     }
   }
 }

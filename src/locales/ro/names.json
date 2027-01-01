@@ -11,7 +11,10 @@
     "letter": "Cu ce literă începe?",
     "anyLetter": "Orice literă",
     "back": "Înapoi",
-    "again": "Începe din nou"
+    "again": "Începe din nou",
+    "missing": "Ce lipsește?",
+    "missingFirst": "Un prenume",
+    "missingLast": "Un nume de familie"
   },
   "list": {
     "title": "Prenume și semnificații",
@@ -29,12 +32,17 @@
     "firstName": "Prenume",
     "languagesFound_one": "{{count}} limbă",
     "languagesFound_few": "{{count}} limbi",
-    "languagesFound_other": "{{count}} de limbi"
+    "languagesFound_other": "{{count}} de limbi",
+    "lastTitle": "Nume de familie și semnificații",
+    "notSureLast": "Nu suntem siguri: nume de familie fără limbă",
+    "lastName": "Nume de familie"
   },
   "letters": {
     "title": "{{first_many}} după literă",
     "label": "Prenume care încep cu {{letter}}",
-    "more": "Mai multe nume"
+    "more": "Mai multe nume",
+    "lastTitle": "{{last_many}} după literă",
+    "lastLabel": "Nume de familie care încep cu {{letter}}"
   },
   "tips": {
     "title": "Cum alegi numele unui personaj",
@@ -82,6 +90,10 @@
     "saved": {
       "question": "Salvați numele la care mă uit?",
       "answer": "Nu, așa că notează-le pe cele care îți plac."
+    },
+    "useLast": {
+      "question": "Pot folosi un nume de familie în povestea mea?",
+      "answer": "Da. Înainte să folosești unul rar cu un prenume, caută-le împreună, pentru că o persoană reală poate avea numele acela."
     }
   },
   "closing": {
@@ -112,5 +124,25 @@
     "simpler": "Încearcă un cuvânt mai simplu, ca stea.",
     "more": "Pot fi mai multe, pentru că nu știm semnificația fiecărui nume.",
     "clear": "Șterge căutarea"
+  },
+  "kind": {
+    "label": "Prenume sau nume de familie?",
+    "first": "Prenume",
+    "last": "Nume de familie"
+  },
+  "lastTips": {
+    "title": "Cum alegi numele de familie al unui personaj",
+    "say": {
+      "title": "Spune-l împreună cu prenumele",
+      "body": "Dacă te împiedici tu de el, se împiedică și cititorii."
+    },
+    "place": {
+      "title": "Gândește-te la loc",
+      "body": "Un nume de familie le poate spune cititorilor de unde vine familia."
+    },
+    "meaning": {
+      "title": "Uită-te la semnificație",
+      "body": "Multe nume de familie au fost cândva meserii. Imaginează-ți familia Croitoru, în care nimeni nu știe să coasă un nasture."
+    }
   }
 }

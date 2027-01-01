@@ -52,8 +52,9 @@ const openPathPrefixes = [
   '/s/',
   // The pages of classic writers (S1-E5-17).
   '/authors/',
-  // The names for characters (S1-E3-28).
+  // The names for characters (S1-E3-28, S1-E3-34).
   '/character-names',
+  '/character-last-names',
   // GROWTH-3: profiles (with their stories, bookshelves and library when shared) and one public
   // reading list.
   '/u/',

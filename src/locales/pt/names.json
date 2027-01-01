@@ -11,7 +11,10 @@
     "letter": "Com que letra começa?",
     "anyLetter": "Qualquer letra",
     "back": "Voltar",
-    "again": "Começar de novo"
+    "again": "Começar de novo",
+    "missing": "O que falta?",
+    "missingFirst": "Um nome",
+    "missingLast": "Um sobrenome"
   },
   "list": {
     "title": "Nomes e significados",
@@ -29,12 +32,17 @@
     "firstName": "Nome",
     "languagesFound_one": "{{count}} idioma",
     "languagesFound_many": "{{count}} de idiomas",
-    "languagesFound_other": "{{count}} idiomas"
+    "languagesFound_other": "{{count}} idiomas",
+    "lastTitle": "Sobrenomes e significados",
+    "notSureLast": "Idioma incerto: sobrenomes sem idioma",
+    "lastName": "Sobrenome"
   },
   "letters": {
     "title": "{{first_many}} por letra",
     "label": "Nomes que começam com {{letter}}",
-    "more": "Mais nomes"
+    "more": "Mais nomes",
+    "lastTitle": "{{last_many}} por letra",
+    "lastLabel": "Sobrenomes que começam com {{letter}}"
   },
   "tips": {
     "title": "Como dar nome a um personagem",
@@ -82,6 +90,10 @@
     "saved": {
       "question": "Vocês guardam os nomes que eu vejo?",
       "answer": "Não, então anote os que você gostar."
+    },
+    "useLast": {
+      "question": "Posso usar um sobrenome na minha história?",
+      "answer": "Sim. Antes de usar um raro com um nome, pesquise os dois juntos, porque uma pessoa real pode ter esse nome."
     }
   },
   "closing": {
@@ -112,5 +124,25 @@
     "simpler": "Tente uma palavra mais simples, como estrela.",
     "more": "Pode haver mais, porque não sabemos o significado de todos os nomes.",
     "clear": "Limpar a busca"
+  },
+  "kind": {
+    "label": "Nome ou sobrenome?",
+    "first": "Nomes",
+    "last": "Sobrenomes"
+  },
+  "lastTips": {
+    "title": "Como escolher o sobrenome de um personagem",
+    "say": {
+      "title": "Diga junto com o nome",
+      "body": "Se você tropeça nele, os leitores também vão tropeçar."
+    },
+    "place": {
+      "title": "Pense no lugar",
+      "body": "Um sobrenome pode mostrar de onde vem uma família."
+    },
+    "meaning": {
+      "title": "Veja o significado",
+      "body": "Muitos sobrenomes já foram profissões. Imagine uma família Ferreira em que ninguém sabe pregar um prego."
+    }
   }
 }

@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} para personagens",
       "languageDescriptionPlain": "{{first_many}} reais para os personagens da sua história. Veja dez, depois mais dez.",
       "letterDescriptionPlain": "{{first_many}} que começam com {{letter}}, para os personagens da sua história. Grátis e sem cadastro."
+    },
+    "characterLastNames": {
+      "mainHeading": "Sobrenomes para personagens",
+      "mainTitle": "Gerador de sobrenomes reais para personagens",
+      "mainDescriptionOne": "Sobrenomes reais de {{count}} idiomas para os personagens da sua história. Escolha um idioma e veja dez, depois mais dez. Sem cadastro.",
+      "mainDescriptionFew": "Sobrenomes reais de {{count}} idiomas para os personagens da sua história. Escolha um idioma e veja dez, depois mais dez. Sem cadastro.",
+      "mainDescriptionMany": "Sobrenomes reais de {{count}} idiomas para os personagens da sua história. Escolha um idioma e veja dez, depois mais dez. Sem cadastro.",
+      "languageHeading": "{{last_many}} e seus significados",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} para personagens",
+      "languageTitlePlain": "{{last_many}} para personagens",
+      "languageDescription": "{{last_many}} reais para os personagens da sua história, com o significado quando o conhecemos. Veja dez e depois percorra cada letra.",
+      "languageDescriptionPlain": "{{last_many}} reais para os personagens da sua história. Veja dez, depois mais dez.",
+      "letterHeading": "{{last_many}} que começam com {{letter}}",
+      "letterTitle": "{{last_many}} que começam com {{letter}}",
+      "letterTitlePlain": "{{last_many}} que começam com {{letter}}",
+      "letterDescription": "{{last_many}} que começam com {{letter}}, para os personagens da sua história, com o significado quando o conhecemos. Grátis e sem cadastro.",
+      "letterDescriptionPlain": "{{last_many}} que começam com {{letter}}, para os personagens da sua história. Grátis e sem cadastro.",
+      "notKnownTitle": "Sobrenomes reais para personagens, de A a Z"
     }
   }
 }

@@ -764,6 +764,11 @@ const appPageRoutes: RouteObject[] = [
         '/character-names/:languageSlug',
         '/character-names/:languageSlug/:letter',
         '/character-names/:languageSlug/:letter/:page',
+        // The same pages for last names (S1-E3-34).
+        '/character-last-names',
+        '/character-last-names/:languageSlug',
+        '/character-last-names/:languageSlug/:letter',
+        '/character-last-names/:languageSlug/:letter/:page',
       ].map((path): RouteObject => ({
         path,
         HydrateFallback: PageFallback,

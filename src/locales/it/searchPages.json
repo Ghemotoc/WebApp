@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} per personaggi",
       "languageDescriptionPlain": "{{first_many}} veri per i personaggi della tua storia. Guardane dieci, poi altri dieci.",
       "letterDescriptionPlain": "{{first_many}} che cominciano con {{letter}}, per i personaggi della tua storia. Gratis e senza registrazione."
+    },
+    "characterLastNames": {
+      "mainHeading": "Cognomi per personaggi",
+      "mainTitle": "Generatore di cognomi veri per personaggi",
+      "mainDescriptionOne": "Cognomi veri di {{count}} lingue per i personaggi della tua storia. Scegli una lingua e guardane dieci, poi altri dieci. Senza registrazione.",
+      "mainDescriptionFew": "Cognomi veri di {{count}} lingue per i personaggi della tua storia. Scegli una lingua e guardane dieci, poi altri dieci. Senza registrazione.",
+      "mainDescriptionMany": "Cognomi veri di {{count}} lingue per i personaggi della tua storia. Scegli una lingua e guardane dieci, poi altri dieci. Senza registrazione.",
+      "languageHeading": "{{last_many}} e il loro significato",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} per personaggi",
+      "languageTitlePlain": "{{last_many}} per personaggi",
+      "languageDescription": "{{last_many}} veri per i personaggi della tua storia, con il significato quando lo conosciamo. Guardane dieci, poi scorri ogni lettera.",
+      "languageDescriptionPlain": "{{last_many}} veri per i personaggi della tua storia. Guardane dieci, poi altri dieci.",
+      "letterHeading": "{{last_many}} che cominciano con {{letter}}",
+      "letterTitle": "{{last_many}} che cominciano con {{letter}}",
+      "letterTitlePlain": "{{last_many}} che cominciano con {{letter}}",
+      "letterDescription": "{{last_many}} che cominciano con {{letter}}, per i personaggi della tua storia, con il significato quando lo conosciamo. Gratis e senza registrazione.",
+      "letterDescriptionPlain": "{{last_many}} che cominciano con {{letter}}, per i personaggi della tua storia. Gratis e senza registrazione.",
+      "notKnownTitle": "Cognomi veri per personaggi, dalla A alla Z"
     }
   }
 }

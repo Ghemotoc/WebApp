@@ -11,7 +11,10 @@
     "letter": "¿Con qué letra empieza?",
     "anyLetter": "Cualquier letra",
     "back": "Volver",
-    "again": "Empezar de nuevo"
+    "again": "Empezar de nuevo",
+    "missing": "¿Qué falta?",
+    "missingFirst": "Un nombre",
+    "missingLast": "Un apellido"
   },
   "list": {
     "title": "Nombres y significados",
@@ -29,12 +32,17 @@
     "firstName": "Nombre",
     "languagesFound_one": "{{count}} idioma",
     "languagesFound_many": "{{count}} de idiomas",
-    "languagesFound_other": "{{count}} idiomas"
+    "languagesFound_other": "{{count}} idiomas",
+    "lastTitle": "Apellidos y significados",
+    "notSureLast": "Idioma dudoso: apellidos sin idioma",
+    "lastName": "Apellido"
   },
   "letters": {
     "title": "{{first_many}} por letra",
     "label": "Nombres que empiezan con {{letter}}",
-    "more": "Más nombres"
+    "more": "Más nombres",
+    "lastTitle": "{{last_many}} por letra",
+    "lastLabel": "Apellidos que empiezan con {{letter}}"
   },
   "tips": {
     "title": "Cómo ponerle nombre a un personaje",
@@ -82,6 +90,10 @@
     "saved": {
       "question": "¿Guardan los nombres que miro?",
       "answer": "No, así que anota los que te gusten."
+    },
+    "useLast": {
+      "question": "¿Puedo usar un apellido en mi historia?",
+      "answer": "Sí. Antes de usar uno poco común con un nombre, busca los dos juntos, porque una persona real puede llamarse así."
     }
   },
   "closing": {
@@ -112,5 +124,25 @@
     "simpler": "Prueba una palabra más sencilla, como estrella.",
     "more": "Puede haber más, porque no sabemos el significado de todos los nombres.",
     "clear": "Borrar la búsqueda"
+  },
+  "kind": {
+    "label": "¿Nombre o apellido?",
+    "first": "Nombres",
+    "last": "Apellidos"
+  },
+  "lastTips": {
+    "title": "Cómo elegir el apellido de un personaje",
+    "say": {
+      "title": "Dilo junto con el nombre",
+      "body": "Si se te traba la lengua, a los lectores también."
+    },
+    "place": {
+      "title": "Piensa en el lugar",
+      "body": "Un apellido puede contar de dónde viene una familia."
+    },
+    "meaning": {
+      "title": "Mira el significado",
+      "body": "Muchos apellidos fueron antes un oficio. Imagina una familia Zapatero en la que nadie sabe atarse los zapatos."
+    }
   }
 }

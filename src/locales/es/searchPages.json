@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} para personajes",
       "languageDescriptionPlain": "{{first_many}} reales para los personajes de tu historia. Mira diez, y luego otros diez.",
       "letterDescriptionPlain": "{{first_many}} que empiezan con {{letter}}, para los personajes de tu historia. Gratis y sin registro."
+    },
+    "characterLastNames": {
+      "mainHeading": "Apellidos para personajes",
+      "mainTitle": "Generador de apellidos reales para personajes",
+      "mainDescriptionOne": "Apellidos reales de {{count}} idiomas para los personajes de tu historia. Elige un idioma y mira diez, y luego otros diez. Sin registro.",
+      "mainDescriptionFew": "Apellidos reales de {{count}} idiomas para los personajes de tu historia. Elige un idioma y mira diez, y luego otros diez. Sin registro.",
+      "mainDescriptionMany": "Apellidos reales de {{count}} idiomas para los personajes de tu historia. Elige un idioma y mira diez, y luego otros diez. Sin registro.",
+      "languageHeading": "{{last_many}} y su significado",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} para personajes",
+      "languageTitlePlain": "{{last_many}} para personajes",
+      "languageDescription": "{{last_many}} reales para los personajes de tu historia, con su significado cuando lo sabemos. Mira diez y luego recorre cada letra.",
+      "languageDescriptionPlain": "{{last_many}} reales para los personajes de tu historia. Mira diez, y luego otros diez.",
+      "letterHeading": "{{last_many}} que empiezan con {{letter}}",
+      "letterTitle": "{{last_many}} que empiezan con {{letter}}",
+      "letterTitlePlain": "{{last_many}} que empiezan con {{letter}}",
+      "letterDescription": "{{last_many}} que empiezan con {{letter}}, para los personajes de tu historia, con su significado cuando lo sabemos. Gratis y sin registro.",
+      "letterDescriptionPlain": "{{last_many}} que empiezan con {{letter}}, para los personajes de tu historia. Gratis y sin registro.",
+      "notKnownTitle": "Apellidos reales para personajes, de la A a la Z"
     }
   }
 }

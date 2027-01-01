@@ -8,6 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
+import type { NamesKind } from '@/lib/characterNames';
 import { useAnswerOnPress } from '@/lib/useAnswerOnPress';
 
 import {
@@ -17,19 +18,29 @@ import {
   type RandomNamesChoice,
 } from '../api/characterNames';
 
+import { useNamesKind } from './useNamesKind';
+
 /**
  * Follows the main page or a language's page. It is asked once: asking again would swap the
  * random names while somebody reads them.
  *
  * @param languageSlug - the language of the names, or null for the main page
+ * @param ask - where it isn't the page's own: the kind, and whether the page is needed now
  * @returns the query: data is the page, or null when there is none
  */
-export function useNamesPage(languageSlug: string | null) {
+export function useNamesPage(
+  languageSlug: string | null,
+  ask: { kind?: NamesKind; isNeeded?: boolean } = {},
+) {
   const { i18n } = useTranslation();
+  const pageKind = useNamesKind();
+  const { kind = pageKind, isNeeded = true } = ask;
   return useQuery({
-    queryKey: ['names-page', languageSlug, i18n.language],
+    queryKey: ['names-page', kind, languageSlug, i18n.language],
+    enabled: isNeeded,
     staleTime: Infinity,
-    queryFn: async () => fetchNamesPage(await requireClient(), i18n.language, languageSlug),
+    queryFn: async () =>
+      fetchNamesPage(await requireClient(), i18n.language, { kind, languageSlug }),
   });
 }
 
@@ -41,10 +52,11 @@ export function useNamesPage(languageSlug: string | null) {
  */
 export function useNamesList(place: { languageSlug: string; letter: string; page: number }) {
   const { i18n } = useTranslation();
+  const kind = useNamesKind();
   return useQuery({
-    queryKey: ['names-list', place.languageSlug, place.letter, place.page, i18n.language],
+    queryKey: ['names-list', kind, place.languageSlug, place.letter, place.page, i18n.language],
     staleTime: Infinity,
-    queryFn: async () => fetchNamesList(await requireClient(), i18n.language, place),
+    queryFn: async () => fetchNamesList(await requireClient(), i18n.language, { ...place, kind }),
   });
 }
 
@@ -55,7 +67,8 @@ export function useNamesList(place: { languageSlug: string; letter: string; page
  */
 export function useRandomNames() {
   const { i18n } = useTranslation();
-  return useAnswerOnPress(async (choice: Omit<RandomNamesChoice, 'language'>) =>
-    fetchRandomNames(await requireClient(), { ...choice, language: i18n.language }),
+  const kind = useNamesKind();
+  return useAnswerOnPress(async (choice: Omit<RandomNamesChoice, 'language' | 'kind'>) =>
+    fetchRandomNames(await requireClient(), { ...choice, kind, language: i18n.language }),
   );
 }

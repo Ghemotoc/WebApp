@@ -56,7 +56,7 @@
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
  * and share tags, the same way; the country is LOCAL_FAKE_COUNTRY or the X-Fake-Country header).
  * GET /sitemap.xml and GET /robots.txt (server/sitemap.ts, S1-E11-38), from the local Supabase.
- * GET /search, /series/<slug>, /authors/<slug> (S1-E5-17), /character-names and under it (S1-E3-28), /prompts and under it (S1-E11-129) and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
+ * GET /search, /series/<slug>, /authors/<slug> (S1-E5-17), /character-names and /character-last-names and under them (S1-E3-28, S1-E3-34), /prompts and under it (S1-E11-129) and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
  *   server/series-head.ts and server/sample-atlas-head.ts, FOOTER-SEO-1: their titles and
  *   descriptions, the series and plans read from the local Supabase).
  * Stand-ins:

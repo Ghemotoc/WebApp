@@ -59,6 +59,8 @@ describe('sitemapXml', () => {
         { path: '/character-names/swedish', changed_on: null },
         { path: '/ro/character-names/swedish', changed_on: null },
         { path: '/character-names/welsh', changed_on: null },
+        { path: '/character-last-names', changed_on: null },
+        { path: '/character-last-names/swedish', changed_on: null },
       ],
       'https://example.test',
       ['en', 'ro', 'sv'],
@@ -74,6 +76,10 @@ describe('sitemapXml', () => {
       '/character-names/swedish',
       '/ro/character-names/swedish',
       '/character-names/welsh',
+      '/character-last-names',
+      '/ro/character-last-names',
+      '/sv/character-last-names',
+      '/character-last-names/swedish',
     ]);
   });
 

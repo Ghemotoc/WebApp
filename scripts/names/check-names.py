@@ -1,4 +1,5 @@
-"""Check the files of names for characters before anything reaches the database (S1-E3-28).
+"""Check the files of names for characters before anything reaches the database (S1-E3-28, last
+names S1-E3-34).
 
 What it is for: the workflow "Load names" adds these files to the live database, so a damaged file
 has to stop here, with a message a person understands (Quinn, 31 Dec 2026).
@@ -8,8 +9,9 @@ What it calls next: nothing. scripts/names/load-names.sql does the loading.
 What can go wrong: any problem ends the run with exit code 1 and one line for each problem, at most
 twenty. Nothing is ever written.
 
-The files, described in content/names/README.md: first-names.csv, languages.jsonl,
-first-name-meanings.csv, meaning-words.jsonl, search-words.csv and wrong-languages.csv.
+The files, described in content/names/README.md: first-names.csv, last-names.csv,
+removed-last-names.csv, languages.jsonl, first-name-meanings.csv, meaning-words.jsonl,
+search-words.csv and wrong-languages.csv.
 """
 import csv
 import json
@@ -28,6 +30,8 @@ LONGEST_NAME = 60
 LONGEST_MEANING_WORD = 60
 # Fewer names than this means that the file was cut off on its way.
 FEWEST_NAMES = 50_000
+FEWEST_LAST_NAMES = 100_000
+NAME_COLUMNS = ["name", "languages", "never_random"]
 MOST_MESSAGES = 20
 
 
@@ -53,24 +57,39 @@ def read_lines(folder, file_name, problems):
     return objects
 
 
-def check_names(rows, fewest, problems):
+def check_names(file_name, rows, fewest, problems):
     """Check every name: one row each, not too long, no spaces around it, no unknown mark."""
     if len(rows) < fewest:
-        problems.append(f"first-names.csv: {len(rows)} names, expected at least {fewest}.")
+        problems.append(f"{file_name}: {len(rows)} names, expected at least {fewest}.")
     seen = set()
     for number, row in enumerate(rows, 2):
         name = row["name"]
         if not name or name != name.strip() or len(name) > LONGEST_NAME:
-            problems.append(f"first-names.csv, line {number}: a name has 1 to {LONGEST_NAME} signs and no space around it.")
-        # A small first letter or the ending "-sdotter" means a word or a last name (Sasha, 1 Jan 2027).
-        if name[:1].islower() or re.search(r"s(dotter|datter|dóttir)$", name):
-            problems.append(f"first-names.csv, line {number}: {name} is no first name.")
+            problems.append(f"{file_name}, line {number}: a name has 1 to {LONGEST_NAME} signs and no space around it.")
         if name in seen:
-            problems.append(f"first-names.csv, line {number}: {name} is in the list twice.")
+            problems.append(f"{file_name}, line {number}: {name} is in the list twice.")
         if row["never_random"] not in ("", "yes"):
-            problems.append(f"first-names.csv, line {number}: never_random is empty or yes.")
+            problems.append(f"{file_name}, line {number}: never_random is empty or yes.")
         seen.add(name)
     return seen
+
+
+def check_first_names(rows, problems):
+    """Check that no word and no last name stands among the first names (Sasha, 1 Jan 2027)."""
+    for number, row in enumerate(rows, 2):
+        name = row["name"]
+        # Python calls Georgian letters small, but that alphabet has no capitals.
+        starts_small = name[:1].islower() and not "\u10d0" <= name[:1] <= "\u10ff"
+        if starts_small or re.search(r"s(dotter|datter|dóttir)$", name):
+            problems.append(f"first-names.csv, line {number}: {name} is no first name.")
+
+
+def check_last_names(rows, removed, problems):
+    """Check that a last name that was taken out didn't come back, in capitals or small letters."""
+    gone = {row["name"].casefold() for row in removed}
+    for number, row in enumerate(rows, 2):
+        if row["name"].casefold() in gone:
+            problems.append(f"last-names.csv, line {number}: {row['name']} was taken out (removed-last-names.csv).")
 
 
 def check_wrong_languages(rows, wrong, problems):
@@ -138,12 +157,19 @@ def check_search_words(rows, words, problems):
 
 
 def main():
-    """Check the six files and say what is wrong, or how many names are ready."""
+    """Check the files and say what is wrong, or how many names are ready."""
     folder = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_FOLDER
-    fewest = int(sys.argv[2]) if len(sys.argv) > 2 else FEWEST_NAMES
+    # A test gives one number for both lists.
+    fewest_first = int(sys.argv[2]) if len(sys.argv) > 2 else FEWEST_NAMES
+    fewest_last = int(sys.argv[2]) if len(sys.argv) > 2 else FEWEST_LAST_NAMES
     problems = []
-    rows = read_table(folder, "first-names.csv", ["name", "languages", "never_random"], problems)
-    names = check_names(rows, fewest, problems)
+    rows = read_table(folder, "first-names.csv", NAME_COLUMNS, problems)
+    names = check_names("first-names.csv", rows, fewest_first, problems)
+    check_first_names(rows, problems)
+    last_rows = read_table(folder, "last-names.csv", NAME_COLUMNS, problems)
+    last_names = check_names("last-names.csv", last_rows, fewest_last, problems)
+    removed = read_table(folder, "removed-last-names.csv", ["name"], problems)
+    check_last_names(last_rows, removed, problems)
     wrong = read_table(folder, "wrong-languages.csv", ["name", "language"], problems)
     check_wrong_languages(rows, wrong, problems)
     languages = read_lines(folder, "languages.jsonl", problems)
@@ -158,7 +184,7 @@ def main():
         print("\n".join(problems[:MOST_MESSAGES]), file=sys.stderr)
         print(f"{len(problems)} problems. Nothing was loaded.", file=sys.stderr)
         sys.exit(1)
-    print(f"{len(names)} names, {len(languages)} languages and {len(meanings)} meanings are ready.")
+    print(f"{len(names)} first names, {len(last_names)} last names, {len(languages)} languages and {len(meanings)} meanings are ready.")
 
 
 if __name__ == "__main__":

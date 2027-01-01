@@ -11,7 +11,10 @@
     "letter": "Which letter does it start with?",
     "anyLetter": "Any letter",
     "back": "Back",
-    "again": "Start again"
+    "again": "Start again",
+    "missing": "What’s missing?",
+    "missingFirst": "A first name",
+    "missingLast": "A last name"
   },
   "list": {
     "title": "Names and meanings",
@@ -29,12 +32,17 @@
     "firstName": "First name",
     "languagesFound_one": "{{count}} language",
     "languagesFound_few": "{{count}} languages",
-    "languagesFound_other": "{{count}} languages"
+    "languagesFound_other": "{{count}} languages",
+    "lastTitle": "Last names and meanings",
+    "notSureLast": "We’re not sure: last names without a language",
+    "lastName": "Last name"
   },
   "letters": {
     "title": "{{first_many}} by letter",
     "label": "First names that start with {{letter}}",
-    "more": "More names"
+    "more": "More names",
+    "lastTitle": "{{last_many}} by letter",
+    "lastLabel": "Last names that start with {{letter}}"
   },
   "tips": {
     "title": "How to name a character",
@@ -82,6 +90,10 @@
     "saved": {
       "question": "Do you save the names I look at?",
       "answer": "No, so write down the ones you like."
+    },
+    "useLast": {
+      "question": "Can I use a surname in my story?",
+      "answer": "Yes. Before you use a rare one with a first name, search for the two together, because a real person may have that name."
     }
   },
   "closing": {
@@ -112,5 +124,25 @@
     "simpler": "Try a simpler word, like star.",
     "more": "There may be more, because we don’t know the meaning of every name.",
     "clear": "Clear search"
+  },
+  "kind": {
+    "label": "First or last name?",
+    "first": "First names",
+    "last": "Last names"
+  },
+  "lastTips": {
+    "title": "How to choose a last name for a character",
+    "say": {
+      "title": "Say it with the first name",
+      "body": "If you trip over it, so will readers."
+    },
+    "place": {
+      "title": "Think of the place",
+      "body": "A last name can tell readers where a family comes from."
+    },
+    "meaning": {
+      "title": "Look at the meaning",
+      "body": "Many last names were once a job. Imagine a family called Baker, and nobody can bake."
+    }
   }
 }

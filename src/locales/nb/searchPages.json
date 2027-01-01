@@ -154,6 +154,25 @@
       "languageTitlePlain": "{{names}} til karakterer",
       "languageDescriptionPlain": "{{first_many}} som finnes på ekte, til karakterene i fortellingen din. Se ti, og så ti nye.",
       "letterDescriptionPlain": "{{first_many}} som begynner på {{letter}}, til karakterene i fortellingen din. Gratis å lese, uten konto."
+    },
+    "characterLastNames": {
+      "mainHeading": "Etternavn til karakterer",
+      "mainTitle": "Etternavngenerator: ekte etternavn til karakterer",
+      "mainDescriptionOne": "Ekte etternavn fra {{count}} språk, til karakterene i fortellingen din. Velg et språk og se ti, og så ti nye. Uten konto.",
+      "mainDescriptionFew": "Ekte etternavn fra {{count}} språk, til karakterene i fortellingen din. Velg et språk og se ti, og så ti nye. Uten konto.",
+      "mainDescriptionMany": "Ekte etternavn fra {{count}} språk, til karakterene i fortellingen din. Velg et språk og se ti, og så ti nye. Uten konto.",
+      "languageHeading": "{{last_many}} og betydninger",
+      "languageHeadingPlain": "{{last_many}}",
+      "languageTitle": "{{last_many}} til karakterer",
+      "languageTitlePlain": "{{last_many}} til karakterer",
+      "languageDescription": "{{last_many}} som finnes på ekte, til karakterene i fortellingen din, med betydningen når vi kjenner den. Se ti, og gå så gjennom hver bokstav.",
+      "languageDescriptionPlain": "{{last_many}} som finnes på ekte, til karakterene i fortellingen din. Se ti, og så ti nye.",
+      "letterHeading": "{{last_many}} som begynner på {{letter}}",
+      "letterTitle": "{{last_many}} som begynner på {{letter}}",
+      "letterTitlePlain": "{{last_many}} som begynner på {{letter}}",
+      "letterDescription": "{{last_many}} som begynner på {{letter}}, til karakterene i fortellingen din, med betydningen når vi kjenner den. Gratis å lese, uten konto.",
+      "letterDescriptionPlain": "{{last_many}} som begynner på {{letter}}, til karakterene i fortellingen din. Gratis å lese, uten konto.",
+      "notKnownTitle": "Ekte etternavn til karakterer, A til Å"
     }
   }
 }

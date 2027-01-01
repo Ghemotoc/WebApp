@@ -58,7 +58,7 @@ const languageAppPages: LanguageAppPage[] = [
   { pattern: /^\/prompts(?:\/|$)/, answer: promptsPage },
   { pattern: /^\/authors\/[^/]+\/?$/, answer: authorPage },
   // The names for characters, at every address under them (S1-E3-28).
-  { pattern: /^\/character-names(?:\/|$)/, answer: namesPage },
+  { pattern: /^\/character-(?:last-)?names(?:\/|$)/, answer: namesPage },
   { pattern: /^\/contact\/?$/, answer: contactPage },
   { pattern: /^\/legal\/[^/]+\/?$/, answer: legalPage },
 ];
