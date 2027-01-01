@@ -1,7 +1,8 @@
 /*
  * One icon inside a shared page or the menu, drawn with the picture of the device's own set
  * (S1-E16-64).
- * Who calls it: the foot of a tablet's menu; every other icon of the shared pages follows.
+ * Who calls it: every icon of the shared pages and the menus. Compose's own Icon() would draw our set on
+ * an iPhone too, so scripts/contracts/app-apple-symbols.test.ts keeps it out of the pages.
  * What it calls next: iconPicture(), which each system answers itself.
  */
 package tech.ghemotoc.ui.components

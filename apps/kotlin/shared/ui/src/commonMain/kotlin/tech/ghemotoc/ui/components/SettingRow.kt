@@ -5,13 +5,10 @@
  */
 package tech.ghemotoc.ui.components
 
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -49,7 +46,7 @@ internal fun SettingRow(
         onOpen = onOpen,
         modifier = modifier,
         end = value?.takeUnless { isLong }?.let { RowEnd(it) },
-        before = { if (icon != null) Icon(icon, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = color) },
+        before = { if (icon != null) AppIcon(icon, spokenName = null, tint = color) },
         after = { if (hasArrow && onOpen != null && hasRoomForArrow) ForwardArrow() },
     )
 }

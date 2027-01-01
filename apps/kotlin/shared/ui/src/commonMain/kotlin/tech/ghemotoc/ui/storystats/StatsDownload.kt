@@ -7,8 +7,6 @@
 package tech.ghemotoc.ui.storystats
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +18,7 @@ import kotlinx.coroutines.launch
 import okio.Path
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryStats
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.ProblemLine
@@ -34,7 +33,6 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appDownload__notSaved
 import tech.ghemotoc.ui.resources.storyStats__download
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -86,4 +84,4 @@ internal fun StatsDownload(stats: StoryStats, words: StatsWords, fileName: Strin
 
 @Composable
 private fun ShareIcon() =
-    Icon(GhemotocIcons.Share, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.heading)
+    AppIcon(GhemotocIcons.Share, spokenName = null, tint = GhemotocTokens.colors.heading)

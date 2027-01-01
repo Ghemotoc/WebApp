@@ -14,12 +14,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,6 +35,7 @@ import kotlin.time.Instant
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.CenteredHint
@@ -292,7 +291,7 @@ private fun UpvoteButton(votes: VotesAnswer, number: Int, onPress: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The arrow of the icon set, turned up.
-        Icon(GhemotocIcons.ArrowRight, contentDescription = null, Modifier.size(GhemotocSize.icon).rotate(-90f), tint = color)
+        AppIcon(GhemotocIcons.ArrowRight, spokenName = null, Modifier.rotate(-90f), tint = color)
         // Bold as well as colored, so that color is never the only sign (WCAG 1.4.1).
         val style = if (isMine) GhemotocText.buttonSmall else GhemotocText.meta
         Text(votes.up.toString(), Modifier.clearAndSetSemantics { }, style = style, color = color)

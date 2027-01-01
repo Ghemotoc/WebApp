@@ -12,13 +12,11 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReactionKind
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.IconButtonBox
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.comments__reactions__add
@@ -91,7 +90,7 @@ private fun ReactionCount(kind: ReactionKind, reactions: CommentReactions, onPre
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(iconOf(kind), contentDescription = null, Modifier.size(GhemotocSize.icon), tint = color)
+        AppIcon(iconOf(kind), spokenName = null, tint = color)
         // Bold as well as colored, so that color is never the only sign (WCAG 1.4.1).
         val style = if (isMine) GhemotocText.buttonSmall else GhemotocText.meta
         Text(count.toString(), Modifier.clearAndSetSemantics { }, style = style, color = color)
@@ -105,7 +104,7 @@ private fun AddReaction(mine: ReactionKind?, onPick: (ReactionKind) -> Unit) {
     Box {
         IconButtonBox({ isOpen = true }) {
             val spokenName = stringResource(Res.string.comments__reactions__add)
-            Icon(GhemotocIcons.Plus, spokenName, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
+            AppIcon(GhemotocIcons.Plus, spokenName, tint = GhemotocTokens.colors.meta)
         }
         DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }, containerColor = GhemotocTokens.colors.paper) {
             ReactionKind.entries.forEach { kind ->
@@ -127,7 +126,7 @@ private fun AddReaction(mine: ReactionKind?, onPick: (ReactionKind) -> Unit) {
 /** An icon beside the words that say what it means. */
 @Composable
 private fun MenuPicture(icon: ImageVector) =
-    Icon(icon, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.heading)
+    AppIcon(icon, spokenName = null, tint = GhemotocTokens.colors.heading)
 
 private fun iconOf(kind: ReactionKind): ImageVector = when (kind) {
     ReactionKind.HEART -> GhemotocIcons.ReactionHeart

@@ -8,12 +8,11 @@ package tech.ghemotoc.ui.search
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ChipRow
 import tech.ghemotoc.ui.components.IconButtonBox
 import tech.ghemotoc.ui.components.LinkChip
@@ -30,7 +29,6 @@ import tech.ghemotoc.ui.resources.search__recent__remove
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -76,7 +74,7 @@ private fun RecentRow(term: String, onSearch: () -> Unit, onRemove: () -> Unit) 
         line = null,
         look = RowLook(GhemotocText.body, colors.heading, GhemotocText.meta),
         onOpen = onSearch,
-        before = { Icon(GhemotocIcons.History, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = colors.meta) },
+        before = { AppIcon(GhemotocIcons.History, spokenName = null, tint = colors.meta) },
         after = { IconButtonBox(onRemove) { CrossIcon(stringResource(Res.string.search__recent__remove, term)) } },
     )
 }

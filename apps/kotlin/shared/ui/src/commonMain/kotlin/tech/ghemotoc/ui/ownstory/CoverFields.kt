@@ -24,7 +24,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,6 +47,7 @@ import tech.ghemotoc.core.database.CoverKind
 import tech.ghemotoc.core.database.CoverStyle
 import tech.ghemotoc.core.database.CoverTitleFont
 import tech.ghemotoc.data.StoryCoverLook
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProblemLine
@@ -259,7 +259,7 @@ private fun CoverTile(name: String, isPicked: Boolean, onPick: () -> Unit, cover
                         .background(colors.chipOn, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(GhemotocIcons.Check, contentDescription = null, Modifier.size(GhemotocSize.iconSmall), tint = colors.chipOnText)
+                    AppIcon(GhemotocIcons.Check, spokenName = null, size = GhemotocSize.iconSmall, tint = colors.chipOnText)
                 }
             }
         }
@@ -301,7 +301,7 @@ private fun NoPictureYet() {
             .background(colors.panel, shape)
             .border(GhemotocFixed.line, colors.controlBorder, shape),
         contentAlignment = Alignment.Center,
-    ) { Icon(GhemotocIcons.Picture, contentDescription = null, tint = colors.meta) }
+    ) { AppIcon(GhemotocIcons.Picture, spokenName = null, size = GhemotocSize.iconLarge, tint = colors.meta) }
 }
 
 /** Every cover is 2 wide and 3 tall. */

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -30,6 +29,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.zIndex
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ListRow
@@ -169,6 +169,6 @@ private fun DragHandle(drag: RowDrag, index: Int, count: () -> Int) {
             .clearAndSetSemantics { },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(GhemotocIcons.Grip, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
+        AppIcon(GhemotocIcons.Grip, spokenName = null, tint = GhemotocTokens.colors.meta)
     }
 }
