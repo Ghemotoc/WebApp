@@ -36,7 +36,14 @@ beforeAll(() => {
 
 /** The search name of one genre, with a mood when given. */
 function nameOf(language: string, genreName: string, form: ListPageForm, moodName?: string) {
-  const labels = { categoryName: null, genreName, moodName: moodName ?? null, form };
+  const labels = {
+    categoryName: null,
+    // Any slug that has no rule of its own.
+    genreSlug: 'some_genre',
+    genreName,
+    moodName: moodName ?? null,
+    form,
+  };
   return savedSearchName(labels, language);
 }
 
@@ -47,7 +54,7 @@ describe('a genre whose name says its form', () => {
     ['Fairy tales', 'fiction'],
     ['Funny stories for children', 'fiction'],
     ['Love poetry', 'poetry'],
-    ['Plays', 'drama'],
+    ['Screenplays', 'drama'],
     ['Personal essays', 'nonfiction'],
   ] as const)('says "%s" once in English', (genreName, form) => {
     expect(nameOf('en', genreName, form)).toBe(genreName);

@@ -71,6 +71,7 @@ function savedSearchForm(parts: SavedSearchParts, genreGroup: string | null): Li
 /** The labels of no saved search. */
 const noLabels: SavedSearchLabels = {
   categoryName: null,
+  genreSlug: null,
   genreName: null,
   moodName: null,
   form: 'any',
@@ -108,6 +109,7 @@ export function useSavedSearchNames(parts: SavedSearchParts | null): SavedSearch
   // Step 3: each name in the interface language; a missing one is empty until it loads.
   const labels: SavedSearchLabels = {
     categoryName: categorySlug === null ? null : t(`categories.${categorySlug}`, { ns: 'writing' }),
+    genreSlug: parts.genreSlug,
     genreName: labelName(parts.genreSlug, genre && genreName(genre, i18n.language)),
     moodName: labelName(parts.moodSlug, mood && moodName(mood, i18n.language)),
     form: savedSearchForm(parts, genre?.groupKey ?? null),

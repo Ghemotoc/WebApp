@@ -7,9 +7,8 @@
  * sources the classics loads use each publish one licence for all their texts: Wikisource
  * (CC BY-SA 4.0), Standard Ebooks (CC0) and Project Gutenberg Australia (public-domain
  * transcriptions). Reading the host is sturdier than reading the edition's title.
- * `classicSourceShortName()` gives the source's short name for the story's numbers ("Source
- * Gutenberg", board B21).
- * Who uses it: ClassicCredit (the credit line under a classic's blurb) and StoryAtGlance.
+ * `creditNamesPublicDomain()` says whether that line already tells readers the text is free.
+ * Who uses it: ClassicCredit (the credit line under a classic's blurb) and StoryLanguageNote.
  * What it calls: nothing.
  */
 
@@ -21,13 +20,9 @@ export interface ClassicSourceLicence {
   url: string | null;
 }
 
-/** Which short name a source goes by in the story's numbers (a key under classicCredit.source). */
-export type ClassicSourceName = 'wikisource' | 'standard-ebooks' | 'gutenberg';
-
-/** One source we load classics from: its host, its short name and its licence. */
+/** One source we load classics from: its host and its licence. */
 interface KnownSource {
   host: string;
-  name: ClassicSourceName;
   licence: ClassicSourceLicence;
 }
 
@@ -35,17 +30,14 @@ interface KnownSource {
 const SOURCES_BY_HOST: KnownSource[] = [
   {
     host: 'wikisource.org',
-    name: 'wikisource',
     licence: { kind: 'cc-by-sa-4', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   },
   {
     host: 'standardebooks.org',
-    name: 'standard-ebooks',
     licence: { kind: 'cc0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
   },
   {
     host: 'gutenberg.net.au',
-    name: 'gutenberg',
     licence: { kind: 'public-domain-transcription', url: null },
   },
 ];
@@ -74,16 +66,6 @@ function knownSourceOf(sourceUrl: string | null): KnownSource | null {
 }
 
 /**
- * The short name of a classic's source, for the "Source" row of the story's numbers (B21).
- *
- * @param sourceUrl - the edition's link
- * @returns the short name's key, or null for a source not on the list
- */
-export function classicSourceShortName(sourceUrl: string | null): ClassicSourceName | null {
-  return knownSourceOf(sourceUrl)?.name ?? null;
-}
-
-/**
  * The licence of a classic's source, from the host of its link.
  *
  * @param sourceUrl - the edition's link, or null for a classic added before the staff form
@@ -91,4 +73,17 @@ export function classicSourceShortName(sourceUrl: string | null): ClassicSourceN
  */
 export function classicSourceLicence(sourceUrl: string | null): ClassicSourceLicence | null {
   return knownSourceOf(sourceUrl)?.licence ?? null;
+}
+
+/**
+ * Whether the credit line under a classic's blurb already says the text is in the public domain:
+ * "License: CC0 (public domain)" or "Public-domain transcription". A "Rights: Public domain" row
+ * further down would say it again (S1-E5-44).
+ *
+ * @param sourceUrl - the edition's link, or null
+ * @returns true when the line says it; false for CC BY-SA, no link or a source not on the list
+ */
+export function creditNamesPublicDomain(sourceUrl: string | null): boolean {
+  const kind = classicSourceLicence(sourceUrl)?.kind;
+  return kind === 'cc0' || kind === 'public-domain-transcription';
 }
