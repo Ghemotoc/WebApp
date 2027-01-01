@@ -196,3 +196,12 @@ prints where the chapter starts: A Bible Hand (1), The Bible Story (129), Spinni
 Left out: books hidden anywhere (until 22 January), contents lists that stand as chapters (they go, with
 the move guard), The Sand-hills of Jutland (split into its stories with the chapter repairs) and chapters
 whose file prints no heading there (they go back into the chapter before them).
+
+## decbatchspaces (built 1 Jan 2027, not loaded)
+
+The space before a comma or a full stop, taken out where the book's own source (the cached Wikisource page)
+has nothing but spaces there too; built by scripts/classics/dec-load/build_decbatchspaces.py. Patch rows
+only, each change one run of spaces taken out; 19 books (es, pt, ro, fr), 589 spaces; sha256 f25f2f4dba4db6c5ade6b18653945a23a4b809abd36070484c1c32b573dfdf27.
+Left out: books where a space stands for a lost note mark (the converter drops Wikisource note marks, see
+scripts/classics/eu-download/tools/test_note_marks.py), places not found in the source, books without a
+cached source and books hidden anywhere. Spanish speaker marks (".-") and French spacing stay.
