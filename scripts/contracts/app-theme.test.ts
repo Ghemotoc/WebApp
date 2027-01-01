@@ -98,18 +98,16 @@ describe('app icons', () => {
   it('reads every icon of a file, comments left out', () => {
     const source =
       'const drawings = {\n  // A tick.\n  check: <path d="M5 12l4 4" />,\n  plus: (\n    <>\n      <path d="M12 5v14" />\n    </>\n  ),\n} as const;';
-    expect([...iconsOfFile(source).keys()]).toEqual(['check', 'plus']);
+    expect([...iconsOfFile(source, root).keys()]).toEqual(['check', 'plus']);
   });
 
-  it('has the six reactions to a comment, faces with their shared outline and eyes', () => {
+  it("has the six reactions to a comment, five of them Phosphor's and our own surprised face", () => {
     const icons = readAppIcons(root);
-    for (const name of ['Heart', 'Fire', 'Laugh', 'Wow', 'Sad', 'Star']) {
-      expect(icons.get(`reaction${name}`)).toHaveLength(1);
+    for (const name of ['Heart', 'Fire', 'Laugh', 'Sad', 'Star']) {
+      expect(icons.get(`reaction${name}`)?.[0]).toMatchObject({ filled: true, grid: 256 });
     }
-    // No placeholder of the website's template text is left in a path.
-    expect(icons.get('reactionLaugh')?.[0]?.pathData).toMatch(
-      /^M22 12a10[^$]+M9 9h\.01M15 9h\.01$/,
-    );
+    // Ours stays a line on the grid of 24, which has no `grid` of its own.
+    expect(icons.get('reactionWow')?.[0]).toMatchObject({ filled: false });
   });
 
   it('has the tab icons, with Profile drawn as the person icon', () => {
@@ -118,8 +116,10 @@ describe('app icons', () => {
       expect(icons.has(name)).toBe(true);
     expect(icons.get('profile')).toEqual(icons.get('person'));
     expect(kotlinIconName('openBook')).toBe('OpenBook');
-    // The cross that closes a window has a file of its own on the website (S1-E16-17c).
-    expect(icons.get('close')).toHaveLength(2);
+    // The cross that closes a window comes from the website's small set (S1-E16-17c).
+    expect(icons.has('close')).toBe(true);
+    // The bold and filled drawings have the weight in their name.
+    expect(icons.has('libraryFill')).toBe(true);
   });
 
   it("keeps a company logo's own colours, and refuses a file it can't draw whole", () => {

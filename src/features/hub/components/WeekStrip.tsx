@@ -8,6 +8,7 @@
  * calendar of the interface language (M T W … in English, L M M … in Romanian).
  * Who shows it: HubWritingDays and HomeWritingWeek. What it calls: writingDayState.
  */
+import { CheckIcon } from '@/components/icons/CheckIcon';
 import { dateLocaleFor } from '@/lib/romania-time';
 
 import { writingDayState, type WritingDays, type WritingDayState } from '../api/writingDays';
@@ -39,21 +40,7 @@ function weekdayOf(day: string, language: string, width: 'long' | 'narrow'): str
 
 /** The tick drawn in a day with words (the kit's 14 px check). */
 function Tick() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m5 12 5 5 9-10" />
-    </svg>
-  );
+  return <CheckIcon size={14} />;
 }
 
 /**

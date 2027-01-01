@@ -1,39 +1,29 @@
 /**
- * Turns the website's line icons into the apps' icons (APPS-2c, ADR 0017; CLAUDE.md rule 16: the
- * apps draw the same line icons, generated from the same SVG drawings).
+ * Turns the website's icons into the apps' icons (APPS-2c, ADR 0017; CLAUDE.md rule 16; S1-E16-63).
  *
  * Who runs it: scripts/contracts/app-theme.ts, which `npm run apps:theme` and
  * `npm run apps:theme:check` (CI, job "checks") call, so the apps never drift from the website.
- * What it reads: CrossIcon.tsx and the `drawings` of NavIcon.tsx, ActionIcon.tsx, MoodIcon.tsx and
- * appOnlyIcons.tsx (24 px grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is
- * filled dots), and the six reactions of ReactionIcon.tsx (S1-E16-36), which are plain path data.
+ * What it reads: the sets marked "forApps" in src/components/icons/phosphor/icon-sets.json, with
+ * Phosphor's own files beside it (filled shapes on a 256 grid); appOnlyIcons.tsx, which holds what
+ * only the apps draw (an icon marked `// Phosphor: house`, or our own lines on a 24 px grid, 1.8 px
+ * wide); and our own "wow" face in ReactionIcon.tsx.
  * What it gives back: the Kotlin file `GhemotocIcons.kt` (one ImageVector per icon, drawn in the
- * colour Compose's Icon tints it with) and the iPhone tab bar's vector image sets
- * (`ghemotoc.<name>.imageset`, template rendering, so iOS colours them like system symbols).
- * StaffMenuIcon is never read: staff stay on the website (Robert, 1 Dec 2026).
+ * color Compose's Icon tints it with) and the iPhone tab bar's vector image sets
+ * (`ghemotoc.<name>.imageset`, template rendering, so iOS colors them like system symbols).
+ * The staff set is never read: staff stay on the website (Robert, 1 Dec 2026).
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-/** The icon files the apps share, in order: on a name clash the first file wins (the nav set). */
-export const iconSources: readonly string[] = [
-  'src/components/icons/NavIcon.tsx',
-  'src/components/icons/ActionIcon.tsx',
-  // MOODS-1: the twelve moods' line icons (moodSad, moodCosy…), for the apps' mood chips.
-  'src/components/icons/MoodIcon.tsx',
-  // S1-E16-33: what only the apps draw, so that the website's pages stay as small as they are.
-  'src/components/icons/appOnlyIcons.tsx',
-];
+import { phosphorFileName, phosphorPath, readIconSets } from '../icons/phosphor-sets';
+import { checkedPhosphorPaths, phosphorGrid, phosphorNameOf } from './phosphor-icons';
 
 /**
- * Icons that have a file of their own on the website, by the name the apps give them: the cross that
- * closes a window (S1-E16-17c).
+ * The file with the icons that only the apps draw (S1-E16-33), so that the website's pages stay as
+ * small as they are. An icon here wins over the website's icon with the same name.
  */
-export const singleIconFiles: Readonly<Record<string, string>> = {
-  close: 'src/components/icons/CrossIcon.tsx',
-};
+export const appOnlyIconFile = 'src/components/icons/appOnlyIcons.tsx';
 
-/** Where the website keeps the drawings of the reactions to a comment (S1-E6-02, S1-E16-36). */
+/** Where the website keeps our own drawing of the surprised face (S1-E6-02, S1-E16-36). */
 export const reactionIconFile = 'src/features/comments/components/ReactionIcon.tsx';
 
 /** App names for website icons, where the apps use another word (the Profile tab is a person). */
@@ -67,8 +57,11 @@ export const brandLogos: readonly string[] = ['google', 'apple'];
 export const kotlinLogosFile =
   'apps/kotlin/shared/ui/src/commonMain/kotlin/tech/ghemotoc/ui/theme/GhemotocBrandLogos.kt';
 
-/** One shape of an icon as SVG path data: a line (stroked) or a dot (filled). */
-export type IconShape = { pathData: string; filled: boolean };
+/**
+ * One shape of an icon as SVG path data: a line (stroked) or a dot (filled). `grid` stands only on
+ * Phosphor's shapes, which are drawn 256 wide; every other shape is drawn 24 wide.
+ */
+export type IconShape = { pathData: string; filled: boolean; grid?: typeof phosphorGrid };
 
 /**
  * Reads one attribute of an SVG element written in JSX.
@@ -166,53 +159,100 @@ export function drawingShapes(drawing: string): IconShape[] {
 }
 
 /**
+ * Turns the shapes of an icon that is marked as Phosphor's into filled shapes on Phosphor's grid.
+ *
+ * @param root the repository root.
+ * @param original the name of Phosphor's file, without `.svg`.
+ * @param written the shapes as the website's icon file holds them.
+ * @returns the shapes of Phosphor's file.
+ * @throws Error when the drawing isn't Phosphor's own.
+ */
+function phosphorShapes(root: string, original: string, written: IconShape[]): IconShape[] {
+  const pathData = written.map((shape) => shape.pathData);
+  return checkedPhosphorPaths(root, original, pathData).map((path) => ({
+    pathData: path,
+    filled: true,
+    grid: phosphorGrid,
+  }));
+}
+
+/**
  * Reads every icon of one icon file.
  *
  * @param source the TSX file's text.
+ * @param root the repository root, where Phosphor's files are looked up.
  * @returns each icon's name and shapes, in file order.
+ * @throws Error when an icon marked as Phosphor's differs from Phosphor's file.
  */
-export function iconsOfFile(source: string): Map<string, IconShape[]> {
+export function iconsOfFile(source: string, root: string): Map<string, IconShape[]> {
   const start = source.indexOf('const drawings = {');
   const end = source.indexOf('} as const;', start);
   const body = source.slice(start, end);
   const icons = new Map<string, IconShape[]>();
   // Each icon starts on a line `  name: ` at two spaces; its drawing runs to the next one.
-  const parts = body.split(/^ {2}(?=\w+: )/m).slice(1);
-  for (const part of parts) {
+  const pieces = body.split(/^ {2}(?=\w+: )/m);
+  for (const [index, part] of pieces.entries()) {
+    // What stands before the first icon is not an icon.
+    if (index === 0) continue;
     const name = /^(\w+): /.exec(part)?.[1] ?? '';
-    const drawing = part.replace(/^\s*\/\/.*$/gm, '');
-    icons.set(name, drawingShapes(drawing));
+    const shapes = drawingShapes(part.replace(/^\s*\/\/.*$/gm, ''));
+    // The line above an icon is the last line of the piece before it.
+    const lineAbove = (pieces[index - 1] ?? '').trimEnd().split('\n').at(-1) ?? '';
+    const original = phosphorNameOf(lineAbove);
+    icons.set(name, original ? phosphorShapes(root, original, shapes) : shapes);
   }
   return icons;
 }
 
 /**
- * Reads the reactions' icons: `reactionPaths` names one path for each kind, and the faces share an
- * outline and the eyes through constants above it.
+ * Reads the one reaction that is our own drawing: "wow", because Phosphor has no surprised face.
  *
  * @param source the text of ReactionIcon.tsx.
- * @returns the icons as reactionHeart, reactionFire and so on, in file order.
- * @throws Error when the file has no reaction the generator can read.
+ * @returns its shape: lines on a grid of 24.
+ * @throws Error when the file has no `wowPath`.
  */
-export function reactionIconsOf(source: string): Map<string, IconShape[]> {
-  // Step 1: the parts several faces share, by the name of their constant.
-  const sharedParts = new Map<string, string>();
-  for (const [, name = '', pathData = ''] of source.matchAll(/^const (\w+) = '([^']+)';/gm)) {
-    sharedParts.set(name, pathData);
-  }
-  // Step 2: each kind's path, with the shared parts put in.
-  const start = source.indexOf('const reactionPaths');
-  const body = source.slice(start, source.indexOf('};', start));
+export function wowShapesOf(source: string): IconShape[] {
+  const pathData = /const wowPath =\s+'([^']+)';/.exec(source)?.[1];
+  if (!pathData) throw new Error(`No wowPath could be read from ${reactionIconFile}.`);
+  return [{ pathData, filled: false }];
+}
+
+/**
+ * Reads one Phosphor file as the single shape of an icon.
+ *
+ * @returns the shape, filled and on Phosphor's grid.
+ * @throws Error when the file is missing.
+ */
+function oneShape(root: string, fileName: string): IconShape[] {
+  return [{ pathData: phosphorPath(root, fileName), filled: true, grid: phosphorGrid }];
+}
+
+/**
+ * Reads the website's Phosphor icons that the apps draw too.
+ *
+ * The apps get the line drawing of each icon under its own name, also where the website shows only the
+ * bold one. The bold and filled drawings follow with the weight in the name: "heartBold" for a small
+ * icon, "heartFill" for one that is on. An icon that exists only filled, such as Play, stays filled.
+ *
+ * @param root the repository root.
+ * @returns each icon's name and shapes. On a name clash the first set wins (the nav set).
+ */
+function websiteIcons(root: string): Map<string, IconShape[]> {
   const icons = new Map<string, IconShape[]>();
-  for (const [, kind = '', written = ''] of body.matchAll(/^ {2}(\w+):\s+['`]([^'`]+)['`],/gm)) {
-    const pathData = written.replace(/\$\{(\w+)\}/g, (_, name: string) => {
-      const part = sharedParts.get(name);
-      if (!part) throw new Error(`The reaction ${kind} uses ${name}, which isn't in the file.`);
-      return part;
-    });
-    icons.set(`reaction${kotlinIconName(kind)}`, [{ pathData, filled: false }]);
+  const sets = Object.values(readIconSets(root)).filter((set) => set.forApps);
+  for (const [name, [original, ...weights]] of sets.flatMap((set) => Object.entries(set.icons))) {
+    if (icons.has(name)) continue;
+    const isOnlyFilled = weights.every((weight) => weight === 'fill');
+    const fileName = phosphorFileName(original, isOnlyFilled ? 'fill' : 'regular');
+    icons.set(name, oneShape(root, fileName));
+    if (isOnlyFilled) continue;
+    for (const weight of weights.filter((each) => each !== 'regular')) {
+      icons.set(
+        `${name}${kotlinIconName(weight)}`,
+        oneShape(root, phosphorFileName(original, weight)),
+      );
+    }
   }
-  if (icons.size === 0) throw new Error(`No reaction could be read from ${reactionIconFile}.`);
   return icons;
 }
 
@@ -223,23 +263,16 @@ export function reactionIconsOf(source: string): Map<string, IconShape[]> {
  * @returns icon names, sorted, and their shapes.
  */
 export function readAppIcons(root: string): Map<string, IconShape[]> {
-  const icons = new Map<string, IconShape[]>();
-  for (const file of iconSources) {
-    for (const [name, shapes] of iconsOfFile(readFileSync(join(root, file), 'utf8'))) {
-      if (!icons.has(name)) icons.set(name, shapes);
-    }
-  }
-  for (const [name, file] of Object.entries(singleIconFiles)) {
-    // The drawing is all there is inside the file's one <svg>.
-    const source = readFileSync(join(root, file), 'utf8');
-    const drawing = source.slice(source.indexOf('{...svgProps}'), source.indexOf('</svg>'));
-    icons.set(name, drawingShapes(drawing));
-  }
-  for (const [name, shapes] of reactionIconsOf(
-    readFileSync(join(root, reactionIconFile), 'utf8'),
+  // Step 1: the website's icons, then the apps' own, which win.
+  const icons = websiteIcons(root);
+  for (const [name, shapes] of iconsOfFile(
+    readFileSync(join(root, appOnlyIconFile), 'utf8'),
+    root,
   )) {
     icons.set(name, shapes);
   }
+  // Step 2: our own surprised face, and the second names.
+  icons.set('reactionWow', wowShapesOf(readFileSync(join(root, reactionIconFile), 'utf8')));
   for (const [alias, original] of Object.entries(iconAliases)) {
     const shapes = icons.get(original);
     if (!shapes)
@@ -300,7 +333,39 @@ const kotlinIconsHeader: readonly string[] = [
   '    return builder.build()',
   '}',
   '',
+  '/**',
+  " * Builds one 24 dp icon from Phosphor's own shapes: filled, on a 256 grid (S1-E16-63). A bold icon",
+  ' * is another drawing, not a thicker line.',
+  ' */',
+  'private fun phosphorIcon(name: String, paths: List<String>): ImageVector {',
+  '    val builder = ImageVector.Builder(name, 24.dp, 24.dp, 256f, 256f)',
+  '    for (pathData in paths) builder.addPath(addPathNodes(pathData), fill = SolidColor(Color.Black))',
+  '    return builder.build()',
+  '}',
+  '',
 ];
+
+/**
+ * Writes one icon as a Kotlin property.
+ *
+ * @param name the icon's name on the website.
+ * @param shapes its shapes.
+ * @returns the property's lines.
+ */
+function kotlinIconProperty(name: string, shapes: IconShape[]): string {
+  const isPhosphor = shapes.some((shape) => shape.grid === phosphorGrid);
+  const shapeLines = shapes.map((shape) => {
+    if (isPhosphor) return `            "${shape.pathData}",`;
+    return `            ${shape.filled ? 'Dot' : 'Line'}("${shape.pathData}"),`;
+  });
+  return [
+    `    val ${kotlinIconName(name)}: ImageVector by lazy {`,
+    `        ${isPhosphor ? 'phosphorIcon' : 'lineIcon'}("${name}", listOf(`,
+    ...shapeLines,
+    '        ))',
+    '    }',
+  ].join('\n');
+}
 
 /**
  * Writes the Kotlin icons file.
@@ -309,18 +374,7 @@ const kotlinIconsHeader: readonly string[] = [
  * @returns the file's contents.
  */
 export function kotlinIconsSource(icons: Map<string, IconShape[]>): string {
-  const properties = [...icons].map(([name, shapes]) => {
-    const shapeLines = shapes.map(
-      (shape) => `            ${shape.filled ? 'Dot' : 'Line'}("${shape.pathData}"),`,
-    );
-    return [
-      `    val ${kotlinIconName(name)}: ImageVector by lazy {`,
-      `        lineIcon("${name}", listOf(`,
-      ...shapeLines,
-      '        ))',
-      '    }',
-    ].join('\n');
-  });
+  const properties = [...icons].map(([name, shapes]) => kotlinIconProperty(name, shapes));
   return [
     ...kotlinIconsHeader,
     "/** The website's line icons for the apps: Icon(GhemotocIcons.Home, contentDescription = …). */",
@@ -408,6 +462,15 @@ export function kotlinLogosSource(logos: Map<string, BrandLogo>): string {
  * @returns the SVG text.
  */
 export function svgSource(shapes: IconShape[]): string {
+  // Phosphor's icon: the file as Phosphor wrote it, in the black that the iPhone tints.
+  if (shapes.some((shape) => shape.grid === phosphorGrid)) {
+    return [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" fill="#000000">',
+      ...shapes.map((shape) => `  <path d="${shape.pathData}"/>`),
+      '</svg>',
+      '',
+    ].join('\n');
+  }
   const paths = shapes.map((shape) =>
     shape.filled
       ? `  <path d="${shape.pathData}" fill="#000000" stroke="none"/>`

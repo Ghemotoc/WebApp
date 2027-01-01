@@ -8,6 +8,7 @@
  * Who uses it: BlockDialog and FollowersDialog.
  */
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { CrossIcon } from '@/components/icons/CrossIcon';
 
 /** What the frame needs. */
 export interface PeopleDialogProps {
@@ -61,20 +62,7 @@ export function PeopleDialog(props: PeopleDialogProps) {
               onClick={() => dialogRef.current?.close()}
               className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-ink-muted hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring)"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
+              <CrossIcon size={20} />
             </button>
           </div>
           {props.children}

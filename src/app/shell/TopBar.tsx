@@ -31,7 +31,7 @@ import {
   visitorMenus,
   type NavigationItem,
 } from '@/app/navigation';
-import { CaretDownIcon } from '@/components/icons/CaretDownIcon';
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { MenuButton } from '@/components/ui/MenuButton';
 import { brand } from '@/config/brand';
 import { BrandMark } from '@/features/branding/components/BrandMark';
@@ -130,7 +130,7 @@ function VisitorMenus() {
           >
             {t(menu.labelKey)}
             {/* The board's "▾" after the name, as an SVG (DoD: icons are never glyphs). */}
-            <CaretDownIcon size={10} aria-hidden="true" />
+            <ChevronDownIcon size={10} />
           </MenuButton>
         </li>
       ))}

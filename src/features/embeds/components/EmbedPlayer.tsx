@@ -12,6 +12,8 @@
 
 import type { RefObject } from 'react';
 
+import { PlayIcon } from '@/components/icons/PlayIcon';
+
 /** What the player part needs. */
 export interface EmbedPlayerProps {
   kind: 'music' | 'video';
@@ -25,15 +27,6 @@ export interface EmbedPlayerProps {
   /** So the card can put focus back on Play after Stop. */
   playButtonRef: RefObject<HTMLButtonElement | null>;
   onPlay: () => void;
-}
-
-/** A small "play" triangle, drawn as an SVG (icons are SVG, CLAUDE.md rule 16). */
-function PlayIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-  );
 }
 
 /**
@@ -76,7 +69,7 @@ export function EmbedPlayer({
         aria-label={playLabel}
         className="inline-flex size-[68px] items-center justify-center rounded-full bg-on-primary text-primary hover:opacity-90"
       >
-        <PlayIcon />
+        <PlayIcon size={28} />
       </button>
     </div>
   );
