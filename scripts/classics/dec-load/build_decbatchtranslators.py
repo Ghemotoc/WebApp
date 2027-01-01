@@ -10,8 +10,6 @@ CREDITS = {  # id: (translator_name, translator_died_year)
     "bn-dec-69292a5673": ("মথুরানাথ নন্দী", 1946),
     "bn-dec-20a7c10f47": ("যামিনীকান্ত সোম", 1964),
     "he-dec-psalm-151": ("אברהם כהנא", 1946),
-    "ta-dec-c0abec26de": ("காழி. சிவ. கண்ணுசாமி பிள்ளை, கா. அப்பாத்துரைப் பிள்ளை", None),
-    "ro-dec-artele-si-umanitatea-de-azi": ("Alexandru Talex", None),
 }
 
 
