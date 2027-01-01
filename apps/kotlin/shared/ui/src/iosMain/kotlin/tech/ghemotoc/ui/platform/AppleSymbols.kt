@@ -1,7 +1,8 @@
 /*
  * Which of Apple's own symbols stands for each of our icons on iPhone and iPad (Robert, 1 Jan 2027).
- * Who calls it: SwiftUI, for the tabs, the iPad's menu and the buttons in Apple's bar.
- * What it calls next: nothing; iOS draws the symbol.
+ * Who calls it: SwiftUI, for the tabs, the iPad's menu and the buttons in Apple's bar, and
+ * IconPicture.ios.kt for the shared pages.
+ * What it calls next: nothing; iOS draws the symbol. The names are in Sasha's icon table of 1 Jan 2027.
  *
  * Apple's licence allows its symbols only in apps for Apple's devices, never in an app icon or a logo.
  * So this list lives in the iPhone and iPad code alone: Android and the website have another set.
@@ -15,8 +16,13 @@ private val symbols: Map<String, String> = mapOf(
     "write" to "pencil",
     "profile" to "person",
     "search" to "magnifyingglass",
-    "messages" to "bubble.left.and.bubble.right",
+    "messages" to "message",
     "people" to "person.2",
+    "settings" to "gearshape",
+    "logOut" to "rectangle.portrait.and.arrow.right",
+    "logIn" to "person.crop.circle",
+    "chevronDown" to "chevron.down",
+    "chevronRight" to "chevron.right",
     "share" to "square.and.arrow.up",
     "more" to "ellipsis",
     "plus" to "plus",

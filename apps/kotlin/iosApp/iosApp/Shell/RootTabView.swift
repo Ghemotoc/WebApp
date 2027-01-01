@@ -99,7 +99,7 @@ private extension RootTabView {
     @TabContentBuilder<String> var padPlaces: some TabContent<String> {
         padTab(.home)
         // Without Apple's search role, so the icon stands in line with the others.
-        Tab(value: Place.search.route) { searchScreen } label: { PadPlaceLabel(place: .search) }
+        Tab(value: Place.search.route) { searchScreen } label: { PadPlaceLabel(place: .search, isOpen: openPlace == Place.search.route) }
         padTab(.library)
         padTab(.write)
         padTab(.profile)
@@ -112,7 +112,7 @@ private extension RootTabView {
                     Tab(value: page.route) {
                         menuPageScreen(page)
                     } label: {
-                        PadPlaceLabel(place: Place(menuPage: page))
+                        PadPlaceLabel(place: Place(menuPage: page), isOpen: openPlace == page.route)
                     }
                     .badge(page == .inbox ? menu?.inboxBadge.map { Text(verbatim: $0) } : nil)
                     .customizationID("ghemotoc.\(page.route)")
@@ -145,7 +145,7 @@ private extension RootTabView {
         Tab(value: destination.route) {
             tabScreen(destination)
         } label: {
-            PadPlaceLabel(place: place(of: destination))
+            PadPlaceLabel(place: place(of: destination), isOpen: openPlace == destination.route)
         }
     }
 

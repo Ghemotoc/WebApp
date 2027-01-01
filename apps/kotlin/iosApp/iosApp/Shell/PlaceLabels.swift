@@ -53,15 +53,17 @@ struct PhoneTabLabel: View {
     }
 }
 
-/// A place on an iPad: the icon and the name.
+/// A place on an iPad: the icon and the name. The open place has the filled form of the icon, where Apple
+/// has one.
 struct PadPlaceLabel: View {
     let place: Place
+    let isOpen: Bool
 
     var body: some View {
         Label {
             Text(LocalizedStringKey(place.titleKey))
         } icon: {
-            AppIcon.image(place.icon)
+            AppIcon.image(place.icon).symbolVariant(isOpen ? .fill : .none)
         }
     }
 }
