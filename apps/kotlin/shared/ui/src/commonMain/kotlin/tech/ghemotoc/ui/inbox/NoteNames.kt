@@ -28,6 +28,7 @@ import tech.ghemotoc.ui.resources.notifications__items__class_point_note
 import tech.ghemotoc.ui.resources.notifications__items__class_teacher_note
 import tech.ghemotoc.ui.resources.notifications__items__comment
 import tech.ghemotoc.ui.resources.notifications__items__embed
+import tech.ghemotoc.ui.resources.notifications__items__first_reader_answer
 import tech.ghemotoc.ui.resources.notifications__items__forum_post
 import tech.ghemotoc.ui.resources.notifications__items__forum_thread
 import tech.ghemotoc.ui.resources.notifications__items__message
@@ -35,6 +36,7 @@ import tech.ghemotoc.ui.resources.notifications__items__other
 import tech.ghemotoc.ui.resources.notifications__items__picture
 import tech.ghemotoc.ui.resources.notifications__items__profile
 import tech.ghemotoc.ui.resources.notifications__items__reading_list
+import tech.ghemotoc.ui.resources.notifications__items__shared_draft
 import tech.ghemotoc.ui.resources.notifications__items__space
 import tech.ghemotoc.ui.resources.notifications__items__space_join_note
 import tech.ghemotoc.ui.resources.notifications__items__story
@@ -129,6 +131,8 @@ internal fun itemWords(itemType: String?): StringResource = when (itemType) {
     "class_teacher_note" -> Res.string.notifications__items__class_teacher_note
     "class_competition" -> Res.string.notifications__items__class_competition
     "story_series" -> Res.string.notifications__items__story_series
+    "shared_draft" -> Res.string.notifications__items__shared_draft
+    "first_reader_answer" -> Res.string.notifications__items__first_reader_answer
     else -> Res.string.notifications__items__other
 }
 

@@ -18,6 +18,8 @@
     <string name="reporting__dialog__title__class_teacher_note">Denunciar este recado</string>
     <string name="reporting__dialog__title__class_competition">Denunciar este concurso</string>
     <string name="reporting__dialog__title__story_series">Denunciar esta série</string>
+    <string name="reporting__dialog__title__shared_draft">Denunciar este capítulo</string>
+    <string name="reporting__dialog__title__first_reader_answer">Denunciar esta resposta</string>
     <!-- %1 = item -->
     <string name="reporting__dialog__anonymous">%1$s. A outra pessoa não vai ver quem denunciou.</string>
     <string name="reporting__dialog__whatIsWrong">Por quê?</string>

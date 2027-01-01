@@ -20,12 +20,14 @@ import tech.ghemotoc.ui.resources.reporting__dialog__title__class_point_note
 import tech.ghemotoc.ui.resources.reporting__dialog__title__class_teacher_note
 import tech.ghemotoc.ui.resources.reporting__dialog__title__comment
 import tech.ghemotoc.ui.resources.reporting__dialog__title__embed
+import tech.ghemotoc.ui.resources.reporting__dialog__title__first_reader_answer
 import tech.ghemotoc.ui.resources.reporting__dialog__title__forum_post
 import tech.ghemotoc.ui.resources.reporting__dialog__title__forum_thread
 import tech.ghemotoc.ui.resources.reporting__dialog__title__message
 import tech.ghemotoc.ui.resources.reporting__dialog__title__picture
 import tech.ghemotoc.ui.resources.reporting__dialog__title__profile
 import tech.ghemotoc.ui.resources.reporting__dialog__title__reading_list
+import tech.ghemotoc.ui.resources.reporting__dialog__title__shared_draft
 import tech.ghemotoc.ui.resources.reporting__dialog__title__space
 import tech.ghemotoc.ui.resources.reporting__dialog__title__space_join_note
 import tech.ghemotoc.ui.resources.reporting__dialog__title__story
@@ -81,6 +83,8 @@ internal fun titleFor(type: ReportableType): StringResource = when (type) {
     ReportableType.CLASS_TEACHER_NOTE -> Res.string.reporting__dialog__title__class_teacher_note
     ReportableType.CLASS_COMPETITION -> Res.string.reporting__dialog__title__class_competition
     ReportableType.STORY_SERIES -> Res.string.reporting__dialog__title__story_series
+    ReportableType.SHARED_DRAFT -> Res.string.reporting__dialog__title__shared_draft
+    ReportableType.FIRST_READER_ANSWER -> Res.string.reporting__dialog__title__first_reader_answer
 }
 
 /** A reason's short name. */

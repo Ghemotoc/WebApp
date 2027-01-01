@@ -132,6 +132,12 @@
     <string name="notifications__what__assignmentDue">“%1$s” si consegna entro un giorno.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">abbiamo cambiato un dato di questo account: %1$s.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderAsked">ti ha chiesto di leggere un capitolo di %1$s prima della pubblicazione.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderShared">ha condiviso con te un capitolo di %1$s prima della pubblicazione.</string>
+    <!-- %1 = where -->
+    <string name="notifications__what__firstReaderAnswered">ha risposto alle domande su %1$s.</string>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">ha chiesto di entrare in %1$s.</item>
@@ -226,6 +232,8 @@
     <string name="notifications__items__class_teacher_note">il tuo messaggio sul lavoro di uno studente</string>
     <string name="notifications__items__class_competition">il tuo concorso di classe</string>
     <string name="notifications__items__story_series">il nome della tua serie</string>
+    <string name="notifications__items__shared_draft">il capitolo condiviso prima della pubblicazione</string>
+    <string name="notifications__items__first_reader_answer">la tua risposta a una domanda su un capitolo</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">un moderatore ha esaminato una segnalazione che riguarda %1$s e non ha preso provvedimenti.</string>
     <!-- %1 = item -->
@@ -262,6 +270,8 @@
     <string name="notifications__actions__openLibrary">Apri la biblioteca</string>
     <string name="notifications__actions__openStory">Apri la storia</string>
     <string name="notifications__actions__seeRequests">Vedi le richieste</string>
+    <string name="notifications__actions__openRequest">Apri la richiesta</string>
+    <string name="notifications__actions__openAnswers">Apri le risposte</string>
     <string name="notifications__actions__openSpace">Apri lo spazio</string>
     <string name="notifications__actions__changeIt">Cambia</string>
     <string name="notifications__actions__openCertificates">Apri gli attestati</string>

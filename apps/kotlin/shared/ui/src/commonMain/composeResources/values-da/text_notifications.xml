@@ -130,6 +130,12 @@
     <string name="notifications__what__assignmentDue">»%1$s« skal afleveres inden for et døgn.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">vi har ændret %1$s på denne konto.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderAsked">har spurgt, om du vil læse et kapitel af %1$s, før det bliver publiceret.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderShared">har delt et kapitel af %1$s med dig, før det bliver publiceret.</string>
+    <!-- %1 = where -->
+    <string name="notifications__what__firstReaderAnswered">har svaret på spørgsmålene om %1$s.</string>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">vil gerne med i %1$s.</item>
@@ -213,6 +219,8 @@
     <string name="notifications__items__class_teacher_note">din note om en elevs arbejde</string>
     <string name="notifications__items__class_competition">din klassekonkurrence</string>
     <string name="notifications__items__story_series">navnet på din serie</string>
+    <string name="notifications__items__shared_draft">kapitlet, du delte med førstelæsere</string>
+    <string name="notifications__items__first_reader_answer">dit svar på et spørgsmål fra en skribent</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">en moderator har undersøgt en rapport om %1$s og har ikke grebet ind.</string>
     <!-- %1 = item -->
@@ -249,6 +257,8 @@
     <string name="notifications__actions__openLibrary">Åbn biblioteket</string>
     <string name="notifications__actions__openStory">Åbn fortællingen</string>
     <string name="notifications__actions__seeRequests">Se anmodningerne</string>
+    <string name="notifications__actions__openRequest">Åbn anmodningen</string>
+    <string name="notifications__actions__openAnswers">Åbn svarene</string>
     <string name="notifications__actions__openSpace">Åbn rummet</string>
     <string name="notifications__actions__changeIt">Ret det</string>
     <string name="notifications__actions__openCertificates">Åbn diplomerne</string>

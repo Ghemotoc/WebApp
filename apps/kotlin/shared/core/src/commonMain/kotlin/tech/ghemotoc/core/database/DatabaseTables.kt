@@ -34,6 +34,19 @@ data class ChapterRevisionsRow(
     @SerialName("user_id") val userId: String,
 )
 
+/** A value inside a chapters row. */
+@Serializable
+data class ChaptersRowFirstReaderDraft(
+    @SerialName("body") val body: String,
+    @SerialName("chapter_title") val chapterTitle: String,
+    @SerialName("language_code") val languageCode: String,
+    @SerialName("layout") val layout: String,
+    @SerialName("pictures_left_out") val picturesLeftOut: Boolean,
+    @SerialName("poem_alignment") val poemAlignment: String,
+    @SerialName("rating") val rating: StoryRating,
+    @SerialName("show_line_numbers") val showLineNumbers: Boolean,
+    @SerialName("story_title") val storyTitle: String,
+)
 /** A row of the chapters table. */
 @Serializable
 data class ChaptersRow(
@@ -73,6 +86,10 @@ data class ChaptersRow(
     @SerialName("chapter_gate_outcome") val chapterGateOutcome: String? = null,
     @SerialName("chapter_own_rating_shown") val chapterOwnRatingShown: StoryRating? = null,
     @SerialName("chapter_publish_now") val chapterPublishNow: Unit? = null,
+    @SerialName("first_reader_chapter_place") val firstReaderChapterPlace: JsonElement? = null,
+    @SerialName("first_reader_draft") val firstReaderDraft: ChaptersRowFirstReaderDraft? = null,
+    @SerialName("first_reader_share_problem") val firstReaderShareProblem: String? = null,
+    @SerialName("first_reader_suggestions") val firstReaderSuggestions: JsonElement? = null,
     @SerialName("is_adult_chapter_refused") val isAdultChapterRefused: Boolean? = null,
     @SerialName("mark_chapter_last") val markChapterLast: Unit? = null,
 )

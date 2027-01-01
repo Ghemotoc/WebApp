@@ -113,6 +113,7 @@
     <!-- %1 = number -->
     <string name="editor__publish__backToOngoing">L’histoire repasse à En cours. Le public voit « Chapitre %1$s ».</string>
     <string name="editor__publish__saveDraft">Enregistrer le brouillon</string>
+    <string name="editor__publish__firstReaders">Partager d’abord avec quelques personnes</string>
     <!-- %1 = number -->
     <string name="editor__publish__lastHintOngoing">Le public voit le chapitre %1$s d’une histoire en cours.</string>
     <!-- %1 = number -->

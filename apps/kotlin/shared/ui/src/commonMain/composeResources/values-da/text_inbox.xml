@@ -31,6 +31,9 @@
     <!-- %1 = text -->
     <string name="inbox__row__notFollowed">Følges ikke endnu. %1$s</string>
     <string name="inbox__row__notFollowedOnly">Følges ikke endnu.</string>
+    <string name="inbox__row__firstReaderRequest">anmodning om læsning</string>
+    <string name="inbox__row__firstReaderChapter">delt kapitel</string>
+    <string name="inbox__row__firstReaderAnswers">svar</string>
     <string name="inbox__request__accept">Godkend</string>
     <string name="inbox__request__decline">Afvis</string>
     <string name="inbox__request__block">Bloker</string>
