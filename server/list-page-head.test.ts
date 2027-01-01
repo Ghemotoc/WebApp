@@ -30,8 +30,8 @@ const poetry: ListPageHead = {
   line: null,
   isListed: true,
   stories: [
-    { title: 'Ploi de mai', slug: 'ploi-de-mai' },
-    { title: 'Luceafărul <1>', slug: 'luceafarul' },
+    { title: 'Ploi de mai', slug: 'ploi-de-mai', languageCode: 'ro' },
+    { title: 'Luceafărul <1>', slug: 'luceafarul', languageCode: 'ro' },
   ],
 };
 
@@ -45,7 +45,7 @@ const thinTag: ListPageHead = {
   storyCount: 2,
   line: null,
   isListed: false,
-  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
+  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai', languageCode: 'ro' }],
 };
 
 /** A genre with enough listed stories (SEO-FIX-6): its name comes from the database. */
@@ -58,7 +58,7 @@ const familySaga: ListPageHead = {
   storyCount: 6,
   line: null,
   isListed: true,
-  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
+  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai', languageCode: 'ro' }],
 };
 
 /**
@@ -132,9 +132,9 @@ describe('the words', () => {
 
   it('adds the newest titles to the sentence while it stays within 155 characters', () => {
     const description = listPageDescription(poetry, 'Brand');
-    // SEARCHWORDS-1: every word people search poetry with.
+    // SEARCHWORDS-1: every word people search poetry with; S1-E18-53: "poezie" is said already.
     expect(description).toContain(
-      'Poezie: poezii, versuri, poezie și volume de poezie de citit gratuit pe Brand',
+      'Poezie: poezii, versuri și volume de poezie de citit gratuit pe Brand',
     );
     expect(description).toContain('Ploi de mai, Luceafărul <1>');
     expect(description.length).toBeLessThanOrEqual(155);
@@ -294,7 +294,7 @@ describe('list pages by language (LANG-2)', () => {
       '<link rel="alternate" hreflang="x-default" href="https://example.test/discover/c/poetry">',
     );
     expect(listPageDescription(english, 'Brand')).toContain(
-      'Poetry: poems, verse, poetry and poetry collections to read free online on Brand',
+      'Poetry: poems, verse and poetry collections to read free online on Brand',
     );
     expect(titleOf(html)).toBe('Poetry: poems and verse · Read free online · Brand');
   });
@@ -411,7 +411,7 @@ const sadPoems: ListPageHead = {
   storyCount: 1,
   line: null,
   isListed: true,
-  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
+  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai', languageCode: 'ro' }],
   searchName: 'Sad poems and verse',
 };
 

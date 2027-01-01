@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Brukernavn",
-    "hint": "3 til 30 tegn, brukes til å finne og nevne deg. Banneord, navn som ligner på teamet vårt, og bokstaver som etterligner andre, er sperret.",
+    "hint": "3 til 30 tegn, brukes til å finne deg. Banneord, navn som ligner på teamet vårt, og bokstaver som etterligner andre, er sperret.",
     "checking": "Kontrollerer …",
     "free": "@{{handle}} er ledig.",
     "checkFailed": "Kunne ikke kontrollere nå. Vi kontrollerer når du lagrer.",
@@ -286,7 +286,7 @@
       "heading": "Slik holder du deg trygg her",
       "stepLine": "Trinn {{step}} av {{total}} · for dem under 18 år",
       "blockHeading": "Blokkere noen",
-      "blockBody": "Trykk på Blokker på en profil eller i en samtale. Personen kan ikke sende deg meldinger, nevne deg eller følge deg, og får ikke vite det.",
+      "blockBody": "Trykk på Blokker på en profil eller i en samtale. Personen kan ikke sende deg meldinger eller følge deg, og får ikke vite det.",
       "reportHeading": "Rapportere noe",
       "reportBody": "Alle fortellinger, kommentarer, innlegg og meldinger har Rapporter. Et menneske leser hver rapport.",
       "messagesHeading": "Hvem kan sende deg meldinger",

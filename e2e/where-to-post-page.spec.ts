@@ -11,7 +11,8 @@
  * - the card with a writer's choice is one picture for a screen reader, with nothing to press;
  * - the first HTML holds the title, the description and every text in the address's language;
  * - the page follows the look rules and passes axe at 390, 768 and 1440 px, light and night, ro
- *   and en, and nothing overlaps or leaves the screen at 320 px in German.
+ *   and en. e2e/pages-fit-every-language.spec.ts tries it on a narrow
+ *   phone in German.
  * Test data: none of its own; the page comes from the migration, so the spec only reads.
  */
 import { THEME_STORAGE_KEY } from '../src/lib/theme';
@@ -19,7 +20,6 @@ import { THEME_STORAGE_KEY } from '../src/lib/theme';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { expectLookRules } from './support/lookCheck';
 import { expectNoDoodles } from './support/noDoodles';
-import { expectNoOverlaps } from './support/noOverlap';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 import { expect, test } from './support/test';
 
@@ -134,9 +134,7 @@ test.describe('the page on where to post', () => {
     expect(html).not.toContain('{{');
   });
 
-  test('it keeps the look rules by day and at night, and fits a narrow phone in German', async ({
-    page,
-  }) => {
+  test('it keeps the look rules by day and at night', async ({ page }) => {
     await page.goto(address);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expectNoDoodles(page);
@@ -145,13 +143,6 @@ test.describe('the page on where to post', () => {
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expectLookRules(page);
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(`/de${address}`);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expectNoOverlaps(page, 'the page in German at 320 px');
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
-    ).toBeLessThanOrEqual(0);
   });
 
   for (const view of everyView([address])) {

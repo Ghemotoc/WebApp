@@ -7,9 +7,11 @@
  * A03 words them. Word goals opens Settings › Writing days (board J34), where the writer sets the
  * weekly target of writing days and the writing month's goal (NEWLOOK-3c). Cover in Canva opens
  * /write, because a Canva cover always belongs to one story: the writer picks the story there and "Design it in Canva" opens the blank cover-sized design (S1-E3-12).
- * Who shows it: WritersHubPage. What it calls: HubRows.
+ * The Canva row shows only while canva_covers is on, like the button it leads to (S1-E21-02).
+ * Who shows it: WritersHubPage. What it calls: useFeatureFlags and HubRows.
  */
 import type { ActionIconName } from '@/components/icons/ActionIcon';
+import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import { writingDaysSettingsPath } from '../api/writingDays';
 import { useHubTranslation } from '../registerHubTranslations';
@@ -40,7 +42,10 @@ const hubTools: HubTool[] = [
  */
 export function HubTools() {
   const { t } = useHubTranslation();
-  const rows: HubRow[] = hubTools.map((tool) => ({
+  const { isOn } = useFeatureFlags();
+  const isCanvaOn = isOn('canva_covers', false);
+  const shownTools = hubTools.filter((tool) => tool.key !== 'canva' || isCanvaOn);
+  const rows: HubRow[] = shownTools.map((tool) => ({
     key: tool.key,
     title: t(`hub.tools.${tool.key}Title`),
     href: tool.href,

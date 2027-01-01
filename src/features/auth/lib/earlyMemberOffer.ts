@@ -8,7 +8,7 @@
  * `pro_early_member_until` setting with the same default as here, so the line goes away at the
  * moment the offer ends. If staff move the setting, change this date in the same release.
  * The 12 months start on the day plans open (S1-E2-33; Robert, 28 Dec 2026).
- * Who calls it: SignUpPage's heading.
+ * Who calls it: SignUpPage's heading and footerRowForMoment (the Plans page's row, S1-E20-18).
  */
 
 /** The end of the offer: midnight at the start of 1 February 2027, Romanian time. */

@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Brugernavn",
-    "hint": "3 til 30 tegn, så andre kan finde og nævne dig. Bandeord, navne, der ligner teamets, og bogstaver, der efterligner andre, er blokeret.",
+    "hint": "3 til 30 tegn, så andre kan finde dig. Bandeord, navne, der ligner teamets, og bogstaver, der efterligner andre, er blokeret.",
     "checking": "Tjekker …",
     "free": "@{{handle}} er ledigt.",
     "checkFailed": "Kunne ikke tjekke nu. Vi tjekker, når du gemmer.",
@@ -286,7 +286,7 @@
       "heading": "Tryg her",
       "stepLine": "Trin {{step}} af {{total}} · for alle under 18",
       "blockHeading": "Bloker nogen",
-      "blockBody": "Tryk på Bloker på en profil eller i en chat. Så kan personen ikke skrive til dig, nævne dig eller følge dig og får det ikke at vide.",
+      "blockBody": "Tryk på Bloker på en profil eller i en chat. Så kan personen ikke skrive til dig eller følge dig og får det ikke at vide.",
       "reportHeading": "Rapportér alt, der er galt",
       "reportBody": "Alle fortællinger, kommentarer, indlæg og beskeder har Rapportér. Et menneske læser hver rapport.",
       "messagesHeading": "Hvem kan skrive til dig",

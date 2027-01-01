@@ -289,7 +289,8 @@
       "teacher_name": "Profesorul",
       "owner_name": "Proprietar",
       "thread_lines": "Discuții",
-      "space_rules": "Reguli"
+      "space_rules": "Reguli",
+      "row_icons": "Pictogramele rândurilor"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -330,7 +331,8 @@
       "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine",
       "showcase_unknown": "Alege una dintre imagini sau niciuna.",
       "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi",
-      "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are"
+      "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are",
+      "row_icons": "Folosește nume din listă, câte unul pentru fiecare rând, cu virgulă între ele."
     },
     "failures": {
       "take_down_before_show_from": "Data scoaterii trebuie să fie după data „Afișează de la”.",
@@ -432,7 +434,7 @@
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, checks (o listă cu bife), link (o propoziție cu [[un nume]], apoi cum a fost scrisă), search (ce s-a scris, apoi fiecare rezultat ; unde se află), series (până la trei titluri de cărți), tags (cuvinte scurte, alăturate), clock (o oră, apoi cuvintele de sub ea), lock (un cuvânt lângă un lacăt), flag (un cuvânt lângă steagul de raportare), pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
-      "icon_lines": "Câte un card pe rând: „Titlu | cuvinte | pictogramă | culoare | link > /adresă ; link > /adresă”. Pictograme: key, eye, chat, tag, text_lines, members. Culoare: lilac, sky, yellow, pink sau green; las-o goală pentru caseta simplă. Linkurile pot lipsi. Între 2 și 4 rânduri, același număr în ambele limbi.",
+      "icon_lines": "Câte un card pe rând: „Titlu | cuvinte | pictogramă | culoare | link > /adresă ; link > /adresă”. Pictograme: key, eye, chat, tag, text_lines, members, cap, library, pen, megaphone. Culoare: lilac, sky, yellow, pink sau green; las-o goală pentru caseta simplă. Linkurile pot lipsi. Între 2 și 4 rânduri, același număr în ambele limbi.",
       "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze.",
       "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și patru rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi.",
       "areas": "Câte o parte pe rând: „Nume | număr”. Între 2 și 8 rânduri, același număr în ambele limbi. Pagina o arată deschisă pe a doua.",
@@ -469,7 +471,9 @@
       "class_space": "Un spațiu de clasă",
       "cover_wall": "Un perete de coperți",
       "tool": "Caseta de încercat (prima de pe pagină)",
-      "who_can_read": "Cine poate citi o poveste (alegerea autorului)"
+      "who_can_read": "Cine poate citi o poveste (alegerea autorului)",
+      "words_card": "Card alb cu câteva cuvinte",
+      "fluff": "Ghem de puf, lângă text"
     },
     "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte",
     "tints": {
@@ -481,12 +485,16 @@
     },
     "offerLine": "Arată oferta pentru primii membri până în ultima ei zi",
     "headingHidden": "Ascunde titlul (cititoarele de ecran îl citesc în continuare)",
+    "pictureHidden": "Fără imagine",
+    "mainButtonHidden": "Arată doar al doilea link, fără butonul principal",
+    "cardsOpen": "Ține cardurile deschise pe telefon",
     "closingPictures": {
       "unravel": "Fir care se deșiră",
       "paper": "Foaie de hârtie",
       "yarn": "Gheme de lână",
       "fluff": "Ghem de puf"
-    }
+    },
+    "rowIconsHint": "Câte un nume pentru fiecare rând, în ordine, cu virgulă între ele. Nume: {{names}}"
   },
   "picture": {
     "states": {

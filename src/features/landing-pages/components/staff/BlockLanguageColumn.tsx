@@ -52,6 +52,10 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
   if (block.showcase === 'tool') return false;
   // The card with a writer's choice (S1-E20-22): its title, the choices, the line and what it shows.
   if (block.showcase === 'who_can_read') return whoCanReadFields.includes(field);
+  // The Plans page's card (S1-E20-14) is only words; without them the hero has no card.
+  if (block.showcase === 'words_card') return field === 'showcase_text';
+  // The ball of fluff (S1-E20-16) is decoration, so nothing describes it.
+  if (block.showcase === 'fluff') return false;
   return block.showcase !== undefined;
 }
 

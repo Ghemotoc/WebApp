@@ -22,31 +22,40 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(30);
 
+-- Version 1 of the home page in each language. A later release adds versions of its own
+-- (S1-E21-02), so a test about version 1 names it.
+create temporary view first_home_pages as
+  select distinct on (versions.language_code) versions.*
+  from public.cms_versions as versions
+  where versions.content_kind = 'home_page' and versions.entry_key = 'home'
+    and versions.market_code is null and versions.user_id is null
+  order by versions.language_code, versions.created_at, versions.show_from, versions.published_at;
+
 /* ---------- 1. Version 1 and the checks ---------- */
 
-select is((select public.cms_home_page_problems(content) from public.cms_versions
+select is((select public.cms_home_page_problems(content) from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'en' and user_id is null),
   '{}'::text[], 'version 1 in English, with the new blocks, passes every check');
-select is((select public.cms_home_page_problems(content) from public.cms_versions
+select is((select public.cms_home_page_problems(content) from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'ro' and user_id is null),
   '{}'::text[], 'and in Romanian');
 select ok((select bool_and(content ? 'storyParts' and content ? 'steps' and content ? 'stay'
                            and content ->> 'heroNote' <> '')
-           from public.cms_versions
+           from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and user_id is null and language_code in ('en', 'ro')),
   'version 1 carries the note under the buttons and the three new blocks in both languages');
 select ok((select content #>> '{storyParts,heading}' ~ '[șțȘȚ]' or content::text ~ '[șț]'
-           from public.cms_versions
+           from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'ro' and user_id is null),
   'the Romanian copy uses ș and ț (comma below)');
 
 -- Start from the seeded English page, so only the block under test differs between the cases.
 create temporary table seeded_page on commit drop as
-  select content as page from public.cms_versions
+  select content as page from first_home_pages
   where content_kind = 'home_page' and entry_key = 'home' and market_code is null
     and language_code = 'en' and user_id is null;
 

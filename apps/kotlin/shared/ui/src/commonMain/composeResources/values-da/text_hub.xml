@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="hub__hub__documentTitle">Hub · %1$s</string>
     <string name="hub__hub__heading">Alt til det næste kapitel.</string>
-    <string name="hub__hub__signedOut">Log ind for at se konkurrencer, guider og skriveværktøjer.</string>
     <string name="hub__hub__logIn">Log ind</string>
     <string name="hub__hub__contests__closesToday">Slutter i dag</string>
     <!-- %1 = prize -->
@@ -431,7 +430,6 @@
     <string name="hub__hub__contestsPage__documentTitle">Konkurrencer og resultater · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Tilbage til Skribenthubben</string>
     <string name="hub__hub__contestsPage__intro">Åbne konkurrencer, klassekonkurrencer og resultater, alle med regler og fulde placeringer.</string>
-    <string name="hub__hub__contestsPage__signedOut">Log ind for at se åbne konkurrencer.</string>
     <string name="hub__hub__contestsPage__openHeading">Åbne for bidrag</string>
     <string name="hub__hub__contestsPage__classesHeading">I klasser</string>
     <string name="hub__hub__contestsPage__resultsHeading">Resultater</string>
@@ -492,5 +490,4 @@
     <string name="hub__path__markFailed">Kunne ikke gemme det. Prøv igen.</string>
     <string name="hub__path__loading">Henter …</string>
     <string name="hub__path__daysLabel">Dagene i læringsforløbet</string>
-    <string name="hub__path__signedOut">Log ind for at følge læringsforløbet.</string>
 </resources>

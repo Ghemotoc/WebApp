@@ -16,7 +16,7 @@ select is(public.landing_page('apps')->>'state', 'live', 'a visitor sees the Abo
 select is(public.landing_page('partners')->>'state', 'live', 'a visitor sees the For partners page live');
 select is(public.landing_page('apps')->'content'->'blocks'->0->'en'->>'title', 'The apps',
   'the apps page opens with its hero in English');
-select is(public.landing_page('partners')->'content'->'blocks'->0->'ro'->>'title', 'Lucrează cu noi',
+select is(public.landing_page('partners')->'content'->'blocks'->0->'ro'->>'title', 'Hai să facem ceva împreună',
   'the partners page has its hero in Romanian too');
 select is(public.landing_page('partners')->'content'->'blocks'->2->>'link', '/contact',
   'the partners page ends with a button to Contact us');

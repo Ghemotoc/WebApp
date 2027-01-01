@@ -12,7 +12,7 @@
     <string name="atlas__switcher__write">Scrie</string>
     <string name="atlas__switcher__storyPage">Pagina poveștii</string>
     <string name="atlas__empty__title">Plănuiește prima poveste</string>
-    <string name="atlas__empty__description">Atlasul poveștii ține planul fiecărei povești lângă capitole: ideea, lungimea dorită și progresul. Doar tu îl vezi.</string>
+    <string name="atlas__empty__description">Atlasul poveștii ține planul fiecărei povești lângă capitole: ideea, lungimea dorită și progresul. Cititorii nu văd nimic de aici până nu le arăți o parte.</string>
     <string name="atlas__empty__action">Poveste nouă</string>
     <string name="atlas__home__heading">Atlasul poveștii</string>
     <string name="atlas__home__lead">Personaje, locuri, legături și ordine, lângă fiecare poveste. Private până arăți o parte cititorilor.</string>

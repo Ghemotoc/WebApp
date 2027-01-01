@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Hub · {{productName}}",
     "heading": "Alt til det næste kapitel.",
-    "signedOut": "Log ind for at se konkurrencer, guider og skriveværktøjer.",
     "logIn": "Log ind",
     "contests": {
       "closesToday": "Slutter i dag",
@@ -367,7 +366,6 @@
       "documentTitle": "Konkurrencer og resultater · {{productName}}",
       "backToHub": "Tilbage til Skribenthubben",
       "intro": "Åbne konkurrencer, klassekonkurrencer og resultater, alle med regler og fulde placeringer.",
-      "signedOut": "Log ind for at se åbne konkurrencer.",
       "openHeading": "Åbne for bidrag",
       "classesHeading": "I klasser",
       "resultsHeading": "Resultater",
@@ -430,7 +428,6 @@
     "goWrite": "Åbn Skriv",
     "markFailed": "Kunne ikke gemme det. Prøv igen.",
     "loading": "Henter …",
-    "daysLabel": "Dagene i læringsforløbet",
-    "signedOut": "Log ind for at følge læringsforløbet."
+    "daysLabel": "Dagene i læringsforløbet"
   }
 }

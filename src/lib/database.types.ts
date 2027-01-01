@@ -16476,6 +16476,10 @@ export type Database = {
         Returns: Json;
       };
       answer_writer_spotlight: { Args: { agrees: boolean; spotlight_id: string }; Returns: string };
+      app_leaves_out: {
+        Args: { shown_rating: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       appeal_needs_email: {
         Args: {
           target: Omit<
@@ -18866,6 +18870,7 @@ export type Database = {
       end_live_class_invites: { Args: { target_space_id: string }; Returns: number };
       end_my_comment_pause: { Args: { story_slug: string }; Returns: Json };
       end_my_session: { Args: { target_session_id: string }; Returns: boolean };
+      end_offer_in_support_answer: { Args: { at_moment?: string }; Returns: number };
       ends_with_staff_suffix: { Args: { candidate: string }; Returns: boolean };
       english_spelling_pairs: {
         Args: Record<PropertyKey, never>;
@@ -19807,6 +19812,7 @@ export type Database = {
       };
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
       is_any_staff_account: { Args: { account_id: string }; Returns: boolean };
+      is_app_request: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
       is_child_safety_case: {
         Args: {
@@ -20101,6 +20107,7 @@ export type Database = {
         Returns: string[];
       };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
+      landing_row_icon_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
       landing_signature_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_space_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
@@ -20283,6 +20290,7 @@ export type Database = {
       link_card_fixed_language: { Args: { subject: string }; Returns: string };
       link_card_fixed_subject: { Args: { card_language: string }; Returns: string };
       link_card_guide_details: { Args: { version_id: string }; Returns: Json };
+      link_card_has_rare_signs: { Args: { details: Json }; Returns: boolean };
       link_card_help_details: { Args: { version_id: string }; Returns: Json };
       link_card_home_words: { Args: { card_language: string }; Returns: Json };
       link_card_landing_details: { Args: { subject: string }; Returns: Json };
@@ -20635,6 +20643,7 @@ export type Database = {
       mark_forums_read: { Args: { forum_slug?: string }; Returns: undefined };
       mark_learning_step: { Args: { is_done: boolean; target_day: number }; Returns: boolean };
       mark_link_cards_in_every_language: { Args: { group_size?: number }; Returns: number };
+      mark_link_cards_with_rare_signs: { Args: { group_size?: number }; Returns: number };
       mark_notifications_read: { Args: { notification_ids?: string[] }; Returns: number };
       mark_poem_link_cards: { Args: { group_size?: number }; Returns: number };
       mark_readers_choice: {
@@ -22137,6 +22146,10 @@ export type Database = {
       rank_of: { Args: { person_id: string }; Returns: string };
       ranking_setting: { Args: { fallback: number; setting_key: string }; Returns: number };
       rating_allows: {
+        Args: { story_rating: Database['public']['Enums']['story_rating'] };
+        Returns: boolean;
+      };
+      rating_allows_by_age: {
         Args: { story_rating: Database['public']['Enums']['story_rating'] };
         Returns: boolean;
       };
@@ -24591,6 +24604,10 @@ export type Database = {
         Returns: boolean;
       };
       story_ideas: { Args: { story_slug: string }; Returns: Json };
+      story_is_closed_in_app: {
+        Args: { chapter_code?: string; story_slug: string };
+        Returns: boolean;
+      };
       story_is_searchable: { Args: { target_story_id: string }; Returns: boolean };
       story_language_choices: {
         Args: Record<PropertyKey, never>;
@@ -24717,6 +24734,10 @@ export type Database = {
         }[];
       };
       story_rank_place: { Args: { story_slug: string }; Returns: Json };
+      story_rating_opens: {
+        Args: { story_rating: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       story_rating_reasons_from: {
         Args: { labels: Json };
         Returns: Database['public']['Enums']['story_rating_reason'][];

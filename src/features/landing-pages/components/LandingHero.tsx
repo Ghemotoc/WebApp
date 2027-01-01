@@ -38,11 +38,13 @@ import { useLandingWritersThisMonth } from '../hooks/useLandingWritersThisMonth'
 import { heroLookOf } from '../lib/heroLook';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
+import { FluffHero } from './FluffHero';
 import { EditorHero, ReaderHero, TintedHero } from './HeroLooks';
 import { HeroText } from './HeroText';
 import { LandingShowcase } from './showcase/LandingShowcase';
 import { WhoCanReadCard } from './showcase/WhoCanReadCard';
 import { SideCardHero } from './SideCardHero';
+import { WordsCardHero } from './WordsCardHero';
 
 /**
  * The About us hero (ABOUT-3), loaded only on a page whose hero has the cover wall, so its code
@@ -174,6 +176,24 @@ function OpenHero(props: LandingHeroProps) {
 }
 
 /**
+ * The tinted band with something beside its words (epic S1-E20): a few words on a white card
+ * (Plans), a ball of fluff (Team up with us) or a writer's choice on a white card (Where to post).
+ *
+ * @param props.look - which of the three stands beside the words
+ * @returns the header, or null without a hero
+ */
+function SideHero({
+  look,
+  ...props
+}: LandingHeroProps & { look: 'words_card' | 'fluff' | 'who_can_read' }) {
+  if (props.hero === undefined) return null;
+  if (look === 'words_card') return <WordsCardHero {...props} />;
+  if (look === 'fluff') return <FluffHero {...props} />;
+  const card = <WhoCanReadCard hero={props.hero} language={props.language} />;
+  return <SideCardHero {...props} card={card} />;
+}
+
+/**
  * Renders the hero in its page's look (LANDING-FIX-1b), or the open hero.
  *
  * @returns the header
@@ -186,9 +206,8 @@ export function LandingHero(props: LandingHeroProps) {
   // Its chunk loads behind LandingPageView's one waiting place (SPEED-2).
   if (look === 'cover_wall') return <CoverWallHero {...props} />;
   if (look === 'tool') return <ToolHero {...props} />;
-  if (look === 'who_can_read' && props.hero !== undefined) {
-    const card = <WhoCanReadCard hero={props.hero} language={props.language} />;
-    return <SideCardHero {...props} card={card} />;
+  if (look === 'words_card' || look === 'fluff' || look === 'who_can_read') {
+    return <SideHero {...props} look={look} />;
   }
   return <OpenHero {...props} />;
 }

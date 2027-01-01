@@ -28,9 +28,10 @@ select ok(
    where pages.slug = 'write'),
   'the first /c/write card reads "Under one pen name" in both languages');
 
--- Step 3: the /c/plans version from 1 Feb 2027 answers without the offer sentence.
+-- Step 3: the /c/plans version from 1 Feb 2027 answers without the offer sentence. S1-E20-14 wrote a
+-- later version, whose answer names who already joined; test 732 checks that one.
 select ok(
-  (select bool_and(versions.content::text like '%Each member stays on Free or picks a plan."%'
+  (select bool_or(versions.content::text like '%Each member stays on Free or picks a plan."%'
       and versions.content::text not like '%31 January 2027%')
    from public.landing_page_versions versions
    join public.landing_pages pages on pages.id = versions.page_id

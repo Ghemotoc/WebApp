@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}} du kan lese gratis på nett på {{productName}}, ett kapittel om gangen, uten nedlasting.",
     "mood": "{{name}}: {{forms}} du kan lese gratis på nett på {{productName}}, ett kapittel om gangen.",
     "newest": "Nyest: {{titles}}.",
+    "wordBeforeLast": "og",
     "storiesHeading": "Nyest",
     "formWords": {
       "fiction": "fortellinger, noveller, romaner og bøker",

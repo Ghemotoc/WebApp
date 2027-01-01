@@ -6,16 +6,19 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - "The apps" rests (S1-E20-19): its address opens the home page and no link leads to it;
- * - "For partners" opens /c/partners, whose last button leads to Contact us;
+ * - "For partners" opens /c/partners ("Team up with us", S1-E20-16), whose last button leads to Contact
+ *   us; on a phone its four cards stay open and only the hero has a main button;
  * - "About us" (bundle ABOUT-1) opens /c/about through /about, with the brand name filled in and
  *   a last button to Contact us;
  * - every page passes axe at 390, 768 and 1440 px, light and night, ro and en.
  * Test data: the pages the migrations seed; nothing is written.
  */
 import { type Page } from '@playwright/test';
-import { expect, test } from './support/test';
+import { THEME_STORAGE_KEY } from '../src/lib/theme';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { expectLookRules } from './support/lookCheck';
+import { expect, test } from './support/test';
 
 /**
  * Opens the home page in English, signed out.
@@ -59,9 +62,49 @@ test.describe('footer pages', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/c/partners');
     await expect(page).toHaveURL(/\/c\/partners$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Work with us' })).toBeVisible();
-    await page.getByRole('main').getByRole('link', { name: 'Contact us' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Team up with us' })).toBeVisible();
+    await page.getByRole('region', { name: 'Tell us your idea' }).getByRole('link').click();
     await expect(page).toHaveURL(/\/contact$/);
+  });
+
+  test('Team up with us names the product in its tab, shows four open cards on a phone and one main button', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/c/partners');
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 3 })).toHaveText([
+      'Schools',
+      'Libraries and festivals',
+      'Publishers',
+      'Sponsors',
+    ]);
+    // Every card is open, one under the other.
+    await expect(main.getByText('There are no ads on')).toBeVisible();
+    await expect(main.locator('details')).toHaveCount(0);
+    const lefts = await main
+      .getByRole('heading', { level: 3 })
+      .evaluateAll((titles) => titles.map((title) => title.getBoundingClientRect().left));
+    expect(new Set(lefts).size).toBe(1);
+    // One raspberry button; the closing box repeats the address with the quiet one.
+    await expect(main.locator('.button-main')).toHaveCount(1);
+    await expect(main.getByRole('link', { name: 'For teachers' })).toHaveAttribute(
+      'href',
+      '/c/teachers',
+    );
+    await expect(page).toHaveTitle(/^Partner with (?!\{\{)/);
+  });
+
+  test('Team up with us keeps the look rules by day and at night', async ({ page }) => {
+    const title = page.getByRole('heading', { level: 1 });
+    await page.goto('/c/partners');
+    await expect(title).toBeVisible();
+    await expectLookRules(page);
+    await page.evaluate((key) => localStorage.setItem(key, 'night'), THEME_STORAGE_KEY);
+    await page.reload();
+    await expect(title).toBeVisible();
+    await expectLookRules(page);
   });
 
   test('About us opens from the footer, names the product and ends with a button to Contact us', async ({
