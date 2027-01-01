@@ -580,7 +580,7 @@
     "pick": "Klass",
     "share": "Dela bara med den här klassen",
     "sharedWith": "Bara {{name}} kan läsa den nu.",
-    "sharedWithDeleted": "Klassen är raderad, så bara du kan läsa den.",
+    "sharedWithDeleted": "Klassen är raderad, så andra medlemmar kan inte läsa den.",
     "makePublic": "Gör den offentlig",
     "saved": "Sparat.",
     "failures": {

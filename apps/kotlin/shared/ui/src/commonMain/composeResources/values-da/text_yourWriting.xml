@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">Fortælling for fortælling</string>
     <string name="yourWriting__signedOut">Log ind for at se fortællinger.</string>
     <string name="yourWriting__empty__filteredTitle">Ingen fortællinger med denne status</string>
-    <string name="yourWriting__created">Fortællingen er gemt. Kun du ser den, indtil kapitel et er ude.</string>
+    <string name="yourWriting__created">Fortællingen er gemt. Andre medlemmer kan ikke se den, før kapitel et er ude.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">Kapitel %1$s af %2$s venter.</string>
     <string name="yourWriting__lead__numberWords__2">To</string>
@@ -44,7 +44,7 @@
     <string name="yourWriting__firstStory__steps__label">Det sker der nu</string>
     <string name="yourWriting__firstStory__steps__kicker">Tre trin til den første læser</string>
     <string name="yourWriting__firstStory__steps__write__title">Skriv kapitel 1</string>
-    <string name="yourWriting__firstStory__steps__write__line">Kladden bliver gemt, mens du skriver. Kun du ser den.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Kladden bliver gemt, mens du skriver. Andre medlemmer kan ikke se den.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Publicer nu eller på en dag, du vælger</string>
     <string name="yourWriting__firstStory__steps__publish__line">Vælg aldersgrænse og kommentarer én gang for hele fortællingen.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Læserne finder den</string>

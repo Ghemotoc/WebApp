@@ -34,7 +34,7 @@
     <string name="reading__storyPage__noChaptersOwner">Noch keine Kapitel. Schreib das erste unter „Schreiben“.</string>
     <string name="reading__storyPage__draftChapter">Entwurf</string>
     <string name="reading__storyPage__scheduledChapter">Geplant</string>
-    <string name="reading__storyPage__notPublicYet">Das siehst nur du, bis das erste Kapitel veröffentlicht ist. Danach sehen Lesende die Seite so.</string>
+    <string name="reading__storyPage__notPublicYet">Andere Mitglieder sehen das erst, wenn das erste Kapitel veröffentlicht ist. Danach sehen Lesende die Seite so.</string>
     <string name="reading__storyPage__seeProfile">Profil ansehen</string>
     <string name="reading__storyPage__copiedWorkNote">Das Moderationsteam hat Teile gefunden, die aus einem veröffentlichten Werk kopiert sind.</string>
     <string name="reading__storyPage__statsLabel">Zahlen zur Geschichte</string>

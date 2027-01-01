@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "No stories with this status"
   },
-  "created": "Story saved. Only you see it until chapter one is out.",
+  "created": "Story saved. Other members can't see it until chapter one is out.",
   "lead": {
     "stories_one": "One story.",
     "stories_few": "{{words}} stories.",
@@ -50,7 +50,7 @@
       "kicker": "Three steps to a first reader",
       "write": {
         "title": "Write chapter 1",
-        "line": "Drafts save as you type. Only you see them."
+        "line": "Drafts save as you type. Other members can't see them."
       },
       "publish": {
         "title": "Publish now or on a chosen day",

@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "Nessuna storia in questo stato"
   },
-  "created": "Storia salvata. La vedi solo tu finché non esce il primo capitolo.",
+  "created": "Storia salvata. Gli altri membri non possono vederla finché non esce il primo capitolo.",
   "lead": {
     "stories_one": "Una storia.",
     "stories_few": "{{words}} storie.",
@@ -53,7 +53,7 @@
       "kicker": "Tre passi verso il primo lettore",
       "write": {
         "title": "Scrivi il capitolo 1",
-        "line": "Le bozze si salvano mentre scrivi. Le vedi solo tu."
+        "line": "Le bozze si salvano mentre scrivi. Gli altri membri non possono vederle."
       },
       "publish": {
         "title": "Pubblica subito o in un giorno scelto da te",

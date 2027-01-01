@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">Histoire par histoire</string>
     <string name="yourWriting__signedOut">Connecte-toi pour voir tes histoires.</string>
     <string name="yourWriting__empty__filteredTitle">Aucune histoire avec cet état</string>
-    <string name="yourWriting__created">L’histoire est enregistrée. Personne d’autre ne la voit avant la parution du chapitre 1.</string>
+    <string name="yourWriting__created">L’histoire est enregistrée. Les autres membres ne peuvent pas la voir avant la parution du chapitre 1.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">Le chapitre %1$s de %2$s attend.</string>
     <string name="yourWriting__lead__numberWords__2">Deux</string>
@@ -46,7 +46,7 @@
     <string name="yourWriting__firstStory__steps__label">La suite</string>
     <string name="yourWriting__firstStory__steps__kicker">Trois étapes vers une première lecture</string>
     <string name="yourWriting__firstStory__steps__write__title">Écrire le chapitre 1</string>
-    <string name="yourWriting__firstStory__steps__write__line">Le brouillon s’enregistre pendant que tu écris. Personne d’autre ne le voit.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Le brouillon s’enregistre pendant que tu écris. Les autres membres ne peuvent pas le voir.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Publier maintenant ou un jour choisi</string>
     <string name="yourWriting__firstStory__steps__publish__line">Choisis la classification et les commentaires une seule fois, sur l’histoire.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Le public la découvre</string>

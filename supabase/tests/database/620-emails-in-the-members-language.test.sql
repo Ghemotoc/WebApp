@@ -32,6 +32,11 @@ select is(public.words_in_language('{"en": "Hello", "sv": "Hej"}', 'sv') #>> '{}
 
 /* ---------- Tickets ---------- */
 
+-- Both settings have all ten languages since S1-E11-128. Swedish is taken out here, for this test only,
+-- to show what a language without words gets.
+update public.settings set value = value - 'sv'
+where key in ('contact_topic_subjects', 'adult_work_closed_words');
+
 select throws_ok(
   $$ insert into public.support_tickets (requester_email, language, subject, channel)
      values ('ana@example.com', 'xx', 'Hi', 'email') $$,

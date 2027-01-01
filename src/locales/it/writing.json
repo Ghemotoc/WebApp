@@ -318,7 +318,7 @@
     "hints": {
       "public": "Si trova in Leggi, nella ricerca, nei tag e sul profilo.",
       "unlisted": "Può leggerla solo chi ha il link. Non compare in Leggi, nella ricerca, nei tag o sul profilo. Chi l’ha salvata o la segue la conserva.",
-      "private": "Puoi leggerla solo tu, anche se ha capitoli usciti. Nessuno riceve notizie dei nuovi capitoli."
+      "private": "Gli altri membri non possono leggerla, anche se ha capitoli usciti. Nessuno riceve notizie dei nuovi capitoli."
     },
     "chosenHint": "{{name}}: {{hint}}"
   },
@@ -432,7 +432,7 @@
     "ratingUnderSixteen": "Chi scrive e ha meno di 16 anni può scegliere Per tutti.",
     "ratingUnderEighteen": "Chi scrive e ha meno di 18 anni può scegliere Per tutti o Giovani adulti.",
     "adultNeeds18": "La classificazione Adulti è riservata agli autori dai 18 anni in su. Per pubblicare, cambia quello che la rende Adulti, poi abbassa la classificazione, oppure tieni la storia privata.",
-    "adultClosed": "Ora questa storia la vedi solo tu.",
+    "adultClosed": "Al momento i lettori non possono vedere questa storia.",
     "guide": {
       "all_ages": {
         "who": "Per chiunque abbia l’età per iscriversi; va bene anche in classe",

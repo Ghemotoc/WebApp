@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "Nicio poveste cu această stare"
   },
-  "created": "Poveste salvată. Doar tu o vezi până apare primul capitol.",
+  "created": "Poveste salvată. Ceilalți membri nu o pot vedea până apare primul capitol.",
   "lead": {
     "stories_one": "O poveste.",
     "stories_few": "{{words}} povești.",
@@ -50,7 +50,7 @@
       "kicker": "Trei pași până la primul cititor",
       "write": {
         "title": "Scrie capitolul 1",
-        "line": "Ciornele se salvează pe loc. Doar tu le vezi."
+        "line": "Ciornele se salvează pe loc. Ceilalți membri nu le pot vedea."
       },
       "publish": {
         "title": "Publică acum sau într-o zi aleasă",

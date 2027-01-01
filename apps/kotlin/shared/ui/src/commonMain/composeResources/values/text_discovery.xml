@@ -240,7 +240,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, untitled</string>
     <string name="discovery__cards__openDraft">Open draft</string>
     <string name="discovery__cards__newStoryTitle">Start a new story</string>
-    <string name="discovery__cards__newStoryText">A poem, an essay or chapter one. Private until you publish.</string>
+    <string name="discovery__cards__newStoryText">A poem, an essay or chapter one. Other members can't see a draft.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">For %1$s</string>
     <!-- %1 = title -->

@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">Berättelse för berättelse</string>
     <string name="yourWriting__signedOut">Logga in för att se berättelser.</string>
     <string name="yourWriting__empty__filteredTitle">Inga berättelser med den statusen</string>
-    <string name="yourWriting__created">Berättelsen är sparad. Bara du ser den tills kapitel ett är ute.</string>
+    <string name="yourWriting__created">Berättelsen är sparad. Andra medlemmar kan inte se den förrän kapitel ett är ute.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">Kapitel %1$s av %2$s väntar.</string>
     <string name="yourWriting__lead__numberWords__2">Två</string>
@@ -44,7 +44,7 @@
     <string name="yourWriting__firstStory__steps__label">Det här händer sedan</string>
     <string name="yourWriting__firstStory__steps__kicker">Tre steg till en första läsare</string>
     <string name="yourWriting__firstStory__steps__write__title">Skriv kapitel 1</string>
-    <string name="yourWriting__firstStory__steps__write__line">Utkast sparas medan du skriver. Bara du ser dem.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Utkast sparas medan du skriver. Andra medlemmar kan inte se dem.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Publicera nu eller en vald dag</string>
     <string name="yourWriting__firstStory__steps__publish__line">Ställ in åldersgräns och kommentarer en gång, för hela berättelsen.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Läsarna hittar den</string>

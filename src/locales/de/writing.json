@@ -313,7 +313,7 @@
     "hints": {
       "public": "Zu finden unter „Lesen“, in der Suche, bei den Schlagwörtern und im Profil.",
       "unlisted": "Nur wer den Link hat, kann sie lesen. Nicht zu sehen unter „Lesen“, in der Suche, bei den Schlagwörtern und im Profil. Wer sie gespeichert hat oder ihr folgt, behält sie.",
-      "private": "Nur du kannst sie lesen, auch wenn Kapitel erschienen sind. Niemand erfährt von neuen Kapiteln."
+      "private": "Andere Mitglieder können sie nicht lesen, auch wenn Kapitel erschienen sind. Niemand erfährt von neuen Kapiteln."
     },
     "chosenHint": "{{name}}: {{hint}}"
   },
@@ -425,7 +425,7 @@
     "ratingUnderSixteen": "Wer unter 16 ist, kann „Für alle“ wählen.",
     "ratingUnderEighteen": "Wer unter 18 ist, kann „Für alle“ oder „Junge Erwachsene“ wählen.",
     "adultNeeds18": "Die Freigabe „Erwachsene“ dürfen nur Schreibende ab 18 verwenden. Ändere zuerst, was sie nötig macht, senke dann die Altersfreigabe und veröffentliche, oder lass die Geschichte privat.",
-    "adultClosed": "Diese Geschichte siehst jetzt nur du.",
+    "adultClosed": "Lesende können diese Geschichte zurzeit nicht sehen.",
     "guide": {
       "all_ages": {
         "who": "Für alle, die alt genug für eine Mitgliedschaft sind, auch für den Unterricht geeignet",

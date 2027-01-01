@@ -18,7 +18,7 @@
   "home": {
     "heading": "Story Atlas",
     "lead": "Personagens, lugares, ligações e ordem, ao lado de cada história. Tudo é privado até você compartilhar uma área com os leitores.",
-    "privateNote": "Só você vê um plano, a menos que compartilhe partes dele.",
+    "privateNote": "Outros membros não podem ver um plano, a menos que você compartilhe partes dele.",
     "loadFailed": "Não foi possível carregar os planos. Tente de novo.",
     "wordsOnly_one": "{{formatted}} palavra",
     "wordsOnly_few": "{{formatted}} palavras",
@@ -566,7 +566,7 @@
   },
   "chapterPlan": {
     "heading": "Plano deste capítulo",
-    "privateNote": "Só você vê isto.",
+    "privateNote": "Outros membros não podem ver isto.",
     "openPlan": "Abrir o plano da história",
     "loadFailed": "Não foi possível carregar o plano do capítulo. Tente de novo.",
     "none": "Nenhum",

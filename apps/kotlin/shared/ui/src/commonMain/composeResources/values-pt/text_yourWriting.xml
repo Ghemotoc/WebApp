@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">História por história</string>
     <string name="yourWriting__signedOut">Entre para ver as histórias.</string>
     <string name="yourWriting__empty__filteredTitle">Nenhuma história nesta situação</string>
-    <string name="yourWriting__created">História salva. Só você a vê até o capítulo um ser publicado.</string>
+    <string name="yourWriting__created">História salva. Outros membros não podem vê-la até o capítulo um ser publicado.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">O capítulo %1$s de %2$s está esperando.</string>
     <string name="yourWriting__lead__numberWords__2">Duas</string>
@@ -46,7 +46,7 @@
     <string name="yourWriting__firstStory__steps__label">O que acontece agora</string>
     <string name="yourWriting__firstStory__steps__kicker">Três passos até o primeiro leitor</string>
     <string name="yourWriting__firstStory__steps__write__title">Escreva o capítulo 1</string>
-    <string name="yourWriting__firstStory__steps__write__line">Os rascunhos são salvos enquanto você digita. Só você os vê.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Os rascunhos são salvos enquanto você digita. Outros membros não podem vê-los.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Publique agora ou no dia que escolher</string>
     <string name="yourWriting__firstStory__steps__publish__line">Defina a classificação e os comentários uma vez, na história.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Os leitores encontram a história</string>

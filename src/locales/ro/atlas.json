@@ -18,7 +18,7 @@
   "home": {
     "heading": "Atlasul poveștii",
     "lead": "Personaje, locuri, legături și ordine, lângă fiecare poveste. Private până arăți o parte cititorilor.",
-    "privateNote": "Doar tu vezi planul, dacă nu arăți anumite părți.",
+    "privateNote": "Ceilalți membri nu văd planul, dacă nu arăți anumite părți.",
     "loadFailed": "Planurile nu s-au încărcat. Încearcă din nou.",
     "wordsOnly_one": "{{formatted}} cuvânt",
     "wordsOnly_few": "{{formatted}} cuvinte",
@@ -551,7 +551,7 @@
   },
   "chapterPlan": {
     "heading": "Planul capitolului",
-    "privateNote": "Doar tu vezi asta.",
+    "privateNote": "Ceilalți membri nu văd asta.",
     "openPlan": "Deschide planul poveștii",
     "loadFailed": "Nu am putut încărca planul capitolului. Încearcă din nou.",
     "none": "Niciunul",

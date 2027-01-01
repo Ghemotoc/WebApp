@@ -207,7 +207,7 @@
     "words_other": "{{formatted}} Wörter",
     "openDraft": "Entwurf öffnen",
     "newStoryTitle": "Neue Geschichte beginnen",
-    "newStoryText": "Ein Gedicht, ein Essay oder Kapitel eins. Privat, bis du es veröffentlichst.",
+    "newStoryText": "Ein Gedicht, ein Essay oder Kapitel eins. Andere Mitglieder können einen Entwurf nicht sehen.",
     "labelFor": "Für {{name}}",
     "continueLabel": "{{title}} weiterlesen",
     "savedWhen": "gespeichert {{when}}"

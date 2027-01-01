@@ -313,7 +313,7 @@
     "hints": {
       "public": "Går att hitta i Läs, i sökningen, bland taggarna och på profilen.",
       "unlisted": "Bara den som har länken kan läsa. Syns inte i Läs, i sökningen, bland taggarna eller på profilen. De som redan har sparat eller följer den har den kvar.",
-      "private": "Bara du kan läsa den, även om kapitel är ute. Ingen får veta när det kommer nya kapitel."
+      "private": "Andra medlemmar kan inte läsa den, även om kapitel är ute. Ingen får veta när det kommer nya kapitel."
     },
     "chosenHint": "{{name}}: {{hint}}"
   },
@@ -425,7 +425,7 @@
     "ratingUnderSixteen": "Skribenter under 16 år kan välja För alla.",
     "ratingUnderEighteen": "Skribenter under 18 år kan välja För alla eller Unga vuxna.",
     "adultNeeds18": "Åldersgränsen Vuxna är för skribenter som är 18 år eller äldre. För att publicera ändrar du det som gör att berättelsen behöver den och sänker sedan åldersgränsen, eller låter berättelsen vara privat.",
-    "adultClosed": "Bara du kan se den här berättelsen nu.",
+    "adultClosed": "Läsarna kan inte se den här berättelsen just nu.",
     "guide": {
       "all_ages": {
         "who": "För alla som är gamla nog att gå med, och passar i skolan",

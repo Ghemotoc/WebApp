@@ -207,7 +207,7 @@
     "words_other": "{{formatted}} de cuvinte",
     "openDraft": "Deschide ciorna",
     "newStoryTitle": "Începe o poveste nouă",
-    "newStoryText": "O poezie, un eseu sau capitolul unu. Privat până publici.",
+    "newStoryText": "O poezie, un eseu sau capitolul unu. Ceilalți membri nu pot vedea o ciornă.",
     "labelFor": "Pentru {{name}}",
     "continueLabel": "Continuă {{title}}",
     "savedWhen": "salvată {{when}}"

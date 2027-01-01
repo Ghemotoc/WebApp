@@ -217,7 +217,7 @@
     "words_other": "{{formatted}} mots",
     "openDraft": "Ouvrir le brouillon",
     "newStoryTitle": "Commencer une nouvelle histoire",
-    "newStoryText": "Un poème, un essai ou un premier chapitre. Il reste privé jusqu’à sa publication.",
+    "newStoryText": "Un poème, un essai ou un premier chapitre. Les autres membres ne peuvent pas voir un brouillon.",
     "labelFor": "Pour {{name}}",
     "continueLabel": "Continuer {{title}}",
     "savedWhen": "enregistré {{when}}"

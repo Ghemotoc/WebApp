@@ -5,7 +5,7 @@
   "closeStories": "Stäng listan med berättelser",
   "start": {
     "title": "Här börjar en berättelse, en diktsamling eller en pjäs.",
-    "body": "Utkast är privata tills ett kapitel publiceras."
+    "body": "Andra medlemmar kan inte se ett utkast förrän kapitlet publiceras."
   },
   "kept": {
     "heading": "På den här enheten",
@@ -39,7 +39,7 @@
   "notPublished": "Inte publicerat",
   "empty": {
     "title": "Inga berättelser än",
-    "body": "Privat tills det första kapitlet publiceras."
+    "body": "Andra medlemmar kan inte se den förrän det första kapitlet publiceras."
   },
   "dayAndMonth": "{{day}} {{month}}",
   "earlierChapters": "Tidigare kapitel",

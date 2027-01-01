@@ -217,7 +217,7 @@
     "words_other": "{{formatted}} palavras",
     "openDraft": "Abrir rascunho",
     "newStoryTitle": "Começar uma história nova",
-    "newStoryText": "Um poema, um ensaio ou o primeiro capítulo. Privado até você publicar.",
+    "newStoryText": "Um poema, um ensaio ou o primeiro capítulo. Outros membros não podem ver um rascunho.",
     "labelFor": "Para {{name}}",
     "continueLabel": "Continuar {{title}}",
     "savedWhen": "salvo {{when}}"

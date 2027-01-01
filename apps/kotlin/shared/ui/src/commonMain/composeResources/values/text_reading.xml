@@ -34,7 +34,7 @@
     <string name="reading__storyPage__noChaptersOwner">No chapters yet. Write chapter one from Writing.</string>
     <string name="reading__storyPage__draftChapter">Draft</string>
     <string name="reading__storyPage__scheduledChapter">Scheduled</string>
-    <string name="reading__storyPage__notPublicYet">Only you see this until chapter one is out. Readers will see it like this.</string>
+    <string name="reading__storyPage__notPublicYet">Other members can't see this until chapter one is out. Readers will see it like this.</string>
     <string name="reading__storyPage__seeProfile">See profile</string>
     <string name="reading__storyPage__copiedWorkNote">Moderators found parts copied from a published work.</string>
     <string name="reading__storyPage__statsLabel">Story numbers</string>

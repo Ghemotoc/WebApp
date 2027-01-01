@@ -123,7 +123,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await expect(chapters.getByRole('link', { name: /Calmul/ })).toBeVisible();
     // Board D05 (NEWLOOK-7b): the plan starts folded to its button.
     const plan = await openChapterPlan(page);
-    await expect(plan.getByText('Only you see this.')).toBeVisible();
+    await expect(plan.getByText("Other members can't see this.")).toBeVisible();
     // CALM-9, D05: the status and goal sit on top; type, point of view, act, date and place
     // fold under "More details".
     await pick(page, 'atlas-chapter-status', 'Drafting');

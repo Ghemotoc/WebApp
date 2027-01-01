@@ -217,7 +217,7 @@
     "words_other": "{{formatted}} parole",
     "openDraft": "Apri la bozza",
     "newStoryTitle": "Comincia una nuova storia",
-    "newStoryText": "Una poesia, un saggio o il primo capitolo. La vedi solo tu finché non la pubblichi.",
+    "newStoryText": "Una poesia, un saggio o il primo capitolo. Gli altri membri non possono vedere una bozza.",
     "labelFor": "Per {{name}}",
     "continueLabel": "Continua {{title}}",
     "savedWhen": "salvata {{when}}"

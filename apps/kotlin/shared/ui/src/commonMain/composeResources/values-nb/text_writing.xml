@@ -304,7 +304,7 @@
     <string name="writing__visibility__options__private">Privat</string>
     <string name="writing__visibility__hints__public">Finnes i Les, i søk, under emneord og på profilen.</string>
     <string name="writing__visibility__hints__unlisted">Bare de som har lenken, kan lese den. Den er skjult i Les, i søk, under emneord og på profilen. De som har lagret eller følger den, beholder det.</string>
-    <string name="writing__visibility__hints__private">Bare du kan lese den, også når kapitler er publisert. Ingen får vite om nye kapitler.</string>
+    <string name="writing__visibility__hints__private">Andre medlemmer kan ikke lese den, heller ikke når kapitler er publisert. Ingen får vite om nye kapitler.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Kapitlene åpnes på nettet og i appen.</string>
@@ -407,7 +407,7 @@
     <string name="writing__labels__ratingUnderSixteen">Skribenter under 16 år kan velge For alle.</string>
     <string name="writing__labels__ratingUnderEighteen">Skribenter under 18 år kan velge For alle eller Unge voksne.</string>
     <string name="writing__labels__adultNeeds18">Aldersgrensen Voksne er for skribenter som er 18 år eller eldre. Vil du publisere, må du endre det som gjør at fortellingen trenger den, og så senke aldersgrensen, eller la fortellingen være privat.</string>
-    <string name="writing__labels__adultClosed">Bare du kan se denne fortellingen nå.</string>
+    <string name="writing__labels__adultClosed">Leserne kan ikke se denne fortellingen nå.</string>
     <string name="writing__labels__guide__all_ages__who">For alle som er gamle nok til å bli med, og fin å bruke i klassen</string>
     <string name="writing__labels__guide__all_ages__what">Kan inneholde mild vold og fare, noe banning, romantikk uten seksuelle detaljer, triste eller skumle temaer.</string>
     <string name="writing__labels__guide__13_plus__who">For alle som er gamle nok til å bli med, og fin å bruke i klassen</string>

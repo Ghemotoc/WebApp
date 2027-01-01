@@ -34,7 +34,7 @@
     <string name="reading__storyPage__noChaptersOwner">Todavía no hay capítulos. Escribe el capítulo uno desde Escribir.</string>
     <string name="reading__storyPage__draftChapter">Borrador</string>
     <string name="reading__storyPage__scheduledChapter">Programado</string>
-    <string name="reading__storyPage__notPublicYet">Solo tú ves esto hasta que salga el capítulo uno. Los lectores lo verán así.</string>
+    <string name="reading__storyPage__notPublicYet">Los demás miembros no pueden ver esto hasta que salga el capítulo uno. Los lectores lo verán así.</string>
     <string name="reading__storyPage__seeProfile">Ver el perfil</string>
     <string name="reading__storyPage__copiedWorkNote">El equipo de moderación encontró partes copiadas de una obra publicada.</string>
     <string name="reading__storyPage__statsLabel">Cifras de la historia</string>

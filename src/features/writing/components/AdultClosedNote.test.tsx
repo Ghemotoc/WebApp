@@ -22,7 +22,7 @@ function noteFor(ageBand: AgeBand | null, story: Pick<MyStory, 'rating' | 'visib
       <AdultClosedNote story={story} />
     </I18nextProvider>,
   );
-  return screen.queryByText(/Only you can see this story now/);
+  return screen.queryByText(/Readers can't see this story now/);
 }
 
 describe('AdultClosedNote', () => {

@@ -304,7 +304,7 @@
     <string name="writing__visibility__options__private">Privat</string>
     <string name="writing__visibility__hints__public">Findes i Læs, søgningen, emneord og på profilen.</string>
     <string name="writing__visibility__hints__unlisted">Kun dem med linket kan læse den. Den er skjult i Læs, søgningen, emneord og på profilen. Dem, der har gemt eller følger den, beholder den.</string>
-    <string name="writing__visibility__hints__private">Kun du kan læse den, også selv om der er kapitler ude. Ingen får besked om nye kapitler.</string>
+    <string name="writing__visibility__hints__private">Andre medlemmer kan ikke læse den, heller ikke selv om der er kapitler ude. Ingen får besked om nye kapitler.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Kapitlerne åbner på nettet og i appen.</string>
@@ -407,7 +407,7 @@
     <string name="writing__labels__ratingUnderSixteen">Skribenter under 16 kan vælge For alle.</string>
     <string name="writing__labels__ratingUnderEighteen">Skribenter under 18 kan vælge For alle eller Unge voksne.</string>
     <string name="writing__labels__adultNeeds18">Aldersgrænsen Voksne er for skribenter, der er fyldt 18. For at publicere skal du ændre det, der gør, at fortællingen har brug for den, og så sænke aldersgrænsen. Du kan også holde fortællingen privat.</string>
-    <string name="writing__labels__adultClosed">Nu kan kun du se denne fortælling.</string>
+    <string name="writing__labels__adultClosed">Læserne kan ikke se denne fortælling lige nu.</string>
     <string name="writing__labels__guide__all_ages__who">For alle, der er gamle nok til at blive medlem, og kan bruges i en klasse</string>
     <string name="writing__labels__guide__all_ages__what">Kan indeholde mild vold og fare, nogle bandeord, romantik uden seksuelle detaljer, triste eller uhyggelige temaer.</string>
     <string name="writing__labels__guide__13_plus__who">For alle, der er gamle nok til at blive medlem, og kan bruges i en klasse</string>

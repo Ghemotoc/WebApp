@@ -34,7 +34,7 @@
     <string name="reading__storyPage__noChaptersOwner">Aucun chapitre pour l’instant. Écris le premier depuis Écrire.</string>
     <string name="reading__storyPage__draftChapter">Brouillon</string>
     <string name="reading__storyPage__scheduledChapter">Programmé</string>
-    <string name="reading__storyPage__notPublicYet">Personne d’autre ne voit cette page avant la publication du premier chapitre. Le public la verra comme ceci.</string>
+    <string name="reading__storyPage__notPublicYet">Les autres membres ne peuvent pas voir cette page avant la publication du premier chapitre. Le public la verra comme ceci.</string>
     <string name="reading__storyPage__seeProfile">Voir le profil</string>
     <string name="reading__storyPage__copiedWorkNote">L’équipe de modération a trouvé des parties copiées d’une œuvre publiée.</string>
     <string name="reading__storyPage__statsLabel">Chiffres de l’histoire</string>

@@ -16,7 +16,7 @@
     <string name="atlas__empty__action">Ny berättelse</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Karaktärer, platser, samband och ordning, bredvid varje berättelse. Privat tills en del delas med läsarna.</string>
-    <string name="atlas__home__privateNote">Bara du ser en plan, om du inte väljer att visa delar av den.</string>
+    <string name="atlas__home__privateNote">Andra medlemmar kan inte se en plan, om du inte väljer att visa delar av den.</string>
     <string name="atlas__home__loadFailed">Det gick inte att ladda planerna. Försök igen.</string>
     <!-- %1 = when -->
     <string name="atlas__home__edited">redigerad %1$s</string>
@@ -574,7 +574,7 @@
     <string name="atlas__bible__entry__delete__keep">Behåll</string>
     <string name="atlas__bible__entry__delete__failed">Det gick inte att radera posten. Försök igen.</string>
     <string name="atlas__chapterPlan__heading">Plan för kapitlet</string>
-    <string name="atlas__chapterPlan__privateNote">Bara du ser det här.</string>
+    <string name="atlas__chapterPlan__privateNote">Andra medlemmar kan inte se det här.</string>
     <string name="atlas__chapterPlan__openPlan">Öppna berättelsens plan</string>
     <string name="atlas__chapterPlan__loadFailed">Det gick inte att ladda kapitlets plan. Försök igen.</string>
     <string name="atlas__chapterPlan__none">Ingen</string>

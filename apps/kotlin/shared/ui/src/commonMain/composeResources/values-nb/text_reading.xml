@@ -34,7 +34,7 @@
     <string name="reading__storyPage__noChaptersOwner">Ingen kapitler ennå. Skriv kapittel én fra Skriv.</string>
     <string name="reading__storyPage__draftChapter">Utkast</string>
     <string name="reading__storyPage__scheduledChapter">Planlagt</string>
-    <string name="reading__storyPage__notPublicYet">Bare du ser dette til det første kapittelet er ute. Slik vil leserne se det.</string>
+    <string name="reading__storyPage__notPublicYet">Andre medlemmer kan ikke se dette før det første kapittelet er ute. Slik vil leserne se det.</string>
     <string name="reading__storyPage__seeProfile">Se profilen</string>
     <string name="reading__storyPage__copiedWorkNote">Moderatorene har funnet deler som er kopiert fra et utgitt verk.</string>
     <string name="reading__storyPage__statsLabel">Fortellingen i tall</string>

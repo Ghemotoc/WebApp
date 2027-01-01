@@ -249,7 +249,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, senza titolo</string>
     <string name="discovery__cards__openDraft">Apri la bozza</string>
     <string name="discovery__cards__newStoryTitle">Comincia una nuova storia</string>
-    <string name="discovery__cards__newStoryText">Una poesia, un saggio o il primo capitolo. La vedi solo tu finché non la pubblichi.</string>
+    <string name="discovery__cards__newStoryText">Una poesia, un saggio o il primo capitolo. Gli altri membri non possono vedere una bozza.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">Per %1$s</string>
     <!-- %1 = title -->

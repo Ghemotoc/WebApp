@@ -309,7 +309,7 @@
     <string name="writing__visibility__options__private">Privada</string>
     <string name="writing__visibility__hints__public">Se encuentra en Leer, en la búsqueda, en las etiquetas y en el perfil.</string>
     <string name="writing__visibility__hints__unlisted">Solo pueden leerla las personas que tienen el enlace. No aparece en Leer, en la búsqueda, en las etiquetas ni en el perfil. Quien la guardó o la sigue la conserva.</string>
-    <string name="writing__visibility__hints__private">Solo puedes leerla tú, aunque tenga capítulos publicados. Nadie recibe avisos de capítulos nuevos.</string>
+    <string name="writing__visibility__hints__private">Los demás miembros no pueden leerla, aunque tenga capítulos publicados. Nadie recibe avisos de capítulos nuevos.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Los capítulos se abren en la web y en la aplicación.</string>
@@ -414,7 +414,7 @@
     <string name="writing__labels__ratingUnderSixteen">Quienes escriben con menos de 16 años pueden elegir Todo público.</string>
     <string name="writing__labels__ratingUnderEighteen">Quienes escriben con menos de 18 años pueden elegir Todo público o Jóvenes adultos.</string>
     <string name="writing__labels__adultNeeds18">La clasificación Adultos es solo para quienes escriben con 18 años o más. Para publicar, cambia lo que la hace necesaria y después baja la clasificación, o deja la historia como privada.</string>
-    <string name="writing__labels__adultClosed">Ahora solo tú puedes ver esta historia.</string>
+    <string name="writing__labels__adultClosed">Los lectores no pueden ver esta historia por ahora.</string>
     <string name="writing__labels__guide__all_ages__who">Para cualquiera con la edad para registrarse, y sirve para la clase</string>
     <string name="writing__labels__guide__all_ages__what">Puede incluir violencia y peligro leves, algunas groserías, romance sin detalles sexuales, temas tristes o de miedo.</string>
     <string name="writing__labels__guide__13_plus__who">Para cualquiera con la edad para registrarse, y sirve para la clase</string>

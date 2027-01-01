@@ -5,7 +5,7 @@
   "closeStories": "Chiudi l’elenco delle storie",
   "start": {
     "title": "Qui comincia una storia, una raccolta di poesie o un’opera teatrale.",
-    "body": "Le bozze restano private finché non si pubblica un capitolo."
+    "body": "Gli altri membri non possono vedere una bozza finché il capitolo non è pubblicato."
   },
   "kept": {
     "heading": "Su questo dispositivo",
@@ -39,7 +39,7 @@
   "notPublished": "Non pubblicato",
   "empty": {
     "title": "Ancora nessuna storia",
-    "body": "Privata finché non si pubblica il primo capitolo."
+    "body": "Gli altri membri non possono vederla finché non si pubblica il primo capitolo."
   },
   "dayAndMonth": "{{day}} {{month}}",
   "earlierChapters": "Capitoli precedenti",

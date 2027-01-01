@@ -313,7 +313,7 @@
     "hints": {
       "public": "Found in Read, search, tags and on the profile.",
       "unlisted": "Only people with the link can read it. Hidden from Read, search, tags and the profile. Saves and follows stay.",
-      "private": "Only you can read it, even with chapters out. Nobody hears about new chapters."
+      "private": "Other members can't read it, even with chapters out. Nobody hears about new chapters."
     },
     "chosenHint": "{{name}}: {{hint}}"
   },
@@ -425,7 +425,7 @@
     "ratingUnderSixteen": "Writers under 16 can pick Everyone.",
     "ratingUnderEighteen": "Writers under 18 can pick Everyone or Young Adult.",
     "adultNeeds18": "Adult is for writers of 18 and over. To publish, change what makes it Adult, then lower the rating, or keep the story private.",
-    "adultClosed": "Only you can see this story now.",
+    "adultClosed": "Readers can't see this story now.",
     "guide": {
       "all_ages": {
         "who": "For anyone old enough to join, and fine for class",

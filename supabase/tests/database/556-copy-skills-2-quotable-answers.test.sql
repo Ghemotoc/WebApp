@@ -21,8 +21,8 @@ select ok(
 
 -- Step 2: /c/write's first card says "Under one pen name." in English and Romanian.
 select ok(
-  (select live.content::text like '%Under one pen name. Drafts stay private.%'
-      and live.content::text like '%Sub un singur pseudonim. Ciornele rămân private.%'
+  (select live.content::text like '%Under one pen name. Other members can''t see a draft.%'
+      and live.content::text like '%Sub un singur pseudonim. Ceilalți membri nu pot vedea o ciornă.%'
    from public.landing_pages pages
    cross join lateral public.landing_page_live_version(pages.id) as live
    where pages.slug = 'write'),

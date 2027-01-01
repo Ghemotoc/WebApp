@@ -16,7 +16,7 @@
     <string name="atlas__empty__action">Nouvelle histoire</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Personnages, lieux, liens et ordre, à côté de chaque histoire. Tout reste privé tant qu’une partie n’est pas partagée avec le public.</string>
-    <string name="atlas__home__privateNote">Personne d’autre ne voit un plan, sauf les parties que tu partages.</string>
+    <string name="atlas__home__privateNote">Les autres membres ne peuvent pas voir un plan, sauf les parties que tu partages.</string>
     <string name="atlas__home__loadFailed">Impossible de charger les plans. Réessaie.</string>
     <!-- %1 = when -->
     <string name="atlas__home__edited">modifié %1$s</string>
@@ -589,7 +589,7 @@
     <string name="atlas__bible__entry__delete__keep">Garder</string>
     <string name="atlas__bible__entry__delete__failed">Impossible de supprimer la fiche. Réessaie.</string>
     <string name="atlas__chapterPlan__heading">Plan de ce chapitre</string>
-    <string name="atlas__chapterPlan__privateNote">Personne d’autre ne voit ceci.</string>
+    <string name="atlas__chapterPlan__privateNote">Les autres membres ne peuvent pas voir ceci.</string>
     <string name="atlas__chapterPlan__openPlan">Ouvrir le plan de l’histoire</string>
     <string name="atlas__chapterPlan__loadFailed">Impossible de charger le plan du chapitre. Réessaie.</string>
     <string name="atlas__chapterPlan__none">Aucun</string>

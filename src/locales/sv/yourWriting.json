@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "Inga berättelser med den statusen"
   },
-  "created": "Berättelsen är sparad. Bara du ser den tills kapitel ett är ute.",
+  "created": "Berättelsen är sparad. Andra medlemmar kan inte se den förrän kapitel ett är ute.",
   "lead": {
     "stories_one": "En berättelse.",
     "stories_few": "{{words}} berättelser.",
@@ -50,7 +50,7 @@
       "kicker": "Tre steg till en första läsare",
       "write": {
         "title": "Skriv kapitel 1",
-        "line": "Utkast sparas medan du skriver. Bara du ser dem."
+        "line": "Utkast sparas medan du skriver. Andra medlemmar kan inte se dem."
       },
       "publish": {
         "title": "Publicera nu eller en vald dag",

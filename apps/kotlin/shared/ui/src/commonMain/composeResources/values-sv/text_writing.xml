@@ -304,7 +304,7 @@
     <string name="writing__visibility__options__private">Privat</string>
     <string name="writing__visibility__hints__public">Går att hitta i Läs, i sökningen, bland taggarna och på profilen.</string>
     <string name="writing__visibility__hints__unlisted">Bara den som har länken kan läsa. Syns inte i Läs, i sökningen, bland taggarna eller på profilen. De som redan har sparat eller följer den har den kvar.</string>
-    <string name="writing__visibility__hints__private">Bara du kan läsa den, även om kapitel är ute. Ingen får veta när det kommer nya kapitel.</string>
+    <string name="writing__visibility__hints__private">Andra medlemmar kan inte läsa den, även om kapitel är ute. Ingen får veta när det kommer nya kapitel.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Kapitlen öppnas på webben och i appen.</string>
@@ -407,7 +407,7 @@
     <string name="writing__labels__ratingUnderSixteen">Skribenter under 16 år kan välja För alla.</string>
     <string name="writing__labels__ratingUnderEighteen">Skribenter under 18 år kan välja För alla eller Unga vuxna.</string>
     <string name="writing__labels__adultNeeds18">Åldersgränsen Vuxna är för skribenter som är 18 år eller äldre. För att publicera ändrar du det som gör att berättelsen behöver den och sänker sedan åldersgränsen, eller låter berättelsen vara privat.</string>
-    <string name="writing__labels__adultClosed">Bara du kan se den här berättelsen nu.</string>
+    <string name="writing__labels__adultClosed">Läsarna kan inte se den här berättelsen just nu.</string>
     <string name="writing__labels__guide__all_ages__who">För alla som är gamla nog att gå med, och passar i skolan</string>
     <string name="writing__labels__guide__all_ages__what">Får innehålla lindrigt våld och fara, några svordomar, romantik utan sexuella detaljer, sorgliga eller läskiga teman.</string>
     <string name="writing__labels__guide__13_plus__who">För alla som är gamla nog att gå med, och passar i skolan</string>

@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">Geschichte für Geschichte</string>
     <string name="yourWriting__signedOut">Logge dich ein, um deine Geschichten zu sehen.</string>
     <string name="yourWriting__empty__filteredTitle">Keine Geschichten mit diesem Status</string>
-    <string name="yourWriting__created">Geschichte gespeichert. Nur du siehst sie, bis das erste Kapitel erschienen ist.</string>
+    <string name="yourWriting__created">Geschichte gespeichert. Andere Mitglieder sehen sie erst, wenn das erste Kapitel erschienen ist.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">Kapitel %1$s von %2$s wartet.</string>
     <string name="yourWriting__lead__numberWords__2">Zwei</string>
@@ -44,7 +44,7 @@
     <string name="yourWriting__firstStory__steps__label">Wie es weitergeht</string>
     <string name="yourWriting__firstStory__steps__kicker">In drei Schritten zum ersten Menschen, der dich liest</string>
     <string name="yourWriting__firstStory__steps__write__title">Kapitel 1 schreiben</string>
-    <string name="yourWriting__firstStory__steps__write__line">Entwürfe werden beim Tippen gespeichert. Nur du siehst sie.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Entwürfe werden beim Tippen gespeichert. Andere Mitglieder können sie nicht sehen.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Jetzt oder an einem anderen Tag veröffentlichen</string>
     <string name="yourWriting__firstStory__steps__publish__line">Altersfreigabe und Kommentare stellst du einmal ein, bei der Geschichte.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Lesende finden sie</string>

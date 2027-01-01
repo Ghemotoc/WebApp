@@ -304,7 +304,7 @@
     <string name="writing__visibility__options__private">Private</string>
     <string name="writing__visibility__hints__public">Found in Read, search, tags and on the profile.</string>
     <string name="writing__visibility__hints__unlisted">Only people with the link can read it. Hidden from Read, search, tags and the profile. Saves and follows stay.</string>
-    <string name="writing__visibility__hints__private">Only you can read it, even with chapters out. Nobody hears about new chapters.</string>
+    <string name="writing__visibility__hints__private">Other members can't read it, even with chapters out. Nobody hears about new chapters.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">Chapters open on the web and in the app.</string>
@@ -407,7 +407,7 @@
     <string name="writing__labels__ratingUnderSixteen">Writers under 16 can pick Everyone.</string>
     <string name="writing__labels__ratingUnderEighteen">Writers under 18 can pick Everyone or Young Adult.</string>
     <string name="writing__labels__adultNeeds18">Adult is for writers of 18 and over. To publish, change what makes it Adult, then lower the rating, or keep the story private.</string>
-    <string name="writing__labels__adultClosed">Only you can see this story now.</string>
+    <string name="writing__labels__adultClosed">Readers can't see this story now.</string>
     <string name="writing__labels__guide__all_ages__who">For anyone old enough to join, and fine for class</string>
     <string name="writing__labels__guide__all_ages__what">Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.</string>
     <string name="writing__labels__guide__13_plus__who">For anyone old enough to join, and fine for class</string>

@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "Nenhuma história nesta situação"
   },
-  "created": "História salva. Só você a vê até o capítulo um ser publicado.",
+  "created": "História salva. Outros membros não podem vê-la até o capítulo um ser publicado.",
   "lead": {
     "stories_one": "Uma história.",
     "stories_few": "{{words}} histórias.",
@@ -53,7 +53,7 @@
       "kicker": "Três passos até o primeiro leitor",
       "write": {
         "title": "Escreva o capítulo 1",
-        "line": "Os rascunhos são salvos enquanto você digita. Só você os vê."
+        "line": "Os rascunhos são salvos enquanto você digita. Outros membros não podem vê-los."
       },
       "publish": {
         "title": "Publique agora ou no dia que escolher",

@@ -313,7 +313,7 @@
     "hints": {
       "public": "Finnes i Les, i søk, under emneord og på profilen.",
       "unlisted": "Bare de som har lenken, kan lese den. Den er skjult i Les, i søk, under emneord og på profilen. De som har lagret eller følger den, beholder det.",
-      "private": "Bare du kan lese den, også når kapitler er publisert. Ingen får vite om nye kapitler."
+      "private": "Andre medlemmer kan ikke lese den, heller ikke når kapitler er publisert. Ingen får vite om nye kapitler."
     },
     "chosenHint": "{{name}}: {{hint}}"
   },
@@ -425,7 +425,7 @@
     "ratingUnderSixteen": "Skribenter under 16 år kan velge For alle.",
     "ratingUnderEighteen": "Skribenter under 18 år kan velge For alle eller Unge voksne.",
     "adultNeeds18": "Aldersgrensen Voksne er for skribenter som er 18 år eller eldre. Vil du publisere, må du endre det som gjør at fortellingen trenger den, og så senke aldersgrensen, eller la fortellingen være privat.",
-    "adultClosed": "Bare du kan se denne fortellingen nå.",
+    "adultClosed": "Leserne kan ikke se denne fortellingen nå.",
     "guide": {
       "all_ages": {
         "who": "For alle som er gamle nok til å bli med, og fin å bruke i klassen",

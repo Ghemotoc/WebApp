@@ -201,7 +201,7 @@ export function useChapterPublishing(
       setProblem(null);
       setState((current) => stateAfter(action, current));
       trackAction(action);
-      // Your writing shows the chapter's status and "Only you can see this story" from this.
+      // Your writing shows the chapter's status and "Readers can't see this story now" from this.
       await queryClient.invalidateQueries({ queryKey: myStoriesKey(userId) });
       await queryClient.invalidateQueries({ queryKey: lastStateKey });
       // The editor's chapter list says each chapter's state under its name (board D05).

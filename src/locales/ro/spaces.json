@@ -580,7 +580,7 @@
     "pick": "Clasa",
     "share": "Trimite doar acestei clase",
     "sharedWith": "Acum doar {{name}} o poate citi.",
-    "sharedWithDeleted": "Clasa a fost ștearsă, deci doar tu o citești.",
+    "sharedWithDeleted": "Clasa a fost ștearsă, deci ceilalți membri nu o pot citi.",
     "makePublic": "Fă-o publică",
     "saved": "Salvat.",
     "failures": {

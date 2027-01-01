@@ -16,7 +16,7 @@
     <string name="atlas__empty__action">Poveste nouă</string>
     <string name="atlas__home__heading">Atlasul poveștii</string>
     <string name="atlas__home__lead">Personaje, locuri, legături și ordine, lângă fiecare poveste. Private până arăți o parte cititorilor.</string>
-    <string name="atlas__home__privateNote">Doar tu vezi planul, dacă nu arăți anumite părți.</string>
+    <string name="atlas__home__privateNote">Ceilalți membri nu văd planul, dacă nu arăți anumite părți.</string>
     <string name="atlas__home__loadFailed">Planurile nu s-au încărcat. Încearcă din nou.</string>
     <!-- %1 = when -->
     <string name="atlas__home__edited">modificată %1$s</string>
@@ -574,7 +574,7 @@
     <string name="atlas__bible__entry__delete__keep">Păstreaz-o</string>
     <string name="atlas__bible__entry__delete__failed">Intrarea nu a fost ștearsă. Încearcă din nou.</string>
     <string name="atlas__chapterPlan__heading">Planul capitolului</string>
-    <string name="atlas__chapterPlan__privateNote">Doar tu vezi asta.</string>
+    <string name="atlas__chapterPlan__privateNote">Ceilalți membri nu văd asta.</string>
     <string name="atlas__chapterPlan__openPlan">Deschide planul poveștii</string>
     <string name="atlas__chapterPlan__loadFailed">Nu am putut încărca planul capitolului. Încearcă din nou.</string>
     <string name="atlas__chapterPlan__none">Niciunul</string>

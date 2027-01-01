@@ -249,7 +249,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, sem título</string>
     <string name="discovery__cards__openDraft">Abrir rascunho</string>
     <string name="discovery__cards__newStoryTitle">Começar uma história nova</string>
-    <string name="discovery__cards__newStoryText">Um poema, um ensaio ou o primeiro capítulo. Privado até você publicar.</string>
+    <string name="discovery__cards__newStoryText">Um poema, um ensaio ou o primeiro capítulo. Outros membros não podem ver um rascunho.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">Para %1$s</string>
     <!-- %1 = title -->

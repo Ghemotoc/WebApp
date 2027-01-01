@@ -15,7 +15,7 @@
     <string name="guides__guides__exampleLabel">Eksempel fra en klassiker</string>
     <string name="guides__guides__readExample">Les det første kapittelet</string>
     <string name="guides__guides__startDraft">Begynn på et utkast</string>
-    <string name="guides__guides__startDraftNote">Åpner et nytt privat utkast med øvelsen øverst.</string>
+    <string name="guides__guides__startDraftNote">Åpner et nytt utkast med øvelsen øverst.</string>
     <string name="guides__guides__joinToTry">Bli med for å prøve</string>
     <string name="guides__guides__joinToTryNote">Det er gratis å bli med. Øvelsen venter i et nytt utkast.</string>
     <string name="guides__guides__next">Neste</string>

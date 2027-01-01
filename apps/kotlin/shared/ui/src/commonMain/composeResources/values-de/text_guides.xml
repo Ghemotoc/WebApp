@@ -15,7 +15,7 @@
     <string name="guides__guides__exampleLabel">Beispiel aus einem Klassiker</string>
     <string name="guides__guides__readExample">Erstes Kapitel lesen</string>
     <string name="guides__guides__startDraft">Entwurf beginnen</string>
-    <string name="guides__guides__startDraftNote">Öffnet einen neuen privaten Entwurf mit der Übung ganz oben.</string>
+    <string name="guides__guides__startDraftNote">Öffnet einen neuen Entwurf mit der Übung ganz oben.</string>
     <string name="guides__guides__joinToTry">Mitglied werden und ausprobieren</string>
     <string name="guides__guides__joinToTryNote">Die Mitgliedschaft ist kostenlos. Die Übung wartet in einem neuen Entwurf.</string>
     <string name="guides__guides__next">Weiter</string>

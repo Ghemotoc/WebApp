@@ -7,7 +7,7 @@
   "empty": {
     "filteredTitle": "Ingen fortællinger med denne status"
   },
-  "created": "Fortællingen er gemt. Kun du ser den, indtil kapitel et er ude.",
+  "created": "Fortællingen er gemt. Andre medlemmer kan ikke se den, før kapitel et er ude.",
   "lead": {
     "stories_one": "Én fortælling.",
     "stories_few": "{{words}} fortællinger.",
@@ -50,7 +50,7 @@
       "kicker": "Tre trin til den første læser",
       "write": {
         "title": "Skriv kapitel 1",
-        "line": "Kladden bliver gemt, mens du skriver. Kun du ser den."
+        "line": "Kladden bliver gemt, mens du skriver. Andre medlemmer kan ikke se den."
       },
       "publish": {
         "title": "Publicer nu eller på en dag, du vælger",

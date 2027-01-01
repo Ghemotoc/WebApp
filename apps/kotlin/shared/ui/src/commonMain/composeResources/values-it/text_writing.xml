@@ -309,7 +309,7 @@
     <string name="writing__visibility__options__private">Privata</string>
     <string name="writing__visibility__hints__public">Si trova in Leggi, nella ricerca, nei tag e sul profilo.</string>
     <string name="writing__visibility__hints__unlisted">Può leggerla solo chi ha il link. Non compare in Leggi, nella ricerca, nei tag o sul profilo. Chi l’ha salvata o la segue la conserva.</string>
-    <string name="writing__visibility__hints__private">Puoi leggerla solo tu, anche se ha capitoli usciti. Nessuno riceve notizie dei nuovi capitoli.</string>
+    <string name="writing__visibility__hints__private">Gli altri membri non possono leggerla, anche se ha capitoli usciti. Nessuno riceve notizie dei nuovi capitoli.</string>
     <!-- %1 = name, %2 = hint -->
     <string name="writing__visibility__chosenHint">%1$s: %2$s</string>
     <string name="writing__readOn__hints__web_and_app">I capitoli si aprono sul web e nell’app.</string>
@@ -414,7 +414,7 @@
     <string name="writing__labels__ratingUnderSixteen">Chi scrive e ha meno di 16 anni può scegliere Per tutti.</string>
     <string name="writing__labels__ratingUnderEighteen">Chi scrive e ha meno di 18 anni può scegliere Per tutti o Giovani adulti.</string>
     <string name="writing__labels__adultNeeds18">La classificazione Adulti è riservata agli autori dai 18 anni in su. Per pubblicare, cambia quello che la rende Adulti, poi abbassa la classificazione, oppure tieni la storia privata.</string>
-    <string name="writing__labels__adultClosed">Ora questa storia la vedi solo tu.</string>
+    <string name="writing__labels__adultClosed">Al momento i lettori non possono vedere questa storia.</string>
     <string name="writing__labels__guide__all_ages__who">Per chiunque abbia l’età per iscriversi; va bene anche in classe</string>
     <string name="writing__labels__guide__all_ages__what">Può contenere violenza lieve e pericolo, qualche parolaccia, amore senza dettagli sessuali, temi tristi o che fanno paura.</string>
     <string name="writing__labels__guide__13_plus__who">Per chiunque abbia l’età per iscriversi; va bene anche in classe</string>

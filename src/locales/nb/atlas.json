@@ -18,7 +18,7 @@
   "home": {
     "heading": "Story Atlas",
     "lead": "Karakterer, steder, relasjoner og rekkefølge, ved siden av hver fortelling. Privat til en del blir delt med leserne.",
-    "privateNote": "Bare du ser en plan, hvis du ikke velger å dele noe av den.",
+    "privateNote": "Andre medlemmer kan ikke se en plan, hvis du ikke velger å dele noe av den.",
     "loadFailed": "Kunne ikke hente planene. Prøv igjen.",
     "wordsOnly_one": "{{formatted}} ord",
     "wordsOnly_few": "{{formatted}} ord",
@@ -551,7 +551,7 @@
   },
   "chapterPlan": {
     "heading": "Plan for dette kapittelet",
-    "privateNote": "Bare du ser dette.",
+    "privateNote": "Andre medlemmer kan ikke se dette.",
     "openPlan": "Åpne planen for fortellingen",
     "loadFailed": "Kunne ikke hente kapittelplanen. Prøv igjen.",
     "none": "Ingen",

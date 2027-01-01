@@ -24,7 +24,7 @@
     "tryLabel_few": "Try it · {{count}} minutes",
     "tryLabel_other": "Try it · {{count}} minutes",
     "startDraft": "Start a draft",
-    "startDraftNote": "Opens a new private draft with the exercise at the top.",
+    "startDraftNote": "Opens a new draft with the exercise at the top.",
     "joinToTry": "Join to try it",
     "joinToTryNote": "Free to join. The exercise waits in a new draft.",
     "next": "Next",

@@ -5,7 +5,7 @@
   "closeStories": "Închide lista de povești",
   "start": {
     "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru.",
-    "body": "Ciornele rămân private până la publicarea unui capitol."
+    "body": "Ceilalți membri nu pot vedea o ciornă până la publicarea capitolului."
   },
   "kept": {
     "heading": "Pe acest dispozitiv",
@@ -39,7 +39,7 @@
   "notPublished": "Nepublicat",
   "empty": {
     "title": "Nicio poveste încă",
-    "body": "Privată până la publicarea primului capitol."
+    "body": "Ceilalți membri nu o pot vedea până la publicarea primului capitol."
   },
   "dayAndMonth": "{{day}} {{month}}",
   "earlierChapters": "Capitole mai vechi",

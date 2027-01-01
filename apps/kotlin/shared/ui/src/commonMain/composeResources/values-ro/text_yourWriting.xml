@@ -8,7 +8,7 @@
     <string name="yourWriting__storiesHeading">Poveste cu poveste</string>
     <string name="yourWriting__signedOut">Conectează-te ca să vezi poveștile.</string>
     <string name="yourWriting__empty__filteredTitle">Nicio poveste cu această stare</string>
-    <string name="yourWriting__created">Poveste salvată. Doar tu o vezi până apare primul capitol.</string>
+    <string name="yourWriting__created">Poveste salvată. Ceilalți membri nu o pot vedea până apare primul capitol.</string>
     <!-- %1 = number, %2 = title -->
     <string name="yourWriting__lead__waiting">Capitolul %1$s din %2$s așteaptă.</string>
     <string name="yourWriting__lead__numberWords__2">Două</string>
@@ -44,7 +44,7 @@
     <string name="yourWriting__firstStory__steps__label">Ce urmează</string>
     <string name="yourWriting__firstStory__steps__kicker">Trei pași până la primul cititor</string>
     <string name="yourWriting__firstStory__steps__write__title">Scrie capitolul 1</string>
-    <string name="yourWriting__firstStory__steps__write__line">Ciornele se salvează pe loc. Doar tu le vezi.</string>
+    <string name="yourWriting__firstStory__steps__write__line">Ciornele se salvează pe loc. Ceilalți membri nu le pot vedea.</string>
     <string name="yourWriting__firstStory__steps__publish__title">Publică acum sau într-o zi aleasă</string>
     <string name="yourWriting__firstStory__steps__publish__line">Clasificarea și comentariile se setează o dată, pe poveste.</string>
     <string name="yourWriting__firstStory__steps__readers__title">Cititorii îl găsesc</string>

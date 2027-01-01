@@ -34,7 +34,7 @@
     <string name="reading__storyPage__noChaptersOwner">Niciun capitol încă. Scrie capitolul unu din Scrieri.</string>
     <string name="reading__storyPage__draftChapter">Ciornă</string>
     <string name="reading__storyPage__scheduledChapter">Programat</string>
-    <string name="reading__storyPage__notPublicYet">Doar tu o vezi până apare capitolul unu. Cititorii o vor vedea așa.</string>
+    <string name="reading__storyPage__notPublicYet">Ceilalți membri nu o pot vedea până apare capitolul unu. Cititorii o vor vedea așa.</string>
     <string name="reading__storyPage__seeProfile">Vezi profilul</string>
     <string name="reading__storyPage__copiedWorkNote">Moderatorii au găsit părți copiate dintr-o operă publicată.</string>
     <string name="reading__storyPage__statsLabel">Cifrele poveștii</string>
