@@ -38497,6 +38497,47 @@ COMMENT ON FUNCTION "public"."forum_new_for_you"("how_many" integer, "language_c
 
 
 
+CREATE OR REPLACE FUNCTION "public"."forum_new_thread_counts"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with recursive new_threads as (
+    -- Step 1: every thread the caller may see with a post they haven't read; the same rules as
+    -- forum_has_unread(). A visitor has no read marks, so nothing passes.
+    select forum_threads.id as thread_id, forum_threads.forum_id
+    from public.forum_threads
+    where (select auth.uid()) is not null
+      and forum_threads.last_post_at > public.forum_read_since(forum_threads.forum_id)
+      and public.forum_thread_is_shown(forum_threads)
+      and public.forum_first_unread_post(forum_threads) is not null
+  ), counted_in as (
+    -- Step 2: each of them counts in its own forum and in every forum above that one.
+    select new_threads.thread_id, new_threads.forum_id from new_threads
+    union
+    select counted_in.thread_id, forums.parent_id
+    from counted_in
+    join public.forums on forums.id = counted_in.forum_id
+    where forums.parent_id is not null
+  ), counts as (
+    -- Step 3: one row a forum.
+    select forums.slug, count(*)::integer as new_count
+    from counted_in
+    join public.forums on forums.id = counted_in.forum_id and forums.deleted_at is null
+    group by forums.slug
+  )
+  select coalesce(jsonb_agg(
+    jsonb_build_object('forum_slug', counts.slug, 'new_count', counts.new_count) order by counts.slug), '[]'::jsonb)
+  from counts;
+$$;
+
+
+ALTER FUNCTION "public"."forum_new_thread_counts"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forum_new_thread_counts"() IS 'How many threads of each forum, the forums inside it included, hold something the caller has not read; spaces by their forum (S1-E16-39, boards F01 and F06).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."forum_person_json"("person_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -51489,6 +51530,39 @@ ALTER FUNCTION "public"."my_finish_account"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_finish_account"() IS 'What the Finish account page still asks of the caller: the date of birth, the email confirmation (DOB-1, board H17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_followed_threads"("how_many" integer DEFAULT 20) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 2: the facts of each row, for the page of threads step 1 picked.
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'number', followed.thread_number,
+      'title', followed.title,
+      'first_unread_post', public.forum_first_unread_post(followed),
+      'new_count', public.forum_unread_post_count(followed),
+      'last_post_at', followed.last_post_at)
+    order by followed.last_post_at desc, followed.thread_number desc), '[]'::jsonb)
+  from (
+    -- Step 1: the caller's own follows, without the threads they can't see (any more).
+    select forum_threads.*
+    from public.forum_thread_follows as follows
+    join public.forum_threads on forum_threads.id = follows.thread_id
+    where follows.user_id = (select auth.uid())
+      and public.forum_thread_is_shown(forum_threads)
+    order by forum_threads.last_post_at desc, forum_threads.thread_number desc
+    limit least(greatest(coalesce(how_many, 20), 1), 50)
+  ) as followed;
+$$;
+
+
+ALTER FUNCTION "public"."my_followed_threads"("how_many" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_followed_threads"("how_many" integer) IS 'The forum threads the caller follows and may still see, the latest post first, with what is new in each (S1-E16-39, board F01).';
 
 
 
@@ -107472,6 +107546,11 @@ GRANT ALL ON FUNCTION "public"."forum_new_for_you"("how_many" integer, "language
 
 
 
+REVOKE ALL ON FUNCTION "public"."forum_new_thread_counts"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."forum_new_thread_counts"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."forum_person_json"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -109232,6 +109311,11 @@ GRANT ALL ON FUNCTION "public"."my_embeds"("embed_ids" "uuid"[]) TO "authenticat
 
 REVOKE ALL ON FUNCTION "public"."my_finish_account"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_finish_account"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_followed_threads"("how_many" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_followed_threads"("how_many" integer) TO "authenticated";
 
 
 
