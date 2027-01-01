@@ -77,7 +77,7 @@ BOOKS = {
         P(r"^ARIADNE IN MANTUA$", "Ariadne in Mantua", "part"), P(r"^### DRAMATIS PERSONAE$", "Ariadne in Mantua", "part"),
         P(r"^### ACT (?P<n>I|II|III|IV|V)$", None, "part")]},
     "nl-dec-lucifer-treurspel": {"front": "Lucifer", "only": [3, 4, 5, 6, 7, 8], "markers": [
-        P(r"^### INHOUD$", "Inhoud", "part"),
+        P(r"^### INHOUD$", "Het eerste bedrijf", "part"),
         P(r"^HET (?P<n>EERSTE|TWEEDE|DERDE|VIERDE|VIJFDE) BEDRIJF$", None, "part")]},
     "fr-dec-francia-un-bienfait-nest-jamais-perdu": {"fixed": {4: "III, partie 2"}},
     "it-dec-lumie-di-sicilia-commedia-in-un-atto": {"fixed": {1: "Lumìe di Sicilia"}},

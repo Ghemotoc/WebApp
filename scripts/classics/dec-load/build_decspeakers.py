@@ -21,6 +21,10 @@ REAL = re.compile(r"^(?:ACT|ACTE|AKT|ATTO|ACTO|JORNADA|SCENE|SCÈNE|SCENA|ESCENA
                   r"FOOTNOTES?|FIN|THE END|END|TABLE|DIALOGUE|DEDICATORIA|LINES|[IVXLC]+\.?$|[IVXLC]+ |\d|\S+ TABLEAU\b)", re.I)
 HEAD = re.compile(r"(?m)^### ([^\n]{1,80})$")
 KEEP = {"es-dec-fausto-primera-parte": {"DE NOCHE"}}
+# the size split made a heading of a speaker's name with "(parte 1)" after it; the name alone goes back
+FIX = {"es-dec-obras-dramaticas-de-euripides-1-de-3": {"MEDEA (parte 1)": "MEDEA"},
+       "es-dec-obras-dramaticas-de-euripides-2-de-3": {"LOS DIOSCUROS (parte 1)": "LOS DIOSCUROS"},
+       "es-dec-obras-dramaticas-de-euripides-3-de-3": {"LA MUSA (parte 1)": "LA MUSA"}}
 
 
 def key(h):
@@ -64,15 +68,17 @@ def main():
         for k, c in enumerate(row["chapters"]):
             body = as_stored(c["body"], lang); changes = []
             for m in HEAD.finditer(body):
+                if m.group(1) in FIX.get(i, {}):
+                    changes.append([m.start(), "### " + m.group(1), FIX[i][m.group(1)]]); used.add(m.group(1)); continue
                 if is_speaker(m.group(1), names): changes.append([m.start(), "### ", ""])
                 elif (k + 1, m.group(1)) in hand: changes.append([m.start(), "### ", ""]); used.add((k + 1, m.group(1)))
                 else: kept[m.group(1)] += 1
             if not changes: continue
             new = apply(body, changes)
-            assert len(body) - len(new) == 4 * len(changes) and as_stored(new, lang) == new
+            assert len(body) - len(new) == sum(len(c[1]) - len(c[2]) for c in changes) and as_stored(new, lang) == new
             entries.append({"position": k + 1, "before_md5": md5(body), "after_md5": md5(new), "changes": changes})
             plain += len(changes)
-        assert used == hand, (i, hand - used)
+        assert used == hand | set(FIX.get(i, {})), (i, hand | set(FIX.get(i, {})) - used)
         finding = {f: row[f] for f in ("id", "title", "author", "language", "source_url", "translator_name") if row.get(f)}
         rows.append(dict(finding, patch=entries, chapters=[]))
         total += plain
