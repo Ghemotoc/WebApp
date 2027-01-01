@@ -12,5 +12,6 @@
   "addToShelf": "Lägg till på en hylla",
   "reportStory": "Anmäl berättelsen",
   "gone": "Den har tagits bort eller gjorts privat, eller så är länken fel.",
+  "notInTheApp": "Den här berättelsen går inte att läsa i appen.",
   "onlyIn": "Kapitel {{number}} finns bara på {{language}}"
 }

@@ -23,7 +23,8 @@ private const val CHAPTERS_AT_ONCE = 4
 private const val REST_BEFORE_SECOND_TRY = 1_500L
 
 /** The answers a second try can't change. */
-private val lastingProblems = setOf(DataProblem.NotFound, DataProblem.NotAllowed, DataProblem.SignedOut)
+private val lastingProblems =
+    setOf(DataProblem.NotFound, DataProblem.NotInTheApp, DataProblem.NotAllowed, DataProblem.SignedOut)
 
 /** Ends the reading: one chapter missing means no file, so the others stop asking. */
 private class ChapterStop(val chapterNumber: Int, val problem: DataProblem?) : Exception()

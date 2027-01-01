@@ -4455,6 +4455,22 @@ object StoryIdeasRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function story_is_closed_in_app(). */
+object StoryIsClosedInAppRpc {
+    /** The name to call it by. */
+    const val NAME = "story_is_closed_in_app"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("chapter_code") val chapterCode: String? = null,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
 /** The database function story_language_choices(). */
 object StoryLanguageChoicesRpc {
     /** The name to call it by. */
