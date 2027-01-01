@@ -16,7 +16,7 @@
 #                  query pg_database_size(current_database()), the same one SIZE-1 runs.
 #   SITE_WAIT_SECONDS  the wait after a slow home page (300; only the tests change it)
 #   SITE_SHORT_WAIT_SECONDS  the wait after a first 503 in a row (60; only the tests change it)
-# Exit codes: 0 every part ran; 64 a setting is wrong; 75 the site stayed slow, nothing is broken
+# Exit codes: 0 every part ran; 64 a setting is wrong; 70 the vacuum after a part without revision failed; 75 the site stayed slow, nothing is broken
 # and the message says which part to start from; anything else is the failing part's own code.
 # Stopping at any moment is safe: each part is one transaction, so a cut-off part leaves nothing.
 set -euo pipefail
@@ -259,18 +259,28 @@ run_part() {
 
 # A part whose rows keep no revision ("no_revision": true, load-classic.sql Step 1b3; Quinn, 1 Jan 2027)
 # rewrites many chapters in place, so after it the chapters table is vacuumed as its own command,
-# outside the part's transaction: a plain vacuum, never "vacuum full". The log gets the part's seconds,
-# the vacuum's seconds and the database's size before and after. Input: the part's file.
+# outside the part's transaction: a plain vacuum, never "vacuum full". The database ends a statement
+# after about 2 minutes, so the vacuum gets 15 minutes in its own psql session, and the limit is reset
+# after it. A failed vacuum, or one psql answers with "skipping" (a warning with code 0), stops the run.
+# The log gets the part's seconds, the vacuum's seconds and the database's size before and after.
+# Input: the part's file (build-load-sql.py writes the row as JSON with a space: "no_revision": true).
+# Only the call lines count: every part also carries load-classic.sql, whose notes name the field.
 part_keeps_no_revision() {
-  grep -q '"no_revision":true' "$1"
+  grep -Eq '^select pg_temp\.load_classic\(.*"no_revision": *true' "$1"
 }
 database_size() {
   psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())'
 }
 vacuum_chapters() {
-  local started
+  local started said code=0
   started=$(date +%s)
-  psql "$DATABASE_URL" --no-psqlrc --quiet -v ON_ERROR_STOP=1 -c 'vacuum public.chapters' > /dev/null
+  said=$(psql "$DATABASE_URL" --no-psqlrc --quiet -v ON_ERROR_STOP=1 \
+    -c "set statement_timeout = '15min'" -c 'vacuum public.chapters' -c 'reset statement_timeout' 2>&1) || code=$?
+  if [ "$code" -ne 0 ] || printf '%s' "$said" | grep -qi 'skipping'; then
+    echo "Part $1: the vacuum of public.chapters did not run (code $code): $(printf '%s' "$said" | tr '\n' ' ' | strip_addresses | cut -c1-300)" >&2
+    echo "Stopped after part $1: its rows are in; run again with start_part $(( $1 + 1 )) once the vacuum works." >&2
+    exit 70
+  fi
   echo "Part $1: vacuum of public.chapters took $(( $(date +%s) - started )) seconds."
 }
 

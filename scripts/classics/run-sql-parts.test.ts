@@ -1,19 +1,23 @@
 /**
  * run-sql-parts: after a part whose rows keep no revision ("no_revision": true; Quinn, 1 Jan 2027) the
- * runner vacuums public.chapters as its own command (never "vacuum full") and logs the part's seconds,
- * the vacuum's seconds and the size before and after; other parts get no vacuum. psql and curl are
- * stand-ins here that only write down what they were asked; no database or site is reached.
+ * runner vacuums public.chapters in its own psql session with a 15-minute limit (never "vacuum full")
+ * and logs the part's seconds, the vacuum's seconds and the size before and after; other parts get no
+ * vacuum. A failed vacuum, or one answered with "skipping", stops the run. The parts come from the real
+ * build-load-sql.py; psql and curl are stand-ins that only write down what they were asked, so no
+ * database or site is reached. The rows are made up for the test.
  * Who runs it: Vitest (npm test, the "scripts" project). It needs bash 4 or later (mapfile), as on the
  * workflow's Ubuntu runner, and is skipped on an older bash.
  */
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 import { afterAll, describe, expect, it } from 'vitest';
 
 const runner = join(process.cwd(), 'scripts/classics/run-sql-parts.sh');
+const builder = join(process.cwd(), 'scripts/classics/build-load-sql.py');
 const work = mkdtempSync(join(tmpdir(), 'run-sql-parts-'));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 const bashMajor = Number(spawnSync('bash', ['-c', 'echo ${BASH_VERSINFO[0]}'], { encoding: 'utf8' }).stdout.trim());
@@ -23,7 +27,10 @@ const log = join(work, 'psql.log');
 mkdirSync(bin);
 writeFileSync(join(bin, 'psql'), `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "${log}"
-case "$*" in *pg_database_size*) echo 1000 ;; esac
+case "$*" in
+  *pg_database_size*) echo 1000 ;;
+  *vacuum*) if [ -n "\${FAKE_VACUUM_SKIPS:-}" ]; then echo 'WARNING:  skipping "chapters" --- only table or database owner can vacuum it' >&2; fi ;;
+esac
 exit 0
 `);
 writeFileSync(join(bin, 'curl'), `#!/usr/bin/env bash
@@ -37,31 +44,54 @@ case "$fmt" in *content_type*) echo 'User-agent: *' > "$out"; printf 'text/plain
 chmodSync(join(bin, 'psql'), 0o755);
 chmodSync(join(bin, 'curl'), 0o755);
 
-function run(parts: string[]): { status: number | null; stdout: string; psql: string } {
-  const folder = mkdtempSync(join(work, 'parts-'));
-  parts.forEach((text, index) => writeFileSync(join(folder, `part-00${index + 1}.sql`), text));
+const a = '0123456789abcdef0123456789abcdef';
+const b = 'fedcba9876543210fedcba9876543210';
+const finding = { title: 'Test', author: 'Test', language: 'en', source_url: 'https://example.org/test', chapters: [] };
+const plainRow = { ...finding, id: 'test-plain', patch: [{ position: 1, before_md5: a, after_md5: b, changes: [[10, 'l', 'f']] }] };
+const noRevisionRow = { ...finding, id: 'test-norev', title: 'Test two', no_revision: true, patch: [{ position: 1, before_md5: a, after_md5: b, changes: [[0, '\\1', '1\\']] }] };
+
+/** The real builder's parts for one made-up pack. */
+function parts(name: string, rows: object[]): string {
+  const pack = join(work, `works-${name}.jsonl.gz`);
+  writeFileSync(pack, gzipSync(rows.map((row) => JSON.stringify(row)).join('\n') + '\n'));
+  const out = join(work, `sql-${name}`);
+  expect(spawnSync('python3', [builder, out, pack], { encoding: 'utf8' }).status).toBe(0);
+  return out;
+}
+
+function run(folder: string, extra: Record<string, string> = {}): { status: number | null; stdout: string; stderr: string; psql: string } {
   rmSync(log, { force: true });
   const result = spawnSync('bash', [runner, folder], {
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, DATABASE_URL: 'postgres://test', SITE_URL: 'https://example.org', PAUSE_SECONDS: '0' },
+    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, DATABASE_URL: 'postgres://test', SITE_URL: 'https://example.org', PAUSE_SECONDS: '0', ...extra },
   });
   let psql = '';
   try { psql = readFileSync(log, 'utf8'); } catch { /* no call */ }
-  return { status: result.status, stdout: result.stdout, psql };
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr, psql };
 }
 
 describe.skipIf(bashMajor < 4)('run-sql-parts', () => {
-  it('vacuums the chapters after a part without revision, and only then', () => {
-    const plain = 'select pg_temp.load_classic($w1${"title":"A","patch":[]}$w1$);\n';
-    const noRevision = 'select pg_temp.load_classic($w2${"title":"B","no_revision":true,"patch":[]}$w2$);\n';
-    const result = run([plain, noRevision]);
+  it('vacuums the chapters after a part the builder wrote without revision, with its own limit', () => {
+    const folder = parts('norev', [noRevisionRow]);
+    expect(readdirSync(folder).some((file) => /"no_revision": *true/.test(readFileSync(join(folder, file), 'utf8')))).toBe(true);
+    const result = run(folder);
     expect(result.status).toBe(0);
     expect(result.psql.match(/vacuum public\.chapters/g)).toHaveLength(1);
+    expect(result.psql).toMatch(/set statement_timeout = '15min' -c vacuum public\.chapters -c reset statement_timeout/);
     expect(result.psql).not.toMatch(/vacuum full/i);
-    expect(result.stdout).toMatch(/Part 2: database size before: 1000/);
-    expect(result.stdout).toMatch(/Part 2: took \d+ seconds \(no revision kept\)/);
-    expect(result.stdout).toMatch(/Part 2: vacuum of public\.chapters took \d+ seconds/);
-    expect(result.stdout).toMatch(/Part 2: database size after the vacuum: 1000/);
-    expect(result.stdout).not.toMatch(/Part 1: vacuum/);
+    expect(result.stdout).toMatch(/Part 1: database size before: 1000/);
+    expect(result.stdout).toMatch(/Part 1: took \d+ seconds \(no revision kept\)/);
+    expect(result.stdout).toMatch(/Part 1: vacuum of public\.chapters took \d+ seconds/);
+    expect(result.stdout).toMatch(/Part 1: database size after the vacuum: 1000/);
+  });
+  it('gives a part with revisions no vacuum', () => {
+    const result = run(parts('plain', [plainRow]));
+    expect(result.status).toBe(0);
+    expect(result.psql).not.toMatch(/vacuum/);
+  });
+  it('stops when the vacuum is skipped', () => {
+    const result = run(parts('skip', [noRevisionRow]), { FAKE_VACUUM_SKIPS: '1' });
+    expect(result.status).toBe(70);
+    expect(result.stderr).toMatch(/vacuum of public\.chapters did not run/);
   });
 });
