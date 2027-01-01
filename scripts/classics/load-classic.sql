@@ -300,6 +300,15 @@ declare
   patch_todo jsonb;
   patch_language text;
   patch_no_revision boolean;
+  move_from integer;
+  move_likes integer;
+  move_comments integer;
+  move_places integer;
+  move_quotes integer;
+  patch_line_ends boolean;
+  patch_quotes_checked boolean;
+  patch_skipped text;
+  patch_after text;
 begin
   -- Step 1: the owner account stands in as the staff member who adds the work.
   select staff_roles.user_id into owner_id from public.staff_roles
@@ -340,13 +349,29 @@ begin
   -- the backslash of a numbered line behind its digits: old is "\" and digits, new the same digits and
   -- "\", and the character after it in the text is "." or ")". Any other change refuses the whole book.
   -- The audit row says that no revision was kept.
+  -- "no_revision": "line_ends" (Quinn, 1 Jan 2027) is the second kind allowed without a revision: a line end
+  -- inside a prose paragraph becomes a space. Old is exactly two spaces and a new line, new is one space; the
+  -- character before and the one after are neither a space nor a new line; the line after doesn't begin with a
+  -- list, heading, quote or picture mark; and the book isn't in a language written without spaces. Anything else
+  -- refuses the whole book. A chapter with a reader's comment on chosen words (quote_start_offset) is skipped,
+  -- since its offsets count the old lines: the answer names the book and the chapter number, never the comment.
   if work ? 'patch' then
-    patch_no_revision := coalesce((work ->> 'no_revision')::boolean, false);
+    if (work ->> 'no_revision') is not null and (work ->> 'no_revision') not in ('true', 'line_ends') then
+      raise exception 'patch refused: no_revision is true or "line_ends", not %', work ->> 'no_revision';
+    end if;
+    patch_line_ends := (work ->> 'no_revision') is not distinct from 'line_ends';
+    patch_no_revision := (work ->> 'no_revision') in ('true', 'line_ends');
+    patch_skipped := '';
+    patch_quotes_checked := exists (select 1 from pg_attribute where attrelid = 'public.comments'::regclass
+      and attname = 'quote_start_offset' and not attisdropped);
     saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
     if saved_story_id is null then
       raise exception 'patch refused: % is not loaded', clean_title;
     end if;
     select stories.language_code into patch_language from public.stories where stories.id = saved_story_id;
+    if patch_line_ends and split_part(coalesce(patch_language, ''), '-', 1) in ('zh', 'ja', 'th', 'lo', 'km', 'my') then
+      raise exception 'patch refused: % is written without spaces, its line ends stay', clean_title;
+    end if;
     patch_todo := '[]'::jsonb;
     for patch_entry in select * from jsonb_array_elements(work -> 'patch') loop
       select chapters.* into saved_chapter from public.chapters where chapters.story_id = saved_story_id
@@ -355,6 +380,15 @@ begin
         raise exception 'patch refused: % has no live chapter %', clean_title, patch_entry ->> 'position';
       end if;
       continue when md5(saved_chapter.published_body) = patch_entry ->> 'after_md5';
+      if patch_line_ends and patch_quotes_checked then
+        execute 'select exists (select 1 from public.comments where comments.chapter_id = $1 and comments.quote_start_offset is not null)'
+          into patch_after using saved_chapter.id;
+        if patch_after = 'true' then
+          raise notice 'patch: % chapter % skipped, a comment points at chosen words', clean_title, patch_entry ->> 'position';
+          patch_skipped := patch_skipped || ' ' || (patch_entry ->> 'position');
+          continue;
+        end if;
+      end if;
       if md5(saved_chapter.published_body) is distinct from patch_entry ->> 'before_md5' then
         raise exception 'patch refused: chapter % of % is not the text the patch was made for', patch_entry ->> 'position', clean_title;
       end if;
@@ -367,10 +401,20 @@ begin
         if substr(patched_body, (patch_change ->> 0)::integer + 1, char_length(patch_change ->> 1)) is distinct from patch_change ->> 1 then
           raise exception 'patch refused: chapter % of % does not hold the old characters at %', patch_entry ->> 'position', clean_title, patch_change ->> 0;
         end if;
-        if patch_no_revision and ((patch_change ->> 1) !~ '^\\[0-9]+$'
+        if patch_no_revision and not patch_line_ends and ((patch_change ->> 1) !~ '^\\[0-9]+$'
             or (patch_change ->> 2) is distinct from substr(patch_change ->> 1, 2) || '\'
             or substr(patched_body, (patch_change ->> 0)::integer + 1 + char_length(patch_change ->> 1), 1) not in ('.', ')')) then
           raise exception 'patch refused: a change in chapter % of % is not a numbered line for a patch without revision', patch_entry ->> 'position', clean_title;
+        end if;
+        if patch_line_ends then
+          patch_after := substr(patched_body, (patch_change ->> 0)::integer + 4);
+          if (patch_change ->> 1) is distinct from E'  \n' or (patch_change ->> 2) is distinct from ' '
+              or (patch_change ->> 0)::integer < 1
+              or substr(patched_body, (patch_change ->> 0)::integer, 1) in (' ', E'\n', E'\t', '')
+              or left(patch_after, 1) in (' ', E'\n', E'\t', '')
+              or patch_after ~ '^([-*+][ \t]|[0-9]+[.)][ \t]|#|>|!\[)' then
+            raise exception 'patch refused: a change in chapter % of % is not a line end inside a paragraph', patch_entry ->> 'position', clean_title;
+          end if;
         end if;
         patched_body := overlay(patched_body placing (patch_change ->> 2) from (patch_change ->> 0)::integer + 1
                                 for char_length(patch_change ->> 1));
@@ -384,7 +428,8 @@ begin
       patch_todo := patch_todo || jsonb_build_array(jsonb_build_object('id', saved_chapter.id, 'body', patched_body));
     end loop;
     if jsonb_array_length(patch_todo) = 0 then
-      return clean_title || ': patch already right';
+      return clean_title || ': patch already right'
+        || case when patch_skipped <> '' then '; skipped, a comment on chosen words:' || patch_skipped else '' end;
     end if;
     for patch_entry in select * from jsonb_array_elements(patch_todo) loop
       select chapters.* into saved_chapter from public.chapters where chapters.id = (patch_entry ->> 'id')::uuid;
@@ -400,10 +445,13 @@ begin
     end loop;
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.text_set', 'stories', saved_story_id::text, classics_id,
-      case when patch_no_revision then 'Numbered lines repaired from the pack, no revision kept'
+      case when patch_line_ends then 'Line ends inside paragraphs joined from the pack, no revision kept'
+        when patch_no_revision then 'Numbered lines repaired from the pack, no revision kept'
         else 'Characters repaired from the pack' end,
-      jsonb_build_object('chapters_patched', jsonb_array_length(patch_todo), 'revision_kept', not patch_no_revision));
-    return clean_title || ': patched (' || jsonb_array_length(patch_todo) || ' chapters)';
+      jsonb_build_object('chapters_patched', jsonb_array_length(patch_todo), 'revision_kept', not patch_no_revision,
+        'chapters_skipped', nullif(btrim(patch_skipped), '')));
+    return clean_title || ': patched (' || jsonb_array_length(patch_todo) || ' chapters)'
+      || case when patch_skipped <> '' then '; skipped, a comment on chosen words:' || patch_skipped else '' end;
   end if;
   -- Step 1b2: a work marked "republish" undoes exactly one withdraw (Step 1b above; coordinator,
   -- 1 Jan 2027). It carries only the fields that find the work and no text. It refuses, and stops the
@@ -686,6 +734,37 @@ begin
     'author_id', author_id, 'category_slug', work ->> 'category');
   -- The form's id, checked on its own line: called inside the query below, the platform's check
   -- missed an author this call had just added (华严五教止观, a corrected author name, 26 Dec 2026).
+  -- Step 3m, the move guard (coordinator, 1 Jan 2027): a whole row whose chapter count differs from the live
+  -- book's moves text to other chapters (a piece folded back, a missing chapter put in), and the loader matches
+  -- chapters by number. So a book where any chapter from the first moved one on ("moves_from", else 1) has a
+  -- like, a comment, a reading place or a comment on chosen words is skipped whole, before anything is
+  -- changed, and named with the four counts only. The next book of the part goes on.
+  if saved_story_id is not null and jsonb_array_length(coalesce(work -> 'chapters', '[]'::jsonb)) > 0
+     and (work ->> 'chapter_total') is not null
+     and (select count(*) from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null)
+         <> (work ->> 'chapter_total')::integer then
+    move_from := coalesce((work ->> 'moves_from')::integer, 1);
+    select count(*) into move_likes from public.chapter_likes join public.chapters on chapters.id = chapter_likes.chapter_id
+    where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
+    select count(*) into move_places from public.reading_positions join public.chapters on chapters.id = reading_positions.chapter_id
+    where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
+    if exists (select 1 from pg_attribute where attrelid = 'public.comments'::regclass
+               and attname = 'quote_start_offset' and not attisdropped) then
+      execute 'select count(*) filter (where comments.quote_start_offset is null), count(*) filter (where comments.quote_start_offset is not null)
+               from public.comments join public.chapters on chapters.id = comments.chapter_id
+               where chapters.story_id = $1 and chapters.position >= $2 and chapters.deleted_at is null'
+        into move_comments, move_quotes using saved_story_id, move_from;
+    else
+      select count(*), 0 into move_comments, move_quotes from public.comments join public.chapters on chapters.id = comments.chapter_id
+      where chapters.story_id = saved_story_id and chapters.position >= move_from and chapters.deleted_at is null;
+    end if;
+    if move_likes + move_comments + move_places + move_quotes > 0 then
+      raise notice 'move guard: % skipped (likes %, comments %, reading places %, comments on chosen words %)',
+        clean_title, move_likes, move_comments, move_places, move_quotes;
+      return clean_title || ': skipped, its text would move to other chapters (likes ' || move_likes || ', comments '
+        || move_comments || ', reading places ' || move_places || ', comments on chosen words ' || move_quotes || ')';
+    end if;
+  end if;
   details_category := public.classic_story_category(details);
   if saved_story_id is not null and exists (select 1 from public.stories where stories.id = saved_story_id
        and (stories.blurb is distinct from details ->> 'blurb'
@@ -854,7 +933,7 @@ begin
       and chapters.position = (chapter ->> 'position')::integer and chapters.deleted_at is null
       and chapters.kind <> coalesce(nullif(chapter ->> 'kind', ''), 'chapter');
     clean_body := public.check_chapter_text_for_language(chapter ->> 'body', work ->> 'language');
-    clean_chapter_title := left(public.normalise_letters_for(btrim(chapter ->> 'title'), work ->> 'language'), 120);
+    clean_chapter_title := left(public.normalise_letters_for(btrim(chapter ->> 'title'), work ->> 'language'), 200);
     select chapters.* into saved_chapter from public.chapters where chapters.story_id = saved_story_id
       and chapters.position = (chapter ->> 'position')::integer and chapters.deleted_at is null;
     if saved_chapter.id is not null then
@@ -1571,15 +1650,23 @@ declare
   refused text := '';
   new_title text;
 begin
-  if order_given ->> 'slug' is null or order_given ->> 'title' is null or order_given ->> 'language' is null
+  if (order_given ->> 'slug' is null and order_given ->> 'author' is null)
+     or order_given ->> 'title' is null or order_given ->> 'language' is null
      or jsonb_typeof(order_given -> 'chapters') is distinct from 'array'
      or jsonb_array_length(order_given -> 'chapters') = 0
      or btrim(coalesce(order_given ->> 'reason', '')) = '' then
-    raise exception 'chapter_title_by_address needs slug, title, language, chapters [{number, from, to}] and reason';
+    raise exception 'chapter_title_by_address needs slug (or author), title, language, chapters [{number, from, to}] and reason';
   end if;
   select staff_roles.user_id into owner_id from public.staff_roles
   where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
-  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  if order_given ->> 'slug' is not null then
+    select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  else
+    -- Without an address (a 16+ book a signed-out check can't see; coordinator, 1 Jan 2027) the book is found
+    -- by title, author, language and translator, as a whole row is; every guard below still applies.
+    select * into target from public.stories where stories.id = pg_temp.find_classic(order_given, array[order_given ->> 'title']);
+    order_given := order_given || jsonb_build_object('slug', target.slug);
+  end if;
   if target.id is null then
     raise exception 'chapter_title_by_address refused: %: no live story has this address', order_given ->> 'slug';
   elsif target.user_id is distinct from public.classics_account_id()

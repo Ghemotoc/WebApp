@@ -242,9 +242,13 @@ def check_patch(work):
         raise ValueError(f"{label}: a patch row carries only the fields that find the work, the patch and no chapters")
     # "no_revision" (Quinn, 1 Jan 2027): only true, and only for changes that move a numbered line's
     # backslash behind its digits ("\\11" to "11\\"); the loader also checks the "." or ")" after it.
+    # "no_revision": "line_ends" (Quinn, 1 Jan 2027): only changes of exactly two spaces and a new line into
+    # one space; the loader also checks the characters around it and the start of the next line.
     no_revision = work.get("no_revision", False)
-    if no_revision is not True and "no_revision" in work:
-        raise ValueError(f"{label}: no_revision is only ever true")
+    if "no_revision" in work and no_revision is not True and no_revision != "line_ends":
+        raise ValueError(f"{label}: no_revision is true or \"line_ends\"")
+    if no_revision == "line_ends" and (work.get("language") or "").split("-")[0] in ("zh", "ja", "th", "lo", "km", "my"):
+        raise ValueError(f"{label}: a language written without spaces keeps its line ends")
     entries = work["patch"]
     if not isinstance(entries, list) or not entries:
         raise ValueError(f"{label}: a patch needs at least one chapter")
@@ -261,7 +265,9 @@ def check_patch(work):
             if (not isinstance(change, list) or len(change) != 3 or not isinstance(change[0], int) or change[0] < 0
                     or not all(isinstance(x, str) and len(x) <= 30 for x in change[1:]) or change[1] == change[2]):
                 raise ValueError(f"{label}: a change is [position, old, new] with at most 30 characters each")
-            if no_revision and not (re.fullmatch(r"\\[0-9]+", change[1]) and change[2] == change[1][1:] + "\\"):
+            if no_revision == "line_ends" and not (change[1] == "  \n" and change[2] == " " and change[0] >= 1):
+                raise ValueError(f"{label}: a line-end patch only turns two spaces and a new line into one space")
+            if no_revision is True and not (re.fullmatch(r"\\[0-9]+", change[1]) and change[2] == change[1][1:] + "\\"):
                 raise ValueError(f"{label}: a patch without revision only moves a numbered line's backslash")
             if change[0] < end:
                 raise ValueError(f"{label}: two changes overlap in chapter {entry['position']}")
@@ -607,17 +613,20 @@ def main(arguments):
         # CHAPTER-TITLE-BY-ADDRESS, 27 Dec 2026). Each new title passes the chapter-title check.
         if "chapter_title_by_address" in work:
             order = work["chapter_title_by_address"]
-            missing = [key for key in ("slug", "title", "language", "chapters", "reason") if not order.get(key)]
+            # Without an address (a 16+ book; coordinator, 1 Jan 2027) the loader finds it by title, author,
+            # language and translator, with the same guards.
+            missing = [key for key in ("title", "language", "chapters", "reason") if not order.get(key)]
+            if not order.get("slug") and not order.get("author"): missing.append("slug or author")
             if missing:
-                raise ValueError(f"chapter_title_by_address {order.get('slug')}: missing {missing}")
+                raise ValueError(f"chapter_title_by_address {order.get('slug') or order.get('title')}: missing {missing}")
             for row in order["chapters"]:
                 to = row.get("to") or ""
                 if not isinstance(row.get("number"), int) or row.get("from") is None or not 1 <= len(to) <= 200 or to != to.strip():
-                    raise ValueError(f"chapter_title_by_address {order['slug']}: row {row} needs number, from and a to of 1 to 200 signs")
+                    raise ValueError(f"chapter_title_by_address {order.get('slug') or order['title']}: row {row} needs number, from and a to of 1 to 200 signs")
                 if chapter_titles.weak_title(to) or "gutenberg" in to.lower():
-                    raise ValueError(f"chapter_title_by_address {order['slug']}: new title {to!r} fails the chapter-title check")
+                    raise ValueError(f"chapter_title_by_address {order.get('slug') or order['title']}: new title {to!r} fails the chapter-title check")
             payload = json.dumps(order, ensure_ascii=False)
-            calls.append(("TITLES " + order["slug"], f"select pg_temp.chapter_title_by_address({dollar_quote(payload)}::jsonb);\n"))
+            calls.append(("TITLES " + (order.get("slug") or order["title"]), f"select pg_temp.chapter_title_by_address({dollar_quote(payload)}::jsonb);\n"))
             continue
         # A loaded classic's first-publication year emptied by its address ({"clear_first_published": {...}};
         # CLEAR-FIRST-PUBLISHED, 28 Dec 2026): only while the year still equals "was".

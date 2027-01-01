@@ -64,3 +64,20 @@ describe('patch rows without revision', () => {
     expect(build('norev-false', [{ ...numbered, no_revision: false }])).not.toBe(0);
   });
 });
+
+describe('patch rows joining line ends without revision', () => {
+  const lines = { ...row, no_revision: 'line_ends', patch: [{ ...entry, changes: [[10, '  \n', ' '], [80, '  \n', ' ']] }] };
+  it('accepts two spaces and a new line turned into one space', () => {
+    expect(build('lines-ok', [lines])).toBe(0);
+  });
+  it('stops any other change, a change at the very start, another no_revision word and a language without spaces', () => {
+    expect(build('lines-letter', [{ ...lines, patch: [{ ...entry, changes: [[10, 'l', 'f']] }] }])).not.toBe(0);
+    expect(build('lines-one-space', [{ ...lines, patch: [{ ...entry, changes: [[10, ' \n', ' ']] }] }])).not.toBe(0);
+    expect(build('lines-empty', [{ ...lines, patch: [{ ...entry, changes: [[10, '  \n', '']] }] }])).not.toBe(0);
+    expect(build('lines-start', [{ ...lines, patch: [{ ...entry, changes: [[0, '  \n', ' ']] }] }])).not.toBe(0);
+    expect(build('lines-number', [{ ...lines, patch: [{ ...entry, changes: [[0, '\\1', '1\\']] }] }])).not.toBe(0);
+    expect(build('lines-word', [{ ...lines, no_revision: 'joins' }])).not.toBe(0);
+    expect(build('lines-zh', [{ ...lines, language: 'zh' }])).not.toBe(0);
+    expect(build('lines-th', [{ ...lines, language: 'th' }])).not.toBe(0);
+  });
+});

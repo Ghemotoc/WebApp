@@ -32,7 +32,10 @@ for pack, books in PACKS.items():
         new_w = [w for t, b in new if not (t in added and b in [MISSING[v]["body"] for v in rule.get("insert_after", {}).values()]) for w in words(b)]
         assert new_w == old_w, (i, len(new_w), len(old_w))
         assert len(new) == len(ch) - len(rule.get("fold", [])) + len(rule.get("insert_after", {}))
-        out = dict(row); out["chapters"] = [dict(title=t, body=b) for t, b in new]; rows.append(out)
+        out = dict(row); out["chapters"] = [dict(title=t, body=b) for t, b in new]
+        # the first chapter whose text changes: the chapter before the first fold, or the first one put in
+        out["moves_from"] = min([k - 1 for k in rule.get("fold", [])] + [k + 1 for k in rule.get("insert_after", {})])
+        rows.append(out)
         print(pack, i, len(ch), "->", len(new), "chapters; longest", max(len(b) for t, b in new))
     with gzip.open(os.path.join(B, f"works-{pack}.jsonl.gz"), "wt", encoding="utf-8") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")

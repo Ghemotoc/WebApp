@@ -264,10 +264,10 @@ run_part() {
 # after it. It runs gently (vacuum_cost_delay 2ms) and with truncate false, so it never takes the full
 # lock that would make readers wait (Quinn, 1 Jan 2027). A failed vacuum, or one psql answers with "skipping" (a warning with code 0), stops the run.
 # The log gets the part's seconds, the vacuum's seconds and the database's size before and after.
-# Input: the part's file (build-load-sql.py writes the row as JSON with a space: "no_revision": true).
+# Input: the part's file (build-load-sql.py writes the row as JSON with a space: "no_revision": true, or "line_ends").
 # Only the call lines count: every part also carries load-classic.sql, whose notes name the field.
 part_keeps_no_revision() {
-  grep -Eq '^select pg_temp\.load_classic\(.*"no_revision": *true' "$1"
+  grep -Eq '^select pg_temp\.load_classic\(.*"no_revision": *(true|"line_ends")' "$1"
 }
 database_size() {
   psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())'

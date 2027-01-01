@@ -85,6 +85,12 @@ describe.skipIf(bashMajor < 4)('run-sql-parts', () => {
     expect(result.stdout).toMatch(/Part 1: vacuum of public\.chapters took \d+ seconds/);
     expect(result.stdout).toMatch(/Part 1: database size after the vacuum: 1000/);
   });
+  it('vacuums after a part that joins line ends without revision', () => {
+    const lineRow = { ...finding, id: 'test-lines', title: 'Test three', no_revision: 'line_ends', patch: [{ position: 1, before_md5: a, after_md5: b, changes: [[10, '  \n', ' ']] }] };
+    const result = run(parts('lines', [lineRow]));
+    expect(result.status).toBe(0);
+    expect(result.psql.match(/vacuum \(truncate false\) public\.chapters/g)).toHaveLength(1);
+  });
   it('gives a part with revisions no vacuum', () => {
     const result = run(parts('plain', [plainRow]));
     expect(result.status).toBe(0);
