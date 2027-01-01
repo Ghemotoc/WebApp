@@ -125,14 +125,85 @@ export function moodSearchName(name: string, language: string): string {
 }
 
 /**
+ * The genres whose English name already says what kind of writing they are, so the form's words
+ * after it would say it twice: "Ghost stories stories and novels" (S1-E5-44). A poetry genre that
+ * ends in "_poetry" counts too and isn't listed one by one.
+ */
+const genresThatNameTheirForm: ReadonlySet<string> = new Set([
+  // Fiction and children's genres.
+  'animal_stories',
+  'bedtime_stories',
+  'early_readers',
+  'fables',
+  'fairy_tale_retellings',
+  'fairy_tales',
+  'folklore',
+  'funny_stories_for_children',
+  'ghost_stories',
+  'holiday_stories',
+  'myth_retellings',
+  'novellas',
+  'picture_books',
+  'school_stories',
+  'sea_stories',
+  'short_stories',
+  // Drama.
+  'monologues',
+  'plays',
+  'screenplays',
+  // Poetry.
+  'ballads',
+  'elegies',
+  'epigrams',
+  'free_verse',
+  'haiku',
+  'odes',
+  'poetry_for_children',
+  'sonnets',
+  // Non-fiction.
+  'autobiography',
+  'biography',
+  'humorous_essays',
+  'letters_and_diaries',
+  'literary_essays',
+  'memoir',
+  'personal_essays',
+]);
+
+/**
+ * Whether a genre's English name already says the form of its works.
+ *
+ * @param genreSlug - the genre's slug, or null
+ * @returns true for "ghost_stories" and "love_poetry", false for "romance"
+ */
+function genreNamesItsForm(genreSlug: string | null): boolean {
+  if (genreSlug === null) return false;
+  return genreSlug.endsWith('_poetry') || genresThatNameTheirForm.has(genreSlug);
+}
+
+/**
  * The labels a saved-search page names (SAVED-1): its form's, genre's and mood's names in the
  * page's language, each null when the page has no such filter, and the form its stories take.
  */
 export interface SavedSearchLabels {
   categoryName: string | null;
+  /** The genre's slug, so a genre that says the same as the form is named once; null for none. */
+  genreSlug: string | null;
   genreName: string | null;
   moodName: string | null;
   form: ListPageForm;
+}
+
+/**
+ * The genre's name to write beside the form's, or null when the form already says it. "Plays" is
+ * a form and a genre, so "Plays plays and scripts" becomes "Plays and scripts" in every language
+ * (S1-E5-44).
+ *
+ * @param labels - the page's labels
+ * @returns the genre's name, or null
+ */
+function genreBesideForm(labels: SavedSearchLabels): string | null {
+  return labels.genreSlug === 'plays' && labels.form === 'drama' ? null : labels.genreName;
 }
 
 /**
@@ -143,7 +214,9 @@ export interface SavedSearchLabels {
  * @returns the heading
  */
 export function savedSearchHeading(labels: SavedSearchLabels): string {
-  return [labels.categoryName, labels.genreName, labels.moodName]
+  // A page with no category still needs its genre's name ("Plays · Sad").
+  const genre = labels.categoryName === null ? labels.genreName : genreBesideForm(labels);
+  return [labels.categoryName, genre, labels.moodName]
     .filter((label) => label !== null && label !== '')
     .join(' · ');
 }
@@ -152,8 +225,9 @@ export function savedSearchHeading(labels: SavedSearchLabels): string {
  * A saved-search page's name for search results (SAVED-1; Robert, 17 Dec 2026: "sad poems" and
  * "romance novels" should find the page): in English the words people type, mood first, then
  * the genre and the form's short words ("Sad poems and verse", "Sad romance stories and
- * novels"); in every other language the form's words, then the labels ("Poezii și versuri:
- * Trist"), because there an adjective would have to agree with its noun (S1-E18-02).
+ * novels"). An English genre name that already says the form stands without the form's words
+ * ("Sad ghost stories"; S1-E5-44). In every other language the form's words, then the labels ("Poezii și versuri:
+ * Trist") come first, because there an adjective would have to agree with its noun (S1-E18-02).
  *
  * @param labels - the page's labels
  * @param language - the page's language
@@ -161,7 +235,8 @@ export function savedSearchHeading(labels: SavedSearchLabels): string {
  */
 export function savedSearchName(labels: SavedSearchLabels, language: string): string {
   const formWords = listPageWordsIn(language).formWordsShort[labels.form];
-  const named = [labels.genreName, labels.moodName].filter(
+  const genre = genreBesideForm(labels);
+  const named = [genre, labels.moodName].filter(
     (label): label is string => label !== null && label !== '',
   );
   if (!language.startsWith('en')) {
@@ -169,10 +244,12 @@ export function savedSearchName(labels: SavedSearchLabels, language: string): st
     return named.length === 0 ? capitalised : withColon(capitalised, named.join(', '), language);
   }
   // English: "Sad" stays capitalised at the front; the genre after it reads in lower case.
-  const [firstLabel, ...otherLabels] = [labels.moodName, labels.genreName].filter(
+  const [firstLabel, ...otherLabels] = [labels.moodName, genre].filter(
     (label): label is string => label !== null && label !== '',
   );
   if (firstLabel === undefined) return formWords.charAt(0).toUpperCase() + formWords.slice(1);
   const rest = otherLabels.map((label) => label.toLowerCase());
-  return [firstLabel, ...rest, formWords].join(' ');
+  // S1-E5-44: "Ghost stories", never "Ghost stories stories and novels".
+  const genreSaysForm = Boolean(genre) && genreNamesItsForm(labels.genreSlug);
+  return [firstLabel, ...rest, ...(genreSaysForm ? [] : [formWords])].join(' ');
 }
