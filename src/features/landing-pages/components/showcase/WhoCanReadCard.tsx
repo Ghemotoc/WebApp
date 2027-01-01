@@ -1,16 +1,21 @@
 /**
- * WhoCanReadCard: the choice a writer makes when publishing, drawn as the editor shows it (Public,
- * Unlisted or Private, the first one picked), in the white card of a page's opening (S1-E20-22,
- * Where to post).
+ * WhoCanReadCard: the choice a writer makes when publishing (Public, Unlisted or Private), in the
+ * white card of a page's opening (S1-E20-22, Where to post). The choices work (S1-E20-26): press
+ * one and the line below says who could read the story then. Nothing is saved.
  *
- * It is a picture, not a control: one image for screen readers, named by the description staff
- * write (showcase_alt), so nobody tries to press a choice that does nothing. Its words come from
- * the hero's showcase fields: the title, one choice a line and what the picked one means.
- * Who shows it: LandingHero, inside SideCardHero. What it calls: wordsOf and planLines.
+ * Words: the title, one choice a line and the line for the first choice come from the hero's
+ * showcase fields, so staff can edit them. The lines for the other two are the ones the story's own
+ * setting shows (writing.json, visibility.hints), so the page and the setting say the same.
+ * The hero's description (showcase_alt) belonged to the card as a picture. The page no longer reads
+ * it, but the database still asks for it on every hero with a picture.
+ * Who shows it: LandingHero, inside SideCardHero. What it calls: ChoiceChips, wordsOf, planLines.
  */
-import { CheckIcon } from '@/components/icons/CheckIcon';
-import { cn } from '@/lib/utils';
+import { useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { ChoiceChips } from '@/components/ui/ChoiceChips';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
+import { storyVisibilities } from '@/schemas/story';
 
 import { wordsOf } from '../../lib/blocks';
 import { planLines } from '../../lib/planBlocks';
@@ -18,7 +23,7 @@ import { planLines } from '../../lib/planBlocks';
 /**
  * Renders the card.
  *
- * @returns the picture
+ * @returns the card with its three choices and the line that explains the chosen one
  */
 export function WhoCanReadCard({
   hero,
@@ -27,34 +32,39 @@ export function WhoCanReadCard({
   hero: LandingBlock;
   language: LandingLanguage;
 }) {
-  const choices = planLines(wordsOf(hero, language, 'showcase_lines'));
+  const { t } = useTranslation('writing');
+  const [chosen, setChosen] = useState<string>('public');
+  const titleId = useId();
+  const lineId = useId();
+  // Staff write the names in the setting's own order: Public, Unlisted, Private.
+  const names = planLines(wordsOf(hero, language, 'showcase_lines'));
+  const options = storyVisibilities.flatMap((value, place) => {
+    const label = names[place];
+    return label === undefined ? [] : [{ value, label }];
+  });
+  const line =
+    chosen === 'unlisted' || chosen === 'private'
+      ? t(`visibility.hints.${chosen}`)
+      : wordsOf(hero, language, 'showcase_text');
   return (
     <div
-      role="img"
-      aria-label={wordsOf(hero, language, 'showcase_alt')}
       data-showcase="who_can_read"
       className="flex min-w-0 flex-col gap-4 rounded-card bg-(--surface-box-inner) p-5 sm:p-8"
     >
-      <span className="font-heading type-subheading text-ink-heading">
+      <p id={titleId} className="m-0 font-heading type-subheading text-ink-heading">
         {wordsOf(hero, language, 'showcase_title')}
-      </span>
-      <span className="flex flex-wrap gap-2">
-        {choices.map((choice, place) => (
-          <span
-            key={choice}
-            className={cn(
-              'inline-flex min-h-9 items-center gap-1 rounded-field border px-3 type-meta font-semibold',
-              place === 0
-                ? 'border-transparent bg-(--chip-on) text-(--chip-on-text)'
-                : 'border-control-border text-ink-heading',
-            )}
-          >
-            {place === 0 && <CheckIcon />}
-            {choice}
-          </span>
-        ))}
-      </span>
-      <span className="type-body text-ink">{wordsOf(hero, language, 'showcase_text')}</span>
+      </p>
+      <ChoiceChips
+        labelledBy={titleId}
+        options={options}
+        value={chosen}
+        onChange={setChosen}
+        descriptionId={lineId}
+      />
+      {/* Read out after each choice, because the focus stays on the choice. */}
+      <p id={lineId} aria-live="polite" className="m-0 type-body text-ink">
+        {line}
+      </p>
     </div>
   );
 }

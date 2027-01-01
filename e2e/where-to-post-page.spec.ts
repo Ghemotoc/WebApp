@@ -8,13 +8,15 @@
  *   link to the page;
  * - the Write menu, the footer and the Writers' hub lead to it;
  * - on a phone the cards and the facts fold into rows, the first one open, and open by keyboard;
- * - the card with a writer's choice is one picture for a screen reader, with nothing to press;
+ * - the card with a writer's choice works by mouse and keyboard, and its line says who can read
+ *   the story then (S1-E20-26);
  * - the first HTML holds the title, the description and every text in the address's language;
  * - the page follows the look rules and passes axe at 390, 768 and 1440 px, light and night, ro
  *   and en, and nothing overlaps or leaves the screen at 320 px in German.
  * Test data: none of its own; the page comes from the migration, so the spec only reads.
  */
 import { THEME_STORAGE_KEY } from '../src/lib/theme';
+import writing from '../src/locales/en/writing.json' with { type: 'json' };
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { expectLookRules } from './support/lookCheck';
@@ -113,15 +115,20 @@ test.describe('the page on where to post', () => {
     await expect(plays).toBeVisible();
   });
 
-  test('the card with a writer’s choice is one picture, with nothing to press', async ({
+  test('the three choices work by mouse and by keyboard, and say who can read the story', async ({
     page,
   }) => {
     await page.goto(address);
-    const card = page.getByRole('img', {
-      name: 'The choice a writer makes when publishing: Public, Unlisted or Private. Public is picked.',
-    });
-    await expect(card).toBeVisible();
-    await expect(card.locator('button, a, input')).toHaveCount(0);
+    const choices = page.getByRole('radiogroup', { name: 'Who can read it' });
+    await expect(choices.getByRole('radio', { name: 'Public' })).toBeChecked();
+    await expect(page.getByText('Found in Read, search, tags and on the profile.')).toBeVisible();
+    // Step 1: a press changes the line below.
+    await choices.getByRole('radio', { name: 'Unlisted' }).click();
+    await expect(choices).toHaveAccessibleDescription(writing.visibility.hints.unlisted);
+    // Step 2: the arrow keys do the same, and the focus goes with the choice.
+    await page.keyboard.press('ArrowRight');
+    await expect(choices.getByRole('radio', { name: 'Private' })).toBeFocused();
+    await expect(choices).toHaveAccessibleDescription(writing.visibility.hints.private);
   });
 
   test('the first HTML holds every text in the language of its address', async ({ request }) => {

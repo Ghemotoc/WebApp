@@ -73,7 +73,8 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/SideCardHero.tsx`, `components/showcase/WhoCanReadCard.tsx`,
   `components/tools/IconCardsBlock.tsx`, `components/PhoneFold.tsx`, `hooks/useIsPhoneWidth.ts` and
   `lib/iconCardLines.ts`: the page on where to post, with a card beside the title and cards with an
-  icon that fold into rows on a phone (S1-E20-22).
+  icon that fold into rows on a phone (S1-E20-22). The card's three choices work, and the line
+  below says who can read the story then (S1-E20-26).
 - `lib/blockLanguages.ts`, `lib/editedLanguages.ts` and `components/staff/EditedLanguagePicker.tsx`:
   a block's words in any language, and the language staff see beside English with the count of its
   missing texts (S1-E18-21).

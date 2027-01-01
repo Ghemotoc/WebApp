@@ -4,10 +4,11 @@
  * on phones.
  * Calls: LandingPageView through renderWithProviders, as a visitor gets the page.
  */
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import writing from '@/locales/en/writing.json';
 import type { LandingContent } from '@/schemas/landingPages';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
@@ -20,7 +21,8 @@ function bothLanguages<Words>(words: Words) {
   return { en: words, ro: words };
 }
 
-const page: LandingContent = {
+/** The page's content, with the names of the three choices. */
+const pageWith = (choices: string): LandingContent => ({
   theme: 'plum',
   blocks: [
     {
@@ -33,7 +35,7 @@ const page: LandingContent = {
         title: 'Where to post',
         button_label: 'Start a story',
         showcase_title: 'Who can read it',
-        showcase_lines: 'Public\nUnlisted\nPrivate',
+        showcase_lines: choices,
         showcase_text: 'Found in search.',
         showcase_alt: 'Public is picked.',
       }),
@@ -71,14 +73,14 @@ const page: LandingContent = {
       }),
     },
   ],
-};
+});
 
 /** Shows the page in English. */
-function showPage() {
+function showPage(choices = 'Public\nUnlisted\nPrivate') {
   return renderWithProviders(
     <MemoryRouter>
       <LandingPageView
-        content={page}
+        content={pageWith(choices)}
         language="en"
         hasEnded={false}
         pageType="information"
@@ -102,11 +104,25 @@ function usePhone() {
 describe('the blocks of the page on where to post', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('shows the writer’s choice as one picture with the words staff wrote', async () => {
+  it('starts on Public, and says who could read the story for each choice', async () => {
     showPage();
-    const card = await screen.findByRole('img', { name: 'Public is picked.' });
-    expect(within(card).queryByRole('button')).toBeNull();
-    expect(card).toHaveTextContent('Who can read itPublicUnlistedPrivateFound in search.');
+    const choices = await screen.findByRole('radiogroup', { name: 'Who can read it' });
+    expect(within(choices).getByRole('radio', { name: 'Public' })).toBeChecked();
+    expect(choices).toHaveAccessibleDescription('Found in search.');
+    fireEvent.click(within(choices).getByRole('radio', { name: 'Unlisted' }));
+    expect(choices).toHaveAccessibleDescription(writing.visibility.hints.unlisted);
+    fireEvent.keyDown(document.activeElement ?? choices, { key: 'ArrowRight' });
+    expect(within(choices).getByRole('radio', { name: 'Private' })).toHaveFocus();
+    expect(choices).toHaveAccessibleDescription(writing.visibility.hints.private);
+    // The arrow goes round to the first choice, with the words staff wrote.
+    fireEvent.keyDown(document.activeElement ?? choices, { key: 'ArrowRight' });
+    expect(choices).toHaveAccessibleDescription('Found in search.');
+  });
+
+  it('leaves out a choice that has no name yet', async () => {
+    showPage('Public\nUnlisted');
+    const choices = await screen.findByRole('radiogroup', { name: 'Who can read it' });
+    expect(within(choices).getAllByRole('radio')).toHaveLength(2);
   });
 
   it('shows every card open on a wide screen, and keeps a hidden heading for screen readers', async () => {
