@@ -40,6 +40,9 @@ const reviewedHosts: Record<string, string> = {
   'schemas.openxmlformats.org': 'Word file XML namespaces (docx library); never loaded',
   'schemas.microsoft.com': 'Word file XML namespaces (docx library); never loaded',
   'purl.org': 'Dublin Core namespaces in a Word file’s properties (docx library); never loaded',
+  'purl.oclc.org': 'strict Word file XML namespaces (mammoth, S1-E3-31); never loaded',
+  'schemas.zwobble.org':
+    'the name of the style map inside a Word file (mammoth, S1-E3-31); never loaded',
   // The EPUB of a completed story (S1-E13-05, PRIVACY part f) names its XML namespaces; the
   // book is built in the browser and none of them is ever loaded.
   'www.idpf.org': 'EPUB package and page namespaces (src/lib/epub); never loaded',
