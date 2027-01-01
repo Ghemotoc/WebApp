@@ -18596,6 +18596,7 @@ export type Database = {
       end_live_class_invites: { Args: { target_space_id: string }; Returns: number };
       end_my_comment_pause: { Args: { story_slug: string }; Returns: Json };
       end_my_session: { Args: { target_session_id: string }; Returns: boolean };
+      end_offer_in_support_answer: { Args: { at_moment?: string }; Returns: number };
       ends_with_staff_suffix: { Args: { candidate: string }; Returns: boolean };
       english_spelling_pairs: {
         Args: Record<PropertyKey, never>;

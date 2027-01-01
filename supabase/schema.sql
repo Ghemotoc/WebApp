@@ -36640,6 +36640,42 @@ COMMENT ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") IS 'Lo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."end_offer_in_support_answer"("at_moment" timestamp with time zone DEFAULT "now"()) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed integer;
+begin
+  -- Step 1: the offer still runs.
+  if at_moment < timestamptz '2027-02-01 00:00:00+02' then
+    return 0;
+  end if;
+  -- Step 2: one sentence, only where the old words still stand. Translations of the old answer go,
+  -- as they do when staff change it (admin_save_canned_reply), so nobody sends the old words.
+  update public.support_canned_replies
+  set body_en = replace(body_en, 'Everyone else who joins by 31 January 2027', 'Everyone else who joined by 31 January 2027'),
+    body_ro = replace(body_ro, 'Oricine altcineva se alătură până la 31 ianuarie 2027',
+      'Oricine altcineva s-a alăturat până la 31 ianuarie 2027'),
+    other_languages = '{}'::jsonb
+  where deleted_at is null
+    and (strpos(body_en, 'Everyone else who joins by 31 January 2027') > 0
+      or strpos(body_ro, 'Oricine altcineva se alătură până la 31 ianuarie 2027') > 0);
+  get diagnostics changed = row_count;
+  -- Step 3: once is enough.
+  perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'end-offer-in-support-answer';
+  return changed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."end_offer_in_support_answer"("at_moment" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."end_offer_in_support_answer"("at_moment" timestamp with time zone) IS 'Internal: changes the sentence about joining by 31 January 2027 in the ready support answer once that day has passed, then removes its own job (S1-E20-18); pg_cron.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."end_sessions_after_disconnect"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -107718,6 +107754,10 @@ GRANT ALL ON FUNCTION "public"."end_my_comment_pause"("story_slug" "text") TO "a
 
 REVOKE ALL ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."end_offer_in_support_answer"("at_moment" timestamp with time zone) FROM PUBLIC;
 
 
 
