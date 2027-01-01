@@ -19,14 +19,18 @@ BOOKS = {
     "en-dec-round-the-sofa": ({16}, []),
     "en-dec-the-murder-of-delicia": ({8}, []),
     "en-dec-lombard-street-a-description-of-the-money-market": ({12}, []),
-    "en-dec-george-fox-an-autobiography": ({20, 22, 28}, []),
     "en-dec-the-interesting-narrative-of-the-life-of-olaudah-equiano-or": ({15}, []),
     "en-dec-female-scripture-biography": ({23}, []),
-    "en-dec-the-last-twelve-verses-of-the-gospel-according-to-s-mark": ({19}, []),
+    "en-dec-the-last-twelve-verses-of-the-gospel-according-to-s-mark": ({6, 19}, []),  # 6 the signature "J. W. B."
     "en-dec-curious-if-true": ({8}, []),
-    "en-dec-a-modern-mephistopheles-and-a-whisper-in-the-dark": ({12}, []),
-    "en-dec-o-t-a-danish-romance": ({46}, []),
+    "en-dec-a-modern-mephistopheles-and-a-whisper-in-the-dark": ({12, 13}, []),  # 13 the signature "JASPER."
+    "en-dec-o-t-a-danish-romance": ({46, 47}, []),  # 46 the letter's greeting, 47 its signature "WILHELM."
 }
+# a chapter holding only a divider line goes into the chapter after it, which has the same title (coordinator, 1 Jan 2027)
+JOIN_NEXT = {"en-dec-a-modern-mephistopheles-and-a-whisper-in-the-dark": 22}
+# a heading the source prints that ours lost: the chapter's title (a letter's greeting) goes back into its text, and the
+# source's heading becomes the title (PG 26134, lines 191 to 194)
+RETITLE = {"en-dec-the-last-twelve-verses-of-the-gospel-according-to-s-mark": (4, "DEAR SIR ROUNDELL,", "DEDICATION: TO SIR ROUNDELL PALMER, Q.C., M.P.")}
 
 
 def main():
@@ -40,8 +44,17 @@ def main():
             b = ch[n - 1]["body"]
             assert b.rstrip().endswith(end), (i, n)
             ch[n - 1]["body"] = b.rstrip() + "\n\n" + line
+        added = 0
+        if i in JOIN_NEXT:  # numbered as in the live text, before the folds, which all come before it
+            k = JOIN_NEXT[i]; assert all(x < k for x in ks) and ch[k - 1]["title"] == ch[k]["title"] and len(ch[k - 1]["body"].split()) == 1
+            ch[k] = dict(ch[k], body=ch[k - 1]["body"].strip() + "\n\n" + ch[k]["body"].lstrip()); del ch[k - 1]
+            added -= len(all_words([{"title": o["chapters"][k - 1]["title"], "body": ""}]))
         new = fold(ch, ks)
-        assert len(all_words(new)) == len(all_words(o["chapters"])) + sum(len(x.split()) for _, _, x in lost), i  # titles count in both
+        if i in RETITLE:
+            k, was, head = RETITLE[i]; assert all(x > k for x in ks) and new[k - 1]["title"] == was
+            new[k - 1] = dict(new[k - 1], title=head, body=was + "\n\n" + new[k - 1]["body"].lstrip())
+            added += len(all_words([{"title": head, "body": ""}]))
+        assert len(all_words(new)) == len(all_words(o["chapters"])) + sum(len(x.split()) for _, _, x in lost) + added, i  # titles count in both
         rows.append(whole(o, new)); before.append(dict(o["row"], chapters=o["chapters"]))
         print(json.dumps({"id": i, "chapters_before": len(o["chapters"]), "chapters_after": len(new), "folded": sorted(ks),
                           "lines_back": len(lost), "moves_from": rows[-1]["moves_from"]}))

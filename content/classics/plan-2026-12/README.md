@@ -54,6 +54,15 @@ it to the packs (keeping the old label as was_title / was_author) and the tags l
 twice; run it again after any pack is rebuilt (decrepair). works-labelfix runs before dupdelete
 and TAGS2.
 
+## decbatchrepairsb: part two of decbatchrepairs
+
+- `works-decbatchrepairsb` is the second half of decbatchrepairs, with the same kinds of repair: text and title
+  repairs built from the live state after decbatchrepairs loaded (1 Jan 2027). Whole rows: Mithridate's cast
+  lines, Dom Casmurro chapter CXXII, Postuma's missing poems, letter headings put back into the text of 11 free
+  books, Farm Legends cut by its poem titles. Patch rows: numbered lines in 21 books. Title rows: part names in
+  8 books and 4 title rows held back from decbatchrepairs. Its builders are build_batchplays, build_batchgapchapters,
+  build_batchletterheads, build_batchpoemcuts, build_batchpartnames and build_decbatchtitles.
+
 ## Packs that must not load
 
 - `works-decrecutlettersc`: built from rows without the loaded patches, so it would undo them. Its books are in
