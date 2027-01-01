@@ -190,9 +190,7 @@ export function TenNames({ page, children }: TenNamesProps) {
         id="names-ten"
         aria-live="polite"
         className={
-          words.isShown
-            ? 'm-0 mb-5 type-h2 text-balance text-on-card wrap-anywhere sm:type-title'
-            : 'sr-only'
+          words.isShown ? 'm-0 mb-5 type-h2 text-on-card wrap-anywhere sm:type-title' : 'sr-only'
         }
       >
         {words.heading}

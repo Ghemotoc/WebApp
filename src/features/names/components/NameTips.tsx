@@ -36,10 +36,7 @@ export function NameTips({ hasMeanings }: { hasMeanings: boolean }) {
   return (
     <>
       <section aria-labelledby="names-tips">
-        <h2
-          id="names-tips"
-          className="m-0 mb-4 type-h2 text-balance text-ink-heading sm:type-title sm:mb-6"
-        >
+        <h2 id="names-tips" className="m-0 mb-4 type-h2 text-ink-heading sm:type-title sm:mb-6">
           {t('tips.title')}
         </h2>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:gap-4 lg:grid-cols-3">
@@ -60,7 +57,7 @@ export function NameTips({ hasMeanings }: { hasMeanings: boolean }) {
         aria-labelledby="names-atlas"
         className="grid grid-cols-[minmax(0,1fr)] items-center gap-3 rounded-card bg-surface px-4 py-5 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:px-16"
       >
-        <h2 id="names-atlas" className="m-0 type-h2 text-balance text-ink-heading sm:type-title">
+        <h2 id="names-atlas" className="m-0 type-h2 text-ink-heading sm:type-title">
           {t('tips.atlas.title')}
         </h2>
         <div className="flex flex-col items-start gap-3">

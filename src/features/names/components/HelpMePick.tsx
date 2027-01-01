@@ -77,7 +77,7 @@ function Question(props: {
   return (
     <div className="flex min-w-0 flex-col">
       <p className="m-0 mb-2 type-meta text-on-card">{t('helper.step', { n: props.step, m: 2 })}</p>
-      <h3 ref={headingRef} tabIndex={-1} className="m-0 type-heading text-balance text-on-card">
+      <h3 ref={headingRef} tabIndex={-1} className="m-0 type-heading text-on-card">
         {props.question}
       </h3>
       {props.children}
@@ -236,7 +236,7 @@ export function HelpMePick({ languages }: { languages: ListedLanguage[] }) {
       aria-labelledby="names-help"
       className="grid grid-cols-[minmax(0,1fr)] gap-3 rounded-card bg-card-yellow px-4 py-6 sm:gap-8 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16 lg:px-16 lg:py-12"
     >
-      <h2 id="names-help" className="m-0 type-h2 text-balance text-on-card sm:type-title">
+      <h2 id="names-help" className="m-0 type-h2 text-on-card sm:type-title">
         {t('helper.title')}
       </h2>
       {step === 'language' && (

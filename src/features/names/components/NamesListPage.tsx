@@ -38,7 +38,7 @@ function ListHeader({ list }: { list: NamesList }) {
   return (
     <header className="rounded-card bg-card-green px-4 py-6 sm:p-10">
       <title>{head.title}</title>
-      <h1 className="m-0 type-title text-balance text-on-card wrap-break-word sm:type-display">
+      <h1 className="m-0 type-title text-on-card wrap-break-word sm:type-display">
         {head.heading}
       </h1>
       {list.has_meanings && (

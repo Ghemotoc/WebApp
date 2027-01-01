@@ -59,7 +59,7 @@ function NamesHero({ page }: { page: NamesPageData }) {
     <header className="grid grid-cols-[minmax(0,1fr)] gap-5 rounded-card bg-card-pink px-4 py-6 sm:gap-8 sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-16">
       <title>{head.title}</title>
       <div className="flex min-w-0 flex-col gap-4 self-center">
-        <h1 className="m-0 type-title text-balance text-on-card wrap-break-word sm:type-display-2">
+        <h1 className="m-0 type-title text-on-card wrap-break-word sm:type-display-2">
           {head.heading}
         </h1>
         <p className="m-0 type-lead text-on-card">{head.description}</p>
