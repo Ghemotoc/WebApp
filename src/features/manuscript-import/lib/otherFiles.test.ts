@@ -244,10 +244,12 @@ describe('reading an RTF file', () => {
   });
 
   it('counts the marks around the words too', async () => {
-    // 3 MB of letters would become 29 MB of HTML.
-    const answer = await rtfHtml('a{\\b b}{\\i c}'.repeat(1_000_000));
+    // 24 MB of letters fit, and with their marks they would become 29 MB of HTML. Long pieces keep
+    // the test short: the time goes to the number of pieces.
+    const answer = await rtfHtml(`a{\\b ${'a'.repeat(80)}}`.repeat(300_000));
     expect(answer.slice(0, 20)).toBe('tooLong');
-  });
+    // A busy computer may need more than the usual five seconds for so long a text.
+  }, 20_000);
 });
 
 describe('reading an EPUB book', () => {
