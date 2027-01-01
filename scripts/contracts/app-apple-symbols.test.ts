@@ -24,6 +24,9 @@ const sameEverywhere = [
   'moodScary',
 ];
 
+/** Only the website draws these today. An app page that needs one gives it Apple's name first. */
+const onlyOnTheWebsite = ['sceneBreak', 'tree', 'treeStructure'];
+
 /** Filled and bold drawings are for Android's bar and menus; Apple draws its own. */
 const isForAndroidBars = (name: string) => /(Filled|Bold)$/.test(name);
 
@@ -37,7 +40,20 @@ describe("Apple's symbols in the iPhone and iPad apps", () => {
 
   it('every shared icon has a symbol, except the ones that look the same everywhere', () => {
     const missing = icons.filter((name) => !isForAndroidBars(name) && !symbols.includes(name));
-    expect(missing.sort()).toEqual([...sameEverywhere].sort());
+    expect(missing.sort()).toEqual([...sameEverywhere, ...onlyOnTheWebsite].sort());
+  });
+
+  it('no app page draws an icon that only the website has', () => {
+    const pages = readdirSync(sharedUi, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.kt') && !file.endsWith('GhemotocIcons.kt'))
+      .map((file) => readFileSync(join(sharedUi, file), 'utf8'))
+      .join('\n');
+    // In Kotlin the same name starts with a capital: "tree" is GhemotocIcons.Tree.
+    const kotlinName = (name: string) => `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+    const drawn = onlyOnTheWebsite.filter((name) =>
+      new RegExp(`GhemotocIcons\\.${kotlinName(name)}\\b`).test(pages),
+    );
+    expect(drawn).toEqual([]);
   });
 
   it('no symbol belongs to an icon that is gone', () => {

@@ -14,6 +14,7 @@ package tech.ghemotoc.ui.platform
  * the ghost of "scary" are left out on purpose: they look the same on every phone.
  */
 private val symbols: Map<String, String> = mapOf(
+    "arrowDown" to "arrow.down",
     "arrowLeft" to "arrow.left",
     "arrowRight" to "arrow.right",
     "award" to "medal",
@@ -29,6 +30,7 @@ private val symbols: Map<String, String> = mapOf(
     "chart" to "chart.bar",
     "check" to "checkmark",
     "chevronDown" to "chevron.down",
+    "chevronLeft" to "chevron.left",
     "chevronRight" to "chevron.right",
     "clipboard" to "list.clipboard",
     "clock" to "clock",
@@ -83,12 +85,14 @@ private val symbols: Map<String, String> = mapOf(
     "openBook" to "book",
     "outdentLine" to "decrease.indent",
     "palette" to "paintpalette",
+    "pause" to "pause.fill",
     "pen" to "pencil",
     "people" to "person.2",
     "person" to "person",
     "personPlus" to "person.badge.plus",
     "picture" to "photo",
     "pin" to "mappin.and.ellipse",
+    "play" to "play.fill",
     "plays" to "theatermasks",
     "plus" to "plus",
     "poetry" to "text.quote",
