@@ -186,3 +186,11 @@ sha256 7182dd9083569c5b7da8eeb974d758a83deebdbe8dbaf9bdfc45fe84ae22e5ad. Where a
 - Xenophon's Sportsman (1180) and Symposium (1181), tr. Dakyns: 332 and 189 notes.
 - Livy, books 1 to 8 (19725): 155 notes; "LITERALLY TRANSLATED, WITH NOTES AND ILLUSTRATIONS, BY D. SPILLAN". The
   notes whose Greek the file gives as question marks are left out (10 marks).
+
+## decbatchtitles (built 1 Jan 2027, not loaded)
+
+Chapter titles that end in a contents-page number: the chapter began at the last line of a contents list.
+Titles only (chapter_title_by_address), built by scripts/classics/dec-load/build_decbatchtitlespage.py;
+4 books, 6 titles, 4 calls in 1 part; sha256 7ef56cee07704c1997c910f7c52934841588bf2e441805de20b04f66a36d0339. Each new title is the heading the book's file prints where
+the chapter starts: The Sand-hills of Jutland (2), A Bible Hand (1), The Bible Story (2), Spinning-Wheel
+Stories (1). Books hidden anywhere and chapters whose file prints no heading there are left out.
