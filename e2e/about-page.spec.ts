@@ -15,6 +15,7 @@
  * - every word on the three value photos is white, the photo credits too (axe can't measure words
  *   on a picture);
  * - "Questions or ideas?" has its button at the right edge from 600 px and under the words below;
+ * - a number at 0 has no card, and the other cards fill their rows (S1-E5-47);
  * - the live numbers close the page, fit at every width with long country names, by day and at
  *   night, pass axe, and are left out when they can't be read (S1-E5-15).
  * The page passing axe at every width is in footer-pages.spec.ts.
@@ -311,6 +312,50 @@ test.describe('the About us numbers', () => {
         expect(tooWide).toEqual([]);
       });
     }
+  }
+
+  /** Numbers of which some are 0, with the cards that stay. */
+  const partlyEmpty = [
+    { zeros: { countries: [], member_works: 0 }, cardCount: 4 },
+    {
+      zeros: { countries: [], member_works: 0, languages: 0, classic_authors: 0 },
+      cardCount: 2,
+    },
+    {
+      zeros: { members: 0, countries: [], member_works: 0, languages: 0, classic_authors: 0 },
+      cardCount: 1,
+    },
+  ];
+  const casesByWidth = [320, 768, 1440].flatMap((width) =>
+    partlyEmpty.map((numbers) => ({ width, ...numbers })),
+  );
+  for (const { width, zeros, cardCount } of casesByWidth) {
+    test(`a 0 has no card and ${cardCount} cards leave no hole at ${width} px (S1-E5-47)`, async ({
+      page,
+    }) => {
+      await page.route('**/rest/v1/rpc/about_page_numbers*', (route) =>
+        route.fulfill({ json: { ...liveNumbers, ...zeros } }),
+      );
+      await page.setViewportSize({ width, height: 900 });
+      await openAbout(page);
+      const cards = numbersOf(page).locator('ul > li');
+      await expect(cards).toHaveCount(cardCount);
+      await expect(numbersOf(page).getByText('works by members')).toHaveCount(0);
+      // The last card of every row ends at the right edge of the list.
+      const rights = await cards.evaluateAll((items) => {
+        const rows = new Map<number, number>();
+        for (const item of items) {
+          const place = item.getBoundingClientRect();
+          rows.set(
+            Math.round(place.top),
+            Math.max(rows.get(Math.round(place.top)) ?? 0, place.right),
+          );
+        }
+        const edge = items[0]?.parentElement?.getBoundingClientRect().right ?? 0;
+        return [...rows.values()].map((right) => Math.round(edge - right));
+      });
+      expect(rights.every((room) => room === 0)).toBe(true);
+    });
   }
 
   test('they are left out when they can’t be read', async ({ page }) => {

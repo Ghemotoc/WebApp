@@ -1,7 +1,7 @@
 /** Tests for classicCredit (bundle CLASSIC-CREDIT): the licence from a source link. */
 import { describe, expect, it } from 'vitest';
 
-import { classicSourceLicence, classicSourceShortName } from './classicCredit';
+import { classicSourceLicence, creditNamesPublicDomain } from './classicCredit';
 
 describe('classicSourceLicence', () => {
   it('a Wikisource text, in any language, is CC BY-SA 4.0', () => {
@@ -32,19 +32,15 @@ describe('classicSourceLicence', () => {
   });
 });
 
-describe('classicSourceShortName', () => {
-  it('names each source we load classics from by its short name', () => {
-    expect(classicSourceShortName('https://ro.wikisource.org/wiki/Amintiri')).toBe('wikisource');
-    expect(classicSourceShortName('https://standardebooks.org/ebooks/plato')).toBe(
-      'standard-ebooks',
-    );
-    expect(classicSourceShortName('http://gutenberg.net.au/ebooks01/0100021h.html')).toBe(
-      'gutenberg',
-    );
+describe('creditNamesPublicDomain', () => {
+  it('is true where the credit line already says the text is in the public domain', () => {
+    expect(creditNamesPublicDomain('https://standardebooks.org/ebooks/plato')).toBe(true);
+    expect(creditNamesPublicDomain('http://gutenberg.net.au/ebooks01/0100021h.html')).toBe(true);
   });
 
-  it('a source not on the list or no link has no short name', () => {
-    expect(classicSourceShortName('https://example.org/book')).toBeNull();
-    expect(classicSourceShortName(null)).toBeNull();
+  it('is false where the line says something else or nothing', () => {
+    expect(creditNamesPublicDomain('https://ro.wikisource.org/wiki/Amintiri')).toBe(false);
+    expect(creditNamesPublicDomain('https://example.org/book')).toBe(false);
+    expect(creditNamesPublicDomain(null)).toBe(false);
   });
 });

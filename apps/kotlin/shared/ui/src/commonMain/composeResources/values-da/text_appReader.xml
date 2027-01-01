@@ -20,4 +20,7 @@
     <string name="appReader__moreForComment">Mere for kommentaren fra %1$s</string>
     <string name="appReader__note">Kommentar</string>
     <string name="appReader__selectedText">Markeret tekst</string>
+    <!-- %1 = words -->
+    <string name="appReader__quote__words">»%1$s«</string>
+    <string name="appReader__quote__photos">Et citatkort gemmes i Fotos, når du vælger Arkiver billede.</string>
 </resources>

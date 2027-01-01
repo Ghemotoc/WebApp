@@ -9,11 +9,22 @@
  * An English link stays plain: without a language the preview takes the story's own, so somebody who
  * uses the site in English still shares a Romanian story with a Romanian preview.
  * Who calls it: every share and copy-link button; server/preview-language.ts reads the parameter
- * back. What it calls: nothing.
+ * back. PAGE_LANGUAGE_PARAMETER is written by server/missing-page.ts and read by
+ * src/lib/language-preference.ts, server/start-data.ts and server/start-files.browser.js. What it calls: nothing.
  */
 
 /** The name of the address parameter. */
 export const LINK_LANGUAGE_PARAMETER = 'lang';
+
+/**
+ * The name of the parameter that says which language the page itself opens in (S1-E18-44).
+ *
+ * "/ro/class" names a language, but the page lives only at "/class". The server forwards it there
+ * with "?lang=ro" for the preview and "&open-in=ro" for the page, because a link that names a
+ * language shows what it promises (S1-E18-25). A share button never adds this one: what a person
+ * shares opens in the reader's own language (S1-E18-35).
+ */
+export const PAGE_LANGUAGE_PARAMETER = 'open-in';
 
 /**
  * Adds the sharer's language to a link.

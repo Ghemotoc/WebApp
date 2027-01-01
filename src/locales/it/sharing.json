@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Una citazione illustrata per capitolo",
-    "body": "Una sola citazione illustrata per capitolo, così nessuno condivide un capitolo un pezzo alla volta. Il link funziona ancora.",
+    "body": "Così nessuno può condividere un capitolo un pezzo alla volta. Il link funziona ancora.",
     "close": "Chiudi",
     "copyLink": "Copia invece il link",
     "copied": "Link copiato."

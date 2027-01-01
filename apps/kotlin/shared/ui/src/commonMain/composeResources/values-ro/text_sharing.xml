@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Nu am putut face cardul. Încearcă din nou.</string>
     <string name="sharing__quote__close">Închide</string>
     <string name="sharing__limit__title">Un singur card cu citat pe capitol</string>
-    <string name="sharing__limit__body">Un card cu citat pe capitol, ca nimeni să nu distribuie un capitol bucată cu bucată. Linkul merge în continuare.</string>
+    <string name="sharing__limit__body">Așa nu poate nimeni să distribuie un capitol bucată cu bucată. Linkul merge în continuare.</string>
     <string name="sharing__limit__close">Închide</string>
     <string name="sharing__limit__copyLink">Copiază linkul în schimb</string>
     <string name="sharing__limit__copied">Linkul a fost copiat.</string>

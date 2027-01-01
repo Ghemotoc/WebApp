@@ -23,6 +23,7 @@ import tech.ghemotoc.core.database.JoinClassSpaceRpc
 import tech.ghemotoc.core.database.LeaveClassCompetitionRpc
 import tech.ghemotoc.core.database.SetStoryClassRpc
 import tech.ghemotoc.core.database.SetTeacherPointsRpc
+import tech.ghemotoc.core.database.StoryClassShareRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.call
@@ -108,6 +109,14 @@ class ClassRepository(private val calls: DatabaseCalls) {
         ClassSpaceStoriesRpc.Args(slug),
         ClassSpaceStoriesRpc.Args.serializer(),
         ListSerializer(StoryCardAnswer.serializer()),
+    )
+
+    /** Which class the member's own story is shared with, and the classes it can go to. */
+    suspend fun storyShare(storySlug: String): DataResult<StoryClassShare> = calls.call(
+        StoryClassShareRpc.NAME,
+        StoryClassShareRpc.Args(storySlug),
+        StoryClassShareRpc.Args.serializer(),
+        StoryClassShare.serializer(),
     )
 
     /** Shares the member's own story with a class, or makes it public with no [classSlug]. */

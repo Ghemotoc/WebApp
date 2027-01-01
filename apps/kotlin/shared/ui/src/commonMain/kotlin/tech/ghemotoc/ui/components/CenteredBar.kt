@@ -50,6 +50,8 @@ internal fun CenteredBar(
     end: @Composable RowScope.() -> Unit = {},
     title: @Composable () -> Unit,
 ) {
+    // Where a side has no button, a long title still ends at the page's own margin.
+    val margin = GhemotocSpace.pageMargin - GhemotocSpace.tiny
     Layout(
         contents = listOf(
             { Row(verticalAlignment = Alignment.CenterVertically, content = start) },
@@ -62,7 +64,9 @@ internal fun CenteredBar(
         val loose = Constraints(maxWidth = room.maxWidth, maxHeight = room.maxHeight)
         val before = startParts.single().measure(loose)
         val after = endParts.single().measure(loose)
-        val left = (room.maxWidth - before.width - after.width).coerceAtLeast(0)
+        val startTaken = maxOf(before.width, margin.roundToPx())
+        val endTaken = maxOf(after.width, margin.roundToPx())
+        val left = (room.maxWidth - startTaken - endTaken).coerceAtLeast(0)
         val words = titleParts.firstOrNull()?.measure(loose.copy(maxWidth = left))
         // Step 2: the bar is as tall as its tallest part, so large text is never cut at the foot.
         val height = maxOf(before.height, after.height, words?.height ?: 0, room.minHeight)
@@ -70,7 +74,7 @@ internal fun CenteredBar(
             before.placeRelative(0, (height - before.height) / 2)
             after.placeRelative(room.maxWidth - after.width, (height - after.height) / 2)
             if (words != null) {
-                val x = centeredTitleStart(room.maxWidth, before.width, after.width, words.width)
+                val x = centeredTitleStart(room.maxWidth, startTaken, endTaken, words.width)
                 words.placeRelative(x, (height - words.height) / 2)
             }
         }

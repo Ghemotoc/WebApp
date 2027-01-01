@@ -3,4 +3,6 @@
 <resources>
     <string name="appGuides__tryIt">Încearcă</string>
     <string name="appGuides__hubOnWebsite">Spațiul scriitorilor e pe site.</string>
+    <string name="appGuides__showSample">Vezi cum am făcut eu</string>
+    <string name="appGuides__slip">Scăpare</string>
 </resources>

@@ -1,5 +1,6 @@
 /*
- * Together: what is new, the forums and the member's spaces (S1-E16-24; boards F01 and F01b).
+ * Together: the followed threads, the forums and the member's spaces (S1-E16-24 and S1-E16-39; boards
+ * F01 and F01b).
  * Who calls it: RouteScreen, for the route Together, which Home's row opens.
  * What it calls next: a thread at its first new post, a forum, a space, and the searches.
  */
@@ -10,13 +11,18 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.HeadingWithLink
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.ListRow
@@ -24,6 +30,7 @@ import tech.ghemotoc.ui.components.LocalHasLineUnder
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PullToRefresh
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
@@ -36,16 +43,15 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__findSpace
+import tech.ghemotoc.ui.resources.appForums__followedThreads
 import tech.ghemotoc.ui.resources.common__nav__menu__forums
 import tech.ghemotoc.ui.resources.common__nav__together
-import tech.ghemotoc.ui.resources.forums__newForYou__count
-import tech.ghemotoc.ui.resources.forums__newForYou__heading
+import tech.ghemotoc.ui.resources.forums__list__replies
 import tech.ghemotoc.ui.resources.forums__search__title
-import tech.ghemotoc.ui.resources.messages__list__new
+import tech.ghemotoc.ui.resources.recipes__contents__showMore
 import tech.ghemotoc.ui.resources.spaces__joinClassLink
 import tech.ghemotoc.ui.resources.spaces__title
 import tech.ghemotoc.ui.state.RepeatWhileInView
-import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
@@ -53,6 +59,9 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** How often the page is asked for while it is in view. */
 private const val TOGETHER_REFRESH_MILLIS = 60_000L
+
+/** How many followed threads stand on the page before "Show more". */
+private const val FOLLOWED_AT_FIRST = 5
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable
@@ -79,35 +88,68 @@ fun TogetherScreen(modifier: Modifier = Modifier) {
 private fun SearchForumsButton(onClick: () -> Unit) =
     IconButton(GhemotocIcons.Search, stringResource(Res.string.forums__search__title), onClick)
 
-/** What is new, then the forums, then the spaces. */
+/** The followed threads, then the forums, then the spaces. */
 @Composable
-private fun TogetherList(content: TogetherContent, navigator: AppNavigator) = PageList {
-    if (content.newForYou.isNotEmpty()) {
-        section(key = "new-heading") { SectionTitle(stringResource(Res.string.forums__newForYou__heading)) }
-        pageRows(content.newForYou, key = { "new-${it.number}" }) { thread ->
-            NewThreadRow(thread) { navigator.open(AppRoute.Thread(thread.number)) }
+private fun TogetherList(content: TogetherContent, navigator: AppNavigator) {
+    var isUnfolded by rememberSaveable { mutableStateOf(false) }
+    PageList {
+        followedThreads(content.followed, isUnfolded, onUnfold = { isUnfolded = true }, navigator)
+        forumsAndSpaces(content, navigator)
+    }
+}
+
+/** The threads with the latest posts; the rest come with "Show 12 more", so the forums stay near. */
+private fun LazyListScope.followedThreads(
+    followed: List<FollowedThreadAnswer>,
+    isUnfolded: Boolean,
+    onUnfold: () -> Unit,
+    navigator: AppNavigator,
+) {
+    if (followed.isEmpty()) return
+    val shown = if (isUnfolded) followed else followed.take(FOLLOWED_AT_FIRST)
+    val hidden = followed.size - shown.size
+    section(key = "followed-heading") { SectionTitle(stringResource(Res.string.appForums__followedThreads)) }
+    pageRows(shown, key = { "followed-${it.number}" }) { thread ->
+        FollowedThreadRow(thread) { navigator.open(AppRoute.Thread(thread.number)) }
+    }
+    if (hidden > 0) item(key = "followed-more") {
+        PageSection(top = GhemotocSpace.none) {
+            LinkButton(pluralStringResource(Res.plurals.recipes__contents__showMore, hidden, hidden), onUnfold)
         }
     }
+}
+
+/** Every forum, then the member's spaces and the ways into another one. */
+private fun LazyListScope.forumsAndSpaces(content: TogetherContent, navigator: AppNavigator) {
     section(key = "forums-heading") { SectionTitle(stringResource(Res.string.common__nav__menu__forums)) }
     pageRows(content.forums, key = { "forum-${it.slug}" }) { forum ->
         ForumLine(forum) { navigator.open(AppRoute.Forum(forum.slug)) }
     }
-    section(key = "spaces-heading") { SectionTitle(stringResource(Res.string.spaces__title)) }
+    val hasSpaces = content.joined.isNotEmpty()
+    section(key = "spaces-heading") { SpacesHeading(hasSpaces) { navigator.open(AppRoute.Spaces) } }
     pageRows(content.joined, key = { "space-${it.slug}" }) { space ->
         // The rows after the spaces belong to the same list, so the last space has its line too.
         CompositionLocalProvider(LocalHasLineUnder provides true) {
-            SettingRow(space.name, { navigator.open(AppRoute.Space(space.slug)) })
+            val count = content.newCounts[space.forumSlug] ?: 0
+            SettingRow(space.name, { navigator.open(AppRoute.Space(space.slug)) }, value = newCountWords(count))
         }
     }
-    item(key = "spaces-ways") { SpaceWays(navigator) }
+    item(key = "spaces-ways") { SpaceWays(hasSpaces, navigator) }
 }
 
-/** Find a space, and Join a class with a teacher's code. */
+/** "Spaces", with "Find a space" at its end once the member is in one (board F01). */
 @Composable
-private fun SpaceWays(navigator: AppNavigator) {
+private fun SpacesHeading(hasSpaces: Boolean, onFind: () -> Unit) {
+    val title = stringResource(Res.string.spaces__title)
+    if (hasSpaces) HeadingWithLink(title, stringResource(Res.string.appForums__findSpace), onOpen = onFind) else SectionTitle(title)
+}
+
+/** Join a class with a teacher's code; and Find a space while the heading doesn't have it (board F01b). */
+@Composable
+private fun SpaceWays(hasSpaces: Boolean, navigator: AppNavigator) {
     PageSection(top = GhemotocSpace.none) {
         Column {
-            SettingRow(stringResource(Res.string.appForums__findSpace), { navigator.open(AppRoute.Spaces) })
+            if (!hasSpaces) SettingRow(stringResource(Res.string.appForums__findSpace), { navigator.open(AppRoute.Spaces) })
             LastRow { SettingRow(stringResource(Res.string.spaces__joinClassLink), { navigator.open(AppRoute.JoinClass()) }) }
         }
     }
@@ -117,16 +159,17 @@ private fun SpaceWays(navigator: AppNavigator) {
 private fun LazyListScope.section(key: String, content: @Composable () -> Unit) =
     item(key = key) { PageSection(top = GhemotocSpace.section) { content() } }
 
-/** A thread with new posts; it opens at the first of them. */
+/** A followed thread, with "New" and how many replies came; it opens at the first of them. */
 @Composable
-private fun NewThreadRow(thread: NewThreadAnswer, onOpen: () -> Unit) {
-    val count = pluralStringResource(Res.plurals.forums__newForYou__count, thread.newCount, thread.newCount)
-    ListRow(thread.title, metaLine(thread.forumName, count), titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt))
+private fun FollowedThreadRow(thread: FollowedThreadAnswer, onOpen: () -> Unit) {
+    val count = thread.newCount
+    val isNew = count > 0
+    val replies = if (isNew) pluralStringResource(Res.plurals.forums__list__replies, count, count) else null
+    RowTo(AppRoute.Thread(thread.number)) {
+        ListRow(thread.title, replies, titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt), isNew = isNew)
+    }
 }
 
-/** One forum, with "New" at its end while it has threads the member hasn't read. */
+/** One forum, with "3 new" at its end while it has threads the member hasn't read. */
 @Composable
-internal fun ForumLine(forum: ForumRow, onOpen: () -> Unit) {
-    val new = if (forum.hasNew) stringResource(Res.string.messages__list__new) else null
-    SettingRow(forum.name, onOpen, value = new)
-}
+internal fun ForumLine(forum: ForumRow, onOpen: () -> Unit) = SettingRow(forum.name, onOpen, value = newCountWords(forum.newCount))

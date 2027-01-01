@@ -48,6 +48,7 @@ class HomeActions(
     val tips: HomeTipActions,
     val tryAgain: () -> Unit,
     val openStep: (AppRoute) -> Unit = {},
+    val termsAccepted: () -> Unit = {},
 )
 
 /** The app's language for a page drawn in [pageLanguage]; English for a language the app doesn't have (S1-E18-15). */
@@ -95,11 +96,12 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             openGenres = { navigator.open(AppRoute.Browse) },
             // Writing is on the website until the app has its own pages.
             openStorySettings = { browser.openUri("${GhemotocBrand.siteUrl}/write") },
-            openStats = { browser.openUri("${GhemotocBrand.siteUrl}/write/stats") },
+            openStats = { navigator.open(AppRoute.StoryStats()) },
             hide = model::hideTips,
         ),
         tryAgain = loader::tryAgain,
         openStep = navigator::open,
+        termsAccepted = model::termsAccepted,
     )
     HomePage(state, isRefreshing, inboxCount, onRefresh = loader::refresh, actions, modifier)
 }

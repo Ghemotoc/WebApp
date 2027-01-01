@@ -5,7 +5,9 @@
  *
  * Who shows it: ChapterReaderPage, when get_chapter() answered nothing.
  * What it shows: NoPreviewNotice for a signed-out visitor on a 16+ or 18+ story
- * (useStoryPreview → get_link_preview()); UnavailableHereNotice (board B11) when the story is
+ * (useStoryPreview → get_link_preview()); "Couldn't load, try again" when the reader's country isn't
+ * known and the story needs it (useCountryMissing → story_needs_country(), S1-E5-51);
+ * UnavailableHereNotice (board B11) when the story is
  * hidden in the reader's country (useUnavailableHere → story_unavailable_here()); otherwise
  * "This chapter isn't available", with the way home.
  */
@@ -14,7 +16,9 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { Notice } from '@/components/ui/Notice';
 import { UnavailableHereNotice } from '@/features/country-block/components/UnavailableHereNotice';
+import { useCountryMissing } from '@/features/country-block/hooks/useCountryMissing';
 import { useUnavailableHere } from '@/features/country-block/hooks/useUnavailableHere';
 
 import { useStoryPreview } from '../hooks/useStoryPreview';
@@ -63,7 +67,10 @@ export function ChapterMissing({
   const { hidden, isSettled } = useStoryPreview(storySlug, chapterCode, true);
   // COUNTRY-1: a story hidden in the reader's country gets board B11's page instead.
   const country = useUnavailableHere(storySlug, true);
-  if (!isSettled || !country.isSettled) return null;
+  // S1-E5-51: no country came, so nobody can say whether the chapter is open here.
+  const countryMissing = useCountryMissing(storySlug);
+  if (!isSettled || !country.isSettled || !countryMissing.isSettled) return null;
+  if (countryMissing.isMissing) return <Notice tone="error">{t('reader.loadFailed')}</Notice>;
   if (country.isHere) {
     return <UnavailableHereNotice />;
   }

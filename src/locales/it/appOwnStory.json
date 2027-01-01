@@ -1,0 +1,20 @@
+{
+  "newPoems": "Nuova raccolta di poesie",
+  "plays": "Scene e un elenco dei personaggi",
+  "canvaLine": "Le copertine di Canva si fanno sul sito.",
+  "hintPublic": "Chiunque può trovarla.",
+  "hintUnlisted": "Può leggerla solo chi ha il link.",
+  "hintPrivate": "Puoi leggerla solo tu.",
+  "readOn": "Si legge",
+  "hiddenIn": "Nascosta in",
+  "noCountries": "Nessun paese",
+  "noCountryMatch": "Nessun paese corrisponde a “{{text}}”.",
+  "otherPicture": "Scegli un’altra immagine",
+  "privatePoems": "Privata finché non esce la prima poesia.",
+  "savedTitle": "Storia salvata",
+  "savedBody": "Un’impostazione non è stata salvata. Controllala nelle impostazioni della storia.",
+  "chapterRating": "Classificazione: {{chapter}}",
+  "noLabels": "Nessuna",
+  "ai": "IA",
+  "canva": "Canva"
+}

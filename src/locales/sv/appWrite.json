@@ -61,5 +61,40 @@
     "moveEarlier": "Flytta tidigare",
     "moveLater": "Flytta senare",
     "deleteBody": "Döljs direkt för läsarna. Raderas för gott efter 30 dagar. Fram till dess kan du återställa det på {{siteDomain}}."
+  },
+  "languages": {
+    "opensOriginal": "Kapitel utan översättning öppnas på originalspråket.",
+    "emptyParagraphs": "Tomma stycken visar originalet.",
+    "chapters_one": "{{done}} av {{count}} kapitel",
+    "chapters_few": "{{done}} av {{count}} kapitel",
+    "chapters_other": "{{done}} av {{count}} kapitel",
+    "paragraphs_one": "{{done}} av {{count}} stycke",
+    "paragraphs_few": "{{done}} av {{count}} stycken",
+    "paragraphs_other": "{{done}} av {{count}} stycken",
+    "paragraphField": "Översättning av stycke {{number}} av {{total}}",
+    "removeQuestion": "Ta bort {{language}}?",
+    "restoreWithin": "Du kan återställa språket inom 30 dagar från Nyligen raderat under Skriv."
+  },
+  "restore": "Återställ",
+  "format": {
+    "stanza": "Strof",
+    "footnoteHint": "Högst 600 tecken. Visas i slutet av kapitlet."
+  },
+  "picture": {
+    "people": "Vilken bild som helst utom på en verklig person.",
+    "offline": "Ingen anslutning. Bilden och alternativtexten finns kvar här."
+  },
+  "layoutHint": {
+    "prose": "Stycken, som i en berättelse.",
+    "play": "Akter och scener, karaktärernas namn, repliker och scenanvisningar.",
+    "poem": "Enter för en ny rad, två gånger för en ny strof. Mellanslag i början av en rad blir kvar som du skrivit dem.",
+    "recipe": "Portioner, tider, ingredienser och steg, var och en i sin egen ruta. Läsarna kan räkna om mängderna.",
+    "how_to": "Material, verktyg, säkerhetsråd och steg."
+  },
+  "fields": {
+    "containsAndDiet": "Allergener och kost",
+    "addAnother": "Lägg till en till",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Skriv ett tal, till exempel 2, 1,5 eller 1 1/2."
   }
 }

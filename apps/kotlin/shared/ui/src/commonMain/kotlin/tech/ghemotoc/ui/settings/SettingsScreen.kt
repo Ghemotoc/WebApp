@@ -23,9 +23,12 @@ import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.decisions.ReportsScreen
+import tech.ghemotoc.ui.firstchoices.LikesScreen
 import tech.ghemotoc.ui.help.ContactScreen
 import tech.ghemotoc.ui.help.HelpCenterScreen
 import tech.ghemotoc.ui.help.HelpScreen
@@ -36,6 +39,7 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.platform.rememberAppChoices
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.account__onboarding__settings__heading
 import tech.ghemotoc.ui.resources.account__settings__heading
 import tech.ghemotoc.ui.resources.appSettings__emailAndSignIn
 import tech.ghemotoc.ui.resources.appSettings__helpAndSupport
@@ -77,8 +81,10 @@ fun SettingsPartScreen(page: SettingsPage, modifier: Modifier = Modifier) {
         SettingsPage.Reading -> ReadingLookScreen(modifier)
         SettingsPage.Notifications -> EmailSettingsScreen(modifier)
         SettingsPage.Privacy -> PrivacyScreen(modifier)
+        SettingsPage.ReportsAndDecisions -> ReportsScreen(modifier)
         SettingsPage.Messages -> MessageSettingsScreen(modifier)
         SettingsPage.BlockedAccounts -> BlockedAccountsScreen(modifier)
+        SettingsPage.Likes -> LikesScreen(modifier)
         SettingsPage.Language -> LanguageScreen(modifier)
         SettingsPage.StoryLanguages -> StoryLanguagesScreen(modifier)
         SettingsPage.DownloadData -> DownloadDataScreen(modifier)
@@ -102,6 +108,7 @@ private val listedPages: List<Pair<SettingsPage, StringResource>> = listOf(
     SettingsPage.Messages to Res.string.common__nav__messages,
     SettingsPage.Appearance to Res.string.appearance__eyebrow,
     SettingsPage.Reading to Res.string.appSettings__reading,
+    SettingsPage.Likes to Res.string.account__onboarding__settings__heading,
     SettingsPage.Language to Res.string.common__language__settingsHeading,
     SettingsPage.DownloadData to Res.string.dataExport__settings__heading,
     SettingsPage.Help to Res.string.appSettings__helpAndSupport,
@@ -119,16 +126,18 @@ private fun PageList() {
     SettingsGroup {
         listedPages.forEach { (page, title) ->
             row {
-                SettingRow(
-                    stringResource(title),
-                    onOpen = { navigator.open(AppRoute.SettingsPart(page)) },
-                    value = when (page) {
-                        SettingsPage.Messages -> audience
-                        SettingsPage.Appearance -> look
-                        SettingsPage.Language -> language
-                        else -> null
-                    },
-                )
+                RowTo(AppRoute.SettingsPart(page)) {
+                    SettingRow(
+                        stringResource(title),
+                        onOpen = { navigator.open(AppRoute.SettingsPart(page)) },
+                        value = when (page) {
+                            SettingsPage.Messages -> audience
+                            SettingsPage.Appearance -> look
+                            SettingsPage.Language -> language
+                            else -> null
+                        },
+                    )
+                }
             }
         }
     }

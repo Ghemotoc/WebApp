@@ -1,7 +1,9 @@
 /*
- * What only the phone can do with a downloaded classic (S1-E16-32): keep it in its temporary
- * folder, turn the cover into a JPEG and open its own windows to open, save or share the file.
- * Who calls it: ClassicBookMaker, BookCover and the Download dialog of a story's page.
+ * What only the phone can do with a downloaded classic or another file it made (S1-E16-32,
+ * S1-E16-39): keep it in its temporary folder, turn a picture into a JPEG and open its own windows
+ * to open, save or share the file.
+ * Who calls it: ClassicBookMaker, BookCover, the Download dialog of a story's page and the quote
+ * card's window.
  * What it calls next: androidMain and iosMain, one answer per platform.
  */
 package tech.ghemotoc.ui.platform
@@ -9,7 +11,6 @@ package tech.ghemotoc.ui.platform
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.ImageBitmap
 import okio.Path
-import tech.ghemotoc.ui.bookfile.BookFile
 
 /** How a save ended. A reader who closes the window without saving gets no answer. */
 enum class BookSaveOutcome { SAVED, NOT_SAVED }
@@ -28,10 +29,10 @@ interface BookWindows {
      *
      * @return false when no app on the phone opens this kind of file.
      */
-    fun open(file: BookFile): Boolean
+    fun open(file: PhoneFile): Boolean
 
     /** Asks where to keep the file, starting in Downloads. Nothing is saved without a choice. */
-    fun save(file: BookFile)
+    fun save(file: PhoneFile)
 }
 
 /**

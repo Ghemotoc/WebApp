@@ -1,8 +1,8 @@
 /*
- * What still stands between a member and writing: an age check, or a parent's yes (S1-E16-21;
- * board X05).
+ * What still stands between a member and writing: new terms and a missing date of birth
+ * (S1-E16-37), an age check or a parent's yes (S1-E16-21; board X05).
  * Who calls it: HomeRepository asks noticeOnHome(); HomeList draws HomeNoticeCard first of all.
- * What it calls next: the routes AgeCheck and AskParent, and ParentConsentFlow to send the email again.
+ * What it calls next: TermsCard, the routes FinishAccount, AgeCheck and AskParent, and ParentConsentFlow to send the email again.
  */
 package tech.ghemotoc.ui.home
 
@@ -23,10 +23,12 @@ import kotlin.time.Instant
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.data.AccountGaps
 import tech.ghemotoc.data.AgeCheck
 import tech.ghemotoc.data.ConsentStatus
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.LegalUpdate
 import tech.ghemotoc.data.ParentConsent
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.QuietButton
@@ -40,21 +42,35 @@ import tech.ghemotoc.ui.parentconsent.failureWords
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__ageCheck__notice__action
 import tech.ghemotoc.ui.resources.account__ageCheck__notice__body
+import tech.ghemotoc.ui.resources.account__finishAccountNotice__action
+import tech.ghemotoc.ui.resources.account__finishAccountNotice__body
+import tech.ghemotoc.ui.resources.account__onboarding__notice__action
 import tech.ghemotoc.ui.resources.account__parentConsent__notice__action
 import tech.ghemotoc.ui.resources.account__parentConsent__notice__body
 import tech.ghemotoc.ui.resources.account__parentConsent__notice__graceBody
 import tech.ghemotoc.ui.resources.account__parentConsent__withdrawnHeading
+import tech.ghemotoc.ui.resources.appSignIn__firstChoices__noticeBody
 import tech.ghemotoc.ui.resources.parentConsent__opensAfter
 import tech.ghemotoc.ui.resources.parentConsent__sendAgain
 import tech.ghemotoc.ui.resources.parentConsent__sentAgain
 import tech.ghemotoc.ui.resources.parentConsent__sentHeading
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.terms.TermsCard
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The step to show on Home. */
+/** What the box at the top of Home says. */
 sealed interface HomeNotice {
+    /** The terms changed and wait for a yes. @property updates what changed. */
+    data class NewTerms(val updates: List<LegalUpdate>) : HomeNotice
+
+    /** The date of birth is missing or the email isn't confirmed. */
+    data object FinishAccount : HomeNotice
+
+    /** The first choices weren't made yet; every one can be skipped. */
+    data object FirstChoices : HomeNotice
+
     /** The law of the country asks for an age check. */
     data object AgeCheck : HomeNotice
 
@@ -62,23 +78,50 @@ sealed interface HomeNotice {
     data class Parent(val consent: ParentConsent) : HomeNotice
 }
 
-/** The step that is due, the age check first; null when there is none or it couldn't be read. */
-fun homeNoticeFrom(ageCheck: DataResult<AgeCheck>, consent: DataResult<ParentConsent>): HomeNotice? {
+/** The one step that is due, in the database's order; null when there is none or it couldn't be read. */
+fun homeNoticeFrom(
+    gaps: DataResult<AccountGaps>,
+    ageCheck: DataResult<AgeCheck>,
+    consent: DataResult<ParentConsent>,
+): HomeNotice? {
+    if ((gaps as? DataResult.Success)?.value?.isOpen == true) return HomeNotice.FinishAccount
     if ((ageCheck as? DataResult.Success)?.value?.needsCheck == true) return HomeNotice.AgeCheck
     val request = (consent as? DataResult.Success)?.value ?: return null
     return if (request.needsConsent) HomeNotice.Parent(request) else null
 }
 
-/** Asks both questions side by side. */
-internal suspend fun GhemotocBackend.noticeOnHome(): HomeNotice? = coroutineScope {
-    val check = async { ageCheck.read() }
-    val consent = async { parentConsent.read() }
-    homeNoticeFrom(check.await(), consent.await())
+/** The first choices, offered only when no step before writing is due, so there is one box at a time. */
+private suspend fun GhemotocBackend.firstChoicesNotice(): HomeNotice? {
+    val mine = (firstChoices.mine() as? DataResult.Success)?.value ?: return null
+    // Without a username the Write tab asks for one first.
+    return if (mine.isDue && mine.hasHandle) HomeNotice.FirstChoices else null
 }
 
-/** The card. @param onOpen opens the step's own page. */
+/** Asks the questions side by side. New terms come alone and first: they wait for everyone, and one box is enough. */
+internal suspend fun GhemotocBackend.noticeOnHome(): HomeNotice? = coroutineScope {
+    val updates = async { (legalUpdates.waiting() as? DataResult.Success)?.value.orEmpty() }
+    val gaps = async { finishAccount.read() }
+    val check = async { ageCheck.read() }
+    val consent = async { parentConsent.read() }
+    val terms = updates.await().takeIf { it.isNotEmpty() }?.let { HomeNotice.NewTerms(it) }
+    val step = homeNoticeFrom(gaps.await(), check.await(), consent.await())
+    terms ?: step ?: firstChoicesNotice()
+}
+
+/** The card. @param onOpen opens the step's own page. @param onAccepted the new terms have a yes. */
 @Composable
-internal fun HomeNoticeCard(notice: HomeNotice, onOpen: (AppRoute) -> Unit) = when (notice) {
+internal fun HomeNoticeCard(notice: HomeNotice, onOpen: (AppRoute) -> Unit, onAccepted: () -> Unit) = when (notice) {
+    is HomeNotice.NewTerms -> TermsCard(notice.updates, onAccepted)
+    HomeNotice.FirstChoices -> NoticeCard(
+        lines = listOf(stringResource(Res.string.appSignIn__firstChoices__noticeBody)),
+        action = stringResource(Res.string.account__onboarding__notice__action),
+        onAction = { onOpen(AppRoute.FirstChoices) },
+    )
+    HomeNotice.FinishAccount -> NoticeCard(
+        lines = listOf(stringResource(Res.string.account__finishAccountNotice__body)),
+        action = stringResource(Res.string.account__finishAccountNotice__action),
+        onAction = { onOpen(AppRoute.FinishAccount) },
+    )
     HomeNotice.AgeCheck -> NoticeCard(
         lines = listOf(stringResource(Res.string.account__ageCheck__notice__body)),
         action = stringResource(Res.string.account__ageCheck__notice__action),

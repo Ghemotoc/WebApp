@@ -114,6 +114,8 @@ android {
 dependencies {
     implementation(project(":shared:ui"))
     implementation(libs.androidx.activity.compose)
+    // Says when a foldable phone is half open, and where it folds (S1-E16-39).
+    implementation(libs.androidx.window)
     // The Material 3 bottom bar and the back stack with predictive back (APPS-ANDROID-1).
     implementation(libs.compose.material3)
     implementation(libs.navigation.compose)
@@ -126,4 +128,6 @@ dependencies {
     testImplementation(libs.robolectric)
     // The bytes of a downloaded classic's file (S1-E16-32).
     testImplementation(libs.okio)
+    // The clock of the tests, for what saves a moment after the last letter.
+    testImplementation(libs.kotlinx.coroutines.test)
 }

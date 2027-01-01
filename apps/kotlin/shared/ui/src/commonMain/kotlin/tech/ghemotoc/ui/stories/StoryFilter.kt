@@ -69,12 +69,13 @@ internal class StoryFilterState(
 /**
  * How many stories there are and the way to the filters; under it the filters that are on.
  *
- * @param total null while the list is read. An empty list has no count: the message below says it.
+ * @param words "24 stories", or null while the list is read. An empty list has no count: the message
+ *   below says it.
  */
 @Composable
-internal fun StoryListHead(filter: StoryFilterState, total: Int?, onOpenFilter: () -> Unit) {
+internal fun StoryListHead(filter: StoryFilterState, words: String?, onOpenFilter: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
-        CountLine(total?.takeIf { it > 0 }?.let { storyCount(it) }) {
+        CountLine(words) {
             LinkButton(stringResource(Res.string.appSearch__filter), onOpenFilter)
         }
         val filtersOn = filtersOn(filter)

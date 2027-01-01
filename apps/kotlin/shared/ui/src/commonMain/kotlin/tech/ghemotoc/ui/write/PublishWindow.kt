@@ -22,6 +22,7 @@ import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.ChapterStage
 import tech.ghemotoc.data.ChapterStanding
 import tech.ghemotoc.data.LastChapterMark
+import tech.ghemotoc.data.PublishProblem
 import tech.ghemotoc.data.PublishStep
 import tech.ghemotoc.data.PublishingPage
 import tech.ghemotoc.data.daysToPick
@@ -61,6 +62,8 @@ import tech.ghemotoc.ui.resources.editor__publish__updateButton
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.terms.TermsWindow
+import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSize
 
 /**
@@ -81,6 +84,7 @@ internal class PublishActions(val run: (PublishStep) -> Unit, val saveDraft: () 
 internal fun PublishWindow(place: ChapterPlace, page: PublishingPage, actions: PublishActions, onClose: () -> Unit) {
     val choices = rememberPublishChoices()
     val open = page as? PublishingPage.Open
+    val terms = termsCheck("publish", open?.problem == PublishProblem.NotActive, open?.isBusy == true)
     WindowPage(
         windowName(place, open?.chapter?.stage),
         onClose,
@@ -93,17 +97,18 @@ internal fun PublishWindow(place: ChapterPlace, page: PublishingPage, actions: P
             is PublishingPage.Problem -> CouldNotLoad(page.problem, failedTries = 0, actions.tryAgain, wholePage = false)
             is PublishingPage.Open -> {
                 StageContent(page, choices, actions)
-                page.problem?.let { ProblemLine(stringResource(wordsFor(it))) }
+                page.problem?.takeUnless { terms.hidesRefusal }?.let { ProblemLine(stringResource(wordsFor(it))) }
             }
         }
     }
+    TermsWindow(terms)
 }
 
 /** "Publish chapter 4" for a draft; "Chapter 4" once it is out, and "Prologue" for a named part. */
 @Composable
 private fun windowName(place: ChapterPlace, stage: ChapterStage?): String {
     val isWaiting = stage != ChapterStage.Published && stage != ChapterStage.Scheduled
-    val isPlainChapter = place.kind == PLAIN_CHAPTER && place.layout != POEM_LAYOUT
+    val isPlainChapter = place.kind == PLAIN_CHAPTER && place.layout != WritingLayout.Poem.code
     if (isWaiting && isPlainChapter) return stringResource(Res.string.editor__publish__headingNumbered, place.number)
     return placeNameOf(place)
 }

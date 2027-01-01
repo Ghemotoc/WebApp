@@ -3,22 +3,22 @@
  * 20:58 to 21:07 UTC).
  *
  * Who calls it: hooks/useAboutNumbers.ts, as the About us page opens.
- * What it calls next: about_page_numbers() in …101620_s1_e5_15_about_page_numbers.sql, which
- * passes on totals that a job counts every 10 minutes. The answer holds no name, ID or date of a
+ * What it calls next: about_page_numbers() in …101621_s1_e5_47_about_numbers_leave_out_zero.sql,
+ * which passes on totals that a job counts every 10 minutes. The answer holds no name, ID or date of a
  * person, and the database leaves out every country with fewer than 5 members.
  */
 import { z } from 'zod';
 
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-/** The answer's shape. Every total is above 0: the database sends null instead of a 0. */
+/** The answer's shape. A total can be 0: the page then leaves its card out (S1-E5-47). */
 const aboutNumbersSchema = z.object({
-  members: z.number().int().positive(),
+  members: z.number().int().nonnegative(),
   countries: z.array(z.object({ country: z.string(), members: z.number().int().positive() })),
-  member_works: z.number().int().positive(),
-  languages: z.number().int().positive(),
-  classic_authors: z.number().int().positive(),
-  classic_works: z.number().int().positive(),
+  member_works: z.number().int().nonnegative(),
+  languages: z.number().int().nonnegative(),
+  classic_authors: z.number().int().nonnegative(),
+  classic_works: z.number().int().nonnegative(),
 });
 
 /** One country and how many members it has. */
@@ -28,7 +28,7 @@ export interface AboutCountry {
   members: number;
 }
 
-/** The six numbers of the section. */
+/** The six numbers of the section; lib/aboutNumberCards.ts leaves out the card of a 0. */
 export interface AboutNumbers {
   members: number;
   /** The largest first, five at most; empty while no country has 5 members. */

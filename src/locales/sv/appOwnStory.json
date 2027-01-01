@@ -1,0 +1,20 @@
+{
+  "newPoems": "Ny diktsamling",
+  "plays": "Scener och en rollista",
+  "canvaLine": "Omslag i Canva görs på webbplatsen.",
+  "hintPublic": "Alla kan hitta den.",
+  "hintUnlisted": "Bara de som har länken kan läsa den.",
+  "hintPrivate": "Bara du kan läsa den.",
+  "readOn": "Läses",
+  "hiddenIn": "Dold i",
+  "noCountries": "Inga länder",
+  "noCountryMatch": "Inget land matchar ”{{text}}”.",
+  "otherPicture": "Välj en annan bild",
+  "privatePoems": "Privat tills den första dikten är publicerad.",
+  "savedTitle": "Berättelsen är sparad",
+  "savedBody": "En inställning sparades inte. Se efter i berättelsens inställningar.",
+  "chapterRating": "Åldersgräns: {{chapter}}",
+  "noLabels": "Ingen",
+  "ai": "AI",
+  "canva": "Canva"
+}

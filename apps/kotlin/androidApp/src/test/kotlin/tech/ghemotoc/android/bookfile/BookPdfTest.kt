@@ -13,7 +13,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import tech.ghemotoc.ui.bookfile.BookChapterSource
-import tech.ghemotoc.ui.bookfile.BookCoverPicture
+import tech.ghemotoc.ui.bookfile.BookPicture
 import tech.ghemotoc.ui.bookfile.BookFacts
 import tech.ghemotoc.ui.bookfile.BookFilePlan
 import tech.ghemotoc.ui.bookfile.BookFileWords
@@ -29,7 +29,7 @@ import tech.ghemotoc.ui.bookfile.planBookFile
 /** Where the text's room ends on an A5 page with a margin of 50 points. */
 private const val TEXT_END = 545.28f + 0.5f
 
-private val cover = BookCoverPicture("a picture".encodeUtf8(), 1200, 1800)
+private val cover = BookPicture("a picture".encodeUtf8(), 1200, 1800)
 
 private val facts = BookFacts(
     title = "Les Misérables",

@@ -13,5 +13,9 @@
   "cookView": "Modo cocina",
   "moreForComment": "Más opciones para el comentario de {{name}}",
   "note": "Comentario",
-  "selectedText": "Texto seleccionado"
+  "selectedText": "Texto seleccionado",
+  "quote": {
+    "words": "“{{words}}”",
+    "photos": "Una tarjeta de cita se guarda en Fotos cuando eliges Guardar imagen."
+  }
 }

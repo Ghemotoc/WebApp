@@ -20,6 +20,12 @@
       "nonfiction": "essays and memoirs",
       "any": "stories and poems"
     },
+    "formNouns": {
+      "fiction": "stories, tales, novels, novellas",
+      "poetry": "poetry, poems, verse",
+      "drama": "plays, scripts",
+      "nonfiction": "essays, memoirs"
+    },
     "genreWords": {
       "action_adventure": "adventure stories and action novels",
       "bedtime_stories": "bedtime stories and short stories for children",

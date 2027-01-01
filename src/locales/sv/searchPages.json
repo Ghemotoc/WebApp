@@ -20,6 +20,12 @@
       "nonfiction": "essäer och memoarer",
       "any": "berättelser och dikter"
     },
+    "formNouns": {
+      "fiction": "berättelser, historier, sagor, noveller, romaner",
+      "poetry": "dikter, vers, poesi, lyrik",
+      "drama": "pjäser, manus",
+      "nonfiction": "essäer, memoarer"
+    },
     "genreWords": {
       "action_adventure": "äventyrsberättelser och actionromaner",
       "bedtime_stories": "godnattsagor och korta berättelser för barn",

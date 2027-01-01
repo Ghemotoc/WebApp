@@ -24,7 +24,7 @@ import { storyLanguagesKey } from './useStoryLanguages';
 export type DetailsMessage = 'saved' | 'titleMissing' | 'failed';
 
 /**
- * Runs the "Title and description" form of one language.
+ * Runs the "Title and blurb" form of one language.
  *
  * @param edition - the language being edited
  * @returns title, blurb, their setters, save(), isSaving and the message (or null)

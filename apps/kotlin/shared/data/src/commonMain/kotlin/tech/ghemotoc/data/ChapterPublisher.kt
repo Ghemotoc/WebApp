@@ -71,7 +71,10 @@ enum class PublishProblem {
     /** An 18+ chapter by a writer under 18 (ADULT-18a). */
     AdultNeeds18,
 
-    /** A recipe or a how-to guide goes out from the website, which checks its fields. */
+    /** A recipe or a how-to with a required part still empty, or a step without words. */
+    NotFilledIn,
+
+    /** Its fields hold something only a newer app or the website knows. */
     OnTheWebsite,
 
     /** Anything else: try again. */
@@ -121,7 +124,7 @@ class ChapterPublisher internal constructor(
      */
     suspend fun run(step: PublishStep): Boolean {
         val before = startStep() ?: return false
-        val problem = problemBefore(step, before) ?: problemAfter(step, before)
+        val problem = problemBefore(step) ?: problemAfter(step, before)
         updateOpen { it.copy(isBusy = false, problem = problem) }
         return problem == null
     }
@@ -135,12 +138,18 @@ class ChapterPublisher internal constructor(
         }
     }
 
-    /** The checks before a text goes out: a kind the app can publish, saved, and not empty. */
-    private suspend fun problemBefore(step: PublishStep, chapter: ChapterStanding): PublishProblem? {
+    /** The checks before a text goes out: saved, complete, and not empty. */
+    private suspend fun problemBefore(step: PublishStep): PublishProblem? {
         if (!step.sendsText) return null
-        if (chapter.isMadeOfFields) return PublishProblem.OnTheWebsite
         val words = saver.saveAndWait() ?: return problemWithSave()
-        return if (words.body.isBlank()) PublishProblem.Empty else null
+        val place = (saver.sheet.value as? ChapterSheet.Open)?.place
+        if (place?.needsWebsite == true) return PublishProblem.OnTheWebsite
+        val draft = place?.let { draftOf(it.layout, words.fields) }
+        return when {
+            draft != null && (draft.missing.isNotEmpty() || draft.emptySteps.isNotEmpty()) -> PublishProblem.NotFilledIn
+            words.body.isBlank() -> PublishProblem.Empty
+            else -> null
+        }
     }
 
     /** Why the words didn't reach the account. */

@@ -16,11 +16,7 @@ import okio.Path.Companion.toPath
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import platform.Foundation.NSTemporaryDirectory
-import platform.Foundation.NSURL
-import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIViewController
-import platform.UIKit.popoverPresentationController
-import tech.ghemotoc.ui.bookfile.BookFile
 
 /** The folder's name inside the app's temporary folder. */
 private const val FOLDER = "books"
@@ -32,16 +28,12 @@ private const val JPEG_QUALITY = 90
 private class AppleBookWindows(private val screen: UIViewController) : BookWindows {
     override val hasSaveWindow = false
 
-    override fun open(file: BookFile): Boolean {
-        val address = NSURL.fileURLWithPath(file.path.toString())
-        val sheet = UIActivityViewController(activityItems = listOf(address), applicationActivities = null)
-        // An iPad shows the sheet as a pop-over and stops the app when it has nothing to hang from.
-        sheet.popoverPresentationController?.sourceView = screen.view
-        screen.presentViewController(sheet, animated = true, completion = null)
+    override fun open(file: PhoneFile): Boolean {
+        screen.share(file)
         return true
     }
 
-    override fun save(file: BookFile) {
+    override fun save(file: PhoneFile) {
         open(file)
     }
 }

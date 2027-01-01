@@ -126,6 +126,10 @@ private fun classicsName(language: String?): StringResource = when (language) {
     else -> Res.string.discovery__classicsPage__kicker
 }
 
+/** The count above a list: null while it is read and when it is empty, because the message below says that. */
+@Composable
+internal fun foundCount(total: Int?): String? = total?.takeIf { it > 0 }?.let { storyCount(it) }
+
 /** "312 stories". */
 @Composable
 internal fun storyCount(count: Int): String = pluralStringResource(Res.plurals.discovery__seeAll__count, count, count)

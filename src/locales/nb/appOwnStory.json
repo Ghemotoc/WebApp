@@ -1,0 +1,20 @@
+{
+  "newPoems": "Ny diktsamling",
+  "plays": "Scener og en rolleliste",
+  "canvaLine": "Omslag i Canva lages på nettstedet.",
+  "hintPublic": "Alle kan finne den.",
+  "hintUnlisted": "Bare de som har lenken, kan lese den.",
+  "hintPrivate": "Bare du kan lese den.",
+  "readOn": "Leses",
+  "hiddenIn": "Skjult i",
+  "noCountries": "Ingen land",
+  "noCountryMatch": "Ingen land passer til «{{text}}».",
+  "otherPicture": "Velg et annet bilde",
+  "privatePoems": "Privat til det første diktet er publisert.",
+  "savedTitle": "Fortellingen er lagret",
+  "savedBody": "Én innstilling ble ikke lagret. Se etter i innstillingene for fortellingen.",
+  "chapterRating": "Aldersgrense: {{chapter}}",
+  "noLabels": "Ingen",
+  "ai": "KI",
+  "canva": "Canva"
+}

@@ -1,5 +1,5 @@
 /*
- * Reads a story with the reader's shelf, place and follow, and saves what they change
+ * Reads a story with the reader's shelf, place, follow and like, and saves what they change
  * (APPS-HUB-2; the website's src/features/library/api/library.ts and people/api/follows.ts).
  * Who calls it: StoryPageLoader.
  * What it calls next: get_story_page() through StoryRepository, and the library, follow and
@@ -9,24 +9,32 @@ package tech.ghemotoc.ui.story
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import tech.ghemotoc.core.api.ClassicDownloadAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.database.ConfirmHistoricalDocumentRpc
 import tech.ghemotoc.core.database.ConfirmMatureContentRpc
 import tech.ghemotoc.core.database.FollowStoryRpc
 import tech.ghemotoc.core.database.LibraryShelf
+import tech.ghemotoc.core.database.LikeStoryRpc
 import tech.ghemotoc.core.database.SetLibraryShelfRpc
 import tech.ghemotoc.core.database.StoryFollowStateRpc
 import tech.ghemotoc.core.database.StoryLibraryStateRpc
+import tech.ghemotoc.core.database.StoryLikeStateRpc
+import tech.ghemotoc.core.database.StoryMissingPartsRpc
+import tech.ghemotoc.core.database.StorySeriesLineRpc
+import tech.ghemotoc.data.ClassicDownloadRepository
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.StoryRepository
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.bookfile.mayHaveDownload
 
 /**
  * The historical-document words as the reader saw them. The record keeps them without the work's
@@ -38,8 +46,11 @@ data class HistoricalAcceptance(val textVersion: String, val locale: String, val
 class StoryPageRepository(private val calls: DatabaseCalls, private val visit: VisitAnswers) {
     private val stories = StoryRepository(calls)
 
+    /** Reads what a downloaded classic is made of. */
+    val downloads = ClassicDownloadRepository(calls)
+
     /**
-     * The story, and for a member their shelf, place and follow.
+     * The story, whether it can be downloaded, and for a member their shelf, place, follow and like.
      *
      * @return the content, or the first problem: a page that lost the reader's place without
      *   saying so would send them back to chapter one.
@@ -50,15 +61,65 @@ class StoryPageRepository(private val calls: DatabaseCalls, private val visit: V
             is DataResult.Failure -> return@coroutineScope answer
             is DataResult.Success -> answer.value
         }
-        if (!isMember) return@coroutineScope DataResult.Success(contentFor(story, isMember, null, null))
+        // Step 2: whether a classic has a file. The page waits for it, so that no button turns up
+        // under a finger; without an answer there is no button (board B29).
+        val download = async { downloadFacts(story) }
+        val series = async { series(story) }
+        val missing = async { missingParts(story) }
+        if (!isMember) {
+            val visitors = contentFor(story, isMember, null, null)
+                .copy(download = download.await(), series = series.await(), missing = missing.await())
+            return@coroutineScope DataResult.Success(visitors)
+        }
 
-        // Step 2: the member's own part, side by side.
+        // Step 3: the member's own part, side by side.
         val library = async { library(storySlug) }
         val follow = async { follow(storySlug) }
+        val like = async { like(storySlug) }
         val libraryAnswer = library.await()
         val followAnswer = follow.await()
+        val likeAnswer = like.await()
+        val facts = download.await()
+        val seriesLine = series.await()
+        val missingParts = missing.await()
         if (libraryAnswer is DataResult.Failure) return@coroutineScope libraryAnswer
-        followAnswer.map { contentFor(story, isMember, (libraryAnswer as DataResult.Success).value, it) }
+        followAnswer.map {
+            contentFor(story, isMember, (libraryAnswer as DataResult.Success).value, it)
+                .copy(download = facts, like = likeAnswer, series = seriesLine, missing = missingParts)
+        }
+    }
+
+    /** What the file of a classic would say about it, or null: no download, or no answer. */
+    private suspend fun downloadFacts(story: StoryPageAnswer): ClassicDownloadAnswer? {
+        if (!story.mayHaveDownload) return null
+        return when (val answer = downloads.facts(story.slug)) {
+            is DataResult.Failure -> null
+            is DataResult.Success -> answer.value
+        }
+    }
+
+    /** The series the story is a book of, or null: none, or no answer. A classic is in no series. */
+    private suspend fun series(story: StoryPageAnswer): StorySeriesLine? {
+        if (story.isClassic) return null
+        val answer = calls.call(
+            StorySeriesLineRpc.NAME,
+            StorySeriesLineRpc.Args(story.slug),
+            StorySeriesLineRpc.Args.serializer(),
+            StorySeriesLine.serializer().nullable,
+        )
+        return (answer as? DataResult.Success)?.value
+    }
+
+    /** The parts of a classic that aren't in the library; none when they can't be read (B21). */
+    private suspend fun missingParts(story: StoryPageAnswer): List<MissingPart> {
+        if (!story.isClassic || story.isOwner) return emptyList()
+        val answer = calls.call(
+            StoryMissingPartsRpc.NAME,
+            StoryMissingPartsRpc.Args(story.slug),
+            StoryMissingPartsRpc.Args.serializer(),
+            ListSerializer(MissingPart.serializer()),
+        )
+        return (answer as? DataResult.Success)?.value.orEmpty()
     }
 
     /** Puts the parts together, with the question in front of the work when there is one. */
@@ -81,6 +142,17 @@ class StoryPageRepository(private val calls: DatabaseCalls, private val visit: V
         StoryFollow.serializer().nullable,
     )
 
+    /** Whether the member likes the story, or null without an answer: then the menu has no Like. */
+    private suspend fun like(storySlug: String): StoryLike? {
+        val answer = calls.call(
+            StoryLikeStateRpc.NAME,
+            StoryLikeStateRpc.Args(storySlug),
+            StoryLikeStateRpc.Args.serializer(),
+            StoryLike.serializer().nullable,
+        )
+        return (answer as? DataResult.Success)?.value
+    }
+
     /** Puts the story on [shelf], or takes it off with null; answers the shelf it is on now. */
     suspend fun setShelf(storySlug: String, shelf: LibraryShelf?): DataResult<LibraryShelf?> {
         // The generated Args can't hold the null that takes a story off, so this one is built here.
@@ -100,6 +172,14 @@ class StoryPageRepository(private val calls: DatabaseCalls, private val visit: V
         FollowStoryRpc.Args(shouldFollow = shouldFollow, storySlug = storySlug),
         FollowStoryRpc.Args.serializer(),
         StoryFollow.serializer(),
+    )
+
+    /** Likes the story, or takes the like back. */
+    suspend fun setLike(storySlug: String, shouldLike: Boolean): DataResult<StoryLike> = calls.call(
+        LikeStoryRpc.NAME,
+        LikeStoryRpc.Args(shouldLike = shouldLike, storySlug = storySlug),
+        LikeStoryRpc.Args.serializer(),
+        StoryLike.serializer(),
     )
 
     /**

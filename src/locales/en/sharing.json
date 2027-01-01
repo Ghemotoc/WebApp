@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "One quote card per chapter",
-    "body": "One quote card per chapter, so nobody shares a chapter bit by bit. The link still works.",
+    "body": "Nobody can share a chapter bit by bit this way. The link still works.",
     "close": "Close",
     "copyLink": "Copy the link instead",
     "copied": "Link copied."

@@ -7,12 +7,15 @@
  * An error (such as "Write your reply first" after pressing Send on an empty box, design books
  * item 9) sits under the field, is linked with aria-describedby and sets aria-invalid, as on
  * TextInput.
+ * On a page that edits a story, the field carries the story's language, for the spell-check and the
+ * direction of the words (S1-E3-29).
  * Who uses it: comments (S1-E6-01), reports (S1-E10-01) and staff notes.
  */
 import type { ChangeEvent, Ref, TextareaHTMLAttributes } from 'react';
 
 import { normaliseTypedText } from '@/lib/romanian-text';
 import { cn } from '@/lib/utils';
+import { useWritingLanguage } from '@/lib/writing-language';
 
 /** A normal <textarea>'s attributes plus the label, an optional hint and an optional error. */
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -42,6 +45,8 @@ export function Textarea({
   onChange,
   ...textareaProps
 }: TextareaProps) {
+  // The story's language on a writer's page; the field's own lang, when given, wins.
+  const writingLanguage = useWritingLanguage();
   // Ids for the hint and error, so the field can point at whichever exist.
   const hintId = hint === undefined ? undefined : `${id}-hint`;
   const errorId = errorMessage === undefined ? undefined : `${id}-error`;
@@ -71,6 +76,7 @@ export function Textarea({
           'field-box min-h-24 resize-y px-4 py-3 font-body type-body leading-normal',
           className,
         )}
+        {...writingLanguage}
         {...textareaProps}
         onChange={handleChange}
       />

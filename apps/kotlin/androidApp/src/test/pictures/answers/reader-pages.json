@@ -1,4 +1,8 @@
 {
+  "because_you_read {}": {
+    "source": null,
+    "stories": []
+  },
   "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
     "popular_in": null,
     "stories": [
@@ -2728,6 +2732,20 @@
     "has_more": false,
     "comments": []
   },
+  "my_legal_documents_to_accept {}": [],
+  "my_finish_account {}": {
+    "needs_birth_date": false,
+    "needs_email": false
+  },
+  "my_onboarding {}": {
+    "outcome": "ok",
+    "is_due": false,
+    "has_handle": true,
+    "age_band": "18_plus"
+  },
+  "needs_rules_walkthrough {}": false,
+  "comment_nudge_words?phrase": [],
+  "feature_flags?key,is_enabled": [],
   "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"notes\"}": {
     "allowed": true,
     "already_made": false

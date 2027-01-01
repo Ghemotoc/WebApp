@@ -4,20 +4,17 @@
  * private in it").
  *
  * The same drawings as the writer's Connections page. The map comes with its list version, each
- * relationship with the shared Report button (S1-E17-34; the preview leaves it out); a node or
- * box opens the character's public page while Characters is public, and is just the name
- * otherwise. Who uses it: PublicPlanView. What it calls: RelationshipMap, FamilyTreeView,
+ * relationship with the shared Report button (S1-E17-34; the preview leaves it out); a person's
+ * card on the map and a box of the tree open the character's public page while Characters is
+ * public. Who uses it: PublicPlanView. What it calls: RelationshipMap, FamilyTreeView,
  * useRelationshipWords, PlanGuardPill (the preview's mark for a relationship that waits for a
  * chapter, story 6.14) and ReportButton.
  */
-import { useState } from 'react';
-
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 
 import type { CharacterRelationship } from '../api/characters';
 import type { PublicPlan } from '../api/publicPlan';
 import { useRelationshipWords, type RelationshipWords } from '../hooks/useRelationshipWords';
-import { categoryOf, type RelationshipCategory } from '../lib/relationshipCategories';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { FamilyTreeView } from './FamilyTreeView';
@@ -80,34 +77,24 @@ function PublicRelationshipList({
 }
 
 /**
- * Renders the map with its list, or the tree. The category switches filter both, as on the
- * writer's page (story 6.6).
+ * Renders the map with its list, or the tree. The list always holds every relationship: it is the
+ * map in words, whatever the reader picked on the map (S1-E17-39).
  *
  * @returns the area's content
  */
 export function PublicConnections({ plan, kind, base, isPreview }: PublicConnectionsProps) {
   const words = useRelationshipWords(plan.cast);
-  const [hiddenCategories, setHiddenCategories] = useState<RelationshipCategory[]>([]);
-  // A node opens the character's page only while Characters is public.
+  // A person's card opens the character's page only while Characters is public.
   const addressOf = (characterId: string) =>
     plan.areas.includes('characters') ? `${base}/characters/${characterId}` : null;
   if (kind === 'tree') {
     return <FamilyTreeView addressOf={addressOf} cast={plan.cast} words={words} />;
   }
-  const shown = plan.cast.relationships.filter(
-    (relationship) => !hiddenCategories.includes(categoryOf(relationship.kind)),
-  );
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <RelationshipMap
-        addressOf={addressOf}
-        cast={plan.cast}
-        words={words}
-        hiddenCategories={hiddenCategories}
-        onHiddenChange={setHiddenCategories}
-      />
+      <RelationshipMap addressOf={addressOf} cast={plan.cast} words={words} />
       <PublicRelationshipList
-        relationships={shown}
+        relationships={plan.cast.relationships}
         words={words}
         guards={plan.itemGuards}
         isPreview={isPreview}

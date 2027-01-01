@@ -4,8 +4,8 @@ The logo and the emblem, for the light and the night theme, that the owner and a
 Staff › Website › Branding (bundle BRAND-1; Robert, 4 Nov 2026, 14:25 UTC). The emblem is also the
 browser tab icon. An empty slot shows the bundled default: the sleeping cat Robert chose as the logo for
 every platform (6 Nov 2026, 18:34 UTC; bundle LOGO-1) for the emblem, and the product name as
-text for the logo. The app header, the staff header and the footers all show it through
-`BrandMark`.
+text for the logo. The app header, the staff header and the staff footer show it through
+`BrandMark`; the member footer shows the emblem alone through `FooterEmblem` (S1-E20-24).
 
 - `api/brandAssets.ts`: the four slots (`brand_asset_slot`), the staff read
   (`admin_brand_assets()`) and the `admin_set_brand_asset()` and `admin_clear_brand_asset()` calls.
@@ -16,7 +16,8 @@ text for the logo. The app header, the staff header and the footers all show it 
   "Use the default".
 - `api/publishedBrand.ts` and `hooks/useBrandAssets.ts` (part b): the approved pictures every
   visitor sees, laid over the defaults, read again before their signed addresses run out.
-- `components/BrandMark.tsx` (the emblem and the name or logo in `TopBar`) and
+- `components/BrandMark.tsx` (the emblem and the name or logo in `TopBar`),
+  `components/FooterEmblem.tsx` (the emblem alone on the footer's dark band) and
   `components/BrandTabIcon.tsx` (swaps the tab icon links `index.html` starts with).
 - `components/staff/`: `BrandingTab.tsx` (the tab), `BrandSlotCard.tsx` (one slot) and
   `BrandSlotPreview.tsx` (the slot on its theme's page colour).
