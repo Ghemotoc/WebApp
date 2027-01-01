@@ -223,7 +223,7 @@
     }
   },
   "place": {
-    "about": "Topics on the Help page and rows of the public pages, each beside words that say the same.",
+    "about": "Rows of the public pages, each beside words that say the same.",
     "forApps": false,
     "icons": {
       "plant": ["plant", "regular"],
@@ -237,6 +237,18 @@
       "signature": ["signature", "regular"],
       "globe": ["globe", "regular"],
       "chats_circle": ["chats-circle", "regular"]
+    }
+  },
+  "help": {
+    "about": "The six groups of the Help page, each beside the group's name.",
+    "forApps": false,
+    "icons": {
+      "start": ["plant", "regular"],
+      "account": ["user", "regular"],
+      "read": ["book-open", "regular"],
+      "write": ["pencil-simple", "regular"],
+      "together": ["users-three", "regular"],
+      "safety": ["shield", "regular"]
     }
   },
   "editor": {

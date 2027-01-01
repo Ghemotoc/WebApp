@@ -8,7 +8,7 @@
  * An empty list draws nothing, so Discover never shows an empty row; while it loads, nothing
  * either, so the page doesn't jump. A public row with fewer than five stories in any language draws
  * nothing too (S1-E5-24; lib/shelfMinimum.ts), unless it holds controls the reader needs.
- * On Read and Home a row leaves out the books that the rows above it show, and waits for those rows
+ * On Read, Home and Classics a row leaves out the books that the rows above it show, and waits for those rows
  * before it draws (S1-E20-05; hooks/useBooksOnce.ts). "View more" and its number count every book.
  * Who uses it: DiscoverPage, PopularShelf and the website's HomeShelves. What it calls:
  * useStoryShelf → browse_stories() and readCardLines.

@@ -8630,6 +8630,30 @@ COMMENT ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) IS 'Th
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_help_places"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.require_website_staff();
+  return jsonb_build_object(
+    'groups', (select jsonb_agg(jsonb_build_object('key', help_groups.key, 'names', help_groups.names) order by help_groups.place)
+      from public.help_groups),
+    'pages', (select coalesce(jsonb_object_agg(places.entry_key, places.group_key), '{}'::jsonb)
+      from public.help_page_places as places),
+    'note', (select coalesce(jsonb_agg(places.entry_key order by places.note_place), '[]'::jsonb)
+      from public.help_page_places as places where places.note_place is not null));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_help_places"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_help_places"() IS 'For the staff editor of Help: the six groups, each page''s group and the three pages in the note. Only staff who may edit the website (S1-E20-04).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -15216,6 +15240,80 @@ ALTER FUNCTION "public"."admin_set_forum_thread_sticky"("thread_number" bigint, 
 
 
 COMMENT ON FUNCTION "public"."admin_set_forum_thread_sticky"("thread_number" bigint, "is_sticky" boolean, "reason" "text") IS 'Pins a forum thread to the top of its forum, or unpins it; moderation staff; logged (S1-E8-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_help_group"("page_key" "text", "new_group" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_group text;
+begin
+  perform public.require_website_staff();
+  -- Step 1: only one of the six groups, and only a help page that exists (a draft counts).
+  if not exists (select 1 from public.help_groups where help_groups.key = new_group) then
+    raise exception 'Choose one of the six groups.' using errcode = 'check_violation', hint = 'unknown_group';
+  end if;
+  if not exists (select 1 from public.cms_versions as versions
+    where versions.content_kind = 'help_page' and versions.entry_key = page_key) then
+    raise exception 'There is no help page at that address.' using errcode = 'no_data_found';
+  end if;
+  select places.group_key into old_group from public.help_page_places as places where places.entry_key = page_key;
+  if old_group is not distinct from new_group then return; end if;
+  -- Step 2: a page that moves goes to the end of its new group.
+  insert into public.help_page_places (entry_key, group_key) values (page_key, new_group)
+  on conflict (entry_key) do update set group_key = excluded.group_key, place = excluded.place;
+  perform public.log_staff_action('website.help_group_set', 'help_page_places', page_key, null, null,
+    jsonb_build_object('group', old_group), jsonb_build_object('group', new_group));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_help_group"("page_key" "text", "new_group" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_help_group"("page_key" "text", "new_group" "text") IS 'Puts a help page in one of the six groups, for every language. Only staff who may edit the website; logged (S1-E20-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_help_note"("page_keys" "text"[]) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_keys jsonb;
+  wanted text[] := coalesce(page_keys, array[]::text[]);
+begin
+  perform public.require_website_staff();
+  -- Step 1: three different pages that are live, or none, which hides the note.
+  if cardinality(wanted) not in (0, 3)
+    or (select count(distinct key) from unnest(wanted) as listed (key)) <> cardinality(wanted) then
+    raise exception 'Choose three different pages, or none.' using errcode = 'check_violation', hint = 'three_or_none';
+  end if;
+  if exists (select 1 from unnest(wanted) as listed (key) where not exists (
+    select 1 from public.cms_live_versions('help_page') as live
+    join public.help_page_places as places on places.entry_key = live.entry_key
+    where live.entry_key = listed.key and live.market_code is null and live.language_code = 'en')) then
+    raise exception 'Choose pages that are live and in a group.' using errcode = 'check_violation', hint = 'page_not_live';
+  end if;
+  -- Step 2: empty the note, then fill it in the order given.
+  select coalesce(jsonb_agg(places.entry_key order by places.note_place), '[]'::jsonb) into old_keys
+  from public.help_page_places as places where places.note_place is not null;
+  update public.help_page_places set note_place = null where note_place is not null;
+  update public.help_page_places as places set note_place = listed.place
+  from unnest(wanted) with ordinality as listed (key, place)
+  where places.entry_key = listed.key;
+  perform public.log_staff_action('website.help_note_set', 'help_page_places', null, null, null,
+    jsonb_build_object('pages', old_keys), jsonb_build_object('pages', to_jsonb(wanted)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_help_note"("page_keys" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_help_note"("page_keys" "text"[]) IS 'Chooses the three help pages in the note beside the search, or none. Only staff who may edit the website; logged (S1-E20-04).';
 
 
 
@@ -43164,6 +43262,31 @@ ALTER FUNCTION "public"."held_message_ids"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."held_message_ids"() IS 'Internal: reported messages and their context the clean-up keeps for moderation (S1-E9-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."help_content_with_place"("entry_key" "text", "content" "jsonb", "wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- A placed page takes its group's name as its section. Any other content leaves as it came in.
+  select coalesce((
+    select help_content_with_place.content || jsonb_strip_nulls(jsonb_build_object(
+      'section', coalesce(help_groups.names ->> help_content_with_place.wanted_language, help_groups.names ->> 'en'),
+      'group', help_groups.key,
+      'order', help_groups.place * 100 + places.place,
+      'notePlace', places.note_place))
+    from public.help_page_places as places
+    join public.help_groups on help_groups.key = places.group_key
+    where places.entry_key = help_content_with_place.entry_key
+  ), help_content_with_place.content);
+$$;
+
+
+ALTER FUNCTION "public"."help_content_with_place"("entry_key" "text", "content" "jsonb", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."help_content_with_place"("entry_key" "text", "content" "jsonb", "wanted_language" "text") IS 'Internal, for website_content(): a help page with its group, the group''s name as its section, its order and its place in the note (S1-E20-04).';
 
 
 
@@ -89133,9 +89256,14 @@ begin
     from chosen
     left join english on english.entry_key = chosen.entry_key
   )
-  -- Step 4: a guide's review date is for staff only (GUIDES-4 "Due for review"): it never leaves.
+  -- Step 4: a guide's review date is for staff only (GUIDES-4 Due for review): it never leaves.
   select shown.entry_key, shown.market_code, shown.language_code,
-    case when wanted_kind = 'guide' then shown.content - 'reviewBy' else shown.content end,
+    case
+      when wanted_kind = 'guide' then shown.content - 'reviewBy'
+      -- S1-E20-04: a help page carries its group's name, in the language its own words are in.
+      when wanted_kind = 'help_page' then public.help_content_with_place(shown.entry_key, shown.content, shown.language_code)
+      else shown.content
+    end,
     shown.show_from, shown.show_until
   from judged
   join chosen on chosen.entry_key = judged.judged_key
@@ -89147,7 +89275,13 @@ begin
     select english.entry_key, english.market_code, english.language_code, english.content, english.show_from, english.show_until
     where judged.shows_english
   ) as shown
-  order by shown.entry_key;
+  -- Step 5: help pages stand in the order of their groups (S1-E20-04), everything else by address.
+  order by case when wanted_kind = 'help_page' then (
+      select help_groups.place * 100 + places.place
+      from public.help_page_places as places
+      join public.help_groups on help_groups.key = places.group_key
+      where places.entry_key = shown.entry_key
+    ) end nulls last, shown.entry_key;
 end;
 $$;
 
@@ -89155,7 +89289,7 @@ $$;
 ALTER FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") IS 'The live website content of one kind for a visitor''s country and language: the wanted language before English, the country''s wording before the shared page; a translation with anything missing gives way to the whole English page (S1-E11-06; LOCALISE-1; LOCALISE-2).';
+COMMENT ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") IS 'The live website content of one kind for a visitor''s country and language: the wanted language before English, the country''s wording before the shared page; a translation with anything missing gives way to the whole English page (S1-E11-06; LOCALISE-1; LOCALISE-2). Help pages carry their group and come in the order of the groups (S1-E20-04).';
 
 
 
@@ -93517,6 +93651,49 @@ The review of one guide draft: who asked, who approved it or sent it back with a
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."help_groups" (
+    "key" "text" NOT NULL,
+    "place" smallint NOT NULL,
+    "names" "jsonb" NOT NULL,
+    CONSTRAINT "help_groups_key_check" CHECK (("key" ~ '^[a-z_]{1,30}$'::"text")),
+    CONSTRAINT "help_groups_names_check" CHECK (("btrim"(COALESCE(("names" ->> 'en'::"text"), ''::"text")) <> ''::"text")),
+    CONSTRAINT "help_groups_place_check" CHECK ((("place" >= 1) AND ("place" <= 6)))
+);
+
+
+ALTER TABLE "public"."help_groups" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."help_groups" IS 'kind: platform. The six groups of the Help page with their names by language, in the order they show (S1-E20-04). Read only through functions; changed by a migration.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."help_page_places" (
+    "entry_key" "text" NOT NULL,
+    "group_key" "text" NOT NULL,
+    "place" smallint DEFAULT 99 NOT NULL,
+    "note_place" smallint,
+    CONSTRAINT "help_page_places_entry_key_check" CHECK (("entry_key" ~ '^[a-z0-9][a-z0-9-]{0,59}$'::"text")),
+    CONSTRAINT "help_page_places_note_place_check" CHECK ((("note_place" >= 1) AND ("note_place" <= 3))),
+    CONSTRAINT "help_page_places_place_check" CHECK ((("place" >= 1) AND ("place" <= 99)))
+);
+
+
+ALTER TABLE "public"."help_page_places" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."help_page_places" IS 'kind: platform. The group of each help page, its place in the group and, for three pages, the place in the note on Help (S1-E20-04). Read and changed only through functions, by staff who may edit the website.';
+
+
+
+COMMENT ON COLUMN "public"."help_page_places"."entry_key" IS 'The address of the help page (/help/<entry_key>), the same in every language.';
+
+
+
+COMMENT ON COLUMN "public"."help_page_places"."note_place" IS '1 to 3 for the pages that staff chose for the note beside the search, null for the rest. Chosen by hand: nothing about a reader is counted.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."historical_document_acceptances" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -97100,6 +97277,26 @@ ALTER TABLE ONLY "public"."guide_reviews"
 
 
 
+ALTER TABLE ONLY "public"."help_groups"
+    ADD CONSTRAINT "help_groups_pkey" PRIMARY KEY ("key");
+
+
+
+ALTER TABLE ONLY "public"."help_groups"
+    ADD CONSTRAINT "help_groups_place_key" UNIQUE ("place");
+
+
+
+ALTER TABLE ONLY "public"."help_page_places"
+    ADD CONSTRAINT "help_page_places_note_place_key" UNIQUE ("note_place");
+
+
+
+ALTER TABLE ONLY "public"."help_page_places"
+    ADD CONSTRAINT "help_page_places_pkey" PRIMARY KEY ("entry_key");
+
+
+
 ALTER TABLE ONLY "public"."historical_document_acceptances"
     ADD CONSTRAINT "historical_document_acceptances_one_per_version" UNIQUE ("user_id", "text_version");
 
@@ -98980,6 +99177,10 @@ CREATE INDEX "guide_reviews_reviewer_user_id_idx" ON "public"."guide_reviews" US
 
 
 CREATE INDEX "guide_reviews_user_id_idx" ON "public"."guide_reviews" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "help_page_places_group_fk_idx" ON "public"."help_page_places" USING "btree" ("group_key");
 
 
 
@@ -102834,6 +103035,11 @@ ALTER TABLE ONLY "public"."guide_reviews"
 
 
 
+ALTER TABLE ONLY "public"."help_page_places"
+    ADD CONSTRAINT "help_page_places_group_key_fkey" FOREIGN KEY ("group_key") REFERENCES "public"."help_groups"("key");
+
+
+
 ALTER TABLE ONLY "public"."historical_document_acceptances"
     ADD CONSTRAINT "historical_document_acceptances_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -105444,6 +105650,28 @@ COMMENT ON POLICY "guide_reviews_select_staff" ON "public"."guide_reviews" IS 'A
 
 
 
+ALTER TABLE "public"."help_groups" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "help_groups_no_client" ON "public"."help_groups" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "help_groups_no_client" ON "public"."help_groups" IS 'Allows nobody: readers get the group''s name with each page from website_content(), staff get the list from admin_help_places() (S1-E20-04).';
+
+
+
+ALTER TABLE "public"."help_page_places" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "help_page_places_no_client" ON "public"."help_page_places" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "help_page_places_no_client" ON "public"."help_page_places" IS 'Allows nobody: readers get a page''s place from website_content(), staff from admin_help_places() (S1-E20-04).';
+
+
+
 ALTER TABLE "public"."historical_document_acceptances" ENABLE ROW LEVEL SECURITY;
 
 
@@ -107982,6 +108210,11 @@ GRANT ALL ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) TO "
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_help_places"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_help_places"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") TO "authenticated";
 
@@ -108805,6 +109038,16 @@ GRANT ALL ON FUNCTION "public"."admin_set_forum_thread_next"("thread_number" big
 
 REVOKE ALL ON FUNCTION "public"."admin_set_forum_thread_sticky"("thread_number" bigint, "is_sticky" boolean, "reason" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_forum_thread_sticky"("thread_number" bigint, "is_sticky" boolean, "reason" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_help_group"("page_key" "text", "new_group" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_help_group"("page_key" "text", "new_group" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_help_note"("page_keys" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_help_note"("page_keys" "text"[]) TO "authenticated";
 
 
 
@@ -112730,6 +112973,10 @@ REVOKE ALL ON FUNCTION "public"."hash_email"("email" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."held_message_ids"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."help_content_with_place"("entry_key" "text", "content" "jsonb", "wanted_language" "text") FROM PUBLIC;
 
 
 
@@ -119792,6 +120039,16 @@ GRANT SELECT ON TABLE "public"."forums" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."guide_reviews" TO "service_role";
 GRANT SELECT ON TABLE "public"."guide_reviews" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."help_groups" TO "service_role";
+GRANT SELECT ON TABLE "public"."help_groups" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."help_page_places" TO "service_role";
+GRANT SELECT ON TABLE "public"."help_page_places" TO "authenticated";
 
 
 

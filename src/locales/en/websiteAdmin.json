@@ -235,13 +235,31 @@
     "fields": {
       "address": "Web address (/help/…)",
       "title": "Title",
-      "section": "Section",
+      "section": "Group",
       "body": "Page",
       "search": {
         "title": "Search title",
         "description": "Search description",
         "hidden": "Hidden from search engines"
       }
+    },
+    "places": {
+      "group": {
+        "choose": "Choose a group",
+        "hint": "Counts for every language. Saved at once.",
+        "hintNew": "Counts for every language. Saved with the page.",
+        "saved": "Group saved."
+      },
+      "note": {
+        "heading": "Asked most this week",
+        "line": "Three pages in the yellow note beside the search, in every language. Without three pages the note is hidden.",
+        "place": "Page {{number}}",
+        "choose": "No page",
+        "save": "Save the note",
+        "saved": "Note saved.",
+        "incomplete": "Choose three different pages, or none."
+      },
+      "failed": "Not saved. Reload the page and try again."
     }
   },
   "questions": {

@@ -6250,6 +6250,55 @@ export type Database = {
           },
         ];
       };
+      help_groups: {
+        Row: {
+          key: string;
+          names: NonNullable<Json>;
+          place: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          key: string;
+          names: NonNullable<Json>;
+          place: number;
+        };
+        Update: {
+          key?: string;
+          names?: NonNullable<Json>;
+          place?: number;
+        };
+        Relationships: [];
+      };
+      help_page_places: {
+        Row: {
+          entry_key: string;
+          group_key: string;
+          note_place: number | null;
+          place: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          entry_key: string;
+          group_key: string;
+          note_place?: number | null;
+          place?: number;
+        };
+        Update: {
+          entry_key?: string;
+          group_key?: string;
+          note_place?: number | null;
+          place?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'help_page_places_group_key_fkey';
+            columns: ['group_key'];
+            isOneToOne: false;
+            referencedRelation: 'help_groups';
+            referencedColumns: ['key'];
+          },
+        ];
+      };
       historical_document_acceptances: {
         Row: {
           accepted_at: string;
@@ -15254,6 +15303,7 @@ export type Database = {
         Returns: boolean;
       };
       admin_growth_numbers: { Args: { range_days?: number }; Returns: Json };
+      admin_help_places: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_hide_abuse_image: { Args: { target_case_id: string }; Returns: Json };
       admin_hold_abuse_image_notice: {
         Args: {
@@ -16146,6 +16196,8 @@ export type Database = {
         Args: { is_sticky: boolean; reason: string; thread_number: number };
         Returns: undefined;
       };
+      admin_set_help_group: { Args: { new_group: string; page_key: string }; Returns: undefined };
+      admin_set_help_note: { Args: { page_keys: string[] }; Returns: undefined };
       admin_set_intern: {
         Args: { reason_given: string; should_be_intern: boolean; target_user_id: string };
         Returns: boolean;
@@ -19999,6 +20051,10 @@ export type Database = {
         Returns: {
           message_id: string;
         }[];
+      };
+      help_content_with_place: {
+        Args: { content: Json; entry_key: string; wanted_language: string };
+        Returns: Json;
       };
       hidden_title_marker: { Args: { language_code: string }; Returns: string };
       hide_banned_account: {

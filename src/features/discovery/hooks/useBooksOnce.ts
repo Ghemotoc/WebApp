@@ -3,7 +3,7 @@
  *
  * useBooksAbove() tells a row which books the rows above it show; useRowAnswer() tells the rows
  * under it what this row shows. Without a BooksOnce around the row, or without a place, both do
- * nothing: the Classics page, the genre pages and the landing pages keep their rows as they were.
+ * nothing: the genre pages and the landing pages keep their rows as they were.
  * Who calls it: DiscoverShelf and RowToCome. What it calls: lib/booksOnce.ts and the page's list of
  * answers, which components/BooksOnce.tsx holds.
  */

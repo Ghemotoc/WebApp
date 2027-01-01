@@ -20,7 +20,7 @@ the locale files; the buttons and labels around it are interface text in `common
   `src/lib/websitePlace.ts`, shared with the server.
 - Public pages: `components/WebsiteHomePage.tsx` (with the landing's blocks in
   `components/landing/`, `QuestionList`, `QuestionsStructuredData`), `NoticeStrip.tsx`,
-  `HelpCentrePage.tsx` (with `HelpTopicTiles` and `HelpStillStuck`), `HelpPageView.tsx` and
+  `HelpCentrePage.tsx` (with `HelpNote`, `HelpGroups` and `HelpStillStuck`), `HelpPageView.tsx` and
   `CmsMarkdown.tsx`, which shows the safe Markdown subset. G5b gave them the glass look.
 - Staff pages: `components/staff/WebsiteAdminPage.tsx` with the language picker at the side
   (`PagePlacePicker`, with `hooks/useInterfaceLanguages.ts`: one page per entry, edited in the

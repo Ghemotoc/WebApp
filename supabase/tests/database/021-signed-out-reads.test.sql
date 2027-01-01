@@ -220,6 +220,8 @@ select results_eq(
        -- Guide reviews: staff with the Guides area only; visitors read published_guides() (GUIDES-1).
        ('guide_reviews', 0::bigint),
        -- Historical document acceptances: the member's own only (HISTDOC-1).
+       ('help_groups', 0::bigint),
+       ('help_page_places', 0::bigint),
        ('historical_document_acceptances', 0::bigint),
        -- Home page comment picks: the reader's own and featured staff's; visitors get the card through a function (GAPS-13).
        ('home_comment_picks', 0::bigint),

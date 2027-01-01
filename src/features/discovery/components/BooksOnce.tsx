@@ -1,11 +1,11 @@
 /**
  * BooksOnce: holds what each row of a page shows, so that a book shows once (S1-E20-05).
  *
- * It wraps the rows of Read and of Home. Each row tells it which books it shows, and a lower row
+ * It wraps the rows of Read, Home and Classics. Each row tells it which books it shows, and a lower row
  * reads that before it draws. A row that is still loading after two seconds is no longer waited
  * for: the rows under it show their books, and keep them when it comes after all, so nothing moves
  * under the reader. A book may then stand on the page twice, which is better than an empty page.
- * Who uses it: DiscoverPage, MemberHomePage and WebsiteHomePage.
+ * Who uses it: DiscoverPage, MemberHomePage, WebsiteHomePage and ClassicsShelves.
  * What it calls: lib/booksOnce.ts; the rows reach it through hooks/useBooksOnce.ts.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
