@@ -56,9 +56,9 @@ fun MenuPageRoot(page: MenuPage, hasMenu: Boolean) {
     }
 }
 
-/** A page only the menu has. A closing account sees one page, whatever is open. */
+/** A page only the menu has, such as one of its shelves. A closing account sees one page, whatever is open. */
 @Composable
-private fun OwnPage(route: AppRoute, hasMenu: Boolean) {
+internal fun OwnPage(route: AppRoute, hasMenu: Boolean) {
     CompositionLocalProvider(LocalIsMenuPage provides hasMenu) {
         AccountClosingGate(Modifier) { RouteScreen(route) }
     }

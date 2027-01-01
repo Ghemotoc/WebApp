@@ -360,6 +360,14 @@ object GhemotocIcons {
         ))
     }
 
+    val LogOut: ImageVector by lazy {
+        lineIcon("logOut", listOf(
+            Line("M10 4H5v16h5"),
+            Line("M15 8l4 4-4 4"),
+            Line("M19 12H10"),
+        ))
+    }
+
     val Mail: ImageVector by lazy {
         lineIcon("mail", listOf(
             Line("M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z"),

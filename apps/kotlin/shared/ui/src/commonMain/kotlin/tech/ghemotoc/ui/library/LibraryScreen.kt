@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,6 +37,7 @@ import tech.ghemotoc.ui.components.PullToRefresh
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
@@ -77,6 +79,7 @@ fun LibraryScreen(modifier: Modifier = Modifier) {
 
     // Back from a chapter or a shelf, the counts and places have moved on.
     RefreshOnReturn(model.loader)
+    TellMenu(state)
     val actions = LibraryActions(
         open = navigator::open,
         makeShelf = {
@@ -101,6 +104,14 @@ fun LibraryScreen(modifier: Modifier = Modifier) {
         }
     }
     if (isMakingShelf) NewShelfSheet(model.newShelf, onClose = { isMakingShelf = false })
+}
+
+/** A tablet's menu shows some of these shelves, so it learns what the Library just read. */
+@Composable
+private fun TellMenu(state: ScreenState<LibraryContent>) {
+    val menu = LocalMenuShelves.current ?: return
+    val shelves = ((state as? ScreenState.Ready)?.value as? LibraryContent.Member)?.shelves ?: return
+    LaunchedEffect(menu, shelves) { menu.learn(shelves) }
 }
 
 /** The tabs of the Library and the part the member picked. */

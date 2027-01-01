@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.NoticeAction
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.platform.rememberShareText
@@ -80,9 +81,17 @@ fun ShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
 
     // Back from Edit shelf, the name or the stories may have changed, or the shelf is deleted.
     RefreshOnReturn(model.loader)
-    LaunchedEffect(isGone) { if (isGone) navigator.back() }
     // The bar gets its name and buttons once the shelf is there.
     val shelfNow = (state as? ScreenState.Ready)?.value?.shelf
+    // A tablet's menu has the shelves opened last.
+    val menu = LocalMenuShelves.current
+    LaunchedEffect(isGone) {
+        if (isGone) {
+            menu?.gone(shelfId)
+            navigator.back()
+        }
+    }
+    LaunchedEffect(menu, shelfNow) { if (menu != null && shelfNow != null) menu.opened(shelfNow) }
     PushedPage(
         modifier,
         title = shelfNow?.name,

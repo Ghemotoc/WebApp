@@ -165,6 +165,9 @@ export const iosShellKeys: readonly string[] = [
   'common:nav.search',
   'common:nav.together',
   'common:nav.inbox',
+  // A visitor's fourth tab, the head over the shelves in the iPad's menu (S1-E16-54, 57).
+  'common:nav.logIn',
+  'library:tabs.shelves',
 ];
 
 /**

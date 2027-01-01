@@ -101,4 +101,12 @@ export const drawings = {
       <path d="M18 14a6.5 6.5 0 0 1 3.5 6" />
     </>
   ),
+  // "Log out" at the foot of a tablet's menu (S1-E16-53).
+  logOut: (
+    <>
+      <path d="M10 4H5v16h5" />
+      <path d="M15 8l4 4-4 4" />
+      <path d="M19 12H10" />
+    </>
+  ),
 } as const;

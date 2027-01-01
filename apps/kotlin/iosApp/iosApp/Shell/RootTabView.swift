@@ -1,191 +1,284 @@
-// The iPhone and iPad app's frame: Apple's own tab bar with Home, Library, Write and Profile, and
-// Search apart at the trailing end of the bar (APPS-IOS-1, APPS Apple). On an iPad the tabs stand in
-// Apple's menu at the left, with Inbox and Together, until the member closes it; iOS remembers that,
-// and then the tabs stand at the top (S1-E16-18g; Robert, 23 Dec 2026).
+// The iPhone and iPad app's frame: Apple's own tab bar and menu (APPS-IOS-1, APPS Apple).
+// iPhone: Home, Library, Write and Profile as icons, with Search apart (S1-E16-60). iPad: the same
+// places with their names in Apple's menu at the left, in pairs, with Inbox and Together, the shelves
+// opened last and a foot (S1-E16-53, 57). The member can close the menu; iOS remembers that, and then
+// the places stand at the top (S1-E16-18g; Robert, 23 Dec 2026).
 // Who calls it: ContentView.swift.
-// What it calls next: PhoneShellBridgeKt in the SharedUi framework, for the list of tabs and the
-// Compose screen of each tab and of Search; NavigationHost for each one's stack of screens; TabLabel
-// for each tab's name and icon.
+// What it calls next: PhoneShellBridgeKt and MenuBridgeKt in the SharedUi framework for the places, what
+// the menu knows and the Compose screens; NavigationHost for each place's stack of screens;
+// PlaceLabels.swift and PadMenuParts.swift for what the menu shows.
 //
 // Sources: Robert, 1 Dec 2026 (ADR 0017): Apple's own tab bar and navigation (Liquid Glass) on
-// iPhone. Robert, 4 Dec 2026, native design canvas: four tabs Home, Library, Write, Profile, with
-// Search apart. iOS 26 draws a Tab with the .search role as its own round glass button at the end
-// of the bar, which is that design.
+// iPhone. Robert, 1 Jan 2027: icons only on phones, Search stays apart, and the
+// menu of design picture 107.
 import SwiftUI
 import UIKit
 import SharedUi
 
-/// The tab bar and the screen of the selected tab.
+/// The tab bar and the screen of the selected place.
 struct RootTabView: View {
-    /// The value of the Search tab. It is only an inner name for the selection, never shown, and
-    /// it can't clash with a tab's route because no tab is called "search" (TopLevelDestination).
-    static let searchSelection = "search"
-
-    /// Search's name in the generated Localizable.xcstrings (APPS-2b), for VoiceOver and the back
-    /// button of screens opened from Search.
-    static let searchTitleKey = "common:nav.search"
-
-    /// The tabs, in order, from the shared Kotlin list, so iPhone and Android always agree.
-    private let tabs: [TopLevelDestination] = PhoneShellBridgeKt.phoneTabs()
-
-    /// The selected tab's route. SceneStorage keeps it when iOS closes the app in the background,
-    /// so the app reopens on the tab the member left (Apple HIG, Tab bars: restore state).
+    /// The selected place. SceneStorage keeps it when iOS closes the app in the background, so the app
+    /// reopens where the member left (Apple HIG, Tab bars: restore state).
     @SceneStorage("rootTab.selectedRoute")
     private var selectedRoute: String = PhoneShellBridgeKt.startTabRoute()
 
-    /// Which tabs the member's menu shows and whether it is open; iOS fills it in and we keep it.
+    /// Whether the member keeps the menu and its shelves open; iOS fills it in and we keep it.
     @AppStorage("rootTab.menu") private var menuCustomization: TabViewCustomization
 
-    /// The height of the box with the story to continue; it grows with the member's text size.
-    @ScaledMetric private var continueBoxHeight: CGFloat = 84
+    /// Each place's stack of screens, kept here so a second tap on a tab can empty it.
+    @State private var stacks = ShellStacks()
 
-    /// The room around what stands at the foot of the menu: 12, as on every board.
-    private static let menuInside: CGFloat = 12
+    /// What the menu knows; nil until the saved login is read.
+    @State private var menu: MenuShown?
+
+    /// Where the member was when they opened Settings from the menu; nil at any other time.
+    @State private var placeBeforeSettings: String?
+
+    /// How high the foot of the menu is; the foot tells it.
+    @State private var footHeight: CGFloat = 132
+
+    /// Very large text leaves no room for the shelves over the foot (design rule 11).
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    /// A small window has Apple's tab bar at its foot, where shelves have no place.
+    @Environment(\.horizontalSizeClass) private var windowWidth
 
     /// True on an iPad, also in a small window: only the iPad has a menu.
     private let isPad = UIDevice.current.userInterfaceIdiom == .pad
 
-    /// Each tab's stack of screens, kept here so a second tap on a tab can empty it.
-    @State private var stacks = ShellStacks()
-
-    /// The tab bar's selection. A tap on the tab already shown sends it back to its first screen,
-    /// as in Apple's own apps (Apple HIG, Tab bars); a tap on another tab just switches.
-    private var tabSelection: Binding<String> {
-        Binding(
-            get: { selectedRoute },
-            set: { tappedSelection in
-                if tappedSelection == selectedRoute {
-                    stacks.stack(for: tappedSelection).popToRoot()
-                }
-                selectedRoute = tappedSelection
-            }
-        )
-    }
+    private let home = TopLevelDestination.home.route
+    private let library = TopLevelDestination.library.route
+    private let profile = TopLevelDestination.profile.route
 
     var body: some View {
-        TabView(selection: tabSelection) {
-            // Step 1: the four tabs, each with its own navigation stack (NavigationHost).
-            ForEach(tabs, id: \.route) { destination in
-                Tab(value: destination.route) {
-                    NavigationHost(
-                        storageKey: destination.route,
-                        titleKey: destination.labelKey,
-                        stack: stacks.stack(for: destination.route)
-                    ) { open, back in
-                        PhoneShellBridgeKt.TabRootViewController(
-                            destination: destination,
-                            openRouteKey: open,
-                            goBack: back
-                        )
-                    }
-                    .tellingWhereTabsStand()
-                } label: {
-                    TabLabel(destination: destination)
-                }
-            }
+        appleFrame
+            // Step 1: follow who is logged in, the Inbox's number and the shelves.
+            .task { MenuBridgeKt.watchMenu { menu = $0 } }
+            // Step 2: the menu marks the open place and reads its numbers again.
+            .onChange(of: openPlace, initial: true) { tellMenu() }
+            // Step 3: Back from Settings leads to where the member was.
+            .onChange(of: stacks.stack(for: profile).routeKeys) { leaveSettingsWhenClosed() }
+    }
 
-            // Step 2: Search, drawn by iOS as the separate round button at the end of the bar.
-            // iOS gives it its own name ("Search", in the phone's language) and magnifying glass.
-            Tab(value: Self.searchSelection, role: .search) {
-                NavigationHost(
-                    storageKey: Self.searchSelection,
-                    titleKey: Self.searchTitleKey,
-                    stack: stacks.stack(for: Self.searchSelection)
-                ) { open, back in
-                    PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back)
-                }
-                .tellingWhereTabsStand()
-            }
+    /// Apple's frame for this device.
+    @ViewBuilder private var appleFrame: some View {
+        if isPad {
+            TabView(selection: selection) { padPlaces }
+                .tabViewStyle(.sidebarAdaptable)
+                .defaultAdaptableTabBarPlacement(.sidebar)
+                .tabViewCustomization($menuCustomization)
+                .tabViewSidebarHeader { PadMenuHead() }
+                .tabViewSidebarBottomBar { foot }
+        } else {
+            TabView(selection: selection) { phonePlaces }
+        }
+    }
+}
 
-            // Step 3: the iPad's menu also has Inbox and Together. At the top or at the foot there is
-            // no room for them, so there Home leads to them, as on iPhone.
-            if isPad {
+// MARK: - The places
+
+private extension RootTabView {
+    /// The four tabs of an iPhone, as icons, and Search as Apple's own button apart.
+    @TabContentBuilder<String> var phonePlaces: some TabContent<String> {
+        ForEach(PhoneShellBridgeKt.phoneTabs(), id: \.route) { destination in
+            Tab(value: destination.route) {
+                tabScreen(destination)
+            } label: {
+                PhoneTabLabel(place: place(of: destination))
+            }
+            .accessibilityLabel(Text(LocalizedStringKey(place(of: destination).titleKey)))
+        }
+        // Apple's search role sets it apart from the four tabs as a button of its own (Robert, 1 Jan 2027).
+        // The empty word is as in the other tabs; without it Apple writes "Search".
+        Tab(value: Place.search.route, role: .search) { searchScreen } label: { PhoneTabLabel(place: .search) }
+            .accessibilityLabel(Text(LocalizedStringKey(Place.search.titleKey)))
+    }
+
+    /// The places of an iPad's menu. Home and Search, Library and Write, Inbox and Together stand
+    /// together; Profile is at the foot, and only among the tabs when the menu is closed.
+    @TabContentBuilder<String> var padPlaces: some TabContent<String> {
+        padTab(.home)
+        // Without Apple's search role, so the icon stands in line with the others.
+        Tab(value: Place.search.route) { searchScreen } label: { PadPlaceLabel(place: .search) }
+        padTab(.library)
+        padTab(.write)
+        padTab(.profile)
+            .customizationID("ghemotoc.profile")
+            .customizationBehavior(.disabled, for: .sidebar, .tabBar)
+            .defaultVisibility(.hidden, for: .sidebar)
+        if !isVisitor {
+            TabSection {
                 ForEach(PhoneShellBridgeKt.menuOnlyPages(), id: \.route) { page in
                     Tab(value: page.route) {
-                        NavigationHost(
-                            storageKey: page.route,
-                            titleKey: MenuPageLabel.titleKey(of: page),
-                            stack: stacks.stack(for: page.route)
-                        ) { open, back in
-                            PhoneShellBridgeKt.MenuPageViewController(page: page, openRouteKey: open, goBack: back)
-                        }
-                        .tellingWhereTabsStand()
+                        menuPageScreen(page)
                     } label: {
-                        MenuPageLabel(page: page)
+                        PadPlaceLabel(place: Place(menuPage: page))
                     }
+                    .badge(page == .inbox ? menu?.inboxBadge.map { Text(verbatim: $0) } : nil)
                     .customizationID("ghemotoc.\(page.route)")
+                    .customizationBehavior(.disabled, for: .sidebar, .tabBar)
                     .defaultVisibility(.hidden, for: .tabBar)
                 }
             }
         }
-        // Step 4: Apple's menu at the left of an iPad, open until the member closes it. On iPhone
-        // these change nothing.
-        .tabViewStyle(.sidebarAdaptable)
-        .defaultAdaptableTabBarPlacement(.sidebar)
-        .tabViewCustomization($menuCustomization)
-        .tabViewSidebarBottomBar { continueBox }
-        // Step 5: a route saved by an older version may name a tab that no longer exists; fall
-        // back to the start tab instead of showing nothing.
-        .onAppear(perform: dropUnknownSavedTab)
+        if !shelves.isEmpty {
+            TabSection(LocalizedStringKey("library:tabs.shelves")) {
+                ForEach(shelves, id: \.id) { shelf in
+                    Tab(value: shelf.placeRoute) {
+                        shelfScreen(shelf)
+                    } label: {
+                        // Apple cuts a long name with "…"; VoiceOver reads the whole of it.
+                        Text(verbatim: shelf.name)
+                    }
+                    // As words, because Apple hides the number 0.
+                    .badge(Text(verbatim: shelf.storyCount.formatted()))
+                }
+            }
+            .customizationID("ghemotoc.shelves")
+            .customizationBehavior(.disabled, for: .sidebar, .tabBar)
+            .defaultVisibility(.hidden, for: .tabBar)
+        }
     }
 
-    /// The story to go on with, at the foot of the menu. It opens on the tab in sight.
-    private var continueBox: some View {
+    /// One of the four tabs in the iPad's menu.
+    func padTab(_ destination: TopLevelDestination) -> some TabContent<String> {
+        Tab(value: destination.route) {
+            tabScreen(destination)
+        } label: {
+            PadPlaceLabel(place: place(of: destination))
+        }
+    }
+
+    /// The name and icon of a tab; a visitor's fourth tab says "Log in" (S1-E16-54).
+    func place(of destination: TopLevelDestination) -> Place {
+        destination == .profile && isVisitor ? .logIn : Place(tab: destination)
+    }
+
+    /// True once it is sure that nobody is logged in.
+    var isVisitor: Bool { menu?.isVisitor == true }
+
+    /// The shelves the menu has room for.
+    var shelves: [MenuShelf] {
+        guard isPad, windowWidth != .compact, !textSize.isAccessibilitySize else { return [] }
+        return menu?.shelves ?? []
+    }
+}
+
+// MARK: - The screens
+
+private extension RootTabView {
+    func tabScreen(_ destination: TopLevelDestination) -> some View {
+        host(destination.route, titleKey: place(of: destination).titleKey) { open, back in
+            PhoneShellBridgeKt.TabRootViewController(destination: destination, openRouteKey: open, goBack: back)
+        }
+    }
+
+    var searchScreen: some View {
+        host(Place.search.route, titleKey: Place.search.titleKey) { open, back in
+            PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back)
+        }
+    }
+
+    func menuPageScreen(_ page: MenuPage) -> some View {
+        host(page.route, titleKey: Place(menuPage: page).titleKey) { open, back in
+            PhoneShellBridgeKt.MenuPageViewController(page: page, openRouteKey: open, goBack: back)
+        }
+    }
+
+    func shelfScreen(_ shelf: MenuShelf) -> some View {
+        host(shelf.placeRoute, titleKey: "library:tabs.shelves") { open, back in
+            MenuBridgeKt.MenuShelfViewController(shelfId: shelf.id, openRouteKey: open, goBack: back)
+        }
+    }
+
+    /// A place's own stack of screens, which also tells the shared screens where the tabs stand.
+    func host(
+        _ route: String,
+        titleKey: String,
+        makeRoot: @escaping (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
+    ) -> some View {
+        NavigationHost(storageKey: route, titleKey: titleKey, stack: stacks.stack(for: route), makeRoot: makeRoot)
+            .tellingWhereTabsStand()
+    }
+
+    /// The foot of the menu: the story to continue, the account, Settings and Log out.
+    var foot: some View {
         ComposeScreen {
-            PhoneShellBridgeKt.ContinueBoxViewController(openRouteKey: { routeKey in
-                stacks.stack(for: selectedRoute).open(routeKey: routeKey)
-            })
+            MenuBridgeKt.MenuFootViewController(
+                openRouteKey: { stacks.stack(for: openPlace).open(routeKey: $0) },
+                openProfile: { selection.wrappedValue = profile },
+                openSettings: openSettings,
+                onHeight: { footHeight = CGFloat($0.doubleValue) }
+            )
         }
-        .frame(height: continueBoxHeight)
-        // The box never touches the menu's edge (S1-E16-56).
-        .padding([.horizontal, .bottom], Self.menuInside)
-    }
-
-    /// Replaces a saved selection that is neither a known tab, Search nor a page of the iPad's menu
-    /// with the start tab.
-    private func dropUnknownSavedTab() {
-        let isSearch = selectedRoute == Self.searchSelection
-        let isMenuPage = isPad && PhoneShellBridgeKt.menuOnlyPages().contains { $0.route == selectedRoute }
-        if !isSearch && !isMenuPage && !PhoneShellBridgeKt.isKnownTabRoute(route: selectedRoute) {
-            selectedRoute = PhoneShellBridgeKt.startTabRoute()
-        }
+        .frame(height: footHeight)
+        // The foot never touches the menu's edge (design rule 9).
+        .padding(PadMenuHead.inside)
     }
 }
 
-/// One tab's name and line icon in the bar.
-///
-/// The name is looked up in Localizable.xcstrings, which APPS-2b generates from src/locales under
-/// the same key as the website ("common:nav.home"), so no word is typed here (CLAUDE.md rule 4).
-/// The icon is the generated vector image "ghemotoc.<iconName>" from APPS-2c, drawn from the
-/// website's own line SVGs (CLAUDE.md rule 16). Both are template images, so the bar tints them.
-struct TabLabel: View {
-    let destination: TopLevelDestination
+// MARK: - Moving between the places
 
-    var body: some View {
-        Label {
-            Text(LocalizedStringKey(destination.labelKey))
-        } icon: {
-            Image("ghemotoc.\(destination.iconName)")
-        }
-    }
-}
-
-/// The name and line icon of a page that only the iPad's menu has.
-struct MenuPageLabel: View {
-    let page: MenuPage
-
-    /// The page's name in the generated Localizable.xcstrings (APPS-2b).
-    static func titleKey(of page: MenuPage) -> String {
-        "common:nav.\(page.route)"
+private extension RootTabView {
+    /// The tab bar's selection. A tap on the place already shown sends it back to its first screen, as
+    /// in Apple's own apps (Apple HIG, Tab bars); a tap on another place just switches.
+    var selection: Binding<String> {
+        Binding(
+            get: { openPlace },
+            set: { tapped in
+                leaveSettingsFor(tapped)
+                if tapped == openPlace { stacks.stack(for: tapped).popToRoot() }
+                selectedRoute = tapped
+            }
+        )
     }
 
-    var body: some View {
-        Label {
-            Text(LocalizedStringKey(Self.titleKey(of: page)))
-        } icon: {
-            // The website's line icons: two speech bubbles, and people (NavIcon.tsx).
-            Image(page.route == "inbox" ? "ghemotoc.messages" : "ghemotoc.people")
+    /// The place on screen. A place that is gone, such as a deleted shelf, the Inbox after logging out or
+    /// a tab an older version saved, gives way to the nearest one, so Apple never gets a place it hasn't.
+    var openPlace: String {
+        if selectedRoute == Place.search.route || PhoneShellBridgeKt.isKnownTabRoute(route: selectedRoute) {
+            return selectedRoute
         }
+        if selectedRoute.hasPrefix(MenuShelf.routeStart) {
+            return shelves.contains { $0.placeRoute == selectedRoute } ? selectedRoute : library
+        }
+        let isMenuPage = PhoneShellBridgeKt.menuOnlyPages().contains { $0.route == selectedRoute }
+        return isPad && isMenuPage && !isVisitor ? selectedRoute : home
+    }
+
+    /// Opens Settings from the menu. Settings belongs to Profile, so it opens there, and Back leads to
+    /// where the member was (design rule 4).
+    func openSettings() {
+        let settings = MenuBridgeKt.settingsRouteKey()
+        let stack = stacks.stack(for: profile)
+        // Settings is open already: back to its first page.
+        placeBeforeSettings = placeBeforeSettings ?? openPlace
+        stack.routeKeys = [settings]
+        selectedRoute = profile
+        tellMenu()
+    }
+
+    /// Back was pressed on Settings: the member returns to the place before it.
+    func leaveSettingsWhenClosed() {
+        guard let before = placeBeforeSettings,
+              !stacks.stack(for: profile).routeKeys.contains(MenuBridgeKt.settingsRouteKey()) else { return }
+        placeBeforeSettings = nil
+        selectedRoute = before
+        tellMenu()
+    }
+
+    /// Another place was picked while Settings from the menu was open: Profile starts at its first
+    /// screen again.
+    func leaveSettingsFor(_ tapped: String) {
+        guard placeBeforeSettings != nil else { return }
+        placeBeforeSettings = nil
+        stacks.stack(for: profile).popToRoot()
+        if tapped == profile { tellMenu() }
+    }
+
+    /// Settings isn't a place of the menu, so then no row is marked.
+    func tellMenu() {
+        MenuBridgeKt.menuPlaceOpened(isProfile: openPlace == profile && placeBeforeSettings == nil)
     }
 }
 
