@@ -23,7 +23,7 @@ import tech.ghemotoc.data.ProfileStory
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.CenteredHint
+import tech.ghemotoc.ui.components.LineUnderBar
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.ListRow
@@ -129,7 +129,7 @@ private fun StoriesList(page: ClassStoriesPage, onShare: () -> Unit, onMakePubli
     }
     PageList {
         item(key = "note") {
-            PageSection(top = GhemotocSpace.tiny) { CenteredHint(stringResource(Res.string.appClasses__sharedNote, page.className)) }
+            LineUnderBar(stringResource(Res.string.appClasses__sharedNote, page.className))
         }
         pageRows(page.stories, key = { it.slug }) { story ->
             val isMine = story.writer.handle == page.myHandle
