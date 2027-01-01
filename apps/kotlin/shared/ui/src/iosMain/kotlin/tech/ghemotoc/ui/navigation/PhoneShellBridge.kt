@@ -17,6 +17,7 @@
  */
 package tech.ghemotoc.ui.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -28,6 +29,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import platform.UIKit.UIViewController
 import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
@@ -131,6 +133,17 @@ fun menuOnlyPages(): List<MenuPage> = listOf(MenuPage.Inbox, MenuPage.Together)
  */
 internal val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeeper(MainScope(), backendForScreens) }
 
+/** The words under an iPhone's tabs, the same for every page. An iPad never draws them from here. */
+private val tabWords = TabWords()
+
+/** Tells Swift now and each time the words under the tabs come or go, for the app's life. */
+fun watchTabWords(onWords: (Boolean) -> Unit) {
+    MainScope().launch { snapshotFlow { tabWords.areShown }.collect { onWords(it) } }
+}
+
+/** Another tab opened: its icons stand alone again. */
+fun hideTabWords() = tabWords.hide()
+
 /**
  * Hosts one shared screen with what every hosted screen needs: the theme and the navigator.
  * Each hosted screen is its own Compose tree, so each needs both around it.
@@ -161,7 +174,8 @@ internal fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, scre
             ) {
                 // Step 3: once the reader closes, the story to continue moves on.
                 FollowReading(route, continueReading)
-                screen()
+                // Step 4: a pull past the page's end brings the words under an iPhone's tabs.
+                Box(Modifier.fillMaxSize().showsTabWords(tabWords)) { screen() }
             }
         }
     }
