@@ -6,7 +6,7 @@
  * parts in the work's order: each part in the library a link (the one being read marked with
  * aria-current and "You are here"), each missing one greyed out and opening nothing, three or more
  * in a row folded into one row with "Show N". 60 parts load at a time, with "Show the next 60".
- * The list shows whole in the panel column and scrolls inside the bottom sheet, like the plain list.
+ * The list scrolls inside the panel at every width, like the plain list.
  * Who uses it: ChapterContentsPlace. What it calls: useMissingContents and MissingPartRows.
  */
 import type { RefObject } from 'react';
@@ -33,7 +33,7 @@ interface ReaderMissingContentsProps {
   currentCode: string;
   /** The reader's place and each chapter's state, for the ticks and the percentage. */
   reader: ContentsRowReader;
-  /** The list's classes: whole in the panel column, scrolling in the sheet. */
+  /** The list's classes: it scrolls inside the panel. */
   listClassName: string;
 }
 
