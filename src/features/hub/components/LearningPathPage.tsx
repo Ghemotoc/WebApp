@@ -21,6 +21,7 @@ import { useLearningPath, type LearningPathState } from '../hooks/useLearningPat
 import { dayFromAddress, lessonParagraphs, nextOpenDay } from '../lib/learningPath';
 import { useHubTranslation } from '../registerHubTranslations';
 
+import { HubVisitorWaysIn } from './HubVisitorWaysIn';
 import { PathStepList } from './PathStepList';
 
 /**
@@ -144,7 +145,7 @@ function PathBody() {
 }
 
 /**
- * Renders the page: the path when signed in, a log-in line when not.
+ * Renders the page: the path when signed in, the ways in when not.
  *
  * @returns the page
  */
@@ -161,14 +162,7 @@ export function LearningPathPage() {
         <h1 className="page-title">{t('hub.path.heading')}</h1>
         <p className="m-0 type-long leading-relaxed text-ink-muted">{t('hub.path.intro')}</p>
       </header>
-      {isKnown && userId === null && (
-        <p className="m-0 text-ink-muted">
-          {t('path.signedOut')}{' '}
-          <Link to="/sign-in" className="text-link underline">
-            {t('hub.logIn')}
-          </Link>
-        </p>
-      )}
+      {isKnown && userId === null && <HubVisitorWaysIn page="path" />}
       {userId !== null && <PathBody />}
     </PageContainer>
   );

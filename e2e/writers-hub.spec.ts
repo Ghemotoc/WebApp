@@ -11,9 +11,10 @@
  *   entries count, without a sideways scroll at phone width (GAPS-12a);
  * - the avatar menu has Resources, which lists the twenty-one how-to guides from the CMS and the
  *   writers' rights page, and a guide opens as its help page;
- * - signed out, /hub asks the visitor to log in;
+ * - signed out, /hub, its contests and its learning path offer Join free and Log in, and both come
+ *   back to the same page (S1-E21-01);
  * - the Contests heading's "Contests and results" link opens /hub/contests, with the open contests
- *   and the published results; signed out it shows the results and a log-in line (NEWLOOK-3c);
+ *   and the published results; signed out it shows the results and the two ways in (NEWLOOK-3c, S1-E21-01);
  * - both pages have no serious axe issue and no sideways scroll at 390, 768 and 1440 px, in light
  *   and night, Romanian and English (CLAUDE.md rules 9 and 21), and no doodle is drawn.
  * Test data: a throwaway account of its own, because the axe views change the account's language
@@ -113,6 +114,13 @@ async function openSignedIn(browser: Browser): Promise<Page> {
   await useSessionInBrowser(context, data.session);
   return context.newPage();
 }
+
+/** What each page of the hub says to a visitor, in Romanian, as the browser opens (S1-E21-01). */
+const visitorPages = [
+  { address: '/hub', line: 'Concursuri, ghiduri și unelte de scris pentru membri.' },
+  { address: '/hub/contests', line: 'Membrii văd aici concursurile deschise.' },
+  { address: '/hub/path?day=3', line: 'Membrii pot urma aici cele șapte zile.' },
+] as const;
 
 test.describe('the Writers’ hub and Resources (G9a)', () => {
   test.describe.configure({ mode: 'serial' });
@@ -224,7 +232,7 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await expect(week.getByText('în ultimele 7 zile')).toHaveCount(0);
     await expect(week.getByRole('link', { name: 'Toate cifrele' })).toHaveAttribute(
       'href',
-      '/write',
+      '/write/stats',
     );
     // Nothing scrolls sideways at phone width with the card in.
     const overflow = await page.evaluate(
@@ -261,13 +269,23 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await page.context().close();
   });
 
-  test('signed out, the hub asks the visitor to log in', async ({ page }) => {
-    // The interface opens in Romanian for everyone (decided 17 Oct 2026, 11:48).
-    await page.goto('/hub');
-    await expect(
-      page.getByText('Intră în cont pentru concursuri, ghiduri și unelte de scris.'),
-    ).toBeVisible();
-  });
+  for (const { address, line } of visitorPages) {
+    test(`signed out, ${address} offers Join free and Log in`, async ({ page }) => {
+      await page.goto(address);
+      const main = page.getByRole('main');
+      await expect(main.getByText(line)).toBeVisible();
+      // Both come back to the page the visitor was on.
+      const next = encodeURIComponent(address);
+      await expect(main.getByRole('link', { name: 'Înscrie-te gratuit' })).toHaveAttribute(
+        'href',
+        `/sign-up?next=${next}`,
+      );
+      await expect(main.getByRole('link', { name: 'Conectează-te' })).toHaveAttribute(
+        'href',
+        `/sign-in?next=${next}`,
+      );
+    });
+  }
 
   test('the hub’s Contests and results link opens every contest and the results', async ({
     browser,
@@ -300,11 +318,10 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await page.context().close();
   });
 
-  test('signed out, Contests and results shows the results and asks to log in', async ({
+  test('signed out, Contests and results shows the results and no open contests', async ({
     page,
   }) => {
     await page.goto('/hub/contests');
-    await expect(page.getByText('Intră în cont să vezi concursurile deschise.')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Rezultate', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Deschise pentru înscrieri' })).toHaveCount(0);
   });

@@ -1,0 +1,11 @@
+{
+  "writingPrompts": "Skrivövningar",
+  "writersHub": "Skribenthubben",
+  "noIdea": "Ingen idé än?",
+  "pickPrompt": "Välj en skrivövning.",
+  "forVisitors": {
+    "hub": "Tävlingar, guider och skrivverktyg för medlemmar.",
+    "contests": "Här ser medlemmar de öppna tävlingarna.",
+    "path": "Här kan medlemmar följa de sju dagarna."
+  }
+}
