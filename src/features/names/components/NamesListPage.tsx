@@ -20,7 +20,7 @@ import { useNamesTranslation } from '../registerNamesTranslations';
 import { LetterLinks } from './LetterLinks';
 import { ListPageLinks, NameRows } from './NameRows';
 import { NamesClosing } from './NamesClosing';
-import { NamesState } from './NamesState';
+import { PageState } from '@/app/shell/PageState';
 
 /**
  * The green box: the title, the note about missing meanings and the links to the other lists.
@@ -68,7 +68,7 @@ export function NamesListPage({ place }: { place: NamesAddress & { languageSlug:
   const linkTo = useNamesLinks();
   const { data, isError } = useNamesList(place);
   if (isError || data === undefined || data === null) {
-    return <NamesState isError={isError} isMissing={data === null} />;
+    return <PageState isError={isError} isMissing={data === null} />;
   }
   return (
     <PageContainer className="flex flex-col gap-4 pt-6 pb-16">

@@ -128,6 +128,7 @@ const pagePatterns: ReadonlyArray<readonly [RegExp, FooterPageKey]> = [
   // The page of a classic writer (S1-E5-17).
   [/^\/authors\/[^/]+/, 'classics'],
   [/^\/character-names\/[^/]+/, 'write'],
+  [/^\/prompts\/[^/]+/, 'write'],
   [/^\/discover\/(c|t|g|m|all)\/[^/]+$/, 'list'],
   [/^\/discover\/[^/]+\/[^/]+(\/[^/]+)?$/, 'savedSearch'],
   [/^\/guides\/.+/, 'guide'],

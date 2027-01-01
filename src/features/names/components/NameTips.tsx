@@ -13,7 +13,7 @@ import { namesDrawings } from '@/components/icons/phosphor/namesDrawings';
 
 import { useNamesTranslation } from '../registerNamesTranslations';
 
-import { PhoneFold } from './PhoneFold';
+import { PhoneFold } from '@/components/ui/PhoneFold';
 
 /**
  * The tips in the page's order.

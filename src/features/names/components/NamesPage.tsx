@@ -22,9 +22,9 @@ import { NameQuestions } from './NameQuestions';
 import { ListPageLinks, NameRows } from './NameRows';
 import { NamesByLanguage, underTheNamesClass } from './NamesByLanguage';
 import { NamesClosing } from './NamesClosing';
-import { NamesState } from './NamesState';
+import { PageState } from '@/app/shell/PageState';
 import { NameTips } from './NameTips';
-import { PhoneFold } from './PhoneFold';
+import { PhoneFold } from '@/components/ui/PhoneFold';
 import { TenNames } from './TenNames';
 
 /**
@@ -129,7 +129,7 @@ function NamesPageBody({ page }: { page: NamesPageData }) {
 export function NamesPage({ languageSlug }: { languageSlug: string | null }) {
   const { data, isError } = useNamesPage(languageSlug);
   if (isError || data === undefined || data === null) {
-    return <NamesState isError={isError} isMissing={data === null} />;
+    return <PageState isError={isError} isMissing={data === null} />;
   }
   return <NamesPageBody page={data} />;
 }

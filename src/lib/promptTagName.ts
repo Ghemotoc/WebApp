@@ -12,8 +12,10 @@ export type PromptTagNames = Partial<Record<string, string>>;
 /** The prompt a story was started from, as story_prompt_json() answers it. */
 export interface StoryPrompt {
   promptId: string;
-  kind: 'weekly' | 'campaign';
+  kind: 'weekly' | 'campaign' | 'library';
   names: PromptTagNames;
+  /** Its page, the part after "/prompts/", for a prompt of the library; null for the others. */
+  address: string | null;
 }
 
 /**
@@ -23,13 +25,23 @@ export interface StoryPrompt {
  * @returns the prompt, or null
  */
 export function storyPromptFrom(
-  answer: { prompt_id: string; prompt_kind: string; names: PromptTagNames } | null | undefined,
+  answer:
+    | {
+        prompt_id: string;
+        prompt_kind: string;
+        names: PromptTagNames;
+        address?: string | undefined;
+      }
+    | null
+    | undefined,
 ): StoryPrompt | null {
   if (answer === null || answer === undefined) return null;
+  const kinds = ['campaign', 'library'] as const;
   return {
     promptId: answer.prompt_id,
-    kind: answer.prompt_kind === 'campaign' ? 'campaign' : 'weekly',
+    kind: kinds.find((kind) => kind === answer.prompt_kind) ?? 'weekly',
     names: answer.names,
+    address: answer.address ?? null,
   };
 }
 

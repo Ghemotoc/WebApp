@@ -8,10 +8,12 @@
  * this component only. The question "What's missing?" joins once last names are on the site.
  * Who shows it: NamesPage. What it calls: LanguageFinder and random_character_names().
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { LoadFailedLine } from '@/components/ui/LoadFailedLine';
+import { PickerQuestion } from '@/components/ui/PickerQuestion';
 import { letterOfSlug } from '@/lib/characterNames';
 
 import type { ListedLanguage } from '../api/characterNames';
@@ -21,7 +23,6 @@ import { letterClass, letterGridClass, letterLines } from '../lib/letterGrid';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
 import { LanguageFinder } from './LanguageFinder';
-import { LoadFailedLine } from './LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
 import { UseNameLink } from './UseNameLink';
 
@@ -52,39 +53,6 @@ function lettersOf(languages: ListedLanguage[], slug: string | null): string[] {
   return languages.find((language) => language.slug === slug)?.letters ?? [];
 }
 
-/**
- * A question: which step it is, the question as the heading, its answers and the way back.
- *
- * @param props.step - 1 or 2
- * @param props.question - the question
- * @param props.takesFocus - true once somebody has answered something: the focus then moves to the
- *   new question, but never while the page loads
- * @param props.children - the answers
- * @returns the question
- */
-function Question(props: {
-  step: number;
-  question: string;
-  takesFocus: boolean;
-  children: ReactNode;
-}) {
-  const { t } = useNamesTranslation();
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const { takesFocus } = props;
-  useEffect(() => {
-    if (takesFocus) headingRef.current?.focus({ preventScroll: true });
-  }, [takesFocus]);
-  return (
-    <div className="flex min-w-0 flex-col">
-      <p className="m-0 mb-2 type-meta text-on-card">{t('helper.step', { n: props.step, m: 2 })}</p>
-      <h3 ref={headingRef} tabIndex={-1} className="m-0 type-heading text-on-card">
-        {props.question}
-      </h3>
-      {props.children}
-    </div>
-  );
-}
-
 /** What the letter step needs. */
 interface LetterStepProps {
   letters: string[];
@@ -100,7 +68,11 @@ interface LetterStepProps {
 function LetterStep({ letters, onPick, onBack }: LetterStepProps) {
   const { t } = useNamesTranslation();
   return (
-    <Question step={2} question={t('helper.letter')} takesFocus>
+    <PickerQuestion
+      stepLine={t('helper.step', { n: 2, m: 2 })}
+      question={t('helper.letter')}
+      takesFocus
+    >
       <button
         type="button"
         onClick={() => onPick(null)}
@@ -122,7 +94,7 @@ function LetterStep({ letters, onPick, onBack }: LetterStepProps) {
       >
         {t('helper.back')}
       </button>
-    </Question>
+    </PickerQuestion>
   );
 }
 
@@ -240,11 +212,15 @@ export function HelpMePick({ languages }: { languages: ListedLanguage[] }) {
         {t('helper.title')}
       </h2>
       {step === 'language' && (
-        <Question step={1} question={t('helper.language')} takesFocus={steps.hasStarted}>
+        <PickerQuestion
+          stepLine={t('helper.step', { n: 1, m: 2 })}
+          question={t('helper.language')}
+          takesFocus={steps.hasStarted}
+        >
           <div className="mt-3 rounded-field bg-surface-inner p-3 sm:mt-5">
             <LanguageFinder isShort languages={languages} onPick={steps.pickLanguage} />
           </div>
-        </Question>
+        </PickerQuestion>
       )}
       {step === 'letter' && (
         <LetterStep

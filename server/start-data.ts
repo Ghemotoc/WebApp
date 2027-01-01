@@ -35,6 +35,7 @@
  * link-reads.ts, page-links.ts, signup-context.ts and signup-ip.ts.
  */
 import { namesReadOf, parseCharacterNamesPath } from '../src/lib/characterNames.ts';
+import { parsePromptsPath, promptsReadOf } from '../src/lib/promptLibrary.ts';
 import { firstVisitLanguageOf } from '../src/lib/browser-language.ts';
 import { landingPageArguments } from '../src/lib/landingPageRead.ts';
 import { pageFromSearch, storiesBefore, storiesPerPage } from '../src/lib/pageNumbers.ts';
@@ -320,9 +321,18 @@ function forumsReads(page: StartPage): StartRead[] {
   ];
 }
 
-/** The writing prompts with their stories (PromptsPage, S1-E11-107): one read for the whole page. */
-function promptsReads(page: StartPage): StartRead[] {
-  return [{ target: 'rpc/prompts_page', body: { wanted_language: page.language } }];
+/**
+ * The writing prompts (S1-E11-129): the library, a kind or a topic, one prompt, or the earlier
+ * weekly ones. The screen asks the same question, so the prompt on the card is the one in the
+ * first HTML.
+ *
+ * @param path - the path without its language
+ * @param page - the page's language
+ * @returns the page's read, or null for any other address
+ */
+function promptsReads(path: string, page: StartPage): StartRead[] | null {
+  const place = parsePromptsPath(path);
+  return place === null ? null : [promptsReadOf(place, page.language)];
 }
 
 /** The named lists a visitor may open (discoverListKinds, without a member's own two). */
@@ -416,7 +426,6 @@ const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefi
   '/discover': discoverReads,
   '/classics': classicsReads,
   '/forums': forumsReads,
-  '/prompts': promptsReads,
 };
 
 /**
@@ -451,6 +460,7 @@ export function startReadsFor(page: StartPage): StartRead[] {
     wholePathReads[path]?.(page) ??
     namedPageReads(path, page) ??
     namesReads(path, page) ??
+    promptsReads(path, page) ??
     listReads(path, page);
   return reads === null ? [] : [...frameReads(page), ...reads];
 }

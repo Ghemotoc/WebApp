@@ -1,0 +1,359 @@
+{
+  "google": {
+    "main": "Teme de scris și idei de povești, una nouă în fiecare săptămână",
+    "story": {
+      "title": "Teme pentru povestiri, de la fantasy la prima frază",
+      "description": "Teme pentru povestiri fantasy, de dragoste, polițiste, horror și altele. Alege un subiect, citește temele și începe să scrii. Le citești fără cont."
+    },
+    "poem": {
+      "title": "Idei de poezii, de la dragoste la natură",
+      "description": "Idei de poezii despre dragoste, natură, familie, casă și altele. Alege un subiect, citește temele și începe o poezie. Le citești fără cont."
+    },
+    "play": {
+      "title": "Teme de scene pentru teatru, monologuri și dialoguri",
+      "description": "Teme de scene pentru două personaje, monologuri, piese scurte și scene amuzante. Alege un subiect și începe o piesă. Le citești fără cont."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} la alegere",
+      "story": "{{heading}}, gratuit. Sunt {{count}} aici: alege una și începe-ți povestea. Le citești fără cont și poți schimba orice într-o temă.",
+      "poem": "{{heading}}, gratuit. Sunt {{count}} aici: alege una și începe-ți poezia. Le citești fără cont și poți schimba orice într-o temă.",
+      "play": "{{heading}}, gratuit. Sunt {{count}} aici: alege una și începe-ți piesa. Le citești fără cont și poți schimba orice într-o temă."
+    }
+  },
+  "main": {
+    "title": "Teme de scris pentru povești, poezii și piese de teatru",
+    "intro": "Apare una nouă în fiecare luni, iar mai jos sunt destule dacă nu mai ai răbdare."
+  },
+  "card": {
+    "label": "Scrie despre asta",
+    "announced": "Temă nouă: {{name}}"
+  },
+  "start": {
+    "story": "Începe o poveste",
+    "poem": "Începe o poezie",
+    "play": "Începe o piesă"
+  },
+  "surprise": "Surprinde-mă",
+  "week": {
+    "title": "Tema săptămânii",
+    "write": "Scrie pornind de la temă",
+    "earlier": "Teme mai vechi",
+    "stories": "Povești pornite de la tema săptămânii",
+    "empty": "Încă n-a publicat nimeni una, așa că a ta ar fi prima."
+  },
+  "find": {
+    "title": "Găsește o temă",
+    "question": "Ce scrii?",
+    "story": "Povești și romane",
+    "poem": "Poezii",
+    "play": "Teatru și scenarii",
+    "help": "Ajută-mă să aleg"
+  },
+  "helper": {
+    "mood": "De ce ai chef?",
+    "story": "O poveste",
+    "poem": "O poezie",
+    "play": "O piesă de teatru",
+    "kindStory": "Ce fel de poveste?",
+    "kindPoem": "Ce fel de poezie?",
+    "kindPlay": "Ce fel de piesă?",
+    "anyKind": "Orice fel",
+    "step": "{{n}} din {{m}}",
+    "back": "Înapoi",
+    "again": "Începe din nou"
+  },
+  "band": {
+    "story": "Teme pentru povestiri",
+    "poem": "Idei de poezii",
+    "poemsLine": "Teme pentru poezii",
+    "play": "Teme de scene pentru teatru",
+    "more": "Vezi mai multe",
+    "fromPrompt": "de la {{title}}"
+  },
+  "read": {
+    "story_one": "Citește {{count}} poveste",
+    "story_other": "Citește {{count}} de povești",
+    "poem_one": "Citește {{count}} poezie",
+    "poem_other": "Citește {{count}} de poezii",
+    "play_one": "Citește {{count}} piesă",
+    "play_other": "Citește {{count}} de piese",
+    "mixed": "Citește ce au scris alții",
+    "story_few": "Citește {{count}} povești",
+    "poem_few": "Citește {{count}} poezii",
+    "play_few": "Citește {{count}} piese"
+  },
+  "more": {
+    "title": "Mai încearcă",
+    "idea": {
+      "title": "Cum găsești o idee de poveste",
+      "body": "Un ghid pentru zilele în care nu vine nimic.",
+      "link": "Citește ghidul"
+    },
+    "write": {
+      "title": "Scrie",
+      "body": "Poeziile și piesele au așezarea lor, așa că arată cum le-ai scris.",
+      "link": "Despre scris"
+    },
+    "where": {
+      "title": "Unde îți publici textele",
+      "body": "Verifică patru lucruri înainte să publici oriunde.",
+      "link": "Vezi cele patru lucruri"
+    }
+  },
+  "questions": {
+    "title": "Întrebări",
+    "how": {
+      "question": "Cum folosesc o temă de scris?",
+      "answer": "Alege una, începe o poveste și vezi unde ajunge. Nu ai termen și poți schimba orice în ea."
+    },
+    "owner": {
+      "question": "A cui e povestea?",
+      "answer": "A ta, și o poți publica oriunde altundeva."
+    },
+    "free": {
+      "question": "Temele sunt gratuite?",
+      "answer": "Da, și publicarea la fel."
+    },
+    "ai": {
+      "question": "Textele mele sunt folosite ca să antreneze AI?",
+      "answer": "Nu, nu folosim niciodată poveștile tale ca să antrenăm AI. Nici editorul nu are vreun AI care să scrie în locul tău, pentru că ne-ar plăcea să vedem ce iese din imaginația ta. Dar știm că AI e un instrument și că îi ajută pe oameni în feluri diferite. Așa că, dacă te-a ajutat la o poveste, spune asta când o publici, iar cititorii văd pe etichetă."
+    }
+  },
+  "closing": {
+    "title": "Alege una și începe",
+    "body": "Primul rând e cel mai greu, așa că scrie orice și schimbă-l mâine."
+  },
+  "topic": {
+    "back": "Teme de scris",
+    "line": "Nu te hotărăști? Închide ochii și pune degetul pe una.",
+    "topics": "Subiecte",
+    "showMore": "Arată mai multe",
+    "shown": "{{shown}} din {{total}}"
+  },
+  "one": {
+    "written": "Scrise pornind de la tema asta",
+    "empty": "Încă n-a scris nimeni pornind de la tema asta. Începi tu?",
+    "moreLike": "Teme asemănătoare",
+    "googleTitle": "{{title}}: o temă de scris și poveștile ei"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Teme de scris fantasy"
+      },
+      "romance": {
+        "label": "Dragoste",
+        "heading": "Teme de scris despre dragoste"
+      },
+      "dialogue": {
+        "label": "Dialog",
+        "heading": "Teme de dialog"
+      },
+      "comedy": {
+        "label": "Amuzante",
+        "heading": "Teme de scris amuzante"
+      },
+      "mystery": {
+        "label": "Mister",
+        "heading": "Teme de scris cu mister"
+      },
+      "horror": {
+        "label": "Horror",
+        "heading": "Teme de scris horror"
+      },
+      "sci-fi": {
+        "label": "SF",
+        "heading": "Teme de scris SF"
+      },
+      "characters": {
+        "label": "Personaje",
+        "heading": "Teme de scris despre personaje"
+      },
+      "first-lines": {
+        "label": "Prima frază",
+        "heading": "Idei pentru prima frază"
+      },
+      "your-novel": {
+        "label": "Romanul tău",
+        "heading": "Teme de scris pentru un roman"
+      },
+      "adventure": {
+        "label": "Aventură",
+        "heading": "Teme de scris cu aventuri"
+      },
+      "fairy-tales": {
+        "label": "Basme",
+        "heading": "Teme de scris pentru basme"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Teme de scris despre familie"
+      },
+      "friends": {
+        "label": "Prieteni",
+        "heading": "Teme de scris despre prieteni"
+      },
+      "school": {
+        "label": "Școală",
+        "heading": "Teme de scris despre școală"
+      },
+      "history": {
+        "label": "Istorie",
+        "heading": "Teme de ficțiune istorică"
+      },
+      "animals": {
+        "label": "Animale",
+        "heading": "Teme de scris despre animale"
+      },
+      "twists": {
+        "label": "Răsturnări",
+        "heading": "Idei de povești cu răsturnare de situație"
+      },
+      "everyday-life": {
+        "label": "Viața de zi cu zi",
+        "heading": "Teme de scris despre viața de zi cu zi"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Dragoste",
+        "heading": "Idei de poezii de dragoste"
+      },
+      "sad": {
+        "label": "Triste",
+        "heading": "Idei de poezii triste"
+      },
+      "nature": {
+        "label": "Natură",
+        "heading": "Idei de poezii despre natură"
+      },
+      "friendship": {
+        "label": "Prietenie",
+        "heading": "Idei de poezii despre prietenie"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Idei de poezii despre familie"
+      },
+      "short-poems": {
+        "label": "Poezii scurte",
+        "heading": "Idei de poezii scurte"
+      },
+      "feelings": {
+        "label": "Sentimente",
+        "heading": "Idei de poezii despre sentimente"
+      },
+      "missing-you": {
+        "label": "Dor",
+        "heading": "Idei de poezii despre dor"
+      },
+      "for-somebody": {
+        "label": "Pentru cineva",
+        "heading": "Idei de poezii pentru cineva"
+      },
+      "animals": {
+        "label": "Animale",
+        "heading": "Idei de poezii despre animale"
+      },
+      "childhood": {
+        "label": "Copilărie",
+        "heading": "Idei de poezii despre copilărie"
+      },
+      "home": {
+        "label": "Acasă",
+        "heading": "Idei de poezii despre acasă"
+      },
+      "food": {
+        "label": "Mâncare",
+        "heading": "Idei de poezii despre mâncare"
+      },
+      "city": {
+        "label": "Oraș",
+        "heading": "Idei de poezii despre oraș"
+      },
+      "night": {
+        "label": "Noapte",
+        "heading": "Idei de poezii despre noapte"
+      },
+      "time": {
+        "label": "Timp",
+        "heading": "Idei de poezii despre timp"
+      },
+      "small-things": {
+        "label": "Lucruri mici",
+        "heading": "Idei de poezii despre lucruri mici"
+      },
+      "people": {
+        "label": "Oameni",
+        "heading": "Idei de poezii despre oameni"
+      },
+      "work": {
+        "label": "Muncă",
+        "heading": "Idei de poezii despre muncă"
+      },
+      "the-world": {
+        "label": "Lumea",
+        "heading": "Idei de poezii despre lume"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "Doi oameni",
+        "heading": "Teme de scene pentru două personaje"
+      },
+      "monologue": {
+        "label": "Monolog",
+        "heading": "Teme pentru monologuri"
+      },
+      "short-plays": {
+        "label": "Piese scurte",
+        "heading": "Idei de piese scurte"
+      },
+      "comedy": {
+        "label": "Comedie",
+        "heading": "Teme de scene amuzante"
+      },
+      "love": {
+        "label": "Dragoste",
+        "heading": "Teme de scene de dragoste"
+      },
+      "mystery": {
+        "label": "Mister",
+        "heading": "Teme de scene cu mister"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Teme de scene despre familie"
+      },
+      "friends": {
+        "label": "Prieteni",
+        "heading": "Teme de scene despre prieteni"
+      },
+      "school": {
+        "label": "Școală",
+        "heading": "Teme de scene despre școală"
+      },
+      "work": {
+        "label": "Muncă",
+        "heading": "Teme de scene despre muncă"
+      },
+      "strangers": {
+        "label": "Necunoscuți",
+        "heading": "Teme de scene între necunoscuți"
+      },
+      "one-room": {
+        "label": "O cameră",
+        "heading": "Teme de scene într-o singură cameră"
+      },
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Teme de scene fantasy"
+      },
+      "history": {
+        "label": "Istorie",
+        "heading": "Teme de scene istorice"
+      }
+    }
+  }
+}

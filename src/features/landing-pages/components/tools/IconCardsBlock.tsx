@@ -14,11 +14,11 @@ import { useId } from 'react';
 import { Link } from 'react-router';
 
 import { AboutIcon } from '@/components/icons/AboutIcon';
+import { useIsPhoneWidth } from '@/components/ui/useIsPhoneWidth';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { cn } from '@/lib/utils';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
-import { useIsPhoneWidth } from '../../hooks/useIsPhoneWidth';
 import { wordsOf } from '../../lib/blocks';
 import { parseIconCards, type IconCard } from '../../lib/iconCardLines';
 import { tintClassOf } from '../../lib/tints';

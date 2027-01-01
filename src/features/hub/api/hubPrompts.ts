@@ -26,17 +26,20 @@ import { hubStaffErrorFrom } from './hubStaffErrors';
  */
 export type PromptKind = 'weekly' | 'campaign';
 
+/** The kinds a story can be started from: also a prompt of the library (S1-E11-129). */
+export type StartedPromptKind = PromptKind | 'library';
+
 /** One prompt as members see it. */
 export interface HubPrompt {
   promptId: string;
-  kind: PromptKind;
+  kind: StartedPromptKind;
   /** The prompt in the reader's language, or in English when that language is missing. */
   words: string;
   /** The language the words are in, for screen readers (WCAG 3.1.2). */
   wordsLanguage: string;
   /** Its short name, the tag its stories carry (S1-E11-105); null when it has none. */
   tagName: string | null;
-  /** The last of its days (YYYY-MM-DD, Romania time, included). */
+  /** The last of its days (YYYY-MM-DD, Romania time, included); empty for a prompt of the library. */
   endsOn: string;
   /** True while today is one of its days. */
   isCurrent: boolean;
@@ -90,6 +93,16 @@ export function promptIdFrom(value: string | null): string | null {
 }
 
 /**
+ * Reads a prompt's kind.
+ *
+ * @param kind - the kind as the database names it
+ * @returns the kind; weekly for anything unknown
+ */
+function startedPromptKindOf(kind: string): StartedPromptKind {
+  return kind === 'campaign' || kind === 'library' ? kind : 'weekly';
+}
+
+/**
  * The weekly prompts that have started, newest first (at most 8), then the campaign prompt that
  * runs today, if there is one.
  *
@@ -111,12 +124,13 @@ export async function fetchHubPrompts(
   if (error !== null) throw new Error(`Could not read the writing prompts: ${error.message}`);
   return data.map((row) => ({
     promptId: row.prompt_id,
-    kind: row.prompt_kind === 'campaign' ? 'campaign' : 'weekly',
+    kind: startedPromptKindOf(row.prompt_kind),
     words: row.words,
     wordsLanguage: row.words_language,
     // The generated types don't know that a prompt may have no short name: null then.
     tagName: (row.tag_name as string | null) ?? null,
-    endsOn: row.ends_on,
+    // The generated types don't know that a prompt of the library has no last day.
+    endsOn: (row.ends_on as string | null) ?? '',
     isCurrent: row.is_current,
     writerCount: row.writer_count,
     // The generated types don't know that a prompt may have no page: the database sends null then.
@@ -180,7 +194,8 @@ export function textsByLanguageFrom(texts: unknown): PromptWords {
 }
 
 /**
- * Every prompt, of both kinds, that isn't deleted, newest start day first, for staff.
+ * Every weekly and campaign prompt that isn't deleted, newest start day first, for staff. The
+ * library's prompts come from content/prompts/, so the staff page leaves them out (S1-E11-129).
  *
  * @param client - the shared Supabase client
  * @returns the prompts; empty for anyone without the contests area (the policy shows them none)
@@ -192,6 +207,7 @@ export async function fetchStaffPrompts(client: AppSupabaseClient): Promise<Staf
     .select(
       'id, prompt_kind, prompt_ro, prompt_en, other_words, tag_names, starts_on, ends_on, campaign_slug',
     )
+    .neq('prompt_kind', 'library')
     .order('starts_on', { ascending: false });
   if (error !== null) throw new Error(`Could not read the writing prompts: ${error.message}`);
   return data.map((row) => ({

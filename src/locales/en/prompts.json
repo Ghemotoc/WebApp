@@ -1,0 +1,359 @@
+{
+  "google": {
+    "main": "Writing prompts and story ideas, a new one every week",
+    "story": {
+      "title": "Short story prompts, from fantasy to first lines",
+      "description": "Short story prompts for fantasy, romance, mystery, horror and more. Pick a topic, read the prompts and start writing. No sign-up to read them."
+    },
+    "poem": {
+      "title": "Poem ideas and poetry prompts, from love to nature",
+      "description": "Poem ideas about love, nature, family, home and more. Pick a topic, read the prompts and start a poem. No sign-up to read them."
+    },
+    "play": {
+      "title": "Scene prompts for plays, monologues and dialogue",
+      "description": "Scene prompts for two people, monologues, short plays and funny scenes. Pick a topic, read the prompts and start a play. No sign-up to read them."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} to try",
+      "story": "{{heading}}, free to use. Read {{count}}, pick one and start your story. No sign-up to read them, and you can change anything in a prompt.",
+      "poem": "{{heading}}, free to use. Read {{count}}, pick one and start your poem. No sign-up to read them, and you can change anything in a prompt.",
+      "play": "{{heading}}, free to use. Read {{count}}, pick one and start your play. No sign-up to read them, and you can change anything in a prompt."
+    }
+  },
+  "main": {
+    "title": "Writing prompts for stories, poems and plays",
+    "intro": "There’s a new one every Monday, and plenty more below if you can’t wait."
+  },
+  "card": {
+    "label": "Write about this",
+    "announced": "New prompt: {{name}}"
+  },
+  "start": {
+    "story": "Start a story",
+    "poem": "Start a poem",
+    "play": "Start a play"
+  },
+  "surprise": "Surprise me",
+  "week": {
+    "title": "The prompt of this week",
+    "write": "Write from this prompt",
+    "earlier": "Earlier prompts",
+    "stories": "Stories from the prompt of this week",
+    "empty": "Nobody has posted one yet, so you’d be the first."
+  },
+  "find": {
+    "title": "Find a prompt",
+    "question": "What are you writing?",
+    "story": "Stories and novels",
+    "poem": "Poems",
+    "play": "Plays and scripts",
+    "help": "Help me pick"
+  },
+  "helper": {
+    "mood": "What are you in the mood for?",
+    "story": "A story",
+    "poem": "A poem",
+    "play": "A play",
+    "kindStory": "What kind of story?",
+    "kindPoem": "What kind of poem?",
+    "kindPlay": "What kind of play?",
+    "anyKind": "Any kind",
+    "step": "{{n}} of {{m}}",
+    "back": "Back",
+    "again": "Start again"
+  },
+  "band": {
+    "story": "Short story prompts",
+    "poem": "Poem ideas",
+    "poemsLine": "Poetry prompts",
+    "play": "Scene prompts for plays",
+    "more": "See more",
+    "fromPrompt": "from {{title}}"
+  },
+  "read": {
+    "story_one": "Read {{count}} story",
+    "story_few": "Read {{count}} stories",
+    "story_other": "Read {{count}} stories",
+    "poem_one": "Read {{count}} poem",
+    "poem_few": "Read {{count}} poems",
+    "poem_other": "Read {{count}} poems",
+    "play_one": "Read {{count}} play",
+    "play_few": "Read {{count}} plays",
+    "play_other": "Read {{count}} plays",
+    "mixed": "Read what people wrote"
+  },
+  "more": {
+    "title": "More to try",
+    "idea": {
+      "title": "Finding a story idea",
+      "body": "A guide for the days when nothing comes.",
+      "link": "Read the guide"
+    },
+    "write": {
+      "title": "Write",
+      "body": "Poems and plays have their own layouts, so they look the way you wrote them.",
+      "link": "About writing"
+    },
+    "where": {
+      "title": "Where to post your writing",
+      "body": "Check four things before you post it anywhere.",
+      "link": "See the four checks"
+    }
+  },
+  "questions": {
+    "title": "Questions",
+    "how": {
+      "question": "How do I use a writing prompt?",
+      "answer": "Pick one, start a story and see where it goes. There’s no deadline, and you can change anything you like in it."
+    },
+    "owner": {
+      "question": "Who owns the story?",
+      "answer": "You do, and you can post it anywhere else too."
+    },
+    "free": {
+      "question": "Are the prompts free?",
+      "answer": "Yes, and so is posting."
+    },
+    "ai": {
+      "question": "Is my writing used to train AI?",
+      "answer": "No, we never use your stories to train AI. The editor has no AI that writes for you either, because we’d love to see what your own imagination comes up with. But we know AI is a tool, and it helps different people in different ways. So if it helped you with a story, say so when you post it, and readers see it on the label."
+    }
+  },
+  "closing": {
+    "title": "Pick one and start",
+    "body": "The first line is the hardest, so write any line and change it tomorrow."
+  },
+  "topic": {
+    "back": "Writing prompts",
+    "line": "Can’t choose? Close your eyes and point.",
+    "topics": "Topics",
+    "showMore": "Show more",
+    "shown": "{{shown}} of {{total}}"
+  },
+  "one": {
+    "written": "Written from this prompt",
+    "empty": "Nobody has written from this one yet. Want to go first?",
+    "moreLike": "More prompts like this",
+    "googleTitle": "{{title}}: a writing prompt and its stories"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Fantasy writing prompts"
+      },
+      "romance": {
+        "label": "Romance",
+        "heading": "Romance writing prompts"
+      },
+      "dialogue": {
+        "label": "Dialogue",
+        "heading": "Dialogue prompts"
+      },
+      "comedy": {
+        "label": "Comedy",
+        "heading": "Funny writing prompts"
+      },
+      "mystery": {
+        "label": "Mystery",
+        "heading": "Mystery writing prompts"
+      },
+      "horror": {
+        "label": "Horror",
+        "heading": "Horror writing prompts"
+      },
+      "sci-fi": {
+        "label": "Sci fi",
+        "heading": "Sci fi writing prompts"
+      },
+      "characters": {
+        "label": "Characters",
+        "heading": "Character writing prompts"
+      },
+      "first-lines": {
+        "label": "First lines",
+        "heading": "First line prompts"
+      },
+      "your-novel": {
+        "label": "Your novel",
+        "heading": "Writing prompts for a novel"
+      },
+      "adventure": {
+        "label": "Adventure",
+        "heading": "Adventure writing prompts"
+      },
+      "fairy-tales": {
+        "label": "Fairy tales",
+        "heading": "Fairy tale writing prompts"
+      },
+      "family": {
+        "label": "Family",
+        "heading": "Writing prompts about family"
+      },
+      "friends": {
+        "label": "Friends",
+        "heading": "Writing prompts about friends"
+      },
+      "school": {
+        "label": "School",
+        "heading": "Writing prompts about school"
+      },
+      "history": {
+        "label": "History",
+        "heading": "Historical fiction prompts"
+      },
+      "animals": {
+        "label": "Animals",
+        "heading": "Writing prompts about animals"
+      },
+      "twists": {
+        "label": "Twists",
+        "heading": "Story ideas with a twist"
+      },
+      "everyday-life": {
+        "label": "Everyday life",
+        "heading": "Writing prompts about everyday life"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Love",
+        "heading": "Love poem ideas"
+      },
+      "sad": {
+        "label": "Sad",
+        "heading": "Sad poem ideas"
+      },
+      "nature": {
+        "label": "Nature",
+        "heading": "Nature poem ideas"
+      },
+      "friendship": {
+        "label": "Friendship",
+        "heading": "Poem ideas about friendship"
+      },
+      "family": {
+        "label": "Family",
+        "heading": "Poem ideas about family"
+      },
+      "short-poems": {
+        "label": "Short poems",
+        "heading": "Short poem ideas"
+      },
+      "feelings": {
+        "label": "Feelings",
+        "heading": "Poem ideas about feelings"
+      },
+      "missing-you": {
+        "label": "Missing you",
+        "heading": "Poem ideas about missing somebody"
+      },
+      "for-somebody": {
+        "label": "For somebody",
+        "heading": "Ideas for a poem for somebody"
+      },
+      "animals": {
+        "label": "Animals",
+        "heading": "Poem ideas about animals"
+      },
+      "childhood": {
+        "label": "Childhood",
+        "heading": "Poem ideas about childhood"
+      },
+      "home": {
+        "label": "Home",
+        "heading": "Poem ideas about home"
+      },
+      "food": {
+        "label": "Food",
+        "heading": "Poem ideas about food"
+      },
+      "city": {
+        "label": "City",
+        "heading": "Poem ideas about the city"
+      },
+      "night": {
+        "label": "Night",
+        "heading": "Poem ideas about the night"
+      },
+      "time": {
+        "label": "Time",
+        "heading": "Poem ideas about time"
+      },
+      "small-things": {
+        "label": "Small things",
+        "heading": "Poem ideas about small things"
+      },
+      "people": {
+        "label": "People",
+        "heading": "Poem ideas about people"
+      },
+      "work": {
+        "label": "Work",
+        "heading": "Poem ideas about work"
+      },
+      "the-world": {
+        "label": "The world",
+        "heading": "Poem ideas about the world"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "Two people",
+        "heading": "Scene prompts for two people"
+      },
+      "monologue": {
+        "label": "Monologue",
+        "heading": "Monologue prompts"
+      },
+      "short-plays": {
+        "label": "Short plays",
+        "heading": "Short play ideas"
+      },
+      "comedy": {
+        "label": "Comedy",
+        "heading": "Funny scene prompts"
+      },
+      "love": {
+        "label": "Love",
+        "heading": "Romantic scene prompts"
+      },
+      "mystery": {
+        "label": "Mystery",
+        "heading": "Mystery scene prompts"
+      },
+      "family": {
+        "label": "Family",
+        "heading": "Scene prompts about family"
+      },
+      "friends": {
+        "label": "Friends",
+        "heading": "Scene prompts about friends"
+      },
+      "school": {
+        "label": "School",
+        "heading": "Scene prompts about school"
+      },
+      "work": {
+        "label": "Work",
+        "heading": "Scene prompts about work"
+      },
+      "strangers": {
+        "label": "Strangers",
+        "heading": "Scene prompts about strangers"
+      },
+      "one-room": {
+        "label": "One room",
+        "heading": "Scene prompts in one room"
+      },
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Fantasy scene prompts"
+      },
+      "history": {
+        "label": "History",
+        "heading": "Historical scene prompts"
+      }
+    }
+  }
+}

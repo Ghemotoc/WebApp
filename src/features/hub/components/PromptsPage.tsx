@@ -1,15 +1,16 @@
 /**
- * PromptsPage: every writing prompt that has started and the stories written from it, at /prompts
- * and in each other language (/ro/prompts) (S1-E11-107; Robert, 24 Dec 2026, 13:12 UTC: "they
- * should create a specific area where people can see all the stories that were part of this prompt
- * thing"; board "Prompts page (proposed)", A21-Prompts and A21b-PromptsEmpty).
+ * PromptsPage: every weekly and campaign prompt that has started and the stories written from it, at
+ * /prompts/earlier and in each other language (/ro/prompts/earlier) (S1-E11-107; /prompts itself is
+ * the library since S1-E11-129). Robert, 24 Dec 2026, 13:12 UTC: "they should create a specific area
+ * where people can see all the stories that were part of this prompt thing"; board "Prompts page
+ * (proposed)", A21-Prompts and A21b-PromptsEmpty.
  *
  * The breadcrumb "Read › Stories from prompts", the title and one line; then this week's prompt,
  * the campaign and the earlier ones, newest first; "Help with writing" beside them. Anyone can
- * read it. "/prompts#<ID>" opens it on one prompt: the tag on a story and "View more" on the
+ * read it. "/prompts/earlier#<ID>" opens it on one prompt: the tag on a story and "View more" on the
  * Writers' hub lead there.
- * Who shows it: the router. What it calls: usePromptsPage → prompts_page(), WeekPromptSection for
- * this week's prompt and PromptSection for the others.
+ * Who shows it: EarlierPrompts (src/features/prompts). What it calls: usePromptsPage →
+ * prompts_page(), WeekPromptSection for this week's prompt and PromptSection for the others.
  */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -50,7 +51,7 @@ function PromptsHeader() {
 }
 
 /**
- * Moves to the prompt the address names ("/prompts#<ID>"), once the prompts are on the page: the
+ * Moves to the prompt the address names ("/prompts/earlier#<ID>"), once the prompts are on the page: the
  * browser looked for it before they were there.
  *
  * @param isLoaded - true once the prompts are drawn

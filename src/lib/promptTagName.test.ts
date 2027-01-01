@@ -25,7 +25,17 @@ describe('storyPromptFrom', () => {
   it('reads the database’s answer', () => {
     expect(
       storyPromptFrom({ prompt_id: 'p1', prompt_kind: 'campaign', names: { en: 'Oz retold' } }),
-    ).toEqual({ promptId: 'p1', kind: 'campaign', names: { en: 'Oz retold' } });
+    ).toEqual({ promptId: 'p1', kind: 'campaign', names: { en: 'Oz retold' }, address: null });
+  });
+
+  it('keeps the address of a prompt of the library, which has a page of its own (S1-E11-129)', () => {
+    const answer = {
+      prompt_id: 'p2',
+      prompt_kind: 'library' as const,
+      names: { en: 'The quiet dragon' },
+      address: 'the-quiet-dragon-2',
+    };
+    expect(storyPromptFrom(answer)?.address).toBe('the-quiet-dragon-2');
   });
 
   it('gives nothing for a story without a prompt, or an answer saved before prompts had tags', () => {

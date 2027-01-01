@@ -60,6 +60,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'names',
   'pageHeads',
   'pageNumbers',
+  // The library of writing prompts, on the website's pages only (S1-E11-129).
+  'prompts',
   // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).
   'promptBox',
   // The ways to the prompts and the Writers' hub in the website's menus and pages (S1-E21-01).

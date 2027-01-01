@@ -14,7 +14,7 @@
 
 - **The database** picks the random names, sorts each list by the alphabet of its language and says which languages have a page: `character_names_page()`, `character_names_list()` and `random_character_names()`. A language needs 20 names.
 - **The server** writes the names into the first HTML (`server/names-head.ts`, `functions/character-names/`). A list with few meanings in the page's language names its English page as the main one.
-- **The screen** draws. `components/NameCard.tsx` is the large card, `HelpMePick.tsx` the two questions, `TenNames.tsx` the ten names, `PhoneFold.tsx` a part that folds on a phone.
+- **The screen** draws. `components/NameCard.tsx` is the large card, `HelpMePick.tsx` the two questions, `TenNames.tsx` the ten names, `src/components/ui/PhoneFold.tsx` a part that folds on a phone.
 
 ## Search by meaning (S1-E3-35)
 

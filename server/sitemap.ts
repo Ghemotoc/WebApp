@@ -237,10 +237,11 @@ export function databaseSitemapHost(settings: DatabaseSettings): SitemapHost {
 }
 
 /**
- * The names for characters under their main page (S1-E3-28). The database lists each of them in the
+ * The names for characters (S1-E3-28) and the writing prompts (S1-E11-129) under their main pages.
+ * The database lists each of them in the
  * languages it says enough in, "/ro" in front, so nobody adds a copy here.
  */
-const listedInEachLanguage = /^\/character-names\/./;
+const listedInEachLanguage = /^\/(?:character-names|prompts)\/./;
 
 /**
  * Adds the copies of every app page in the other open languages right after its English one (LANG-2;

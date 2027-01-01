@@ -3,7 +3,8 @@
  * the page /prompts (S1-E11-107; Robert, 24 Dec 2026, 13:12 UTC: "a specific area where people can
  * see all the stories that were part of this prompt thing").
  *
- * Who calls it: hooks/usePromptsPage.ts. What it calls next: prompts_page(), which visitors may ask
+ * Who calls it: hooks/usePromptsPage.ts, and the library of prompts for the prompt of this week
+ * (src/features/prompts). What it calls next: prompts_page(), which visitors may ask
  * too. It leaves out prompts that haven't started and every story this reader may not see (drafts,
  * deleted, moderated, above their rating, across a block, hidden in their country).
  */
@@ -17,7 +18,7 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 import type { PromptKind } from './hubPrompts';
 
 /** One prompt as the database sends it. */
-interface PromptOnPageRow {
+export interface PromptOnPageRow {
   prompt_id: string;
   prompt_kind: PromptKind;
   words: string;
@@ -55,6 +56,28 @@ export interface PromptOnPage {
 }
 
 /**
+ * Turns a row into what the screens use.
+ *
+ * @param row - one prompt as the database sends it
+ * @returns the prompt with its stories
+ */
+export function toPromptOnPage(row: PromptOnPageRow): PromptOnPage {
+  return {
+    promptId: row.prompt_id,
+    kind: row.prompt_kind,
+    words: row.words,
+    wordsLanguage: row.words_language,
+    tagName: row.tag_name,
+    startsOn: row.starts_on,
+    endsOn: row.ends_on,
+    isCurrent: row.is_current,
+    campaignSlug: row.campaign_slug,
+    total: row.total,
+    stories: row.stories.map(toListedStory),
+  };
+}
+
+/**
  * Reads the page.
  *
  * @param client - the shared Supabase client
@@ -69,17 +92,5 @@ export async function fetchPromptsPage(
 ): Promise<PromptOnPage[]> {
   const { data, error } = await client.rpc('prompts_page', { wanted_language: language });
   if (error !== null) throw new Error(`Could not read the prompts page: ${error.message}`);
-  return (data as unknown as PromptOnPageRow[]).map((row) => ({
-    promptId: row.prompt_id,
-    kind: row.prompt_kind,
-    words: row.words,
-    wordsLanguage: row.words_language,
-    tagName: row.tag_name,
-    startsOn: row.starts_on,
-    endsOn: row.ends_on,
-    isCurrent: row.is_current,
-    campaignSlug: row.campaign_slug,
-    total: row.total,
-    stories: row.stories.map(toListedStory),
-  }));
+  return (data as unknown as PromptOnPageRow[]).map(toPromptOnPage);
 }

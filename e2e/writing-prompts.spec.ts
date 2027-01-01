@@ -14,7 +14,7 @@
  *   shows it in a smaller box under the weekly one, in the reader's language, with its last day;
  *   Home keeps the weekly prompt only (S1-E11-104);
  * - a story started from a prompt stands in the row under it once published, and carries the
- *   prompt's tag, a link to the prompt on /prompts for members and visitors (S1-E11-107; the page
+ *   prompt's tag, a link to the prompt on /prompts/earlier for members and visitors (S1-E11-107; the page
  *   itself is in prompts-page.spec.ts); the writer takes the tag off in the story's settings; a writer whose story could not
  *   keep its prompt is told (S1-E11-105).
  * The database rules (who may write prompts, upcoming prompts hidden, one prompt per story) are
@@ -198,13 +198,13 @@ test.describe('the prompt of the week (GAPS-12c)', () => {
     const tag = page.getByRole('link', { name: rowTitle });
     await expect(tag).toHaveText(thisWeek.tagRo);
     await tag.click();
-    await expect(page).toHaveURL(/\/prompts#[0-9a-f-]{36}$/);
+    await expect(page).toHaveURL(/\/prompts\/earlier#[0-9a-f-]{36}$/);
     await expect(page.getByRole('region', { name: thisWeek.tagRo, exact: true })).toBeVisible();
     // Step 3: a visitor follows the same tag.
     const visitor = await (await browser.newContext({ locale: 'ro-RO' })).newPage();
     await visitor.goto(`/s/${storySlug()}`);
     await visitor.getByRole('link', { name: rowTitle }).click();
-    await expect(visitor).toHaveURL(/\/prompts#[0-9a-f-]{36}$/);
+    await expect(visitor).toHaveURL(/\/prompts\/earlier#[0-9a-f-]{36}$/);
     await visitor.context().close();
     // Step 4: the writer takes the tag off in the story's settings.
     await page.goto(`/write/s/${storySlug()}/settings`);

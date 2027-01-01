@@ -28,7 +28,7 @@ import { onRequestGet as moodPage } from '../functions/discover/m/[mood]';
 import { onRequestGet as tagPage } from '../functions/discover/t/[tag]';
 import { onRequestGet as forumsPage } from '../functions/forums/[[path]]';
 import { onRequestGet as legalPage } from '../functions/legal/[document]';
-import { onRequestGet as promptsPage } from '../functions/prompts';
+import { onRequestGet as promptsPage } from '../functions/prompts/[[path]]';
 import { pathWithoutPlace } from '../src/lib/websitePlace';
 import { onRequestGet as websitePage } from './localised-page-function';
 
@@ -54,7 +54,8 @@ const languageAppPages: LanguageAppPage[] = [
   { pattern: /^\/discover\/[^/]+\/[^/]+\/?$/, answer: savedSearchPairPage },
   { pattern: /^\/discover\/[^/]+\/[^/]+\/[^/]+\/?$/, answer: savedSearchTriplePage },
   { pattern: /^\/forums\/?$/, answer: forumsPage },
-  { pattern: /^\/prompts\/?$/, answer: promptsPage },
+  // The library of writing prompts, at every address under it (S1-E11-129).
+  { pattern: /^\/prompts(?:\/|$)/, answer: promptsPage },
   { pattern: /^\/authors\/[^/]+\/?$/, answer: authorPage },
   // The names for characters, at every address under them (S1-E3-28).
   { pattern: /^\/character-names(?:\/|$)/, answer: namesPage },

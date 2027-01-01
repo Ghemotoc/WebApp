@@ -42,6 +42,7 @@ import swedishForums from '../src/locales/sv/forums.json';
 import { promptsPage as swedishPrompts } from '../src/locales/sv/hub.json';
 import { pageDescription as swedishCardPageDescription } from '../src/locales/sv/linkCards.json';
 import { questions as swedishNameQuestions } from '../src/locales/sv/names.json';
+import swedishPromptLibrary from '../src/locales/sv/prompts.json';
 import swedishPageHeads from '../src/locales/sv/pageHeads.json';
 import swedishPageNumbers from '../src/locales/sv/pageNumbers.json';
 import {
@@ -69,6 +70,7 @@ import norwegianForums from '../src/locales/nb/forums.json';
 import { promptsPage as norwegianPrompts } from '../src/locales/nb/hub.json';
 import { pageDescription as norwegianCardPageDescription } from '../src/locales/nb/linkCards.json';
 import { questions as norwegianNameQuestions } from '../src/locales/nb/names.json';
+import norwegianPromptLibrary from '../src/locales/nb/prompts.json';
 import norwegianPageHeads from '../src/locales/nb/pageHeads.json';
 import norwegianPageNumbers from '../src/locales/nb/pageNumbers.json';
 import {
@@ -96,6 +98,7 @@ import danishForums from '../src/locales/da/forums.json';
 import { promptsPage as danishPrompts } from '../src/locales/da/hub.json';
 import { pageDescription as danishCardPageDescription } from '../src/locales/da/linkCards.json';
 import { questions as danishNameQuestions } from '../src/locales/da/names.json';
+import danishPromptLibrary from '../src/locales/da/prompts.json';
 import danishPageHeads from '../src/locales/da/pageHeads.json';
 import danishPageNumbers from '../src/locales/da/pageNumbers.json';
 import {
@@ -123,6 +126,7 @@ import germanForums from '../src/locales/de/forums.json';
 import { promptsPage as germanPrompts } from '../src/locales/de/hub.json';
 import { pageDescription as germanCardPageDescription } from '../src/locales/de/linkCards.json';
 import { questions as germanNameQuestions } from '../src/locales/de/names.json';
+import germanPromptLibrary from '../src/locales/de/prompts.json';
 import germanPageHeads from '../src/locales/de/pageHeads.json';
 import germanPageNumbers from '../src/locales/de/pageNumbers.json';
 import {
@@ -150,6 +154,7 @@ import frenchForums from '../src/locales/fr/forums.json';
 import { promptsPage as frenchPrompts } from '../src/locales/fr/hub.json';
 import { pageDescription as frenchCardPageDescription } from '../src/locales/fr/linkCards.json';
 import { questions as frenchNameQuestions } from '../src/locales/fr/names.json';
+import frenchPromptLibrary from '../src/locales/fr/prompts.json';
 import frenchPageHeads from '../src/locales/fr/pageHeads.json';
 import frenchPageNumbers from '../src/locales/fr/pageNumbers.json';
 import {
@@ -177,6 +182,7 @@ import spanishForums from '../src/locales/es/forums.json';
 import { promptsPage as spanishPrompts } from '../src/locales/es/hub.json';
 import { pageDescription as spanishCardPageDescription } from '../src/locales/es/linkCards.json';
 import { questions as spanishNameQuestions } from '../src/locales/es/names.json';
+import spanishPromptLibrary from '../src/locales/es/prompts.json';
 import spanishPageHeads from '../src/locales/es/pageHeads.json';
 import spanishPageNumbers from '../src/locales/es/pageNumbers.json';
 import {
@@ -204,6 +210,7 @@ import italianForums from '../src/locales/it/forums.json';
 import { promptsPage as italianPrompts } from '../src/locales/it/hub.json';
 import { pageDescription as italianCardPageDescription } from '../src/locales/it/linkCards.json';
 import { questions as italianNameQuestions } from '../src/locales/it/names.json';
+import italianPromptLibrary from '../src/locales/it/prompts.json';
 import italianPageHeads from '../src/locales/it/pageHeads.json';
 import italianPageNumbers from '../src/locales/it/pageNumbers.json';
 import {
@@ -234,6 +241,7 @@ import portugueseForums from '../src/locales/pt/forums.json';
 import { promptsPage as portuguesePrompts } from '../src/locales/pt/hub.json';
 import { pageDescription as portugueseCardPageDescription } from '../src/locales/pt/linkCards.json';
 import { questions as portugueseNameQuestions } from '../src/locales/pt/names.json';
+import portuguesePromptLibrary from '../src/locales/pt/prompts.json';
 import portuguesePageHeads from '../src/locales/pt/pageHeads.json';
 import portuguesePageNumbers from '../src/locales/pt/pageNumbers.json';
 import {
@@ -298,6 +306,8 @@ export interface PageTexts extends LanguageTexts {
   authorNames: object;
   /** names.json, its "questions" part: the questions under the names for characters (S1-E3-28). */
   names: object;
+  /** prompts.json: the library of writing prompts (S1-E11-129). */
+  prompts: object;
 }
 
 /** A language with search words of its own here. English and Romanian are in the head files. */
@@ -324,6 +334,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: swedishSignUp, signIn: swedishSignIn },
     authorNames: swedishAuthorNames,
     names: { questions: swedishNameQuestions },
+    prompts: swedishPromptLibrary,
   },
   // Norwegian (S1-E18-06).
   nb: {
@@ -344,6 +355,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: norwegianSignUp, signIn: norwegianSignIn },
     authorNames: norwegianAuthorNames,
     names: { questions: norwegianNameQuestions },
+    prompts: norwegianPromptLibrary,
   },
   // Danish (S1-E18-07).
   da: {
@@ -364,6 +376,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: danishSignUp, signIn: danishSignIn },
     authorNames: danishAuthorNames,
     names: { questions: danishNameQuestions },
+    prompts: danishPromptLibrary,
   },
   // German (S1-E18-08).
   de: {
@@ -384,6 +397,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: germanSignUp, signIn: germanSignIn },
     authorNames: germanAuthorNames,
     names: { questions: germanNameQuestions },
+    prompts: germanPromptLibrary,
   },
   // French (S1-E18-09).
   fr: {
@@ -404,6 +418,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: frenchSignUp, signIn: frenchSignIn },
     authorNames: frenchAuthorNames,
     names: { questions: frenchNameQuestions },
+    prompts: frenchPromptLibrary,
   },
   // Spanish (S1-E18-10).
   es: {
@@ -424,6 +439,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: spanishSignUp, signIn: spanishSignIn },
     authorNames: spanishAuthorNames,
     names: { questions: spanishNameQuestions },
+    prompts: spanishPromptLibrary,
   },
   // Italian (S1-E18-11).
   it: {
@@ -444,6 +460,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: italianSignUp, signIn: italianSignIn },
     authorNames: italianAuthorNames,
     names: { questions: italianNameQuestions },
+    prompts: italianPromptLibrary,
   },
   // Portuguese (S1-E18-12).
   pt: {
@@ -464,6 +481,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     auth: { signUp: portugueseSignUp, signIn: portugueseSignIn },
     authorNames: portugueseAuthorNames,
     names: { questions: portugueseNameQuestions },
+    prompts: portuguesePromptLibrary,
   },
 };
 

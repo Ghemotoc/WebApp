@@ -1,0 +1,73 @@
+# Load the writing prompts into the database, at the press of a button (S1-E11-129).
+#
+# What it is for: the pages under /prompts show 3,000 prompts in up to ten languages. They are in
+# content/prompts/, too many for a migration, so this workflow copies them in with psql.
+# Who starts it: a person, from Actions > "Load prompts" > Run workflow (it never runs on its own).
+# When: between two loads of classics and outside a release (the rule for "Load names", TECHNOLOGY, 31 Dec 2026).
+# What it needs: the secret CLASSICS_DATABASE_URL, the same one "Load classics" uses. This file
+# never prints it.
+# What it does: scripts/prompts/check-prompts.py reads the file first and stops at a problem. Then
+# scripts/prompts/load-prompts.sql loads it in one transaction, so an error leaves the database as it
+# was. Running it twice is safe, and it never deletes a prompt.
+# Rule: schema changes still go only through migrations (CLAUDE.md); this adds rows only.
+# Test: scripts/prompts/check-prompts.test.ts.
+name: Load prompts
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type LOAD PROMPTS to add the prompts in content/prompts/ to the database'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    name: Load the prompts
+    # Only what was reviewed and merged reaches the database.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # One load at a time.
+    concurrency:
+      group: load-prompts
+      cancel-in-progress: false
+    steps:
+      # A stray click does nothing.
+      - name: Check the confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "LOAD PROMPTS" ]; then
+            echo "Type LOAD PROMPTS in the confirm box to load the prompts." >&2
+            exit 1
+          fi
+
+      # Stop early, with a plain message, when the secret is missing.
+      - name: Check the database secret
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Add the CLASSICS_DATABASE_URL secret first (Settings > Secrets and variables > Actions)." >&2
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
+
+      # Before anything is written: a damaged file stops here, with the line that is wrong.
+      - name: Check the file
+        run: python3 scripts/prompts/check-prompts.py
+
+      # psql is on GitHub's Ubuntu runners; install it only if an image ever drops it.
+      - name: Make sure psql is installed
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+
+      # The last lines of the log say how many prompts there are now.
+      - name: Load the prompts
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: psql "$DATABASE_URL" --quiet --no-psqlrc --file scripts/prompts/load-prompts.sql

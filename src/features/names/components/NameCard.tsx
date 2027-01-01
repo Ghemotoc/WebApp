@@ -6,10 +6,13 @@
  * here the name's first letter. The first name arrives with the page. "Surprise me" swaps it in
  * place: no reload, no new address, a short fade and a line for screen readers. The page's
  * language decides which names it picks from.
- * Who shows it: NamesPage. What it calls: useRandomNames → random_character_names().
+ * Who shows it: NamesPage. What it calls: PaperCard and useRandomNames →
+ * random_character_names().
  */
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { LoadFailedLine } from '@/components/ui/LoadFailedLine';
+import { PaperCard } from '@/components/ui/PaperCard';
 import { cn } from '@/lib/utils';
 
 import type { NameCardData, NameLanguage } from '../api/characterNames';
@@ -17,7 +20,6 @@ import { useRandomNames } from '../hooks/useCharacterNames';
 import { spokenLanguageOf, useNameOrigin } from '../hooks/useNameOrigin';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
-import { LoadFailedLine } from './LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
 import { UseNameLink } from './UseNameLink';
 
@@ -75,26 +77,11 @@ export function NameCard({ first, language }: NameCardProps) {
   // While the next name is on its way, the one on the card stays.
   const card = surprise.data?.[0] ?? first;
   return (
-    <section
-      aria-label={t('card.label')}
-      className="relative min-w-0 self-center overflow-hidden rounded-card bg-story-paper px-5 pt-6 pb-4 sm:p-8"
+    <PaperCard
+      label={t('card.label')}
+      mark={Array.from(card.name)[0] ?? ''}
+      className="self-center"
     >
-      {/* The bookmark, as on the home page's card. It and the letter are raspberry, as drawn: a link's
-          color would turn dark inside the pink box. */}
-      <span
-        aria-hidden="true"
-        className="absolute top-0 right-5 h-[43px] w-4 bg-plum-to [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-7px),0_100%)] sm:right-8"
-      />
-      {/* The pale first letter is a picture, so screen readers skip it. It has no type step:
-          200 px on a phone and 260 px in wider windows, like the quote mark on the home page's card. */}
-      <span
-        aria-hidden="true"
-        data-look-exempt
-        style={{ fontSize: 'var(--letter-size)' }}
-        className="pointer-events-none absolute -top-6 left-3 [--letter-size:200px] font-story leading-none font-semibold text-plum-to opacity-15 in-data-[theme=night]:opacity-40 select-none sm:-top-8 sm:left-5 sm:[--letter-size:260px]"
-      >
-        {Array.from(card.name)[0]}
-      </span>
       <NameOnCard key={card.name} card={card} language={language} />
       {/* Read out after a press only: on arrival the page is read from its heading. */}
       <p aria-live="polite" className="sr-only">
@@ -119,6 +106,6 @@ export function NameCard({ first, language }: NameCardProps) {
         </div>
         {surprise.isError && <LoadFailedLine />}
       </div>
-    </section>
+    </PaperCard>
   );
 }

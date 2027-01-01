@@ -1,0 +1,359 @@
+{
+  "google": {
+    "main": "Ideas para escribir historias, una nueva cada semana",
+    "story": {
+      "title": "Ideas para escribir cuentos, de fantasía a primeras frases",
+      "description": "Ideas para escribir cuentos de fantasía, romance, misterio, terror y más. Elige un tema, lee las ideas y empieza a escribir. Léelas sin registro."
+    },
+    "poem": {
+      "title": "Ideas para poemas, del amor a la naturaleza",
+      "description": "Ideas para poemas sobre el amor, la naturaleza, la familia, el hogar y más. Elige un tema y empieza un poema. Léelas sin registro."
+    },
+    "play": {
+      "title": "Ideas de escenas para teatro, monólogos y diálogos",
+      "description": "Ideas de escenas para dos personas, monólogos, obras cortas y escenas divertidas. Elige un tema y empieza una obra. Léelas sin registro."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} para probar",
+      "story": "{{heading}}, gratis. Lee {{count}}, elige una y empieza tu historia. Puedes leerlas sin registro y cambiarles lo que quieras.",
+      "poem": "{{heading}}, gratis. Lee {{count}}, elige una y empieza tu poema. Puedes leerlas sin registro y cambiarles lo que quieras.",
+      "play": "{{heading}}, gratis. Lee {{count}}, elige una y empieza tu obra. Puedes leerlas sin registro y cambiarles lo que quieras."
+    }
+  },
+  "main": {
+    "title": "Ideas para escribir historias, poemas y obras de teatro",
+    "intro": "Hay una nueva cada lunes, y muchas más abajo si no puedes esperar."
+  },
+  "card": {
+    "label": "Escribe sobre esto",
+    "announced": "Idea nueva: {{name}}"
+  },
+  "start": {
+    "story": "Empezar una historia",
+    "poem": "Empezar un poema",
+    "play": "Empezar una obra"
+  },
+  "surprise": "Sorpréndeme",
+  "week": {
+    "title": "La idea de la semana",
+    "write": "Escribir con esta idea",
+    "earlier": "Ideas anteriores",
+    "stories": "Historias de la idea de la semana",
+    "empty": "Nadie ha publicado ninguna todavía, así que la tuya sería la primera."
+  },
+  "find": {
+    "title": "Encuentra una idea",
+    "question": "¿Qué estás escribiendo?",
+    "story": "Historias y novelas",
+    "poem": "Poemas",
+    "play": "Teatro y guiones",
+    "help": "Ayúdame a elegir"
+  },
+  "helper": {
+    "mood": "¿De qué tienes ganas?",
+    "story": "Una historia",
+    "poem": "Un poema",
+    "play": "Una obra de teatro",
+    "kindStory": "¿Qué tipo de historia?",
+    "kindPoem": "¿Qué tipo de poema?",
+    "kindPlay": "¿Qué tipo de obra?",
+    "anyKind": "Cualquier tipo",
+    "step": "{{n}} de {{m}}",
+    "back": "Volver",
+    "again": "Empezar de nuevo"
+  },
+  "band": {
+    "story": "Ideas para escribir cuentos",
+    "poem": "Ideas para poemas",
+    "poemsLine": "Ideas para escribir poesía",
+    "play": "Ideas de escenas para teatro",
+    "more": "Ver más",
+    "fromPrompt": "de {{title}}"
+  },
+  "read": {
+    "story_one": "Leer {{count}} historia",
+    "story_other": "Leer {{count}} historias",
+    "poem_one": "Leer {{count}} poema",
+    "poem_other": "Leer {{count}} poemas",
+    "play_one": "Leer {{count}} obra",
+    "play_other": "Leer {{count}} obras",
+    "mixed": "Leer lo que escribieron otras personas",
+    "story_many": "Leer {{count}} de historias",
+    "poem_many": "Leer {{count}} de poemas",
+    "play_many": "Leer {{count}} de obras"
+  },
+  "more": {
+    "title": "Más para probar",
+    "idea": {
+      "title": "Encontrar una idea para una historia",
+      "body": "Una guía para los días en que no sale nada.",
+      "link": "Leer la guía"
+    },
+    "write": {
+      "title": "Escribir",
+      "body": "Los poemas y las obras tienen su propio formato, así que se ven como los escribiste.",
+      "link": "Sobre escribir"
+    },
+    "where": {
+      "title": "Dónde publicar tus textos",
+      "body": "Revisa cuatro cosas antes de publicar en cualquier sitio.",
+      "link": "Ver las cuatro cosas"
+    }
+  },
+  "questions": {
+    "title": "Preguntas",
+    "how": {
+      "question": "¿Cómo uso una idea para escribir?",
+      "answer": "Elige una, empieza una historia y mira adónde va. No hay fecha límite y puedes cambiarle lo que quieras."
+    },
+    "owner": {
+      "question": "¿De quién es la historia?",
+      "answer": "Tuya, y también puedes publicarla en cualquier otro lugar."
+    },
+    "free": {
+      "question": "¿Las ideas son gratis?",
+      "answer": "Sí, y publicar también."
+    },
+    "ai": {
+      "question": "¿Se usan mis textos para entrenar IA?",
+      "answer": "No, nunca usamos tus historias para entrenar IA. El editor tampoco tiene ninguna IA que escriba por ti, porque nos encantaría ver lo que se le ocurre a tu propia imaginación. Pero sabemos que la IA es una herramienta y que ayuda a cada persona de una manera distinta. Así que, si te ayudó con una historia, dilo al publicarla y los lectores lo ven en la etiqueta."
+    }
+  },
+  "closing": {
+    "title": "Elige una y empieza",
+    "body": "La primera línea es la más difícil, así que escribe cualquiera y cámbiala mañana."
+  },
+  "topic": {
+    "back": "Ideas para escribir",
+    "line": "¿No te decides? Cierra los ojos y señala una.",
+    "topics": "Temas",
+    "showMore": "Ver más",
+    "shown": "{{shown}} de {{total}}"
+  },
+  "one": {
+    "written": "Escrito a partir de esta idea",
+    "empty": "Nadie ha escrito todavía con esta idea. ¿Empiezas tú?",
+    "moreLike": "Más ideas como esta",
+    "googleTitle": "{{title}}: una idea para escribir y sus historias"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasía",
+        "heading": "Ideas para historias de fantasía"
+      },
+      "romance": {
+        "label": "Romance",
+        "heading": "Ideas para historias de amor"
+      },
+      "dialogue": {
+        "label": "Diálogo",
+        "heading": "Ideas para diálogos"
+      },
+      "comedy": {
+        "label": "Humor",
+        "heading": "Ideas para historias divertidas"
+      },
+      "mystery": {
+        "label": "Misterio",
+        "heading": "Ideas para historias de misterio"
+      },
+      "horror": {
+        "label": "Terror",
+        "heading": "Ideas para historias de terror"
+      },
+      "sci-fi": {
+        "label": "Ciencia ficción",
+        "heading": "Ideas para historias de ciencia ficción"
+      },
+      "characters": {
+        "label": "Personajes",
+        "heading": "Ideas para personajes"
+      },
+      "first-lines": {
+        "label": "Primeras frases",
+        "heading": "Primeras frases para seguir escribiendo"
+      },
+      "your-novel": {
+        "label": "Tu novela",
+        "heading": "Ideas para una novela"
+      },
+      "adventure": {
+        "label": "Aventura",
+        "heading": "Ideas para historias de aventuras"
+      },
+      "fairy-tales": {
+        "label": "Cuentos de hadas",
+        "heading": "Ideas para cuentos de hadas"
+      },
+      "family": {
+        "label": "Familia",
+        "heading": "Ideas para historias de familia"
+      },
+      "friends": {
+        "label": "Amistad",
+        "heading": "Ideas para historias de amistad"
+      },
+      "school": {
+        "label": "Escuela",
+        "heading": "Ideas para historias en la escuela"
+      },
+      "history": {
+        "label": "Historia",
+        "heading": "Ideas para ficción histórica"
+      },
+      "animals": {
+        "label": "Animales",
+        "heading": "Ideas para historias de animales"
+      },
+      "twists": {
+        "label": "Giros",
+        "heading": "Ideas para historias con un giro"
+      },
+      "everyday-life": {
+        "label": "Vida diaria",
+        "heading": "Ideas para historias de la vida diaria"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Amor",
+        "heading": "Ideas para poemas de amor"
+      },
+      "sad": {
+        "label": "Triste",
+        "heading": "Ideas para poemas tristes"
+      },
+      "nature": {
+        "label": "Naturaleza",
+        "heading": "Ideas para poemas sobre la naturaleza"
+      },
+      "friendship": {
+        "label": "Amistad",
+        "heading": "Ideas para poemas sobre la amistad"
+      },
+      "family": {
+        "label": "Familia",
+        "heading": "Ideas para poemas sobre la familia"
+      },
+      "short-poems": {
+        "label": "Poemas cortos",
+        "heading": "Ideas para poemas cortos"
+      },
+      "feelings": {
+        "label": "Emociones",
+        "heading": "Ideas para poemas sobre las emociones"
+      },
+      "missing-you": {
+        "label": "Te extraño",
+        "heading": "Ideas para poemas sobre extrañar a alguien"
+      },
+      "for-somebody": {
+        "label": "Para alguien",
+        "heading": "Ideas para un poema para alguien"
+      },
+      "animals": {
+        "label": "Animales",
+        "heading": "Ideas para poemas sobre animales"
+      },
+      "childhood": {
+        "label": "Infancia",
+        "heading": "Ideas para poemas sobre la infancia"
+      },
+      "home": {
+        "label": "Hogar",
+        "heading": "Ideas para poemas sobre el hogar"
+      },
+      "food": {
+        "label": "Comida",
+        "heading": "Ideas para poemas sobre la comida"
+      },
+      "city": {
+        "label": "Ciudad",
+        "heading": "Ideas para poemas sobre la ciudad"
+      },
+      "night": {
+        "label": "Noche",
+        "heading": "Ideas para poemas sobre la noche"
+      },
+      "time": {
+        "label": "Tiempo",
+        "heading": "Ideas para poemas sobre el tiempo"
+      },
+      "small-things": {
+        "label": "Cosas pequeñas",
+        "heading": "Ideas para poemas sobre cosas pequeñas"
+      },
+      "people": {
+        "label": "Gente",
+        "heading": "Ideas para poemas sobre la gente"
+      },
+      "work": {
+        "label": "Trabajo",
+        "heading": "Ideas para poemas sobre el trabajo"
+      },
+      "the-world": {
+        "label": "El mundo",
+        "heading": "Ideas para poemas sobre el mundo"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "Dos personas",
+        "heading": "Ideas de escenas para dos personas"
+      },
+      "monologue": {
+        "label": "Monólogo",
+        "heading": "Ideas para monólogos"
+      },
+      "short-plays": {
+        "label": "Obras cortas",
+        "heading": "Ideas para obras cortas"
+      },
+      "comedy": {
+        "label": "Comedia",
+        "heading": "Ideas de escenas divertidas"
+      },
+      "love": {
+        "label": "Amor",
+        "heading": "Ideas de escenas románticas"
+      },
+      "mystery": {
+        "label": "Misterio",
+        "heading": "Ideas de escenas de misterio"
+      },
+      "family": {
+        "label": "Familia",
+        "heading": "Ideas de escenas de familia"
+      },
+      "friends": {
+        "label": "Amistad",
+        "heading": "Ideas de escenas de amistad"
+      },
+      "school": {
+        "label": "Escuela",
+        "heading": "Ideas de escenas en la escuela"
+      },
+      "work": {
+        "label": "Trabajo",
+        "heading": "Ideas de escenas en el trabajo"
+      },
+      "strangers": {
+        "label": "Desconocidos",
+        "heading": "Ideas de escenas entre desconocidos"
+      },
+      "one-room": {
+        "label": "Un cuarto",
+        "heading": "Ideas de escenas en un solo cuarto"
+      },
+      "fantasy": {
+        "label": "Fantasía",
+        "heading": "Ideas de escenas de fantasía"
+      },
+      "history": {
+        "label": "Historia",
+        "heading": "Ideas de escenas históricas"
+      }
+    }
+  }
+}

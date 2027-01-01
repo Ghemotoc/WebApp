@@ -1,8 +1,8 @@
 /**
- * LoadFailedLine: the plain line that says new names couldn't be loaded, where it happened
- * (S1-E3-28). The names already on the page stay.
+ * LoadFailedLine: the plain line that says something new couldn't be loaded, where it happened
+ * (S1-E3-28). What is already on the page stays.
  *
- * Who shows it: NameCard, TenNames and HelpMePick. What it calls: nothing outside the locale files.
+ * Who shows it: NameCard, TenNames, HelpMePick and the card with a writing prompt. What it calls: nothing outside the locale files.
  */
 import { useTranslation } from 'react-i18next';
 

@@ -61,6 +61,24 @@ const textPairs: ContrastPair[] = [
     usedFor: 'words on About us’s vision card',
   },
   {
+    foreground: 'accent',
+    background: 'card-pink',
+    minimumRatio: 4.5,
+    usedFor: '“See more” in a box of writing prompts',
+  },
+  {
+    foreground: 'accent',
+    background: 'card-green',
+    minimumRatio: 4.5,
+    usedFor: '“See more” in a box of writing prompts',
+  },
+  {
+    foreground: 'accent',
+    background: 'card-sky',
+    minimumRatio: 4.5,
+    usedFor: '“See more” in a box of writing prompts',
+  },
+  {
     foreground: 'on-footer',
     background: 'value-fade-raspberry-deep',
     minimumRatio: 4.5,

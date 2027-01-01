@@ -23,11 +23,12 @@ export function PromptNote() {
   const [searchParams] = useSearchParams();
   // Step 1: the ID from the address, checked before it is used.
   const promptId = promptIdFrom(searchParams.get('prompt'));
-  // Step 2: only a prompt that has started, weekly or campaign, has words to show here.
-  const { prompts, campaign } = useHubPrompts(promptId);
-  const shown = campaign === null ? prompts : [...prompts, campaign];
-  const prompt = shown.find((candidate) => candidate.promptId === promptId);
-  if (prompt === undefined) return null;
+  // Step 2: only a prompt that has started, of any kind, has words to show here.
+  const { prompts, campaign, fromLibrary } = useHubPrompts(promptId);
+  const prompt = [...prompts, campaign, fromLibrary].find(
+    (candidate) => candidate?.promptId === promptId,
+  );
+  if (prompt === undefined || prompt === null) return null;
   return (
     <div className="flex max-w-[640px] flex-col gap-2 rounded-card bg-tint p-4">
       <p className="eyebrow m-0">{t('hub.prompt.writingFrom')}</p>

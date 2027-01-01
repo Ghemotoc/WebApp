@@ -1,5 +1,5 @@
 /**
- * PromptWriteLink: "Write from this prompt" on the page /prompts (S1-E11-107).
+ * PromptWriteLink: "Write from this prompt" on the page /prompts/earlier (S1-E11-107).
  *
  * A member goes to the new-story screen with the prompt in sight. A visitor signs up or logs in
  * first and lands on the same screen, with the same prompt.

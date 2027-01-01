@@ -20,7 +20,7 @@ import { useNamesSearch, type NamesSearch } from '../hooks/useNamesSearch';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
 import { LanguageMenu } from './LanguageMenu';
-import { LoadFailedLine } from './LoadFailedLine';
+import { LoadFailedLine } from '@/components/ui/LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
 import { NamesSearchForm } from './NamesSearchForm';
 import { UseNameLink } from './UseNameLink';

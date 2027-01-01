@@ -11,7 +11,7 @@ import type { ListedLanguage } from '../api/characterNames';
 import { useNamesLinks } from '../hooks/useNamesLinks';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
-import { PhoneFold } from './PhoneFold';
+import { PhoneFold } from '@/components/ui/PhoneFold';
 
 /** The box under the names: white around the row on a phone, nothing on a wider window. */
 export const underTheNamesClass =

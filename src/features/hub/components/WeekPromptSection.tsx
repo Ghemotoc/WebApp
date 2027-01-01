@@ -1,5 +1,5 @@
 /**
- * WeekPromptSection: this week's writing prompt on /prompts, with its stories inside the sky box
+ * WeekPromptSection: this week's writing prompt on /prompts/earlier, with its stories inside the sky box
  * (S1-E11-121; Robert, 28 Dec 2026, 09:42 UTC: "Stories from prompts are best."; boards A21, A21b
  * and A21c of the canvas "Prompts page").
  *
@@ -73,7 +73,7 @@ function PromptWords({ prompt, name, now }: PromptPartProps) {
  * @param props.prompt - this week's prompt and its stories, newest first
  * @param props.name - its heading
  * @param props.now - today, for the days left
- * @returns the section; its id is the prompt's ID, which "/prompts#<ID>" points to
+ * @returns the section; its id is the prompt's ID, which "/prompts/earlier#<ID>" points to
  */
 export function WeekPromptSection({ prompt, name, now }: PromptPartProps) {
   const headingId = useId();

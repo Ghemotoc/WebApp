@@ -18,15 +18,23 @@ import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { expectStillWhileLoading } from './support/layoutShift';
 
 /** The pages whose whole first screen comes along. */
-const startPages = ['/', '/c/about', '/discover', '/classics', '/forums', '/prompts', '/help'];
+const startPages = [
+  '/',
+  '/c/about',
+  '/discover',
+  '/classics',
+  '/forums',
+  '/prompts/earlier',
+  '/help',
+];
 
 /**
  * The pages that must stay still. Read and the writing prompts are left out: the test database has
  * no published story and no started prompt, so the room kept for them gives way to one short line,
  * which never happens on a site with stories. e2e/prompts-page.spec.ts checks the prompts' page
- * with prompts on it.
+ * with prompts on it, and e2e/prompt-library.spec.ts the library's own first screen.
  */
-const stillPages = startPages.filter((path) => path !== '/discover' && path !== '/prompts');
+const stillPages = startPages.filter((path) => path !== '/discover' && path !== '/prompts/earlier');
 
 /**
  * What Read asks for itself, because it shows below the first screen (S1-E4-14): its lower rows,

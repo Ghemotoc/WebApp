@@ -1,0 +1,356 @@
+{
+  "google": {
+    "main": "Skriveøvelser og ideer til fortellinger, en ny hver uke",
+    "story": {
+      "title": "Skriveøvelser for noveller, fra fantasy til første linjer",
+      "description": "Skriveøvelser for fantasy, romantikk, krim, skrekk og mye mer. Velg et emne, les øvelsene og begynn å skrive. Du trenger ingen konto for å lese."
+    },
+    "poem": {
+      "title": "Diktideer og skriveøvelser, fra kjærlighet til natur",
+      "description": "Diktideer om kjærlighet, natur, familie, hjem og mye mer. Velg et emne, les ideene og begynn på et dikt. Du trenger ingen konto for å lese."
+    },
+    "play": {
+      "title": "Sceneideer til skuespill, monologer og dialoger",
+      "description": "Sceneideer for to personer, monologer, korte skuespill og morsomme scener. Velg et emne, les ideene og begynn på et skuespill. Du trenger ingen konto for å lese."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} å prøve",
+      "story": "{{heading}}, gratis å bruke. Les {{count}}, velg en og begynn på fortellingen din. Les uten konto og endre hva du vil.",
+      "poem": "{{heading}}, gratis å bruke. Les {{count}}, velg en og begynn på diktet ditt. Les uten konto og endre hva du vil.",
+      "play": "{{heading}}, gratis å bruke. Les {{count}}, velg en og begynn på skuespillet ditt. Les uten konto og endre hva du vil."
+    }
+  },
+  "main": {
+    "title": "Skriveøvelser for fortellinger, dikt og skuespill",
+    "intro": "Det kommer en ny hver mandag, og det er mange flere nedenfor hvis du ikke kan vente."
+  },
+  "card": {
+    "label": "Skriv om dette",
+    "announced": "Ny skriveøvelse: {{name}}"
+  },
+  "start": {
+    "story": "Begynn på en fortelling",
+    "poem": "Begynn på et dikt",
+    "play": "Begynn på et skuespill"
+  },
+  "surprise": "Overrask meg",
+  "week": {
+    "title": "Ukens skriveøvelse",
+    "write": "Skriv med denne øvelsen",
+    "earlier": "Tidligere øvelser",
+    "stories": "Fortellinger fra ukens skriveøvelse",
+    "empty": "Ingen har publisert noen ennå, så du ville vært den første."
+  },
+  "find": {
+    "title": "Finn en skriveøvelse",
+    "question": "Hva skriver du?",
+    "story": "Fortellinger og romaner",
+    "poem": "Dikt",
+    "play": "Skuespill og manus",
+    "help": "Hjelp meg å velge"
+  },
+  "helper": {
+    "mood": "Hva har du lyst på?",
+    "story": "En fortelling",
+    "poem": "Et dikt",
+    "play": "Et skuespill",
+    "kindStory": "Hva slags fortelling?",
+    "kindPoem": "Hva slags dikt?",
+    "kindPlay": "Hva slags skuespill?",
+    "anyKind": "Hva som helst",
+    "step": "{{n}} av {{m}}",
+    "back": "Tilbake",
+    "again": "Begynn på nytt"
+  },
+  "band": {
+    "story": "Skriveøvelser for noveller",
+    "poem": "Diktideer",
+    "poemsLine": "Skriveøvelser for dikt",
+    "play": "Sceneideer til skuespill",
+    "more": "Se flere",
+    "fromPrompt": "fra {{title}}"
+  },
+  "read": {
+    "story_one": "Les {{count}} fortelling",
+    "story_other": "Les {{count}} fortellinger",
+    "poem_one": "Les {{count}} dikt",
+    "poem_other": "Les {{count}} dikt",
+    "play_one": "Les {{count}} skuespill",
+    "play_other": "Les {{count}} skuespill",
+    "mixed": "Les hva andre har skrevet"
+  },
+  "more": {
+    "title": "Mer å prøve",
+    "idea": {
+      "title": "Finn en idé til en fortelling",
+      "body": "En guide for dagene da det er helt tomt.",
+      "link": "Les guiden"
+    },
+    "write": {
+      "title": "Skriv",
+      "body": "Dikt og skuespill har egne oppsett, så de ser ut slik du skrev dem.",
+      "link": "Om å skrive"
+    },
+    "where": {
+      "title": "Hvor du kan publisere tekstene dine",
+      "body": "Sjekk fire ting før du publiserer noe sted.",
+      "link": "Se de fire tingene"
+    }
+  },
+  "questions": {
+    "title": "Spørsmål",
+    "how": {
+      "question": "Hvordan bruker jeg en skriveøvelse?",
+      "answer": "Velg en, begynn på en fortelling og se hvor den tar veien. Det er ingen frist, og du kan endre hva du vil i den."
+    },
+    "owner": {
+      "question": "Hvem eier fortellingen?",
+      "answer": "Du, og du kan publisere den hvor som helst ellers også."
+    },
+    "free": {
+      "question": "Er skriveøvelsene gratis?",
+      "answer": "Ja, og det er publiseringen også."
+    },
+    "ai": {
+      "question": "Blir tekstene mine brukt til å trene KI?",
+      "answer": "Nei, vi bruker aldri fortellingene dine til å trene KI. Redigeringen har heller ingen KI som skriver for deg, for vi vil gjerne se hva din egen fantasi finner på. Men vi vet at KI er et verktøy som hjelper ulike mennesker på ulike måter. Så hvis KI har hjulpet deg med en fortelling, sier du fra når du publiserer den, og leserne ser det på merkingen."
+    }
+  },
+  "closing": {
+    "title": "Velg en og begynn",
+    "body": "Den første linjen er vanskeligst, så skriv hva som helst og endre det i morgen."
+  },
+  "topic": {
+    "back": "Skriveøvelser",
+    "line": "Vanskelig å velge? Lukk øynene og pek.",
+    "topics": "Emner",
+    "showMore": "Vis flere",
+    "shown": "{{shown}} av {{total}}"
+  },
+  "one": {
+    "written": "Skrevet ut fra denne øvelsen",
+    "empty": "Ingen har skrevet ut fra denne ennå. Vil du være først?",
+    "moreLike": "Flere øvelser som denne",
+    "googleTitle": "{{title}}: en skriveøvelse og fortellingene fra den"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Skriveøvelser for fantasy"
+      },
+      "romance": {
+        "label": "Romantikk",
+        "heading": "Skriveøvelser for romantikk"
+      },
+      "dialogue": {
+        "label": "Dialog",
+        "heading": "Skriveøvelser med dialog"
+      },
+      "comedy": {
+        "label": "Morsomt",
+        "heading": "Morsomme skriveøvelser"
+      },
+      "mystery": {
+        "label": "Mysterier",
+        "heading": "Skriveøvelser for mysterier"
+      },
+      "horror": {
+        "label": "Skrekk",
+        "heading": "Skriveøvelser for skrekk"
+      },
+      "sci-fi": {
+        "label": "Sci-fi",
+        "heading": "Skriveøvelser for sci-fi"
+      },
+      "characters": {
+        "label": "Karakterer",
+        "heading": "Skriveøvelser om karakterer"
+      },
+      "first-lines": {
+        "label": "Første linjer",
+        "heading": "Første linjer å skrive videre på"
+      },
+      "your-novel": {
+        "label": "Romanen din",
+        "heading": "Skriveøvelser for en roman"
+      },
+      "adventure": {
+        "label": "Eventyrlyst",
+        "heading": "Skriveøvelser om eventyrlige reiser"
+      },
+      "fairy-tales": {
+        "label": "Eventyr",
+        "heading": "Skriveøvelser for eventyr"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Skriveøvelser om familie"
+      },
+      "friends": {
+        "label": "Venner",
+        "heading": "Skriveøvelser om venner"
+      },
+      "school": {
+        "label": "Skolen",
+        "heading": "Skriveøvelser om skolen"
+      },
+      "history": {
+        "label": "Historie",
+        "heading": "Skriveøvelser for historiske fortellinger"
+      },
+      "animals": {
+        "label": "Dyr",
+        "heading": "Skriveøvelser om dyr"
+      },
+      "twists": {
+        "label": "Vendinger",
+        "heading": "Ideer til fortellinger med en uventet vending"
+      },
+      "everyday-life": {
+        "label": "Hverdag",
+        "heading": "Skriveøvelser om hverdagen"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Kjærlighet",
+        "heading": "Ideer til kjærlighetsdikt"
+      },
+      "sad": {
+        "label": "Trist",
+        "heading": "Ideer til triste dikt"
+      },
+      "nature": {
+        "label": "Natur",
+        "heading": "Ideer til naturdikt"
+      },
+      "friendship": {
+        "label": "Vennskap",
+        "heading": "Ideer til dikt om vennskap"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Ideer til dikt om familien"
+      },
+      "short-poems": {
+        "label": "Korte dikt",
+        "heading": "Ideer til korte dikt"
+      },
+      "feelings": {
+        "label": "Følelser",
+        "heading": "Ideer til dikt om følelser"
+      },
+      "missing-you": {
+        "label": "Savn",
+        "heading": "Ideer til dikt om savn"
+      },
+      "for-somebody": {
+        "label": "Til noen",
+        "heading": "Ideer til et dikt til noen"
+      },
+      "animals": {
+        "label": "Dyr",
+        "heading": "Ideer til dikt om dyr"
+      },
+      "childhood": {
+        "label": "Barndom",
+        "heading": "Ideer til dikt om barndommen"
+      },
+      "home": {
+        "label": "Hjemme",
+        "heading": "Ideer til dikt om hjemmet"
+      },
+      "food": {
+        "label": "Mat",
+        "heading": "Ideer til dikt om mat"
+      },
+      "city": {
+        "label": "Byen",
+        "heading": "Ideer til dikt om byen"
+      },
+      "night": {
+        "label": "Natten",
+        "heading": "Ideer til dikt om natten"
+      },
+      "time": {
+        "label": "Tiden",
+        "heading": "Ideer til dikt om tiden"
+      },
+      "small-things": {
+        "label": "Små ting",
+        "heading": "Ideer til dikt om små ting"
+      },
+      "people": {
+        "label": "Mennesker",
+        "heading": "Ideer til dikt om mennesker"
+      },
+      "work": {
+        "label": "Jobben",
+        "heading": "Ideer til dikt om jobben"
+      },
+      "the-world": {
+        "label": "Verden",
+        "heading": "Ideer til dikt om verden"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "To personer",
+        "heading": "Sceneideer for to personer"
+      },
+      "monologue": {
+        "label": "Monolog",
+        "heading": "Ideer til monologer"
+      },
+      "short-plays": {
+        "label": "Korte skuespill",
+        "heading": "Ideer til korte skuespill"
+      },
+      "comedy": {
+        "label": "Komedie",
+        "heading": "Ideer til morsomme scener"
+      },
+      "love": {
+        "label": "Kjærlighet",
+        "heading": "Ideer til romantiske scener"
+      },
+      "mystery": {
+        "label": "Mysterier",
+        "heading": "Ideer til mystiske scener"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Sceneideer om familien"
+      },
+      "friends": {
+        "label": "Venner",
+        "heading": "Sceneideer om venner"
+      },
+      "school": {
+        "label": "Skolen",
+        "heading": "Sceneideer om skolen"
+      },
+      "work": {
+        "label": "Jobben",
+        "heading": "Sceneideer om jobben"
+      },
+      "strangers": {
+        "label": "Fremmede",
+        "heading": "Sceneideer om fremmede"
+      },
+      "one-room": {
+        "label": "Ett rom",
+        "heading": "Sceneideer i ett eneste rom"
+      },
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Sceneideer for fantasy"
+      },
+      "history": {
+        "label": "Historie",
+        "heading": "Ideer til historiske scener"
+      }
+    }
+  }
+}

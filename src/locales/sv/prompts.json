@@ -1,0 +1,356 @@
+{
+  "google": {
+    "main": "Skrivövningar och berättelseidéer, en ny varje vecka",
+    "story": {
+      "title": "Skrivövningar för noveller, från fantasy till första rader",
+      "description": "Skrivövningar för fantasy, romantik, deckare, skräck och mycket mer. Välj ett ämne, läs övningarna och börja skriva. Du behöver inget konto för att läsa."
+    },
+    "poem": {
+      "title": "Diktidéer och skrivövningar, från kärlek till natur",
+      "description": "Diktidéer om kärlek, natur, familj, hem och mycket mer. Välj ett ämne, läs idéerna och börja på en dikt. Du behöver inget konto för att läsa."
+    },
+    "play": {
+      "title": "Scenidéer för pjäser, monologer och dialoger",
+      "description": "Scenidéer för två personer, monologer, korta pjäser och roliga scener. Välj ett ämne, läs idéerna och börja på en pjäs. Du behöver inget konto för att läsa."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} att prova",
+      "story": "{{heading}}, gratis att använda. Läs {{count}}, välj en och börja på din berättelse. Läs utan konto och ändra vad du vill.",
+      "poem": "{{heading}}, gratis att använda. Läs {{count}}, välj en och börja på din dikt. Läs utan konto och ändra vad du vill.",
+      "play": "{{heading}}, gratis att använda. Läs {{count}}, välj en och börja på din pjäs. Läs utan konto och ändra vad du vill."
+    }
+  },
+  "main": {
+    "title": "Skrivövningar för berättelser, dikter och pjäser",
+    "intro": "Det kommer en ny varje måndag, och det finns många fler här nedanför om du inte kan vänta."
+  },
+  "card": {
+    "label": "Skriv om det här",
+    "announced": "Ny skrivövning: {{name}}"
+  },
+  "start": {
+    "story": "Börja på en berättelse",
+    "poem": "Börja på en dikt",
+    "play": "Börja på en pjäs"
+  },
+  "surprise": "Överraska mig",
+  "week": {
+    "title": "Veckans skrivövning",
+    "write": "Skriv utifrån övningen",
+    "earlier": "Tidigare övningar",
+    "stories": "Berättelser från veckans skrivövning",
+    "empty": "Ingen har publicerat någon än, så du skulle bli först."
+  },
+  "find": {
+    "title": "Hitta en skrivövning",
+    "question": "Vad skriver du?",
+    "story": "Berättelser och romaner",
+    "poem": "Dikter",
+    "play": "Pjäser och manus",
+    "help": "Hjälp mig välja"
+  },
+  "helper": {
+    "mood": "Vad är du sugen på?",
+    "story": "En berättelse",
+    "poem": "En dikt",
+    "play": "En pjäs",
+    "kindStory": "Vad för slags berättelse?",
+    "kindPoem": "Vad för slags dikt?",
+    "kindPlay": "Vad för slags pjäs?",
+    "anyKind": "Vad som helst",
+    "step": "{{n}} av {{m}}",
+    "back": "Tillbaka",
+    "again": "Börja om"
+  },
+  "band": {
+    "story": "Skrivövningar för noveller",
+    "poem": "Diktidéer",
+    "poemsLine": "Skrivövningar för dikter",
+    "play": "Scenidéer för pjäser",
+    "more": "Se fler",
+    "fromPrompt": "från {{title}}"
+  },
+  "read": {
+    "story_one": "Läs {{count}} berättelse",
+    "story_other": "Läs {{count}} berättelser",
+    "poem_one": "Läs {{count}} dikt",
+    "poem_other": "Läs {{count}} dikter",
+    "play_one": "Läs {{count}} pjäs",
+    "play_other": "Läs {{count}} pjäser",
+    "mixed": "Läs vad andra har skrivit"
+  },
+  "more": {
+    "title": "Mer att prova",
+    "idea": {
+      "title": "Hitta en idé till en berättelse",
+      "body": "En guide för dagarna då det är helt tomt.",
+      "link": "Läs guiden"
+    },
+    "write": {
+      "title": "Skriv",
+      "body": "Dikter och pjäser har egna layouter, så de ser ut som du skrev dem.",
+      "link": "Om att skriva"
+    },
+    "where": {
+      "title": "Var du kan publicera dina texter",
+      "body": "Kolla fyra saker innan du publicerar någonstans.",
+      "link": "Se de fyra sakerna"
+    }
+  },
+  "questions": {
+    "title": "Frågor",
+    "how": {
+      "question": "Hur använder jag en skrivövning?",
+      "answer": "Välj en, börja på en berättelse och se vart den tar vägen. Det finns ingen deadline, och du kan ändra vad du vill i den."
+    },
+    "owner": {
+      "question": "Vem äger berättelsen?",
+      "answer": "Du, och du kan publicera den var du vill utöver här."
+    },
+    "free": {
+      "question": "Är skrivövningarna gratis?",
+      "answer": "Ja, och det är publiceringen också."
+    },
+    "ai": {
+      "question": "Används mina texter för att träna AI?",
+      "answer": "Nej, vi använder aldrig dina berättelser för att träna AI. Redigeraren har inte heller någon AI som skriver åt dig, för vi vill gärna se vad din egen fantasi hittar på. Men vi vet att AI är ett verktyg som hjälper olika människor på olika sätt. Så om AI har hjälpt dig med en berättelse säger du det när du publicerar den, och läsarna ser det i märkningen."
+    }
+  },
+  "closing": {
+    "title": "Välj en och börja",
+    "body": "Första raden är svårast, så skriv vad som helst och ändra det i morgon."
+  },
+  "topic": {
+    "back": "Skrivövningar",
+    "line": "Svårt att välja? Blunda och peka.",
+    "topics": "Ämnen",
+    "showMore": "Visa fler",
+    "shown": "{{shown}} av {{total}}"
+  },
+  "one": {
+    "written": "Skrivet utifrån den här övningen",
+    "empty": "Ingen har skrivit utifrån den här än. Vill du bli först?",
+    "moreLike": "Fler övningar som den här",
+    "googleTitle": "{{title}}: en skrivövning och dess berättelser"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Skrivövningar för fantasy"
+      },
+      "romance": {
+        "label": "Romantik",
+        "heading": "Skrivövningar för romantik"
+      },
+      "dialogue": {
+        "label": "Dialog",
+        "heading": "Skrivövningar med dialog"
+      },
+      "comedy": {
+        "label": "Roligt",
+        "heading": "Roliga skrivövningar"
+      },
+      "mystery": {
+        "label": "Mysterier",
+        "heading": "Skrivövningar för mysterier"
+      },
+      "horror": {
+        "label": "Skräck",
+        "heading": "Skrivövningar för skräck"
+      },
+      "sci-fi": {
+        "label": "Sci-fi",
+        "heading": "Skrivövningar för sci-fi"
+      },
+      "characters": {
+        "label": "Karaktärer",
+        "heading": "Skrivövningar om karaktärer"
+      },
+      "first-lines": {
+        "label": "Första rader",
+        "heading": "Första rader att skriva vidare på"
+      },
+      "your-novel": {
+        "label": "Din roman",
+        "heading": "Skrivövningar för en roman"
+      },
+      "adventure": {
+        "label": "Äventyr",
+        "heading": "Skrivövningar för äventyr"
+      },
+      "fairy-tales": {
+        "label": "Sagor",
+        "heading": "Skrivövningar för sagor"
+      },
+      "family": {
+        "label": "Familj",
+        "heading": "Skrivövningar om familj"
+      },
+      "friends": {
+        "label": "Vänner",
+        "heading": "Skrivövningar om vänner"
+      },
+      "school": {
+        "label": "Skolan",
+        "heading": "Skrivövningar om skolan"
+      },
+      "history": {
+        "label": "Historia",
+        "heading": "Skrivövningar för historiska berättelser"
+      },
+      "animals": {
+        "label": "Djur",
+        "heading": "Skrivövningar om djur"
+      },
+      "twists": {
+        "label": "Vändningar",
+        "heading": "Berättelseidéer med en oväntad vändning"
+      },
+      "everyday-life": {
+        "label": "Vardag",
+        "heading": "Skrivövningar om vardagen"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Kärlek",
+        "heading": "Idéer till kärleksdikter"
+      },
+      "sad": {
+        "label": "Sorgset",
+        "heading": "Idéer till sorgsna dikter"
+      },
+      "nature": {
+        "label": "Natur",
+        "heading": "Idéer till naturdikter"
+      },
+      "friendship": {
+        "label": "Vänskap",
+        "heading": "Idéer till dikter om vänskap"
+      },
+      "family": {
+        "label": "Familj",
+        "heading": "Idéer till dikter om familjen"
+      },
+      "short-poems": {
+        "label": "Korta dikter",
+        "heading": "Idéer till korta dikter"
+      },
+      "feelings": {
+        "label": "Känslor",
+        "heading": "Idéer till dikter om känslor"
+      },
+      "missing-you": {
+        "label": "Saknad",
+        "heading": "Idéer till dikter om saknad"
+      },
+      "for-somebody": {
+        "label": "Till någon",
+        "heading": "Idéer till en dikt till någon"
+      },
+      "animals": {
+        "label": "Djur",
+        "heading": "Idéer till dikter om djur"
+      },
+      "childhood": {
+        "label": "Barndom",
+        "heading": "Idéer till dikter om barndomen"
+      },
+      "home": {
+        "label": "Hemma",
+        "heading": "Idéer till dikter om hemmet"
+      },
+      "food": {
+        "label": "Mat",
+        "heading": "Idéer till dikter om mat"
+      },
+      "city": {
+        "label": "Staden",
+        "heading": "Idéer till dikter om staden"
+      },
+      "night": {
+        "label": "Natten",
+        "heading": "Idéer till dikter om natten"
+      },
+      "time": {
+        "label": "Tiden",
+        "heading": "Idéer till dikter om tiden"
+      },
+      "small-things": {
+        "label": "Små saker",
+        "heading": "Idéer till dikter om små saker"
+      },
+      "people": {
+        "label": "Människor",
+        "heading": "Idéer till dikter om människor"
+      },
+      "work": {
+        "label": "Jobbet",
+        "heading": "Idéer till dikter om jobbet"
+      },
+      "the-world": {
+        "label": "Världen",
+        "heading": "Idéer till dikter om världen"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "Två personer",
+        "heading": "Scenidéer för två personer"
+      },
+      "monologue": {
+        "label": "Monolog",
+        "heading": "Idéer till monologer"
+      },
+      "short-plays": {
+        "label": "Korta pjäser",
+        "heading": "Idéer till korta pjäser"
+      },
+      "comedy": {
+        "label": "Komedi",
+        "heading": "Idéer till roliga scener"
+      },
+      "love": {
+        "label": "Kärlek",
+        "heading": "Idéer till romantiska scener"
+      },
+      "mystery": {
+        "label": "Mysterier",
+        "heading": "Idéer till mystiska scener"
+      },
+      "family": {
+        "label": "Familj",
+        "heading": "Scenidéer om familjen"
+      },
+      "friends": {
+        "label": "Vänner",
+        "heading": "Scenidéer om vänner"
+      },
+      "school": {
+        "label": "Skolan",
+        "heading": "Scenidéer om skolan"
+      },
+      "work": {
+        "label": "Jobbet",
+        "heading": "Scenidéer om jobbet"
+      },
+      "strangers": {
+        "label": "Främlingar",
+        "heading": "Scenidéer om främlingar"
+      },
+      "one-room": {
+        "label": "Ett rum",
+        "heading": "Scenidéer i ett enda rum"
+      },
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Scenidéer för fantasy"
+      },
+      "history": {
+        "label": "Historia",
+        "heading": "Idéer till historiska scener"
+      }
+    }
+  }
+}

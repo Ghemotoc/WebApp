@@ -1,5 +1,5 @@
 /**
- * The page of every writing prompt and its stories, /prompts, in a real browser (S1-E11-107;
+ * The page of every writing prompt and its stories, /prompts/earlier, in a real browser (S1-E11-107;
  * Robert, 24 Dec 2026, 13:12 UTC).
  *
  * What it proves:
@@ -8,7 +8,7 @@
  *   prompt that hasn't started isn't there;
  * - "Write from this prompt" takes a visitor to sign-up, which remembers the prompt, and a member to
  *   the new-story screen;
- * - "/prompts#<ID>" opens the page on that prompt, and "View more" on the Writers' hub leads there;
+ * - "/prompts/earlier#<ID>" opens the page on that prompt, and "View more" on the Writers' hub leads there;
  * - the page is in the language of its address;
  * - this week's stories stand inside the blue box: beside the prompt from 1280 px and under its
  *   button below that; "See 9 more" opens the rest in a row under the box; a phone has every story
@@ -40,6 +40,8 @@ const names = {
 
 /** Removes the story and the prompts, and brings the loaded prompts back. */
 function cleanUp() {
+  // One test reads in English as this member; the other specs expect Romanian again.
+  runSql(`update public.profiles set locale = 'ro' where handle = 'adult_writer';`);
   runSql(`delete from public.stories where title like '%(e2e page)';
     delete from public.writing_prompts where prompt_en like '%(e2e page).';
     update public.writing_prompts set deleted_at = null where deleted_at = '2001-01-02';`);
@@ -120,7 +122,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
   test.afterAll(cleanUp);
 
   test('a visitor reads every started prompt with its stories', async ({ browser }) => {
-    const page = await openAsVisitor(browser, '/prompts');
+    const page = await openAsVisitor(browser, '/prompts/earlier');
     await expect(
       page.getByRole('heading', { level: 1, name: 'Stories from prompts' }),
     ).toBeVisible();
@@ -146,7 +148,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
   });
 
   test('a visitor signs up first and keeps the prompt', async ({ browser }) => {
-    const page = await openAsVisitor(browser, '/prompts');
+    const page = await openAsVisitor(browser, '/prompts/earlier');
     await sectionOf(page, names.earlier)
       .getByRole('link', { name: /^Write from this prompt/ })
       .click();
@@ -165,7 +167,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     const page = await context.newPage();
     await page.goto('/hub');
     await page.getByRole('link', { name: /^View more in / }).click();
-    await expect(page).toHaveURL(`/prompts#${promptId(names.weekly)}`);
+    await expect(page).toHaveURL(`/prompts/earlier#${promptId(names.weekly)}`);
     await sectionOf(page, names.earlier)
       .getByRole('link', { name: /^Write from this prompt/ })
       .click();
@@ -175,7 +177,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
   });
 
   test('a link to a prompt opens the page on it', async ({ browser }) => {
-    const page = await openAsVisitor(browser, `/prompts#${promptId(names.earlier)}`);
+    const page = await openAsVisitor(browser, `/prompts/earlier#${promptId(names.earlier)}`);
     await page.setViewportSize({ width: 390, height: 700 });
     await page.reload();
     await expect(
@@ -188,7 +190,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
   test('the page is in the language of its address, words without a translation in English', async ({
     browser,
   }) => {
-    const page = await openAsVisitor(browser, '/ro/prompts', 'ro-RO');
+    const page = await openAsVisitor(browser, '/ro/prompts/earlier', 'ro-RO');
     await expect(
       page.getByRole('heading', { level: 1, name: 'Povești pornite de la teme' }),
     ).toBeVisible();
@@ -202,25 +204,30 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
       browser,
     }) => {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
-      await expectStillWhileLoading(await context.newPage(), '/prompts');
+      await expectStillWhileLoading(await context.newPage(), '/prompts/earlier');
       await context.close();
     });
   }
 
   test('nothing overlaps and the look rules hold, by day and at night', async ({ browser }) => {
     for (const width of [390, 768, 1440]) {
-      const page = await openAsVisitor(browser, '/prompts');
+      const page = await openAsVisitor(browser, '/prompts/earlier');
       await page.setViewportSize({ width, height: 900 });
       await expect(sectionOf(page, names.earlier)).toBeVisible();
-      await expectNoOverlaps(page, `/prompts at ${width} px`);
+      await expectNoOverlaps(page, `/prompts/earlier at ${width} px`);
       await page.context().close();
     }
-    await expectLookRulesByDayAndNight(browser, 'adult_writer', '/prompts', async (page) => {
-      await expect(sectionOf(page, names.earlier)).toBeVisible();
-    });
+    await expectLookRulesByDayAndNight(
+      browser,
+      'adult_writer',
+      '/prompts/earlier',
+      async (page) => {
+        await expect(sectionOf(page, names.earlier)).toBeVisible();
+      },
+    );
   });
 
-  for (const view of everyView(['/prompts'])) {
+  for (const view of everyView(['/prompts/earlier'])) {
     test(`no serious axe issue at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {
@@ -229,7 +236,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
   }
 
   test('with one story the box shows it, and there is nothing to open', async ({ browser }) => {
-    const page = await openAsVisitor(browser, '/prompts');
+    const page = await openAsVisitor(browser, '/prompts/earlier');
     const weekly = sectionOf(page, names.weekly);
     await expect(weekly.getByText('1 story', { exact: true })).toBeVisible();
     await expect(weekly.getByRole('button')).toHaveCount(0);
@@ -240,7 +247,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     browser,
   }) => {
     addMoreStories(11);
-    const page = await openAsVisitor(browser, '/prompts');
+    const page = await openAsVisitor(browser, '/prompts/earlier');
     await page.setViewportSize({ width: 1440, height: 900 });
     const weekly = sectionOf(page, names.weekly);
     const covers = weekly.getByRole('link', { name: /\(e2e page\)/ });
@@ -265,7 +272,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     // Step 3: the arrows move the row, and the button closes it again.
     await weekly.getByRole('button', { name: `Next in ${names.weekly}` }).click();
     await expect.poll(() => openRow.evaluate((row) => row.scrollLeft)).toBeGreaterThan(0);
-    await expectNoOverlaps(page, '/prompts with the row open');
+    await expectNoOverlaps(page, '/prompts/earlier with the row open');
     await showFewer.click();
     await expect(openRow).toBeHidden();
     await expect(seeMore).toBeFocused();
@@ -275,7 +282,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
   test('on a tablet the covers stand under the button, on a phone every story swipes in the box', async ({
     browser,
   }) => {
-    const page = await openAsVisitor(browser, '/prompts');
+    const page = await openAsVisitor(browser, '/prompts/earlier');
     const weekly = sectionOf(page, names.weekly);
     const covers = weekly.getByRole('link', { name: /\(e2e page\)/ });
     // Step 1: a tablet: three covers below the main button, and the same way to the others.
@@ -284,7 +291,7 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     const write = await weekly.getByRole('link', { name: /^Write from this prompt/ }).boundingBox();
     expect((await covers.first().boundingBox())?.y).toBeGreaterThan(write?.y ?? Infinity);
     await expect(weekly.getByRole('button', { name: 'See 9 more' })).toBeVisible();
-    await expectNoOverlaps(page, '/prompts with twelve stories at 768 px');
+    await expectNoOverlaps(page, '/prompts/earlier with twelve stories at 768 px');
     // Step 2: a phone: all twelve in one row that scrolls, no button, and the page itself doesn't.
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(covers.filter({ visible: true })).toHaveCount(12);
@@ -294,13 +301,13 @@ test.describe('the page of every writing prompt (S1-E11-107)', () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
-    await expectNoOverlaps(page, '/prompts with twelve stories at 390 px');
+    await expectNoOverlaps(page, '/prompts/earlier with twelve stories at 390 px');
     await page.context().close();
   });
 
   test('without a story the box has the prompt, the button and one line', async ({ browser }) => {
     runSql(`delete from public.stories where title like '%(e2e page)';`);
-    const page = await openAsVisitor(browser, '/prompts');
+    const page = await openAsVisitor(browser, '/prompts/earlier');
     const weekly = sectionOf(page, names.weekly);
     await expect(weekly.getByText('No stories yet. Be the first to write one.')).toBeVisible();
     await expect(weekly.getByRole('list')).toHaveCount(0);

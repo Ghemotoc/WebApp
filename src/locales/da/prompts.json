@@ -1,0 +1,356 @@
+{
+  "google": {
+    "main": "Skriveidéer til fortællinger, en ny hver uge",
+    "story": {
+      "title": "Skriveidéer til noveller, fra fantasy til første linjer",
+      "description": "Skriveidéer til fantasy, romantik, krimi, gys og meget mere. Vælg et emne, læs idéerne, og begynd at skrive. Du skal ikke have en konto for at læse."
+    },
+    "poem": {
+      "title": "Idéer til digte, fra kærlighed til natur",
+      "description": "Idéer til digte om kærlighed, natur, familie, hjem og meget mere. Vælg et emne, læs idéerne, og begynd på et digt. Du skal ikke have en konto for at læse."
+    },
+    "play": {
+      "title": "Sceneidéer til skuespil, monologer og dialoger",
+      "description": "Sceneidéer til to personer, monologer, korte skuespil og sjove scener. Vælg et emne, læs idéerne, og begynd på et skuespil. Du kan læse uden konto."
+    },
+    "topic": {
+      "title": "{{heading}}: {{count}} at prøve",
+      "story": "{{heading}}, gratis at bruge. Læs {{count}}, vælg en, og begynd på din fortælling. Du kan læse uden konto og ændre alt, hvad du vil.",
+      "poem": "{{heading}}, gratis at bruge. Læs {{count}}, vælg en, og begynd på dit digt. Du kan læse uden konto og ændre alt, hvad du vil.",
+      "play": "{{heading}}, gratis at bruge. Læs {{count}}, vælg en, og begynd på dit skuespil. Du kan læse uden konto og ændre alt, hvad du vil."
+    }
+  },
+  "main": {
+    "title": "Skriveidéer til fortællinger, digte og skuespil",
+    "intro": "Der kommer en ny hver mandag, og der er mange flere herunder, hvis du ikke kan vente."
+  },
+  "card": {
+    "label": "Skriv om det her",
+    "announced": "Ny skriveidé: {{name}}"
+  },
+  "start": {
+    "story": "Begynd på en fortælling",
+    "poem": "Begynd på et digt",
+    "play": "Begynd på et skuespil"
+  },
+  "surprise": "Overrask mig",
+  "week": {
+    "title": "Ugens skriveidé",
+    "write": "Skriv ud fra denne idé",
+    "earlier": "Tidligere skriveidéer",
+    "stories": "Fortællinger ud fra ugens skriveidé",
+    "empty": "Ingen har publiceret nogen endnu, så du ville være den første."
+  },
+  "find": {
+    "title": "Find en skriveidé",
+    "question": "Hvad skriver du?",
+    "story": "Fortællinger og romaner",
+    "poem": "Digte",
+    "play": "Skuespil og manuskripter",
+    "help": "Hjælp mig med at vælge"
+  },
+  "helper": {
+    "mood": "Hvad har du lyst til?",
+    "story": "En fortælling",
+    "poem": "Et digt",
+    "play": "Et skuespil",
+    "kindStory": "Hvad slags fortælling?",
+    "kindPoem": "Hvad slags digt?",
+    "kindPlay": "Hvad slags skuespil?",
+    "anyKind": "Hvad som helst",
+    "step": "{{n}} af {{m}}",
+    "back": "Tilbage",
+    "again": "Begynd igen"
+  },
+  "band": {
+    "story": "Skriveidéer til noveller",
+    "poem": "Idéer til digte",
+    "poemsLine": "Skriveidéer til digte",
+    "play": "Sceneidéer til skuespil",
+    "more": "Se flere",
+    "fromPrompt": "fra {{title}}"
+  },
+  "read": {
+    "story_one": "Læs {{count}} fortælling",
+    "story_other": "Læs {{count}} fortællinger",
+    "poem_one": "Læs {{count}} digt",
+    "poem_other": "Læs {{count}} digte",
+    "play_one": "Læs {{count}} skuespil",
+    "play_other": "Læs {{count}} skuespil",
+    "mixed": "Læs, hvad andre har skrevet"
+  },
+  "more": {
+    "title": "Mere at prøve",
+    "idea": {
+      "title": "Find en idé til en fortælling",
+      "body": "En guide til de dage, hvor der er helt tomt.",
+      "link": "Læs guiden"
+    },
+    "write": {
+      "title": "Skriv",
+      "body": "Digte og skuespil har deres egen opsætning, så de ser ud, som du skrev dem.",
+      "link": "Om at skrive"
+    },
+    "where": {
+      "title": "Hvor du kan udgive dine tekster",
+      "body": "Tjek fire ting, før du lægger noget op.",
+      "link": "Se de fire ting"
+    }
+  },
+  "questions": {
+    "title": "Spørgsmål",
+    "how": {
+      "question": "Hvordan bruger jeg en skriveidé?",
+      "answer": "Vælg en, begynd på en fortælling, og se, hvor den fører hen. Der er ingen frist, og du kan ændre alt, hvad du vil, i den."
+    },
+    "owner": {
+      "question": "Hvem ejer fortællingen?",
+      "answer": "Det gør du, og du kan også udgive den alle andre steder."
+    },
+    "free": {
+      "question": "Er skriveidéerne gratis?",
+      "answer": "Ja, og det er det også at publicere."
+    },
+    "ai": {
+      "question": "Bliver mine tekster brugt til at træne AI?",
+      "answer": "Nej, vi bruger aldrig dine fortællinger til at træne AI. Editoren har heller ingen AI, der skriver for dig, for vi vil gerne se, hvad din egen fantasi finder på. Men vi ved, at AI er et værktøj, som hjælper forskellige mennesker på forskellige måder. Så hvis AI har hjulpet dig med en fortælling, siger du det, når du publicerer den, og læserne ser det på mærkningen."
+    }
+  },
+  "closing": {
+    "title": "Vælg en, og begynd",
+    "body": "Den første linje er den sværeste, så skriv hvad som helst, og ret det i morgen."
+  },
+  "topic": {
+    "back": "Skriveidéer",
+    "line": "Svært at vælge? Luk øjnene, og peg.",
+    "topics": "Emner",
+    "showMore": "Vis flere",
+    "shown": "{{shown}} af {{total}}"
+  },
+  "one": {
+    "written": "Skrevet ud fra denne idé",
+    "empty": "Ingen har skrevet ud fra denne endnu. Vil du være den første?",
+    "moreLike": "Flere idéer som denne",
+    "googleTitle": "{{title}}: en skriveidé og dens fortællinger"
+  },
+  "topics": {
+    "story": {
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Skriveidéer til fantasy"
+      },
+      "romance": {
+        "label": "Romantik",
+        "heading": "Skriveidéer til romantik"
+      },
+      "dialogue": {
+        "label": "Dialog",
+        "heading": "Skriveidéer med dialog"
+      },
+      "comedy": {
+        "label": "Sjovt",
+        "heading": "Sjove skriveidéer"
+      },
+      "mystery": {
+        "label": "Mysterier",
+        "heading": "Skriveidéer til mysterier"
+      },
+      "horror": {
+        "label": "Gys",
+        "heading": "Skriveidéer til gys"
+      },
+      "sci-fi": {
+        "label": "Sci-fi",
+        "heading": "Skriveidéer til sci-fi"
+      },
+      "characters": {
+        "label": "Karakterer",
+        "heading": "Skriveidéer om karakterer"
+      },
+      "first-lines": {
+        "label": "Første linjer",
+        "heading": "Første linjer at skrive videre på"
+      },
+      "your-novel": {
+        "label": "Din roman",
+        "heading": "Skriveidéer til en roman"
+      },
+      "adventure": {
+        "label": "Eventyrlyst",
+        "heading": "Skriveidéer om eventyrlige rejser"
+      },
+      "fairy-tales": {
+        "label": "Eventyr",
+        "heading": "Skriveidéer til eventyr"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Skriveidéer om familie"
+      },
+      "friends": {
+        "label": "Venner",
+        "heading": "Skriveidéer om venner"
+      },
+      "school": {
+        "label": "Skolen",
+        "heading": "Skriveidéer om skolen"
+      },
+      "history": {
+        "label": "Historie",
+        "heading": "Skriveidéer til historiske fortællinger"
+      },
+      "animals": {
+        "label": "Dyr",
+        "heading": "Skriveidéer om dyr"
+      },
+      "twists": {
+        "label": "Drejninger",
+        "heading": "Idéer til fortællinger med en uventet drejning"
+      },
+      "everyday-life": {
+        "label": "Hverdag",
+        "heading": "Skriveidéer om hverdagen"
+      }
+    },
+    "poem": {
+      "love": {
+        "label": "Kærlighed",
+        "heading": "Idéer til kærlighedsdigte"
+      },
+      "sad": {
+        "label": "Trist",
+        "heading": "Idéer til triste digte"
+      },
+      "nature": {
+        "label": "Natur",
+        "heading": "Idéer til naturdigte"
+      },
+      "friendship": {
+        "label": "Venskab",
+        "heading": "Idéer til digte om venskab"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Idéer til digte om familien"
+      },
+      "short-poems": {
+        "label": "Korte digte",
+        "heading": "Idéer til korte digte"
+      },
+      "feelings": {
+        "label": "Følelser",
+        "heading": "Idéer til digte om følelser"
+      },
+      "missing-you": {
+        "label": "Savn",
+        "heading": "Idéer til digte om savn"
+      },
+      "for-somebody": {
+        "label": "Til nogen",
+        "heading": "Idéer til et digt til nogen"
+      },
+      "animals": {
+        "label": "Dyr",
+        "heading": "Idéer til digte om dyr"
+      },
+      "childhood": {
+        "label": "Barndom",
+        "heading": "Idéer til digte om barndommen"
+      },
+      "home": {
+        "label": "Hjemme",
+        "heading": "Idéer til digte om hjemmet"
+      },
+      "food": {
+        "label": "Mad",
+        "heading": "Idéer til digte om mad"
+      },
+      "city": {
+        "label": "Byen",
+        "heading": "Idéer til digte om byen"
+      },
+      "night": {
+        "label": "Natten",
+        "heading": "Idéer til digte om natten"
+      },
+      "time": {
+        "label": "Tiden",
+        "heading": "Idéer til digte om tiden"
+      },
+      "small-things": {
+        "label": "Små ting",
+        "heading": "Idéer til digte om små ting"
+      },
+      "people": {
+        "label": "Mennesker",
+        "heading": "Idéer til digte om mennesker"
+      },
+      "work": {
+        "label": "Arbejde",
+        "heading": "Idéer til digte om arbejde"
+      },
+      "the-world": {
+        "label": "Verden",
+        "heading": "Idéer til digte om verden"
+      }
+    },
+    "play": {
+      "two-people": {
+        "label": "To personer",
+        "heading": "Sceneidéer til to personer"
+      },
+      "monologue": {
+        "label": "Monolog",
+        "heading": "Idéer til monologer"
+      },
+      "short-plays": {
+        "label": "Korte skuespil",
+        "heading": "Idéer til korte skuespil"
+      },
+      "comedy": {
+        "label": "Komedie",
+        "heading": "Idéer til sjove scener"
+      },
+      "love": {
+        "label": "Kærlighed",
+        "heading": "Idéer til romantiske scener"
+      },
+      "mystery": {
+        "label": "Mysterier",
+        "heading": "Idéer til mystiske scener"
+      },
+      "family": {
+        "label": "Familie",
+        "heading": "Sceneidéer om familien"
+      },
+      "friends": {
+        "label": "Venner",
+        "heading": "Sceneidéer om venner"
+      },
+      "school": {
+        "label": "Skolen",
+        "heading": "Sceneidéer om skolen"
+      },
+      "work": {
+        "label": "Arbejde",
+        "heading": "Sceneidéer om arbejde"
+      },
+      "strangers": {
+        "label": "Fremmede",
+        "heading": "Sceneidéer om fremmede"
+      },
+      "one-room": {
+        "label": "Ét rum",
+        "heading": "Sceneidéer i et enkelt rum"
+      },
+      "fantasy": {
+        "label": "Fantasy",
+        "heading": "Sceneidéer til fantasy"
+      },
+      "history": {
+        "label": "Historie",
+        "heading": "Idéer til historiske scener"
+      }
+    }
+  }
+}

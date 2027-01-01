@@ -286,5 +286,14 @@
       "meaning": ["book-open", "regular"],
       "nickname": ["identification-badge", "regular"]
     }
+  },
+  "prompts": {
+    "about": "More to try, under the writing prompts.",
+    "forApps": false,
+    "icons": {
+      "idea": ["lightbulb", "regular"],
+      "write": ["pencil-simple", "regular"],
+      "where": ["eye", "regular"]
+    }
   }
 }

@@ -43461,17 +43461,20 @@ CREATE OR REPLACE FUNCTION "public"."hub_writing_prompts"("wanted_language" "tex
     select weekly.id, weekly.ends_on, weekly.is_current, weekly.writer_count from weekly
     union all
     -- Step 2: the campaign prompt that runs today, and the prompt a link asks for.
-    select writing_prompts.id, last_day.ends_on, public.romania_today() <= last_day.ends_on,
+    select writing_prompts.id, last_day.ends_on,
+      -- A prompt of the library has no last day (S1-E11-129).
+      last_day.ends_on is null or public.romania_today() <= last_day.ends_on,
       (select count(distinct stories.user_id)::integer from public.stories
         where stories.writing_prompt_id = writing_prompts.id and stories.deleted_at is null)
     from public.writing_prompts
     cross join lateral (
-      select coalesce(writing_prompts.ends_on, writing_prompts.starts_on + 6) as ends_on) as last_day
+      select case when writing_prompts.prompt_kind <> 'library'
+        then coalesce(writing_prompts.ends_on, writing_prompts.starts_on + 6) end as ends_on) as last_day
     where (select auth.uid()) is not null
       and writing_prompts.deleted_at is null
       and writing_prompts.starts_on <= public.romania_today()
       and ((writing_prompts.prompt_kind = 'campaign' and public.romania_today() <= writing_prompts.ends_on)
-        or writing_prompts.id = wanted_prompt_id)
+        or (writing_prompts.id = wanted_prompt_id and writing_prompts.is_listed))
       and writing_prompts.id not in (select weekly.id from weekly)
   )
   -- Step 3: the reader's own words, or the English ones.
@@ -44294,6 +44297,147 @@ ALTER FUNCTION "public"."is_open_interface_language"("code" "text") OWNER TO "po
 
 
 COMMENT ON FUNCTION "public"."is_open_interface_language"("code" "text") IS 'True for an interface language whose languages row is open (MARKETS-2a); a closed one is never saved as a person''s language.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when jsonb_typeof(tag_names) <> 'object' then false else not exists (
+    select 1 from jsonb_each(tag_names) as held (code, name)
+    where not held.code = any (public.interface_language_codes())
+      or jsonb_typeof(held.name) <> 'string'
+      or char_length(btrim(held.name #>> '{}')) not between 1 and 40
+  ) end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") IS 'Internal: whether a writing prompt''s short names, the tag its stories carry, may be saved (S1-E11-104).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when jsonb_typeof(other_words) <> 'object' then false else not exists (
+    select 1 from jsonb_each(other_words) as held (code, words)
+    where held.code in ('en', 'ro')
+      or not held.code = any (public.interface_language_codes())
+      or jsonb_typeof(held.words) <> 'string'
+      or char_length(btrim(held.words #>> '{}')) not between 1 and 300
+  ) end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") IS 'Internal: whether a writing prompt''s words in the languages after English and Romanian may be saved (S1-E11-104).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "prompt_ro" "text",
+    "prompt_en" "text" NOT NULL,
+    "starts_on" "date" NOT NULL,
+    "updated_by_user_id" "uuid",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "other_words" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "tag_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "prompt_kind" "text" DEFAULT 'weekly'::"text" NOT NULL,
+    "ends_on" "date",
+    "campaign_slug" "text",
+    "library_number" integer,
+    "writing_kind" "text",
+    "topic" "text",
+    "is_first_view" boolean DEFAULT false NOT NULL,
+    "is_listed" boolean DEFAULT true NOT NULL,
+    CONSTRAINT "writing_prompts_days_fit_the_kind" CHECK (
+CASE "prompt_kind"
+    WHEN 'campaign'::"text" THEN (("ends_on" IS NOT NULL) AND ("ends_on" >= "starts_on"))
+    ELSE (("ends_on" IS NULL) AND ("campaign_slug" IS NULL))
+END),
+    CONSTRAINT "writing_prompts_kind_is_known" CHECK (("prompt_kind" = ANY (ARRAY['weekly'::"text", 'campaign'::"text", 'library'::"text"]))),
+    CONSTRAINT "writing_prompts_library_is_complete" CHECK (((("prompt_kind" = 'library'::"text") = ("library_number" IS NOT NULL)) AND (("prompt_kind" = 'library'::"text") = ("writing_kind" IS NOT NULL)) AND (("prompt_kind" = 'library'::"text") = ("topic" IS NOT NULL)) AND (("prompt_kind" <> 'library'::"text") OR ("tag_names" ? 'en'::"text")))),
+    CONSTRAINT "writing_prompts_library_number_is_positive" CHECK (("library_number" > 0)),
+    CONSTRAINT "writing_prompts_other_words_valid" CHECK ("public"."writing_prompt_words_are_valid"("other_words")),
+    CONSTRAINT "writing_prompts_prompt_en_length" CHECK ((("char_length"("btrim"("prompt_en")) >= 1) AND ("char_length"("btrim"("prompt_en")) <= 300))),
+    CONSTRAINT "writing_prompts_prompt_ro_length" CHECK ((("char_length"("btrim"("prompt_ro")) >= 1) AND ("char_length"("btrim"("prompt_ro")) <= 300))),
+    CONSTRAINT "writing_prompts_tag_names_valid" CHECK ("public"."writing_prompt_tags_are_valid"("tag_names")),
+    CONSTRAINT "writing_prompts_topic_is_a_key" CHECK (("topic" ~ '^[a-z]+(-[a-z]+)*$'::"text")),
+    CONSTRAINT "writing_prompts_writing_kind_is_known" CHECK (("writing_kind" = ANY (ARRAY['story'::"text", 'poem'::"text", 'play'::"text"])))
+);
+
+
+ALTER TABLE "public"."writing_prompts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."writing_prompts" IS 'kind: platform
+The writing prompts on the Writers'' hub: staff-written words in the site''s languages. A weekly prompt runs 7 days from its start day (GAPS-12c); a campaign prompt runs from its first to its last day (S1-E11-104). No personal data.';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."other_words" IS 'The words in the languages after English and Romanian, by code: {"sv": "…"}. A missing one is read in English (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."tag_names" IS 'The prompt''s short name in each language, {"en": "The suitcase"}: the tag its stories carry (S1-E11-104, S1-E11-105).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."prompt_kind" IS 'weekly: 7 days, the prompt of the week. campaign: from starts_on to ends_on, beside the weekly one (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."ends_on" IS 'A campaign prompt''s last day, included, in Romanian time. Null for a weekly prompt, which always runs 7 days (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."campaign_slug" IS 'The campaign''s page at /c/<slug>, or null when it has none (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."library_number" IS 'The number of a prompt of the library, in its address; null for the prompt of a week or a campaign (S1-E11-129).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."writing_kind" IS 'What people write from a prompt of the library: story, poem or play (S1-E11-129).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."topic" IS 'The topic of a prompt of the library, as the last part of its address (S1-E11-129).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."is_first_view" IS 'Whether a prompt of the library stands first on the page with every kind (S1-E11-129).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."is_listed" IS 'False once a prompt was taken out of the library; its page stays for the stories written from it (S1-E11-129).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_open_library_prompt"("prompt" "public"."writing_prompts") RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select prompt.prompt_kind = 'library' and prompt.deleted_at is null and prompt.is_listed
+    and prompt.starts_on <= public.romania_today();
+$$;
+
+
+ALTER FUNCTION "public"."is_open_library_prompt"("prompt" "public"."writing_prompts") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_open_library_prompt"("prompt" "public"."writing_prompts") IS 'Whether the library shows a prompt today, for everybody (S1-E11-129).';
 
 
 
@@ -48928,6 +49072,151 @@ ALTER FUNCTION "public"."library_is_open_to"("owner" "public"."profiles", "viewe
 
 
 COMMENT ON FUNCTION "public"."library_is_open_to"("owner" "public"."profiles", "viewer_id" "uuid") IS 'Internal: whether a visitor sees someone''s library shelves (S1-E13-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."library_languages"("wanted_kind" "text" DEFAULT NULL::"text", "wanted_topic" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(languages.code order by languages.code), '[]'::jsonb)
+  from public.languages
+  where public.is_open_interface_language(languages.code)
+    and exists (
+      select 1 from public.writing_prompts as prompts
+      where public.is_open_library_prompt(prompts) and public.library_prompt_speaks(prompts, languages.code)
+        and (wanted_kind is null or prompts.writing_kind = wanted_kind)
+        and (wanted_topic is null or prompts.topic = wanted_topic));
+$$;
+
+
+ALTER FUNCTION "public"."library_languages"("wanted_kind" "text", "wanted_topic" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."library_languages"("wanted_kind" "text", "wanted_topic" "text") IS 'The open languages of the website that have a prompt of a kind and a topic, for everybody (S1-E11-129).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."library_prompt_address"("prompt" "public"."writing_prompts") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select btrim(regexp_replace(regexp_replace(
+      -- An accent becomes a sign of its own here, and the next step drops it with the apostrophes.
+      normalize(lower(prompt.tag_names ->> 'en'), nfkd), '[''’‘\u0300-\u036f]', '', 'g'),
+      '[^a-z0-9]+', '-', 'g'), '-') || '-' || prompt.library_number
+  where prompt.library_number is not null;
+$$;
+
+
+ALTER FUNCTION "public"."library_prompt_address"("prompt" "public"."writing_prompts") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."library_prompt_address"("prompt" "public"."writing_prompts") IS 'The last part of the address of a prompt of the library, for everybody: its English name and its number; null for any other prompt (S1-E11-129).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."library_prompt_cards"("prompt_ids" "uuid"[], "wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with written as (
+    -- Step 1: the stories this reader may see. Only prompts that have a story are asked about.
+    select found.prompt_id,
+      count(*) filter (where categories.slug = 'fiction') as story,
+      count(*) filter (where categories.slug = 'poetry') as poem,
+      count(*) filter (where categories.slug = 'plays') as play,
+      count(*) filter (where categories.slug is null or categories.slug not in ('fiction', 'poetry', 'plays')) as other
+    from public.stories_by_prompt(array(
+      select asked.id from unnest(prompt_ids) as asked (id)
+      where exists (select 1 from public.stories where stories.writing_prompt_id = asked.id))) as found
+    join public.stories on stories.id = found.story_id
+    left join public.categories on categories.id = stories.category_id
+    group by found.prompt_id
+  )
+  -- Step 2: each prompt in the language of the page, or in English.
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'prompt_id', prompts.id, 'number', prompts.library_number,
+      'address', public.library_prompt_address(prompts),
+      'name', prompts.tag_names ->> spoken.code,
+      'words', case spoken.code when 'en' then prompts.prompt_en when 'ro' then prompts.prompt_ro
+        else prompts.other_words ->> spoken.code end,
+      'words_language', spoken.code,
+      'writing_kind', prompts.writing_kind, 'topic', prompts.topic,
+      'written', jsonb_build_object('story', coalesce(written.story, 0), 'poem', coalesce(written.poem, 0),
+        'play', coalesce(written.play, 0), 'other', coalesce(written.other, 0)))
+    order by asked.place), '[]'::jsonb)
+  from unnest(prompt_ids) with ordinality as asked (id, place)
+  join public.writing_prompts as prompts on prompts.id = asked.id
+  cross join lateral (select case when public.library_prompt_speaks(prompts, wanted_language)
+    then wanted_language else 'en' end as code) as spoken
+  left join written on written.prompt_id = prompts.id;
+$$;
+
+
+ALTER FUNCTION "public"."library_prompt_cards"("prompt_ids" "uuid"[], "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."library_prompt_cards"("prompt_ids" "uuid"[], "wanted_language" "text") IS 'Prompts of the library as the pages show them, with how many stories this reader may see. Only for the functions of the library (S1-E11-129).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."library_prompt_page"("wanted_language" "text", "prompt_number" integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  asked public.writing_prompts;
+  written jsonb;
+begin
+  -- Step 1: the prompt, also one that was taken out.
+  select * into asked from public.writing_prompts as prompts
+  where prompts.library_number = prompt_number and prompts.starts_on <= public.romania_today();
+  if not found then return null; end if;
+  -- Step 2: the newest 20 stories this reader may see, and how many there are.
+  with seen as (
+    select stories.id, row_number() over (order by stories.first_published_at desc nulls last, stories.slug) as place
+    from public.prompt_story_ids(asked.id) as listed
+    join public.stories on stories.id = listed.story_id
+  )
+  select jsonb_build_object('total', count(*), 'stories', coalesce(
+      jsonb_agg(public.story_card_json(seen.id) order by seen.place) filter (where seen.place <= 20), '[]'::jsonb))
+  into written from seen;
+  -- Step 3: a prompt that was taken out has a page only for the stories that carry its tag.
+  if not public.is_open_library_prompt(asked) and (written ->> 'total')::integer = 0 then return null; end if;
+  return written || jsonb_build_object(
+    'prompt', public.library_prompt_cards(array[asked.id], wanted_language) -> 0,
+    'is_listed', public.is_open_library_prompt(asked),
+    'is_worth_listing', (written ->> 'total')::integer > 0,
+    'languages', (
+      select coalesce(jsonb_agg(languages.code order by languages.code), '[]'::jsonb) from public.languages
+      where public.is_open_interface_language(languages.code) and public.library_prompt_speaks(asked, languages.code)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."library_prompt_page"("wanted_language" "text", "prompt_number" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."library_prompt_page"("wanted_language" "text", "prompt_number" integer) IS 'One prompt of the library with the stories this reader may see, for everybody; null when there is none (S1-E11-129).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."library_prompt_speaks"("prompt" "public"."writing_prompts", "wanted_language" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when wanted_language = 'en' then true
+    else prompt.tag_names ? wanted_language
+      and case when wanted_language = 'ro' then prompt.prompt_ro is not null
+               else prompt.other_words ? wanted_language end end;
+$$;
+
+
+ALTER FUNCTION "public"."library_prompt_speaks"("prompt" "public"."writing_prompts", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."library_prompt_speaks"("prompt" "public"."writing_prompts", "wanted_language" "text") IS 'Whether a prompt of the library is translated into a language, for everybody (S1-E11-129).';
 
 
 
@@ -61009,6 +61298,130 @@ COMMENT ON FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wa
 
 
 
+CREATE OR REPLACE FUNCTION "public"."prompt_library_list"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with found as (
+    select prompts.id,
+      row_number() over (order by prompts.is_first_view desc, prompts.library_number) as place
+    from public.writing_prompts as prompts
+    where public.is_open_library_prompt(prompts) and prompts.writing_kind = wanted_kind
+      and (wanted_topic is null or prompts.topic = wanted_topic)
+      and public.library_prompt_speaks(prompts, wanted_language)
+  )
+  select jsonb_build_object(
+    'prompts', public.library_prompt_cards(array(
+      select found.id from found where wanted_topic is not null or found.place <= 24 order by found.place),
+      wanted_language),
+    'total', (select count(*) from found),
+    'topics', public.prompt_library_topics(wanted_language),
+    'languages', public.library_languages(wanted_kind, wanted_topic))
+  where exists (select 1 from found);
+$$;
+
+
+ALTER FUNCTION "public"."prompt_library_list"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_library_list"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text") IS 'The prompts of a kind of writing or of one topic, for everybody; null when the language has none (S1-E11-129).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_library_page"("wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  open_topics jsonb := public.prompt_library_topics(wanted_language);
+begin
+  -- Step 1: no prompt in this language, no page.
+  if open_topics = '{}'::jsonb then return null; end if;
+  return jsonb_build_object(
+    'card', public.random_library_prompt(wanted_language),
+    'week', public.started_prompts(wanted_language, true) -> 0,
+    -- Step 2: five prompts of each kind, the ones marked for the first view before the rest.
+    'kinds', (
+      select jsonb_object_agg(kinds.writing_kind, public.library_prompt_cards(array(
+        select prompts.id from public.writing_prompts as prompts
+        where public.is_open_library_prompt(prompts) and prompts.writing_kind = kinds.writing_kind
+          and public.library_prompt_speaks(prompts, wanted_language)
+        order by prompts.is_first_view desc, prompts.library_number limit 5), wanted_language))
+      from jsonb_object_keys(open_topics) as kinds (writing_kind)),
+    'topics', open_topics);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."prompt_library_page"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_library_page"("wanted_language" "text") IS 'Everything the page with writing prompts shows, for everybody; null when the library has no prompt in the language (S1-E11-129).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_library_sitemap_paths"() RETURNS TABLE("path" "text", "changed_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with site as (
+    select languages.code, case when languages.code = 'en' then '' else '/' || languages.code end as prefix
+    from public.languages where public.is_open_interface_language(languages.code)),
+  listed as (
+    select prompts.id, case prompts.writing_kind when 'story' then 'stories' else prompts.writing_kind || 's' end as kind_address,
+      prompts.topic, prompts.updated_at::date as changed_on, site.prefix
+    from public.writing_prompts as prompts
+    join site on public.library_prompt_speaks(prompts, site.code)
+    where public.is_open_library_prompt(prompts))
+  -- Step 1: the three kinds of writing.
+  select listed.prefix || '/prompts/' || listed.kind_address, max(listed.changed_on)
+  from listed group by listed.prefix, listed.kind_address
+  union all
+  -- Step 2: the topics.
+  select listed.prefix || '/prompts/' || listed.kind_address || '/' || listed.topic, max(listed.changed_on)
+  from listed group by listed.prefix, listed.kind_address, listed.topic
+  union all
+  -- Step 3: a prompt with a story that is open to everyone.
+  select listed.prefix || '/prompts/' || public.library_prompt_address(prompts), written.newest::date
+  from (
+    select stories.writing_prompt_id, max(stories.first_published_at) as newest from public.stories
+    where stories.writing_prompt_id is not null and public.story_is_searchable(stories.id)
+    group by stories.writing_prompt_id) as written
+  join listed on listed.id = written.writing_prompt_id
+  join public.writing_prompts as prompts on prompts.id = listed.id;
+$$;
+
+
+ALTER FUNCTION "public"."prompt_library_sitemap_paths"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_library_sitemap_paths"() IS 'The addresses of the prompts that search engines may list, per language of the website. Only for sitemap_entries() (S1-E11-129; Leo, 31 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_library_topics"("wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_object_agg(kinds.writing_kind, kinds.topics), '{}'::jsonb)
+  from (
+    select counted.writing_kind, jsonb_object_agg(counted.topic, counted.total) as topics
+    from (
+      select prompts.writing_kind, prompts.topic, count(*) as total
+      from public.writing_prompts as prompts
+      where public.is_open_library_prompt(prompts) and public.library_prompt_speaks(prompts, wanted_language)
+      group by prompts.writing_kind, prompts.topic) as counted
+    group by counted.writing_kind) as kinds;
+$$;
+
+
+ALTER FUNCTION "public"."prompt_library_topics"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_library_topics"("wanted_language" "text") IS 'How many prompts of the library each kind and topic has in a language, for everybody (S1-E11-129).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -61084,47 +61497,7 @@ CREATE OR REPLACE FUNCTION "public"."prompts_page"("wanted_language" "text" DEFA
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with started as (
-    -- Step 1: the prompts the site shows, with their last day.
-    select prompts.*, coalesce(prompts.ends_on, prompts.starts_on + 6) as last_day,
-      public.romania_today() <= coalesce(prompts.ends_on, prompts.starts_on + 6) as is_running,
-      case when wanted_language = 'ro' then prompts.prompt_ro
-        else prompts.other_words ->> wanted_language end as own_words
-    from public.writing_prompts as prompts
-    where prompts.deleted_at is null and prompts.starts_on <= public.romania_today()
-  ),
-  seen as (
-    -- Step 2: the stories this reader may see, numbered in each prompt, the newest first.
-    select found.prompt_id, found.story_id,
-      row_number() over (partition by found.prompt_id
-        order by stories.first_published_at desc nulls last, stories.slug) as place
-    from public.stories_by_prompt(array(select started.id from started)) as found
-    join public.stories on stories.id = found.story_id
-  ),
-  row_of_prompt as (
-    -- Step 3: each prompt's number of stories and its row, at most 20 cards (CLAUDE.md rule 20).
-    select seen.prompt_id, count(*) as total,
-      jsonb_agg(public.story_card_json(seen.story_id) order by seen.place)
-        filter (where seen.place <= 20) as cards
-    from seen group by seen.prompt_id
-  )
-  -- Step 4: the reader's own words, or the English ones; what runs today first, weekly before campaign.
-  select coalesce(jsonb_agg(jsonb_build_object(
-      'prompt_id', started.id,
-      'prompt_kind', started.prompt_kind,
-      'words', coalesce(started.own_words, started.prompt_en),
-      'words_language', case when started.own_words is null then 'en' else wanted_language end,
-      'tag_name', coalesce(started.tag_names ->> wanted_language, started.tag_names ->> 'en'),
-      'starts_on', started.starts_on,
-      'ends_on', started.last_day,
-      'is_current', started.is_running,
-      'campaign_slug', public.open_campaign_slug(started.campaign_slug),
-      'total', coalesce(row_of_prompt.total, 0),
-      'stories', coalesce(row_of_prompt.cards, '[]'::jsonb))
-    order by started.is_running desc,
-      case when started.is_running and started.prompt_kind = 'weekly' then 0 else 1 end,
-      started.starts_on desc, started.prompt_kind desc), '[]'::jsonb)
-  from started left join row_of_prompt on row_of_prompt.prompt_id = started.id;
+  select public.started_prompts(wanted_language, false);
 $$;
 
 
@@ -63422,6 +63795,29 @@ ALTER FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_l
 
 
 COMMENT ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) IS 'Names by chance for everybody, those with a meaning first; never one marked never_random and never a first name with a last name (S1-E3-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."random_library_prompt"("wanted_language" "text", "wanted_kind" "text" DEFAULT NULL::"text", "wanted_topic" "text" DEFAULT NULL::"text", "but_not" integer DEFAULT NULL::integer) RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.library_prompt_cards(array[picked.id], wanted_language) -> 0
+  from (
+    select prompts.id from public.writing_prompts as prompts
+    where public.is_open_library_prompt(prompts)
+      and public.library_prompt_speaks(prompts, wanted_language)
+      and (wanted_kind is null or prompts.writing_kind = wanted_kind)
+      and (wanted_topic is null or prompts.topic = wanted_topic)
+    order by (prompts.library_number is not distinct from but_not), random()
+    limit 1) as picked;
+$$;
+
+
+ALTER FUNCTION "public"."random_library_prompt"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text", "but_not" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."random_library_prompt"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text", "but_not" integer) IS 'One prompt of the library by chance, of a kind and a topic or any, for everybody; null when nothing fits (S1-E11-129).';
 
 
 
@@ -77692,6 +78088,9 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     union all
     -- Step 19 (S1-E3-28): the names for characters, each page in the languages it says enough in.
     select names.path, names.changed_on from public.character_name_sitemap_paths() as names
+    union all
+    -- Step 20 (S1-E11-129): the prompts of the library, each page in the languages it has prompts in.
+    select library.path, library.changed_on from public.prompt_library_sitemap_paths() as library
   );
 $$;
 
@@ -80398,9 +80797,10 @@ begin
   if caller_id is null then
     raise exception 'Log in to write from a prompt.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: the prompt must be one the hub shows (started, not deleted).
+  -- Step 2: the prompt must be one the hub shows (started, not deleted, not taken out of the library).
   if not exists (select 1 from public.writing_prompts
                  where writing_prompts.id = prompt_id and writing_prompts.deleted_at is null
+                   and writing_prompts.is_listed
                    and writing_prompts.starts_on <= public.romania_today()) then
     return false;
   end if;
@@ -80437,6 +80837,65 @@ ALTER FUNCTION "public"."started_abuse_file_delete"("target_evidence_id" "uuid")
 
 
 COMMENT ON FUNCTION "public"."started_abuse_file_delete"("target_evidence_id" "uuid") IS 'Internal: whether the caller pressed "Try again" on this file in the last 10 minutes (S1-E10-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."started_prompts"("wanted_language" "text", "only_weekly_now" boolean) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with started as (
+    -- Step 1: the prompts the site shows, with their last day.
+    select prompts.*, coalesce(prompts.ends_on, prompts.starts_on + 6) as last_day,
+      public.romania_today() <= coalesce(prompts.ends_on, prompts.starts_on + 6) as is_running,
+      case when wanted_language = 'ro' then prompts.prompt_ro
+        else prompts.other_words ->> wanted_language end as own_words
+    from public.writing_prompts as prompts
+    where prompts.deleted_at is null and prompts.starts_on <= public.romania_today()
+      -- The library has pages of its own (S1-E11-129).
+      and prompts.prompt_kind <> 'library'
+      and (not only_weekly_now or (prompts.prompt_kind = 'weekly'
+        and public.romania_today() <= prompts.starts_on + 6))
+  ),
+  seen as (
+    -- Step 2: the stories this reader may see, numbered in each prompt, the newest first.
+    select found.prompt_id, found.story_id,
+      row_number() over (partition by found.prompt_id
+        order by stories.first_published_at desc nulls last, stories.slug) as place
+    from public.stories_by_prompt(array(select started.id from started)) as found
+    join public.stories on stories.id = found.story_id
+  ),
+  row_of_prompt as (
+    -- Step 3: each prompt's number of stories and its row, at most 20 cards (CLAUDE.md rule 20).
+    select seen.prompt_id, count(*) as total,
+      jsonb_agg(public.story_card_json(seen.story_id) order by seen.place)
+        filter (where seen.place <= 20) as cards
+    from seen group by seen.prompt_id
+  )
+  -- Step 4: the reader's own words, or the English ones; what runs today first, weekly before campaign.
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'prompt_id', started.id,
+      'prompt_kind', started.prompt_kind,
+      'words', coalesce(started.own_words, started.prompt_en),
+      'words_language', case when started.own_words is null then 'en' else wanted_language end,
+      'tag_name', coalesce(started.tag_names ->> wanted_language, started.tag_names ->> 'en'),
+      'starts_on', started.starts_on,
+      'ends_on', started.last_day,
+      'is_current', started.is_running,
+      'campaign_slug', public.open_campaign_slug(started.campaign_slug),
+      'total', coalesce(row_of_prompt.total, 0),
+      'stories', coalesce(row_of_prompt.cards, '[]'::jsonb))
+    order by started.is_running desc,
+      case when started.is_running and started.prompt_kind = 'weekly' then 0 else 1 end,
+      started.starts_on desc, started.prompt_kind desc), '[]'::jsonb)
+  from started left join row_of_prompt on row_of_prompt.prompt_id = started.id;
+$$;
+
+
+ALTER FUNCTION "public"."started_prompts"("wanted_language" "text", "only_weekly_now" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."started_prompts"("wanted_language" "text", "only_weekly_now" boolean) IS 'The prompts of weeks and campaigns with the stories this reader may see, or only the prompt of this week. Only for prompts_page() and prompt_library_page() (S1-E11-107, S1-E11-129).';
 
 
 
@@ -83664,6 +84123,8 @@ CREATE OR REPLACE FUNCTION "public"."story_prompt_json"("story" "public"."storie
     AS $$
   select jsonb_build_object('prompt_id', prompts.id, 'prompt_kind', prompts.prompt_kind,
     'names', prompts.tag_names)
+    || case when prompts.prompt_kind = 'library'
+         then jsonb_build_object('address', public.library_prompt_address(prompts)) else '{}'::jsonb end
   from public.writing_prompts as prompts
   where prompts.deleted_at is null and prompts.id = coalesce(story.writing_prompt_id,
     (select written.writing_prompt_id from public.stories as written
@@ -90764,102 +91225,6 @@ ALTER FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start
 
 
 COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) IS 'Internal: the writer''s milestones this month (First 5,000 words, 10 notes on one chapter, first contest entry, the goal) and the day each was reached (NEWLOOK-3c, board A03).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") RETURNS boolean
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $$
-  select case when jsonb_typeof(tag_names) <> 'object' then false else not exists (
-    select 1 from jsonb_each(tag_names) as held (code, name)
-    where not held.code = any (public.interface_language_codes())
-      or jsonb_typeof(held.name) <> 'string'
-      or char_length(btrim(held.name #>> '{}')) not between 1 and 30
-  ) end;
-$$;
-
-
-ALTER FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") IS 'Internal: whether a writing prompt''s short names, the tag its stories carry, may be saved (S1-E11-104).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") RETURNS boolean
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $$
-  select case when jsonb_typeof(other_words) <> 'object' then false else not exists (
-    select 1 from jsonb_each(other_words) as held (code, words)
-    where held.code in ('en', 'ro')
-      or not held.code = any (public.interface_language_codes())
-      or jsonb_typeof(held.words) <> 'string'
-      or char_length(btrim(held.words #>> '{}')) not between 1 and 300
-  ) end;
-$$;
-
-
-ALTER FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") IS 'Internal: whether a writing prompt''s words in the languages after English and Romanian may be saved (S1-E11-104).';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "prompt_ro" "text",
-    "prompt_en" "text" NOT NULL,
-    "starts_on" "date" NOT NULL,
-    "updated_by_user_id" "uuid",
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "deleted_at" timestamp with time zone,
-    "other_words" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
-    "tag_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
-    "prompt_kind" "text" DEFAULT 'weekly'::"text" NOT NULL,
-    "ends_on" "date",
-    "campaign_slug" "text",
-    CONSTRAINT "writing_prompts_days_fit_the_kind" CHECK (
-CASE "prompt_kind"
-    WHEN 'campaign'::"text" THEN (("ends_on" IS NOT NULL) AND ("ends_on" >= "starts_on"))
-    ELSE (("ends_on" IS NULL) AND ("campaign_slug" IS NULL))
-END),
-    CONSTRAINT "writing_prompts_kind_is_known" CHECK (("prompt_kind" = ANY (ARRAY['weekly'::"text", 'campaign'::"text"]))),
-    CONSTRAINT "writing_prompts_other_words_valid" CHECK ("public"."writing_prompt_words_are_valid"("other_words")),
-    CONSTRAINT "writing_prompts_prompt_en_length" CHECK ((("char_length"("btrim"("prompt_en")) >= 1) AND ("char_length"("btrim"("prompt_en")) <= 300))),
-    CONSTRAINT "writing_prompts_prompt_ro_length" CHECK ((("char_length"("btrim"("prompt_ro")) >= 1) AND ("char_length"("btrim"("prompt_ro")) <= 300))),
-    CONSTRAINT "writing_prompts_tag_names_valid" CHECK ("public"."writing_prompt_tags_are_valid"("tag_names"))
-);
-
-
-ALTER TABLE "public"."writing_prompts" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."writing_prompts" IS 'kind: platform
-The writing prompts on the Writers'' hub: staff-written words in the site''s languages. A weekly prompt runs 7 days from its start day (GAPS-12c); a campaign prompt runs from its first to its last day (S1-E11-104). No personal data.';
-
-
-
-COMMENT ON COLUMN "public"."writing_prompts"."other_words" IS 'The words in the languages after English and Romanian, by code: {"sv": "…"}. A missing one is read in English (S1-E11-104).';
-
-
-
-COMMENT ON COLUMN "public"."writing_prompts"."tag_names" IS 'The prompt''s short name in each language, {"en": "The suitcase"}: the tag its stories carry (S1-E11-104, S1-E11-105).';
-
-
-
-COMMENT ON COLUMN "public"."writing_prompts"."prompt_kind" IS 'weekly: 7 days, the prompt of the week. campaign: from starts_on to ends_on, beside the weekly one (S1-E11-104).';
-
-
-
-COMMENT ON COLUMN "public"."writing_prompts"."ends_on" IS 'A campaign prompt''s last day, included, in Romanian time. Null for a weekly prompt, which always runs 7 days (S1-E11-104).';
-
-
-
-COMMENT ON COLUMN "public"."writing_prompts"."campaign_slug" IS 'The campaign''s page at /c/<slug>, or null when it has none (S1-E11-104).';
 
 
 
@@ -99510,6 +99875,10 @@ CREATE UNIQUE INDEX "writer_spotlights_one_per_day" ON "public"."writer_spotligh
 
 
 CREATE INDEX "writing_prompts_campaign_slug" ON "public"."writing_prompts" USING "btree" ("campaign_slug") WHERE ("campaign_slug" IS NOT NULL);
+
+
+
+CREATE UNIQUE INDEX "writing_prompts_library_number" ON "public"."writing_prompts" USING "btree" ("library_number") WHERE ("library_number" IS NOT NULL);
 
 
 
@@ -112428,6 +112797,26 @@ GRANT ALL ON FUNCTION "public"."is_open_interface_language"("code" "text") TO "a
 
 
 
+REVOKE ALL ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_prompts" TO "service_role";
+GRANT SELECT ON TABLE "public"."writing_prompts" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_open_library_prompt"("prompt" "public"."writing_prompts") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."is_open_library_prompt"("prompt" "public"."writing_prompts") TO "anon";
+GRANT ALL ON FUNCTION "public"."is_open_library_prompt"("prompt" "public"."writing_prompts") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."is_open_library_prompt"("prompt" "public"."writing_prompts") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_personal_email_domain"("domain" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_personal_email_domain"("domain" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."is_personal_email_domain"("domain" "text") TO "authenticated";
@@ -113041,6 +113430,38 @@ REVOKE ALL ON FUNCTION "public"."legal_documents_to_accept"("target_user_id" "uu
 
 
 REVOKE ALL ON FUNCTION "public"."library_is_open_to"("owner" "public"."profiles", "viewer_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."library_languages"("wanted_kind" "text", "wanted_topic" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."library_languages"("wanted_kind" "text", "wanted_topic" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."library_languages"("wanted_kind" "text", "wanted_topic" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."library_languages"("wanted_kind" "text", "wanted_topic" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."library_prompt_address"("prompt" "public"."writing_prompts") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."library_prompt_address"("prompt" "public"."writing_prompts") TO "anon";
+GRANT ALL ON FUNCTION "public"."library_prompt_address"("prompt" "public"."writing_prompts") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."library_prompt_address"("prompt" "public"."writing_prompts") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."library_prompt_cards"("prompt_ids" "uuid"[], "wanted_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."library_prompt_page"("wanted_language" "text", "prompt_number" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."library_prompt_page"("wanted_language" "text", "prompt_number" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."library_prompt_page"("wanted_language" "text", "prompt_number" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."library_prompt_page"("wanted_language" "text", "prompt_number" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."library_prompt_speaks"("prompt" "public"."writing_prompts", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."library_prompt_speaks"("prompt" "public"."writing_prompts", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."library_prompt_speaks"("prompt" "public"."writing_prompts", "wanted_language" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."library_prompt_speaks"("prompt" "public"."writing_prompts", "wanted_language" "text") TO "service_role";
 
 
 
@@ -114780,6 +115201,31 @@ REVOKE ALL ON FUNCTION "public"."promotion_line_now"("wanted_placement" "text", 
 
 
 
+REVOKE ALL ON FUNCTION "public"."prompt_library_list"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prompt_library_list"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."prompt_library_list"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."prompt_library_list"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_library_page"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prompt_library_page"("wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."prompt_library_page"("wanted_language" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."prompt_library_page"("wanted_language" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_library_sitemap_paths"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_library_topics"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prompt_library_topics"("wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."prompt_library_topics"("wanted_language" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."prompt_library_topics"("wanted_language" "text") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") FROM PUBLIC;
 
 
@@ -115113,6 +115559,13 @@ REVOKE ALL ON FUNCTION "public"."raise_rating_for_picture"("picture" "public"."p
 REVOKE ALL ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) TO "anon";
 GRANT ALL ON FUNCTION "public"."random_character_names"("wanted_kind" "text", "wanted_language" "text", "name_language" "text", "name_letter" "text", "how_many" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."random_library_prompt"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text", "but_not" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."random_library_prompt"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text", "but_not" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."random_library_prompt"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text", "but_not" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."random_library_prompt"("wanted_language" "text", "wanted_kind" "text", "wanted_topic" "text", "but_not" integer) TO "service_role";
 
 
 
@@ -117329,6 +117782,10 @@ REVOKE ALL ON FUNCTION "public"."started_abuse_file_delete"("target_evidence_id"
 
 
 
+REVOKE ALL ON FUNCTION "public"."started_prompts"("wanted_language" "text", "only_weekly_now" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."statement_from_job"() FROM PUBLIC;
 
 
@@ -118631,19 +119088,6 @@ GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") FROM PUBLIC;
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_prompts" TO "service_role";
-GRANT SELECT ON TABLE "public"."writing_prompts" TO "authenticated";
 
 
 

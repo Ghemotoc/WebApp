@@ -292,6 +292,7 @@
           "properties": {
             "prompt_id": { "type": "string" },
             "prompt_kind": { "type": "string" },
+            "address": { "type": "string" },
             "names": {
               "type": "object",
               "propertyNames": { "type": "string" },

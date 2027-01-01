@@ -2,8 +2,8 @@
  * StoryTagChips: "Tags" on the story page (S1-E5-01; redrawn to board B01 in NEWLOOK-5a, kit
  * `.tagrow .tag`): each tag as a 32 px box in the box fill, "#mystery", a link to the page of
  * stories with that tag. A story started from a writing prompt carries the prompt's tag first
- * (S1-E11-105): a link to the page of every prompt, open on that prompt, for members and visitors
- * alike (S1-E11-107).
+ * (S1-E11-105): a link to the prompt's own page (S1-E11-129), or for a weekly or campaign
+ * prompt to the page with the earlier ones, open on it, for members and visitors alike (S1-E11-107).
  * Who shows it: StoryPage, first in the row under the columns. What it calls: useTagCatalogue for
  * the tag's name in the interface language (CMS-1e); the link keeps the stored name, which the
  * tag page finds in any language.
@@ -13,11 +13,24 @@ import { Link } from 'react-router';
 
 import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import { useTagCatalogue } from '@/features/tags/hooks/useTagCatalogue';
+import { earlierPromptsPath, onePromptPath } from '@/lib/promptLibrary';
 import { promptTagName, type StoryPrompt } from '@/lib/promptTagName';
 
 /** The look of every box in the row, link or not. */
 const tagBoxClasses =
   'inline-flex h-8 items-center rounded-field bg-surface px-3 type-meta font-semibold whitespace-nowrap text-ink no-underline';
+
+/**
+ * Where a prompt's tag leads.
+ *
+ * @param prompt - the prompt
+ * @returns the page of a library prompt, or a weekly or campaign prompt's place among the earlier ones
+ */
+function promptAddressOf(prompt: StoryPrompt): string {
+  return prompt.address === null
+    ? `${earlierPromptsPath}#${prompt.promptId}`
+    : onePromptPath(prompt.address);
+}
 
 /**
  * The tag of the prompt the story was started from.
@@ -35,7 +48,7 @@ function PromptTag({ prompt }: { prompt: StoryPrompt }) {
   };
   return (
     <Link
-      to={`/prompts#${prompt.promptId}`}
+      to={promptAddressOf(prompt)}
       aria-label={t('storyPage.promptTagLabel', { name: tag.name })}
       className={`${tagBoxClasses} hover:underline`}
     >

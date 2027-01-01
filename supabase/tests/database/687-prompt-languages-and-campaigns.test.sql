@@ -2,7 +2,7 @@
 -- What it proves:
 -- - staff save words in any language of the site; only English is needed; an unknown language, a
 --   text over 300 characters and a list that isn't one are refused; leaving the languages out keeps
---   them, and an empty text takes one away; short names follow the same rules, up to 30 characters;
+--   them, and an empty text takes one away; short names follow the same rules, up to 40 characters;
 -- - a campaign needs a last day that isn't before the first, may name a page that exists, and never
 --   shares a day with another campaign; a weekly prompt has neither, and may start on the same day;
 -- - a member and a moderator can't save a campaign, and members can't read the table;
@@ -109,7 +109,7 @@ select is((select row(tag_names, other_words)::text from public.writing_prompts 
   row('{"en": "The letter", "fr": "La lettre"}'::jsonb, '{"fr": "Une lettre arrive trop tard."}'::jsonb)::text,
   'a prompt gets a short name in each language, and its words stay');
 select is(pg_temp.refusal(format($$ select public.admin_save_writing_prompt(%L, '', 'A letter', public.romania_today() - 2, tag_names => %L) $$,
-  pg_temp.kept('weekly'), jsonb_build_object('en', repeat('a', 31)))), '23514', 'a short name has up to 30 characters');
+  pg_temp.kept('weekly'), jsonb_build_object('en', repeat('a', 41)))), '23514', 'a short name has up to 40 characters');
 select is(pg_temp.refusal(format($$ select public.admin_save_writing_prompt(%L, '', 'A letter', public.romania_today() - 2, tag_names => '{"xx": "Letter"}') $$,
   pg_temp.kept('weekly'))), '23514', 'in a language the site knows');
 
