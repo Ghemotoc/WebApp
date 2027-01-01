@@ -44,6 +44,9 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   a line, the story's line goes to one, the line under the title drops, the kicker drops. The
   writer line never drops. Every drawing (`drawings.ts`, `more-drawings.ts`,
   `website-drawings.ts`) builds its words as `TopPart`s. Tested by `top-fit.test.ts`.
+- `drawable-signs.ts` (S1-E5-56): takes invisible signs out of a card's words and writes the signs
+  that the fonts lack with ones that read the same, so no empty box shows. Tested by
+  `drawable-signs.test.ts`.
 - `opening-line.ts` (Version 49): the classic card's quote, the first sentence of the first
   published chapter cut at a word under 60 characters. The database sends the chapter's start
   (`opening` in `link_card_story_details()`) only for classics, never a writer's text.

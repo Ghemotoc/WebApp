@@ -12,6 +12,7 @@ import {
   handleLinkCards,
   isPng,
   isSameKey,
+  withDrawableSigns,
   withProductName,
   type DueCard,
   type WorkerOptions,
@@ -271,5 +272,14 @@ describe('withProductName', () => {
     const filled = withProductName(due, 'Example "Books"');
     expect(filled.details).toMatchObject({ title: 'What Example "Books" can do' });
     expect(filled.version).toBe('v1');
+  });
+});
+
+describe('withDrawableSigns', () => {
+  it('takes an invisible joiner out of a card’s words and keeps the rest of the card', () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails('1801.\u2060—A diary') };
+    const ready = withDrawableSigns(due);
+    expect(ready.details).toEqual(storyDetails('1801.—A diary'));
+    expect(ready.version).toBe('v1');
   });
 });
