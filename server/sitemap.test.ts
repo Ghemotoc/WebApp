@@ -52,6 +52,31 @@ describe('sitemapXml', () => {
     expect(xml).not.toContain('/ro/s/statia-meteo');
   });
 
+  it('lists the pages under the names page only in the languages the database names (S1-E3-28)', () => {
+    const xml = sitemapXml(
+      [
+        { path: '/character-names', changed_on: null },
+        { path: '/character-names/swedish', changed_on: null },
+        { path: '/ro/character-names/swedish', changed_on: null },
+        { path: '/character-names/welsh', changed_on: null },
+      ],
+      'https://example.test',
+      ['en', 'ro', 'sv'],
+    );
+    const paths = [...xml.matchAll(/<loc>https:\/\/example\.test([^<]*)<\/loc>/g)].map(
+      (match) => match[1],
+    );
+    // The main page exists in every language. A page under it gets no copy and is listed once.
+    expect(paths).toEqual([
+      '/character-names',
+      '/ro/character-names',
+      '/sv/character-names',
+      '/character-names/swedish',
+      '/ro/character-names/swedish',
+      '/character-names/welsh',
+    ]);
+  });
+
   it('lists the final address of each website page, once, never one that forwards (S1-E11-62)', () => {
     const xml = sitemapXml(
       [
