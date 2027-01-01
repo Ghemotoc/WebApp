@@ -97,6 +97,7 @@ private fun picturesOfMembersEmptyPages() {
         "blocker" to Shot("empty-write", TopLevelDestination.Write),
         "forums" to Shot("empty-forum", route = AppRoute.Forum("playwrights")),
         "classes" to Shot("empty-class", route = AppRoute.ClassStories("class-7a")),
+        "newcomer" to Shot("empty-class-no-story", route = AppRoute.ClassStories("class-8b")),
     )
     pages.forEach { (person, shot) ->
         (looks + ("-largest" to Device.SmallPhone)).forEach { (look, device) ->

@@ -2,7 +2,7 @@
  * The stories only a class reads (S1-E16-25; board G04).
  * Who calls it: RouteScreen, for the route ClassStories: from the class's page.
  * What it calls next: ClassStoriesLoader; the story's page; the windows to share one and to make
- * one's own public again.
+ * one's own public again; the new story window for a member who has none to share.
  */
 package tech.ghemotoc.ui.classes
 
@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.pluralStringResource
@@ -46,7 +47,9 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RowsSkeleton
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.ownstory.rememberNewStory
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appClasses__noOwnStoriesNote
 import tech.ghemotoc.ui.resources.appClasses__noStories
 import tech.ghemotoc.ui.resources.appClasses__noStoriesNote
 import tech.ghemotoc.ui.resources.appClasses__publicNote
@@ -62,6 +65,7 @@ import tech.ghemotoc.ui.resources.spaces__classPage__shareLabel
 import tech.ghemotoc.ui.resources.spaces__classPage__shareNone
 import tech.ghemotoc.ui.resources.spaces__classStories__makePublic
 import tech.ghemotoc.ui.resources.spaces__classStories__makePublicLabel
+import tech.ghemotoc.ui.resources.yourWriting__newStory
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
@@ -88,6 +92,11 @@ fun ClassStoriesScreen(slug: String, modifier: Modifier = Modifier) {
     val state by loader.page.state.collectAsStateWithLifecycle()
     val sharing by loader.sharing.collectAsStateWithLifecycle()
     var window by remember { mutableStateOf<StoriesWindow?>(null) }
+    // A story published meanwhile can be shared as soon as the member is back.
+    LifecycleResumeEffect(loader) {
+        loader.page.refreshQuietly()
+        onPauseOrDispose { }
+    }
     // Shared or made public: the window has done its work.
     LaunchedEffect(sharing.done) { if (sharing.done > 0) window = null }
     val title = stringResource(Res.string.appClasses__shared)
@@ -116,18 +125,7 @@ fun ClassStoriesScreen(slug: String, modifier: Modifier = Modifier) {
 @Composable
 private fun StoriesList(page: ClassStoriesPage, onShare: () -> Unit, onMakePublic: (StoryCardAnswer) -> Unit) {
     val navigator = LocalAppNavigator.current
-    if (page.stories.isEmpty()) {
-        StartPage {
-            StartMessage(
-                stringResource(Res.string.appClasses__noStories),
-                // A teacher or a member of a closed class can't share, so the line would ask for the impossible.
-                if (page.canShare) stringResource(Res.string.appClasses__noStoriesNote) else null,
-                tile = GhemotocIcons.People,
-                buttons = if (page.canShare) ({ ButtonGroup { ShareButton(onShare) } }) else null,
-            )
-        }
-        return
-    }
+    if (page.stories.isEmpty()) return NothingShared(page, onShare)
     PageList {
         item(key = "note") {
             LineUnderBar(stringResource(Res.string.appClasses__sharedNote, page.className))
@@ -137,6 +135,29 @@ private fun StoriesList(page: ClassStoriesPage, onShare: () -> Unit, onMakePubli
             SharedStoryRow(story, { navigator.open(AppRoute.Story(story.slug)) }, { onMakePublic(story) }.takeIf { isMine })
         }
         if (page.canShare) item(key = "share") { PageSection(top = GhemotocSpace.section) { ButtonGroup { ShareButton(onShare) } } }
+    }
+}
+
+/** Nobody shared yet: the page asks only for what this member can do. */
+@Composable
+private fun NothingShared(page: ClassStoriesPage, onShare: () -> Unit) {
+    val newStory = rememberNewStory()
+    StartPage {
+        StartMessage(
+            stringResource(Res.string.appClasses__noStories),
+            when {
+                // A teacher or a member of a closed class can't share, so the line would ask for the impossible.
+                !page.canShare -> null
+                page.hasOwnStory -> stringResource(Res.string.appClasses__noStoriesNote)
+                else -> stringResource(Res.string.appClasses__noOwnStoriesNote)
+            },
+            tile = GhemotocIcons.People,
+            buttons = if (!page.canShare) null else ({
+                ButtonGroup {
+                    if (page.hasOwnStory) ShareButton(onShare) else MainButton(stringResource(Res.string.yourWriting__newStory), newStory.open)
+                }
+            }),
+        )
     }
 }
 

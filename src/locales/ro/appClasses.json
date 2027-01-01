@@ -14,6 +14,7 @@
   "sharedNote": "Doar {{name}} le citește, până când autorul le face publice.",
   "noStories": "Nicio poveste împărtășită încă",
   "noStoriesNote": "Împărtășește una sau așteaptă tema.",
+  "noOwnStoriesNote": "Scrie una ca s-o împărtășești sau așteaptă tema.",
   "publicQuestion": "O faci publică?",
   "publicNote": "Oricine poate citi atunci {{title}}, în limitele categoriei de vârstă.",
   "shareStoryNote": "Doar {{class}} citește atunci {{title}}. Iese din listele publice până când e făcută din nou publică.",

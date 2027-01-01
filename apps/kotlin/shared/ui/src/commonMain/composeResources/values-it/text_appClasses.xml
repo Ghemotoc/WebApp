@@ -21,6 +21,7 @@
     <string name="appClasses__sharedNote">Le può leggere solo %1$s, finché chi le ha scritte non le rende pubbliche.</string>
     <string name="appClasses__noStories">Ancora nessuna storia condivisa</string>
     <string name="appClasses__noStoriesNote">Condividine una o aspetta i compiti.</string>
+    <string name="appClasses__noOwnStoriesNote">Scrivine una da condividere o aspetta i compiti.</string>
     <string name="appClasses__publicQuestion">Renderla pubblica?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Chiunque potrà leggere %1$s, nei limiti della sua classificazione.</string>

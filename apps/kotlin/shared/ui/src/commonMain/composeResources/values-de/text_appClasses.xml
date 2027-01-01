@@ -21,6 +21,7 @@
     <string name="appClasses__sharedNote">Nur %1$s kann sie lesen, bis sie öffentlich gemacht werden.</string>
     <string name="appClasses__noStories">Noch keine Geschichten geteilt</string>
     <string name="appClasses__noStoriesNote">Teile eine oder warte auf die Hausaufgaben.</string>
+    <string name="appClasses__noOwnStoriesNote">Schreibe eine zum Teilen oder warte auf die Hausaufgaben.</string>
     <string name="appClasses__publicQuestion">Öffentlich machen?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Dann können alle %1$s lesen, im Rahmen der Altersfreigabe.</string>
