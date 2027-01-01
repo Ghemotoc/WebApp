@@ -28,7 +28,10 @@
     "staffBody": "Skriv med ett privat konto.",
     "waitlistBody": "Vi mejlar när det finns en plats.",
     "suspendedTitle": "Kontot är tillfälligt avstängt",
-    "decision": "Se beslutet"
+    "decision": "Se beslutet",
+    "confirmBody": "Öppna länken vi skickade till {{email}} och börja sedan skriva.",
+    "confirmAnswer": "Om adressen fortfarande väntar har vi skickat länken.",
+    "otherEmail": "Använd en annan e-post"
   },
   "compare": {
     "copy": "Kopiera texten",

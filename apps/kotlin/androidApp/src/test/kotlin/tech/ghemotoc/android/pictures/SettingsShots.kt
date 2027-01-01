@@ -55,6 +55,10 @@ internal fun settingsShots(): List<Shot> {
         reports.copy(name = "settings-reports-tablet", device = Device.Tablet),
         decision,
         pushed("sent-report", AppRoute.SentReport("R-000022")),
+        // A report that waits has nothing to appeal yet.
+        pushed("sent-report-waiting", AppRoute.SentReport("R-000031")),
+        pushed("sent-report-night", AppRoute.SentReport("R-000022")).copy(device = Device.PhoneNight),
+        pushed("sent-report-ro-large", AppRoute.SentReport("R-000022")).copy(language = "ro", textSize = LARGEST),
         decision.copy(name = "decision-foot", isAtFoot = true),
         decision.copy(name = "decision-night", device = Device.PhoneNight, isAtFoot = true),
         decision.copy(name = "decision-ro-large", language = "ro", textSize = LARGEST),

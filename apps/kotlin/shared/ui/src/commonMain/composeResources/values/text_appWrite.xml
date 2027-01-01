@@ -27,6 +27,10 @@
     <string name="appWrite__off__waitlistBody">We’ll email when there’s a place.</string>
     <string name="appWrite__off__suspendedTitle">Account suspended</string>
     <string name="appWrite__off__decision">See the decision</string>
+    <!-- %1 = email -->
+    <string name="appWrite__off__confirmBody">Open the link we sent to %1$s, then start writing.</string>
+    <string name="appWrite__off__confirmAnswer">If this address still waits, we sent the link.</string>
+    <string name="appWrite__off__otherEmail">Use another email</string>
     <string name="appWrite__compare__copy">Copy text</string>
     <string name="appWrite__compare__other">Other device</string>
     <string name="appWrite__compare__failedTitle">This version didn’t load</string>

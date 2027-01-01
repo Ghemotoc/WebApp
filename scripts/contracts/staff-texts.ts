@@ -26,6 +26,7 @@ export const staffFiles: readonly string[] = [
  * data request pages, the staff side of the Writers' hub, and the maintenance page's staff
  * sign-in, which no app offers because staff can't sign in to an app (Robert, 1 Dec 2026). The
  * page builder, the waiting list's alert email and the staff sign-in page's head came with S1-E18-01.
+ * The ready words that staff can start a message to a member from came with S1-E10-41.
  * Each is a file name and key path.
  */
 export const staffKeyPaths: readonly string[] = [
@@ -51,6 +52,7 @@ export const staffKeyPaths: readonly string[] = [
   'landingPages.picture',
   'landingPages.types',
   'pageHeads.staffSignIn',
+  'teamMessage.ready',
 ];
 
 /**

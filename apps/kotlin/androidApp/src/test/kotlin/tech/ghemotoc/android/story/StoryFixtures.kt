@@ -69,6 +69,7 @@ class FakeStoryDatabase : DatabaseCalls {
         "confirm_historical_document" to "null",
         "story_needs_country" to "false",
         "story_unavailable_here" to "false",
+        "story_is_closed_in_app" to "false",
     )
     val problems = mutableMapOf<String, DataProblem>()
 

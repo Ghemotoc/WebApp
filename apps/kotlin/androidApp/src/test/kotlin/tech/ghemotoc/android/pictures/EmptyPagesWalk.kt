@@ -12,7 +12,10 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.MemoryDeviceStore
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
@@ -46,6 +49,7 @@ private fun OpenApp.buttons(words: String): List<SemanticsNode> =
 /** Everything about the empty pages, in one go. */
 internal fun walkThroughTheEmptyPages() {
     aVisitorIsAskedToJoinOnce()
+    writeWaitsForTheEmail()
     onlyTheLogInTabHasBothButtons()
     buttonsStandUnderEachOther()
     picturesOfMembersEmptyPages()
@@ -69,6 +73,41 @@ private fun aVisitorIsAskedToJoinOnce() {
         large.savePicture("empty-visitor-${tab.route}-largest-foot")
         large.close()
     }
+}
+
+/** Somebody who joined here and hasn't opened the link yet (S1-E16-66). */
+private fun writeWaitsForTheEmail() {
+    looks.forEach { (look, device) ->
+        val app = openWaiting(Shot("visitor-pages", TopLevelDestination.Write, device = device))
+        app.lookFor("the button that sends again") { app.buttons("Send the link again").size == 1 }
+        assertTrue(app.buttons("Join free").isEmpty(), "Write doesn't ask somebody who joined to join again.")
+        app.savePicture("empty-confirm-email$look")
+        app.close()
+    }
+    val large = openWaiting(Shot("visitor-pages", TopLevelDestination.Write, device = Device.SmallPhone, textSize = LARGEST, language = "de"))
+    large.savePicture("empty-confirm-email-largest")
+    large.scrollToFoot()
+    large.savePicture("empty-confirm-email-largest-foot")
+    large.close()
+    val app = openWaiting(Shot("visitor-pages", TopLevelDestination.Write))
+    app.lookFor("the way to another email") { app.buttons("Use another email").size == 1 }
+    app.tapOn("Send the link again")
+    // The pretend service fails, and the person reads the same words as after a sent link.
+    app.lookFor("the one answer") { app.controls.none { it.words() == "Send the link again" } }
+    app.savePicture("empty-confirm-email-sent")
+    app.tapOn("Use another email")
+    app.lookFor("the page to join") { app.buttons("Use another email").isEmpty() }
+    app.savePicture("empty-confirm-email-other")
+    app.close()
+}
+
+/** The app opened again on a phone that kept an address today. */
+private fun openWaiting(shot: Shot): OpenApp {
+    val database = SampleDatabase("visitor", live = null, instead = nothingYet)
+    val today = Clock.System.now().epochSeconds / 1.days.inWholeSeconds
+    val phone = MemoryDeviceStore().apply { write("waiting-link", "$today lia.writes@example.com") }
+    val session = FixedSession(isSignedIn = false)
+    return openApp(shot, GhemotocBackend.forTesting(session, database, files = SamplePhotos, tables = database, neverBackedUp = phone))
 }
 
 private fun onlyTheLogInTabHasBothButtons() = looks.forEach { (look, device) ->

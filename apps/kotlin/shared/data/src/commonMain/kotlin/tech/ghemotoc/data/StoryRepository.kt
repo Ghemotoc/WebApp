@@ -18,6 +18,7 @@ import tech.ghemotoc.core.api.MissingTranslationAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.database.GetChapterRpc
 import tech.ghemotoc.core.database.GetStoryPageRpc
+import tech.ghemotoc.core.database.StoryIsClosedInAppRpc
 import tech.ghemotoc.core.database.StoryNeedsCountryRpc
 import tech.ghemotoc.core.database.StoryUnavailableHereRpc
 
@@ -38,14 +39,37 @@ sealed interface ChapterReading {
 
 /** Reads stories and chapters. */
 class StoryRepository(private val calls: DatabaseCalls) {
-    /** The story page for [storySlug], or NotFound when it is missing or hidden from this reader. */
-    suspend fun storyPage(storySlug: String): DataResult<StoryPageAnswer> =
-        calls.call(
+    /**
+     * The story page for [storySlug]. NotInTheApp when the apps don't show the story; NotFound when it is
+     * missing or hidden from this reader.
+     */
+    suspend fun storyPage(storySlug: String): DataResult<StoryPageAnswer> {
+        val answer = calls.call(
             GetStoryPageRpc.NAME,
             GetStoryPageRpc.Args(storySlug = storySlug),
             GetStoryPageRpc.Args.serializer(),
             StoryPageAnswer.serializer().nullable,
-        ).nullMeansNotFound()
+        )
+        return when (answer) {
+            is DataResult.Failure -> answer
+            is DataResult.Success -> answer.value?.let { DataResult.Success(it) } ?: notFoundOrNotInTheApp(storySlug)
+        }
+    }
+
+    /**
+     * Why an empty answer came, as far as a reader may know. The database decides (S1-E5-53).
+     *
+     * @param chapterCode the chapter that a link names, or null for the story's own page.
+     */
+    private suspend fun notFoundOrNotInTheApp(storySlug: String, chapterCode: String? = null): DataResult.Failure {
+        val isClosed = calls.call(
+            StoryIsClosedInAppRpc.NAME,
+            StoryIsClosedInAppRpc.Args(chapterCode = chapterCode, storySlug = storySlug),
+            StoryIsClosedInAppRpc.Args.serializer(),
+            StoryIsClosedInAppRpc.result.nullable,
+        )
+        return DataResult.Failure(if (isClosed.isYes()) DataProblem.NotInTheApp else DataProblem.NotFound)
+    }
 
     /**
      * Chapter [chapterCode] of [storySlug], or NotFound when it is missing or hidden from this reader.
@@ -57,7 +81,7 @@ class StoryRepository(private val calls: DatabaseCalls) {
         val first = chapterAnswer(storySlug, chapterCode)
         val answer = if (first.isEmpty() && calls.freshCountry()) chapterAnswer(storySlug, chapterCode) else first
         return when {
-            answer.isEmpty() -> whyEmpty(storySlug)
+            answer.isEmpty() -> whyEmpty(storySlug, chapterCode)
             answer is DataResult.Success -> chapterReadingFrom(answer.value)
             else -> answer as DataResult.Failure
         }
@@ -72,9 +96,10 @@ class StoryRepository(private val calls: DatabaseCalls) {
 
     /**
      * Why a chapter stayed empty. No country came: the usual problem with "Try again". The story is closed
-     * in this country: the page says so. Anything else: NotFound, which doesn't say which.
+     * in this country, or the apps don't show it: the page says so. Anything else: NotFound, which doesn't
+     * say which.
      */
-    private suspend fun whyEmpty(storySlug: String): DataResult<ChapterReading> {
+    private suspend fun whyEmpty(storySlug: String, chapterCode: String): DataResult<ChapterReading> {
         val needsCountry = calls.call(
             StoryNeedsCountryRpc.NAME,
             StoryNeedsCountryRpc.Args(storySlug = storySlug),
@@ -88,7 +113,8 @@ class StoryRepository(private val calls: DatabaseCalls) {
             StoryUnavailableHereRpc.Args.serializer(),
             StoryUnavailableHereRpc.result.nullable,
         )
-        return if (isClosedHere.isYes()) DataResult.Success(ChapterReading.NotInThisCountry) else DataResult.Failure(DataProblem.NotFound)
+        if (isClosedHere.isYes()) return DataResult.Success(ChapterReading.NotInThisCountry)
+        return notFoundOrNotInTheApp(storySlug, chapterCode)
     }
 }
 
@@ -111,10 +137,3 @@ private suspend fun chapterReadingFrom(answer: JsonElement): DataResult<ChapterR
         }
     }
 }
-
-/** A function that answers null found nothing this member may see: report it as NotFound. */
-private fun <T : Any> DataResult<T?>.nullMeansNotFound(): DataResult<T> =
-    when (this) {
-        is DataResult.Failure -> this
-        is DataResult.Success -> value?.let { DataResult.Success(it) } ?: DataResult.Failure(DataProblem.NotFound)
-    }

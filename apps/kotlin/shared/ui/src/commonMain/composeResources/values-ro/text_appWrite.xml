@@ -27,6 +27,10 @@
     <string name="appWrite__off__waitlistBody">Îți scriem pe email când se eliberează un loc.</string>
     <string name="appWrite__off__suspendedTitle">Cont suspendat</string>
     <string name="appWrite__off__decision">Vezi decizia</string>
+    <!-- %1 = email -->
+    <string name="appWrite__off__confirmBody">Deschide linkul trimis la %1$s, apoi începe să scrii.</string>
+    <string name="appWrite__off__confirmAnswer">Dacă adresa așteaptă încă o confirmare, am trimis linkul.</string>
+    <string name="appWrite__off__otherEmail">Folosește alt email</string>
     <string name="appWrite__compare__copy">Copiază textul</string>
     <string name="appWrite__compare__other">Alt dispozitiv</string>
     <string name="appWrite__compare__failedTitle">Versiunea nu s-a încărcat</string>

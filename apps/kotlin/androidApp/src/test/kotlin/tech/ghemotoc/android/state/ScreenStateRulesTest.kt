@@ -28,6 +28,7 @@ class ScreenStateRulesTest {
     @Test
     fun aMissingOrClosedPageOrAPauseOffersNoTryAgain() {
         assertFalse(offersTryAgain(DataProblem.NotFound))
+        assertFalse(offersTryAgain(DataProblem.NotInTheApp))
         assertFalse(offersTryAgain(DataProblem.NotAllowed))
         // A pause ends by itself; pressing again before then can't help (APPS-3d).
         assertFalse(offersTryAgain(DataProblem.Paused))
@@ -35,7 +36,7 @@ class ScreenStateRulesTest {
 
     @Test
     fun everyOtherProblemOffersTryAgain() {
-        val final = setOf(DataProblem.NotFound, DataProblem.NotAllowed, DataProblem.Paused)
+        val final = setOf(DataProblem.NotFound, DataProblem.NotInTheApp, DataProblem.NotAllowed, DataProblem.Paused)
         val retryable = DataProblem.entries - final
         retryable.forEach { problem -> assertTrue(offersTryAgain(problem), "$problem should offer Try again") }
     }

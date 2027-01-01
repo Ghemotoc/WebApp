@@ -27,6 +27,10 @@
     <string name="appWrite__off__waitlistBody">Nous t’enverrons un e-mail dès qu’il y aura une place.</string>
     <string name="appWrite__off__suspendedTitle">Compte suspendu temporairement</string>
     <string name="appWrite__off__decision">Voir la décision</string>
+    <!-- %1 = email -->
+    <string name="appWrite__off__confirmBody">Ouvre le lien envoyé à %1$s, puis commence à écrire.</string>
+    <string name="appWrite__off__confirmAnswer">Si cette adresse attend encore, nous avons envoyé le lien.</string>
+    <string name="appWrite__off__otherEmail">Utiliser une autre adresse e-mail</string>
     <string name="appWrite__compare__copy">Copier le texte</string>
     <string name="appWrite__compare__other">Autre appareil</string>
     <string name="appWrite__compare__failedTitle">Impossible de charger cette version</string>

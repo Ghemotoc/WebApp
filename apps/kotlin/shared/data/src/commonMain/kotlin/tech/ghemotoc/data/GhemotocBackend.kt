@@ -34,6 +34,7 @@ internal class BackendServices(
     val tables: TableReads,
     val visitor: VisitorAnswers = VisitorAnswers(),
     val device: DeviceStore = MemoryDeviceStore(),
+    val neverBackedUp: DeviceStore = MemoryDeviceStore(),
     val website: WebsiteCalls = UnavailableWebsiteCalls,
     val uploads: FileUploads = UnavailableFileUploads,
     val accountFiles: AccountFiles = UnavailableAccountFiles,
@@ -62,6 +63,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Joining. */
     val signUp: SignUpRepository =
         SignUpRepository(services.auth, calls, services.connection, services.leakedHashes)
+
+    /** The address that still waits for its confirmation, on this phone only. */
+    val waitingLink: WaitingLinkKeeper = WaitingLinkKeeper(services.neverBackedUp, session, signUp)
 
     /** The rules for joining now, which the Join screen reads first. */
     val joinRules: JoinRulesRepository = JoinRulesRepository(services.tables, services.connection)
@@ -242,12 +246,17 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 tables = SupabaseTableReads(client),
                 visitor = visitor,
                 device = PhoneDeviceStore(),
+                neverBackedUp = neverBackedUpStore(),
                 website = SignedInWebsiteCalls(client),
                 uploads = SupabaseFileUploads(client),
                 accountFiles = SupabaseAccountFiles(client),
             )
-            // Text a member wrote without a connection goes to their account as soon as there is one.
-            return GhemotocBackend(services).also { it.writingDesk.sendKeptDrafts() }
+            return GhemotocBackend(services).also {
+                // Before any page shows, an address whose 30 days are over goes (S1-E16-66).
+                it.waitingLink.start()
+                // Text a member wrote without a connection goes to their account as soon as there is one.
+                it.writingDesk.sendKeptDrafts()
+            }
         }
 
         /**
@@ -267,6 +276,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             website: WebsiteCalls = UnavailableWebsiteCalls,
             uploads: FileUploads = UnavailableFileUploads,
             accountFiles: AccountFiles = UnavailableAccountFiles,
+            neverBackedUp: DeviceStore = MemoryDeviceStore(),
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
@@ -279,6 +289,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 website = website,
                 uploads = uploads,
                 accountFiles = accountFiles,
+                neverBackedUp = neverBackedUp,
             )
             return GhemotocBackend(services)
         }

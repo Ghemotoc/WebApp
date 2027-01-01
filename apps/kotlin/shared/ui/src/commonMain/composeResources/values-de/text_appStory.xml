@@ -15,6 +15,7 @@
     <string name="appStory__addToShelf">In ein Regal stellen</string>
     <string name="appStory__reportStory">Geschichte melden</string>
     <string name="appStory__gone">Sie wurde entfernt oder auf privat gestellt, oder der Link stimmt nicht.</string>
+    <string name="appStory__notInTheApp">Diese Geschichte kann in der App nicht gelesen werden.</string>
     <!-- %1 = number, %2 = language -->
     <string name="appStory__onlyIn">Kapitel %1$s gibt es nur auf %2$s</string>
 </resources>

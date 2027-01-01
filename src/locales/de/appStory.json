@@ -12,5 +12,6 @@
   "addToShelf": "In ein Regal stellen",
   "reportStory": "Geschichte melden",
   "gone": "Sie wurde entfernt oder auf privat gestellt, oder der Link stimmt nicht.",
+  "notInTheApp": "Diese Geschichte kann in der App nicht gelesen werden.",
   "onlyIn": "Kapitel {{number}} gibt es nur auf {{language}}"
 }

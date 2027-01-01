@@ -28,7 +28,10 @@
     "staffBody": "Write with a personal account.",
     "waitlistBody": "We’ll email when there’s a place.",
     "suspendedTitle": "Account suspended",
-    "decision": "See the decision"
+    "decision": "See the decision",
+    "confirmBody": "Open the link we sent to {{email}}, then start writing.",
+    "confirmAnswer": "If this address still waits, we sent the link.",
+    "otherEmail": "Use another email"
   },
   "compare": {
     "copy": "Copy text",

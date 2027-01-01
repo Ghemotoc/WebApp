@@ -48,6 +48,7 @@ import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__gone
+import tech.ghemotoc.ui.resources.appStory__notInTheApp
 import tech.ghemotoc.ui.resources.classicDownload__saved
 import tech.ghemotoc.ui.resources.library__button__saveFailed
 import tech.ghemotoc.ui.resources.people__follow__failed
@@ -184,6 +185,7 @@ private fun StoryBody(
         ScreenState.Empty -> StoryUnavailable()
         is ScreenState.Problem -> when (state.problem) {
             DataProblem.NotFound -> StoryUnavailable()
+            DataProblem.NotInTheApp -> NotInTheApp()
             else -> StartPage { CouldNotLoad(state.problem, failedTries, onTryAgain) }
         }
         is ScreenState.Ready -> when (state.value.story.unavailableHere) {
@@ -198,10 +200,17 @@ private fun StoryBody(
 private fun StoryUnavailable() =
     StoryMessage(Res.string.reading__storyPage__unavailableTitle, Res.string.appStory__gone)
 
-/** A heading and one line, in place of the page. */
+/**
+ * A link led to a work that the apps don't show (S1-E5-53). The sentence is the same for every reader and
+ * stands alone: no title, cover, writer or rating beside it, and no way to the website (LEGAL, 1 Jan 2027).
+ */
 @Composable
-internal fun StoryMessage(title: StringResource, body: StringResource) =
-    StartPage { StartMessage(stringResource(title), stringResource(body), isWholePage = true) }
+internal fun NotInTheApp() = StoryMessage(Res.string.appStory__notInTheApp)
+
+/** A heading, and one line when there is more to say, in place of the page. */
+@Composable
+internal fun StoryMessage(title: StringResource, body: StringResource? = null) =
+    StartPage { StartMessage(stringResource(title), body?.let { stringResource(it) }, isWholePage = true) }
 
 /** The question over the frosted page. */
 @Composable
