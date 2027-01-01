@@ -26,6 +26,8 @@ struct PadMenuHead: View {
         }
         .foregroundStyle(Color("ghemotoc.heading"))
         .padding(.horizontal, Self.inside)
+        // Without it the name stands right on top of the first place.
+        .padding(.bottom, Self.inside)
     }
 }
 
