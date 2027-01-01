@@ -24,7 +24,7 @@ import tech.ghemotoc.core.database.StoryRating
 
 /** The columns of a chapter that lists show; never its text, which can be long. */
 private const val LISTED_CHAPTER =
-    "code,position,kind,layout,draft_title,published_title,own_rating,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at"
+    "code,position,kind,layout,draft_title,published_title,own_rating,status,word_count,draft_saved_at,updated_at,first_published_at,unpublished_at,deleted_at"
 
 /** A story's columns, with its chapters inside. */
 private const val STORY_COLUMNS =
@@ -69,7 +69,7 @@ data class MyChapter(
     @SerialName("word_count") val wordCount: Int = 0,
     @SerialName("draft_saved_at") private val draftSavedAt: String? = null,
     @SerialName("updated_at") private val updatedAt: String? = null,
-    @SerialName("published_at") val publishedAt: String? = null,
+    @SerialName("first_published_at") val publishedAt: String? = null,
     @SerialName("unpublished_at") private val unpublishedAt: String? = null,
     @SerialName("deleted_at") internal val deletedAt: String? = null,
 ) {

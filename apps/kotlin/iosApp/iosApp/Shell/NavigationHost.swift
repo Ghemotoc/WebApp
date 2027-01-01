@@ -63,6 +63,9 @@ struct NavigationHost: View {
         .sharedScreenLayout()
         .navigationTitle(Text(LocalizedStringKey(titleKey)))
         .toolbar(.hidden, for: .navigationBar)
+        // A tab's first page always has the tabs or the iPad's menu, also when the member comes from
+        // the reader in another tab, which hides them.
+        .toolbar(.visible, for: .tabBar)
     }
 }
 

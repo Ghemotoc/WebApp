@@ -32,7 +32,7 @@ internal fun storyRow(title: String, category: String = "fiction"): JsonObject =
     "ai_disclosure":"no_ai","rating_reasons":[],"created_at":"2026-12-01T10:00:00Z","categories":{"slug":"$category"},
     "story_tags":[{"tags":{"name":"sea"}},{"tags":{"name":"found family"}}],
     "chapters":[
-      {"code":"ch1","position":1,"status":"published","draft_title":"The lamp","published_at":"2026-12-02T10:00:00Z","draft_saved_at":"2026-12-02T10:00:00Z"},
+      {"code":"ch1","position":1,"status":"published","draft_title":"The lamp","first_published_at":"2026-12-02T10:00:00Z","draft_saved_at":"2026-12-02T10:00:00Z"},
       {"code":"ch2","position":2,"status":"draft","draft_title":"Low water","draft_saved_at":"2026-12-20T10:00:00Z"}]}""",
 ).jsonObject
 
