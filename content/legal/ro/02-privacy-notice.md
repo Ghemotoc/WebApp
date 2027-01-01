@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.5, 31 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.5.1, 4 ianuarie 2027. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -471,7 +471,7 @@ Ce păstrăm pe dispozitivul tău. Doar ce îi trebuie ghemotoc ca să funcțion
 - tmc-atlas-visits, atlas-storyline-view și atlas-tree-swipe-seen: ce indicii din Story Atlas ai văzut și ce vedere ai ales. Până golești memoria browserului.
 - website-content:…: ultima copie a unei pagini a site-ului pe care ai deschis-o, arătată dacă pagina nu se poate încărca. Până o înlocuiește o copie mai nouă.
 - reader-counted-chapters, forum-counted-threads și tmc-atlas-visit-counted: faptul că vizita asta a numărat deja un capitol, o discuție sau o vizită în Story Atlas. Așa nu numărăm nimic de două ori. Se șterg când închizi fila.
-- closed-notices: anunțurile pe care le-ai închis în partea de sus a paginii. Se șterge când închizi fila.
+- closed-notices: anunțurile pe care le-ai închis în partea de sus a paginii. Până golești memoria browserului.
 - offer-banner-hidden: oferta pe care ai închis-o în partea de sus a paginii. Până golești memoria browserului.
 - joinPrompt.visit și joinPrompt.notNow: dacă te-am întrebat deja dacă vrei să te înscrii și faptul că ai spus „Nu acum”. Așa nu te întrebăm prea des. Primul se șterge când închizi fila. Al doilea rămâne până golești memoria browserului.
 - kept-sketch: ce ai scris în editorul mic de pe pagina principală, ca să devină o ciornă în contul tău nou. Se șterge când te înscrii. Nu îl folosim după 30 de zile.

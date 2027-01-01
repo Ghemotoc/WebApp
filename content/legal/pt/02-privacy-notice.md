@@ -1,6 +1,6 @@
 # Aviso de privacidade
 
-**Versão 1.5, 31 de dezembro de 2026. Ainda não foi revisada por um advogado.**
+**Versão 1.5.1, 4 de janeiro de 2027. Ainda não foi revisada por um advogado.**
 
 ## Em resumo
 
@@ -471,7 +471,7 @@ O que guardamos no seu dispositivo. Só o que o ghemotoc precisa para funcionar,
 - tmc-atlas-visits, atlas-storyline-view e atlas-tree-swipe-seen: quais dicas do Story Atlas você viu e a visualização que escolheu. Até você limpar o armazenamento do navegador.
 - website-content:…: a última cópia de uma página do site que você abriu, mostrada se a página não carregar. Até uma cópia mais nova substituí-la.
 - reader-counted-chapters, forum-counted-threads e tmc-atlas-visit-counted: que esta visita já contou um capítulo, um tópico ou uma visita ao Story Atlas. Assim não contamos nada duas vezes. Excluído quando você fecha a aba.
-- closed-notices: os avisos que você fechou no topo da página. Excluído quando você fecha a aba.
+- closed-notices: os avisos que você fechou no topo da página. Até você limpar o armazenamento do navegador.
 - offer-banner-hidden: a oferta que você fechou no topo da página. Até você limpar o armazenamento do navegador.
 - joinPrompt.visit e joinPrompt.notNow: se já convidamos você a criar conta, e que você disse “Agora não”. Assim não perguntamos vezes demais. O primeiro é excluído quando você fecha a aba. O segundo fica até você limpar o armazenamento do navegador.
 - kept-sketch: o que você escreveu no pequeno editor da página inicial, para que vire um rascunho na sua conta nova. Excluído quando você cria a conta. Não o usamos depois de 30 dias.

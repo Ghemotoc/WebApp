@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Version 1.5, 31. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.5.1, 4. Januar 2027. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 
@@ -471,7 +471,7 @@ Was wir auf deinem Gerät speichern. Nur, was ghemotoc zum Funktionieren braucht
 - tmc-atlas-visits, atlas-storyline-view und atlas-tree-swipe-seen: welche Hinweise im Story Atlas du gesehen hast und welche Ansicht du gewählt hast. Bis du den Speicher deines Browsers leerst.
 - website-content:…: die letzte Kopie einer Seite der Website, die du geöffnet hast. Sie erscheint, wenn die Seite nicht geladen werden kann. Bis eine neuere Kopie sie ersetzt.
 - reader-counted-chapters, forum-counted-threads und tmc-atlas-visit-counted: dass dieser Besuch ein Kapitel, einen Thread oder einen Besuch im Story Atlas schon gezählt hat. So zählen wir nichts doppelt. Gelöscht, wenn du den Tab schließt.
-- closed-notices: die Hinweise oben auf der Seite, die du geschlossen hast. Gelöscht, wenn du den Tab schließt.
+- closed-notices: die Hinweise oben auf der Seite, die du geschlossen hast. Bis du den Speicher deines Browsers leerst.
 - offer-banner-hidden: das Angebot oben auf der Seite, das du geschlossen hast. Bis du den Speicher deines Browsers leerst.
 - joinPrompt.visit und joinPrompt.notNow: ob wir dich schon gefragt haben, ob du Mitglied werden möchtest, und dass du „Nicht jetzt“ gesagt hast. So fragen wir dich nicht zu oft. Der erste Eintrag wird gelöscht, wenn du den Tab schließt. Der zweite bleibt, bis du den Speicher deines Browsers leerst.
 - kept-sketch: was du im kleinen Editor auf der Startseite geschrieben hast, damit daraus ein Entwurf in deinem neuen Konto wird. Gelöscht, wenn du dich registrierst. Nach 30 Tagen nutzen wir es nicht mehr.
