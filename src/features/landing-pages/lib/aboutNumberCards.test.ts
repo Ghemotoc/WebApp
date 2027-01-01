@@ -61,12 +61,19 @@ describe('the cards of the About us numbers', () => {
     for (const { missing, numbers } of everyCase) {
       const cards = aboutNumberCards(numbers);
       const shown = names.filter((name) => !missing.includes(name));
-      expect(cards.map((card) => card.name)).toEqual(shown.length < 3 ? [] : shown);
+      expect(cards.map((card) => card.name)).toEqual(shown);
       if (cards.length === 0) continue;
       expect(fillsRows(largeWidths(cards), 12), `large, without ${missing.join()}`).toBe(true);
       const smallWidths = cards.map((card) => (card.isHalf ? 1 : 2));
       expect(fillsRows(smallWidths, 2), `small, without ${missing.join()}`).toBe(true);
     }
+  });
+
+  it('shows one or two cards too, over the whole row', () => {
+    const one = { ...empty, classicWorks: full.classicWorks };
+    expect(largeWidths(aboutNumberCards(one))).toEqual([12]);
+    expect(largeWidths(aboutNumberCards({ ...one, members: full.members }))).toEqual([6, 6]);
+    expect(aboutNumberCards(empty)).toEqual([]);
   });
 
   it('shows works by members from 2 works on, because the label is a plural', () => {
