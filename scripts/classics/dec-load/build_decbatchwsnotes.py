@@ -26,7 +26,8 @@ SIGNED = lambda note: bool(convert_ws.AUTHOR_NOTE.search(note))  # group 1: only
 R = "/Users/robert-marianstanescu/Ghemotoc/dec-raw/"
 DIRS = {"wsindex.tsv": "raw/ws", "wsindex-ws-fetch2.tsv": "raw/ws-fetch2", "wsindex-ws-old-relative.tsv": "raw/ws-old-relative",
         "wsindex-ws-missing.tsv": "raw/ws-missing"}
-EDITOR = re.compile(r"\(\s*n\.\s*(ed|red)\.\s*\)|\(\s*ed\.\s*\)|\bnota (del|a) (editor|editorului|redacției)|\(nota red", re.I)
+DE_SIGNED = lambda note: bool(re.search(r"\bD\.\s*(Vf|Verf|Übers|Übrs|Übs|Ü)\.?\s*$", note)) or SIGNED(note)  # author's or translator's
+EDITOR = re.compile(r"\(\s*nota lui odobescu|\(\s*n\.\s*(ed|red)\.\s*\)|\(\s*ed\.\s*\)|\bnota (del|a) (editor|editorului|redacției)|\(nota red", re.I)
 
 FILES = {
     "wsnotesa": {
@@ -46,6 +47,12 @@ FILES = {
         "ro-dec-romanii-supt-mihai-voievod-viteazul-servagiu": {"keep": "all", "page": R + "refetch/ro.wikisource.org__135672.json"},
         "ro-dec-romanii-supt-mihai-voievod-viteazul-unitatea-nationala": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130330.json"},
         "ro-dec-romanii-supt-mihai-voievod-viteazul-mirislau": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130331.json"},
+    },
+    "wsnotese": {
+        "fr-dec-voyage-dun-naturaliste-autour-du-monde": {"keep": "all"},
+        "de-dec-charles-darwin-uber-die-entstehung-der-arten-im-thier-und-pf": {"keep": DE_SIGNED},
+        "es-dec-vida-y-escritos-del-dr-jose-rizal": {"keep": "all"},
+        "ro-dec-romanii-supt-mihai-voievod-viteazul-introducere": {"keep": "all", "page": R + "refetch/ro.wikisource.org__130326.json"},
     },
 }
 
