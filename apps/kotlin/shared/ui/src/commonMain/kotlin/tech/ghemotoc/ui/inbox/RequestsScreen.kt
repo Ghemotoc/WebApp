@@ -61,6 +61,7 @@ import tech.ghemotoc.ui.resources.messages__chat__moreFor
 import tech.ghemotoc.ui.resources.messages__chat__reportLabel
 import tech.ghemotoc.ui.resources.messages__request__deleted
 import tech.ghemotoc.ui.resources.messages__request__noThanks
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The page. @param modifier size and padding from the frame. @param onChanged a request was answered. */
@@ -88,7 +89,7 @@ internal fun RequestsScreen(modifier: Modifier = Modifier, onChanged: () -> Unit
         ListPage(Modifier, bar = { ScreenTopBar(title) }) {
             ListPageState(state, title, requests.loader::tryAgain, { RowsSkeleton() }, { InboxSignedOut() }) { rows ->
                 if (rows.isEmpty()) {
-                    StartPage { StartMessage(stringResource(Res.string.appInbox__noRequests)) }
+                    StartPage { StartMessage(stringResource(Res.string.appInbox__noRequests), tile = GhemotocIcons.Messages) }
                 } else {
                     RequestList(rows, requests)
                 }

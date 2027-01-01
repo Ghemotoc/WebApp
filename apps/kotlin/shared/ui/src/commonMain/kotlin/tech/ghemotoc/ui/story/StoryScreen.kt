@@ -23,15 +23,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.components.hasHeadBeside
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__story
+import tech.ghemotoc.ui.resources.atlas__series__reader__line
 import tech.ghemotoc.ui.resources.reading__storyPage__notPublicYet
 import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
@@ -57,7 +60,7 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
         shownSlug,
         modifier,
         bar = { content, actions ->
-            ScreenTopBar(background = headColour(content?.story)) {
+            BandTopBar(headColour(content?.story)) {
                 if (content != null) StoryMenuButtons(content, actions)
             }
         },
@@ -74,6 +77,7 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
     // The folded chapters stay open when the reader comes back from one of them.
     var isOpen by rememberSaveable(story.slug) { mutableStateOf(false) }
     var filters by rememberSaveable(story.slug, stateSaver = CookbookFiltersSaver) { mutableStateOf(CookbookFilters()) }
+    var parts by rememberSaveable(story.slug, stateSaver = PartsShownSaver) { mutableStateOf(PartsShown()) }
     val isBeside = hasHeadBeside(windowSize())
     PageList {
         item(key = "hero") {
@@ -89,12 +93,22 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
             item(key = "blurb") { PageSection { StoryBlurb(story, onOpenDetails = actions.openDetails) } }
         }
         val cookbook = story.cookbook
-        if (cookbook == null) {
-            storyChapters(content, actions, isOpen, onUnfold = { isOpen = true })
-        } else {
-            cookbookChapters(cookbook, content, actions, CookbookView(filters, { filters = it }, isOpen, { isOpen = true }))
+        when {
+            cookbook != null ->
+                cookbookChapters(cookbook, content, actions, CookbookView(filters, { filters = it }, isOpen, { isOpen = true }))
+            content.missing.isNotEmpty() -> partsOnPage(content, parts, onShow = { parts = it }, onOpen = actions.openChapter)
+            else -> storyChapters(content, actions, isOpen, onUnfold = { isOpen = true })
         }
+        content.series?.let { line -> item(key = "series") { SeriesLineRow(line, onOpen = { actions.openSeries(line.seriesSlug) }) } }
         item(key = "story-world") { StoryWorldRow(story.slug) }
+    }
+}
+
+/** "Book 2 of Under Slănic": the way to the other books. */
+@Composable
+private fun SeriesLineRow(line: StorySeriesLine, onOpen: () -> Unit) {
+    PageSection(top = GhemotocSpace.section) {
+        LastRow { SettingRow("${stringResource(Res.string.atlas__series__reader__line, line.bookNumber)} ${line.seriesName}", onOpen) }
     }
 }
 

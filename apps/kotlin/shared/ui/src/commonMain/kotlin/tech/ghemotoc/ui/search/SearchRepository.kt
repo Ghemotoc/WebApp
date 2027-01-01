@@ -1,8 +1,9 @@
 /*
- * Finds writers, and the words a misspelt search may have meant (APPS-HUB-5).
+ * Finds writers, threads, posts and spaces, and the words a misspelt search may have meant
+ * (APPS-HUB-5; Together and Spaces since S1-E16-39).
  * Who calls it: SearchLoader. Stories come from StoryListRepository.
- * What it calls next: search_writers() and search_suggestion(), which know only what this reader
- * may see.
+ * What it calls next: search_writers() and search_suggestion(), ForumRepository and SpaceRepository.
+ * The database answers only with what this reader may see.
  */
 package tech.ghemotoc.ui.search
 
@@ -16,6 +17,11 @@ import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.covers.coverWriterName
+import tech.ghemotoc.ui.forums.ForumRepository
+import tech.ghemotoc.ui.forums.FoundOrder
+import tech.ghemotoc.ui.forums.FoundPostAnswer
+import tech.ghemotoc.ui.spaces.SpaceAnswer
+import tech.ghemotoc.ui.spaces.SpaceRepository
 import tech.ghemotoc.ui.state.Listed
 
 /** How many writers one page holds. */
@@ -36,8 +42,11 @@ data class FoundWriter(
 @Serializable
 private data class FoundWritersAnswer(val total: Int = 0, val writers: List<FoundWriter> = emptyList())
 
-/** Reads what a search finds besides stories. */
-class SearchRepository(private val calls: DatabaseCalls) {
+/** Reads what a search finds besides stories. @param language the interface's, for the forums' names. */
+class SearchRepository(private val calls: DatabaseCalls, language: String) {
+    private val forums = ForumRepository(calls, language)
+    private val spaces = SpaceRepository(calls)
+
     /** One page of the writers whose name answers [term]. */
     suspend fun writers(term: String, offset: Int): DataResult<Listed<FoundWriter>> {
         val args = SearchWritersRpc.Args(term = term, pageSize = WRITERS_A_PAGE.toDouble(), pageOffset = offset.toDouble())
@@ -45,6 +54,13 @@ class SearchRepository(private val calls: DatabaseCalls) {
             .call(SearchWritersRpc.NAME, args, SearchWritersRpc.Args.serializer(), FoundWritersAnswer.serializer())
             .map { Listed(it.total, it.writers) }
     }
+
+    /** One page of the threads and posts with [term] in them, best match first, in every forum. */
+    suspend fun together(term: String, offset: Int): DataResult<Listed<FoundPostAnswer>> =
+        forums.search(term, forumSlug = null, FoundOrder.Best, offset)
+
+    /** One page of the spaces with [term] in their name or description. */
+    suspend fun spaces(term: String, offset: Int): DataResult<Listed<SpaceAnswer>> = spaces.search(term, offset)
 
     /** "salt mine" for "slat mine", or null when nothing closer is known or the question failed. */
     suspend fun suggestion(term: String): String? {

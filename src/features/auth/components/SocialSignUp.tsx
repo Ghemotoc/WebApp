@@ -16,6 +16,7 @@ import type { useSignUpForm } from '../hooks/useSignUpForm';
 
 import { OrDivider } from './OrDivider';
 import { SocialButtons } from './SocialButtons';
+import { InfoIcon } from '@/components/icons/InfoIcon';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
@@ -37,22 +38,7 @@ export function SocialSignUp({ form }: { form: ReturnType<typeof useSignUpForm> 
       />
       <p className="m-0 flex items-start gap-3 type-body leading-[1.55] text-ink-muted">
         {/* An information icon: status icons stay ordinary icons (DoD design rules). */}
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="mt-1 flex-none text-link"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 16v-4" />
-          <path d="M12 8h.01" />
-        </svg>
+        <InfoIcon size={16} className="mt-1 flex-none text-link" />
         <span>{t('social.ageLine')}</span>
       </p>
     </>

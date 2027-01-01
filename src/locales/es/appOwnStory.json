@@ -1,0 +1,20 @@
+{
+  "newPoems": "Nuevo libro de poemas",
+  "plays": "Escenas y un reparto",
+  "canvaLine": "Las portadas de Canva se hacen en el sitio web.",
+  "hintPublic": "Cualquiera puede encontrarla.",
+  "hintUnlisted": "Solo puede leerla quien tenga el enlace.",
+  "hintPrivate": "Solo puedes leerla tú.",
+  "readOn": "Se lee",
+  "hiddenIn": "Oculta en",
+  "noCountries": "Ningún país",
+  "noCountryMatch": "Ningún país coincide con “{{text}}”.",
+  "otherPicture": "Elegir otra imagen",
+  "privatePoems": "Privado hasta que se publique el primer poema.",
+  "savedTitle": "Historia guardada",
+  "savedBody": "Un ajuste no se guardó. Revísalo en la configuración de la historia.",
+  "chapterRating": "Clasificación: {{chapter}}",
+  "noLabels": "Ninguno",
+  "ai": "IA",
+  "canva": "Canva"
+}

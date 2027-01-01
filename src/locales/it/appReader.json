@@ -5,7 +5,7 @@
   "newerApp": "Questa pagina ha dettagli che questa versione dell’app non può mostrare. Aggiorna l’app per leggerla.",
   "endOfChapter": "Fine del capitolo {{number}}",
   "font": "Carattere",
-  "joinToRead": "Iscriviti gratis per continuare a leggere",
+  "joinToRead": "Iscriviti gratis per continuare a leggere",
   "readItIn": "Leggi in {{language}}",
   "placeInBook": "{{number}} di {{total}}",
   "recipeDone": "Ricetta finita",
@@ -13,5 +13,9 @@
   "cookView": "Modalità cucina",
   "moreForComment": "Altre opzioni per il commento di {{name}}",
   "note": "Nota",
-  "selectedText": "Testo selezionato"
+  "selectedText": "Testo selezionato",
+  "quote": {
+    "words": "“{{words}}”",
+    "photos": "Una citazione illustrata viene salvata in Foto quando scegli Salva immagine."
+  }
 }

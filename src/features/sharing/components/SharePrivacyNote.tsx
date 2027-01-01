@@ -4,25 +4,11 @@
  * file in IDEAS-1c so the chapter and the whole-story dialogs share it.
  * Who uses it: ShareDialog and StoryShareDialog. What it calls: nothing.
  */
+import { StoryIcon } from '@/components/icons/StoryIcon';
 
 /** The small shield before the line (a plain status icon). */
 function ShieldIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="mt-1 flex-none text-(--success-text)"
-    >
-      <path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6z" />
-    </svg>
-  );
+  return <StoryIcon name="shield" size={16} className="mt-1 flex-none text-(--success-text)" />;
 }
 
 /**

@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -30,6 +29,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.api.StoryPromptAnswer
 import tech.ghemotoc.ui.components.ChipRow
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LinkChip
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.WindowPage
@@ -123,15 +123,18 @@ private fun FactRow(fact: StoryFact) {
             style = GhemotocText.body,
             color = GhemotocTokens.colors.heading,
         )
-        Text(factValue(fact), style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+        FactValue(fact)
     }
 }
 
 /** The value, as a link when it has an address. */
 @Composable
-private fun factValue(fact: StoryFact): AnnotatedString {
-    val look = TextLinkStyles(SpanStyle(GhemotocTokens.colors.link, textDecoration = TextDecoration.Underline))
-    return buildAnnotatedString {
-        if (fact.address == null) append(fact.value) else withLink(LinkAnnotation.Url(fact.address, look)) { append(fact.value) }
+private fun FactValue(fact: StoryFact) {
+    if (fact.address == null) {
+        FactsText(fact.value, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+        return
     }
+    val look = TextLinkStyles(SpanStyle(GhemotocTokens.colors.link, textDecoration = TextDecoration.Underline))
+    val link = buildAnnotatedString { withLink(LinkAnnotation.Url(fact.address, look)) { append(fact.value) } }
+    Text(link, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }

@@ -22,6 +22,7 @@ import tech.ghemotoc.data.MyStory
 import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.TextProblem
 import tech.ghemotoc.data.dayOf
+import tech.ghemotoc.data.isFieldLayout
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.dayAndMonth
 import tech.ghemotoc.ui.components.longDate
@@ -58,25 +59,21 @@ internal const val PLAIN_CHAPTER = "chapter"
 /** The story category whose chapters are poems. */
 private const val POETRY_CATEGORY = "poetry"
 
-/** The layouts made of fields, which only the website's editor has. */
-private val fieldLayouts = setOf("recipe", "how_to")
-
-/** Whether a chapter in [layout] can be written in the app. */
-internal fun isWrittenHere(layout: String): Boolean = layout !in fieldLayouts
+/**
+ * Whether the chapter at [place] can be written in the app; one in a layout or with a field this
+ * version doesn't know can't.
+ *
+ * @param hasFields true where a recipe and a how-to have a page.
+ */
+internal fun isWrittenHere(place: ChapterPlace, hasFields: Boolean): Boolean = when {
+    place.needsWebsite -> false
+    isFieldLayout(place.layout) -> hasFields
+    else -> writingLayoutOf(place.layout) != null
+}
 
 /** The website's address of the pages for a writer. */
 internal object WriterPages {
     private const val WRITE = "${GhemotocBrand.siteUrl}/write"
-
-    /** A new story, with its cover and its settings. */
-    const val NEW_STORY: String = "$WRITE/new"
-
-    /** How the stories are read. */
-    const val STATS: String = "$WRITE/stats"
-
-    fun stats(storySlug: String): String = "$STATS/$storySlug"
-
-    fun settings(storySlug: String): String = "$WRITE/s/$storySlug/settings"
 
     fun chapter(storySlug: String, chapterCode: String): String = "$WRITE/s/$storySlug/c/$chapterCode"
 
@@ -97,7 +94,7 @@ internal fun placeNameOf(chapter: MyChapter, story: MyStory): String =
 /** The same for the chapter that is open. */
 @Composable
 internal fun placeNameOf(place: ChapterPlace): String =
-    chapterTitle(place.kind, place.number, title = "", isPoetry = place.layout == POEM_LAYOUT)
+    chapterTitle(place.kind, place.number, title = "", isPoetry = place.layout == WritingLayout.Poem.code)
 
 /** "1,240 words". */
 @Composable

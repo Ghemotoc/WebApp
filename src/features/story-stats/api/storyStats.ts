@@ -4,71 +4,13 @@
  * Every number is a total, and null means "fewer than 5". The premium sections are null for a
  * free writer once premium closes, so the page shows the Premium note there instead.
  * Who calls it: ../hooks/useStoryStats.ts. What it calls: story_stats() in the database
- * (supabase/migrations/…_premium4_02_story_stats.sql), which lets only the writer read them.
+ * (supabase/migrations/…_premium4_02_story_stats.sql), which lets only the writer read them, and
+ * src/schemas/storyStats.ts for the answer's shape, which the apps share.
  */
-import { z } from 'zod';
+import type { z } from 'zod';
 
 import type { AppSupabaseClient } from '@/lib/supabase';
-
-/** A total, or null for "fewer than 5". */
-const shownCount = z.number().int().nullable();
-
-/** One total with the period before and the change in percent (null when either side is under 5). */
-const comparedTotal = z.object({
-  now: shownCount,
-  before: shownCount,
-  change: z.number().nullable(),
-});
-
-/** The shape story_stats() returns for the writer's own story or stories. */
-const storyStatsSchema = z.object({
-  outcome: z.literal('ok'),
-  deep: z.boolean(),
-  totals: z.object({
-    reads: comparedTotal,
-    finished: comparedTotal,
-    likes: comparedTotal,
-    comments: comparedTotal,
-    followers: comparedTotal,
-    shares: comparedTotal,
-    finishedPercent: shownCount,
-  }),
-  chapters: z.array(
-    z.object({
-      storyTitle: z.string(),
-      position: z.number().int(),
-      title: z.string(),
-      reads: shownCount,
-      likes: shownCount,
-      comments: shownCount,
-      likesPer100: z.number().nullable(),
-      commentsPer100: z.number().nullable(),
-    }),
-  ),
-  readThrough: z
-    .object({
-      starters: shownCount,
-      chapters: z.array(
-        z.object({ position: z.number().int(), reached: shownCount, percent: shownCount }),
-      ),
-    })
-    .nullable(),
-  countries: z.array(z.object({ country: z.string(), reads: shownCount })).nullable(),
-  editions: z.array(z.object({ language: z.string(), reads: shownCount })).nullable(),
-  hours: z
-    .array(z.object({ weekday: z.number().int(), hour: z.number().int(), reads: shownCount }))
-    .nullable(),
-  sources: z.array(z.object({ source: z.string(), reads: shownCount })).nullable(),
-  saves: z
-    .object({
-      bookshelves: shownCount,
-      savedForLater: shownCount,
-      library: shownCount,
-      shares: shownCount,
-      quoteCards: shownCount,
-    })
-    .nullable(),
-});
+import { storyStatsSchema, type comparedTotalSchema } from '@/schemas/storyStats';
 
 /** The numbers of one Story stats page. */
 export type StoryStats = z.infer<typeof storyStatsSchema>;
@@ -77,7 +19,7 @@ export type StoryStats = z.infer<typeof storyStatsSchema>;
 export type StatsChapter = StoryStats['chapters'][number];
 
 /** One total with its comparison. */
-export type ComparedTotal = z.infer<typeof comparedTotal>;
+export type ComparedTotal = z.infer<typeof comparedTotalSchema>;
 
 /** What the page asks for. */
 export interface StoryStatsRequest {

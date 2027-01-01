@@ -2,8 +2,8 @@
  * Runs the shared rule cases in contracts/rule-cases/ against the website's own rules (APPS-2d).
  * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
  * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
- * chapter blocks, chapter pictures, cover titles, contact details in a text and which way a
- * language runs. A downloaded classic is checked in
+ * chapter blocks, chapter pictures, cover titles, contact details in a text, which way a
+ * language runs and the paragraphs of a translation. A downloaded classic is checked in
  * src/features/classic-download/lib/bookFileCases.test.ts. How a chapter's
  * text looks is checked in src/features/reading/lib/readingLookCases.test.ts: that rule reads
  * files through "@/", which the scripts can't. A case that fails here means the website's rule changed:
@@ -21,6 +21,12 @@ import {
 } from '../../src/lib/birthDate';
 import { blockNumberAt, chapterBlocks, parseSpot, spotFor } from '../../src/lib/chapter-blocks';
 import { pictureIdFromAddress } from '../../src/lib/chapter-pictures';
+import {
+  composeTranslation,
+  splitParagraphs,
+  translatedCount,
+  translationFields,
+} from '../../src/features/story-languages/lib/paragraphs';
 import { findPersonalDetails } from '../../src/features/privacy/lib/personalDetails';
 import {
   coverTitleFit,
@@ -197,5 +203,32 @@ describe('the shared cases of which way a language runs', () => {
 
   it.each(file.leftToRight)('runs "%s" from left to right', (languageTag) => {
     expect(textDirectionOf(languageTag)).toBe('ltr');
+  });
+});
+
+type TranslationCases = {
+  split: { body: string; expected: string[] }[];
+  fields: { originals: string[]; draft: string; expected: string[] }[];
+  compose: { originals: string[]; fields: string[]; expected: string }[];
+  count: { fields: string[]; expected: number }[];
+};
+
+describe('the shared cases of a translation beside its original', () => {
+  const file = cases<TranslationCases>('translation-paragraphs');
+
+  it.each(file.split)('cuts "$body" into paragraphs', ({ body, expected }) => {
+    expect(splitParagraphs(body)).toEqual(expected);
+  });
+
+  it.each(file.fields)('opens "$draft" beside $originals', ({ originals, draft, expected }) => {
+    expect(translationFields(originals, draft)).toEqual(expected);
+  });
+
+  it.each(file.compose)('saves $fields beside $originals', ({ originals, fields, expected }) => {
+    expect(composeTranslation(originals, fields)).toBe(expected);
+  });
+
+  it.each(file.count)('counts $expected in $fields', ({ fields, expected }) => {
+    expect(translatedCount(fields)).toBe(expected);
   });
 });

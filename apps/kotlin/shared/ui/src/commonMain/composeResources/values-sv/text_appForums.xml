@@ -4,13 +4,13 @@
     <string name="appForums__findSpace">Hitta ett rum</string>
     <string name="appForums__searchSpaces">Sök bland rummen</string>
     <!-- %1 = term -->
-    <string name="appForums__nothingFor">Inget för ”%1$s”</string>
+    <string name="appForums__nothingFor">Inget för ”%1$s”</string>
     <string name="appForums__posts">Inlägg</string>
     <!-- %1 = name, %2 = words -->
     <string name="appForums__saidLine">%1$s: ”%2$s”</string>
     <string name="appForums__forumRules">Forumets regler</string>
     <string name="appForums__searchThisForum">Sök i forumet</string>
-    <string name="appForums__noThreads">Inga trådar här än</string>
+    <string name="appForums__noThreads">Inga trådar här än</string>
     <string name="appForums__threadTitle">Titel</string>
     <string name="appForums__titleExample">Vad tråden handlar om</string>
     <string name="appForums__bodyExample">Skriv det första inlägget</string>
@@ -42,13 +42,14 @@
     <string name="appForums__otherAgeGroup">Bara åldersgruppen i %1$s kan svara här.</string>
     <string name="appForums__age__16_plus">Från 16 år</string>
     <string name="appForums__age__under_16">Under 16 år</string>
+    <string name="appForums__followedThreads">Följda trådar</string>
     <string name="appForums__spacesToJoin">Rum att gå med i</string>
     <string name="appForums__noSpaces">Inga rum att gå med i just nu</string>
     <string name="appForums__onWebsite">På webbplatsen</string>
     <string name="appForums__spacesOnWebsite">Rum skapas och sköts på webbplatsen.</string>
     <string name="appForums__openInBrowser">Öppna i webbläsaren</string>
     <string name="appForums__shareLink">Dela länken</string>
-    <string name="appForums__rulesAndPeople">Regler och medlemmar</string>
+    <string name="appForums__rulesAndPeople">Regler och medlemmar</string>
     <string name="appForums__guidelinesApply">Riktlinjerna för gemenskapen gäller också här.</string>
     <string name="appForums__moderator">Moderator</string>
     <string name="appForums__reportSpace">Anmäl rummet</string>

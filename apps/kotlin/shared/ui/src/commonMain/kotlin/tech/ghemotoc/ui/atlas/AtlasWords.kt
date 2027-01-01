@@ -61,7 +61,8 @@ fun firstLineOf(text: String): String? =
 internal fun sectionName(preset: String?, name: String?): String =
     name?.trim()?.takeIf { it.isNotEmpty() } ?: stringResource(presetName(preset))
 
-private fun presetName(preset: String?): StringResource = when (preset) {
+/** The name of a ready-made section, by its key in the database. */
+internal fun presetName(preset: String?): StringResource = when (preset) {
     "premise" -> Res.string.atlas__bible__presets__premise
     "world" -> Res.string.atlas__bible__presets__world
     "magic" -> Res.string.atlas__bible__presets__magic

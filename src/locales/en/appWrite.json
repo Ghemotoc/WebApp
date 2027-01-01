@@ -4,7 +4,7 @@
   "openStories": "Open story list",
   "closeStories": "Close story list",
   "start": {
-    "title": "A story, a book of poems or a play starts here.",
+    "title": "A story, a book of poems or a play starts here.",
     "body": "Drafts stay private until a chapter is published."
   },
   "kept": {
@@ -17,23 +17,23 @@
     "notActive": "Writing is off for this account. The text stays on this device.",
     "gone": "This chapter was deleted. Copy the text to keep it.",
     "published": "Changes save as a draft. Readers see them after Update.",
-    "conflictTitle": "Changed on another device"
+    "conflictTitle": "Changed on another device"
   },
   "websitePart": "This part changes on {{siteDomain}}.",
-  "websiteLayout": "Recipes and how-to guides open on {{siteDomain}}.",
+  "websiteLayout": "Recipes and how-to guides open on {{siteDomain}}.",
   "openEditor": "Open the editor",
   "emptyText": "No text yet",
   "off": {
-    "staffTitle": "Staff accounts only read",
+    "staffTitle": "Staff accounts only read",
     "staffBody": "Write with a personal account.",
-    "waitlistBody": "Writing opens with the place. An email says when.",
+    "waitlistBody": "We’ll email when there’s a place.",
     "suspendedTitle": "Account suspended",
     "decision": "See the decision"
   },
   "compare": {
     "copy": "Copy text",
     "other": "Other device",
-    "failedTitle": "This version didn’t load",
+    "failedTitle": "This version didn’t load",
     "failedBody": "Check the connection and try again."
   },
   "notPublished": "Not published",
@@ -61,5 +61,40 @@
     "moveEarlier": "Move earlier",
     "moveLater": "Move later",
     "deleteBody": "Hidden from readers at once. Deleted for good after 30 days. Restore it before then on {{siteDomain}}."
+  },
+  "languages": {
+    "opensOriginal": "Chapters without a translation open in the original.",
+    "emptyParagraphs": "Empty paragraphs show the original.",
+    "chapters_one": "{{done}} of {{count}} chapter",
+    "chapters_few": "{{done}} of {{count}} chapters",
+    "chapters_other": "{{done}} of {{count}} chapters",
+    "paragraphs_one": "{{done}} of {{count}} paragraph",
+    "paragraphs_few": "{{done}} of {{count}} paragraphs",
+    "paragraphs_other": "{{done}} of {{count}} paragraphs",
+    "paragraphField": "Translation of paragraph {{number}} of {{total}}",
+    "removeQuestion": "Remove {{language}}?",
+    "restoreWithin": "Restore it within 30 days from Recently deleted in Write."
+  },
+  "restore": "Restore",
+  "format": {
+    "stanza": "Stanza",
+    "footnoteHint": "Up to 600 characters. Shows at the end of the chapter."
+  },
+  "picture": {
+    "people": "Any picture but a real person.",
+    "offline": "No connection. The picture and the alt text stay here."
+  },
+  "layoutHint": {
+    "prose": "Paragraphs, as in a story.",
+    "play": "Acts and scenes, character names, lines and stage directions.",
+    "poem": "Enter for a new line, twice for a new stanza. Leading spaces stay as written.",
+    "recipe": "Serves, times, ingredients and steps, each in its own box. Readers can scale the amounts.",
+    "how_to": "Materials, tools, safety notes and steps."
+  },
+  "fields": {
+    "containsAndDiet": "Allergens and diet",
+    "addAnother": "Add another",
+    "timerLine": "Timer {{time}}",
+    "notANumber": "Write a number, such as 2, 1.5 or 1 1/2."
   }
 }

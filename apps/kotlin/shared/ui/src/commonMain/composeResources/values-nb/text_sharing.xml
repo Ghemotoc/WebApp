@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Kunne ikke lage kortet. Prøv igjen.</string>
     <string name="sharing__quote__close">Lukk</string>
     <string name="sharing__limit__title">Ett sitatkort per kapittel</string>
-    <string name="sharing__limit__body">Du kan lage ett sitatkort per kapittel, så ingen deler et helt kapittel bit for bit. Lenken virker fortsatt.</string>
+    <string name="sharing__limit__body">Slik kan ingen dele et kapittel bit for bit. Lenken virker fortsatt.</string>
     <string name="sharing__limit__close">Lukk</string>
     <string name="sharing__limit__copyLink">Kopier lenken i stedet</string>
     <string name="sharing__limit__copied">Lenken er kopiert.</string>

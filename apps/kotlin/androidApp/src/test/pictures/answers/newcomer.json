@@ -1,4 +1,8 @@
 {
+    "because_you_read {}": {
+        "source": null,
+        "stories": []
+    },
     "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "total": 5,
         "stories": [
@@ -874,5 +878,16 @@
             "name_en": "Prahova"
         }
     ],
-    "unread_message_count {}": 0
+    "unread_message_count {}": 0,
+    "my_reading_lists {}": [],
+    "profiles?handle,pen_name,bio,headline,website_url,initials_colour": [
+        {
+            "handle": "newcomer",
+            "pen_name": null,
+            "bio": "",
+            "headline": "",
+            "website_url": null,
+            "initials_colour": "sky"
+        }
+    ]
 }

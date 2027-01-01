@@ -33,6 +33,7 @@ import tech.ghemotoc.ui.resources.appWrite__row__deleteBody
 import tech.ghemotoc.ui.resources.appWrite__row__menu
 import tech.ghemotoc.ui.resources.appWrite__row__moveEarlier
 import tech.ghemotoc.ui.resources.appWrite__row__moveLater
+import tech.ghemotoc.ui.resources.editor__poem__rating
 import tech.ghemotoc.ui.resources.manageChapters__copyLink
 import tech.ghemotoc.ui.resources.manageChapters__deleteDialog__confirm
 import tech.ghemotoc.ui.resources.manageChapters__deleteDialog__keep
@@ -57,14 +58,18 @@ internal class ChapterMenuActions(val change: (MyChapter, ChapterChange) -> Unit
 @Composable
 internal fun ChapterMenu(chapter: MyChapter, story: MyStory, actions: ChapterMenuActions) {
     var isOpen by remember { mutableStateOf(false) }
+    var isRating by rememberSaveable(chapter.code) { mutableStateOf(false) }
     var asking by rememberSaveable(chapter.code) { mutableStateOf<ChapterChange?>(null) }
     val ask = { change: ChapterChange -> if (needsAnswer(chapter, change)) asking = change else actions.change(chapter, change) }
     Box {
         MoreOptionsButton(stringResource(Res.string.appWrite__row__menu, nameOf(chapter, story))) { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }, containerColor = GhemotocTokens.colors.paper) {
             MenuLines(chapter, story, close = { isOpen = false }, ask, actions.linkCopied)
+            // Only a poem has a rating of its own; a chapter follows its book.
+            if (story.isPoetry) MenuLine(stringResource(Res.string.editor__poem__rating), { isOpen = false }) { isRating = true }
         }
     }
+    if (isRating) ChapterRatingWindow(chapter, story) { isRating = false }
     asking?.let { change ->
         ChangeQuestion(chapter, story, change, onClose = { asking = null }) {
             asking = null

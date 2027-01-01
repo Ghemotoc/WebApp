@@ -1,0 +1,11 @@
+{
+  "writingPrompts": "Schreibimpulse",
+  "writersHub": "Schreib-Hub",
+  "noIdea": "Noch keine Idee?",
+  "pickPrompt": "Such dir einen Schreibimpuls aus.",
+  "forVisitors": {
+    "hub": "Wettbewerbe, Ratgeber und Schreibwerkzeuge für Mitglieder.",
+    "contests": "Mitglieder sehen hier die offenen Wettbewerbe.",
+    "path": "Mitglieder können hier die sieben Tage mitmachen."
+  }
+}

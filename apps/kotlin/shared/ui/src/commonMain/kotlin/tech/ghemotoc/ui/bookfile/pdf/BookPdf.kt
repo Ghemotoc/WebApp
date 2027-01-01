@@ -14,7 +14,7 @@ package tech.ghemotoc.ui.bookfile.pdf
 
 import androidx.compose.ui.graphics.Color
 import tech.ghemotoc.core.rules.isRightToLeft
-import tech.ghemotoc.ui.bookfile.BookCoverPicture
+import tech.ghemotoc.ui.bookfile.BookPicture
 import tech.ghemotoc.ui.bookfile.BookFilePlan
 import tech.ghemotoc.ui.bookfile.BookPage
 
@@ -36,7 +36,7 @@ sealed interface BookPdfResult {
  */
 fun writeBookPdf(
     plan: BookFilePlan,
-    cover: BookCoverPicture,
+    cover: BookPicture,
     mutedColor: Color,
     paper: PdfPaper,
     onPiece: () -> Unit = {},
@@ -46,11 +46,11 @@ fun writeBookPdf(
     if (reason != null) return BookPdfResult.NotPossible(reason)
     val run = BookPdfRun(plan, mutedColor, onPiece)
     // Step 2: go through the book without drawing, because the contents need every chapter's page.
-    val counted = PdfPageFiller(CountingPaper(paper))
+    val counted = PdfPageFiller(CountingPaper(paper), PdfSheet.A5)
     run.fill(counted) { 0 }
     val chapterPages = counted.chapterPlaces.map { it.page + 1 }
     // Step 3: the same again, drawn.
-    val filled = PdfPageFiller(paper)
+    val filled = PdfPageFiller(paper, PdfSheet.A5)
     run.fill(filled) { chapter -> chapterPages[chapter] }
     // Step 4: what no phone writes by itself.
     BookPdfResult.Made(finishPdf(paper.finish(), run.marksOf(filled, cover)))
@@ -104,7 +104,7 @@ private class BookPdfRun(private val plan: BookFilePlan, mutedColor: Color, priv
     }
 
     /** What finishPdf() adds to the drawn pages. */
-    fun marksOf(filler: PdfPageFiller, cover: BookCoverPicture): PdfMarks {
+    fun marksOf(filler: PdfPageFiller, cover: BookPicture): PdfMarks {
         val chapters = plan.pages.filterIsInstance<BookPage.Chapter>()
         return PdfMarks(
             about = PdfAbout(
@@ -119,8 +119,8 @@ private class BookPdfRun(private val plan: BookFilePlan, mutedColor: Color, priv
             chapters = chapters.zip(filler.chapterPlaces) { chapter, place ->
                 PdfChapterStart(chapter.heading.onOneLine, place.page, place.top)
             },
-            pageWidth = PAGE_WIDTH,
-            pageHeight = PAGE_HEIGHT,
+            pageWidth = PdfSheet.A5.width,
+            pageHeight = PdfSheet.A5.height,
         )
     }
 }

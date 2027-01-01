@@ -194,7 +194,7 @@
     <!-- %1 = productName -->
     <string name="auth__forgot__documentTitle">Redefinir senha · %1$s</string>
     <string name="auth__forgot__heading">Redefinir senha</string>
-    <string name="auth__forgot__body">Digite o e-mail da conta para receber um link e criar uma senha nova.</string>
+    <string name="auth__forgot__body">Digite o e-mail usado para criar a conta, e enviamos um link para uma senha nova.</string>
     <string name="auth__forgot__email">E-mail</string>
     <string name="auth__forgot__submit">Enviar link</string>
     <string name="auth__forgot__submitting">Enviando…</string>

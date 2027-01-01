@@ -30,6 +30,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPage
@@ -115,7 +116,7 @@ private fun CertificatePage(certificate: CertificateAnswer) {
 
 /** The words of the certificate, as they print. */
 @Composable
-private fun CertificateCard(text: CertificateText) = ContentCard(color = GhemotocTokens.colors.cardLilac, gap = GhemotocSpace.medium) {
+private fun CertificateCard(text: CertificateText) = ContentCard(gap = GhemotocSpace.medium) {
     val colour = GhemotocTokens.colors.onCard
     CardLine(text.kicker, GhemotocText.meta, colour)
     CardLine(text.name, GhemotocText.titleMessage, colour, Modifier.semantics { heading() })
@@ -135,7 +136,7 @@ private fun CertificateCard(text: CertificateText) = ContentCard(color = Ghemoto
 /** One line in the middle of the card. */
 @Composable
 private fun CardLine(words: String, style: TextStyle, colour: Color, modifier: Modifier = Modifier) =
-    Text(words, modifier.fillMaxWidth(), style = style.centered(), color = colour)
+    FactsText(words, modifier.fillMaxWidth(), style = style.centered(), color = colour)
 
 /** The language, and the name, which changes on Edit profile. */
 @Composable

@@ -4,7 +4,7 @@
   "openStories": "Abrir la lista de historias",
   "closeStories": "Cerrar la lista de historias",
   "start": {
-    "title": "Aquí empieza una historia, un poemario o una obra de teatro.",
+    "title": "Aquí empieza una historia, un poemario o una obra de teatro.",
     "body": "Los borradores son privados hasta que se publica un capítulo."
   },
   "kept": {
@@ -17,35 +17,35 @@
     "notActive": "La escritura está desactivada para esta cuenta. El texto se queda en este dispositivo.",
     "gone": "Este capítulo se eliminó. Copia el texto para conservarlo.",
     "published": "Los cambios se guardan como borrador. Los lectores los ven después de Actualizar.",
-    "conflictTitle": "Cambió en otro dispositivo"
+    "conflictTitle": "Cambió en otro dispositivo"
   },
-  "websitePart": "Esta parte se cambia en {{siteDomain}}.",
-  "websiteLayout": "Las recetas y las guías prácticas se abren en {{siteDomain}}.",
+  "websitePart": "Esta parte se cambia en {{siteDomain}}.",
+  "websiteLayout": "Las recetas y las guías prácticas se abren en {{siteDomain}}.",
   "openEditor": "Abrir el editor",
   "emptyText": "Todavía no hay texto",
   "off": {
-    "staffTitle": "Las cuentas del equipo solo pueden leer",
+    "staffTitle": "Las cuentas del equipo solo pueden leer",
     "staffBody": "Escribe con una cuenta personal.",
-    "waitlistBody": "Podrás escribir cuando llegue tu turno en la lista de espera. Te avisará un correo.",
+    "waitlistBody": "Te escribiremos un correo cuando haya un lugar.",
     "suspendedTitle": "Cuenta suspendida temporalmente",
     "decision": "Ver la decisión"
   },
   "compare": {
     "copy": "Copiar el texto",
     "other": "Otro dispositivo",
-    "failedTitle": "Esta versión no se cargó",
+    "failedTitle": "Esta versión no se cargó",
     "failedBody": "Comprueba la conexión e inténtalo de nuevo."
   },
   "notPublished": "Sin publicar",
   "empty": {
-    "title": "Todavía no hay historias",
+    "title": "Todavía no hay historias",
     "body": "Privada hasta que se publica el primer capítulo."
   },
   "dayAndMonth": "{{day}} de {{month}}",
   "earlierChapters": "Capítulos anteriores",
   "earlierPoems": "Poemas anteriores",
   "poems": "Poemas",
-  "noPoems": "Todavía no hay poemas",
+  "noPoems": "Todavía no hay poemas",
   "publishing": {
     "time": "Hora",
     "lastChapter": "Último capítulo",
@@ -62,5 +62,42 @@
     "moveEarlier": "Mover antes",
     "moveLater": "Mover después",
     "deleteBody": "Se oculta a los lectores de inmediato. Se elimina definitivamente después de 30 días. Hasta entonces puedes restaurarlo en {{siteDomain}}."
+  },
+  "languages": {
+    "opensOriginal": "Los capítulos sin traducción se abren en el idioma original.",
+    "emptyParagraphs": "Los párrafos vacíos muestran el original.",
+    "chapters_one": "{{done}} de {{count}} capítulo",
+    "chapters_few": "{{done}} de {{count}} capítulos",
+    "chapters_many": "{{done}} de {{count}} capítulos",
+    "chapters_other": "{{done}} de {{count}} capítulos",
+    "paragraphs_one": "{{done}} de {{count}} párrafo",
+    "paragraphs_few": "{{done}} de {{count}} párrafos",
+    "paragraphs_many": "{{done}} de {{count}} párrafos",
+    "paragraphs_other": "{{done}} de {{count}} párrafos",
+    "paragraphField": "Traducción del párrafo {{number}} de {{total}}",
+    "removeQuestion": "¿Quitar {{language}}?",
+    "restoreWithin": "Durante 30 días se puede recuperar en Escribir, en Eliminadas hace poco."
+  },
+  "restore": "Restaurar",
+  "format": {
+    "stanza": "Estrofa",
+    "footnoteHint": "Hasta 600 caracteres. Aparece al final del capítulo."
+  },
+  "picture": {
+    "people": "Cualquier imagen sin una persona real.",
+    "offline": "Sin conexión. La imagen y el texto alternativo se quedan aquí."
+  },
+  "layoutHint": {
+    "prose": "Párrafos, como en una historia.",
+    "play": "Actos y escenas, nombres de personajes, parlamentos y acotaciones.",
+    "poem": "Enter para un verso nuevo, dos veces para una estrofa nueva. Los espacios al principio se conservan.",
+    "recipe": "Porciones, tiempos, ingredientes y pasos, cada uno en su recuadro. Los lectores pueden ajustar las cantidades.",
+    "how_to": "Materiales, herramientas, notas de seguridad y pasos."
+  },
+  "fields": {
+    "containsAndDiet": "Alérgenos y dieta",
+    "addAnother": "Agregar otro",
+    "timerLine": "Temporizador {{time}}",
+    "notANumber": "Escribe un número, por ejemplo 2, 1.5 o 1 1/2."
   }
 }

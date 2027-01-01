@@ -8,7 +8,7 @@
     <!-- %1 = number -->
     <string name="appReader__endOfChapter">Slut på kapitel %1$s</string>
     <string name="appReader__font">Skrifttype</string>
-    <string name="appReader__joinToRead">Bliv medlem gratis for at læse videre</string>
+    <string name="appReader__joinToRead">Bliv medlem gratis for at læse videre</string>
     <!-- %1 = language -->
     <string name="appReader__readItIn">Læs på %1$s</string>
     <!-- %1 = number, %2 = total -->
@@ -20,4 +20,7 @@
     <string name="appReader__moreForComment">Mere for kommentaren fra %1$s</string>
     <string name="appReader__note">Kommentar</string>
     <string name="appReader__selectedText">Markeret tekst</string>
+    <!-- %1 = words -->
+    <string name="appReader__quote__words">»%1$s«</string>
+    <string name="appReader__quote__photos">Et citatkort gemmes i Fotos, når du vælger Arkiver billede.</string>
 </resources>

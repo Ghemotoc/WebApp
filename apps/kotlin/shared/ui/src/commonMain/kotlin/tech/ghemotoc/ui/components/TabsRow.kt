@@ -93,7 +93,7 @@ private fun TabChoice(name: String, isPicked: Boolean, onPick: () -> Unit, modif
             .then(fill)
             // The track shows around the tab, and the two together are as tall as the tabs.
             .heightIn(min = GhemotocSize.tabs - GhemotocSpace.hairline * 2)
-            .padding(horizontal = GhemotocSpace.medium, vertical = GhemotocSpace.small),
+            .padding(horizontal = GhemotocSpace.tiny, vertical = GhemotocSpace.small),
         contentAlignment = Alignment.Center,
     ) {
         Text(

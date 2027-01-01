@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import platform.Foundation.NSUserDefaults
 
 /** Notes in the app's own NSUserDefaults. */
-private object DefaultsNotes : DeviceNotes {
+internal object DefaultsNotes : DeviceNotes {
     override fun read(name: String): String? = NSUserDefaults.standardUserDefaults.stringForKey(name)
 
     override fun write(name: String, text: String?) {

@@ -37,7 +37,9 @@ import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.comments.CommentCounter
+import tech.ghemotoc.ui.components.AppleBarSpot
 import tech.ghemotoc.ui.components.IconButtonBox
+import tech.ghemotoc.ui.components.LocalAppleBarButtons
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -95,7 +97,7 @@ private const val TEXT_SIGN = "Aa"
 @Composable
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions, hasOwnHead: Boolean = false) {
     val title = if (hasOwnHead) placeInBook(chapter) else titleOf(chapter)
-    ScreenTopBar(title, titleLanguage = chapter.story.languageCode, background = pageColour) {
+    ScreenTopBar(title, titleLanguage = chapter.story.languageCode, background = pageColour, titleStyle = GhemotocText.label) {
         TextSettingsButton(actions.openText)
         ReaderMenu(chapter, actions)
     }
@@ -105,11 +107,12 @@ internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: Reade
 @Composable
 internal fun TextSettingsButton(onOpen: () -> Unit) {
     val spokenName = stringResource(Res.string.appReader__textButton)
+    LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon = null, spokenName, onOpen, words = TEXT_SIGN) }
     IconButtonBox(onOpen, Modifier.semantics { contentDescription = spokenName }) {
         Text(
             TEXT_SIGN,
             Modifier.clearAndSetSemantics { },
-            style = GhemotocText.label,
+            style = GhemotocText.titleBar,
             color = GhemotocTokens.colors.onCard,
         )
     }

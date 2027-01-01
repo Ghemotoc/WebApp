@@ -9,6 +9,7 @@
  */
 import type { DragEvent } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 
 import type { BibleSection } from '../api/bible';
@@ -83,14 +84,7 @@ function DragHandle({ sectionId, name }: { sectionId: string; name: string }) {
         event.dataTransfer.effectAllowed = 'move';
       }}
     >
-      <svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor">
-        <circle cx="4" cy="4" r="1.6" />
-        <circle cx="10" cy="4" r="1.6" />
-        <circle cx="4" cy="10" r="1.6" />
-        <circle cx="10" cy="10" r="1.6" />
-        <circle cx="4" cy="16" r="1.6" />
-        <circle cx="10" cy="16" r="1.6" />
-      </svg>
+      <ActionIcon name="grip" size={18} />
     </span>
   );
 }

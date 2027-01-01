@@ -5,11 +5,18 @@
  */
 package tech.ghemotoc.android.pictures
 
+import android.app.Activity
+import android.app.Application
 import android.content.Context
+import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.net.Uri
+import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
+import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -31,6 +38,10 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -52,6 +63,7 @@ import tech.ghemotoc.data.FileAddresses
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SessionRepository
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.MenuPage
@@ -65,7 +77,7 @@ private const val PHOTO_LOADS = 300L
 private const val PHOTO_DRAWINGS = 3
 
 /** Where the pictures go; git doesn't keep them. */
-private const val PICTURES_FOLDER = "build/screen-pictures"
+internal const val PICTURES_FOLDER = "build/screen-pictures"
 
 /** The file of PreferenceNotes, where the app keeps ticks, timers and the last searches. */
 private const val DEVICE_NOTES = "device-notes"
@@ -82,6 +94,9 @@ private const val PAUSE_MILLIS = 50L
 
 /** Long enough for a press to count as a long one. */
 private const val PRESS_PAUSES = 14
+
+/** In how many pieces a finger's way is told. */
+private const val SWIPE_STEPS = 12
 private val STEP: Duration = Duration.ofMillis(100)
 
 /** Longer than any page waits before it says that an answer takes long. */
@@ -94,10 +109,18 @@ private val FRAME: Duration = Duration.ofMillis(16)
 enum class Device(val qualifiers: String) {
     Phone("w390dp-h844dp-notnight-xhdpi"),
     PhoneNight("w390dp-h844dp-night-xhdpi"),
+
+    /** A whole long page in one picture. */
+    TallPhone("w390dp-h2600dp-notnight-xhdpi"),
     SmallPhone("w320dp-h640dp-notnight-xhdpi"),
     Tablet("w1024dp-h768dp-notnight-hdpi"),
     TabletNight("w1024dp-h768dp-night-hdpi"),
     UprightTablet("w800dp-h1280dp-notnight-mdpi"),
+
+    /** A foldable phone, open. */
+    Foldable("w802dp-h802dp-notnight-hdpi"),
+    FoldableNight("w802dp-h802dp-night-hdpi"),
+    SmallFoldable("w690dp-h829dp-notnight-hdpi"),
 }
 
 /**
@@ -114,6 +137,7 @@ enum class Device(val qualifiers: String) {
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
  * @property testPage a page of shared parts instead of the app.
  * @property hasPhoto waits for a photo, which is read once the page is drawn.
+ * @property isBent the foldable phone is half open like a book before the taps.
  */
 data class Shot(
     val name: String,
@@ -133,12 +157,14 @@ data class Shot(
     val isAfterAWait: Boolean = false,
     val testPage: TestPage? = null,
     val hasPhoto: Boolean = false,
+    val isBent: Boolean = false,
 )
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database, auth = FakeAuth())
     val app = openApp(shot, backend)
+    if (shot.isBent) app.bend(isHalfOpen = true)
     shot.searchFor?.let { app.typeAndSend(it) }
     shot.typed?.let { app.typeWords(it) }
     if (shot.isAtFoot || shot.taps.isNotEmpty()) app.measureParts()
@@ -165,13 +191,14 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     ShadowChoreographer.setFrameDelay(FRAME)
 
     pretendSize.value = null
+    pretendFold.value = null
 
     // Step 2: the app, as MainActivity starts it.
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
     // Each picture is of a phone that remembers nothing, whatever the pictures before it did.
     controller.get().getSharedPreferences(DEVICE_NOTES, Context.MODE_PRIVATE).edit().clear().commit()
     lateinit var navigation: NavHostController
-    controller.get().setContent {
+    val showApp: ComponentActivity.() -> Unit = { setContent {
         navigation = rememberNavController()
         val window = LocalWindowInfo.current
         CompositionLocalProvider(LocalGhemotocBackend provides backend, LocalWindowInfo provides remember(window) { MeasuredWindow(window) }) {
@@ -179,39 +206,67 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
                 when (shot.testPage) {
                     TestPage.Parts -> PartsPage()
                     TestPage.Covers -> CoversPage()
-                    null -> PhoneFrame(navigation)
+                    null -> PhoneFrame(navigation, pretendFold.value)
                 }
             }
         }
-    }
+    } }
+    controller.get().showApp()
     letItSettle()
 
     // Step 3: the tab, then the screen on top of it.
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
     shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
-    return OpenApp(controller)
+    return OpenApp(controller, showApp)
 }
 
 /** The window's size as the screens measure it, when a walk makes it narrower; null for its own. */
 private val pretendSize = mutableStateOf<IntSize?>(null)
+
+/** Where the phone folds, when a walk bends it; null while it lies flat. */
+private val pretendFold = mutableStateOf<Fold?>(null)
 
 /** The app's window with [pretendSize] in place of its own size. */
 private class MeasuredWindow(private val real: WindowInfo) : WindowInfo by real {
     override val containerSize: IntSize get() = pretendSize.value ?: real.containerSize
 }
 
+/** A listener to everything that happens to a screen, which does nothing. */
+private val nothingHappens = object : Application.ActivityLifecycleCallbacks {
+    override fun onActivityCreated(activity: Activity, state: Bundle?) = Unit
+    override fun onActivityStarted(activity: Activity) = Unit
+    override fun onActivityResumed(activity: Activity) = Unit
+    override fun onActivityPaused(activity: Activity) = Unit
+    override fun onActivityStopped(activity: Activity) = Unit
+    override fun onActivitySaveInstanceState(activity: Activity, state: Bundle) = Unit
+    override fun onActivityDestroyed(activity: Activity) = Unit
+}
+
 /** The running app, ready to be pictured or used. */
-class OpenApp(private val controller: ActivityController<ComponentActivity>) {
+class OpenApp(private val controller: ActivityController<ComponentActivity>, private val showApp: ComponentActivity.() -> Unit = {}) {
     /** The front window: a sheet or a dialog when one is open, else the screen. */
-    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown }
+    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown && composeRootIn(it) != null }
 
     /** Everything a screen reader finds in the front window. */
     val nodes: Sequence<SemanticsNode> get() = everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode)
 
+    /** Everything that can be pressed, also under a window in front. */
+    val controls: List<SemanticsNode> get() = controlsOnScreen()
+
     /** Takes the cursor out of a text field, as closing the keyboard does. */
     fun leaveTheField() {
         window.clearFocus()
+        letItSettle()
+    }
+
+    /** Opens a keyboard of [height] pixels, or closes it: the bars it stands on have gone by then. */
+    fun openKeyboard(height: Int) {
+        val keyboard = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height))
+            .setVisible(WindowInsetsCompat.Type.ime(), height > 0)
+            .build()
+        ViewCompat.dispatchApplyWindowInsets(controller.get().window.decorView, keyboard)
         letItSettle()
     }
 
@@ -230,6 +285,7 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         measureParts()
         val picture = emptyPicture()
         WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
+        WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).forEach { LinesOfFacts.lookAt(it.semanticsOwner.unmergedRootSemanticsNode, name) }
         val file = File(PICTURES_FOLDER, "$name.png").apply { parentFile.mkdirs() }
         file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -296,16 +352,61 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
     }
 
+    /** Keeps a finger on the control called [words], and runs [meanwhile] before it lets go. */
+    fun hold(words: String, meanwhile: () -> Unit) {
+        val control = checkNotNull(controlCalled(words)) { "No control called \"$words\"" }
+        val finger = control.boundsInWindow.center
+        val start = SystemClock.uptimeMillis()
+        val page = window
+        page.touch(MotionEvent.ACTION_DOWN, start, finger)
+        repeat(PRESS_PAUSES) {
+            Thread.sleep(PAUSE_MILLIS)
+            letItSettle()
+        }
+        meanwhile()
+        page.touch(MotionEvent.ACTION_UP, start, finger)
+        letItSettle()
+    }
+
+    /**
+     * Moves a finger up over the middle of the screen, or down when [dp] is negative.
+     *
+     * @param beforeItLetsGo runs while the finger is still there.
+     */
+    fun swipeUp(dp: Int, beforeItLetsGo: () -> Unit = {}) {
+        measureParts()
+        val page = window
+        val way = dp * page.resources.displayMetrics.density
+        val from = Offset(page.width / 2f, page.height / 2f + way / 2)
+        val start = SystemClock.uptimeMillis()
+        page.touch(MotionEvent.ACTION_DOWN, start, from)
+        for (step in 1..SWIPE_STEPS) {
+            shadowOf(Looper.getMainLooper()).idleFor(FRAME)
+            page.touch(MotionEvent.ACTION_MOVE, start, from - Offset(0f, way * step / SWIPE_STEPS))
+        }
+        letItSettle()
+        beforeItLetsGo()
+        page.touch(MotionEvent.ACTION_UP, start, from - Offset(0f, way))
+        letItSettle()
+        measureParts()
+    }
+
     /** Where [words] stand on the screen. */
     private fun SemanticsNode.middleOf(words: String): Offset {
         val layouts = mutableListOf<TextLayoutResult>()
         config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         val layout = layouts.first()
-        return layout.getBoundingBox(layout.layoutInput.text.indexOf(words)).center + positionInWindow
+        return layout.getBoundingBox(layout.layoutInput.text.text.withPlainSpaces().indexOf(words.withPlainSpaces())).center + positionInWindow
     }
 
     private fun View.touch(action: Int, start: Long, finger: Offset) {
-        val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, finger.x, finger.y, 0)
+        // The short way to make an event doesn't say that it is a finger, and Material asks for that.
+        val who = MotionEvent.PointerProperties().apply { toolType = MotionEvent.TOOL_TYPE_FINGER }
+        val where = MotionEvent.PointerCoords().apply { x = finger.x; y = finger.y; pressure = 1f; size = 1f }
+        val event = MotionEvent.obtain(
+            start, SystemClock.uptimeMillis(), action, 1, arrayOf(who), arrayOf(where),
+            0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0,
+        )
         dispatchTouchEvent(event)
         event.recycle()
     }
@@ -314,7 +415,7 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
     private fun textWith(words: String): SemanticsNode? = nodes.firstOrNull { node ->
         generateSequence(node) { it.parent }.any { SemanticsActions.CustomActions in it.config } &&
             SemanticsActions.GetTextLayoutResult in node.config &&
-            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words in it.text }
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { words.withPlainSpaces() in it.text.withPlainSpaces() }
     }
 
     /** Scrolls the page to its end, as a screen reader would. */
@@ -379,11 +480,53 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         measureParts()
     }
 
+    /** Bends a foldable phone in its middle, like a book, or opens it flat again. */
+    fun bend(isHalfOpen: Boolean) {
+        val screen = controller.get().resources.configuration
+        val middle = (screen.screenWidthDp / 2).dp
+        pretendFold.value = if (isHalfOpen) Fold(middle, middle) else null
+        letItSettle()
+        measureParts()
+    }
+
+    /** Presses the phone's own Back. */
+    fun pressBack() {
+        controller.get().onBackPressedDispatcher.onBackPressed()
+        letItSettle()
+        measureParts()
+    }
+
     /** Puts another app in front for a moment. */
     fun pauseAndReturn() {
         controller.pause()
         letItSettle()
         controller.resume()
+        letItSettle()
+    }
+
+    /** What the app asked Android to open last, such as a book in another app. */
+    fun startedActivity(): Intent? = shadowOf(controller.get()).nextStartedActivity
+
+    /** The member picks [file] in the window that the app opened last, such as the phone's photos. */
+    fun answerWithFile(file: File) {
+        val screen = shadowOf(controller.get())
+        val window = checkNotNull(screen.nextStartedActivityForResult) { "The app opened no window that gives a file back" }
+        screen.receiveResult(window.intent, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file.absoluteFile)))
+        letItSettle()
+    }
+
+    /** Builds the screen again, as Android does when the phone turns: only what the app keeps is still there. */
+    fun turn() {
+        // The new screen has to hold the app before it comes to the front, as in MainActivity.onCreate().
+        val onCreated = object : Application.ActivityLifecycleCallbacks by nothingHappens {
+            override fun onActivityCreated(activity: Activity, state: Bundle?) = (activity as ComponentActivity).showApp()
+        }
+        val application = controller.get().application
+        application.registerActivityLifecycleCallbacks(onCreated)
+        RuntimeEnvironment.setQualifiers(if (controller.get().resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) "+port" else "+land")
+        controller.configurationChange()
+        controller.visible()
+        application.unregisterActivityLifecycleCallbacks(onCreated)
         letItSettle()
     }
 
@@ -399,28 +542,35 @@ internal fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).id
 /** The control called [words], or null while there is none; words that end in "…" are the start of a longer text. */
 private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().lastOrNull { control ->
     val names = listOf(nameOf(control), firstWordsOf(control))
-    if (words.endsWith("…")) names.any { it?.startsWith(words.dropLast(1)) == true } else words in names
+    val wanted = words.withPlainSpaces()
+    if (wanted.endsWith("…")) names.any { it?.startsWith(wanted.dropLast(1)) == true } else wanted in names
 }
 
 /** Everything that can be pressed, the window on top last. */
-private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().flatMap { window ->
-    everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
+private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).flatMap { app ->
+    everythingIn(app.semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
 }
 
 /** What a control is called: its spoken name, or else the first words in it. */
 private fun nameOf(node: SemanticsNode): String? =
     everythingIn(node).firstNotNullOfOrNull { part ->
-        part.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
-            ?: part.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
+        part.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()?.withPlainSpaces()
+            ?: part.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text?.withPlainSpaces()
     }
+
+/** A heading keeps two words on one line with a non-breaking space (S1-E16-47); a walk may write a plain one. */
+internal fun String.withPlainSpaces(): String = replace('\u00A0', ' ')
 
 /** The first words drawn in a control: the name of a row that also says a fact at its end. */
 private fun firstWordsOf(node: SemanticsNode): String? =
-    everythingIn(node).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
+    everythingIn(node).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text?.withPlainSpaces() }
 
 /** The view Compose draws the app in. */
-private fun composeRoot(view: View): RootForTest =
-    view as? RootForTest ?: (view as ViewGroup).children.firstNotNullOf { child -> runCatching { composeRoot(child) }.getOrNull() }
+private fun composeRoot(view: View): RootForTest = checkNotNull(composeRootIn(view)) { "Compose draws nothing in $view" }
+
+/** The same, or null for a window of Android's own, such as Cut and Copy over chosen words. */
+private fun composeRootIn(view: View): RootForTest? =
+    view as? RootForTest ?: (view as? ViewGroup)?.children?.firstNotNullOfOrNull(::composeRootIn)
 
 /** [node] and everything inside it, as a screen reader sees it. */
 private fun everythingIn(node: SemanticsNode): Sequence<SemanticsNode> =

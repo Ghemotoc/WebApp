@@ -7,7 +7,7 @@
  * paragraphs": readers' comments, and those left on a paragraph) and followers ("+9 followers, 147
  * in total": new followers, then everyone who follows). A number that comes from fewer than 5
  * people reads "fewer than 5", as on the dashboard (S1-E3-07 criterion 2). "Every number" opens
- * the full statistics on /write. NEWLOOK-3c added the paragraph and total counts and dropped the
+ * the statistics of every story at /write/stats (S1-E21-01). NEWLOOK-3c added the paragraph and total counts and dropped the
  * "in the last 7 days" line the old board had (board A03 has none).
  * Who shows it: WritersHubPage. What it calls: useHubWeek → my_week_numbers();
  * formatShownCount from the writing feature, so both screens write numbers the same way.
@@ -85,7 +85,7 @@ function weekNumberText(key: string, shown: string, value: number | null): strin
 /**
  * Renders the four numbers two by two in a box (board A03 of the website new look, kit .lbox and
  * .stats2: the number in Literata 28/34 over its label in meta). "Every number" at the heading's
- * right opens the full statistics on /write.
+ * right opens the statistics of every story.
  *
  * @returns the section
  */
@@ -102,7 +102,7 @@ export function HubWeek() {
         <h2 id="hub-week" className="m-0 type-subheading text-ink-heading">
           {t('hub.week.eyebrow')}
         </h2>
-        <Link to="/write" className={buttonClassName({ variant: 'text' })}>
+        <Link to="/write/stats" className={buttonClassName({ variant: 'text' })}>
           {t('hub.week.seeStatistics')}
         </Link>
       </div>

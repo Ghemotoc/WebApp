@@ -29,6 +29,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { type FooterColumn, footerColumns, linksFor } from '@/app/navigation';
+import { usePromptLinksTranslation } from '@/app/registerPromptLinksTranslations';
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { FooterEmblem } from '@/features/branding/components/FooterEmblem';
@@ -60,6 +61,8 @@ export interface FooterProps {
  */
 function FooterLinkColumn({ column }: { column: FooterColumn }) {
   const { t } = useTranslation();
+  // "Writing prompts" in the Write column comes from a text file of its own (S1-E21-01).
+  usePromptLinksTranslation();
   // On a page at "/ro/…" the links open the Romanian copy, where there is one (S1-E11-86).
   const linkTo = useWebsiteLink();
   // A member's Story Atlas is the planner itself; a visitor's is the page about it (S1-E11-100).

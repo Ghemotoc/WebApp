@@ -1,0 +1,29 @@
+{
+  "ready": "{{fileName}} est prêt",
+  "readyHint": "Ouvre-le dans une appli ou enregistre-le sur cet appareil.",
+  "open": "Ouvrir",
+  "save": "Enregistrer",
+  "saveOrOpen": "Enregistrer ou ouvrir",
+  "noConnection": "Pas de connexion",
+  "checkConnection": "Vérifie la connexion et réessaie.",
+  "chapterSearch": "Numéro ou nom",
+  "noMatch": "Rien ne correspond à « {{text}} ».",
+  "notSaved": "Le fichier n’a pas pu être enregistré. Réessaie.",
+  "noApp": "Aucune appli de cet appareil n’ouvre ce fichier.",
+  "formats": {
+    "word": "Word",
+    "pdf": "PDF",
+    "markdown": "Markdown"
+  },
+  "data": {
+    "line": "Tout le compte dans un seul ZIP. Les histoires sont en Word et en PDF.",
+    "ask": "Demander une copie",
+    "hint": "Prête en quelques minutes",
+    "making": "Copie en cours. Garde cette page ouverte jusqu’à la fin.",
+    "ready": "La copie est prête. Elle reste ici sept jours.",
+    "earlier": "Copies précédentes",
+    "expired": "Expirée",
+    "until": "Jusqu’au {{date}}",
+    "tooMany": "Déjà trois copies en une heure. Réessaie plus tard."
+  }
+}

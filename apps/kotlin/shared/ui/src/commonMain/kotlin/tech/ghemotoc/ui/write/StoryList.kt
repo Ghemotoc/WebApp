@@ -24,6 +24,7 @@ import tech.ghemotoc.ui.components.ActionCard
 import tech.ghemotoc.ui.components.CardAction
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -43,7 +44,6 @@ import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The newest draft with the page's main button. */
 @Composable
@@ -54,7 +54,7 @@ internal fun LastDraftCard(story: MyStory, chapter: MyChapter) {
         stringResource(Res.string.appWrite__keepWriting),
         stringResource(Res.string.appWrite__keepWritingLabel, story.title),
     ) { navigator.open(AppRoute.ChapterEditor(chapter.code)) }
-    ActionCard(story.title, facts, action, GhemotocTokens.colors.cardSky)
+    ActionCard(story.title, facts, action)
 }
 
 /** A line for each story. */
@@ -63,7 +63,9 @@ internal fun LazyListScope.storyRows(content: WriteContent, onOpen: (String) -> 
         PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.appProfile__stories)) }
     }
     pageRows(content.stories, key = { it.slug }) { story ->
-        TitleRow(story.title, storyFacts(story).orEmpty(), onOpen = { onOpen(story.slug) }, end = storyStage(story))
+        RowTo(AppRoute.StoryChapters(story.slug)) {
+            TitleRow(story.title, storyFacts(story).orEmpty(), onOpen = { onOpen(story.slug) }, end = storyStage(story))
+        }
     }
 }
 

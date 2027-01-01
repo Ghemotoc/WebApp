@@ -21,21 +21,21 @@ import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.IconButton
-import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.LocalPageBeside
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionTitle
-import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.pageRows
+import tech.ghemotoc.ui.continuing.ContinueBox
 import tech.ghemotoc.ui.inbox.InboxButton
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__newChapters
-import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.common__website__completed
 import tech.ghemotoc.ui.resources.common__website__noTrendingYet
 import tech.ghemotoc.ui.resources.common__website__trending
@@ -97,6 +97,9 @@ private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
     PageList(list) {
         memberCards(content, menu, actions)
         if (shelves != null) homeShelves(shelves, actions) else newChapters(content.newChapters, actions)
+        content.becauseYouRead?.let { row ->
+            item(key = "because-you-read") { BecauseYouReadShelf(row, onOpen = { actions.openStory(it.slug) }) }
+        }
     }
 }
 
@@ -112,10 +115,21 @@ private fun LazyListScope.memberCards(content: HomeContent.Member, menu: SideMen
     }
     if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
     content.continueReading?.takeUnless { menu.hasContinue }?.let { reading ->
-        item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
+        item(key = "continue") {
+            PageSection {
+                // The page beside the list has the one main button, so here the menu's box stands.
+                if (LocalPageBeside.current == null) {
+                    ContinueReadingCard(reading, actions.openChapter)
+                } else {
+                    ContinueBox(reading, LocalAppNavigator.current)
+                }
+            }
+        }
     }
     if (!menu.hasEveryPage) item(key = "together") {
-        PageSection { LastRow { SettingRow(stringResource(Res.string.common__nav__together), actions.openTogether) } }
+        // It belongs to the box above it, so it stands closer.
+        val hasBoxAbove = content.continueReading != null && !menu.hasContinue
+        PageSection(top = if (hasBoxAbove) GhemotocSpace.small else GhemotocSpace.large) { TogetherRow(actions.openTogether) }
     }
 }
 
@@ -147,7 +161,7 @@ private fun VisitorHome(content: HomeContent.Visitor, actions: HomeActions) = Pa
 private fun LazyListScope.homeShelves(shelves: HomeShelves, actions: HomeActions) {
     if (shelves.trending.stories.isEmpty()) {
         item(key = "trending") {
-            PageSection(top = GhemotocSpace.section) { StartMessage(stringResource(Res.string.common__website__noTrendingYet)) }
+            PageSection(top = GhemotocSpace.section) { StartMessage(stringResource(Res.string.common__website__noTrendingYet), tile = GhemotocIcons.Home) }
         }
     } else if (!shelves.trending.isTooSmall) {
         item(key = "trending") { HomeShelf(stringResource(Res.string.common__website__trending), shelves.trending, actions) }

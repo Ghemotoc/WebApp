@@ -33,6 +33,7 @@ import tech.ghemotoc.ui.resources.account__settings__heading
 import tech.ghemotoc.ui.resources.appSignIn__welcome__readMore
 import tech.ghemotoc.ui.resources.appSignIn__welcome__talk
 import tech.ghemotoc.ui.resources.appSignIn__welcome__writeMore
+import tech.ghemotoc.ui.resources.common__nav__logIn
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -46,7 +47,9 @@ fun ProfileRoot(modifier: Modifier = Modifier) {
     when (signInState) {
         // The saved session is read in a moment; nothing flashes meanwhile.
         SignInState.Checking -> ListPage(modifier, bar = { PageTitle(title) }) {}
-        SignInState.SignedOut -> ListPage(modifier, bar = { PageTitle(title) }) { StartPage { Welcome() } }
+        SignInState.SignedOut -> ListPage(modifier, bar = { PageTitle(stringResource(Res.string.common__nav__logIn)) }) {
+            StartPage { Welcome() }
+        }
         SignInState.SignedIn -> MemberPage(title, modifier)
     }
 }
@@ -87,5 +90,5 @@ private fun Welcome() {
         Res.string.appSignIn__welcome__writeMore,
         Res.string.appSignIn__welcome__talk,
     )
-    StartMessage(lines.map { stringResource(it) }.joinToString("\n"), isWholePage = true) { JoinOrLogIn(isStacked = true) }
+    StartMessage(lines.map { stringResource(it) }.joinToString("\n"), tile = GhemotocIcons.Profile) { JoinOrLogIn() }
 }

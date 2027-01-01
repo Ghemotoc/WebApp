@@ -39,6 +39,8 @@
     "migration:new": "tsx scripts/new-migration.ts",
     "scan:bundle": "tsx scripts/scan-bundle-for-secrets.ts",
     "fonts:letters": "tsx scripts/fonts/make-letter-coverage.ts",
+    "icons:draw": "tsx scripts/icons/phosphor-drawings.ts",
+    "icons:check": "tsx scripts/icons/phosphor-drawings.ts --check",
     "bundle:check": "tsx scripts/check-bundle-size.ts",
     "third-party:check": "tsx scripts/check-third-party.ts",
     "issues:sync": "tsx scripts/sync-story-issues.ts",

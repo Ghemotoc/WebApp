@@ -3,8 +3,8 @@
 <resources>
     <!-- %1 = page -->
     <string name="appStates__loading">%1$s wird geladen</string>
-    <string name="appStates__headingPage">Diese Seite konnte nicht geladen werden</string>
-    <string name="appStates__headingPart">Dieser Teil konnte nicht geladen werden</string>
+    <string name="appStates__headingPage">Diese Seite konnte nicht geladen werden</string>
+    <string name="appStates__headingPart">Dieser Teil konnte nicht geladen werden</string>
     <string name="appStates__pictureNotLoaded">Dieses Bild konnte nicht geladen werden</string>
     <string name="appStates__problems__offline">Keine Verbindung. Was du geschrieben hast, geht nicht verloren.</string>
     <string name="appStates__problems__signedOut">Du bist nicht mehr eingeloggt. Logge dich wieder ein, um das zu sehen.</string>

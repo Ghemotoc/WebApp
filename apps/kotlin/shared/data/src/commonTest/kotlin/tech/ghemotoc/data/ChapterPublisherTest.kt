@@ -33,6 +33,8 @@ class ChapterPublisherTest {
             KeptDrafts(MemoryDeviceStore()),
             FakeWriterSession(),
             PublishingRepository(chapter, chapter),
+            ChapterHistoryRepository(writing, writing),
+            chapter,
             backgroundScope,
         )
         saver = desk.open("ch4")
@@ -123,7 +125,7 @@ class ChapterPublisherTest {
     }
 
     @Test
-    fun anAccountThatCannotWriteAnEmptyTextAndARecipeAreRefusedBeforeTheCall() = runTest {
+    fun anAccountThatCannotWriteAndAnEmptyTextAreRefusedBeforeTheCall() = runTest {
         val publisher = openPublisher()
         write("  \n")
         assertFalse(publisher.run(PublishStep.Publish()))
@@ -132,10 +134,6 @@ class ChapterPublisherTest {
         write("Words")
         assertFalse(publisher.run(PublishStep.Publish()))
         assertEquals(PublishProblem.NotActive, publisher.open.problem)
-        chapter.layout = "recipe"
-        publisher.load()
-        assertFalse(publisher.run(PublishStep.Schedule(tomorrow)))
-        assertEquals(PublishProblem.OnTheWebsite, publisher.open.problem)
         assertTrue(chapter.steps.isEmpty())
     }
 

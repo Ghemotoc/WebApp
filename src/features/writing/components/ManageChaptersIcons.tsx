@@ -1,53 +1,24 @@
 /**
- * The chevrons and the drag mark on a story's Chapters page, drawn as inline SVG from board D03
- * of the website new look (NEWLOOK-7a; story S1-E3-04, user story 5.3). Plain line icons, not
- * doodles. Each is hidden from screen readers; the button around it carries the name. The plus and the "…" come from ActionIcon.
- * Who uses it: ChapterRowActions (the chevrons) and ManagedChapterRow (the drag mark).
+ * The arrows and the drag mark on a story's Chapters page, 18 px (board D03 of the website new look,
+ * NEWLOOK-7a; story S1-E3-04; from Phosphor since S1-E16-63). Each is hidden from screen readers; the
+ * button around it carries the name. The plus and the three dots come from ActionIcon.
+ * Who uses it: ChapterRowActions (the arrows) and ManagedChapterRow (the drag mark).
+ * What it calls: PhosphorIcon.
  */
-import type { SVGProps } from 'react';
+import { PhosphorIcon } from '@/components/icons/PhosphorIcon';
+import { editorDrawings } from '@/components/icons/phosphor/editorDrawings';
 
-/** The shared frame: 18 px, stroked in the current colour. */
-function Frame(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      {...props}
-    />
-  );
-}
-
-/** A chevron pointing up: "Move chapter 3 earlier" (board D03). */
+/** An arrow head pointing up: "Move chapter 3 earlier" (board D03). */
 export function ArrowEarlierIcon() {
-  return (
-    <Frame>
-      <path d="m6 15 6-6 6 6" />
-    </Frame>
-  );
+  return <PhosphorIcon drawing={editorDrawings.earlier} size={18} />;
 }
 
-/** A chevron pointing down: "Move chapter 3 later" (board D03). */
+/** An arrow head pointing down: "Move chapter 3 later" (board D03). */
 export function ArrowLaterIcon() {
-  return (
-    <Frame>
-      <path d="m6 9 6 6 6-6" />
-    </Frame>
-  );
+  return <PhosphorIcon drawing={editorDrawings.later} size={18} />;
 }
 
 /** The drag mark at the start of a row: one short line (board D03). The row is what drags. */
 export function DragLineIcon() {
-  return (
-    <Frame>
-      <path d="M4 12h16" />
-    </Frame>
-  );
+  return <PhosphorIcon drawing={editorDrawings.dragLine} size={18} />;
 }

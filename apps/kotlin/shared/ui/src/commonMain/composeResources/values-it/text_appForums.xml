@@ -10,7 +10,7 @@
     <string name="appForums__saidLine">%1$s: “%2$s”</string>
     <string name="appForums__forumRules">Regole del forum</string>
     <string name="appForums__searchThisForum">Cerca in questo forum</string>
-    <string name="appForums__noThreads">Qui non ci sono ancora discussioni</string>
+    <string name="appForums__noThreads">Qui non ci sono ancora discussioni</string>
     <string name="appForums__threadTitle">Titolo</string>
     <string name="appForums__titleExample">Di che cosa si parla</string>
     <string name="appForums__bodyExample">Scrivi il primo post</string>
@@ -27,7 +27,7 @@
     <!-- %1 = name, %2 = number -->
     <string name="appForums__replyTo">Rispondi a %1$s, post %2$s</string>
     <string name="appForums__takeBackDownvote">Ritira il voto contrario</string>
-    <string name="appForums__deletePost">Eliminare questo post?</string>
+    <string name="appForums__deletePost">Eliminare questo post?</string>
     <string name="appForums__deletePostNote">Il suo numero resta, con la scritta “Post eliminato”.</string>
     <string name="appForums__editPost">Modifica il post</string>
     <!-- %1 = name, %2 = words -->
@@ -42,7 +42,8 @@
     <string name="appForums__otherAgeGroup">Qui può rispondere solo la fascia d’età di %1$s.</string>
     <string name="appForums__age__16_plus">Dai 16 anni in su</string>
     <string name="appForums__age__under_16">Sotto i 16 anni</string>
-    <string name="appForums__spacesToJoin">Spazi in cui entrare</string>
+    <string name="appForums__followedThreads">Discussioni seguite</string>
+    <string name="appForums__spacesToJoin">Spazi in cui entrare</string>
     <string name="appForums__noSpaces">Per ora nessuno spazio in cui entrare</string>
     <string name="appForums__onWebsite">Sul sito</string>
     <string name="appForums__spacesOnWebsite">Gli spazi si creano e si gestiscono sul sito.</string>

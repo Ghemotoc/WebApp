@@ -16,12 +16,12 @@ import tech.ghemotoc.core.database.DeleteForumPostRpc
 import tech.ghemotoc.core.database.EditForumPostRpc
 import tech.ghemotoc.core.database.FollowForumThreadRpc
 import tech.ghemotoc.core.database.ForumIndexRpc
-import tech.ghemotoc.core.database.ForumNewForYouRpc
 import tech.ghemotoc.core.database.ForumPostingRulesRpc
 import tech.ghemotoc.core.database.ForumThreadListRpc
 import tech.ghemotoc.core.database.ForumThreadRpc
 import tech.ghemotoc.core.database.MarkForumThreadReadRpc
 import tech.ghemotoc.core.database.MarkForumsReadRpc
+import tech.ghemotoc.core.database.MyFollowedThreadsRpc
 import tech.ghemotoc.core.database.RecordForumThreadViewRpc
 import tech.ghemotoc.core.database.ReplyToForumThreadRpc
 import tech.ghemotoc.core.database.SearchForumPostsRpc
@@ -47,20 +47,23 @@ internal const val POSTS_A_PAGE = 20
 class ForumRepository(private val calls: DatabaseCalls, private val language: String) {
     // ---- Lists ----
 
-    /** Every forum outside the spaces. */
-    suspend fun forums(): DataResult<List<ForumRow>> = calls.call(
+    /** Every forum outside the spaces. @param newCounts how many threads are new in each. */
+    suspend fun forums(newCounts: Map<String, Int> = emptyMap()): DataResult<List<ForumRow>> = calls.call(
         ForumIndexRpc.NAME,
         ForumIndexRpc.Args(language),
         ForumIndexRpc.Args.serializer(),
         ForumIndexRpc.result,
-    ).map(::forumsInOrder)
+    ).map { forumsInOrder(it, newCounts) }
 
-    /** The threads with posts this member hasn't read. */
-    suspend fun newForYou(howMany: Int): DataResult<List<NewThreadAnswer>> = calls.call(
-        ForumNewForYouRpc.NAME,
-        ForumNewForYouRpc.Args(howMany = howMany.toDouble(), languageCode = language),
-        ForumNewForYouRpc.Args.serializer(),
-        ListSerializer(NewThreadAnswer.serializer()),
+    /** How many threads are new for this member, by the forum's address. */
+    suspend fun newCounts(): Map<String, Int> = newThreadCounts(calls)
+
+    /** The threads this member follows, the latest post first. */
+    suspend fun followed(howMany: Int): DataResult<List<FollowedThreadAnswer>> = calls.call(
+        MyFollowedThreadsRpc.NAME,
+        MyFollowedThreadsRpc.Args(howMany = howMany.toDouble()),
+        MyFollowedThreadsRpc.Args.serializer(),
+        ListSerializer(FollowedThreadAnswer.serializer()),
     )
 
     /** A page of a forum's threads after [skip] that aren't pinned, or NotFound. */
@@ -128,10 +131,10 @@ class ForumRepository(private val calls: DatabaseCalls, private val language: St
         SentReply.serializer(),
     )
 
-    /** Changes the member's own post. */
-    suspend fun editPost(postId: String, body: String): DataResult<JsonElement> = calls.call(
+    /** Changes the member's own post. @param title the thread's new title, only with its first post. */
+    suspend fun editPost(postId: String, body: String, title: String? = null): DataResult<JsonElement> = calls.call(
         EditForumPostRpc.NAME,
-        EditForumPostRpc.Args(body = body, postId = postId),
+        EditForumPostRpc.Args(body = body, postId = postId, title = title),
         EditForumPostRpc.Args.serializer(),
         EditForumPostRpc.result,
     )

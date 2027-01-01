@@ -6,7 +6,7 @@
     <string name="appWrite__keepWritingLabel">Fortsæt med %1$s</string>
     <string name="appWrite__openStories">Åbn listen med fortællinger</string>
     <string name="appWrite__closeStories">Luk listen med fortællinger</string>
-    <string name="appWrite__start__title">Her begynder en fortælling, en digtsamling eller et skuespil.</string>
+    <string name="appWrite__start__title">Her begynder en fortælling, en digtsamling eller et skuespil.</string>
     <string name="appWrite__start__body">Kladder er private, indtil et kapitel bliver publiceret.</string>
     <string name="appWrite__kept__heading">På denne enhed</string>
     <string name="appWrite__kept__body">Disse tekster bliver sendt, når forbindelsen er tilbage.</string>
@@ -15,21 +15,21 @@
     <string name="appWrite__note__notActive">Denne konto kan ikke skrive lige nu. Teksten bliver på denne enhed.</string>
     <string name="appWrite__note__gone">Kapitlet er slettet. Kopiér teksten for at beholde den.</string>
     <string name="appWrite__note__published">Ændringer bliver gemt som kladde. Læserne ser dem, når du trykker på Opdater.</string>
-    <string name="appWrite__note__conflictTitle">Ændret på en anden enhed</string>
+    <string name="appWrite__note__conflictTitle">Ændret på en anden enhed</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__websitePart">Denne del ændres på %1$s.</string>
     <!-- %1 = siteDomain -->
-    <string name="appWrite__websiteLayout">Opskrifter og vejledninger åbner på %1$s.</string>
+    <string name="appWrite__websiteLayout">Opskrifter og vejledninger åbner på %1$s.</string>
     <string name="appWrite__openEditor">Åbn skriveværktøjet</string>
     <string name="appWrite__emptyText">Ingen tekst endnu</string>
-    <string name="appWrite__off__staffTitle">Teamets konti kan kun læse</string>
+    <string name="appWrite__off__staffTitle">Teamets konti kan kun læse</string>
     <string name="appWrite__off__staffBody">Skriv med en privat konto.</string>
-    <string name="appWrite__off__waitlistBody">Du kan skrive, når det bliver din tur på ventelisten. Så får du en e-mail.</string>
+    <string name="appWrite__off__waitlistBody">Vi sender en e-mail, når der er en plads.</string>
     <string name="appWrite__off__suspendedTitle">Kontoen er midlertidigt lukket</string>
     <string name="appWrite__off__decision">Se afgørelsen</string>
     <string name="appWrite__compare__copy">Kopiér teksten</string>
     <string name="appWrite__compare__other">Anden enhed</string>
-    <string name="appWrite__compare__failedTitle">Versionen kunne ikke hentes</string>
+    <string name="appWrite__compare__failedTitle">Versionen kunne ikke hentes</string>
     <string name="appWrite__compare__failedBody">Tjek forbindelsen, og prøv igen.</string>
     <string name="appWrite__notPublished">Ikke publiceret</string>
     <string name="appWrite__empty__title">Ingen fortællinger endnu</string>
@@ -39,7 +39,7 @@
     <string name="appWrite__earlierChapters">Tidligere kapitler</string>
     <string name="appWrite__earlierPoems">Tidligere digte</string>
     <string name="appWrite__poems">Digte</string>
-    <string name="appWrite__noPoems">Ingen digte endnu</string>
+    <string name="appWrite__noPoems">Ingen digte endnu</string>
     <string name="appWrite__publishing__time">Klokkeslæt</string>
     <string name="appWrite__publishing__lastChapter">Sidste kapitel</string>
     <string name="appWrite__publishing__update">Opdater</string>
@@ -59,4 +59,38 @@
     <string name="appWrite__row__moveLater">Flyt senere</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Skjules for læserne med det samme. Slettes for altid efter 30 dage. Indtil da kan du gendanne det på %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Kapitler uden oversættelse åbnes på originalsproget.</string>
+    <string name="appWrite__languages__emptyParagraphs">Tomme afsnit viser originalen.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Oversættelse af afsnit %1$s af %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Vil du fjerne %1$s?</string>
+    <string name="appWrite__languages__restoreWithin">Du kan gendanne det inden for 30 dage under Slettet for nylig i Skriv.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s af %2$s kapitel</item>
+        <item quantity="few">%1$s af %2$s kapitler</item>
+        <item quantity="other">%1$s af %2$s kapitler</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s af %2$s afsnit</item>
+        <item quantity="few">%1$s af %2$s afsnit</item>
+        <item quantity="other">%1$s af %2$s afsnit</item>
+    </plurals>
+    <string name="appWrite__restore">Gendan</string>
+    <string name="appWrite__format__stanza">Strofe</string>
+    <string name="appWrite__format__footnoteHint">Op til 600 tegn. Vises i slutningen af kapitlet.</string>
+    <string name="appWrite__picture__people">Alle billeder uden et virkeligt menneske.</string>
+    <string name="appWrite__picture__offline">Ingen forbindelse. Billedet og alt-teksten bliver her.</string>
+    <string name="appWrite__layoutHint__prose">Afsnit som i en fortælling.</string>
+    <string name="appWrite__layoutHint__play">Akter og scener, karakterernes navne, replikker og regibemærkninger.</string>
+    <string name="appWrite__layoutHint__poem">Enter for en ny linje, to gange for en ny strofe. Mellemrum først i linjen bliver, som du skrev dem.</string>
+    <string name="appWrite__layoutHint__recipe">Personer, tider, ingredienser og trin i hvert sit felt. Læserne kan regne mængderne om.</string>
+    <string name="appWrite__layoutHint__how_to">Materialer, værktøj, sikkerhed og trin.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergener og kost</string>
+    <string name="appWrite__fields__addAnother">Tilføj en til</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Timer %1$s</string>
+    <string name="appWrite__fields__notANumber">Skriv et tal, for eksempel 2, 1,5 eller 1 1/2.</string>
 </resources>

@@ -216,6 +216,10 @@ object GhemotocSpace {
     val buttonSidesSmall: Dp
         @Composable get() = 16.dp
 
+    /** Between the facts of the story to go on with and the bar under them. */
+    val aboveReadingBar: Dp
+        @Composable get() = 10.dp
+
     /** Above and below the words on a button. */
     val buttonEnds: Dp
         @Composable get() = 10.dp
@@ -271,6 +275,10 @@ object GhemotocSize {
     val touch: Dp
         @Composable get() = 48.dp
 
+    /** The least width of a button on the editor's format bar, so seven fit on the narrowest phone. */
+    val barButton: Dp
+        @Composable get() = 44.dp
+
     /** The least height of a button. */
     val button: Dp
         @Composable get() = 44.dp
@@ -278,6 +286,18 @@ object GhemotocSize {
     /** The least height of a small button; the finger still has 48. */
     val buttonSmall: Dp
         @Composable get() = 36.dp
+
+    /** The width of a button under the words of an empty page, 300 at the largest text. */
+    val buttonInMessage: Dp
+        @Composable get() = 240.dp
+
+    /** The tile with the place's own icon on an empty page. */
+    val messageTile: Dp
+        @Composable get() = 56.dp
+
+    /** The widest the box of rows under an empty page's buttons grows. */
+    val messageRows: Dp
+        @Composable get() = 360.dp
 
     /** The width of a button in a group, less on a narrower page. */
     val buttonWidest: Dp
@@ -322,6 +342,10 @@ object GhemotocSize {
     /** The width of the cover on a story's page. */
     val coverStory: Dp
         @Composable get() = 120.dp
+
+    /** The width of a cover in the row where a writer picks its look. */
+    val coverTile: Dp
+        @Composable get() = 64.dp
 
     /** The width of a cover on a shelf and a card. */
     val coverShelf: Dp
@@ -371,6 +395,14 @@ object GhemotocSize {
     val pictureBox: Dp
         @Composable get() = 160.dp
 
+    /** The most width of a photo in the window that adds it, so its alt text stays near. */
+    val picturePreview: Dp
+        @Composable get() = 320.dp
+
+    /** The most height of a photo in the window that adds it, so its alt text shows without scrolling. */
+    val tallestPreview: Dp
+        @Composable get() = 240.dp
+
     /** The most height of a photo under a step, so the next step stays near. */
     val tallestStepPhoto: Dp
         @Composable get() = 320.dp
@@ -410,6 +442,18 @@ object GhemotocSize {
     /** The width of a day's bar in it. */
     val chartBarWidth: Dp
         @Composable get() = 28.dp
+
+    /** A bar at 100% in the read-through of Story stats. */
+    val readThroughChart: Dp
+        @Composable get() = 96.dp
+
+    /** The width of a chapter's bar in it. */
+    val readThroughBar: Dp
+        @Composable get() = 56.dp
+
+    /** The least room for a chapter's bar and its name. */
+    val readThroughChapter: Dp
+        @Composable get() = 88.dp
 
     /** The widest a page's content grows. */
     val columnMax: Dp
@@ -499,17 +543,37 @@ object GhemotocSize {
     val selectionHandle: Dp
         @Composable get() = 16.dp
 
-    /** The open menu at the left of a tablet. */
+    /** The panel of the open menu at the left of a tablet; 8 stay free on both sides of it. */
     val menu: Dp
-        @Composable get() = 240.dp
+        @Composable get() = 248.dp
 
     /** The same when it is closed: icons with their names under them. */
     val menuNarrow: Dp
         @Composable get() = 80.dp
 
+    /** The corners of that panel, open and closed. */
+    val menuCorner: Dp
+        @Composable get() = 24.dp
+
     /** The least height of a row in the closed menu. */
     val menuNarrowRow: Dp
         @Composable get() = 60.dp
+
+    /** The circle of one of the colors for a quote card. */
+    val quoteColor: Dp
+        @Composable get() = 32.dp
+
+    /** The tabs of an Android phone while they show icons only. */
+    val phoneTabs: Dp
+        @Composable get() = 56.dp
+
+    /** The same tabs with their words. */
+    val phoneTabsWithWords: Dp
+        @Composable get() = 64.dp
+
+    /** The height of the chip behind the open tab's icon. */
+    val phoneTabMark: Dp
+        @Composable get() = 32.dp
 
     /** The colored mark behind the open page's icon in the closed menu. */
     val menuMarkWidth: Dp
@@ -526,6 +590,14 @@ object GhemotocSize {
     /** Its height. */
     val menuLogo: Dp
         @Composable get() = 27.dp
+
+    /** The height of the bar that shows how much of a chapter is read, on Home and in the menu. */
+    val readingBar: Dp
+        @Composable get() = 4.dp
+
+    /** The member's circle at the foot of the open menu. */
+    val menuPortrait: Dp
+        @Composable get() = 28.dp
 
     /** The list of stories beside the editor, on a window of 1000 or wider. */
     val storyColumn: Dp
@@ -556,6 +628,9 @@ object GhemotocFixed {
 
     /** From this width the pages of the bar at the foot stand in a menu at the left. */
     val sideMenuFromWidth = 600.dp
+
+    /** Each half of a foldable phone needs this width for a list and its page to stand on two sides. */
+    val bookSideFromWidth = 340.dp
 
     /** Lower than this, the side menu does not fit. */
     val sideMenuFromHeight = 480.dp

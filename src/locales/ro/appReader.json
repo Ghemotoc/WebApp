@@ -5,7 +5,7 @@
   "newerApp": "Pagina are detalii pe care această versiune a aplicației nu le poate arăta. Actualizează aplicația ca să o citești.",
   "endOfChapter": "Sfârșitul capitolului {{number}}",
   "font": "Font",
-  "joinToRead": "Înscrie-te gratuit ca să citești mai departe",
+  "joinToRead": "Înscrie-te gratuit ca să citești mai departe",
   "readItIn": "Citește în {{language}}",
   "placeInBook": "{{number}} din {{total}}",
   "recipeDone": "Rețetă gata",
@@ -13,5 +13,9 @@
   "cookView": "Mod de gătit",
   "moreForComment": "Mai multe pentru comentariul de la {{name}}",
   "note": "Notă",
-  "selectedText": "Text selectat"
+  "selectedText": "Text selectat",
+  "quote": {
+    "words": "„{{words}}”",
+    "photos": "Un card cu citat se salvează în Poze când alegi Salvează imaginea."
+  }
 }

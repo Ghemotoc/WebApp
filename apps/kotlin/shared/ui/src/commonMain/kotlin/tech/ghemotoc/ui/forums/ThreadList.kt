@@ -17,15 +17,19 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.data.dayOf
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ListRow
+import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickLink
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appClasses__dueToday
 import tech.ghemotoc.ui.resources.appForums__noThreads
@@ -43,6 +47,7 @@ import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.stories.CountLine
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** What a list of threads can do. @property startThread null for a reader who can't start one. */
@@ -85,12 +90,13 @@ private fun OrderLink(order: ThreadOrder, onPick: (ThreadOrder) -> Unit) {
     PickLink(stringResource(Res.string.forums__list__sortLabel), choices, order, onPick)
 }
 
-/** An empty forum, with the way to its first thread. */
+/** An empty forum, with the way to its first thread. @param modifier room above it, where it stands in a list. */
 @Composable
-private fun NoThreads(onStart: (() -> Unit)?) = StartMessage(
+internal fun NoThreads(onStart: (() -> Unit)?, modifier: Modifier = Modifier.padding(top = GhemotocSpace.section)) = StartMessage(
     stringResource(Res.string.appForums__noThreads),
-    modifier = Modifier.padding(top = GhemotocSpace.section),
-    buttons = onStart?.let { start -> { QuietButton(stringResource(Res.string.forums__header__newThread), start) } },
+    modifier = modifier,
+    tile = GhemotocIcons.People,
+    buttons = onStart?.let { start -> { ButtonGroup { MainButton(stringResource(Res.string.forums__header__newThread), start) } } },
 )
 
 /** "New · mara.writes · 14 replies", or "Pinned · Locked · 19 replies" for a thread staff put first. */
@@ -103,7 +109,9 @@ private fun ThreadRow(thread: ThreadRowAnswer, dueAt: String?, onOpen: () -> Uni
         personName(thread.author).takeUnless { thread.isPinned },
         repliesText(thread.replyCount).takeUnless { thread.isLocked && thread.replyCount == 0 },
     )
-    ListRow(thread.title, facts, titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt), isNew = thread.isUnread)
+    RowTo(AppRoute.Thread(thread.number)) {
+        ListRow(thread.title, facts, titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt), isNew = thread.isUnread)
+    }
 }
 
 /** "Due 14 January 2027", or the time on the last day. */

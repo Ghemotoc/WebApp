@@ -12,13 +12,12 @@
     <string name="appSettings__suggestToOthers">Foreslå til andre læsere</string>
     <string name="appSettings__onProfile">På profilen</string>
     <string name="appSettings__reading">Læsning</string>
-    <string name="appSettings__fromFinished">Forslag ud fra fortællinger, du har læst færdig</string>
     <string name="appSettings__writingNow">Vis i Skriver lige nu</string>
     <string name="appSettings__storiesInSearch">Vis fortællinger i søgemaskiner</string>
     <string name="appSettings__safety">Sikkerhed</string>
     <string name="appSettings__askBeforeContact">Spørg, før kontaktoplysninger deles</string>
     <string name="appSettings__reportsAndDecisions">Rapporter og afgørelser</string>
-    <string name="appSettings__whoStartsChat">Hvem kan starte en chat</string>
+    <string name="appSettings__whoStartsChat">Hvem kan starte en chat</string>
     <string name="appSettings__letAdults">Lad voksne skrive til dig</string>
     <string name="appSettings__adultsOff">Slået fra, indtil du slår det til her.</string>
     <string name="appSettings__day">Dag</string>
@@ -39,7 +38,6 @@
     <!-- %1 = email -->
     <string name="appSettings__passwordLink">Et link til at vælge en ny adgangskode bliver sendt til %1$s.</string>
     <string name="appSettings__sendLink">Send linket på e-mail</string>
-    <string name="appSettings__downloadLine">Hele kontoen i én ZIP-fil, lavet i browseren. Fortællingerne kommer som Word og PDF.</string>
     <!-- %1 = inbox -->
     <string name="appSettings__answersCome">Svarene kommer i %1$s og på e-mail.</string>
     <string name="appSettings__neverShown">Alder og e-mail vises aldrig.</string>

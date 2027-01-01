@@ -6,7 +6,8 @@
  * hub), one column below:
  * - the page top: "Nothing written yet" in display type, the lead line, then
  *   New story (the page's one raspberry button), Plan before you write (the Story Atlas) and Join
- *   a class (the class code page), each with its line icon;
+ *   a class (the class code page), each with its line icon, then the small links to the writing
+ *   prompts and the Writers' hub (WriteIdeaLinks, S1-E21-01);
  * - the draft from the home page's small editor, while there is one (KeptSketchCard, KEEPIT-1);
  * - the big empty box: a pen, "The first story starts with one chapter" and why;
  * - "Guides for a first story" with a "Writing guides" link, three guide cards (FirstStoryGuides);
@@ -26,6 +27,7 @@ import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 import { FirstReaderSteps } from './FirstReaderSteps';
 import { KeptSketchCard } from './KeptSketchCard';
 import { FirstStoryGuides } from './FirstStoryGuides';
+import { WriteIdeaLinks } from './WriteIdeaLinks';
 
 /**
  * The page top: title, lead and the three ways in. No kicker: "Write" only repeated the menu
@@ -53,6 +55,7 @@ function EmptyPageTop() {
           {t('yourWriting:firstStory.joinClass')}
         </Link>
       </div>
+      <WriteIdeaLinks />
     </header>
   );
 }

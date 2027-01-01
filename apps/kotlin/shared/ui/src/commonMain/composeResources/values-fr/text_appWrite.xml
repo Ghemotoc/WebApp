@@ -6,7 +6,7 @@
     <string name="appWrite__keepWritingLabel">Continuer %1$s</string>
     <string name="appWrite__openStories">Ouvrir la liste des histoires</string>
     <string name="appWrite__closeStories">Fermer la liste des histoires</string>
-    <string name="appWrite__start__title">Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.</string>
+    <string name="appWrite__start__title">Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.</string>
     <string name="appWrite__start__body">Les brouillons restent privés jusqu’à la publication d’un chapitre.</string>
     <string name="appWrite__kept__heading">Sur cet appareil</string>
     <string name="appWrite__kept__body">Ces textes seront envoyés au retour de la connexion.</string>
@@ -15,31 +15,31 @@
     <string name="appWrite__note__notActive">L’écriture est désactivée pour ce compte. Le texte reste sur cet appareil.</string>
     <string name="appWrite__note__gone">Ce chapitre a été supprimé. Copie le texte pour le garder.</string>
     <string name="appWrite__note__published">Les modifications restent en brouillon. Le public les voit après Mettre à jour.</string>
-    <string name="appWrite__note__conflictTitle">Modifié sur un autre appareil</string>
+    <string name="appWrite__note__conflictTitle">Modifié sur un autre appareil</string>
     <!-- %1 = siteDomain -->
-    <string name="appWrite__websitePart">Cette partie se modifie sur %1$s.</string>
+    <string name="appWrite__websitePart">Cette partie se modifie sur %1$s.</string>
     <!-- %1 = siteDomain -->
-    <string name="appWrite__websiteLayout">Les recettes et les guides pratiques s’ouvrent sur %1$s.</string>
+    <string name="appWrite__websiteLayout">Les recettes et les guides pratiques s’ouvrent sur %1$s.</string>
     <string name="appWrite__openEditor">Ouvrir l’éditeur</string>
     <string name="appWrite__emptyText">Pas encore de texte</string>
-    <string name="appWrite__off__staffTitle">Les comptes de l’équipe peuvent seulement lire</string>
+    <string name="appWrite__off__staffTitle">Les comptes de l’équipe peuvent seulement lire</string>
     <string name="appWrite__off__staffBody">Écris avec un compte personnel.</string>
-    <string name="appWrite__off__waitlistBody">Tu pourras écrire quand ce sera ton tour sur la liste d’attente. Un e-mail te préviendra.</string>
+    <string name="appWrite__off__waitlistBody">Nous t’enverrons un e-mail dès qu’il y aura une place.</string>
     <string name="appWrite__off__suspendedTitle">Compte suspendu temporairement</string>
     <string name="appWrite__off__decision">Voir la décision</string>
     <string name="appWrite__compare__copy">Copier le texte</string>
     <string name="appWrite__compare__other">Autre appareil</string>
-    <string name="appWrite__compare__failedTitle">Impossible de charger cette version</string>
+    <string name="appWrite__compare__failedTitle">Impossible de charger cette version</string>
     <string name="appWrite__compare__failedBody">Vérifie la connexion et réessaie.</string>
     <string name="appWrite__notPublished">Pas encore publié</string>
-    <string name="appWrite__empty__title">Aucune histoire pour l’instant</string>
+    <string name="appWrite__empty__title">Aucune histoire pour l’instant</string>
     <string name="appWrite__empty__body">Privée jusqu’à la publication du premier chapitre.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s %2$s</string>
     <string name="appWrite__earlierChapters">Chapitres précédents</string>
     <string name="appWrite__earlierPoems">Poèmes précédents</string>
     <string name="appWrite__poems">Poèmes</string>
-    <string name="appWrite__noPoems">Pas encore de poèmes</string>
+    <string name="appWrite__noPoems">Pas encore de poèmes</string>
     <string name="appWrite__publishing__time">Heure</string>
     <string name="appWrite__publishing__lastChapter">Dernier chapitre</string>
     <string name="appWrite__publishing__update">Mettre à jour</string>
@@ -60,4 +60,40 @@
     <string name="appWrite__row__moveLater">Reculer</string>
     <!-- %1 = siteDomain -->
     <string name="appWrite__row__deleteBody">Masqué tout de suite pour le public. Supprimé définitivement après 30 jours. D’ici là, tu peux le restaurer sur %1$s.</string>
+    <string name="appWrite__languages__opensOriginal">Les chapitres sans traduction s’ouvrent dans la langue d’origine.</string>
+    <string name="appWrite__languages__emptyParagraphs">Les paragraphes vides montrent l’original.</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appWrite__languages__paragraphField">Traduction du paragraphe %1$s sur %2$s</string>
+    <!-- %1 = language -->
+    <string name="appWrite__languages__removeQuestion">Retirer cette langue (%1$s) ?</string>
+    <string name="appWrite__languages__restoreWithin">Tu peux la récupérer pendant 30 jours dans Supprimés récemment, sur la page Écrire.</string>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__chapters">
+        <item quantity="one">%1$s sur %2$s chapitre</item>
+        <item quantity="few">%1$s sur %2$s chapitres</item>
+        <item quantity="many">%1$s sur %2$s chapitres</item>
+        <item quantity="other">%1$s sur %2$s chapitres</item>
+    </plurals>
+    <!-- %1 = done, %2 = count -->
+    <plurals name="appWrite__languages__paragraphs">
+        <item quantity="one">%1$s sur %2$s paragraphe</item>
+        <item quantity="few">%1$s sur %2$s paragraphes</item>
+        <item quantity="many">%1$s sur %2$s paragraphes</item>
+        <item quantity="other">%1$s sur %2$s paragraphes</item>
+    </plurals>
+    <string name="appWrite__restore">Restaurer</string>
+    <string name="appWrite__format__stanza">Strophe</string>
+    <string name="appWrite__format__footnoteHint">600 caractères au plus. Apparaît à la fin du chapitre.</string>
+    <string name="appWrite__picture__people">Toutes les images, sauf celles d’une personne réelle.</string>
+    <string name="appWrite__picture__offline">Pas de connexion. L’image et le texte alternatif restent ici.</string>
+    <string name="appWrite__layoutHint__prose">Des paragraphes, comme dans une histoire.</string>
+    <string name="appWrite__layoutHint__play">Actes et scènes, noms des personnages, répliques et didascalies.</string>
+    <string name="appWrite__layoutHint__poem">Entrée pour un nouveau vers, deux fois pour une nouvelle strophe. Les espaces en début de vers restent tels quels.</string>
+    <string name="appWrite__layoutHint__recipe">Portions, durées, ingrédients et étapes, chacun dans sa case. On peut adapter les quantités en lisant.</string>
+    <string name="appWrite__layoutHint__how_to">Matériel, outils, consignes de sécurité et étapes.</string>
+    <string name="appWrite__fields__containsAndDiet">Allergènes et régime</string>
+    <string name="appWrite__fields__addAnother">Ajouter un autre élément</string>
+    <!-- %1 = time -->
+    <string name="appWrite__fields__timerLine">Minuteur %1$s</string>
+    <string name="appWrite__fields__notANumber">Écris un nombre, par exemple 2, 1,5 ou 1 1/2.</string>
 </resources>

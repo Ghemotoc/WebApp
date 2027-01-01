@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Impossibile creare l’immagine. Riprova.</string>
     <string name="sharing__quote__close">Chiudi</string>
     <string name="sharing__limit__title">Una citazione illustrata per capitolo</string>
-    <string name="sharing__limit__body">Una sola citazione illustrata per capitolo, così nessuno condivide un capitolo un pezzo alla volta. Il link funziona ancora.</string>
+    <string name="sharing__limit__body">Così nessuno può condividere un capitolo un pezzo alla volta. Il link funziona ancora.</string>
     <string name="sharing__limit__close">Chiudi</string>
     <string name="sharing__limit__copyLink">Copia invece il link</string>
     <string name="sharing__limit__copied">Link copiato.</string>

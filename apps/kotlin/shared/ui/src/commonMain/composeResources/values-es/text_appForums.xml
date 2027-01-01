@@ -10,7 +10,7 @@
     <string name="appForums__saidLine">%1$s: “%2$s”</string>
     <string name="appForums__forumRules">Reglas del foro</string>
     <string name="appForums__searchThisForum">Buscar en este foro</string>
-    <string name="appForums__noThreads">Todavía no hay hilos aquí</string>
+    <string name="appForums__noThreads">Todavía no hay hilos aquí</string>
     <string name="appForums__threadTitle">Título</string>
     <string name="appForums__titleExample">De qué trata el hilo</string>
     <string name="appForums__bodyExample">Escribe el primer mensaje</string>
@@ -27,7 +27,7 @@
     <!-- %1 = name, %2 = number -->
     <string name="appForums__replyTo">Responder a %1$s, mensaje %2$s</string>
     <string name="appForums__takeBackDownvote">Retirar el voto en contra</string>
-    <string name="appForums__deletePost">¿Eliminar este mensaje?</string>
+    <string name="appForums__deletePost">¿Eliminar este mensaje?</string>
     <string name="appForums__deletePostNote">Su número se queda, con la nota “Mensaje eliminado”.</string>
     <string name="appForums__editPost">Editar el mensaje</string>
     <!-- %1 = name, %2 = words -->
@@ -42,13 +42,14 @@
     <string name="appForums__otherAgeGroup">Aquí solo puede responder el grupo de edad de %1$s.</string>
     <string name="appForums__age__16_plus">16 años o más</string>
     <string name="appForums__age__under_16">Menores de 16 años</string>
-    <string name="appForums__spacesToJoin">Espacios a los que unirse</string>
+    <string name="appForums__followedThreads">Hilos seguidos</string>
+    <string name="appForums__spacesToJoin">Espacios a los que unirse</string>
     <string name="appForums__noSpaces">Ahora no hay espacios a los que unirse</string>
     <string name="appForums__onWebsite">En el sitio web</string>
     <string name="appForums__spacesOnWebsite">Los espacios se crean y se gestionan en el sitio web.</string>
     <string name="appForums__openInBrowser">Abrir en el navegador</string>
     <string name="appForums__shareLink">Compartir el enlace</string>
-    <string name="appForums__rulesAndPeople">Reglas y miembros</string>
+    <string name="appForums__rulesAndPeople">Reglas y miembros</string>
     <string name="appForums__guidelinesApply">Las normas de la comunidad también valen aquí.</string>
     <string name="appForums__moderator">Moderación</string>
     <string name="appForums__reportSpace">Denunciar el espacio</string>

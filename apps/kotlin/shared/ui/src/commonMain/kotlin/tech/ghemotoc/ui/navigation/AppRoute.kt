@@ -29,7 +29,7 @@ sealed interface AppRoute {
      */
     val isFullScreen: Boolean
         get() = when (this) {
-            is Chapter, is ChapterComments, is Chat, is Thread, is Guide, is ChapterEditor -> true
+            is Chapter, is ChapterComments, is Chat, is Thread, is Guide, is ChapterEditor, is TranslateChapter -> true
             else -> this in formRoutes
         }
 
@@ -254,6 +254,36 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_CHAPTERS/$storySlug"
     }
 
+    /** The settings of one of the member's own stories. @property storySlug the story. */
+    data class StorySettings(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_SETTINGS/$storySlug"
+    }
+
+    /** The languages of one of the member's own stories. @property storySlug the original's address. */
+    data class StoryLanguages(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_LANGUAGES/$storySlug"
+    }
+
+    /** The chapters of a story in one other language. @property editionSlug that language's own address. */
+    data class TranslationChapters(val editionSlug: String) : AppRoute {
+        override val key: String get() = "$TRANSLATION_CHAPTERS/$editionSlug"
+    }
+
+    /** A chapter being translated beside its original. @property chapterCode the translation's code. */
+    data class TranslateChapter(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$TRANSLATE_CHAPTER/$chapterCode"
+    }
+
+    /** The earlier versions of one of the member's own chapters. @property chapterCode the chapter. */
+    data class ChapterHistory(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$CHAPTER_HISTORY/$chapterCode"
+    }
+
+    /** The numbers of the member's own stories. @property storySlug the story to open on, or null for every story. */
+    data class StoryStats(val storySlug: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(STORY_STATS, storySlug).joinToString("/")
+    }
+
     /** The chapter editor. @property chapterCode the member's own chapter. */
     data class ChapterEditor(val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
@@ -281,6 +311,11 @@ sealed interface AppRoute {
     /** The series one of the member's stories is in, or a new one. @property storySlug the story. */
     data class StorySeries(val storySlug: String) : AppRoute {
         override val key: String get() = "$STORY_SERIES/$storySlug"
+    }
+
+    /** A series as its readers see it. @property seriesSlug the series' address. */
+    data class Series(val seriesSlug: String) : AppRoute {
+        override val key: String get() = "$SERIES/$seriesSlug"
     }
 
     /** The help pages about one thing. @property topic the name of the section, as the help pages have it. */
@@ -354,10 +389,17 @@ sealed interface AppRoute {
         private const val GUIDES = "guides"
         private const val GUIDE = "guide"
         private const val STORY_CHAPTERS = "story-chapters"
+        private const val STORY_SETTINGS = "story-settings"
+        private const val STORY_STATS = "story-stats"
         private const val CHAPTER_EDITOR = "chapter-editor"
+        private const val STORY_LANGUAGES = "story-languages"
+        private const val TRANSLATION_CHAPTERS = "translation-chapters"
+        private const val TRANSLATE_CHAPTER = "translate-chapter"
+        private const val CHAPTER_HISTORY = "chapter-history"
         private const val ATLAS = "atlas"
         private const val STORY_WORLD = "story-world"
         private const val STORY_SERIES = "story-series"
+        private const val SERIES = "series"
         private const val HELP_TOPIC = "help-topic"
         private const val HELP_PAGE = "help-page"
         private const val SUPPORT_REQUEST = "support-request"
@@ -369,7 +411,7 @@ sealed interface AppRoute {
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
-                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides,
+                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides, StoryStats(),
             ).plus(formRoutes).associateBy { it.key }
         }
 
@@ -433,9 +475,16 @@ sealed interface AppRoute {
             PROMPTS -> Prompts(promptId = value)
             GUIDE -> Guide(guideKey = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
+            STORY_SETTINGS -> StorySettings(storySlug = value)
+            STORY_STATS -> StoryStats(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
+            STORY_LANGUAGES -> StoryLanguages(storySlug = value)
+            TRANSLATION_CHAPTERS -> TranslationChapters(editionSlug = value)
+            TRANSLATE_CHAPTER -> TranslateChapter(chapterCode = value)
+            CHAPTER_HISTORY -> ChapterHistory(chapterCode = value)
             STORY_WORLD -> StoryWorld(storySlug = value)
             STORY_SERIES -> StorySeries(storySlug = value)
+            SERIES -> Series(seriesSlug = value)
             HELP_TOPIC -> HelpTopic(topic = unescaped(value))
             HELP_PAGE -> HelpPage(entryKey = unescaped(value))
             SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }

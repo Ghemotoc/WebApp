@@ -62,6 +62,7 @@ fun memberDatabase() = FakeHomeDatabase(
         "trending" to listJson("ferry", "f2", "f3", "f4", "f5"),
         "completed" to listJson("ward", "w2", "w3", "w4", "w5"),
         "my_member_hints" to """{"is_shown":true,"joined_on":"2026-01-02","today":"2026-12-23","hints":[]}""",
+        "because_you_read" to """{"source":null,"stories":[]}""",
         "landing_passage" to """{"passage":"I am no bird.","story_slug":"eyre","story_title":"Jane Eyre","author":"Charlotte Brontë",
             "chapter_code":"c-23","chapter_title":"Chapter 23","choices":[]}""",
     ),

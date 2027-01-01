@@ -53,3 +53,9 @@ class DeleteAccountViewModel(backend: GhemotocBackend) : ViewModel() {
     /** Its state and actions. */
     val model = DeleteAccountModel(viewModelScope, backend, now = { Clock.System.now() })
 }
+
+/** Download data. */
+class DataCopyViewModel(backend: GhemotocBackend) : ViewModel() {
+    /** Its state and actions. */
+    val model = DataCopyModel(viewModelScope, backend.session.signInState, backend.dataCopies)
+}

@@ -20,7 +20,24 @@ internal const val SCENE_BREAK = "* * *"
 internal const val FOOTNOTE_SIGN = '\uFFFC'
 
 /** What kind of paragraph a character belongs to; its first character decides. */
-enum class ParagraphKind { Body, Heading, SmallHeading, Quote }
+enum class ParagraphKind {
+    Body,
+    Heading,
+    SmallHeading,
+    Quote,
+
+    /** In a play: who speaks. The [Line] right after it is theirs. */
+    Name,
+
+    /** In a play: what someone says. */
+    Line,
+
+    /** In a play: what happens on stage. It is always in italics, so its characters aren't marked so. */
+    Direction,
+}
+
+/** An act or a scene in a play, a heading anywhere else. */
+internal val ParagraphKind.isHeading: Boolean get() = this == ParagraphKind.Heading || this == ParagraphKind.SmallHeading
 
 /**
  * How one character looks.
@@ -98,3 +115,44 @@ internal fun CharacterLook.with(emphasis: Emphasis, isOn: Boolean): CharacterLoo
     Emphasis.Bold -> copy(isBold = isOn)
     Emphasis.Italic -> copy(isItalic = isOn)
 }
+
+/** A change to make in a text: the characters from [start] to [end] become [words]. */
+internal data class TextEdit(val start: Int, val end: Int, val words: String)
+
+/** Makes [edits], which don't overlap; [place] moves along with the character after it. */
+internal fun EditorText.edited(edits: List<TextEdit>, place: Int): Pair<EditorText, Int> {
+    var text = this
+    var moved = place
+    // From the last to the first, so the places of the ones still to come stay right.
+    for (edit in edits.sortedByDescending { it.start }) {
+        text = text.replace(edit.start, edit.end, edit.words, PlainLook)
+        moved = when {
+            moved >= edit.end -> moved + edit.words.length - (edit.end - edit.start)
+            moved > edit.start -> edit.start
+            else -> moved
+        }
+    }
+    return text to moved
+}
+
+/** The paragraph at [place]: its first character and the place after its last one. */
+internal fun paragraphAt(text: String, place: Int): IntRange {
+    val gapBefore = if (place < PARAGRAPH_GAP.length) -1 else text.lastIndexOf(PARAGRAPH_GAP, place - PARAGRAPH_GAP.length)
+    val gapAfter = text.indexOf(PARAGRAPH_GAP, place)
+    val start = if (gapBefore < 0) 0 else gapBefore + PARAGRAPH_GAP.length
+    return start..(if (gapAfter < 0) text.length else gapAfter)
+}
+
+/** The line at [place]: its first character and the place after its last one. */
+internal fun lineAt(text: String, place: Int): IntRange {
+    val start = if (place == 0) 0 else text.lastIndexOf('\n', place - 1) + 1
+    val end = text.indexOf('\n', place)
+    return start..(if (end < 0) text.length else end)
+}
+
+/** Whether the paragraph or line has no words. */
+internal val IntRange.hasNoWords: Boolean get() = first == last
+
+/** Makes the characters from [start] to [end] a paragraph of [kind]. */
+internal fun EditorText.withKind(start: Int, end: Int, kind: ParagraphKind): EditorText =
+    copy(looks = looks.mapIndexed { index, look -> if (index in start until end) look.copy(kind = kind) else look })

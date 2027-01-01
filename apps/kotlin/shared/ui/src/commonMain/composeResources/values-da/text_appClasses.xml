@@ -4,7 +4,7 @@
     <string name="appClasses__typeCode">Skriv koden fra læreren.</string>
     <string name="appClasses__codeExample">K4TQ-72BX-9MNA</string>
     <!-- %1 = name -->
-    <string name="appClasses__invited">Du er inviteret til %1$s</string>
+    <string name="appClasses__invited">Du er inviteret til %1$s</string>
     <string name="appClasses__madeOnWebsite">Klasserum oprettes på webstedet med et Lærermærke.</string>
     <string name="appClasses__leaveNote">Indlæggene bliver stående. For at komme tilbage skal du have en kode fra læreren.</string>
     <string name="appClasses__leaveClass">Forlad klassen</string>
@@ -19,9 +19,9 @@
     <string name="appClasses__shared">Delte fortællinger</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Kun %1$s kan læse dem, indtil skribenten gør dem offentlige.</string>
-    <string name="appClasses__noStories">Ingen har delt en fortælling endnu</string>
+    <string name="appClasses__noStories">Ingen har delt en fortælling endnu</string>
     <string name="appClasses__noStoriesNote">Del en, eller vent på lektier.</string>
-    <string name="appClasses__publicQuestion">Vil du gøre den offentlig?</string>
+    <string name="appClasses__publicQuestion">Vil du gøre den offentlig?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Så kan alle læse %1$s inden for dens aldersgrænse.</string>
     <!-- %1 = class, %2 = title -->
@@ -42,7 +42,7 @@
     <string name="appClasses__noNames">Hilsnerne kommer uden navn.</string>
     <string name="appClasses__reportNote">Rapportér denne hilsen</string>
     <string name="appClasses__certificatesNote">Alle kan kontrollere et diplom med koden.</string>
-    <string name="appClasses__noCertificates">Ingen diplomer endnu</string>
+    <string name="appClasses__noCertificates">Ingen diplomer endnu</string>
     <string name="appClasses__shareCertificate">Del diplomet</string>
     <string name="appClasses__partMissing">En del af klassen kunne ikke hentes.</string>
 </resources>

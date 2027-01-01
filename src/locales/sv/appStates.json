@@ -1,7 +1,7 @@
 {
   "loading": "Laddar {{page}}",
-  "headingPage": "Det gick inte att ladda sidan",
-  "headingPart": "Det gick inte att ladda den här delen",
+  "headingPage": "Det gick inte att ladda sidan",
+  "headingPart": "Det gick inte att ladda den här delen",
   "pictureNotLoaded": "Det gick inte att ladda bilden",
   "problems": {
     "offline": "Ingen anslutning. Inget du har skrivit försvinner.",

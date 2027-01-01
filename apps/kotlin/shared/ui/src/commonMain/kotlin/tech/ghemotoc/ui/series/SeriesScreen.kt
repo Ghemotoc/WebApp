@@ -2,7 +2,8 @@
  * The books of a series, in order; or a new series that starts with one story (S1-E16-28; boards
  * E39 and E39b).
  * Who calls it: RouteScreen for AppRoute.StorySeries; the row "Series" on a story's own page.
- * What it calls next: SeriesModel; AddStoryWindow; JoinPages when a book brings something.
+ * What it calls next: SeriesModel; AddStoryWindow; SeriesMenu for its name and deleting it; JoinPages when a book
+ * brings something.
  */
 package tech.ghemotoc.ui.series
 
@@ -46,6 +47,7 @@ import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.navigation.TakesWholeScreen
 import tech.ghemotoc.ui.resources.Res
@@ -90,15 +92,21 @@ internal fun SeriesScreen(storySlug: String, modifier: Modifier) {
     }
     var name by rememberSaveable { mutableStateOf("") }
     var isAdding by rememberSaveable { mutableStateOf(false) }
+    var window by rememberSaveable { mutableStateOf<SeriesWindow?>(null) }
+    val navigator = LocalAppNavigator.current
     val series = content?.series
     val fallback = stringResource(Res.string.appAtlas__series__title)
     val title = if (content != null && series == null) stringResource(Res.string.appAtlas__series__new) else series?.name
     // A window says itself why its change didn't save, and a new series does it at its foot.
-    val notice = seriesFailure(state.failure, Res.string.appAtlas__series__changeFailed).takeIf { series != null && !isAdding }
+    val notice = seriesFailure(state.failure, Res.string.appAtlas__series__changeFailed).takeIf { series != null && !isAdding && window == null }
     Box(modifier) {
         ListPage(
             Modifier.imePadding(),
-            bar = { if (title != null || LocalDrawsBackButton.current) ScreenTopBar(title) },
+            bar = {
+                if (title != null || LocalDrawsBackButton.current) {
+                    ScreenTopBar(title, buttons = { if (series != null) SeriesMenu(onOpen = { window = it }) })
+                }
+            },
             foot = if (content != null && series == null) ({ MakeBar(state) { model.make(name) } }) else null,
         ) {
             ListPageState(page, fallback, model.loader::tryAgain, { WriteSkeleton() }) { ready ->
@@ -106,6 +114,10 @@ internal fun SeriesScreen(storySlug: String, modifier: Modifier) {
                 val field: (@Composable () -> Unit)? = if (ready.series != null) null else ({ NameField(name) { name = it } })
                 SeriesPage(ready, books, model, field, onAdd = { isAdding = true })
                 if (isAdding) AddStoryWindow(ready, books, state, model, onClose = { isAdding = false })
+                val open = window
+                if (open != null && ready.series != null) {
+                    SeriesWindows(open, ready.series, state, model, onClose = { window = null }, onDeleted = navigator::back)
+                }
             }
         }
         Notice(notice, model::failureSeen, Modifier.align(Alignment.BottomCenter))

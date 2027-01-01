@@ -31,7 +31,8 @@ import {
   visitorMenus,
   type NavigationItem,
 } from '@/app/navigation';
-import { CaretDownIcon } from '@/components/icons/CaretDownIcon';
+import { usePromptLinksTranslation } from '@/app/registerPromptLinksTranslations';
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { MenuButton } from '@/components/ui/MenuButton';
 import { brand } from '@/config/brand';
 import { BrandMark } from '@/features/branding/components/BrandMark';
@@ -108,6 +109,8 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
  */
 function VisitorMenus() {
   const { t } = useTranslation();
+  // "Writing prompts" in the Write menu comes from a text file of its own (S1-E21-01).
+  usePromptLinksTranslation();
   // On a page at "/ro/…" the links open the Romanian copy, where there is one (S1-E11-100).
   const linkTo = useWebsiteLink();
   return (
@@ -130,7 +133,7 @@ function VisitorMenus() {
           >
             {t(menu.labelKey)}
             {/* The board's "▾" after the name, as an SVG (DoD: icons are never glyphs). */}
-            <CaretDownIcon size={10} aria-hidden="true" />
+            <ChevronDownIcon size={10} />
           </MenuButton>
         </li>
       ))}

@@ -1,8 +1,8 @@
 /*
  * A button that is one line icon (APPS-HUB-2; S1-E16-17b; IconButton before).
  * Who calls it: the top bars, text fields, the story's shelf button and rows with a button.
- * What it calls next: nothing; it is drawn here, because Material's icon button is always 48 dp
- * high and would make a 44 dp field on iPhone higher.
+ * What it calls next: AppleBarSpot in Apple's bar. Elsewhere it is drawn here, because Material's
+ * icon button is always 48 dp high and would make a 44 dp field on iPhone higher.
  */
 package tech.ghemotoc.ui.components
 
@@ -46,6 +46,8 @@ fun IconButton(
     isFramed: Boolean = false,
     isResting: Boolean = false,
 ) {
+    // In Apple's bar Apple draws it, from the image with the icon's name.
+    LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon.name, spokenName, onClick, isResting = isResting) }
     IconButtonBox(onClick, modifier, isFramed, isResting) {
         Icon(icon, contentDescription = spokenName, modifier = Modifier.size(GhemotocSize.iconLarge), tint = tint)
     }
