@@ -2285,7 +2285,8 @@ DiscoverPage
   │  main: ReadHeader ("Stories, poems, plays and essays", the line with the classics and
   │  "How ranking works") · FeaturedBand (sky card, "1 of 3" and arrows) · the rows
   │  side: ReadSideColumn (HomeWritingCard and HomeSideContinue for a member, ReadWritersToFollow)
-  ▼  DiscoverShelf × (the order of the setting discover_shelves) → useStoryShelf (21 rows)
+  ▼  DiscoverShelf × (the order of the setting discover_shelves) → useStoryShelf (21 rows, 50 for a lower row: lib/shelfOrder.ts)
+  │  a book shows once (S1-E20-05): BooksOnce holds what each row shows; DiscoverShelf leaves out what the rows above it show (lib/booksOnce.ts), waits for them at most 2 seconds and hides with fewer than five books left. A member's own rows and the featured block don't count. Home does the same with Trending and Completed
   │  under five stories in the reader's languages: read again in every language, theirs first; still under five: no row (lib/shelfMinimum.ts, S1-E5-24)
 StoryListPage (listFromParams() picks the list from the address; requestFromAddress() the filters)
   │  ListColumns: from 1200 px a 400 px side column with OtherLists ("Other lists", lib/otherLists.ts) beside a list named by its kind alone (NEWLOOK-4b, board A05)
@@ -2310,7 +2311,7 @@ pg_cron refresh-story-row-entries (every 10 minutes) → refresh_story_row_entri
 browse_stories(), step 1d: is_kept_story_row()? → kept_story_row()
   counts and orders the lines for this reader (rating, blocks, country, language), takes the first 60
   ▼  listed_story_ids(only those 60): the live rules, asked for this reader, now
-  the first 21 that pass → story_card_json(); too few left → the long way, as before
+  the first 21 that pass, or 50 for a lower row (S1-E20-05) → story_card_json(); fewer than 21 left → the long way, as before
 ```
 
 The kept lines never decide who may read a story: `listed_story_ids()` does, at the moment of the visit, so a story that was hidden, removed, restricted, blocked or given a higher rating a second ago is gone. The number beside "View" counts lines of ratings this reader may open and can be ten minutes old; a new story can take ten minutes to join a row, and is on every See all page at once. Everything else goes the long way: a second page, a filter, a picked sort, a search, a library under 2,000 stories (so local development and the browser tests see a change at once) and a copy older than an hour (if the job stops, the rows get slower, never wrong). Test: `698-quick-story-rows.test.sql`.

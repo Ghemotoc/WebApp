@@ -20354,6 +20354,7 @@ export type Database = {
           ranked_country: string;
           wanted_category_slug: string;
           wanted_completion: Database['public']['Enums']['completion_status'];
+          wanted_rows: number;
         };
         Returns: Json;
       };

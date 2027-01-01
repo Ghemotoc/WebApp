@@ -27,6 +27,7 @@ import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
+import { BooksOnce } from '@/features/discovery/components/BooksOnce';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useLandingClassicsCount } from '@/features/landing-pages/hooks/useLandingClassicsCount';
 import { fillClassicsCount } from '@/features/landing-pages/lib/classicsCount';
@@ -175,7 +176,8 @@ function HomeSections({ entry }: { entry: ParsedEntry<HomePageContent> }) {
   const stay = page.stay?.heading.trim() === '' ? undefined : page.stay;
   const closing = page.closing?.heading.trim() === '' ? undefined : page.closing;
   return (
-    <>
+    // Completed leaves out the books that Trending shows (S1-E20-05).
+    <BooksOnce>
       <LandingStyles />
       <LandingHero page={page} language={languageCode} />
       <LandingFacts />
@@ -188,7 +190,7 @@ function HomeSections({ entry }: { entry: ParsedEntry<HomePageContent> }) {
       )}
       <HomeQuestions page={page} questions={questions} />
       {closing !== undefined && <LandingClosing closing={closing} language={languageCode} />}
-    </>
+    </BooksOnce>
   );
 }
 
@@ -253,7 +255,9 @@ function PublicHomePage() {
           {/* No copy at all: say so plainly, and still show the stories. */}
           <h1 className="m-0 pt-12 type-display text-ink-heading">{t('home.welcome')}</h1>
           <Notice tone="error">{t('website.readFailed')}</Notice>
-          <HomeShelves />
+          <BooksOnce>
+            <HomeShelves />
+          </BooksOnce>
         </>
       )}
     </PageContainer>

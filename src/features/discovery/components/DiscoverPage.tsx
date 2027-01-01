@@ -47,12 +47,15 @@ import { everyLanguage } from '@/lib/storyListQuestion';
 
 import { type ListKind, type ListRequest } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
+import { useRowSizeOnRead } from '../hooks/useRowSizeOnRead';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { discoverListKinds, plainList } from '../lib/listAddresses';
 import { secondAdPlace } from '../lib/secondAdPlace';
 import { isTooSmallToShow } from '../lib/shelfMinimum';
+import { defaultShelfOrder, isMembersOwnRow } from '../lib/shelfOrder';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
+import { BooksOnce } from './BooksOnce';
 import { CookbookShelf } from './CookbookShelf';
 import { DiscoverShelf } from './DiscoverShelf';
 import { FeaturedBand } from './FeaturedBand';
@@ -60,12 +63,6 @@ import { PopularShelf } from './PopularShelf';
 import { ReadHeader } from './ReadHeader';
 import { ReadSideColumn } from './ReadSideColumn';
 import { RisingWritersCards } from './RisingWritersCards';
-
-/**
- * The decided shelf order, used until the setting arrives or if it can't be read (S1-E5-03;
- * board A04's order since NEWLOOK-4). "categories" stands for one shelf per category.
- */
-const defaultShelfOrder = ['following', 'popular', 'classics', 'writers', 'categories'] as const;
 
 /**
  * Recently updated in every language: every story a reader may see. It tells whether there is
@@ -97,18 +94,20 @@ function shelfCanShow(word: string, isSignedIn: boolean): boolean {
   if (word === 'categories' || word === 'writers') return true;
   const kind = shelfKindFrom(word);
   if (kind === null) return false;
-  return isSignedIn || (kind !== 'following' && kind !== 'picked');
+  return isSignedIn || !isMembersOwnRow(kind);
 }
 
 /**
  * One shelf per category, in the categories table's order (board A04: Mystery, Poetry and so on).
  *
+ * @param props.firstPlace - the first genre row's place from the top of the page (S1-E20-05)
  * @returns the genre rows
  */
-function GenreShelves() {
+function GenreShelves({ firstPlace }: { firstPlace: number }) {
   const { t } = useDiscoveryTranslation();
   const { categories } = useStoryCategories();
   const stopHint = useStopHint('read_genres');
+  const rowSize = useRowSizeOnRead('categories');
   /**
    * Opening a genre's list stops the tip for new members above the shelves (board A16, H1).
    *
@@ -124,11 +123,13 @@ function GenreShelves() {
     // sits above the genre shelves (docs/board-fixes.md, A16).
     <div id="read-genre-shelves" className="flex flex-col gap-10" onClickCapture={noteGenreOpened}>
       <HintSlot hintKey="read_genres" controlId="read-genre-shelves" />
-      {categories.map((category) => (
+      {categories.map((category, index) => (
         <DiscoverShelf
           key={category.slug}
           title={t(`categories.${category.slug}`, { ns: 'writing' })}
           request={plainList('category', category.slug)}
+          rowSize={rowSize}
+          place={firstPlace + index}
           cardLines="writer"
         />
       ))}
@@ -141,17 +142,28 @@ function GenreShelves() {
  *
  * @param props.word - one word of discover_shelves
  * @param props.isSignedIn - the follows shelf is only for someone signed in
+ * @param props.place - the row's place from the top: a row leaves out the books of the rows above
+ *   it (S1-E20-05)
  * @returns the shelf or shelves, or nothing
  */
-function ShelfFromSetting({ word, isSignedIn }: { word: string; isSignedIn: boolean }) {
+function ShelfFromSetting({
+  word,
+  isSignedIn,
+  place,
+}: {
+  word: string;
+  isSignedIn: boolean;
+  place: number;
+}) {
   const { t } = useDiscoveryTranslation();
+  const rowSize = useRowSizeOnRead(word);
   // Step 1: "categories" is one shelf per category, after Cookbooks and guides, which board K06
   // puts between Completed and the genre rows (COOK-4e; it hides itself under 5 books).
   if (word === 'categories') {
     return (
       <>
-        <CookbookShelf />
-        <GenreShelves />
+        <CookbookShelf place={place} />
+        <GenreShelves firstPlace={place + 1} />
       </>
     );
   }
@@ -161,13 +173,16 @@ function ShelfFromSetting({ word, isSignedIn }: { word: string; isSignedIn: bool
   const kind = shelfKindFrom(word);
   if (kind === null) return null;
   // The follows shelf and "Picked for you" (S1-E2-06) belong to someone signed in.
-  if ((kind === 'following' || kind === 'picked') && !isSignedIn) return null;
+  if (isMembersOwnRow(kind) && !isSignedIn) return null;
   // MARKETS-2d: Popular carries its "Popular in" drop-down.
-  if (kind === 'popular') return <PopularShelf />;
+  if (kind === 'popular') return <PopularShelf place={place} />;
   return (
     <DiscoverShelf
       title={t(`lists.${kind}`)}
       request={plainList(kind)}
+      rowSize={rowSize}
+      // A member's own row loses no book to another row and takes none from it.
+      place={isMembersOwnRow(kind) ? undefined : place}
       cardLines={kind === 'following' ? 'following' : 'writer'}
     />
   );
@@ -185,7 +200,10 @@ function useRowOfWord(word: string) {
   const kind = shelfKindFrom(word);
   // Popular starts on the reader's country, like its row; null while that isn't known.
   const request = useWithPopularIn(kind === null ? everyStory : plainList(kind));
-  const { shelf } = useStoryShelf(request ?? everyStory);
+  // The page's own list of every story is always 21 long.
+  const rowSize = useRowSizeOnRead(word);
+  const isRowsList = kind !== null && request !== null;
+  const { shelf } = useStoryShelf(request ?? everyStory, isRowsList ? rowSize : undefined);
   if (request === null || shelf === null) return { shelf: null, storyCount: 0 };
   const isHidden = kind !== null && isTooSmallToShow(request, shelf.stories);
   return { shelf, storyCount: isHidden ? 0 : shelf.stories.length };
@@ -245,6 +263,12 @@ function EveryShelfMark() {
 }
 
 /**
+ * How far apart two rows of the setting stand: "categories" holds many rows, which all need a place
+ * of their own before the next word's.
+ */
+const placesPerWord = 100;
+
+/**
  * The rows in order, with the page's two wide banners among them and the end mark after them.
  *
  * @param props.words - the words of discover_shelves this reader can get, in order
@@ -258,7 +282,7 @@ function ShelfRows({ words, isSignedIn }: { words: string[]; isSignedIn: boolean
     <div className="flex flex-col gap-10">
       {words.map((word, index) => (
         <Fragment key={word}>
-          <ShelfFromSetting word={word} isSignedIn={isSignedIn} />
+          <ShelfFromSetting word={word} isSignedIn={isSignedIn} place={index * placesPerWord} />
           {/* "Because you read" (S1-E15-06): a member's own row, after the first shelf. */}
           {index === 0 && <BecauseYouReadShelf />}
           {/* The wide ad slot comes after them, so the reader meets stories first (board A04). */}
@@ -315,7 +339,10 @@ function DiscoverShelves() {
   );
   return (
     <div className="min-h-dvh">
-      <ShelfRows words={words} isSignedIn={isSignedIn} />
+      {/* A book that a higher row shows is left out of the lower ones (S1-E20-05). */}
+      <BooksOnce>
+        <ShelfRows words={words} isSignedIn={isSignedIn} />
+      </BooksOnce>
     </div>
   );
 }

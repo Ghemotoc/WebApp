@@ -7,6 +7,7 @@
 -- - the total beside "View" leaves the same stories out;
 -- - a row holds the same stories in the same order as the list read the long way;
 -- - See all pages, filters and sorts, a small library and an old copy are read the long way;
+-- - a long row of 50, for a lower place on Read or Home (S1-E20-05), leaves the same stories out;
 -- - a row stays full when many of its first stories have gone;
 -- - nobody reads the copy or calls its functions from the app.
 -- Test data: rolled back.
@@ -14,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(47);
+select plan(61);
 
 /* ---------- The readers and the stories ---------- */
 
@@ -119,6 +120,28 @@ select is(pg_temp.row_total(), 97, 'nor is it counted');
 select pg_temp.read_as(null, 'NO');
 select is((pg_temp.row_numbers())[1:3], '{1,4,5}', 'a visitor in Norway does');
 
+/* ---------- 2b. A long row, for a lower place on Read or Home (S1-E20-05) ---------- */
+
+-- The first 50 stories of the same row, and whether a story is among them.
+create function pg_temp.long_row() returns integer[] language sql as $$
+  select coalesce(array_agg(right(story ->> 'id', 12)::integer order by place), '{}')
+  from jsonb_array_elements(public.browse_stories('updated', language => 'la', page_size => 50) -> 'stories')
+    with ordinality as answered (story, place);
+$$;
+select ok(public.is_kept_story_row('updated', 50, 0), 'a row of 50 comes from the copy too');
+select ok(not public.is_kept_story_row('updated', 60, 0), 'another length does not');
+select ok(not public.is_kept_story_row('updated', 50, 50), 'nor does a row that starts further on');
+select is(cardinality(pg_temp.long_row()), 50, 'the long row holds 50 stories');
+select is((pg_temp.long_row())[1:21], pg_temp.row_numbers(), 'and starts with the 21 of the short one');
+select is((public.browse_stories('updated', language => 'la', page_size => 50) ->> 'total')::integer,
+  pg_temp.row_total(), 'with the same total');
+select pg_temp.read_as(pg_temp.id_of('kid_14_ok'));
+select is((pg_temp.long_row())[1:4], '{1,4,5,6}', 'a 14-year-old gets no 16+ or 18+ story in a long row');
+select pg_temp.read_as(pg_temp.id_of('teacher'));
+select is((pg_temp.long_row())[1:4], '{1,2,3,4}', 'a grown-up gets them both');
+select pg_temp.read_as(null, 'SE');
+select is((pg_temp.long_row())[1:3], '{1,5,6}', 'a visitor in Sweden doesn''t get the story hidden there');
+
 /* ---------- 3. The same answer as the long way ---------- */
 
 -- Reads a list from the copy and the long way (with the copy marked as old) and compares them.
@@ -201,6 +224,7 @@ select pg_temp.read_as(pg_temp.id_of('teen_17'));
 insert into public.blocks (user_id, blocked_user_id)
 values (pg_temp.id_of('teen_17')::uuid, '00000000-0000-4000-8000-000000000001');
 select is(pg_temp.row_total(), 0, 'after a block none of that writer''s stories shows or counts');
+select is(pg_temp.long_row(), '{}', 'nor in a long row');
 select pg_temp.read_as('00000000-0000-4000-8000-000000000001');
 select is(pg_temp.row_total(), 98,
   'the writer still finds their own 18+, restricted and private stories, not the removed or deleted one');
@@ -217,10 +241,22 @@ select is(public.browse_stories('updated', language => 'la', highest_rating => '
   pg_temp.story(102)::text, 'and so has a list with a filter');
 select pg_temp.write_copy();
 select is((pg_temp.row_numbers())[1], 102, 'after the job it leads the row');
+-- 20 of the first 60 go before the next run: a long row gives the 40 that are open, from the copy
+-- (a story added after the copy was written isn't in it, which shows that the copy answered).
+savepoint some_go;
+select pg_temp.add_stories(104, 104);
+update public.stories set last_chapter_published_at = now() where id = pg_temp.story(104);
+update public.stories set deleted_at = now()
+where id in (select pg_temp.story(number) from generate_series(9, 28) as number);
+select is(cardinality(pg_temp.long_row()), 40, 'a long row with 20 stories gone gives the 40 that are open');
+select is((pg_temp.long_row())[1], 102, 'still from the copy');
+rollback to savepoint some_go;
 -- Most of the first 60 go before the next run: the row is still full.
 update public.stories set deleted_at = now()
 where id in (select pg_temp.story(number) from generate_series(9, 70) as number);
 select is(cardinality(pg_temp.row_numbers()), 21, 'a row whose first stories have gone is filled the long way');
+select is((pg_temp.long_row())[1:21], pg_temp.row_numbers(), 'and so is a long one');
+select cmp_ok(cardinality(pg_temp.long_row()), '>', 21, 'with more than the short one');
 
 /* ---------- 6. Nobody reads the copy itself ---------- */
 
@@ -233,7 +269,7 @@ select throws_ok('select * from public.story_row_entries', '42501', null,
   'a member can''t read the lines (denied: story_row_entries_select_nobody)');
 select throws_ok('select * from public.story_row_refreshes', '42501', null,
   'nor when they were written (denied: story_row_refreshes_select_nobody)');
-select throws_ok($$ select public.kept_story_row('updated', null, null, null, null, null, null) $$,
+select throws_ok($$ select public.kept_story_row('updated', null, null, null, null, null, null, 21) $$,
   '42501', null, 'or call the function behind the rows');
 select throws_ok('select public.refresh_story_row_entries()', '42501', null, 'or the job');
 -- The policies open the copy to nobody; only the functions behind the rows read it, as its owner.

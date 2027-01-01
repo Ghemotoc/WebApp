@@ -11,6 +11,8 @@
  * content (S1-E5-01) and end with "View more" (S1-E5-09, CLAUDE.md rule 20). The chips are one
  * radio group: "Every genre" or one category (the copy rule allows no "All"); the row keeps its
  * stories while the next ones load, so the chips never move. Titles are interface text.
+ * Trending stands above Completed: inside a BooksOnce (both home pages) Completed leaves out the books
+ * Trending shows (S1-E20-05).
  * Who shows it: WebsiteHomePage, MemberHomePage and the landing pages' story rows (SignatureBlocks). What it calls: DiscoverShelf, ChoiceChips.
  */
 import { useState } from 'react';
@@ -19,7 +21,11 @@ import { useTranslation } from 'react-i18next';
 import { ChoiceChips } from '@/components/ui/ChoiceChips';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 import { DiscoverShelf } from '@/features/discovery/components/DiscoverShelf';
+import { longShelfRows } from '@/lib/storyListQuestion';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
+
+/** Trending's place among the rows that don't repeat a book; Completed comes next. */
+const trendingPlace = 0;
 
 /** The value of the "Every genre" chip. */
 const allGenres = '';
@@ -82,6 +88,7 @@ export function TrendingShelf({
           ? t(genre === allGenres ? 'website.noTrendingYet' : 'website.noTrending')
           : undefined
       }
+      place={trendingPlace}
       toolbarPlacement="below"
       toolbar={
         showChips ? (
@@ -110,6 +117,9 @@ export function CompletedShelf({ title }: { title?: string }) {
       anchorId="completed"
       title={title ?? t('website.completed')}
       request={shelfRequest('completed')}
+      // More than it shows, because the books of the row above are left out.
+      rowSize={longShelfRows}
+      place={trendingPlace + 1}
       // A new mix on every page load (Robert's decision card, 12 Dec 2026); Trending stays ranked.
       isShuffled
       // At most one Bible and one anthem, so neither fills the row (S1-E11-85).

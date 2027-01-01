@@ -26,6 +26,7 @@ import { brand } from '@/config/brand';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { BecauseYouReadShelf } from '@/features/suggestions/components/BecauseYouReadShelf';
 import { LazyHomeTips } from '@/features/tips/components/LazyHomeTips';
+import { BooksOnce } from '@/features/discovery/components/BooksOnce';
 import { HomeShelves } from '@/features/website/components/HomeShelves';
 
 import { useHubTranslation } from '../registerHubTranslations';
@@ -65,7 +66,9 @@ function MainColumn({ now }: { now: Date }) {
       {/* Board A01: the page's one wide banner, after the second row (slot home_wide; staff turn
           it off or book it in Sponsors › Placements). */}
       <PageAdSlot pageKey="home" position={1} className="w-full" />
-      <HomeShelves withGenreChips />
+      <BooksOnce>
+        <HomeShelves withGenreChips />
+      </BooksOnce>
     </div>
   );
 }

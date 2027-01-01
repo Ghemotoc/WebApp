@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { headerLinkClassName } from '@/components/ui/pageHeaderStyles';
 import { brand } from '@/config/brand';
 
+import { useRowSizeOnRead } from '../hooks/useRowSizeOnRead';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { plainList } from '../lib/listAddresses';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -28,7 +29,7 @@ import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
  */
 function useIntroLine(): string {
   const { t, i18n } = useDiscoveryTranslation();
-  const { shelf } = useStoryShelf(plainList('classics'));
+  const { shelf } = useStoryShelf(plainList('classics'), useRowSizeOnRead('classics'));
   const classicsTotal = shelf?.total ?? 0;
   // Step 1: no classics yet (or still loading): the line without them.
   if (classicsTotal === 0) {

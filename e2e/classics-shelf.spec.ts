@@ -23,6 +23,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { addEnoughStories, removeEnoughStories } from './support/enoughStories';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 import { createTestAccount } from './support/testAccounts';
 
@@ -32,6 +33,7 @@ const typoCode = 'clshf001';
 
 /** Removes the spec's classics, the imported drafts and both authors. */
 function cleanUp() {
+  removeEnoughStories();
   runSql(`delete from public.classic_works where story_id in (select id from public.stories
       where classic_author_id in (select id from public.classic_authors where name in ('${authorName}', '${importedAuthor}')));
     delete from public.chapter_revisions where chapter_id in (select id from public.chapters where code like 'clshf%');
@@ -49,6 +51,8 @@ function cleanUp() {
  */
 function seedClassics() {
   cleanUp();
+  // A book shows once on Read (S1-E20-05): these fill Popular, so the classics stand in their own row.
+  addEnoughStories({ count: 20 });
   const houseAccount = runSql(`select count(*) from public.profiles
     where handle = (select value #>> '{}' from public.settings where key = 'classics_account_handle');`);
   if (houseAccount.trim() === '0') {

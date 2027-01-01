@@ -295,7 +295,8 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
 
   // S1-E18-38: on the live site "23449 ansehen" lay over the end of "Gemeinfreie" at 320 px.
   test('View never lies over a long heading on a narrow phone', async ({ browser }) => {
-    addEnoughStories({ count: 21 });
+    // Popular takes the first 20 (S1-E20-05: a book shows once), the others are for Stories.
+    addEnoughStories({ count: 30 });
     const context = await browser.newContext({ viewport: { width: 320, height: 800 } });
     await context.addInitScript((key) => localStorage.setItem(key, 'de'), LANGUAGE_STORAGE_KEY);
     const page = await context.newPage();

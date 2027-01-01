@@ -44,7 +44,8 @@ function cleanUp() {
 function seedStories() {
   cleanUp();
   // A row shows from five stories on (S1-E5-24): new and finished ones, for every row checked here.
-  addEnoughStories({ isNew: true, isCompleted: true });
+  // A book shows once (S1-E20-05), so there are enough for three rows of 20.
+  addEnoughStories({ count: 60, isNew: true, isCompleted: true });
   runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
       completion_status, rating, first_published_at, last_chapter_published_at)
     values
@@ -114,12 +115,17 @@ test.describe('popularity ranking (S1-E5-03)', () => {
   test('Discover follows the shelf setting, and a new order needs no release', async ({
     browser,
   }) => {
+    // Three rows, because one short test list can't fill more without showing a book twice.
+    runSql(`update public.settings set value = '["popular", "rising", "updated"]'::jsonb
+      where key = 'discover_shelves';`);
     const page = await openAsVisitor(browser, '/discover');
     const headings = await shelfHeadings(page);
     const popular = headings.indexOf('Popular');
     expect(popular).toBeGreaterThanOrEqual(0);
     expect(headings.indexOf('New and rising')).toBeGreaterThan(popular);
-    expect(headings.indexOf('Recently updated')).toBeGreaterThan(headings.indexOf('Completed'));
+    expect(headings.indexOf('Recently updated')).toBeGreaterThan(
+      headings.indexOf('New and rising'),
+    );
 
     runSql(`update public.settings set value = '["updated", "popular"]'::jsonb
       where key = 'discover_shelves';`);
