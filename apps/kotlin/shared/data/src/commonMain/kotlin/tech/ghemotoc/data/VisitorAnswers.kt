@@ -3,7 +3,7 @@
  * (APPS-LIB-1, for the reader; the website's visitorAdult.ts, visitorMature.ts and
  * visitorHistorical.ts).
  * Who calls it: the reader's questions, through GhemotocBackend.visitor.
- * What it calls next: SupabaseDatabaseCalls sends the answers with each database call, where
+ * What it calls next: RequestHeaders sends the answers with each database call, where
  * visitor_said_adult(), visitor_said_mature() and visitor_said_historical() read them. The
  * database ignores them for a signed-in member: their own age decides.
  *

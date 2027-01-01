@@ -9,42 +9,33 @@
 package tech.ghemotoc.data
 
 import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.annotations.SupabaseExperimental
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
-import io.github.jan.supabase.postgrest.query.request.RpcRequestBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 
-/** [DatabaseCalls] through the Supabase client. @param visitor the answers sent with each call. */
+/** [DatabaseCalls] through the Supabase client. @param headers asks for a fresh country. */
 internal class SupabaseDatabaseCalls(
     private val client: SupabaseClient,
-    private val visitor: VisitorAnswers,
+    private val headers: RequestHeaders,
 ) : DatabaseCalls {
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> =
         runCatchingData {
             // Step 1: call the function; PostgREST runs it as the member, under RLS.
             val answer = if (args == null) {
-                client.postgrest.rpc(name) { addAnswers() }
+                client.postgrest.rpc(name)
             } else {
-                client.postgrest.rpc(name, args) { addAnswers() }
+                client.postgrest.rpc(name, args)
             }
             // Step 2: read the answer with the generated serializer.
             readAnswer(result, answer.data)
         }
 
-    /**
-     * Sends what a visitor answered on an age question, read afresh for each call. supabase-kt marks
-     * a request's own headers as experimental, so an upgrade of it must look at this function.
-     */
-    @OptIn(SupabaseExperimental::class)
-    private fun RpcRequestBuilder.addAnswers() {
-        visitor.headers().forEach { (name, answer) -> headers[name] = answer }
-    }
+    override suspend fun freshCountry(): Boolean = headers.freshCountry()
 }
 
 /**

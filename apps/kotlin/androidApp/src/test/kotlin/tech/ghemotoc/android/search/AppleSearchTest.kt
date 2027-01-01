@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
+import java.time.Duration
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -52,7 +53,8 @@ class AppleSearchTest {
                 }
             }
         }
-        shadowOf(Looper.getMainLooper()).idle()
+        // The new page is measured in the next frames, so a few of them pass.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
         return height
     }
 

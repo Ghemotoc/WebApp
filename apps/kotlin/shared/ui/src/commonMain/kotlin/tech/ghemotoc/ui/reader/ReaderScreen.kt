@@ -51,6 +51,8 @@ import tech.ghemotoc.ui.resources.reading__likes__readOnly
 import tech.ghemotoc.ui.resources.reading__reader__chapterBar
 import tech.ghemotoc.ui.resources.reading__reader__unavailableBody
 import tech.ghemotoc.ui.resources.reading__reader__unavailableTitle
+import tech.ghemotoc.ui.resources.reading__unavailableHere__body
+import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
@@ -133,6 +135,10 @@ private fun ReaderBody(
         is ScreenState.Ready -> when (val content = state.value) {
             is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, look.pageColour) {
                 content.answer.original.let { onOpen(it.slug, it.code) }
+            }
+            ReaderContent.NotInThisCountry -> Column {
+                ScreenTopBar(background = look.pageColour)
+                StoryMessage(Res.string.reading__unavailableHere__title, Res.string.reading__unavailableHere__body)
             }
             is ReaderContent.Chapter -> OpenChapter(content, model, address, look, onOpen)
         }
