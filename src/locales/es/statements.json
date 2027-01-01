@@ -103,6 +103,7 @@
       "acted": "Tomamos medidas al respecto.",
       "no_action": "Revisado: no incumple ninguna norma ni ley, así que se queda."
     },
+    "appeal": "¿No estás de acuerdo? <contact>Escribe al equipo de moderación</contact> en un plazo de seis meses e indica {{reference}}.",
     "unknownItem": "Algo que denunciaste",
     "reasons": {
       "illegal_content": "Contenido ilegal",

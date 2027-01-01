@@ -99,6 +99,8 @@
     <string name="statements__reports__explain__removed">Det bröt mot våra regler eller mot lagen, så vi tog bort det.</string>
     <string name="statements__reports__explain__acted">Vi har åtgärdat det.</string>
     <string name="statements__reports__explain__no_action">Kontrollerat: det bryter inte mot några regler eller någon lag, så det ligger kvar.</string>
+    <!-- %1 = reference -->
+    <string name="statements__reports__appeal">Håller du inte med? &lt;contact&gt;Skriv till moderatorerna&lt;/contact&gt; inom sex månader och ange %1$s.</string>
     <string name="statements__reports__unknownItem">Något du har anmält</string>
     <string name="statements__reports__reasons__illegal_content">Olagligt innehåll</string>
     <string name="statements__reports__reasons__harassment">Trakasserier</string>

@@ -99,6 +99,8 @@
     <string name="statements__reports__explain__removed">Det brød vores regler eller loven, så vi har fjernet det.</string>
     <string name="statements__reports__explain__acted">Vi har grebet ind over for det.</string>
     <string name="statements__reports__explain__no_action">Undersøgt: Det bryder hverken regler eller lov, så det bliver stående.</string>
+    <!-- %1 = reference -->
+    <string name="statements__reports__appeal">Er du uenig? &lt;contact&gt;Skriv til moderatorerne&lt;/contact&gt; inden for seks måneder, og angiv %1$s.</string>
     <string name="statements__reports__unknownItem">Noget, du har rapporteret</string>
     <string name="statements__reports__reasons__illegal_content">Ulovligt indhold</string>
     <string name="statements__reports__reasons__harassment">Chikane</string>

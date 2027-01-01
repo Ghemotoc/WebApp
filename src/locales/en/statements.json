@@ -103,6 +103,7 @@
       "acted": "We took action on it.",
       "no_action": "Checked: it breaks no rules or law, so it stays up."
     },
+    "appeal": "Disagree? <contact>Write to the moderators</contact> within six months and name {{reference}}.",
     "unknownItem": "Something you reported",
     "reasons": {
       "illegal_content": "Illegal content",

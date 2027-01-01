@@ -99,6 +99,8 @@
     <string name="statements__reports__explain__removed">Violava as nossas regras ou a lei, por isso removemos.</string>
     <string name="statements__reports__explain__acted">Tomamos uma medida.</string>
     <string name="statements__reports__explain__no_action">Verificado: não viola nenhuma regra nem lei, por isso continua no ar.</string>
+    <!-- %1 = reference -->
+    <string name="statements__reports__appeal">Não concorda? &lt;contact&gt;Escreva à equipe de moderação&lt;/contact&gt; em até seis meses e informe %1$s.</string>
     <string name="statements__reports__unknownItem">Algo que você denunciou</string>
     <string name="statements__reports__reasons__illegal_content">Conteúdo ilegal</string>
     <string name="statements__reports__reasons__harassment">Assédio</string>

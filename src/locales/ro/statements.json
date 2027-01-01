@@ -103,6 +103,7 @@
       "acted": "Am luat măsuri.",
       "no_action": "Verificat: nu încalcă regulile sau legea, deci rămâne."
     },
+    "appeal": "Nu ești de acord? <contact>Scrie moderatorilor</contact> în cel mult șase luni și menționează {{reference}}.",
     "unknownItem": "Ceva ce ai raportat",
     "reasons": {
       "illegal_content": "Conținut ilegal",

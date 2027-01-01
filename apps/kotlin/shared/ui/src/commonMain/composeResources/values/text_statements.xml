@@ -99,6 +99,8 @@
     <string name="statements__reports__explain__removed">It broke our rules or the law, so we removed it.</string>
     <string name="statements__reports__explain__acted">We took action on it.</string>
     <string name="statements__reports__explain__no_action">Checked: it breaks no rules or law, so it stays up.</string>
+    <!-- %1 = reference -->
+    <string name="statements__reports__appeal">Disagree? &lt;contact&gt;Write to the moderators&lt;/contact&gt; within six months and name %1$s.</string>
     <string name="statements__reports__unknownItem">Something you reported</string>
     <string name="statements__reports__reasons__illegal_content">Illegal content</string>
     <string name="statements__reports__reasons__harassment">Harassment</string>
