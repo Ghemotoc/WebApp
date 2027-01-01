@@ -46,6 +46,35 @@ BOOKS = [
 ]
 
 
+# Small tables set out with spaces: one line for each row, the row's name first, then "column: value" pairs split by
+# a middle dot (the coordinator, 1 Jan 2027). Every number is checked against the source, in order.
+TABLES = {6435: ("Old Plan           New Plan Task Work  \n",
+                 "The number of yard laborers was reduced from between · Old Plan: 400 & 600 · New Plan Task Work: down to about 140  \n"
+                 "Average number of tons per man per day · Old Plan: 16 · New Plan Task Work: 59  \n"
+                 "Average earnings per man per day · Old Plan: $1.15 · New Plan Task Work: $1.88  \n"
+                 "Average cost of handling a ton of 2240 lbs · Old Plan: $0.072 · New Plan Task Work: $0.033")}
+
+
+def table_lines(number, chapters):
+    if number not in TABLES: return chapters
+    start, new = TABLES[number]
+    out, done = [], 0
+    for c in chapters:
+        paras = c["body"].split("\n\n")
+        for k, q in enumerate(paras):
+            if q.startswith(start):
+                num = lambda t: re.findall(r"\d[\d.,]*", t)
+                assert num(q) == num(new), (num(q), num(new))
+                from collections import Counter
+                head = Counter(tok(q.split("\n")[0]))  # the column names, once in the source, once a row now
+                rows = len(new.split("\n"))
+                assert Counter(tok(new)) == Counter(tok(q)) + Counter({w: n * (rows - 1) for w, n in head.items()}), "table words"
+                paras[k] = new; done += 1
+        out.append(dict(c, body="\n\n".join(paras)))
+    assert done == 1, done
+    return out
+
+
 def body_of(lines):
     paras, cur = [], []
     for l in lines + [""]:
@@ -96,9 +125,12 @@ def main():
             if len(pieces) > 1:
                 for q, c in enumerate(pieces, 1): c["title"] = f"{title} ({part_word} {q})"
             chapters += pieces
+        chapters = table_lines(b["number"], chapters)
         for c in chapters: assert c["title"] == c["title"].strip() and len(c["title"]) <= 200 and c["body"].strip() and len(c["body"]) <= 100000
         src = [w for l in lines[idx[0]:] if l.strip() not in ("/*", "*/") for w in tok(l)]
         got = [w for c in chapters for w in tok(c["body"])]
+        if b["number"] in TABLES:  # the table's column names now stand in each row: count the source's words once
+            got = [w for l in kept if l.strip() not in ("/*", "*/") for w in tok(l)]
         hw = [w for l in heads for w in tok(l)]
         assert [w for l in kept if l.strip() not in ("/*", "*/") for w in tok(l)] == got and len(src) == len(got) + len(hw), b["id"]
         row = {k: b[k] for k in ("id", "title", "author", "author_died", "language", "kind", "first_published", "category", "rating", "blurb")}
