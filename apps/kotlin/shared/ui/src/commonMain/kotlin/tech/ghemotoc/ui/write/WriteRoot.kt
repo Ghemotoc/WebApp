@@ -39,6 +39,7 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.PullToRefresh
+import tech.ghemotoc.ui.components.RowsUnderMessage
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
@@ -63,6 +64,7 @@ import tech.ghemotoc.ui.resources.common__nav__write
 import tech.ghemotoc.ui.resources.hub__promptsPage__pageTitle
 import tech.ghemotoc.ui.resources.storyStats__title
 import tech.ghemotoc.ui.resources.yourWriting__newStory
+import tech.ghemotoc.ui.signin.JoinFree
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -101,11 +103,18 @@ private fun WriteTitle(newStory: NewStoryStarter?) {
     PageTitle(stringResource(Res.string.common__nav__write), buttons = plus.takeIf { newStory != null })
 }
 
-/** What the tab is for, and the ways in. */
+/** What the tab is for, the way in, and what is open to everybody. */
 @Composable
 private fun VisitorMessage() {
-    StartPage(foot = { Column { PromptsAndGuides() } }) {
-        StartMessage(stringResource(Res.string.appWrite__start__title), stringResource(Res.string.appWrite__start__body)) { JoinOrLogIn() }
+    StartPage {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            StartMessage(
+                stringResource(Res.string.appWrite__start__title),
+                stringResource(Res.string.appWrite__start__body),
+                tile = GhemotocIcons.Write,
+            ) { JoinFree() }
+            RowsUnderMessage { PromptsAndGuides() }
+        }
     }
 }
 
@@ -166,8 +175,14 @@ private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>
 @Composable
 private fun ReadyPage(content: WriteContent, newStory: NewStoryStarter, onSolved: () -> Unit) {
     when {
-        content.stories.isEmpty() -> StartPage(foot = { Column { RecentlyDeletedRow(content.deleted); PromptsAndGuides() } }) {
-            if (content.off != null) WritingOffMessage(content.off, onSolved = onSolved) else NoStoriesYet(newStory)
+        content.stories.isEmpty() -> StartPage {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (content.off != null) WritingOffMessage(content.off, tile = GhemotocIcons.Write, onSolved = onSolved) else NoStoriesYet(newStory)
+                RowsUnderMessage {
+                    RecentlyDeletedRow(content.deleted)
+                    PromptsAndGuides()
+                }
+            }
         }
         else -> StoriesPage(content, onSolved)
     }
@@ -176,7 +191,11 @@ private fun ReadyPage(content: WriteContent, newStory: NewStoryStarter, onSolved
 /** Nothing written so far, and the button that starts a story. */
 @Composable
 private fun NoStoriesYet(newStory: NewStoryStarter) {
-    StartMessage(stringResource(Res.string.appWrite__empty__title), stringResource(Res.string.appWrite__empty__body)) {
+    StartMessage(
+        stringResource(Res.string.appWrite__empty__title),
+        stringResource(Res.string.appWrite__empty__body),
+        tile = GhemotocIcons.Write,
+    ) {
         ButtonGroup {
             MainButton(stringResource(Res.string.yourWriting__newStory), newStory.open)
         }
@@ -199,7 +218,7 @@ private fun LazyListScope.topOfPage(content: WriteContent, onSolved: () -> Unit)
     val draft = content.lastDraft
     if (content.off != null) {
         item(key = "off") {
-            PageSection(top = GhemotocSpace.huge) { WritingOffMessage(content.off, Modifier.padding(bottom = GhemotocSpace.small), onSolved) }
+            PageSection(top = GhemotocSpace.huge) { WritingOffMessage(content.off, Modifier.padding(bottom = GhemotocSpace.small), onSolved = onSolved) }
         }
     } else if (draft != null) {
         item(key = "draft") { PageSection { LastDraftCard(draft.first, draft.second) } }

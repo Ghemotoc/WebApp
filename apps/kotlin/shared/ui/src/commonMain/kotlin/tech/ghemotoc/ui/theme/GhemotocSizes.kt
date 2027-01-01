@@ -287,6 +287,18 @@ object GhemotocSize {
     val buttonSmall: Dp
         @Composable get() = 36.dp
 
+    /** The width of a button under the words of an empty page, 300 at the largest text. */
+    val buttonInMessage: Dp
+        @Composable get() = 240.dp
+
+    /** The tile with the place's own icon on an empty page. */
+    val messageTile: Dp
+        @Composable get() = 56.dp
+
+    /** The widest the box of rows under an empty page's buttons grows. */
+    val messageRows: Dp
+        @Composable get() = 360.dp
+
     /** The width of a button in a group, less on a narrower page. */
     val buttonWidest: Dp
         @Composable get() = 300.dp

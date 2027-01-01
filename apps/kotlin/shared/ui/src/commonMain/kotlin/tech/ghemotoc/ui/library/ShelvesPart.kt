@@ -50,18 +50,15 @@ import tech.ghemotoc.ui.resources.library__start__heading
 import tech.ghemotoc.ui.resources.library__start__makeBookshelf
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The shelves, or how to begin. */
+/** The shelves. */
 internal fun LazyListScope.shelvesPart(shelves: List<ShelfAnswer>, actions: LibraryActions) {
-    if (shelves.isEmpty()) {
-        item(key = "no-shelves") { PageSection(top = GhemotocSpace.section) { NoShelves(actions.makeShelf) } }
-        return
-    }
     item(key = "shelf-count") {
         PageSection(top = GhemotocSpace.small) { MetaText(shelvesLine(shelves)) }
     }
@@ -79,11 +76,11 @@ private fun shelvesLine(shelves: List<ShelfAnswer>): String = metaLine(
 
 /** No shelf yet: what one is for, and the button that makes it. */
 @Composable
-private fun NoShelves(onMake: () -> Unit) {
+internal fun NoShelves(onMake: () -> Unit) {
     StartMessage(
         stringResource(Res.string.library__start__heading),
         stringResource(Res.string.library__start__body),
-        Modifier.padding(top = GhemotocSpace.section),
+        tile = GhemotocIcons.Library,
     ) {
         ButtonGroup { MainButton(stringResource(Res.string.library__start__makeBookshelf), onMake) }
     }

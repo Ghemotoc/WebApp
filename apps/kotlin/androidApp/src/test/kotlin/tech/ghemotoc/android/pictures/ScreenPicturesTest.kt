@@ -61,6 +61,7 @@ class ScreenPicturesTest {
         walkThroughOwnStories()
         walkWithTheContinueBar()
         walkThroughTheTabs()
+        walkThroughTheEmptyPages()
         walkWithTheKeyboard()
         openTheSampleOfAnExercise()
         walkThroughLanguages()

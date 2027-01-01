@@ -89,10 +89,11 @@ fun LibraryScreen(modifier: Modifier = Modifier) {
         tryAgain = model.loader::tryAgain,
     )
     val title = stringResource(Res.string.library__title)
-    val isMember = (state as? ScreenState.Ready)?.value is LibraryContent.Member
+    // Without a shelf the button stands in the middle of the page instead.
+    val hasShelves = ((state as? ScreenState.Ready)?.value as? LibraryContent.Member)?.shelves?.isNotEmpty() == true
     ListPage(
         modifier,
-        bar = { PageTitle(title, action = if (isMember) ({ NewShelfButton(actions.makeShelf) }) else null) },
+        bar = { PageTitle(title, action = if (hasShelves) ({ NewShelfButton(actions.makeShelf) }) else null) },
         pull = PullToRefresh(isRefreshing, model.loader::refresh),
     ) {
         ListPageState(state, title, actions.tryAgain, { LibrarySkeleton() }, { LibrarySignedOut() }) { content ->
@@ -121,11 +122,19 @@ private fun MemberLibrary(
     part: LibraryPart,
     onPick: (LibraryPart) -> Unit,
     actions: LibraryActions,
-) = PageList {
-    item(key = "parts") { PageSection {
-            TabsRow(LibraryPart.entries.map { stringResource(it.title) }, part.ordinal, onPick = { onPick(LibraryPart.entries[it]) })
-        } }
-    memberPart(part, member, actions)
+) {
+    val tabs = @Composable {
+        PageSection { TabsRow(LibraryPart.entries.map { stringResource(it.title) }, part.ordinal, onPick = { onPick(LibraryPart.entries[it]) }) }
+    }
+    if (part == LibraryPart.Shelves && member.shelves.isEmpty()) {
+        // No shelf yet: how to begin, in the middle of the room under the tabs.
+        StartPage(above = tabs) { NoShelves(actions.makeShelf) }
+    } else {
+        PageList {
+            item(key = "parts") { tabs() }
+            memberPart(part, member, actions)
+        }
+    }
 }
 
 /** The part the member picked. */

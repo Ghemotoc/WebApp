@@ -165,6 +165,14 @@ private fun ForumList(page: ForumPage, list: ThreadListLoader, onNewThread: () -
         tryAgain = list.threads::tryAgain,
         more = list.threads::loadMore,
     )
+    val hasNone = (state as? ScreenState.Ready)?.value?.items?.isEmpty() == true
+    if (hasNone && page.inside.isEmpty() && !page.forum.isCategory) {
+        // An empty forum: what it is for, and its first thread in the middle of the room under it (board F03d).
+        val about = @Composable {
+            if (page.forum.description.isNotBlank()) PageSection(top = GhemotocSpace.tiny) { CenteredHint(page.forum.description) }
+        }
+        return StartPage(above = about) { NoThreads(onNewThread, Modifier) }
+    }
     PageList {
         if (page.forum.description.isNotBlank()) item(key = "about") {
             PageSection(top = GhemotocSpace.tiny) { CenteredHint(page.forum.description) }
