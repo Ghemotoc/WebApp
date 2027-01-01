@@ -8,8 +8,8 @@
  *   chevron, in every language (Robert, 4 Dec 2026, 19:41 UTC); the menu opens upwards;
  * - the visitor's top bar: a quiet button with the language on screen in its own name
  *   ("English"), shortened to its code ("EN") under 1,320 px, its full name kept for screen
- *   readers (board Q03, the Romanian break test; 1,200 px until S1-E18-59, where the German bar
- *   broke into two lines).
+ *   readers, with the code (board Q03, the Romanian break test; 1,200 px until S1-E18-59, where
+ *   the German bar broke into two lines).
  * The menu lists every interface language staff have opened, each in its own name with a lang
  * attribute (WCAG 3.1.2), the current one ticked (useLanguageOptions, MARKETS-2a).
  * Who uses it: Footer and TopBar's visitor end. What it calls: MenuButton, useInterfaceLanguage
@@ -50,6 +50,7 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
     onSelect: () => void changeLanguage(option.value),
   }));
   const currentName = t(`language.${language}`);
+  const languageCode = language.toUpperCase();
 
   // Where the choice was saved, said once a choice is made (S1-E1-04).
   const saveMessage = (
@@ -78,11 +79,13 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
       </span>
     );
   }
-  // Step 3: the top bar's button shows the language; its name says what it is for.
+  // Step 3: the top bar's button shows the language; its name says what it is for. The name holds
+  // the code too, because somebody who talks to the browser says what the button shows (WCAG 2.5.3).
+  // A comma and no brackets, because the accessibility check skips words in brackets.
   return (
     <span className="inline-flex flex-col items-end gap-1">
       <MenuButton
-        label={t('language.barLabel', { language: currentName })}
+        label={t('language.barLabel', { language: `${currentName}, ${languageCode}` })}
         isLabelTheButtonName
         items={items}
         align="end"
@@ -92,7 +95,7 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
         )}
       >
         <span className="max-[1320px]:hidden">{currentName}</span>
-        <span className="min-[1320px]:hidden">{language.toUpperCase()}</span>
+        <span className="min-[1320px]:hidden">{languageCode}</span>
       </MenuButton>
       {saveMessage}
     </span>
