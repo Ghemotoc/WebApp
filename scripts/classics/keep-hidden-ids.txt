@@ -20,7 +20,6 @@ en-dec-the-book-of-the-thousand-nights-and-a-night-2 https://www.gutenberg.org/e
 en-dec-the-book-of-the-thousand-nights-and-a-night-3 https://www.gutenberg.org/ebooks/3437 wh9ft9
 en-dec-the-book-of-the-thousand-nights-and-a-night-4 https://www.gutenberg.org/ebooks/3438 g1x2zc
 en-dec-the-book-of-the-thousand-nights-and-a-night-5 https://www.gutenberg.org/ebooks/3439 2d3zds
-en-dec-the-book-of-the-thousand-nights-and-a-night-10 https://www.gutenberg.org/ebooks/3444 425d0u
 fr-dangerous-liaisons https://fr.wikisource.org/w/index.php?oldid=13888940 zlmujb
 fr-the-diary-of-a-chambermaid https://fr.wikisource.org/w/index.php?oldid=13645239 qiv163
 de-dream-story https://de.wikisource.org/w/index.php?oldid=4424317 zqi2kw
