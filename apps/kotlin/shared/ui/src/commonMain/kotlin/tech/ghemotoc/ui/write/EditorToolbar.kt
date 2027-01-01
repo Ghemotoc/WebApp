@@ -100,10 +100,10 @@ internal fun EditorFoot(place: ChapterPlace, tools: EditorTools, parts: EditorPa
     val page = parts.active.takeIf { tools.isWriting || isWide }
     val colors = GhemotocTokens.colors
     // The line keeps the foot apart from the words that scroll under it.
-    if (parts.hasLineOverFoot || page != null && isWide) HorizontalDivider(color = colors.border)
+    if (parts.hasLineOverFoot || page != null) HorizontalDivider(color = colors.border)
     Column(
         Modifier.fillMaxWidth()
-            .background(if (page != null && !isWide) colors.navGlass else colors.editorPaper)
+            .background(if (page != null && !isWide) colors.paper else colors.editorPaper)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
     ) {
         if (page == null) {

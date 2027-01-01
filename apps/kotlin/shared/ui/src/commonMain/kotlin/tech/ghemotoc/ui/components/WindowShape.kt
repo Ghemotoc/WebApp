@@ -11,12 +11,10 @@ package tech.ghemotoc.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.DpSize
 import tech.ghemotoc.ui.theme.GhemotocFixed
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** From here a side menu leaves enough width for the page (Material's medium window). */
 private val SideMenuWidth = GhemotocFixed.sideMenuFromWidth
@@ -43,11 +41,3 @@ fun windowSize(): DpSize {
     val pixels = LocalWindowInfo.current.containerSize
     return with(LocalDensity.current) { DpSize(pixels.width.toDp(), pixels.height.toDp()) }
 }
-
-/**
- * The color behind a title or a top bar: the lilac of the status bar on a phone. Beside a menu it is
- * the page's own white, because there the lilac belongs to the menu.
- */
-@Composable
-internal fun plainBarColour(): Color =
-    if (hasSideMenu(windowSize())) GhemotocTokens.colors.paper else GhemotocTokens.colors.navGlass

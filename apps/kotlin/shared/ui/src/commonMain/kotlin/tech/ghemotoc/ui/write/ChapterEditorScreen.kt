@@ -54,6 +54,7 @@ import tech.ghemotoc.data.PublishStep
 import tech.ghemotoc.data.PublishingPage
 import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.isFieldLayout
+import tech.ghemotoc.ui.components.BarMainButton
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
@@ -264,7 +265,7 @@ private val ChapterPlace.isCenteredPoem: Boolean
 /** Publish, Schedule or Update; the title beside it is cut first. */
 @Composable
 private fun PublishButton(stage: ChapterStage?, onOpen: () -> Unit) =
-    MainButton(stringResource(publishWord(stage)), onOpen, Modifier.padding(start = GhemotocSpace.small), isSmall = true)
+    BarMainButton(stringResource(publishWord(stage)), onOpen)
 
 /** "Scheduled for …" or "Published …"; read out when it changes. */
 @Composable
@@ -356,14 +357,14 @@ internal fun EditorMenu(lines: List<EditorMenuLine>) {
     }
 }
 
-/** Why the text isn't in the account, in a yellow card over the title; read out when it appears. */
+/** Why the text isn't in the account, in a box over the title; read out when it appears. */
 @Composable
 private fun SaveNote(state: SaveState, onCompare: () -> Unit) {
     val words = saveNote(state) ?: return
     val colors = GhemotocTokens.colors
     Column(
         Modifier.fillMaxWidth()
-            .background(colors.cardYellow, RoundedCornerShape(GhemotocRadii.card))
+            .background(colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card))
             .padding(horizontal = GhemotocSpace.cardInside, vertical = GhemotocSpace.medium),
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
         horizontalAlignment = Alignment.CenterHorizontally,

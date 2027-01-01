@@ -1,7 +1,7 @@
 {
   "loading": "Se încarcă {{page}}",
-  "headingPage": "Pagina nu s-a putut încărca",
-  "headingPart": "Partea aceasta nu s-a putut încărca",
+  "headingPage": "Pagina nu s-a putut încărca",
+  "headingPart": "Partea aceasta nu s-a putut încărca",
   "pictureNotLoaded": "Imaginea nu s-a putut încărca",
   "problems": {
     "offline": "Nu există conexiune. Nimic din ce ai scris nu se pierde.",

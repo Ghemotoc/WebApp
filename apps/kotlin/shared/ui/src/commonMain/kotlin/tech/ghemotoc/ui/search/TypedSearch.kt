@@ -17,6 +17,7 @@ import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__nothingFor
 import tech.ghemotoc.ui.resources.appSearch__checkSpelling
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Shorter words find everything and nothing. */
@@ -69,10 +70,11 @@ internal fun TypedSearchBar(search: TypedSearch, words: SearchFieldWords) {
     SearchBar(words, search.typed, search.isTooShort, actions, focusOnOpening(isFirstPage = search.typed.isEmpty()))
 }
 
-/** "Nothing for “tence”", with what to try. */
+/** "Nothing for “tence”", with what to try. @param modifier room above it, where it stands in a list. */
 @Composable
-internal fun NothingFound(term: String) = StartMessage(
+internal fun NothingFound(term: String, modifier: Modifier = Modifier.padding(top = GhemotocSpace.section)) = StartMessage(
     stringResource(Res.string.appForums__nothingFor, term),
     stringResource(Res.string.appSearch__checkSpelling),
-    Modifier.padding(top = GhemotocSpace.section),
+    modifier,
+    tile = GhemotocIcons.Search,
 )

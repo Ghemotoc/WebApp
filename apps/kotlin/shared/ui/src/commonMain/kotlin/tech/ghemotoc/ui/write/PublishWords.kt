@@ -21,6 +21,7 @@ import tech.ghemotoc.data.PublishProblem
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.data.pickedTimeOf
 import tech.ghemotoc.data.weekdayOf
+import tech.ghemotoc.ui.components.keepingTogether
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__day__fri
@@ -72,6 +73,7 @@ internal fun pickedDayText(day: CalendarDay): String {
     val isThisYear = day.year == dayOf(Clock.System.now()).year
     val weekday = weekdayOf(day)?.let { stringResource(weekdayNames[it]) }.orEmpty()
     return stringResource(Res.string.appWrite__publishing__weekday, weekday, day.day.toString(), if (isThisYear) month else "$month ${day.year}")
+        .keepingTogether(day, month)
 }
 
 /** "18:05"; Romanian and English both write a day with 24 hours here. */

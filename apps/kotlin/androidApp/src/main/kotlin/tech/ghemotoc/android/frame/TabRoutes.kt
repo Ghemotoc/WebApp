@@ -43,12 +43,19 @@ fun pageForScreen(screenRoute: String?): MenuPage? =
  * @param screenRoute the route of the screen on top of the back stack.
  * @param routeKey the [AppRoute.key] of a pushed screen, or null for any other screen.
  * @param wholeScreenKey the key of a screen that takes the whole phone for a while (TakesWholeScreen), or null.
+ * @param isTyping true while the keyboard is open: the bar would stand on top of it and take the room of
+ *   the page (S1-E16-56).
  * @return true when the bar shows.
  */
-fun showsBottomBar(screenRoute: String?, routeKey: String? = null, wholeScreenKey: String? = null): Boolean {
+fun showsBottomBar(
+    screenRoute: String?,
+    routeKey: String? = null,
+    wholeScreenKey: String? = null,
+    isTyping: Boolean = false,
+): Boolean {
     val pushedScreen = routeKey?.let(AppRoute::fromKey)
     val takesWholeScreen = pushedScreen != null && (pushedScreen.isFullScreen || routeKey == wholeScreenKey)
-    return pageForScreen(screenRoute) != null && !takesWholeScreen
+    return pageForScreen(screenRoute) != null && !takesWholeScreen && !isTyping
 }
 
 /** The same for the menu beside a tablet's page: only a page to read and the ways in go without it. */
@@ -66,7 +73,8 @@ fun barTabFor(page: MenuPage?): TopLevelDestination? = page?.let { it.tab ?: Top
 /**
  * The page that is marked in a tablet's menu (Sasha, 23 Dec 2026). A chat, a thread or a search opened
  * from another page is marked under Inbox, Together or Search; any other screen under the page it was
- * opened from. Back still leads to where the person came from.
+ * opened from. Settings has its own place at the menu's foot and marks no page. Back still leads to where
+ * the person came from.
  *
  * @param page the page whose history holds the screen.
  * @param route the screen on top of it, or null for the page's first screen.
@@ -77,6 +85,7 @@ fun menuMarkFor(page: MenuPage?, route: AppRoute?): MenuPage? = when (route) {
     AppRoute.Together, AppRoute.Spaces, AppRoute.SpaceSearch, is AppRoute.Forum, is AppRoute.ForumSearch,
     is AppRoute.Thread, is AppRoute.Space, is AppRoute.JoinClass, is AppRoute.ClassStories,
     -> MenuPage.Together
+    AppRoute.Settings, is AppRoute.SettingsPart -> null
     else -> page
 }
 

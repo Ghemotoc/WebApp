@@ -45,6 +45,7 @@ import tech.ghemotoc.ui.resources.certificates__my__revoked
 import tech.ghemotoc.ui.resources.certificates__my__title
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Where anyone checks a certificate's code. */
@@ -62,7 +63,7 @@ fun CertificatesScreen(modifier: Modifier = Modifier) {
         ListPageState(state, title, loader::tryAgain, { RowsSkeleton() }, { JoinOrLogIn() }) { certificates ->
             if (certificates.isEmpty()) {
                 StartPage {
-                    StartMessage(stringResource(Res.string.appClasses__noCertificates), givenBy(), buttons = { CheckButton() })
+                    StartMessage(stringResource(Res.string.appClasses__noCertificates), givenBy(), tile = GhemotocIcons.Profile) { ButtonGroup { CheckButton() } }
                 }
             } else {
                 CertificateList(certificates) { navigator.open(AppRoute.Certificate(it.id)) }

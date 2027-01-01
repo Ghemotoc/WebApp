@@ -7,6 +7,7 @@
  */
 package tech.ghemotoc.ui.home
 
+import kotlin.random.Random
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.builtins.nullable
@@ -19,6 +20,7 @@ import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.stories.EVERY_LANGUAGE
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
@@ -28,8 +30,14 @@ import tech.ghemotoc.ui.stories.StoryShelfContent
  * Reads Home's lists.
  *
  * @param readNotice what the box at the top says; see noticeOnHome().
+ * @param mix decides the order of the Completed shelf. One Home keeps one mix, so the covers don't
+ *   change places when the page is read again; tests pass their own.
  */
-class HomeRepository(private val calls: DatabaseCalls, private val readNotice: suspend () -> HomeNotice? = { null }) {
+class HomeRepository(
+    private val calls: DatabaseCalls,
+    private val mix: Int = Random.nextInt(),
+    private val readNotice: suspend () -> HomeNotice? = { null },
+) {
     /**
      * Home for the signed-in member.
      *
@@ -101,7 +109,17 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotice: s
         val trendingAnswer = trending.await()
         val completedAnswer = completed.await()
         if (trendingAnswer is DataResult.Failure) return@coroutineScope trendingAnswer
-        completedAnswer.map { HomeShelves((trendingAnswer as DataResult.Success).value, it) }
+        completedAnswer.map { HomeShelves((trendingAnswer as DataResult.Success).value, inANewMix(it)) }
+    }
+
+    /**
+     * The Completed shelf in a mix of its own, as on the website's home page (isShuffled in
+     * DiscoverShelf.tsx; Robert's decision card, 12 Dec 2026), so it doesn't repeat Trending cover by
+     * cover (S1-E16-56). A shelf filled up with other languages keeps the reader's own in front.
+     */
+    private fun inANewMix(completed: StoryShelfContent): StoryShelfContent {
+        if (completed.request.language == EVERY_LANGUAGE) return completed
+        return completed.copy(stories = completed.stories.shuffled(Random(mix)))
     }
 
     /** The newest chapters of followed writers, in every language. */

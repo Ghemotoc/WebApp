@@ -26,9 +26,8 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.Notice
-import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -90,8 +89,7 @@ fun WriterScreen(handle: String, modifier: Modifier = Modifier) {
     }
     Box(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         Column(Modifier.fillMaxSize()) {
-            StatusBarStrip()
-            ScreenTopBar(background = GhemotocTokens.colors.cardPink) {
+            BandTopBar(GhemotocTokens.colors.cardPink) {
                 if (content != null) WriterMenuButtons(content, actions)
             }
             WriterBody(state, actions)

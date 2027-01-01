@@ -54,4 +54,21 @@ class ContinueReadingKeeperTest {
         keeper.refreshQuietly()
         assertEquals(STORY, keeper.page?.story?.slug)
     }
+
+    @Test
+    fun `an app opened without internet gets its story once Home has loaded`() {
+        database.problems["my_discover_cards"] = DataProblem.Offline
+        val late = ContinueReadingKeeper(scope, signIn, database)
+        assertNull(late.page)
+        database.problems.clear()
+        late.catchUp()
+        assertEquals(STORY, late.page?.story?.slug)
+    }
+
+    @Test
+    fun `a story that is known already is not asked for again`() {
+        database.asked.clear()
+        keeper.catchUp()
+        assertEquals(emptyList(), database.asked)
+    }
 }

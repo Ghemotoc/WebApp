@@ -4,7 +4,7 @@
     <string name="appSignIn__welcome__readMore">Leggi di più.</string>
     <string name="appSignIn__welcome__writeMore">Scrivi di più.</string>
     <string name="appSignIn__welcome__talk">Parlane.</string>
-    <string name="appSignIn__paused__heading">L’accesso è in pausa</string>
+    <string name="appSignIn__paused__heading">L’accesso è in pausa</string>
     <!-- %1 = count -->
     <plurals name="appSignIn__paused__body">
         <item quantity="one">Troppi tentativi sbagliati di fila. Riprova tra %1$s minuto, o reimposta subito la password.</item>
@@ -20,7 +20,7 @@
     <!-- %1 = email -->
     <string name="appSignIn__finish__signedInAs">Accesso come %1$s.</string>
     <string name="appSignIn__logInAfter">Hai aperto il link? Accedi qui.</string>
-    <string name="appSignIn__joinWithEmail">Iscriviti con l’email</string>
+    <string name="appSignIn__joinWithEmail">Iscriviti con l’email</string>
     <string name="appSignIn__continueWithEmail">Continua con l’email</string>
     <string name="appSignIn__openEmailApp">Apri l’app email</string>
     <string name="appSignIn__changeEmail">Cambia email</string>
@@ -28,7 +28,7 @@
     <string name="appSignIn__linkHour">Il link vale un’ora.</string>
     <string name="appSignIn__available">Disponibile</string>
     <string name="appSignIn__discord">Iscrizione fatta con Discord? Accedi con un codice.</string>
-    <string name="appSignIn__ageCheck__stillHeading">Il controllo è ancora in corso</string>
+    <string name="appSignIn__ageCheck__stillHeading">Il controllo è ancora in corso</string>
     <string name="appSignIn__ageCheck__stillBody">Il risultato può richiedere qualche minuto.</string>
     <string name="appSignIn__ageCheck__checkAgain">Controlla di nuovo</string>
     <string name="appSignIn__ageCheck__manualReply">Una persona risponde entro 5 giorni lavorativi e può chiedere una prova dell’età.</string>

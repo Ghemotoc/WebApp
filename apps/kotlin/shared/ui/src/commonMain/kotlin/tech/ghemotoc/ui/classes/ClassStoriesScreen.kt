@@ -69,6 +69,7 @@ import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 
@@ -120,7 +121,8 @@ private fun StoriesList(page: ClassStoriesPage, onShare: () -> Unit, onMakePubli
             StartMessage(
                 stringResource(Res.string.appClasses__noStories),
                 stringResource(Res.string.appClasses__noStoriesNote),
-                buttons = if (page.canShare) ({ ShareButton(onShare) }) else null,
+                tile = GhemotocIcons.People,
+                buttons = if (page.canShare) ({ ButtonGroup { ShareButton(onShare) } }) else null,
             )
         }
         return

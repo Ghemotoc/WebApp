@@ -12,30 +12,34 @@
  * navigation (Liquid Glass, back swipe) on iPhone (ADR 0017; 1 Dec 2026). So SwiftUI draws the bars and
  * keeps each tab's stack of screens, and every screen in a stack hosts one Compose screen made here.
  * A shared screen opens another through LocalAppNavigator; on iPhone that hands the route's key to
- * Swift, which pushes it onto the tab's NavigationStack. Search sits apart from the four tabs, at the
- * bar's trailing end, as on the native design canvas (Robert, 4 Dec 2026).
+ * Swift, which pushes it onto the tab's NavigationStack. Search sits apart from the four tabs
+ * (Robert, 4 Dec 2026 and 1 Jan 2027).
  */
 package tech.ghemotoc.ui.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.ExperimentalResourceApi
 import platform.UIKit.UIViewController
-import tech.ghemotoc.ui.continuing.ContinueBox
 import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
 import tech.ghemotoc.ui.continuing.FollowReading
 import tech.ghemotoc.ui.continuing.LocalContinueReading
-import tech.ghemotoc.ui.continuing.storyToContinue
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.data.backendForScreens
+import tech.ghemotoc.ui.menu.LocalMenuShelves
 import tech.ghemotoc.ui.platform.returnedFromAddress
+import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -87,7 +91,7 @@ fun hidesTabs(routeKey: String, isPad: Boolean): Boolean {
  * @param openRouteKey pushes the screen for a route key onto this stack (Swift).
  * @param goBack pops the top screen off this stack (Swift).
  */
-private class PhoneNavigator(
+internal class PhoneNavigator(
     private val openRouteKey: (String) -> Unit,
     private val goBack: () -> Unit,
 ) : AppNavigator {
@@ -127,7 +131,18 @@ fun menuOnlyPages(): List<MenuPage> = listOf(MenuPage.Inbox, MenuPage.Together)
  * The story to continue, one for every tab, so the bar and the iPad's menu agree.
  * Made on first use, after connectPhoneBackend() ran at launch, and kept for the app's life.
  */
-private val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeeper(MainScope(), backendForScreens) }
+internal val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeeper(MainScope(), backendForScreens) }
+
+/** The words under an iPhone's tabs, the same for every page. An iPad never draws them from here. */
+private val tabWords = TabWords()
+
+/** Tells Swift now and each time the words under the tabs come or go, for the app's life. */
+fun watchTabWords(onWords: (Boolean) -> Unit) {
+    MainScope().launch { snapshotFlow { tabWords.areShown }.collect { onWords(it) } }
+}
+
+/** Another tab opened: its icons stand alone again. */
+fun hideTabWords() = tabWords.hide()
 
 /**
  * Hosts one shared screen with what every hosted screen needs: the theme and the navigator.
@@ -138,7 +153,7 @@ private val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeep
  * @param screen the screen itself.
  * @return a UIKit view controller for SwiftUI to place.
  */
-private fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, screen: @Composable () -> Unit): UIViewController =
+internal fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, screen: @Composable () -> Unit): UIViewController =
     ComposeUIViewController {
         // Step 1: the new look's colours and type; day or night follows the phone (GhemotocTheme).
         GhemotocTheme {
@@ -154,10 +169,13 @@ private fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, scree
                 LocalSideMenu provides sideMenu,
                 // The bar above an iPhone's tabs (TabRoot).
                 LocalContinueReading provides continueReading,
+                // The iPad's menu has the shelves opened last; an iPhone has no menu (MenuBridge.kt).
+                LocalMenuShelves provides padMenu?.shelves,
             ) {
                 // Step 3: once the reader closes, the story to continue moves on.
                 FollowReading(route, continueReading)
-                screen()
+                // Step 4: a pull past the page's end brings the words under an iPhone's tabs.
+                Box(Modifier.fillMaxSize().showsTabWords(tabWords)) { screen() }
             }
         }
     }
@@ -207,23 +225,6 @@ fun MenuPageViewController(
 ): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) { MenuPageRoot(page, hasMenu = true) }
 
 /**
- * A UIKit view controller for the story to continue, at the foot of the iPad's menu. It is empty and
- * clear while there is none.
- *
- * @param openRouteKey opens the chapter on the open tab.
- */
-@OptIn(ExperimentalComposeUiApi::class)
-fun ContinueBoxViewController(openRouteKey: (String) -> Unit): UIViewController =
-    ComposeUIViewController(configure = { opaque = false }) {
-        GhemotocTheme {
-            CompositionLocalProvider(LocalGhemotocBackend provides backendForScreens, LocalContinueReading provides continueReading) {
-                val reading = storyToContinue(continueReading)
-                if (reading != null) ContinueBox(reading, PhoneNavigator(openRouteKey, goBack = {}))
-            }
-        }
-    }
-
-/**
  * The reader's paper in the parts SwiftUI paints with.
  *
  * @property red from 0 to 1, as [green] and [blue] are.
@@ -238,6 +239,28 @@ class BarPaper private constructor(val red: Double, val green: Double, val blue:
 }
 
 /**
+ * What SwiftUI draws in the bar over a page (S1-E16-56).
+ *
+ * @property title the page's name, or null for none.
+ * @property buttons its buttons, in their order.
+ */
+data class AppleBarShown(val title: AppleBarTitle?, val buttons: List<AppleBarButton>)
+
+/** Hands the page's bar to Swift now and each time it changes. */
+@Composable
+private fun TellsAppleBar(bar: AppleBar, onBar: (AppleBarShown) -> Unit) =
+    LaunchedEffect(bar) { snapshotFlow { AppleBarShown(bar.title, bar.buttons) }.collect { onBar(it) } }
+
+/**
+ * Where the fonts of Apple's bar and menu lie in the app: the letters of the headings, the buttons and
+ * the wordmark (Funnel Display is only for that). Swift makes
+ * them known to iOS once, because Compose keeps its fonts to itself.
+ */
+@OptIn(ExperimentalResourceApi::class)
+fun barFontAddresses(): List<String> =
+    listOf("literata_semibold", "inter_semibold", "inter_regular", "funnel_display_bold").map { Res.getUri("font/$it.ttf") }
+
+/**
  * A UIKit view controller for a screen pushed onto a stack (a story, a chapter, a writer...).
  *
  * @param routeKey the screen's [AppRoute.key], as Swift keeps it in the stack's path.
@@ -246,6 +269,8 @@ class BarPaper private constructor(val red: Double, val green: Double, val blue:
  * @param onWholeScreen hears true while the screen takes the whole phone for a while, such as a new
  *   series, so SwiftUI hides the tab bar; false when that ends.
  * @param onClockStrip hears the reader's own paper, for Apple's bar and behind the clock; null when it ends.
+ * @param appleBar what this page puts into Apple's bar; Swift keeps it and hands it back each press.
+ * @param onBar hears the page's title and buttons now and each time they change.
  * @return the view controller hosting [RouteScreen]; for a key no route understands (which only a
  *   bug can cause, because Swift drops unknown saved keys first) it shows an empty page instead of
  *   stopping the app.
@@ -256,6 +281,8 @@ fun RouteViewController(
     goBack: () -> Unit,
     onWholeScreen: (Boolean) -> Unit,
     onClockStrip: (BarPaper?) -> Unit,
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
 ): UIViewController {
     // Step 1: turn the key back into a route.
     val route = AppRoute.fromKey(routeKey)
@@ -265,7 +292,9 @@ fun RouteViewController(
         CompositionLocalProvider(
             LocalWholeScreen provides { _, takesIt -> onWholeScreen(takesIt) },
             LocalClockStrip provides { strip, takesIt -> onClockStrip(if (takesIt) BarPaper.of(strip) else null) },
+            LocalAppleBar provides appleBar,
         ) {
+            TellsAppleBar(appleBar, onBar)
             if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
         }
     }
