@@ -1,7 +1,6 @@
 /**
- * FooterEmblem: the cat alone, in the footer's white (S1-E20-24; Robert, 1 Jan 2027: "I think here
- * in the footer where we have the Ghemotoc spelled out like that, we should only have the emblem,
- * not the name").
+ * FooterEmblem: the cat alone, in the footer's white. The footer shows the emblem and not the
+ * written name (S1-E20-24; Robert, 1 Jan 2027).
  *
  * The footer's band is dark by day and at night, so it takes the night emblem in both themes. The
  * bundled cat is a CSS mask filled with --on-footer, because BrandMark's --logo is ink by day and
