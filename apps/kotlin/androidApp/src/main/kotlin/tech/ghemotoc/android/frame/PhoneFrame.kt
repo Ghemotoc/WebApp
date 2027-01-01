@@ -19,7 +19,8 @@
  *   - A foldable phone held half open like a book shows a list and its open page side by side (BookPosture.kt).
  *   - The app draws behind the status and navigation bars; the bar and every screen keep their
  *     content inside the safe area (camera cut-out included), never under it (Robert, 16 Dec 2026).
- *   - The status bar and the button bar are the lilac bar color on every screen (SystemBarBackdrop).
+ *   - The status bar and the button bar are the lilac bar color on every screen (SystemBarBackdrop);
+ *     the reader has its own paper there.
  */
 package tech.ghemotoc.android.frame
 
@@ -53,7 +54,9 @@ import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.continuing.LocalContinueReading
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.ClockStrip
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalClockStrip
 import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.navigation.LocalWholeScreen
 import tech.ghemotoc.ui.navigation.MenuPage
@@ -78,6 +81,11 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
     val onWholeScreen = remember<(AppRoute, Boolean) -> Unit> {
         { route, takesIt -> if (takesIt) wholeScreenKey = route.key else if (wholeScreenKey == route.key) wholeScreenKey = null }
     }
+    // The reader's paper behind the system bars. Of two pages that change places, only the one in sight clears its own.
+    var clockStrip by remember { mutableStateOf<ClockStrip?>(null) }
+    val onClockStrip = remember<(ClockStrip, Boolean) -> Unit> {
+        { strip, takesIt -> if (takesIt) clockStrip = strip else if (clockStrip === strip) clockStrip = null }
+    }
     val onPageTapped: (MenuPage) -> Unit = { tapped -> navController.openPage(tapped, openPage) }
 
     // Step 2: the reader takes the whole screen; most other screens have the menu or the tabs.
@@ -91,7 +99,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
     // Step 3: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
     // the system bars themselves in the lilac bar color (APPS-ANDROID-3).
-    SystemBarBackdrop {
+    SystemBarBackdrop(clockStrip) {
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
@@ -107,6 +115,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
                 LocalSideMenu provides menu,
                 LocalContinueReading provides continueReading,
                 LocalWholeScreen provides onWholeScreen,
+                LocalClockStrip provides onClockStrip,
                 LocalFold provides fold,
             ) {
                 PutOpenPageBesideItsList(navController, backStackEntry)

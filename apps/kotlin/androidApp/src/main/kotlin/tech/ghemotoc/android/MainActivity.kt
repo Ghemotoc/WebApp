@@ -7,9 +7,11 @@
 package tech.ghemotoc.android
 
 import android.content.Context
-import android.os.Build
+import android.content.res.Configuration
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
@@ -30,17 +32,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Step 1: draw behind the status and navigation bars; the frame keeps content in the safe area.
-        // The bar icons (clock, battery, the three buttons) turn dark by day and light at night,
-        // following the look in use, as the theme below does.
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = clearBars(), navigationBarStyle = clearBars())
         super.onCreate(savedInstanceState)
-
-        // Step 1b: no grey veil behind the three buttons. Android adds one by default so the
-        // buttons stay readable over any app; the frame paints the bar in the lilac bar colour
-        // instead (SystemBarBackdrop), which the dark buttons read well on (APPS-ANDROID-3).
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.isNavigationBarContrastEnforced = false
-        }
 
         // Step 2: show the frame in the generated theme (APPS-2c: colours from src/styles/tokens.css),
         // by day or at night following the phone's dark theme setting. Every shared screen reaches the
@@ -52,6 +45,23 @@ class MainActivity : ComponentActivity() {
                     PhoneFrame()
                 }
             }
+        }
+    }
+
+    /**
+     * See-through system bars: dark icons (clock, battery, the three buttons) by day and light ones
+     * at night, following the look in use, as the theme does.
+     *
+     * The look is named here on purpose. Android's automatic style lays a white veil behind the three
+     * buttons, and puts it back when something about the phone changes while the app is open. The
+     * lilac bar that the frame paints there (SystemBarBackdrop, APPS-ANDROID-3) then turns white.
+     */
+    private fun clearBars(): SystemBarStyle {
+        val look = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        return if (look == Configuration.UI_MODE_NIGHT_YES) {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(scrim = Color.TRANSPARENT, darkScrim = Color.TRANSPARENT)
         }
     }
 }

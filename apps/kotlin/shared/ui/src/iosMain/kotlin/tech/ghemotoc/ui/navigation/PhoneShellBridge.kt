@@ -224,6 +224,20 @@ fun ContinueBoxViewController(openRouteKey: (String) -> Unit): UIViewController 
     }
 
 /**
+ * The reader's paper in the parts SwiftUI paints with.
+ *
+ * @property red from 0 to 1, as [green] and [blue] are.
+ * @property isDark true when the clock and Back have to be light.
+ */
+class BarPaper private constructor(val red: Double, val green: Double, val blue: Double, val isDark: Boolean) {
+    internal companion object {
+        fun of(strip: ClockStrip): BarPaper = with(strip.colour) {
+            BarPaper(red.toDouble(), green.toDouble(), blue.toDouble(), strip.isDark)
+        }
+    }
+}
+
+/**
  * A UIKit view controller for a screen pushed onto a stack (a story, a chapter, a writer...).
  *
  * @param routeKey the screen's [AppRoute.key], as Swift keeps it in the stack's path.
@@ -231,6 +245,7 @@ fun ContinueBoxViewController(openRouteKey: (String) -> Unit): UIViewController 
  * @param goBack pops the top screen off the same stack.
  * @param onWholeScreen hears true while the screen takes the whole phone for a while, such as a new
  *   series, so SwiftUI hides the tab bar; false when that ends.
+ * @param onClockStrip hears the reader's own paper, for Apple's bar and behind the clock; null when it ends.
  * @return the view controller hosting [RouteScreen]; for a key no route understands (which only a
  *   bug can cause, because Swift drops unknown saved keys first) it shows an empty page instead of
  *   stopping the app.
@@ -240,13 +255,17 @@ fun RouteViewController(
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
     onWholeScreen: (Boolean) -> Unit,
+    onClockStrip: (BarPaper?) -> Unit,
 ): UIViewController {
     // Step 1: turn the key back into a route.
     val route = AppRoute.fromKey(routeKey)
 
     // Step 2: draw it; an unknown key draws nothing rather than crashing.
     return hostedScreen(PhoneNavigator(openRouteKey, goBack), route) {
-        CompositionLocalProvider(LocalWholeScreen provides { _, takesIt -> onWholeScreen(takesIt) }) {
+        CompositionLocalProvider(
+            LocalWholeScreen provides { _, takesIt -> onWholeScreen(takesIt) },
+            LocalClockStrip provides { strip, takesIt -> onClockStrip(if (takesIt) BarPaper.of(strip) else null) },
+        ) {
             if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
         }
     }
