@@ -3,8 +3,8 @@
  * (S1-E5-15, S1-E5-47).
  *
  * The rule: a number that is 0 or 1 has no card, because its label is a plural ("works by members";
- * Anna, 31 Dec 2026), and the cards that stay close up without a hole. With
- * fewer than three cards the section says too little, so there are none at all.
+ * Anna, 31 Dec 2026), and the cards that stay close up without a hole. One or
+ * two cards show too (Robert, 31 Dec 2026): two share the row, one takes all of it.
  * Who calls it: components/about/AboutNumbers.tsx. What it calls: nothing.
  */
 import type { AboutNumbers } from '../api/aboutNumbers';
@@ -34,9 +34,6 @@ export interface AboutCard {
 /** The smallest number with a card: the labels are plurals in every language. */
 const smallestNumber = 2;
 
-/** With fewer cards than this, the section is left out. */
-const fewestCards = 3;
-
 /** The cards with a large number: works by members and classic works. */
 const bigCards: readonly AboutCardName[] = ['memberWorks', 'classicWorks'];
 
@@ -58,7 +55,8 @@ function hasSomethingToShow(numbers: AboutNumbers, name: AboutCardName): boolean
  * Shares the cards out over rows on large screens.
  *
  * @param names - the cards that show, in order
- * @returns the rows: 2 + 2 + 2, 2 + 3, 2 + 2, or 3 (2 + 1 when the wide countries' card is there)
+ * @returns the rows: 2 + 2 + 2, 2 + 3, 2 + 2, 3 (2 + 1 when the wide countries' card is
+ *   there), 2 or 1
  */
 function rowsOf(names: AboutCardName[]): AboutCardName[][] {
   // Step 1: three cards fit in one row, unless one of them is the countries' list.
@@ -109,12 +107,11 @@ function columnsIn(name: AboutCardName, row: AboutCardName[]): number {
  * The cards of the section.
  *
  * @param numbers - the live numbers
- * @returns the cards in order with their widths; none when fewer than three have a number
+ * @returns the cards in order with their widths; none when no number is above 1
  */
 export function aboutNumberCards(numbers: AboutNumbers): AboutCard[] {
   // Step 1: leave out every 0 and 1.
   const names = cardOrder.filter((name) => hasSomethingToShow(numbers, name));
-  if (names.length < fewestCards) return [];
   // Step 2: the two short cards share a row on small screens only when both are there.
   const areShortCardsPaired = shortCards.every((name) => names.includes(name));
   // Step 3: give each card its width.

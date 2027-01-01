@@ -33,7 +33,17 @@ class SitePathTest {
         assertNull(routeForSitePath("/settings#teacher-badge"))
         assertNull(routeForSitePath("/spaces/class-7b/settings"))
         assertNull(routeForSitePath("/spaces/new"))
-        assertNull(routeForSitePath("/my-reports#SR-1"))
+        assertNull(routeForSitePath("/my-reports/old"))
+    }
+
+    @Test
+    fun `reports and one decision open in the app`() {
+        val page = AppRoute.SettingsPart(SettingsPage.ReportsAndDecisions)
+        val decision = AppRoute.Decision("S-000123")
+        assertEquals(page, routeForSitePath("/my-reports"))
+        assertEquals(page, routeForSitePath("/my-reports#R-000009"))
+        assertEquals(decision, routeForSitePath("/my-reports#S-000123"))
+        for (route in listOf(page, decision, AppRoute.SentReport("R-000009"))) assertEquals(route, AppRoute.fromKey(route.key))
     }
 
     @Test

@@ -120,4 +120,37 @@ describe('fetchStoryMoreLinks', () => {
     expect(links[0]?.path).toBe('/ro/discover/poetry/sad');
     expect(links[0]?.name).toContain('Trist');
   });
+
+  it('names plays once and leaves out the page that repeats a shorter one', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init: { body: string }) => {
+        if (url.endsWith('/story_list_links')) {
+          return Response.json([
+            { category_slug: 'plays', genre_slug: null, mood_slug: 'sad' },
+            { category_slug: 'plays', genre_slug: 'plays', mood_slug: null },
+            { category_slug: 'plays', genre_slug: 'plays', mood_slug: 'sad' },
+          ]);
+        }
+        const key = (JSON.parse(init.body) as { list_key: string }).list_key;
+        asked.push(key);
+        const isGenre = key === 'plays/plays';
+        return Response.json({
+          key,
+          category_slug: 'plays',
+          genre_slug: isGenre ? 'plays' : null,
+          genre_name_en: isGenre ? 'Plays' : null,
+          genre_name_ro: isGenre ? 'Teatru' : null,
+          mood_name_en: isGenre ? null : 'Sad',
+          mood_name_ro: isGenre ? null : 'Trist',
+          is_listed: true,
+        });
+      }),
+    );
+    const settings = { supabaseUrl: 'https://db.test', anonKey: 'anon' };
+    const links = await fetchStoryMoreLinks(settings, 'hamlet', 'en');
+    expect(links.map((link) => link.name)).toEqual(['Sad plays and scripts', 'Plays and scripts']);
+    expect(asked).not.toContain('plays/plays/sad');
+  });
 });

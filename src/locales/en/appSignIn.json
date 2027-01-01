@@ -48,5 +48,11 @@
     "october": "October",
     "november": "November",
     "december": "December"
+  },
+  "firstChoices": {
+    "likesIntro": "Pick any. They fill “Picked for you” in Browse. Change them in Settings.",
+    "noticeBody": "Pick a language, and what to read and write. One minute, every step optional.",
+    "settingsIntro": "Picks behind “Picked for you” in Browse. Only you see them.",
+    "goToBrowse": "Go to Browse"
   }
 }

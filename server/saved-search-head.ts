@@ -32,6 +32,7 @@ import { pageTextsIn } from './page-texts.ts';
 interface SavedSearchRow {
   key?: unknown;
   category_slug?: unknown;
+  genre_slug?: unknown;
   genre_group?: unknown;
   genre_name_en?: unknown;
   genre_name_ro?: unknown;
@@ -112,6 +113,7 @@ function labelsOf(row: SavedSearchRow, language: AppPageLanguage): SavedSearchLa
   // Step 2: each name in the page's language.
   return {
     categoryName: categorySlug === null ? null : (categoryNames[categorySlug] ?? categorySlug),
+    genreSlug: textOrNull(row.genre_slug),
     genreName: labelNameIn(language, row.genre_name_en, row.genre_name_ro, row.genre_names),
     moodName: labelNameIn(language, row.mood_name_en, row.mood_name_ro, row.mood_names),
     form,

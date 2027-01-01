@@ -5,7 +5,7 @@
  *
  * Not one of the staff's blocks, because its numbers come from the database and nobody types them.
  * A number that is 0 or 1 has no card, nor have the countries while none has 5 members, and the others
- * close up (S1-E5-47). With fewer than three cards, or when the numbers can't be read, the whole
+ * close up (S1-E5-47), down to a single card. With no card left, or when the numbers can't be read, the whole
  * section is left out: never a 0 and never an error.
  * Who shows it: LandingPageScreen, on /c/about only, as a lazy chunk.
  * What it calls: useAboutNumbers, aboutNumberCards, CountingNumber, AboutCountries, AboutMotionStyles (the classic
@@ -149,7 +149,7 @@ function NumberCards({ cards, numbers, language, words }: NumberCardsProps) {
 export default function AboutNumbers({ language }: { language: LandingLanguage }) {
   const { t } = useLandingPageTranslation();
   const numbers = useAboutNumbers();
-  // Step 1: which cards have something to show; without enough of them there is no section.
+  // Step 1: which cards have something to show; without any there is no section.
   const cards = numbers === null ? [] : aboutNumberCards(numbers);
   if (numbers === null || cards.length === 0) return null;
   // Step 2: the words follow the page's language, as the staff's own words around them do.

@@ -96,7 +96,7 @@ internal fun LegalListScreen(modifier: Modifier) {
 
 /** What the apps call a document, or null for one this version doesn't know. */
 @Composable
-private fun documentName(slug: String): String? = when (slug) {
+internal fun documentName(slug: String): String? = when (slug) {
     TERMS -> stringResource(Res.string.legal__documents__terms__name)
     "privacy" -> stringResource(Res.string.legal__documents__privacy__name)
     "guidelines" -> stringResource(Res.string.legal__documents__guidelines__name)

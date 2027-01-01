@@ -40,7 +40,6 @@ import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__firstNewPost
 import tech.ghemotoc.ui.resources.appForums__reportThread
-import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.forums__post__linkCopied
 import tech.ghemotoc.ui.resources.forums__thread__follow__failed
@@ -50,8 +49,11 @@ import tech.ghemotoc.ui.resources.forums__thread__loadFailed
 import tech.ghemotoc.ui.resources.forums__thread__notFound
 import tech.ghemotoc.ui.resources.forums__thread__reportLabel
 import tech.ghemotoc.ui.resources.forums__votes__failed
+import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.terms.TermsWindow
+import tech.ghemotoc.ui.terms.termsCheck
 
 /** How often the thread is asked for while it is in view. */
 private const val THREAD_REFRESH_MILLIS = 60_000L
@@ -92,24 +94,28 @@ fun ThreadScreen(number: Long, openAt: Int?, modifier: Modifier = Modifier) {
     LaunchedEffect(acting.changed) { if (acting.changed > 0) window = null }
 
     val page = (state as? ScreenState.Ready)?.value
+    // A window over the page says itself why its text wasn't sent.
+    val terms = termsCheck("thread", window == null && acting.problem?.refusal == ForumRefusal.NotActive, acting.isSaving)
+    val shown = if (window != null || terms.hidesRefusal) acting.copy(problem = null) else acting
     Box(modifier) {
         ListPage(
             Modifier.imePadding(),
             bar = { ScreenTopBar(page?.let { barTitle(it.thread) }) { if (page != null) ThreadMenu(page, thread) { window = it } } },
-            foot = page?.takeIf { it.hasFoot }?.let { { ReplyFoot(it, acting, thread) } },
+            foot = page?.takeIf { it.hasFoot }?.let { { ReplyFoot(it, shown, thread) } },
         ) {
             if (state == ScreenState.Problem(DataProblem.NotFound)) {
                 StartPage { StartMessage(stringResource(Res.string.forums__thread__notFound), isWholePage = true) }
             } else {
                 val name = stringResource(Res.string.common__nav__together)
                 ListPageState(state, name, thread.loader::tryAgain, { RowsSkeleton() }) {
-                    ThreadPosts(it, acting, thread) { open -> window = open }
+                    ThreadPosts(it, shown, thread) { open -> window = open }
                 }
             }
         }
         val words = acting.notice?.let { stringResource(noticeWords(it)) }
         Notice(words, thread::noticeShown, Modifier.align(Alignment.BottomCenter), event = acting.notice)
     }
+    TermsWindow(terms)
     ThreadWindows(window, acting, thread, onClose = {
         thread.forgetProblem()
         window = null
