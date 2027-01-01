@@ -135,7 +135,23 @@ def drop_footnote_marks(soup):
         text = sup.get_text().replace("\xa0", " ").strip()
         links_to_note = any((link.get("href") or "").startswith("#") for link in sup.find_all("a"))
         if links_to_note or not text or FOOTNOTE_MARK.match(text):
+            close_space_before(sup)
             sup.decompose()
+
+
+def close_space_before(sup):
+    """A mark that goes takes with it the space the page set before it, when a comma or a full stop follows
+    ("pasadas» [1]." is "pasadas»."; España en 1492, coordinator 1 Jan 2027). Other signs keep their space
+    (French sets one before ; : ! ? and inside « »)."""
+    after = sup.next_sibling
+    while after is not None and not isinstance(after, NavigableString):
+        if getattr(after, "name", None) == "sup" and not after.get_text().strip(): after = after.next_sibling; continue
+        after = None
+    if not (isinstance(after, NavigableString) and re.match(r"[,.](?!\.)", str(after))):
+        return
+    before = sup.previous_sibling
+    if isinstance(before, NavigableString) and str(before).rstrip(" \u00a0") != str(before) and str(before).strip():
+        before.replace_with(NavigableString(str(before).rstrip(" \u00a0")))
 
 
 DROP_INITIAL = re.compile(r"dropinitial|drop-initial|lettrine|initial", re.I)
@@ -225,7 +241,13 @@ AUTHOR_NOTE = re.compile(
     r"note de l['’]auteur|\(\s*n\.\s*d\.\s*a\.\s*\)|author['’]s note|nota (del|dell['’]) ?autore|nota del autor|"
     r"nota do autor|nota autorului|anm(erkung)?\.?\s*d(es)?\.?\s*(verf(assers)?|autors|dichters)\b|forfatterens anm|"
     r"författarens anm|przyp(is)?\.?\s*aut(ora)?\b|uwaga autora|noot van de (schrijver|auteur)|σημείωση του συγγραφέα|"
-    r"作者(原)?注|著者注", re.I)
+    r"作者(原)?注|著者注|"
+    # widened (coordinator, 1 Jan 2027): short signs of the author's or the translator's own note
+    r"\(\s*n\.\s*(del|d\.|de l['’]|do|da)?\s*[at]\.\s*\)|\bn\.\s*del\s*[at]\.|\bn\.\s*d\.\s*[at]\.(?=\W*$)|"
+    r"\(\s*n\.\s*(tr|trad|aut)\.\s*\)|note du traducteur|nota del traductor|nota do tradutor|nota del traduttore|"
+    r"nota traducătorului|translator['’]s note|anm(erkung)?\.?\s*d(es)?\.?\s*übers(etzers)?\b|"
+    r"прим(ечание|еч)?\.?\s*перев(одчика|\.)?|примітка перекладача|przyp(is)?\.?\s*tłum(acza)?\b|uwaga tłumacza|"
+    r"مترجم|原注|自注|譯者注|译者注|訳注|\bd\.\s*(vf|verf|übers)\.(?=\W*$)", re.I)
 NOTES_LOG = []  # (kept, note text) for every footnote seen: the build reports what was kept and left out
 
 

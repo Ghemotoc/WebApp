@@ -205,3 +205,17 @@ only, each change one run of spaces taken out; 19 books (es, pt, ro, fr), 589 sp
 Left out: books where a space stands for a lost note mark (the converter drops Wikisource note marks, see
 scripts/classics/eu-download/tools/test_note_marks.py), places not found in the source, books without a
 cached source and books hidden anywhere. Spanish speaker marks (".-") and French spacing stay.
+
+## decbatchwsnotesb and decbatchwsnotesc (built 1 Jan 2027, not loaded)
+
+Wikisource notes signed as the translator's or the author's ("Note du traducteur", "N. d. T.", "Nota del traductor",
+"Примеч. переводчика", "Note de l'Auteur"), which convert_ws dropped with every other note; built by
+scripts/classics/dec-load/build_decbatchwsnotes.py from the cached pages. Only the signed notes go in; a mark
+goes after its word as \[n\] (numbered 1, 2, 3 in each chapter), the space kept before a comma or full stop
+closes, and the note follows its paragraph. Only books with no note live and hidden nowhere. Whole rows with the
+move guard; every live word stays in order (checked).
+- decbatchwsnotesb, 7 books, 18 parts: Guerre et paix 5, Polikouchka 1, Quelques contes 3, Souvenirs de la maison
+  des morts 1, Les Hauts de Hurlevent 9, Autour du sofa 4, Religion et morale 1.
+- decbatchwsnotesc, 4 books, 4 parts: Жёны артистов 2, Viajes del chino Dagar Li Kao 4, Летающие острова 2, Vanka 1.
+The converter now closes the space where a mark goes (close_space_before) and keeps more signs of the author's
+and the translator's notes (scripts/classics/eu-download/tools/test_note_marks.py).
