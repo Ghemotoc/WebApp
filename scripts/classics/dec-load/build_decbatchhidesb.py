@@ -20,7 +20,6 @@ IDGROUPS = {
   "he-dec-psalm-151",
   "ro-dec-artele-si-umanitatea-de-azi",
   "ro-dec-moartea-noastra-laica",
-  "ta-dec-1be58cac22",
   "en-dec-hirohito-surrender-broadcast"
  ],
  "every_but_es": [
@@ -61,7 +60,8 @@ IDGROUPS = {
   "es-dec-a-los-obreros-rusos",
   "es-dec-discurso-del-4-de-noviembre-de-1936",
   "es-dec-la-falange-ante-las-elecciones-de-1936",
-  "es-dec-ramiro-de-maeztu-obras-escogidas"
+  "es-dec-ramiro-de-maeztu-obras-escogidas",
+  "es-dec-san-manuel-bueno-martir"
  ]
 }
 US7 = {"US", "AS", "GU", "MP", "PR", "UM", "VI"}
