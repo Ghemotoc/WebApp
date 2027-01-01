@@ -56,7 +56,11 @@ FILES = {
         # Nabuco (1883): the author's own notes ("Não sou suspeito falando dessa lei…"); none signed by an editor.
         "pt-abolitionism": {"keep": "all"},
         # Luzel (1887): the collector's own notes; the tales' own pages only (the "Texte entier" pages repeat them).
-        "fr-dec-contes-populaires-de-basse-bretagne": {"keep": "all", "page": R + "refetch/fr.wikisource.org__16091849-tales.json"},
+        # Five notes stand on a tale's title: they go at the start of the chapter (marks 5, 52, 65, 81 and 123 of the
+        # page, 0-based below). Mark 103 stays out: its sentence stands twice in the live chapter.
+        "fr-dec-contes-populaires-de-basse-bretagne": {"keep": "all", "page": R + "refetch/fr.wikisource.org__16091849-tales.json",
+            "title_notes": {4: "La Femme du Trépas", 51: "Le Magicien Marcou-Braz", 64: "La Vie du Docteur Coathalec",
+                            80: "Le Capitaine Lixur ou le Satyre", 122: "Peg-Azé"}},
     },
     "wsnotese": {
         "fr-dec-voyage-dun-naturaliste-autour-du-monde": {"keep": "all"},
@@ -216,6 +220,14 @@ def build(o, pages, spec):
             pieces.append(body[last:a]); pieces.append(t); last = b
         pieces.append(body[last:])
         ch[ci]["body"] = "".join(pieces)
+    # A note whose mark stands on a tale's title (the title can't carry a mark): its text goes as a paragraph at the
+    # start of that chapter, under the title (after a heading line that ends the title, such as "### OU LE SATYRE").
+    for k, title in spec.get("title_notes", {}).items():
+        assert k in unplaced, (k, "has a place in the text")
+        hit = [ci for ci, c in enumerate(ch) if c["title"] == title]; assert len(hit) == 1, title
+        body = ch[hit[0]]["body"]; head = re.match(r"(### [^\n]*\n\n)?", body).group(0)
+        ch[hit[0]]["body"] = head + notes[marks[k]] + "\n\n" + body[len(head):]
+        added += WORD.findall(notes[marks[k]]); unplaced.remove(k)
     return ch, keep, unplaced, added, len(marks)
 
 
