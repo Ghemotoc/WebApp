@@ -1,0 +1,53 @@
+/**
+ * patch-rows: build-load-sql.py accepts a "patch" row (load-classic.sql Step 1b3) only when it can carry
+ * no text: the fields that find the work, no chapters, and per chapter a position, two md5s and changes
+ * of at most 30 characters each that don't overlap. The rows here are made up for the test.
+ * Who runs it: Vitest (npm test, the "scripts" project); it calls python3.
+ */
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+
+import { afterAll, describe, expect, it } from 'vitest';
+
+const script = join(process.cwd(), 'scripts/classics/build-load-sql.py');
+const work = mkdtempSync(join(tmpdir(), 'patch-rows-'));
+afterAll(() => rmSync(work, { recursive: true, force: true }));
+
+function build(name: string, rows: object[]): number | null {
+  const pack = join(work, `works-${name}.jsonl.gz`);
+  writeFileSync(pack, gzipSync(rows.map((row) => JSON.stringify(row)).join('\n') + '\n'));
+  return spawnSync('python3', [script, join(work, `out-${name}`), pack], { encoding: 'utf8' }).status;
+}
+
+const a = '0123456789abcdef0123456789abcdef';
+const b = 'fedcba9876543210fedcba9876543210';
+const row = {
+  id: 'test-patch', title: 'Test', author: 'Test', language: 'en', source_url: 'https://example.org/test',
+  patch: [{ position: 1, before_md5: a, after_md5: b, changes: [[10, 'l', 'f'], [40, ' \n', ' ']] }], chapters: [],
+};
+const entry = row.patch[0];
+
+describe('patch rows', () => {
+  it('accepts a patch row with small changes', () => {
+    expect(build('ok', [row])).toBe(0);
+  });
+  it('stops a change longer than 30 characters', () => {
+    expect(build('long', [{ ...row, patch: [{ ...entry, changes: [[10, 'x', 'y'.repeat(31)]] }] }])).not.toBe(0);
+  });
+  it('stops a row that carries chapters or other fields', () => {
+    expect(build('chapters', [{ ...row, chapters: [{ title: 'One', body: 'Text.' }] }])).not.toBe(0);
+    expect(build('blurb', [{ ...row, blurb: 'A blurb.' }])).not.toBe(0);
+  });
+  it('stops overlapping changes, a bad md5 and the same md5 twice', () => {
+    expect(build('overlap', [{ ...row, patch: [{ ...entry, changes: [[10, 'abc', 'x'], [11, 'b', 'y']] }] }])).not.toBe(0);
+    expect(build('md5', [{ ...row, patch: [{ ...entry, before_md5: 'nope' }] }])).not.toBe(0);
+    expect(build('same', [{ ...row, patch: [{ ...entry, after_md5: a }] }])).not.toBe(0);
+  });
+  it('stops a chapter named twice and a change with extra parts', () => {
+    expect(build('twice', [{ ...row, patch: [entry, entry] }])).not.toBe(0);
+    expect(build('extra', [{ ...row, patch: [{ ...entry, changes: [[10, 'l', 'f', 'more']] }] }])).not.toBe(0);
+  });
+});

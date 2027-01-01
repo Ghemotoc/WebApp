@@ -202,7 +202,7 @@ def check_label(work):
     translator is never also the author: a collection takes "Various authors" or "Traditional (...)",
     and a book whose author is its translator carries no translator line.
     """
-    if work.get("delete") or work.get("withdraw") or work.get("republish"):
+    if work.get("delete") or work.get("withdraw") or work.get("republish") or work.get("patch"):
         return
     title, author = work.get("title") or "", work.get("author") or ""
     label = f"{work.get('id') or title}"
@@ -227,6 +227,34 @@ def check_label(work):
             if len(surname) >= 3 and re.search(rf"(?<!\w){re.escape(surname)}(?!\w)", text):
                 raise ValueError(f"{label}: its {field} {text!r} names the translator {name!r}; "
                                  "the credit shows the translator, the label never does")
+
+
+def check_patch(work):
+    """Refuse a "patch" row (load-classic.sql Step 1b3) that could carry text: only the fields that find
+    the work, and per chapter a position, two md5s and changes of at most 30 characters each, not
+    overlapping (coordinator, 1 Jan 2027). Raises ValueError naming the work."""
+    label = work.get("id") or work.get("title")
+    if set(work) - {"id", "title", "author", "language", "source_url", "translator_name", "patch", "chapters"} or work.get("chapters"):
+        raise ValueError(f"{label}: a patch row carries only the fields that find the work, the patch and no chapters")
+    entries = work["patch"]
+    if not isinstance(entries, list) or not entries:
+        raise ValueError(f"{label}: a patch needs at least one chapter")
+    positions = set()
+    for entry in entries:
+        if (not isinstance(entry, dict) or set(entry) != {"position", "before_md5", "after_md5", "changes"}
+                or not isinstance(entry["position"], int) or entry["position"] < 1 or entry["position"] in positions
+                or not all(isinstance(entry[k], str) and re.fullmatch(r"[0-9a-f]{32}", entry[k]) for k in ("before_md5", "after_md5"))
+                or entry["before_md5"] == entry["after_md5"] or not isinstance(entry["changes"], list) or not entry["changes"]):
+            raise ValueError(f"{label}: a patch entry needs a new chapter position, two different md5s and changes")
+        positions.add(entry["position"])
+        end = -1
+        for change in sorted(entry["changes"], key=lambda c: c[0] if isinstance(c, list) and c and isinstance(c[0], int) else -1):
+            if (not isinstance(change, list) or len(change) != 3 or not isinstance(change[0], int) or change[0] < 0
+                    or not all(isinstance(x, str) and len(x) <= 30 for x in change[1:]) or change[1] == change[2]):
+                raise ValueError(f"{label}: a change is [position, old, new] with at most 30 characters each")
+            if change[0] < end:
+                raise ValueError(f"{label}: two changes overlap in chapter {entry['position']}")
+            end = change[0] + len(change[1])
 
 
 def pieces(work):
@@ -254,7 +282,9 @@ def pieces(work):
     if work.get("delete") and work.get("hidden") is not True and not isinstance(work.get("copy_chapters"), int):
         raise ValueError(f"{work.get('id') or work.get('title')}: a delete must give the copy's live chapters (copy_chapters)")
     check_label(work)
-    if (work.get("withdraw") or work.get("republish") or work.get("delete") or work.get("details_only")
+    if work.get("patch") is not None:
+        check_patch(work)
+    if (work.get("withdraw") or work.get("republish") or work.get("patch") is not None or work.get("delete") or work.get("details_only")
             or work.get("labels_only")):
         yield dict(header, chapters=[])
         return

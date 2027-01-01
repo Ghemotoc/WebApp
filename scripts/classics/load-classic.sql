@@ -294,6 +294,10 @@ declare
   matches integer;
   live_count integer;
   republish_from timestamptz;
+  patch_entry jsonb;
+  patch_change jsonb;
+  patched_body text;
+  patch_todo jsonb;
 begin
   -- Step 1: the owner account stands in as the staff member who adds the work.
   select staff_roles.user_id into owner_id from public.staff_roles
@@ -319,6 +323,67 @@ begin
         'Withdrawn after the book-by-book check: ' || (work ->> 'withdraw'));
     end if;
     return clean_title || ': withdrawn (' || removed || ' chapters unpublished)';
+  end if;
+  -- Step 1b3: a work marked "patch" repairs single characters in its live chapters without any text in
+  -- the pack (coordinator, 1 Jan 2027). Each entry names a chapter by position, the md5 of its published
+  -- text now, the changes (character position counted from 0 in that text, old characters, new
+  -- characters; at most 30 characters each, build-load-sql.py checks it too) and the md5 after. Every
+  -- chapter is checked before any is changed: a chapter already at its "after" md5 is skipped, one at
+  -- its "before" md5 is patched, anything else (another md5, old characters that differ, an "after"
+  -- md5 that doesn't come out) refuses the whole book and stops the part. Only the published text
+  -- changes, and the draft when it is the same text; codes, order, titles, rating, countries and dates
+  -- stay. The word counts are set and a revision written as a normal repair does (repair_classic_chapter);
+  -- the search text follows through the chapters' own trigger. One audit row per book.
+  if work ? 'patch' then
+    saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
+    if saved_story_id is null then
+      raise exception 'patch refused: % is not loaded', clean_title;
+    end if;
+    patch_todo := '[]'::jsonb;
+    for patch_entry in select * from jsonb_array_elements(work -> 'patch') loop
+      select chapters.* into saved_chapter from public.chapters where chapters.story_id = saved_story_id
+        and chapters.position = (patch_entry ->> 'position')::integer and chapters.deleted_at is null;
+      if saved_chapter.id is null or saved_chapter.status <> 'published' or saved_chapter.published_body is null then
+        raise exception 'patch refused: % has no live chapter %', clean_title, patch_entry ->> 'position';
+      end if;
+      continue when md5(saved_chapter.published_body) = patch_entry ->> 'after_md5';
+      if md5(saved_chapter.published_body) is distinct from patch_entry ->> 'before_md5' then
+        raise exception 'patch refused: chapter % of % is not the text the patch was made for', patch_entry ->> 'position', clean_title;
+      end if;
+      patched_body := saved_chapter.published_body;
+      for patch_change in select listed.value from jsonb_array_elements(patch_entry -> 'changes') as listed(value)
+        order by (listed.value ->> 0)::integer desc loop
+        if char_length(patch_change ->> 1) > 30 or char_length(patch_change ->> 2) > 30 then
+          raise exception 'patch refused: a change in chapter % of % is longer than 30 characters', patch_entry ->> 'position', clean_title;
+        end if;
+        if substr(patched_body, (patch_change ->> 0)::integer + 1, char_length(patch_change ->> 1)) is distinct from patch_change ->> 1 then
+          raise exception 'patch refused: chapter % of % does not hold the old characters at %', patch_entry ->> 'position', clean_title, patch_change ->> 0;
+        end if;
+        patched_body := overlay(patched_body placing (patch_change ->> 2) from (patch_change ->> 0)::integer + 1
+                                for char_length(patch_change ->> 1));
+      end loop;
+      if md5(patched_body) is distinct from patch_entry ->> 'after_md5' then
+        raise exception 'patch refused: chapter % of % does not come out as the patch says', patch_entry ->> 'position', clean_title;
+      end if;
+      patch_todo := patch_todo || jsonb_build_array(jsonb_build_object('id', saved_chapter.id, 'body', patched_body));
+    end loop;
+    if jsonb_array_length(patch_todo) = 0 then
+      return clean_title || ': patch already right';
+    end if;
+    for patch_entry in select * from jsonb_array_elements(patch_todo) loop
+      select chapters.* into saved_chapter from public.chapters where chapters.id = (patch_entry ->> 'id')::uuid;
+      update public.chapters set draft_body = patch_entry ->> 'body', word_count = public.count_words(patch_entry ->> 'body')
+      where chapters.id = saved_chapter.id and chapters.draft_body is not distinct from saved_chapter.published_body;
+      update public.chapters set published_body = patch_entry ->> 'body',
+        published_word_count = public.count_words(patch_entry ->> 'body')
+      where chapters.id = saved_chapter.id;
+      insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
+      values (saved_chapter.id, saved_chapter.user_id, owner_id, 'edited', saved_chapter.published_title, patch_entry ->> 'body');
+    end loop;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.text_set', 'stories', saved_story_id::text, classics_id,
+      'Characters repaired from the pack', jsonb_build_object('chapters_patched', jsonb_array_length(patch_todo)));
+    return clean_title || ': patched (' || jsonb_array_length(patch_todo) || ' chapters)';
   end if;
   -- Step 1b2: a work marked "republish" undoes exactly one withdraw (Step 1b above; coordinator,
   -- 1 Jan 2027). It carries only the fields that find the work and no text. It refuses, and stops the
