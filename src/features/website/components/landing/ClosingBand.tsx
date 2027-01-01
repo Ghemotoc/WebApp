@@ -25,8 +25,8 @@ interface ClosingBandProps {
   buttons: ReactNode;
   /** Where the picture lies; beside the words when left out. */
   place?: PicturePlace;
-  /** Which picture; the unravelling yarn when left out. */
-  picture?: LandingClosingPicture;
+  /** Which picture; the unravelling yarn when left out, none for null (S1-E20-16). */
+  picture?: LandingClosingPicture | null;
   /** The band's tint, one of the card tints ("bg-card-pink"). */
   tintClass?: string;
 }
@@ -53,6 +53,9 @@ const bandBoxes: Record<PicturePlace, string> = {
     'grid items-center gap-8 px-5 py-8 sm:grid-cols-[minmax(0,1fr)_200px] sm:gap-12 sm:p-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:p-16',
 };
 
+/** The band's box without a picture: the words take its whole width. */
+const plainBand = 'px-5 py-8 sm:p-10 lg:p-16';
+
 /**
  * Renders the band.
  *
@@ -71,7 +74,7 @@ export function ClosingBand({
   return (
     <section
       aria-labelledby={headingId}
-      className={cn('rounded-card', tintClass, bandBoxes[place])}
+      className={cn('rounded-card', tintClass, picture === null ? plainBand : bandBoxes[place])}
     >
       <div className={cn('flex min-w-0 flex-col', isBelow ? 'relative z-10 gap-8' : 'gap-6')}>
         <h2
@@ -88,13 +91,15 @@ export function ClosingBand({
         {/* Room for the end of the yarn under the buttons. */}
         {isBelow && <span aria-hidden="true" className="hidden h-7 sm:block lg:h-12" />}
       </div>
-      <img
-        {...pictures[picture]}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className={pictureBoxes[place]}
-      />
+      {picture !== null && (
+        <img
+          {...pictures[picture]}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className={pictureBoxes[place]}
+        />
+      )}
     </section>
   );
 }

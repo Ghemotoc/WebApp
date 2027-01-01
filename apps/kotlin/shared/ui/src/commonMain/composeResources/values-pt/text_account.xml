@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Salvando…</string>
     <string name="account__setup__penNameNotSaved">Nome de usuário salvo, pseudônimo não. Adicione em Configurações.</string>
     <string name="account__handle__label">Nome de usuário</string>
-    <string name="account__handle__hint">De 3 a 30 caracteres, para encontrar e mencionar você. Palavrões, nomes parecidos com os da equipe e letras que imitam outras são bloqueados.</string>
+    <string name="account__handle__hint">De 3 a 30 caracteres, para as pessoas encontrarem você. Palavrões, nomes parecidos com os da equipe e letras que imitam outras são bloqueados.</string>
     <string name="account__handle__checking">Verificando…</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s está livre.</string>
@@ -254,7 +254,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Passo %1$s de %2$s · para menores de 18 anos</string>
     <string name="account__onboarding__safety__blockHeading">Bloquear alguém</string>
-    <string name="account__onboarding__safety__blockBody">Use Bloquear em um perfil ou conversa. A pessoa não pode mandar mensagens, mencionar nem seguir você, e não recebe aviso.</string>
+    <string name="account__onboarding__safety__blockBody">Use Bloquear em um perfil ou conversa. A pessoa não pode mandar mensagens nem seguir você, e não recebe aviso.</string>
     <string name="account__onboarding__safety__reportHeading">Denunciar qualquer coisa</string>
     <string name="account__onboarding__safety__reportBody">Toda história, comentário, post e mensagem tem Denunciar. Uma pessoa lê cada denúncia.</string>
     <string name="account__onboarding__safety__messagesHeading">Quem pode mandar mensagens para você</string>

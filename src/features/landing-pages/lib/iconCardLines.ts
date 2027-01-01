@@ -11,7 +11,19 @@ import { landingTints, type LandingTint } from '../../../schemas/landingPages';
 import { planLines } from './planBlocks';
 
 /** The icons a card can have, the same list as in landing_icon_card_problems(). */
-export const iconCardIcons = ['key', 'eye', 'chat', 'tag', 'text_lines', 'members'] as const;
+export const iconCardIcons = [
+  'key',
+  'eye',
+  'chat',
+  'tag',
+  'text_lines',
+  'members',
+  // S1-E20-16 (Team up with us): schools, libraries, publishers and sponsors.
+  'cap',
+  'library',
+  'pen',
+  'megaphone',
+] as const;
 export type IconCardIcon = (typeof iconCardIcons)[number];
 
 /** One link of a card. */

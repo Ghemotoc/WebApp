@@ -159,17 +159,17 @@
     <string name="people__readerLevel__top">%1$s a atins cel mai înalt nivel de cititor.</string>
     <string name="people__readerLevel__hiddenNote">Doar tu vezi asta. O arăți pe profil din Setări › Confidențialitate › Nivel de cititor.</string>
     <string name="people__readerLevel__hiddenLink">Setări de confidențialitate</string>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressChapters">
-        <item quantity="one">%1$s din %2$s capitol citit până la %3$s</item>
-        <item quantity="few">%1$s din %2$s capitole citite până la %3$s</item>
-        <item quantity="other">%1$s din %2$s de capitole citite până la %3$s</item>
+        <item quantity="one">Mai citește %1$s capitol ca să ajungi la nivelul următor.</item>
+        <item quantity="few">Mai citește %1$s capitole ca să ajungi la nivelul următor.</item>
+        <item quantity="other">Mai citește %1$s de capitole ca să ajungi la nivelul următor.</item>
     </plurals>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressStories">
-        <item quantity="one">%1$s din %2$s poveste terminată până la %3$s</item>
-        <item quantity="few">%1$s din %2$s povești terminate până la %3$s</item>
-        <item quantity="other">%1$s din %2$s de povești terminate până la %3$s</item>
+        <item quantity="one">Mai termină %1$s poveste ca să ajungi la nivelul următor.</item>
+        <item quantity="few">Mai termină %1$s povești ca să ajungi la nivelul următor.</item>
+        <item quantity="other">Mai termină %1$s de povești ca să ajungi la nivelul următor.</item>
     </plurals>
     <string name="people__share__button">Distribuie</string>
     <!-- %1 = name -->

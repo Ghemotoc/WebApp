@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Hubb · {{productName}}",
     "heading": "Allt för nästa kapitel.",
-    "signedOut": "Logga in för tävlingar, guider och skrivverktyg.",
     "logIn": "Logga in",
     "contests": {
       "closesToday": "Stänger i dag",
@@ -367,7 +366,6 @@
       "documentTitle": "Tävlingar och resultat · {{productName}}",
       "backToHub": "Tillbaka till Skribenthubben",
       "intro": "Öppna tävlingar, klasstävlingar och resultat, med regler och alla placeringar.",
-      "signedOut": "Logga in för att se öppna tävlingar.",
       "openHeading": "Öppna för bidrag",
       "classesHeading": "I klasser",
       "resultsHeading": "Resultat",
@@ -430,7 +428,6 @@
     "goWrite": "Öppna Skriva",
     "markFailed": "Det gick inte att spara. Försök igen.",
     "loading": "Laddar …",
-    "daysLabel": "Skrivkursens dagar",
-    "signedOut": "Logga in för att följa skrivkursen."
+    "daysLabel": "Skrivkursens dagar"
   }
 }

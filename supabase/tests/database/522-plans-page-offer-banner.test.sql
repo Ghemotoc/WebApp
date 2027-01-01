@@ -1,8 +1,8 @@
 -- Database tests for the Plans page at /c/plans and the offer banner for visitors (bundle PLANS-1,
 -- boards A10b and A10c of the website new look; Robert, 12 Dec 2026).
 -- What it proves:
--- - the banner's lines are seeded in English and Romanian, ending at 23:59 Romanian time on
---   31 January 2027, with the offer_banner flag beside them;
+-- - the banner's lines are seeded in English and Romanian, ending with 31 January 2027 in
+--   Romania (S1-E20-18), with the offer_banner flag beside them;
 -- - /c/plans is published with its Plan cards and Plan table and passes the publish checks;
 -- - offer_banner_now() gives a visitor the banner's live line (English for a language with none,
 --   nothing once it ended), and the join prompt never shows a banner line, nor the banner a join
@@ -60,8 +60,8 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 select is(
   (select ends_at from public.join_prompt_promotions
    where placement = 'offer_banner' and language_code = 'en'),
-  timestamp '2027-01-31 23:59:00' at time zone 'Europe/Bucharest',
-  'the offer banner ends at 23:59 Romanian time on 31 January 2027');
+  timestamp '2027-02-01 00:00:00' at time zone 'Europe/Bucharest',
+  'the offer banner ends with 31 January 2027 in Romania');
 select is(
   (select words from public.join_prompt_promotions
    where placement = 'offer_banner' and language_code = 'ro'),

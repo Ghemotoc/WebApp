@@ -8,7 +8,12 @@ import { brand } from '@/config/brand';
 import englishFooterPages from '@/locales/en/footerPages.json';
 import romanianFooterPages from '@/locales/ro/footerPages.json';
 
-import { footerPageKeyFor, footerRowToShow, type FooterPageKey } from './footerPageKey';
+import {
+  footerPageKeyFor,
+  footerRowForMoment,
+  footerRowToShow,
+  type FooterPageKey,
+} from './footerPageKey';
 import { isStoryStatementPath } from './footerStoryPath';
 
 describe('footerPageKeyFor', () => {
@@ -83,6 +88,18 @@ describe('footerRowToShow', () => {
   });
 });
 
+describe('footerRowForMoment', () => {
+  it('names the offer on the Plans page until the last minute of 31 January, Romanian time', () => {
+    const lastMinute = new Date('2027-01-31T23:59:59+02:00');
+    expect(footerRowForMoment('plans', lastMinute)).toBe('plansWithOffer');
+    expect(footerRowForMoment('help', lastMinute)).toBe('help');
+  });
+
+  it('no longer names it from 1 February', () => {
+    expect(footerRowForMoment('plans', new Date('2027-02-01T00:00:00+02:00'))).toBe('plans');
+  });
+});
+
 describe('footerPages.json', () => {
   const english: Record<string, string> = englishFooterPages.pages;
   const romanian: Record<string, string> = romanianFooterPages.pages;
@@ -93,6 +110,20 @@ describe('footerPages.json', () => {
     expect(Object.keys(romanian).sort()).toEqual(Object.keys(english).sort());
     for (const key of Object.keys(english)) {
       expect(placeholdersOf(romanian[key] ?? '')).toEqual(placeholdersOf(english[key] ?? ''));
+    }
+  });
+
+  it('names the offer in its own row only, in every language', () => {
+    const files = import.meta.glob<{ pages: Record<string, string> }>(
+      '/src/locales/*/footerPages.json',
+      { eager: true, import: 'default' },
+    );
+    expect(Object.keys(files)).toHaveLength(10);
+    for (const { pages } of Object.values(files)) {
+      expect(pages.plansWithOffer).toContain('2027');
+      expect(pages.plansWithOffer?.startsWith(pages.plans ?? 'missing')).toBe(true);
+      const otherRows = Object.entries(pages).filter(([key]) => key !== 'plansWithOffer');
+      for (const [, text] of otherRows) expect(text).not.toContain('2027');
     }
   });
 

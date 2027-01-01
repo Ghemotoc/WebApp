@@ -16,12 +16,14 @@
  * fillClassicsCount.
  */
 import { withBrand, withPlainBrand } from '@/features/website/lib/brandText';
+import { interfaceLanguages } from '@/schemas/interfaceLanguages';
 import type {
   LandingBlock,
   LandingBlockKind,
   LandingBlockWords,
   LandingContent,
   LandingLanguage,
+  LandingSearch,
 } from '@/schemas/landingPages';
 
 import { withEveryLanguage } from './blockLanguages';
@@ -111,7 +113,30 @@ function fillBlock(block: LandingBlock, classicsCount: number | null): LandingBl
 }
 
 /**
- * Fills the brand tokens and the classics count in every block of a page's content.
+ * Fills the tokens in the page's search title and description, so the browser tab names the product
+ * as the first HTML does (server/landing-preview.ts; S1-E20-16).
+ *
+ * @param search - the page's search fields
+ * @param classicsCount - how many classics a visitor can open, or null while unknown
+ * @returns new search fields with the brand's values
+ */
+function fillSearch(search: LandingSearch, classicsCount: number | null): LandingSearch {
+  const filled: LandingSearch = { ...search };
+  for (const language of interfaceLanguages) {
+    const words = search[language];
+    if (words === undefined) continue;
+    const fill = fillerFor(language, classicsCount);
+    filled[language] = {
+      title: fill(words.title, false),
+      description: fill(words.description, false),
+    };
+  }
+  return filled;
+}
+
+/**
+ * Fills the brand tokens and the classics count in every block of a page's content and in its search
+ * fields.
  *
  * @param content - the live version's content
  * @param classicsCount - how many classics a visitor can open; null says "thousands of"
@@ -121,5 +146,7 @@ export function withBrandWords(
   content: LandingContent,
   classicsCount: number | null = null,
 ): LandingContent {
-  return { ...content, blocks: content.blocks.map((block) => fillBlock(block, classicsCount)) };
+  const blocks = content.blocks.map((block) => fillBlock(block, classicsCount));
+  if (content.search === undefined) return { ...content, blocks };
+  return { ...content, blocks, search: fillSearch(content.search, classicsCount) };
 }

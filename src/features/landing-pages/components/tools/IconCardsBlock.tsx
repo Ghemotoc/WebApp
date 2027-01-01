@@ -6,6 +6,8 @@
  * On a phone each card is a row that opens (PhoneFold). The first starts open under a heading, so
  * a reader sees what the rows hold. Without a visible heading every row starts closed, because
  * the titles themselves are then the list to choose from.
+ * Staff can keep the cards open on phones, one under the other (S1-E20-16, Team up with us), for a
+ * page short enough to read at a glance.
  * Who shows it: ToolBlockView. What it calls: parseIconCards, PhoneFold and AboutIcon.
  */
 import { useId } from 'react';
@@ -119,7 +121,7 @@ function OpenCards({ cards }: { cards: IconCard[] }) {
         'm-0 grid list-none gap-4 p-0 sm:gap-6',
         cards.length === 3
           ? 'md:grid-cols-3'
-          : 'grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]',
+          : 'sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]',
       )}
     >
       {cards.map((card) => (
@@ -166,7 +168,7 @@ export function IconCardsBlock({
         </h2>
         {body !== '' && <p className="m-0 type-long text-ink">{body}</p>}
       </div>
-      {isPhone ? (
+      {isPhone && block.cards_open !== true ? (
         <FoldedCards cards={cards} hasOpenFirst={!isHeadingHidden} />
       ) : (
         <OpenCards cards={cards} />

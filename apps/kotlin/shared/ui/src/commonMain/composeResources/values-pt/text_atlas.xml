@@ -12,7 +12,7 @@
     <string name="atlas__switcher__write">Escrever</string>
     <string name="atlas__switcher__storyPage">Página da história</string>
     <string name="atlas__empty__title">Planeje a primeira história</string>
-    <string name="atlas__empty__description">O Story Atlas guarda o plano de cada história ao lado dos capítulos: a ideia, o tamanho desejado e o progresso. Só você vê.</string>
+    <string name="atlas__empty__description">O Story Atlas guarda o plano de cada história ao lado dos capítulos: a ideia, o tamanho desejado e o progresso. Quem lê não vê nada aqui até você compartilhar uma parte.</string>
     <string name="atlas__empty__action">Nova história</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Personagens, lugares, ligações e ordem, ao lado de cada história. Tudo é privado até você compartilhar uma área com os leitores.</string>

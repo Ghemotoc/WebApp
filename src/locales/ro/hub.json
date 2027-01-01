@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Hub · {{productName}}",
     "heading": "Tot ce trebuie pentru următorul capitol.",
-    "signedOut": "Intră în cont pentru concursuri, ghiduri și unelte de scris.",
     "logIn": "Intră în cont",
     "contests": {
       "closesToday": "Se închide azi",
@@ -328,7 +327,7 @@
         "label": "{{title}}, {{place}}"
       },
       "hubCard": {
-        "heading": "Centrul scriitorilor",
+        "heading": "Spațiul scriitorilor",
         "open": "Deschide",
         "closesToday": "se închide azi",
         "closesIn_one": "se închide într-o zi",
@@ -367,7 +366,6 @@
       "documentTitle": "Concursuri și rezultate · {{productName}}",
       "backToHub": "Înapoi la Spațiul scriitorilor",
       "intro": "Concursuri deschise, concursuri din clase și rezultate, fiecare cu regulile și clasamentul complet.",
-      "signedOut": "Intră în cont să vezi concursurile deschise.",
       "openHeading": "Deschise pentru înscrieri",
       "classesHeading": "În clase",
       "resultsHeading": "Rezultate",
@@ -594,7 +592,6 @@
     "goWrite": "Deschide Scrieri",
     "markFailed": "Nu am putut salva. Încearcă din nou.",
     "loading": "Se încarcă…",
-    "daysLabel": "Zilele traseului de învățare",
-    "signedOut": "Intră în cont ca să urmezi traseul de învățare."
+    "daysLabel": "Zilele traseului de învățare"
   }
 }

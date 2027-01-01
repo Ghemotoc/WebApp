@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}} para ler grátis online no {{productName}}, um capítulo por vez, sem baixar nada.",
     "mood": "{{name}}: {{forms}}, para ler grátis online no {{productName}}, um capítulo por vez.",
     "newest": "Novidades: {{titles}}.",
+    "wordBeforeLast": "e",
     "storiesHeading": "Novidades",
     "formWords": {
       "fiction": "histórias, contos, novelas, romances e livros",

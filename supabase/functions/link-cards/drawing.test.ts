@@ -18,6 +18,7 @@ import romanianWords from '../../../src/locales/ro/linkCards.json';
 import { CARD_HEIGHT, CARD_WIDTH } from './cards.ts';
 import type { CardBrand, StoryCardDetails } from './cards.ts';
 import { classicCard, storyCard } from './drawings.ts';
+import { withDrawableSigns } from './worker.ts';
 import { initLayout, initRaster, Resvg, satori } from './vendor/drawing.js';
 import type { DrawingFont } from './vendor/drawing.js';
 
@@ -126,6 +127,25 @@ describe('the link cards drawing library', () => {
     const png = await drawLikeTheFunction(classicCard(classic, englishWords, testBrand));
     expect(pngSize(png)).toEqual({ width: CARD_WIDTH, height: CARD_HEIGHT });
     expect(png.length).toBeGreaterThan(20_000);
+  });
+
+  it('draws the same picture with and without an invisible joiner in the opening (S1-E5-56)', async () => {
+    const book = (opening: string): StoryCardDetails => ({
+      ...romanianStory,
+      kind: 'classic',
+      language: 'en',
+      title: 'Wuthering Heights',
+      writer: 'Emily Brontë',
+      year: 1847,
+      opening,
+    });
+    const draw = (details: StoryCardDetails) => {
+      const ready = withDrawableSigns({ card_id: 'card-1', version: 'v1', details });
+      return drawLikeTheFunction(classicCard(ready.details as StoryCardDetails, englishWords, testBrand));
+    };
+    const clean = await draw(book('1801.—I have just returned from a visit to my landlord.'));
+    const joined = await draw(book('1801.\u2060—I have just returned from a visit to my landlord.'));
+    expect(Buffer.from(joined).equals(Buffer.from(clean))).toBe(true);
   });
 });
 

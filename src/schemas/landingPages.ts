@@ -310,6 +310,8 @@ export const landingFieldRules: Record<
   ],
   plan_table: [
     { field: 'heading', longest: 80, isRequired: true },
+    // S1-E20-14: the line above the table that says from when it holds.
+    { field: 'intro', longest: 120, isRequired: false },
     { field: 'columns', longest: 400, isRequired: true },
     { field: 'rows', longest: 8000, isRequired: true },
     { field: 'note', longest: 300, isRequired: false },
@@ -582,6 +584,10 @@ export const landingShowcaseKinds = [
   'tool',
   // S1-E20-22 (Where to post): the choice a writer makes when publishing, in a white card.
   'who_can_read',
+  // S1-E20-14 (Plans page): no drawing, a white card with a few words beside the title.
+  'words_card',
+  // S1-E20-16 (Team up with us): no drawing of a screen, a ball of fluff beside the title.
+  'fluff',
 ] as const;
 export type LandingShowcaseKind = (typeof landingShowcaseKinds)[number];
 
@@ -804,10 +810,21 @@ export const landingBlockSchema = z.object({
    * titles say enough (S1-E20-22).
    */
   heading_hidden: z.boolean().optional(),
+  /** icon_cards only: every card stays open on phones instead of folding into a row (S1-E20-16). */
+  cards_open: z.boolean().optional(),
   /** A hero with a try box, and the blocks in landingTintKinds: the band's tint (S1-E11-92). */
   tint: z.enum(landingTints).optional(),
   /** closing only: the band's picture; the unravelling yarn when left out (S1-E11-93). */
   closing_picture: z.enum(landingClosingPictures).optional(),
+  /** closing only: no picture in the band, for a page whose hero already shows one (S1-E20-16). */
+  picture_hidden: z.boolean().optional(),
+  /** closing only: the quiet link alone, without the page's main button (S1-E20-16). */
+  main_button_hidden: z.boolean().optional(),
+  /**
+   * facts_table and two_lists: the icon beside each row's label or each list's name, in order, with
+   * commas between them ("tag, lock, globe"; S1-E20-25). The same in every language.
+   */
+  row_icons: z.string().optional(),
 });
 export type LandingBlock = z.infer<typeof landingBlockSchema>;
 

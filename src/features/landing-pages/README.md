@@ -36,7 +36,11 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   close with the contact line under the heading (NEWLOOK-3d).
 - `components/PlanCardsBlock.tsx`, `components/PlanTableBlock.tsx` and `lib/planBlocks.ts`: the
   Plans page's Plan cards and Plan table (bundle PLANS-1, board A10b), read from plain lines in
-  ordinary text fields; the page itself, `/c/plans`, is seeded by `…101124_plans_page_and_offer_banner.sql`.
+  ordinary text fields; under 768 px the table's values stand under their plan's name and nothing
+  scrolls sideways. The page itself, `/c/plans`, has two versions from `…101638_s1_e20_14_plans_page.sql`:
+  one with the early member offer and one from 1 February 2027 without it (S1-E20-14).
+- `components/WordsCardHero.tsx`: a hero of words only, the "White card with a few words" look:
+  title, line and button on a tint, and an optional white card with a few words beside them (S1-E20-14).
 - `components/showcase/` (`LandingShowcase` and its four drawings), `lib/showcaseLines.ts`,
   `components/TryEditorBlock.tsx`, `components/FirstChapterBlock.tsx` and
   `components/staff/HeroShowcaseFields.tsx`: the menus' landing pages Write, Read, Together and

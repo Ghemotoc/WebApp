@@ -40,10 +40,10 @@ grant execute on all functions in schema pg_temp to authenticated;
 create temporary table kept (label text primary key, value jsonb, id uuid) on commit drop;
 grant all on kept to authenticated;
 
--- The seeded Romanian home page, to edit below.
+-- The Romanian home page that is live, to edit below.
 insert into kept (label, value)
-select 'ro_home', content from public.cms_versions
-where content_kind = 'home_page' and market_code is null and language_code = 'ro' and status = 'published';
+select 'ro_home', live.content from public.cms_live_versions('home_page') as live
+where live.market_code is null and live.language_code = 'ro';
 
 /* ---------- Reading, with the fallbacks ---------- */
 
@@ -131,7 +131,8 @@ select ok(exists (select 1 from public.audit_log where action = 'website.publish
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000008');
 select lives_ok($$ select public.admin_restore_cms_version((select id from public.cms_versions
-    where content_kind = 'home_page' and language_code = 'ro' and user_id is null)) $$,
+    where content_kind = 'home_page' and language_code = 'ro' and user_id is null
+    order by created_at limit 1)) $$,
   'the owner restores version 1');
 select is((select content ->> 'headlineFirst' from public.cms_versions
     where content_kind = 'home_page' and market_code is null and language_code = 'ro' and status = 'draft'),

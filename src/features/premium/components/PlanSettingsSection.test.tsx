@@ -53,4 +53,10 @@ describe('PlanSettingsSection', () => {
     expect(screen.getByText('Free', { selector: 'p' })).toBeInTheDocument();
     expect(screen.queryByText(/starts when plans open/)).not.toBeInTheDocument();
   });
+
+  it('sends the member to the Plans page to compare the plans', () => {
+    renderWith({ proReason: null, proUntil: null });
+    expect(screen.getByRole('link', { name: 'Compare plans' })).toHaveAttribute('href', '/c/plans');
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+  });
 });

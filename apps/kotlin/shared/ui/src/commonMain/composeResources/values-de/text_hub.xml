@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="hub__hub__documentTitle">Hub · %1$s</string>
     <string name="hub__hub__heading">Alles für das nächste Kapitel.</string>
-    <string name="hub__hub__signedOut">Logge dich ein, um Wettbewerbe, Schreibratgeber und Werkzeuge zu sehen.</string>
     <string name="hub__hub__logIn">Einloggen</string>
     <string name="hub__hub__contests__closesToday">Endet heute</string>
     <!-- %1 = prize -->
@@ -431,7 +430,6 @@
     <string name="hub__hub__contestsPage__documentTitle">Wettbewerbe und Ergebnisse · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Zurück zum Schreib-Hub</string>
     <string name="hub__hub__contestsPage__intro">Offene Wettbewerbe, Klassenwettbewerbe und Ergebnisse, jeweils mit Regeln und allen Platzierungen.</string>
-    <string name="hub__hub__contestsPage__signedOut">Logge dich ein, um offene Wettbewerbe zu sehen.</string>
     <string name="hub__hub__contestsPage__openHeading">Offen zum Mitmachen</string>
     <string name="hub__hub__contestsPage__classesHeading">In Klassen</string>
     <string name="hub__hub__contestsPage__resultsHeading">Ergebnisse</string>
@@ -492,5 +490,4 @@
     <string name="hub__path__markFailed">Das konnte nicht gespeichert werden. Versuche es noch einmal.</string>
     <string name="hub__path__loading">Wird geladen …</string>
     <string name="hub__path__daysLabel">Tage des Lernpfads</string>
-    <string name="hub__path__signedOut">Logge dich ein, um dem Lernpfad zu folgen.</string>
 </resources>

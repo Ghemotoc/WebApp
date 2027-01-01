@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="hub__hub__documentTitle">Oficina · %1$s</string>
     <string name="hub__hub__heading">Tudo para o próximo capítulo.</string>
-    <string name="hub__hub__signedOut">Entre para ver concursos, guias e ferramentas de escrita.</string>
     <string name="hub__hub__logIn">Entrar</string>
     <string name="hub__hub__contests__closesToday">Fecha hoje</string>
     <!-- %1 = prize -->
@@ -456,7 +455,6 @@
     <string name="hub__hub__contestsPage__documentTitle">Concursos e resultados · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Voltar ao Cantinho da escrita</string>
     <string name="hub__hub__contestsPage__intro">Concursos abertos, concursos de turmas e resultados, cada um com as regras e a classificação completa.</string>
-    <string name="hub__hub__contestsPage__signedOut">Entre para ver os concursos abertos.</string>
     <string name="hub__hub__contestsPage__openHeading">Inscrições abertas</string>
     <string name="hub__hub__contestsPage__classesHeading">Nas turmas</string>
     <string name="hub__hub__contestsPage__resultsHeading">Resultados</string>
@@ -518,5 +516,4 @@
     <string name="hub__path__markFailed">Não foi possível salvar. Tente de novo.</string>
     <string name="hub__path__loading">Carregando…</string>
     <string name="hub__path__daysLabel">Dias do caminho de aprendizado</string>
-    <string name="hub__path__signedOut">Entre para seguir o caminho de aprendizado.</string>
 </resources>

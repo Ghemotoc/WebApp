@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Taller · {{productName}}",
     "heading": "Todo para el próximo capítulo.",
-    "signedOut": "Inicia sesión para ver concursos, guías y herramientas de escritura.",
     "logIn": "Iniciar sesión",
     "contests": {
       "closesToday": "Cierra hoy",
@@ -392,7 +391,6 @@
       "documentTitle": "Concursos y resultados · {{productName}}",
       "backToHub": "Volver al Rincón de escritura",
       "intro": "Concursos abiertos, concursos de clase y resultados, cada uno con sus bases y su clasificación completa.",
-      "signedOut": "Inicia sesión para ver los concursos abiertos.",
       "openHeading": "Abiertos a la participación",
       "classesHeading": "En las clases",
       "resultsHeading": "Resultados",
@@ -456,7 +454,6 @@
     "goWrite": "Abrir Escribir",
     "markFailed": "No se pudo guardar. Inténtalo de nuevo.",
     "loading": "Cargando…",
-    "daysLabel": "Días de la ruta de aprendizaje",
-    "signedOut": "Inicia sesión para seguir la ruta de aprendizaje."
+    "daysLabel": "Días de la ruta de aprendizaje"
   }
 }

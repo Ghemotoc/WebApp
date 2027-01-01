@@ -289,7 +289,8 @@
       "teacher_name": "Teacher",
       "owner_name": "Owner",
       "thread_lines": "Threads",
-      "space_rules": "Rules"
+      "space_rules": "Rules",
+      "row_icons": "Icons of the rows"
     },
     "problems": {
       "empty": "fill this in",
@@ -330,7 +331,8 @@
       "rows_unequal": "both languages need the same plans and the same rows, in the same order",
       "showcase_unknown": "Pick one of the pictures, or none.",
       "lines_wrong_number": "the number of lines is outside the limits in the hint, or differs between languages",
-      "bad_line": "a line doesn’t follow the format in the hint, or names an icon, photo or goal the page doesn’t have"
+      "bad_line": "a line doesn’t follow the format in the hint, or names an icon, photo or goal the page doesn’t have",
+      "row_icons": "Use names from the list, one for each row, with commas between them."
     },
     "failures": {
       "take_down_before_show_from": "The take-down date must come after the “show from” date.",
@@ -432,7 +434,7 @@
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with check marks), link (a sentence with [[a name]], then how it was typed), search (what was typed, then each result ; where it is), series (up to three book titles), tags (short words side by side), clock (a time, then the words under it), lock (a word beside a padlock), flag (a word beside the report flag), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
-      "icon_lines": "One card a line: “Title | words | icon | color | link > /address ; link > /address”. Icons: key, eye, chat, tag, text_lines, members. Color: lilac, sky, yellow, pink or green; leave it empty for the plain box. Links can be left out. 2 to 4 lines, the same number in both languages.",
+      "icon_lines": "One card a line: “Title | words | icon | color | link > /address ; link > /address”. Icons: key, eye, chat, tag, text_lines, members, cap, library, pen, megaphone. Color: lilac, sky, yellow, pink or green; leave it empty for the plain box. Links can be left out. 2 to 4 lines, the same number in both languages.",
       "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
       "links": "One link a line: “Name | words | /address”. One to four lines, one of our own pages each, the same number in both languages.",
       "areas": "One area a line: “Name | number”. 2 to 8 lines, the same number in both languages. The page shows the second one open.",
@@ -469,7 +471,9 @@
       "class_space": "A class space",
       "cover_wall": "A wall of story covers",
       "tool": "Try box (the page’s first one)",
-      "who_can_read": "The choice of who can read a story"
+      "who_can_read": "The choice of who can read a story",
+      "words_card": "White card with a few words",
+      "fluff": "Ball of fluff, beside the words"
     },
     "buttonDirect": "The button opens the link for visitors too, without Sign up first",
     "tints": {
@@ -481,12 +485,16 @@
     },
     "offerLine": "Show the early-member offer until its last day",
     "headingHidden": "Hide the heading (screen readers still read it)",
+    "pictureHidden": "Show no picture",
+    "mainButtonHidden": "Show the second link alone, without the main button",
+    "cardsOpen": "Keep the cards open on phones",
     "closingPictures": {
       "unravel": "Unravelling yarn",
       "paper": "Sheet of paper",
       "yarn": "Balls of yarn",
       "fluff": "Ball of fluff"
-    }
+    },
+    "rowIconsHint": "One name for each row, in order, with commas between them. Names: {{names}}"
   },
   "picture": {
     "states": {

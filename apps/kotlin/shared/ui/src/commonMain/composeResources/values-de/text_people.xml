@@ -159,17 +159,17 @@
     <string name="people__readerLevel__top">%1$s hat die höchste Lesestufe erreicht.</string>
     <string name="people__readerLevel__hiddenNote">Nur du siehst das. Im Profil zeigst du es unter Einstellungen › Privatsphäre › Lesestufe.</string>
     <string name="people__readerLevel__hiddenLink">Privatsphäre-Einstellungen</string>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressChapters">
-        <item quantity="one">%1$s von %2$s Kapitel bis %3$s gelesen</item>
-        <item quantity="few">%1$s von %2$s Kapiteln bis %3$s gelesen</item>
-        <item quantity="other">%1$s von %2$s Kapiteln bis %3$s gelesen</item>
+        <item quantity="one">Lies noch %1$s Kapitel, um die nächste Stufe zu erreichen.</item>
+        <item quantity="few">Lies noch %1$s Kapitel, um die nächste Stufe zu erreichen.</item>
+        <item quantity="other">Lies noch %1$s Kapitel, um die nächste Stufe zu erreichen.</item>
     </plurals>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressStories">
-        <item quantity="one">%1$s von %2$s Geschichte bis %3$s beendet</item>
-        <item quantity="few">%1$s von %2$s Geschichten bis %3$s beendet</item>
-        <item quantity="other">%1$s von %2$s Geschichten bis %3$s beendet</item>
+        <item quantity="one">Lies noch %1$s Geschichte zu Ende, um die nächste Stufe zu erreichen.</item>
+        <item quantity="few">Lies noch %1$s Geschichten zu Ende, um die nächste Stufe zu erreichen.</item>
+        <item quantity="other">Lies noch %1$s Geschichten zu Ende, um die nächste Stufe zu erreichen.</item>
     </plurals>
     <string name="people__share__button">Teilen</string>
     <!-- %1 = name -->

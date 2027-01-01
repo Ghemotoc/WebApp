@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Användarnamn",
-    "hint": "3 till 30 tecken. Andra hittar och nämner dig med det. Svordomar, namn som liknar teamets och tecken som härmar andra är spärrade.",
+    "hint": "3 till 30 tecken. Andra hittar dig med det. Svordomar, namn som liknar teamets och tecken som härmar andra är spärrade.",
     "checking": "Kontrollerar …",
     "free": "@{{handle}} är ledigt.",
     "checkFailed": "Det gick inte att kontrollera nu. Vi kontrollerar när du sparar.",
@@ -286,7 +286,7 @@
       "heading": "Så är du trygg här",
       "stepLine": "Steg {{step}} av {{total}} · för dig under 18 år",
       "blockHeading": "Blockera någon",
-      "blockBody": "Tryck på Blockera på en profil eller i en chatt. Personen kan inte skicka meddelanden till dig, nämna dig eller följa dig, och får inte veta det.",
+      "blockBody": "Tryck på Blockera på en profil eller i en chatt. Personen kan inte skicka meddelanden till dig eller följa dig, och får inte veta det.",
       "reportHeading": "Anmäl vad som helst",
       "reportBody": "På varje berättelse, kommentar, inlägg och meddelande finns Anmäl. En människa läser varje anmälan.",
       "messagesHeading": "Vem som kan skicka meddelanden till dig",

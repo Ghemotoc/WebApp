@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="hub__hub__documentTitle">Hubb · %1$s</string>
     <string name="hub__hub__heading">Allt för nästa kapitel.</string>
-    <string name="hub__hub__signedOut">Logga in för tävlingar, guider och skrivverktyg.</string>
     <string name="hub__hub__logIn">Logga in</string>
     <string name="hub__hub__contests__closesToday">Stänger i dag</string>
     <!-- %1 = prize -->
@@ -431,7 +430,6 @@
     <string name="hub__hub__contestsPage__documentTitle">Tävlingar och resultat · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Tillbaka till Skribenthubben</string>
     <string name="hub__hub__contestsPage__intro">Öppna tävlingar, klasstävlingar och resultat, med regler och alla placeringar.</string>
-    <string name="hub__hub__contestsPage__signedOut">Logga in för att se öppna tävlingar.</string>
     <string name="hub__hub__contestsPage__openHeading">Öppna för bidrag</string>
     <string name="hub__hub__contestsPage__classesHeading">I klasser</string>
     <string name="hub__hub__contestsPage__resultsHeading">Resultat</string>
@@ -492,5 +490,4 @@
     <string name="hub__path__markFailed">Det gick inte att spara. Försök igen.</string>
     <string name="hub__path__loading">Laddar …</string>
     <string name="hub__path__daysLabel">Skrivkursens dagar</string>
-    <string name="hub__path__signedOut">Logga in för att följa skrivkursen.</string>
 </resources>

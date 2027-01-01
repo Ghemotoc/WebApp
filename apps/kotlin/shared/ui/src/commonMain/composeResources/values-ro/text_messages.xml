@@ -90,7 +90,7 @@
     <!-- %1 = name -->
     <string name="messages__block__title">Blochezi %1$s?</string>
     <!-- %1 = name -->
-    <string name="messages__block__body">Niciunul nu-i mai poate scrie, menționa sau urmări pe celălalt. %1$s nu află.</string>
+    <string name="messages__block__body">Nu vă mai puteți scrie și nu vă mai puteți urmări. %1$s nu află.</string>
     <!-- %1 = name -->
     <string name="messages__block__confirm">Blochează %1$s</string>
     <string name="messages__block__saving">Se blochează…</string>

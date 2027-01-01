@@ -8,8 +8,8 @@
  *   NEWLOOK-6) while it is hidden, with "Only you can see this" and the way to Settings › Privacy;
  * - a visitor sees no box while it is hidden;
  * - "Show it on the profile" in Settings › Privacy saves at once, and then a visitor sees the box
- *   with "New reader · 1 of 4", "3 of 50 chapters read to Reader" and "Shown because … turned it
- *   on." (the band draws no reading level mark, as the board has none);
+ *   with "New reader · 1 of 4", the bar and "Shown because … turned it on.", without the line about
+ *   what is left, which only the reader sees (S1-E20-23);
  * - the profile with the level shown passes axe at 390, 768 and 1440 px, light and night, ro
  *   and en.
  * Test data: one completed story "Niveluri e2e" with three chapters by the owner persona, read
@@ -90,7 +90,9 @@ test.describe('reader levels (G7a)', () => {
       'href',
       '/settings#privacy',
     );
-    await expect(card.getByText('3 of 50 chapters read to Reader')).toBeVisible();
+    await expect(
+      card.getByText('Read 47 more chapters to reach the next level.', { exact: true }),
+    ).toBeVisible();
     await page.context().close();
   });
 
@@ -120,7 +122,9 @@ test.describe('reader levels (G7a)', () => {
     const card = page.getByRole('region', { name: 'Writing rank and reading level' });
     await expect(card.getByText('New reader · 1 of 4')).toBeVisible();
     await expect(card.getByText(/^Shown because .+ turned it on\.$/)).toBeVisible();
-    await expect(card.getByText('3 of 50 chapters read to Reader')).toBeVisible();
+    // Step 3: the bar stays, and the line about what is left is the reader's own (S1-E20-23).
+    await expect(card.getByRole('progressbar', { name: /Reader/ })).toBeVisible();
+    await expect(card.getByText('to reach the next level', { exact: false })).toHaveCount(0);
     await expect(card.getByText('Only you see this.', { exact: false })).toHaveCount(0);
     await page.context().close();
   });

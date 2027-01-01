@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Nome de usuário",
-    "hint": "De 3 a 30 caracteres, para encontrar e mencionar você. Palavrões, nomes parecidos com os da equipe e letras que imitam outras são bloqueados.",
+    "hint": "De 3 a 30 caracteres, para as pessoas encontrarem você. Palavrões, nomes parecidos com os da equipe e letras que imitam outras são bloqueados.",
     "checking": "Verificando…",
     "free": "@{{handle}} está livre.",
     "checkFailed": "Não foi possível verificar agora. Verificamos ao salvar.",
@@ -287,7 +287,7 @@
       "heading": "Segurança por aqui",
       "stepLine": "Passo {{step}} de {{total}} · para menores de 18 anos",
       "blockHeading": "Bloquear alguém",
-      "blockBody": "Use Bloquear em um perfil ou conversa. A pessoa não pode mandar mensagens, mencionar nem seguir você, e não recebe aviso.",
+      "blockBody": "Use Bloquear em um perfil ou conversa. A pessoa não pode mandar mensagens nem seguir você, e não recebe aviso.",
       "reportHeading": "Denunciar qualquer coisa",
       "reportBody": "Toda história, comentário, post e mensagem tem Denunciar. Uma pessoa lê cada denúncia.",
       "messagesHeading": "Quem pode mandar mensagens para você",

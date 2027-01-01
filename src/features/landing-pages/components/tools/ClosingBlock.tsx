@@ -20,7 +20,8 @@ import { tintClassOf } from '../../lib/tints';
 /**
  * Renders the band.
  *
- * @param props.joinButton - the page's main button, with the hero's words and link
+ * @param props.joinButton - the page's main button, with the hero's words and link; left out when
+ *   staff hide it, so the band has its quiet link alone (S1-E20-16)
  * @returns the band
  */
 export function ClosingBlock({
@@ -38,7 +39,7 @@ export function ClosingBlock({
   const secondLabel = wordsOf(block, language, 'second_label');
   return (
     <ClosingBand
-      picture={block.closing_picture ?? 'unravel'}
+      picture={block.picture_hidden === true ? null : (block.closing_picture ?? 'unravel')}
       tintClass={tintClassOf(block.tint)}
       heading={wordsOf(block, language, 'heading')}
       line={
@@ -52,7 +53,7 @@ export function ClosingBlock({
         <>
           {/* The page's main button, or the band's own when staff gave it words (S1-E11-96). */}
           {ownLabel === '' ? (
-            joinButton
+            block.main_button_hidden !== true && joinButton
           ) : (
             <a
               href={linkTo(safeLandingLink(block.link))}

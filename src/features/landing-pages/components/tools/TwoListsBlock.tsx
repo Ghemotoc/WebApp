@@ -2,14 +2,17 @@
  * TwoListsBlock: two lists side by side, each in its own box with a link under it (S1-E11-95; the
  * Together page's "Writing forums and spaces", the drawing of 23 Dec 2026). The rows say what a
  * visitor could talk about; they aren't live threads, so only the link can be pressed.
- * Who shows it: ToolBlockView. What it calls: parseListRows, parseListLink and useWebsiteLink, so a
+ * S1-E20-25: each list's name can have an icon beside it.
+ * Who shows it: ToolBlockView. What it calls: PlaceIcon, parseListRows, parseListLink and useWebsiteLink, so a
  * visitor at /ro stays in Romanian.
  */
 import { useId } from 'react';
 import { Link } from 'react-router';
 
 import { ArrowRightIcon } from '@/components/icons/ArrowRightIcon';
+import { PlaceIcon } from '@/components/icons/PlaceIcon';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
+import { parseRowIcons } from '@/lib/place-icons';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
 import { wordsOf } from '../../lib/blocks';
@@ -31,10 +34,12 @@ function ListBox({ block, language, side }: TwoListsProps & { side: 'left' | 'ri
   const linkTo = useWebsiteLink();
   const intro = wordsOf(block, language, `${side}_intro`);
   const link = parseListLink(wordsOf(block, language, `${side}_link`));
+  const icon = parseRowIcons(block.row_icons)[side === 'left' ? 0 : 1];
   return (
     <div className="flex min-w-0 flex-col gap-1 rounded-card bg-surface p-5 sm:p-8">
-      <h3 className="m-0 type-heading text-ink-heading">
-        {wordsOf(block, language, `${side}_title`)}
+      <h3 className="m-0 flex items-center gap-3 type-heading text-ink-heading">
+        {icon !== undefined && <PlaceIcon name={icon} />}
+        <span className="min-w-0">{wordsOf(block, language, `${side}_title`)}</span>
       </h3>
       {intro !== '' && <p className="m-0 type-body text-ink">{intro}</p>}
       <ul className="m-0 mt-3 list-none divide-y divide-hairline p-0">
