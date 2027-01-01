@@ -469,6 +469,36 @@ export async function addRelationship(
 }
 
 /**
+ * Changes a relationship of the writer's and nothing else about it: "Keep private", the chapter
+ * readers see it from and its place in the list stay (S1-E17-41). Undo is the same call with the
+ * old values.
+ *
+ * @param client - the shared Supabase client
+ * @param relationshipId - the relationship to change
+ * @param relationship - how it reads from now on, between the same two characters
+ * Errors: throws when the relationship isn't the writer's or is gone, when the database refuses it
+ *   (a relationship that is already there: hint 'already_there') or can't be reached.
+ */
+export async function changeRelationship(
+  client: AppSupabaseClient,
+  relationshipId: string,
+  relationship: NewRelationship,
+): Promise<void> {
+  const answer = await client.rpc('change_character_relationship', {
+    relationship_id: relationshipId,
+    first_character_id: relationship.fromId,
+    relationship_kind: relationship.kind,
+    custom_label: relationship.customLabel,
+    note: relationship.note,
+    reverse_label: relationship.reverseLabel,
+    cousin_degree: relationship.cousinDegree ?? undefined,
+    cousin_removed: relationship.cousinRemoved ?? undefined,
+  });
+  // checkedAnswer keeps the database's hint, so the form can say "already there", as for a new one.
+  checkedAnswer(answer, 'change the relationship');
+}
+
+/**
  * The row delete_character_relationship() hands back, kept only to give it to
  * restoreRelationship() for Undo (design books item 14). The screen never reads inside it.
  */
