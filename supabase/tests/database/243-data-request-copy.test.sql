@@ -83,8 +83,9 @@ select throws_ok($$ select public.admin_data_request_export((select id from test
 select lives_ok($$ select public.admin_data_request_export((select id from test_requests where name = 'kid_app')) $$,
   'a 14-year-old''s own request, made in the app, gets a copy');
 select is((select public.admin_data_request_export(id) - 'made_at' from test_requests where name = 'confirmed'),
-  (select document - 'made_at' from own_export),
-  'the staff copy holds exactly what Download my data gives the person');
+  -- Support has no safeguarding permission, so its copy has no group for messages from the team (S1-E10-41).
+  (select (document - 'made_at') #- '{tables,case_messages}' from own_export),
+  'the staff copy holds exactly what Download my data gives the person, without messages from the team');
 
 select pg_temp.as_postgres();
 select is((select count(*)::integer from public.audit_log where action = 'data_request.copy_read'

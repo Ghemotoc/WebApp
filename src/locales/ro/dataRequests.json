@@ -229,6 +229,10 @@
       "sent": "Trimis pe {{sent}}. Încă nedeschis. Merge o singură dată: o oră de la prima deschidere.",
       "opened": "Trimis pe {{sent}}, deschis prima dată pe {{opened}}. A mers o oră de atunci.",
       "resend": "Trimite din nou linkul"
+    },
+    "leftOut": {
+      "goes_to_parent": "Un mesaj de la echipă nu este în această copie, pentru că ea ajunge la un părinte sau tutore. Răspunsul la orice întrebare este același pentru fiecare cont: „Nu îți putem spune mai mult despre ce date de siguranță există, pentru niciun cont.”",
+      "made_without_permission": "Un mesaj de la echipă nu este în această copie, pentru că cine a făcut-o nu are permisiunea de protecție."
     }
   },
   "parent": {

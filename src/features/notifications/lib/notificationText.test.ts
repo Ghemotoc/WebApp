@@ -284,6 +284,22 @@ describe('notificationText', () => {
     expect(text.href).toBe('/s/salt-mine-choir/abc123');
   });
 
+  it('a message from the team says only that there is one, and opens in the Inbox', () => {
+    const message: AppNotification = {
+      ...newChapter,
+      id: 'note-1',
+      kind: 'team_message',
+      category: 'staff',
+      actors: [],
+      actorCount: 0,
+      isRequired: true,
+    };
+    const text = notificationText(englishT(), message, null);
+    expect(text.what).toBe('You have a message from the team.');
+    expect(text.quote).toBeNull();
+    expect(text.href).toBe('/inbox?note=note-1');
+  });
+
   it('a decision with a statement of reasons links to the reasons', () => {
     const decision: AppNotification = {
       ...newChapter,

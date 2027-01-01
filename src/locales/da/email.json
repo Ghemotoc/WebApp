@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Kontoen blev lukket på grund af aldersreglerne. Indholdet beholdes i {{days}} dage. Den tid udløber {{date}}.",
     "accountDeletionWaitsFully": "Der er en åben klage over, at kontoen blev lukket. Intet slettes, før den er afgjort.",
     "accountDeletionKeptUntil": "Det her beholder vi: udelukkelsen og en omkodet form af e-mailadressen. Vi beholder dem indtil {{date}}. De forhindrer en udelukket person i at blive medlem igen.",
-    "accountDeletionBanToo": "Udelukkelsen og den omkodede form af e-mailadressen slettes samme dag."
+    "accountDeletionBanToo": "Udelukkelsen og den omkodede form af e-mailadressen slettes samme dag.",
+    "subjectTeamMessage": "Du har en besked fra teamet",
+    "teamMessage": "Du har en besked fra teamet. Åbn notifikationerne for at læse den."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} har bedt om dit samtykke til en konto på {{productName}}",

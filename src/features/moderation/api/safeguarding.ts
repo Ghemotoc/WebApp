@@ -30,6 +30,8 @@ export interface SupportContacts {
   /** True when these are the international directories: no contacts there, or no country known. */
   isFallback: boolean;
   contacts: SupportContact[];
+  /** The language the person reads in, for the ready message (S1-E10-41); null when not known. */
+  language: string | null;
 }
 
 /** One referral to an authority. */
@@ -109,6 +111,7 @@ export async function fetchSupportContacts(
   const answer = data !== null && typeof data === 'object' && !Array.isArray(data) ? data : {};
   return {
     countryCode: text(answer, 'country_code'),
+    language: text(answer, 'language'),
     isFallback: answer.is_fallback === true,
     contacts: listOf(answer.contacts).map((contact) => ({
       kind: text(contact, 'kind') ?? '',

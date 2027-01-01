@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Questo account è stato chiuso per le regole sull’età. I suoi contenuti restano conservati per {{days}} giorni. Questo periodo finisce il {{date}}.",
     "accountDeletionWaitsFully": "C’è un reclamo in corso contro la chiusura dell’account. Non viene eliminato niente prima della decisione.",
     "accountDeletionKeptUntil": "Che cosa conserviamo: l’espulsione e una forma illeggibile dell’indirizzo email. Li conserviamo fino al {{date}}. Servono a impedire che una persona espulsa si iscriva di nuovo.",
-    "accountDeletionBanToo": "L’espulsione e la forma illeggibile dell’indirizzo email vengono eliminate lo stesso giorno."
+    "accountDeletionBanToo": "L’espulsione e la forma illeggibile dell’indirizzo email vengono eliminate lo stesso giorno.",
+    "subjectTeamMessage": "Hai un messaggio dal team",
+    "teamMessage": "Hai un messaggio dal team. Apri le notifiche per leggerlo."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} Le chiede il consenso per avere un account su {{productName}}",

@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "This account was closed because of the age rules. Its content is kept for {{days}} days. That time ends on {{date}}.",
     "accountDeletionWaitsFully": "There is an open appeal against the closing of the account. Nothing is deleted until it is decided.",
     "accountDeletionKeptUntil": "What we keep: the ban and a scrambled form of the email address. We keep them until {{date}}. They keep a banned person from joining again.",
-    "accountDeletionBanToo": "The ban and the scrambled form of the email address are deleted on the same day."
+    "accountDeletionBanToo": "The ban and the scrambled form of the email address are deleted on the same day.",
+    "subjectTeamMessage": "You have a message from the team",
+    "teamMessage": "You have a message from the team. Open notifications to read it."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} asked you to agree to their {{productName}} account",

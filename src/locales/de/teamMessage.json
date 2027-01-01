@@ -1,0 +1,21 @@
+{
+  "heading": "Nachricht vom Team",
+  "sent": "Gesendet am {{date}}",
+  "kept": "Wir löschen diese Nachricht nach 90 Tagen. Du kannst sie früher löschen.",
+  "delete": "Nachricht löschen",
+  "question": "Nachricht löschen? Du kannst sie nicht zurückholen.",
+  "confirm": "Löschen",
+  "keep": "Behalten",
+  "deleteFailed": "Die Nachricht konnte nicht gelöscht werden. Versuch es noch einmal.",
+  "loadFailed": "Die Nachricht konnte nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.",
+  "gone": "Diese Nachricht ist nicht mehr hier.",
+  "ready": {
+    "worried": "Wir haben gelesen, was du geschrieben hast, und machen uns Sorgen um dich.",
+    "nothingWrong": "Du hast nichts falsch gemacht.",
+    "emergency": "Wenn du dir heute etwas antun könntest, ruf jetzt {{emergencyNumber}} an.",
+    "emergencyUnknown": "Wenn du dir heute etwas antun könntest, ruf die Notrufnummer an dem Ort an, an dem du bist.",
+    "helpline": "Wenn du mit jemandem reden möchtest, ruf hier an: {{helplineName}}, {{helplineNumber}}.",
+    "directory": "Hier findest du jemanden zum Reden: {{directoryLink}}.",
+    "trustedAdult": "Wenn es einen Erwachsenen gibt, dem du vertraust, zeig ihm diese Nachricht."
+  }
+}

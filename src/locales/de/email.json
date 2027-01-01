@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Dieses Konto wurde wegen der Altersregeln geschlossen. Seine Inhalte bleiben {{days}} Tage gespeichert. Diese Zeit endet am {{date}}.",
     "accountDeletionWaitsFully": "Es gibt eine offene Beschwerde gegen die Schließung des Kontos. Bis darüber entschieden ist, wird nichts gelöscht.",
     "accountDeletionKeptUntil": "Was wir behalten: den Ausschluss und die E-Mail-Adresse in umgewandelter Form (als Hash). Wir behalten sie bis zum {{date}}. Sie verhindern, dass eine ausgeschlossene Person wieder Mitglied wird.",
-    "accountDeletionBanToo": "Der Ausschluss und die umgewandelte E-Mail-Adresse werden am selben Tag gelöscht."
+    "accountDeletionBanToo": "Der Ausschluss und die umgewandelte E-Mail-Adresse werden am selben Tag gelöscht.",
+    "subjectTeamMessage": "Du hast eine Nachricht vom Team",
+    "teamMessage": "Du hast eine Nachricht vom Team. Öffne die Benachrichtigungen, um sie zu lesen."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} bittet dich um deine Einwilligung für ein Konto bei {{productName}}",

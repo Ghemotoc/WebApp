@@ -235,6 +235,7 @@ enum class NotificationKind {
     @SerialName("series_new_book") SERIES_NEW_BOOK,
     @SerialName("first_reader_invited") FIRST_READER_INVITED,
     @SerialName("first_reader_answered") FIRST_READER_ANSWERED,
+    @SerialName("team_message") TEAM_MESSAGE,
 }
 
 /** The database enum picture_kind. */

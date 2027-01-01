@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Ce compte a été fermé à cause des règles sur l’âge. Son contenu est gardé pendant {{days}} jours. Ce délai se termine le {{date}}.",
     "accountDeletionWaitsFully": "Une réclamation contre la fermeture du compte est en cours. Rien n’est supprimé avant la décision.",
     "accountDeletionKeptUntil": "Ce que nous gardons : l’exclusion et une forme illisible de l’adresse e-mail. Nous les gardons jusqu’au {{date}}. Ces données empêchent une personne exclue de revenir.",
-    "accountDeletionBanToo": "L’exclusion et la forme illisible de l’adresse e-mail sont supprimées le même jour."
+    "accountDeletionBanToo": "L’exclusion et la forme illisible de l’adresse e-mail sont supprimées le même jour.",
+    "subjectTeamMessage": "Tu as un message de l’équipe",
+    "teamMessage": "Tu as un message de l’équipe. Ouvre les notifications pour le lire."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} vous demande votre accord pour son compte {{productName}}",

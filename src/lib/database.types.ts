@@ -1466,6 +1466,7 @@ export type Database = {
           created_at: string;
           id: string;
           note: string;
+          sent_message: boolean;
           user_id: string;
         };
         ComputedFields: never;
@@ -1475,6 +1476,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           note: string;
+          sent_message?: boolean;
           user_id: string;
         };
         Update: {
@@ -1483,6 +1485,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           note?: string;
+          sent_message?: boolean;
           user_id?: string;
         };
         Relationships: [
@@ -1541,6 +1544,46 @@ export type Database = {
           },
           {
             foreignKeyName: 'case_kept_texts_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      case_messages: {
+        Row: {
+          case_id: string;
+          created_at: string;
+          id: string;
+          user_id: string;
+          words: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          case_id: string;
+          created_at?: string;
+          id?: string;
+          user_id: string;
+          words: string;
+        };
+        Update: {
+          case_id?: string;
+          created_at?: string;
+          id?: string;
+          user_id?: string;
+          words?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'case_messages_case_id_fkey';
+            columns: ['case_id'];
+            isOneToOne: true;
+            referencedRelation: 'cases';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'case_messages_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -14798,6 +14841,7 @@ export type Database = {
           action: Database['public']['Enums']['moderation_action'];
           created_at: string;
           note: string;
+          sent_message: boolean;
           staff_handle: string;
         }[];
       };
@@ -15005,6 +15049,7 @@ export type Database = {
         };
       };
       admin_data_request_export: { Args: { target_request_id: string }; Returns: Json };
+      admin_data_request_left_out: { Args: { target_request_id: string }; Returns: string };
       admin_data_request_target: {
         Args: { must_be_open: boolean; target_request_id: string };
         Returns: {
@@ -19059,6 +19104,7 @@ export type Database = {
       delete_moderation_case: { Args: { target_case_id: string }; Returns: undefined };
       delete_my_account_now: { Args: Record<PropertyKey, never>; Returns: Json };
       delete_my_story: { Args: { story_slug: string }; Returns: Json };
+      delete_my_team_message: { Args: { target_notification_id: string }; Returns: undefined };
       delete_plan_act: { Args: { act_id: string; story_slug: string }; Returns: Json };
       delete_reading_list: { Args: { list_id: string }; Returns: Json };
       delete_removed_pictures: { Args: { ending_case_id: string }; Returns: number };
@@ -19211,6 +19257,7 @@ export type Database = {
       export_tables_of: { Args: { owner_id: string }; Returns: Json };
       export_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       export_without_left_out: { Args: { document: Json; target_user_id: string }; Returns: Json };
+      export_without_team_messages: { Args: { tables: Json }; Returns: Json };
       face_age_check_result: {
         Args: {
           adult_face_age: number;
@@ -21594,6 +21641,7 @@ export type Database = {
         }[];
       };
       my_teacher_check: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_team_message: { Args: { target_notification_id: string }; Returns: Json };
       my_unread_notification_count: { Args: Record<PropertyKey, never>; Returns: number };
       my_waitlist: { Args: Record<PropertyKey, never>; Returns: Json };
       my_week_numbers: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -22413,6 +22461,7 @@ export type Database = {
       purge_old_age_proofs: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_audit_log: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_call_log: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_case_messages: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_cases: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_chapter_autosaves: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_client_errors: { Args: Record<PropertyKey, never>; Returns: number };
@@ -23526,6 +23575,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      safeguarding_log_actions: { Args: Record<PropertyKey, never>; Returns: string[] };
       safety_contact_values: {
         Args: {
           target: Omit<
@@ -23557,6 +23607,16 @@ export type Database = {
       };
       save_canva_connection: {
         Args: { access_ciphertext: string; access_expires: string; refresh_ciphertext: string };
+        Returns: undefined;
+      };
+      save_case_message: {
+        Args: {
+          message_words: string;
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
         Returns: undefined;
       };
       save_chapter_draft: {
@@ -25976,7 +26036,8 @@ export type Database = {
         | 'profile_changed_by_staff'
         | 'series_new_book'
         | 'first_reader_invited'
-        | 'first_reader_answered';
+        | 'first_reader_answered'
+        | 'team_message';
       picture_kind:
         | 'cover'
         | 'avatar'
@@ -26402,6 +26463,7 @@ export const Constants = {
         'series_new_book',
         'first_reader_invited',
         'first_reader_answered',
+        'team_message',
       ],
       picture_kind: [
         'cover',

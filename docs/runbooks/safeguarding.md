@@ -14,8 +14,9 @@ the reason. After that only safeguarding staff see it.
 ## The steps (the checklist on the case page)
 
 1. **Is anyone at risk right now?** Read the reports and the content.
-2. **If a life is at risk, call 112 first and say which country the person is in.** Then carry on in
-   the app. Short emergency numbers work only inside their own country, so 112 is the number staff in
+2. **If a life is at risk, call 112 first.** You reach the emergency center of the country you call
+   from. Say which country the person is in and ask them to pass it on. If they can't, call the police
+   where you are. Then carry on in the app. Short emergency numbers work only inside their own country, so 112 is the number staff in
    Europe can dial.
 3. **Support contacts.** The case page lists the children's helpline and the emergency numbers for
    the person's country (two international directories when we have none for that country, or don't know it:
@@ -35,6 +36,9 @@ the reason. After that only safeguarding staff see it.
    short note. This is our record that we told them.
 7. **Decide the case.** The usual Decision panel: the action, the note for the log, and what we tell
    the person. Remember the person may be a child: plain, kind words, and the helpline.
+   With "No action" you can send a message from the team instead (S1-E10-41). If a copy of the
+   member's data for the member was made without the safeguarding permission, it leaves that message
+   out: a person with the permission makes the copy again.
 
 ## Who to call
 

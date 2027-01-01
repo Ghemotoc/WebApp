@@ -131,7 +131,8 @@
     "forumReply_few": "replied in “{{title}}”.",
     "forumReply_other": "replied in “{{title}}”.",
     "assignmentDue": "“{{title}}” is due within a day.",
-    "staffChangedProfile": "we changed the {{detail}} on this account."
+    "staffChangedProfile": "we changed the {{detail}} on this account.",
+    "teamMessage": "You have a message from the team."
   },
   "grouped": {
     "reactions_one": "{{count}} reaction",
@@ -209,7 +210,8 @@
     "seePrivacy": "See privacy settings",
     "startExploring": "Start exploring",
     "openThread": "Open the thread",
-    "openSettings": "Open Settings"
+    "openSettings": "Open Settings",
+    "openMessage": "Open the message"
   },
   "unread": "Unread",
   "empty": {

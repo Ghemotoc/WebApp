@@ -1,0 +1,21 @@
+{
+  "heading": "Mesaj de la echipă",
+  "sent": "Trimis pe {{date}}",
+  "kept": "Ștergem mesajul acesta după 90 de zile. Îl poți șterge și mai devreme.",
+  "delete": "Șterge mesajul",
+  "question": "Ștergi mesajul? Nu îl mai poți recupera.",
+  "confirm": "Șterge",
+  "keep": "Păstrează-l",
+  "deleteFailed": "Mesajul nu s-a putut șterge. Încearcă din nou.",
+  "loadFailed": "Mesajul nu s-a putut încărca. Reîncarcă pagina ca să încerci din nou.",
+  "gone": "Mesajul acesta nu mai e aici.",
+  "ready": {
+    "worried": "Am citit ce ai scris și ne facem griji pentru tine.",
+    "nothingWrong": "Nu ai greșit cu nimic.",
+    "emergency": "Dacă simți că ți-ai putea face rău azi, sună acum la {{emergencyNumber}}.",
+    "emergencyUnknown": "Dacă simți că ți-ai putea face rău azi, sună la numărul de urgență din țara în care ești.",
+    "helpline": "Dacă vrei să vorbești cu cineva, sună la {{helplineName}}: {{helplineNumber}}.",
+    "directory": "Aici găsești pe cineva cu care să vorbești: {{directoryLink}}.",
+    "trustedAdult": "Dacă există un adult în care ai încredere, arată-i mesajul acesta."
+  }
+}

@@ -222,6 +222,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Cada verificação de idade: resultado e data, nunca uma foto.</string>
     <string name="dataExport__guide__tables__appeals">Reclamações contra decisões de moderação.</string>
     <string name="dataExport__guide__tables__blocks">As contas que você bloqueou.</string>
+    <string name="dataExport__guide__tables__case_messages">Mensagens da equipe. Apagadas depois de 90 dias.</string>
     <string name="dataExport__guide__tables__certificates">Certificados de escrita.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">Capítulos de colegas abertos em uma turma com pontos, para que os pontos venham depois da leitura.</string>
     <string name="dataExport__guide__tables__class_point_gifts">Pontos de turma dados a capítulos de colegas, com os recados.</string>

@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Acest cont a fost închis din cauza regulilor despre vârstă. Conținutul lui se păstrează {{days}} de zile. Acest termen se încheie pe {{date}}.",
     "accountDeletionWaitsFully": "Există o contestație deschisă despre închiderea contului. Nimic nu se șterge până la decizia despre ea.",
     "accountDeletionKeptUntil": "Ce păstrăm: interdicția și o formă amestecată a adresei de email. Le păstrăm până pe {{date}}. Ele împiedică o persoană cu interdicție să se înscrie din nou.",
-    "accountDeletionBanToo": "Interdicția și forma amestecată a adresei de email se șterg în aceeași zi."
+    "accountDeletionBanToo": "Interdicția și forma amestecată a adresei de email se șterg în aceeași zi.",
+    "subjectTeamMessage": "Ai un mesaj de la echipă",
+    "teamMessage": "Ai un mesaj de la echipă. Deschide notificările ca să îl citești."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",

@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Kontot stängdes på grund av åldersreglerna. Innehållet sparas i {{days}} dagar. Den tiden går ut {{date}}.",
     "accountDeletionWaitsFully": "Det finns ett öppet överklagande av att kontot stängdes. Inget raderas förrän det är avgjort.",
     "accountDeletionKeptUntil": "Det här sparar vi: spärren och en omkodad form av e-postadressen. Vi sparar dem till {{date}}. De hindrar en spärrad person från att gå med igen.",
-    "accountDeletionBanToo": "Spärren och den omkodade formen av e-postadressen raderas samma dag."
+    "accountDeletionBanToo": "Spärren och den omkodade formen av e-postadressen raderas samma dag.",
+    "subjectTeamMessage": "Du har ett meddelande från teamet",
+    "teamMessage": "Du har ett meddelande från teamet. Öppna notiserna för att läsa det."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} ber dig godkänna sitt konto på {{productName}}",

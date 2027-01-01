@@ -8,6 +8,8 @@
  *   referral (criteria 1 and 2);
  * - the admin, without the permission, moves another case into safeguarding and then no longer
  *   sees it (criterion 3);
+ * - "No action" offers a kind message; the person reads it in the Inbox and deletes it, and the list
+ *   never shows its words; with an empty field the page asks once (S1-E10-41);
  * - a safeguarding case page passes axe at 390, 768 and 1440 px.
  * Test data: reports on the teacher persona's profile, made here and removed afterwards.
  */
@@ -41,7 +43,7 @@ async function openAs(
  * person, because the same person's second report within a day only returns the first one.
  */
 async function reportTeacher(
-  reason: 'self_harm' | 'harassment',
+  reason: 'self_harm' | 'harassment' | 'threat_to_minor' | 'child_sexual_content',
   reporter: SignInPersonaName,
 ): Promise<string> {
   const { client } = await signInPersona(reporter);
@@ -55,13 +57,22 @@ async function reportTeacher(
   return runSql(`select id from public.cases where user_id = '${teacherId}' and status = 'open'`);
 }
 
+/** Closes a case without the page, so the next test's report opens a case of its own. */
+function closeByHand(caseId: string): void {
+  runSql(
+    `update public.cases set status = 'decided', decision = 'no_action', decided_at = now(),
+      decided_by_user_id = '00000000-0000-4000-8000-000000000010' where id = '${caseId}'`,
+  );
+}
+
 /** Removes this file's reports and cases (referrals go with their case). */
 function cleanUp(): void {
   runSql(`
     delete from public.notifications where case_id in (select id from public.cases where user_id = '${teacherId}');
     delete from public.reports where case_id in (select id from public.cases where user_id = '${teacherId}');
+    delete from public.case_actions where case_id in (select id from public.cases where user_id = '${teacherId}');
     delete from public.cases where user_id = '${teacherId}';
-    update public.profiles set locale = 'ro' where handle in ('moderator', 'admin');`);
+    update public.profiles set locale = 'ro' where handle in ('moderator', 'admin', 'teacher');`);
 }
 
 test.describe('safeguarding (S1-E10-10)', () => {
@@ -88,10 +99,88 @@ test.describe('safeguarding (S1-E10-10)', () => {
     await panel.getByRole('button', { name: 'Log the referral' }).click();
     await expect(panel.getByText(/Poliția Română \(DOS-123\)/)).toBeVisible();
     // The case stays open for the next test's own report, so it is closed here by hand.
-    runSql(
-      `update public.cases set status = 'decided', decision = 'no_action', decided_at = now(),
-        decided_by_user_id = '00000000-0000-4000-8000-000000000010' where id = '${caseId}'`,
+    closeByHand(caseId);
+  });
+
+  test('staff send the ready message with "No action", and the person reads and deletes it', async ({
+    browser,
+  }) => {
+    // The ready message is in the person's language, so the test sets it.
+    runSql(`update public.profiles set locale = 'ro' where handle = 'teacher';`);
+    const caseId = await reportTeacher('self_harm', 'pending_check');
+    const page = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId}`);
+    const form = page.getByRole('form', { name: 'Decision' });
+    // Step 1: only "No action" offers the message.
+    await form.getByText('Warn', { exact: true }).click();
+    await expect(form.getByLabel('Message to the person')).toHaveCount(0);
+    await form.getByText('No action', { exact: true }).click();
+    await form.getByLabel(/^Note for the case log/).fill('A poem about grief.');
+    await expect(form.getByText(/A message from the team replaces the usual notice/)).toBeVisible();
+    // Step 2: the ready words, in the person's language, with the number of their country. For an
+    // adult in Romania there is no checked helpline, so the message names none (SAFETY).
+    await form.getByRole('button', { name: 'Add the ready message' }).click();
+    const field = form.getByLabel('Message to the person');
+    await expect(field).toHaveValue(/Nu ai greșit cu nimic.*sună acum la 112\.$/);
+    await form.getByRole('button', { name: 'Send decision' }).click();
+    await expect(page.getByText('A message from the team went to the person.')).toBeVisible();
+
+    // Step 3: the person's list says only that there is a message.
+    const reader = await openAs(browser, 'teacher', '/inbox');
+    const row = reader.getByRole('link', { name: /You have a message from the team/ });
+    await expect(row).toBeVisible();
+    await expect(reader.getByText('Nu ai greșit cu nimic')).toHaveCount(0);
+    // Step 4: the words show after opening it, and go for good when the person deletes them.
+    await row.click();
+    await expect(reader.getByRole('heading', { name: 'Message from the team' })).toBeVisible();
+    await expect(reader.getByText(/Nu ai greșit cu nimic/)).toBeVisible();
+    await reader.getByRole('button', { name: 'Delete message' }).click();
+    await expect(reader.getByText("Delete this message? You can't get it back.")).toBeFocused();
+    await reader.getByRole('button', { name: 'Delete', exact: true }).click();
+    await expect(row).toHaveCount(0);
+    expect(runSql(`select count(*) from public.case_messages where case_id = '${caseId}'`)).toBe(
+      '0',
     );
+  });
+
+  for (const reason of ['threat_to_minor', 'child_sexual_content'] as const) {
+    test(`a case about ${reason} has the empty field, without the ready message`, async ({
+      browser,
+    }) => {
+      // The same reporter again, so the earlier report is a few days old.
+      runSql(`update public.reports set created_at = created_at - interval '2 days' where case_id in
+        (select id from public.cases where user_id = '${teacherId}')`);
+      const caseId = await reportTeacher(reason, 'blocker');
+      const page = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId}`);
+      const form = page.getByRole('form', { name: 'Decision' });
+      await expect(page.getByText(/Support contacts for the person/)).toBeVisible();
+      await form.getByText('No action', { exact: true }).click();
+      await expect(form.getByLabel('Message to the person')).toBeVisible();
+      await expect(form.getByRole('button', { name: 'Add the ready message' })).toHaveCount(0);
+      closeByHand(caseId);
+    });
+  }
+
+  test('with an empty message the page asks once, then sends the decision without one', async ({
+    browser,
+  }) => {
+    // The same person reports again, a day later.
+    runSql(`update public.reports set created_at = created_at - interval '2 days' where case_id in
+      (select id from public.cases where user_id = '${teacherId}')`);
+    const caseId = await reportTeacher('self_harm', 'adult_writer');
+    const page = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId}`);
+    const form = page.getByRole('form', { name: 'Decision' });
+    await form.getByText('No action', { exact: true }).click();
+    await form.getByLabel(/^Note for the case log/).fill('Nothing to worry about.');
+    await form.getByRole('button', { name: 'Send decision' }).click();
+    await expect(form.getByText(/Send no message\? The person still gets a notice/)).toBeVisible();
+    expect(runSql(`select status from public.cases where id = '${caseId}'`)).toBe('open');
+    await form.getByRole('button', { name: 'Send without a message' }).click();
+    await expect(page.getByText('Decision saved. Case and its reports closed.')).toBeVisible();
+    expect(
+      runSql(
+        `select kind from public.notifications where case_id = '${caseId}' and user_id = '${teacherId}'`,
+      ),
+    ).toBe('moderation_decision');
   });
 
   test('the admin moves a case into safeguarding and then no longer sees it', async ({

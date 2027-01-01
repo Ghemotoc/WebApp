@@ -167,7 +167,9 @@
     "accountDeletionTermDays": "Esta conta foi encerrada por causa das regras de idade. O conteúdo dela fica guardado por {{days}} dias. Esse prazo termina em {{date}}.",
     "accountDeletionWaitsFully": "Há uma reclamação em andamento contra o encerramento da conta. Nada é excluído antes da decisão.",
     "accountDeletionKeptUntil": "O que guardamos: o banimento e uma forma ilegível do endereço de e-mail. Guardamos isso até {{date}}, para impedir que uma pessoa banida crie outra conta.",
-    "accountDeletionBanToo": "O banimento e a forma ilegível do endereço de e-mail são excluídos no mesmo dia."
+    "accountDeletionBanToo": "O banimento e a forma ilegível do endereço de e-mail são excluídos no mesmo dia.",
+    "subjectTeamMessage": "Você tem uma mensagem da equipe",
+    "teamMessage": "Você tem uma mensagem da equipe. Abra as notificações para ler."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} pede o seu consentimento para ter uma conta no {{productName}}",

@@ -645,6 +645,18 @@ describe('the email about a closed account, with a copy of the data (S1-E13-10)'
     expect(email?.text).toContain('https://site.test/account-copy#copy-token');
   });
 
+  it('tells about a message from the team without a word of it (S1-E10-41)', async () => {
+    const [email] = await sendOnce([
+      claimed({
+        delivery: 'required',
+        unsubscribe_key: null,
+        items: [{ ...nobody, kind: 'team_message' }],
+      }),
+    ]);
+    expect(email?.subject).toBe('You have a message from the team');
+    expect(email?.text).toContain('Open notifications to read it.');
+  });
+
   it('says when a machine translated the text for the moderator (S1-E18-04)', async () => {
     const ban = {
       ...nobody,
