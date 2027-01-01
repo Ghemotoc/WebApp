@@ -238,6 +238,8 @@ select is(pg_temp.listed('library', 'reading'), 'adult, teen', 'website: both sa
 -- The app says as little about it as the website does (Sam, 1 January 2027).
 reset role;
 update public.stories set rating = '16_plus' where slug = 'teen-e553';
+-- The year given at sign-up never changes, so the test switches that rule off for itself.
+alter table public.profiles disable trigger profiles_birth_year_never_changes;
 update public.profiles set birth_date = null, birth_month = null,
   birth_year = extract(year from public.romania_today())::integer - 15
 where id = '00000000-0000-4000-8000-000000000001';
