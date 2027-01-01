@@ -209,6 +209,7 @@
       "eye": ["eye", "regular"],
       "tag": ["tag", "regular"],
       "text_lines": ["text-align-left", "regular"],
+      "megaphone": ["megaphone", "regular"],
       "feather": ["feather", "regular"],
       "pause": ["pause", "fill"],
       "play": ["play", "fill"]

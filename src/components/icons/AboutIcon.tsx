@@ -28,7 +28,8 @@ export type AboutIconName =
   | 'feather'
   | 'eye'
   | 'tag'
-  | 'text_lines';
+  | 'text_lines'
+  | 'megaphone';
 
 /** The three sizes Robert allows (19 Dec 2026, 16:18 UTC). */
 export type AboutIconSize = 20 | 24 | 32;

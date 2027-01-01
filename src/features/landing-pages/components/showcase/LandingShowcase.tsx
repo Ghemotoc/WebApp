@@ -25,7 +25,7 @@ import { ShowcaseReader } from './ShowcaseReader';
 /** The kinds this file draws. The others are hero looks of their own, with no browser bar. */
 type DrawnShowcaseKind = Exclude<
   LandingShowcaseKind,
-  'cover_wall' | 'tool' | 'who_can_read' | 'words_card'
+  'cover_wall' | 'tool' | 'who_can_read' | 'words_card' | 'fluff'
 >;
 
 /** The address each drawing shows in its browser bar, after the site's domain. */

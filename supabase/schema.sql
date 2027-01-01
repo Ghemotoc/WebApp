@@ -44549,7 +44549,8 @@ begin
       end if;
     end loop;
   end if;
-  if showcase_kind not in ('', 'tool', 'words_card') then
+  -- S1-E20-16: the ball of fluff beside the words is decoration, so it has nothing to describe.
+  if showcase_kind not in ('', 'tool', 'words_card', 'fluff') then
     if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall', 'who_can_read') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
@@ -44599,7 +44600,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture or card of words and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92, S1-E20-14).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture or card of words and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92, S1-E20-14, S1-E20-16).';
 
 
 
@@ -45097,7 +45098,7 @@ CREATE OR REPLACE FUNCTION "public"."landing_icon_card_problems"("block" "jsonb"
     AS $_$
   select case when block ->> 'kind' = 'icon_cards' then
     public.landing_about_lines_problems(block, block_path, 'icon_lines', 2, 4,
-      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(key|eye|chat|tag|text_lines|members) *'
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(key|eye|chat|tag|text_lines|members|cap|library|pen|megaphone) *'
       || '(\| *(lilac|sky|yellow|pink|green)? *'
       || '(\| *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *'
       || '(; *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *)*)?)?$')
@@ -45108,7 +45109,7 @@ $_$;
 ALTER FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards (S1-E20-22).';
+COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards (S1-E20-22, S1-E20-16).';
 
 
 

@@ -21,6 +21,8 @@
  *                with the choice a writer makes when publishing on the right (SideCardHero).
  *   words_card   The Plans page (S1-E20-14): a tinted band with the words on the left and, when staff
  *                wrote any, a white card with a few words on the right (WordsCardHero).
+ *   fluff        Team up with us (S1-E20-16): a tinted band with the words on the left and a ball of
+ *                fluff on the right (FluffHero).
  *   plain        Any other page (contests, campaigns): the older open hero of board A10.
  * Who calls it: LandingPageView (to leave the moved block out of the list) and LandingHero (to
  * draw it). What it calls: nothing.

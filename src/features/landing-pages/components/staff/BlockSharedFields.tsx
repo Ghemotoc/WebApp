@@ -41,7 +41,7 @@ interface BlockSharedFieldsProps {
 }
 
 /** The product pictures whose hero is a tinted band, so staff pick its tint. */
-const tintedShowcases: readonly string[] = ['tool', 'who_can_read', 'words_card'];
+const tintedShowcases: readonly string[] = ['tool', 'who_can_read', 'words_card', 'fluff'];
 
 /** The three key dates, in the order they happen, with their labels' keys. */
 const dateParts = [
@@ -198,32 +198,19 @@ function ClosingPictureField({ block, index, onChange }: BlockSharedFieldsProps)
 
 /**
  * The closing band's fields (S1-E11-92): where its second link goes, its tint, its picture
- * (S1-E11-93) and whether it shows the live early-member offer.
+ * (S1-E11-93) or none (S1-E20-16) and whether it shows the live early-member offer.
  *
- * @returns the four fields
+ * @returns the fields
  */
 function ClosingFields(props: BlockSharedFieldsProps) {
-  const { t } = useLandingPageTranslation();
-  const { block, index, onChange } = props;
-  const switchId = `landing-b${index}-offer-line`;
   return (
     <div className="flex flex-col gap-3">
       <LinkField {...props} />
       <TintField {...props} />
-      <ClosingPictureField {...props} />
-      <label
-        htmlFor={switchId}
-        className="inline-flex min-h-6 items-center gap-2 type-body text-ink"
-      >
-        <input
-          id={switchId}
-          type="checkbox"
-          className="h-5 w-5"
-          checked={block.offer_line === true}
-          onChange={(event) => onChange({ ...block, offer_line: event.target.checked })}
-        />
-        {t('editor.offerLine')}
-      </label>
+      {props.block.picture_hidden !== true && <ClosingPictureField {...props} />}
+      <SwitchField {...props} name="picture_hidden" />
+      <SwitchField {...props} name="main_button_hidden" />
+      <SwitchField {...props} name="offer_line" />
     </div>
   );
 }
@@ -255,32 +242,66 @@ function HeroFields(props: BlockSharedFieldsProps) {
         {t('editor.liveCount')}
       </label>
       <HeroShowcaseFields {...props} />
-      {/* Only these heroes are a tinted band: a product page's (S1-E11-92), Where to post (S1-E20-22)
-          and Plans (S1-E20-14). */}
+      {/* Only these heroes are a tinted band: a product page's (S1-E11-92), Where to post (S1-E20-22),
+          Plans (S1-E20-14) and Team up with us (S1-E20-16). */}
       {tintedShowcases.includes(block.showcase ?? '') && <TintField {...props} />}
     </div>
   );
 }
 
+/** The switches of a block: each is a yes or no of its own. */
+type BlockSwitch =
+  'offer_line' | 'picture_hidden' | 'main_button_hidden' | 'heading_hidden' | 'cards_open';
+
+/** The words beside each switch. */
+const switchLabelKeys = {
+  offer_line: 'editor.offerLine',
+  picture_hidden: 'editor.pictureHidden',
+  main_button_hidden: 'editor.mainButtonHidden',
+  heading_hidden: 'editor.headingHidden',
+  cards_open: 'editor.cardsOpen',
+} as const satisfies Record<BlockSwitch, string>;
+
 /**
- * Whether the icon cards' heading is drawn or only read by screen readers (S1-E20-22).
+ * One of a block's switches, as a checkbox with its words.
  *
- * @returns the switch
+ * @param props.name - the block's field
+ * @returns the checkbox
  */
-function HiddenHeadingField({ block, index, onChange }: BlockSharedFieldsProps) {
+function SwitchField({
+  block,
+  index,
+  onChange,
+  name,
+}: BlockSharedFieldsProps & { name: BlockSwitch }) {
   const { t } = useLandingPageTranslation();
-  const switchId = `landing-b${index}-heading-hidden`;
+  const switchId = `landing-b${index}-${name.replaceAll('_', '-')}`;
   return (
     <label htmlFor={switchId} className="inline-flex min-h-6 items-center gap-2 type-body text-ink">
       <input
         id={switchId}
         type="checkbox"
         className="h-5 w-5"
-        checked={block.heading_hidden === true}
-        onChange={(event) => onChange({ ...block, heading_hidden: event.target.checked })}
+        checked={block[name] === true}
+        onChange={(event) => onChange({ ...block, [name]: event.target.checked })}
       />
-      {t('editor.headingHidden')}
+      {t(switchLabelKeys[name])}
     </label>
+  );
+}
+
+/**
+ * The icon cards' switches: whether their heading is drawn or only read by screen readers
+ * (S1-E20-22), and whether the cards stay open on phones (S1-E20-16).
+ *
+ * @returns the two switches
+ */
+function IconCardsFields(props: BlockSharedFieldsProps) {
+  return (
+    <div className="flex flex-col gap-3">
+      <SwitchField {...props} name="heading_hidden" />
+      <SwitchField {...props} name="cards_open" />
+    </div>
   );
 }
 
@@ -292,7 +313,7 @@ const ownFieldsByKind: Partial<
   who_can_enter: AgeGroupFields,
   hero: HeroFields,
   closing: ClosingFields,
-  icon_cards: HiddenHeadingField,
+  icon_cards: IconCardsFields,
   featured: FeaturedFields,
 };
 

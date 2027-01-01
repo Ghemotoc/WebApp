@@ -86,6 +86,23 @@ describe('withBrandWords', () => {
     expect(wordsAt(storedContent, 0, 'en').title).toBe('About {{productName}}');
   });
 
+  it('names the product in the search title, which the browser tab shows', () => {
+    const filled = withBrandWords({
+      ...storedContent,
+      search: {
+        hidden: false,
+        en: { title: 'Partner with {{productName}}', description: '{{productName}} is free' },
+        ro: { title: '', description: '' },
+      },
+    });
+
+    expect(filled.search?.en).toEqual({
+      title: `Partner with ${brand.productName}`,
+      description: `${brand.productName} is free`,
+    });
+    expect(filled.search?.ro.title).toBe('');
+  });
+
   it('shows an address as a link in Markdown text and as plain words everywhere else', () => {
     const words = {
       heading: 'Write to {{contactEmail}}',
