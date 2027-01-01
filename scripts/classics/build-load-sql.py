@@ -202,7 +202,7 @@ def check_label(work):
     translator is never also the author: a collection takes "Various authors" or "Traditional (...)",
     and a book whose author is its translator carries no translator line.
     """
-    if work.get("delete") or work.get("withdraw"):
+    if work.get("delete") or work.get("withdraw") or work.get("republish"):
         return
     title, author = work.get("title") or "", work.get("author") or ""
     label = f"{work.get('id') or title}"
@@ -254,7 +254,8 @@ def pieces(work):
     if work.get("delete") and work.get("hidden") is not True and not isinstance(work.get("copy_chapters"), int):
         raise ValueError(f"{work.get('id') or work.get('title')}: a delete must give the copy's live chapters (copy_chapters)")
     check_label(work)
-    if work.get("withdraw") or work.get("delete") or work.get("details_only") or work.get("labels_only"):
+    if (work.get("withdraw") or work.get("republish") or work.get("delete") or work.get("details_only")
+            or work.get("labels_only")):
         yield dict(header, chapters=[])
         return
     current, size = [], 0
@@ -308,6 +309,11 @@ def keep_hidden_check(work, keep, countries_needed=249):
     source address, or a page address ("slug") ending in a listed code, at the top or inside an order.
     """
     ids, sources, codes = keep
+    # A rating in a flags_only row is only ever the Adult one, and only for a listed work (coordinator,
+    # 1 Jan 2027): these works may never be published below Adult.
+    if work.get("flags_only") is True and "rating" in work and (work["rating"] != "18_plus" or work.get("id") not in ids):
+        raise ValueError(f"{work.get('id')}: this work has fixed settings or is not listed: a flags_only row may set only the rating 18_plus, and only for a work "
+                         "in keep-hidden-ids.txt")
     if not ids:
         return
     parts = [work] + [value for value in work.values() if isinstance(value, dict)]
@@ -328,10 +334,45 @@ def keep_hidden_check(work, keep, countries_needed=249):
                     and work["withdraw"].strip() and work.get("chapters") == []
                     and not any(isinstance(value, dict) for value in work.values())
                     and set(work) == {"id", "title", "author", "language", "source_url", "withdraw", "chapters"})
-    if not hide_row and not withdraw_row:
+    # An Adult row (coordinator, 1 Jan 2027): the listed work rated 18_plus with the mature flag and a
+    # country list, and nothing else; the loader saves the rating and the flag before the countries.
+    adult_row = (named(work) and work.get("id") in ids and work.get("flags_only") is True
+                 and work.get("rating") == "18_plus" and work.get("mature_content") is True
+                 and isinstance(work.get("hidden_in_countries"), list) and len(work["hidden_in_countries"]) > 0
+                 and not work.get("chapters") and not any(isinstance(value, dict) for value in work.values())
+                 and not set(work) - {"id", "title", "author", "language", "source_url", "details_only",
+                                      "flags_only", "chapters", "hidden_in_countries", "rating", "mature_content"})
+    # A republish row undoes one withdraw (load-classic.sql Step 1b2): only the fields that find the work.
+    republish_row = (named(work) and work.get("id") in ids and work.get("republish") is True
+                     and work.get("chapters") == [] and not any(isinstance(value, dict) for value in work.values())
+                     and set(work) == {"id", "title", "author", "language", "source_url", "republish", "chapters"})
+    if not hide_row and not withdraw_row and not adult_row and not republish_row:
         name = work.get("id") or next((str(p.get("slug") or p.get("id")) for p in parts if named(p)), "?")
-        raise ValueError(f"{name}: this work stays hidden in every country (keep-hidden-ids.txt); "
-                         "only a flags_only row that hides it in every country, or a withdraw row, may name it")
+        raise ValueError(f"{name}: this work has fixed settings (keep-hidden-ids.txt); "
+                         "only a flags_only row that hides it in every country, a withdraw row, an Adult "
+                         "flags_only row (rating 18_plus, mature_content, countries) or a republish row may name it")
+
+
+def site_country_codes():
+    """The country codes the website knows (src/lib/country-codes.ts, the countryCodes list), or an empty
+    set when the file is missing. The site treats a book as hidden everywhere only when its
+    hidden_in_countries holds every one of them (coordinator, 1 Jan 2027)."""
+    path = os.path.join(HERE, "..", "..", "src", "lib", "country-codes.ts")
+    if not os.path.exists(path):
+        return set()
+    text = open(path, encoding="utf-8").read()
+    start = text.find("export const countryCodes")
+    if start < 0:
+        return set()
+    return set(re.findall(r"'([A-Z]{2})'", text[start:text.find("];", start)]))
+
+
+def missing_countries(work, codes, over=200):
+    """The site's codes that a row hiding a book in more than `over` countries leaves out ([] otherwise)."""
+    hidden = set(work.get("hidden_in_countries") or []) if isinstance(work.get("hidden_in_countries"), list) else set()
+    if not codes or len(hidden) <= over:
+        return []
+    return sorted(codes - hidden)
 
 
 def removal_pack(path):
@@ -425,9 +466,14 @@ def main(arguments):
     removal = {path: removal_pack(path) for path in paths} if len(paths) > 1 else {}
     previous = None
     keep = keep_hidden_list()
+    site_codes = site_country_codes()
     for path in paths:
       for work in read_works([path]):
         keep_hidden_check(work, keep)
+        missing = missing_countries(work, site_codes)
+        if missing:
+            print(f"countries: {work.get('id')} hides in {len(set(work['hidden_in_countries']))} countries "
+                  f"and leaves out {len(missing)} of the site's list: {' '.join(missing)}")
     for path in paths:
       # A run that carries a removal pack gives every pack its own part(s), in the order given, so the
       # run stops at the first pack that fails and the packs before it stay (coordinator, 28 Dec 2026

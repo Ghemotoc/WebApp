@@ -293,6 +293,7 @@ declare
   removed integer := 0;
   matches integer;
   live_count integer;
+  republish_from timestamptz;
 begin
   -- Step 1: the owner account stands in as the staff member who adds the work.
   select staff_roles.user_id into owner_id from public.staff_roles
@@ -318,6 +319,50 @@ begin
         'Withdrawn after the book-by-book check: ' || (work ->> 'withdraw'));
     end if;
     return clean_title || ': withdrawn (' || removed || ' chapters unpublished)';
+  end if;
+  -- Step 1b2: a work marked "republish" undoes exactly one withdraw (Step 1b above; coordinator,
+  -- 1 Jan 2027). It carries only the fields that find the work and no text. It refuses, and stops the
+  -- part, unless the book is Adult with the mature flag and a country list at that moment, the
+  -- withdraw's audit row exists, and every chapter is a draft that the withdraw itself stamped (its
+  -- unpublished_at is the audit row's moment, the same transaction's now()) and was live before
+  -- (it keeps its published text and first publish date). Those chapters go live again as they were:
+  -- same codes, order, words and dates, no revision, no job, no new chapter. A second run answers
+  -- that the book is already live.
+  if work ? 'republish' then
+    saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
+    if saved_story_id is null then
+      raise exception 'republish refused: % is not loaded', clean_title;
+    end if;
+    if not exists (select 1 from public.chapters where chapters.story_id = saved_story_id
+                   and chapters.deleted_at is null and chapters.status <> 'published')
+       and exists (select 1 from public.chapters where chapters.story_id = saved_story_id
+                   and chapters.deleted_at is null) then
+      return clean_title || ': already live';
+    end if;
+    if not exists (select 1 from public.stories where stories.id = saved_story_id and stories.rating = '18_plus'
+                   and stories.mature_content and cardinality(stories.hidden_in_countries) > 0) then
+      raise exception 'republish refused: % is not Adult with the mature flag and a country list', clean_title;
+    end if;
+    select audit_log.created_at into republish_from from public.audit_log
+    where audit_log.action = 'classics.unpublished' and audit_log.target_id = saved_story_id::text
+    order by audit_log.created_at desc limit 1;
+    if republish_from is null then
+      raise exception 'republish refused: % has no withdraw to undo', clean_title;
+    end if;
+    if exists (select 1 from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null
+               and (chapters.status <> 'draft' or chapters.unpublished_at is distinct from republish_from
+                    or chapters.published_body is null or chapters.first_published_at is null)) then
+      raise exception 'republish refused: not every chapter of % is a draft from that withdraw', clean_title;
+    end if;
+    update public.chapters set status = 'published', unpublished_at = null
+    where chapters.story_id = saved_story_id and chapters.deleted_at is null and chapters.status = 'draft'
+      and chapters.unpublished_at = republish_from and chapters.published_body is not null
+      and chapters.first_published_at is not null;
+    get diagnostics removed = row_count;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.republished', 'stories', saved_story_id::text, classics_id,
+      'Withdraw undone', jsonb_build_object('chapters', removed, 'withdrawn_at', republish_from));
+    return clean_title || ': republished (' || removed || ' chapters live again)';
   end if;
   -- Step 1c: a work marked "delete" is a second copy of a classic (Robert, 19 Dec 2026: one full
   -- entry stays, the other is deleted, not hidden). "keep" names the entry that stays: its title,
@@ -524,9 +569,25 @@ begin
   -- empty translator credit (fill_translator): its title, blurb, form, rating apart from the note's
   -- Adult, source and text stay exactly as they are (MATURE-2, 23 Dec 2026).
   if saved_story_id is not null and coalesce((work ->> 'flags_only')::boolean, false) then
-    repaired := (pg_temp.save_classic_countries(saved_story_id, work, owner_id))::integer
+    -- The Adult rating (only "18_plus"; build-load-sql.py allows it only for a work in
+    -- keep-hidden-ids.txt, coordinator 1 Jan 2027) and the mature flag are saved before the countries
+    -- change, so the book is never open anywhere below Adult.
+    if work ? 'rating' then
+      if work ->> 'rating' is distinct from '18_plus' then
+        raise exception 'a flags_only row may only set the rating 18_plus (%)', clean_title;
+      end if;
+      update public.stories set rating = '18_plus' where stories.id = saved_story_id and stories.rating <> '18_plus';
+      get diagnostics matches = row_count;
+      if matches > 0 then
+        insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+        values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+          'Rating set from the pack', jsonb_build_object('rating', '18_plus'));
+      end if;
+      repaired := matches;
+    end if;
+    repaired := repaired + (pg_temp.save_classic_flags(saved_story_id, work, owner_id))::integer
+      + (pg_temp.save_classic_countries(saved_story_id, work, owner_id))::integer
       + (pg_temp.fill_translator(saved_story_id, work, owner_id))::integer
-      + (pg_temp.save_classic_flags(saved_story_id, work, owner_id))::integer
       + (pg_temp.save_classic_reasons(saved_story_id, work, owner_id))::integer;
     return clean_title || case when repaired > 0 then ': flags saved' else ': flags already right' end;
   end if;

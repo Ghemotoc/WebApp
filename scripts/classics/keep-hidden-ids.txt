@@ -1,5 +1,5 @@
-# Works that stay hidden in every country. One per line: id, source address, the last part of the page address (- when not known).
-# build-load-sql.py accepts for these only a row with flags_only and every country hidden (see keep_hidden_check).
+# Works with fixed settings. One per line: id, source address, the last part of the page address (- when not known).
+# build-load-sql.py accepts for these only a hide row, a withdraw row, an Adult flags_only row (rating 18_plus, mature flag, countries) or a republish row (see keep_hidden_check). They are never published below Adult.
 pt-the-good-black-man https://pt.wikisource.org/w/index.php?oldid=249871 j4okq9
 pt-the-baron-of-lavos https://pt.wikisource.org/w/index.php?oldid=453961 e3yk2p
 fr-dec-justine-ou-les-malheurs-de-la-vertu https://fr.wikisource.org/w/index.php?oldid=16244055 jh28u2
