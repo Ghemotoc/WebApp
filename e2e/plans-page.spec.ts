@@ -30,9 +30,25 @@ import { signInPersona, useSessionInBrowser } from './support/personas';
 /** The English banner line the migration seeds. */
 const bannerLine = 'Join by 31 January 2027: Pro free for 12 months once plans open.';
 
-/** Switches the offer banner on or off for every visitor. */
-function switchOfferBanner(isOn: boolean) {
-  runSql(`update public.feature_flags set is_enabled = ${isOn} where key = 'offer_banner';`);
+/**
+ * Switches the offer banner on for every visitor, with a line that ends tomorrow, so the test reads
+ * the same after the offer's last day.
+ *
+ * @returns switches the banner off and puts the line's own end back
+ */
+function showOfferBanner(): () => void {
+  const endsAt = runSql(`
+    select ends_at from public.join_prompt_promotions
+    where placement = 'offer_banner' and language_code = 'en';`).trim();
+  const setEnd = (moment: string) =>
+    runSql(`update public.join_prompt_promotions set ends_at = ${moment}
+      where placement = 'offer_banner';`);
+  setEnd(`now() + interval '1 day'`);
+  runSql(`update public.feature_flags set is_enabled = true where key = 'offer_banner';`);
+  return () => {
+    runSql(`update public.feature_flags set is_enabled = false where key = 'offer_banner';`);
+    setEnd(`'${endsAt}'`);
+  };
 }
 
 /** The banner, by its name in English or Romanian (a member's account language may be either). */
@@ -173,8 +189,11 @@ test.describe('the Plans page (S1-E20-14)', () => {
 
 test.describe('the offer banner for visitors (board A10c)', () => {
   test.describe.configure({ mode: 'serial' });
-  test.beforeAll(() => switchOfferBanner(true));
-  test.afterAll(() => switchOfferBanner(false));
+  let putBack = () => {};
+  test.beforeAll(() => {
+    putBack = showOfferBanner();
+  });
+  test.afterAll(() => putBack());
 
   test('a visitor sees it above the top bar and See plans opens the Plans page', async ({
     page,
