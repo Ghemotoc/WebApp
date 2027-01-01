@@ -78,10 +78,11 @@ and TAGS2.
 
 ## decbatchbooks: the first Nina and George books
 
-- `works-decbatchbooks` holds the Nina and George list's books that are free in every country on 1 Jan 2027, and
-  only those (the rest wait until the book files leave this repository): Taylor's The Principles of Scientific
-  Management (1911), and in their original languages Durkheim's Le Suicide (1897) and Les Formes élémentaires de
-  la vie religieuse (1912, with all of his own notes) and the Manifest der Kommunistischen Partei (London, 1848).
+- `works-decbatchbooks` holds Nina and George list books that are free in every country on 1 Jan 2027, and only
+  those (the rest wait until the book files leave this repository): Taylor's The Principles of Scientific
+  Management (1911), Durkheim's Les Formes élémentaires de la vie religieuse (1912, in French, with all of his own
+  notes written from the page's HTML, italics kept) and the Manifest der Kommunistischen Partei (London, 1848).
+  Le Suicide (1897) waits for a later pack: its tables are being rebuilt as readable lines.
   Built by `build_decbatchbooks.py` (the catalogue texts) and `build_decbatchbooks_ws.py` (Wikisource).
 - `scripts/classics/status/nina-george.tsv` has one line for each title of the list that is free everywhere;
   lines of works closed in any country are kept off this public repository.

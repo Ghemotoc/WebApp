@@ -7,7 +7,31 @@ A chapter's first heading line goes when it repeats the chapter's title. The Man
 argv: <ws dir> out.jsonl.gz"""
 import gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "eu-download", "tools"))
+import copy  # noqa: E402
 import build_eu, convert_ws  # noqa: E402
+from bs4 import NavigableString  # noqa: E402
+
+
+def notes_as_shown(soup):
+    """convert_ws.keep_author_footnotes, with every note kept and written from its own HTML: the note's italics stay,
+    and no space comes in where a tag ends ("*Siouan Cults*, p. 394", not "Siouan Cults , p. 394"), because the
+    note's nodes go into the paragraph as they are and the converter walks them as any paragraph of the text."""
+    notes = {li["id"]: (li.select_one(".reference-text") or li) for li in soup.select("ol.references > li[id]")}
+    number = 0
+    for sup in soup.select("sup.reference"):
+        link = sup.find("a", href=True)
+        note = notes.get(link["href"].split("#", 1)[-1] if link else "")
+        if note is None: continue
+        number += 1
+        block = sup.find_parent(["p", "dd", "li"]) or sup.find_parent(class_="poem") or sup.parent
+        sup.replace_with(NavigableString(f"[\u2060{number}]"))
+        paragraph = soup.new_tag("p"); paragraph.append(NavigableString(f"[\u2060{number}] "))
+        for child in list(note.children): paragraph.append(copy.copy(child))
+        anchor = block
+        while anchor.next_sibling is not None and getattr(anchor.next_sibling, "get", lambda *_: None)("data-author-note"):
+            anchor = anchor.next_sibling
+        paragraph["data-author-note"] = "1"
+        anchor.insert_after(paragraph)
 from build import ws_credit  # noqa: E402
 
 tok = lambda s: re.findall(r"\w+", re.sub(r"[#*_\\\u2060]", " ", s).lower())
@@ -33,7 +57,7 @@ def formes(ws):
     name = {s["title"].split("/", 1)[1]: s for s in r["subpages"]}
     r = dict(r, subpages=[name[k] for k in ORDER], work_id="ng-formes")
     build_eu.PAGE_DECISIONS["ng-formes"] = {"keep": {k.split("/")[-1] for k in ORDER}, "skip": set(), "main": []}
-    convert_ws.AUTHOR_NOTE = re.compile("")  # every note is the author's
+    convert_ws.keep_author_footnotes = notes_as_shown  # every note is the author's, written as the page shows it
     ch, _ = build_eu.chapters_of(r, "Les Formes élémentaires de la vie religieuse", "fr")
     bases = []
     for t0, _ in ch:
@@ -50,6 +74,8 @@ def formes(ws):
             if re.search(r"\[\d+\]$", first):  # a heading with a note mark stays, its mark written as the text's marks are
                 body = re.sub(r" ?\[(\d+)\]$", r"\\[\1\\]", first) + "\n\n" + rest
             else: body = rest
+        paras = body.split("\n\n")
+        if paras[-1].strip() == "* * *": body = "\n\n".join(paras[:-1]).rstrip()  # the page's closing line
         out.append({"title": title, "body": body})
     notes = sum(len(re.findall(r"(?m)^\\?\[\d+\\?\] ", c["body"])) for c in out)
     return dict(id="fr-dec-les-formes-elementaires-de-la-vie-religieuse", title="Les Formes élémentaires de la vie religieuse",
