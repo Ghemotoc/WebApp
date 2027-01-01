@@ -1,21 +1,25 @@
 # Continuous integration: the checks every pull request must pass before it can merge (story S1-E1-01).
 #
-# Who starts it: GitHub, when a pull request is opened (as a draft too), reopened or pushed to, and
-# on every push to main. Marking a draft ready doesn't start it again: the same commit was already
+# Who starts it: GitHub, when a pull request is opened (as a draft too), reopened or pushed to, on
+# every push to main, and once a night on main. Marking a draft ready doesn't start it again: the same commit was already
 # checked as a draft, and the repeat held up five machines for an hour (NOTICE-1, 22 Dec 2026).
 # What it runs: lint, type check, unit tests, the i18n key check, the migration version check,
 # the build and the bundle secret scan (job "checks");
 # database tests with pgTAP and the generated-types check against a local Supabase (job "database");
 # Playwright tests with axe accessibility checks against a local Supabase, so signed-in journeys
-# run with the seed personas (job "e2e-shards", five machines), and one last job that passes only
-# when all four did (job "e2e").
+# run with the seed personas (job "e2e-shards", ten machines), and one last job that passes only
+# when all ten did (job "e2e").
 # Every pull request runs the full suite (Robert, 8 Nov 2026: the repository is public, so
 # GitHub-hosted runners cost no Actions minutes, and the full run belongs here rather than in a
 # builder's session). This replaces the 1 Nov 2026 rule that ran "database" and "e2e" only after
 # the merge to save minutes.
 #   - On a pull request, drafts included, "checks", "database" and "e2e" all run, so a pull
 #     request can only merge once the whole suite is green here.
-#   - On a push to main the same three jobs run again, so main is checked after every merge too.
+#   - On a push to main "checks" and "database" run again. The browser tests ran on the pull
+#     request already, and their ten machines are then free for the next one (Quinn, 1 Jan 2027,
+#     S1-E1-28).
+#   - Each night, on main, all of it runs, so a fault that only shows when several merges meet is
+#     found within a day.
 # Blocking the merge: a branch ruleset on main lists "checks", "database" and "e2e" as required
 # status checks, so a failed "database" or "e2e" job blocks the merge. Never add workflow-level
 # `paths`, `paths-ignore` or branch filters, and never use "[skip ci]": a workflow that doesn't run at all
@@ -31,12 +35,16 @@ on:
     types: [opened, synchronize, reopened]
   push:
     branches: [main]
+  # 01:20 UTC. GitHub runs it on main, and may start it a little later when it is busy.
+  schedule:
+    - cron: '20 1 * * *'
 
 # A newer push to the same pull request cancels the run that is still going. On main the running
 # check always finishes, and only the newest merge waits behind it, so quick merges one after the
-# other can't keep cancelling main's own check (NOTICE-1).
+# other can't keep cancelling main's own check (NOTICE-1). The night's run has a group of its own,
+# so a merge never pushes it out of the line (S1-E1-28).
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Read-only: CI only needs to read the code.
@@ -119,26 +127,26 @@ jobs:
       - run: npm run schema:check
 
   e2e-shards:
-    # GitHub adds the shard's number: "Browser tests (1)" to "Browser tests (5)". The name main's
+    # GitHub adds the part's number: "Browser tests (1)" to "Browser tests (10)". The name main's
     # ruleset asks for belongs to the "e2e" job below.
     name: Browser tests
     needs: [checks]
-    # Runs on every pull request and every push to main, after "checks", even if "checks" failed,
+    # Runs on every pull request and each night on main, after "checks", even if "checks" failed,
     # so one run shows every failure at once (Robert, 8 Nov 2026: the full suite runs here).
     # `!cancelled()` replaces the default "every needed job succeeded", so a failed "checks"
-    # doesn't skip it.
-    if: '!cancelled()'
+    # doesn't skip it. After a merge to main it doesn't run (S1-E1-28).
+    if: ${{ !cancelled() && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     # The suite runs on one worker (playwright.config.ts) and takes over 2 hours on one machine
     # (5 Nov 2026), so it is split into shards, each on its own runner with its own local
     # Supabase: the shards share no database, so the tests' shared personas and flags can't clash
-    # (QA-3, finding S5). Five shards since 24 Dec 2026 (S1-E1-18): with four, the first one reached
-    # the limit of 60 minutes. Each of the five is about 40 minutes; 60 leaves room.
+    # (QA-3, finding S5). Ten parts since 1 Jan 2027 (S1-E1-28): with five, the longest took 47
+    # minutes of tests. Each of the ten has about 18; 45 leaves room.
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5]
-    timeout-minutes: 60
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    timeout-minutes: 45
     steps:
       # The runner's disk filled up during a shard more than once (ENOSPC while Playwright wrote
       # a trace, 9 Nov 2026: G8e and NO-DOODLES), which failed tests that pass. The runner image
@@ -176,8 +184,15 @@ jobs:
       # failed" (CI-1, 8 Nov 2026: they had been failing on main since Storage was left out).
       # Up to three tries: the image registry sometimes refuses when every job pulls at once (QA-9).
       - run: scripts/ci/start-supabase.sh start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor
-      # job-total is the length of the list above, so a longer list needs no change here (S1-E1-18).
-      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+      # Which files this machine runs: browser-parts.ts gives each part about the same time.
+      # job-total is the length of the list above, so a longer list needs no change here. The list
+      # goes through a file, so the step stops when the script fails, instead of running nothing.
+      - name: Run this part's browser tests
+        run: |
+          npx tsx scripts/ci/browser-parts.ts ${{ matrix.shard }} ${{ strategy.job-total }} > part.txt
+          mapfile -t files < part.txt
+          echo "${#files[@]} test files in this part"
+          npm run test:e2e -- "${files[@]}"
       # When a shard fails, show where the runner's disk went, so an ENOSPC can be traced to the
       # folder that filled up instead of being rerun blind (CI-3, 11 Nov 2026: shard 3 ran out of
       # space twice in the search tests with over 100 GB free at the start).
@@ -196,19 +211,20 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
-  # One answer for the five shards (CI-4). Main's ruleset "Protect main" requires a check with
+  # One answer for the ten parts (CI-4). Main's ruleset "Protect main" requires a check with
   # exactly this name; since the split, only names with a number reported, so the rule never saw a
   # result and every pull request looked blocked.
   e2e:
     name: End-to-end and accessibility smoke test
     needs: [e2e-shards]
-    # Runs whatever happened to the shards: a skipped job would count as passed for the ruleset.
-    if: always()
+    # Runs whatever happened to the parts: a skipped job would count as passed for the ruleset.
+    # After a merge to main there are no parts to answer for.
+    if: ${{ always() && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # "success" only when all five shards passed; failed, skipped and cancelled all fail here.
-      - name: Check that all five shards passed
+      # "success" only when all ten parts passed; failed, skipped and cancelled all fail here.
+      - name: Check that all ten parts passed
         env:
           SHARDS_RESULT: ${{ needs.e2e-shards.result }}
         run: |

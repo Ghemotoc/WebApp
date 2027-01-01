@@ -98,18 +98,25 @@ describe('repository setup', () => {
     expect(ciWorkflow).not.toMatch(/^ {2}pull_request:\n(?:\s+#.*\n)*\s+branches:/m);
   });
 
-  it('runs the database and e2e jobs on every pull request and on main, after the quick checks', () => {
+  it('runs the database and browser tests on every pull request, and the browser tests on main once a night', () => {
     // Robert, 8 Nov 2026: the repository is public, so the full suite runs in CI on every pull
     // request (replaces "only after the merge", 1 Nov 2026, which saved Actions minutes).
     const ciWorkflow = readRepositoryFile('.github/workflows/ci.yml');
     const gate = 'needs: [checks]\n';
-    const condition = "if: '!cancelled()'";
+    // S1-E1-28 (Quinn, 1 Jan 2027): after a merge the browser tests don't repeat what the pull
+    // request ran. Only "push" is left out, so a pull request can never skip them.
+    const databaseCondition = "if: '!cancelled()'";
+    const browserCondition = "if: ${{ !cancelled() && github.event_name != 'push' }}";
+    const answerCondition = "if: ${{ always() && github.event_name != 'push' }}";
 
     // NOTICE-1: marking a draft ready doesn't repeat the checks its commit already had.
     expect(ciWorkflow).toContain('types: [opened, synchronize, reopened]\n');
     expect(ciWorkflow.split(gate)).toHaveLength(3);
-    expect(ciWorkflow.split(condition)).toHaveLength(3);
-    expect(ciWorkflow).not.toContain('github.event_name');
+    expect(ciWorkflow.split(databaseCondition)).toHaveLength(2);
+    expect(ciWorkflow.split(browserCondition)).toHaveLength(2);
+    expect(ciWorkflow.split(answerCondition)).toHaveLength(2);
+    expect(ciWorkflow).toContain("- cron: '20 1 * * *'");
+    expect(ciWorkflow).toContain('test "$SHARDS_RESULT" = "success"');
     expect(ciWorkflow).not.toContain('only-docs-changed');
   });
 
