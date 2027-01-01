@@ -52,7 +52,7 @@
   },
   "chapters": {
     "documentTitle": "Übersetzen · {{story}}",
-    "eyebrow": "Übersetzung · {{language}}",
+    "translationInto": "Übersetzung · {{language}}",
     "intro": "Übersetze Kapitel für Kapitel, neben dem Original. Veröffentliche es, sobald das Original erschienen ist.",
     "listHeading": "Kapitel",
     "chapterNumber": "Kapitel {{number}}",

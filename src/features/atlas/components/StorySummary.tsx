@@ -84,10 +84,10 @@ function SummaryText({ page, story }: { page: StoryPlanPage; story: MyStory | un
   const writerName = shownWriterName(names);
   return (
     <div className="flex min-w-0 flex-col">
-      {writerName !== '' && <p className="m-0 eyebrow">{writerName}</p>}
-      <h2 id="atlas-summary-title" className="m-0 mt-1 type-h2 break-words text-ink-heading">
+      <h2 id="atlas-summary-title" className="m-0 type-h2 break-words text-ink-heading">
         {page.story.title}
       </h2>
+      {writerName !== '' && <p className="m-0 mt-1 type-meta">{writerName}</p>}
       <p className="m-0 my-2 font-story type-long break-words text-ink">
         {plan.logline === '' ? t('summary.noLogline') : plan.logline}
       </p>

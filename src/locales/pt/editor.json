@@ -246,7 +246,7 @@
     "removed": "Removido pela equipe de moderação",
     "removedNote": "Aqui os leitores veem “[Removido pela equipe de moderação]”. Tire o cartão ou deixe como está.",
     "notLoaded": "Não foi possível carregar este cartão. Tente de novo.",
-    "eyebrow": {
+    "source": {
       "music": "Música · {{service}}",
       "video": "Vídeo · {{service}}"
     },

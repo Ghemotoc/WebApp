@@ -46,7 +46,6 @@
   },
   "update": {
     "regionLabel": "Opdaterede regler",
-    "eyebrow": "Læs ændringerne",
     "titleOne": "Vi har opdateret: {{document}}",
     "titleMany": "Vi har opdateret vores regler",
     "change": "{{document}}, version {{version}}: {{summary}}",

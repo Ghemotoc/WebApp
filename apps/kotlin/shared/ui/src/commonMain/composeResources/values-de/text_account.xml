@@ -149,7 +149,6 @@
     <string name="account__ageCheck__startHint">Öffnet die Seite von Didit und bringt dich dann zurück.</string>
     <string name="account__ageCheck__keptLabel">Was wir speichern:</string>
     <string name="account__ageCheck__keptBody">das Ergebnis (zum Beispiel „13 oder älter“), das Datum und die Art der Prüfung. Nie das Foto.</string>
-    <string name="account__ageCheck__howEyebrow">So geht’s</string>
     <string name="account__ageCheck__howHeading">Drei kurze Schritte</string>
     <string name="account__ageCheck__step1">Die Seite von Didit öffnet sich.</string>
     <string name="account__ageCheck__step2">Mach ein Selfie.</string>

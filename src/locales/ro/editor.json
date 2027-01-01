@@ -251,7 +251,7 @@
     "removed": "Scos de echipa de moderare",
     "removedNote": "Cititorii văd aici „[Scos de echipa de moderare]”. Scoate cardul sau lasă-l.",
     "notLoaded": "Nu am putut încărca acest card. Încearcă din nou.",
-    "eyebrow": {
+    "source": {
       "music": "Muzică · {{service}}",
       "video": "Video · {{service}}"
     },

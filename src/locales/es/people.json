@@ -36,7 +36,6 @@
     "youBlockTitle": "Tienes bloqueada la cuenta @{{handle}}",
     "youBlockBody": "Ninguna de las dos personas ve las historias de la otra; no puede encontrarte ni seguirte. No recibe ningún aviso.",
     "limitedNote": "{{name}} comparte el resto del perfil con menos personas.",
-    "libraryEyebrow": "Biblioteca",
     "libraryHeading": "En las estanterías",
     "libraryVisibleTo": "Quién puede ver esto: {{audience}}.",
     "libraryChange": "Cambiar",
@@ -57,7 +56,6 @@
     "blockShort": "Bloquear"
   },
   "blockDialog": {
-    "eyebrow": "Bloquear",
     "title": "¿Bloquear a @{{handle}}?",
     "body": "Ninguna de las dos personas ve el perfil, las historias ni los capítulos de la otra, y dejan de seguirse. No recibe ningún aviso. Puedes desbloquear cuando quieras desde el perfil o Configuración.",
     "confirm": "Bloquear",
@@ -84,7 +82,7 @@
     "storyWord": "la historia"
   },
   "followers": {
-    "eyebrow": "Solo tú ves esto",
+    "onlyYou": "Solo tú ves esto",
     "title": "Seguidores",
     "empty": "Todavía no te sigue nadie.",
     "loadFailed": "No se pudieron cargar los seguidores. Inténtalo de nuevo.",

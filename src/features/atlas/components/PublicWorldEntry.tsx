@@ -96,13 +96,13 @@ export function PublicWorldEntry({ plan, placed, base, isPreview }: PublicWorldE
         data-testid="atlas-public-entry"
         className="flex max-w-[680px] min-w-0 flex-col gap-3"
       >
-        <p className="m-0 eyebrow wrap-anywhere">{nameOf(section)}</p>
         <h2
           id="atlas-world-entry-heading"
-          className="m-0 mt-1 mb-2 font-heading type-h2 font-semibold wrap-anywhere text-ink-heading"
+          className="m-0 font-heading type-h2 font-semibold wrap-anywhere text-ink-heading"
         >
           {entry.title}
         </h2>
+        <p className="m-0 type-meta wrap-anywhere">{nameOf(section)}</p>
         <ReaderSeriesLabel series={plan.series} fromSeries={entry.fromSeries} linksToSeries />
         {entry.showFrom !== null && (
           <div className="self-start">

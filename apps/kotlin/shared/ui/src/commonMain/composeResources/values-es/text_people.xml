@@ -29,7 +29,6 @@
     <string name="people__profile__youBlockBody">Ninguna de las dos personas ve las historias de la otra; no puede encontrarte ni seguirte. No recibe ningún aviso.</string>
     <!-- %1 = name -->
     <string name="people__profile__limitedNote">%1$s comparte el resto del perfil con menos personas.</string>
-    <string name="people__profile__libraryEyebrow">Biblioteca</string>
     <string name="people__profile__libraryHeading">En las estanterías</string>
     <!-- %1 = audience -->
     <string name="people__profile__libraryVisibleTo">Quién puede ver esto: %1$s.</string>
@@ -76,7 +75,6 @@
     <string name="people__safety__unblock">Desbloquear a %1$s</string>
     <string name="people__safety__unblockFailed">No se pudo desbloquear. Inténtalo de nuevo.</string>
     <string name="people__safety__blockShort">Bloquear</string>
-    <string name="people__blockDialog__eyebrow">Bloquear</string>
     <!-- %1 = handle -->
     <string name="people__blockDialog__title">¿Bloquear a @%1$s?</string>
     <string name="people__blockDialog__body">Ninguna de las dos personas ve el perfil, las historias ni los capítulos de la otra, y dejan de seguirse. No recibe ningún aviso. Puedes desbloquear cuando quieras desde el perfil o Configuración.</string>
@@ -103,7 +101,7 @@
     <string name="people__follow__followTag">Seguir esta etiqueta</string>
     <string name="people__follow__followingTag">Siguiendo esta etiqueta</string>
     <string name="people__follow__storyWord">la historia</string>
-    <string name="people__followers__eyebrow">Solo tú ves esto</string>
+    <string name="people__followers__onlyYou">Solo tú ves esto</string>
     <string name="people__followers__title">Seguidores</string>
     <string name="people__followers__empty">Todavía no te sigue nadie.</string>
     <string name="people__followers__loadFailed">No se pudieron cargar los seguidores. Inténtalo de nuevo.</string>

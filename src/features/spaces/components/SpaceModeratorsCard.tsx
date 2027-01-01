@@ -57,7 +57,6 @@ export function SpaceModeratorsCard({ space }: { space: Space }) {
   const list = moderators.data ?? [];
   return (
     <SpaceFormCard
-      eyebrow={t('moderators.eyebrow')}
       title={t('moderators.title')}
       headingLevel="h2"
       headingId="space-moderators-heading"

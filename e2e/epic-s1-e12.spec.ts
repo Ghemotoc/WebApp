@@ -170,7 +170,8 @@ test.describe('epic check S1-E12 (S1-E12-QA)', () => {
     const after = await openAs(browser, 'teacher', `/s/${storySlug}`);
     const ownSlot = after.page.locator('[data-ad="wide"]').first();
     await ownSlot.scrollIntoViewIfNeeded();
-    await expect(ownSlot.getByText('From us', { exact: true })).toBeVisible();
+    await expect(ownSlot.getByRole('button', { name: 'Why this ad?' })).toBeVisible();
+    await expect(ownSlot.getByText('Ad', { exact: true })).toHaveCount(0);
     expect(after.googleRequests).toEqual([]);
     await after.page.context().close();
   });

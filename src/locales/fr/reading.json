@@ -261,7 +261,6 @@
     "nextChapterNamed": "Chapitre suivant : {{title}}",
     "tools": "Outils de lecture",
     "about": {
-      "title": "À propos de cette histoire",
       "chapters_one": "chapitre",
       "chapters_few": "chapitres",
       "chapters_many": "chapitres",
@@ -354,7 +353,7 @@
       "video": "Lancer la vidéo : {{title}}. Lecture depuis {{service}}"
     },
     "playerTitle": "{{title}}, lecture depuis {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Musique · {{service}}",
       "video": "Vidéo · {{service}}"
     },

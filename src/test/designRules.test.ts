@@ -48,6 +48,10 @@
  *  14. A member page starts with the shared PageHeader (src/components/ui/PageHeader.tsx;
  *      S1-E20-01): no page writes an h1 of its own. The pages that still do are listed, and the
  *      list only shrinks. Staff pages have their own heads.
+ *  15. No small capital label above a heading (Robert, 14 Dec 2026, EYEBROWS-1; S1-E20-21): a
+ *      member screen gives the label style only to a real heading, a legend or a form label, the
+ *      one name its block has. A plain paragraph or span in that style is refused; the places
+ *      that still have one are listed, and the list only shrinks.
  * Who runs it: Vitest (`npm test`), in CI on every pull request. Its sister guard is
  * src/test/noDoodles.test.ts.
  */
@@ -206,6 +210,41 @@ const infoPillUsers = new Set([
   '/src/features/website/lib/listBackgrounds.ts',
   '/src/features/writing/components/ChapterEmbedNodeView.tsx',
   '/src/features/writing/components/ChapterPictureCard.tsx',
+]);
+
+/**
+ * A small label that is no heading: a paragraph, span or block in the label style, the shared
+ * Eyebrow component, or a component handed its words as `eyebrow`.
+ */
+const smallLabel =
+  /<(p|span|div|strong|em)\s[^>]*["'`\s](eyebrow|eyebrow-type)(?=[\s"'`])|<p\s[^>]*\btype-kicker\b|<Eyebrow[\s>]|\seyebrow=/;
+
+/** Files whose label in this style names nothing under it, with why. These stay. */
+const smallLabelExceptions = new Set([
+  '/src/components/ui/Eyebrow.tsx', // the style itself, for the design page
+  '/src/features/design-system/DesignPage.tsx', // shows the style
+  '/src/features/design-system/components/TypeSection.tsx', // shows the style
+  '/src/features/certificates/components/CertificateLookPreview.tsx', // printed on paper
+  '/src/features/atlas/components/BackCoverPreview.tsx', // words on a drawn back cover
+  '/src/features/data-export/components/DownloadMyStoriesBlock.tsx', // the drop-down's own label
+  '/src/features/moderation/components/TierSummary.tsx', // staff: the name of a number
+]);
+
+/**
+ * The member screens that still put a small label above a heading (1 Jan 2027, S1-E20-21). The
+ * list only shrinks.
+ */
+const smallLabelUsers = new Set([
+  '/src/features/discovery/components/FeaturedSlide.tsx', // goes with the Read page (S1-E20-10)
+  '/src/features/hub/components/HomeHubCard.tsx', // goes with Home (S1-E20-11)
+  '/src/features/hub/components/HomeNewChapter.tsx', // goes with Home (S1-E20-11)
+  '/src/features/hub/components/HomeWritingCard.tsx', // goes with Home (S1-E20-11)
+  // Lines that staff write in the CMS; they show only when somebody fills them in.
+  '/src/features/landing-pages/components/FirstChapterBlock.tsx',
+  '/src/features/landing-pages/components/HeroText.tsx',
+  '/src/features/landing-pages/components/TryEditorBlock.tsx',
+  '/src/features/website/components/landing/LandingHero.tsx',
+  '/src/features/landing-pages/components/LandingHero.tsx', // "Live count" on a landing page
 ]);
 
 /** An h1 drawn by hand: the tag itself, or a heading part told to be one. */
@@ -429,6 +468,17 @@ describe('the design rules are the defaults', () => {
       return text === undefined || !handWrittenTitle.test(withoutComments(text));
     });
     expect(stale).toEqual([]);
+  });
+
+  it('a member screen puts no small label above a heading', () => {
+    const users = codeFiles()
+      .filter(([path]) => path.endsWith('.tsx') && !isStaffFile(path))
+      .filter(([path]) => !smallLabelExceptions.has(path))
+      .filter(([, text]) => smallLabel.test(text))
+      .map(([path]) => path);
+    expect(users.filter((path) => !smallLabelUsers.has(path))).toEqual([]);
+    // The list only shrinks: a file that lost its label leaves it.
+    expect([...smallLabelUsers].filter((path) => !users.includes(path))).toEqual([]);
   });
 
   it('where a line ends is said once, in the base styles', () => {

@@ -32,7 +32,6 @@
     <string name="legal__notFound__title">Nu există niciun document la această adresă</string>
     <string name="legal__notFound__body">Alege unul dintre documentele din listă.</string>
     <string name="legal__update__regionLabel">Reguli actualizate</string>
-    <string name="legal__update__eyebrow">Citește schimbările</string>
     <!-- %1 = document -->
     <string name="legal__update__titleOne">Am actualizat %1$s</string>
     <string name="legal__update__titleMany">Am actualizat regulile</string>

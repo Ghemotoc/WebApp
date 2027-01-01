@@ -13,7 +13,6 @@
  */
 import { Link, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { languageOwnName } from '@/lib/language-names';
@@ -36,19 +35,19 @@ interface EditionBodyProps {
   edition: StoryLanguage;
 }
 
-/** The heading of a language's page: eyebrow, title in that language, intro, link to its page. */
+/** The heading of a language's page: title in that language, the language, intro, link to its page. */
 function EditionHeader({ edition }: { edition: StoryLanguage }) {
   const { t } = useStoryLanguagesTranslation();
   const language = languageOwnName(edition.languageCode);
   return (
     <header className="flex max-w-[760px] flex-col gap-2">
-      <Eyebrow>{t('chapters.eyebrow', { language })}</Eyebrow>
       <h1
         {...languageAttributes(edition.languageCode)}
         className="m-0 type-title lg:type-display break-words"
       >
         {edition.title}
       </h1>
+      <p className="m-0 type-meta text-ink-muted">{t('chapters.translationInto', { language })}</p>
       <p className="m-0 type-long leading-relaxed text-ink-muted">{t('chapters.intro')}</p>
       {edition.isPublic && (
         <Link

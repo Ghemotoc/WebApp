@@ -71,7 +71,6 @@ export function ClassArchiveCard({ space }: { space: Space }) {
   const archiving = useArchiveClass(space.slug);
   return (
     <SpaceFormCard
-      eyebrow={t('classArchive.eyebrow')}
       title={t('classArchive.title')}
       headingLevel="h2"
       headingId="class-archive-heading"

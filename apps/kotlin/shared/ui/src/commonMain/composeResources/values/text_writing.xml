@@ -466,7 +466,6 @@
     </plurals>
     <string name="writing__allComments__documentTitle">Comments on the chapters</string>
     <string name="writing__allComments__back">Write</string>
-    <string name="writing__allComments__eyebrow">Write · comments</string>
     <string name="writing__allComments__heading">Comments on the chapters</string>
     <string name="writing__allComments__lead">Readers’ comments on each chapter, newest first.</string>
     <string name="writing__allComments__storyLabel">Story</string>

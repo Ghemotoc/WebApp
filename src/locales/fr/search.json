@@ -37,9 +37,7 @@
     }
   },
   "seeAll": {
-    "writersEyebrow": "Recherche",
     "writersTitle": "Auteurs pour « {{term}} »",
-    "tagsEyebrow": "Recherche",
     "tagsTitle": "Tags pour « {{term}} »",
     "backToSearch": "Retour à la recherche",
     "loadMore": "En charger plus",

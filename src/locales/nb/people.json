@@ -32,7 +32,6 @@
     "youBlockTitle": "Du blokkerer @{{handle}}",
     "youBlockBody": "Ingen av dere ser den andres fortellinger, og personen kan verken finne eller følge deg. Personen får ikke vite det.",
     "limitedNote": "{{name}} deler resten av profilen med færre.",
-    "libraryEyebrow": "Bibliotek",
     "libraryHeading": "På hyllene",
     "libraryVisibleTo": "Hvem kan se dette: {{audience}}.",
     "libraryChange": "Endre",
@@ -53,7 +52,6 @@
     "blockShort": "Blokker"
   },
   "blockDialog": {
-    "eyebrow": "Blokker",
     "title": "Blokkere @{{handle}}?",
     "body": "Ingen av dere ser den andres profil, fortellinger eller kapitler, og dere slutter å følge hverandre. Personen får ikke vite det. Du kan oppheve blokkeringen når som helst fra profilen eller Innstillinger.",
     "confirm": "Blokker",
@@ -80,7 +78,7 @@
     "storyWord": "fortelling"
   },
   "followers": {
-    "eyebrow": "Bare du ser dette",
+    "onlyYou": "Bare du ser dette",
     "title": "Følgere",
     "empty": "Ingen følger deg ennå.",
     "loadFailed": "Kunne ikke hente følgerne. Prøv igjen.",

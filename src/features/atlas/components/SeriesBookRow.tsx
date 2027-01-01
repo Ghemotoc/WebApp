@@ -1,6 +1,6 @@
 /**
  * SeriesBookRow: one book on the series Atlas home (story PREMIUM-2a; redrawn to board E40 in
- * NEWLOOK-8b): a white card with the 80 px cover, "BOOK 1" as an eyebrow, the title (a link to that
+ * NEWLOOK-8b): a white card with the 80 px cover, "Book 1" in the facts line, the title (a link to that
  * book's own Atlas), a meta line with its writing status, what is out and its rating, the line
  * "8 series characters, 2 only in this book" once the database counts them, and Earlier and Later
  * at the top right, which change the order readers see on the series page.
@@ -42,9 +42,11 @@ function useBookFacts(
   plan: StoryPlanSummary | undefined,
 ) {
   const { t } = useAtlasTranslation();
+  const bookNumber = { text: t('series.bookNumber', { number: book.position }) };
   if (plan === undefined || story === undefined) {
     return [
       { text: t(`series.status.${book.completionStatus}`), kind: 'state' as const },
+      bookNumber,
       { text: t('series.chapters', { count: book.chapterCount }) },
       { text: t(`series.rating.${book.rating}`) },
     ];
@@ -56,6 +58,7 @@ function useBookFacts(
       : t(`home.${published.kind}`, { count: published.count });
   return [
     { text: t(`writingStatus.${plan.writingStatus}`), kind: 'state' as const },
+    bookNumber,
     { text: publishedWords },
     { text: t(`series.rating.${book.rating}`) },
   ];
@@ -89,7 +92,6 @@ export function SeriesBookRow({ book, story, plan, isFirst, isLast, onMove }: Se
         <SeriesBookCover story={story} className="w-14 shrink-0 min-[640px]:w-20" />
       )}
       <div className="flex min-w-0 flex-1 basis-48 flex-col gap-1">
-        <span className="eyebrow">{t('series.bookNumber', { number: book.position })}</span>
         <Link
           to={`/plan/s/${book.slug}`}
           className="font-heading type-subheading font-semibold break-words text-ink-heading no-underline hover:underline"

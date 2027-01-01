@@ -77,9 +77,9 @@ export function ChapterPreviewDialog({
     >
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p id="chapter-preview-heading" className="m-0 eyebrow">
+          <h2 id="chapter-preview-heading" className="m-0 eyebrow">
             {t('preview.heading')}
-          </p>
+          </h2>
           <Button variant="secondary" onClick={onClose}>
             {t('preview.close')}
           </Button>

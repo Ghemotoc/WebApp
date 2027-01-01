@@ -34,9 +34,7 @@
     }
   },
   "seeAll": {
-    "writersEyebrow": "Sök",
     "writersTitle": "Skribenter för ”{{term}}”",
-    "tagsEyebrow": "Sök",
     "tagsTitle": "Taggar för ”{{term}}”",
     "backToSearch": "Tillbaka till sökningen",
     "loadMore": "Ladda fler",

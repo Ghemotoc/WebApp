@@ -25,7 +25,6 @@ import {
 import { automaticCoverFor } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { CanvaCoverLink } from '@/features/canva/components/CanvaCoverLink';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { CoverUploadField } from '@/features/pictures/components/CoverUploadField';
@@ -125,7 +124,7 @@ function CoverPreview({
   const label = usePreviewLabel(choice, title, penName);
   return (
     <div className={cn('flex flex-col gap-2', isPreviewBeside && 'min-[1200px]:hidden')}>
-      <Eyebrow>{t('cover.preview')}</Eyebrow>
+      <h3 className="m-0 eyebrow">{t('cover.preview')}</h3>
       <div role="img" aria-label={label}>
         <DrawnCover
           title={title}

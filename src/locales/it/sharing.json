@@ -15,7 +15,6 @@
     "discussFromNamed": "Un passaggio di “{{title}}”: {{kindInSentence}}"
   },
   "dialog": {
-    "eyebrow": "Condividi",
     "title": "Condividi questo capitolo",
     "subtitle": "{{story}} · Capitolo {{number}}: {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Chiudi"
   },
   "quote": {
-    "eyebrow": "Condividi una citazione",
     "title": "Citazione illustrata",
     "made": "Creata con il testo che hai selezionato. {{count}} di 280 caratteri.",
     "background": "Sfondo",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Condividi l’immagine",
     "buttonLabel": "Condividi l’immagine: {{alt}}",
-    "eyebrow": "Condividi un’immagine",
     "title": "Immagine da condividere",
     "description": "L’immagine con il titolo della storia, l’autore e un link a questo punto.",
     "altLabel": "Testo alternativo dell’immagine",

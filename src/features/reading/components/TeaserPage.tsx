@@ -22,7 +22,6 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
 import type { ReaderChapter } from '../api/chapter';
@@ -47,11 +46,13 @@ const fadeClass =
 function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
   const { t } = useTranslation('reading');
   const { t: tSharedLink } = useSharedLinkTranslation();
-  const metaParts = [t('reader.minutes', { count: chapter.minutesToRead })];
+  const metaParts = [
+    chapterHeading(t, chapter),
+    t('reader.minutes', { count: chapter.minutesToRead }),
+  ];
   if (chapter.textContinues) metaParts.push(tSharedLink('teaser.firstPart'));
   return (
     <article aria-labelledby="teaser-chapter-title" className="flex flex-col gap-2 lg:pr-20">
-      <Eyebrow>{chapterHeading(t, chapter)}</Eyebrow>
       <h2
         id="teaser-chapter-title"
         {...languageAttributes(chapter.story.languageCode)}

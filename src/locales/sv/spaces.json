@@ -244,7 +244,6 @@
     "invite_missing": "Inbjudan är tillbakadragen eller redan besvarad."
   },
   "moderators": {
-    "eyebrow": "Rummets inställningar",
     "title": "Moderatorer",
     "intro": "Moderatorer hjälper till att sköta rummet. Välj vilka behörigheter var och en har. Bara du lägger till eller tar bort dem, och våra moderatorer kan fortfarande ingripa överallt.",
     "none": "Inga moderatorer än.",
@@ -417,7 +416,6 @@
     "removedNotice": "Rummet använder sin färg igen."
   },
   "classInvite": {
-    "eyebrow": "Inbjudan till klassen",
     "title": "Bjud in klassen",
     "intro": "Eleverna går med genom en kod. Alla som har koden kan gå med, så dela den bara med klassen.",
     "resetNote": "En ny kod stoppar den gamla direkt.",
@@ -503,7 +501,6 @@
     "teacherBoxLineWithBadge": "Öppna ett privat rum för klassen."
   },
   "classLock": {
-    "eyebrow": "När läsåret slutar",
     "title": "När klassen låses",
     "intro": "Rummet låses när läsåret slutar: inga fler inlägg. Medlemmar kan fortfarande läsa så länge de har ett konto.",
     "locksOn": "Rummet låses {{date}}.",
@@ -590,7 +587,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Stänga klassen",
     "title": "Arkivera klassen",
     "intro": "Arkivera klassen när den är slut. Den låses för gott: inga inlägg, reaktioner, nya medlemmar eller inbjudningar, och den går inte att låsa upp. Medlemmarna kan fortfarande läsa så länge de har ett konto, och eleverna har kvar sina berättelser och utkast.",
     "archive": "Arkivera klassen",
@@ -633,7 +629,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "För nya medlemmar",
     "title": "Välkomsttext",
     "intro": "Nya medlemmar ser den en gång, högst upp, tills de trycker på ”Okej”. Lämna tomt för ingen text.",
     "label": "Välkomsttext",
@@ -654,7 +649,6 @@
     "cancel": "Avbryt"
   },
   "handover": {
-    "eyebrow": "Ägare",
     "title": "Lämna över rummet",
     "intro": "Erbjud en moderator att ta över rummet. När personen tackar ja blir den ägare, och du är kvar som moderator med alla behörigheter.",
     "label": "Moderatorn du vill erbjuda det till",

@@ -246,7 +246,6 @@
     "nextChapterNamed": "Næste kapitel: {{title}}",
     "tools": "Læseværktøjer",
     "about": {
-      "title": "Om denne fortælling",
       "chapters_one": "kapitel",
       "chapters_few": "kapitler",
       "chapters_other": "kapitler",
@@ -330,7 +329,7 @@
       "video": "Afspil video: {{title}}. Afspilles fra {{service}}"
     },
     "playerTitle": "{{title}}, afspilles fra {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Musik · {{service}}",
       "video": "Video · {{service}}"
     },

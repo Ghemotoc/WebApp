@@ -14,7 +14,6 @@ import { CrossIcon } from '@/components/icons/CrossIcon';
 export interface PeopleDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  eyebrow: string;
   title: string;
   closeLabel: string;
   children: ReactNode;
@@ -48,7 +47,6 @@ export function PeopleDialog(props: PeopleDialogProps) {
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-3">
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <p className="m-0 eyebrow">{props.eyebrow}</p>
               <h2
                 id={titleId}
                 className="m-0 font-heading type-heading font-bold break-words text-ink-heading"

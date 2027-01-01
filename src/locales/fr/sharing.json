@@ -15,7 +15,6 @@
     "discussFromNamed": "Extrait de « {{title}} » ({{kindInSentence}})"
   },
   "dialog": {
-    "eyebrow": "Partager",
     "title": "Partager ce chapitre",
     "subtitle": "{{story}} · Chapitre {{number}} : {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}} : {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Fermer"
   },
   "quote": {
-    "eyebrow": "Partager une citation",
     "title": "Carte de citation",
     "made": "Créée à partir du texte sélectionné. {{count}} caractères sur 280.",
     "background": "Fond",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Partager l’image",
     "buttonLabel": "Partager l’image : {{alt}}",
-    "eyebrow": "Partager une image",
     "title": "Carte avec image",
     "description": "L’image avec le titre de l’histoire, le nom de plume et un lien vers cet endroit.",
     "altLabel": "Texte alternatif de l’image",

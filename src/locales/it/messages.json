@@ -85,7 +85,6 @@
   "block": {
     "button": "Blocca",
     "open": "Blocca {{name}}",
-    "eyebrow": "Blocca",
     "title": "Bloccare {{name}}?",
     "body": "Tra voi due non sarà più possibile mandarsi messaggi o seguirsi. {{name}} non lo viene a sapere.",
     "confirm": "Blocca {{name}}",

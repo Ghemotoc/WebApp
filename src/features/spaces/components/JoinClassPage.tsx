@@ -88,8 +88,8 @@ function ClassInviteContent({ code }: { code: string }) {
   const { t } = useSpacesTranslation();
   const intro = (
     <>
-      <p className="eyebrow m-0">{t('joinClass.metaClassSpace')}</p>
       <ClassInviteTitle code={code} />
+      <p className="m-0 type-meta">{t('joinClass.metaClassSpace')}</p>
       <ClassNotes />
     </>
   );

@@ -246,7 +246,6 @@
     "nextChapterNamed": "Capitolul următor: {{title}}",
     "tools": "Unelte de citire",
     "about": {
-      "title": "Despre poveste",
       "chapters_one": "capitol",
       "chapters_few": "capitole",
       "chapters_other": "de capitole",
@@ -330,7 +329,7 @@
       "video": "Pornește videoclipul: {{title}}. Pornește de pe {{service}}"
     },
     "playerTitle": "{{title}}, de pe {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Muzică · {{service}}",
       "video": "Video · {{service}}"
     },

@@ -474,7 +474,6 @@
     </plurals>
     <string name="writing__allComments__documentTitle">Comentarios de los capítulos</string>
     <string name="writing__allComments__back">Escribir</string>
-    <string name="writing__allComments__eyebrow">Escribir · comentarios</string>
     <string name="writing__allComments__heading">Comentarios de los capítulos</string>
     <string name="writing__allComments__lead">Los comentarios de los lectores en cada capítulo, los más recientes primero.</string>
     <string name="writing__allComments__storyLabel">Historia</string>

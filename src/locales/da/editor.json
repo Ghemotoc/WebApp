@@ -244,7 +244,7 @@
     "removed": "Fjernet af moderatorerne",
     "removedNote": "Læserne ser »[Fjernet af moderatorerne]« her. Fjern kortet, eller lad det stå.",
     "notLoaded": "Kunne ikke hente kortet. Prøv igen.",
-    "eyebrow": {
+    "source": {
       "music": "Musik · {{service}}",
       "video": "Video · {{service}}"
     },

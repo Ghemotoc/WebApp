@@ -238,7 +238,6 @@
         <item quantity="many">Llegaste al límite por hora. Inténtalo de nuevo en %1$s de minutos.</item>
         <item quantity="other">Llegaste al límite por hora. Inténtalo de nuevo en %1$s minutos.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Configuración del espacio</string>
     <string name="spaces__moderators__title">Moderación</string>
     <string name="spaces__moderators__intro">Quienes moderan ayudan a dirigir el espacio; tú eliges los permisos de cada persona. Solo tú las agregas o las quitas, y nuestro equipo de moderación puede actuar en cualquier parte.</string>
     <string name="spaces__moderators__none">Todavía no modera nadie.</string>
@@ -478,7 +477,6 @@
     <string name="spaces__bannerPicture__remove">Usar el color</string>
     <string name="spaces__bannerPicture__removeFailed">No se pudo quitar la imagen. Inténtalo de nuevo.</string>
     <string name="spaces__bannerPicture__removedNotice">El espacio vuelve a usar su color.</string>
-    <string name="spaces__classInvite__eyebrow">Invitación a la clase</string>
     <string name="spaces__classInvite__title">Invitar a la clase</string>
     <string name="spaces__classInvite__intro">Los estudiantes entran con un código. Cualquiera que lo tenga puede entrar, así que compártelo solo con la clase.</string>
     <string name="spaces__classInvite__resetNote">Un código nuevo anula el anterior al momento.</string>
@@ -565,7 +563,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Crear un espacio de clase</string>
     <string name="spaces__joinClass__teacherBoxWrite">Escríbenos</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Abre un espacio privado para la clase.</string>
-    <string name="spaces__classLock__eyebrow">Fin del año escolar</string>
     <string name="spaces__classLock__title">Cuándo se bloquea la clase</string>
     <string name="spaces__classLock__intro">El espacio se bloquea al final del año escolar: no se puede publicar más. Los miembros pueden seguir leyéndolo mientras tengan una cuenta.</string>
     <!-- %1 = date -->
@@ -648,7 +645,6 @@
     <string name="spaces__storyClass__failures__missing">No se encontró la historia en esta cuenta.</string>
     <string name="spaces__storyClass__failures__not_yours">Compártela solo con una clase tuya que no esté bloqueada.</string>
     <string name="spaces__storyClass__failures__unreachable">No se pudo conectar con el servidor. Inténtalo de nuevo.</string>
-    <string name="spaces__classArchive__eyebrow">Cerrar la clase</string>
     <string name="spaces__classArchive__title">Archivar la clase</string>
     <string name="spaces__classArchive__intro">Archiva la clase cuando termine. Queda bloqueada para siempre: sin mensajes, reacciones, entradas ni invitaciones, y sin poder desbloquearla. Los miembros siguen leyéndola mientras tengan una cuenta; los estudiantes conservan sus historias y borradores.</string>
     <string name="spaces__classArchive__archive">Archivar la clase</string>
@@ -694,7 +690,6 @@
         <item quantity="many">Faltan (%1$s)</item>
         <item quantity="other">Faltan (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">Para miembros nuevos</string>
     <string name="spaces__welcome__title">Nota de bienvenida</string>
     <string name="spaces__welcome__intro">Los miembros nuevos la ven una vez, arriba, hasta que pulsan “Entendido”. Déjala vacía si no quieres ninguna.</string>
     <string name="spaces__welcome__label">Nota de bienvenida</string>
@@ -720,7 +715,6 @@
         <item quantity="many">%1$s de %2$s caracteres. Cuenta por qué te gustaría entrar.</item>
         <item quantity="other">%1$s de %2$s caracteres. Cuenta por qué te gustaría entrar.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">A cargo del espacio</string>
     <string name="spaces__handover__title">Traspasar este espacio</string>
     <string name="spaces__handover__intro">Ofrece el espacio a alguien que lo modera. Cuando acepte, lo dirigirá y tú seguirás moderando con todos los permisos.</string>
     <string name="spaces__handover__label">A quién se lo ofreces</string>

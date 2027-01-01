@@ -4,8 +4,8 @@
  *
  * The page sits in the book's Story Atlas frame (AtlasFrame: the top bar with the breadcrumb, the
  * left column with the story picker, the series' lilac box and the plan, no section open), and on
- * its paper the eyebrow "Adding book 2 to The Salt Mine books", the title "What The Lake Under
- * Turda brings" and the lead, then the choices (SeriesJoinForm; NEWLOOK-8b). Make a
+ * its paper the title "What The Lake Under Turda brings", "Adding book 2 to The Salt Mine
+ * books" under it (S1-E20-21) and the lead, then the choices (SeriesJoinForm; NEWLOOK-8b). Make a
  * series sends the writer through each of its books in turn (?next=), and Add a story sends them
  * here for the story they added; a book with nothing of its own to bring is skipped. Nothing is
  * merged or moved until Add to the series.
@@ -29,19 +29,19 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 import { AtlasFrame } from './AtlasFrame';
 import { SeriesJoinForm } from './SeriesJoinForm';
 
-/** The page's header: the line naming the series (an eyebrow), the title and the lead (board E41). */
+/** The page's header: the line naming the series under the title, and the lead (board E41). */
 function SeriesJoinHeader({ choices }: { choices: SeriesJoinChoices }) {
   const { t } = useAtlasTranslation();
   const { series, book } = choices;
   return (
     <header className="flex flex-col gap-3">
-      <p className="m-0 eyebrow">
-        {t('series.join.eyebrow', { number: book.number, name: series.name })}
-      </p>
       <div>
         <h1 className="m-0 type-title break-words text-ink-heading">
           {t('series.join.heading', { title: book.title })}
         </h1>
+        <p className="m-0 mt-1 type-meta">
+          {t('series.join.eyebrow', { number: book.number, name: series.name })}
+        </p>
         <p className="m-0 mt-1 max-w-none type-meta text-ink-muted">{t('series.join.lead')}</p>
       </div>
     </header>

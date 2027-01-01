@@ -249,7 +249,6 @@
     "invite_missing": "L’invitation est retirée ou a déjà reçu une réponse."
   },
   "moderators": {
-    "eyebrow": "Paramètres de l’espace",
     "title": "Modération",
     "intro": "Des membres peuvent t’aider à gérer l’espace. Choisis les droits de chaque personne. Personne d’autre ne peut les ajouter ni les retirer, et notre équipe de modération peut toujours agir partout.",
     "none": "Personne à la modération pour l’instant.",
@@ -423,7 +422,6 @@
     "removedNotice": "L’espace utilise de nouveau sa couleur."
   },
   "classInvite": {
-    "eyebrow": "Invitation de la classe",
     "title": "Inviter la classe",
     "intro": "Les élèves entrent avec un code. Toute personne qui a le code peut entrer : partage-le donc seulement avec la classe.",
     "resetNote": "Un nouveau code arrête aussitôt l’ancien.",
@@ -511,7 +509,6 @@
     "teacherBoxLineWithBadge": "Ouvre un espace privé pour la classe."
   },
   "classLock": {
-    "eyebrow": "Fin de l’année scolaire",
     "title": "Quand la classe est verrouillée",
     "intro": "L’espace est verrouillé à la fin de l’année scolaire : on ne peut plus écrire. Les membres peuvent toujours le lire tant qu’ils ont un compte.",
     "locksOn": "L’espace sera verrouillé le {{date}}.",
@@ -599,7 +596,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Fermer la classe",
     "title": "Archiver la classe",
     "intro": "Archive la classe quand elle se termine. Elle est alors verrouillée définitivement : pas de messages, de réactions, d’entrées ni d’invitations, et on ne peut plus la déverrouiller. Les membres peuvent toujours la lire tant qu’ils ont un compte. Les élèves gardent leurs histoires et leurs brouillons.",
     "archive": "Archiver la classe",
@@ -644,7 +640,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "Pour les nouveaux membres",
     "title": "Mot de bienvenue",
     "intro": "Les nouveaux membres le voient une fois, en haut, jusqu’à ce qu’ils appuient sur « J’ai compris ». Laisse le champ vide pour ne pas en mettre.",
     "label": "Mot de bienvenue",
@@ -667,7 +662,6 @@
     "cancel": "Annuler"
   },
   "handover": {
-    "eyebrow": "Responsable",
     "title": "Transmettre cet espace",
     "intro": "Propose l’espace à une personne de la modération. Si elle accepte, elle en devient responsable et tu restes à la modération avec tous les droits.",
     "label": "La personne à qui le proposer",

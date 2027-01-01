@@ -172,8 +172,7 @@
     "regionLabel": "Annonce",
     "labelAd": "Annonce",
     "labelSponsored": "Sponsoreret",
-    "whyThisAd": "Hvorfor denne annonce?",
-    "labelHouse": "Fra os"
+    "whyThisAd": "Hvorfor denne annonce?"
   },
   "notFound": {
     "documentTitle": "Siden findes ikke",

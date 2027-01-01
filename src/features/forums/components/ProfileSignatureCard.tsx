@@ -2,8 +2,7 @@
  * ProfileSignatureCard: "Forum signature" on a writer's profile (story S1-E8-08; board 6.1, the
  * side column's second card).
  *
- * Board values: a white card with 24 px corners, the eyebrow "Forum signature" (the
- * heading itself is for screen readers only, as the board draws it), the signature box and a
+ * Board values: a white card with 24 px corners, the small heading "Forum signature", the signature box and a
  * 13 px line saying where it shows ("Shows under inkwolf’s forum posts on bigger screens").
  * Nothing is drawn when the person has no signature, or the reader may not see their profile.
  * Who uses it: WriterProfilePage. What it calls: useProfileSignature → profile_signature().
@@ -34,10 +33,7 @@ export function ProfileSignatureCard({ handle, name }: ProfileSignatureCardProps
   return (
     <Card>
       <section aria-labelledby="profile-signature-heading" className="flex flex-col gap-4">
-        <p aria-hidden="true" className="m-0 eyebrow">
-          {t('signature.eyebrow')}
-        </p>
-        <h2 id="profile-signature-heading" className="sr-only">
+        <h2 id="profile-signature-heading" className="m-0 eyebrow">
           {t('signature.eyebrow')}
         </h2>
         <SignatureBody signature={signature} name={name} size="card" />

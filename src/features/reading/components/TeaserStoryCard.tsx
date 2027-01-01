@@ -3,7 +3,7 @@
  * logged in (story S1-E4-04; board 3.8, Teaser.dc.html, the header card).
  *
  * Board values: a white card with 24 px corners and a soft shadow; the cover at 112 px wide on
- * the left (on top on phones), with its title only; the eyebrow "Shared with you · chapter 1 of 15"; the story's title
+ * the left (on top on phones), with its title only; the line "Shared with you · chapter 1 of 15"; the story's title
  * as the page's H1 in Funnel Display 800; "by <pen name>"; the blurb at 15 px / 1.6; the category and
  * status pills. The board's "15 chapters" and "1.2k reads" pills wait for public numbers
  * (S1-E3-07, after March). The teaser's doodles went with bundle G4 (no doodles in the liquid
@@ -17,7 +17,6 @@ import { useTranslation } from 'react-i18next';
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { InfoPill } from '@/components/ui/InfoPill';
 
 import type { ReaderChapter } from '../api/chapter';
@@ -66,7 +65,7 @@ function TeaserCover({ story }: { story: TeaserStoryCardProps['story'] }) {
  *
  * @param t - the sharedLink namespace's translate function
  * @param chapter - the chapter's kind and numbers
- * @returns the eyebrow's words
+ * @returns the line's words
  */
 function sharedLine(t: TFunction<'sharedLink'>, chapter: TeaserStoryCardProps['chapter']): string {
   // Step 1: a chapter out of a marked total says "of N".
@@ -100,7 +99,6 @@ export function TeaserStoryCard({ story, chapter }: TeaserStoryCardProps) {
       {/* The pen name is beside the cover, so the cover shows the title only, as on the board. */}
       <TeaserCover story={story} />
       <div className="flex min-w-0 flex-col gap-3 lg:pr-16">
-        <Eyebrow>{sharedLine(tSharedLink, chapter)}</Eyebrow>
         <h1
           id="teaser-story-title"
           {...languageAttributes(story.languageCode)}
@@ -112,6 +110,7 @@ export function TeaserStoryCard({ story, chapter }: TeaserStoryCardProps) {
           {t('storyPage.by')}{' '}
           <strong className="font-semibold text-ink-heading">{story.writer.displayName}</strong>
         </p>
+        <p className="m-0 type-meta text-ink-muted">{sharedLine(tSharedLink, chapter)}</p>
         {story.blurb !== '' && (
           <p
             {...languageAttributes(story.languageCode)}

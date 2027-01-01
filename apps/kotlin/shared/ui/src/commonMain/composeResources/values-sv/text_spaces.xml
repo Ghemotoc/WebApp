@@ -234,7 +234,6 @@
         <item quantity="few">Du har nått timgränsen. Försök igen om %1$s minuter.</item>
         <item quantity="other">Du har nått timgränsen. Försök igen om %1$s minuter.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Rummets inställningar</string>
     <string name="spaces__moderators__title">Moderatorer</string>
     <string name="spaces__moderators__intro">Moderatorer hjälper till att sköta rummet. Välj vilka behörigheter var och en har. Bara du lägger till eller tar bort dem, och våra moderatorer kan fortfarande ingripa överallt.</string>
     <string name="spaces__moderators__none">Inga moderatorer än.</string>
@@ -473,7 +472,6 @@
     <string name="spaces__bannerPicture__remove">Använd färgen i stället</string>
     <string name="spaces__bannerPicture__removeFailed">Det gick inte att ta bort bilden. Försök igen.</string>
     <string name="spaces__bannerPicture__removedNotice">Rummet använder sin färg igen.</string>
-    <string name="spaces__classInvite__eyebrow">Inbjudan till klassen</string>
     <string name="spaces__classInvite__title">Bjud in klassen</string>
     <string name="spaces__classInvite__intro">Eleverna går med genom en kod. Alla som har koden kan gå med, så dela den bara med klassen.</string>
     <string name="spaces__classInvite__resetNote">En ny kod stoppar den gamla direkt.</string>
@@ -558,7 +556,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Skapa ett klassrum</string>
     <string name="spaces__joinClass__teacherBoxWrite">Skriv till oss</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Öppna ett privat rum för klassen.</string>
-    <string name="spaces__classLock__eyebrow">När läsåret slutar</string>
     <string name="spaces__classLock__title">När klassen låses</string>
     <string name="spaces__classLock__intro">Rummet låses när läsåret slutar: inga fler inlägg. Medlemmar kan fortfarande läsa så länge de har ett konto.</string>
     <!-- %1 = date -->
@@ -640,7 +637,6 @@
     <string name="spaces__storyClass__failures__missing">Berättelsen finns inte på det här kontot.</string>
     <string name="spaces__storyClass__failures__not_yours">Du kan bara dela med en olåst klass som du är med i.</string>
     <string name="spaces__storyClass__failures__unreachable">Det gick inte att nå servern. Försök igen.</string>
-    <string name="spaces__classArchive__eyebrow">Stänga klassen</string>
     <string name="spaces__classArchive__title">Arkivera klassen</string>
     <string name="spaces__classArchive__intro">Arkivera klassen när den är slut. Den låses för gott: inga inlägg, reaktioner, nya medlemmar eller inbjudningar, och den går inte att låsa upp. Medlemmarna kan fortfarande läsa så länge de har ett konto, och eleverna har kvar sina berättelser och utkast.</string>
     <string name="spaces__classArchive__archive">Arkivera klassen</string>
@@ -684,7 +680,6 @@
         <item quantity="few">Inte än (%1$s)</item>
         <item quantity="other">Inte än (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">För nya medlemmar</string>
     <string name="spaces__welcome__title">Välkomsttext</string>
     <string name="spaces__welcome__intro">Nya medlemmar ser den en gång, högst upp, tills de trycker på ”Okej”. Lämna tomt för ingen text.</string>
     <string name="spaces__welcome__label">Välkomsttext</string>
@@ -708,7 +703,6 @@
         <item quantity="few">%1$s av %2$s tecken. Skriv varför du vill gå med.</item>
         <item quantity="other">%1$s av %2$s tecken. Skriv varför du vill gå med.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Ägare</string>
     <string name="spaces__handover__title">Lämna över rummet</string>
     <string name="spaces__handover__intro">Erbjud en moderator att ta över rummet. När personen tackar ja blir den ägare, och du är kvar som moderator med alla behörigheter.</string>
     <string name="spaces__handover__label">Moderatorn du vill erbjuda det till</string>

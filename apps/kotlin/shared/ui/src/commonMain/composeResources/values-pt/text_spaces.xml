@@ -238,7 +238,6 @@
         <item quantity="many">Limite por hora atingido. Tente de novo em %1$s de minutos.</item>
         <item quantity="other">Limite por hora atingido. Tente de novo em %1$s minutos.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Configurações do espaço</string>
     <string name="spaces__moderators__title">Moderadores</string>
     <string name="spaces__moderators__intro">Os moderadores ajudam a cuidar do espaço; escolha os poderes de cada um. Só você adiciona ou tira moderadores, e a nossa equipe de moderação sempre pode agir em qualquer lugar.</string>
     <string name="spaces__moderators__none">Ainda não há moderadores.</string>
@@ -478,7 +477,6 @@
     <string name="spaces__bannerPicture__remove">Usar a cor</string>
     <string name="spaces__bannerPicture__removeFailed">Não foi possível tirar a imagem. Tente de novo.</string>
     <string name="spaces__bannerPicture__removedNotice">O espaço usa de novo a cor dele.</string>
-    <string name="spaces__classInvite__eyebrow">Convite da turma</string>
     <string name="spaces__classInvite__title">Convidar a turma</string>
     <string name="spaces__classInvite__intro">Os estudantes entram com um código. Qualquer pessoa que tenha o código pode entrar, por isso compartilhe só com a turma.</string>
     <string name="spaces__classInvite__resetNote">Um código novo desativa o antigo na hora.</string>
@@ -565,7 +563,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Criar um espaço de turma</string>
     <string name="spaces__joinClass__teacherBoxWrite">Escreva para nós</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Abra um espaço privado para a turma.</string>
-    <string name="spaces__classLock__eyebrow">Fim do ano letivo</string>
     <string name="spaces__classLock__title">Quando a turma é bloqueada</string>
     <string name="spaces__classLock__intro">O espaço é bloqueado no fim do ano letivo: não há mais posts. Os membros ainda podem ler enquanto tiverem uma conta.</string>
     <!-- %1 = date -->
@@ -648,7 +645,6 @@
     <string name="spaces__storyClass__failures__missing">História não encontrada nesta conta.</string>
     <string name="spaces__storyClass__failures__not_yours">Compartilhe só com uma turma sua que não esteja bloqueada.</string>
     <string name="spaces__storyClass__failures__unreachable">Não foi possível falar com o servidor. Tente de novo.</string>
-    <string name="spaces__classArchive__eyebrow">Encerrar a turma</string>
     <string name="spaces__classArchive__title">Arquivar a turma</string>
     <string name="spaces__classArchive__intro">Arquive a turma quando ela terminar. Ela é bloqueada definitivamente: sem posts, reações, entradas nem convites, e sem desbloqueio. Os membros ainda podem ler enquanto tiverem uma conta; os estudantes mantêm suas histórias e rascunhos.</string>
     <string name="spaces__classArchive__archive">Arquivar a turma</string>
@@ -694,7 +690,6 @@
         <item quantity="many">Ainda não (%1$s)</item>
         <item quantity="other">Ainda não (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">Para novos membros</string>
     <string name="spaces__welcome__title">Nota de boas-vindas</string>
     <string name="spaces__welcome__intro">Os novos membros veem isto uma vez, no topo, até escolherem “Entendi”. Deixe vazio para não ter nenhuma.</string>
     <string name="spaces__welcome__label">Nota de boas-vindas</string>
@@ -720,7 +715,6 @@
         <item quantity="many">%1$s de %2$s caracteres. Diga por que você quer entrar.</item>
         <item quantity="other">%1$s de %2$s caracteres. Diga por que você quer entrar.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Responsável</string>
     <string name="spaces__handover__title">Passar este espaço</string>
     <string name="spaces__handover__intro">Ofereça o espaço a um moderador. Quando a oferta for aceita, essa pessoa passa a ser responsável e você continua na moderação com todos os poderes.</string>
     <string name="spaces__handover__label">O moderador que recebe a oferta</string>

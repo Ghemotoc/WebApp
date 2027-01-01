@@ -331,7 +331,6 @@
     <!-- %1 = title -->
     <string name="reading__reader__nextChapterNamed">Chapitre suivant : %1$s</string>
     <string name="reading__reader__tools">Outils de lecture</string>
-    <string name="reading__reader__about__title">À propos de cette histoire</string>
     <plurals name="reading__reader__about__chapters">
         <item quantity="one">chapitre</item>
         <item quantity="few">chapitres</item>
@@ -456,9 +455,9 @@
     <!-- %1 = title, %2 = service -->
     <string name="reading__embed__playerTitle">%1$s, lecture depuis %2$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__music">Musique · %1$s</string>
+    <string name="reading__embed__source__music">Musique · %1$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__video">Vidéo · %1$s</string>
+    <string name="reading__embed__source__video">Vidéo · %1$s</string>
     <!-- %1 = service -->
     <string name="reading__embed__cookies">Lecture depuis %1$s. %1$s peut utiliser des cookies.</string>
     <!-- %1 = service -->

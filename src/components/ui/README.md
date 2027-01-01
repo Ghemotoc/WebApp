@@ -21,7 +21,7 @@ The shared building blocks every screen uses, one component per file. Built by S
 | `Chip` | A switchable filter (chips do): grey glass, tick plus aria-pressed when selected |
 | `ChoiceChips` | Pick one of a few choices: a radiogroup of chips with arrow-key moves, a tick on the chosen one, dashed when disabled (S1-E3-01) |
 | `LabelRows` is used by the story page's "Labels from the writer" (S1-E3-05) |
-| `Card`, `LabelRows`, `Eyebrow`, `EmptyState`, `Notice` | Glass panels (every `rounded-card bg-surface border-border` gets the glass rim, G3), label and value rows with fine lines, eyebrow labels, empty states, coloured messages |
+| `Card`, `LabelRows`, `Eyebrow`, `EmptyState`, `Notice` | Glass panels (every `rounded-card bg-surface border-border` gets the glass rim, G3), label and value rows with fine lines, the small label style for the design page (member pages put no small label above a heading, S1-E20-21), empty states, coloured messages |
 | `SettingsPageHead` | The title row of a page inside Settings' frame with its own address (support requests, moderator mail; NEWLOOK-12b): an h2 title, an optional main button beside it and one meta line under them |
 | `BoxNote` | A short note on the box surface with an info icon and an optional action at its end (the kit's `.notice`, NEWLOOK-12b): "To report a story… [Report something]", the 112 note under Ask for help |
 | `Badge` | An earned or identity mark (writing rank, reading level): a flat 28 px pill on the box surface with an optional 14 px icon, the name and a hidden prefix for screen readers (CALM-7a; replaces the G7a glass tag) |

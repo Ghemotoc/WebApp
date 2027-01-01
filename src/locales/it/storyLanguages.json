@@ -52,7 +52,7 @@
   },
   "chapters": {
     "documentTitle": "Traduci · {{story}}",
-    "eyebrow": "Traduzione · {{language}}",
+    "translationInto": "Traduzione · {{language}}",
     "intro": "Traduci un capitolo alla volta, accanto all’originale. Puoi pubblicarlo quando l’originale è uscito.",
     "listHeading": "Capitoli",
     "chapterNumber": "Capitolo {{number}}",

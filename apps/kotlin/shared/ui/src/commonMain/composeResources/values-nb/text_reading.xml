@@ -318,7 +318,6 @@
     <!-- %1 = title -->
     <string name="reading__reader__nextChapterNamed">Neste kapittel: %1$s</string>
     <string name="reading__reader__tools">Leseverktøy</string>
-    <string name="reading__reader__about__title">Om denne fortellingen</string>
     <plurals name="reading__reader__about__chapters">
         <item quantity="one">kapittel</item>
         <item quantity="few">kapitler</item>
@@ -432,9 +431,9 @@
     <!-- %1 = title, %2 = service -->
     <string name="reading__embed__playerTitle">%1$s, spilles fra %2$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__music">Musikk · %1$s</string>
+    <string name="reading__embed__source__music">Musikk · %1$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__video">Video · %1$s</string>
+    <string name="reading__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="reading__embed__cookies">Spilles fra %1$s. %1$s kan bruke informasjonskapsler.</string>
     <!-- %1 = service -->

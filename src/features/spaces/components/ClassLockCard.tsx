@@ -110,12 +110,7 @@ export function ClassLockCard({ space }: { space: Space }) {
   }
 
   return (
-    <SpaceFormCard
-      eyebrow={t('classLock.eyebrow')}
-      title={t('classLock.title')}
-      headingLevel="h2"
-      headingId="class-lock-heading"
-    >
+    <SpaceFormCard title={t('classLock.title')} headingLevel="h2" headingId="class-lock-heading">
       <div className="flex flex-col gap-4">
         <p className="m-0 text-ink-muted">{t('classLock.intro')}</p>
         {space.isLocked ? (

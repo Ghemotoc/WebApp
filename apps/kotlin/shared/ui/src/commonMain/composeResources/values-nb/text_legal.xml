@@ -32,7 +32,6 @@
     <string name="legal__notFound__title">Det finnes ikke noe dokument på denne adressen</string>
     <string name="legal__notFound__body">Velg et av dokumentene på listen.</string>
     <string name="legal__update__regionLabel">Oppdaterte regler</string>
-    <string name="legal__update__eyebrow">Les endringene</string>
     <!-- %1 = document -->
     <string name="legal__update__titleOne">Vi har oppdatert dokumentet «%1$s»</string>
     <string name="legal__update__titleMany">Vi har oppdatert reglene våre</string>

@@ -5,8 +5,8 @@
  * the actions move under the words and the covers hang 96 px below the band into the page; under
  * 1024 px everything stacks.
  * The covers are the first two books', 180 px each, 16 px apart. The words, in the board's order:
- * the fact boxes (genre, state, rating with its "i", "2 books", "24 chapters"), the eyebrow "A
- * series by inkwolf" and the name in the biggest display style.
+ * the fact boxes (genre, state, rating with its "i", "2 books", "24 chapters"), the name in the
+ * biggest display style and "A series by inkwolf" under it (S1-E20-21).
  * Who shows it: PublicSeriesPage. What it calls: StoryCoverArt, useGenres, InfoTooltip,
  * seriesFacts and SeriesHeroActions.
  */
@@ -136,18 +136,18 @@ export function PublicSeriesHero({
         </div>
         <div className="flex min-w-0 flex-col">
           <SeriesFacts books={page.books} />
-          <p className="m-0 mt-4 eyebrow">
+          <h1
+            id="series-title"
+            className="m-0 mt-4 mb-2 min-w-0 break-words text-ink-heading type-title min-[600px]:type-display min-[1024px]:type-display-2 min-[1200px]:type-display-1"
+          >
+            {page.series.name}
+          </h1>
+          <p className="m-0 mb-4 type-meta">
             {t('series.reader.by')}{' '}
             <Link to={`/u/${encodeURIComponent(page.writer.handle)}`} className="text-inherit">
               {writerName}
             </Link>
           </p>
-          <h1
-            id="series-title"
-            className="m-0 mt-2 mb-4 min-w-0 break-words text-ink-heading type-title min-[600px]:type-display min-[1024px]:type-display-2 min-[1200px]:type-display-1"
-          >
-            {page.series.name}
-          </h1>
         </div>
         <div className="min-[1024px]:col-start-2 min-[1200px]:col-start-3">
           <SeriesHeroActions page={page} states={states} />

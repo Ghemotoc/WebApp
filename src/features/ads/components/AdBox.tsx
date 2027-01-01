@@ -1,13 +1,14 @@
 /**
  * AdBox: one filled ad slot, as on the board AdFormats (bundle SPONSORS, part a1; story S1-E12-01).
  *
- * What it shows: the label pill ("Ad", "Sponsored" or "From us"), which the slot adds so no
- * creative can leave it out (criterion 3; Q7), the creative, and "Why this ad?" below the box,
- * which opens a short explanation: what about the page the ad matches, and that nothing about the
- * reader was used. The box keeps its format's size (a wide banner at least 120 px tall, 100 px on
- * phones; a portrait only from 1200 px wide; a side box the width of its column, also only from
- * 1200 px; a card the size of a story card), so
- * the page doesn't jump when the ad arrives (criterion 9).
+ * What it shows: the label pill ("Ad" or "Sponsored"), which the slot adds so no creative can
+ * leave it out (criterion 3; Q7); the creative; and "Why this ad?" below the box, which opens a
+ * short explanation: what about the page the ad matches, and that nothing about the reader was
+ * used. Our own ad has no pill, because it only sat above the heading (S1-E20-21; Robert,
+ * 14 Dec 2026): "Why this ad?" says that it is one of the site's own pages.
+ * The box keeps its format's size (a wide banner at least 120 px tall, 100 px on phones; a
+ * portrait only from 1200 px wide; a side box the width of its column, also only from 1200 px; a
+ * card the size of a story card), so the page doesn't jump when the ad arrives (criterion 9).
  * Who shows it: PageAdSlot. What it calls: AdCreative (HouseAdCreative, SponsorAdCreative from
  * part b3 or NetworkAdCreative from part d) and lib/whyThisAd.ts.
  */
@@ -41,11 +42,10 @@ const wrapperClasses: Record<PageAdSlot['format'], string> = {
   list_card: 'flex flex-col',
 };
 
-/** The label pill's words, by who placed the ad (common.json, shared with /design). */
+/** The label pill's words when somebody else placed the ad (common.json). */
 const labelKeys = {
   ad: 'ads.labelAd',
   sponsored: 'ads.labelSponsored',
-  house: 'ads.labelHouse',
 } as const;
 
 /**
@@ -113,9 +113,11 @@ export function AdBox({ slot }: { slot: PageAdSlot }) {
       <div
         className={`box-border flex gap-3 rounded-card border border-border bg-surface px-4 py-4 ${formatClasses[slot.format]}`}
       >
-        <span className="inline-flex h-6 flex-none items-center justify-center rounded-full border border-(--pill-neutral-border) bg-(--pill-neutral-bg) px-3 type-meta leading-none font-semibold tracking-[0.12em] text-(--pill-neutral-text) uppercase">
-          {t(labelKeys[ad.label])}
-        </span>
+        {ad.label !== 'house' && (
+          <span className="inline-flex h-6 flex-none items-center justify-center rounded-full border border-(--pill-neutral-border) bg-(--pill-neutral-bg) px-3 type-meta leading-none font-semibold tracking-[0.12em] text-(--pill-neutral-text) uppercase">
+            {t(labelKeys[ad.label])}
+          </span>
+        )}
         <AdCreative ad={ad} isStacked={isStacked} />
       </div>
       <WhyThisAd slot={slot} />

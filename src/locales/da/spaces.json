@@ -244,7 +244,6 @@
     "invite_missing": "Invitationen er trukket tilbage eller allerede besvaret."
   },
   "moderators": {
-    "eyebrow": "Indstillinger for rummet",
     "title": "Moderatorer",
     "intro": "Moderatorer hjælper med at styre rummet, og du vælger, hvad hver af dem må. Kun du tilføjer eller fjerner dem, og vores egne moderatorer kan stadig gribe ind overalt.",
     "none": "Ingen moderatorer endnu.",
@@ -417,7 +416,6 @@
     "removedNotice": "Rummet bruger sin farve igen."
   },
   "classInvite": {
-    "eyebrow": "Invitation til klassen",
     "title": "Inviter klassen",
     "intro": "Eleverne kommer med ved hjælp af en kode. Alle, der har den, kan komme med, så del den kun med klassen.",
     "resetNote": "En ny kode stopper den gamle med det samme.",
@@ -503,7 +501,6 @@
     "teacherBoxLineWithBadge": "Åbn et privat rum til klassen."
   },
   "classLock": {
-    "eyebrow": "Når skoleåret slutter",
     "title": "Når klassen bliver låst",
     "intro": "Rummet bliver låst, når skoleåret slutter, og så kan ingen skrive mere. Medlemmerne kan stadig læse det, så længe de har en konto.",
     "locksOn": "Rummet bliver låst {{date}}.",
@@ -590,7 +587,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Luk klassen",
     "title": "Arkiver klassen",
     "intro": "Arkiver klassen, når den slutter. Den bliver låst for altid: ingen indlæg, reaktioner, nye medlemmer eller invitationer, og den kan ikke låses op. Medlemmerne kan stadig læse den, så længe de har en konto, og eleverne beholder deres fortællinger og kladder.",
     "archive": "Arkiver klassen",
@@ -633,7 +629,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "Til nye medlemmer",
     "title": "Velkomsthilsen",
     "intro": "Nye medlemmer ser den én gang, øverst, indtil de trykker på »Forstået«. Lad feltet stå tomt, hvis der ikke skal være nogen.",
     "label": "Velkomsthilsen",
@@ -654,7 +649,6 @@
     "cancel": "Annuller"
   },
   "handover": {
-    "eyebrow": "Ejer",
     "title": "Giv rummet videre",
     "intro": "Tilbyd en moderator rummet. Når moderatoren siger ja, ejer moderatoren det, og du er stadig moderator med alle rettigheder.",
     "label": "Den moderator, der får tilbuddet",

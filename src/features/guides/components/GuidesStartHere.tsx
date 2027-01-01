@@ -47,13 +47,13 @@ function StartCard({
           colourClass,
         )}
       >
-        {/* Step 1: "Start · 5 min", the area and the reading time. */}
-        <span className="eyebrow-type text-on-card">
-          {withBrand(areaTitle)} · {t('guides.minutesShort', { count: guide.content.minutes })}
-        </span>
-        {/* Step 2: the title and the card line. */}
+        {/* Step 1: the title and the card line. */}
         <span className="type-h2 text-on-card">{withBrand(guide.content.title)}</span>
         <span className="type-body text-on-card">{withBrand(guide.content.summary)}</span>
+        {/* Step 2: the facts, "Start · 5 min": the area and the reading time. */}
+        <span className="type-meta text-on-card">
+          {withBrand(areaTitle)} · {t('guides.minutesShort', { count: guide.content.minutes })}
+        </span>
         {/* Step 3: the words that say where the card goes, pushed to the foot by an empty
             spacer (an automatic margin would break the look check's spacing steps). */}
         <span aria-hidden="true" className="grow" />

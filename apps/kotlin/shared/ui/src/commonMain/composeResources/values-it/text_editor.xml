@@ -232,9 +232,9 @@
     <string name="editor__embed__removedNote">Qui i lettori vedono “[Rimosso dal team di moderazione]”. Togli il riquadro o lascialo.</string>
     <string name="editor__embed__notLoaded">Impossibile caricare questo riquadro. Riprova.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Musica · %1$s</string>
+    <string name="editor__embed__source__music">Musica · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Video · %1$s</string>
+    <string name="editor__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">I lettori vedono questo riquadro. La musica viene da %1$s, che può usare cookie.</string>
     <!-- %1 = service -->

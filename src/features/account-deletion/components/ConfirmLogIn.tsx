@@ -13,7 +13,6 @@
 import { useState, type FormEvent } from 'react';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { useLoginMethods } from '@/features/account/hooks/useLoginMethods';
 import { PasswordInput } from '@/features/auth/components/PasswordInput';
@@ -84,7 +83,7 @@ export function ConfirmLogIn() {
   const isBusy = confirm.isPending;
   return (
     <div className="flex flex-col gap-3">
-      <Eyebrow>{t('confirm.logInAgainLabel')}</Eyebrow>
+      <h3 className="m-0 eyebrow">{t('confirm.logInAgainLabel')}</h3>
       <p className="m-0 type-body text-ink-muted">{t('confirm.logInAgainHint')}</p>
       {methods.providers.length > 0 && (
         <SocialButtons

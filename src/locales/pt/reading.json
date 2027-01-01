@@ -261,7 +261,6 @@
     "nextChapterNamed": "Próximo capítulo: {{title}}",
     "tools": "Ferramentas de leitura",
     "about": {
-      "title": "Sobre esta história",
       "chapters_one": "capítulo",
       "chapters_few": "capítulos",
       "chapters_many": "capítulos",
@@ -354,7 +353,7 @@
       "video": "Reproduzir vídeo: {{title}}. É reproduzido a partir do {{service}}"
     },
     "playerTitle": "{{title}}, em reprodução a partir do {{service}}",
-    "eyebrow": {
+    "source": {
       "music": "Música · {{service}}",
       "video": "Vídeo · {{service}}"
     },

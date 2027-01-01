@@ -12,7 +12,6 @@
  * a closing account's stories are hidden, and the full copy already holds every one of them.
  * What it calls: useLatestDataExport, useDataExportRun and useStartDataExport.
  */
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 
 import { useDataExportRun, useLatestDataExport, useStartDataExport } from '../hooks/useDataExport';
@@ -39,7 +38,7 @@ function IncludedList() {
   const { t } = useDataExportTranslation();
   return (
     <div className="flex flex-col gap-2">
-      <Eyebrow>{t('settings.includesLabel')}</Eyebrow>
+      <h3 className="m-0 eyebrow">{t('settings.includesLabel')}</h3>
       <ul className="m-0 flex list-disc flex-col gap-1 pl-4 type-body text-ink-muted">
         {includedParts.map((part) => (
           <li key={part}>{t(`settings.includes.${part}`)}</li>

@@ -1,7 +1,7 @@
 /**
  * StoryListHeader: the top of a story list page: breadcrumb, title and one line naming the list
  * with "24 stories" (story S1-E5-09; board 3.10; user story 1.5, board A05-ReadList, which drops
- * the eyebrow above the title).
+ * the small label above the title).
  *
  * Every list, a genre page included, has its breadcrumb and a large title on the page (board A06,
  * user story 1.6; until then a genre page always opened in a deep band of its colour). An admin

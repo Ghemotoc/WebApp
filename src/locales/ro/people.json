@@ -32,7 +32,6 @@
     "youBlockTitle": "Ai blocat contul @{{handle}}",
     "youBlockBody": "Niciunul nu vede poveștile celuilalt; persoana nu te poate găsi sau urmări. Nu i se spune.",
     "limitedNote": "{{name}} arată restul profilului doar unor oameni anume.",
-    "libraryEyebrow": "Bibliotecă",
     "libraryHeading": "Pe rafturi",
     "libraryVisibleTo": "Cine vede asta: {{audience}}.",
     "libraryChange": "Schimbă",
@@ -53,7 +52,6 @@
     "blockShort": "Blochează"
   },
   "blockDialog": {
-    "eyebrow": "Blocare",
     "title": "Blochezi contul @{{handle}}?",
     "body": "Niciunul nu mai vede profilul, poveștile sau capitolele celuilalt, iar urmăririle dintre voi se încheie. Persoanei nu i se spune. Deblochezi oricând din profil sau din Setări.",
     "confirm": "Blochează",
@@ -80,7 +78,7 @@
     "storyWord": "povestea"
   },
   "followers": {
-    "eyebrow": "Doar tu vezi asta",
+    "onlyYou": "Doar tu vezi asta",
     "title": "Urmăritori",
     "empty": "Încă nu te urmărește nimeni.",
     "loadFailed": "Nu am putut încărca urmăritorii. Încearcă din nou.",

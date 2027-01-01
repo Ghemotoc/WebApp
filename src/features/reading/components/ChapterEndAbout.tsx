@@ -184,7 +184,6 @@ function WriterPart({ story }: { story: StoryPageData }) {
  * @returns the section
  */
 export function ChapterEndAbout({ story, chapterTotal }: ChapterEndAboutProps) {
-  const { t } = useTranslation('reading');
   const hasWriter = story.writer.classicAuthor === null;
   return (
     // wrap-anywhere (inherited): a title, blurb or name typed as one long word breaks inside the
@@ -196,14 +195,15 @@ export function ChapterEndAbout({ story, chapterTotal }: ChapterEndAboutProps) {
     >
       <AboutCover story={story} />
       <div className="flex min-w-0 flex-col items-start gap-2">
-        <h2 id="chapter-end-about-title" className="m-0 eyebrow">
-          {t('reader.about.title')}
-        </h2>
-        <p className="m-0 max-w-full min-w-0 font-story type-heading font-semibold wrap-anywhere">
+        {/* The story's title names the box: no small label above it (Robert, 14 Dec 2026). */}
+        <h2
+          id="chapter-end-about-title"
+          className="m-0 max-w-full min-w-0 font-story type-heading font-semibold wrap-anywhere"
+        >
           <Link to={`/s/${story.slug}`} className="text-ink-heading no-underline hover:underline">
             {story.title}
           </Link>
-        </p>
+        </h2>
         {story.blurb !== '' && <p className="m-0 type-body break-words text-ink">{story.blurb}</p>}
         <StoryFacts story={story} chapterTotal={chapterTotal} />
       </div>

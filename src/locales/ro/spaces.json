@@ -244,7 +244,6 @@
     "invite_missing": "Invitația a fost retrasă sau are deja răspuns."
   },
   "moderators": {
-    "eyebrow": "Setările spațiului",
     "title": "Moderare",
     "intro": "Moderatorii te ajută să conduci spațiul; alege ce poate face fiecare. Doar tu îi adaugi sau îi scoți, iar echipa noastră de moderare poate interveni oriunde.",
     "none": "Nu moderează nimeni încă.",
@@ -417,7 +416,6 @@
     "removedNotice": "Spațiul își folosește din nou culoarea."
   },
   "classInvite": {
-    "eyebrow": "Invitație pentru clasă",
     "title": "Invită clasa",
     "intro": "Elevii intră cu un cod. Oricine îl are poate intra, deci dă-l doar clasei.",
     "resetNote": "Un cod nou îl oprește imediat pe cel vechi.",
@@ -503,7 +501,6 @@
     "teacherBoxLineWithBadge": "Deschide un spațiu privat pentru clasă."
   },
   "classLock": {
-    "eyebrow": "Sfârșitul anului școlar",
     "title": "Când se închide clasa",
     "intro": "Spațiul se închide la sfârșitul anului școlar: fără postări noi. Membrii îl citesc în continuare cât au cont.",
     "locksOn": "Spațiul se închide pe {{date}}.",
@@ -590,7 +587,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Închiderea clasei",
     "title": "Arhivează clasa",
     "intro": "Arhivează clasa când se încheie. Se închide definitiv: fără postări, reacții, intrări sau invitații și fără deblocare. Membrii o citesc în continuare cât au cont; elevii își păstrează poveștile și ciornele.",
     "archive": "Arhivează clasa",
@@ -633,7 +629,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "Pentru membrii noi",
     "title": "Mesaj de bun venit",
     "intro": "Membrii noi îl văd o dată, sus, până apasă „Am înțeles”. Lasă gol dacă nu vrei.",
     "label": "Mesaj de bun venit",
@@ -654,7 +649,6 @@
     "cancel": "Renunță"
   },
   "handover": {
-    "eyebrow": "Proprietar",
     "title": "Predă acest spațiu",
     "intro": "Oferă spațiul unui moderator. După ce acceptă, devine proprietar, iar tu rămâi moderator cu toate drepturile.",
     "label": "Moderatorul căruia îi oferi spațiul",

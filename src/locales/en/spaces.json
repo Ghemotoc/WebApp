@@ -244,7 +244,6 @@
     "invite_missing": "Invitation withdrawn or already answered."
   },
   "moderators": {
-    "eyebrow": "Space settings",
     "title": "Moderators",
     "intro": "Moderators help run the space; choose each one’s powers. Only you add or remove them, and our moderation team can still act anywhere.",
     "none": "No moderators yet.",
@@ -417,7 +416,6 @@
     "removedNotice": "The space uses its color again."
   },
   "classInvite": {
-    "eyebrow": "Class invite",
     "title": "Invite the class",
     "intro": "Students join with a code. Anyone with it can join, so share it only with the class.",
     "resetNote": "A new code stops the old one at once.",
@@ -503,7 +501,6 @@
     "teacherBoxLineWithBadge": "Open a private space for the class."
   },
   "classLock": {
-    "eyebrow": "End of the school year",
     "title": "When the class locks",
     "intro": "The space locks at the end of the school year: no more posts. Members can still read it while they have an account.",
     "locksOn": "The space locks on {{date}}.",
@@ -590,7 +587,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Closing the class",
     "title": "Archive the class",
     "intro": "Archive the class when it ends. It locks for good: no posts, reactions, joins or invites, and no unlocking. Members still read it while they have an account; students keep their stories and drafts.",
     "archive": "Archive the class",
@@ -633,7 +629,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "For new members",
     "title": "Welcome note",
     "intro": "New members see this once, at the top, until they press “Got it”. Leave empty for none.",
     "label": "Welcome note",
@@ -654,7 +649,6 @@
     "cancel": "Cancel"
   },
   "handover": {
-    "eyebrow": "Owner",
     "title": "Hand over this space",
     "intro": "Offer the space to a moderator. Once they accept, they own it and you stay a moderator with every power.",
     "label": "The moderator to offer it to",

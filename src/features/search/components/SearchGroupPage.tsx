@@ -10,7 +10,6 @@ import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { brand } from '@/config/brand';
@@ -25,7 +24,6 @@ import { WriterResultCard } from './WriterResultCard';
 /** What the shared layout needs from one group's list. */
 interface GroupListView {
   title: string;
-  eyebrow: string;
   total: number | null;
   cards: { key: string; content: ReactNode }[];
   hasMore: boolean;
@@ -44,7 +42,6 @@ function GroupListLayout({ term, view }: { term: string; view: GroupListView }) 
         {t('seeAll.backToSearch')}
       </Link>
       <header className="flex flex-col gap-2">
-        <Eyebrow>{view.eyebrow}</Eyebrow>
         <h1 className="m-0 type-title lg:type-display break-words text-ink-heading">
           {view.title}
         </h1>
@@ -88,7 +85,6 @@ function WritersPage({ term }: { term: string }) {
         ...list,
         cards,
         title: t('seeAll.writersTitle', { term }),
-        eyebrow: t('seeAll.writersEyebrow'),
       }}
     />
   );
@@ -109,7 +105,6 @@ function TagsPage({ term }: { term: string }) {
         ...list,
         cards,
         title: t('seeAll.tagsTitle', { term }),
-        eyebrow: t('seeAll.tagsEyebrow'),
       }}
     />
   );

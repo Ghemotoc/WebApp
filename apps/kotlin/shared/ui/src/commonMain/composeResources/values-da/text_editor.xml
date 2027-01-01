@@ -231,9 +231,9 @@
     <string name="editor__embed__removedNote">Læserne ser »[Fjernet af moderatorerne]« her. Fjern kortet, eller lad det stå.</string>
     <string name="editor__embed__notLoaded">Kunne ikke hente kortet. Prøv igen.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Musik · %1$s</string>
+    <string name="editor__embed__source__music">Musik · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Video · %1$s</string>
+    <string name="editor__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Læserne ser dette kort. Musikken afspilles fra %1$s, som kan bruge cookies.</string>
     <!-- %1 = service -->

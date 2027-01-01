@@ -81,7 +81,7 @@ export function NewStoryPreview({ answers, penName, openIndex }: NewStoryPreview
       className={cn('flex flex-col gap-6', openIndex === coverStepIndex && 'max-[1199px]:hidden')}
     >
       <section className="flex flex-col gap-3 rounded-card border border-border bg-page p-6">
-        <p className="m-0 type-kicker">{t('newStory.preview.kicker')}</p>
+        <h2 className="m-0 eyebrow">{t('newStory.preview.kicker')}</h2>
         <div className="grid grid-cols-[112px_minmax(0,1fr)] items-start gap-4">
           {/* A skipped cover shows the automatic design the story gets from its ID (S1-E3-13). */}
           <DrawnCover

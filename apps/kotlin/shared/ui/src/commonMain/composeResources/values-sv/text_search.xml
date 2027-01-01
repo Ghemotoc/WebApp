@@ -40,10 +40,8 @@
         <item quantity="few">%1$s läsningar</item>
         <item quantity="other">%1$s läsningar</item>
     </plurals>
-    <string name="search__seeAll__writersEyebrow">Sök</string>
     <!-- %1 = term -->
     <string name="search__seeAll__writersTitle">Skribenter för ”%1$s”</string>
-    <string name="search__seeAll__tagsEyebrow">Sök</string>
     <!-- %1 = term -->
     <string name="search__seeAll__tagsTitle">Taggar för ”%1$s”</string>
     <string name="search__seeAll__backToSearch">Tillbaka till sökningen</string>

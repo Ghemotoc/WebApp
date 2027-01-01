@@ -6,7 +6,7 @@
  * What it proves:
  * - a visitor who isn't signed in sees the ads too, on every page with slots (ADS; Robert,
  *   2 Dec 2026, replacing G7e's "no ads for visitors");
- * - a signed-in reader sees one of our own ads, labelled "From us", on the story page and two
+ * - a signed-in reader sees one of our own ads, with no label above its heading (S1-E20-21), on the story page and two
  *   wide banners on Read (board A04), and "Why this ad?" opens by keyboard and says nothing about the reader was used;
  * - a story shared only with a class shows no ad at all (Q70);
  * - every other public page has its slots at 1440 px: Search (wide and portrait), Forums (wide
@@ -97,7 +97,8 @@ test.describe('Ad slots', () => {
     await openInEnglish(page, storyAddress);
     const ad = page.getByRole('complementary', { name: 'Advertisement' });
     await expect(ad).toBeVisible();
-    await expect(ad.getByText('From us', { exact: true })).toBeVisible();
+    await expect(ad.getByRole('button', { name: 'Why this ad?' })).toBeVisible();
+    await expect(ad.getByText('Ad', { exact: true })).toHaveCount(0);
     // "Why this ad?" opens by keyboard and promises nothing about the reader is used.
     const why = ad.getByRole('button', { name: 'Why this ad?' });
     await why.focus();

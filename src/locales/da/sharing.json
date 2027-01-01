@@ -15,7 +15,6 @@
     "discussFromNamed": "Fra {{kindInSentence}} af »{{title}}«"
   },
   "dialog": {
-    "eyebrow": "Del",
     "title": "Del dette kapitel",
     "subtitle": "{{story}} · Kapitel {{number}}: {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Luk"
   },
   "quote": {
-    "eyebrow": "Del et citat",
     "title": "Citatkort",
     "made": "Lavet af den tekst, du markerede. {{count}} af 280 tegn.",
     "background": "Baggrund",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Del billedet",
     "buttonLabel": "Del billedet: {{alt}}",
-    "eyebrow": "Del et billede",
     "title": "Billedkort",
     "description": "Billedet med fortællingens titel, skribenten og et link hertil.",
     "altLabel": "Alternativ tekst til billedet",

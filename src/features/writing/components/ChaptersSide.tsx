@@ -39,9 +39,9 @@ function ReadersWaitingBox({ slug, draftNumber }: { slug: string; draftNumber: n
   if (waiting.kind !== 'count' || waiting.count === 0) return null;
   return (
     <section className="flex flex-col gap-2 rounded-card bg-card-sky p-5 text-on-card">
-      <p className="m-0 eyebrow-type text-on-card">
+      <h2 className="m-0 eyebrow-type text-on-card">
         {t('manageChapters:side.waiting', { count: waiting.count })}
-      </p>
+      </h2>
       <p className="m-0 type-body text-on-card">
         {t('manageChapters:side.ping', { number: draftNumber })}
       </p>

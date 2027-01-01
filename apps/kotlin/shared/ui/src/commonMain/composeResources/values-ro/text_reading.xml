@@ -318,7 +318,6 @@
     <!-- %1 = title -->
     <string name="reading__reader__nextChapterNamed">Capitolul următor: %1$s</string>
     <string name="reading__reader__tools">Unelte de citire</string>
-    <string name="reading__reader__about__title">Despre poveste</string>
     <plurals name="reading__reader__about__chapters">
         <item quantity="one">capitol</item>
         <item quantity="few">capitole</item>
@@ -432,9 +431,9 @@
     <!-- %1 = title, %2 = service -->
     <string name="reading__embed__playerTitle">%1$s, de pe %2$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__music">Muzică · %1$s</string>
+    <string name="reading__embed__source__music">Muzică · %1$s</string>
     <!-- %1 = service -->
-    <string name="reading__embed__eyebrow__video">Video · %1$s</string>
+    <string name="reading__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="reading__embed__cookies">Pornește de pe %1$s. %1$s poate folosi cookie-uri.</string>
     <!-- %1 = service -->

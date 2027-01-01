@@ -117,7 +117,6 @@ export function SpaceHandoverCard({ space }: { space: Space }) {
   const handover = space.viewer.handover;
   return (
     <SpaceFormCard
-      eyebrow={t('handover.eyebrow')}
       title={t('handover.title')}
       intro={t('handover.intro')}
       headingLevel="h2"

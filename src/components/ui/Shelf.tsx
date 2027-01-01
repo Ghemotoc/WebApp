@@ -22,7 +22,6 @@ import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 
-import { Eyebrow } from './Eyebrow';
 import { ShelfArrows } from './ShelfArrows';
 import { ShelfRow } from './ShelfRow';
 import { useShelfScroll } from './useShelfScroll';
@@ -41,7 +40,6 @@ export interface ShelfItem {
 /** What a Shelf needs. */
 export interface ShelfProps {
   title: string;
-  eyebrow?: string;
   items: ShelfItem[];
   /** The See all page for this row (S1-E5-09); left out for a row that never holds more than 20. */
   seeAllHref?: string;
@@ -91,7 +89,6 @@ function SeeAllLink({ href, count, title }: { href: string; count: number; title
 interface ShelfHeaderProps {
   headingId: string;
   title: string;
-  eyebrow: string | undefined;
   headerAction: ReactNode;
   /** The View link and the arrows. */
   children: ReactNode;
@@ -109,13 +106,12 @@ interface ShelfHeaderProps {
  *
  * @returns the heading and the controls
  */
-function ShelfHeader({ headingId, title, eyebrow, headerAction, children }: ShelfHeaderProps) {
+function ShelfHeader({ headingId, title, headerAction, children }: ShelfHeaderProps) {
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
       {/* Without a control the heading starts from its longest word: View stays beside a heading of
           two lines and goes under it only when that word leaves no room. */}
       <div className={cn('min-w-0', headerAction === undefined && 'grow basis-[min-content]')}>
-        {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
         <h2 id={headingId} className="m-0 type-h2">
           {title}
         </h2>
@@ -140,7 +136,6 @@ function ShelfHeader({ headingId, title, eyebrow, headerAction, children }: Shel
  */
 export function Shelf({
   title,
-  eyebrow,
   items,
   seeAllHref,
   totalCount,
@@ -162,12 +157,7 @@ export function Shelf({
 
   return (
     <section id={anchorId} aria-labelledby={headingId} className="scroll-mt-6">
-      <ShelfHeader
-        headingId={headingId}
-        title={title}
-        eyebrow={eyebrow}
-        headerAction={headerAction}
-      >
+      <ShelfHeader headingId={headingId} title={title} headerAction={headerAction}>
         {hasMore && <SeeAllLink href={seeAllHref} count={listSize} title={title} />}
         {state.overflows && (
           <ShelfArrows

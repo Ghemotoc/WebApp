@@ -3,7 +3,7 @@
  *
  * The shelf is the shared Shelf: one scrolling line of at most 20, then a "View more" card to the
  * list's See all page (S1-E5-09; CLAUDE.md rule 20), with Previous and Next beside "View" (no
- * fades since CALM-4). On the Read page the heading is plain, with no eyebrow (CALM-7c), and the
+ * fades since CALM-4). On the Read page the heading is plain, with no small label (CALM-7c), and the
  * cards carry board A04's lines (lib/readCardLines.tsx, NEWLOOK-4).
  * An empty list draws nothing, so Discover never shows an empty row; while it loads, nothing
  * either, so the page doesn't jump. A public row with fewer than five stories in any language draws
@@ -34,8 +34,6 @@ import { ListedStoryCard } from './ListedStoryCard';
 /** What a shelf needs. */
 export interface DiscoverShelfProps {
   title: string;
-  /** The small label above the heading; the Read page's rows have none since CALM-7c. */
-  eyebrow?: string;
   request: ListRequest;
   /**
    * The Read page's card lines (board A04, NEWLOOK-4): the writer alone, plus the follows row's
@@ -137,8 +135,8 @@ function LoadedShelf({
 }) {
   const { t, i18n } = useDiscoveryTranslation();
   const { request, cardLines, coversPerRow, isShuffled = false, isVaried = false } = shelfProps;
-  const { title, eyebrow, toolbar, toolbarPlacement, anchorId, headerAction } = shelfProps;
-  const frame = { title, eyebrow, toolbar, toolbarPlacement, anchorId, headerAction };
+  const { title, toolbar, toolbarPlacement, anchorId, headerAction } = shelfProps;
+  const frame = { title, toolbar, toolbarPlacement, anchorId, headerAction };
   // The See all page opens in the address's language (S1-E5-35: a crawler follows the same link).
   const inPageLanguage = useWebsiteLink();
   // Step 1: the row's order: this page load's shuffle, or the list's own (see isShuffled). A row
@@ -175,7 +173,6 @@ export function DiscoverShelf(props: DiscoverShelfProps) {
   if (shelf !== null) return <LoadedShelf shelf={shelf} shelfProps={props} />;
   return (
     <PlaceholderShelf
-      eyebrow={props.eyebrow}
       title={props.title}
       toolbar={props.toolbar}
       toolbarPlacement={props.toolbarPlacement}

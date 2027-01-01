@@ -466,7 +466,6 @@
     </plurals>
     <string name="writing__allComments__documentTitle">Kommentarer til kapitlerne</string>
     <string name="writing__allComments__back">Skriv</string>
-    <string name="writing__allComments__eyebrow">Skriv · kommentarer</string>
     <string name="writing__allComments__heading">Kommentarer til kapitlerne</string>
     <string name="writing__allComments__lead">Læsernes kommentarer til hvert kapitel, de nyeste først.</string>
     <string name="writing__allComments__storyLabel">Fortælling</string>

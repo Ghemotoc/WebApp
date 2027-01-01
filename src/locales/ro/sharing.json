@@ -15,7 +15,6 @@
     "discussFromNamed": "Din {{kindInSentence}} din „{{title}}”"
   },
   "dialog": {
-    "eyebrow": "Distribuie",
     "title": "Distribuie acest capitol",
     "subtitle": "{{story}} · Capitolul {{number}}: {{chapter}}",
     "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
@@ -37,7 +36,6 @@
     "close": "Închide"
   },
   "quote": {
-    "eyebrow": "Distribuie un citat",
     "title": "Card cu citat",
     "made": "Făcut din textul selectat. {{count}} din 280 de caractere.",
     "background": "Fundal",
@@ -93,7 +91,6 @@
   "picture": {
     "button": "Distribuie imaginea",
     "buttonLabel": "Distribuie imaginea: {{alt}}",
-    "eyebrow": "Distribuie o imagine",
     "title": "Card cu imagine",
     "description": "Imaginea cu titlul poveștii, autorul și un link către acest loc.",
     "altLabel": "Text alternativ pentru imagine",

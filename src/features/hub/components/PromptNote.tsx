@@ -31,7 +31,7 @@ export function PromptNote() {
   if (prompt === undefined || prompt === null) return null;
   return (
     <div className="flex max-w-[640px] flex-col gap-2 rounded-card bg-tint p-4">
-      <p className="eyebrow m-0">{t('hub.prompt.writingFrom')}</p>
+      <h2 className="eyebrow m-0">{t('hub.prompt.writingFrom')}</h2>
       <p lang={prompt.wordsLanguage} className="m-0 type-long leading-normal break-words text-ink">
         {prompt.words}
       </p>

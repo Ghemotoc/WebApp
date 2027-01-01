@@ -249,7 +249,6 @@
     "invite_missing": "L’invito è stato ritirato o ha già una risposta."
   },
   "moderators": {
-    "eyebrow": "Impostazioni dello spazio",
     "title": "Moderatori",
     "intro": "I moderatori aiutano a gestire lo spazio; scegli tu i permessi di ognuno. Solo tu li aggiungi o li togli, e il nostro team di moderazione può comunque intervenire ovunque.",
     "none": "Ancora nessun moderatore.",
@@ -423,7 +422,6 @@
     "removedNotice": "Lo spazio usa di nuovo il suo colore."
   },
   "classInvite": {
-    "eyebrow": "Invito alla classe",
     "title": "Invita la classe",
     "intro": "Gli studenti entrano con un codice. Chiunque lo abbia può entrare, quindi condividilo solo con la classe.",
     "resetNote": "Un codice nuovo ferma subito quello vecchio.",
@@ -511,7 +509,6 @@
     "teacherBoxLineWithBadge": "Apri uno spazio privato per la classe."
   },
   "classLock": {
-    "eyebrow": "Fine dell’anno scolastico",
     "title": "Quando si blocca la classe",
     "intro": "Alla fine dell’anno scolastico lo spazio si blocca: niente più post. I membri possono ancora leggerlo finché hanno un account.",
     "locksOn": "Lo spazio si blocca il {{date}}.",
@@ -599,7 +596,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Chiusura della classe",
     "title": "Archivia la classe",
     "intro": "Archivia la classe quando finisce. Si blocca definitivamente: niente post, reazioni, ingressi o inviti, e non si può sbloccare. I membri la leggono ancora finché hanno un account; gli studenti tengono le proprie storie e bozze.",
     "archive": "Archivia la classe",
@@ -644,7 +640,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "Per i nuovi membri",
     "title": "Nota di benvenuto",
     "intro": "I nuovi membri la vedono una volta, in alto, finché non premono “Ho capito”. Lascia vuoto per non averla.",
     "label": "Nota di benvenuto",
@@ -667,7 +662,6 @@
     "cancel": "Annulla"
   },
   "handover": {
-    "eyebrow": "Responsabile",
     "title": "Affida questo spazio a un’altra persona",
     "intro": "Offri lo spazio a un moderatore. Quando accetta, diventa responsabile e tu continui a moderare con tutti i permessi.",
     "label": "Il moderatore a cui offrirlo",

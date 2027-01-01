@@ -7,8 +7,6 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
-
 /** The three steps' text keys, in order. */
 const stepKeys = ['ageCheck.step1', 'ageCheck.step2', 'ageCheck.step3'] as const;
 
@@ -25,7 +23,6 @@ export function AgeCheckSteps() {
       className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-6"
     >
       <div className="flex flex-col gap-1">
-        <Eyebrow>{t('ageCheck.howEyebrow')}</Eyebrow>
         <h2
           id="age-check-steps-heading"
           className="m-0 font-heading type-heading font-bold text-ink-heading"

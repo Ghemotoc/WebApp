@@ -172,7 +172,7 @@ describe('the chapter reader’s ad slot', () => {
     ];
     const { container } = renderReader();
     // The parts under the paper draw one frame after the text (useAfterFirstPaint).
-    await screen.findByText('From us');
+    await screen.findByRole('link', { name: 'Start writing' });
     const slot = container.querySelector('[data-ad="wide"]');
     const text = container.querySelector('.tmc-chapter-text');
     const article = container.querySelector('article');
@@ -181,7 +181,8 @@ describe('the chapter reader’s ad slot', () => {
     expect(article.contains(slot)).toBe(false);
     expect(text.contains(slot)).toBe(false);
     expect(article.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByText('From us')).toBeInTheDocument();
+    // Our own ad has no small label above its heading (S1-E20-21).
+    expect(screen.queryByText('Ad', { exact: true })).toBeNull();
     expect(screen.getByRole('link', { name: 'Start writing' })).toHaveAttribute(
       'href',
       '/write/new',
@@ -210,9 +211,10 @@ describe('a chapter that isn’t in the chosen language yet', () => {
       'href',
       '/s/the-weather-station/enfour44',
     );
-    // Board B08 (NEWLOOK-5b): the eyebrow names the chapter, and the reader's bar says the
+    // Board B08 (NEWLOOK-5b): the line under the heading names the chapter, and the reader's bar says the
     // chapter isn't in this language yet, with no language switch and no Report.
-    expect(container.querySelector('.eyebrow')?.textContent).toContain('Chapter 5');
+    expect(container.querySelector('.eyebrow')).toBeNull();
+    expect(container.querySelector('h1 + p')?.textContent).toContain('Chapter 5');
     expect(screen.getByTestId('chapter-bar-meta')).toHaveTextContent('not in English yet');
     expect(screen.queryByRole('button', { name: /Read in/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /^Report/ })).toBeNull();

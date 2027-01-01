@@ -52,7 +52,7 @@
   },
   "chapters": {
     "documentTitle": "Tradu · {{story}}",
-    "eyebrow": "Traducere · {{language}}",
+    "translationInto": "Traducere · {{language}}",
     "intro": "Tradu câte un capitol, lângă original. Îl publici după ce apare originalul.",
     "listHeading": "Capitole",
     "chapterNumber": "Capitolul {{number}}",

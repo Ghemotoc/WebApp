@@ -48,7 +48,7 @@ function LegalShortBox({ section, textLanguage }: LegalSectionCardProps) {
   const { t } = useTranslation('legal');
   return (
     <div className="flex flex-col gap-2 rounded-field bg-surface-inner px-5 py-4">
-      <p className="m-0 eyebrow">{t('shortVersion')}</p>
+      <h3 className="m-0 eyebrow">{t('shortVersion')}</h3>
       <LegalMarkdown markdown={section.shortMarkdown} language={textLanguage} />
     </div>
   );

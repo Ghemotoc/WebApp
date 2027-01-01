@@ -1,7 +1,7 @@
 /**
  * SharingModal: the frame every sharing dialog uses (stories S1-E4-05 and S1-E4-07; board 3.6).
  *
- * Board values: a white 20 px-radius card, a eyebrow ("Share", "Share a quote"), the
+ * Board values: a white 20 px-radius card, the
  * heading in Funnel Display and a corner "×" named "Close". No doodles on sharing screens
  * (DoD design rules).
  * How it is a dialog: the browser's own <dialog> with showModal(), which traps focus, closes on
@@ -16,7 +16,6 @@ import { CrossIcon } from '@/components/icons/CrossIcon';
 export interface SharingModalProps {
   isOpen: boolean;
   onClose: () => void;
-  eyebrow?: string;
   title: string;
   /** The line under the heading, read with it as the dialog's description. */
   description?: string;
@@ -75,7 +74,6 @@ export function SharingModal(props: SharingModalProps) {
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-3">
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              {props.eyebrow !== undefined && <p className="m-0 eyebrow">{props.eyebrow}</p>}
               <h2
                 id={titleId}
                 className="m-0 font-heading type-heading leading-tight font-bold text-ink-heading"

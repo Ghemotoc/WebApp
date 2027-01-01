@@ -4,7 +4,7 @@
  * look's board B08-ReaderMissing in NEWLOOK-5b).
  *
  * What it shows, in the reader's text column in place of the paper (the chapter bar above it says
- * "Chapter 5 of 6 · not in English yet"): a lilac box with the eyebrow "Chapter 5 · <title>", the
+ * "Chapter 5 of 6 · not in English yet"): a lilac box with the line "Chapter 5 · <title>", the
  * heading "This chapter isn't in English yet", how far the translation goes in the lead type,
  * "Read chapter 5 in Română" (the main button, to the original), "‹ Chapter 4" (the nearest
  * earlier chapter this language has) and the line about notifications: a follower of the story is
@@ -99,7 +99,7 @@ export interface MissingTranslationPartProps extends MissingTranslationNoticePro
 }
 
 /**
- * The lilac box of board B08: the eyebrow, the heading, the lead, the buttons and the line about
+ * The lilac box of board B08: the heading, the chapter, the lead, the buttons and the line about
  * notifications.
  *
  * @returns the box
@@ -117,19 +117,19 @@ function MissingBox({ chapter, missing }: MissingTranslationNoticeProps) {
       className="mx-auto flex w-full max-w-[760px] flex-col items-start gap-4 rounded-card bg-hero p-6 md:p-8"
     >
       <title>{t('missing.documentTitle', { title, story: chapter.story.title })}</title>
-      {/* The eyebrow: the chapter and its title, which is in the original's language, so that
-          part says so for screen readers. */}
-      <p className="m-0 eyebrow">
-        {chapterHeading(t, chapter)}
-        {' · '}
-        <span {...languageAttributes(missing.original.languageCode)}>{missing.original.title}</span>
-      </p>
       <h1
         id="missing-translation-title"
         className="m-0 type-title break-words text-ink-heading lg:type-display"
       >
         {title}
       </h1>
+      {/* The facts: the chapter and its title, which is in the original's language, so that
+          part says so for screen readers. */}
+      <p className="m-0 type-meta">
+        {chapterHeading(t, chapter)}
+        {' · '}
+        <span {...languageAttributes(missing.original.languageCode)}>{missing.original.title}</span>
+      </p>
       <p className="m-0 type-lead text-ink">
         {progressSentence !== '' && `${progressSentence} `}
         {chapterPhrase(

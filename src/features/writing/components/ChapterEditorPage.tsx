@@ -36,7 +36,6 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Sheet } from '@/components/ui/Sheet';
@@ -1003,7 +1002,6 @@ function EditorPageMessage({ kind }: { kind: PageMessageKind }) {
   }
   return (
     <PageContainer className="tmc-rise flex flex-col gap-3 pt-12 pb-6">
-      <Eyebrow>{t('back')}</Eyebrow>
       <p className="m-0 text-ink-muted">{t('notFound')}</p>
       <Link to="/write" className="font-semibold">
         {t('back')}

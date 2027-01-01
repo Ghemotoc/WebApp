@@ -84,7 +84,6 @@
   "block": {
     "button": "Blochează",
     "open": "Blochează {{name}}",
-    "eyebrow": "Blocare",
     "title": "Blochezi {{name}}?",
     "body": "Nu vă mai puteți scrie și nu vă mai puteți urmări. {{name}} nu află.",
     "confirm": "Blochează {{name}}",

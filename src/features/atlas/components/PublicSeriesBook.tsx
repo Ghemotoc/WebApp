@@ -71,7 +71,6 @@ export function PublicSeriesBook({ book, state }: { book: Book; state: StoryLibr
   const { t } = useAtlasTranslation();
   return (
     <li className="grid justify-items-start gap-2 border-t border-border py-6 last:border-b">
-      <p className="m-0 eyebrow">{t('series.bookNumber', { number: book.bookNumber })}</p>
       <h3 className="m-0 type-heading break-words" {...languageAttributes(book.languageCode)}>
         <Link to={`/s/${book.slug}`} className="text-ink-heading no-underline hover:underline">
           {book.title}
@@ -80,6 +79,7 @@ export function PublicSeriesBook({ book, state }: { book: Book; state: StoryLibr
       <MetaLine
         facts={[
           { text: t(`series.status.${book.completionStatus}`), kind: 'state' },
+          { text: t('series.bookNumber', { number: book.bookNumber }) },
           { text: t('series.chapters', { count: book.chapterCount }) },
           { text: t(`series.rating.${book.rating}`) },
         ]}

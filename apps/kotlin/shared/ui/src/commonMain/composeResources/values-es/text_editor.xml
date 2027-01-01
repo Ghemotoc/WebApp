@@ -232,9 +232,9 @@
     <string name="editor__embed__removedNote">Aquí los lectores ven “[Retirada por el equipo de moderación]”. Quita la tarjeta o déjala.</string>
     <string name="editor__embed__notLoaded">No se pudo cargar esta tarjeta. Inténtalo de nuevo.</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__music">Música · %1$s</string>
+    <string name="editor__embed__source__music">Música · %1$s</string>
     <!-- %1 = service -->
-    <string name="editor__embed__eyebrow__video">Video · %1$s</string>
+    <string name="editor__embed__source__video">Video · %1$s</string>
     <!-- %1 = service -->
     <string name="editor__embed__readersSee__music">Los lectores ven esta tarjeta. La música se reproduce desde %1$s, que puede usar cookies.</string>
     <!-- %1 = service -->

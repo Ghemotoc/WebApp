@@ -1,7 +1,7 @@
 /**
  * QuoteCardDialog: "Your quote card" (story S1-E4-07; board 3.6 Share).
  *
- * Board values: the eyebrow "Share a quote", the heading, "Made from the text you selected.
+ * Board values: the heading, "Made from the text you selected.
  * n of 280 characters.", the card, Background, "Alt text for the image" with "We wrote this for
  * you…", then "One quote card per chapter." with Copy image and Save image.
  * The card shows the passage, the story's title, "by <pen name>", the link and the product's name
@@ -110,7 +110,6 @@ export function QuoteCardDialog({
     <SharingModal
       isOpen={isOpen}
       onClose={onClose}
-      eyebrow={t('quote.eyebrow')}
       title={t('quote.title')}
       description={t('quote.made', { count: Array.from(passage).length })}
       closeLabel={t('quote.close')}

@@ -29,7 +29,6 @@
     <string name="people__profile__youBlockBody">Neither of you sees the other’s stories; they can’t find or follow you. They aren’t told.</string>
     <!-- %1 = name -->
     <string name="people__profile__limitedNote">%1$s shares the rest of the profile with fewer people.</string>
-    <string name="people__profile__libraryEyebrow">Library</string>
     <string name="people__profile__libraryHeading">On the shelves</string>
     <!-- %1 = audience -->
     <string name="people__profile__libraryVisibleTo">Who can see this: %1$s.</string>
@@ -72,7 +71,6 @@
     <string name="people__safety__unblock">Unblock %1$s</string>
     <string name="people__safety__unblockFailed">Couldn’t unblock them. Try again.</string>
     <string name="people__safety__blockShort">Block</string>
-    <string name="people__blockDialog__eyebrow">Block</string>
     <!-- %1 = handle -->
     <string name="people__blockDialog__title">Block @%1$s?</string>
     <string name="people__blockDialog__body">Neither of you sees the other’s profile, stories or chapters, and any follow between you ends. They aren’t told. Unblock any time from the profile or Settings.</string>
@@ -99,7 +97,7 @@
     <string name="people__follow__followTag">Follow this tag</string>
     <string name="people__follow__followingTag">Following this tag</string>
     <string name="people__follow__storyWord">story</string>
-    <string name="people__followers__eyebrow">Only you see this</string>
+    <string name="people__followers__onlyYou">Only you see this</string>
     <string name="people__followers__title">Followers</string>
     <string name="people__followers__empty">Nobody follows you yet.</string>
     <string name="people__followers__loadFailed">Couldn’t load followers. Try again.</string>

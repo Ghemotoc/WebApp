@@ -48,7 +48,7 @@
     <!-- %1 = story -->
     <string name="storyLanguages__chapters__documentTitle">Übersetzen · %1$s</string>
     <!-- %1 = language -->
-    <string name="storyLanguages__chapters__eyebrow">Übersetzung · %1$s</string>
+    <string name="storyLanguages__chapters__translationInto">Übersetzung · %1$s</string>
     <string name="storyLanguages__chapters__intro">Übersetze Kapitel für Kapitel, neben dem Original. Veröffentliche es, sobald das Original erschienen ist.</string>
     <string name="storyLanguages__chapters__listHeading">Kapitel</string>
     <!-- %1 = number -->

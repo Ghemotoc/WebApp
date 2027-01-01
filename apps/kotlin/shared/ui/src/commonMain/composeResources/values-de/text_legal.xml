@@ -32,7 +32,6 @@
     <string name="legal__notFound__title">Unter dieser Adresse gibt es kein Dokument</string>
     <string name="legal__notFound__body">Wähle eins der Dokumente aus der Liste.</string>
     <string name="legal__update__regionLabel">Aktualisierte Regeln</string>
-    <string name="legal__update__eyebrow">Änderungen lesen</string>
     <!-- %1 = document -->
     <string name="legal__update__titleOne">Aktualisiert: %1$s</string>
     <string name="legal__update__titleMany">Wir haben unsere Regeln aktualisiert</string>

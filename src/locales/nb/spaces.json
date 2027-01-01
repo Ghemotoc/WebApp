@@ -244,7 +244,6 @@
     "invite_missing": "Invitasjonen er trukket tilbake eller allerede besvart."
   },
   "moderators": {
-    "eyebrow": "Innstillinger for rommet",
     "title": "Moderatorer",
     "intro": "Moderatorer er med på å drive rommet. Du velger hva hver av dem kan gjøre. Bare du kan legge dem til eller fjerne dem, og moderatorene våre kan fortsatt gripe inn overalt.",
     "none": "Ingen moderatorer ennå.",
@@ -417,7 +416,6 @@
     "removedNotice": "Rommet bruker fargen sin igjen."
   },
   "classInvite": {
-    "eyebrow": "Invitasjon til klassen",
     "title": "Inviter klassen",
     "intro": "Elevene blir med ved hjelp av en kode. Alle som har den, kan bli med, så del den bare med klassen.",
     "resetNote": "En ny kode stopper den gamle med en gang.",
@@ -503,7 +501,6 @@
     "teacherBoxLineWithBadge": "Åpne et privat rom for klassen."
   },
   "classLock": {
-    "eyebrow": "Slutten av skoleåret",
     "title": "Når klassen låses",
     "intro": "Rommet låses når skoleåret er slutt: Da kan ingen skrive flere innlegg. Medlemmene kan fortsatt lese det så lenge de har en konto.",
     "locksOn": "Rommet låses {{date}}.",
@@ -590,7 +587,6 @@
     }
   },
   "classArchive": {
-    "eyebrow": "Avslutt klassen",
     "title": "Arkiver klassen",
     "intro": "Arkiver klassen når den er slutt. Den låses for godt: ingen innlegg, reaksjoner, nye medlemmer eller invitasjoner, og den kan ikke låses opp. Medlemmene kan fortsatt lese den så lenge de har en konto, og elevene beholder fortellingene og utkastene sine.",
     "archive": "Arkiver klassen",
@@ -633,7 +629,6 @@
     }
   },
   "welcome": {
-    "eyebrow": "For nye medlemmer",
     "title": "Velkomsthilsen",
     "intro": "Nye medlemmer ser denne én gang, øverst, til de trykker på «Skjønner». La feltet stå tomt hvis du ikke vil ha noen.",
     "label": "Velkomsthilsen",
@@ -654,7 +649,6 @@
     "cancel": "Avbryt"
   },
   "handover": {
-    "eyebrow": "Eier",
     "title": "La noen overta dette rommet",
     "intro": "Tilby rommet til en moderator. Når tilbudet er godtatt, eier den personen rommet, og du er fortsatt moderator med alle tillatelser.",
     "label": "Moderatoren som skal få tilbudet",

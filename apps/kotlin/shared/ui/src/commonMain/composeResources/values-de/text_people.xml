@@ -29,7 +29,6 @@
     <string name="people__profile__youBlockBody">Ihr seht die Geschichten des anderen nicht, und du kannst von diesem Konto nicht gefunden oder gefolgt werden. Die Person erfährt es nicht.</string>
     <!-- %1 = name -->
     <string name="people__profile__limitedNote">%1$s teilt den Rest des Profils mit weniger Menschen.</string>
-    <string name="people__profile__libraryEyebrow">Bibliothek</string>
     <string name="people__profile__libraryHeading">In den Regalen</string>
     <!-- %1 = audience -->
     <string name="people__profile__libraryVisibleTo">Wer das sehen kann: %1$s.</string>
@@ -72,7 +71,6 @@
     <string name="people__safety__unblock">Blockierung von %1$s aufheben</string>
     <string name="people__safety__unblockFailed">Die Blockierung konnte nicht aufgehoben werden. Versuche es noch einmal.</string>
     <string name="people__safety__blockShort">Blockieren</string>
-    <string name="people__blockDialog__eyebrow">Blockieren</string>
     <!-- %1 = handle -->
     <string name="people__blockDialog__title">@%1$s blockieren?</string>
     <string name="people__blockDialog__body">Ihr seht Profil, Geschichten und Kapitel des anderen nicht mehr, und ihr folgt einander nicht mehr. Die Person erfährt es nicht. Du kannst die Blockierung jederzeit im Profil oder in den Einstellungen aufheben.</string>
@@ -99,7 +97,7 @@
     <string name="people__follow__followTag">Schlagwort folgen</string>
     <string name="people__follow__followingTag">Folge ich</string>
     <string name="people__follow__storyWord">Geschichte</string>
-    <string name="people__followers__eyebrow">Nur du siehst das</string>
+    <string name="people__followers__onlyYou">Nur du siehst das</string>
     <string name="people__followers__title">Follower</string>
     <string name="people__followers__empty">Noch folgt dir niemand.</string>
     <string name="people__followers__loadFailed">Die Follower konnten nicht geladen werden. Versuche es noch einmal.</string>

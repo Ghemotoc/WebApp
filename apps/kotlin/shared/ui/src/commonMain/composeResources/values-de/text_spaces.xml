@@ -234,7 +234,6 @@
         <item quantity="few">Das Limit für diese Stunde ist erreicht. Versuche es in %1$s Minuten noch einmal.</item>
         <item quantity="other">Das Limit für diese Stunde ist erreicht. Versuche es in %1$s Minuten noch einmal.</item>
     </plurals>
-    <string name="spaces__moderators__eyebrow">Einstellungen des Raums</string>
     <string name="spaces__moderators__title">Moderation</string>
     <string name="spaces__moderators__intro">Wer moderiert, hilft dir mit dem Raum; die Rechte legst du für jede Person einzeln fest. Nur du fügst jemanden hinzu oder entfernst jemanden, und unser Moderationsteam kann weiterhin überall eingreifen.</string>
     <string name="spaces__moderators__none">Noch niemand moderiert.</string>
@@ -473,7 +472,6 @@
     <string name="spaces__bannerPicture__remove">Stattdessen die Farbe nutzen</string>
     <string name="spaces__bannerPicture__removeFailed">Das Bild konnte nicht entfernt werden. Versuche es noch einmal.</string>
     <string name="spaces__bannerPicture__removedNotice">Der Raum nutzt wieder seine Farbe.</string>
-    <string name="spaces__classInvite__eyebrow">Einladung zur Klasse</string>
     <string name="spaces__classInvite__title">Klasse einladen</string>
     <string name="spaces__classInvite__intro">Lernende treten mit einem Code bei. Wer ihn hat, kann beitreten, also teile ihn nur mit der Klasse.</string>
     <string name="spaces__classInvite__resetNote">Ein neuer Code beendet den alten sofort.</string>
@@ -558,7 +556,6 @@
     <string name="spaces__joinClass__teacherBoxLink">Klassenraum eröffnen</string>
     <string name="spaces__joinClass__teacherBoxWrite">Schreib uns</string>
     <string name="spaces__joinClass__teacherBoxLineWithBadge">Eröffne einen privaten Raum für die Klasse.</string>
-    <string name="spaces__classLock__eyebrow">Ende des Schuljahres</string>
     <string name="spaces__classLock__title">Wann die Klasse gesperrt wird</string>
     <string name="spaces__classLock__intro">Am Ende des Schuljahres wird der Raum gesperrt: Es gibt keine neuen Beiträge mehr. Mitglieder können ihn weiter lesen, solange sie ein Konto haben.</string>
     <!-- %1 = date -->
@@ -640,7 +637,6 @@
     <string name="spaces__storyClass__failures__missing">Die Geschichte wurde in diesem Konto nicht gefunden.</string>
     <string name="spaces__storyClass__failures__not_yours">Teilen kannst du nur mit einer Klasse, in der du bist und die nicht gesperrt ist.</string>
     <string name="spaces__storyClass__failures__unreachable">Der Server war nicht erreichbar. Versuche es noch einmal.</string>
-    <string name="spaces__classArchive__eyebrow">Klasse abschließen</string>
     <string name="spaces__classArchive__title">Klasse archivieren</string>
     <string name="spaces__classArchive__intro">Archiviere die Klasse, wenn sie zu Ende ist. Sie wird für immer gesperrt: keine Beiträge, Reaktionen, Beitritte oder Einladungen mehr, und sie lässt sich nicht entsperren. Mitglieder können sie weiter lesen, solange sie ein Konto haben; Lernende behalten ihre Geschichten und Entwürfe.</string>
     <string name="spaces__classArchive__archive">Klasse archivieren</string>
@@ -684,7 +680,6 @@
         <item quantity="few">Noch nicht (%1$s)</item>
         <item quantity="other">Noch nicht (%1$s)</item>
     </plurals>
-    <string name="spaces__welcome__eyebrow">Für neue Mitglieder</string>
     <string name="spaces__welcome__title">Willkommensgruß</string>
     <string name="spaces__welcome__intro">Neue Mitglieder sehen ihn einmal, ganz oben, bis sie „Alles klar“ drücken. Lass das Feld leer, wenn du keinen willst.</string>
     <string name="spaces__welcome__label">Willkommensgruß</string>
@@ -708,7 +703,6 @@
         <item quantity="few">%1$s von %2$s Zeichen. Sag, warum du dabei sein möchtest.</item>
         <item quantity="other">%1$s von %2$s Zeichen. Sag, warum du dabei sein möchtest.</item>
     </plurals>
-    <string name="spaces__handover__eyebrow">Leitung</string>
     <string name="spaces__handover__title">Diesen Raum übergeben</string>
     <string name="spaces__handover__intro">Biete den Raum jemandem aus der Moderation an. Nach der Annahme leitet diese Person den Raum, und du bleibst mit allen Rechten in der Moderation.</string>
     <string name="spaces__handover__label">Wem du den Raum anbietest</string>

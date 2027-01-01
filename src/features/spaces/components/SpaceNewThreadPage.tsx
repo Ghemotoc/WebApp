@@ -7,7 +7,7 @@
  * NewThreadForm on the space's own forum; signed out, a link to log in; someone who can't post
  * in the space, the way back to join it. The database checks again (refuse_space_writer()).
  * New look (NEWLOOK-9b, board F09): the breadcrumb (Together › Spaces › the space › New thread),
- * the space's name as an eyebrow over the display title, the form straight on the page (no card,
+ * the title, the form straight on the page (no card,
  * 720 px at most), and the space's rules with "See the space" as a box in the 400 px side column
  * from 1200 px; below that the box follows the form.
  * What it calls: useSpace → space_page(); NewThreadForm → start_forum_thread(); SpaceBreadcrumb;
@@ -70,7 +70,6 @@ function SpaceNewThreadColumns({ space }: { space: Space }) {
       <div className="flex min-w-0 flex-col gap-8">
         <header className="flex flex-col items-start gap-3">
           <SpaceBreadcrumb space={space} current={t('newThread.heading')} />
-          <p className="eyebrow m-0">{space.name}</p>
           <h1 className="m-0 type-display">{t('newThread.heading')}</h1>
         </header>
         <section
