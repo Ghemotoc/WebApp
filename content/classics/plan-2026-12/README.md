@@ -191,6 +191,8 @@ sha256 7182dd9083569c5b7da8eeb974d758a83deebdbe8dbaf9bdfc45fe84ae22e5ad. Where a
 
 Chapter titles that end in a contents-page number: the chapter began at the last line of a contents list.
 Titles only (chapter_title_by_address), built by scripts/classics/dec-load/build_decbatchtitlespage.py;
-4 books, 6 titles, 4 calls in 1 part; sha256 7ef56cee07704c1997c910f7c52934841588bf2e441805de20b04f66a36d0339. Each new title is the heading the book's file prints where
-the chapter starts: The Sand-hills of Jutland (2), A Bible Hand (1), The Bible Story (2), Spinning-Wheel
-Stories (1). Books hidden anywhere and chapters whose file prints no heading there are left out.
+3 books, 3 titles, 3 calls in 1 part; sha256 c4297bd5fb70d5f282c8ca5f833552c3ede3465f077c035ce6faee95929c33c6. Each new title is the heading the book's file
+prints where the chapter starts: A Bible Hand (1), The Bible Story (129), Spinning-Wheel Stories (1).
+Left out: books hidden anywhere (until 22 January), contents lists that stand as chapters (they go, with
+the move guard), The Sand-hills of Jutland (split into its stories with the chapter repairs) and chapters
+whose file prints no heading there (they go back into the chapter before them).

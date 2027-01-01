@@ -2,7 +2,8 @@
 many spaces ("CHARMING.      243 (part 1)"): the chapter started at the last line of a contents list. Each new
 title is the heading the book's own file prints where that chapter starts (quoted below). Titles only; no
 book text. Books hidden anywhere, and chapters whose file prints no heading there (a table row taken as a
-title), are left out and listed for the coordinator. Usage: python3 -I build_decbatchtitlespage.py <out .jsonl.gz>"""
+title), are left out and listed for the coordinator. Contents lists that stand as chapters go instead of
+getting a title, and The Sand-hills of Jutland is split into its stories with the chapter repairs (coordinator). Usage: python3 -I build_decbatchtitlespage.py <out .jsonl.gz>"""
 import gzip, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, ".."))
 from live_now import live  # noqa: E402
@@ -10,12 +11,8 @@ import chapter_titles  # noqa: E402
 
 # id: {chapter: (new title, the file's line)}
 NEW = {
-    "en-dec-the-sand-hills-of-jutland": {
-        2: ("The Sand-hills of Jutland.", "26491 line 133: _The Sand-hills of Jutland._"),
-        3: ("The Mud-king's Daughter.", "26491 line 1569: _The Mud-king's Daughter._ (the story chapter 3 starts in)")},
     "en-dec-a-bible-hand": {1: ("PREFACE.", "52232: PREFACE. (the heading after the title page)")},
     "en-dec-the-bible-story": {
-        128: ("MISSIONARY JOURNEYS AND ADVENTURES OF PAUL.", "32736 contents: MISSIONARY JOURNEYS AND ADVENTURES OF PAUL."),
         129: ("The Life of the Lord Jesus", "32736 line 41819: The Life of the Lord Jesus")},
     "en-dec-spinning-wheel-stories": {1: ("Grandma's Story", "36221 line 100: Grandma's Story")},
 }
