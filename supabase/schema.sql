@@ -71547,6 +71547,7 @@ CREATE OR REPLACE FUNCTION "public"."saved_search_head"("list_key" "text") RETUR
 declare
   filters record;
   listed_ids uuid[];
+  main_genre text;
 begin
   -- Step 1: the filters; anything else has no head.
   select * into filters from public.saved_search_parts(list_key);
@@ -71559,10 +71560,14 @@ begin
     where (filters.category_slug is null or categories.slug = filters.category_slug)
       and (filters.genre_slug is null or stories.genre_slugs @> array[filters.genre_slug])
       and (filters.mood_slug is null or stories.mood_slugs @> array[filters.mood_slug])));
-  -- Step 3: the names, the count and the newest stories.
+  -- Step 3 (S1-E5-45): the address search engines should keep. plays/plays/sad names plays/sad
+  -- while both hold the same works; the page itself stays open under both.
+  main_genre := case when public.saved_search_repeats_shorter(
+    filters.category_slug, filters.genre_slug, filters.mood_slug) then null else filters.genre_slug end;
+  -- Step 4: the names, the count and the newest stories.
   return jsonb_build_object(
     'kind', 'saved',
-    'key', concat_ws('/', filters.category_slug, filters.genre_slug, filters.mood_slug),
+    'key', concat_ws('/', filters.category_slug, main_genre, filters.mood_slug),
     'category_slug', filters.category_slug,
     'genre_slug', filters.genre_slug,
     'genre_group', (select genres.group_key from public.genres where genres.slug = filters.genre_slug),
@@ -71656,6 +71661,14 @@ CREATE OR REPLACE FUNCTION "public"."saved_search_paths"() RETURNS TABLE("path" 
     from listed
     cross join unnest(listed.genre_slugs) as story_genre (slug)
     join public.genres on genres.slug = story_genre.slug and genres.minimum_rating = 'all_ages'
+  ),
+  repeating as (
+    -- The few lists that repeat a shorter one, each checked once.
+    select categories.slug, moods.slug as mood_slug
+    from public.categories
+    join public.genres on genres.slug = categories.slug
+    cross join public.moods
+    where public.saved_search_repeats_shorter(categories.slug, genres.slug, moods.slug)
   )
   select distinct combined.path from (
     -- A form and a genre.
@@ -71672,10 +71685,14 @@ CREATE OR REPLACE FUNCTION "public"."saved_search_paths"() RETURNS TABLE("path" 
     where not exists (select 1 from public.categories
                       where categories.slug = story_genres.genre_slug)
     union all
-    -- All three.
+    -- All three, unless the shorter address already holds the same works (S1-E5-45).
     select '/discover/' || story_genres.category_slug || '/' || story_genres.genre_slug || '/'
       || story_mood.slug
     from story_genres cross join unnest(story_genres.mood_slugs) as story_mood (slug)
+    where not exists (select 1 from repeating
+                      where repeating.slug = story_genres.genre_slug
+                        and repeating.slug = story_genres.category_slug
+                        and repeating.mood_slug = story_mood.slug)
   ) as combined (path);
 $$;
 
@@ -71684,6 +71701,30 @@ ALTER FUNCTION "public"."saved_search_paths"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."saved_search_paths"() IS 'Every saved-search address with at least one listed story, for the sitemap (SAVED-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select genre_slug is not null and mood_slug is not null and genre_slug = category_slug
+    -- The longer list is always a part of the shorter one, so they are the same as long as no
+    -- listed story of this form and mood misses the genre.
+    and not exists (
+      select 1 from public.stories
+      join public.categories on categories.id = stories.category_id
+      where categories.slug = saved_search_repeats_shorter.category_slug
+        and stories.mood_slugs @> array[saved_search_repeats_shorter.mood_slug]
+        and not stories.genre_slugs @> array[saved_search_repeats_shorter.genre_slug]
+        and public.story_is_searchable(stories.id));
+$$;
+
+
+ALTER FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") IS 'Internal: true when a list with a form, a genre and a mood holds the same works as the list without the genre, as plays/plays/sad and plays/sad do. saved_search_head() and saved_search_paths() use it, so search engines keep one address (S1-E5-45).';
 
 
 
@@ -116115,6 +116156,10 @@ GRANT ALL ON FUNCTION "public"."saved_search_parts"("list_key" "text") TO "authe
 
 
 REVOKE ALL ON FUNCTION "public"."saved_search_paths"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."saved_search_repeats_shorter"("category_slug" "text", "genre_slug" "text", "mood_slug" "text") FROM PUBLIC;
 
 
 

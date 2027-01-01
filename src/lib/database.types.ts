@@ -23714,6 +23714,10 @@ export type Database = {
           path: string;
         }[];
       };
+      saved_search_repeats_shorter: {
+        Args: { category_slug: string; genre_slug: string; mood_slug: string };
+        Returns: boolean;
+      };
       saved_views_are_valid: { Args: { views: Json }; Returns: boolean };
       say_no_thanks_to_request: { Args: { sender_handle: string }; Returns: Json };
       schedule_chapter: {
