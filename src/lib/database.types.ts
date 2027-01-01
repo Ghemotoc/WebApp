@@ -19515,6 +19515,7 @@ export type Database = {
         Args: { used_keys: string[]; wanted_page_key: string };
         Returns: Json;
       };
+      landing_icon_card_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_json_list: { Args: { value: Json }; Returns: Json };
       landing_language_problems: {
         Args: { content: Json; wanted_language: string };

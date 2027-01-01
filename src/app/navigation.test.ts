@@ -30,6 +30,11 @@ describe('the menu and the footer', () => {
     expect(menu?.links.map((link) => link.href)).toContain('/prompts');
   });
 
+  it('leads a visitor to the page on where to post from the Write menu', () => {
+    const menu = visitorMenus.find((entry) => entry.labelKey === 'nav.write');
+    expect(menu?.links.map((link) => link.href)).toContain('/c/where-to-post-your-writing');
+  });
+
   it('never lists one address twice in the footer', () => {
     const addresses = footerColumns.flatMap((column) => column.links.map((link) => link.href));
     expect(new Set(addresses).size).toBe(addresses.length);

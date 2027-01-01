@@ -72,6 +72,8 @@ export default function HowToChapter(props: HowToChapterProps) {
     <div
       ref={boxRef}
       data-protected-text=""
+      // The lines stay as the writer typed them (S1-E20-20a, the rule is in index.css).
+      data-own-lines=""
       role="group"
       aria-label={t('howTo.label')}
       className="wrap-anywhere"

@@ -4,9 +4,14 @@
  *
  * Magazines and anthologies looking for writers, kept by staff. Each row: the call's title,
  * opening the organiser's page in a new tab, then "Paid" in bold when the call pays, its details
- * and the days left. Nothing here is an advert (story 1.3).
+ * and the days left. Nothing here is an advert (story 1.3). Under the list, also while it is
+ * empty, a link opens our own page on where to post (S1-E20-22).
  * Who shows it: WritersHubPage. What it calls: useHubCalls, hubDates and HubRows.
  */
+import { Link } from 'react-router';
+
+import { usePromptLinksTranslation } from '@/app/registerPromptLinksTranslations';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import type { MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 
@@ -38,12 +43,12 @@ function callFacts(call: SubmissionCall, now: Date, t: Translate, isRomanian: bo
 }
 
 /**
- * Renders the calls.
+ * The calls, or a quiet line while none is open.
  *
  * @param props.now - today, for the days left
  * @returns the section, or the empty section when there are no calls
  */
-export function HubCalls({ now }: { now: Date }) {
+function CallList({ now }: { now: Date }) {
   const { t, i18n } = useHubTranslation();
   const { calls, loadFailed } = useHubCalls();
   if (loadFailed) return <Notice tone="error">{t('hub.calls.loadFailed')}</Notice>;
@@ -77,5 +82,25 @@ export function HubCalls({ now }: { now: Date }) {
       rows={rows}
       footer={<p className="m-0 mt-2 type-meta text-ink-muted">{t('hub.calls.outsideNote')}</p>}
     />
+  );
+}
+
+/**
+ * Renders the calls with the link to the page on where to post under them.
+ *
+ * @param props.now - today, for the days left
+ * @returns the calls and the link
+ */
+export function HubCalls({ now }: { now: Date }) {
+  const { t } = usePromptLinksTranslation();
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <div className="w-full">
+        <CallList now={now} />
+      </div>
+      <Link to="/c/where-to-post-your-writing" className={buttonClassName({ variant: 'text' })}>
+        {t('whereToPost')}
+      </Link>
+    </div>
   );
 }
