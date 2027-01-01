@@ -68954,10 +68954,11 @@ begin
     'story_count', cardinality(listed_ids),
     'is_listed', cardinality(listed_ids) >= 1,
     'stories', coalesce((
-      select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug)
+      select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug,
+                                          'language_code', newest.language_code)
                        order by newest.first_published_at desc)
       from (
-        select stories.title, stories.slug, stories.first_published_at
+        select stories.title, stories.slug, stories.language_code, stories.first_published_at
         from public.stories
         where stories.id = any (listed_ids)
         order by stories.first_published_at desc nulls last
@@ -68972,7 +68973,7 @@ $$;
 ALTER FUNCTION "public"."saved_search_head"("list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."saved_search_head"("list_key" "text") IS 'Search words for a saved-search page ("/discover/poetry/sad"): its filters and names, listed count, is_listed from 1, newest 12 listed stories (SAVED-1).';
+COMMENT ON FUNCTION "public"."saved_search_head"("list_key" "text") IS 'What search engines may read about a saved search page: its filters, count and newest stories with their language; for everybody, only stories search engines may list (S1-E18-53).';
 
 
 
@@ -80197,10 +80198,11 @@ begin
     'is_listed', case when list_kind in ('category', 'mood') then cardinality(listed_ids) >= 1
                       else cardinality(listed_ids) >= public.tag_page_story_minimum() end,
     'stories', coalesce((
-      select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug)
+      select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug,
+                                          'language_code', newest.language_code)
                        order by newest.first_published_at desc)
       from (
-        select stories.title, stories.slug, stories.first_published_at
+        select stories.title, stories.slug, stories.language_code, stories.first_published_at
         from public.stories
         where stories.id = any (listed_ids)
         order by stories.first_published_at desc nulls last
@@ -80215,7 +80217,7 @@ $$;
 ALTER FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'Search words for a category, tag, genre or mood page: name, listed count, is_listed, newest 12 listed stories (SEO-FIX-5, SEO-FIX-6, MOODS-3).';
+COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'What search engines may read about a category, tag, genre or mood page: its name, count and newest stories with their language; for everybody, only stories search engines may list (S1-E18-53).';
 
 
 

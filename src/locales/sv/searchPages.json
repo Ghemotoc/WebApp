@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}} att läsa gratis på nätet på {{productName}}, ett kapitel i taget, utan nedladdning.",
     "mood": "{{name}}: {{forms}}, att läsa gratis på nätet på {{productName}}, ett kapitel i taget.",
     "newest": "Nyast: {{titles}}.",
+    "wordBeforeLast": "och",
     "storiesHeading": "Nyast",
     "formWords": {
       "fiction": "berättelser, noveller, kortromaner, romaner och böcker",
