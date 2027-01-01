@@ -20,6 +20,7 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Main</string>
     <string name="common__shell__footer__about">Write and read stories, poems, plays and non-fiction. Free, no tracking ads.</string>
+    <string name="common__shell__footer__aiPromise">There's no AI here that writes for you, and we never use your stories to train one.</string>
     <string name="common__shell__footer__trending">Trending</string>
     <string name="common__shell__footer__writeAndTalk">Write and talk</string>
     <string name="common__shell__footer__startWriting">Start writing</string>

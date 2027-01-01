@@ -95,6 +95,10 @@
         {
           "kind": "home_page",
           "key": "home"
+        },
+        {
+          "kind": "landing_page",
+          "key": "where-to-post-your-writing"
         }
       ]
     },
@@ -108,11 +112,41 @@
         }
       ],
       "switch": null,
-      "decision": "LEGAL-1, 1 Dec 2026 (PR 756): the no-AI-training promise; Terms 1.4 (Robert, 15 Dec 2026): story text closed, front pages and adult profiles open",
+      "decision": "LEGAL-1, 1 Dec 2026 (PR 756): the no-AI-training promise; Terms 1.4 (Robert, 15 Dec 2026): story text closed, front pages and adult profiles open; the same line in the footer of every page (shell.footer.aiPromise; Robert, 31 Dec 2026)",
       "pages": [
         {
           "kind": "question",
           "key": "ai-training"
+        },
+        {
+          "kind": "landing_page",
+          "key": "write"
+        },
+        {
+          "kind": "landing_page",
+          "key": "where-to-post-your-writing"
+        }
+      ]
+    },
+    {
+      "id": "ai-label-and-editor",
+      "promise": "Writers say whether AI helped with a story and readers see the label; the site, its editor included, has no AI that writes for the member.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "5. What you post"
+        }
+      ],
+      "switch": null,
+      "decision": "Robert, 31 Dec 2026 and 1 Jan 2027 (the AI promise on most pages); also in the footer of every page (shell.footer.aiPromise); words by LEGAL; the editor fact confirmed by TECHNOLOGY on 31 Dec 2026. If a writing tool that uses AI is ever built, this line changes first",
+      "pages": [
+        {
+          "kind": "landing_page",
+          "key": "write"
+        },
+        {
+          "kind": "landing_page",
+          "key": "where-to-post-your-writing"
         }
       ]
     },
