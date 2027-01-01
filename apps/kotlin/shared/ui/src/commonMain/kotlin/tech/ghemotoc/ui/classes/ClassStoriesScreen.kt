@@ -120,7 +120,8 @@ private fun StoriesList(page: ClassStoriesPage, onShare: () -> Unit, onMakePubli
         StartPage {
             StartMessage(
                 stringResource(Res.string.appClasses__noStories),
-                stringResource(Res.string.appClasses__noStoriesNote),
+                // A teacher or a member of a closed class can't share, so the line would ask for the impossible.
+                if (page.canShare) stringResource(Res.string.appClasses__noStoriesNote) else null,
                 tile = GhemotocIcons.People,
                 buttons = if (page.canShare) ({ ButtonGroup { ShareButton(onShare) } }) else null,
             )
