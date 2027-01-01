@@ -69,7 +69,7 @@ export function wordsNotYetSaid(
 
 /**
  * Puts the search words into a sentence, with a capital when they start a new one. The French
- * sentence for a saved search does: "… sur ghemotoc. Poèmes, vers…".
+ * sentence for a saved search does: "… sur {{productName}}. Poèmes, vers…".
  *
  * @param sentence - the sentence with {{forms}} where the words go
  * @param words - the words
