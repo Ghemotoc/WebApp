@@ -17,6 +17,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.AppLanguages
@@ -24,6 +25,7 @@ import tech.ghemotoc.core.database.StoryLanguagesWrittenInRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.with
 import tech.ghemotoc.ui.components.ChoiceRows
@@ -32,6 +34,7 @@ import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.help.isVisitor
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
@@ -82,10 +85,14 @@ class LanguageViewModel(private val backend: GhemotocBackend) : ViewModel() {
     /** True when the account still has the language from before. */
     val hasFailed: StateFlow<Boolean> = lastFailed.asStateFlow()
 
-    /** Saves [language] on the account. It goes on while Android opens the window again. */
+    /**
+     * Saves [language] on the account. It goes on while Android opens the window again. A visitor has no
+     * account, so the phone alone keeps the choice and nothing has failed (S1-E16-75).
+     */
     fun save(language: String) {
         lastFailed.value = false
         viewModelScope.launch {
+            if (backend.session.signInState.first { it != SignInState.Checking } == SignInState.SignedOut) return@launch
             lastFailed.value = backend.memberSettings.setInterfaceLanguage(language) is DataResult.Failure
         }
     }
@@ -95,24 +102,32 @@ class LanguageViewModel(private val backend: GhemotocBackend) : ViewModel() {
 @Composable
 internal fun LanguageScreen(modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
-    val navigator = LocalAppNavigator.current
     val model = viewModel(key = "language") { LanguageViewModel(backend) }
     val hasFailed by model.hasFailed.collectAsStateWithLifecycle()
     SettingsFrame(stringResource(Res.string.common__language__settingsHeading), modifier) {
         if (hasFailed) ProblemLine(stringResource(Res.string.common__language__keptOnDevice))
         AppLanguageGroup(onSave = model::save)
-        SettingsGroup(
-            stringResource(Res.string.appProfile__stories),
-            hint = stringResource(Res.string.appSettings__languagesFirst),
-        ) {
-            row {
-                val read = rememberAnswer { backend.readingLanguages.mine() }
-                SettingRow(
-                    stringResource(Res.string.appSettings__languages),
-                    onOpen = { navigator.open(AppRoute.SettingsPart(SettingsPage.StoryLanguages)) },
-                    line = read?.let { namesOf(it) },
-                )
-            }
+        // The list is saved with the account, so a visitor has none (S1-E16-75).
+        if (!isVisitor()) StoryLanguagesGroup()
+    }
+}
+
+/** The way to the languages of stories, with the picked ones under it. */
+@Composable
+private fun StoryLanguagesGroup() {
+    val backend = LocalGhemotocBackend.current
+    val navigator = LocalAppNavigator.current
+    SettingsGroup(
+        stringResource(Res.string.appProfile__stories),
+        hint = stringResource(Res.string.appSettings__languagesFirst),
+    ) {
+        row {
+            val read = rememberAnswer { backend.readingLanguages.mine() }
+            SettingRow(
+                stringResource(Res.string.appSettings__languages),
+                onOpen = { navigator.open(AppRoute.SettingsPart(SettingsPage.StoryLanguages)) },
+                line = read?.let { namesOf(it) },
+            )
         }
     }
 }

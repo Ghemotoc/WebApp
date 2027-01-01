@@ -1,5 +1,5 @@
 /*
- * Contact us: the address, Ask for help, and the way for authorities (S1-E16-22; board J10; stories
+ * Contact us: the address, Ask for help (members only), and the way for authorities (S1-E16-22; board J10; stories
  * S1-E14-04 and S1-E10-09 on the website).
  * Who calls it: SettingsPartScreen.
  * What it calls next: the phone's email app or the browser. Every app store asks for a published
@@ -35,6 +35,7 @@ private const val AUTHORITIES_ADDRESS = "${GhemotocBrand.siteUrl}/report?kind=re
 @Composable
 internal fun ContactScreen(modifier: Modifier) {
     val browser = LocalUriHandler.current
+    val canAsk = !isVisitor()
     var isAsking by rememberSaveable { mutableStateOf(false) }
     SettingsFrame(stringResource(Res.string.contact__pageName), modifier) {
         SettingsGroup(hint = stringResource(Res.string.appHelp__reportThere)) {
@@ -46,7 +47,7 @@ internal fun ContactScreen(modifier: Modifier) {
                     value = GhemotocBrand.contactEmail,
                 )
             }
-            row { SettingRow(stringResource(Res.string.support__list__write), onOpen = { isAsking = true }) }
+            if (canAsk) row { SettingRow(stringResource(Res.string.support__list__write), onOpen = { isAsking = true }) }
             row {
                 SettingRow(
                     stringResource(Res.string.appHelp__authorities),

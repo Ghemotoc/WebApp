@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
@@ -19,6 +20,7 @@ import tech.ghemotoc.data.MemoryDeviceStore
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.settings.LanguageViewModel
 
 private const val LARGEST = 2f
 private const val SHELF = "00000000-0000-4000-9200-000000000001"
@@ -52,6 +54,9 @@ internal fun walkThroughTheEmptyPages() {
     writeWaitsForTheEmail()
     onlyTheLogInTabHasBothButtons()
     buttonsStandUnderEachOther()
+    aVisitorReachesSettingsFromLogIn()
+    aVisitorSeesOnlyWhatWorks()
+    aVisitorsLanguageStaysOnThePhone()
     picturesOfMembersEmptyPages()
 }
 
@@ -125,6 +130,47 @@ private fun buttonsStandUnderEachOther() {
     assertEquals(join.positionInRoot.x, logIn.positionInRoot.x)
     assertTrue(logIn.positionInRoot.y > join.positionInRoot.y, "Log in stands under Join free.")
     app.close()
+}
+
+/** The gear on Log in leads to the pages that need no account, and Back returns to Log in (S1-E16-75). */
+private fun aVisitorReachesSettingsFromLogIn() {
+    val app = open(Shot("visitor-pages", TopLevelDestination.Profile), "visitor")
+    app.lookFor("the page to log in") { app.buttons("Join free").size == 1 }
+    listOf("Appearance", "Language", "Help and support", "Legal").forEach { page ->
+        app.tapOn("Settings")
+        app.lookFor("the list of settings") { app.buttons("Join free").isEmpty() }
+        app.savePicture("visitor-settings")
+        app.tapOn(page)
+        app.savePicture("visitor-settings-${page.substringBefore(" ").lowercase()}")
+        assertTrue(app.buttons("Try again").isEmpty(), "$page opens without an account.")
+        app.pressBack()
+        app.pressBack()
+        app.lookFor("Log in again after $page") { app.buttons("Join free").size == 1 }
+    }
+    app.close()
+    val large = open(Shot("visitor-pages", TopLevelDestination.Profile, device = Device.SmallPhone, textSize = LARGEST, language = "de"), "visitor")
+    large.savePicture("empty-visitor-log-in-largest")
+    large.close()
+}
+
+/** What needs an account isn't offered to a visitor: requests, bug reports, languages of stories (S1-E16-75). */
+private fun aVisitorSeesOnlyWhatWorks() {
+    val memberRows = listOf("Ask for help", "Support requests", "Report a bug", "Languages", "Try again")
+    listOf(SettingsPage.Help, SettingsPage.HelpCenter, SettingsPage.ContactUs, SettingsPage.Language).forEach { page ->
+        val app = open(Shot("visitor-pages", TopLevelDestination.Profile, AppRoute.SettingsPart(page)), "visitor")
+        app.lookFor("$page without the members' rows") { memberRows.all { app.buttons(it).isEmpty() } }
+        app.savePicture("visitor-${page.pageName}")
+        app.close()
+    }
+}
+
+/** Without an account there is nothing to save to, so no "Try again to save it to the account" (S1-E16-75). */
+private fun aVisitorsLanguageStaysOnThePhone() {
+    val database = SampleDatabase("visitor", live = null, instead = nothingYet)
+    val visitor = LanguageViewModel(GhemotocBackend.forTesting(FixedSession(isSignedIn = false), database, tables = database))
+    visitor.save("sv")
+    letItSettle()
+    assertFalse(visitor.hasFailed.value, "A visitor's language is kept on the phone, and nothing failed.")
 }
 
 private fun picturesOfMembersEmptyPages() {
