@@ -25,7 +25,8 @@ const slug = 'statia-meteo-seed01';
 
 /** Puts the story back to public, removes the chapter and the writer's language. */
 function cleanUp() {
-  runSql(`update public.stories set visibility = 'public' where slug = '${slug}';
+  runSql(`update public.stories set visibility = 'public', first_published_at = null,
+      last_chapter_published_at = null where slug = '${slug}';
     delete from public.chapters where code = 'visie2e1';
     update public.profiles set locale = 'ro' where handle = 'adult_writer';`);
 }

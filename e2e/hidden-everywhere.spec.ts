@@ -38,7 +38,9 @@ function hideIn(countries: string) {
 /** Puts back what this spec changed. */
 function cleanUp() {
   runSql(`delete from public.library_entries where story_id = '${storyId}' and user_id = '${readerId}';
-    delete from public.chapters where code = 'everywhr';`);
+    delete from public.chapters where code = 'everywhr';
+    update public.stories set first_published_at = null, last_chapter_published_at = null
+    where id = '${storyId}';`);
   hideIn(`'{}'`);
 }
 

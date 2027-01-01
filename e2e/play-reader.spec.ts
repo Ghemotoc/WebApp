@@ -43,7 +43,8 @@ const playText = [
 /** Removes this spec's chapter and cast and puts the reader's language back. */
 function cleanUp() {
   runSql(`delete from public.chapters where code = '${code}';`);
-  runSql(`update public.stories set play_cast = '[]' where id = '${storyId}';`);
+  runSql(`update public.stories set play_cast = '[]', first_published_at = null,
+      last_chapter_published_at = null where id = '${storyId}';`);
   runSql(`update public.profiles set locale = 'ro' where id = '${readerId}';`);
 }
 

@@ -31,7 +31,8 @@ const chapterText = 'Ultimul tramvai pleacă la miezul nopții.';
 /** Puts back what this spec changed: the chapter, the story's choice and the switch. */
 function cleanUp() {
   runSql(`delete from public.chapters where code = '${chapterCode}';
-    update public.stories set is_app_only = false where id = '${seedStoryId}';
+    update public.stories set is_app_only = false, first_published_at = null,
+      last_chapter_published_at = null where id = '${seedStoryId}';
     update public.feature_flags set is_enabled = false where key = 'app_only_stories';`);
 }
 
