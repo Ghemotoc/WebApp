@@ -40,7 +40,7 @@ internal fun LazyListScope.historyPart(member: LibraryContent.Member, open: (App
         StoryRow(
             recent.story,
             meta = stoppedLine(recent),
-            onOpen = { open(AppRoute.Chapter(recent.story.slug, recent.place.chapterCode)) },
+            onOpen = { open(AppRoute.Chapter(recent.story.slug, recent.place.chapterCode, atPlace = true)) },
             end = timeAtEnd(recent.place.savedAt),
         )
     }

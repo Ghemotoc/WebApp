@@ -6,13 +6,18 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlinx.serialization.json.JsonPrimitive
+import tech.ghemotoc.core.database.NotificationKind
 import tech.ghemotoc.ui.inbox.NoteAnswer
 import tech.ghemotoc.ui.inbox.NoteChapter
 import tech.ghemotoc.ui.inbox.NoteForumThread
 import tech.ghemotoc.ui.inbox.NotePerson
+import tech.ghemotoc.ui.inbox.NoteSpace
 import tech.ghemotoc.ui.inbox.NoteStory
 import tech.ghemotoc.ui.inbox.Words
 import tech.ghemotoc.ui.inbox.noteText
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.routeForSitePath
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appInbox__rows__published
 import tech.ghemotoc.ui.resources.notifications__what__assignmentDue
@@ -53,6 +58,31 @@ class NoteTextTest {
     }
 
     @Test
+    fun `a comment on a paragraph leads to the comment too`() {
+        for (kind in listOf("comment_on_chapter", "comment_reply", "comment_reactions")) {
+            val text = noteText(note.copy(kind = kind, commentId = "c9", commentPlace = JsonPrimitive(4)), "en")
+            assertEquals(AppRoute.ChapterComments("salt", "abcd1234", "c9"), routeForSitePath(text?.address.orEmpty()))
+        }
+    }
+
+    @Test
+    fun `every kind opens inside the app, except the pages that only the website has`() {
+        val whole = note.copy(
+            commentId = "c9",
+            commentPlace = JsonPrimitive(4),
+            space = NoteSpace("class-7b", "Class 7B"),
+            forumThread = NoteForumThread(4, "class-7b", "Essay two"),
+            ownHandle = "corbu",
+        )
+        val kinds = NotificationKind.serializer().descriptor.let { kinds -> List(kinds.elementsCount, kinds::getElementName) }
+        val onTheWebsite = kinds.filter { kind ->
+            val address = noteText(whole.copy(kind = kind), "en")?.address
+            address != null && routeForSitePath(address) == null
+        }
+        assertEquals(KINDS_ON_THE_WEBSITE, onTheWebsite.toSet())
+    }
+
+    @Test
     fun `a chapter that is gone leads nowhere`() {
         assertNull(noteText(note.copy(chapter = null), "en")?.address)
     }
@@ -84,3 +114,17 @@ class NoteTextTest {
         for (kind in kinds) assertNotNull(noteText(bare.copy(kind = kind), "ro"), kind)
     }
 }
+
+/** What these are about has no page in the app, so they open the website. A new kind needs a page, or a line here. */
+private val KINDS_ON_THE_WEBSITE = setOf(
+    "moderator_mail_reply",
+    "teacher_check_decided",
+    "teacher_badge_removed",
+    "stories_export_ready",
+    "customisation_change_requested",
+    "class_archived",
+    "data_request_confirm",
+    "data_request_extended",
+    "data_request_copy_ready",
+    "home_comment_invited",
+)

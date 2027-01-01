@@ -11,6 +11,17 @@ import SwiftUI
 import SharedUi
 import UIKit
 
+/// Makes the Kotlin view controller of a place's first page.
+/// - open and back: this stack's two actions.
+/// - bar: what the page puts into Apple's bar while the tabs stand at the top of an iPad.
+/// - onBar: hears the page's buttons now and each time they change.
+typealias RootMaker = (
+    _ open: @escaping (String) -> Void,
+    _ back: @escaping () -> Void,
+    _ bar: AppleBar,
+    _ onBar: @escaping (AppleBarShown) -> Void
+) -> UIViewController
+
 /// One tab's (or Search's) navigation stack.
 struct NavigationHost: View {
     /// Where SceneStorage keeps this stack; one per tab, so stacks don't mix.
@@ -23,8 +34,8 @@ struct NavigationHost: View {
     /// This tab's list of pushed screens, owned by RootTabView (ShellStacks).
     let stack: RouteStack
 
-    /// Makes the root's Kotlin view controller, given this stack's open and back actions.
-    let makeRoot: (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
+    /// Makes the root's Kotlin view controller.
+    let makeRoot: RootMaker
 
     @SceneStorage private var savedStack: String
 
@@ -32,7 +43,7 @@ struct NavigationHost: View {
         storageKey: String,
         titleKey: String,
         stack: RouteStack,
-        makeRoot: @escaping (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
+        makeRoot: @escaping RootMaker
     ) {
         self.storageKey = storageKey
         self.titleKey = titleKey
@@ -44,7 +55,7 @@ struct NavigationHost: View {
     var body: some View {
         // Step 1: the stack's path is the list of route keys; pushing a key shows its screen.
         NavigationStack(path: Bindable(stack).routeKeys) {
-            rootScreen
+            RootScreen(titleKey: titleKey, stack: stack, makeRoot: makeRoot)
                 .navigationDestination(for: String.self) { routeKey in
                     PushedScreen(routeKey: routeKey, stack: stack)
                 }
@@ -54,23 +65,56 @@ struct NavigationHost: View {
         .onChange(of: stack.routeKeys) { savedStack = stack.savedForm }
     }
 
-    /// True on an iPad, also in a small window.
-    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+}
 
-    /// The root screen. It draws its own heading, so the navigation bar stays hidden here.
-    private var rootScreen: some View {
-        let routeStack = stack
-        return ComposeScreen {
-            makeRoot({ routeStack.open(routeKey: $0) }, { routeStack.back() })
+/// The first page of a place. It draws its own heading, so the navigation bar stays hidden here. Only
+/// with an iPad's tabs at the top its buttons stand in Apple's bar, on the line of those tabs, and the
+/// open tab is the heading (S1-E16-68).
+private struct RootScreen: View {
+    let titleKey: String
+    let stack: RouteStack
+    let makeRoot: RootMaker
+
+    /// What the page puts into the bar. Kotlin fills it in; a press goes back through it.
+    @State private var appleBar = AppleBar()
+
+    /// The buttons as the page has them now.
+    @State private var shownBar: AppleBarShown?
+
+    /// Where Apple's tabs stand.
+    @Environment(\.tabBarPlacement) private var placement
+
+    var body: some View {
+        ComposeScreen {
+            makeRoot({ stack.open(routeKey: $0) }, { stack.back() }, appleBar, { shownBar = $0 })
         }
         .sharedScreenLayout()
+        // Only the Back button of the next screen and VoiceOver use the name; drawn, it would get a row
+        // of its own under the tabs that already say it.
         .navigationTitle(Text(LocalizedStringKey(titleKey)))
-        .toolbar(.hidden, for: .navigationBar)
-        // A tab's first page always has the tabs or the iPad's menu, also when the member comes from
-        // the reader in another tab, which hides them.
-        // An iPhone only while it is the page shown: under an open chapter it would keep the tabs there
-        // too. An iPad always: a chapter left open in one place would hide the bar in the others.
-        .toolbar(stack.routeKeys.isEmpty || isPad ? .visible : .automatic, for: .tabBar)
+        .toolbar(removing: .title)
+        .toolbar { PageBarContent(shown: shownBar, press: { appleBar.press(place: $0) }) }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
+        .toolbar(bar, for: .navigationBar)
+        .toolbar(tabs, for: .tabBar)
+    }
+
+    /// Apple's bar on a first page. Under a page that was opened from Search on an iPhone it stays, unseen:
+    /// with Apple's search field a hidden bar stops the swipe back halfway (tried on iOS 27.3).
+    private var bar: Visibility {
+        if placement == .topBar { return .visible }
+        let isPhoneSearch = titleKey == Place.search.titleKey && UIDevice.current.userInterfaceIdiom == .phone
+        return isPhoneSearch && !stack.routeKeys.isEmpty ? .visible : .hidden
+    }
+
+    /// A first page always has the tabs or the iPad's menu, also when the member comes from the reader in
+    /// another tab, which hides them. With a page on top of it an iPhone leaves the choice to that page.
+    /// An iPad asks again here, because its tabs at the top follow the first page: they go for the reader.
+    private var tabs: Visibility {
+        guard let top = stack.routeKeys.last else { return .visible }
+        guard UIDevice.current.userInterfaceIdiom == .pad else { return .automatic }
+        return PhoneShellBridgeKt.hidesTabs(routeKey: top, isPad: true) ? .hidden : .visible
     }
 }
 

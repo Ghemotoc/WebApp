@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,6 +33,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.HelpContent
 import tech.ghemotoc.data.HelpPage
 import tech.ghemotoc.data.HelpQuestion
+import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.HintLine
@@ -68,7 +67,6 @@ import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -139,7 +137,7 @@ private fun SearchHelp(typed: String, onType: (String) -> Unit, onSearch: () -> 
             typing = FieldTyping(KeyboardOptions(imeAction = ImeAction.Search), onKeyboardDone = search),
             placeholder = label,
             leading = {
-                Icon(GhemotocIcons.Search, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
+                AppIcon(GhemotocIcons.Search, spokenName = null, tint = GhemotocTokens.colors.meta)
             },
             trailing = if (typed.isEmpty()) {
                 null

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListLayoutInfo
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -55,9 +56,6 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 /** The items above the first part of the text. */
 private const val ITEMS_ABOVE = 1
 
-/** How far from the top of the screen the words of a saved place land. */
-private const val PLACE_FROM_TOP = 0.7f
-
 /** Where the reader is in the list, as a percent of the text. */
 internal fun percentRead(list: LazyListState, text: ReaderText): Double = percentRead(list, text.length, ITEMS_ABOVE)
 
@@ -65,10 +63,26 @@ internal fun percentRead(list: LazyListState, text: ReaderText): Double = percen
 internal fun percentRead(list: LazyListState, length: ChapterLength, itemsAbove: Int): Double {
     val layout = list.layoutInfo
     val last = layout.visibleItemsInfo.lastOrNull() ?: return 0.0
-    // The bottom bar covers the padding under the list, so the reading edge is above it.
-    val edge = layout.viewportEndOffset - layout.afterContentPadding
-    val shown = (edge - last.offset).toFloat() / last.size.coerceAtLeast(1)
+    val shown = (layout.readingEdge - last.offset).toFloat() / last.size.coerceAtLeast(1)
     return length.percentAt(last.index - itemsAbove, shown)
+}
+
+/** The lowest line that can be read: the bottom bar covers the padding under the list, so it is above that. */
+private val LazyListLayoutInfo.readingEdge: Int get() = viewportEndOffset - afterContentPadding
+
+/**
+ * Puts the words at [percent] back at the foot of the page, where they were when the place was saved. So
+ * the reader sees the page they left, and the place doesn't move each time they come back.
+ */
+private suspend fun LazyListState.goTo(percent: Double, length: ChapterLength) {
+    val index = length.partAt(percent) + ITEMS_ABOVE
+    // Step 1: bring the part on screen, because only a part on screen has a height. Just its first line, at
+    // the foot: nothing further on is drawn, so the end of the chapter doesn't count as seen.
+    scrollToItem(index, 1 - layoutInfo.readingEdge)
+    // Step 2: move it until the saved line is the last one.
+    val part = layoutInfo.visibleItemsInfo.firstOrNull { it.index == index } ?: return
+    val above = layoutInfo.readingEdge - length.shareAt(percent) * part.size
+    scrollToItem(index, -above.roundToInt())
 }
 
 /**
@@ -76,6 +90,7 @@ internal fun percentRead(list: LazyListState, length: ChapterLength, itemsAbove:
  *
  * @param pageColour the page behind the words and the bars.
  * @param timeLeft where the reader wants the minutes left.
+ * @param goesToPlace true to open at the saved place, when there is one; false to offer it.
  * @param onMoved told how far the reader is, once they have moved.
  */
 @Composable
@@ -86,6 +101,7 @@ internal fun ReaderPage(
     pageColour: Color,
     actions: ReaderActions,
     timeLeft: TimeLeftPlace,
+    goesToPlace: Boolean,
     onMoved: (Double) -> Unit,
 ) {
     val list = rememberLazyListState()
@@ -98,7 +114,7 @@ internal fun ReaderPage(
         pageColour,
         timeLeft,
         bar = { ReaderBar(content.answer, pageColour, actions, hasOwnHead = text.cook != null) },
-    ) { room, onTap -> ChapterList(content, text, look, list, room, actions, onTap) }
+    ) { room, onTap -> ChapterList(content, text, look, list, room, actions, goesToPlace, onTap) }
 }
 
 /** Runs a recipe's timers, shows Cook view over the page and, once it closes, the step it was on. */
@@ -134,6 +150,7 @@ private fun ChapterList(
     list: LazyListState,
     room: PaddingValues,
     actions: ReaderActions,
+    goesToPlace: Boolean,
     onTap: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -141,7 +158,16 @@ private fun ChapterList(
     // A tap beside selected words ends the selection first, as does the phone's Back.
     val tapped = { if (choice.passage == null) onTap() else choice.clear() }
     if (choice.passage != null) OnSystemBack(choice::clear)
-    var isOfferOpen by rememberSaveable { mutableStateOf(content.savedPercent != null) }
+    val saved = content.savedPercent
+    var isOfferOpen by rememberSaveable { mutableStateOf(saved != null && !goesToPlace) }
+    // Once only: after the phone is turned, or back from another page, the reader stays where they are.
+    var hasGone by rememberSaveable { mutableStateOf(false) }
+    if (goesToPlace && saved != null && !hasGone) {
+        LaunchedEffect(list) {
+            list.goTo(saved, text.length)
+            hasGone = true
+        }
+    }
     // The tap isn't a button to a screen reader: with one on, the bars stay where they are.
     LazyColumn(
         Modifier.fillMaxSize().pointerInput(choice) { detectTapGestures { tapped() } },
@@ -152,8 +178,7 @@ private fun ChapterList(
             TextWidth(look.column) {
                 HeadItems(content, isOfferOpen) { percent ->
                     isOfferOpen = false
-                    val above = (list.layoutInfo.viewportSize.height * PLACE_FROM_TOP).roundToInt()
-                    scope.launch { list.scrollToItem(text.length.partAt(percent) + ITEMS_ABOVE, -above) }
+                    scope.launch { list.goTo(percent, text.length) }
                 }
             }
         }

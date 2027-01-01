@@ -140,7 +140,8 @@ private fun NoStories() {
         stringResource(Res.string.people__profile__noStoriesTitle),
         stringResource(Res.string.people__profile__noStoriesMine),
         Modifier.padding(top = GhemotocSpace.wide),
-        tile = GhemotocIcons.Profile,
+        // The line is about publishing, so the tile is the one of Write (Sasha, 1 January 2027).
+        tile = GhemotocIcons.Write,
     )
 }
 

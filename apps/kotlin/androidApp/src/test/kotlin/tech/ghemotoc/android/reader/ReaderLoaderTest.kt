@@ -185,6 +185,20 @@ class ReaderLoaderTest {
     }
 
     @Test
+    fun `a chapter closed in the reader's country says so`() {
+        database.answers["get_chapter"] = "null"
+        database.answers["story_unavailable_here"] = "true"
+        assertEquals(ScreenState.Ready(ReaderContent.NotInThisCountry), open().loader.state.value)
+    }
+
+    @Test
+    fun `a chapter that waits for the country can be tried again`() {
+        database.answers["get_chapter"] = "null"
+        database.answers["story_needs_country"] = "true"
+        assertEquals(DataProblem.ServerError, assertIs<ScreenState.Problem>(open().loader.state.value).problem)
+    }
+
+    @Test
     fun `a chapter without text or a question has nothing to open`() {
         database.answers["get_chapter"] = chapterJson(body = null)
         assertEquals(ReaderDoor.NO_TEXT, doorOf(open().shown.answer))

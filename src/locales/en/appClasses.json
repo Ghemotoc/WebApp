@@ -14,6 +14,7 @@
   "sharedNote": "Only {{name}} reads these until the writer makes them public.",
   "noStories": "No stories shared yet",
   "noStoriesNote": "Share one, or wait for homework.",
+  "noOwnStoriesNote": "Write one to share, or wait for homework.",
   "publicQuestion": "Make it public?",
   "publicNote": "Anyone can read {{title}} then, within its rating.",
   "shareStoryNote": "Only {{class}} reads {{title}} then. It leaves the public lists until it is made public again.",

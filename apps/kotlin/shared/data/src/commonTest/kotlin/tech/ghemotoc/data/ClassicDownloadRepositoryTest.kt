@@ -12,6 +12,7 @@ import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.api.ClassicDownloadAnswer
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
@@ -50,7 +51,7 @@ class ClassicDownloadRepositoryTest {
     fun aDownloadIsNeverCountedAsARead() = runTest {
         val calls = FakeDatabaseCalls("null")
         ClassicDownloadRepository(calls).chapters("lamp", listOf("one")) { }
-        assertEquals(listOf("get_chapter"), calls.names)
+        assertFalse("record_chapter_read" in calls.names)
     }
 
     @Test

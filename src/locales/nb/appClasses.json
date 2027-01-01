@@ -14,6 +14,7 @@
   "sharedNote": "Bare {{name}} kan lese disse til skribenten gjør dem offentlige.",
   "noStories": "Ingen fortellinger er delt ennå",
   "noStoriesNote": "Del en, eller vent på en oppgave.",
+  "noOwnStoriesNote": "Skriv en du vil dele, eller vent på en oppgave.",
   "publicQuestion": "Gjøre den offentlig?",
   "publicNote": "Da kan alle lese {{title}}, innenfor aldersgrensen.",
   "shareStoryNote": "Da kan bare {{class}} lese {{title}}. Den blir borte fra de offentlige listene til den gjøres offentlig igjen.",

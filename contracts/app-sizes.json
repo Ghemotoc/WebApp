@@ -748,6 +748,14 @@
       "value": 300,
       "use": "From this width day, month and year stand on one line."
     },
+    "countIntoAppleTitle": {
+      "value": 18,
+      "use": "How far a count reaches into the title's row, which Apple makes 54 high under an iPad's tabs."
+    },
+    "sentenceIntoAppleTitle": {
+      "value": 21,
+      "use": "The same for a sentence, so its letters stand 16 under the letters of the title."
+    },
     "line": {
       "value": 1,
       "use": "The edge of a box or a button."

@@ -49,9 +49,15 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY_CONTENTS/$storySlug"
     }
 
-    /** One chapter in the reader. @property storySlug the story; @property chapterCode the chapter's code. */
-    data class Chapter(val storySlug: String, val chapterCode: String) : AppRoute {
-        override val key: String get() = "$CHAPTER/$storySlug/$chapterCode"
+    /**
+     * One chapter in the reader.
+     *
+     * @property storySlug the story; @property chapterCode the chapter's code.
+     * @property atPlace true after Continue: the chapter opens where the reader stopped, as the website's
+     *   address with "#resume" does. Anywhere else it opens at its start and offers the place.
+     */
+    data class Chapter(val storySlug: String, val chapterCode: String, val atPlace: Boolean = false) : AppRoute {
+        override val key: String get() = "$CHAPTER/$storySlug/$chapterCode" + if (atPlace) "/$AT_PLACE" else ""
     }
 
     /** A chapter's comments. @property commentId the comment to open at, or null for the top. */
@@ -352,6 +358,9 @@ sealed interface AppRoute {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
         private const val CHAPTER = "chapter"
+
+        /** Ends the key of a chapter that opens where the reader stopped. */
+        private const val AT_PLACE = "resume"
         private const val WRITER = "writer"
         private const val WRITER_SHELVES = "writer-shelves"
         private const val STORY_LIST = "stories"
@@ -446,6 +455,7 @@ sealed interface AppRoute {
                 values.isEmpty() -> plainRoutes[kind]
                 values.size == 1 -> routeWithOnePart(kind, values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
+                kind == CHAPTER && values.size == 3 && values[2] == AT_PLACE -> Chapter(values[0], values[1], atPlace = true)
                 kind == CHAPTER_COMMENTS && values.size in 2..3 -> ChapterComments(values[0], values[1], values.getOrNull(2))
                 kind == THREAD && values.size == 2 -> thread(values[0], values[1])
                 kind == ATLAS && values.size in 2..3 -> atlasPage(values)

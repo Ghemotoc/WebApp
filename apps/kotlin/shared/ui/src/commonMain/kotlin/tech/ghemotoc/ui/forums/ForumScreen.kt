@@ -26,15 +26,14 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.BarMenu
-import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.LineUnderBar
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageList
-import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
@@ -169,13 +168,13 @@ private fun ForumList(page: ForumPage, list: ThreadListLoader, onNewThread: () -
     if (hasNone && page.inside.isEmpty() && !page.forum.isCategory) {
         // An empty forum: what it is for, and its first thread in the middle of the room under it (board F03d).
         val about = @Composable {
-            if (page.forum.description.isNotBlank()) PageSection(top = GhemotocSpace.tiny) { CenteredHint(page.forum.description) }
+            if (page.forum.description.isNotBlank()) LineUnderBar(page.forum.description)
         }
-        return StartPage(above = about) { NoThreads(onNewThread, Modifier) }
+        return StartPage(startsWithLine = page.forum.description.isNotBlank(), above = about) { NoThreads(onNewThread, Modifier) }
     }
-    PageList {
+    PageList(startsWithLine = page.forum.description.isNotBlank()) {
         if (page.forum.description.isNotBlank()) item(key = "about") {
-            PageSection(top = GhemotocSpace.tiny) { CenteredHint(page.forum.description) }
+            LineUnderBar(page.forum.description)
         }
         pageRows(page.inside, key = { "forum-${it.slug}" }) { inside ->
             ForumLine(inside) { navigator.open(AppRoute.Forum(inside.slug)) }

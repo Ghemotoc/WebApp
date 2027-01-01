@@ -21,6 +21,7 @@
     <string name="appClasses__sharedNote">Doar %1$s le citește, până când autorul le face publice.</string>
     <string name="appClasses__noStories">Nicio poveste împărtășită încă</string>
     <string name="appClasses__noStoriesNote">Împărtășește una sau așteaptă tema.</string>
+    <string name="appClasses__noOwnStoriesNote">Scrie una ca s-o împărtășești sau așteaptă tema.</string>
     <string name="appClasses__publicQuestion">O faci publică?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Oricine poate citi atunci %1$s, în limitele categoriei de vârstă.</string>

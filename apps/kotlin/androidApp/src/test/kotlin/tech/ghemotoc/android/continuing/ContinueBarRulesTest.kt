@@ -14,6 +14,7 @@ import tech.ghemotoc.ui.continuing.ChapterMinutes
 import tech.ghemotoc.ui.continuing.hasContinueBar
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.stories.withoutLastWordAlone
 
 private const val CHAPTER = """{"story":{"slug":"salt","title":"The Salt Mine Choir","language_code":"en",
     "writer":{"display_name":"inkwolf","handle":"inkwolf"}},"id":"id-2","code":"c-2","title":"","number":2,"total":5,
@@ -50,5 +51,17 @@ class ContinueBarRulesTest {
         assertNull(minutes.read("salt", "c-2"))
         database.problems.clear()
         assertEquals(9, minutes.read("salt", "c-2"))
+    }
+
+    @Test
+    fun `a short last word takes the word before it along to the next line`() {
+        assertEquals("The Salt Mine\u00A0Choir", "The Salt Mine Choir".withoutLastWordAlone())
+    }
+
+    @Test
+    fun `two words or a long pair stay as they are`() {
+        listOf("Poppy", "Harbor lights", "The Cartographer's Long Winter", "").forEach {
+            assertEquals(it, it.withoutLastWordAlone())
+        }
     }
 }

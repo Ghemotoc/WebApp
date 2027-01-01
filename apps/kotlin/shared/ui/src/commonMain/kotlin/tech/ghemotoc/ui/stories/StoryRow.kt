@@ -30,6 +30,23 @@ fun String.keptTogether(): String = replace(' ', NO_BREAK_SPACE)
 
 internal const val NO_BREAK_SPACE = '\u00A0'
 
+/** How long the last two words may be together: a longer pair could need a line of its own and break inside a word. */
+private const val LONGEST_PAIR = 10
+
+/**
+ * A title whose last line doesn't hold one short word alone: "The Salt / Mine Choir", not "The Salt Mine /
+ * Choir". The iPhone ignores Compose's LineBreak, so the space itself says it on both systems.
+ * A title of two words stays as it is, because nothing would be left for the first line.
+ *
+ * @param longestPair how long the two words may be together; body text has room for more than a title.
+ */
+fun String.withoutLastWordAlone(longestPair: Int = LONGEST_PAIR): String {
+    val words = trim().split(' ')
+    val pair = words.takeLast(2).joinToString(" ")
+    if (words.size <= 2 || pair.length > longestPair) return this
+    return (words.dropLast(2) + pair.keptTogether()).joinToString(" ")
+}
+
 /**
  * A row that opens a story; the whole row is one button.
  *

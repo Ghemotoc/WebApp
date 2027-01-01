@@ -130,6 +130,7 @@ private fun storyActions(
     val share = rememberShareText()
     return StoryActions(
         openChapter = { navigator.open(AppRoute.Chapter(storySlug, it)) },
+        continueChapter = { navigator.open(AppRoute.Chapter(storySlug, it, atPlace = true)) },
         openDetails = { onOverlay(StoryOverlay.DETAILS) },
         openContents = { navigator.open(AppRoute.StoryContents(storySlug)) },
         openEdition = onOpenEdition,

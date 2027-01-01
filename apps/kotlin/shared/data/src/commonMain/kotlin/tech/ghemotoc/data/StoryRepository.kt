@@ -18,6 +18,8 @@ import tech.ghemotoc.core.api.MissingTranslationAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.database.GetChapterRpc
 import tech.ghemotoc.core.database.GetStoryPageRpc
+import tech.ghemotoc.core.database.StoryNeedsCountryRpc
+import tech.ghemotoc.core.database.StoryUnavailableHereRpc
 
 /** What opening a chapter gives: its text, or word that this language doesn't have it yet. */
 sealed interface ChapterReading {
@@ -29,6 +31,9 @@ sealed interface ChapterReading {
 
     /** This language edition has no such chapter yet; the answer says where the original is. */
     data class NotTranslatedYet(val answer: MissingTranslationAnswer) : ChapterReading
+
+    /** The story isn't offered in the country the reader is in. */
+    data object NotInThisCountry : ChapterReading
 }
 
 /** Reads stories and chapters. */
@@ -42,25 +47,59 @@ class StoryRepository(private val calls: DatabaseCalls) {
             StoryPageAnswer.serializer().nullable,
         ).nullMeansNotFound()
 
-    /** Chapter [chapterCode] of [storySlug], or NotFound when it is missing or hidden from this reader. */
+    /**
+     * Chapter [chapterCode] of [storySlug], or NotFound when it is missing or hidden from this reader.
+     *
+     * A story that isn't offered in every country answers nothing until the country is known, so an empty
+     * answer is asked for once more with a new country, as on the website (S1-E5-51, S1-E16-61).
+     */
     suspend fun chapter(storySlug: String, chapterCode: String): DataResult<ChapterReading> {
-        val answer = calls.call(
-            GetChapterRpc.NAME,
-            GetChapterRpc.Args(chapterCode = chapterCode, storySlug = storySlug),
-            GetChapterRpc.Args.serializer(),
-            GetChapterRpc.result,
-        )
-        return when (answer) {
-            is DataResult.Failure -> answer
-            is DataResult.Success -> chapterReadingFrom(answer.value)
+        val first = chapterAnswer(storySlug, chapterCode)
+        val answer = if (first.isEmpty() && calls.freshCountry()) chapterAnswer(storySlug, chapterCode) else first
+        return when {
+            answer.isEmpty() -> whyEmpty(storySlug)
+            answer is DataResult.Success -> chapterReadingFrom(answer.value)
+            else -> answer as DataResult.Failure
         }
+    }
+
+    private suspend fun chapterAnswer(storySlug: String, chapterCode: String): DataResult<JsonElement> = calls.call(
+        GetChapterRpc.NAME,
+        GetChapterRpc.Args(chapterCode = chapterCode, storySlug = storySlug),
+        GetChapterRpc.Args.serializer(),
+        GetChapterRpc.result,
+    )
+
+    /**
+     * Why a chapter stayed empty. No country came: the usual problem with "Try again". The story is closed
+     * in this country: the page says so. Anything else: NotFound, which doesn't say which.
+     */
+    private suspend fun whyEmpty(storySlug: String): DataResult<ChapterReading> {
+        val needsCountry = calls.call(
+            StoryNeedsCountryRpc.NAME,
+            StoryNeedsCountryRpc.Args(storySlug = storySlug),
+            StoryNeedsCountryRpc.Args.serializer(),
+            StoryNeedsCountryRpc.result.nullable,
+        )
+        if (needsCountry.isYes()) return DataResult.Failure(DataProblem.ServerError)
+        val isClosedHere = calls.call(
+            StoryUnavailableHereRpc.NAME,
+            StoryUnavailableHereRpc.Args(storySlug = storySlug),
+            StoryUnavailableHereRpc.Args.serializer(),
+            StoryUnavailableHereRpc.result.nullable,
+        )
+        return if (isClosedHere.isYes()) DataResult.Success(ChapterReading.NotInThisCountry) else DataResult.Failure(DataProblem.NotFound)
     }
 }
 
+/** True when get_chapter() answered null: this reader may not see the chapter. */
+private fun DataResult<JsonElement>.isEmpty(): Boolean = this is DataResult.Success && value is JsonNull
+
+/** True for a clear yes; a question that failed counts as no. */
+private fun DataResult<Boolean?>.isYes(): Boolean = this is DataResult.Success && value == true
+
 /** Sorts get_chapter()'s two answers apart: only the "not translated yet" one says so. */
 private suspend fun chapterReadingFrom(answer: JsonElement): DataResult<ChapterReading> {
-    // The function answers null when this reader may not see the chapter.
-    if (answer is JsonNull) return DataResult.Failure(DataProblem.NotFound)
     // An answer this version can't read becomes a problem on screen, never a crash.
     return runCatchingData {
         if (answer is JsonObject && "missing_translation" in answer) {

@@ -12,7 +12,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
@@ -49,7 +48,7 @@ fun IconButton(
     // In Apple's bar Apple draws it, from the image with the icon's name.
     LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon.name, spokenName, onClick, isResting = isResting) }
     IconButtonBox(onClick, modifier, isFramed, isResting) {
-        Icon(icon, contentDescription = spokenName, modifier = Modifier.size(GhemotocSize.iconLarge), tint = tint)
+        AppIcon(icon, spokenName, size = GhemotocSize.iconLarge, tint = tint)
     }
 }
 
@@ -65,7 +64,7 @@ fun MainIconButton(icon: ImageVector, spokenName: String, onClick: () -> Unit, m
             .clickable(enabled = !isResting, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, spokenName, Modifier.size(GhemotocSize.iconLarge), tint = MaterialTheme.colorScheme.onPrimary)
+        AppIcon(icon, spokenName, size = GhemotocSize.iconLarge, tint = MaterialTheme.colorScheme.onPrimary)
     }
 }
 

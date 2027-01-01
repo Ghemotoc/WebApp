@@ -50,7 +50,8 @@ internal fun StoryButtons(content: StoryPageContent, actions: StoryActions, isBe
             } else {
                 stringResource(Res.string.recipes__book__startCooking)
             }
-            MainButton(words, onClick = { actions.openChapter(firstRecipe ?: step.opens) })
+            val open = if (step is ReadingStep.Continue) actions.continueChapter else actions.openChapter
+            MainButton(words, onClick = { open(firstRecipe ?: step.opens) })
         }
         if (content.isMember && content.story.isPublic) ShelfButton(content.library?.shelf, actions.pickShelf)
         if (content.download != null) {

@@ -21,11 +21,25 @@ class SitePathTest {
     @Test
     fun `a link to a comment opens the chapter's comments at it`() {
         assertEquals(AppRoute.ChapterComments("salt", "abcd1234", "c1"), routeForSitePath("/s/salt/abcd1234#comment-c1"))
-        assertNull(routeForSitePath("/s/salt/abcd1234#comment-"))
-        assertNull(routeForSitePath("/s/salt#comment-c1"))
         for (route in listOf(AppRoute.ChapterComments("salt", "abcd1234", "c1"), AppRoute.ChapterComments("salt", "abcd1234"))) {
             assertEquals(route, AppRoute.fromKey(route.key))
         }
+    }
+
+    @Test
+    fun `a link to a story never leaves the app, whatever place it names`() {
+        for (place in listOf("#paragraph-4", "#paragraph-earlier", "#comment-", "#something-new")) {
+            assertEquals(AppRoute.Chapter("salt", "abcd1234"), routeForSitePath("/s/salt/abcd1234$place"))
+        }
+        assertEquals(AppRoute.Story("salt"), routeForSitePath("/s/salt#comment-c1"))
+    }
+
+    @Test
+    fun `the pages of the account that the app has open there`() {
+        assertEquals(AppRoute.AgeCheck, routeForSitePath("/age-check"))
+        assertEquals(AppRoute.AskParent, routeForSitePath("/parent-consent"))
+        assertEquals(AppRoute.SettingsPart(SettingsPage.EmailAndSignIn), routeForSitePath("/settings#ways-to-log-in"))
+        assertEquals(AppRoute.SettingsPart(SettingsPage.DownloadData), routeForSitePath("/settings#download-my-data"))
     }
 
     @Test

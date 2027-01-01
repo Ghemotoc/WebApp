@@ -6,7 +6,8 @@
 // Who calls it: ContentView.swift.
 // What it calls next: PhoneShellBridgeKt and MenuBridgeKt in the SharedUi framework for the places, what
 // the menu knows and the Compose screens; NavigationHost for each place's stack of screens;
-// PlaceLabels.swift and PadMenuParts.swift for what the menu shows.
+// PlaceLabels.swift and PadMenuParts.swift for what the menu shows; AppleSearchField.swift for an
+// iPhone's search.
 //
 // Sources: Robert, 1 Dec 2026 (ADR 0017): Apple's own tab bar and navigation (Liquid Glass) on
 // iPhone. Robert, 1 Jan 2027: icons only on phones, Search stays apart, and the
@@ -109,7 +110,7 @@ private extension RootTabView {
         }
         // Apple's search role sets it apart from the four tabs as a button of its own (Robert, 1 Jan 2027).
         // The empty word is as in the other tabs; without it Apple writes "Search".
-        Tab(value: Place.search.route, role: .search) { searchScreen } label: { PhoneTabLabel(place: .search, hasWord: hasWords) }
+        Tab(value: Place.search.route, role: .search) { phoneSearchScreen } label: { PhoneTabLabel(place: .search, hasWord: hasWords) }
             .accessibilityLabel(Text(LocalizedStringKey(Place.search.titleKey)))
     }
 
@@ -200,26 +201,36 @@ private extension RootTabView {
 
 private extension RootTabView {
     func tabScreen(_ destination: TopLevelDestination) -> some View {
-        host(destination.route, titleKey: place(of: destination).titleKey) { open, back in
-            PhoneShellBridgeKt.TabRootViewController(destination: destination, openRouteKey: open, goBack: back)
+        host(destination.route, titleKey: place(of: destination).titleKey) { open, back, bar, onBar in
+            PhoneShellBridgeKt.TabRootViewController(destination: destination, openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar)
         }
     }
 
-    var searchScreen: some View {
-        host(Place.search.route, titleKey: Place.search.titleKey) { open, back in
-            PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back)
+    /// Search on an iPad: the page draws its own field.
+    var searchScreen: some View { searchPage(with: nil) { _ in } }
+
+    /// Search on an iPhone, with Apple's own field at the foot (S1-E16-65).
+    var phoneSearchScreen: some View {
+        WithAppleSearchField { search, onSearch in searchPage(with: search, onSearch: onSearch) }
+    }
+
+    func searchPage(with search: AppleSearch?, onSearch: @escaping (AppleSearchShown) -> Void) -> some View {
+        host(Place.search.route, titleKey: Place.search.titleKey) { open, back, bar, onBar in
+            PhoneShellBridgeKt.SearchRootViewController(
+                openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar, appleSearch: search, onSearch: onSearch
+            )
         }
     }
 
     func menuPageScreen(_ page: MenuPage) -> some View {
-        host(page.route, titleKey: Place(menuPage: page).titleKey) { open, back in
-            PhoneShellBridgeKt.MenuPageViewController(page: page, openRouteKey: open, goBack: back)
+        host(page.route, titleKey: Place(menuPage: page).titleKey) { open, back, bar, onBar in
+            PhoneShellBridgeKt.MenuPageViewController(page: page, openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar)
         }
     }
 
     func shelfScreen(_ shelf: MenuShelf) -> some View {
-        host(shelf.placeRoute, titleKey: "library:tabs.shelves") { open, back in
-            MenuBridgeKt.MenuShelfViewController(shelfId: shelf.id, openRouteKey: open, goBack: back)
+        host(shelf.placeRoute, titleKey: "library:tabs.shelves") { open, back, bar, onBar in
+            MenuBridgeKt.MenuShelfViewController(shelfId: shelf.id, openRouteKey: open, goBack: back, appleBar: bar, onBar: onBar)
         }
     }
 
@@ -227,7 +238,7 @@ private extension RootTabView {
     func host(
         _ route: String,
         titleKey: String,
-        makeRoot: @escaping (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
+        makeRoot: @escaping RootMaker
     ) -> some View {
         NavigationHost(storageKey: route, titleKey: titleKey, stack: stacks.stack(for: route), makeRoot: makeRoot)
             .tellingWhereTabsStand { isMenuOpen = $0 }

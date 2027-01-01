@@ -26,13 +26,12 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.ui.components.BarMenu
-import tech.ghemotoc.ui.components.CenteredHint
+import tech.ghemotoc.ui.components.LineUnderBar
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageList
-import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PostRow
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -114,8 +113,8 @@ private fun noticeWords(what: InboxNotice, name: String): String? = when (what) 
 private fun RequestList(rows: List<RequestContent>, requests: RequestsLoader) {
     var toBlock by rememberSaveable { mutableStateOf<String?>(null) }
     var toReport by remember { mutableStateOf<ReportedItem?>(null) }
-    PageList {
-        item(key = "hint") { PageSection(top = GhemotocSpace.tiny) { CenteredHint(stringResource(Res.string.appInbox__requestsHint)) } }
+    PageList(startsWithLine = true) {
+        item(key = "hint") { LineUnderBar(stringResource(Res.string.appInbox__requestsHint)) }
         pageRows(rows, key = { it.row.handle }) { request ->
             val item = reportedMessage(request.row.handle, request.row.name, request.message)
             RequestRow(

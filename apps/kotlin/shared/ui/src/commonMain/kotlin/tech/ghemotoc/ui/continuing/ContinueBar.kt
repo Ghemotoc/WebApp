@@ -69,6 +69,7 @@ import tech.ghemotoc.ui.resources.library__continue__buttonLabel
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.stories.withoutLastWordAlone
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -154,7 +155,7 @@ internal fun ContinueBar(reading: ContinueReadingAnswer, minutes: Int?, navigato
         Modifier.fillMaxWidth()
             .clip(shape)
             .background(GhemotocTokens.colors.surfaceBox)
-            .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode)) }
+            .clickable(role = Role.Button) { navigator.open(AppRoute.Chapter(story.slug, target.chapterCode, atPlace = true)) }
             .semantics { contentDescription = spokenName }
             .heightIn(min = GhemotocSize.row)
             .padding(horizontal = GhemotocSpace.cardInside, vertical = GhemotocSpace.small),
@@ -179,7 +180,7 @@ internal fun ContinueBar(reading: ContinueReadingAnswer, minutes: Int?, navigato
 private fun BarWords(story: StoryCardAnswer, facts: String, modifier: Modifier) {
     Column(modifier) {
         Text(
-            story.title,
+            story.title.withoutLastWordAlone(),
             style = GhemotocText.label.inLanguage(story.languageCode),
             color = GhemotocTokens.colors.heading,
             maxLines = if (hasLargeText()) 2 else 1,

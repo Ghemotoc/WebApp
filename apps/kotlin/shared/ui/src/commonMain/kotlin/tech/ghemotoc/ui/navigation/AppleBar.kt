@@ -2,8 +2,9 @@
  * What a page puts into Apple's own bar at the top of an iPhone or iPad: its title in the middle and
  * its buttons at the end, on the line of Apple's Back button (S1-E16-56).
  * Who calls it: ScreenTopBar and the buttons of a bar fill it in, through AppleBarParts.kt.
- * Who provides it: the iPhone bridge, for each screen on top of a tab. NavigationHost.swift draws what
- * it holds. Android and the first page of a tab have none and draw their own bar.
+ * Who provides it: the iPhone bridge, for each screen on top of a tab, and for a place's first page while
+ * an iPad's tabs stand at the top (S1-E16-68). NavigationHost.swift draws what it holds. Android and
+ * every other first page have none and draw their own bar.
  * What it calls next: nothing.
  *
  * Why the page hands over words and icons, and not its drawing: Apple draws the bar and its glass, and
@@ -36,6 +37,7 @@ data class AppleBarTitle(val text: String, val subtitle: String?, val language: 
  * @property spokenName what VoiceOver calls it.
  * @property isMain true for the page's main button, which is raspberry.
  * @property isResting true while the last press is being answered.
+ * @property badge the number on it, such as "9+" on the Inbox, or null. VoiceOver hears it in [spokenName].
  */
 data class AppleBarButton(
     val place: Int,
@@ -44,6 +46,7 @@ data class AppleBarButton(
     val spokenName: String,
     val isMain: Boolean,
     val isResting: Boolean,
+    val badge: String? = null,
 )
 
 /** What one page puts into the bar. */

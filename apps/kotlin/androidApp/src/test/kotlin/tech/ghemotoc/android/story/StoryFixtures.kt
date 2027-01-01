@@ -67,6 +67,8 @@ class FakeStoryDatabase : DatabaseCalls {
         "set_library_shelf" to """{"shelf":"finished"}""",
         "confirm_mature_content" to "null",
         "confirm_historical_document" to "null",
+        "story_needs_country" to "false",
+        "story_unavailable_here" to "false",
     )
     val problems = mutableMapOf<String, DataProblem>()
 

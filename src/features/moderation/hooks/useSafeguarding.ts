@@ -49,12 +49,13 @@ export function useSafeguarding(caseId: string, isSafeguarding: boolean) {
     mutationFn: async (referral: NewReferral) =>
       logReferral(await requireClient(), caseId, referral),
     // The police report also frees the uploader's notice, which the evidence shows (S1-E10-18).
-    onSuccess: () =>
-      Promise.all(
-        ['referrals', 'abuse-image-evidence'].map((part) =>
-          queryClient.invalidateQueries({ queryKey: ['moderation', part, caseId] }),
-        ),
-      ),
+    // refer() doesn't wait for the new lists: the form empties when it ends, and a list that shows
+    // first lets somebody type the next referral, which would then be wiped.
+    onSuccess: () => {
+      for (const part of ['referrals', 'abuse-image-evidence']) {
+        void queryClient.invalidateQueries({ queryKey: ['moderation', part, caseId] });
+      }
+    },
   });
   return {
     contacts: contacts.data ?? null,

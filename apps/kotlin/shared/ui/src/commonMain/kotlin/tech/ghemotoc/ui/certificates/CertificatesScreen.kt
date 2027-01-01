@@ -15,7 +15,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.classes.resultWord
 import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.CenteredHint
+import tech.ghemotoc.ui.components.LineUnderBar
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.ListRow
@@ -78,9 +78,9 @@ private fun givenBy(): String = stringResource(Res.string.certificates__my__howG
 
 /** The certificates, then the way to check one. */
 @Composable
-private fun CertificateList(certificates: List<CertificateAnswer>, onOpen: (CertificateAnswer) -> Unit) = PageList {
+private fun CertificateList(certificates: List<CertificateAnswer>, onOpen: (CertificateAnswer) -> Unit) = PageList(startsWithLine = true) {
     item(key = "note") {
-        PageSection(top = GhemotocSpace.tiny) { CenteredHint(stringResource(Res.string.appClasses__certificatesNote)) }
+        LineUnderBar(stringResource(Res.string.appClasses__certificatesNote))
     }
     pageRows(certificates, key = { it.id }) { CertificateRow(it) { onOpen(it) } }
     item(key = "check") { PageSection(top = GhemotocSpace.section) { ButtonGroup { CheckButton() } } }

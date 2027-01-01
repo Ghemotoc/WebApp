@@ -65,6 +65,18 @@ internal class PadMenu(backend: GhemotocBackend) {
     /** The number on Inbox. */
     val inbox = InboxCountLoader(scope, signIn, InboxCountRepository(backend.calls))
 
+    init {
+        // An app opened without internet knows no name, number or shelf. The story to continue is asked
+        // for again once Home has loaded (catchUp); when it arrives, the connection is back.
+        scope.launch {
+            var hadFailed = false
+            continueReading.state.collect { state ->
+                if (hadFailed && state is ScreenState.Ready) refresh()
+                hadFailed = state is ScreenState.Problem
+            }
+        }
+    }
+
     /** Reads everything again; what can't be read stays as it was. */
     fun refresh() {
         shelves.refresh()
@@ -128,8 +140,14 @@ fun wordmark(): String = GhemotocBrand.productName
  * @param openRouteKey pushes a screen onto the shelf's stack, given its route key.
  * @param goBack pops the top screen off that stack.
  */
-fun MenuShelfViewController(shelfId: String, openRouteKey: (String) -> Unit, goBack: () -> Unit): UIViewController =
-    hostedScreen(PhoneNavigator(openRouteKey, goBack)) { OwnPage(AppRoute.Shelf(shelfId), hasMenu = true) }
+fun MenuShelfViewController(
+    shelfId: String,
+    openRouteKey: (String) -> Unit,
+    goBack: () -> Unit,
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
+): UIViewController =
+    hostedPlace(PhoneNavigator(openRouteKey, goBack), appleBar, onBar) { OwnPage(AppRoute.Shelf(shelfId), hasMenu = true) }
 
 /**
  * A UIKit view controller for the foot of the menu: the story to continue, the account, Settings and

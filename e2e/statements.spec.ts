@@ -100,6 +100,8 @@ test.describe('statements of reasons (S1-E10-04)', () => {
 
     // Step 4: the reporter sees the outcome only.
     const reporterPage = await openAs(browser, 'adult_writer', '/my-reports');
+    // The page opens on the decisions when this person has one, so the test picks the reports.
+    await reporterPage.getByRole('radio', { name: /^Reports you sent/ }).check({ force: true });
     await expect(reporterPage.getByText('Decided: action taken').first()).toBeVisible();
     await expect(reporterPage.getByText('Account warned')).toHaveCount(0);
     // S1-E10-42: and how to disagree with it.

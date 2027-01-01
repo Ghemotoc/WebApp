@@ -35,6 +35,8 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalAppleBar
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.navigation.LocalIsMenuPage
+import tech.ghemotoc.ui.navigation.LocalSideMenu
+import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.navigation.TakesClockStrip
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__back
@@ -71,7 +73,9 @@ fun ScreenTopBar(
     val appleBar = LocalAppleBar.current
     if (appleBar != null) {
         val isInButtonLetters = titleStyle == GhemotocText.label
-        InAppleBar(appleBar, title?.let { AppleBarTitle(it, subtitle, titleLanguage, isInButtonLetters) }, buttons)
+        // The tabs over a place, such as the Inbox or a shelf, say its name already (S1-E16-68).
+        val named = title.takeUnless { LocalIsMenuPage.current && LocalSideMenu.current == SideMenu.TabsOnTop }
+        InAppleBar(appleBar, named?.let { AppleBarTitle(it, subtitle, titleLanguage, isInButtonLetters) }, buttons)
         return
     }
     // A page of the side menu has nothing behind it to go back to.

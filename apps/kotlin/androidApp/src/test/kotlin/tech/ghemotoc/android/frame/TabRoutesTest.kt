@@ -96,6 +96,7 @@ class PushedScreenTest {
         AppRoute.Story(storySlug = "the-salt-mine-choir"),
         AppRoute.StoryContents(storySlug = "the-salt-mine-choir"),
         AppRoute.Chapter(storySlug = "the-salt-mine-choir", chapterCode = "c-2"),
+        AppRoute.Chapter(storySlug = "the-salt-mine-choir", chapterCode = "c-2", atPlace = true),
         AppRoute.Writer(handle = "inkwolf"),
         AppRoute.WriterShelves(handle = "inkwolf"),
         AppRoute.StoryList(StoryListKind.Writer, "inkwolf"),

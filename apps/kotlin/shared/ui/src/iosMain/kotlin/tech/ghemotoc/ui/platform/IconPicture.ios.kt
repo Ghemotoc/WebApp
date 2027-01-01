@@ -38,13 +38,18 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 /** Apple's letters, and so its symbols, fill about this part of the square an icon stands in. */
 private const val PART_OF_THE_SQUARE = 0.85
 
+/** The symbols drawn so far, so a long list doesn't draw the same arrow for each row. Only the main thread comes here. */
+private val drawnSymbols = mutableMapOf<String, Painter?>()
+
 /** Apple's symbol, or our own drawing where Apple has none or this iOS doesn't know it. */
 @Composable
 actual fun iconPicture(icon: ImageVector, size: Dp): Painter {
     val density = LocalDensity.current.density
     // Smaller than an icon beside a word, its lines are too thin to see (Sasha's icon rules).
     val weight = if (size < GhemotocSize.icon) UIImageSymbolWeightSemibold else UIImageSymbolWeightRegular
-    val symbol = remember(icon.name, size, density) { appleSymbol(icon.name)?.let { drawSymbol(it, size, density, weight) } }
+    val symbol = remember(icon.name, size, density) {
+        appleSymbol(icon.name)?.let { name -> drawnSymbols.getOrPut("$name $size $density") { drawSymbol(name, size, density, weight) } }
+    }
     return symbol ?: rememberVectorPainter(icon)
 }
 
