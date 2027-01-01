@@ -98,7 +98,7 @@ describe('app icons', () => {
   it('reads every icon of a file, comments left out', () => {
     const source =
       'const drawings = {\n  // A tick.\n  check: <path d="M5 12l4 4" />,\n  plus: (\n    <>\n      <path d="M12 5v14" />\n    </>\n  ),\n} as const;';
-    expect([...iconsOfFile(source, root).keys()]).toEqual(['check', 'plus']);
+    expect([...iconsOfFile(source).keys()]).toEqual(['check', 'plus']);
   });
 
   it("has the six reactions to a comment, five of them Phosphor's and our own surprised face", () => {
