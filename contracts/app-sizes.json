@@ -662,6 +662,10 @@
       "value": 27,
       "use": "Its height."
     },
+    "menuPortrait": {
+      "value": 28,
+      "use": "The member's circle at the foot of the open menu."
+    },
     "storyColumn": {
       "value": 248,
       "use": "The list of stories beside the editor, on a window of 1000 or wider."

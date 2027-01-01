@@ -559,6 +559,10 @@ object GhemotocSize {
     val menuLogo: Dp
         @Composable get() = 27.dp
 
+    /** The member's circle at the foot of the open menu. */
+    val menuPortrait: Dp
+        @Composable get() = 28.dp
+
     /** The list of stories beside the editor, on a window of 1000 or wider. */
     val storyColumn: Dp
         @Composable get() = 248.dp

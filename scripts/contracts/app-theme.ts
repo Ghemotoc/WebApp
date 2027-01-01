@@ -51,6 +51,8 @@ export const brandFile =
 export const iosColourSets: Readonly<Record<string, string>> = {
   AccentColor: 'link',
   'ghemotoc.page': 'paper',
+  // The cat and the name at the top of the iPad's menu (S1-E16-53).
+  'ghemotoc.heading': 'heading',
 };
 
 /** Where the iPhone shell's asset catalogue lives. */

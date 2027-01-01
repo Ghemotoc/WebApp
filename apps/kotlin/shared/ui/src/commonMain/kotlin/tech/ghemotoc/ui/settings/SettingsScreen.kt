@@ -10,15 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
@@ -34,6 +28,7 @@ import tech.ghemotoc.ui.help.HelpCenterScreen
 import tech.ghemotoc.ui.help.HelpScreen
 import tech.ghemotoc.ui.help.SupportRequestsScreen
 import tech.ghemotoc.ui.legal.LegalListScreen
+import tech.ghemotoc.ui.menu.rememberLogOut
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
@@ -146,22 +141,13 @@ private fun PageList() {
 /** Log out, and what to do when it didn't work. */
 @Composable
 private fun LogOut() {
-    val session = LocalGhemotocBackend.current.session
-    val scope = rememberCoroutineScope()
-    var isLeaving by remember { mutableStateOf(false) }
-    var hasFailed by remember { mutableStateOf(false) }
-    if (hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))
+    val action = rememberLogOut()
+    if (action.hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))
     ButtonGroup(Modifier.padding(top = GhemotocSpace.large)) {
         QuietButton(
             stringResource(Res.string.common__nav__logOut),
-            onClick = {
-                isLeaving = true
-                scope.launch {
-                    hasFailed = session.signOut() is DataResult.Failure
-                    isLeaving = false
-                }
-            },
-            isResting = isLeaving,
+            onClick = action::logOut,
+            isResting = action.isBusy,
         )
     }
 }
