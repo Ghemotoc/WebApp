@@ -28,7 +28,10 @@
     "staffBody": "Skriv med en privat konto.",
     "waitlistBody": "Vi sender en e-mail, når der er en plads.",
     "suspendedTitle": "Kontoen er midlertidigt lukket",
-    "decision": "Se afgørelsen"
+    "decision": "Se afgørelsen",
+    "confirmBody": "Åbn det link, vi sendte til {{email}}, og begynd så at skrive.",
+    "confirmAnswer": "Hvis adressen stadig venter, har vi sendt linket.",
+    "otherEmail": "Brug en anden e-mail"
   },
   "compare": {
     "copy": "Kopiér teksten",

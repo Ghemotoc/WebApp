@@ -202,7 +202,7 @@ internal fun EmailOnItsWayButtons(resend: String, canSendAgainAt: Instant?, isBu
 
 /** [text], or how long until it can be pressed. */
 @Composable
-private fun waitingText(text: String, secondsLeft: Int): String =
+internal fun waitingText(text: String, secondsLeft: Int): String =
     if (secondsLeft == 0) text else stringResource(Res.string.auth__signIn__linkCard__sendAgainIn, clockText(secondsLeft))
 
 /** The whole seconds until [end], counting down on screen; 0 once it has passed. */

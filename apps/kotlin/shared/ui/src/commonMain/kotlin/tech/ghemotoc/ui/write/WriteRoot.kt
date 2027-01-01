@@ -2,7 +2,7 @@
  * The Write tab: the draft to go on with, and the member's stories (S1-E16-13; boards D01, D04, X51
  * and X51e of 23 Dec 2026). On a window of 1000 or wider the stories stand beside the editor (S1-E16-33).
  * Who calls it: TabRoot.
- * What it calls next: WriteViewModel; WritePanes on a wide window; StoryList.kt for the card and the rows; the routes
+ * What it calls next: WriteViewModel; ConfirmEmailMessage for a visitor whose link is on its way; WritePanes on a wide window; StoryList.kt for the card and the rows; the routes
  * StoryChapters, ChapterEditor, Prompts and Guides; the window for a new story and the deleted ones (ownstory).
  */
 package tech.ghemotoc.ui.write
@@ -103,16 +103,23 @@ private fun WriteTitle(newStory: NewStoryStarter?) {
     PageTitle(stringResource(Res.string.common__nav__write), buttons = plus.takeIf { newStory != null })
 }
 
-/** What the tab is for, the way in, and what is open to everybody. */
+/** What the tab is for and the way in, or the link that waits in an inbox; then what is open to everybody. */
 @Composable
 private fun VisitorMessage() {
+    val waitingLink = LocalGhemotocBackend.current.waitingLink
+    // An app can stay open for weeks, so the 30 days are looked at here too.
+    remember(waitingLink) { waitingLink.refresh() }
+    val link by waitingLink.link.collectAsStateWithLifecycle()
     StartPage {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            StartMessage(
-                stringResource(Res.string.appWrite__start__title),
-                stringResource(Res.string.appWrite__start__body),
-                tile = GhemotocIcons.Write,
-            ) { JoinFree() }
+            when (val waiting = link) {
+                null -> StartMessage(
+                    stringResource(Res.string.appWrite__start__title),
+                    stringResource(Res.string.appWrite__start__body),
+                    tile = GhemotocIcons.Write,
+                ) { JoinFree() }
+                else -> ConfirmEmailMessage(waiting)
+            }
             RowsUnderMessage { PromptsAndGuides() }
         }
     }

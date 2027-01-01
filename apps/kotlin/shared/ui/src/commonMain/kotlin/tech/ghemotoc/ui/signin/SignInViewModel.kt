@@ -81,6 +81,7 @@ class SignInViewModel(
         language = language,
         now = { Clock.System.now() },
         isFinishing = isFinishing,
+        waitingLink = backend.waitingLink,
         onFinished = { currentlyDone.value = true },
     )
 }
