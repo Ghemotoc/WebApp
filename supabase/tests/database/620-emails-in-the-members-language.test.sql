@@ -70,14 +70,17 @@ select is(
   (select tickets.language || ': ' || tickets.subject from public.support_tickets as tickets
    where tickets.requester_user_id = '00000000-0000-4000-8000-000000000006' and 'age-check' = any (tickets.tags)
    order by tickets.number desc limit 1),
-  'sv: ' || (public.setting_value('age_check_proof_ticket_subject') ->> 'en'),
-  'the ticket is Swedish, its subject in English while there is no Swedish one');
+  'sv: ' || (public.setting_value('age_check_proof_ticket_subject') ->> 'sv'),
+  'the ticket and its subject are Swedish');
 select matches(
   (select messages.body from public.support_ticket_messages as messages
    join public.support_tickets as tickets on tickets.id = messages.ticket_id
    where tickets.requester_user_id = '00000000-0000-4000-8000-000000000006' and messages.is_automatic
    order by messages.created_at desc limit 1),
   '^Hej .+, skicka ett bevis\.$', 'the automatic message uses the reply''s Swedish words and the name');
+-- The next answer without its Swedish words, as after staff change the English ones.
+update public.support_canned_replies set other_languages = '{}'
+where id = '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e01';
 select public.answer_age_check_ticket('00000000-0000-4000-8000-000000000006', 'passed_18', null, null);
 select ok(
   exists (select 1 from public.support_ticket_messages as messages

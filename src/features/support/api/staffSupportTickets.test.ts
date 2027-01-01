@@ -10,7 +10,7 @@ import { fillCannedReply } from '../lib/fillCannedReply';
 
 import { staffTicketFromJson } from './staffSupportTickets';
 
-const readyAnswer = { bodyRo: 'Bună! Mulțumim.', bodyEn: 'Hi! Thank you.' };
+const readyAnswer = { bodyRo: 'Bună! Mulțumim.', bodyEn: 'Hi! Thank you.', otherLanguages: {} };
 
 /** The language staff see for a ticket saved with [savedLanguage]. */
 function languageOfTicketSavedAs(savedLanguage: string | null) {
@@ -36,7 +36,7 @@ describe('the language of a support ticket on the staff page', () => {
     expect(languageOfTicketSavedAs(null)).toBe('en');
   });
 
-  it('gives a Swedish ticket the English ready answer, never the Romanian one', () => {
+  it('gives a Swedish ticket the English ready answer while there is no Swedish one, never the Romanian one', () => {
     expect(readyAnswerFor('sv')).toBe('Hi! Thank you.');
   });
 
