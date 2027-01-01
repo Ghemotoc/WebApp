@@ -263,7 +263,7 @@
   "noticeReceived": {
     "subject": "Recibimos tu denuncia ({{reference}}) · {{productName}}",
     "notice": "Gracias por tu denuncia.\n\nTu referencia es {{reference}}. La recibimos el {{time}} (hora de Rumanía).\n\nUna persona de nuestro equipo de moderación revisa cada denuncia. Te escribiremos de nuevo con nuestra decisión.",
-    "order": "Acusamos recibo de su orden de retirada.\n\nNuestra referencia: {{reference}}\nFecha y hora de recepción: {{time}} (hora de Rumanía)\n\nLa orden se transmitió a la persona de guardia. Actuamos ante las órdenes de retirada en el plazo de una hora desde su recepción, como exige el Reglamento (UE) 2021/784, y le confirmaremos lo que hicimos."
+    "order": "Acusamos recibo de su orden de retirada.\n\nNuestra referencia: {{reference}}\nFecha y hora de recepción: {{time}} (hora de Rumanía)\n\nLa orden se transmitió a nuestro equipo. Actuamos ante las órdenes de retirada en el plazo de una hora desde su recepción, como exige el Reglamento (UE) 2021/784, y le confirmaremos lo que hicimos."
   },
   "noticeDecision": {
     "subject": "Nuestra decisión sobre tu denuncia ({{reference}}) · {{productName}}",

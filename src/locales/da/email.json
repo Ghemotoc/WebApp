@@ -263,7 +263,7 @@
   "noticeReceived": {
     "subject": "Vi har modtaget din rapport ({{reference}}) · {{productName}}",
     "notice": "Tak for din rapport.\n\nDin reference er {{reference}}. Vi modtog den {{time}} (rumænsk tid).\n\nEt menneske i vores moderatorteam undersøger hver rapport. Vi skriver til dig igen med vores afgørelse.",
-    "order": "Vi bekræfter, at vi har modtaget jeres påbud om fjernelse.\n\nVores reference: {{reference}}\nTidspunkt for modtagelsen: {{time}} (rumænsk tid)\n\nPåbuddet er sendt videre til den person, der har vagt. Vi handler på påbud om fjernelse inden for en time efter modtagelsen, som forordning (EU) 2021/784 kræver, og bekræfter, hvad vi har gjort."
+    "order": "Vi bekræfter, at vi har modtaget jeres påbud om fjernelse.\n\nVores reference: {{reference}}\nTidspunkt for modtagelsen: {{time}} (rumænsk tid)\n\nPåbuddet er sendt videre til vores team. Vi handler på påbud om fjernelse inden for en time efter modtagelsen, som forordning (EU) 2021/784 kræver, og bekræfter, hvad vi har gjort."
   },
   "noticeDecision": {
     "subject": "Vores afgørelse om din rapport ({{reference}}) · {{productName}}",

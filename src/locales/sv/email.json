@@ -263,7 +263,7 @@
   "noticeReceived": {
     "subject": "Vi har fått din anmälan ({{reference}}) · {{productName}}",
     "notice": "Tack för din anmälan.\n\nDin referens är {{reference}}. Vi fick den {{time}} (rumänsk tid).\n\nEn person i vårt modereringsteam kontrollerar varje anmälan. Vi skriver till dig igen med vårt beslut.",
-    "order": "Vi bekräftar att vi har tagit emot er avlägsnandeorder.\n\nVår referens: {{reference}}\nTid för mottagandet: {{time}} (rumänsk tid)\n\nOrdern har skickats vidare till den som har jour. Vi agerar på avlägsnandeordrar inom en timme från mottagandet, som förordning (EU) 2021/784 kräver, och bekräftar vad vi har gjort."
+    "order": "Vi bekräftar att vi har tagit emot er avlägsnandeorder.\n\nVår referens: {{reference}}\nTid för mottagandet: {{time}} (rumänsk tid)\n\nOrdern har skickats vidare till vårt team. Vi agerar på avlägsnandeordrar inom en timme från mottagandet, som förordning (EU) 2021/784 kräver, och bekräftar vad vi har gjort."
   },
   "noticeDecision": {
     "subject": "Vårt beslut om din anmälan ({{reference}}) · {{productName}}",

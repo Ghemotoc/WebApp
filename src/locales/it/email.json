@@ -263,7 +263,7 @@
   "noticeReceived": {
     "subject": "Abbiamo ricevuto la tua segnalazione ({{reference}}) · {{productName}}",
     "notice": "Grazie per la segnalazione.\n\nIl tuo numero di riferimento è {{reference}}. L’abbiamo ricevuta il {{time}} (ora della Romania).\n\nUna persona del nostro team di moderazione controlla ogni segnalazione. Ti scriveremo di nuovo per comunicarti la nostra decisione.",
-    "order": "Confermiamo di aver ricevuto il vostro ordine di rimozione.\n\nIl nostro riferimento: {{reference}}\nData e ora di ricezione: {{time}} (ora della Romania)\n\nL’ordine è stato trasmesso alla persona reperibile. Diamo seguito agli ordini di rimozione entro un’ora dalla ricezione, come prevede il regolamento (UE) 2021/784, e vi confermeremo che cosa abbiamo fatto."
+    "order": "Confermiamo di aver ricevuto il vostro ordine di rimozione.\n\nIl nostro riferimento: {{reference}}\nData e ora di ricezione: {{time}} (ora della Romania)\n\nL’ordine è stato trasmesso al nostro team. Diamo seguito agli ordini di rimozione entro un’ora dalla ricezione, come prevede il regolamento (UE) 2021/784, e vi confermeremo che cosa abbiamo fatto."
   },
   "noticeDecision": {
     "subject": "La nostra decisione sulla tua segnalazione ({{reference}}) · {{productName}}",

@@ -263,7 +263,7 @@
   "noticeReceived": {
     "subject": "Nous avons bien reçu ton signalement ({{reference}}) · {{productName}}",
     "notice": "Merci pour ton signalement.\n\nTa référence est {{reference}}. Nous l’avons reçu le {{time}} (heure de Roumanie).\n\nUne personne de notre équipe de modération vérifie chaque signalement. Nous t’écrirons de nouveau pour te donner notre décision.",
-    "order": "Nous accusons réception de votre injonction de retrait.\n\nNotre référence : {{reference}}\nDate et heure de réception : {{time}} (heure de Roumanie)\n\nL’injonction a été transmise à la personne d’astreinte. Nous donnons suite aux injonctions de retrait dans l’heure qui suit leur réception, comme l’exige le règlement (UE) 2021/784, et nous vous confirmerons ce que nous avons fait."
+    "order": "Nous accusons réception de votre injonction de retrait.\n\nNotre référence : {{reference}}\nDate et heure de réception : {{time}} (heure de Roumanie)\n\nL’injonction a été transmise à notre équipe. Nous donnons suite aux injonctions de retrait dans l’heure qui suit leur réception, comme l’exige le règlement (UE) 2021/784, et nous vous confirmerons ce que nous avons fait."
   },
   "noticeDecision": {
     "subject": "Notre décision sur ton signalement ({{reference}}) · {{productName}}",

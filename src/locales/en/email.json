@@ -274,7 +274,7 @@
   "noticeReceived": {
     "subject": "We've received your report ({{reference}}) · {{productName}}",
     "notice": "Thank you for your report.\n\nYour reference is {{reference}}. We received it on {{time}} (Romania time).\n\nA person on our moderation team checks every report. We'll write to you again with our decision.",
-    "order": "We confirm receipt of your removal order.\n\nOur reference: {{reference}}\nTime of receipt: {{time}} (Romania time)\n\nThe order has been passed to the person on call. We act on removal orders within one hour of receipt, as Regulation (EU) 2021/784 requires, and will confirm what we did."
+    "order": "We confirm receipt of your removal order.\n\nOur reference: {{reference}}\nTime of receipt: {{time}} (Romania time)\n\nThe order has been passed to our team. We act on removal orders within one hour of receipt, as Regulation (EU) 2021/784 requires, and will confirm what we did."
   },
   "noticeDecision": {
     "subject": "Our decision on your report ({{reference}}) · {{productName}}",

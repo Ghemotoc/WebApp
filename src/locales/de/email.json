@@ -263,7 +263,7 @@
   "noticeReceived": {
     "subject": "Deine Meldung ist angekommen ({{reference}}) · {{productName}}",
     "notice": "Danke für deine Meldung.\n\nDeine Referenznummer ist {{reference}}. Wir haben die Meldung am {{time}} (rumänische Zeit) erhalten.\n\nEin Mensch aus unserem Moderationsteam prüft jede Meldung. Wir schreiben dir wieder, sobald wir entschieden haben.",
-    "order": "Wir bestätigen den Eingang Ihrer Entfernungsanordnung.\n\nUnsere Referenznummer: {{reference}}\nZeitpunkt des Eingangs: {{time}} (rumänische Zeit)\n\nDie Anordnung wurde an die Person im Bereitschaftsdienst weitergeleitet. Bei Entfernungsanordnungen werden wir innerhalb einer Stunde nach Eingang tätig, wie es die Verordnung (EU) 2021/784 verlangt, und wir bestätigen Ihnen, was wir getan haben."
+    "order": "Wir bestätigen den Eingang Ihrer Entfernungsanordnung.\n\nUnsere Referenznummer: {{reference}}\nZeitpunkt des Eingangs: {{time}} (rumänische Zeit)\n\nDie Anordnung wurde an unser Team weitergeleitet. Bei Entfernungsanordnungen werden wir innerhalb einer Stunde nach Eingang tätig, wie es die Verordnung (EU) 2021/784 verlangt, und wir bestätigen Ihnen, was wir getan haben."
   },
   "noticeDecision": {
     "subject": "Unsere Entscheidung über deine Meldung ({{reference}}) · {{productName}}",

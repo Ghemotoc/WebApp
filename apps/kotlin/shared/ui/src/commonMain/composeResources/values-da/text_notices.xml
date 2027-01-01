@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Skriv navnet på den myndighed, der sender påbuddet.</string>
     <string name="notices__form__kindPlaceholder">Vælg</string>
     <string name="notices__order__heading">Påbud om fjernelse</string>
-    <string name="notices__order__intro">For kompetente myndigheder, der sender et påbud om fjernelse efter forordning (EU) 2021/784. Det når straks frem til den person, der har vagt. Vi handler inden for en time efter modtagelsen.</string>
+    <string name="notices__order__intro">For kompetente myndigheder, der sender et påbud om fjernelse efter forordning (EU) 2021/784. Det når straks frem til vores team. Vi handler inden for en time efter modtagelsen.</string>
     <string name="notices__order__authority">Udstedende myndighed</string>
     <string name="notices__order__orderReference">Påbuddets reference</string>
     <string name="notices__order__orderText">Påbuddet eller et sammendrag af det</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">Rapporten er gemt, men kvitteringen blev ikke sendt. Gem referencen ovenfor. Vil du tilføje noget, så skriv til %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Reference %1$s. Modtaget: %2$s. Den person, der har vagt, har fået besked.</string>
+    <string name="notices__received__orderBody">Reference %1$s. Modtaget: %2$s. Vores team har fået besked.</string>
     <string name="notices__received__again">Send en rapport til</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Tilbage til %1$s</string>

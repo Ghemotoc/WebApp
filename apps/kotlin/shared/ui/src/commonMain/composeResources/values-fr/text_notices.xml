@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Indique l’autorité qui envoie l’injonction.</string>
     <string name="notices__form__kindPlaceholder">Choisir</string>
     <string name="notices__order__heading">Injonction de retrait</string>
-    <string name="notices__order__intro">Pour les autorités compétentes qui envoient une injonction de retrait au titre du règlement (UE) 2021/784. Elle arrive aussitôt à la personne d’astreinte. Nous agissons dans l’heure qui suit la réception.</string>
+    <string name="notices__order__intro">Pour les autorités compétentes qui envoient une injonction de retrait au titre du règlement (UE) 2021/784. Elle arrive aussitôt à notre équipe. Nous agissons dans l’heure qui suit la réception.</string>
     <string name="notices__order__authority">Autorité d’émission</string>
     <string name="notices__order__orderReference">Référence de l’injonction</string>
     <string name="notices__order__orderText">L’injonction ou son résumé</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">Le signalement est enregistré, mais l’accusé de réception n’est pas parti. Garde la référence ci-dessus. Pour ajouter quelque chose, écris à %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Référence %1$s. Réception : %2$s. La personne d’astreinte est prévenue.</string>
+    <string name="notices__received__orderBody">Référence %1$s. Réception : %2$s. Notre équipe est prévenue.</string>
     <string name="notices__received__again">Envoyer un autre signalement</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Retour à %1$s</string>

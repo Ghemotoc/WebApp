@@ -35,7 +35,7 @@
     <string name="notices__form__problems__authority_missing">Oppgi myndigheten som sender pålegget.</string>
     <string name="notices__form__kindPlaceholder">Velg</string>
     <string name="notices__order__heading">Pålegg om fjerning</string>
-    <string name="notices__order__intro">For kompetente myndigheter som sender et pålegg om fjerning etter forordning (EU) 2021/784. Det når vakthavende med en gang, og vi handler innen én time etter at vi har mottatt det.</string>
+    <string name="notices__order__intro">For kompetente myndigheter som sender et pålegg om fjerning etter forordning (EU) 2021/784. Det når teamet vårt med en gang. Vi handler innen én time etter at vi har mottatt det.</string>
     <string name="notices__order__authority">Myndighet som har utstedt pålegget</string>
     <string name="notices__order__orderReference">Referansen til pålegget</string>
     <string name="notices__order__orderText">Pålegget, eller et sammendrag av det</string>
@@ -56,7 +56,7 @@
     <!-- %1 = supportEmail -->
     <string name="notices__received__unsent">Rapporten er lagret, men kvitteringen ble ikke sendt. Ta vare på referansen ovenfor. Vil du legge til noe, kan du sende en e-post til %1$s.</string>
     <!-- %1 = reference, %2 = time -->
-    <string name="notices__received__orderBody">Referanse %1$s. Mottatt: %2$s. Vakthavende er varslet.</string>
+    <string name="notices__received__orderBody">Referanse %1$s. Mottatt: %2$s. Teamet vårt er varslet.</string>
     <string name="notices__received__again">Send en rapport til</string>
     <!-- %1 = productName -->
     <string name="notices__received__home">Tilbake til %1$s</string>

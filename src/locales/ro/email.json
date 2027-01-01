@@ -274,7 +274,7 @@
   "noticeReceived": {
     "subject": "Am primit raportarea ta ({{reference}}) · {{productName}}",
     "notice": "Îți mulțumim pentru raportare.\n\nReferința ta este {{reference}}. Am primit-o pe {{time}} (ora României).\n\nO persoană din echipa noastră de moderare verifică fiecare raportare. Îți vom scrie din nou cu decizia noastră.",
-    "order": "Confirmăm primirea ordinului de eliminare.\n\nReferința noastră: {{reference}}\nOra primirii: {{time}} (ora României)\n\nOrdinul a fost transmis persoanei de serviciu. Acționăm în cel mult o oră de la primire, așa cum cere Regulamentul (UE) 2021/784, și vom confirma ce am făcut."
+    "order": "Confirmăm primirea ordinului de eliminare.\n\nReferința noastră: {{reference}}\nOra primirii: {{time}} (ora României)\n\nOrdinul a fost transmis echipei noastre. Acționăm în cel mult o oră de la primire, așa cum cere Regulamentul (UE) 2021/784, și vom confirma ce am făcut."
   },
   "noticeDecision": {
     "subject": "Decizia noastră privind raportarea ta ({{reference}}) · {{productName}}",

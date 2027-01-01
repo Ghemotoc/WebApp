@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Pålegg om fjerning",
-    "intro": "For kompetente myndigheter som sender et pålegg om fjerning etter forordning (EU) 2021/784. Det når vakthavende med en gang, og vi handler innen én time etter at vi har mottatt det.",
+    "intro": "For kompetente myndigheter som sender et pålegg om fjerning etter forordning (EU) 2021/784. Det når teamet vårt med en gang. Vi handler innen én time etter at vi har mottatt det.",
     "authority": "Myndighet som har utstedt pålegget",
     "orderReference": "Referansen til pålegget",
     "orderText": "Pålegget, eller et sammendrag av det",
@@ -56,7 +56,7 @@
     "emailed": "Kvitteringen er sendt til {{email}}. Et menneske leser rapporten og sender avgjørelsen på e-post.",
     "noEmail": "Et menneske leser rapporten. Du oppga ingen e-postadresse, så vi kan ikke svare deg.",
     "unsent": "Rapporten er lagret, men kvitteringen ble ikke sendt. Ta vare på referansen ovenfor. Vil du legge til noe, kan du sende en e-post til {{supportEmail}}.",
-    "orderBody": "Referanse {{reference}}. Mottatt: {{time}}. Vakthavende er varslet.",
+    "orderBody": "Referanse {{reference}}. Mottatt: {{time}}. Teamet vårt er varslet.",
     "again": "Send en rapport til",
     "home": "Tilbake til {{productName}}"
   },

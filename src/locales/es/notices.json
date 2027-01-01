@@ -36,7 +36,7 @@
   },
   "order": {
     "heading": "Orden de retirada",
-    "intro": "Para las autoridades competentes que envían una orden de retirada conforme al Reglamento (UE) 2021/784. Llega de inmediato a la persona de guardia; actuamos en el plazo de una hora desde su recepción.",
+    "intro": "Para las autoridades competentes que envían una orden de retirada conforme al Reglamento (UE) 2021/784. Llega de inmediato a nuestro equipo. Actuamos en el plazo de una hora desde su recepción.",
     "authority": "Autoridad emisora",
     "orderReference": "Referencia de la orden",
     "orderText": "La orden o un resumen de ella",
@@ -56,7 +56,7 @@
     "emailed": "Acuse de recibo enviado a {{email}}. Una persona leerá la denuncia y enviará nuestra decisión por correo.",
     "noEmail": "Una persona leerá la denuncia. No diste ningún correo, así que no podemos responder.",
     "unsent": "La denuncia está guardada, pero el acuse de recibo no se envió. Conserva la referencia de arriba. Para agregar algo, escribe a {{supportEmail}}.",
-    "orderBody": "Referencia {{reference}}. Recibida: {{time}}. Se avisó a la persona de guardia.",
+    "orderBody": "Referencia {{reference}}. Recibida: {{time}}. Se avisó a nuestro equipo.",
     "again": "Enviar otra denuncia",
     "home": "Volver a {{productName}}"
   },
