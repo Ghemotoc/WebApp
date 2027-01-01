@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Sparar …</string>
     <string name="account__setup__penNameNotSaved">Användarnamnet är sparat, men inte pseudonymen. Lägg till den i Inställningar.</string>
     <string name="account__handle__label">Användarnamn</string>
-    <string name="account__handle__hint">3 till 30 tecken. Andra hittar och nämner dig med det. Svordomar, namn som liknar teamets och tecken som härmar andra är spärrade.</string>
+    <string name="account__handle__hint">3 till 30 tecken. Andra hittar dig med det. Svordomar, namn som liknar teamets och tecken som härmar andra är spärrade.</string>
     <string name="account__handle__checking">Kontrollerar …</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s är ledigt.</string>
@@ -253,7 +253,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Steg %1$s av %2$s · för dig under 18 år</string>
     <string name="account__onboarding__safety__blockHeading">Blockera någon</string>
-    <string name="account__onboarding__safety__blockBody">Tryck på Blockera på en profil eller i en chatt. Personen kan inte skicka meddelanden till dig, nämna dig eller följa dig, och får inte veta det.</string>
+    <string name="account__onboarding__safety__blockBody">Tryck på Blockera på en profil eller i en chatt. Personen kan inte skicka meddelanden till dig eller följa dig, och får inte veta det.</string>
     <string name="account__onboarding__safety__reportHeading">Anmäl vad som helst</string>
     <string name="account__onboarding__safety__reportBody">På varje berättelse, kommentar, inlägg och meddelande finns Anmäl. En människa läser varje anmälan.</string>
     <string name="account__onboarding__safety__messagesHeading">Vem som kan skicka meddelanden till dig</string>

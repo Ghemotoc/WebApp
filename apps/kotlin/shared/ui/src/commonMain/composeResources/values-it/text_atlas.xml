@@ -12,7 +12,7 @@
     <string name="atlas__switcher__write">Scrivi</string>
     <string name="atlas__switcher__storyPage">Pagina della storia</string>
     <string name="atlas__empty__title">Pianifica la prima storia</string>
-    <string name="atlas__empty__description">Lo Story Atlas tiene il piano di ogni storia accanto ai capitoli: l’idea, la lunghezza prevista e a che punto sei. Lo vedi solo tu.</string>
+    <string name="atlas__empty__description">Lo Story Atlas tiene il piano di ogni storia accanto ai capitoli: l’idea, la lunghezza prevista e a che punto sei. Chi legge non vede niente qui finché non condividi una parte.</string>
     <string name="atlas__empty__action">Nuova storia</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Personaggi, luoghi, legami e ordine, accanto a ogni storia. Resta privato finché non condividi un’area con i lettori.</string>

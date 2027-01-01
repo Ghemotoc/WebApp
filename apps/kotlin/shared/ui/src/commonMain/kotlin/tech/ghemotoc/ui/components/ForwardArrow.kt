@@ -1,35 +1,36 @@
 /*
- * The arrow head that says a line opens something (APPS-HUB-1; its own file since S1-E16-17a).
+ * The arrow head that says a line opens something (APPS-HUB-1; its own file since S1-E16-17a; each
+ * system's own drawing since S1-E16-63).
  * Who calls it: SettingRow, SectionTitle and ListRow.
- * What it calls next: nothing.
+ * What it calls next: AppIcon.
  */
 package tech.ghemotoc.ui.components
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import tech.ghemotoc.ui.theme.GhemotocFixed
-import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The grid every line icon is drawn on. */
-private const val GRID = 24f
+/** How far the arrow moves to the end of its square, as a part of the square. */
+private const val TOWARDS_THE_END = 0.15f
 
-/** The arrow, pointing the way reading goes; decoration, so screen readers skip it. */
+/**
+ * The arrow, pointing the way reading goes; decoration, so screen readers skip it.
+ *
+ * @param ink its color: quiet, unless it should be seen first.
+ */
 @Composable
-internal fun ForwardArrow() {
-    val ink = GhemotocTokens.colors.meta
-    Canvas(Modifier.size(GhemotocSize.icon)) {
-        // The chevron stands at the end of its grid, so it ends on the page margin; it is turned round in a right-to-left language.
-        fun across(x: Float) = (if (layoutDirection == LayoutDirection.Rtl) GRID - x else x) / GRID * size.width
-        fun down(y: Float) = y / GRID * size.height
-        val tip = Offset(across(21f), down(12f))
-        val line = GhemotocFixed.lineIcon.toPx()
-        drawLine(ink, Offset(across(15f), down(6f)), tip, line, StrokeCap.Round)
-        drawLine(ink, Offset(across(15f), down(18f)), tip, line, StrokeCap.Round)
+internal fun ForwardArrow(ink: Color = GhemotocTokens.colors.meta) {
+    // The drawing stands in the middle of its square. It moves to the end, so that it ends near the page
+    // margin, and it is turned round in a right-to-left language.
+    val way = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+    val atTheEnd = Modifier.graphicsLayer {
+        scaleX = way
+        translationX = way * TOWARDS_THE_END * size.width
     }
+    AppIcon(GhemotocIcons.ChevronRight, spokenName = null, atTheEnd, tint = ink)
 }

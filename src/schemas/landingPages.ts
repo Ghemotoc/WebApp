@@ -74,6 +74,8 @@ export const landingBlockKinds = [
   // S1-E11-92 (Plays; the drawing of 23 Dec 2026): the parts the eight product pages share, four
   // tinted cards and the last band with the yarn, and the two boxes a visitor tries on Plays.
   'picture_cards',
+  // S1-E20-22 (Where to post): short cards with an icon and, when staff want, links.
+  'icon_cards',
   'closing',
   'try_play',
   'rename_cast',
@@ -146,6 +148,7 @@ export const landingBlockFamilies = [
     kinds: [
       'cards',
       'picture_cards',
+      'icon_cards',
       'guide_card',
       'steps',
       'questions',
@@ -307,6 +310,8 @@ export const landingFieldRules: Record<
   ],
   plan_table: [
     { field: 'heading', longest: 80, isRequired: true },
+    // S1-E20-14: the line above the table that says from when it holds.
+    { field: 'intro', longest: 120, isRequired: false },
     { field: 'columns', longest: 400, isRequired: true },
     { field: 'rows', longest: 8000, isRequired: true },
     { field: 'note', longest: 300, isRequired: false },
@@ -408,6 +413,13 @@ export const landingFieldRules: Record<
   // S1-E11-92: the parts of the product pages. The database keeps the same rows in
   // landing_tool_field_rules(), so a later page adds its kinds there and here only. The line
   // format of "cards" is in lib/pictureCardLines.ts and in landing_tool_problems().
+  // S1-E20-22: a card is one line, "Title | words | icon | tint | link > /address ; …"
+  // (lib/iconCardLines.ts).
+  icon_cards: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 200, isRequired: false },
+    { field: 'icon_lines', longest: 2000, isRequired: true },
+  ],
   picture_cards: [
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'cards', longest: 2000, isRequired: true },
@@ -570,6 +582,10 @@ export const landingShowcaseKinds = [
   'cover_wall',
   // S1-E11-92 (product pages): no drawing, the page's own try box works inside the hero band.
   'tool',
+  // S1-E20-22 (Where to post): the choice a writer makes when publishing, in a white card.
+  'who_can_read',
+  // S1-E20-14 (Plans page): no drawing, a white card with a few words beside the title.
+  'words_card',
 ] as const;
 export type LandingShowcaseKind = (typeof landingShowcaseKinds)[number];
 
@@ -592,6 +608,8 @@ export const landingTintKinds: readonly LandingBlockKind[] = [
   'plan_share',
   // S1-E11-94.
   'classics_languages',
+  // S1-E20-22: a facts table on a tint folds into rows on phones; without one it stays as it was.
+  'facts_table',
 ];
 
 /**
@@ -672,6 +690,8 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   ways: { fewest: 1, most: 4 },
   // S1-E11-92 (landing_tool_problems()).
   cards: { fewest: 2, most: 6 },
+  // S1-E20-22 (landing_icon_card_problems()).
+  icon_lines: { fewest: 2, most: 4 },
   // S1-E11-93 (landing_tool_problems()).
   areas: { fewest: 2, most: 8 },
   people: { fewest: 2, most: 12 },
@@ -783,6 +803,11 @@ export const landingBlockSchema = z.object({
    * above the button for visitors, and hides itself after its end date (LANDING-FIX-1a).
    */
   offer_line: z.boolean().optional(),
+  /**
+   * icon_cards only: the heading is read by screen readers and not drawn, for cards whose own
+   * titles say enough (S1-E20-22).
+   */
+  heading_hidden: z.boolean().optional(),
   /** A hero with a try box, and the blocks in landingTintKinds: the band's tint (S1-E11-92). */
   tint: z.enum(landingTints).optional(),
   /** closing only: the band's picture; the unravelling yarn when left out (S1-E11-93). */

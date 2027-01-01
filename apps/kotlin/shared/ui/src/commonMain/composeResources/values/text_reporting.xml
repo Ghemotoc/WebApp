@@ -18,6 +18,8 @@
     <string name="reporting__dialog__title__class_teacher_note">Report this note</string>
     <string name="reporting__dialog__title__class_competition">Report this competition</string>
     <string name="reporting__dialog__title__story_series">Report this series</string>
+    <string name="reporting__dialog__title__shared_draft">Report this chapter</string>
+    <string name="reporting__dialog__title__first_reader_answer">Report this answer</string>
     <!-- %1 = item -->
     <string name="reporting__dialog__anonymous">%1$s. They won’t see who reported.</string>
     <string name="reporting__dialog__whatIsWrong">Why?</string>

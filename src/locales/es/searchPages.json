@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}} para leer gratis en línea en {{productName}}, capítulo a capítulo, sin descargar nada.",
     "mood": "{{name}}: {{forms}}, para leer gratis en línea en {{productName}}, capítulo a capítulo.",
     "newest": "Lo más reciente: {{titles}}.",
+    "wordBeforeLast": "y",
     "storiesHeading": "Lo más reciente",
     "formWords": {
       "fiction": "historias, relatos, cuentos, novelas cortas, novelas y libros",

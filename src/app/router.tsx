@@ -558,6 +558,12 @@ function forwardToInbox(path: string, to: 'messages' | 'notes'): RouteObject {
 const notificationRoutes: RouteObject[] = [
   // The Inbox (NEWLOOK-9a, boards E11 to E13): messages, notes and requests in one place.
   lazyPage('/inbox', async () => (await import('@/features/inbox/components/InboxPage')).InboxPage),
+  // A chapter someone shared before it is published (S1-E3-24, board D21d).
+  lazyPage(
+    '/inbox/first-readers/:itemId',
+    async () =>
+      (await import('@/features/first-readers/components/FirstReadingPage')).FirstReadingPage,
+  ),
   forwardToInbox('/notifications', 'notes'),
   {
     path: '/unsubscribe',
@@ -966,6 +972,17 @@ const writeRoutes: RouteObject[] = [
     lazy: async () => {
       const { StorySettingsPage } = await import('@/features/writing/components/StorySettingsPage');
       return { Component: StorySettingsPage };
+    },
+  },
+  // A draft chapter for up to five people before it is published (S1-E3-24); while the
+  // first_readers switch is off the page says that there is no such chapter.
+  {
+    path: '/write/s/:storySlug/c/:chapterCode/first-readers',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { FirstReadersPage } =
+        await import('@/features/first-readers/components/FirstReadersPage');
+      return { Component: FirstReadersPage };
     },
   },
   // One story in several languages (TRANSLATE-1c; Robert, 16 Nov 2026): the story's languages,

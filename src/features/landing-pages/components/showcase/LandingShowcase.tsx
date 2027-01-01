@@ -22,13 +22,29 @@ import { ShowcaseEditor } from './ShowcaseEditor';
 import { ShowcaseForum } from './ShowcaseForum';
 import { ShowcaseReader } from './ShowcaseReader';
 
+/** The kinds this file draws. The others are hero looks of their own, with no browser bar. */
+type DrawnShowcaseKind = Exclude<
+  LandingShowcaseKind,
+  'cover_wall' | 'tool' | 'who_can_read' | 'words_card'
+>;
+
 /** The address each drawing shows in its browser bar, after the site's domain. */
-const addressPaths: Record<Exclude<LandingShowcaseKind, 'cover_wall' | 'tool'>, string> = {
+const addressPaths: Record<DrawnShowcaseKind, string> = {
   editor: '/write',
   reader: '/read',
   forum: '/forums',
   class_space: '/classes',
 };
+
+/**
+ * Says whether a hero's kind is one of the drawings in this file.
+ *
+ * @param kind - the kind staff picked, or undefined
+ * @returns true for the editor, the reader, a forum thread and a class space
+ */
+function isDrawnKind(kind: LandingShowcaseKind | undefined): kind is DrawnShowcaseKind {
+  return kind !== undefined && kind in addressPaths;
+}
 
 /** What the picture needs. */
 interface LandingShowcaseProps {
@@ -66,7 +82,9 @@ export function LandingShowcase({ hero, language }: LandingShowcaseProps) {
   const kind = hero.showcase;
   // The About us cover wall (ABOUT-3) is a hero look of its own, CoverWallHero, not a drawing.
   // Neither is a product page's try box (S1-E11-92), which is a block of the page (ToolHero).
-  if (kind === undefined || kind === 'cover_wall' || kind === 'tool') return null;
+  // Nor is the card with a writer's choice (S1-E20-22), which has no browser bar (WhoCanReadCard).
+  // Nor is a card of words (S1-E20-14), which is read as text (WordsCardHero).
+  if (!isDrawnKind(kind)) return null;
   // Step 1: the words inside the picture and its description, in the visitor's language.
   const words = showcaseWordsOf(hero, language);
   const description = wordsOf(hero, language, 'showcase_alt');

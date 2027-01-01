@@ -119,6 +119,7 @@
     "staysCompleted": "Los lectores ven “Capítulo {{number}} de {{number}}”; la historia sigue como Terminada.",
     "backToOngoing": "La historia vuelve a En curso; los lectores ven “Capítulo {{number}}”.",
     "saveDraft": "Guardar el borrador",
+    "firstReaders": "Compartir antes con unas pocas personas",
     "lastHintOngoing": "Los lectores ven el capítulo {{number}} de una historia en curso.",
     "headingNumbered": "Publicar el capítulo {{number}}",
     "heading_poem": "Publicar el poema",

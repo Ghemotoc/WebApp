@@ -11,6 +11,8 @@
  * database checks it before publishing.
  * Who shows it: BlockCard, under the two language columns. What it calls: nothing on the server.
  */
+import type { ReactNode } from 'react';
+
 import { Chip } from '@/components/ui/Chip';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
@@ -37,6 +39,9 @@ interface BlockSharedFieldsProps {
   problems: readonly FieldProblem[];
   onChange: (block: LandingBlock) => void;
 }
+
+/** The product pictures whose hero is a tinted band, so staff pick its tint. */
+const tintedShowcases: readonly string[] = ['tool', 'who_can_read', 'words_card'];
 
 /** The three key dates, in the order they happen, with their labels' keys. */
 const dateParts = [
@@ -250,11 +255,46 @@ function HeroFields(props: BlockSharedFieldsProps) {
         {t('editor.liveCount')}
       </label>
       <HeroShowcaseFields {...props} />
-      {/* Only a product page's hero is a tinted band (S1-E11-92). */}
-      {block.showcase === 'tool' && <TintField {...props} />}
+      {/* Only these heroes are a tinted band: a product page's (S1-E11-92), Where to post (S1-E20-22)
+          and Plans (S1-E20-14). */}
+      {tintedShowcases.includes(block.showcase ?? '') && <TintField {...props} />}
     </div>
   );
 }
+
+/**
+ * Whether the icon cards' heading is drawn or only read by screen readers (S1-E20-22).
+ *
+ * @returns the switch
+ */
+function HiddenHeadingField({ block, index, onChange }: BlockSharedFieldsProps) {
+  const { t } = useLandingPageTranslation();
+  const switchId = `landing-b${index}-heading-hidden`;
+  return (
+    <label htmlFor={switchId} className="inline-flex min-h-6 items-center gap-2 type-body text-ink">
+      <input
+        id={switchId}
+        type="checkbox"
+        className="h-5 w-5"
+        checked={block.heading_hidden === true}
+        onChange={(event) => onChange({ ...block, heading_hidden: event.target.checked })}
+      />
+      {t('editor.headingHidden')}
+    </label>
+  );
+}
+
+/** The kinds whose shared fields are a component of their own. */
+const ownFieldsByKind: Partial<
+  Record<LandingBlock['kind'], (props: BlockSharedFieldsProps) => ReactNode>
+> = {
+  key_dates: KeyDatesFields,
+  who_can_enter: AgeGroupFields,
+  hero: HeroFields,
+  closing: ClosingFields,
+  icon_cards: HiddenHeadingField,
+  featured: FeaturedFields,
+};
 
 /**
  * Renders the shared fields this block kind has, or nothing.
@@ -262,10 +302,9 @@ function HeroFields(props: BlockSharedFieldsProps) {
  * @returns the fields
  */
 export function BlockSharedFields(props: BlockSharedFieldsProps) {
-  if (props.block.kind === 'key_dates') return <KeyDatesFields {...props} />;
-  if (props.block.kind === 'who_can_enter') return <AgeGroupFields {...props} />;
-  if (props.block.kind === 'hero') return <HeroFields {...props} />;
-  if (props.block.kind === 'closing') return <ClosingFields {...props} />;
+  // A kind with fields of its own, each in one component.
+  const OwnFields = ownFieldsByKind[props.block.kind];
+  if (OwnFields !== undefined) return <OwnFields {...props} />;
   // The Atlas map (S1-E11-93) and the classics (S1-E11-94): where the link goes, then the tint.
   if (props.block.kind === 'atlas_map' || props.block.kind === 'classics_languages') {
     return (
@@ -278,6 +317,5 @@ export function BlockSharedFields(props: BlockSharedFieldsProps) {
   if (landingTintKinds.includes(props.block.kind)) return <TintField {...props} />;
   // A Rules block and a call to action both link to a page of ours or an https address.
   if (landingLinkKinds.includes(props.block.kind)) return <LinkField {...props} />;
-  if (props.block.kind === 'featured') return <FeaturedFields {...props} />;
   return null;
 }

@@ -33,7 +33,6 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -85,9 +84,8 @@ internal fun FullWindowPage(
     val fillsScreen = !hasSideMenu(windowSize()) && LocalWindowsStart.current == null
     // The phone's own Back goes a step back too.
     WindowFrame(onBack ?: onClose, onClose, isSheet = fillsScreen && isApplePhone, fillsScreen) {
-        val barColor = if (fillsScreen) GhemotocTokens.colors.navGlass else Color.Transparent
         Column(if (fillsScreen) Modifier.fillMaxSize() else Modifier) {
-            StepBar(title, step, onBack, onClose, hasRoom = !fillsScreen, Modifier.background(barColor))
+            StepBar(title, step, onBack, onClose, hasRoom = !fillsScreen, if (fillsScreen) Modifier.plainBar() else Modifier)
             if (head != null) {
                 val room = Modifier.padding(horizontal = GhemotocSpace.sheetEdge).padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.small)
                 Box(Modifier.fillMaxWidth().then(room)) { head() }

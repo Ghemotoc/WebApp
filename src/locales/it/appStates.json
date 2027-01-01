@@ -1,7 +1,7 @@
 {
   "loading": "Caricamento: {{page}}",
-  "headingPage": "Impossibile caricare questa pagina",
-  "headingPart": "Impossibile caricare questa parte",
+  "headingPage": "Impossibile caricare questa pagina",
+  "headingPart": "Impossibile caricare questa parte",
   "pictureNotLoaded": "Impossibile caricare questa immagine",
   "problems": {
     "offline": "Nessuna connessione. Non si perde niente di quello che hai scritto.",

@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Nome utente",
-    "hint": "Da 3 a 30 caratteri, serve per trovarti e menzionarti. Sono bloccati parolacce, nomi che sembrano del nostro team e lettere che ne imitano altre.",
+    "hint": "Da 3 a 30 caratteri, serve per trovarti. Sono bloccati parolacce, nomi che sembrano del nostro team e lettere che ne imitano altre.",
     "checking": "Controllo in corso…",
     "free": "@{{handle}} è libero.",
     "checkFailed": "Impossibile controllare adesso. Lo faremo al salvataggio.",
@@ -287,7 +287,7 @@
       "heading": "Stare al sicuro qui",
       "stepLine": "Passaggio {{step}} di {{total}} · per chi ha meno di 18 anni",
       "blockHeading": "Blocca qualcuno",
-      "blockBody": "Premi Blocca su un profilo o in una conversazione. Quella persona non può scriverti, menzionarti o seguirti, e non lo viene a sapere.",
+      "blockBody": "Premi Blocca su un profilo o in una conversazione. Quella persona non può scriverti o seguirti, e non lo viene a sapere.",
       "reportHeading": "Segnala qualsiasi cosa",
       "reportBody": "Ogni storia, commento, post e messaggio ha il pulsante Segnala. Una persona legge ogni segnalazione.",
       "messagesHeading": "Chi può scriverti",

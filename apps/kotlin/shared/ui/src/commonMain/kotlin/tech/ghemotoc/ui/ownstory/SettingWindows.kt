@@ -20,7 +20,6 @@ import tech.ghemotoc.core.database.CoverKind
 import tech.ghemotoc.data.CommentPause
 import tech.ghemotoc.data.KnownTag
 import tech.ghemotoc.data.StoryDetails
-import tech.ghemotoc.data.StoryLabels
 import tech.ghemotoc.data.isSameTag
 import tech.ghemotoc.ui.classes.StoryClassShare
 import tech.ghemotoc.ui.components.ChoiceRows
@@ -132,7 +131,7 @@ private fun BlurbWindow(story: StoryDetails, model: StorySettingsModel) {
 @Composable
 private fun CoverWindow(settings: StorySettings, model: StorySettingsModel) {
     val story = settings.details
-    var draft by remember { mutableStateOf(CoverDraft(story.cover)) }
+    var draft by model.draft("cover") { CoverDraft(story.cover) }
     val subject = CoverSubject(story.storyId, story.slug, story.title, settings.writer)
     SaveWindow(stringResource(Res.string.writing__cover__heading), model, { model.saveCover(draft, story.storyId) }) {
         CoverFields(draft, subject, hasPicture = story.cover.kind == CoverKind.UPLOAD, websiteSettings(story.slug)) { draft = it }
@@ -142,7 +141,7 @@ private fun CoverWindow(settings: StorySettings, model: StorySettingsModel) {
 /** The tags. */
 @Composable
 private fun TagsWindow(story: StoryDetails, known: List<KnownTag>, model: StorySettingsModel) {
-    var draft by remember { mutableStateOf(TagDraft(story.tags.map { it.name })) }
+    var draft by model.draft("tags") { TagDraft(story.tags.map { it.name }) }
     val save = {
         val tags = draft.everyTag
         // One that is too long already says so under its field.
@@ -174,7 +173,7 @@ private fun CountryWindow(window: SettingWindow, story: StoryDetails, model: Sto
 private fun ClassWindow(share: StoryClassShare, model: StorySettingsModel) {
     // The class it is in stays in the list, also when it takes no more stories.
     val classes = (listOfNotNull(share.schoolClass) + share.choices).distinctBy { it.slug }
-    var picked by remember { mutableStateOf(share.schoolClass) }
+    var picked by model.draft("class") { share.schoolClass }
     SaveWindow(stringResource(Res.string.spaces__storyClass__legend), model, { model.shareWith(picked) }) {
         val hasLostClass = share.isClassOnly && share.schoolClass == null
         HintLine(stringResource(if (hasLostClass) Res.string.spaces__storyClass__sharedWithDeleted else Res.string.spaces__storyClass__intro))
@@ -198,9 +197,9 @@ private val SettingWindow.labelPart: LabelPart
 @Composable
 private fun LabelWindow(window: SettingWindow, settings: StorySettings, model: StorySettingsModel) {
     val story = settings.details
-    var labels by remember(window) { mutableStateOf<StoryLabels>(story.labels) }
-    var parts by remember(window) { mutableStateOf(setOf(window.labelPart)) }
-    var wasPressed by remember(window) { mutableStateOf(false) }
+    var labels by model.draft("labels") { story.labels }
+    var parts by model.draft("parts") { setOf(window.labelPart) }
+    var wasPressed by model.draft("was-pressed") { false }
     val missing = labels.missing()
     val save = {
         wasPressed = true

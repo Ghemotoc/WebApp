@@ -4,7 +4,6 @@
     <!-- %1 = productName -->
     <string name="hub__hub__documentTitle">Hub · %1$s</string>
     <string name="hub__hub__heading">Tot ce trebuie pentru următorul capitol.</string>
-    <string name="hub__hub__signedOut">Intră în cont pentru concursuri, ghiduri și unelte de scris.</string>
     <string name="hub__hub__logIn">Intră în cont</string>
     <string name="hub__hub__contests__closesToday">Se închide azi</string>
     <!-- %1 = prize -->
@@ -391,7 +390,7 @@
     <string name="hub__hub__home__sideContinue__placeNamed">%1$s</string>
     <!-- %1 = title, %2 = place -->
     <string name="hub__hub__home__sideContinue__label">%1$s, %2$s</string>
-    <string name="hub__hub__home__hubCard__heading">Centrul scriitorilor</string>
+    <string name="hub__hub__home__hubCard__heading">Spațiul scriitorilor</string>
     <string name="hub__hub__home__hubCard__open">Deschide</string>
     <string name="hub__hub__home__hubCard__closesToday">se închide azi</string>
     <!-- %1 = count -->
@@ -431,7 +430,6 @@
     <string name="hub__hub__contestsPage__documentTitle">Concursuri și rezultate · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Înapoi la Spațiul scriitorilor</string>
     <string name="hub__hub__contestsPage__intro">Concursuri deschise, concursuri din clase și rezultate, fiecare cu regulile și clasamentul complet.</string>
-    <string name="hub__hub__contestsPage__signedOut">Intră în cont să vezi concursurile deschise.</string>
     <string name="hub__hub__contestsPage__openHeading">Deschise pentru înscrieri</string>
     <string name="hub__hub__contestsPage__classesHeading">În clase</string>
     <string name="hub__hub__contestsPage__resultsHeading">Rezultate</string>
@@ -492,5 +490,4 @@
     <string name="hub__path__markFailed">Nu am putut salva. Încearcă din nou.</string>
     <string name="hub__path__loading">Se încarcă…</string>
     <string name="hub__path__daysLabel">Zilele traseului de învățare</string>
-    <string name="hub__path__signedOut">Intră în cont ca să urmezi traseul de învățare.</string>
 </resources>

@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Wird gespeichert …</string>
     <string name="account__setup__penNameNotSaved">Der Benutzername ist gespeichert, das Pseudonym nicht. Füge es in den Einstellungen hinzu.</string>
     <string name="account__handle__label">Benutzername</string>
-    <string name="account__handle__hint">3 bis 30 Zeichen, damit andere dich finden und erwähnen können. Schimpfwörter, Namen wie aus unserem Team und täuschend ähnliche Buchstaben sind gesperrt.</string>
+    <string name="account__handle__hint">3 bis 30 Zeichen, damit andere dich finden können. Schimpfwörter, Namen wie aus unserem Team und täuschend ähnliche Buchstaben sind gesperrt.</string>
     <string name="account__handle__checking">Wird geprüft …</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s ist frei.</string>
@@ -253,7 +253,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Schritt %1$s von %2$s · für Mitglieder unter 18</string>
     <string name="account__onboarding__safety__blockHeading">Jemanden blockieren</string>
-    <string name="account__onboarding__safety__blockBody">Drücke in einem Profil oder Chat „Blockieren“. Die Person kann dir dann nicht schreiben, dich nicht erwähnen und dir nicht folgen, und sie erfährt es nicht.</string>
+    <string name="account__onboarding__safety__blockBody">Drücke in einem Profil oder Chat „Blockieren“. Die Person kann dir dann nicht schreiben und dir nicht folgen, und sie erfährt es nicht.</string>
     <string name="account__onboarding__safety__reportHeading">Alles lässt sich melden</string>
     <string name="account__onboarding__safety__reportBody">Bei jeder Geschichte, jedem Kommentar, Beitrag und jeder Nachricht gibt es „Melden“. Ein Mensch liest jede Meldung.</string>
     <string name="account__onboarding__safety__messagesHeading">Wer dir schreiben kann</string>

@@ -130,6 +130,12 @@
     <string name="notifications__what__assignmentDue">«%1$s» må leveres innen ett døgn.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">vi endret %1$s på denne kontoen.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderAsked">spurte om du vil lese et kapittel av %1$s før det blir publisert.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderShared">delte et kapittel av %1$s med deg før det blir publisert.</string>
+    <!-- %1 = where -->
+    <string name="notifications__what__firstReaderAnswered">svarte på spørsmålene om %1$s.</string>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">vil bli med i %1$s.</item>
@@ -213,6 +219,8 @@
     <string name="notifications__items__class_teacher_note">beskjeden din om arbeidet til en elev</string>
     <string name="notifications__items__class_competition">klassekonkurransen din</string>
     <string name="notifications__items__story_series">navnet på serien din</string>
+    <string name="notifications__items__shared_draft">kapittelet du delte med førstelesere</string>
+    <string name="notifications__items__first_reader_answer">svaret ditt på et spørsmål fra en skribent</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">en moderator vurderte en rapport om %1$s og grep ikke inn.</string>
     <!-- %1 = item -->
@@ -249,6 +257,8 @@
     <string name="notifications__actions__openLibrary">Åpne biblioteket</string>
     <string name="notifications__actions__openStory">Åpne fortellingen</string>
     <string name="notifications__actions__seeRequests">Se forespørslene</string>
+    <string name="notifications__actions__openRequest">Åpne forespørselen</string>
+    <string name="notifications__actions__openAnswers">Åpne svarene</string>
     <string name="notifications__actions__openSpace">Åpne rommet</string>
     <string name="notifications__actions__changeIt">Endre</string>
     <string name="notifications__actions__openCertificates">Åpne diplomene</string>

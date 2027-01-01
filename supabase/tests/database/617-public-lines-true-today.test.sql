@@ -69,13 +69,8 @@ insert into changed_lines values
     'for the first four weeks"'),
   ('teachers', 'ro',
     '"Un semestru cu {{productName}}"',
-    'pentru primele patru săptămâni"'),
-  ('plans', 'en',
-    'Join by 31 January: Pro',
-    'Join by 31 January 2027: Pro'),
-  ('plans', 'ro',
-    'până pe 31 ianuarie: Pro',
-    'până pe 31 ianuarie 2027: Pro');
+    'pentru primele patru săptămâni"');
+-- The offer on /c/plans has a card of its own since S1-E20-14: test 732 checks it.
 
 -- One page's live text in one language: its blocks and its words for search engines.
 create function pg_temp.page_words(wanted_slug text, wanted_language text) returns text

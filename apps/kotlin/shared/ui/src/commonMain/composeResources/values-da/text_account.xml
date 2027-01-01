@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Gemmer …</string>
     <string name="account__setup__penNameNotSaved">Brugernavnet er gemt, men ikke pseudonymet. Tilføj det i Indstillinger.</string>
     <string name="account__handle__label">Brugernavn</string>
-    <string name="account__handle__hint">3 til 30 tegn, så andre kan finde og nævne dig. Bandeord, navne, der ligner teamets, og bogstaver, der efterligner andre, er blokeret.</string>
+    <string name="account__handle__hint">3 til 30 tegn, så andre kan finde dig. Bandeord, navne, der ligner teamets, og bogstaver, der efterligner andre, er blokeret.</string>
     <string name="account__handle__checking">Tjekker …</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s er ledigt.</string>
@@ -253,7 +253,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Trin %1$s af %2$s · for alle under 18</string>
     <string name="account__onboarding__safety__blockHeading">Bloker nogen</string>
-    <string name="account__onboarding__safety__blockBody">Tryk på Bloker på en profil eller i en chat. Så kan personen ikke skrive til dig, nævne dig eller følge dig og får det ikke at vide.</string>
+    <string name="account__onboarding__safety__blockBody">Tryk på Bloker på en profil eller i en chat. Så kan personen ikke skrive til dig eller følge dig og får det ikke at vide.</string>
     <string name="account__onboarding__safety__reportHeading">Rapportér alt, der er galt</string>
     <string name="account__onboarding__safety__reportBody">Alle fortællinger, kommentarer, indlæg og beskeder har Rapportér. Et menneske læser hver rapport.</string>
     <string name="account__onboarding__safety__messagesHeading">Hvem kan skrive til dig</string>

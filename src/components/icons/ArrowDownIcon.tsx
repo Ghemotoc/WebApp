@@ -1,36 +1,17 @@
 /**
- * ArrowDownIcon: a downward arrow, drawn as an inline SVG (story S1-E6-04; board 3.5).
- * Used by: the comment's private Downvote chip (S1-E6-04). Plain icons are allowed for arrows, ticks and form fields (DoD design rules);
- * everything else uses the line icons (ActionIcon, NavIcon). Decorative: hidden from screen readers, so the
- * control around it must have its own accessible name.
+ * ArrowDownIcon: the arrow down after a link within the page.
+ * Who uses it: the public pages. What it calls: PhosphorIcon.
+ * Decorative: hidden from screen readers, so the control around it has the name.
  */
-import type { SVGProps } from 'react';
+import { PhosphorIcon, type IconProps } from './PhosphorIcon';
+import { smallDrawings } from './phosphor/smallDrawings';
 
 /**
- * Draws the icon at the size given (default 14 px) in the current text colour.
+ * Draws the icon at the size given (default 14 px) in the current text color.
  *
  * @param props.size - width and height in pixels
  * @returns the SVG element
  */
-export function ArrowDownIcon({
-  size = 14,
-  ...svgProps
-}: SVGProps<SVGSVGElement> & { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      {...svgProps}
-    >
-      <path d="M12 5v14M19 12l-7 7-7-7" />
-    </svg>
-  );
+export function ArrowDownIcon({ size = 14, ...iconProps }: IconProps) {
+  return <PhosphorIcon drawing={smallDrawings.arrowDown} size={size} {...iconProps} />;
 }

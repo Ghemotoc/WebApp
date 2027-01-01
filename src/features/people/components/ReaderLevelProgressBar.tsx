@@ -1,8 +1,9 @@
 /**
- * ReaderLevelProgressBar: how far the reader is from the next level, "17 of 40 stories finished to
- * Story devourer" (bundle G7a; the Profile board, under the reading ladder). The same bar as the
- * writing rank's: 8 px on the tint, the words in 13 px. A Story devourer gets "<name> has reached
- * the top reading level." instead. Numbers use the reader's locale (DoD, internationalisation).
+ * ReaderLevelProgressBar: how far the reader is from the next level (bundle G7a; the Profile board,
+ * under the reading ladder). The same bar as the writing rank's: 8 px on the tint. On their own
+ * profile a member also reads what is left, "Finish 23 more stories to reach the next level."
+ * (S1-E20-23); another person sees the bar without that line. A Story devourer gets "<name> has
+ * reached the top reading level." instead.
  * Who uses it: ProfileLevelsBox on the profile (board C04, NEWLOOK-6). What it calls: progressToNextReaderLevel() in ../lib/readerLevels.
  */
 import type { ProfileReaderLevel } from '../api/readerLevel';
@@ -22,7 +23,7 @@ export interface ReaderLevelProgressBarProps {
  * @returns the progress bar, or the top-level line
  */
 export function ReaderLevelProgressBar({ reading, name }: ReaderLevelProgressBarProps) {
-  const { t, i18n } = usePeopleTranslation();
+  const { t } = usePeopleTranslation();
   const progress = progressToNextReaderLevel(
     reading.level,
     reading.chaptersRead,
@@ -34,7 +35,8 @@ export function ReaderLevelProgressBar({ reading, name }: ReaderLevelProgressBar
   // Step 1: the share done, capped at 100 so a bar never overflows.
   const percent = Math.min(100, Math.floor((progress.have / progress.need) * 100));
   const nextName = t(`readerLevel.names.${progress.nextLevel}`);
-  const numbers = new Intl.NumberFormat(i18n.language);
+  // Step 2: what is left. At least one, because the level can come a moment after the last chapter.
+  const left = Math.max(1, progress.need - progress.have);
   const wordsKey =
     progress.unit === 'stories' ? 'readerLevel.progressStories' : 'readerLevel.progressChapters';
   return (
@@ -49,14 +51,10 @@ export function ReaderLevelProgressBar({ reading, name }: ReaderLevelProgressBar
       >
         <div className="h-full rounded-full bg-plum-to" style={{ width: `${percent}%` }} />
       </div>
-      <p className="m-0 type-meta text-ink-muted">
-        {t(wordsKey, {
-          count: progress.need,
-          have: numbers.format(progress.have),
-          need: numbers.format(progress.need),
-          level: nextName,
-        })}
-      </p>
+      {/* The line speaks to the member, so nobody else reads it. */}
+      {reading.isOwn && (
+        <p className="m-0 type-meta text-ink-muted">{t(wordsKey, { count: left })}</p>
+      )}
     </div>
   );
 }

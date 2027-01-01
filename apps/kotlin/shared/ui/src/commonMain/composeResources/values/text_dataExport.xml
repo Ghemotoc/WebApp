@@ -247,6 +247,9 @@
     <string name="dataExport__guide__tables__conversations">The private chats you started.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Moderator requests to change a signature or profile look.</string>
     <string name="dataExport__guide__tables__finished_thanks">Thank-you notes sent on finishing a story.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Chapters shared with first readers, as they were that day, with the questions.</string>
+    <string name="dataExport__guide__tables__first_readers">First readers: people you shared a chapter with, and chapters shared with you.</string>
+    <string name="dataExport__guide__tables__first_reader_answers">Answers you sent about chapters shared with you.</string>
     <string name="dataExport__guide__tables__follows_stories">The stories you follow.</string>
     <string name="dataExport__guide__tables__follows_series">The series you follow.</string>
     <string name="dataExport__guide__tables__follows_users">The people you follow.</string>

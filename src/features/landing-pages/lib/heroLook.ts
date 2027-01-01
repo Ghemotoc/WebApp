@@ -17,13 +17,17 @@
  *   tool         The product pages (S1-E11-92; Plays first): a tinted band with the title, the words
  *                and the button on top and the page's try box working under them (ToolHero, a lazy
  *                chunk). The page's first try box moves into it.
+ *   who_can_read  Where to post (S1-E20-22): a tinted band with the words on the left and a white card
+ *                with the choice a writer makes when publishing on the right (SideCardHero).
+ *   words_card   The Plans page (S1-E20-14): a tinted band with the words on the left and, when staff
+ *                wrote any, a white card with a few words on the right (WordsCardHero).
  *   plain        Any other page (contests, campaigns): the older open hero of board A10.
  * Who calls it: LandingPageView (to leave the moved block out of the list) and LandingHero (to
  * draw it). What it calls: nothing.
  */
 import type { LandingBlock, LandingBlockKind, LandingShowcaseKind } from '@/schemas/landingPages';
 
-/** The seven hero looks. */
+/** The hero looks. */
 export type HeroLook = LandingShowcaseKind | 'plain';
 
 /**
@@ -124,6 +128,7 @@ export function isAboutKind(kind: LandingBlockKind): boolean {
  */
 export const toolKinds: readonly LandingBlockKind[] = [
   'picture_cards',
+  'icon_cards',
   'closing',
   'try_play',
   'rename_cast',
@@ -148,7 +153,7 @@ export const toolKinds: readonly LandingBlockKind[] = [
  * Says whether a block kind is one of the product pages' own.
  *
  * @param kind - the block's kind
- * @returns true for picture cards, the closing band, the links to other pages, the Atlas map, the recipe
+ * @returns true for picture and icon cards, the closing band, the links to other pages, the Atlas map, the recipe
  *   blocks, the plan's sharing band, the classics in their languages, two lists, a class with its points and the try boxes
  */
 export function isToolKind(kind: LandingBlockKind): boolean {

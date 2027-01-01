@@ -46,6 +46,9 @@ export const websiteOnlyFiles: readonly string[] = [
   'castMap',
   'design',
   'email',
+  // First readers, on the website first (S1-E3-24); they move to appFiles when the apps get it.
+  'firstReaders',
+  'firstReading',
   'footerPages',
   'landingPages',
   'llms',
@@ -167,6 +170,9 @@ export const iosShellKeys: readonly string[] = [
   'common:nav.search',
   'common:nav.together',
   'common:nav.inbox',
+  // A visitor's fourth tab, the head over the shelves in the iPad's menu (S1-E16-54, 57).
+  'common:nav.logIn',
+  'library:tabs.shelves',
 ];
 
 /**

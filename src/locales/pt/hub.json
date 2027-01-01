@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Oficina · {{productName}}",
     "heading": "Tudo para o próximo capítulo.",
-    "signedOut": "Entre para ver concursos, guias e ferramentas de escrita.",
     "logIn": "Entrar",
     "contests": {
       "closesToday": "Fecha hoje",
@@ -392,7 +391,6 @@
       "documentTitle": "Concursos e resultados · {{productName}}",
       "backToHub": "Voltar ao Cantinho da escrita",
       "intro": "Concursos abertos, concursos de turmas e resultados, cada um com as regras e a classificação completa.",
-      "signedOut": "Entre para ver os concursos abertos.",
       "openHeading": "Inscrições abertas",
       "classesHeading": "Nas turmas",
       "resultsHeading": "Resultados",
@@ -456,7 +454,6 @@
     "goWrite": "Abrir Escrever",
     "markFailed": "Não foi possível salvar. Tente de novo.",
     "loading": "Carregando…",
-    "daysLabel": "Dias do caminho de aprendizado",
-    "signedOut": "Entre para seguir o caminho de aprendizado."
+    "daysLabel": "Dias do caminho de aprendizado"
   }
 }

@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Hub · {{productName}}",
     "heading": "Everything for the next chapter.",
-    "signedOut": "Log in for contests, guides and writing tools.",
     "logIn": "Log in",
     "contests": {
       "closesToday": "Closes today",
@@ -367,7 +366,6 @@
       "documentTitle": "Contests and results · {{productName}}",
       "backToHub": "Back to the Writers’ hub",
       "intro": "Open contests, class contests and results, each with its rules and full placings.",
-      "signedOut": "Log in to see open contests.",
       "openHeading": "Open for entries",
       "classesHeading": "In classes",
       "resultsHeading": "Results",
@@ -594,7 +592,6 @@
     "goWrite": "Open Writing",
     "markFailed": "Couldn’t save that. Try again.",
     "loading": "Loading…",
-    "daysLabel": "Days of the learning path",
-    "signedOut": "Log in to follow the learning path."
+    "daysLabel": "Days of the learning path"
   }
 }

@@ -42,6 +42,7 @@
     "icon_tiles": "Icon tiles",
     "help_band": "Help band",
     "picture_cards": "Picture cards",
+    "icon_cards": "Cards with an icon",
     "closing": "Closing band",
     "try_play": "Try a play script",
     "rename_cast": "Rename a character",
@@ -236,6 +237,7 @@
       "tiles": "Tiles",
       "ways": "Ways to help",
       "cards": "Cards",
+      "icon_lines": "Cards",
       "second_label": "Second link text",
       "typed_label": "Typing side: title",
       "readers_label": "Readers’ side: title",
@@ -430,8 +432,9 @@
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with check marks), link (a sentence with [[a name]], then how it was typed), search (what was typed, then each result ; where it is), series (up to three book titles), tags (short words side by side), clock (a time, then the words under it), lock (a word beside a padlock), flag (a word beside the report flag), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
+      "icon_lines": "One card a line: “Title | words | icon | color | link > /address ; link > /address”. Icons: key, eye, chat, tag, text_lines, members. Color: lilac, sky, yellow, pink or green; leave it empty for the plain box. Links can be left out. 2 to 4 lines, the same number in both languages.",
       "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
-      "links": "One link a line: “Name | words | /address”. One to three lines, one of our own pages each, the same number in both languages.",
+      "links": "One link a line: “Name | words | /address”. One to four lines, one of our own pages each, the same number in both languages.",
       "areas": "One area a line: “Name | number”. 2 to 8 lines, the same number in both languages. The page shows the second one open.",
       "people": "One character a line: “Name | who they are”; add “| protagonist” for the main one. 2 to 12 lines, the same number in both languages.",
       "ties": "One relationship a line: “Name | kind | Name”, with names from Characters. Kinds: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed, or custom with your own words at the end: “Name | custom | Name | words”. 1 to 20 lines, the same number in both languages.",
@@ -465,7 +468,9 @@
       "forum": "A forum thread",
       "class_space": "A class space",
       "cover_wall": "A wall of story covers",
-      "tool": "Try box (the page’s first one)"
+      "tool": "Try box (the page’s first one)",
+      "who_can_read": "The choice of who can read a story",
+      "words_card": "White card with a few words"
     },
     "buttonDirect": "The button opens the link for visitors too, without Sign up first",
     "tints": {
@@ -476,6 +481,7 @@
       "green": "Green"
     },
     "offerLine": "Show the early-member offer until its last day",
+    "headingHidden": "Hide the heading (screen readers still read it)",
     "closingPictures": {
       "unravel": "Unravelling yarn",
       "paper": "Sheet of paper",
@@ -571,7 +577,8 @@
     "class_room": "A class with one assignment and who handed it in.",
     "class_points": "Chapters a visitor gives points to, 10 a week and 3 at most for each.",
     "try_certificate": "The live certificate, with a name, a result and a look to change.",
-    "try_space": "A space to name and color, with its threads and rules."
+    "try_space": "A space to name and color, with its threads and rules.",
+    "icon_cards": "Two to four short cards, each with an icon, a few words and links to pages."
   },
   "adminPage": {
     "documentTitle": "Page builder",

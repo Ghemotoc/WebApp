@@ -17,6 +17,15 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(16);
 
+-- Version 1 of the home page in each language. A later release adds versions of its own
+-- (S1-E21-02), so a test about version 1 names it.
+create temporary view first_home_pages as
+  select distinct on (versions.language_code) versions.*
+  from public.cms_versions as versions
+  where versions.content_kind = 'home_page' and versions.entry_key = 'home'
+    and versions.market_code is null and versions.user_id is null
+  order by versions.language_code, versions.created_at, versions.show_from, versions.published_at;
+
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', '{"sub": "' || persona_id || '", "role": "authenticated"}', true);
@@ -31,18 +40,18 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 
 /* ---------- 1. The copy and its checks ---------- */
 
-select is((select public.cms_home_page_problems(content) from public.cms_versions
+select is((select public.cms_home_page_problems(content) from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'en' and user_id is null),
   '{}'::text[], 'version 1 in English has the bands, all within their limits');
-select is((select public.cms_home_page_problems(content) from public.cms_versions
+select is((select public.cms_home_page_problems(content) from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'ro' and user_id is null),
   '{}'::text[], 'and in Romanian');
 -- Tidy-up: the footer note is no longer an editor field, so a long one left in a version is no
 -- longer checked.
 select is((select public.cms_home_page_problems(content || jsonb_build_object('footerNote', repeat('a', 301)))
-           from public.cms_versions
+           from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'en' and user_id is null),
   '{}'::text[], 'a footer note is no longer checked, as nothing shows it');
@@ -53,7 +62,7 @@ select ok(public.cms_is_fully_translated('{"lede": "Publică povești"}'::jsonb,
   '{"lede": "Publish stories", "footerNote": "A free website"}'::jsonb),
   'a translation without the retired footer note still counts as fully translated');
 select ok((select bool_and(not (content::text ~* 'parent|părinte|consimț|consent'))
-           from public.cms_versions
+           from first_home_pages
            where content_kind = 'home_page' and entry_key = 'home' and user_id is null),
   'the March copy says nothing about a parent''s consent (S1-E2-03 is off for the invited test)');
 select is(public.cms_band_problems('{"eyebrow": "", "heading": "", "lede": "", "button": ""}'::jsonb,

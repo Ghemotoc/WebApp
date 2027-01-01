@@ -63,6 +63,7 @@ class FileResultTest {
     @Test
     fun `an Atlas is called after its title, without letters a computer refuses`() {
         assertEquals("Who am I Atlas 28 December 2026.pdf", atlasFileName("Who: am I?", "Atlas", "28 December 2026"))
+        assertEquals("Lift Atlas 28 December 2026.pdf", atlasFileName("Lift", "Atlas", "28\u00A0December 2026"))
     }
 
     @Test

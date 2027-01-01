@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Enregistrement…</string>
     <string name="account__setup__penNameNotSaved">Le nom d’utilisateur est enregistré, mais pas le nom de plume. Ajoute-le dans les Paramètres.</string>
     <string name="account__handle__label">Nom d’utilisateur</string>
-    <string name="account__handle__hint">De 3 à 30 caractères. Il sert à te trouver et à te mentionner. Les gros mots, les noms qui imitent l’équipe et les lettres trompeuses sont bloqués.</string>
+    <string name="account__handle__hint">De 3 à 30 caractères. Il sert à te trouver. Les gros mots, les noms qui imitent l’équipe et les lettres trompeuses sont bloqués.</string>
     <string name="account__handle__checking">Vérification…</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s est libre.</string>
@@ -254,7 +254,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Étape %1$s sur %2$s · pour les moins de 18 ans</string>
     <string name="account__onboarding__safety__blockHeading">Bloquer quelqu’un</string>
-    <string name="account__onboarding__safety__blockBody">Appuie sur Bloquer sur un profil ou dans une conversation. Cette personne ne peut plus t’envoyer de message, te mentionner ni te suivre, et elle ne le sait pas.</string>
+    <string name="account__onboarding__safety__blockBody">Appuie sur Bloquer sur un profil ou dans une conversation. Cette personne ne peut plus t’envoyer de message ni te suivre, et elle ne le sait pas.</string>
     <string name="account__onboarding__safety__reportHeading">Signaler ce que tu veux</string>
     <string name="account__onboarding__safety__reportBody">Chaque histoire, commentaire et message a un bouton Signaler. Une personne lit chaque signalement.</string>
     <string name="account__onboarding__safety__messagesHeading">Qui peut t’envoyer un message</string>

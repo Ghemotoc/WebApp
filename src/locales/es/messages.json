@@ -87,7 +87,7 @@
     "open": "Bloquear a {{name}}",
     "eyebrow": "Bloquear",
     "title": "¿Bloquear a {{name}}?",
-    "body": "Ninguna de las dos personas puede escribir, mencionar ni seguir a la otra. {{name}} no recibe ningún aviso.",
+    "body": "Ninguna de las dos personas puede escribir ni seguir a la otra. {{name}} no recibe ningún aviso.",
     "confirm": "Bloquear a {{name}}",
     "saving": "Bloqueando…",
     "cancel": "No bloquear",

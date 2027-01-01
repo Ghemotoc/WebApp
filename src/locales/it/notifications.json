@@ -140,7 +140,10 @@
     "newFollower_few": "hanno cominciato a seguirti.",
     "storyFinished_few": "hanno letto {{story}} fino alla fine e ti ringraziano per averla scritta.",
     "storyCompleted_few": "hanno finito di scrivere {{story}}.",
-    "seriesNewBook_few": "hanno aggiunto {{story}} a una serie che segui."
+    "seriesNewBook_few": "hanno aggiunto {{story}} a una serie che segui.",
+    "firstReaderAsked": "ti ha chiesto di leggere un capitolo di {{story}} prima della pubblicazione.",
+    "firstReaderShared": "ha condiviso con te un capitolo di {{story}} prima della pubblicazione.",
+    "firstReaderAnswered": "ha risposto alle domande su {{where}}."
   },
   "grouped": {
     "reactions_one": "{{count}} reazione",
@@ -166,7 +169,9 @@
     "class_point_note": "il tuo messaggio con punti di classe",
     "class_teacher_note": "il tuo messaggio sul lavoro di uno studente",
     "class_competition": "il tuo concorso di classe",
-    "story_series": "il nome della tua serie"
+    "story_series": "il nome della tua serie",
+    "shared_draft": "il capitolo condiviso prima della pubblicazione",
+    "first_reader_answer": "la tua risposta a una domanda su un capitolo"
   },
   "decisions": {
     "no_action": "un moderatore ha esaminato una segnalazione che riguarda {{item}} e non ha preso provvedimenti.",
@@ -199,6 +204,8 @@
     "openLibrary": "Apri la biblioteca",
     "openStory": "Apri la storia",
     "seeRequests": "Vedi le richieste",
+    "openRequest": "Apri la richiesta",
+    "openAnswers": "Apri le risposte",
     "openSpace": "Apri lo spazio",
     "changeIt": "Cambia",
     "openCertificates": "Apri gli attestati",

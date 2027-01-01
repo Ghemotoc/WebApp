@@ -180,7 +180,7 @@
         "linkLine": "Mer av {{name}}:"
       }
     },
-    "sampleHeading": "En EPUB med utdrag til testlesere",
+    "sampleHeading": "En EPUB med utdrag til førstelesere",
     "sampleIntro": "En e-bok med bare kapitlene du krysser av for, merket som utdrag. Bare publiserte kapitler.",
     "sampleOpen": "Lag en EPUB med utdrag",
     "sampleDialogHeading": "En EPUB med utdrag fra {{title}}",
@@ -252,6 +252,9 @@
       "conversations": "De private samtalene du har startet.",
       "customisation_change_requests": "Forespørsler fra moderatorene om å endre en signatur eller utseendet på profilen.",
       "finished_thanks": "Takk du har sendt når du har lest en fortelling ferdig.",
+      "first_reader_copies": "Kapitler delt med førstelesere, slik de var den dagen, med spørsmålene.",
+      "first_readers": "Førstelesere: personer du har delt et kapittel med, og kapitler som er delt med deg.",
+      "first_reader_answers": "Svar du har sendt om kapitler som er delt med deg.",
       "follows_stories": "Fortellingene du følger.",
       "follows_series": "Seriene du følger.",
       "follows_users": "Folk du følger.",

@@ -1,5 +1,7 @@
 {
   "newShelf": "Nouvelle étagère",
+  "visitorBody": "Enregistre des histoires et reprends la lecture au bon endroit, sur n’importe quel appareil.",
+  "emptyShelf": "Choisis « Ajouter à une étagère » sur n’importe quelle histoire.",
   "editShelf": "Modifier l’étagère",
   "edit": "Modifier",
   "done": "Terminé",
@@ -47,7 +49,7 @@
   "newShelfHint": "60 caractères au plus. Personne d’autre ne la voit.",
   "tooManyShelves": "Il n’y a plus de place pour une autre étagère. Supprimes-en une d’abord.",
   "openStory": "Ouvrir l’histoire",
-  "moveToAnother": "Déplacer vers une autre étagère",
+  "moveToAnother": "Déplacer vers une autre étagère",
   "noOtherShelf": "Pas encore d’autre étagère. Crées-en une dans la Bibliothèque.",
   "removeFrom": "Retirer de {{name}}",
   "removeStory": "Retirer {{title}}",

@@ -141,9 +141,7 @@ function PartPanel({
       className={`${isOpen ? 'grid' : 'hidden'} items-center gap-8 rounded-card px-3 py-6 text-on-card min-[360px]:px-5 min-[360px]:py-8 sm:p-10 lg:min-h-[520px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12 lg:p-14 ${look.band}`}
     >
       <div className="flex min-w-0 flex-col">
-        <h3 className="m-0 type-h2 text-balance text-on-card lg:type-title">
-          {withBrand(part.heading)}
-        </h3>
+        <h3 className="m-0 type-h2 text-on-card lg:type-title">{withBrand(part.heading)}</h3>
         <p className="m-0 mt-4 mb-6 max-w-[56ch] type-lead text-on-card">{withBrand(part.body)}</p>
         <LandingMoreLink to={look.address} words={withBrand(part.link)} />
       </div>
@@ -182,7 +180,7 @@ export function LandingStoryParts({
       <div className="mb-8 flex flex-col items-center gap-4 text-center">
         <h2
           id="landing-parts-heading"
-          className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
+          className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display"
         >
           {withBrand(parts.heading)}
         </h2>

@@ -12,7 +12,7 @@
   },
   "empty": {
     "title": "Pianifica la prima storia",
-    "description": "Lo Story Atlas tiene il piano di ogni storia accanto ai capitoli: l’idea, la lunghezza prevista e a che punto sei. Lo vedi solo tu.",
+    "description": "Lo Story Atlas tiene il piano di ogni storia accanto ai capitoli: l’idea, la lunghezza prevista e a che punto sei. Chi legge non vede niente qui finché non condividi una parte.",
     "action": "Nuova storia"
   },
   "home": {

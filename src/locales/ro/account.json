@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Nume de utilizator",
-    "hint": "3–30 de caractere, ca să te găsească și să te menționeze lumea. Blocăm înjurăturile, imitațiile echipei și literele care copiază alt nume.",
+    "hint": "3–30 de caractere, ca să te găsească lumea. Blocăm înjurăturile, imitațiile echipei și literele care copiază alt nume.",
     "checking": "Verificăm…",
     "free": "@{{handle}} e liber.",
     "checkFailed": "Nu am putut verifica acum. Verificăm la salvare.",
@@ -286,7 +286,7 @@
       "heading": "Ca să fii în siguranță aici",
       "stepLine": "Pasul {{step}} din {{total}} · pentru cei sub 18 ani",
       "blockHeading": "Blochează pe cineva",
-      "blockBody": "Apasă Blochează pe profil sau în conversație. Nu-ți mai scrie, nu te menționează, nu te urmărește și nu află.",
+      "blockBody": "Apasă Blochează pe profil sau în conversație. Nu-ți mai scrie, nu te urmărește și nu află.",
       "reportHeading": "Raportează orice",
       "reportBody": "Orice poveste, comentariu, postare și mesaj are Raportează. Un om citește fiecare raport.",
       "messagesHeading": "Cine îți poate scrie",

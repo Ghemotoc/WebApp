@@ -7,6 +7,8 @@ package tech.ghemotoc.ui.story
 
 import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.home.continueTarget
+import tech.ghemotoc.ui.reader.minutesForWords
+import tech.ghemotoc.ui.reader.minutesLeft
 
 /**
  * The actions.
@@ -37,3 +39,14 @@ class StoryActions(
 /** The chapter the reader is at, or null before they start. */
 internal val StoryPageContent.currentChapterCode: String?
     get() = library?.place?.let { continueTarget(it).chapterCode }
+
+/**
+ * The minutes left in the chapter the reader is at, worked out from the list's own word counts, so the
+ * page asks the database for nothing more. Null before they start, once it is read, and without a count.
+ */
+val StoryPageContent.minutesLeftHere: Int?
+    get() {
+        val target = library?.place?.let { continueTarget(it) } ?: return null
+        val words = story.chapters.firstOrNull { it.code == target.chapterCode }?.wordCount ?: return null
+        return minutesLeft(minutesForWords(words), (target.percentRead ?: 0).toDouble())
+    }

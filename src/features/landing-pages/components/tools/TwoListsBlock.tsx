@@ -69,10 +69,7 @@ export function TwoListsBlock({ block, language }: TwoListsProps) {
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-8 sm:gap-10">
       <div className="flex flex-col gap-4">
-        <h2
-          id={headingId}
-          className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
-        >
+        <h2 id={headingId} className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display">
           {wordsOf(block, language, 'heading')}
         </h2>
         {body !== '' && <p className="m-0 type-lead text-ink">{body}</p>}

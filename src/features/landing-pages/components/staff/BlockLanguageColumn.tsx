@@ -29,6 +29,14 @@ import { languageAttributes } from '@/lib/text-direction';
 /** The longest single-line field; anything longer gets a text area. */
 const longestSingleLine = 80;
 
+/** The words of the card with a writer's choice (WhoCanReadCard). */
+const whoCanReadFields: readonly string[] = [
+  'showcase_alt',
+  'showcase_title',
+  'showcase_lines',
+  'showcase_text',
+];
+
 /**
  * Says whether a field shows in the column: a hero's picture words only once it has a picture.
  *
@@ -42,6 +50,10 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
   if (block.showcase === 'cover_wall') return field === 'showcase_alt';
   // A product page's try box (S1-E11-92) is a block of its own with its own words.
   if (block.showcase === 'tool') return false;
+  // The card with a writer's choice (S1-E20-22): its title, the choices, the line and what it shows.
+  if (block.showcase === 'who_can_read') return whoCanReadFields.includes(field);
+  // The Plans page's card (S1-E20-14) is only words; without them the hero has no card.
+  if (block.showcase === 'words_card') return field === 'showcase_text';
   return block.showcase !== undefined;
 }
 
@@ -102,6 +114,8 @@ const lineFormatFields = new Set([
   // S1-E11-98 (lib/spaceLines.ts).
   'thread_lines',
   'space_rules',
+  // S1-E20-22 (Where to post, lib/iconCardLines.ts): one card with an icon a line.
+  'icon_lines',
 ]);
 
 /** What the column needs. */

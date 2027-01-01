@@ -17,7 +17,9 @@
       "class_point_note": "Report this note",
       "class_teacher_note": "Report this note",
       "class_competition": "Report this competition",
-      "story_series": "Report this series"
+      "story_series": "Report this series",
+      "shared_draft": "Report this chapter",
+      "first_reader_answer": "Report this answer"
     },
     "anonymous": "{{item}}. They won’t see who reported.",
     "whatIsWrong": "Why?",

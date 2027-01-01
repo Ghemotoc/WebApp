@@ -107,6 +107,15 @@ insert into public.class_competitions (id, user_id, space_id, name, starts_on, e
     current_date + 7, now(), now() + interval '7 days');
 insert into public.story_series (id, user_id, name, slug)
   values (pg_temp.item('story_series'), pg_temp.member('01'), 'Kept series', 'kept-series-703');
+-- A chapter shared before it is published and an answer to it (S1-E3-24).
+insert into public.first_reader_copies (id, user_id, story_id, chapter_id, story_title, chapter_title, chapter_place,
+    language_code, body, layout, poem_alignment, show_line_numbers, rating, questions)
+  values (pg_temp.item('shared_draft'), pg_temp.member('01'), pg_temp.item('story'), pg_temp.item('chapter'), 'Kept story',
+    'Shared chapter', '{"position": 1}', 'en', 'The shared words.', 'prose', 'left', false, 'all_ages', array['One?', 'Two?', 'Three?']);
+insert into public.first_reader_answers (id, sent_id, user_id, writer_user_id, copy_id, first_reader_id, story_id, chapter_id, story_title,
+    chapter_place, question_number, question, body)
+  values (pg_temp.item('first_reader_answer'), gen_random_uuid(), pg_temp.member('16'), pg_temp.member('01'),
+    pg_temp.item('shared_draft'), gen_random_uuid(), pg_temp.item('story'), pg_temp.item('chapter'), 'Kept story', '{"position": 1}', 1, 'One?', 'The answer.');
 
 /* ---------- 1. The switch ---------- */
 
@@ -168,7 +177,7 @@ select is_empty(
 insert into public.cases (reference, user_id, item_type, item_id, source, tier, deadline_at)
   select 'K-' || kind, pg_temp.member('01'), kind, id, 'report', 'two_days', now() from items
   where kind not in ('profile', 'comment', 'forum_post');
-select is((select count(*)::integer from public.case_kept_texts where report_reference like 'K-%'), 14,
+select is((select count(*)::integer from public.case_kept_texts where report_reference like 'K-%'), 16,
   'a case that opens keeps the words, whatever opened it');
 select is((select string_agg(line ->> 'field', ',' order by place) from public.case_kept_texts,
     jsonb_array_elements(words) with ordinality as lines (line, place) where case_id = pg_temp.case_of('story')),
@@ -189,7 +198,7 @@ delete from public.reading_lists where id = pg_temp.item('reading_list');
 delete from public.space_join_notes where id = pg_temp.item('space_join_note');
 delete from public.messages where id = pg_temp.item('message');
 update public.stories set deleted_at = now() where id = pg_temp.item('story');
-select is((select count(*)::integer from public.case_kept_texts where report_reference like 'K-%'), 14,
+select is((select count(*)::integer from public.case_kept_texts where report_reference like 'K-%'), 16,
   'the words stay when the item is deleted');
 select is_empty(
   $$ select kind from items where kind in ('atlas_item', 'class_teacher_note', 'class_point_note', 'class_competition',

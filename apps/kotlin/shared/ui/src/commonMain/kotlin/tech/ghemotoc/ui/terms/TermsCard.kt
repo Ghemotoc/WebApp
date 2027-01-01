@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,7 +38,6 @@ import tech.ghemotoc.ui.resources.legal__update__body
 import tech.ghemotoc.ui.resources.legal__update__failed
 import tech.ghemotoc.ui.resources.legal__update__read
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -45,7 +45,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 @Composable
 internal fun TermsCard(updates: List<LegalUpdate>, onAccepted: () -> Unit) {
     val colors = GhemotocTokens.colors
-    ContentCard(color = colors.cardYellow, gap = GhemotocSpace.small) {
+    ContentCard {
         Text(
             termsTitle(updates),
             Modifier.fillMaxWidth().semantics { heading() },
@@ -61,9 +61,9 @@ internal fun TermsCard(updates: List<LegalUpdate>, onAccepted: () -> Unit) {
 
 /** The same at the top of Write, where the yes opens writing again. */
 @Composable
-internal fun TermsMessage(updates: List<LegalUpdate>, modifier: Modifier, onAccepted: () -> Unit) {
+internal fun TermsMessage(updates: List<LegalUpdate>, modifier: Modifier, tile: ImageVector? = null, onAccepted: () -> Unit) {
     val lines = termsChanges(updates) + stringResource(Res.string.legal__update__body)
-    StartMessage(termsTitle(updates), lines.joinToString(" "), modifier) { TermsButtons(updates, onAccepted) }
+    StartMessage(termsTitle(updates), lines.joinToString(" "), modifier, tile = tile) { TermsButtons(updates, onAccepted) }
 }
 
 /** "Accept and continue" and "Read what changed". */

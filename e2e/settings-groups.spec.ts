@@ -11,7 +11,7 @@
  * - an older link to one panel or an older group (/settings#teacher-badge, #download-my-stories,
  *   #appearance, #delete-account) opens the group that holds it now;
  * - the menu links to My reports;
- * - Plan (board J27) names the plan, compares the three plans with their prices and has no button
+ * - Plan (board J27) names the plan, leads to the Plans page to compare the plans and has no button
  *   that buys or asks for a card;
  * - the Account and Plan groups pass axe and nothing scrolls sideways at 390, 768 and 1440 px (Profile is checked by avatar-builder.spec.ts and usernames.spec.ts, the other
  *   groups by the specs that link to them: downloads-and-privacy, epic-s1-e13, epic-s1-e9 and
@@ -114,21 +114,10 @@ test.describe('Settings groups (PROFILE-1, NEWLOOK-12a)', () => {
     }
   });
 
-  test('Plan compares the plans and sells nothing (J27)', async ({ browser }) => {
+  test('Plan leads to the Plans page and sells nothing (J27)', async ({ browser }) => {
     const page = await openAsWriter(browser, '/settings#plan');
     const plan = page.getByRole('region', { name: 'Plan' });
     await expect(plan.getByText('Nothing can be bought yet.')).toBeVisible();
-
-    // Compare plans opens the table in place.
-    const compare = plan.getByRole('button', { name: 'Compare plans' });
-    await expect(compare).toHaveAttribute('aria-expanded', 'false');
-    await compare.click();
-    await expect(compare).toHaveAttribute('aria-expanded', 'true');
-    const table = plan.getByRole('table', { name: 'Free, Pro and Premium compared' });
-    await expect(table.getByRole('columnheader', { name: 'Premium' })).toBeVisible();
-    await expect(table.getByRole('row', { name: /^Price/ })).toContainText(
-      'Published before the plans open',
-    );
 
     // Nothing can be bought yet: no button or link asks to pay, subscribe or give a card.
     await expect(plan.getByRole('button', { name: /buy|pay|subscribe|upgrade|card/i })).toHaveCount(
@@ -137,6 +126,11 @@ test.describe('Settings groups (PROFILE-1, NEWLOOK-12a)', () => {
     await expect(plan.getByRole('link', { name: /buy|pay|subscribe|upgrade|card/i })).toHaveCount(
       0,
     );
+
+    // The plans are compared in one place, the Plans page (S1-E20-14).
+    await plan.getByRole('link', { name: 'Compare plans' }).click();
+    await expect(page).toHaveURL(/\/c\/plans$/);
+    await expect(page.getByRole('table', { name: 'Compare the plans' })).toBeVisible();
   });
 
   for (const view of everyView(['/settings#account', '/settings#plan'])) {

@@ -1,27 +1,27 @@
 /**
  * PlanSettingsSection: the Plan part of Settings (NEWLOOK-12a, board J27): the member's own plan
- * (free Pro, or Free), the "Free while we test" notice, and Compare plans, which opens
- * the table of plans with the prices of 2 Dec 2026.
+ * (free Pro, or Free), the "Free while we test" notice, and Compare plans, a link to the Plans page
+ * (S1-E20-14: the plans are compared in one place, so the two can't say different things).
  *
  * Who shows it: SettingsGroupPanel, in the Plan group of /settings.
- * What it calls: useMyPremium() (my_premium(): proUntil, proReason, openToAll) and
- * PlanCompareTable.
+ * What it calls: useMyPremium() (my_premium(): proUntil, proReason, openToAll).
  * Free Pro starts when plans open (S1-E2-33; Robert, 28 Dec 2026), so until then the line says that
  * instead of an end date.
  * No buy button anywhere: there are no payments until the company exists (Robert, 2 Dec 2026).
  */
-import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { SettingsBox } from '@/components/ui/SettingsBox';
-import { buttonStyles } from '@/components/ui/buttonStyles';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { dateLocaleFor } from '@/lib/romania-time';
 
 import type { Premium } from '../api/premium';
 import { useMyPremium } from '../hooks/usePremium';
 import { usePremiumTranslation } from '../registerPremiumTranslations';
 
-import { PlanCompareTable } from './PlanCompareTable';
+/** The Plans page (the same address as plansPageAddress in OfferBanner; see HelpPlansBox). */
+const plansPageAddress = '/c/plans';
 
 /**
  * The line under free Pro: why the member has it and when it starts or ends.
@@ -74,7 +74,6 @@ function CurrentPlan({ premium }: { premium: Premium }) {
 export function PlanSettingsSection() {
   const { t } = usePremiumTranslation();
   const { premium, loadFailed } = useMyPremium();
-  const [isComparing, setComparing] = useState(false);
   return (
     <SettingsBox id="plan" heading={t('plan.heading')} hint={t('plan.hint')}>
       {loadFailed && <Notice tone="error">{t('plan.loadFailed')}</Notice>}
@@ -84,27 +83,10 @@ export function PlanSettingsSection() {
           <b className="font-semibold">{t('freeWhileTesting')}</b> {t('plan.openToAll')}
         </p>
       )}
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <p className="m-0 type-label font-semibold text-ink-heading">
-              {t('plan.compareTitle')}
-            </p>
-            <p className="m-0 type-meta text-ink-muted">{t('plan.compareHint')}</p>
-          </div>
-          {/* Opens the table in place; a quiet button, as nothing can be bought (J27). */}
-          <button
-            type="button"
-            aria-expanded={isComparing}
-            aria-controls="plan-compare"
-            onClick={() => setComparing((open) => !open)}
-            className={buttonStyles({ variant: 'secondary' })}
-          >
-            {t('plan.compare')}
-          </button>
-        </div>
-        {isComparing && <PlanCompareTable />}
-      </div>
+      {/* A quiet button: nothing can be bought (J27). */}
+      <Link to={plansPageAddress} className={buttonClassName({ variant: 'secondary' }, 'w-fit')}>
+        {t('plan.compare')}
+      </Link>
     </SettingsBox>
   );
 }

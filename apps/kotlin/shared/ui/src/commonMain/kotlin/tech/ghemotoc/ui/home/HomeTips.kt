@@ -87,7 +87,7 @@ class HomeTipActions(
 @Composable
 internal fun HomeTipsCard(actions: HomeTipActions) {
     val colors = GhemotocTokens.colors
-    ContentCard(color = colors.cardSky, gap = GhemotocSpace.none) {
+    ContentCard(gap = GhemotocSpace.none) {
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,

@@ -18,6 +18,8 @@
     <string name="reporting__dialog__title__class_teacher_note">Rapportér denne note</string>
     <string name="reporting__dialog__title__class_competition">Rapportér denne konkurrence</string>
     <string name="reporting__dialog__title__story_series">Rapportér denne serie</string>
+    <string name="reporting__dialog__title__shared_draft">Rapportér dette kapitel</string>
+    <string name="reporting__dialog__title__first_reader_answer">Rapportér dette svar</string>
     <!-- %1 = item -->
     <string name="reporting__dialog__anonymous">%1$s. Personen får ikke at vide, hvem der har rapporteret.</string>
     <string name="reporting__dialog__whatIsWrong">Hvorfor?</string>

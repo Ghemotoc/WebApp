@@ -186,7 +186,7 @@
     <string name="dataExport__epub__book__about__heading">Sobre quem escreveu</string>
     <!-- %1 = name -->
     <string name="dataExport__epub__book__about__linkLine">Mais de %1$s:</string>
-    <string name="dataExport__epub__sampleHeading">Uma amostra em EPUB para leitores beta</string>
+    <string name="dataExport__epub__sampleHeading">Uma amostra em EPUB para primeiros leitores</string>
     <string name="dataExport__epub__sampleIntro">Um e-book só com os capítulos marcados, identificado como amostra. Só capítulos publicados.</string>
     <string name="dataExport__epub__sampleOpen">Fazer uma amostra em EPUB</string>
     <!-- %1 = title -->
@@ -249,6 +249,9 @@
     <string name="dataExport__guide__tables__conversations">As conversas privadas que você começou.</string>
     <string name="dataExport__guide__tables__customisation_change_requests">Pedidos de moderadores para mudar uma assinatura ou o visual do perfil.</string>
     <string name="dataExport__guide__tables__finished_thanks">Agradecimentos enviados ao terminar uma história.</string>
+    <string name="dataExport__guide__tables__first_reader_copies">Capítulos compartilhados com primeiros leitores, como estavam naquele dia, com as perguntas.</string>
+    <string name="dataExport__guide__tables__first_readers">Primeiros leitores: pessoas com quem você compartilhou um capítulo e capítulos compartilhados com você.</string>
+    <string name="dataExport__guide__tables__first_reader_answers">Respostas que você enviou sobre capítulos compartilhados com você.</string>
     <string name="dataExport__guide__tables__follows_stories">As histórias que você segue.</string>
     <string name="dataExport__guide__tables__follows_series">As séries que você segue.</string>
     <string name="dataExport__guide__tables__follows_users">As pessoas que você segue.</string>

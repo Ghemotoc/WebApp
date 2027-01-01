@@ -1,7 +1,7 @@
 {
   "loading": "Laster inn {{page}}",
-  "headingPage": "Kunne ikke laste inn denne siden",
-  "headingPart": "Kunne ikke laste inn denne delen",
+  "headingPage": "Kunne ikke laste inn denne siden",
+  "headingPart": "Kunne ikke laste inn denne delen",
   "pictureNotLoaded": "Kunne ikke laste inn dette bildet",
   "problems": {
     "offline": "Ingen forbindelse. Ingenting du har skrevet, er borte.",

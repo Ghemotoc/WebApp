@@ -4,7 +4,7 @@
   "openStories": "Åpne listen med fortellinger",
   "closeStories": "Lukk listen med fortellinger",
   "start": {
-    "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
+    "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
     "body": "Utkast er private til et kapittel publiseres."
   },
   "kept": {
@@ -17,23 +17,23 @@
     "notActive": "Denne kontoen kan ikke skrive nå. Teksten blir værende på denne enheten.",
     "gone": "Kapittelet er slettet. Kopier teksten for å beholde den.",
     "published": "Endringene lagres som utkast. Leserne ser dem når du har trykket på Oppdater.",
-    "conflictTitle": "Endret på en annen enhet"
+    "conflictTitle": "Endret på en annen enhet"
   },
   "websitePart": "Denne delen endres på {{siteDomain}}.",
-  "websiteLayout": "Oppskrifter og veiledninger åpnes på {{siteDomain}}.",
+  "websiteLayout": "Oppskrifter og veiledninger åpnes på {{siteDomain}}.",
   "openEditor": "Åpne skriveverktøyet",
   "emptyText": "Ingen tekst ennå",
   "off": {
-    "staffTitle": "Teamets kontoer kan bare lese",
+    "staffTitle": "Teamets kontoer kan bare lese",
     "staffBody": "Skriv med en privat konto.",
-    "waitlistBody": "Du kan skrive når det blir din tur på ventelisten. Da får du en e-post.",
+    "waitlistBody": "Vi sender en e-post når det er en ledig plass.",
     "suspendedTitle": "Kontoen er midlertidig stengt",
     "decision": "Se avgjørelsen"
   },
   "compare": {
     "copy": "Kopier teksten",
     "other": "Annen enhet",
-    "failedTitle": "Versjonen kunne ikke lastes",
+    "failedTitle": "Versjonen kunne ikke lastes",
     "failedBody": "Kontroller forbindelsen, og prøv igjen."
   },
   "notPublished": "Ikke publisert",

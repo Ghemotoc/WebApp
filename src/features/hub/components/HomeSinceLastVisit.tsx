@@ -16,7 +16,6 @@ import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
-import { NavIcon } from '@/components/icons/NavIcon';
 import { useNotifications } from '@/features/notifications/hooks/useNotifications';
 
 import { heroActivity, type HeroActivity } from '../lib/heroActivity';
@@ -46,7 +45,7 @@ function sinceRows(activity: HeroActivity, t: Translate): SinceRow[] {
   if (activity.comments > 0) {
     rows.push({
       key: 'comments',
-      icon: <NavIcon name="messages" size={18} />,
+      icon: <ActionIcon name="messages" size={18} />,
       bold: t('hub.home.since.comments', { count: activity.comments }),
       rest: t('hub.home.since.commentsRest'),
     });

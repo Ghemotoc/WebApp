@@ -1,0 +1,63 @@
+{
+  "request": {
+    "kind": "Demande de lecture avant publication",
+    "heading": "Lire un chapitre avant sa publication ?",
+    "writer": "Écrit par",
+    "story": "Histoire",
+    "rating": "Classification",
+    "opens": "Le chapitre s’ouvre après « Lire », avec trois questions à la fin.",
+    "onlyWriter": "Seul le compte {{name}} voit les réponses, avec le nom d’utilisateur @{{handle}}.",
+    "canStop": "La lecture peut s’arrêter à tout moment, en un geste.",
+    "read": "Lire",
+    "no": "Non merci",
+    "afterNo": "Après « Non merci », {{name}} n’est pas au courant et ne peut plus demander tant que le chapitre est partagé.",
+    "closed": "Cette demande est fermée."
+  },
+  "reading": {
+    "notice": "Ce chapitre n’est pas encore publié. Merci de ne pas le copier ni le partager.",
+    "notice_poem": "Ce poème n’est pas encore publié. Merci de ne pas le copier ni le partager.",
+    "stop": "Arrêter la lecture",
+    "noPictures": "Les images et les vidéos ne sont pas incluses.",
+    "reportLabel": "le chapitre de {{name}}",
+    "reportLabel_poem": "le poème de {{name}}"
+  },
+  "questions": {
+    "heading": "Trois questions de {{name}}",
+    "once": "Seul le compte {{name}} voit les réponses, avec le nom d’utilisateur @{{handle}}. Elles s’envoient une seule fois, avec 1 000 caractères au plus chacune.",
+    "missing": "Il faut au moins une réponse.",
+    "send": "Envoyer les réponses",
+    "sent": "Réponses envoyées",
+    "onlyWriter": "Seul le compte {{name}} les voit."
+  },
+  "answers": {
+    "delete": "Supprimer",
+    "deleteName": "Supprimer la réponse {{number}}",
+    "deleteQuestion": "Supprimer cette réponse pour de bon ?",
+    "deleteNow": "Supprimer la réponse",
+    "keep": "La garder",
+    "reportLabel": "la réponse {{number}}"
+  },
+  "closed": {
+    "heading": "Ce chapitre est fermé",
+    "heading_poem": "Ce poème est fermé",
+    "line": "Il ne peut plus s’ouvrir ici.",
+    "readPublished": "Lire la version publiée",
+    "canReport": "Il peut être signalé pendant 14 jours après sa fermeture."
+  },
+  "received": {
+    "heading": "Réponses de {{name}}",
+    "openNumbered": "Ouvrir le chapitre {{number}}",
+    "openNamed": "Ouvrir {{kindInSentence}}",
+    "deleted": "Réponse supprimée.",
+    "deletedUntil": "Réponse supprimée. Elle peut être signalée jusqu’au {{day}}.",
+    "notFound": "Ces réponses ne sont plus ici."
+  },
+  "problems": {
+    "closed": "Ce chapitre est maintenant fermé, donc les réponses ne peuvent pas partir.",
+    "closed_poem": "Ce poème est maintenant fermé, donc les réponses ne peuvent pas partir.",
+    "answered": "Ces réponses sont déjà envoyées.",
+    "too_long": "Une réponse est trop longue. La limite est de 1 000 caractères.",
+    "html": "Les balises HTML ne fonctionnent pas ici. Il faut les retirer et réessayer.",
+    "failed": "Ça n’a pas marché. Il faut réessayer."
+  }
+}
