@@ -54,6 +54,7 @@ import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The website's page for writing to the moderators; the apps have none. */
@@ -91,7 +92,7 @@ private fun Reasons(decision: Decision) {
 /** How the last appeal went, until when one can be sent, and the way to the moderators. */
 @Composable
 private fun Appeal(decision: Decision, model: DecisionModel) {
-    val appeal by model.appeal.collectAsStateWithLifecycle()
+    val appeal by model.appeal.collectTyped()
     Column(
         Modifier.fillMaxWidth().padding(top = GhemotocSpace.large),
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),

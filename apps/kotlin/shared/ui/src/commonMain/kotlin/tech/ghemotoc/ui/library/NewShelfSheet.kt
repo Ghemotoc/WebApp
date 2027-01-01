@@ -17,7 +17,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.MainButton
@@ -29,12 +28,13 @@ import tech.ghemotoc.ui.resources.appLibrary__create
 import tech.ghemotoc.ui.resources.appLibrary__nameLabel
 import tech.ghemotoc.ui.resources.appLibrary__newShelf
 import tech.ghemotoc.ui.resources.appLibrary__newShelfHint
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The sheet; it closes itself once the shelf is made. */
 @Composable
 internal fun NewShelfSheet(model: NewShelfModel, onClose: () -> Unit) {
-    val form by model.state.collectAsStateWithLifecycle()
+    val form by model.state.collectTyped()
     val nameFocus = remember { FocusRequester() }
     LaunchedEffect(form.isDone) { if (form.isDone) onClose() }
     // The field to fix takes the focus back.

@@ -62,6 +62,7 @@ import tech.ghemotoc.ui.resources.support__ticket__team
 import tech.ghemotoc.ui.resources.support__ticket__you
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -114,7 +115,7 @@ internal fun SupportRequestScreen(number: Int, modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "support-request-$number") { SupportRequestModel(backend, number) }
     val state by model.loader.state.collectAsStateWithLifecycle()
-    val answer by model.answer.collectAsStateWithLifecycle()
+    val answer by model.answer.collectTyped()
     RefreshOnReturn(model.loader)
     val title = stringResource(Res.string.support__list__requestNumber, number.toString())
     val takesAnswers = (state as? ScreenState.Ready)?.value?.takesAnswers == true

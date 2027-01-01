@@ -75,6 +75,7 @@ import tech.ghemotoc.ui.resources.writing__newStory__title
 import tech.ghemotoc.ui.resources.writing__newStory__whatAreYouWriting
 import tech.ghemotoc.ui.resources.writing__setIn__label
 import tech.ghemotoc.ui.resources.writing__storyCard__settings
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -160,7 +161,7 @@ private fun privateNote(isPoetry: Boolean): String =
 /** Next, and on the last step the button that makes the story. */
 @Composable
 private fun GoOnButton(model: NewStoryModel, step: NewStoryStep, making: Making, onPress: () -> Unit) {
-    val form by model.form.collectAsStateWithLifecycle()
+    val form by model.form.collectTyped()
     val words = when {
         step != NewStoryStep.entries.last() -> Res.string.writing__newStory__next
         making == Making.Busy -> Res.string.writing__newStory__creating
@@ -173,7 +174,7 @@ private fun GoOnButton(model: NewStoryModel, step: NewStoryStep, making: Making,
 /** The fields of a step. */
 @Composable
 private fun StepFields(model: NewStoryModel, step: NewStoryStep, making: Making) {
-    val form by model.form.collectAsStateWithLifecycle()
+    val form by model.form.collectTyped()
     val facts by model.facts.collectAsStateWithLifecycle()
     val showsMissing by model.showsMissing.collectAsStateWithLifecycle()
     val missing = if (showsMissing) form.missingIn(step) else emptySet()

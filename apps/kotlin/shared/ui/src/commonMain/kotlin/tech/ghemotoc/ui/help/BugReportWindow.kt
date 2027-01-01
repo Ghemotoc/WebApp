@@ -11,7 +11,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,6 +40,7 @@ import tech.ghemotoc.ui.resources.trial__bugReport__missing
 import tech.ghemotoc.ui.resources.trial__bugReport__send
 import tech.ghemotoc.ui.resources.trial__bugReport__title
 import tech.ghemotoc.ui.resources.trial__bugReport__unsent
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
 
 /** The longest text of each field, so that both together stay under what the website takes. */
@@ -113,7 +113,7 @@ class BugReportModel(private val reports: BugReportRepository) : ViewModel() {
 internal fun BugReportWindow(onClose: () -> Unit, onSent: (String) -> Unit) {
     val reports = LocalGhemotocBackend.current.bugReports
     val model = viewModel(key = "bug-report") { BugReportModel(reports) }
-    val state by model.state.collectAsStateWithLifecycle()
+    val state by model.state.collectTyped()
     LaunchedEffect(state.reference) {
         val reference = state.reference ?: return@LaunchedEffect
         model.sentShown()
