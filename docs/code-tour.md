@@ -886,6 +886,7 @@ The schedule itself is `docs/retention.md`; every keep time is a setting (`*_kee
 stories / chapters / profiles / spaces / forum_threads / moderated_items change → link_card_mark_*() triggers → link_cards.stale
 every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → supabase/functions/link-cards/index.ts
   → worker.ts: link_card_worker_claim() (what each card may show, by the P07 rules; withdrawn files deleted at once)
+  → Storage delete of the files in link_card_files_to_delete → link_card_worker_files_deleted()
   → drawings.ts, more-drawings.ts, card-parts.ts + cards.ts (plain trees) → satori + resvg from vendor/drawing.js (index.ts, fonts in fonts/) → PNG
   → Storage upload to link-cards/<random>.png → link_card_worker_save()
 a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
@@ -902,6 +903,9 @@ once, in small groups: mark-link-cards-with-rare-signs → mark_link_cards_with_
   sign the fonts lack, S1-E5-56) → link_cards.stale; the drawing itself: drawable-signs.ts
 once, in small groups: redraw-link-cards-in-cover-colors → redraw_link_cards_in_cover_colors() (stories, chapters
   and threads in the colors of their cover, S1-E18-60) → link_cards.stale; the colors: card-look.ts
+an uploaded cover → link_card_own_cover() (only what a visitor may see) → own-cover.ts → cover-picture.ts; the cover
+  changed, hidden or taken down → link_card_on_picture_change, link_card_on_moderation_change → link_card_worker_claim()
+  hands both files over to be deleted (S1-E18-61)
 a website page → server/website-head.ts → website_link_card() → the help page's or guide's card, else the site card
 a landing page → server/landing-preview.ts → landing_link_card() → the page's card in the address's language
 /sign-up, /join/<code>, /sign-in, /staff/sign-in → functions/sign-up.ts, join/[[path]].ts, sign-in.ts, staff/sign-in.ts

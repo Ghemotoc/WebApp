@@ -16,7 +16,7 @@
  * Who calls it: the two server handlers above, and src/features/website/lib/searchPageReport.ts.
  * What it calls: nothing; plain functions, and one type of the site's languages.
  */
-import type { InterfaceLanguage } from '../schemas/interfaceLanguages';
+import type { InterfaceLanguage } from '../schemas/interfaceLanguages.ts';
 
 /** The longest description written from a website page's own words; longer text is cut at a word. */
 export const WEBSITE_DESCRIPTION_LONGEST = 160;

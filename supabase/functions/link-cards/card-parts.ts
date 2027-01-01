@@ -94,6 +94,24 @@ export interface CoverInput {
 }
 
 /**
+ * The cover that a writer uploaded, as the site shows it (StoryCoverArt.tsx): the picture alone, or with
+ * the title on the paper label when the writer chose that look ("picture").
+ *
+ * @param address - the picture as a data: address
+ * @param label - the title on its paper label, or null
+ * @param coverWidth - the cover's width
+ * @returns the cover
+ */
+function ownCover(address: string, label: CardNode | null, coverWidth: number): CardNode {
+  const size = { width: coverWidth, height: coverWidth * 1.5 };
+  const picture: CardNode = { type: 'img', props: { src: address, ...size, style: { borderRadius: 8 } } };
+  return box(
+    { position: 'relative', ...size, flexShrink: 0, borderRadius: 8, boxShadow: '0 18px 40px rgba(42,14,51,0.24)' },
+    label === null ? [picture] : [picture, label],
+  );
+}
+
+/**
  * A story's cover: its colour (or the plain cover) with the title on the paper label, and the
  * author's name at the foot for a classic (board .cv, .cv b, .cv .by).
  *
@@ -129,6 +147,10 @@ export function coverOf(
     },
     input.title,
   );
+  // A writer's own picture, unless the cover has to be plain (S1-E18-61).
+  if (!isPlain && input.cover.own) {
+    return ownCover(input.cover.own.address, input.cover.style === 'picture' ? label : null, coverWidth);
+  }
   const parts: CardNode[] = [label];
   if (input.classicAuthor !== null) parts.push(coverByline(input.classicAuthor, colour, coverWidth));
   return box(

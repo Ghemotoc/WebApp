@@ -5,6 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { linkPreviewPalette } from '../../../server/link-preview-palette';
+
 import { cardWordsByLanguage } from './card-words';
 import type { StoryCardDetails } from './cards';
 import {
@@ -23,6 +25,8 @@ interface SeenCall {
   url: string;
   method: string;
   body: unknown;
+  /** How long the file may be cached; only an upload says it. */
+  cacheTime?: string | null;
 }
 
 /** The first bytes of every PNG, then a little more. */
@@ -53,6 +57,13 @@ interface FakeAnswers {
   unused?: string[];
   uploadWorks?: boolean;
   claimWorks?: boolean;
+  deletionWorks?: boolean;
+}
+
+/** What Storage answers to an upload, a deletion or the opening of a file; the other database calls get the same. */
+function storageAnswer(method: string | undefined, answers: FakeAnswers): Response {
+  const works = { POST: answers.uploadWorks, DELETE: answers.deletionWorks }[method ?? 'GET'] ?? true;
+  return works ? Response.json([]) : new Response('no', { status: 500 });
 }
 
 /**
@@ -67,7 +78,7 @@ function fakeProject(answers: FakeAnswers, drawing: Uint8Array = pngBytes) {
   let nameNumber = 0;
   const fetchFunction = (async (url: string, init: RequestInit) => {
     const isJson = typeof init.body === 'string';
-    calls.push({ url, method: init.method ?? 'GET', body: isJson ? JSON.parse(String(init.body)) : 'bytes' });
+    calls.push({ url, method: init.method ?? 'GET', body: isJson ? JSON.parse(String(init.body)) : 'bytes', cacheTime: new Headers(init.headers).get('Cache-Control') });
     if (url.endsWith('/rpc/link_card_worker_claim')) {
       if (answers.claimWorks === false) return new Response('no', { status: 500 });
       return Response.json({ due: answers.due, withdrawn: answers.withdrawn ?? [] });
@@ -76,8 +87,7 @@ function fakeProject(answers: FakeAnswers, drawing: Uint8Array = pngBytes) {
       const items = (JSON.parse(String(init.body)) as { items: unknown[] }).items;
       return Response.json({ saved: items.length, unused: answers.unused ?? [] });
     }
-    if (init.method === 'POST') return answers.uploadWorks === false ? new Response('no', { status: 500 }) : Response.json({});
-    return Response.json([]);
+    return storageAnswer(init.method, answers);
   }) as typeof fetch;
   const options: WorkerOptions = {
     supabaseUrl: 'https://project.example',
@@ -171,6 +181,15 @@ describe('handleLinkCards', () => {
     expect((await answer.json()).withdrawn).toBe(1);
     const deletes = calls.filter((call) => call.method === 'DELETE').map((call) => call.body);
     expect(deletes).toEqual([{ prefixes: ['old.png'] }, { prefixes: ['late.png'] }]);
+  });
+
+  it('tells the database which files are gone, and only after a deletion that worked', async () => {
+    for (const deletionWorks of [true, false]) {
+      const { options, calls } = fakeProject({ due: [], withdrawn: ['old.png'], deletionWorks });
+      expect((await handleLinkCards(callWith('worker-key'), options)).status).toBe(200);
+      const told = calls.filter((call) => call.url.endsWith('/rpc/link_card_worker_files_deleted')).map((call) => call.body);
+      expect(told).toEqual(deletionWorks ? [{ names: ['old.png'] }] : []);
+    }
   });
 
   it('keeps a card whose letters the fonts lack without a picture, and draws nothing for it', async () => {
@@ -281,5 +300,85 @@ describe('withDrawableSigns', () => {
     const ready = withDrawableSigns(due);
     expect(ready.details).toEqual(storyDetails('1801.—A diary'));
     expect(ready.version).toBe('v1');
+  });
+});
+
+describe('a writer’s own cover (S1-E18-61)', () => {
+  const picture = { address: 'data:image/png;base64,QQ==', colour: 'turquoise' as const };
+  const dueWithCover = (failures = 0): DueCard => {
+    const details = storyDetails();
+    const cover = { ...details.cover, kind: 'upload', style: 'custom', background: 'pink', picture: 'a b/tall.webp' };
+    return { card_id: 'card-1', version: 'v1', details: { ...details, cover }, failures };
+  };
+
+  /** Runs one card and gives every tree that was drawn, as text, and the addresses that were asked for. */
+  async function drawnTrees(due: DueCard, readCover: WorkerOptions['readCover'], sizes: number[] = []) {
+    const { options, calls } = fakeProject({ due: [due] });
+    const trees: string[] = [];
+    const draw: WorkerOptions['draw'] = async (tree) => {
+      trees.push(JSON.stringify(tree));
+      const file = new Uint8Array(sizes[trees.length - 1] ?? 20);
+      file.set(pngBytes);
+      return file;
+    };
+    await handleLinkCards(
+      new Request('https://example.org', { method: 'POST', headers: { Authorization: 'Bearer worker-key' } }),
+      { ...options, draw, readCover },
+    );
+    return { trees, opened: calls.filter((call) => call.method === 'GET').map((call) => call.url) };
+  }
+
+  it('opens the cover that the database names and draws it, with the card that goes with its color', async () => {
+    const { trees, opened } = await drawnTrees(dueWithCover(), async () => picture);
+    expect(opened).toEqual([expect.stringMatching(/\/storage\/v1\/object\/covers\/a%20b\/tall\.webp$/)]);
+    expect(trees).toHaveLength(1);
+    expect(trees[0]).toContain(picture.address);
+    expect(trees[0]).toContain('"background":"#CA064B"');
+  });
+
+  it('lets apps keep a picture with a writer’s own cover for an hour, and any other for a year', async () => {
+    const plain: DueCard = { card_id: 'card-2', version: 'v2', details: storyDetails() };
+    for (const [due, cacheTime] of [[dueWithCover(), 'public, max-age=3600'], [plain, 'public, max-age=31536000, immutable']] as const) {
+      const { options, calls } = fakeProject({ due: [due] });
+      await handleLinkCards(callWith('worker-key'), { ...options, readCover: async () => picture });
+      expect(calls.find((call) => call.body === 'bytes' && call.method === 'POST')?.cacheTime).toBe(cacheTime);
+    }
+  });
+
+  it('opens nothing when the database names no cover', async () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const { opened } = await drawnTrees(due, async () => picture);
+    expect(opened).toEqual([]);
+  });
+
+  it('draws the automatic cover when the picture can’t be read, or is no picture', async () => {
+    const broken = await drawnTrees(dueWithCover(), () => Promise.reject(new Error('broken')));
+    const unknown = await drawnTrees(dueWithCover(), async () => null);
+    for (const { trees } of [broken, unknown]) {
+      expect(trees).toHaveLength(1);
+      expect(trees[0]).not.toContain(picture.address);
+      expect(trees[0]).toContain(linkPreviewPalette.pink);
+    }
+  });
+
+  it('draws the automatic cover when the card is over 600 KB, or failed twice before', async () => {
+    const heavy = await drawnTrees(dueWithCover(), async () => picture, [MAX_CARD_BYTES + 1, 20]);
+    expect(heavy.trees).toHaveLength(2);
+    expect(heavy.trees[1]).not.toContain(picture.address);
+    const again = await drawnTrees(dueWithCover(2), async () => picture);
+    expect(again.opened).toEqual([]);
+    expect(again.trees).toHaveLength(1);
+    const second = await drawnTrees(dueWithCover(1), async () => picture);
+    expect(second.trees[0]).toContain(picture.address);
+  });
+
+  it('gives a card with a writer’s own cover a call of its own', async () => {
+    const plain: DueCard = { card_id: 'card-2', version: 'v2', details: storyDetails() };
+    for (const due of [[dueWithCover(), plain], [plain, dueWithCover()]]) {
+      const { options, calls } = fakeProject({ due });
+      await handleLinkCards(callWith('worker-key'), { ...options, readCover: async () => picture });
+      const saved = calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'))?.body;
+      expect(JSON.stringify(saved)).toContain(`"card_id":"${due[1]?.card_id ?? ''}","version":"${due[1]?.version ?? ''}","released":true`);
+    }
   });
 });

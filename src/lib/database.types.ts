@@ -7201,10 +7201,27 @@ export type Database = {
           },
         ];
       };
+      link_card_files_to_delete: {
+        Row: {
+          created_at: string;
+          file_name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          file_name: string;
+        };
+        Update: {
+          created_at?: string;
+          file_name?: string;
+        };
+        Relationships: [];
+      };
       link_cards: {
         Row: {
           alt_text: string | null;
           claimed_at: string | null;
+          cover_path: string | null;
           created_at: string;
           draw_failures: number;
           drawn_at: string | null;
@@ -7217,11 +7234,13 @@ export type Database = {
           subject_id: string;
           subject_kind: string;
           updated_at: string;
+          link_card_cover_is_outdated: boolean | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'link_card_cover_is_outdated';
         Insert: {
           alt_text?: string | null;
           claimed_at?: string | null;
+          cover_path?: string | null;
           created_at?: string;
           draw_failures?: number;
           drawn_at?: string | null;
@@ -7238,6 +7257,7 @@ export type Database = {
         Update: {
           alt_text?: string | null;
           claimed_at?: string | null;
+          cover_path?: string | null;
           created_at?: string;
           draw_failures?: number;
           drawn_at?: string | null;
@@ -11651,6 +11671,8 @@ export type Database = {
           edition_is_original: boolean | null;
           edition_is_readable: boolean | null;
           historical_document_json: Json | null;
+          link_card_cover_is_plain: boolean | null;
+          link_card_own_cover: Json | null;
           mature_gate_for: string | null;
           running_comment_pause: string | null;
           story_as_shown: {
@@ -11722,6 +11744,8 @@ export type Database = {
           | 'edition_is_original'
           | 'edition_is_readable'
           | 'historical_document_json'
+          | 'link_card_cover_is_plain'
+          | 'link_card_own_cover'
           | 'mature_gate_for'
           | 'running_comment_pause'
           | 'story_as_shown'
@@ -20759,6 +20783,24 @@ export type Database = {
         };
         Returns: boolean;
       };
+      link_card_cover_is_outdated: {
+        Args: {
+          card: Omit<
+            Database['public']['Tables']['link_cards']['Row'],
+            Database['public']['Tables']['link_cards']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      link_card_cover_is_plain: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       link_card_details: { Args: { kind: string; subject: string }; Returns: Json };
       link_card_drawing_version: { Args: Record<PropertyKey, never>; Returns: string };
       link_card_fingerprint: { Args: { details: Json }; Returns: string };
@@ -20780,17 +20822,30 @@ export type Database = {
         Args: { create_row: boolean; kind: string; subject: string };
         Returns: undefined;
       };
+      link_card_mark_cover_story: { Args: { picture_id: string }; Returns: undefined };
       link_card_mark_space_threads: { Args: { target_space_id: string }; Returns: undefined };
       link_card_mark_story_chapters: { Args: { target_story_id: string }; Returns: undefined };
       link_card_mark_website_due: { Args: Record<PropertyKey, never>; Returns: number };
       link_card_of: { Args: { kind: string; subject: string }; Returns: Json };
       link_card_one_a_language_details: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_own_cover: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
+      link_card_queue_deletion: { Args: { names: string[] }; Returns: undefined };
       link_card_quotes_verse: { Args: { details: Json }; Returns: boolean };
       link_card_site_covers: { Args: { card_language: string }; Returns: Json };
       link_card_space_details: { Args: { target_space_id: string }; Returns: Json };
       link_card_story_details: { Args: { story_id: string }; Returns: Json };
       link_card_thread_details: { Args: { target_thread_id: string }; Returns: Json };
+      link_card_withdraw_covers: { Args: Record<PropertyKey, never>; Returns: undefined };
       link_card_worker_claim: { Args: { batch_size?: number }; Returns: Json };
+      link_card_worker_files_deleted: { Args: { names: string[] }; Returns: number };
       link_card_worker_release: {
         Args: { is_failure: boolean; target_card_id: string };
         Returns: undefined;
@@ -23183,6 +23238,7 @@ export type Database = {
         Returns: undefined;
       };
       redraw_link_cards_in_cover_colors: { Args: { group_size?: number }; Returns: number };
+      redraw_link_cards_with_own_covers: { Args: Record<PropertyKey, never>; Returns: number };
       redraw_link_pictures_once: { Args: { kinds: string[]; not_before: string }; Returns: number };
       refresh_character_names: { Args: Record<PropertyKey, never>; Returns: undefined };
       refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };
