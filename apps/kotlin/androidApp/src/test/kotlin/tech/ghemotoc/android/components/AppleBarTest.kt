@@ -7,6 +7,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,11 +21,13 @@ import org.robolectric.annotation.Config
 import tech.ghemotoc.ui.components.BarLink
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.headTop
 import tech.ghemotoc.ui.navigation.AppleBar
 import tech.ghemotoc.ui.navigation.AppleBarButton
 import tech.ghemotoc.ui.navigation.AppleBarTitle
 import tech.ghemotoc.ui.navigation.LocalAppleBar
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 @RunWith(RobolectricTestRunner::class)
@@ -109,4 +113,16 @@ class AppleBarTest {
         AppleBarButton(place, icon = null, words = name, spokenName = name, isMain = false, isResting = isResting)
 
     private fun titled(text: String) = AppleBarTitle(text, subtitle = null, language = null, isInButtonLetters = false)
+
+    @Test
+    fun `a colored head keeps its cover off Apple's bar and adds no room under its own`() {
+        val rooms = mutableMapOf<String, Dp>()
+        draw {
+            rooms["wanted"] = GhemotocSpace.headFoot
+            rooms["under Apple's bar"] = headTop()
+            CompositionLocalProvider(LocalAppleBar provides null) { rooms["under its own"] = headTop() }
+        }
+        assertEquals(rooms["wanted"], rooms["under Apple's bar"])
+        assertEquals(0.dp, rooms["under its own"])
+    }
 }

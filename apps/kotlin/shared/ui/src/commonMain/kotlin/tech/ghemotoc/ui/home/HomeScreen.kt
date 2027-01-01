@@ -10,6 +10,7 @@
 package tech.ghemotoc.ui.home
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -23,6 +24,7 @@ import tech.ghemotoc.core.rules.appLanguageFor
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.PullToRefresh
+import tech.ghemotoc.ui.continuing.LocalContinueReading
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.inbox.InboxCountViewModel
 import tech.ghemotoc.ui.inbox.KeepInboxCounted
@@ -81,6 +83,10 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         loader.refreshQuietly()
         onPauseOrDispose { }
     }
+    // Home loaded, so the connection is back: the bar and the menu get their story too.
+    val keeper = LocalContinueReading.current
+    val hasLoaded = state is ScreenState.Ready
+    LaunchedEffect(keeper, hasLoaded) { if (hasLoaded) keeper?.catchUp() }
     val actions = HomeActions(
         openStory = { navigator.open(AppRoute.Story(it)) },
         openChapter = { slug, code -> navigator.open(AppRoute.Chapter(slug, code)) },

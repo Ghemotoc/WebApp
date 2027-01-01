@@ -30,7 +30,10 @@
     "waiting": "En attente de réponse",
     "saidNoThanks": "A répondu « Non merci »",
     "notFollowed": "Tu ne suis pas encore cette personne. {{text}}",
-    "notFollowedOnly": "Tu ne suis pas encore cette personne."
+    "notFollowedOnly": "Tu ne suis pas encore cette personne.",
+    "firstReaderRequest": "demande de lecture",
+    "firstReaderChapter": "chapitre partagé",
+    "firstReaderAnswers": "réponses"
   },
   "request": {
     "accept": "Accepter",

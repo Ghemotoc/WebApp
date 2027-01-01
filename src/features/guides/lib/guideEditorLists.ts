@@ -160,3 +160,23 @@ export function titleOfContent(content: unknown): string {
   const { title, name } = content as { title?: unknown; name?: unknown };
   return [title, name].find((value): value is string => typeof value === 'string') ?? '';
 }
+
+/**
+ * The English guide a translation goes live beside: the one waiting for its day, or the live one.
+ *
+ * @param englishVersions - every guide version in English
+ * @param entryKey - the guide's address, or null while it has none
+ * @param today - today in Romania
+ * @returns its content, or undefined when no English guide is published
+ */
+export function englishContentOf(
+  englishVersions: GuideVersion[],
+  entryKey: string | null,
+  today: string,
+): unknown {
+  const own = englishVersions.filter(
+    (version) => version.kind === 'guide' && version.entryKey === entryKey,
+  );
+  const { scheduled, live } = sortEntryVersions(own, today);
+  return (scheduled ?? live)?.content;
+}

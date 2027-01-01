@@ -47,6 +47,9 @@ struct RootTabView: View {
     /// True while the places stand in the menu, false while they stand at the top.
     @State private var isMenuOpen = true
 
+    /// Light or dark; the foot is made again when it changes.
+    @Environment(\.colorScheme) private var colorScheme
+
     /// Very large text leaves no room for the shelves over the foot (design rule 11).
     @Environment(\.dynamicTypeSize) private var textSize
 
@@ -136,6 +139,7 @@ private extension RootTabView {
                 .customizationBehavior(.disabled, for: .sidebar, .tabBar)
                 // Only in the menu. Hiding it from the tab bar with defaultVisibility brings Apple's Edit button.
                 .tabPlacement(.sidebarOnly)
+                .defaultVisibility(visibilityInMenu(of: page.route), for: .sidebar)
             }
         }
         if !shelves.isEmpty {
@@ -147,14 +151,25 @@ private extension RootTabView {
                         // Apple cuts a long name with "…"; VoiceOver reads the whole of it.
                         Text(verbatim: shelf.name)
                     }
-                    // As words, because Apple hides the number 0.
-                    .badge(Text(verbatim: shelf.storyCount.formatted()))
+                    // As words, because Apple hides the number 0. At the top the number would be a red
+                    // badge, which says "something new", so it stands in the menu only.
+                    .badge(isMenuOpen ? Text(verbatim: shelf.storyCount.formatted()) : nil)
+                    .customizationID("ghemotoc.\(shelf.placeRoute)")
+                    .customizationBehavior(.disabled, for: .sidebar, .tabBar)
+                    .tabPlacement(.sidebarOnly)
+                    .defaultVisibility(visibilityInMenu(of: shelf.placeRoute), for: .sidebar)
                 }
             }
             .customizationID("ghemotoc.shelves")
             .customizationBehavior(.disabled, for: .sidebar, .tabBar)
             .tabPlacement(.sidebarOnly)
         }
+    }
+
+    /// Apple keeps the last opened place of the menu in the bar at the top, also after another place
+    /// opens (iOS 27.3). So with the menu closed only the open one stays visible.
+    func visibilityInMenu(of route: String) -> Visibility {
+        isMenuOpen || openPlace == route ? .visible : .hidden
     }
 
     /// One of the four tabs in the iPad's menu.
@@ -228,6 +243,8 @@ private extension RootTabView {
                 onHeight: { footHeight = CGFloat($0.doubleValue) }
             )
         }
+        // Apple doesn't tell the menu's foot that light turned to dark, so it is made again then.
+        .id(colorScheme)
         .frame(height: footHeight)
         // The foot never touches the menu's edge (design rule 9).
         .padding(PadMenuHead.inside)
@@ -271,6 +288,9 @@ private extension RootTabView {
         let stack = stacks.stack(for: profile)
         // Settings is open already: back to its first page.
         placeBeforeSettings = placeBeforeSettings ?? openPlace
+        // Profile may not have been open yet. Without this its first showing brings back the saved list
+        // over Settings, and the first press on Settings does nothing.
+        stack.restoreOnce(from: "")
         stack.routeKeys = [settings]
         selectedRoute = profile
         tellMenu()

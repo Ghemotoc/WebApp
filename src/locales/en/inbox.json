@@ -30,7 +30,10 @@
     "waiting": "Waiting for an answer",
     "saidNoThanks": "Said no thanks",
     "notFollowed": "Not followed yet. {{text}}",
-    "notFollowedOnly": "Not followed yet."
+    "notFollowedOnly": "Not followed yet.",
+    "firstReaderRequest": "first reader request",
+    "firstReaderChapter": "shared chapter",
+    "firstReaderAnswers": "first reader answers"
   },
   "request": {
     "accept": "Accept",

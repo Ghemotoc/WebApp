@@ -18,6 +18,7 @@
  * classics account; all removed afterwards.
  */
 import { type Browser, type Page } from '@playwright/test';
+import { romanianDay } from '../src/lib/birthDate';
 import { expect, test } from './support/test';
 
 import { checkScreen, LANGUAGE_STORAGE_KEY } from './support/accessibility';
@@ -87,7 +88,9 @@ async function openAsAdmin(browser: Browser, address: string, language: 'en' | '
 
 /** A small research list: a new author's work, the same work again, and a row of unknown kind. */
 function researchList(): string {
-  const year = new Date().getFullYear() - 70;
+  // The page counts Romanian days, so the year comes from the same calendar: between 22:00 UTC and
+  // midnight UTC on 31 December Romania is already in the new year (S1-E1-16).
+  const year = romanianDay().year - 70;
   return [
     'title,author,author_died,type,language,pd_romania_2026,source_url,notes',
     `Poezii de import,${importedAuthor},${year},poetry,ro,no,https://ro.wikisource.org/wiki/I,`,

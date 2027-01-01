@@ -1,11 +1,11 @@
 /**
- * Writes the website's icon drawings from Phosphor's original files (S1-E16-63; Robert, 1 Jan 2027:
- * Phosphor on the website and Android).
+ * Writes the website's icon drawings from Phosphor's package (S1-E16-63, S1-E16-67; Robert,
+ * 1 Jan 2027: Phosphor on the website and Android).
  *
  * Who runs it: `npm run icons:draw` after a change to the list, and `npm run icons:check` in the unit
  * tests (phosphor-drawings.test.ts), which fail when somebody changed a drawing by hand.
- * What it reads: src/components/icons/phosphor/icon-sets.json (which Phosphor file each icon comes
- * from, and in which weights) and the unchanged files beside it.
+ * What it reads: src/components/icons/phosphor/icon-sets.json (each icon's name in Phosphor and
+ * its styles) and Phosphor's files in the development package @phosphor-icons/core.
  * What it writes: one TypeScript file for each set, src/components/icons/phosphor/<set>Drawings.ts.
  * Why sets: every page downloads the whole set it uses. The top bar's set has to stay short, because
  * it comes with the first download of every page (npm run bundle:check holds the limit).
@@ -15,8 +15,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 
-import { phosphorFolder } from '../contracts/phosphor-icons';
-import { phosphorFileName, phosphorPath, readIconSets, type IconSet } from './phosphor-sets';
+import { phosphorFolder, phosphorPath } from '../contracts/phosphor-icons';
+import { readIconSets, type IconSet } from './phosphor-sets';
 
 /**
  * Writes the drawings of one set as TypeScript, before formatting.
@@ -29,7 +29,7 @@ import { phosphorFileName, phosphorPath, readIconSets, type IconSet } from './ph
 function drawingsSource(root: string, name: string, set: IconSet): string {
   const entries = Object.entries(set.icons).map(([icon, [phosphorName, ...weights]]) => {
     const paths = weights.map(
-      (weight) => `${weight}: '${phosphorPath(root, phosphorFileName(phosphorName, weight))}'`,
+      (weight) => `${weight}: '${phosphorPath(root, phosphorName, weight)}'`,
     );
     return `// Phosphor: ${phosphorName}\n${icon}: { ${paths.join(', ')} },`;
   });
@@ -52,7 +52,7 @@ function drawingsSource(root: string, name: string, set: IconSet): string {
  *
  * @param root the repository root.
  * @returns a map from path (relative to the root) to contents.
- * @throws Error when one of Phosphor's files is missing.
+ * @throws Error when Phosphor has no such icon, or when a style isn't ours.
  */
 export async function buildDrawingFiles(root: string): Promise<Map<string, string>> {
   const files = new Map<string, string>();

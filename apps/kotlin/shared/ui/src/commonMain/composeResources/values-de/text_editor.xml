@@ -113,6 +113,7 @@
     <!-- %1 = number -->
     <string name="editor__publish__backToOngoing">Die Geschichte wird wieder fortgesetzt; Lesende sehen „Kapitel %1$s“.</string>
     <string name="editor__publish__saveDraft">Entwurf speichern</string>
+    <string name="editor__publish__firstReaders">Erst mit ein paar Leuten teilen</string>
     <!-- %1 = number -->
     <string name="editor__publish__lastHintOngoing">Lesende sehen Kapitel %1$s einer Geschichte, die fortgesetzt wird.</string>
     <!-- %1 = number -->

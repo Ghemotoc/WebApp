@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}}, som du kan læse gratis online på {{productName}}, ét kapitel ad gangen, uden download.",
     "mood": "{{name}}: {{forms}}, som du kan læse gratis online på {{productName}}, ét kapitel ad gangen.",
     "newest": "Nyeste: {{titles}}.",
+    "wordBeforeLast": "og",
     "storiesHeading": "Nyeste",
     "formWords": {
       "fiction": "fortællinger, noveller, kortromaner, romaner og bøger",

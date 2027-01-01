@@ -118,6 +118,7 @@
     "staysCompleted": "Readers see “Chapter {{number}} of {{number}}”; the story stays Completed.",
     "backToOngoing": "The story returns to Ongoing; readers see “Chapter {{number}}”.",
     "saveDraft": "Save draft",
+    "firstReaders": "Share with a few people first",
     "lastHintOngoing": "Readers see chapter {{number}} of an ongoing story.",
     "headingNumbered": "Publish chapter {{number}}",
     "heading_poem": "Publish poem",

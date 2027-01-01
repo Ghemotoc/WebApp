@@ -86,6 +86,9 @@
     "seriesNewBook_one": "added {{story}} to a series you follow.",
     "seriesNewBook_few": "added {{story}} to a series you follow.",
     "seriesNewBook_other": "added {{story}} to a series you follow.",
+    "firstReaderAsked": "asked you to read a chapter of {{story}} before it’s published.",
+    "firstReaderShared": "shared a chapter of {{story}} with you before it’s published.",
+    "firstReaderAnswered": "answered the questions about {{where}}.",
     "spaceJoinRequest_one": "asked to join {{space}}.",
     "spaceJoinRequest_few": "asked to join {{space}}.",
     "spaceJoinRequest_other": "asked to join {{space}}.",
@@ -153,7 +156,9 @@
     "class_point_note": "your note with class points",
     "class_teacher_note": "your note on a student’s work",
     "class_competition": "your class competition",
-    "story_series": "your series name"
+    "story_series": "your series name",
+    "shared_draft": "the chapter you shared with first readers",
+    "first_reader_answer": "your answer to a writer’s question"
   },
   "decisions": {
     "no_action": "a moderator checked a report about {{item}} and took no action.",
@@ -186,6 +191,8 @@
     "openLibrary": "Open the library",
     "openStory": "Open the story",
     "seeRequests": "See the requests",
+    "openRequest": "Open the request",
+    "openAnswers": "Open the answers",
     "openSpace": "Open the space",
     "changeIt": "Change it",
     "openCertificates": "Open certificates",

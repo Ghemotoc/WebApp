@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Si hei.</string>
     <string name="auth__signUp__band__title2">Vær lenge oppe.</string>
     <string name="auth__signUp__band__title3">Les videre.</string>
-    <string name="auth__signUp__band__lead">Gratis. Følg skribenter, lag hyller, kommenter hvilken linje du vil, og publiser når du er klar.</string>
+    <string name="auth__signUp__band__lead">Det er gratis. Følg en skribent, legg igjen en kommentar på en linje du liker, og publiser et kapittel når det er klart.</string>
     <string name="auth__signUp__band__freeTitle">Gratis å lese og skrive</string>
     <string name="auth__signUp__band__free">Ingen betalingsmur, verken for lesere eller skribenter.</string>
     <string name="auth__signUp__band__personTitle">Et menneske leser hver rapport</string>

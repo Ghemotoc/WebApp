@@ -17,7 +17,9 @@
       "class_point_note": "Signaler ce mot",
       "class_teacher_note": "Signaler ce mot",
       "class_competition": "Signaler ce concours",
-      "story_series": "Signaler cette série"
+      "story_series": "Signaler cette série",
+      "shared_draft": "Signaler ce chapitre",
+      "first_reader_answer": "Signaler cette réponse"
     },
     "anonymous": "{{item}}. La personne concernée ne verra pas qui a fait le signalement.",
     "whatIsWrong": "Pourquoi ?",

@@ -3,10 +3,10 @@
  *
  * Who runs it: scripts/contracts/app-theme.ts, which `npm run apps:theme` and
  * `npm run apps:theme:check` (CI, job "checks") call, so the apps never drift from the website.
- * What it reads: the sets marked "forApps" in src/components/icons/phosphor/icon-sets.json, with
- * Phosphor's own files beside it (filled shapes on a 256 grid); appOnlyIcons.tsx, which holds what
- * only the apps draw (an icon marked `// Phosphor: house`, or our own lines on a 24 px grid, 1.8 px
- * wide); and our own "wow" face in ReactionIcon.tsx.
+ * What it reads: the sets marked "forApps" in src/components/icons/phosphor/icon-sets.json and the
+ * list app-only-icons.json beside it, both drawn from Phosphor's package (filled shapes on a 256
+ * grid); appOnlyIcons.tsx, our own lines that only the apps draw (a 24 px grid, 1.8 px wide); and our
+ * own "wow" face in ReactionIcon.tsx.
  * What it gives back: the Kotlin file `GhemotocIcons.kt` (one ImageVector per icon, drawn in the
  * color Compose's Icon tints it with) and the iPhone tab bar's vector image sets
  * (`ghemotoc.<name>.imageset`, template rendering, so iOS colors them like system symbols).
@@ -14,12 +14,12 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { phosphorFileName, phosphorPath, readIconSets } from '../icons/phosphor-sets';
-import { checkedPhosphorPaths, phosphorGrid, phosphorNameOf } from './phosphor-icons';
+import { readAppOnlyIcons, readIconSets } from '../icons/phosphor-sets';
+import { phosphorGrid, phosphorPath, type IconWeight } from './phosphor-icons';
 
 /**
- * The file with the icons that only the apps draw (S1-E16-33), so that the website's pages stay as
- * small as they are. An icon here wins over the website's icon with the same name.
+ * The file with our own drawings that only the apps show (S1-E16-33), so that the website's pages
+ * stay as small as they are. An icon here wins over the website's icon with the same name.
  */
 export const appOnlyIconFile = 'src/components/icons/appOnlyIcons.tsx';
 
@@ -166,32 +166,12 @@ export function drawingShapes(drawing: string): IconShape[] {
 }
 
 /**
- * Turns the shapes of an icon that is marked as Phosphor's into filled shapes on Phosphor's grid.
- *
- * @param root the repository root.
- * @param original the name of Phosphor's file, without `.svg`.
- * @param written the shapes as the website's icon file holds them.
- * @returns the shapes of Phosphor's file.
- * @throws Error when the drawing isn't Phosphor's own.
- */
-function phosphorShapes(root: string, original: string, written: IconShape[]): IconShape[] {
-  const pathData = written.map((shape) => shape.pathData);
-  return checkedPhosphorPaths(root, original, pathData).map((path) => ({
-    pathData: path,
-    filled: true,
-    grid: phosphorGrid,
-  }));
-}
-
-/**
  * Reads every icon of one icon file.
  *
  * @param source the TSX file's text.
- * @param root the repository root, where Phosphor's files are looked up.
  * @returns each icon's name and shapes, in file order.
- * @throws Error when an icon marked as Phosphor's differs from Phosphor's file.
  */
-export function iconsOfFile(source: string, root: string): Map<string, IconShape[]> {
+export function iconsOfFile(source: string): Map<string, IconShape[]> {
   const start = source.indexOf('const drawings = {');
   const end = source.indexOf('} as const;', start);
   const body = source.slice(start, end);
@@ -203,10 +183,7 @@ export function iconsOfFile(source: string, root: string): Map<string, IconShape
     if (index === 0) continue;
     const name = /^(\w+): /.exec(part)?.[1] ?? '';
     const shapes = drawingShapes(part.replace(/^\s*\/\/.*$/gm, ''));
-    // The line above an icon is the last line of the piece before it.
-    const lineAbove = (pieces[index - 1] ?? '').trimEnd().split('\n').at(-1) ?? '';
-    const original = phosphorNameOf(lineAbove);
-    icons.set(name, original ? phosphorShapes(root, original, shapes) : shapes);
+    icons.set(name, shapes);
   }
   return icons;
 }
@@ -225,13 +202,16 @@ export function wowShapesOf(source: string): IconShape[] {
 }
 
 /**
- * Reads one Phosphor file as the single shape of an icon.
+ * Reads one of Phosphor's icons as the single shape of an app icon.
  *
+ * @param root the repository root.
+ * @param icon Phosphor's name for it, such as "house".
+ * @param weight its style.
  * @returns the shape, filled and on Phosphor's grid.
- * @throws Error when the file is missing.
+ * @throws Error when Phosphor has no such icon, or when the style isn't ours.
  */
-function oneShape(root: string, fileName: string): IconShape[] {
-  return [{ pathData: phosphorPath(root, fileName), filled: true, grid: phosphorGrid }];
+function oneShape(root: string, icon: string, weight: IconWeight): IconShape[] {
+  return [{ pathData: phosphorPath(root, icon, weight), filled: true, grid: phosphorGrid }];
 }
 
 /**
@@ -250,13 +230,12 @@ function websiteIcons(root: string): Map<string, IconShape[]> {
   for (const [name, [original, ...weights]] of sets.flatMap((set) => Object.entries(set.icons))) {
     if (icons.has(name)) continue;
     const isOnlyFilled = weights.every((weight) => weight === 'fill');
-    const fileName = phosphorFileName(original, isOnlyFilled ? 'fill' : 'regular');
-    icons.set(name, oneShape(root, fileName));
+    icons.set(name, oneShape(root, original, isOnlyFilled ? 'fill' : 'regular'));
     if (isOnlyFilled) continue;
     for (const weight of weights.filter((each) => each !== 'regular')) {
       icons.set(
         `${name}${weight === 'fill' ? 'Filled' : 'Bold'}`,
-        oneShape(root, phosphorFileName(original, weight)),
+        oneShape(root, original, weight),
       );
     }
   }
@@ -272,12 +251,10 @@ function websiteIcons(root: string): Map<string, IconShape[]> {
 export function readAppIcons(root: string): Map<string, IconShape[]> {
   // Step 1: the website's icons, then the apps' own, which win.
   const icons = websiteIcons(root);
-  for (const [name, shapes] of iconsOfFile(
-    readFileSync(join(root, appOnlyIconFile), 'utf8'),
-    root,
-  )) {
-    icons.set(name, shapes);
-  }
+  for (const [name, [original, weight]] of Object.entries(readAppOnlyIcons(root)))
+    icons.set(name, oneShape(root, original, weight));
+  const ownDrawings = iconsOfFile(readFileSync(join(root, appOnlyIconFile), 'utf8'));
+  for (const [name, shapes] of ownDrawings) icons.set(name, shapes);
   // Step 2: our own surprised face, and the second names.
   icons.set('reactionWow', wowShapesOf(readFileSync(join(root, reactionIconFile), 'utf8')));
   for (const [alias, original] of Object.entries(iconAliases)) {
