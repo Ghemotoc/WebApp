@@ -16476,6 +16476,10 @@ export type Database = {
         Returns: Json;
       };
       answer_writer_spotlight: { Args: { agrees: boolean; spotlight_id: string }; Returns: string };
+      app_leaves_out: {
+        Args: { shown_rating: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       appeal_needs_email: {
         Args: {
           target: Omit<
@@ -19807,6 +19811,7 @@ export type Database = {
       };
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
       is_any_staff_account: { Args: { account_id: string }; Returns: boolean };
+      is_app_request: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
       is_child_safety_case: {
         Args: {
@@ -22137,6 +22142,10 @@ export type Database = {
       rank_of: { Args: { person_id: string }; Returns: string };
       ranking_setting: { Args: { fallback: number; setting_key: string }; Returns: number };
       rating_allows: {
+        Args: { story_rating: Database['public']['Enums']['story_rating'] };
+        Returns: boolean;
+      };
+      rating_allows_by_age: {
         Args: { story_rating: Database['public']['Enums']['story_rating'] };
         Returns: boolean;
       };
@@ -24591,6 +24600,10 @@ export type Database = {
         Returns: boolean;
       };
       story_ideas: { Args: { story_slug: string }; Returns: Json };
+      story_is_closed_in_app: {
+        Args: { chapter_code?: string; story_slug: string };
+        Returns: boolean;
+      };
       story_is_searchable: { Args: { target_story_id: string }; Returns: boolean };
       story_language_choices: {
         Args: Record<PropertyKey, never>;
@@ -24717,6 +24730,10 @@ export type Database = {
         }[];
       };
       story_rank_place: { Args: { story_slug: string }; Returns: Json };
+      story_rating_opens: {
+        Args: { story_rating: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       story_rating_reasons_from: {
         Args: { labels: Json };
         Returns: Database['public']['Enums']['story_rating_reason'][];

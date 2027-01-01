@@ -19482,6 +19482,23 @@ COMMENT ON FUNCTION "public"."answer_writer_spotlight"("spotlight_id" "uuid", "a
 
 
 
+CREATE OR REPLACE FUNCTION "public"."app_leaves_out"("shown_rating" "public"."story_rating", "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select shown_rating = '18_plus'
+    and writer_id is distinct from (select auth.uid())
+    and public.is_app_request();
+$$;
+
+
+ALTER FUNCTION "public"."app_leaves_out"("shown_rating" "public"."story_rating", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."app_leaves_out"("shown_rating" "public"."story_rating", "writer_id" "uuid") IS 'Internal: an 18+ work of somebody else, asked from one of our apps (S1-E5-53).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."appeals" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "reference" "text" NOT NULL,
@@ -25175,7 +25192,7 @@ CREATE OR REPLACE FUNCTION "public"."chapter_shows_picture"("target_chapter_id" 
       -- The text names a picture as "picture:<ID>" (chapter_picture_references()).
       and position('picture:' || target_picture_id::text in chapters.published_body) > 0
       and public.chapter_is_readable(chapters.id)
-      and public.rating_allows(stories.rating)
+      and public.story_rating_opens(stories.rating, stories.user_id)
       and public.visitor_adult_gate(stories, chapters) is null
       and not public.is_blocked_with(stories.user_id));
 $$;
@@ -26943,7 +26960,9 @@ CREATE OR REPLACE FUNCTION "public"."class_competition_card_json"("competition" 
       join public.chapters on chapters.id = results.winning_chapter_id
       join public.stories on stories.id = chapters.story_id
       where results.competition_id = competition.id and results.result = 'winner'
-        and public.chapter_is_readable(chapters.id)),
+        and public.chapter_is_readable(chapters.id)
+        -- S1-E5-53: not in an app that doesn't show the story.
+        and not public.app_leaves_out(stories.rating, stories.user_id)),
     'readers_choice', (
       select coalesce(jsonb_agg(public.display_name(profiles.handle, profiles.pen_name)
                                 order by public.display_name(profiles.handle, profiles.pen_name)), '[]'::jsonb)
@@ -29481,7 +29500,7 @@ begin
     where not exists (
       select 1 from public.genres
       where genres.slug = picked.slug
-        and (genres.minimum_rating = 'all_ages' or public.rating_allows(genres.minimum_rating)))) then
+        and (genres.minimum_rating = 'all_ages' or public.rating_allows_by_age(genres.minimum_rating)))) then
     raise exception 'That genre isn''t on the list.' using errcode = 'check_violation', hint = 'unknown_genre';
   end if;
   return cleaned;
@@ -41572,6 +41591,10 @@ begin
     end if;
     chapter_part := jsonb_build_object('code', chapter.code, 'title', chapter.published_title);
   end if;
+  -- S1-E5-53: the apps show no Adult work, so they get no preview of one.
+  if public.app_leaves_out(public.chapter_rating_shown(story, chapter), story.user_id) then
+    return null;
+  end if;
   -- Step 3: the preview. The same details for every rating (Robert, 11 Nov 2026); only the text
   -- stays closed to visitors on 16+ and 18+ (Q6), which `hides_text` tells the caller.
   return jsonb_build_object(
@@ -43566,6 +43589,22 @@ ALTER FUNCTION "public"."is_any_staff_account"("account_id" "uuid") OWNER TO "po
 
 
 COMMENT ON FUNCTION "public"."is_any_staff_account"("account_id" "uuid") IS 'Internal: true for an account with a staff role, a custom role or an address on the staff domain (S1-E2-25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_app_request"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-client-app', '') = 'yes';
+$$;
+
+
+ALTER FUNCTION "public"."is_app_request"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_app_request"() IS 'Internal: one of our own apps made this call (X-Client-App header; S1-E5-53).';
 
 
 
@@ -53668,6 +53707,8 @@ begin
     from public.library_entries
     join public.stories on stories.id = library_entries.story_id
     where library_entries.user_id = caller_id
+      -- S1-E5-53: an app gets no place for a story its shelves leave out.
+      and not public.app_leaves_out(stories.rating, stories.user_id)
   ) as found
   where found.place is not null;
   return jsonb_build_object('counts', counts, 'continue_reading', continuing, 'places', places);
@@ -58963,7 +59004,7 @@ CREATE OR REPLACE FUNCTION "public"."plan_story_readable"("target_story_id" "uui
     where stories.id = target_story_id
       and stories.deleted_at is null
       and public.story_has_readable_chapter(stories.id)
-      and public.rating_allows(stories.rating)
+      and public.story_rating_opens(stories.rating, stories.user_id)
       and not public.is_moderated_away('story', stories.id)
       and not public.is_blocked_with(stories.user_id));
 $$;
@@ -62402,6 +62443,24 @@ COMMENT ON FUNCTION "public"."ranking_setting"("setting_key" "text", "fallback" 
 
 
 CREATE OR REPLACE FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when story_rating = '18_plus' and public.is_app_request() then false
+    else public.rating_allows_by_age(story_rating)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") IS 'May the caller see a story with this rating; the one rule every reader path uses. 18+ needs a date of birth of 18 or over, and the age check in the age_check_countries (S1-E3-06, S1-E10-16, rule 18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."rating_allows_by_age"("story_rating" "public"."story_rating") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -62445,10 +62504,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") OWNER TO "postgres";
+ALTER FUNCTION "public"."rating_allows_by_age"("story_rating" "public"."story_rating") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") IS 'May the caller see a story with this rating; the one rule every reader path uses. 18+ needs a date of birth of 18 or over, and the age check in the age_check_countries (S1-E3-06, S1-E10-16, rule 18).';
+COMMENT ON FUNCTION "public"."rating_allows_by_age"("story_rating" "public"."story_rating") IS 'May a person of the caller''s age see this rating, on the website or in an app. Readers'' lists ask rating_allows() (S1-E5-53).';
 
 
 
@@ -81277,6 +81336,37 @@ COMMENT ON FUNCTION "public"."story_ideas"("story_slug" "text") IS 'The caller''
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_is_closed_in_app"("story_slug" "text", "chapter_code" "text" DEFAULT NULL::"text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.is_app_request() and exists (
+    select 1 from public.stories
+    left join public.chapters on chapters.story_id = stories.id and chapters.code = chapter_code
+      and chapters.status = 'published' and chapters.deleted_at is null
+      and not public.is_moderated_away('chapter', chapters.id)
+    where stories.slug = story_slug
+      and stories.deleted_at is null and stories.first_published_at is not null
+      and stories.visibility <> 'private' and not stories.class_only
+      and not public.is_moderated_away('story', stories.id)
+      and not public.is_blocked_with(stories.user_id)
+      and not public.story_hidden_here(stories.hidden_in_countries, stories.user_id)
+      and not public.story_hidden_everywhere(stories.hidden_in_countries, stories.user_id)
+      -- An Adult chapter by a writer known to be under 18 stays unnamed here, as on the website.
+      and not (chapters.own_rating is not distinct from '18_plus'
+               and public.writer_is_known_under_18(chapters.user_id))
+      -- The rating of the story, or of the chapter the link names; never the writer's own work.
+      and public.app_leaves_out(public.chapter_rating_shown(stories, chapters), stories.user_id));
+$$;
+
+
+ALTER FUNCTION "public"."story_is_closed_in_app"("story_slug" "text", "chapter_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_is_closed_in_app"("story_slug" "text", "chapter_code" "text") IS 'S1-E5-53: this address is a work that the apps leave out, so the app can say so.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -82451,7 +82541,7 @@ begin
     return null;
   end if;
   if not public.staff_may('stories', 'view') and (
-       not public.rating_allows(story.rating)
+       not public.story_rating_opens(story.rating, story.user_id)
        or public.is_moderated_away('story', story.id)
        or public.is_blocked_with(story.user_id)) then
     return null;
@@ -82534,6 +82624,24 @@ ALTER FUNCTION "public"."story_rating_fits_writer"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."story_rating_fits_writer"() IS 'Trigger: 16+ from 16, 18+ from 18, and no opening an 18+ story, or one with an 18+ chapter out, to more readers under 18 (Robert, 2 Nov and 22 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_rating_opens"("story_rating" "public"."story_rating", "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when writer_id = (select auth.uid()) then public.rating_allows_by_age(story_rating)
+    else public.rating_allows(story_rating)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."story_rating_opens"("story_rating" "public"."story_rating", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_rating_opens"("story_rating" "public"."story_rating", "writer_id" "uuid") IS 'Internal: rating_allows(), and the rule by age for the caller''s own story (S1-E5-53).';
 
 
 
@@ -83442,7 +83550,7 @@ begin
     return;
   end if;
   if story.user_id is distinct from (select auth.uid()) and not (
-      public.story_has_readable_chapter(story.id) and public.rating_allows(story.rating)
+      public.story_has_readable_chapter(story.id) and public.story_rating_opens(story.rating, story.user_id)
       and not public.is_moderated_away('story', story.id) and not public.is_blocked_with(story.user_id)) then
     return;
   end if;
@@ -86938,7 +87046,8 @@ CREATE OR REPLACE FUNCTION "public"."visitor_may_open_rating"("story_rating" "pu
     SET "search_path" TO ''
     AS $$
   select public.rating_allows(story_rating)
-    or (story_rating in ('16_plus', '18_plus') and (select auth.uid()) is null);
+    or ((select auth.uid()) is null
+        and (story_rating = '16_plus' or (story_rating = '18_plus' and not public.is_app_request())));
 $$;
 
 
@@ -88811,6 +88920,8 @@ CREATE OR REPLACE FUNCTION "public"."writer_live_works"("writer_id" "uuid") RETU
       and not stories.class_only
       and stories.edition_of_story_id is null
       and not public.is_moderated_away('story', stories.id)
+      -- S1-E5-53: an app doesn't count a work it doesn't show.
+      and not public.app_leaves_out(stories.rating, stories.user_id)
       and public.story_has_readable_chapter(stories.id)
   )
   select
@@ -103239,7 +103350,7 @@ COMMENT ON POLICY "forums_select_public" ON "public"."forums" IS 'Allows anyone 
 ALTER TABLE "public"."genres" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "genres_select_public" ON "public"."genres" FOR SELECT TO "authenticated", "anon" USING ((("minimum_rating" = 'all_ages'::"public"."story_rating") OR "public"."rating_allows"("minimum_rating")));
+CREATE POLICY "genres_select_public" ON "public"."genres" FOR SELECT TO "authenticated", "anon" USING ((("minimum_rating" = 'all_ages'::"public"."story_rating") OR "public"."rating_allows_by_age"("minimum_rating")));
 
 
 
@@ -107168,6 +107279,10 @@ GRANT ALL ON FUNCTION "public"."answer_writer_spotlight"("spotlight_id" "uuid", 
 
 
 
+REVOKE ALL ON FUNCTION "public"."app_leaves_out"("shown_rating" "public"."story_rating", "writer_id" "uuid") FROM PUBLIC;
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."appeals" TO "service_role";
 
 
@@ -110583,6 +110698,10 @@ REVOKE ALL ON FUNCTION "public"."is_any_staff_account"("account_id" "uuid") FROM
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_app_request"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") TO "authenticated";
 
@@ -113246,6 +113365,12 @@ GRANT ALL ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_ra
 
 
 
+REVOKE ALL ON FUNCTION "public"."rating_allows_by_age"("story_rating" "public"."story_rating") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."rating_allows_by_age"("story_rating" "public"."story_rating") TO "anon";
+GRANT ALL ON FUNCTION "public"."rating_allows_by_age"("story_rating" "public"."story_rating") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."rating_allows_person"("person_id" "uuid", "wanted" "public"."story_rating") FROM PUBLIC;
 
 
@@ -115695,6 +115820,12 @@ GRANT ALL ON FUNCTION "public"."story_ideas"("story_slug" "text") TO "authentica
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_is_closed_in_app"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_is_closed_in_app"("story_slug" "text", "chapter_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_is_closed_in_app"("story_slug" "text", "chapter_code" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") FROM PUBLIC;
 
 
@@ -115863,6 +115994,10 @@ REVOKE ALL ON FUNCTION "public"."story_rank_in_tag"("target_story_id" "uuid", "t
 REVOKE ALL ON FUNCTION "public"."story_rank_place"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."story_rank_place"("story_slug" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."story_rank_place"("story_slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_rating_opens"("story_rating" "public"."story_rating", "writer_id" "uuid") FROM PUBLIC;
 
 
 
