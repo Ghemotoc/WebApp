@@ -70,6 +70,10 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/tools/TryCommentsBlock.tsx`, `TwoListsBlock.tsx` and `lib/talkLines.ts`: the Together
   page, a story's lines with their comments and two lists side by side (S1-E11-95), a class, class
   points and a certificate to change (S1-E11-96), and a space to name and color (S1-E11-98).
+- `components/SideCardHero.tsx`, `components/showcase/WhoCanReadCard.tsx`,
+  `components/tools/IconCardsBlock.tsx`, `components/PhoneFold.tsx`, `hooks/useIsPhoneWidth.ts` and
+  `lib/iconCardLines.ts`: the page on where to post, with a card beside the title and cards with an
+  icon that fold into rows on a phone (S1-E20-22).
 - `lib/blockLanguages.ts`, `lib/editedLanguages.ts` and `components/staff/EditedLanguagePicker.tsx`:
   a block's words in any language, and the language staff see beside English with the count of its
   missing texts (S1-E18-21).

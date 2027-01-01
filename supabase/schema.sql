@@ -28086,6 +28086,7 @@ declare
   shown_ids uuid[];
   works_total integer;
   best_id uuid;
+  page_language_code text := public.page_language();
 begin
   -- Step 1: the author by address, or the address it moved to.
   select * into author from public.classic_authors where classic_authors.slug = lower(btrim(author_slug));
@@ -28114,11 +28115,15 @@ begin
   if works_total < public.classic_author_page_minimum() then
     return null;
   end if;
-  -- Step 3: "Start with": staff's pick when this reader may open it, else the most read work.
+  -- Step 3: "Start with": a work in the page's language first, so the reader can read it (S1-E5-43).
+  -- Among those, or when there is none: staff's pick when this reader may open it, else the most read.
   select shown.id into best_id
   from public.stories as shown
   where shown.id = any (shown_ids)
-  order by (author.best_story_id in (shown.id, shown.edition_of_story_id)) is true desc,
+  order by (shown.language_code = page_language_code
+            -- The site's Norwegian is Bokmål; a book may only say "Norwegian" or Nynorsk.
+            or (page_language_code = 'nb' and shown.language_code in ('no', 'nn'))) is true desc,
+           (author.best_story_id in (shown.id, shown.edition_of_story_id)) is true desc,
            public.story_read_total(shown.id) desc, shown.title
   limit 1;
   -- Step 4: the page.
@@ -28176,7 +28181,7 @@ $$;
 ALTER FUNCTION "public"."classic_author_page"("author_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text") IS 'A classic writer''s page as this reader sees it; null under three works or for a collection, {moved_to} for an old address (AUTHOR-1a, S1-E5-17).';
+COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text") IS 'A classic writer''s page as this reader sees it, starting with a work in the page''s language; null under three works or for a collection, {moved_to} for an old address. Public (AUTHOR-1a, S1-E5-17, S1-E5-43).';
 
 
 
@@ -44534,12 +44539,26 @@ begin
   -- S1-E11-92: a product page's hero ("tool") draws the page's own try box, which is read as text
   -- and has its own words, so there is no picture to describe.
   if showcase_kind not in ('', 'tool') then
-    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall', 'who_can_read') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
     foreach language_code in array array['ro', 'en'] loop
       if btrim(coalesce(block #>> array[language_code, 'showcase_alt'], '')) = '' then
         problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
+      end if;
+    end loop;
+  end if;
+  -- S1-E20-22: the card with a writer's choice has its own words: a title, one to three choices, one
+  -- a line, and what the first one means.
+  if showcase_kind = 'who_can_read' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'showcase_lines', 1, 3,
+      '^[^|]*[^| ][^|]*$');
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_title'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_title:empty');
+      end if;
+      if btrim(coalesce(block #>> array[language_code, 'showcase_text'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_text:empty');
       end if;
     end loop;
   end if;
@@ -44569,7 +44588,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92, S1-E20-22).';
 
 
 
@@ -45056,6 +45075,27 @@ ALTER FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "u
 
 
 COMMENT ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) IS 'Internal: the next house ad for one of our landing pages not yet on the page (S1-E12-04, S1-E12-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case when block ->> 'kind' = 'icon_cards' then
+    public.landing_about_lines_problems(block, block_path, 'icon_lines', 2, 4,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(key|eye|chat|tag|text_lines|members) *'
+      || '(\| *(lilac|sky|yellow|pink|green)? *'
+      || '(\| *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *'
+      || '(; *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *)*)?)?$')
+  else '{}'::text[] end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards (S1-E20-22).';
 
 
 
@@ -46004,7 +46044,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     -- S1-E11-98: a space to name and color.
     ('try_space', 'heading', 60, true), ('try_space', 'owner_name', 40, true),
     ('try_space', 'body', 300, true), ('try_space', 'thread_lines', 600, true),
-    ('try_space', 'space_rules', 400, true);
+    ('try_space', 'space_rules', 400, true),
+    -- S1-E20-22: two to four cards with an icon.
+    ('icon_cards', 'heading', 80, true), ('icon_cards', 'body', 200, false),
+    ('icon_cards', 'icon_lines', 2000, true);
 $$;
 
 
@@ -46032,9 +46075,9 @@ begin
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline|link|search|series|tags|clock|lock|flag) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
-  -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
+  -- Step 1b (S1-E11-100; up to four since S1-E20-22): the links to other pages, all our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
-    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 3,
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 4,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)? *$');
   end if;
   -- Step 1c (S1-E11-93): the Story Atlas's sample story.
@@ -46089,6 +46132,8 @@ begin
   end if;
   -- Step 1i (S1-E11-98): the threads and the rules of a space.
   problems := problems || public.landing_space_problems(block, block_path);
+  -- Step 1j (S1-E20-22): the cards with an icon.
+  problems := problems || public.landing_icon_card_problems(block, block_path);
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
     problems := problems || (block_path || '.tint:unknown');
@@ -50780,37 +50825,58 @@ CREATE OR REPLACE FUNCTION "public"."more_by_writer"("story_slug" "text") RETURN
   -- Step 1: the story the row sits beside, only when the caller may see it, with its real author
   -- (null for a writer's own story).
   with shown_beside as (
-    select visible.story_id, visible.writer_id, stories.classic_author_id
+    select visible.writer_id, stories.classic_author_id,
+      -- One ID for the story and its other languages.
+      coalesce(stories.edition_of_story_id, stories.id) as first_edition_id,
+      public.normalise_tag(stories.title) as title_key,
+      -- Beside a classic, the works in its language; "no" and "nn" are Norwegian like "nb".
+      case when stories.classic_author_id is null then null
+           when stories.language_code in ('nb', 'nn', 'no') then 'nb,nn,no'
+           else stories.language_code end as wanted_languages
     from public.visible_story_by_slug(story_slug) as visible
     join public.stories on stories.id = visible.story_id
   ),
   -- Step 2: the other stories with the same byline (SPEED-1: found through the author's or the
   -- writer's index, so the rest of the library stays unread).
   same_byline as (
-    -- A classic: the same real author, whichever account published it.
+    -- A classic: the same real author, whichever account published it, but not the same book.
     select other_story.id
     from shown_beside
     join public.stories as other_story on other_story.classic_author_id = shown_beside.classic_author_id
-    where other_story.id <> shown_beside.story_id
+    where coalesce(other_story.edition_of_story_id, other_story.id) <> shown_beside.first_edition_id
+      and public.normalise_tag(other_story.title) <> shown_beside.title_key
     union all
     -- A writer's own story: the same writer's own stories, never a classic.
     select other_story.id
     from shown_beside
     join public.stories as other_story on other_story.user_id = shown_beside.writer_id
     where shown_beside.classic_author_id is null and other_story.classic_author_id is null
-      and other_story.id <> shown_beside.story_id
+      and coalesce(other_story.edition_of_story_id, other_story.id) <> shown_beside.first_edition_id
   ),
-  -- Step 2b: those the caller may see, most popular first.
-  others as (
-    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at
-    from public.listed_story_ids('popular', null, null, null, null, null,
+  -- Step 3: those the caller may see. For a classic, copies with the same title are counted from
+  -- the most popular down; a member may give two stories the same title, so theirs all count as 1.
+  visible_others as (
+    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at,
+      case when stories.classic_author_id is null then 1
+           else row_number() over (
+             partition by stories.classic_author_id, public.normalise_tag(stories.title)
+             order by coalesce(scores.score, 0) desc, stories.first_published_at desc nulls last,
+                      stories.id) end as copy_number
+    from public.listed_story_ids('popular', null, null, null,
+           (select shown_beside.wanted_languages from shown_beside), null,
            array(select same_byline.id from same_byline)) as listed
     join public.stories on stories.id = listed.story_id
     left join public.story_scores as scores on scores.story_id = stories.id
-    order by score desc, stories.first_published_at desc nulls last
+  ),
+  -- Step 4: the first copy of each, most popular first.
+  others as (
+    select visible_others.id, visible_others.score, visible_others.first_published_at
+    from visible_others
+    where visible_others.copy_number = 1
+    order by visible_others.score desc, visible_others.first_published_at desc nulls last
     limit public.suggestion_row_size()
   )
-  -- Step 3: the cards, in the same order.
+  -- Step 5: the cards, in the same order.
   select jsonb_build_object('stories', coalesce(
     (select jsonb_agg(public.story_card_json(others.id) order by others.score desc,
                       others.first_published_at desc nulls last) from others), '[]'::jsonb));
@@ -50820,7 +50886,7 @@ $$;
 ALTER FUNCTION "public"."more_by_writer"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."more_by_writer"("story_slug" "text") IS 'More by: the other stories with the same byline the caller may see (a classic''s real author, or the writer), most popular first (S1-E15-06; BUGS, 26 Nov 2026).';
+COMMENT ON FUNCTION "public"."more_by_writer"("story_slug" "text") IS 'More by: the other stories with the same byline the caller may see, most popular first (S1-E15-06). Beside a classic: the author''s works in the book''s language, each title once, never the book itself in another edition or copy (S1-E5-44). Beside a member''s story: the member''s other stories. For visitors and members.';
 
 
 
@@ -85156,19 +85222,20 @@ CREATE OR REPLACE FUNCTION "public"."visible_story_by_slug"("story_slug" "text")
     SET "search_path" TO ''
     AS $$
   -- SPEED-1: the one story with this address, then the list's rules for that story alone.
-  select stories.id, stories.user_id
-  from public.stories
-  join public.listed_story_ids('popular', null, null, null, null, null,
-         array(select addressed.id from public.stories as addressed where addressed.slug = story_slug))
-    as listed on listed.story_id = stories.id
-  where stories.slug = story_slug;
+  -- S1-E5-44: asked in the story's own language. A list shows a story once, in the edition that fits
+  -- the page, so without this an English book had no rows on a German page.
+  select addressed.id, addressed.user_id
+  from public.stories as addressed
+  cross join lateral public.listed_story_ids('popular', null, null, null, addressed.language_code,
+    null, array[addressed.id]) as listed
+  where addressed.slug = story_slug;
 $$;
 
 
 ALTER FUNCTION "public"."visible_story_by_slug"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'Internal: a story the caller may find in a list, by its slug (S1-E15-06).';
+COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'Internal: a story the caller may find in a list, by its slug, in its own language so that the edition on screen counts (S1-E15-06; S1-E5-44).';
 
 
 
@@ -108887,6 +108954,10 @@ REVOKE ALL ON FUNCTION "public"."landing_featured_problems"("block" "jsonb", "bl
 
 
 REVOKE ALL ON FUNCTION "public"."landing_house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 

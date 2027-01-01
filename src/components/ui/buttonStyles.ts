@@ -49,7 +49,8 @@ export const buttonStyles = cva(
         md: 'h-11 px-5 type-label',
         lg: 'h-11 px-6 type-label',
         xl: 'h-11 px-6 type-label',
-        hero: 'h-13 px-8 type-label',
+        // Under 360 px a hero button has less room at its sides, so its words stay on one line (S1-E20-22).
+        hero: 'h-13 px-8 type-label max-[359px]:px-4',
       },
     },
     // A text button sits flush with the text around it: the size's side padding would otherwise

@@ -35,10 +35,7 @@ export function TryCertificateBlock({
       className={`flex flex-col gap-8 rounded-card px-3 pt-8 pb-3 sm:p-10 lg:gap-10 lg:p-16 ${tintClassOf(block.tint)}`}
     >
       <div className="flex flex-col gap-4 px-2 sm:px-0">
-        <h2
-          id={headingId}
-          className="m-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
-        >
+        <h2 id={headingId} className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display">
           {wordsOf(block, language, 'heading')}
         </h2>
         <p className="m-0 type-lead text-ink">{wordsOf(block, language, 'body')}</p>
