@@ -17,7 +17,7 @@
     <string name="appSettings__safety">Sikkerhed</string>
     <string name="appSettings__askBeforeContact">Spørg, før kontaktoplysninger deles</string>
     <string name="appSettings__reportsAndDecisions">Rapporter og afgørelser</string>
-    <string name="appSettings__whoStartsChat">Hvem kan starte en chat</string>
+    <string name="appSettings__whoStartsChat">Hvem kan starte en chat</string>
     <string name="appSettings__letAdults">Lad voksne skrive til dig</string>
     <string name="appSettings__adultsOff">Slået fra, indtil du slår det til her.</string>
     <string name="appSettings__day">Dag</string>

@@ -5,7 +5,7 @@
     "talk": "Tal om det."
   },
   "paused": {
-    "heading": "Login er sat på pause",
+    "heading": "Login er sat på pause",
     "body_one": "For mange forkerte forsøg i træk. Prøv igen om {{count}} minut, eller lav en ny adgangskode nu.",
     "body_few": "For mange forkerte forsøg i træk. Prøv igen om {{count}} minutter, eller lav en ny adgangskode nu.",
     "body_other": "For mange forkerte forsøg i træk. Prøv igen om {{count}} minutter, eller lav en ny adgangskode nu."
@@ -21,7 +21,7 @@
     "signedInAs": "Logget ind som {{email}}."
   },
   "logInAfter": "Har du åbnet linket? Log ind her.",
-  "joinWithEmail": "Bliv medlem med e-mail",
+  "joinWithEmail": "Bliv medlem med e-mail",
   "continueWithEmail": "Fortsæt med e-mail",
   "openEmailApp": "Åbn mailappen",
   "changeEmail": "Skift e-mail",
@@ -30,7 +30,7 @@
   "available": "Ledigt",
   "discord": "Blev du medlem med Discord? Log ind med en kode.",
   "ageCheck": {
-    "stillHeading": "Kontrollen er stadig i gang",
+    "stillHeading": "Kontrollen er stadig i gang",
     "stillBody": "Det kan tage et par minutter, før resultatet er klar.",
     "checkAgain": "Tjek igen",
     "manualReply": "Et menneske svarer inden for 5 arbejdsdage og kan bede om aldersbevis."

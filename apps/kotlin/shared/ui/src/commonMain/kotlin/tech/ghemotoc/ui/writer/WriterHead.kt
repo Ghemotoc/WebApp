@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.pluralStringResource
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.ui.components.FactsText
+import tech.ghemotoc.ui.components.headTop
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
@@ -51,7 +52,7 @@ internal fun WriterHead(content: WriterContent) {
             .fillMaxWidth()
             .background(GhemotocTokens.colors.cardPink)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, bottom = GhemotocSpace.headFoot),
+            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, top = headTop(), bottom = GhemotocSpace.headFoot),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {

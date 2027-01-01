@@ -37,7 +37,9 @@ import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.comments.CommentCounter
+import tech.ghemotoc.ui.components.AppleBarSpot
 import tech.ghemotoc.ui.components.IconButtonBox
+import tech.ghemotoc.ui.components.LocalAppleBarButtons
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -105,6 +107,7 @@ internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: Reade
 @Composable
 internal fun TextSettingsButton(onOpen: () -> Unit) {
     val spokenName = stringResource(Res.string.appReader__textButton)
+    LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon = null, spokenName, onOpen, words = TEXT_SIGN) }
     IconButtonBox(onOpen, Modifier.semantics { contentDescription = spokenName }) {
         Text(
             TEXT_SIGN,

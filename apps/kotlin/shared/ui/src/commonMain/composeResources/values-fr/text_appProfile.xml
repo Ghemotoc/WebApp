@@ -7,7 +7,7 @@
     <string name="appProfile__contactDetailsHintUnder18">Toujours activé avant 18 ans. Cherche des coordonnées avant l’envoi d’un message.</string>
     <!-- %1 = siteDomain -->
     <string name="appProfile__askParentOnWebsite">Un parent ou responsable légal doit aussi dire oui. Demande-le-lui dans les Paramètres, sur %1$s.</string>
-    <string name="appProfile__contactDetailsQuestion">Cela ressemble à des coordonnées. Enregistrer quand même ?</string>
+    <string name="appProfile__contactDetailsQuestion">Cela ressemble à des coordonnées. Enregistrer quand même ?</string>
     <string name="appProfile__saveAnyway">Enregistrer quand même</string>
     <string name="appProfile__notEverythingSaved">Tout n’a pas été enregistré. Vérifie les champs ci-dessous.</string>
     <!-- %1 = day, %2 = month, %3 = year -->

@@ -17,7 +17,7 @@
     <string name="appSettings__safety">Segurança</string>
     <string name="appSettings__askBeforeContact">Perguntar antes de divulgar dados de contato</string>
     <string name="appSettings__reportsAndDecisions">Denúncias e decisões</string>
-    <string name="appSettings__whoStartsChat">Quem pode começar uma conversa</string>
+    <string name="appSettings__whoStartsChat">Quem pode começar uma conversa</string>
     <string name="appSettings__letAdults">Permitir que adultos mandem mensagens para você</string>
     <string name="appSettings__adultsOff">Desativado até você ativar aqui.</string>
     <string name="appSettings__day">Dia</string>

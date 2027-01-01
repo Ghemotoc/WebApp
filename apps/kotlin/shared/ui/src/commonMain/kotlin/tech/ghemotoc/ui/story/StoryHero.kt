@@ -40,6 +40,7 @@ import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.hasHeadBeside
+import tech.ghemotoc.ui.components.headTop
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coverFor
@@ -73,7 +74,7 @@ internal fun StoryHero(story: StoryPageAnswer, onOpenWriter: () -> Unit, beside:
             .fillMaxWidth()
             .background(headColour(story))
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = edge, end = edge, bottom = GhemotocSpace.headFoot),
+            .padding(start = edge, end = edge, top = headTop(), bottom = GhemotocSpace.headFoot),
         contentAlignment = Alignment.TopCenter,
     ) {
         if (isBeside) HeadBeside(story, onOpenWriter, beside) else HeadUnder(story, onOpenWriter)

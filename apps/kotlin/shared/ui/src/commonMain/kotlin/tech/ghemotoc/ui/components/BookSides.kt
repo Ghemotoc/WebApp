@@ -167,14 +167,14 @@ internal fun RowTo(route: AppRoute, row: @Composable () -> Unit) {
     CompositionLocalProvider(LocalIsOpenRow provides isOpen, content = row)
 }
 
-/** The pink of the open row, a little wider than its words. */
+/** The box behind the open row, a little wider than its words. */
 @Composable
 internal fun Modifier.openRowMark(): Modifier {
-    val pink = GhemotocTokens.colors.cardPink
+    val box = GhemotocTokens.colors.surfaceBox
     val wider = GhemotocSpace.medium
     return drawBehind {
         val outside = wider.toPx()
         val corner = CornerRadius(GhemotocRadii.field.toPx())
-        drawRoundRect(pink, Offset(-outside, 0f), Size(size.width + outside * 2, size.height), corner)
+        drawRoundRect(box, Offset(-outside, 0f), Size(size.width + outside * 2, size.height), corner)
     }
 }

@@ -4,7 +4,7 @@
     <string name="appClasses__typeCode">Skriv koden du fått av läraren.</string>
     <string name="appClasses__codeExample">K4TQ-72BX-9MNA</string>
     <!-- %1 = name -->
-    <string name="appClasses__invited">Du är inbjuden till %1$s</string>
+    <string name="appClasses__invited">Du är inbjuden till %1$s</string>
     <string name="appClasses__madeOnWebsite">Klassrum skapas på webbplatsen med Lärarmärket.</string>
     <string name="appClasses__leaveNote">Inläggen finns kvar. För att komma tillbaka behövs en kod från läraren.</string>
     <string name="appClasses__leaveClass">Lämna klassen</string>
@@ -19,9 +19,9 @@
     <string name="appClasses__shared">Delade berättelser</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Bara %1$s läser de här tills skribenten gör dem offentliga.</string>
-    <string name="appClasses__noStories">Inga delade berättelser än</string>
+    <string name="appClasses__noStories">Inga delade berättelser än</string>
     <string name="appClasses__noStoriesNote">Dela en, eller vänta på en uppgift.</string>
-    <string name="appClasses__publicQuestion">Göra den offentlig?</string>
+    <string name="appClasses__publicQuestion">Göra den offentlig?</string>
     <!-- %1 = title -->
     <string name="appClasses__publicNote">Då kan alla läsa %1$s, inom dess åldersgräns.</string>
     <!-- %1 = class, %2 = title -->

@@ -43,6 +43,11 @@ class TabRoutesTest {
     }
 
     @Test
+    fun theBottomBarHidesWhileTheKeyboardIsOpen() {
+        assertFalse(showsBottomBar(MenuPage.Search.rootRoute, isTyping = true))
+    }
+
+    @Test
     fun noScreenYetMeansNoTabAndNoBar() {
         assertNull(pageForScreen(null))
         assertFalse(showsBottomBar(null))
@@ -182,6 +187,13 @@ class PushedScreenTest {
         assertEquals(MenuPage.Search, menuMarkFor(MenuPage.Library, AppRoute.Search))
         assertEquals(MenuPage.Search, menuMarkFor(MenuPage.Search, AppRoute.Story("salt")))
         assertEquals(MenuPage.Library, menuMarkFor(MenuPage.Library, route = null))
+    }
+
+    @Test
+    fun `settings marks no page and a visitor has no page for members`() {
+        assertEquals(null, menuMarkFor(MenuPage.Home, AppRoute.Settings))
+        assertEquals(null, menuMarkFor(MenuPage.Profile, AppRoute.SettingsPart(SettingsPage.Language)))
+        assertEquals(listOf(listOf(MenuPage.Home, MenuPage.Search), listOf(MenuPage.Library, MenuPage.Write)), menuPairsFor(isVisitor = true))
     }
 
     @Test

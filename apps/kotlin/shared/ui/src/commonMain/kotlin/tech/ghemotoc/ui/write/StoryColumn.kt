@@ -110,7 +110,7 @@ private fun StoryLine(story: MyStory, open: AppRoute?, onTap: () -> Unit) {
             .padding(start = GhemotocSpace.small, end = GhemotocSpace.small, bottom = GhemotocSpace.tiny)
             .fillMaxWidth()
             .clip(RoundedCornerShape(GhemotocRadii.field))
-            .background(if (open != null) colors.cardPink else Color.Transparent)
+            .background(if (open != null) colors.surfaceBox else Color.Transparent)
             .selectable(selected = open != null, onClick = onTap)
             .heightIn(min = GhemotocSize.touch)
             .padding(horizontal = GhemotocSpace.medium, vertical = GhemotocSpace.small),

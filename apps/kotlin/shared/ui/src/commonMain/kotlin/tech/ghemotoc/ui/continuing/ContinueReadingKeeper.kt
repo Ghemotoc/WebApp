@@ -15,6 +15,7 @@ import tech.ghemotoc.core.database.MyDiscoverCardsRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
@@ -50,6 +51,14 @@ class ContinueReadingKeeper(
 
     /** The keeper for the app's one backend. */
     constructor(scope: CoroutineScope, backend: GhemotocBackend) : this(scope, backend.session.signInState, backend.calls)
+
+    /**
+     * Asks again when the last try failed, such as an app opened without internet. Home calls it once it
+     * has loaded: it leaves its own Continue card to the menu, so the menu must have one.
+     */
+    fun catchUp() {
+        if (state.value is ScreenState.Problem) refreshQuietly()
+    }
 
     /** A chapter was closed: the bar and the box move on to the new place. */
     fun readingEnded() {

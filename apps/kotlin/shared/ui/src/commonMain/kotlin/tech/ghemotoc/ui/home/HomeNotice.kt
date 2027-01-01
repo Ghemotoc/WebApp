@@ -56,7 +56,6 @@ import tech.ghemotoc.ui.resources.parentConsent__sentAgain
 import tech.ghemotoc.ui.resources.parentConsent__sentHeading
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.terms.TermsCard
-import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -166,7 +165,7 @@ private fun reasonToAsk(consent: ParentConsent): String {
     }
 }
 
-/** Yellow, its words in the middle and one quiet button. @param outcome what the button did, read out at once. */
+/** A box, its words in the middle and one quiet button. @param outcome what the button did, read out at once. */
 @Composable
 private fun NoticeCard(
     lines: List<String>,
@@ -176,7 +175,7 @@ private fun NoticeCard(
     outcome: String? = null,
 ) {
     val colors = GhemotocTokens.colors
-    ContentCard(color = colors.cardYellow, gap = GhemotocSpace.small) {
+    ContentCard {
         lines.forEach { line ->
             Text(line, Modifier.fillMaxWidth(), style = GhemotocText.body.centered(), color = colors.onCard)
         }

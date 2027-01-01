@@ -1,0 +1,255 @@
+{
+  "nav": {
+    "about": "The top bar and the phone tab bar. Every page loads it, so keep it short.",
+    "forApps": true,
+    "icons": {
+      "discover": ["compass", "regular", "fill"],
+      "library": ["books", "regular", "fill"],
+      "write": ["pencil-simple", "regular", "fill"],
+      "forums": ["chats-circle", "regular", "fill"],
+      "search": ["magnifying-glass", "regular", "bold", "fill"],
+      "back": ["arrow-left", "regular", "bold"],
+      "globe": ["globe", "bold"],
+      "sun": ["sun", "bold"],
+      "moon": ["moon", "bold"]
+    }
+  },
+  "basic": {
+    "about": "Check, close and the small down and right arrows. Every page loads it, so keep it short.",
+    "forApps": true,
+    "icons": {
+      "check": ["check", "regular", "bold"],
+      "close": ["x", "regular", "bold"],
+      "chevronDown": ["caret-down", "regular", "bold"],
+      "chevronRight": ["caret-right", "bold"]
+    }
+  },
+  "story": {
+    "about": "The story page and the chapter reader. The reader has a size limit, so keep it short.",
+    "forApps": true,
+    "icons": {
+      "flag": ["flag", "bold"],
+      "bookmark": ["bookmark-simple", "regular", "fill"],
+      "people": ["users", "regular"],
+      "heart": ["heart", "bold", "fill"],
+      "arrowLeft": ["arrow-left", "bold"],
+      "plus": ["plus", "bold"],
+      "shield": ["shield", "bold"]
+    }
+  },
+  "small": {
+    "about": "Small marks with a component of their own, which pages load when they need them.",
+    "forApps": true,
+    "icons": {
+      "arrowDown": ["arrow-down", "bold"],
+      "arrowRight": ["arrow-right", "regular", "bold"],
+      "chevronLeft": ["caret-left", "bold"],
+      "play": ["play", "fill"],
+      "pause": ["pause", "fill"],
+      "info": ["info", "regular", "bold"],
+      "search": ["magnifying-glass", "bold"]
+    }
+  },
+  "action": {
+    "about": "The icons of buttons, rows and cards on the other pages.",
+    "forApps": true,
+    "icons": {
+      "arrowLeft": ["arrow-left", "regular", "bold"],
+      "arrowRight": ["arrow-right", "regular", "bold"],
+      "award": ["medal", "regular", "bold"],
+      "bin": ["trash", "regular", "bold"],
+      "book": ["book", "regular", "bold"],
+      "bookmark": ["bookmark-simple", "regular", "fill"],
+      "books": ["books", "bold"],
+      "bug": ["bug", "regular", "bold"],
+      "chart": ["chart-bar", "regular"],
+      "check": ["check", "regular", "bold"],
+      "clipboard": ["clipboard-text", "regular"],
+      "clock": ["clock", "regular", "bold"],
+      "comment": ["chat-text", "regular", "bold"],
+      "copy": ["copy", "bold"],
+      "document": ["file-text", "regular"],
+      "download": ["download-simple", "regular", "bold"],
+      "eye": ["eye", "regular", "bold"],
+      "eyeOff": ["eye-slash", "bold"],
+      "fiction": ["book-open", "regular"],
+      "filter": ["funnel", "regular"],
+      "flag": ["flag", "regular"],
+      "folder": ["folder", "bold"],
+      "footnote": ["text-superscript", "regular"],
+      "gem": ["diamond", "bold"],
+      "globe": ["globe", "regular", "bold"],
+      "grip": ["dots-six-vertical", "bold"],
+      "history": ["clock-counter-clockwise", "regular"],
+      "info": ["info", "regular", "bold"],
+      "link": ["link", "regular", "bold"],
+      "list": ["list-bullets", "regular", "bold"],
+      "lock": ["lock", "regular", "bold"],
+      "mail": ["envelope", "regular"],
+      "map": ["map-trifold", "regular", "bold"],
+      "messages": ["chat-circle", "bold"],
+      "minus": ["minus", "regular", "bold"],
+      "moon": ["moon", "regular", "bold"],
+      "more": ["dots-three", "bold"],
+      "music": ["music-note", "regular"],
+      "nonfiction": ["file-text", "regular"],
+      "openBook": ["book-open", "regular", "bold"],
+      "palette": ["palette", "bold"],
+      "pen": ["pencil-simple", "regular", "bold"],
+      "people": ["users", "regular", "bold"],
+      "person": ["user", "regular", "bold"],
+      "personPlus": ["user-plus", "bold"],
+      "picture": ["image", "regular", "bold"],
+      "pin": ["map-pin", "bold"],
+      "plays": ["mask-happy", "regular"],
+      "plus": ["plus", "regular", "bold"],
+      "poetry": ["feather", "regular", "bold"],
+      "quote": ["quotes", "regular", "bold"],
+      "refresh": ["arrow-clockwise", "bold"],
+      "sceneBreak": ["asterisk", "regular"],
+      "school": ["graduation-cap", "regular"],
+      "search": ["magnifying-glass", "regular", "bold"],
+      "send": ["paper-plane-tilt", "regular", "bold"],
+      "settings": ["gear-six", "regular", "bold"],
+      "shield": ["shield", "regular", "bold"],
+      "shuffle": ["shuffle", "regular"],
+      "sliders": ["sliders-horizontal", "regular", "bold"],
+      "table": ["table", "bold"],
+      "target": ["target", "regular"],
+      "translate": ["translate", "regular"],
+      "trophy": ["trophy", "regular"],
+      "undo": ["arrow-u-up-left", "regular", "bold"],
+      "video": ["video", "regular"],
+      "write": ["pencil-simple", "regular"]
+    }
+  },
+  "mood": {
+    "about": "The twelve moods, in a tag, in the picker and beside a heading.",
+    "forApps": true,
+    "icons": {
+      "moodFeelGood": ["sun", "regular", "bold"],
+      "moodSad": ["cloud-rain", "regular", "bold"],
+      "moodScary": ["ghost", "regular", "bold"],
+      "moodRaw": ["lightning", "regular", "bold"],
+      "moodTwisty": ["path", "regular", "bold"],
+      "moodDark": ["moon", "regular", "bold"],
+      "moodHopeful": ["plant", "regular", "bold"],
+      "moodCosy": ["coffee", "regular", "bold"],
+      "moodFunny": ["smiley", "regular", "bold"],
+      "moodRomantic": ["heart", "regular", "bold"],
+      "moodTense": ["gauge", "regular", "bold"],
+      "moodNostalgic": ["clock-counter-clockwise", "regular", "bold"]
+    }
+  },
+  "reaction": {
+    "about": "The reactions to a comment. \"Wow\" is our own drawing, because Phosphor has no surprised face.",
+    "forApps": true,
+    "icons": {
+      "reactionHeart": ["heart", "bold"],
+      "reactionFire": ["fire", "bold"],
+      "reactionLaugh": ["smiley", "bold"],
+      "reactionSad": ["smiley-sad", "bold"],
+      "reactionStar": ["star", "bold"]
+    }
+  },
+  "staff": {
+    "about": "The menu of the staff pages. Never for the apps.",
+    "forApps": false,
+    "icons": {
+      "safety": ["shield-check", "regular"],
+      "people": ["users", "regular"],
+      "content": ["book", "regular"],
+      "community": ["chats-circle", "regular"],
+      "website": ["globe", "regular"],
+      "system": ["sliders-horizontal", "regular"],
+      "fold": ["sidebar-simple", "regular"],
+      "unfold": ["sidebar-simple", "regular"],
+      "wrongAccount": ["prohibit", "regular"]
+    }
+  },
+  "guide": {
+    "about": "The areas of the writing guides.",
+    "forApps": false,
+    "icons": {
+      "spark": ["plant", "regular"],
+      "people": ["users", "regular"],
+      "book": ["book-open", "regular"],
+      "list": ["list-bullets", "regular"],
+      "quote": ["feather", "regular"],
+      "send": ["paper-plane-tilt", "regular"],
+      "page": ["file-text", "regular"]
+    }
+  },
+  "about": {
+    "about": "The About us page. \"No AI\" is our older drawing, because Phosphor has no crossed-out robot.",
+    "forApps": false,
+    "icons": {
+      "pen": ["pencil-simple", "regular"],
+      "chat": ["chat-text", "regular"],
+      "book": ["book-open", "regular"],
+      "pin": ["map-pin", "regular"],
+      "news": ["newspaper", "regular"],
+      "hands": ["handshake", "regular"],
+      "building": ["buildings", "regular"],
+      "bookmark": ["bookmark-simple", "regular"],
+      "cap": ["graduation-cap", "regular"],
+      "library": ["books", "regular"],
+      "globe": ["globe", "regular"],
+      "heart": ["heart", "regular"],
+      "languages": ["translate", "regular"],
+      "key": ["key", "regular"],
+      "eye_off": ["eye-slash", "regular"],
+      "person_check": ["user-check", "regular"],
+      "code": ["code", "regular"],
+      "coins": ["coins", "regular"],
+      "mail": ["envelope", "regular"],
+      "chevron": ["caret-down", "regular"],
+      "link": ["link", "regular"],
+      "members": ["users", "regular"],
+      "eye": ["eye", "regular"],
+      "tag": ["tag", "regular"],
+      "text_lines": ["text-align-left", "regular"],
+      "feather": ["feather", "regular"],
+      "pause": ["pause", "fill"],
+      "play": ["play", "fill"]
+    }
+  },
+  "editor": {
+    "about": "The toolbars of the writing page and the list of chapters.",
+    "forApps": false,
+    "icons": {
+      "bold": ["text-b", "bold"],
+      "italic": ["text-italic", "bold"],
+      "heading": ["text-h-two", "bold"],
+      "quote": ["quotes", "bold"],
+      "list": ["list-bullets", "bold"],
+      "link": ["link", "bold"],
+      "poemTitle": ["text-h", "bold"],
+      "indent": ["text-indent", "bold"],
+      "outdent": ["text-outdent", "bold"],
+      "alignLeft": ["text-align-left", "bold"],
+      "alignCentre": ["text-align-center", "bold"],
+      "earlier": ["caret-up", "bold"],
+      "later": ["caret-down", "bold"],
+      "dragLine": ["minus", "bold"]
+    }
+  },
+  "device": {
+    "about": "The phone, tablet and laptop of the public pages.",
+    "forApps": false,
+    "icons": {
+      "phone": ["device-mobile", "regular"],
+      "tablet": ["device-tablet", "regular"],
+      "laptop": ["laptop", "regular"]
+    }
+  },
+  "door": {
+    "about": "The recipe and guide doors on the Read page.",
+    "forApps": false,
+    "icons": {
+      "pot": ["cooking-pot", "regular"],
+      "tool": ["wrench", "regular"],
+      "home": ["house", "regular"]
+    }
+  }
+}

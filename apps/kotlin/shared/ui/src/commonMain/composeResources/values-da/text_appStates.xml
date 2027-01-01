@@ -3,8 +3,8 @@
 <resources>
     <!-- %1 = page -->
     <string name="appStates__loading">Henter %1$s</string>
-    <string name="appStates__headingPage">Kunne ikke hente denne side</string>
-    <string name="appStates__headingPart">Kunne ikke hente denne del</string>
+    <string name="appStates__headingPage">Kunne ikke hente denne side</string>
+    <string name="appStates__headingPart">Kunne ikke hente denne del</string>
     <string name="appStates__pictureNotLoaded">Kunne ikke hente billedet</string>
     <string name="appStates__problems__offline">Ingen forbindelse. Intet af det, du har skrevet, er gået tabt.</string>
     <string name="appStates__problems__signedOut">Du er blevet logget ud. Log ind igen for at se det her.</string>

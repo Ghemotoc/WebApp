@@ -116,7 +116,7 @@ private fun CertificatePage(certificate: CertificateAnswer) {
 
 /** The words of the certificate, as they print. */
 @Composable
-private fun CertificateCard(text: CertificateText) = ContentCard(color = GhemotocTokens.colors.cardLilac, gap = GhemotocSpace.medium) {
+private fun CertificateCard(text: CertificateText) = ContentCard(gap = GhemotocSpace.medium) {
     val colour = GhemotocTokens.colors.onCard
     CardLine(text.kicker, GhemotocText.meta, colour)
     CardLine(text.name, GhemotocText.titleMessage, colour, Modifier.semantics { heading() })

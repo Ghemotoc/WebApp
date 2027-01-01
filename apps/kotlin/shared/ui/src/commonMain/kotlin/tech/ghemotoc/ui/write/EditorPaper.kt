@@ -81,6 +81,7 @@ import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.whileTyping
 
 /**
  * The page.
@@ -194,7 +195,7 @@ internal fun TitleField(title: String, label: String, onType: (String) -> Unit, 
         value = title,
         onValueChange = onType,
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
-        textStyle = style.copy(color = colors.heading),
+        textStyle = style.whileTyping().copy(color = colors.heading),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
         cursorBrush = SolidColor(colors.link),
         decorationBox = { field -> WithPrompt(label.takeIf { title.isEmpty() }, style, field) },

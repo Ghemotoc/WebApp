@@ -7,7 +7,7 @@
     <string name="appProfile__contactDetailsHintUnder18">Altid slået til under 18. Leder efter kontaktoplysninger, før et indlæg bliver sendt.</string>
     <!-- %1 = siteDomain -->
     <string name="appProfile__askParentOnWebsite">En forælder eller værge skal også sige ja. Spørg dem i Indstillinger på %1$s.</string>
-    <string name="appProfile__contactDetailsQuestion">Det ligner kontaktoplysninger. Vil du gemme alligevel?</string>
+    <string name="appProfile__contactDetailsQuestion">Det ligner kontaktoplysninger. Vil du gemme alligevel?</string>
     <string name="appProfile__saveAnyway">Gem alligevel</string>
     <string name="appProfile__notEverythingSaved">Ikke alt blev gemt. Tjek felterne herunder.</string>
     <!-- %1 = day, %2 = month, %3 = year -->

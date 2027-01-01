@@ -1,36 +1,17 @@
 /**
- * ArrowRightIcon: a "go further" arrow, drawn as an inline SVG (story S1-E1-03).
- * Used by: the shelf "View more" card. Plain icons are allowed for arrows, ticks and form fields (DoD design rules);
- * everything else uses the line icons (ActionIcon, NavIcon). Decorative: hidden from screen readers, so the
- * control around it must have its own accessible name.
+ * ArrowRightIcon: the arrow after a link to another page.
+ * Who uses it: the public pages and the cards. What it calls: PhosphorIcon.
+ * Decorative: hidden from screen readers, so the control around it has the name.
  */
-import type { SVGProps } from 'react';
+import { PhosphorIcon, type IconProps } from './PhosphorIcon';
+import { smallDrawings } from './phosphor/smallDrawings';
 
 /**
- * Draws the icon at the size given (default 14 px) in the current text colour.
+ * Draws the icon at the size given (default 14 px) in the current text color.
  *
  * @param props.size - width and height in pixels
  * @returns the SVG element
  */
-export function ArrowRightIcon({
-  size = 14,
-  ...svgProps
-}: SVGProps<SVGSVGElement> & { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      {...svgProps}
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
+export function ArrowRightIcon({ size = 14, ...iconProps }: IconProps) {
+  return <PhosphorIcon drawing={smallDrawings.arrowRight} size={size} {...iconProps} />;
 }

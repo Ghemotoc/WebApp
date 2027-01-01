@@ -7,7 +7,7 @@
     <string name="appProfile__contactDetailsHintUnder18">Always on under 18. Checks for contact details before a post goes out.</string>
     <!-- %1 = siteDomain -->
     <string name="appProfile__askParentOnWebsite">A parent or guardian must also say yes. Ask them in Settings on %1$s.</string>
-    <string name="appProfile__contactDetailsQuestion">Looks like contact details. Save anyway?</string>
+    <string name="appProfile__contactDetailsQuestion">Looks like contact details. Save anyway?</string>
     <string name="appProfile__saveAnyway">Save anyway</string>
     <string name="appProfile__notEverythingSaved">Not everything was saved. Check the fields below.</string>
     <!-- %1 = day, %2 = month, %3 = year -->
