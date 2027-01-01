@@ -145,7 +145,12 @@ export function StaffSearchDialog({ isOpen, onClose, pages }: StaffSearchDialogP
     <dialog
       ref={dialogRef}
       aria-labelledby="staff-search-title"
-      onClose={onClose}
+      onCancel={onClose}
+      onClose={(event) => {
+        // The browser sends "close" a moment after Escape. When Ctrl K has opened the dialog again
+        // by then, that late message is about the time before, so it must not close it.
+        if (!event.currentTarget.open) onClose();
+      }}
       className="m-auto mt-24 w-[min(760px,calc(100vw-32px))] overflow-hidden rounded-dialog border border-(--line-dialog) bg-(--surface-dialog) p-0 text-ink shadow-dialog backdrop:bg-ink/35"
     >
       {/* Board S08 (NEWLOOK-14): no visible title; the field fills the top row, then the results,

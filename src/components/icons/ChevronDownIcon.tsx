@@ -1,36 +1,17 @@
 /**
- * ChevronDownIcon: a drop-down, drawn as an inline SVG (story S1-E1-03).
- * Used by: drop-downs (Select). Plain icons are allowed for arrows, ticks and form fields (DoD design rules);
- * everything else uses the line icons (ActionIcon, NavIcon). Decorative: hidden from screen readers, so the
- * control around it must have its own accessible name.
+ * ChevronDownIcon: the arrow of something that opens downwards.
+ * Who uses it: drop-down lists, folding sections and the top bar's menus. What it calls: PhosphorIcon.
+ * Decorative: hidden from screen readers, so the control around it has the name.
  */
-import type { SVGProps } from 'react';
+import { PhosphorIcon, type IconProps } from './PhosphorIcon';
+import { basicDrawings } from './phosphor/basicDrawings';
 
 /**
- * Draws the icon at the size given (default 14 px) in the current text colour.
+ * Draws the icon at the size given (default 14 px) in the current text color.
  *
  * @param props.size - width and height in pixels
  * @returns the SVG element
  */
-export function ChevronDownIcon({
-  size = 14,
-  ...svgProps
-}: SVGProps<SVGSVGElement> & { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      {...svgProps}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
+export function ChevronDownIcon({ size = 14, ...iconProps }: IconProps) {
+  return <PhosphorIcon drawing={basicDrawings.chevronDown} size={size} {...iconProps} />;
 }

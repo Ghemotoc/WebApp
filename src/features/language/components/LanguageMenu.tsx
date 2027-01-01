@@ -16,7 +16,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
+import { NavIcon } from '@/components/icons/NavIcon';
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MenuButton } from '@/components/ui/MenuButton';
@@ -69,7 +69,7 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
           align="end"
           triggerClassName={buttonClassName({ variant: 'onFooter', size: 'sm' })}
         >
-          <ActionIcon name="globe" size={16} />
+          <NavIcon name="globe" size={16} />
           {t('language.label')}
           <ChevronDownIcon size={14} aria-hidden="true" />
         </MenuButton>
