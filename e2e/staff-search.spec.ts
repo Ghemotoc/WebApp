@@ -98,6 +98,18 @@ test.describe('Find anything (S1-E11-43)', () => {
     await page.context().close();
   });
 
+  test('Ctrl K straight after Escape opens it again, every time', async ({ browser }) => {
+    const page = await openAs(browser, 'owner', '/staff/audit-log');
+    await pressFindKeys(page);
+    await expect(searchDialog(page)).toBeVisible();
+    // The browser tells the page about Escape a moment late; ten fast tries would show it.
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      await Promise.all([page.keyboard.press('Escape'), page.keyboard.press('Control+k')]);
+      await expect(searchDialog(page)).toBeVisible();
+    }
+    await page.context().close();
+  });
+
   test('results come in groups, and an exact code opens with Enter', async ({ browser }) => {
     const page = await openAs(browser, 'owner', '/staff/audit-log');
     await pressFindKeys(page);

@@ -32,8 +32,8 @@ private fun OpenApp.countOf(name: String): Int {
 /** Whether a row that is marked as the open one holds [words]. */
 private fun OpenApp.isMarked(words: String): Boolean =
     nodes.any { node ->
-        val texts = node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text }
-        node.config.getOrNull(SemanticsProperties.Selected) == true && words in texts
+        val texts = node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text.withPlainSpaces() }
+        node.config.getOrNull(SemanticsProperties.Selected) == true && words.withPlainSpaces() in texts
     }
 
 /** The whole walk; each step fails with its own words. */

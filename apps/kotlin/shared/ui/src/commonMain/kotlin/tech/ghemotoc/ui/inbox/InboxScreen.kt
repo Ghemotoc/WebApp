@@ -204,4 +204,4 @@ private fun NotificationsMenu(onMarkRead: () -> Unit) {
 /** What the Inbox needs, and the ways in. */
 @Composable
 internal fun InboxSignedOut() =
-    StartMessage(stringResource(Res.string.inbox__signedOut), isWholePage = true) { JoinOrLogIn() }
+    StartMessage(stringResource(Res.string.inbox__signedOut), tile = GhemotocIcons.Messages) { JoinOrLogIn() }

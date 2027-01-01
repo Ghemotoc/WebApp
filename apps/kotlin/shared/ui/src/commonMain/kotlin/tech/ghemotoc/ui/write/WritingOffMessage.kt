@@ -9,6 +9,7 @@ package tech.ghemotoc.ui.write
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -58,10 +59,10 @@ private class OffWords(
     val route: AppRoute? = null,
 )
 
-/** The message, with the way out when there is one. @param modifier the room around it on a page with a list. @param onSolved writing is on again. */
+/** The message, with the way out when there is one. @param modifier the room around it on a page with a list. @param tile the icon over it on Write itself. @param onSolved writing is on again. */
 @Composable
-internal fun WritingOffMessage(reason: WritingOff, modifier: Modifier = Modifier, onSolved: () -> Unit) {
-    if (reason is WritingOff.TermsToAccept) return TermsMessage(reason.updates, modifier, onAccepted = onSolved)
+internal fun WritingOffMessage(reason: WritingOff, modifier: Modifier = Modifier, tile: ImageVector? = null, onSolved: () -> Unit) {
+    if (reason is WritingOff.TermsToAccept) return TermsMessage(reason.updates, modifier, tile, onAccepted = onSolved)
     val words = wordsFor(reason)
     val navigator = LocalAppNavigator.current
     val button: (@Composable ColumnScope.() -> Unit)? = words.action?.let { action ->
@@ -74,7 +75,7 @@ internal fun WritingOffMessage(reason: WritingOff, modifier: Modifier = Modifier
             }
         }
     }
-    StartMessage(words.title, words.body, modifier, buttons = button)
+    StartMessage(words.title, words.body, modifier, tile = tile, buttons = button)
 }
 
 @Composable

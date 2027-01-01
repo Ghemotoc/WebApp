@@ -78,8 +78,8 @@ internal fun LazyListScope.partRows(
 ) = pageRows(entries, key = { "part-${it.partNumber}" }) { entry ->
     when (entry) {
         is ContentsEntry.Part -> {
-            val place = placeInContents(entry.row, content.currentChapterCode)
-            ChapterRow(entry.row.chapter, content.story, place, onOpen = { onOpen(entry.row.chapter.code) })
+            val place = content.placeOf(entry.row)
+            ChapterRow(entry.row.chapter, content.story, place, onOpen = { onOpen(entry.row.chapter.code) }, content.minutesLeftHere)
         }
         is ContentsEntry.Missing -> MissingRow(entry, content.story)
         is ContentsEntry.Run -> RunRow(entry, content.story, onOpen = { onOpenRun(entry.partNumber) })

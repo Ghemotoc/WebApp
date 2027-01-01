@@ -31,6 +31,9 @@
     <!-- %1 = text -->
     <string name="inbox__row__notFollowed">Nu îl urmărești încă. %1$s</string>
     <string name="inbox__row__notFollowedOnly">Nu îl urmărești încă.</string>
+    <string name="inbox__row__firstReaderRequest">cerere de citit</string>
+    <string name="inbox__row__firstReaderChapter">capitol primit</string>
+    <string name="inbox__row__firstReaderAnswers">răspunsuri</string>
     <string name="inbox__request__accept">Acceptă</string>
     <string name="inbox__request__decline">Refuză</string>
     <string name="inbox__request__block">Blochează</string>

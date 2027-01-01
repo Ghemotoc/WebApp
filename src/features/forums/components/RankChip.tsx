@@ -9,6 +9,7 @@
  * Who uses it: ForumPostCard, the story cards (ListedStoryCard, IDEAS-3a) and
  *   the Inbox's note rows (NotificationRow's RowWords). It calls nothing; the rank comes in as a prop.
  */
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Badge } from '@/components/ui/Badge';
 
 import type { WriterRank } from '../lib/writerRanks';
@@ -21,21 +22,7 @@ export interface RankChipProps {
 
 /** The board's medal: a circle on a ribbon, 14 px, in the text colour. */
 function MedalIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="14"
-      height="14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="12" cy="9" r="6" />
-      <path d="M8.5 14L7 21l5-3 5 3-1.5-7" />
-    </svg>
-  );
+  return <ActionIcon name="award" size={14} />;
 }
 
 /**

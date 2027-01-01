@@ -30,7 +30,10 @@
     "waiting": "Așteaptă un răspuns",
     "saidNoThanks": "A spus nu, mulțumesc",
     "notFollowed": "Nu îl urmărești încă. {{text}}",
-    "notFollowedOnly": "Nu îl urmărești încă."
+    "notFollowedOnly": "Nu îl urmărești încă.",
+    "firstReaderRequest": "cerere de citit",
+    "firstReaderChapter": "capitol primit",
+    "firstReaderAnswers": "răspunsuri"
   },
   "request": {
     "accept": "Acceptă",

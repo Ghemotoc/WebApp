@@ -264,7 +264,7 @@
     <string name="library__tabs__following">Che cosa segui</string>
     <string name="library__tabs__history">Cronologia</string>
     <string name="library__start__heading">Ancora nessuna libreria</string>
-    <string name="library__start__body">Aggiungi storie a una libreria.</string>
+    <string name="library__start__body">Creane una, poi aggiungi le storie.</string>
     <string name="library__start__findStory">Trova una storia</string>
     <string name="library__start__makeBookshelf">Crea una libreria</string>
     <string name="library__start__writersToTry">Autori da provare</string>

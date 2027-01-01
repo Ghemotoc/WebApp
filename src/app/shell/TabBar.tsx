@@ -71,6 +71,17 @@ function searchButtonClasses({ isActive }: { isActive: boolean }): string {
 }
 
 /**
+ * How the icon of the open tab looks: filled and in raspberry, pink at night (DESIGN, 1 Jan 2027).
+ * The filled shape shows the open tab without the color too.
+ *
+ * @param isActive - true when the tab's page is on screen
+ * @returns the icon's props
+ */
+function openLook(isActive: boolean) {
+  return { isFilled: isActive, className: isActive ? 'text-link' : undefined };
+}
+
+/**
  * The 2 px thread line under the current tab's label (or the Search icon on /search). It is a
  * picture of the state only: aria-current already tells a screen reader which page is on screen.
  *
@@ -107,7 +118,7 @@ export function TabBar() {
             <NavLink to={tab.href} className={tabClasses}>
               {({ isActive }) => (
                 <>
-                  <NavIcon name={tab.icon} size={22} />
+                  <NavIcon name={tab.icon} size={22} {...openLook(isActive)} />
                   <span>{t(tab.labelKey)}</span>
                   <CurrentLine isActive={isActive} />
                 </>
@@ -120,7 +131,7 @@ export function TabBar() {
         <NavLink to="/search" aria-label={t('shell.search')} className={searchButtonClasses}>
           {({ isActive }) => (
             <>
-              <NavIcon name="search" size={24} />
+              <NavIcon name="search" size={24} {...openLook(isActive)} />
               <CurrentLine isActive={isActive} />
             </>
           )}

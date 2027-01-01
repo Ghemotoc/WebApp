@@ -4,7 +4,7 @@
     <string name="appHome__visitorTitle">Se dig omkring</string>
     <string name="appHome__newChapters">Nya kapitel</string>
     <string name="appHome__hideTips">Dölj</string>
-    <string name="appHome__genresInSearch">Genrer: i Sök</string>
+    <string name="appHome__genresInSearch">Hitta genrer i Sök</string>
     <string name="appHome__commentsTip">Slå på eller av kommentarer i berättelsens inställningar.</string>
     <string name="appHome__statsTip">Se läsningar för varje kapitel i statistiken.</string>
     <string name="appHome__openMenu">Öppna menyn</string>

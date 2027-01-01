@@ -3,7 +3,7 @@
  * handover "The last chapter", points 10 to 13), and the Publish dialog of board D06 (user story
  * 5.6): the chapter line, "Tell followers" with its number, Save draft and Later.
  */
-import { fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -32,6 +32,7 @@ interface PanelOptions {
   onSaveDraft?: () => void;
   startsLater?: boolean;
   unit?: 'chapter' | 'poem';
+  onShareFirst?: () => void;
 }
 
 /** The panel for a chapter in a status, with the action spied on. */
@@ -60,6 +61,7 @@ function renderPanel(
         startsLater={options.startsLater}
         readerPath="/s/the-lighthouse/ab12cd34"
         unit={options.unit ?? 'chapter'}
+        onShareFirst={options.onShareFirst}
       />
     </MemoryRouter>,
     'en',
@@ -213,5 +215,17 @@ describe('PublishPanel: once the chapter is out (S1-E3-19)', () => {
   it('publishes a numbered poem by its number', () => {
     renderPanel('draft', lastStateWith(), { unit: 'poem' });
     expect(screen.getByRole('button', { name: 'Publish poem 15' })).toBeInTheDocument();
+  });
+});
+
+describe('PublishPanel: first readers (S1-E3-24)', () => {
+  it('offers to share a draft with a few people first, only while first readers are open', () => {
+    const onShareFirst = vi.fn();
+    renderPanel('draft', null, { onShareFirst });
+    fireEvent.click(screen.getByRole('button', { name: 'Share with a few people first' }));
+    expect(onShareFirst).toHaveBeenCalledOnce();
+    cleanup();
+    renderPanel('draft', null);
+    expect(screen.queryByRole('button', { name: 'Share with a few people first' })).toBeNull();
   });
 });

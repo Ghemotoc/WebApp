@@ -118,6 +118,7 @@
     "staysCompleted": "Cititorii văd „Capitolul {{number}} din {{number}}”; povestea rămâne Încheiată.",
     "backToOngoing": "Povestea redevine În curs; cititorii văd „Capitolul {{number}}”.",
     "saveDraft": "Salvează ciorna",
+    "firstReaders": "Trimite mai întâi câtorva oameni",
     "lastHintOngoing": "Cititorii văd capitolul {{number}} dintr-o poveste în curs.",
     "headingNumbered": "Publică capitolul {{number}}",
     "heading_poem": "Publică poezia",

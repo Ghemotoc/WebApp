@@ -17,5 +17,9 @@ E16-InboxDeleteChat and E17-InboxDecision). The old `/messages`, `/messages/:han
   (New chat's first message).
 - `lib/`: `inboxItems` (merging, filters, counts and addresses) and `shortAgo` (the short times).
 
+First readers (S1-E3-24) add a row for a chapter shared before it is published, the request under
+Requests and a reader's answers in the panel (`InboxFirstReader…`); their words and rules live in
+`src/features/first-readers/`.
+
 Nothing here stores anything new: it reads and acts through the messages, notifications and
 comments APIs.

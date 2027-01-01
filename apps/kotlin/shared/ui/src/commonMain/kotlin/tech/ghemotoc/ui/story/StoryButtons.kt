@@ -41,7 +41,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 @Composable
 internal fun StoryButtons(content: StoryPageContent, actions: StoryActions, isBesideCover: Boolean = false) {
     val step = readingStep(content.story, content.library)
-    ButtonGroup(isBesideCover = isBesideCover, pairsFirst = true) {
+    ButtonGroup(isBesideCover = isBesideCover, pairsFirst = true, fillsColumn = true) {
         if (step != null) {
             // A cookbook starts at its first recipe, not at an introduction before it.
             val firstRecipe = if (step is ReadingStep.Start) content.story.firstRecipe else null

@@ -13,6 +13,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appProfile__longDate
 import tech.ghemotoc.ui.resources.appWrite__dayAndMonth
 import tech.ghemotoc.ui.signin.monthNames
+import tech.ghemotoc.ui.stories.keptTogether
 import kotlin.time.Instant
 
 /** The day [moment] falls on for the reader, in the order their language writes it. */
@@ -23,10 +24,27 @@ fun longDate(moment: Instant): String = longDate(dayOf(moment))
 @Composable
 fun longDate(day: CalendarDay): String {
     val month = stringResource(monthNames[day.month - 1])
-    return stringResource(Res.string.appProfile__longDate, day.day.toString(), month, day.year.toString())
+    return stringResource(Res.string.appProfile__longDate, day.day.toString(), month, day.year.toString()).keepingTogether(day, month)
 }
 
 /** The day without its year, "14 November". */
 @Composable
-fun dayAndMonth(day: CalendarDay): String =
-    stringResource(Res.string.appWrite__dayAndMonth, day.day.toString(), stringResource(monthNames[day.month - 1]))
+fun dayAndMonth(day: CalendarDay): String {
+    val month = stringResource(monthNames[day.month - 1])
+    return stringResource(Res.string.appWrite__dayAndMonth, day.day.toString(), month).keepingTogether(day, month)
+}
+
+/**
+ * The same date, whose day and month never stand on two lines (S1-E16-50). A weekday before them or a
+ * year after them may still go to another line.
+ *
+ * @param month the month's name, as it stands in this text.
+ */
+fun String.keepingTogether(day: CalendarDay, month: String): String {
+    val start = indexOf(day.day.toString())
+    val monthStart = indexOf(month)
+    // Every language writes the day first; another order would stay as it is.
+    if (start < 0 || monthStart < start) return this
+    val end = monthStart + month.length
+    return replaceRange(start, end, substring(start, end).keptTogether())
+}

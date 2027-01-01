@@ -77,7 +77,7 @@ internal fun ExampleCard(example: GuideExample) {
 internal fun ExerciseCard(guide: Guide) {
     val exercise = guide.content.tryIt
     val rules = exercise.rules.texts()
-    ContentCard(color = GhemotocTokens.colors.cardSky) {
+    ContentCard {
         val tryIt = stringResource(Res.string.appGuides__tryIt)
         // An exercise from before the challenges has no rules and keeps the generic name.
         val title = if (rules.isEmpty()) tryIt else filled(exercise.title).ifBlank { tryIt }

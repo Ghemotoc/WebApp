@@ -19,7 +19,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { NavIcon } from '@/components/icons/NavIcon';
+import { StoryIcon } from '@/components/icons/StoryIcon';
 import { Button } from '@/components/ui/Button';
 
 import type { ReportableType } from '../api/reports';
@@ -48,6 +48,8 @@ export interface ReportButtonProps {
    * named "Report this story" (WCAG 2.5.3: the name starts with the visible words).
    */
   screenReaderEnd?: string;
+  /** Called when the dialog closes, sent or not; a report can change what the screen may show. */
+  onClosed?: () => void;
 }
 
 /** The looks of the button (bundle G8c; flaggedText from board B01, bundle 2). */
@@ -99,6 +101,7 @@ export function ReportButton({
   look = 'text',
   visibleLabel,
   screenReaderEnd,
+  onClosed,
 }: ReportButtonProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -138,7 +141,7 @@ export function ReportButton({
         onClick={open}
       >
         {/* The flag is decorative: the accessible name says what is reported. */}
-        {lookShowsFlag.has(look) && <NavIcon name="flag" size={look === 'icon' ? 16 : 14} />}
+        {lookShowsFlag.has(look) && <StoryIcon name="flag" size={look === 'icon' ? 16 : 14} />}
         {look !== 'icon' && (visibleLabel ?? t('actions.report'))}
         {screenReaderEnd !== undefined && <span className="sr-only"> {screenReaderEnd}</span>}
       </Button>
@@ -146,7 +149,10 @@ export function ReportButton({
         <Suspense fallback={null}>
           <LoadedReportDialog
             isOpen={isOpen}
-            onClose={() => setIsOpen(false)}
+            onClose={() => {
+              setIsOpen(false);
+              onClosed?.();
+            }}
             itemType={itemType}
             itemReference={itemReference}
             itemLabel={itemLabel}

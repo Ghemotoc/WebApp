@@ -4,7 +4,7 @@
     <string name="appHome__visitorTitle">Look around</string>
     <string name="appHome__newChapters">New chapters</string>
     <string name="appHome__hideTips">Hide</string>
-    <string name="appHome__genresInSearch">Genres: in Search</string>
+    <string name="appHome__genresInSearch">Find genres in Search</string>
     <string name="appHome__commentsTip">Turn comments on or off in story settings.</string>
     <string name="appHome__statsTip">See reads for each chapter in Story stats.</string>
     <string name="appHome__openMenu">Open menu</string>

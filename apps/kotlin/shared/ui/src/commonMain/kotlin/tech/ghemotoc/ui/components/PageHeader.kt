@@ -33,7 +33,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A strip in the bar's colour behind the status bar, as tall as the frame has left free. @param background the bar's colour. */
 @Composable
-fun StatusBarStrip(background: Color = plainBarColour()) {
+fun StatusBarStrip(background: Color = GhemotocTokens.colors.paper) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -43,7 +43,7 @@ fun StatusBarStrip(background: Color = plainBarColour()) {
 }
 
 /**
- * The page's title on the lilac band (white beside a side menu); screen readers can jump to it.
+ * The page's title in the quiet bar; screen readers can jump to it.
  *
  * @param title the page's name.
  * @param action a button beside the title, such as Library's New shelf.
@@ -55,9 +55,13 @@ fun PageTitle(
     action: (@Composable () -> Unit)? = null,
     buttons: (@Composable RowScope.() -> Unit)? = null,
 ) {
+    // Apple's tabs at the top of an iPad already say which page this is. Without a button either, an
+    // empty bar would only push the page down (S1-E16-56).
+    val saysName = LocalSideMenu.current != SideMenu.TabsOnTop
+    if (!saysName && action == null && buttons == null) return
     val band = Modifier
         .fillMaxWidth()
-        .background(plainBarColour())
+        .plainBar()
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
     CenteredBar(
         band,
@@ -66,8 +70,7 @@ fun PageTitle(
             action?.invoke()
         },
     ) {
-        // Apple's tabs at the top of an iPad already say which page this is.
-        if (LocalSideMenu.current != SideMenu.TabsOnTop) BarName(title)
+        if (saysName) BarName(title)
     }
 }
 

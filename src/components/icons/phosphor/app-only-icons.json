@@ -1,0 +1,20 @@
+{
+  "bell": ["bell", "regular"],
+  "block": ["prohibit", "regular"],
+  "home": ["house", "regular"],
+  "missing": ["circle-dashed", "regular"],
+  "share": ["share-network", "regular"],
+  "sideMenu": ["sidebar-simple", "regular"],
+  "spark": ["lightbulb", "regular"],
+  "star": ["star", "regular"],
+  "grip": ["dots-six-vertical", "bold"],
+  "more": ["dots-three", "bold"],
+  "sideList": ["list-bullets", "regular"],
+  "homeFilled": ["house", "fill"],
+  "personFilled": ["user", "fill"],
+  "messagesFilled": ["chat-circle", "fill"],
+  "peopleFilled": ["users", "fill"],
+  "logOut": ["sign-out", "regular"],
+  "logOutBold": ["sign-out", "bold"],
+  "logIn": ["sign-in", "regular"]
+}
