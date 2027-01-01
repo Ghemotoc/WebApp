@@ -238,8 +238,13 @@ def check_patch(work):
     the work, and per chapter a position, two md5s and changes of at most 30 characters each, not
     overlapping (coordinator, 1 Jan 2027). Raises ValueError naming the work."""
     label = work.get("id") or work.get("title")
-    if set(work) - {"id", "title", "author", "language", "source_url", "translator_name", "patch", "chapters"} or work.get("chapters"):
+    if set(work) - {"id", "title", "author", "language", "source_url", "translator_name", "patch", "chapters", "no_revision"} or work.get("chapters"):
         raise ValueError(f"{label}: a patch row carries only the fields that find the work, the patch and no chapters")
+    # "no_revision" (Quinn, 1 Jan 2027): only true, and only for changes that move a numbered line's
+    # backslash behind its digits ("\\11" to "11\\"); the loader also checks the "." or ")" after it.
+    no_revision = work.get("no_revision", False)
+    if no_revision is not True and "no_revision" in work:
+        raise ValueError(f"{label}: no_revision is only ever true")
     entries = work["patch"]
     if not isinstance(entries, list) or not entries:
         raise ValueError(f"{label}: a patch needs at least one chapter")
@@ -256,6 +261,8 @@ def check_patch(work):
             if (not isinstance(change, list) or len(change) != 3 or not isinstance(change[0], int) or change[0] < 0
                     or not all(isinstance(x, str) and len(x) <= 30 for x in change[1:]) or change[1] == change[2]):
                 raise ValueError(f"{label}: a change is [position, old, new] with at most 30 characters each")
+            if no_revision and not (re.fullmatch(r"\\[0-9]+", change[1]) and change[2] == change[1][1:] + "\\"):
+                raise ValueError(f"{label}: a patch without revision only moves a numbered line's backslash")
             if change[0] < end:
                 raise ValueError(f"{label}: two changes overlap in chapter {entry['position']}")
             end = change[0] + len(change[1])

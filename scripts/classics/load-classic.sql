@@ -299,6 +299,7 @@ declare
   patched_body text;
   patch_todo jsonb;
   patch_language text;
+  patch_no_revision boolean;
 begin
   -- Step 1: the owner account stands in as the staff member who adds the work.
   select staff_roles.user_id into owner_id from public.staff_roles
@@ -335,7 +336,12 @@ begin
   -- changes, and the draft when it is the same text; codes, order, titles, rating, countries and dates
   -- stay. The text before is the stored text (Romanian ş ţ already as ș ț). The word counts are set and a revision written as a normal repair does (repair_classic_chapter);
   -- the search text follows through the chapters' own trigger. One audit row per book.
+  -- "no_revision": true (Quinn, 1 Jan 2027) keeps no revision, and is allowed only for a change that moves
+  -- the backslash of a numbered line behind its digits: old is "\" and digits, new the same digits and
+  -- "\", and the character after it in the text is "." or ")". Any other change refuses the whole book.
+  -- The audit row says that no revision was kept.
   if work ? 'patch' then
+    patch_no_revision := coalesce((work ->> 'no_revision')::boolean, false);
     saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
     if saved_story_id is null then
       raise exception 'patch refused: % is not loaded', clean_title;
@@ -361,6 +367,11 @@ begin
         if substr(patched_body, (patch_change ->> 0)::integer + 1, char_length(patch_change ->> 1)) is distinct from patch_change ->> 1 then
           raise exception 'patch refused: chapter % of % does not hold the old characters at %', patch_entry ->> 'position', clean_title, patch_change ->> 0;
         end if;
+        if patch_no_revision and ((patch_change ->> 1) !~ '^\\[0-9]+$'
+            or (patch_change ->> 2) is distinct from substr(patch_change ->> 1, 2) || '\'
+            or substr(patched_body, (patch_change ->> 0)::integer + 1 + char_length(patch_change ->> 1), 1) not in ('.', ')')) then
+          raise exception 'patch refused: a change in chapter % of % is not a numbered line for a patch without revision', patch_entry ->> 'position', clean_title;
+        end if;
         patched_body := overlay(patched_body placing (patch_change ->> 2) from (patch_change ->> 0)::integer + 1
                                 for char_length(patch_change ->> 1));
       end loop;
@@ -382,12 +393,16 @@ begin
       update public.chapters set published_body = patch_entry ->> 'body',
         published_word_count = public.count_words(patch_entry ->> 'body')
       where chapters.id = saved_chapter.id;
-      insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-      values (saved_chapter.id, saved_chapter.user_id, owner_id, 'edited', saved_chapter.published_title, patch_entry ->> 'body');
+      if not patch_no_revision then
+        insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
+        values (saved_chapter.id, saved_chapter.user_id, owner_id, 'edited', saved_chapter.published_title, patch_entry ->> 'body');
+      end if;
     end loop;
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.text_set', 'stories', saved_story_id::text, classics_id,
-      'Characters repaired from the pack', jsonb_build_object('chapters_patched', jsonb_array_length(patch_todo)));
+      case when patch_no_revision then 'Numbered lines repaired from the pack, no revision kept'
+        else 'Characters repaired from the pack' end,
+      jsonb_build_object('chapters_patched', jsonb_array_length(patch_todo), 'revision_kept', not patch_no_revision));
     return clean_title || ': patched (' || jsonb_array_length(patch_todo) || ' chapters)';
   end if;
   -- Step 1b2: a work marked "republish" undoes exactly one withdraw (Step 1b above; coordinator,

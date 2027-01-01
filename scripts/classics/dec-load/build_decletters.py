@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, HERE)
 from patch_rows import as_stored, md5  # noqa: E402
 
-PACK = {"ro": "declettersro", "cyr": "decletterscyr", "fa": "declettersfa", "marks": "declettersmarks", "nfc": "declettersnfc", "hu": "declettershu"}
+PACK = {"ro": "declettersro", "cyr": "decletterscyr", "fa": "declettersfa", "marks": "declettersmarks", "nfc": "declettersnfc", "hu": "declettershu", "num": "declettersnum"}
 WORD = re.compile(r"[^\W\d_]+(?:[\u0300-\u036f\u0483-\u0487][^\W\d_]*)*", re.U)
 
 # Latin letters that look exactly like a Cyrillic one, and the reverse.
@@ -61,6 +61,7 @@ def fix_fa(par):
     return out.replace("ي", "ی").replace("ك", "ک").replace("ى", "ی"), None
 
 
+NUM_LINE = re.compile(r"(?m)^(?:[ \t]*>[ \t]?)*(?:#{1,6}[ \t]+)?[ \t]*(\\)([0-9]+)(?=[.)])")
 ARABIC_WORD = re.compile("[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefe]+")
 ARABIC_SIGNS = re.compile("[\u064b-\u064d\u0652أإة]")   # tanwin, sukun, hamza on alif, ta marbuta
 ARABIC_MIX = {"fa-one-word-yek-kalameh", "fa-dec-ce754e657f", "fa-dec-bahaism"}  # letters stay, print shapes only
@@ -128,6 +129,16 @@ def run(group, lang, text):
                 w = text[m.start():m.end()]
                 if "µ" in w and all(alphabet(c) in ("G", None) for c in w.replace("µ", "")):
                     changes.append((m.start(), w, w.replace("µ", "μ")))
+    elif group == "num":
+        # "\\1." at a line start (also after quote marks ">" and a heading mark) shows its backslash: a
+        # backslash before a digit is no Markdown escape. "1\\." keeps the number and makes no list; the same
+        # for "\\1)" and for a year that starts a line ("\\1848. Then").
+        for m in NUM_LINE.finditer(text):
+            changes.append((m.start(1), m.group(1) + m.group(2), m.group(2) + "\\"))
+        for m in re.finditer(r"\\(?=\d)", text):
+            if not NUM_LINE.match(text, text.rfind("\n", 0, m.start()) + 1) or not any(
+                    x.start(1) == m.start() for x in NUM_LINE.finditer(text, text.rfind("\n", 0, m.start()) + 1, m.start() + 30)):
+                doubt.append((text[max(0, m.start() - 20):m.start() + 20].replace("\n", " "), "a backslash before a digit elsewhere"))
     elif group == "hu":
         # The Drawn Bow was typed with the Western letters õ û for ő ű (no foreign name among its 166 words);
         # Az arany ember has one "ôte" beside 22 "őte". French "hôte" (Achille) stays.
@@ -143,8 +154,9 @@ def run(group, lang, text):
                     changes.append((m.start(), w, n))
                 else: doubt.append((w, "another alphabet"))
     # Smallest pieces: trim what the old and new share at either end; split a long one at letters that change.
-    small = []
-    for pos, old, new in changes:
+    # Not for "num": a patch without revision takes each numbered line as one piece ("\\11" to "11\\").
+    small = [list(c) for c in changes] if group == "num" else []
+    for pos, old, new in ([] if group == "num" else changes):
         if len(old) == len(new):
             k = 0
             while k < len(old):
@@ -199,6 +211,9 @@ def main():
                     rows.append(dict(finding, patch=batch, chapters=[])); batch, n = [], 0
                 batch.append(e); n += len(e["changes"])
             rows.append(dict(finding, patch=batch, chapters=[]))
+            if group == "num":
+                for row in rows:
+                    if row["id"] == r["id"]: row["no_revision"] = True
             chars = sum(len(as_stored(r["chapters"][e["position"] - 1]["body"], r.get("language"))) for e in entries)
             print(f"{r['id']}\tchapters {len(entries)}\tcharacters {chars}\tchanges {sum(len(e['changes']) for e in entries)}"
                   f"\tmost in one chapter {max(len(e['changes']) for e in entries)}\tdoubt {len([t for t in table if t[0] == 'doubt'])}")

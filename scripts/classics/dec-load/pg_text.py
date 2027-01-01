@@ -18,7 +18,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "eu-download", "tools"))
-from mdtools import escape_text  # noqa: E402
+from mdtools import block_start_escape, escape_text  # noqa: E402
 from authors import Dropped  # noqa: E402
 
 START = re.compile(r"^\*{3}\s*START OF (THE|THIS) PROJECT GUTENBERG.*$|^\*END\*THE SMALL PRINT.*$", re.M | re.I)
@@ -82,7 +82,7 @@ def block_markdown(lines):
         return "  \n".join(italics(line.strip()) for line in lines)
     joined = " ".join(line.strip() for line in lines)
     joined = re.sub(r"(\w)- (\w)", r"\1-\2", joined)
-    return re.sub(r"^(#+|\d+\.|[-+>])(\s)", r"\\\1\2", italics(joined))
+    return block_start_escape(italics(joined), "#-+>")
 
 
 CAPS_HEADINGS = [True]
@@ -414,7 +414,7 @@ def other(work_dir, work_id, kind, language):
     paragraphs_ = [escape_text(p) for p in scan_front_and_back(ocr_text(text)) if p.strip()]
     if not paragraphs_:
         raise Dropped("no text in the download")
-    return [("Text", "\n\n".join(re.sub(r"^(#+|\d+\.|[-+>])(\s)", r"\\\1\2", p) for p in paragraphs_))]
+    return [("Text", "\n\n".join(block_start_escape(p, "#-+>") for p in paragraphs_))]
 
 
 BOOKS = dict(line.split("\t") for line in """GEN	Genesis

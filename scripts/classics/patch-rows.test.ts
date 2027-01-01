@@ -51,3 +51,16 @@ describe('patch rows', () => {
     expect(build('extra', [{ ...row, patch: [{ ...entry, changes: [[10, 'l', 'f', 'more']] }] }])).not.toBe(0);
   });
 });
+
+describe('patch rows without revision', () => {
+  const numbered = { ...row, no_revision: true, patch: [{ ...entry, changes: [[0, '\\1', '1\\'], [20, '\\11', '11\\']] }] };
+  it('accepts a numbered line moved whole', () => {
+    expect(build('norev-ok', [numbered])).toBe(0);
+  });
+  it('stops any other change, a piece cut in two and a no_revision that is not true', () => {
+    expect(build('norev-letter', [{ ...numbered, patch: [{ ...entry, changes: [[10, 'l', 'f']] }] }])).not.toBe(0);
+    expect(build('norev-split', [{ ...numbered, patch: [{ ...entry, changes: [[0, '\\', '1'], [2, '1', '\\']] }] }])).not.toBe(0);
+    expect(build('norev-other', [{ ...numbered, patch: [{ ...entry, changes: [[0, '\\1', '2\\']] }] }])).not.toBe(0);
+    expect(build('norev-false', [{ ...numbered, no_revision: false }])).not.toBe(0);
+  });
+});

@@ -15,6 +15,15 @@ def escape_text(text):
     text = re.sub(r"([*_`\[\]<>])", r"\\\1", text)
     return text
 
+def block_start_escape(text, marks):
+    """Keep a line from starting a heading, list or quote by accident. A number with a dot ("1. ") gets
+    the backslash after its digits ("1\\. "): a backslash before a digit is no Markdown escape, so
+    "\\1." would show its backslash to readers (1 Jan 2027). marks: the other signs to escape, such as
+    "#-+" or "#-+>", which take the backslash in front ("\\# ")."""
+    text = re.sub(r"(?m)^(\d+)\.(\s)", r"\1\\.\2", text)
+    signs = "|".join(["#+"] + [re.escape(m) for m in marks if m != "#"])
+    return re.sub(rf"(?m)^({signs})(\s)", r"\\\1\2", text)
+
 def inline(node):
     """Turn an element's inline content into Markdown (italic, bold, line breaks; links lose their address)."""
     parts = []
@@ -46,7 +55,7 @@ def tidy_paragraph(text):
     lines = [line for line in lines if line]
     joined = "  \n".join(lines)
     # A block must not start like a heading, list or quote by accident.
-    joined = re.sub(r"^(#+|\d+\.|[-+])(\s)", r"\\\1\2", joined, flags=re.M)
+    joined = block_start_escape(joined, "#-+")
     return joined.strip()
 
 def split_block(block):

@@ -257,6 +257,23 @@ run_part() {
   done
 }
 
+# A part whose rows keep no revision ("no_revision": true, load-classic.sql Step 1b3; Quinn, 1 Jan 2027)
+# rewrites many chapters in place, so after it the chapters table is vacuumed as its own command,
+# outside the part's transaction: a plain vacuum, never "vacuum full". The log gets the part's seconds,
+# the vacuum's seconds and the database's size before and after. Input: the part's file.
+part_keeps_no_revision() {
+  grep -q '"no_revision":true' "$1"
+}
+database_size() {
+  psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())'
+}
+vacuum_chapters() {
+  local started
+  started=$(date +%s)
+  psql "$DATABASE_URL" --no-psqlrc --quiet -v ON_ERROR_STOP=1 -c 'vacuum public.chapters' > /dev/null
+  echo "Part $1: vacuum of public.chapters took $(( $(date +%s) - started )) seconds."
+}
+
 # Step 1: check the settings before anything touches the database.
 require_whole_number START_PART "$start_part" 1
 require_whole_number PART_MINUTES "$part_minutes" 1
@@ -277,7 +294,16 @@ fi
 for ((number = start_part; number <= count; number++)); do
   part="${parts[number - 1]}"
   echo "Part $number of $count: $(basename "$part")"
-  run_part "$number" "$part"
+  if part_keeps_no_revision "$part"; then
+    echo "Part $number: database size before: $(database_size)"
+    part_started=$(date +%s)
+    run_part "$number" "$part"
+    echo "Part $number: took $(( $(date +%s) - part_started )) seconds (no revision kept)."
+    vacuum_chapters "$number"
+    echo "Part $number: database size after the vacuum: $(database_size)"
+  else
+    run_part "$number" "$part"
+  fi
   if [ "$size_every" -gt 0 ] && [ $(( (number - start_part + 1) % size_every )) -eq 0 ]; then
     echo "Database size after part $number: $(psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())')"
   fi

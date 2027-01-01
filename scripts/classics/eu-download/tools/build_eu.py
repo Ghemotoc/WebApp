@@ -114,8 +114,8 @@ def only_authors_text(body):
         if skipping_editor and line.startswith("#"): skipping_editor = False
         if skipping_editor or SOURCE_LINE.search(line): continue
         if not kept and (NUMERALS_ONLY.match(line) or line in ("Примечания", "Przypisy", "Notes")): continue
-        # A poem's number in a collected edition ("\\340. БОРОДИНО") isn't part of its title.
-        if not kept: paragraph = re.sub(r"^\\?\d{2,4}\. (?=\S)", "", paragraph)
+        # A poem's number in a collected edition ("340\\. БОРОДИНО", before 1 Jan 2027 "\\340.") isn't part of its title.
+        if not kept: paragraph = re.sub(r"^\\?\d{2,4}\\?\. (?=\S)", "", paragraph)
         kept.append(paragraph)
     while kept and kept[-1].strip() in ("* * *", "\\* \\* \\*", "***", "* * * *"): kept.pop()
     return "\n\n".join(kept).strip()
