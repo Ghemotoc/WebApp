@@ -15,12 +15,14 @@
  * wrote for the genre or tag (useListPageLine; BOOKS-A06, BOOKS-A09), then "4,812 stories." (the
  * rating rule moved to "Hidden by age" in the filters, canvas Version 41). The breadcrumb is board A05's: muted 13 px words
  * with a chevron.
- * Who uses it: StoryListPage. What it calls: useListPageBackground, useListPageLine,
+ * Since S1-E20-01 the path, the title and the line are the shared PageHeader's.
+ * Who uses it: StoryListPage. What it calls: PageHeader, useListPageBackground, useListPageLine,
  * TopicFollowBar and SponsoredByLine.
  */
 import { Link } from 'react-router';
 
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { SponsoredByLine } from '@/features/ads/components/SponsoredByLine';
 import { cn } from '@/lib/utils';
 
@@ -81,7 +83,7 @@ function ListBreadcrumb({ title }: { title: string }) {
  * stories it has. Rule 18's sentence sits in the filters' "Hidden by age" tip since Version 41.
  *
  * @param props - the list, its words and its total
- * @returns the paragraph
+ * @returns the words of the line
  */
 function ListLead({ request, heading, total }: StoryListHeaderProps) {
   const { t, i18n } = useDiscoveryTranslation();
@@ -90,7 +92,7 @@ function ListLead({ request, heading, total }: StoryListHeaderProps) {
   const pageLine = useListPageLine(request);
   const formatted = total === null ? '' : new Intl.NumberFormat(i18n.language).format(total);
   return (
-    <p className="m-0 type-lead text-ink">
+    <>
       {pageLine !== null && (
         // lang marks an English line shown on a Romanian page (WCAG 3.1.2).
         <span {...languageAttributes(pageLine.language)}>{pageLine.line} </span>
@@ -99,28 +101,26 @@ function ListLead({ request, heading, total }: StoryListHeaderProps) {
       <span aria-live="polite">
         {total === null ? '' : t('seeAll.countSentence', { count: total, formatted })}
       </span>
-    </p>
+    </>
   );
 }
 
 /**
- * The title and the lead.
+ * The title, with a mood page's own line icon before it.
  *
- * @param props - the list, its words and its total
- * @returns the block
+ * @param props.title - the list's title
+ * @param props.moodIconSlug - the mood the page fixes, or null on any other list
+ * @returns the words of the h1
  */
-function ListHeading(props: StoryListHeaderProps) {
+function ListTitleWords({ title, moodIconSlug }: { title: string; moodIconSlug: string | null }) {
   return (
-    <div className="flex flex-col gap-3">
-      <h1 className="m-0 type-title lg:type-display break-words text-ink-heading">
-        {/* MOODS-1: a mood page's line icon, 24 px, beside its name (hidden from screen readers). */}
-        {props.moodIconSlug != null && (
-          <MoodIcon moodSlug={props.moodIconSlug} className="mr-3 inline-block align-middle" />
-        )}
-        {props.heading.title}
-      </h1>
-      <ListLead {...props} />
-    </div>
+    <>
+      {/* MOODS-1: a mood page's line icon, 24 px, beside its name (hidden from screen readers). */}
+      {moodIconSlug !== null && (
+        <MoodIcon moodSlug={moodIconSlug} className="mr-3 inline-block align-middle" />
+      )}
+      {title}
+    </>
   );
 }
 
@@ -137,54 +137,39 @@ function TopicBar({ request, title }: { request: ListRequest; title: string }) {
 }
 
 /**
- * Renders the header: the deep band on a category page, the plain heading on any other list.
+ * Renders the header: the shared plain header with the way back above the title, or the same
+ * header inside the colour band an admin chose for a genre or tag (G12b).
  *
  * @returns the header
  */
-export function StoryListHeader({ request, heading, total, moodIconSlug }: StoryListHeaderProps) {
+export function StoryListHeader(props: StoryListHeaderProps) {
+  const { request, heading, moodIconSlug = null } = props;
   // Step 1: the band colour an admin chose for this genre or tag, if any (G12b).
   const chosenTone = useListPageBackground(request);
-  // Step 2: with no chosen band, every list keeps the plain heading; a genre page too since
-  // user story 1.6 (board A06 draws Fantasy on the page, not in a band).
-  const isCategory = request.kind === 'category';
-  if (chosenTone === null) {
-    return (
-      <header className="flex flex-col gap-3">
-        <ListBreadcrumb title={heading.title} />
-        <ListHeading
-          request={request}
-          heading={heading}
-          total={total}
-          moodIconSlug={moodIconSlug}
-        />
-        {isCategory && <SponsoredByLine kind="category" slug={request.key ?? ''} />}
-        <TopicBar request={request} title={heading.title} />
-      </header>
-    );
-  }
-  // Step 3: the band, in the colour an admin chose (G12b).
-  const listKey = request.key ?? '';
-  const bandTone = chosenTone;
-  return (
-    <header
-      className={cn(
-        'genre-band relative flex flex-col gap-4 overflow-hidden rounded-card px-6 lg:px-12 py-6 lg:py-12 shadow-card',
-        accentDeepBandClasses[bandTone],
-      )}
-      data-band-tone={bandTone}
+  // Step 2: the header itself, the same with or without a band (S1-E20-01).
+  const header = (
+    <PageHeader
+      path={<ListBreadcrumb title={heading.title} />}
+      title={<ListTitleWords title={heading.title} moodIconSlug={moodIconSlug} />}
+      line={<ListLead {...props} />}
     >
-      {/* No soft light in the corner: the band is one flat colour (no gradients, 23 Nov 2026). */}
-      <div className="relative flex flex-col gap-4">
-        <ListBreadcrumb title={heading.title} />
-        <ListHeading
-          request={request}
-          heading={heading}
-          total={total}
-          moodIconSlug={moodIconSlug}
-        />
-        {isCategory && <SponsoredByLine kind="category" slug={listKey} />}
-        <TopicBar request={request} title={heading.title} />
-      </div>
-    </header>
+      {request.kind === 'category' && <SponsoredByLine kind="category" slug={request.key ?? ''} />}
+      <TopicBar request={request} title={heading.title} />
+    </PageHeader>
+  );
+  // Step 3: with no chosen band, every list keeps the plain header; a genre page too since user
+  // story 1.6 (board A06 draws Fantasy on the page, not in a band).
+  if (chosenTone === null) return header;
+  // Step 4: the band, one flat colour (no gradients, 23 Nov 2026).
+  return (
+    <div
+      className={cn(
+        'genre-band rounded-card px-6 lg:px-12 py-6 lg:py-12 shadow-card',
+        accentDeepBandClasses[chosenTone],
+      )}
+      data-band-tone={chosenTone}
+    >
+      {header}
+    </div>
   );
 }

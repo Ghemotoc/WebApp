@@ -5,10 +5,10 @@
  * Who shows it: the router, at /forums; the top bar's "Together" link leads here. Anyone can read
  * it, signed out included.
  * What it shows, as board F01 draws it (kit .hm, .ptop, .fosrch):
- * - the small capital line "1,762 threads · 11 forums", "Together" in 48/52, the lead, then New
- *   thread (the page's one main button, with the plus) and Mark all as read (quiet, with a tick;
- *   signed in only; S1-E8-04);
- * - the search field (at most 720 px wide; ForumSearchForm, S1-E8-10);
+ * - the shared page header (S1-E20-01, board R2-TogetherSmall): "Together", the line, the search
+ *   field (at most 560 px wide; ForumSearchForm, S1-E8-10), and at the right Start a thread (the
+ *   page's one main button, with the plus) above Mark as read (quiet, with a tick; signed in only;
+ *   S1-E8-04). No label above the title and no counts there;
  * - each category (ForumCategorySection) in the order of Q45, the wide ad after the first
  *   (S1-E12-01), and the line that threads never close on their own (S1-E8-01, third criterion;
  *   not on the board, kept because the story asks for it, docs/board-fixes.md);
@@ -19,19 +19,19 @@
  * width (the other is display:none, so screen readers meet it once).
  * The dots are gone (Robert, 4 Dec 2026, 13:32 UTC: new things are words), so the legend that
  * explained them is too.
- * What it calls: useForumIndex → forum_index(); lib/forumTree.ts puts it in order;
+ * What it calls: PageHeader; useForumIndex → forum_index(); lib/forumTree.ts puts it in order;
  * MarkReadButton, NewThreadLink, NewForYou, TogetherPrompt, SpacesCard and ForumRulesCard.
  */
 import { Fragment } from 'react';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { SpacesCard } from '@/features/spaces/components/SpacesCard';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
-import type { ForumEntry } from '../api/forumIndex';
 import { useForumIndex } from '../hooks/useForumIndex';
 import { buildForumTree, type ForumCategory } from '../lib/forumTree';
 import { useForumsTranslation } from '../registerForumsTranslations';
@@ -45,43 +45,33 @@ import { NewThreadLink } from './NewThreadLink';
 import { TogetherPrompt } from './TogetherPrompt';
 
 /**
- * The small capital line: every thread, then the forums (not categories, not subforums).
+ * The top of the page: the title, the line, the search, and at the right Start a thread (the one
+ * main button) with Mark as read under it (S1-E20-01, board R2-TogetherSmall).
  *
- * @returns "1,762 threads · 11 forums"
+ * @returns the header
  */
-function useCountLine(entries: ForumEntry[] | null): string {
+function ForumsHeader() {
   const { t } = useForumsTranslation();
-  const forums = entries ?? [];
-  // Categories hold no threads, so the sum counts every forum and subforum once.
-  const threadCount = forums.reduce((total, entry) => total + entry.threadCount, 0);
-  const forumCount = forums.filter((entry) => entry.level === 1).length;
-  return `${t('eyebrow', { count: threadCount })} · ${t('forumCount', { count: forumCount })}`;
-}
-
-/** The heading block: the count line, the title, the lead and the two buttons (kit .ptop-l). */
-function ForumsHeader({ entries }: { entries: ForumEntry[] | null }) {
-  const { t } = useForumsTranslation();
-  const countLine = useCountLine(entries);
   const searchTitle = useSearchTitle(t('title'), 'forums');
   return (
-    <header className="flex flex-col items-start gap-3">
-      {/* The line waits for the index, so it never reads "0 threads" for a moment. Its room is
-          kept meanwhile, so the title below doesn't move down when it comes (SPEED-2). */}
-      {entries === null ? (
-        <div aria-hidden="true" className="h-4" />
-      ) : (
-        <p className="eyebrow m-0">{countLine}</p>
-      )}
+    <>
       {/* SEO-FIX-4: the tab's title, as the server writes it for /forums. */}
       <title>{searchTitle}</title>
-      {/* One step smaller on the smallest phones, where the Swedish word is wider than the screen. */}
-      <h1 className="m-0 type-display max-[340px]:type-title">{t('title')}</h1>
-      <p className="m-0 type-lead">{t('intro')}</p>
-      <div className="mt-1 flex flex-wrap items-center gap-3">
-        <NewThreadLink />
-        <MarkReadButton forumSlug={null} />
-      </div>
-    </header>
+      <PageHeader
+        title={t('title')}
+        line={t('intro')}
+        action={
+          <>
+            <NewThreadLink />
+            <MarkReadButton forumSlug={null} />
+          </>
+        }
+      >
+        <div className="max-w-[560px]">
+          <ForumSearchForm />
+        </div>
+      </PageHeader>
+    </>
   );
 }
 
@@ -130,13 +120,10 @@ export function ForumsPage() {
   const { entries, loadFailed } = useForumIndex();
   const groups = entries === null ? null : buildForumTree(entries);
   return (
-    <PageContainer className="pt-10 pb-12">
+    <PageContainer className="flex flex-col gap-10 pt-10 pb-12">
+      <ForumsHeader />
       <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex min-w-0 flex-col gap-10">
-          <ForumsHeader entries={entries} />
-          <div className="max-w-[720px]">
-            <ForumSearchForm />
-          </div>
           {/* Phones and tablets: New for you sits between the search and the forums. */}
           <div className="flex flex-col min-[1200px]:hidden">
             <NewForYou />

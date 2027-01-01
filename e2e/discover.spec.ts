@@ -112,7 +112,7 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     await page.getByRole('menuitem', { name: 'Discover' }).click();
     // Board A04 (NEWLOOK-4): the page's heading names what the shelves hold.
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Stories, poems, plays and essays.' }),
+      page.getByRole('heading', { level: 1, name: 'Stories, poems, plays and essays' }),
     ).toBeVisible();
     // The board's rows; a visitor has no follows shelf.
     await expect(page.getByRole('region', { name: 'Popular', exact: true })).toBeVisible();

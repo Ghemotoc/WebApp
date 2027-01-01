@@ -265,7 +265,7 @@
     <string name="common__website__help__notFoundHeading">Vi hittar inte den hjälpsidan</string>
     <string name="common__website__help__notFound">Den har flyttats eller tagits bort. Alla hjälpsidor finns på sidan Hjälp.</string>
     <string name="common__website__help__searchLabel">Sök i hjälpen</string>
-    <string name="common__website__help__searchPlaceholder">Sök i hjälpen</string>
+    <string name="common__website__help__searchPlaceholder">Sök i hjälpen, till exempel ”schemalägga ett kapitel”</string>
     <string name="common__website__help__searchResults_zero">Ingen träff. Prova andra ord eller fråga oss här nedanför.</string>
     <string name="common__website__help__breadcrumb">Sökväg</string>
     <string name="common__website__help__stillStuck__heading">Behöver du mer hjälp?</string>

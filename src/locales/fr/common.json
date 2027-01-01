@@ -274,7 +274,7 @@
       "notFoundHeading": "Page d’aide introuvable",
       "notFound": "Elle a été déplacée ou retirée. Toutes les pages d’aide sont dans l’Aide.",
       "searchLabel": "Rechercher dans l’aide",
-      "searchPlaceholder": "Rechercher dans l’aide",
+      "searchPlaceholder": "Chercher, par exemple « programmer un chapitre »",
       "searchResults_one": "{{count}} page d’aide ou question correspond.",
       "searchResults_few": "{{count}} pages d’aide et questions correspondent.",
       "searchResults_many": "{{count}} de pages d’aide et questions correspondent.",

@@ -287,7 +287,7 @@
       "notFoundHeading": "Nu găsim pagina de ajutor",
       "notFound": "Mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.",
       "searchLabel": "Caută în ajutor",
-      "searchPlaceholder": "Caută în Ajutor",
+      "searchPlaceholder": "Caută în ajutor, de exemplu „programează un capitol”",
       "searchResults_one": "Se potrivește {{count}} pagină de ajutor sau întrebare.",
       "searchResults_few": "Se potrivesc {{count}} pagini de ajutor și întrebări.",
       "searchResults_other": "Se potrivesc {{count}} de pagini de ajutor și întrebări.",

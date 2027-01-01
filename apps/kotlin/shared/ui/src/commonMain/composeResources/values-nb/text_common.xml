@@ -265,7 +265,7 @@
     <string name="common__website__help__notFoundHeading">Vi finner ikke hjelpesiden</string>
     <string name="common__website__help__notFound">Den er flyttet eller tatt bort. Alle hjelpesidene finner du under Hjelp.</string>
     <string name="common__website__help__searchLabel">Søk i Hjelp</string>
-    <string name="common__website__help__searchPlaceholder">Søk i Hjelp</string>
+    <string name="common__website__help__searchPlaceholder">Søk i Hjelp, for eksempel «planlegge et kapittel»</string>
     <string name="common__website__help__searchResults_zero">Ingen treff. Prøv andre ord, eller spør oss nedenfor.</string>
     <string name="common__website__help__breadcrumb">Du er her</string>
     <string name="common__website__help__stillStuck__heading">Står du fortsatt fast?</string>

@@ -1,6 +1,6 @@
 /**
- * ClassicsPassageCard: the passage on paper in the Classics page's hero (NEWLOOK-4e; board A18
- * `.clpass`).
+ * ClassicsPassageCard: the passage on paper in the Classics page's band (NEWLOOK-4e, board A18
+ * `.clpass`; a white card with the band's edge since S1-E20-01, board R11-Classics).
  *
  * A short passage from any chapter of a classic, never one rated above 13+, in the language the
  * page's chips picked (English when that language has none), with the raspberry bookmark at the
@@ -34,7 +34,7 @@ export function ClassicsPassageCard({ language }: { language: string }) {
   return (
     <article
       aria-label={t('classicsPage.passageLabel')}
-      className="relative flex min-w-0 flex-col gap-3 rounded-card bg-hero-card px-8 py-6 text-story-ink"
+      className="relative flex min-w-0 flex-col gap-3 rounded-card border border-hero-line bg-page px-8 py-6 text-story-ink"
     >
       {/* The bookmark: small, its notch on the card's top edge (the cover ribbon rule). */}
       <span

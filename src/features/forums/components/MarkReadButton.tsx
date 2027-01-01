@@ -1,11 +1,11 @@
 /**
- * MarkReadButton: "Mark as read" on a forum or category, or "Mark all as read" on the whole
- * board (bundle FORUMS-1, part d; story S1-E8-04 criterion 3; board 5.1 Forums).
+ * MarkReadButton: "Mark as read" on a forum, a category or the whole board (the same words
+ * everywhere since S1-E20-01; bundle FORUMS-1, part d; story S1-E8-04 criterion 3; board 5.1 Forums).
  *
  * Shown only to a signed-in reader. Its accessible name starts with its words and adds what it
  * marks ("Mark as read: Writing craft"), so several on one page can be told apart (WCAG 2.5.3).
  * A failure says so in plain words beside it.
- * Boards F01 and F03 (NEWLOOK-9b): a quiet button with a tick, beside New thread.
+ * Boards F01 and F03 (NEWLOOK-9b): a quiet button with a tick, beside Start a thread.
  * Who uses it: ForumsPage and ForumPage. What it calls: useMarkForumsRead
  * → mark_forums_read().
  */
@@ -18,7 +18,7 @@ import { useForumsTranslation } from '../registerForumsTranslations';
 
 /** What the button marks. */
 export interface MarkReadButtonProps {
-  /** The forum or category, or null for the whole board ("Mark all as read"). */
+  /** The forum or category, or null for the whole board. */
   forumSlug: string | null;
   /** Its name, for the accessible name; unused for the whole board. */
   forumName?: string;
@@ -44,7 +44,7 @@ export function MarkReadButton({ forumSlug, forumName = '' }: MarkReadButtonProp
         onClick={() => marking.run(forumSlug)}
       >
         <ActionIcon name="check" size={20} />
-        {t(isWholeBoard ? 'unread.markAll' : 'unread.mark')}
+        {t('unread.mark')}
       </Button>
       {marking.failed && (
         <span role="alert" className="type-body font-semibold text-destructive">

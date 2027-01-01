@@ -4,7 +4,7 @@
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
- * - a signed-in reader sees the heading "Stories, poems, plays and essays." and, in the side
+ * - a signed-in reader sees the heading "Stories, poems, plays and essays" and, in the side
  *   column, Continue reading with the story and its place ("Ch 1"); the cover opens the chapter;
  * - a writer sees the yellow Writing card with their latest draft ("Draft · 1,240 words") and
  *   "Keep writing" opens it in the editor;
@@ -81,7 +81,7 @@ async function openAs(browser: Browser, persona: SignInPersonaName | null, addre
 }
 
 /** The heading board A04 gives the Read page. */
-const readHeading = 'Stories, poems, plays and essays.';
+const readHeading = 'Stories, poems, plays and essays';
 
 /** The side column's name (discover.sideLabel). */
 const sideColumnName = 'Writing, reading and writers to follow';

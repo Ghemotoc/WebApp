@@ -265,7 +265,7 @@
     <string name="common__website__help__notFoundHeading">Hilfeseite nicht gefunden</string>
     <string name="common__website__help__notFound">Verschoben oder entfernt. Jede Hilfeseite steht auf der Seite „Hilfe“.</string>
     <string name="common__website__help__searchLabel">Hilfe durchsuchen</string>
-    <string name="common__website__help__searchPlaceholder">Hilfe durchsuchen</string>
+    <string name="common__website__help__searchPlaceholder">Hilfe durchsuchen, zum Beispiel „Kapitel planen“</string>
     <string name="common__website__help__searchResults_zero">Kein Treffer. Versuche andere Wörter oder frag uns unten.</string>
     <string name="common__website__help__breadcrumb">Navigationspfad</string>
     <string name="common__website__help__stillStuck__heading">Kommst du nicht weiter?</string>

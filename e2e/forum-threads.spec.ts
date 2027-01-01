@@ -11,7 +11,7 @@
  *   (criteria 1 and 2);
  * - the author edits a post, which then says "Edited"; a moderator can read the earlier version
  *   (criterion 4);
- * - New thread in First chapters shows the forum's posting hint under "First post", and a post
+ * - Start a thread in First chapters shows the forum's posting hint under "First post", and a post
  *   over its 2,000 words is refused under the box in plain words (F04);
  * - a signed-out visitor reads the thread and is asked to log in to reply; every post by someone
  *   else has Report; the author deletes their reply and its number stays as "Post deleted";
@@ -76,7 +76,7 @@ test.describe('forum threads and posts (FORUMS-1b, S1-E8-02)', () => {
   test('a member starts a thread and lands on it as post #1', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', '/forums/first-chapters');
     // Board F03 (NEWLOOK-9b): the forum page starts a thread from its header button.
-    await page.getByRole('link', { name: 'New thread', exact: true }).click();
+    await page.getByRole('link', { name: 'Start a thread', exact: true }).click();
     await expect(page).toHaveURL(/\/forums\/first-chapters\/new$/);
     await page.getByLabel('Title').fill(threadTitle);
     await page

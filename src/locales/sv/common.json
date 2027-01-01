@@ -271,7 +271,7 @@
       "notFoundHeading": "Vi hittar inte den hjälpsidan",
       "notFound": "Den har flyttats eller tagits bort. Alla hjälpsidor finns på sidan Hjälp.",
       "searchLabel": "Sök i hjälpen",
-      "searchPlaceholder": "Sök i hjälpen",
+      "searchPlaceholder": "Sök i hjälpen, till exempel ”schemalägga ett kapitel”",
       "searchResults_one": "{{count}} hjälpsida eller fråga passar.",
       "searchResults_few": "{{count}} hjälpsidor och frågor passar.",
       "searchResults_other": "{{count}} hjälpsidor och frågor passar.",

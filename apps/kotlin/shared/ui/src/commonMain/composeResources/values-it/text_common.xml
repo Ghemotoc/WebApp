@@ -268,7 +268,7 @@
     <string name="common__website__help__notFoundHeading">Pagina di aiuto non trovata</string>
     <string name="common__website__help__notFound">È stata spostata o tolta. Trovi tutte le pagine di aiuto in Aiuto.</string>
     <string name="common__website__help__searchLabel">Cerca nell’aiuto</string>
-    <string name="common__website__help__searchPlaceholder">Cerca nell’aiuto</string>
+    <string name="common__website__help__searchPlaceholder">Cerca nell’aiuto, per esempio “programmare un capitolo”</string>
     <string name="common__website__help__searchResults_zero">Nessun risultato. Prova con altre parole, o scrivici qui sotto.</string>
     <string name="common__website__help__breadcrumb">Percorso</string>
     <string name="common__website__help__stillStuck__heading">Serve ancora aiuto?</string>

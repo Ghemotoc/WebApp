@@ -265,7 +265,7 @@
     <string name="common__website__help__notFoundHeading">Den hjælpeside findes ikke</string>
     <string name="common__website__help__notFound">Den er flyttet eller fjernet. Alle hjælpesider står på siden Hjælp.</string>
     <string name="common__website__help__searchLabel">Søg i hjælpen</string>
-    <string name="common__website__help__searchPlaceholder">Søg i hjælpen</string>
+    <string name="common__website__help__searchPlaceholder">Søg i hjælpen, for eksempel »planlægge et kapitel«</string>
     <string name="common__website__help__searchResults_zero">Intet passer. Prøv andre ord, eller spørg os herunder.</string>
     <string name="common__website__help__breadcrumb">Brødkrummesti</string>
     <string name="common__website__help__stillStuck__heading">Har du stadig brug for hjælp?</string>

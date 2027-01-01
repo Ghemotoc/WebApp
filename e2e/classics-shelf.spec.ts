@@ -124,7 +124,11 @@ test.describe('classics shelf and staff Classics, part 16b (S1-E5-06, S1-E11-16)
   }) => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/classics?language=ro');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/free and complete$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Free classic books to read online',
+    );
+    // The count stands in the line under the title, never in it (S1-E20-01).
+    await expect(page.getByText(/^[\d,]+ classics?\. Each book names/)).toBeVisible();
     await expect(page.getByRole('radio', { name: 'Romanian' })).toHaveAttribute(
       'aria-checked',
       'true',

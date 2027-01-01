@@ -268,7 +268,7 @@
     <string name="common__website__help__notFoundHeading">Página de ayuda no encontrada</string>
     <string name="common__website__help__notFound">Cambió de lugar o ya no está. Todas las páginas de ayuda están en Ayuda.</string>
     <string name="common__website__help__searchLabel">Buscar en la ayuda</string>
-    <string name="common__website__help__searchPlaceholder">Buscar en la ayuda</string>
+    <string name="common__website__help__searchPlaceholder">Buscar en la ayuda, por ejemplo “programar un capítulo”</string>
     <string name="common__website__help__searchResults_zero">No hay coincidencias. Prueba con otras palabras o pregúntanos aquí abajo.</string>
     <string name="common__website__help__breadcrumb">Ruta de navegación</string>
     <string name="common__website__help__stillStuck__heading">¿Sigues con dudas?</string>

@@ -1,10 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} discussione",
-  "eyebrow_few": "{{count, number}} discussioni",
-  "eyebrow_many": "{{count, number}} di discussioni",
-  "eyebrow_other": "{{count, number}} discussioni",
   "title": "Insieme",
-  "intro": "Fai domande sulla scrittura, scambia pareri e incontra altri autori. Leggere è libero; per scrivere serve un account.",
+  "intro": "Forum di scrittura per domande, pareri e chiacchiere sui libri.",
   "loadFailed": "Impossibile caricare i forum. Riprova.",
   "empty": "Nessun forum per ora.",
   "forumCount_one": "{{count}} forum",
@@ -254,7 +250,6 @@
   "unread": {
     "new": "Nuovi post dall’ultima visita",
     "none": "Nessun nuovo post",
-    "markAll": "Segna tutto come letto",
     "mark": "Segna come letto",
     "markLabel": "Segna come letto: {{name}}",
     "markFailed": "Impossibile segnare come letto. Riprova.",

@@ -265,7 +265,7 @@
     <string name="common__website__help__notFoundHeading">Help page not found</string>
     <string name="common__website__help__notFound">Moved or taken down. Every help page is on the Help page.</string>
     <string name="common__website__help__searchLabel">Search help</string>
-    <string name="common__website__help__searchPlaceholder">Search Help</string>
+    <string name="common__website__help__searchPlaceholder">Search help, for example “schedule a chapter”</string>
     <string name="common__website__help__searchResults_zero">No match. Try other words, or ask us below.</string>
     <string name="common__website__help__breadcrumb">Breadcrumb</string>
     <string name="common__website__help__stillStuck__heading">Still stuck?</string>

@@ -216,12 +216,12 @@ function appPageWords(page: AppPage, language: AppPageLanguage): AppPageWords {
   }
   if (page === 'prompts' || page === 'earlierPrompts') return promptsWordsIn(language);
   // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
-  // <h1>. Its heading here is the one ClassicsHero shows without the count, which only the live
-  // page knows ("Books free and complete"), and its lead line, in the page's language (English
+  // <h1>. Its heading here is the one ClassicsHero shows, and its lead line is the one without the
+  // count, which only the live page knows (S1-E20-01), in the page's language (English
   // at the plain address since LANG-1).
   if (page === 'classics') {
     const words = discoveryWordsIn(language).classicsPage;
-    return { title: words.kicker, heading: words.titleNoCount, intro: words.lead, more: [] };
+    return { title: words.kicker, heading: words.title, intro: words.leadNoCount, more: [] };
   }
   // SEO-FIX-5: the contact page's name, its two-line heading as one and
   // its two notes (reporting and how long a reply takes), as ContactPage shows them.

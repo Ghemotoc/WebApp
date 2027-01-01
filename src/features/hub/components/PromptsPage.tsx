@@ -19,6 +19,7 @@ import { useLocation } from 'react-router';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { SearchTitle } from '@/components/ui/SearchTitle';
 
 import type { PromptOnPage } from '../api/promptsPage';
@@ -42,11 +43,11 @@ function PromptsHeader() {
     { label: t('promptsPage.pageTitle') },
   ];
   return (
-    <header className="flex flex-col gap-3">
-      <Breadcrumb label={tCommon('website.help.breadcrumb')} steps={steps} />
-      <h1 className="page-title m-0">{t('promptsPage.pageTitle')}</h1>
-      <p className="m-0 type-long min-[600px]:type-lead">{t('promptsPage.intro')}</p>
-    </header>
+    <PageHeader
+      path={<Breadcrumb label={tCommon('website.help.breadcrumb')} steps={steps} />}
+      title={t('promptsPage.pageTitle')}
+      line={t('promptsPage.intro')}
+    />
   );
 }
 

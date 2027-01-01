@@ -287,7 +287,7 @@
       "notFoundHeading": "Help page not found",
       "notFound": "Moved or taken down. Every help page is on the Help page.",
       "searchLabel": "Search help",
-      "searchPlaceholder": "Search Help",
+      "searchPlaceholder": "Search help, for example “schedule a chapter”",
       "searchResults_one": "{{count}} help page or question matches.",
       "searchResults_few": "{{count}} help pages and questions match.",
       "searchResults_other": "{{count}} help pages and questions match.",

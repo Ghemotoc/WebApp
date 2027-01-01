@@ -7,11 +7,9 @@
     <string name="discovery__discover__empty">Aucune histoire pour l’instant. Écris la première.</string>
     <string name="discovery__discover__writeLink">Commencer à écrire</string>
     <string name="discovery__discover__howRanking">Comment marche le classement</string>
-    <!-- %1 = date -->
-    <string name="discovery__discover__eyebrow">Lire · %1$s</string>
-    <string name="discovery__discover__heading">Histoires, poèmes, pièces de théâtre et essais.</string>
+    <string name="discovery__discover__heading">Histoires, poèmes, pièces de théâtre et essais</string>
     <!-- %1 = productName -->
-    <string name="discovery__discover__introNoClassics">De nouveaux chapitres des membres de %1$s, par genre et par tag.</string>
+    <string name="discovery__discover__introNoClassics">Histoires, poèmes, pièces de théâtre et classiques à lire en ligne, gratuitement. De nouveaux chapitres des membres de %1$s, par genre et par tag.</string>
     <string name="discovery__discover__everyShelf">Tu as vu tous les rayons</string>
     <string name="discovery__discover__everyShelfMore">La suite est dans</string>
     <string name="discovery__discover__everyShelfLink">la Recherche et sur la page de chaque genre.</string>
@@ -19,10 +17,10 @@
     <string name="discovery__discover__title">Lire</string>
     <!-- %1 = productName, %2 = formatted -->
     <plurals name="discovery__discover__introClassics">
-        <item quantity="one">De nouveaux chapitres des membres de %1$s et %2$s classique gratuit, par genre et par tag.</item>
-        <item quantity="few">De nouveaux chapitres des membres de %1$s et %2$s classiques gratuits, par genre et par tag.</item>
-        <item quantity="many">De nouveaux chapitres des membres de %1$s et %2$s de classiques gratuits, par genre et par tag.</item>
-        <item quantity="other">De nouveaux chapitres des membres de %1$s et %2$s classiques gratuits, par genre et par tag.</item>
+        <item quantity="one">Histoires, poèmes, pièces de théâtre et classiques à lire en ligne, gratuitement. De nouveaux chapitres des membres de %1$s et %2$s classique, par genre et par tag.</item>
+        <item quantity="few">Histoires, poèmes, pièces de théâtre et classiques à lire en ligne, gratuitement. De nouveaux chapitres des membres de %1$s et %2$s classiques, par genre et par tag.</item>
+        <item quantity="many">Histoires, poèmes, pièces de théâtre et classiques à lire en ligne, gratuitement. De nouveaux chapitres des membres de %1$s et %2$s de classiques, par genre et par tag.</item>
+        <item quantity="other">Histoires, poèmes, pièces de théâtre et classiques à lire en ligne, gratuitement. De nouveaux chapitres des membres de %1$s et %2$s classiques, par genre et par tag.</item>
     </plurals>
     <string name="discovery__lists__following">Nouveautés des auteurs que tu suis</string>
     <string name="discovery__lists__followingEyebrow">Suivis</string>
@@ -301,9 +299,9 @@
     <!-- %1 = productName -->
     <string name="discovery__classicsPage__documentTitle">Classiques · %1$s</string>
     <string name="discovery__classicsPage__kicker">Classiques</string>
-    <string name="discovery__classicsPage__titleNoCount">Des livres gratuits et complets</string>
-    <string name="discovery__classicsPage__lead">À lire en entier, gratuitement, avec la source et la licence indiquées sur chacun.</string>
-    <string name="discovery__classicsPage__howLink">Le choix des classiques</string>
+    <string name="discovery__classicsPage__title">Des classiques à lire en ligne, gratuitement</string>
+    <string name="discovery__classicsPage__leadNoCount">Chaque livre indique son origine et sa licence.</string>
+    <string name="discovery__classicsPage__howLink">Comment nous choisissons et vérifions les classiques</string>
     <string name="discovery__classicsPage__passageLabel">Un passage des classiques</string>
     <string name="discovery__classicsPage__readFromHere">Lire à partir d’ici</string>
     <!-- %1 = title -->
@@ -332,11 +330,11 @@
     <string name="discovery__classicsPage__endSearch">la Recherche</string>
     <string name="discovery__classicsPage__endRest">et sur la page de chaque genre.</string>
     <!-- %1 = formatted -->
-    <plurals name="discovery__classicsPage__title">
-        <item quantity="one">%1$s livre, gratuit et complet</item>
-        <item quantity="few">%1$s livres, gratuits et complets</item>
-        <item quantity="many">%1$s de livres, gratuits et complets</item>
-        <item quantity="other">%1$s livres, gratuits et complets</item>
+    <plurals name="discovery__classicsPage__lead">
+        <item quantity="one">%1$s classique. Chaque livre indique son origine et sa licence.</item>
+        <item quantity="few">%1$s classiques. Chaque livre indique son origine et sa licence.</item>
+        <item quantity="many">%1$s de classiques. Chaque livre indique son origine et sa licence.</item>
+        <item quantity="other">%1$s classiques. Chaque livre indique son origine et sa licence.</item>
     </plurals>
     <string name="discovery__cookbooks__doorsLabel">Genres de livres de cuisine</string>
     <string name="discovery__cookbooks__chipsLabel">Afficher seulement</string>

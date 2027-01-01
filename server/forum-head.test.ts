@@ -75,7 +75,7 @@ describe('handleForumPage', () => {
 
   it('takes the line of the list of forums when a forum has none', async () => {
     const html = await open('/forums/long-reads', async () => ({ ...swap, description: '' }));
-    expect(html).toMatch(/og:description" content="Ask about writing/);
+    expect(html).toMatch(/og:description" content="Writing forums for questions/);
   });
 
   it('shows a thread’s title and its forum, and escapes both', async () => {

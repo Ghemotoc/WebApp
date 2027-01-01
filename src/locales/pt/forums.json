@@ -1,10 +1,6 @@
 {
-  "eyebrow_one": "{{count, number}} tópico",
-  "eyebrow_few": "{{count, number}} tópicos",
-  "eyebrow_many": "{{count, number}} de tópicos",
-  "eyebrow_other": "{{count, number}} tópicos",
   "title": "Comunidade",
-  "intro": "Pergunte sobre escrita, troque opiniões e conheça quem escreve. Ler é livre; para postar é preciso ter uma conta.",
+  "intro": "Fóruns de escrita para perguntas, opiniões e conversas sobre livros.",
   "loadFailed": "Não foi possível carregar os fóruns. Tente de novo.",
   "empty": "Ainda não há fóruns.",
   "forumCount_one": "{{count}} fórum",
@@ -254,7 +250,6 @@
   "unread": {
     "new": "Posts novos desde a última visita",
     "none": "Nenhum post novo",
-    "markAll": "Marcar tudo como lido",
     "mark": "Marcar como lido",
     "markLabel": "Marcar como lido: {{name}}",
     "markFailed": "Não foi possível marcar como lido. Tente de novo.",

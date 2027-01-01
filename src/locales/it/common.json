@@ -274,7 +274,7 @@
       "notFoundHeading": "Pagina di aiuto non trovata",
       "notFound": "È stata spostata o tolta. Trovi tutte le pagine di aiuto in Aiuto.",
       "searchLabel": "Cerca nell’aiuto",
-      "searchPlaceholder": "Cerca nell’aiuto",
+      "searchPlaceholder": "Cerca nell’aiuto, per esempio “programmare un capitolo”",
       "searchResults_one": "{{count}} pagina di aiuto o domanda corrisponde.",
       "searchResults_few": "{{count}} pagine di aiuto e domande corrispondono.",
       "searchResults_many": "{{count}} di pagine di aiuto e domande corrispondono.",

@@ -36,6 +36,8 @@ const textPairs: ContrastPair[] = [
   { foreground: 'eyebrow', background: 'paper', minimumRatio: 4.5, usedFor: 'eyebrow labels' },
   { foreground: 'eyebrow', background: 'surface', minimumRatio: 4.5, usedFor: 'eyebrows on cards' },
   { foreground: 'link', background: 'paper', minimumRatio: 4.5, usedFor: 'links' },
+  { foreground: 'ink', background: 'hero', minimumRatio: 4.5, usedFor: 'a band (S1-E20-01)' },
+  { foreground: 'link', background: 'hero', minimumRatio: 4.5, usedFor: 'links on a band' },
   {
     foreground: 'on-card',
     background: 'card-sky',
@@ -117,30 +119,6 @@ const textPairs: ContrastPair[] = [
     background: 'footer-band',
     minimumRatio: 4.5,
     usedFor: 'footer words and links',
-  },
-  {
-    foreground: 'band-text',
-    background: 'hero-deep',
-    minimumRatio: 4.5,
-    usedFor: 'words on the Classics page’s dark hero band (NEWLOOK-4e)',
-  },
-  {
-    foreground: 'story-ink',
-    background: 'hero-card',
-    minimumRatio: 4.5,
-    usedFor: 'the passage on the Classics page’s card (NEWLOOK-4e)',
-  },
-  {
-    foreground: 'meta',
-    background: 'hero-card',
-    minimumRatio: 4.5,
-    usedFor: 'where the Classics page’s passage comes from',
-  },
-  {
-    foreground: 'link',
-    background: 'hero-card',
-    minimumRatio: 4.5,
-    usedFor: 'Read from here on the Classics page’s passage card',
   },
   {
     foreground: 'bug-tab-ink',

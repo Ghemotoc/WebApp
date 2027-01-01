@@ -7,11 +7,9 @@
     <string name="discovery__discover__empty">Inga berättelser än. Skriv den första.</string>
     <string name="discovery__discover__writeLink">Börja skriva</string>
     <string name="discovery__discover__howRanking">Så sorterar vi</string>
-    <!-- %1 = date -->
-    <string name="discovery__discover__eyebrow">Läs · %1$s</string>
-    <string name="discovery__discover__heading">Berättelser, dikter, pjäser och essäer.</string>
+    <string name="discovery__discover__heading">Berättelser, dikter, pjäser och essäer</string>
     <!-- %1 = productName -->
-    <string name="discovery__discover__introNoClassics">Nya kapitel från skribenter på %1$s, efter genre och tagg.</string>
+    <string name="discovery__discover__introNoClassics">Gratis berättelser, dikter, pjäser och klassiker att läsa på nätet. Nya kapitel från skribenter på %1$s, efter genre och tagg.</string>
     <string name="discovery__discover__everyShelf">Det var alla hyllor</string>
     <string name="discovery__discover__everyShelfMore">Mer finns i</string>
     <string name="discovery__discover__everyShelfLink">Sök och på varje genresida.</string>
@@ -19,9 +17,9 @@
     <string name="discovery__discover__title">Läs</string>
     <!-- %1 = productName, %2 = formatted -->
     <plurals name="discovery__discover__introClassics">
-        <item quantity="one">Nya kapitel från skribenter på %1$s och %2$s gratis klassiker, efter genre och tagg.</item>
-        <item quantity="few">Nya kapitel från skribenter på %1$s och %2$s gratis klassiker, efter genre och tagg.</item>
-        <item quantity="other">Nya kapitel från skribenter på %1$s och %2$s gratis klassiker, efter genre och tagg.</item>
+        <item quantity="one">Gratis berättelser, dikter, pjäser och klassiker att läsa på nätet. Nya kapitel från skribenter på %1$s och %2$s klassiker, efter genre och tagg.</item>
+        <item quantity="few">Gratis berättelser, dikter, pjäser och klassiker att läsa på nätet. Nya kapitel från skribenter på %1$s och %2$s klassiker, efter genre och tagg.</item>
+        <item quantity="other">Gratis berättelser, dikter, pjäser och klassiker att läsa på nätet. Nya kapitel från skribenter på %1$s och %2$s klassiker, efter genre och tagg.</item>
     </plurals>
     <string name="discovery__lists__following">Nytt från skribenter du följer</string>
     <string name="discovery__lists__followingEyebrow">Följer</string>
@@ -289,9 +287,9 @@
     <!-- %1 = productName -->
     <string name="discovery__classicsPage__documentTitle">Klassiker · %1$s</string>
     <string name="discovery__classicsPage__kicker">Klassiker</string>
-    <string name="discovery__classicsPage__titleNoCount">Böcker, gratis och kompletta</string>
-    <string name="discovery__classicsPage__lead">Gratis att läsa i sin helhet, med källa och licens angivna för varje klassiker.</string>
-    <string name="discovery__classicsPage__howLink">Så väljer vi klassiker</string>
+    <string name="discovery__classicsPage__title">Gratis klassiker att läsa på nätet</string>
+    <string name="discovery__classicsPage__leadNoCount">Varje bok anger var den kommer ifrån och vilken licens den har.</string>
+    <string name="discovery__classicsPage__howLink">Så väljer och kontrollerar vi klassiker</string>
     <string name="discovery__classicsPage__passageLabel">Ett avsnitt ur klassikerna</string>
     <string name="discovery__classicsPage__readFromHere">Läs härifrån</string>
     <!-- %1 = title -->
@@ -320,10 +318,10 @@
     <string name="discovery__classicsPage__endSearch">Sök</string>
     <string name="discovery__classicsPage__endRest">och på varje genresida.</string>
     <!-- %1 = formatted -->
-    <plurals name="discovery__classicsPage__title">
-        <item quantity="one">%1$s bok, gratis och komplett</item>
-        <item quantity="few">%1$s böcker, gratis och kompletta</item>
-        <item quantity="other">%1$s böcker, gratis och kompletta</item>
+    <plurals name="discovery__classicsPage__lead">
+        <item quantity="one">%1$s klassiker. Varje bok anger var den kommer ifrån och vilken licens den har.</item>
+        <item quantity="few">%1$s klassiker. Varje bok anger var den kommer ifrån och vilken licens den har.</item>
+        <item quantity="other">%1$s klassiker. Varje bok anger var den kommer ifrån och vilken licens den har.</item>
     </plurals>
     <string name="discovery__cookbooks__doorsLabel">Genrer för kokböcker</string>
     <string name="discovery__cookbooks__chipsLabel">Visa bara</string>

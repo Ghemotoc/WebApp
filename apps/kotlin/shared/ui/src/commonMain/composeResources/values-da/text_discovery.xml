@@ -7,11 +7,9 @@
     <string name="discovery__discover__empty">Ingen fortællinger endnu. Skriv den første.</string>
     <string name="discovery__discover__writeLink">Begynd at skrive</string>
     <string name="discovery__discover__howRanking">Sådan sorterer vi</string>
-    <!-- %1 = date -->
-    <string name="discovery__discover__eyebrow">Læs · %1$s</string>
-    <string name="discovery__discover__heading">Fortællinger, digte, skuespil og essays.</string>
+    <string name="discovery__discover__heading">Fortællinger, digte, skuespil og essays</string>
     <!-- %1 = productName -->
-    <string name="discovery__discover__introNoClassics">Nye kapitler fra skribenter på %1$s, efter genre og emneord.</string>
+    <string name="discovery__discover__introNoClassics">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s, efter genre og emneord.</string>
     <string name="discovery__discover__everyShelf">Det var alle hylderne</string>
     <string name="discovery__discover__everyShelfMore">Der er mere i</string>
     <string name="discovery__discover__everyShelfLink">Søg og på hver genres side.</string>
@@ -19,9 +17,9 @@
     <string name="discovery__discover__title">Læs</string>
     <!-- %1 = productName, %2 = formatted -->
     <plurals name="discovery__discover__introClassics">
-        <item quantity="one">Nye kapitler fra skribenter på %1$s og %2$s gratis klassiker, efter genre og emneord.</item>
-        <item quantity="few">Nye kapitler fra skribenter på %1$s og %2$s gratis klassikere, efter genre og emneord.</item>
-        <item quantity="other">Nye kapitler fra skribenter på %1$s og %2$s gratis klassikere, efter genre og emneord.</item>
+        <item quantity="one">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s og %2$s klassiker, efter genre og emneord.</item>
+        <item quantity="few">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s og %2$s klassikere, efter genre og emneord.</item>
+        <item quantity="other">Gratis fortællinger, digte, skuespil og klassikere at læse online. Nye kapitler fra skribenter på %1$s og %2$s klassikere, efter genre og emneord.</item>
     </plurals>
     <string name="discovery__lists__following">Nyt fra skribenter, du følger</string>
     <string name="discovery__lists__followingEyebrow">Følger</string>
@@ -289,9 +287,9 @@
     <!-- %1 = productName -->
     <string name="discovery__classicsPage__documentTitle">Klassikere · %1$s</string>
     <string name="discovery__classicsPage__kicker">Klassikere</string>
-    <string name="discovery__classicsPage__titleNoCount">Gratis og komplette bøger</string>
-    <string name="discovery__classicsPage__lead">Gratis at læse fra ende til anden, med kilde og licens angivet ved hver klassiker.</string>
-    <string name="discovery__classicsPage__howLink">Sådan bliver klassikerne valgt</string>
+    <string name="discovery__classicsPage__title">Gratis klassikere at læse online</string>
+    <string name="discovery__classicsPage__leadNoCount">Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</string>
+    <string name="discovery__classicsPage__howLink">Sådan vælger og tjekker vi klassikerne</string>
     <string name="discovery__classicsPage__passageLabel">En passage fra klassikerne</string>
     <string name="discovery__classicsPage__readFromHere">Læs videre herfra</string>
     <!-- %1 = title -->
@@ -320,10 +318,10 @@
     <string name="discovery__classicsPage__endSearch">Søg</string>
     <string name="discovery__classicsPage__endRest">og på hver genres side.</string>
     <!-- %1 = formatted -->
-    <plurals name="discovery__classicsPage__title">
-        <item quantity="one">%1$s bog, gratis og komplet</item>
-        <item quantity="few">%1$s bøger, gratis og komplette</item>
-        <item quantity="other">%1$s bøger, gratis og komplette</item>
+    <plurals name="discovery__classicsPage__lead">
+        <item quantity="one">%1$s klassiker. Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</item>
+        <item quantity="few">%1$s klassikere. Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</item>
+        <item quantity="other">%1$s klassikere. Hver bog angiver, hvor den kommer fra, og hvilken licens den har.</item>
     </plurals>
     <string name="discovery__cookbooks__doorsLabel">Genrer for kogebøger</string>
     <string name="discovery__cookbooks__chipsLabel">Vis kun</string>

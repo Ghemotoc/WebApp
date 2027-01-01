@@ -268,7 +268,7 @@
     <string name="common__website__help__notFoundHeading">Page d’aide introuvable</string>
     <string name="common__website__help__notFound">Elle a été déplacée ou retirée. Toutes les pages d’aide sont dans l’Aide.</string>
     <string name="common__website__help__searchLabel">Rechercher dans l’aide</string>
-    <string name="common__website__help__searchPlaceholder">Rechercher dans l’aide</string>
+    <string name="common__website__help__searchPlaceholder">Chercher, par exemple « programmer un chapitre »</string>
     <string name="common__website__help__searchResults_zero">Aucun résultat. Essaie d’autres mots ou pose-nous la question ci-dessous.</string>
     <string name="common__website__help__breadcrumb">Fil d’Ariane</string>
     <string name="common__website__help__stillStuck__heading">Toujours besoin d’aide ?</string>
