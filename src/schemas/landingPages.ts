@@ -820,6 +820,11 @@ export const landingBlockSchema = z.object({
   picture_hidden: z.boolean().optional(),
   /** closing only: the quiet link alone, without the page's main button (S1-E20-16). */
   main_button_hidden: z.boolean().optional(),
+  /**
+   * facts_table and two_lists: the icon beside each row's label or each list's name, in order, with
+   * commas between them ("tag, lock, globe"; S1-E20-25). The same in every language.
+   */
+  row_icons: z.string().optional(),
 });
 export type LandingBlock = z.infer<typeof landingBlockSchema>;
 

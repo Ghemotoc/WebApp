@@ -18,7 +18,6 @@ import { THEME_STORAGE_KEY } from '../src/lib/theme';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { expectLookRules } from './support/lookCheck';
-import { expectNoOverlaps } from './support/noOverlap';
 import { expect, test } from './support/test';
 
 /**
@@ -97,9 +96,7 @@ test.describe('footer pages', () => {
     await expect(page).toHaveTitle(/^Partner with (?!\{\{)/);
   });
 
-  test('Team up with us keeps the look rules by day and at night, and fits a narrow phone in German', async ({
-    page,
-  }) => {
+  test('Team up with us keeps the look rules by day and at night', async ({ page }) => {
     const title = page.getByRole('heading', { level: 1 });
     await page.goto('/c/partners');
     await expect(title).toBeVisible();
@@ -108,13 +105,6 @@ test.describe('footer pages', () => {
     await page.reload();
     await expect(title).toBeVisible();
     await expectLookRules(page);
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto('/de/c/partners');
-    await expect(title).toBeVisible();
-    await expectNoOverlaps(page, 'the page in German at 320 px');
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
-    ).toBeLessThanOrEqual(0);
   });
 
   test('About us opens from the footer, names the product and ends with a button to Contact us', async ({

@@ -8,8 +8,11 @@
  * class" (the part before " · " stands in for the number), a Facts table entry is a label and its value. Every word comes from the CMS.
  * S1-E20-22 (Where to post): a Facts table with a tint takes the shared page drawing of epic S1-E20,
  * a tinted band that folds into rows on phones; without a tint it stays as it was.
- * Who shows it: SignatureBlockView. What it calls: wordsOf, entriesOf, tintClassOf and PhoneFold.
+ * S1-E20-25: a Facts table can have an icon beside each label.
+ * Who shows it: SignatureBlockView. What it calls: wordsOf, entriesOf, tintClassOf, PhoneFold and PlaceIcon.
  */
+import { PlaceIcon } from '@/components/icons/PlaceIcon';
+import { parseRowIcons, type PlaceIconName } from '@/lib/place-icons';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
 import { useIsPhoneWidth } from '../hooks/useIsPhoneWidth';
@@ -75,6 +78,21 @@ export function TimelineBlock({ block, language }: TermBlockProps) {
 }
 
 /**
+ * A row's label with its icon, when it has one (S1-E20-25).
+ *
+ * @returns the label, one line of icon and words
+ */
+function FactLabel({ title, icon }: { title: string; icon: PlaceIconName | undefined }) {
+  if (icon === undefined) return title;
+  return (
+    <span className="flex items-center gap-3">
+      <PlaceIcon name={icon} />
+      <span className="min-w-0">{title}</span>
+    </span>
+  );
+}
+
+/**
  * A facts table on a tint (S1-E20-22): labels beside their values from 600 px, and on phones rows
  * that open, the first one open so a reader sees what the others hold.
  *
@@ -83,6 +101,7 @@ export function TimelineBlock({ block, language }: TermBlockProps) {
 function TintedFactsTable({ block, language }: TermBlockProps) {
   const isPhone = useIsPhoneWidth();
   const entries = entriesOf(block, language);
+  const icons = parseRowIcons(block.row_icons);
   return (
     <section className="flex flex-col gap-4 sm:gap-6">
       <h2 className="m-0 type-heading text-ink-heading sm:type-title">
@@ -97,7 +116,7 @@ function TintedFactsTable({ block, language }: TermBlockProps) {
               className="border-b border-ink/15 last:border-b-0"
               summary={
                 <h3 className="m-0 min-w-0 font-body type-label font-semibold wrap-anywhere text-ink-heading">
-                  {entry.title}
+                  <FactLabel title={entry.title} icon={icons[position]} />
                 </h3>
               }
             >
@@ -109,13 +128,13 @@ function TintedFactsTable({ block, language }: TermBlockProps) {
         <dl
           className={`m-0 flex flex-col rounded-card px-6 py-4 lg:px-10 ${tintClassOf(block.tint)}`}
         >
-          {entries.map((entry) => (
+          {entries.map((entry, position) => (
             <div
               key={entry.title}
               className="grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-6 border-b border-ink/15 py-5 last:border-b-0"
             >
               <dt className="type-long font-semibold wrap-anywhere text-ink-heading">
-                {entry.title}
+                <FactLabel title={entry.title} icon={icons[position]} />
               </dt>
               <dd className="m-0 max-w-[66ch] type-long wrap-anywhere text-ink">{entry.body}</dd>
             </div>
@@ -134,6 +153,7 @@ function TintedFactsTable({ block, language }: TermBlockProps) {
  */
 export function FactsTableBlock({ block, language }: TermBlockProps) {
   if (block.tint !== undefined) return <TintedFactsTable block={block} language={language} />;
+  const icons = parseRowIcons(block.row_icons);
   return (
     <section className="flex flex-col gap-8 sm:gap-10">
       <h2 className={headingClass}>{wordsOf(block, language, 'heading')}</h2>
@@ -144,7 +164,7 @@ export function FactsTableBlock({ block, language }: TermBlockProps) {
             className="grid gap-1 border-b border-hairline py-4 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-6"
           >
             <dt className="type-label font-semibold text-ink-heading wrap-anywhere">
-              {entry.title}
+              <FactLabel title={entry.title} icon={icons[position]} />
             </dt>
             <dd className="m-0 type-body text-ink wrap-anywhere">{entry.body}</dd>
           </div>

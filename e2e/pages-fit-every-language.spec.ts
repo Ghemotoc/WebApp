@@ -6,13 +6,15 @@
  * What it proves, at 390 px and in the language that broke each page:
  * - the story settings (German, Spanish, French), the Hub's Home and a forum (German) and the
  *   Storyline (Norwegian, Danish) don't scroll sideways;
- * - in the four languages whose word for the Inbox was too long, the phone header stays one line.
+ * - in the four languages whose word for the Inbox was too long, the phone header stays one line;
+ * - the public pages of epic S1-E20 and Help fit the narrowest phone in German, 320 px (S1-E20-25).
  * Test data: the seed story "Stația meteo" of adult_writer; the writer's language is put back.
  */
 import { type Browser, type Page } from '@playwright/test';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { expectNoOverlaps } from './support/noOverlap';
 import { elementsPastTheEdge } from './support/pastTheEdge';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 import { closeReleasedLanguages, openReleasedLanguages } from './support/releasedLanguages';
@@ -30,6 +32,15 @@ const widePages = [
   { language: 'de', address: '/forums/writing-craft' },
   { language: 'nb', address: storyline },
   { language: 'da', address: storyline },
+];
+
+/** Public pages that a visitor opens, tried in German, whose words are the longest. */
+const publicPages = [
+  '/help',
+  '/c/teachers',
+  '/c/together',
+  '/c/partners',
+  '/c/where-to-post-your-writing',
 ];
 
 /** Opens a page on a phone as adult_writer, in one language. */
@@ -63,6 +74,23 @@ test.describe('pages fit a phone in every language (S1-E18-37)', () => {
       await page.waitForLoadState('networkidle');
       const width = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(width, await elementsPastTheEdge(page)).toBeLessThanOrEqual(390);
+    });
+  }
+
+  for (const address of publicPages) {
+    test(`${address} fits a phone of 320 px in de`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/de${address}`);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+      // A missing page is drawn in German too, so the page's own address must be the live one.
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        new RegExp(`/de${address}$`),
+      );
+      await page.waitForLoadState('networkidle');
+      await expectNoOverlaps(page, `${address} in German at 320 px`);
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width, await elementsPastTheEdge(page)).toBeLessThanOrEqual(320);
     });
   }
 

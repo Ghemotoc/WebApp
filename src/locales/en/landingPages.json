@@ -289,7 +289,8 @@
       "teacher_name": "Teacher",
       "owner_name": "Owner",
       "thread_lines": "Threads",
-      "space_rules": "Rules"
+      "space_rules": "Rules",
+      "row_icons": "Icons of the rows"
     },
     "problems": {
       "empty": "fill this in",
@@ -330,7 +331,8 @@
       "rows_unequal": "both languages need the same plans and the same rows, in the same order",
       "showcase_unknown": "Pick one of the pictures, or none.",
       "lines_wrong_number": "the number of lines is outside the limits in the hint, or differs between languages",
-      "bad_line": "a line doesn’t follow the format in the hint, or names an icon, photo or goal the page doesn’t have"
+      "bad_line": "a line doesn’t follow the format in the hint, or names an icon, photo or goal the page doesn’t have",
+      "row_icons": "Use names from the list, one for each row, with commas between them."
     },
     "failures": {
       "take_down_before_show_from": "The take-down date must come after the “show from” date.",
@@ -491,7 +493,8 @@
       "paper": "Sheet of paper",
       "yarn": "Balls of yarn",
       "fluff": "Ball of fluff"
-    }
+    },
+    "rowIconsHint": "One name for each row, in order, with commas between them. Names: {{names}}"
   },
   "picture": {
     "states": {

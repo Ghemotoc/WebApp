@@ -289,7 +289,8 @@
       "teacher_name": "Profesorul",
       "owner_name": "Proprietar",
       "thread_lines": "Discuții",
-      "space_rules": "Reguli"
+      "space_rules": "Reguli",
+      "row_icons": "Pictogramele rândurilor"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -330,7 +331,8 @@
       "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine",
       "showcase_unknown": "Alege una dintre imagini sau niciuna.",
       "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi",
-      "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are"
+      "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are",
+      "row_icons": "Folosește nume din listă, câte unul pentru fiecare rând, cu virgulă între ele."
     },
     "failures": {
       "take_down_before_show_from": "Data scoaterii trebuie să fie după data „Afișează de la”.",
@@ -491,7 +493,8 @@
       "paper": "Foaie de hârtie",
       "yarn": "Gheme de lână",
       "fluff": "Ghem de puf"
-    }
+    },
+    "rowIconsHint": "Câte un nume pentru fiecare rând, în ordine, cu virgulă între ele. Nume: {{names}}"
   },
   "picture": {
     "states": {

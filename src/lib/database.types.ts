@@ -19581,6 +19581,7 @@ export type Database = {
         Returns: string[];
       };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
+      landing_row_icon_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
       landing_signature_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_space_problems: { Args: { block: Json; block_path: string }; Returns: string[] };

@@ -5,14 +5,17 @@
  *
  * The board draws one tile per topic. Our topics are the sections staff give each help page in
  * the CMS, so a tile is a section heading with that section's pages under it; the pages keep their
- * order. Four tiles across on a wide screen, two on a tablet and one on a phone.
- * Who shows it: HelpCentrePage, with the pages its search left. What it calls: withBrand.
+ * order. Four tiles across on a wide screen, two on a tablet and one on a phone. An icon beside the
+ * heading helps somebody in a hurry to find one tile of five (S1-E20-25).
+ * Who shows it: HelpCentrePage, with the pages its search left. What it calls: withBrand, PlaceIcon.
  */
 
+import { PlaceIcon } from '@/components/icons/PlaceIcon';
 import type { HelpPageContent } from '@/schemas/websiteContent';
 
 import type { ParsedEntry } from '../hooks/useWebsiteContent';
 import { withBrand } from '../lib/brandText';
+import { helpTopicIcon } from '../lib/helpTopicIcon';
 import { WebsiteLink } from './WebsiteLink';
 import { languageAttributes } from '@/lib/text-direction';
 
@@ -34,6 +37,27 @@ function pagesBySection(
 }
 
 /**
+ * A tile's heading with its icon. A section without a known page has words only.
+ *
+ * @returns the heading
+ */
+function TopicHeading({
+  section,
+  pages,
+}: {
+  section: string;
+  pages: ParsedEntry<HelpPageContent>[];
+}) {
+  const icon = helpTopicIcon(pages.map((page) => page.entryKey));
+  return (
+    <h2 className="m-0 flex items-center gap-3 font-heading type-subheading text-ink-heading">
+      {icon !== undefined && <PlaceIcon name={icon} />}
+      <span className="min-w-0">{section}</span>
+    </h2>
+  );
+}
+
+/**
  * Renders the tiles.
  *
  * @param props.pages - the help pages to show
@@ -49,9 +73,7 @@ export function HelpTopicTiles({ pages }: { pages: ParsedEntry<HelpPageContent>[
           {...languageAttributes(sectionPages[0]?.languageCode)}
           className="flex min-w-0 flex-col gap-3 rounded-card bg-surface p-6"
         >
-          <h2 className="m-0 font-heading type-subheading text-ink-heading">
-            {withBrand(section)}
-          </h2>
+          <TopicHeading section={withBrand(section)} pages={sectionPages} />
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {sectionPages.map((page) => (
               <li key={page.entryKey}>

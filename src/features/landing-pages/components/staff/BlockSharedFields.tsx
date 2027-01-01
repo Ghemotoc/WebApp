@@ -17,6 +17,7 @@ import { Chip } from '@/components/ui/Chip';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
+import { placeIconNames } from '@/lib/place-icons';
 import {
   landingAgeGroups,
   landingClosingPictures,
@@ -305,6 +306,42 @@ function IconCardsFields(props: BlockSharedFieldsProps) {
   );
 }
 
+/**
+ * The icons beside a block's rows, in order (S1-E20-25).
+ *
+ * @returns the text field
+ */
+function RowIconsField({ block, index, problems, onChange }: BlockSharedFieldsProps) {
+  const { t } = useLandingPageTranslation();
+  const problem = problemFor(problems, `blocks.${index}.row_icons`);
+  return (
+    <div className="w-full max-w-[480px]">
+      <TextInput
+        id={`landing-b${index}-row-icons`}
+        label={t('editor.fields.row_icons')}
+        hint={t('editor.rowIconsHint', { names: placeIconNames.join(', ') })}
+        value={block.row_icons ?? ''}
+        errorMessage={problem === null ? undefined : t('editor.problems.row_icons')}
+        onChange={(event) => onChange({ ...block, row_icons: event.target.value })}
+      />
+    </div>
+  );
+}
+
+/**
+ * The facts table's fields: its tint (S1-E20-22) and the icons beside its labels.
+ *
+ * @returns the two fields
+ */
+function FactsTableFields(props: BlockSharedFieldsProps) {
+  return (
+    <div className="flex flex-col gap-3">
+      <TintField {...props} />
+      <RowIconsField {...props} />
+    </div>
+  );
+}
+
 /** The kinds whose shared fields are a component of their own. */
 const ownFieldsByKind: Partial<
   Record<LandingBlock['kind'], (props: BlockSharedFieldsProps) => ReactNode>
@@ -315,6 +352,8 @@ const ownFieldsByKind: Partial<
   closing: ClosingFields,
   icon_cards: IconCardsFields,
   featured: FeaturedFields,
+  facts_table: FactsTableFields,
+  two_lists: RowIconsField,
 };
 
 /**

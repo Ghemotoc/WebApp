@@ -215,6 +215,23 @@
       "play": ["play", "fill"]
     }
   },
+  "place": {
+    "about": "Topics on the Help page and rows of the public pages, each beside words that say the same.",
+    "forApps": false,
+    "icons": {
+      "plant": ["plant", "regular"],
+      "wrench": ["wrench", "regular"],
+      "shield": ["shield", "regular"],
+      "users_three": ["users-three", "regular"],
+      "scales": ["scales", "regular"],
+      "tag": ["tag", "regular"],
+      "lock": ["lock", "regular"],
+      "megaphone": ["megaphone", "regular"],
+      "signature": ["signature", "regular"],
+      "globe": ["globe", "regular"],
+      "chats_circle": ["chats-circle", "regular"]
+    }
+  },
   "editor": {
     "about": "The toolbars of the writing page and the list of chapters.",
     "forApps": false,

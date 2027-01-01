@@ -45102,14 +45102,14 @@ CREATE OR REPLACE FUNCTION "public"."landing_icon_card_problems"("block" "jsonb"
       || '(\| *(lilac|sky|yellow|pink|green)? *'
       || '(\| *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *'
       || '(; *[^|;>]*[^|;> ][^|;>]*> */[a-z0-9_-][a-z0-9/_-]* *)*)?)?$')
-  else '{}'::text[] end;
+  else public.landing_row_icon_problems(block, block_path) end;
 $_$;
 
 
 ALTER FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards (S1-E20-22, S1-E20-16).';
+COMMENT ON FUNCTION "public"."landing_icon_card_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line format of the landing page block with icon cards, icon_cards, and the icons beside the rows of other blocks (S1-E20-22, S1-E20-16, S1-E20-25).';
 
 
 
@@ -45821,6 +45821,30 @@ ALTER FUNCTION "public"."landing_reminder_json"("target_page_id" "uuid", "conten
 
 
 COMMENT ON FUNCTION "public"."landing_reminder_json"("target_page_id" "uuid", "content" "jsonb") IS 'Internal: a landing page''s Remind me state for the reader (CONTESTS-13a2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_row_icon_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when block ->> 'kind' not in ('facts_table', 'two_lists') then '{}'::text[]
+    when btrim(coalesce(block ->> 'row_icons', '')) = '' then '{}'::text[]
+    when exists (
+      select 1 from unnest(string_to_array(block ->> 'row_icons', ',')) as names (name)
+      where btrim(names.name) not in ('plant', 'wrench', 'shield', 'users_three', 'scales', 'tag', 'lock',
+        'megaphone', 'signature', 'globe', 'chats_circle')
+    ) then array[block_path || '.row_icons:unknown']
+    else '{}'::text[]
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_row_icon_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_row_icon_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the icons beside the rows of a landing page block, row_icons (S1-E20-25).';
 
 
 
@@ -109079,6 +109103,10 @@ REVOKE ALL ON FUNCTION "public"."landing_reading_sample_problems"("block" "jsonb
 
 
 REVOKE ALL ON FUNCTION "public"."landing_reminder_json"("target_page_id" "uuid", "content" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_row_icon_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 
