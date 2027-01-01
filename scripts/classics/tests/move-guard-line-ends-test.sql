@@ -15,7 +15,8 @@
 -- 10 chapter titles found by title, author and language, without an address;
 -- 11 a row that folds one chapter and adds another keeps the count: with "moves_from" it loads clean, passes a
 --    second run, and a like from "moves_from" on skips it;
--- 12 a like between two parts of one book: the later part stops the run with "half moved".
+-- 12 a like between two parts of one book: the later part stops the run with "half moved";
+-- 13 a new book in two parts with a reading place after part 1: part 2 only adds chapters and loads.
 \set ON_ERROR_STOP off
 begin;
 -- A fresh test database has no classics account: the test writer takes its handle (coordinator, 1 Jan 2027).
@@ -174,5 +175,13 @@ savepoint s4;
 select pg_temp.load_classic((select w from half) || jsonb_build_object('chapters', jsonb_build_array((select w -> 'chapters' -> 2 from half))));
 select 'TEST 12 the half-moved part did not stop the run: false';
 rollback to savepoint s4;
+-- 13: a new book in two parts, a reading place after part 1: part 2 only adds chapters and loads
+create temp table fresh as select pg_temp.book('Moveguard Test Fresh', (select bodies from b3)) as w;
+select pg_temp.load_classic((select w from fresh) || jsonb_build_object('chapters', (select w -> 'chapters' from fresh) #- '{2}'));
+insert into public.reading_positions (user_id, story_id, chapter_id, percent, device_kind)
+  select (select id from reader), story_id, id, 30, 'phone' from public.chapters where story_id = pg_temp.story('Moveguard Test Fresh') and position = 2;
+insert into answers select 13, pg_temp.load_classic((select w from fresh) || jsonb_build_object('chapters', jsonb_build_array((select w -> 'chapters' -> 2 from fresh))));
+select 'TEST 13 part 2 of a new book loads after a reading place: ' || (answer not like '%skipped%')::text
+  || ', 3 chapters: ' || (pg_temp.live('Moveguard Test Fresh') = 3)::text from answers where n = 13;
 select n, answer from answers order by n;
 rollback;

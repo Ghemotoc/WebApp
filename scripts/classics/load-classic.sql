@@ -754,14 +754,26 @@ begin
      and (work ->> 'chapter_total') is not null then
     move_from := coalesce((work ->> 'moves_from')::integer, 1);
     move_live := (select count(*) from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null);
-    move_check := move_live <> (work ->> 'chapter_total')::integer
-      or ((work ->> 'moves_from') is not null and exists (
+    -- Fewer live chapters than the total and no "moves_from": a new book loading in parts, or one that
+    -- grows at the end. Only a chapter of this part that is already live at its number with another text or
+    -- title moves text; a part that only adds chapters goes on (coordinator, 1 Jan 2027).
+    move_check := case
+      when (work ->> 'moves_from') is not null then exists (
         select 1 from jsonb_array_elements(work -> 'chapters') as carried
         where not exists (select 1 from public.chapters
           where chapters.story_id = saved_story_id and chapters.deleted_at is null
             and chapters.position = (carried ->> 'position')::integer
             and chapters.draft_body = public.check_chapter_text_for_language(carried ->> 'body', work ->> 'language')
-            and chapters.draft_title = left(public.normalise_letters_for(btrim(carried ->> 'title'), work ->> 'language'), 200))));
+            and chapters.draft_title = left(public.normalise_letters_for(btrim(carried ->> 'title'), work ->> 'language'), 200)))
+        or move_live <> (work ->> 'chapter_total')::integer
+      when move_live > (work ->> 'chapter_total')::integer then true
+      when move_live < (work ->> 'chapter_total')::integer then exists (
+        select 1 from jsonb_array_elements(work -> 'chapters') as carried
+        join public.chapters on chapters.story_id = saved_story_id and chapters.deleted_at is null
+          and chapters.position = (carried ->> 'position')::integer
+        where chapters.draft_body is distinct from public.check_chapter_text_for_language(carried ->> 'body', work ->> 'language')
+          or chapters.draft_title is distinct from left(public.normalise_letters_for(btrim(carried ->> 'title'), work ->> 'language'), 200))
+      else false end;
   else
     move_check := false;
   end if;
