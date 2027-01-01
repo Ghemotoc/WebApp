@@ -91,7 +91,7 @@
     <!-- %1 = name -->
     <string name="messages__block__title">Bloquear %1$s?</string>
     <!-- %1 = name -->
-    <string name="messages__block__body">Nenhum dos dois pode mandar mensagens, mencionar nem seguir o outro. %1$s não fica sabendo.</string>
+    <string name="messages__block__body">Vocês não podem mais trocar mensagens nem seguir um ao outro. %1$s não fica sabendo.</string>
     <!-- %1 = name -->
     <string name="messages__block__confirm">Bloquear %1$s</string>
     <string name="messages__block__saving">Bloqueando…</string>

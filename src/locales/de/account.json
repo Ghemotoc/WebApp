@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Benutzername",
-    "hint": "3 bis 30 Zeichen, damit andere dich finden und erwähnen können. Schimpfwörter, Namen wie aus unserem Team und täuschend ähnliche Buchstaben sind gesperrt.",
+    "hint": "3 bis 30 Zeichen, damit andere dich finden können. Schimpfwörter, Namen wie aus unserem Team und täuschend ähnliche Buchstaben sind gesperrt.",
     "checking": "Wird geprüft …",
     "free": "@{{handle}} ist frei.",
     "checkFailed": "Das konnte jetzt nicht geprüft werden. Wir prüfen es beim Speichern.",
@@ -286,7 +286,7 @@
       "heading": "Hier sicher bleiben",
       "stepLine": "Schritt {{step}} von {{total}} · für Mitglieder unter 18",
       "blockHeading": "Jemanden blockieren",
-      "blockBody": "Drücke in einem Profil oder Chat „Blockieren“. Die Person kann dir dann nicht schreiben, dich nicht erwähnen und dir nicht folgen, und sie erfährt es nicht.",
+      "blockBody": "Drücke in einem Profil oder Chat „Blockieren“. Die Person kann dir dann nicht schreiben und dir nicht folgen, und sie erfährt es nicht.",
       "reportHeading": "Alles lässt sich melden",
       "reportBody": "Bei jeder Geschichte, jedem Kommentar, Beitrag und jeder Nachricht gibt es „Melden“. Ein Mensch liest jede Meldung.",
       "messagesHeading": "Wer dir schreiben kann",

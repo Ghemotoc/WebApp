@@ -87,7 +87,7 @@
     "open": "Bloquear {{name}}",
     "eyebrow": "Bloquear",
     "title": "Bloquear {{name}}?",
-    "body": "Nenhum dos dois pode mandar mensagens, mencionar nem seguir o outro. {{name}} não fica sabendo.",
+    "body": "Vocês não podem mais trocar mensagens nem seguir um ao outro. {{name}} não fica sabendo.",
     "confirm": "Bloquear {{name}}",
     "saving": "Bloqueando…",
     "cancel": "Não bloquear",

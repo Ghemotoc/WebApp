@@ -86,7 +86,7 @@
     "open": "Blockera {{name}}",
     "eyebrow": "Blockera",
     "title": "Blockera {{name}}?",
-    "body": "Ingen av er kan skicka meddelanden till, nämna eller följa den andra. {{name}} får inte veta det.",
+    "body": "Ingen av er kan skicka meddelanden till eller följa den andra. {{name}} får inte veta det.",
     "confirm": "Blockera {{name}}",
     "saving": "Blockerar …",
     "cancel": "Blockera inte",
