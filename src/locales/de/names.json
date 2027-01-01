@@ -86,5 +86,19 @@
   "closing": {
     "title": "Gib dem Namen eine Geschichte",
     "body": "Schreib heute Abend eine Zeile. Wenn der Name morgen nicht mehr passt, ändere ihn."
+  },
+  "use": {
+    "button": "Diesen Namen verwenden",
+    "short": "Verwenden",
+    "buttonLabel": "Diesen Namen verwenden: {{name}}",
+    "shortLabel": "Verwenden: {{name}}",
+    "title": "Neue Figur",
+    "name": "Name",
+    "story": "Welche Geschichte?",
+    "create": "Figur erstellen",
+    "pickAnother": "Anderen Namen aussuchen",
+    "noStory": "Eine Figur braucht zuerst eine Geschichte. Der Name wartet hier.",
+    "startStory": "Geschichte beginnen",
+    "findName": "Namen finden"
   }
 }

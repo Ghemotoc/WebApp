@@ -86,5 +86,19 @@
   "closing": {
     "title": "Gi navnet en fortelling",
     "body": "Skriv én linje i kveld. Passer ikke navnet i morgen, bytter du det."
+  },
+  "use": {
+    "button": "Bruk dette navnet",
+    "short": "Bruk",
+    "buttonLabel": "Bruk dette navnet: {{name}}",
+    "shortLabel": "Bruk {{name}}",
+    "title": "Ny karakter",
+    "name": "Navn",
+    "story": "Hvilken fortelling?",
+    "create": "Opprett karakter",
+    "pickAnother": "Velg et annet navn",
+    "noStory": "En karakter trenger en fortelling først. Navnet venter her.",
+    "startStory": "Begynn på en fortelling",
+    "findName": "Finn et navn"
   }
 }

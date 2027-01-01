@@ -11,20 +11,16 @@
  * never share a drawn cover.
  */
 import { automaticCoverFor, designsForRow } from '@/components/covers/automaticCover';
-import type { MyStory } from '@/features/writing/api/stories';
+import type { PlannedStory } from '../lib/storiesInPlanOrder';
 import { cn } from '@/lib/utils';
 
-import type { StoryPlanSummary } from '../api/storyPlanList';
 import type { PlanGroupKind } from '../lib/planGroups';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { PlanCard } from './PlanCard';
 
 /** One plan and its story, as the shelf draws it. */
-export interface PlanShelfItem {
-  story: MyStory;
-  plan: StoryPlanSummary;
-}
+export type PlanShelfItem = PlannedStory;
 
 /** What one shelf needs. */
 export interface PlanShelfProps {

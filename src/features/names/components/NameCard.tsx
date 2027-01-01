@@ -19,6 +19,7 @@ import { useNamesTranslation } from '../registerNamesTranslations';
 
 import { LoadFailedLine } from './LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
+import { UseNameLink } from './UseNameLink';
 
 /**
  * The size of the name: a short one is large, a long one still fits the card on one line (the
@@ -66,7 +67,7 @@ function NameOnCard({ card, language }: { card: NameCardData; language: NameLang
 /**
  * Renders the card.
  *
- * @returns the card with its one button
+ * @returns the card with its button and "Use this name"
  */
 export function NameCard({ first, language }: NameCardProps) {
   const { t } = useNamesTranslation();
@@ -100,19 +101,22 @@ export function NameCard({ first, language }: NameCardProps) {
         {surprise.data?.[0] !== undefined && t('card.announced', { name: card.name })}
       </p>
       <div className="relative mt-5 flex flex-col items-center gap-2 sm:mt-8">
-        <button
-          type="button"
-          onClick={() =>
-            surprise.mutate({ languageSlug: language?.slug ?? null, letter: null, howMany: 1 })
-          }
-          className={buttonClassName(
-            { variant: 'secondary' },
-            'h-auto min-h-11 w-full py-2 sm:w-auto',
-          )}
-        >
-          <ActionIcon name="shuffle" size={20} className="shrink-0" />
-          {t('card.surprise')}
-        </button>
+        <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <button
+            type="button"
+            onClick={() =>
+              surprise.mutate({ languageSlug: language?.slug ?? null, letter: null, howMany: 1 })
+            }
+            className={buttonClassName(
+              { variant: 'secondary' },
+              'h-auto min-h-11 w-full py-2 sm:w-auto',
+            )}
+          >
+            <ActionIcon name="shuffle" size={20} className="shrink-0" />
+            {t('card.surprise')}
+          </button>
+          <UseNameLink name={card.name} />
+        </div>
         {surprise.isError && <LoadFailedLine />}
       </div>
     </section>

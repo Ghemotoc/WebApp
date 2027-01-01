@@ -87,5 +87,19 @@
   "closing": {
     "title": "Dê uma história ao nome",
     "body": "Escreva uma linha hoje à noite. Se amanhã o nome não combinar, troque."
+  },
+  "use": {
+    "button": "Usar este nome",
+    "short": "Usar",
+    "buttonLabel": "Usar este nome: {{name}}",
+    "shortLabel": "Usar {{name}}",
+    "title": "Novo personagem",
+    "name": "Nome",
+    "story": "Em qual história?",
+    "create": "Criar personagem",
+    "pickAnother": "Escolher outro nome",
+    "noStory": "Um personagem precisa primeiro de uma história. O nome espera aqui.",
+    "startStory": "Começar uma história",
+    "findName": "Encontrar um nome"
   }
 }

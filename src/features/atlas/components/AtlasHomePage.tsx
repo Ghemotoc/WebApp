@@ -24,13 +24,12 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
-import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
-import type { StoryPlanSummary } from '../api/storyPlanList';
 import { useMyStoryPlans } from '../hooks/useMyStoryPlans';
 import { groupPlans, type PlanGroup } from '../lib/planGroups';
+import { storiesInPlanOrder } from '../lib/storiesInPlanOrder';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { MakeSeriesDialog } from './MakeSeriesDialog';
@@ -38,22 +37,6 @@ import { PlanShelf, type PlanShelfItem } from './PlanShelf';
 
 /** Where New story goes: the usual form, coming back to the new story's plan (S1-E17-01). */
 const newStoryAddress = '/write/new?from=plan';
-
-/**
- * Joins each plan to its story, keeping the server's order (the newest edit first, story 6.1).
- *
- * @param stories - the writer's stories (deleted ones are left out)
- * @param plans - the plans, the newest edit first
- * @returns the cards' data in the order they show
- */
-function itemsInOrder(stories: MyStory[], plans: StoryPlanSummary[]): PlanShelfItem[] {
-  const items: PlanShelfItem[] = [];
-  for (const plan of plans) {
-    const story = stories.find((candidate) => candidate.slug === plan.slug);
-    if (story !== undefined && story.deletedAt === null) items.push({ story, plan });
-  }
-  return items;
-}
 
 /** New story, the page's one main button. */
 function NewStoryLink() {
@@ -151,7 +134,7 @@ function WriterView() {
   const groups =
     plans === undefined
       ? undefined
-      : groupPlans(itemsInOrder(stories, plans), (item) => item.plan.writingStatus);
+      : groupPlans(storiesInPlanOrder(stories, plans), (item) => item.plan.writingStatus);
   return (
     <>
       <HomeHeader />

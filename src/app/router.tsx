@@ -845,6 +845,15 @@ const writeRoutes: RouteObject[] = [
       return { Component: AtlasHomePage };
     },
   },
+  // A name from the names' pages becomes a character (S1-E21-10).
+  {
+    path: '/plan/new-character',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { NewCharacterPage } = await import('@/features/atlas/components/NewCharacterPage');
+      return { Component: NewCharacterPage };
+    },
+  },
   // A writer's series (PREMIUM-2a, board E40): its books in order and its settings.
   {
     path: '/plan/series/:seriesSlug',

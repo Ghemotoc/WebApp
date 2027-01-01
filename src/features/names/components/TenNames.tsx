@@ -18,6 +18,7 @@ import { useNamesTranslation } from '../registerNamesTranslations';
 import { LanguageMenu } from './LanguageMenu';
 import { LoadFailedLine } from './LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
+import { UseNameLink } from './UseNameLink';
 
 /** How many names the box shows at once. */
 const namesShown = 10;
@@ -32,13 +33,16 @@ const namesShown = 10;
 function NameItem({ name, showsOrigin }: { name: NameCardData; showsOrigin: boolean }) {
   const languagesOf = useLanguagesLine();
   return (
-    <li className="flex min-w-0 flex-col gap-2 border-hairline py-3 not-first:border-t max-sm:nth-[n+4]:hidden sm:rounded-card sm:border-0! sm:bg-surface-inner sm:px-5 sm:py-6">
-      {/* bdi: a name in Arabic or Hebrew runs from right to left, and still stands at the card's edge. */}
-      <b className="type-heading font-semibold text-ink-heading wrap-anywhere">
-        <bdi lang={spokenLanguageOf(name)}>{name.name}</bdi>
-      </b>
-      <NameMeaning name={name} className="type-body text-ink" />
-      {showsOrigin && <span className="type-meta text-ink-muted">{languagesOf(name)}</span>}
+    <li className="flex min-w-0 items-center justify-between gap-3 border-hairline py-3 not-first:border-t max-sm:nth-[n+4]:hidden sm:flex-col sm:items-stretch sm:justify-start sm:rounded-card sm:border-0! sm:bg-surface-inner sm:px-5 sm:py-6">
+      <div className="flex min-w-0 flex-col gap-2">
+        {/* bdi: a name in Arabic or Hebrew runs from right to left, and still stands at the card's edge. */}
+        <b className="type-heading font-semibold text-ink-heading wrap-anywhere">
+          <bdi lang={spokenLanguageOf(name)}>{name.name}</bdi>
+        </b>
+        <NameMeaning name={name} className="type-body text-ink" />
+        {showsOrigin && <span className="type-meta text-ink-muted">{languagesOf(name)}</span>}
+      </div>
+      <UseNameLink isShort name={name.name} className="sm:mt-auto sm:self-start" />
     </li>
   );
 }

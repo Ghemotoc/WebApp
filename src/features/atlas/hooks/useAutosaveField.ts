@@ -33,6 +33,11 @@ export interface AutosaveFieldOptions<Value> {
   save: (value: Value) => Promise<void>;
   /** Says whether a value may be saved; an invalid one waits with the status 'invalid'. */
   isValid?: (value: Value) => boolean;
+  /**
+   * A value the writer chose on another page (a name, S1-E21-10). It stands in the field and waits:
+   * it is saved when they leave the field or the page, so they see it before it counts.
+   */
+  suggestedValue?: Value;
 }
 
 /**
@@ -45,10 +50,13 @@ export function useAutosaveField<Value>({
   savedValue,
   save,
   isValid,
+  suggestedValue,
 }: AutosaveFieldOptions<Value>) {
-  const [value, setValue] = useState<Value>(savedValue);
+  const [value, setValue] = useState<Value>(suggestedValue ?? savedValue);
   const [status, setStatus] = useState<AutosaveStatus>('idle');
-  const waitingValue = useRef<{ value: Value } | null>(null);
+  const waitingValue = useRef<{ value: Value } | null>(
+    suggestedValue === undefined ? null : { value: suggestedValue },
+  );
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestSave = useRef(save);
   latestSave.current = save;

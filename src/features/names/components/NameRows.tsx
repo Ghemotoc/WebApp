@@ -18,6 +18,7 @@ import { letterClass } from '../lib/letterGrid';
 import { useNamesTranslation } from '../registerNamesTranslations';
 
 import { NameMeaning } from './NameMeaning';
+import { UseNameLink } from './UseNameLink';
 
 /**
  * The links to the other pages of the list.
@@ -69,12 +70,16 @@ export function NameRows({ list }: { list: NamesList }) {
         {(list.names ?? []).map((name) => (
           <li
             key={name.name}
-            className="flex min-w-0 break-inside-avoid flex-col border-b border-hairline py-3"
+            className="flex min-w-0 break-inside-avoid flex-col gap-x-3 border-b border-hairline py-3 sm:flex-row sm:items-center sm:justify-between"
           >
-            <b className="font-story type-long font-semibold text-ink-heading wrap-anywhere">
-              <bdi lang={list.language.code ?? undefined}>{name.name}</bdi>
-            </b>
-            <NameMeaning name={name} className="type-body text-ink" />
+            <div className="flex min-w-0 flex-col">
+              <b className="font-story type-long font-semibold text-ink-heading wrap-anywhere">
+                <bdi lang={list.language.code ?? undefined}>{name.name}</bdi>
+              </b>
+              <NameMeaning name={name} className="type-body text-ink" />
+            </div>
+            {/* Under the name on a phone: two names stand side by side there. */}
+            <UseNameLink isShort name={name.name} className="self-start sm:self-center" />
           </li>
         ))}
       </ul>

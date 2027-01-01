@@ -86,5 +86,19 @@
   "closing": {
     "title": "Ge namnet en berättelse",
     "body": "Skriv en rad i kväll. Om namnet inte passar i morgon byter du det."
+  },
+  "use": {
+    "button": "Använd namnet",
+    "short": "Använd",
+    "buttonLabel": "Använd namnet: {{name}}",
+    "shortLabel": "Använd {{name}}",
+    "title": "Ny karaktär",
+    "name": "Namn",
+    "story": "Vilken berättelse?",
+    "create": "Skapa karaktären",
+    "pickAnother": "Välj ett annat namn",
+    "noStory": "En karaktär behöver en berättelse först. Namnet väntar här.",
+    "startStory": "Börja på en berättelse",
+    "findName": "Hitta ett namn"
   }
 }

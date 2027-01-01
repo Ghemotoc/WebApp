@@ -16,6 +16,10 @@
 - **The server** writes the names into the first HTML (`server/names-head.ts`, `functions/character-names/`). A list with few meanings in the page's language names its English page as the main one.
 - **The screen** draws. `components/NameCard.tsx` is the large card, `HelpMePick.tsx` the two questions, `TenNames.tsx` the ten names, `PhoneFold.tsx` a part that folds on a phone.
 
+## "Use this name" (S1-E21-10)
+
+`components/UseNameLink.tsx` is the link on every name: "Use" in a list, "Use this name" on the large card. It opens `/plan/new-character?name=…` in the Story Atlas, and a visitor signs up first. `src/lib/newCharacterAddress.ts` holds the address. What happens there is in `src/features/atlas/README.md`.
+
 ## The names themselves
 
 They come from `content/names/`, not from a migration. The workflow "Load names" checks the files and loads them. Running it twice changes nothing, and it never takes a name out. How to add names or meanings: `content/names/README.md`. Before the first load every address here says "This page isn't here".
@@ -28,4 +32,4 @@ Last names are in the database's rules (`kind`), and no page shows them yet. A f
 
 ## Tests
 
-`src/lib/characterNames.test.ts`, `lib/findLanguages.test.ts`, `server/names-head.test.ts`, `supabase/tests/database/742-character-names.test.sql` and `e2e/character-names.spec.ts`.
+`src/lib/characterNames.test.ts`, `lib/findLanguages.test.ts`, `server/names-head.test.ts`, `supabase/tests/database/742-character-names.test.sql`, `src/lib/newCharacterAddress.test.ts`, `e2e/character-names.spec.ts` and `e2e/use-this-name.spec.ts`.

@@ -23,6 +23,7 @@ import { useNamesTranslation } from '../registerNamesTranslations';
 import { LanguageFinder } from './LanguageFinder';
 import { LoadFailedLine } from './LoadFailedLine';
 import { NameMeaning } from './NameMeaning';
+import { UseNameLink } from './UseNameLink';
 
 /** The letters for "Any language". */
 const plainLetters = Array.from('abcdefghijklmnopqrstuvwxyz');
@@ -132,7 +133,7 @@ function LetterStep({ letters, onPick, onBack }: LetterStepProps) {
  * @param props.language - the language somebody picked, or null for any
  * @param props.onAgain - asks for another name with the same answers
  * @param props.onRestart - goes back to the first question
- * @returns the name and its two actions; the box takes the focus, so the name is read out
+ * @returns the name and its actions; the box takes the focus, so the name is read out
  */
 function Result(props: {
   pick: ReturnType<typeof useRandomNames>;
@@ -169,6 +170,7 @@ function Result(props: {
           <ActionIcon name="shuffle" size={20} className="shrink-0" />
           {t('card.surprise')}
         </button>
+        {card !== undefined && <UseNameLink name={card.name} />}
         <button
           type="button"
           onClick={props.onRestart}

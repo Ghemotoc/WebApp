@@ -7,6 +7,8 @@
  * Who uses it: StoryDetailsSection, LinkedProjectSection and MarketingFields. What it calls: useAutosaveField with
  * the save function it is given.
  */
+import type { ReactNode } from 'react';
+
 import { TextInput } from '@/components/ui/TextInput';
 import { Textarea } from '@/components/ui/Textarea';
 
@@ -27,6 +29,10 @@ export interface PlanTextFieldProps {
   placeholder?: string;
   /** The saved value. */
   savedValue: string;
+  /** A value chosen on another page, which stands in the box until the writer leaves it. */
+  suggestedValue?: string;
+  /** A small link right under the box, on the line of the save note (S1-E21-10). */
+  link?: ReactNode;
   /** Saves a new value; throws when it can't. */
   save: (value: string) => Promise<void>;
   /** A rule the value must follow before it is sent (the linked project's address). */
@@ -49,6 +55,8 @@ export function PlanTextField({
   hint,
   placeholder,
   savedValue,
+  suggestedValue,
+  link,
   save,
   isValid,
   invalidMessage,
@@ -56,7 +64,7 @@ export function PlanTextField({
   maxLength,
   type = 'text',
 }: PlanTextFieldProps) {
-  const field = useAutosaveField({ savedValue, save, isValid });
+  const field = useAutosaveField({ savedValue, suggestedValue, save, isValid });
   const noteId = `${id}-save`;
   // The hint as it stands now; an empty one counts as none.
   const shownHint = typeof hint === 'function' ? hint(field.value) : hint;
@@ -85,7 +93,10 @@ export function PlanTextField({
       ) : (
         <TextInput {...shared} type={type} onChange={(event) => field.change(event.target.value)} />
       )}
-      <SaveNote id={noteId} status={field.status} invalidMessage={invalidMessage} />
+      <div className="flex flex-wrap items-center gap-x-4">
+        {link}
+        <SaveNote id={noteId} status={field.status} invalidMessage={invalidMessage} />
+      </div>
     </div>
   );
 }

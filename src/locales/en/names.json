@@ -87,5 +87,19 @@
   "closing": {
     "title": "Give the name a story",
     "body": "Write one line tonight. If the name doesn’t fit tomorrow, change it."
+  },
+  "use": {
+    "button": "Use this name",
+    "short": "Use",
+    "buttonLabel": "Use this name: {{name}}",
+    "shortLabel": "Use {{name}}",
+    "title": "New character",
+    "name": "Name",
+    "story": "Which story?",
+    "create": "Create character",
+    "pickAnother": "Pick another name",
+    "noStory": "A character needs a story first. The name will wait here.",
+    "startStory": "Start a story",
+    "findName": "Find a name"
   }
 }
