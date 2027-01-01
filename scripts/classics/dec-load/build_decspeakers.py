@@ -7,10 +7,14 @@ A heading counts as a speaker's name when the same name heads at least twice in 
 the name without the mark does.
 Names that head only once were read by hand in the plays; those followed by a speech are listed in a file on
 the laptop (chapter number and heading per book) and become plain lines too.
-Usage: python3 build_decspeakers.py <live rows .jsonl.gz> <ids file> [<hand list .json>]"""
+Usage: python3 build_decspeakers.py <live rows .jsonl.gz> <ids file> [<hand list .json>] [--pack <name>]
+A book whose text waits for a part of another pack goes in a pack of its own, named with --pack, to load after it."""
 import collections, gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-OUT = os.path.join(ROOT, "content", "classics", "bulk-2026-11", "works-decspeakers.jsonl.gz")
+PACK = sys.argv[sys.argv.index("--pack") + 1] if "--pack" in sys.argv else "decspeakers"
+if "--pack" in sys.argv: del sys.argv[sys.argv.index("--pack"):sys.argv.index("--pack") + 2]
+assert PACK.isalpha(), PACK
+OUT = os.path.join(ROOT, "content", "classics", "bulk-2026-11", f"works-{PACK}.jsonl.gz")
 sys.path.insert(0, HERE)
 from patch_rows import as_stored, md5  # noqa: E402
 

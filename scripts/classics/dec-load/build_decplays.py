@@ -115,7 +115,8 @@ def main():
     for i, rule in BOOKS.items():
         row = live[i]; before.append(row)
         chapters = build(row, rule)
-        out = dict(row); out["chapters"] = chapters
+        out = dict(row); out.pop("hidden_in_countries", None)  # countries stay as they are: a whole row that repairs the text carries no country list (Quinn, 1 Jan 2027)
+        out["chapters"] = chapters
         out["moves_from"] = 1      # the first chapter changes already
         out["moves_md5"] = md5(as_stored(chapters[0]["body"], row.get("language")))
         rows.append(out)

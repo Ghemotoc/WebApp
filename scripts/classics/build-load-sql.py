@@ -414,6 +414,21 @@ def keep_hidden_check(work, keep, countries_needed=249):
                          "flags_only row (rating 18_plus, mature_content, countries) or a republish row may name it")
 
 
+def empty_countries_check(work):
+    """Raise ValueError for an empty hidden_in_countries list that the row does not mean (Quinn, 1 Jan 2027).
+
+    The loader writes the list as it stands, so an empty one opens the book in every country, also where it
+    is closed now. An empty list is allowed only with "open_everywhere": true, and that mark only with an
+    empty list. A row that should leave the countries alone leaves the field out."""
+    label = work.get("id") or work.get("title") or "?"
+    countries = work.get("hidden_in_countries")
+    if "open_everywhere" in work and (work["open_everywhere"] is not True or countries != []):
+        raise ValueError(f"{label}: \"open_everywhere\" must be true and go with an empty hidden_in_countries list")
+    if countries == [] and work.get("open_everywhere") is not True:
+        raise ValueError(f"{label}: an empty hidden_in_countries list opens the book in every country; leave the "
+                         "field out to keep the countries as they are, or add \"open_everywhere\": true if that is meant")
+
+
 def site_country_codes():
     """The country codes the website knows (src/lib/country-codes.ts, the countryCodes list), or an empty
     set when the file is missing. The site treats a book as hidden everywhere only when its
@@ -534,6 +549,7 @@ def main(arguments):
     for path in paths:
       for work in read_works([path]):
         keep_hidden_check(work, keep)
+        empty_countries_check(work)
         missing = missing_countries(work, site_codes)
         if missing:
             print(f"countries: {work.get('id')} hides in {len(set(work['hidden_in_countries']))} countries "

@@ -34,7 +34,8 @@ for pack, books in PACKS.items():
         new_w = [w for t, b in new if not (t in added and b in [MISSING[v]["body"] for v in rule.get("insert_after", {}).values()]) for w in words(b)]
         assert new_w == old_w, (i, len(new_w), len(old_w))
         assert len(new) == len(ch) - len(rule.get("fold", [])) + len(rule.get("insert_after", {}))
-        out = dict(row); out["chapters"] = [dict(title=t, body=b) for t, b in new]
+        out = dict(row); out.pop("hidden_in_countries", None)  # countries stay as they are: a whole row that repairs the text carries no country list (Quinn, 1 Jan 2027)
+        out["chapters"] = [dict(title=t, body=b) for t, b in new]
         # the first chapter whose text changes: the chapter before the first fold, or the first one put in
         out["moves_from"] = min([k - 1 for k in rule.get("fold", [])] + [k + 1 for k in rule.get("insert_after", {})])
         # the new text of that chapter, so the loader can tell a book half moved between two parts

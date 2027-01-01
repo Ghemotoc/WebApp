@@ -45,6 +45,7 @@ for r in rows:
                details_only=True, flags_only=True, chapters=[], hidden_in_countries=new,
                free_from=(cur.get('free_from') or '') + ('; ' if cur.get('free_from') else '') + 'opened on 1 Jan 2027: ' + ' '.join(sorted(opens)))
     if 'author_died' in cur: row['author_died'] = cur['author_died']
+    if not new: row['open_everywhere'] = True  # meant: free in every country now (Quinn, 1 Jan 2027)
     out.append((row, sorted(hid), r))
 print(len(rows), 'rows;', len(out), 'in the pack;', len(left), 'left out')
 for k, v in collections.Counter(w.split(':')[0] for _, w in left).most_common(): print('  ', v, k)

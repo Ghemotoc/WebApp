@@ -153,7 +153,8 @@ def main():
         assert set(cold - cnew) <= {"parte", "1", "preface"}, (i, list((cold - cnew).items())[:20])
         assert in_order(re.sub(r"(?m)^### ", "", ours.replace("### Preface\n\n", "")), re.sub(r"(?m)^### ", "", new)), i
         assert max(len(b) for _, b in out) <= LIMIT, (i, max(len(b) for _, b in out))
-        o = dict(old_row); o["chapters"] = [dict(title=t, body=b) for t, b in out]
+        o = dict(old_row); o.pop("hidden_in_countries", None)  # countries stay as they are: a whole row that repairs the text carries no country list (Quinn, 1 Jan 2027)
+        o["chapters"] = [dict(title=t, body=b) for t, b in out]
         o["moves_from"] = 1; o["moves_md5"] = md5(as_stored(out[0][1], lang))
         rows.append(o); before.append(old_row)
         report[i] = {"old": [c["title"] for c in old_row["chapters"]], "new": [(t, len(b)) for t, b in out],

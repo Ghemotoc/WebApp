@@ -128,6 +128,11 @@ BLURB_NOTE = {
 }
 
 
+# the translator's credit (the foreword's author is not a translator)
+CREDIT = {"fr-dec-aristophane-traduction-nouvelle-tome-premier": ("Eugène Talbot", 1894),
+          "fr-dec-aristophane-traduction-nouvelle-tome-second": ("Eugène Talbot", 1894)}
+
+
 def no_footnotes(line):
     """A source line without its inline notes ("[Footnote: ... [Greek: ...] ...]"), brackets counted."""
     out, depth, k = [], 0, 0
@@ -314,7 +319,8 @@ def main():
         # and in order: our text, read paragraph by paragraph, is still there whole and in the same order
         assert in_order(ours, new), i
         assert max(len(b) for _, b in chapters) <= LIMIT, i
-        out = dict(old_row); out["chapters"] = [dict(title=t, body=b) for t, b in chapters]
+        out = dict(old_row); out.pop("hidden_in_countries", None)  # countries stay as they are: a whole row that repairs the text carries no country list (Quinn, 1 Jan 2027)
+        out["chapters"] = [dict(title=t, body=b) for t, b in chapters]
         out["moves_from"] = 1; out["moves_md5"] = md5(as_stored(chapters[0][1], lang))
         if i in BLURB_NOTE:
             assert BLURB_NOTE[i] not in out["blurb"]; out["blurb"] = out["blurb"].rstrip() + " " + BLURB_NOTE[i]
@@ -324,6 +330,14 @@ def main():
         print(i, len(old_row["chapters"]), "->", len(chapters), "chapters;", len(back), "paragraphs back,",
               len(want), "words;", joined, "joined headings split; left out:", len(skipped), "; unsure:", len(unsure))
     with gzip.open(os.path.join(B, "works-decplaysd.jsonl.gz"), "wt", encoding="utf-8") as f:
+        # the translator's credit first, as a credit-only line (it fills an empty credit and never makes a book),
+        # so the whole row after it finds the book the same way whether the credit was empty or not
+        for i, (name, died) in CREDIT.items():
+            r = next((x for x in rows if x["id"] == i), None)
+            if r: f.write(json.dumps({k: r[k] for k in ("id", "author", "author_died", "language", "source_url", "title")}
+                                     | {"details_only": True, "labels_only": True, "chapters": [], "translator_name": name,
+                                        "translator_died_year": died, "translation_rights": "public_domain"},
+                                     ensure_ascii=False) + "\n")
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
     with gzip.open(os.path.join(beforedir, "decplaysd-before.jsonl.gz"), "wt", encoding="utf-8") as f:
         for r in before: f.write(json.dumps(r, ensure_ascii=False) + "\n")
