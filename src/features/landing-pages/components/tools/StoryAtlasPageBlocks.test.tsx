@@ -8,6 +8,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
 import type { LandingBlock } from '@/schemas/landingPages';
+import { newLookCoverPalette } from '@/components/covers/coverDesigns';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { LandingPageView } from '../LandingPageView';
@@ -58,7 +59,7 @@ const blocks: LandingBlock[] = [
     cards: [
       'Link | A name. | link | Is [[Mara Rus]] wrong? ; Typed as [[Mara Rus]] | pink',
       'Search | Everything. | search | elevator ; The elevator ; Story world | green',
-      'Series | Books. | series | Book 1 ; Book 2 | yellow',
+      'Series | Books. | series | Book 1 ; Book 2 ; Book 3 | yellow',
     ].join('\n'),
   }),
 ];
@@ -132,5 +133,15 @@ describe('the Story Atlas page', () => {
     expect(cards.getByText('Typed as [[Mara Rus]]')).toBeVisible();
     expect(cards.getByText('Story world')).toBeVisible();
     expect(cards.getAllByText('Book 2').length).toBeGreaterThan(0);
+  });
+
+  it('never paints a book of a series in the strong blue', async () => {
+    const { container } = drawPage();
+    await screen.findByRole('region', { name: 'Connected' });
+    const covers = [...container.querySelectorAll<HTMLElement>('[data-cover-size="card"]')];
+    expect(covers).toHaveLength(3);
+    for (const cover of covers) {
+      expect(cover).not.toHaveStyle({ backgroundColor: newLookCoverPalette.blue });
+    }
   });
 });

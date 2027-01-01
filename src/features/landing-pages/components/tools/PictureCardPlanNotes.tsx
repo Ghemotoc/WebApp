@@ -11,7 +11,8 @@ import { splitNameMarks } from '../../lib/pictureCardLines';
 
 import { noteClass, type NoteProps } from './pictureCardNoteStyles';
 
-/** The looks the books of a series take in turn. */
+/** The looks the books of a series take in turn: never the strong blue, which the
+    landing pages don't use (S1-E20-17). */
 const firstBookLook: DrawnCoverProps['choice'] = {
   design: 'violet',
   background: 'violet',
@@ -20,7 +21,7 @@ const firstBookLook: DrawnCoverProps['choice'] = {
 const bookLooks = [
   firstBookLook,
   { ...firstBookLook, background: 'green' as const },
-  { ...firstBookLook, background: 'blue' as const },
+  { ...firstBookLook, background: 'turquoise' as const },
 ];
 
 /** A sentence whose [[Name]] shows as the planner's link does, and how it was typed. */
