@@ -23047,6 +23047,7 @@ export type Database = {
         Returns: string;
       };
       signed_up_reader_count: { Args: { for_day: string }; Returns: number };
+      site_country_codes: { Args: Record<PropertyKey, never>; Returns: string[] };
       sitemap_classic_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       sitemap_entries: {
         Args: Record<PropertyKey, never>;
@@ -23954,6 +23955,10 @@ export type Database = {
       };
       story_has_copied_work_note: { Args: { target_story_id: string }; Returns: boolean };
       story_has_readable_chapter: { Args: { target_story_id: string }; Returns: boolean };
+      story_hidden_everywhere: {
+        Args: { hidden_in_countries: string[]; writer_id: string };
+        Returns: boolean;
+      };
       story_hidden_here: {
         Args: { hidden_in_countries: string[]; writer_id: string };
         Returns: boolean;
