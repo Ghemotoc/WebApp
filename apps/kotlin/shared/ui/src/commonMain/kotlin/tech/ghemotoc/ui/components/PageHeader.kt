@@ -55,6 +55,10 @@ fun PageTitle(
     action: (@Composable () -> Unit)? = null,
     buttons: (@Composable RowScope.() -> Unit)? = null,
 ) {
+    // Apple's tabs at the top of an iPad already say which page this is. Without a button either, an
+    // empty bar would only push the page down (S1-E16-56).
+    val saysName = LocalSideMenu.current != SideMenu.TabsOnTop
+    if (!saysName && action == null && buttons == null) return
     val band = Modifier
         .fillMaxWidth()
         .background(plainBarColour())
@@ -66,8 +70,7 @@ fun PageTitle(
             action?.invoke()
         },
     ) {
-        // Apple's tabs at the top of an iPad already say which page this is.
-        if (LocalSideMenu.current != SideMenu.TabsOnTop) BarName(title)
+        if (saysName) BarName(title)
     }
 }
 

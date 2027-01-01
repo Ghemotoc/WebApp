@@ -20,13 +20,16 @@ package tech.ghemotoc.ui.navigation
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.coroutines.MainScope
+import org.jetbrains.compose.resources.ExperimentalResourceApi
 import platform.UIKit.UIViewController
 import tech.ghemotoc.ui.continuing.ContinueBox
 import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
@@ -36,6 +39,7 @@ import tech.ghemotoc.ui.continuing.storyToContinue
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.data.backendForScreens
 import tech.ghemotoc.ui.platform.returnedFromAddress
+import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -238,6 +242,27 @@ class BarPaper private constructor(val red: Double, val green: Double, val blue:
 }
 
 /**
+ * What SwiftUI draws in the bar over a page (S1-E16-56).
+ *
+ * @property title the page's name, or null for none.
+ * @property buttons its buttons, in their order.
+ */
+data class AppleBarShown(val title: AppleBarTitle?, val buttons: List<AppleBarButton>)
+
+/** Hands the page's bar to Swift now and each time it changes. */
+@Composable
+private fun TellsAppleBar(bar: AppleBar, onBar: (AppleBarShown) -> Unit) =
+    LaunchedEffect(bar) { snapshotFlow { AppleBarShown(bar.title, bar.buttons) }.collect { onBar(it) } }
+
+/**
+ * Where the fonts of Apple's bar lie in the app: the headings' and the buttons' letters. Swift makes
+ * them known to iOS once, because Compose keeps its fonts to itself.
+ */
+@OptIn(ExperimentalResourceApi::class)
+fun barFontAddresses(): List<String> =
+    listOf("literata_semibold", "inter_semibold", "inter_regular").map { Res.getUri("font/$it.ttf") }
+
+/**
  * A UIKit view controller for a screen pushed onto a stack (a story, a chapter, a writer...).
  *
  * @param routeKey the screen's [AppRoute.key], as Swift keeps it in the stack's path.
@@ -246,6 +271,8 @@ class BarPaper private constructor(val red: Double, val green: Double, val blue:
  * @param onWholeScreen hears true while the screen takes the whole phone for a while, such as a new
  *   series, so SwiftUI hides the tab bar; false when that ends.
  * @param onClockStrip hears the reader's own paper, for Apple's bar and behind the clock; null when it ends.
+ * @param appleBar what this page puts into Apple's bar; Swift keeps it and hands it back each press.
+ * @param onBar hears the page's title and buttons now and each time they change.
  * @return the view controller hosting [RouteScreen]; for a key no route understands (which only a
  *   bug can cause, because Swift drops unknown saved keys first) it shows an empty page instead of
  *   stopping the app.
@@ -256,6 +283,8 @@ fun RouteViewController(
     goBack: () -> Unit,
     onWholeScreen: (Boolean) -> Unit,
     onClockStrip: (BarPaper?) -> Unit,
+    appleBar: AppleBar,
+    onBar: (AppleBarShown) -> Unit,
 ): UIViewController {
     // Step 1: turn the key back into a route.
     val route = AppRoute.fromKey(routeKey)
@@ -265,7 +294,9 @@ fun RouteViewController(
         CompositionLocalProvider(
             LocalWholeScreen provides { _, takesIt -> onWholeScreen(takesIt) },
             LocalClockStrip provides { strip, takesIt -> onClockStrip(if (takesIt) BarPaper.of(strip) else null) },
+            LocalAppleBar provides appleBar,
         ) {
+            TellsAppleBar(appleBar, onBar)
             if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
         }
     }

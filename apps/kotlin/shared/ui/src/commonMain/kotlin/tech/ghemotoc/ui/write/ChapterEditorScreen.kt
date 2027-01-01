@@ -54,6 +54,7 @@ import tech.ghemotoc.data.PublishStep
 import tech.ghemotoc.data.PublishingPage
 import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.isFieldLayout
+import tech.ghemotoc.ui.components.BarMainButton
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
@@ -264,7 +265,7 @@ private val ChapterPlace.isCenteredPoem: Boolean
 /** Publish, Schedule or Update; the title beside it is cut first. */
 @Composable
 private fun PublishButton(stage: ChapterStage?, onOpen: () -> Unit) =
-    MainButton(stringResource(publishWord(stage)), onOpen, Modifier.padding(start = GhemotocSpace.small), isSmall = true)
+    BarMainButton(stringResource(publishWord(stage)), onOpen)
 
 /** "Scheduled for …" or "Published …"; read out when it changes. */
 @Composable

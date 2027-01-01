@@ -2,7 +2,8 @@
  * The bar at the top of a pushed screen: Back, the title and the screen's buttons (APPS-HUB-2; the
  * canvas's .tb bar, boards B01 and B26b).
  * Who calls it: the story screens, and later every screen opened on top of a tab.
- * What it calls next: CenteredBar, LocalAppNavigator for Back; on iPhone Apple's bar has Back already.
+ * What it calls next: CenteredBar, LocalAppNavigator for Back. On iPhone and iPad InAppleBar, which hands
+ * the title and the buttons to Apple's own bar, where Back is already (S1-E16-56).
  */
 package tech.ghemotoc.ui.components
 
@@ -28,7 +29,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.navigation.AppleBarTitle
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalAppleBar
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.navigation.LocalIsMenuPage
 import tech.ghemotoc.ui.resources.Res
@@ -64,6 +67,12 @@ fun ScreenTopBar(
     onBack: (() -> Unit)? = null,
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
+    val appleBar = LocalAppleBar.current
+    if (appleBar != null) {
+        val isInButtonLetters = titleStyle == GhemotocText.label
+        InAppleBar(appleBar, title?.let { AppleBarTitle(it, subtitle, titleLanguage, isInButtonLetters) }, buttons)
+        return
+    }
     // A page of the side menu has nothing behind it to go back to.
     val drawsBack = LocalDrawsBackButton.current && !LocalIsMenuPage.current
     val bar = Modifier
@@ -122,9 +131,17 @@ private fun BarTitle(title: String, subtitle: String?, style: TextStyle) {
 /** A bar's button in words, such as "Save"; the words end on the page's margin. */
 @Composable
 fun BarLink(text: String, onClick: () -> Unit) {
+    LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon = null, text, onClick) }
     // The gap before it keeps a long title off the words. The bar already keeps a tiny one at its edge.
     val room = Modifier.padding(start = GhemotocSpace.small, end = GhemotocSpace.medium - GhemotocSpace.tiny)
     LinkButton(text, onClick, room)
+}
+
+/** The one main button of a page, in its bar, such as "Publish". */
+@Composable
+internal fun BarMainButton(text: String, onClick: () -> Unit) {
+    LocalAppleBarButtons.current?.let { return AppleBarSpot(it, icon = null, text, onClick, isMain = true) }
+    MainButton(text, onClick, Modifier.padding(start = GhemotocSpace.small), isSmall = true)
 }
 
 /**

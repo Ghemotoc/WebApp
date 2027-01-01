@@ -39,7 +39,10 @@ export const reactionIconFile = 'src/features/comments/components/ReactionIcon.t
 /** App names for website icons, where the apps use another word (the Profile tab is a person). */
 export const iconAliases: Readonly<Record<string, string>> = { profile: 'person' };
 
-/** The icons SwiftUI draws itself in the iPhone's tab bar and the iPad's menu, written as image sets (board X38). */
+/**
+ * The icons SwiftUI draws itself, written as image sets: the iPhone's tab bar and the iPad's menu
+ * (board X38), then the buttons a page puts into Apple's own bar (S1-E16-56).
+ */
 export const iosTabIcons: readonly string[] = [
   'home',
   'library',
@@ -48,6 +51,10 @@ export const iosTabIcons: readonly string[] = [
   'search',
   'messages',
   'people',
+  'share',
+  'more',
+  'plus',
+  'flag',
 ];
 
 /** Where the iPhone shell's asset catalogue lives. */

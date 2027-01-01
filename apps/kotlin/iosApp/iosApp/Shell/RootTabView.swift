@@ -39,6 +39,9 @@ struct RootTabView: View {
     /// The height of the box with the story to continue; it grows with the member's text size.
     @ScaledMetric private var continueBoxHeight: CGFloat = 84
 
+    /// The room around what stands at the foot of the menu: 12, as on every board.
+    private static let menuInside: CGFloat = 12
+
     /// True on an iPad, also in a small window: only the iPad has a menu.
     private let isPad = UIDevice.current.userInterfaceIdiom == .pad
 
@@ -134,6 +137,8 @@ struct RootTabView: View {
             })
         }
         .frame(height: continueBoxHeight)
+        // The box never touches the menu's edge (S1-E16-56).
+        .padding([.horizontal, .bottom], Self.menuInside)
     }
 
     /// Replaces a saved selection that is neither a known tab, Search nor a page of the iPad's menu
