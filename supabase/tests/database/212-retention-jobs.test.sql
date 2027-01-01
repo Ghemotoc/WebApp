@@ -187,10 +187,10 @@ select is(public.run_retention_jobs() >= 0, true, 'run_retention_jobs() runs eve
 -- data requests (S1-E13-07), reading minutes (back since S1-E8-16), class points and staff recent
 -- records (S1-E11-42), and the text kept with a case (S1-E10-40). Certificate names left
 -- the list in CERT-1: no real name is stored any more.
-select is((select count(*)::integer from public.retention_runs where ran_at = now()), 14, 'each clean-up writes one line of the record');
+select is((select count(*)::integer from public.retention_runs where ran_at = now()), 15, 'each clean-up writes one line of the record');
 
 select pg_temp.sign_in('09');
-select is((select count(*)::integer from public.retention_runs where ran_at = now()), 14,
+select is((select count(*)::integer from public.retention_runs where ran_at = now()), 15,
   'allowed: retention_runs_select_admin: an admin reads the clean-up record');
 select pg_temp.sign_in('01');
 select is((select count(*)::integer from public.retention_runs), 0,

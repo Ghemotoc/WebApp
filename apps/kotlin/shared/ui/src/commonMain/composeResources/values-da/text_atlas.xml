@@ -12,7 +12,7 @@
     <string name="atlas__switcher__write">Skriv</string>
     <string name="atlas__switcher__storyPage">Fortællingens side</string>
     <string name="atlas__empty__title">Planlæg den første fortælling</string>
-    <string name="atlas__empty__description">Story Atlas samler planen for hver fortælling ved siden af kapitlerne: idéen, målet for længden og hvor langt du er. Kun du ser den.</string>
+    <string name="atlas__empty__description">Story Atlas samler planen for hver fortælling ved siden af kapitlerne: idéen, målet for længden og hvor langt du er. Læserne ser intet her, før du viser dem en del.</string>
     <string name="atlas__empty__action">Ny fortælling</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Karakterer, steder, relationer og rækkefølge, samlet ved siden af hver fortælling. Privat, indtil du deler et område med læserne.</string>

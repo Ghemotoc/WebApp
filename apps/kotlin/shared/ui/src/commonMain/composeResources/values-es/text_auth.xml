@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Saluda.</string>
     <string name="auth__signUp__band__title2">Trasnocha.</string>
     <string name="auth__signUp__band__title3">Sigue leyendo.</string>
-    <string name="auth__signUp__band__lead">Gratis. Sigue a quien escribe, crea estanterías, comenta cualquier línea y publica cuando quieras.</string>
+    <string name="auth__signUp__band__lead">Es gratis. Sigue a alguien que escribe, deja un comentario en una línea que te guste y publica un capítulo cuando esté listo.</string>
     <string name="auth__signUp__band__freeTitle">Leer y escribir es gratis</string>
     <string name="auth__signUp__band__free">No se paga ni por leer ni por escribir.</string>
     <string name="auth__signUp__band__personTitle">Una persona lee cada denuncia</string>

@@ -9,7 +9,9 @@
  * - a signed-in reader and a visitor both get back to the chapter they came from;
  * - in a book of 60 chapters the links and the chapter being read are both in view;
  * - a story that shares nothing has no such links in Contents;
- * - the links fit from 320 px in ten languages, and the open panel passes axe.
+ * - the links stand in one swiping line on a phone and the last one in view is cut, in ten
+ *   languages; every link can be swiped into view, and the open panel passes axe;
+ * - at night the chapter being read has a fill of its own (S1-E21-11).
  * Test data: adult_writer gets one story of 60 chapters and three characters (deleted at the
  * end); support is the signed-in reader.
  */
@@ -226,6 +228,40 @@ test.describe('The characters and the map from inside a chapter (S1-E21-05)', ()
     });
   }
 
+  for (const width of [320, 360, 375, 390, 412, 430]) {
+    test(`the last link in view is cut at the edge at ${width} px`, async ({ browser }) => {
+      shareAreas(['characters', 'relationship_map', 'family_tree', 'bible', 'timeline']);
+      const page = await openAs(browser, 'reader', chapterPath(5), { width });
+      await openContents(page);
+      await expect(worldLinks(page).getByRole('link')).toHaveCount(5);
+      const boxes = await worldLinks(page)
+        .getByRole('link')
+        .evaluateAll((all) =>
+          all.map((link) => {
+            const { left, right } = link.getBoundingClientRect();
+            return { left, right };
+          }),
+        );
+      // A reader sees that the line goes on when a link starts on the screen and ends outside it.
+      expect(boxes.some(({ left, right }) => left < width - 8 && right > width)).toBe(true);
+      await page.context().close();
+    });
+  }
+
+  for (const width of [390, 1440]) {
+    test(`the chapter being read stands out at night at ${width} px`, async ({ browser }) => {
+      const page = await openAs(browser, 'reader', chapterPath(5), { width });
+      await page.evaluate(() => localStorage.setItem('theme-preference', 'night'));
+      await page.reload();
+      await openContents(page);
+      const row = page.locator('#chapter-contents-panel li', {
+        has: page.locator('[aria-current="page"]'),
+      });
+      await expect(row).toHaveCSS('background-color', 'rgb(35, 35, 39)');
+      await page.context().close();
+    });
+  }
+
   for (const language of ['en', 'ro', 'sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt']) {
     test(`the links fit a small phone and pass axe in ${language}`, async ({ browser }) => {
       shareAreas(['characters', 'relationship_map', 'family_tree', 'bible', 'timeline']);
@@ -233,8 +269,18 @@ test.describe('The characters and the map from inside a chapter (S1-E21-05)', ()
       await page.locator('#chapter-contents-button').click();
       const links = page.locator('#chapter-contents-panel nav a');
       await expect(links).toHaveCount(5);
-      // Every link stays inside the screen and keeps its words on show.
+      // One line: every link starts at the same height, and the page itself never moves sideways.
+      const tops = await links.evaluateAll((all) =>
+        all.map((link) => Math.round(link.getBoundingClientRect().top)),
+      );
+      expect(new Set(tops).size).toBe(1);
+      const pageIsWider = () =>
+        page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(await pageIsWider()).toBe(false);
+      // Each link can be brought into view whole.
       for (const link of await links.all()) {
+        await link.focus();
+        await link.scrollIntoViewIfNeeded();
         const box = await link.boundingBox();
         expect(box?.x ?? -1).toBeGreaterThanOrEqual(0);
         expect((box?.x ?? 0) + (box?.width ?? 999)).toBeLessThanOrEqual(320);

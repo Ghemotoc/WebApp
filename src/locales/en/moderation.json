@@ -547,6 +547,12 @@
     "link": "The writer’s link",
     "decisionHint": "Open the link in a new tab to judge it; nothing from the service loads here. Removing takes away this card only; the chapter stays."
   },
+  "sharedDraft": {
+    "heading": "The shared draft",
+    "rating": "Rating",
+    "sharedOn": "Shared on",
+    "people": "People who have it"
+  },
   "message": {
     "heading": "The reported message and the 20 before it",
     "between": "A private chat between @{{first}} and @{{second}}.",
@@ -894,9 +900,11 @@
       "link": "Link",
       "message": "Message",
       "name": "Name",
+      "other_answers": "Other answers to this chapter",
       "pen_name": "Pen name",
       "picture_description": "Description of the picture",
       "play_cast": "Characters of the play",
+      "questions": "Questions for the readers",
       "rating": "Rating",
       "relationship": "Relationship",
       "rules": "Rules",

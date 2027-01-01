@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Se salvează…</string>
     <string name="account__setup__penNameNotSaved">Numele de utilizator e salvat, pseudonimul nu. Adaugă-l în Setări.</string>
     <string name="account__handle__label">Nume de utilizator</string>
-    <string name="account__handle__hint">3–30 de caractere, ca să te găsească și să te menționeze lumea. Blocăm înjurăturile, imitațiile echipei și literele care copiază alt nume.</string>
+    <string name="account__handle__hint">3–30 de caractere, ca să te găsească lumea. Blocăm înjurăturile, imitațiile echipei și literele care copiază alt nume.</string>
     <string name="account__handle__checking">Verificăm…</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s e liber.</string>
@@ -253,7 +253,7 @@
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__safety__stepLine">Pasul %1$s din %2$s · pentru cei sub 18 ani</string>
     <string name="account__onboarding__safety__blockHeading">Blochează pe cineva</string>
-    <string name="account__onboarding__safety__blockBody">Apasă Blochează pe profil sau în conversație. Nu-ți mai scrie, nu te menționează, nu te urmărește și nu află.</string>
+    <string name="account__onboarding__safety__blockBody">Apasă Blochează pe profil sau în conversație. Nu-ți mai scrie, nu te urmărește și nu află.</string>
     <string name="account__onboarding__safety__reportHeading">Raportează orice</string>
     <string name="account__onboarding__safety__reportBody">Orice poveste, comentariu, postare și mesaj are Raportează. Un om citește fiecare raport.</string>
     <string name="account__onboarding__safety__messagesHeading">Cine îți poate scrie</string>

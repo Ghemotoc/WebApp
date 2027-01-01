@@ -130,6 +130,12 @@
     <string name="notifications__what__assignmentDue">”%1$s” ska lämnas in inom ett dygn.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">vi ändrade %1$s på det här kontot.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderAsked">bad dig läsa ett kapitel ur %1$s innan det publiceras.</string>
+    <!-- %1 = story -->
+    <string name="notifications__what__firstReaderShared">delade ett kapitel ur %1$s med dig innan det publiceras.</string>
+    <!-- %1 = where -->
+    <string name="notifications__what__firstReaderAnswered">svarade på frågorna om %1$s.</string>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">vill gå med i %1$s.</item>
@@ -213,6 +219,8 @@
     <string name="notifications__items__class_teacher_note">din anteckning om en elevs arbete</string>
     <string name="notifications__items__class_competition">din klasstävling</string>
     <string name="notifications__items__story_series">namnet på din serie</string>
+    <string name="notifications__items__shared_draft">kapitlet du delade med förstaläsare</string>
+    <string name="notifications__items__first_reader_answer">ditt svar på en fråga från en skribent</string>
     <!-- %1 = item -->
     <string name="notifications__decisions__no_action">en moderator granskade en anmälan om %1$s och vidtog ingen åtgärd.</string>
     <!-- %1 = item -->
@@ -249,6 +257,8 @@
     <string name="notifications__actions__openLibrary">Öppna biblioteket</string>
     <string name="notifications__actions__openStory">Öppna berättelsen</string>
     <string name="notifications__actions__seeRequests">Se förfrågningarna</string>
+    <string name="notifications__actions__openRequest">Öppna förfrågan</string>
+    <string name="notifications__actions__openAnswers">Öppna svaren</string>
     <string name="notifications__actions__openSpace">Öppna rummet</string>
     <string name="notifications__actions__changeIt">Ändra</string>
     <string name="notifications__actions__openCertificates">Öppna Diplom</string>

@@ -17,7 +17,9 @@
       "class_point_note": "Raportează notița",
       "class_teacher_note": "Raportează notița",
       "class_competition": "Raportează concursul",
-      "story_series": "Raportează seria"
+      "story_series": "Raportează seria",
+      "shared_draft": "Raportează acest capitol",
+      "first_reader_answer": "Raportează acest răspuns"
     },
     "anonymous": "{{item}}. Nu va vedea cine a raportat.",
     "whatIsWrong": "De ce?",

@@ -86,6 +86,9 @@
     "seriesNewBook_one": "a adăugat {{story}} într-o serie pe care o urmărești.",
     "seriesNewBook_few": "au adăugat {{story}} într-o serie pe care o urmărești.",
     "seriesNewBook_other": "au adăugat {{story}} într-o serie pe care o urmărești.",
+    "firstReaderAsked": "te-a rugat să citești un capitol din {{story}} înainte de publicare.",
+    "firstReaderShared": "ți-a trimis un capitol din {{story}} înainte de publicare.",
+    "firstReaderAnswered": "a răspuns la întrebările despre {{where}}.",
     "spaceJoinRequest_one": "a cerut să intre în {{space}}.",
     "spaceJoinRequest_few": "au cerut să intre în {{space}}.",
     "spaceJoinRequest_other": "au cerut să intre în {{space}}.",
@@ -153,7 +156,9 @@
     "class_point_note": "notița ta trimisă cu puncte în clasă",
     "class_teacher_note": "notița ta de pe lucrarea unui elev",
     "class_competition": "concursul clasei tale",
-    "story_series": "numele seriei tale"
+    "story_series": "numele seriei tale",
+    "shared_draft": "capitolul trimis primilor cititori",
+    "first_reader_answer": "răspunsul tău la întrebarea unui autor"
   },
   "decisions": {
     "no_action": "un moderator a verificat o raportare despre {{item}} și nu a luat nicio măsură.",
@@ -186,6 +191,8 @@
     "openLibrary": "Deschide biblioteca",
     "openStory": "Deschide povestea",
     "seeRequests": "Vezi cererile",
+    "openRequest": "Deschide cererea",
+    "openAnswers": "Deschide răspunsurile",
     "openSpace": "Deschide spațiul",
     "changeIt": "Modifică",
     "openCertificates": "Deschide diplomele",

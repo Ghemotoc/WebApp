@@ -90,7 +90,7 @@
     <!-- %1 = name -->
     <string name="messages__block__title">Block %1$s?</string>
     <!-- %1 = name -->
-    <string name="messages__block__body">Neither of you can message, mention or follow the other. %1$s isn’t told.</string>
+    <string name="messages__block__body">Neither of you can message or follow the other. %1$s isn’t told.</string>
     <!-- %1 = name -->
     <string name="messages__block__confirm">Block %1$s</string>
     <string name="messages__block__saving">Blocking…</string>

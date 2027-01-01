@@ -163,19 +163,19 @@
     <string name="people__readerLevel__top">%1$s alcançou o nível de leitura mais alto.</string>
     <string name="people__readerLevel__hiddenNote">Só você vê isto. Para mostrar no perfil: Configurações › Privacidade › Nível de leitura.</string>
     <string name="people__readerLevel__hiddenLink">Configurações de privacidade</string>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressChapters">
-        <item quantity="one">%1$s de %2$s capítulo lido para %3$s</item>
-        <item quantity="few">%1$s de %2$s capítulos lidos para %3$s</item>
-        <item quantity="many">%1$s de %2$s capítulos lidos para %3$s</item>
-        <item quantity="other">%1$s de %2$s capítulos lidos para %3$s</item>
+        <item quantity="one">Leia mais %1$s capítulo para chegar ao próximo nível.</item>
+        <item quantity="few">Leia mais %1$s capítulos para chegar ao próximo nível.</item>
+        <item quantity="many">Leia mais %1$s capítulos para chegar ao próximo nível.</item>
+        <item quantity="other">Leia mais %1$s capítulos para chegar ao próximo nível.</item>
     </plurals>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressStories">
-        <item quantity="one">%1$s de %2$s história terminada para %3$s</item>
-        <item quantity="few">%1$s de %2$s histórias terminadas para %3$s</item>
-        <item quantity="many">%1$s de %2$s histórias terminadas para %3$s</item>
-        <item quantity="other">%1$s de %2$s histórias terminadas para %3$s</item>
+        <item quantity="one">Termine mais %1$s história para chegar ao próximo nível.</item>
+        <item quantity="few">Termine mais %1$s histórias para chegar ao próximo nível.</item>
+        <item quantity="many">Termine mais %1$s histórias para chegar ao próximo nível.</item>
+        <item quantity="other">Termine mais %1$s histórias para chegar ao próximo nível.</item>
     </plurals>
     <string name="people__share__button">Compartilhar</string>
     <!-- %1 = name -->

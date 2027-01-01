@@ -56,6 +56,7 @@ import { CaseEmbedPanel } from './CaseEmbedPanel';
 import { CaseKeptTextPanel } from './CaseKeptTextPanel';
 import { CaseMessagePanel } from './CaseMessagePanel';
 import { CasePicturePanel } from './CasePicturePanel';
+import { CaseSharedDraftPanel } from './CaseSharedDraftPanel';
 import { ClaimControl } from './ClaimControl';
 import { CaseReports } from './CaseReports';
 import { CaseSignals } from './CaseSignals';
@@ -148,6 +149,7 @@ function ReportedContent({
       <CaseKeptTextPanel kept={kept} />
       {theCase.itemType === 'picture' && <CasePicturePanel caseId={theCase.id} />}
       {theCase.itemType === 'embed' && <CaseEmbedPanel caseId={theCase.id} />}
+      {theCase.itemType === 'shared_draft' && <CaseSharedDraftPanel caseId={theCase.id} />}
       {theCase.itemType === 'message' && hasNoKeptMessages && (
         <CaseMessagePanel caseId={theCase.id} />
       )}

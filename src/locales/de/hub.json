@@ -2,7 +2,6 @@
   "hub": {
     "documentTitle": "Hub · {{productName}}",
     "heading": "Alles für das nächste Kapitel.",
-    "signedOut": "Logge dich ein, um Wettbewerbe, Schreibratgeber und Werkzeuge zu sehen.",
     "logIn": "Einloggen",
     "contests": {
       "closesToday": "Endet heute",
@@ -367,7 +366,6 @@
       "documentTitle": "Wettbewerbe und Ergebnisse · {{productName}}",
       "backToHub": "Zurück zum Schreib-Hub",
       "intro": "Offene Wettbewerbe, Klassenwettbewerbe und Ergebnisse, jeweils mit Regeln und allen Platzierungen.",
-      "signedOut": "Logge dich ein, um offene Wettbewerbe zu sehen.",
       "openHeading": "Offen zum Mitmachen",
       "classesHeading": "In Klassen",
       "resultsHeading": "Ergebnisse",
@@ -430,7 +428,6 @@
     "goWrite": "Zu „Schreiben“",
     "markFailed": "Das konnte nicht gespeichert werden. Versuche es noch einmal.",
     "loading": "Wird geladen …",
-    "daysLabel": "Tage des Lernpfads",
-    "signedOut": "Logge dich ein, um dem Lernpfad zu folgen."
+    "daysLabel": "Tage des Lernpfads"
   }
 }

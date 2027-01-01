@@ -159,17 +159,17 @@
     <string name="people__readerLevel__top">%1$s har nått den högsta läsnivån.</string>
     <string name="people__readerLevel__hiddenNote">Bara du ser det här. Visa det på profilen via Inställningar › Integritet › Läsnivå.</string>
     <string name="people__readerLevel__hiddenLink">Integritetsinställningar</string>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressChapters">
-        <item quantity="one">%1$s av %2$s kapitel läst till %3$s</item>
-        <item quantity="few">%1$s av %2$s kapitel lästa till %3$s</item>
-        <item quantity="other">%1$s av %2$s kapitel lästa till %3$s</item>
+        <item quantity="one">Läs %1$s kapitel till för att nå nästa nivå.</item>
+        <item quantity="few">Läs %1$s kapitel till för att nå nästa nivå.</item>
+        <item quantity="other">Läs %1$s kapitel till för att nå nästa nivå.</item>
     </plurals>
-    <!-- %1 = have, %2 = need, %3 = level -->
+    <!-- %1 = count -->
     <plurals name="people__readerLevel__progressStories">
-        <item quantity="one">%1$s av %2$s berättelse utläst till %3$s</item>
-        <item quantity="few">%1$s av %2$s berättelser utlästa till %3$s</item>
-        <item quantity="other">%1$s av %2$s berättelser utlästa till %3$s</item>
+        <item quantity="one">Läs ut %1$s berättelse till för att nå nästa nivå.</item>
+        <item quantity="few">Läs ut %1$s berättelser till för att nå nästa nivå.</item>
+        <item quantity="other">Läs ut %1$s berättelser till för att nå nästa nivå.</item>
     </plurals>
     <string name="people__share__button">Dela</string>
     <!-- %1 = name -->

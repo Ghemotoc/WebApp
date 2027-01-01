@@ -91,7 +91,7 @@
     <string name="auth__signUp__band__title1">Sag hallo.</string>
     <string name="auth__signUp__band__title2">Bleib lange auf.</string>
     <string name="auth__signUp__band__title3">Lies weiter.</string>
-    <string name="auth__signUp__band__lead">Kostenlos. Folge Schreibenden, stell Bücher ins Regal, kommentiere jede Zeile, die dich packt, und veröffentliche, wenn du so weit bist.</string>
+    <string name="auth__signUp__band__lead">Es ist kostenlos. Folge jemandem, der schreibt, kommentiere eine Zeile, die dir gefällt, und veröffentliche ein Kapitel, wenn es fertig ist.</string>
     <string name="auth__signUp__band__freeTitle">Kostenlos lesen und schreiben</string>
     <string name="auth__signUp__band__free">Keine Bezahlschranke, weder beim Lesen noch beim Schreiben.</string>
     <string name="auth__signUp__band__personTitle">Ein Mensch liest jede Meldung</string>

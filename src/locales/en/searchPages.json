@@ -5,6 +5,7 @@
     "genre": "{{name}}: {{forms}} to read free online on {{productName}}, one chapter at a time, no download.",
     "mood": "{{name}}: {{forms}}, to read free online on {{productName}}, one chapter at a time.",
     "newest": "Newest: {{titles}}.",
+    "wordBeforeLast": "and",
     "storiesHeading": "Newest",
     "formWords": {
       "fiction": "stories, short stories, novellas, novels and books",

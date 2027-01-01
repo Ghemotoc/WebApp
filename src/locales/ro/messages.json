@@ -86,7 +86,7 @@
     "open": "Blochează {{name}}",
     "eyebrow": "Blocare",
     "title": "Blochezi {{name}}?",
-    "body": "Niciunul nu-i mai poate scrie, menționa sau urmări pe celălalt. {{name}} nu află.",
+    "body": "Nu vă mai puteți scrie și nu vă mai puteți urmări. {{name}} nu află.",
     "confirm": "Blochează {{name}}",
     "saving": "Se blochează…",
     "cancel": "Nu bloca",

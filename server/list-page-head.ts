@@ -15,7 +15,7 @@
  *   characters (src/lib/searchTitle.ts, SEO-FIX-4): "Poezie · De citit gratuit, capitol cu
  *   capitol · SiteName";
  * - the description: staff's line under the title when there is one (BOOKS-A06, BOOKS-A09),
- *   otherwise a sentence from src/locales/<language>/searchPages.json (listPages), with the newest titles;
+ *   otherwise a sentence from src/locales/<language>/searchPages.json (listPages), with the newest titles in its language;
  * - the canonical link, to the category's slug or the tag as first written;
  * - noindex while search engines may list too few stories on it: a category with none, a tag or
  *   a genre with fewer than tag_page_story_minimum() (1 since SAVED-1) (story_list_search_head(), migration
@@ -72,6 +72,7 @@ import { fetchSavedSearchAnswer } from './saved-search-head.ts';
 import { nameInLanguage, namesFrom, type NamesByLanguage } from '../src/lib/namesByLanguage.ts';
 import { pageAddress, pageFromSearch } from '../src/lib/pageNumbers.ts';
 import { titleOfListPart } from './list-part-title.ts';
+import { titlesInLanguage, withFormWords, wordsNotYetSaid } from './list-summary-words.ts';
 import { pageTextsIn } from './page-texts.ts';
 import {
   appPageAddressOf,
@@ -98,6 +99,8 @@ export interface ListPageAddress {
 export interface ListPageStory {
   title: string;
   slug: string;
+  /** The language it is written in (S1-E18-53); missing when the database didn't say. */
+  languageCode?: string;
 }
 
 /** What the database says a list page may show. */
@@ -223,7 +226,7 @@ interface ListHeadRow {
   story_count?: number;
   line?: string | null;
   is_listed?: boolean;
-  stories?: { title?: string; slug?: string }[];
+  stories?: { title?: string; slug?: string; language_code?: string }[];
 }
 
 /**
@@ -394,7 +397,7 @@ function listPageHeadFrom(row: ListHeadRow, address: ListPageAddress): ListPageH
   const { kind, language } = address;
   const stories = (row.stories ?? []).flatMap((story) =>
     typeof story.title === 'string' && typeof story.slug === 'string'
-      ? [{ title: story.title, slug: story.slug }]
+      ? [{ title: story.title, slug: story.slug, languageCode: story.language_code }]
       : [],
   );
   return {
@@ -499,14 +502,16 @@ export function listPageDescription(head: ListPageHead, siteName: string): strin
   // SEO-FIX-6: genres take their own sentence ("Fantasy: povești de citit gratuit…").
   // SEARCHWORDS-1: every word people search with for the page's form ("stories, novellas and
   // novels"), whatever length its stories reach (Robert, 17 Dec 2026: no word count rule).
-  const sentence = words[head.kind]
+  // S1-E18-53: without the words that the name already says.
+  const line = { name, language: head.language, and: words.wordBeforeLast };
+  const formWords = wordsNotYetSaid(formWordsOf(head, words), line);
+  const sentence = withFormWords(words[head.kind], formWords, head.language)
     .replaceAll('{{name}}', name)
-    .replaceAll('{{forms}}', formWordsOf(head, words))
     .replaceAll('{{productName}}', siteName);
-  // Step 2: the newest titles, one at a time while the whole still fits.
+  // Step 2: the newest titles in the page's language, one at a time while the whole still fits.
   let titles: string[] = [];
-  for (const story of head.stories) {
-    const tried = [...titles, story.title];
+  for (const title of titlesInLanguage(head.stories, head.language)) {
+    const tried = [...titles, title];
     const longer = `${sentence} ${words.newest.replace('{{titles}}', tried.join(', '))}`;
     if (longer.length > DESCRIPTION_LIMIT) break;
     titles = tried;

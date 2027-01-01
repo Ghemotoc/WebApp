@@ -5,8 +5,8 @@
  *
  * As drawn: the heading, then for each the name and its place in bold ("Storyteller · 3 of 4"),
  * the raspberry meter and the words to the next step ("41,200 of 100,000 words to Novelist"); the
- * reading level ends "Shown because inkwolf turned it on.", and on one's own hidden level the way
- * to Settings. Each half shows only when there is one to show; the box disappears with both.
+ * reading level says what is left on one's own profile only (S1-E20-23) and ends "Shown because
+ * inkwolf turned it on.", or on one's own hidden level the way to Settings. Each half shows only when there is one to show; the box disappears with both.
  * Who uses it: WriterProfilePage. What it calls: useProfileRank → profile_rank(),
  * useProfileReaderLevel → profile_reader_level(), RankProgressBar and ReaderLevelProgressBar.
  */
