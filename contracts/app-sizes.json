@@ -238,6 +238,32 @@
       },
       "use": "The large A at its end."
     },
+    "timer": {
+      "value": {
+        "font": "Body",
+        "size": 20,
+        "lineHeight": 24,
+        "weight": 600
+      },
+      "use": "The time of the writing timer."
+    },
+    "characterName": {
+      "value": {
+        "iphone": {
+          "font": "Heading",
+          "size": 50,
+          "lineHeight": 58,
+          "weight": 600
+        },
+        "android": {
+          "font": "Heading",
+          "size": 48,
+          "lineHeight": 56,
+          "weight": 600
+        }
+      },
+      "use": "The name for a character on the card of Character names."
+    },
     "titleMenuStory": {
       "value": {
         "font": "Heading",
@@ -423,6 +449,10 @@
       "value": 20,
       "use": "The same on a phone narrower than 390."
     },
+    "messageTop": {
+      "value": 96,
+      "use": "Between the bar and a message that fills a page of joining, the age check or an invite."
+    },
     "emptyPageTop": {
       "value": {
         "phone": 38,
@@ -511,6 +541,14 @@
     "tabsWidest": {
       "value": 300,
       "use": "The widest those tabs grow."
+    },
+    "timerBar": {
+      "value": 120,
+      "use": "The bar of the word target beside the writing timer on a wide page."
+    },
+    "letterTile": {
+      "value": 48,
+      "use": "A letter to pick names by; large text makes it higher."
     },
     "bar": {
       "value": {
@@ -813,6 +851,10 @@
     }
   },
   "fixed": {
+    "timerRowFrom": {
+      "value": 340,
+      "use": "From this width the buttons of the writing timer stand beside the time; under it they have their own line."
+    },
     "smallTabletFrom": {
       "value": 600,
       "use": "A window this wide takes the small tablet values."

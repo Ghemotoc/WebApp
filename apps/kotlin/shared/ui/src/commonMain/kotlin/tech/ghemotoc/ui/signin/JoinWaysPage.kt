@@ -21,7 +21,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.FormPage
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.centered
+import tech.ghemotoc.ui.components.asAround
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__continueWithEmail
 import tech.ghemotoc.ui.resources.auth__signUp__heading
@@ -83,7 +83,7 @@ internal fun TermsLine() {
             append(" $after")
         },
         Modifier.fillMaxWidth(),
-        style = GhemotocText.meta.centered(),
+        style = GhemotocText.meta.asAround(),
         color = GhemotocTokens.colors.body,
     )
 }

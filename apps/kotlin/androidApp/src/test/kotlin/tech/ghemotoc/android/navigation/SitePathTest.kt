@@ -4,9 +4,11 @@ package tech.ghemotoc.android.navigation
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import tech.ghemotoc.data.NamesKind
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.routeForSitePath
+import tech.ghemotoc.ui.prompts.WritingKind
 
 class SitePathTest {
     @Test
@@ -119,18 +121,41 @@ class SitePathTest {
 
     @Test
     fun `the page of prompts opens in the app, on the prompt a link names`() {
-        assertEquals(AppRoute.Prompts(), routeForSitePath("/prompts"))
-        assertEquals(AppRoute.Prompts("p-1"), routeForSitePath("/prompts#p-1"))
-        for (route in listOf(AppRoute.Prompts(), AppRoute.Prompts("p-1"))) assertEquals(route, AppRoute.fromKey(route.key))
+        assertEquals(AppRoute.Prompts, routeForSitePath("/prompts"))
+        assertEquals(AppRoute.EarlierPrompts("p-1"), routeForSitePath("/prompts#p-1"))
+        for (route in listOf(AppRoute.Prompts, AppRoute.EarlierPrompts("p-1"))) assertEquals(route, AppRoute.fromKey(route.key))
     }
 
     @Test
-    fun `the library of prompts and the names for characters open on the website`() {
-        val pages = listOf(
-            "/prompts/fantasy", "/prompts/fantasy/the-quiet-dragon-2", "/character-names", "/character-names/swedish/a/2",
-            "/character-last-names/romanian", "/ro/prompts", "/ro/prompts/fantasy", "/sv/character-names",
+    fun `the library of prompts opens in the app`() {
+        val pages = mapOf(
+            "/prompts/stories" to AppRoute.PromptList(WritingKind.Story),
+            "/prompts/poems/nature" to AppRoute.PromptList(WritingKind.Poem, "nature"),
+            "/prompts/the-quiet-dragon-2" to AppRoute.LibraryPrompt(2),
+            "/prompts/earlier" to AppRoute.EarlierPrompts(),
         )
-        for (page in pages) assertNull(routeForSitePath(page), page)
+        for ((page, route) in pages) {
+            assertEquals(route, routeForSitePath(page), page)
+            assertEquals(route, AppRoute.fromKey(route.key), page)
+        }
+    }
+
+    @Test
+    fun `a page of prompts or names that the app doesn't know opens on the website`() {
+        for (page in listOf("/prompts/fantasy", "/prompts/poems/gone", "/ro/prompts", "/sv/character-names")) assertNull(routeForSitePath(page), page)
+    }
+
+    @Test
+    fun `the names for characters open in the app`() {
+        val pages = mapOf(
+            "/character-names" to AppRoute.CharacterNames(),
+            "/character-names/swedish/a/2" to AppRoute.NamesByLetter(NamesKind.First, "swedish", "a"),
+            "/character-last-names/romanian" to AppRoute.CharacterNames(NamesKind.Last, "romanian"),
+        )
+        for ((page, route) in pages) {
+            assertEquals(route, routeForSitePath(page), page)
+            assertEquals(route, AppRoute.fromKey(route.key), page)
+        }
     }
 
     @Test

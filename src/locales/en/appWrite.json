@@ -38,6 +38,7 @@
     "failedTitle": "This version didn’t load",
     "failedBody": "Check the connection and try again."
   },
+  "timerClosing": "Closing the app stops the timer.",
   "notPublished": "Not published",
   "empty": {
     "body": "Other members can't see it until the first chapter is published."
@@ -97,5 +98,6 @@
     "addAnother": "Add another",
     "timerLine": "Timer {{time}}",
     "notANumber": "Write a number, such as 2, 1.5 or 1 1/2."
-  }
+  },
+  "characterNames": "Character names"
 }

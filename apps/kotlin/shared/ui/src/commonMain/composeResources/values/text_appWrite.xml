@@ -34,6 +34,7 @@
     <string name="appWrite__compare__other">Other device</string>
     <string name="appWrite__compare__failedTitle">This version didn’t load</string>
     <string name="appWrite__compare__failedBody">Check the connection and try again.</string>
+    <string name="appWrite__timerClosing">Closing the app stops the timer.</string>
     <string name="appWrite__notPublished">Not published</string>
     <string name="appWrite__empty__body">Other members can't see it until the first chapter is published.</string>
     <!-- %1 = day, %2 = month -->
@@ -95,4 +96,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Timer %1$s</string>
     <string name="appWrite__fields__notANumber">Write a number, such as 2, 1.5 or 1 1/2.</string>
+    <string name="appWrite__characterNames">Character names</string>
 </resources>

@@ -38,6 +38,7 @@
     "failedTitle": "Det gick inte att hämta versionen",
     "failedBody": "Kontrollera anslutningen och försök igen."
   },
+  "timerClosing": "Timern stannar om du stänger appen.",
   "notPublished": "Inte publicerat",
   "empty": {
     "body": "Andra medlemmar kan inte se den förrän det första kapitlet publiceras."
@@ -97,5 +98,6 @@
     "addAnother": "Lägg till en till",
     "timerLine": "Timer {{time}}",
     "notANumber": "Skriv ett tal, till exempel 2, 1,5 eller 1 1/2."
-  }
+  },
+  "characterNames": "Karaktärsnamn"
 }

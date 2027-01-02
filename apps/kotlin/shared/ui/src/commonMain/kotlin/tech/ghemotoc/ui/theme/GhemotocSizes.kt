@@ -121,6 +121,14 @@ object GhemotocText {
     val letterLarge: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 28, 32, 600, 0.0, false).toTextStyle()
 
+    /** The time of the writing timer. */
+    val timer: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 20, 24, 600, 0.0, false).toTextStyle()
+
+    /** The name for a character on the card of Character names. */
+    val characterName: TextStyle
+        @Composable get() = forSystem(iphone = GhemotocTextStyle(GhemotocFontRole.Heading, 50, 58, 600, 0.0, false), android = GhemotocTextStyle(GhemotocFontRole.Heading, 48, 56, 600, 0.0, false)).toTextStyle()
+
     /** The story to continue, at the foot of the side menu. */
     val titleMenuStory: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 15, 20, 600, 0.0, false).toTextStyle()
@@ -280,6 +288,10 @@ object GhemotocSpace {
     val emptyPageEdgeNarrow: Dp
         @Composable get() = 20.dp
 
+    /** Between the bar and a message that fills a page of joining, the age check or an invite. */
+    val messageTop: Dp
+        @Composable get() = 96.dp
+
     /** Between the tabs' place on an empty page and its first line. */
     val emptyPageTop: Dp
         @Composable get() = forWindow(phone = 38.dp, smallTablet = 46.dp, tablet = 46.dp)
@@ -354,6 +366,14 @@ object GhemotocSize {
     /** The widest those tabs grow. */
     val tabsWidest: Dp
         @Composable get() = 300.dp
+
+    /** The bar of the word target beside the writing timer on a wide page. */
+    val timerBar: Dp
+        @Composable get() = 120.dp
+
+    /** A letter to pick names by; large text makes it higher. */
+    val letterTile: Dp
+        @Composable get() = 48.dp
 
     /** The top bar. */
     val bar: Dp
@@ -650,6 +670,9 @@ object GhemotocSize {
 
 /** Lines, corners and the widths where a layout changes: the same in every window. */
 object GhemotocFixed {
+    /** From this width the buttons of the writing timer stand beside the time; under it they have their own line. */
+    val timerRowFrom = 340.dp
+
     /** A window this wide takes the small tablet values. */
     val smallTabletFrom = 600.dp
 

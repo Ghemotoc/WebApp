@@ -5,7 +5,6 @@
  */
 package tech.ghemotoc.ui.signin
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,6 +38,7 @@ import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.TextField
+import tech.ghemotoc.ui.components.lineFrom
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.platform.rememberOpenEmailApp
 import tech.ghemotoc.ui.resources.Res
@@ -143,24 +143,24 @@ private fun ShowPasswordButton(isShown: Boolean, onToggle: () -> Unit) {
     IconButton(if (isShown) GhemotocIcons.EyeOff else GhemotocIcons.Eye, stringResource(name), onToggle)
 }
 
-/** Small ways on, side by side in the middle; they wrap at large text. */
+/** Small ways on, side by side; they wrap at large text. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun LinkLine(links: @Composable () -> Unit) {
     FlowRow(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.wide, Alignment.CenterHorizontally),
+        horizontalArrangement = lineFrom(GhemotocSpace.wide),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) { links() }
 }
 
-/** "Already a member? Log in": a question and the way there, in the middle, wrapping at large text. */
+/** "Already a member? Log in": a question and the way there, wrapping at large text. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun OtherWay(question: String, link: String, onOpen: () -> Unit) {
     FlowRow(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small, Alignment.CenterHorizontally),
+        horizontalArrangement = lineFrom(GhemotocSpace.small),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         PageText(question)

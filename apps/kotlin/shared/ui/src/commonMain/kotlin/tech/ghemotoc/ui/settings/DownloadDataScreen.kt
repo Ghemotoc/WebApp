@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -29,13 +29,14 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataCopy
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.ButtonPlace
 import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.FullWindowPage
+import tech.ghemotoc.ui.components.LocalButtonPlace
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
-import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
@@ -68,7 +69,10 @@ private const val DATE_LENGTH = 10
 /** The page. @param modifier size and padding from the frame. */
 @Composable
 internal fun DownloadDataScreen(modifier: Modifier) {
-    SettingsFrame(stringResource(Res.string.dataExport__settings__heading), modifier) { DownloadData() }
+    SettingsFrame(stringResource(Res.string.dataExport__settings__heading), modifier) {
+        // The same parts as in the window, so they start at the left here too (S1-E16-81).
+        CompositionLocalProvider(LocalButtonPlace provides ButtonPlace.InColumn) { DownloadData() }
+    }
 }
 
 /** The same as a window, from a page where leaving would lose the place: closing an account. */
@@ -88,9 +92,9 @@ private fun DownloadData() {
     val title = stringResource(Res.string.dataExport__settings__heading)
     LibraryPage(page, title, model.loader::tryAgain, { SettingsSkeleton() }, signedOut = { JoinOrLogIn() }) { copies ->
         Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
-            MiddleText(stringResource(Res.string.appDownload__data__line))
+            LineText(stringResource(Res.string.appDownload__data__line))
             Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-                (step as? CopyStep.Failed)?.let { ProblemLine(stringResource(it.words), Modifier.align(Alignment.CenterHorizontally)) }
+                (step as? CopyStep.Failed)?.let { ProblemLine(stringResource(it.words)) }
                 ButtonGroup {
                     MainButton(
                         stringResource(Res.string.appDownload__data__ask),
@@ -144,12 +148,12 @@ private fun EarlierCopies(copies: List<DataCopy>, model: DataCopyModel) {
 @Composable
 private fun dateOf(moment: String): String = Instant.parseOrNull(moment)?.let { longDate(it) }.orEmpty()
 
-/** A line in the middle of the page. */
+/** A line of the window. */
 @Composable
-private fun MiddleText(text: String) = Text(
+private fun LineText(text: String) = Text(
     text,
     Modifier.fillMaxWidth().padding(top = GhemotocSpace.small),
-    style = GhemotocText.body.centered(),
+    style = GhemotocText.body,
     color = GhemotocTokens.colors.body,
 )
 

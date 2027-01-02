@@ -34,6 +34,7 @@
     <string name="appWrite__compare__other">Anden enhed</string>
     <string name="appWrite__compare__failedTitle">Versionen kunne ikke hentes</string>
     <string name="appWrite__compare__failedBody">Tjek forbindelsen, og prøv igen.</string>
+    <string name="appWrite__timerClosing">Timeren stopper, hvis du lukker appen.</string>
     <string name="appWrite__notPublished">Ikke publiceret</string>
     <string name="appWrite__empty__body">Andre medlemmer kan ikke se den, før det første kapitel bliver publiceret.</string>
     <!-- %1 = day, %2 = month -->
@@ -95,4 +96,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Timer %1$s</string>
     <string name="appWrite__fields__notANumber">Skriv et tal, for eksempel 2, 1,5 eller 1 1/2.</string>
+    <string name="appWrite__characterNames">Navne til karakterer</string>
 </resources>

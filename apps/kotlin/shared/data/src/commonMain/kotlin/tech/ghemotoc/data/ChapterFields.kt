@@ -75,6 +75,22 @@ fun fieldsOf(draft: LayoutDraft): JsonObject = when (draft) {
     is HowToDraft -> encoded(HowToFields.serializer(), draft.toFields())
 }
 
+/** The fields that are picked or measured, or name a picture: not written words. */
+private val notWritten = setOf("unit", "difficulty", "allergens", "diet", "picture")
+
+/**
+ * Every text the writer typed in the fields, one to a line, without the headings the chapter's own
+ * text adds (S1-E16-82; the website's writtenInBoxes.ts). The writing timer counts its words.
+ */
+fun writtenInFields(part: JsonElement): String = when (part) {
+    is JsonPrimitive -> if (part.isString) part.content else ""
+    is JsonArray -> linesOf(part)
+    is JsonObject -> linesOf(part.filterKeys { it !in notWritten }.values)
+}
+
+private fun linesOf(parts: Collection<JsonElement>): String =
+    parts.map(::writtenInFields).filter { it.isNotEmpty() }.joinToString("\n")
+
 private fun <T> encoded(serializer: KSerializer<T>, fields: T): JsonObject =
     withWholeNumbers(StrictJson.encodeToJsonElement(serializer, fields)) as JsonObject
 

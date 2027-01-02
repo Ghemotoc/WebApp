@@ -38,6 +38,7 @@
     "failedTitle": "Esta versão não carregou",
     "failedBody": "Verifique a conexão e tente de novo."
   },
+  "timerClosing": "O timer para quando você fecha o aplicativo.",
   "notPublished": "Não publicado",
   "empty": {
     "body": "Outros membros não podem vê-la até a publicação do primeiro capítulo."
@@ -100,5 +101,6 @@
     "addAnother": "Adicionar outro",
     "timerLine": "Timer {{time}}",
     "notANumber": "Escreva um número, por exemplo 2, 1,5 ou 1 1/2."
-  }
+  },
+  "characterNames": "Nomes de personagens"
 }

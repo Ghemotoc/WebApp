@@ -65,12 +65,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'llms',
   // The manuscript import; the apps have none (S1-E3-31).
   'manuscriptImport',
-  // The pages with names for characters (S1-E3-28).
-  'names',
   'pageHeads',
   'pageNumbers',
-  // The library of writing prompts, on the website's pages only (S1-E11-129).
-  'prompts',
   // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).
   'promptBox',
   // The ways to the prompts and the Writers' hub in the website's menus and pages (S1-E21-01).
@@ -81,8 +77,6 @@ export const websiteOnlyFiles: readonly string[] = [
   'storyPage',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
   'translationCredit',
-  // The chapter editor's timer, on the website first; it moves to appFiles when the apps get it (S1-E3-30).
-  'writingTimer',
 ];
 
 /**
@@ -150,12 +144,14 @@ export const appFiles: readonly string[] = [
   'manageChapters',
   'matureGate',
   'messages',
+  'names',
   'notices',
   'notifications',
   'parentConsent',
   'people',
   'premium',
   'privacy',
+  'prompts',
   'reading',
   'readingSettings',
   'recipes',
@@ -177,6 +173,7 @@ export const appFiles: readonly string[] = [
   'tips',
   'trial',
   'writing',
+  'writingTimer',
   'yourWriting',
 ];
 

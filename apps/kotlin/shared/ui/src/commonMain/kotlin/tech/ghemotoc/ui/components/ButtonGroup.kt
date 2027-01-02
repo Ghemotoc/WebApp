@@ -21,7 +21,8 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
  * the words of each fit; otherwise, and with three or more, one stands under the other. Beside a
  * cover also three share the line where they fit. Under the words of an empty list they always stand under
  * each other at the left, 240 wide, and 300 at the largest text (S1-E16-54). At the foot of an empty page they
- * are as wide as its words on a phone, and 320 on a tablet (S1-E16-80).
+ * are as wide as its words on a phone, and 320 on a tablet (S1-E16-80). In a short form and in a small window they
+ * stand under each other, as wide as the fields and the words (S1-E16-81).
  *
  * @param isStacked true to keep them under each other also where they would fit, such as the
  *   Google and Apple buttons.
@@ -43,7 +44,7 @@ fun ButtonGroup(
     buttons: @Composable () -> Unit,
 ) {
     val place = LocalButtonPlace.current
-    val isAlwaysStacked = place == ButtonPlace.UnderEmptyList || place == ButtonPlace.PageFoot
+    val isAlwaysStacked = place == ButtonPlace.UnderEmptyList || place == ButtonPlace.PageFoot || place == ButtonPlace.InColumn
     // A button lower than a finger already has room around it; that room is part of the gap.
     val height = if (place == ButtonPlace.PageFoot) GhemotocSize.buttonAtFoot else GhemotocSize.button
     val roomAround = (GhemotocSize.touch - height).coerceAtLeast(GhemotocSpace.none)
@@ -54,7 +55,7 @@ fun ButtonGroup(
         place == ButtonPlace.PageFoot -> GhemotocSize.buttonAtFootWidest
         place == ButtonPlace.UnderEmptyList -> if (hasLargeText()) GhemotocSize.buttonWidest else GhemotocSize.buttonInMessage
         // Large text needs the whole width of a phone, like the fields above the buttons.
-        hasLargeText() || fillsColumn -> GhemotocSize.widestForm
+        hasLargeText() || fillsColumn || place == ButtonPlace.InColumn -> GhemotocSize.widestForm
         else -> GhemotocSize.buttonWidest
     }
     Layout(
