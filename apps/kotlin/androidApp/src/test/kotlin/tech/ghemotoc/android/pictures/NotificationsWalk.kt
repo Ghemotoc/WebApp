@@ -18,8 +18,8 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 
-private const val QUESTION = "Know when a new chapter is out?"
-private const val SWITCH = "New chapters and finished stories"
+private const val QUESTION = "Want to hear about new chapters?"
+private const val SWITCH = "New and last chapters"
 private const val OFF_THERE = "Notifications from ghemotoc are off in the settings of this device."
 
 /** What the recorded answers don't have: the feature is on, and the story isn't followed yet. */
@@ -73,7 +73,7 @@ private fun theQuestionComesOnce() {
     app.press("Follow story")
     app.waitFor("the question") { app.shows(QUESTION) }
     app.savePicture("notify-ask")
-    app.press("Not now")
+    app.press("No thanks")
     app.waitFor("no question") { !app.shows(QUESTION) }
     backend.phoneNotifications.followed()
     letItSettle()

@@ -20,7 +20,7 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__ask
 import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__askLine
-import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__notNow
+import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__noThanks
 import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__turnOn
 import tech.ghemotoc.ui.signin.PageText
 
@@ -44,7 +44,7 @@ private fun AskWindow(notifications: PhoneNotifications) = WindowPage(
     onClose = notifications::saidNo,
     buttons = {
         MainButton(stringResource(Res.string.appSettings__phoneNotifications__turnOn), notifications::turnOn)
-        QuietButton(stringResource(Res.string.appSettings__phoneNotifications__notNow), notifications::saidNo)
+        QuietButton(stringResource(Res.string.appSettings__phoneNotifications__noThanks), notifications::saidNo)
     },
 ) {
     PageText(stringResource(Res.string.appSettings__phoneNotifications__askLine))

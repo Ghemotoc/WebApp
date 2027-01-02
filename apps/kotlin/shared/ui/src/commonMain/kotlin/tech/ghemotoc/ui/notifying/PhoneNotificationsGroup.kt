@@ -27,14 +27,12 @@ import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__row
 internal fun PhoneNotificationsGroup(notifications: PhoneNotifications) {
     val state by notifications.state.collectAsStateWithLifecycle()
     if (!state.isOffered) return
-    SettingsGroup(
-        stringResource(Res.string.appSettings__phoneNotifications__group),
-        hint = hintFor(state),
-    ) {
+    SettingsGroup(stringResource(Res.string.appSettings__phoneNotifications__group)) {
         row {
             SwitchRow(
                 stringResource(Res.string.appSettings__phoneNotifications__row),
-                hint = null,
+                // Right under the switch, so the reason is read before the way out.
+                hint = hintFor(state),
                 // Blocked by the device nothing comes, so the switch doesn't say it does.
                 isOn = state.isOn && !state.isBlocked,
                 onChange = { isOn -> if (isOn) notifications.turnOn() else notifications.turnOff() },
@@ -45,6 +43,7 @@ internal fun PhoneNotificationsGroup(notifications: PhoneNotifications) {
                 SettingRow(
                     stringResource(Res.string.appSettings__phoneNotifications__openSettings),
                     onOpen = notifications::openPhoneSettings,
+                    keepsArrow = true,
                 )
             }
         }

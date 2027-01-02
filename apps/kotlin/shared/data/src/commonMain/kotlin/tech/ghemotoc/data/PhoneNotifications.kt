@@ -205,6 +205,14 @@ class PhoneNotifications internal constructor(
     fun turnOn() {
         current.update { it.copy(isAsking = false, hasFailed = false) }
         scope.launch {
+            // Refused in the phone's settings, the phone asks nothing any more. The yes is kept and the settings open;
+            // back in the app, appShown() sees whether they were changed.
+            if (source.permission() == PhonePermission.Refused) {
+                keep(PhoneChoice.On)
+                current.update { it.copy(isOn = true, isBlocked = true) }
+                source.openPhoneSettings()
+                return@launch
+            }
             val isAllowed = source.askPermission()
             keep(if (isAllowed) PhoneChoice.On else PhoneChoice.No)
             current.update { it.copy(isOn = isAllowed, isBlocked = !isAllowed) }

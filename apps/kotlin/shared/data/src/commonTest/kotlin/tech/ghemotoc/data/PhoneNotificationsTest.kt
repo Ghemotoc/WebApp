@@ -26,11 +26,14 @@ private class FakePhone : PhoneAddressSource {
     var timesPhoneAsked = 0
     var timesAsked = 0
     var timesForgotten = 0
+    var timesSettingsOpened = 0
     override val platform = "android"
     override var isReady = true
     override suspend fun permission() = permission
     override suspend fun askPermission(): Boolean = saysYes.also { timesPhoneAsked++ }
-    override fun openPhoneSettings() = Unit
+    override fun openPhoneSettings() {
+        timesSettingsOpened++
+    }
     override suspend fun address(): String = "address-of-this-phone".also { timesAsked++ }
     override suspend fun forget() {
         timesForgotten++
@@ -204,6 +207,21 @@ class PhoneNotificationsTest {
         val notifications = opened()
         notifications.followed()
         assertFalse(notifications.state.value.isAsking)
+    }
+
+    @Test
+    fun theSwitchOpensTheSettingsThatRefuseAndStartsOnceTheyAllow() = runTest {
+        phone.permission = PhonePermission.Refused
+        val notifications = turnedOn()
+        assertEquals(1, phone.timesSettingsOpened)
+        assertEquals(0, phone.timesPhoneAsked + phone.timesAsked)
+        assertTrue(notifications.state.value.isBlocked)
+        // Back in the app, with notifications allowed now.
+        phone.permission = PhonePermission.Allowed
+        notifications.appShown()
+        runCurrent()
+        assertFalse(notifications.state.value.isBlocked)
+        assertEquals(listOf(SAVE), calls.names)
     }
 
     @Test
