@@ -74,6 +74,8 @@ struct RootTabView: View {
                 MenuBridgeKt.watchMenu { menu = $0 }
                 PhoneShellBridgeKt.watchTabWords { hasWords = $0.boolValue }
                 PagesOwnerBridgeKt.watchPagesOwner { closePages(stamp: $0) }
+                // A pressed notification opens its page on top of the open place (S1-E16-42c).
+                PhoneNotificationsBridgeKt.watchPressedNotifications { stacks.stack(for: openPlace).open(routeKey: $0) }
             }
             // Step 2: the menu marks the open place and reads its numbers again.
             .onChange(of: openPlace, initial: true) { tellMenu() }

@@ -9,6 +9,10 @@ PRODUCT_BUNDLE_IDENTIFIER=tech.ghemotoc.app
 CURRENT_PROJECT_VERSION=1
 MARKETING_VERSION=0.1.0
 
+// Whether this build may get notifications (S1-E16-42c). YES only together with the key aps-environment in
+// iosApp.entitlements; with NO the app never offers them, also when the switch on the website is on.
+PUSH_NOTIFICATIONS=NO
+
 // The database this build talks to (APPS-IOS-8; data layer APPS-3). Both stay empty in the
 // repository: the app then runs without a database and its screens show the "could not load" state.
 // To point a build at a database, copy Database.example.xcconfig to Database.xcconfig (git-ignored)
