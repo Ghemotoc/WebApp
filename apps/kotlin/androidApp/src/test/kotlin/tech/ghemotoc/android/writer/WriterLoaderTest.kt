@@ -33,7 +33,7 @@ class WriterLoaderTest {
     @AfterTest
     fun stop() = scope.cancel()
 
-    private fun open(): WriterLoader = WriterLoader(scope, signIn, WriterRepository(database, "en"), "inkwolf") { it in onlineNow }
+    private fun open(): WriterLoader = WriterLoader(scope, signIn, WriterRepository(database, "en"), "inkwolf", isOnline = { it in onlineNow })
 
     private val WriterLoader.shown: WriterContent get() = assertNotNull(loader.page)
 

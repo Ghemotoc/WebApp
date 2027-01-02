@@ -7,6 +7,8 @@
  */
 package tech.ghemotoc.data
 
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationStrategy
@@ -24,6 +26,7 @@ import tech.ghemotoc.core.database.ProfileAudience
 import tech.ghemotoc.core.database.SetAdultsMayMessageRpc
 import tech.ghemotoc.core.database.SetChecksPersonalDetailsRpc
 import tech.ghemotoc.core.database.SetLibraryAudienceRpc
+import tech.ghemotoc.core.database.SetMarketingEmailOptInRpc
 import tech.ghemotoc.core.database.SetMessageAudienceRpc
 import tech.ghemotoc.core.database.SetMessageEmailsRpc
 import tech.ghemotoc.core.database.SetMyLocaleRpc
@@ -118,6 +121,19 @@ data class MessageSettings(
 /** How one kind of notification reaches the member's email. */
 data class EmailChoice(val kind: NotificationKind, val delivery: EmailDelivery)
 
+/**
+ * Settings › Notifications.
+ *
+ * @property wantsNews the member's own yes to news emails, or null under 18, when it isn't offered.
+ */
+data class EmailSettings(val choices: List<EmailChoice>, val wantsNews: Boolean? = null)
+
+/** The one column of the member's own row that holds the yes to news emails. */
+private const val NEWS_COLUMN = "marketing_email_opt_in"
+
+@Serializable
+private data class NewsEmailsRow(@SerialName(NEWS_COLUMN) val isWanted: Boolean = false)
+
 /** The answer's own words, so a kind added later is skipped instead of emptying the page. */
 @Serializable
 private data class EmailChoiceAnswer(val kind: String, val delivery: String) {
@@ -132,7 +148,7 @@ private data class EmailChoiceAnswer(val kind: String, val delivery: String) {
 data class BlockedAccount(val handle: String, val displayName: String)
 
 /** Reads and saves the settings; each change is saved by itself, at once. */
-class MemberSettingsRepository(private val calls: DatabaseCalls) {
+class MemberSettingsRepository(private val calls: DatabaseCalls, private val tables: TableReads) {
     /** What others see. */
     suspend fun privacy(): DataResult<PrivacySettings> =
         calls.call(MyPrivacySettingsRpc.NAME, null, PrivacySettings.serializer())
@@ -196,8 +212,35 @@ class MemberSettingsRepository(private val calls: DatabaseCalls) {
         SetMessageEmailsRpc.result,
     ).map { }
 
+    /**
+     * The whole Notifications page. News emails are offered from 18 only (Q50): the database refuses
+     * them to anyone younger, so the page doesn't ask.
+     */
+    suspend fun emailSettings(): DataResult<EmailSettings> = coroutineScope {
+        // Step 1: the kinds and the age group, side by side.
+        val kinds = async { emails() }
+        val isUnder18 = when (val answer = privacy()) {
+            is DataResult.Failure -> return@coroutineScope answer
+            is DataResult.Success -> answer.value.isUnder18
+        }
+        val choices = when (val answer = kinds.await()) {
+            is DataResult.Failure -> return@coroutineScope answer
+            is DataResult.Success -> answer.value
+        }
+        // Step 2: an adult's own yes to news. Nobody has said yes until they do.
+        if (isUnder18) return@coroutineScope DataResult.Success(EmailSettings(choices))
+        tables.rows("profiles", NEWS_COLUMN, NewsEmailsRow.serializer()).map { rows ->
+            EmailSettings(choices, wantsNews = rows.firstOrNull()?.isWanted == true)
+        }
+    }
+
+    /** Saves the yes or no to news emails, in the same place as the website; refused under 18. */
+    suspend fun setNewsEmails(isWanted: Boolean): DataResult<Unit> = send(
+        SetMarketingEmailOptInRpc.NAME, SetMarketingEmailOptInRpc.Args(isWanted), SetMarketingEmailOptInRpc.Args.serializer(),
+    )
+
     /** How each kind of notification reaches the email. */
-    suspend fun emails(): DataResult<List<EmailChoice>> =
+    internal suspend fun emails(): DataResult<List<EmailChoice>> =
         calls.call(MyNotificationEmailSettingsRpc.NAME, null, ListSerializer(EmailChoiceAnswer.serializer()))
             .map { rows -> rows.mapNotNull { it.toChoice() } }
 

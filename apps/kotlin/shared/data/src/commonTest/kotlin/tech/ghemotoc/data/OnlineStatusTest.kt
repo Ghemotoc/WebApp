@@ -35,7 +35,7 @@ class OnlineStatusTest {
     )
 
     private fun TestScope.keeper(calls: DatabaseByName) =
-        OnlineStatusKeeper(calls, MemberSettingsRepository(calls), session, clock, backgroundScope)
+        OnlineStatusKeeper(calls, MemberSettingsRepository(calls, UnavailableTableReads), session, clock, backgroundScope)
 
     /** The app is in front for the first time, or once more after [minutes]. */
     private fun TestScope.open(keeper: OnlineStatusKeeper, minutes: Int = 0) {

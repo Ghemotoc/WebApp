@@ -152,7 +152,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
     val myProfile: MyProfileRepository = MyProfileRepository(calls, services.tables)
 
     /** The member's privacy, message and email settings. */
-    val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls)
+    val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls, services.tables)
 
     /**
      * Whether the account is closing, for every screen. Made on first use, because it follows the
