@@ -23,6 +23,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
+import tech.ghemotoc.android.components.closeForGood
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.search.AppleSearch
 import tech.ghemotoc.ui.search.LONGEST_TERM
@@ -63,7 +64,7 @@ class AppleSearchTest {
 
     @AfterTest
     fun closePages() {
-        pages.forEach { it.close() }
+        pages.forEach { it.closeForGood() }
     }
 
     @Test

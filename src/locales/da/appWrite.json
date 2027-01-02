@@ -4,8 +4,7 @@
   "openStories": "Åbn listen med fortællinger",
   "closeStories": "Luk listen med fortællinger",
   "start": {
-    "title": "Her begynder en fortælling, en digtsamling eller et skuespil.",
-    "body": "Andre medlemmer kan ikke se en kladde, før kapitlet bliver publiceret."
+    "title": "Her begynder en fortælling, en digtsamling eller et skuespil."
   },
   "kept": {
     "heading": "På denne enhed",
@@ -39,9 +38,9 @@
     "failedTitle": "Versionen kunne ikke hentes",
     "failedBody": "Tjek forbindelsen, og prøv igen."
   },
+  "timerClosing": "Timeren stopper, hvis du lukker appen.",
   "notPublished": "Ikke publiceret",
   "empty": {
-    "title": "Ingen fortællinger endnu",
     "body": "Andre medlemmer kan ikke se den, før det første kapitel bliver publiceret."
   },
   "dayAndMonth": "{{day}}. {{month}}",
@@ -99,5 +98,6 @@
     "addAnother": "Tilføj en til",
     "timerLine": "Timer {{time}}",
     "notANumber": "Skriv et tal, for eksempel 2, 1,5 eller 1 1/2."
-  }
+  },
+  "characterNames": "Navne til karakterer"
 }

@@ -93,6 +93,7 @@ import tech.ghemotoc.ui.resources.editor__layout__label
 import tech.ghemotoc.ui.resources.editor__play__cast__heading
 import tech.ghemotoc.ui.resources.writing__storyCard__chapters
 import tech.ghemotoc.ui.resources.writing__storyCard__settings
+import tech.ghemotoc.ui.resources.writingTimer__button
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.theme.GhemotocRadii
@@ -129,6 +130,7 @@ private fun TextChapterPage(sheet: ChapterSheet.Open, model: ChapterEditorViewMo
         menu = { EditorMenu(chapterMenu(sheet.place, page, model.tools)) },
         savedLine = { savedWords(page, sheet.save) },
         onAddPicture = { if (model.tools.canAddPicture(page)) pickPicture() },
+        countWords = { wordCount(page.body) },
     ) { room, note -> EditorPaper(page, model.tools, room, isCentered = sheet.place.isCenteredPoem, note) }
     OpenSheet(sheet, model, onChanged, parts)
 }
@@ -205,6 +207,7 @@ internal fun WebsiteLayoutPage(place: ChapterPlace) {
  * @property savedLine the line at the foot while nobody types.
  * @property onAddPicture opens the photos, or null where the page takes no new picture.
  * @property hasLineOverFoot a thin line over the foot, for a page of fields.
+ * @property countWords the words on the page now, for the writing timer; null where it counts none.
  * @property paper the page, with the notes that stand over its title.
  */
 internal class EditorPageParts(
@@ -214,6 +217,7 @@ internal class EditorPageParts(
     val savedLine: @Composable () -> String,
     val onAddPicture: (() -> Unit)? = null,
     val hasLineOverFoot: Boolean = false,
+    val countWords: (() -> Int)? = null,
     val paper: @Composable (Modifier, note: @Composable () -> Unit) -> Unit,
 )
 
@@ -226,6 +230,7 @@ internal fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel, 
     var isComparing by rememberSaveable { mutableStateOf(false) }
     var isPublishing by rememberSaveable { mutableStateOf(false) }
     StopWritingWithKeyboard()
+    CountTimedWords(sheet.place.storySlug, sheet.place.code, parts.countWords)
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(title = placeNameOf(sheet.place), background = GhemotocTokens.colors.editorPaper) {
             // Two texts are waiting for a choice, so there is nothing sure to publish yet.
@@ -239,6 +244,7 @@ internal fun OpenSheet(sheet: ChapterSheet.Open, model: ChapterEditorViewModel, 
             }
             parts.menu()
         }
+        TimerRow(LocalGhemotocBackend.current.writingDesk.timer)
         // The buttons at the foot count as part of the page, so a press on one doesn't hide them.
         Column(Modifier.weight(1f).onFocusChanged { model.tools.isWriting = it.hasFocus }) {
             parts.paper(Modifier.weight(1f)) {
@@ -323,7 +329,7 @@ internal class EditorMenuLine(val name: StringResource, val onPick: (AppNavigato
 
 /**
  * The layout, the kind and the cast; the story's chapters, where a tap on the story opens its text
- * instead; the chapter's plan, the earlier versions and the story's settings.
+ * instead; the chapter's plan, the earlier versions, the writing timer and the story's settings.
  *
  * @param page the text, or null for a page of fields.
  */
@@ -339,6 +345,8 @@ internal fun chapterMenu(place: ChapterPlace, page: ChapterEditorState?, tools: 
         EditorMenuLine(Res.string.atlas__paper__label) { tools.open(EditorWindow.Plan, page) },
         EditorMenuLine(parts, AppRoute.StoryChapters(place.storySlug)).takeIf { hasRoomForColumn() },
         EditorMenuLine.history(place),
+        // While it runs, its row stands over the text with its own buttons.
+        EditorMenuLine(Res.string.writingTimer__button) { tools.open(EditorWindow.Timer, page) }.takeIf { !isTimerCounting() },
         EditorMenuLine(Res.string.writing__storyCard__settings, AppRoute.StorySettings(place.storySlug)),
     )
 }

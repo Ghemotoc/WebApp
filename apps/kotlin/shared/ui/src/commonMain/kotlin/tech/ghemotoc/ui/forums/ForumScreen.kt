@@ -26,11 +26,14 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.BarMenu
+import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LineUnderBar
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageList
@@ -45,6 +48,7 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.openSitePage
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__forum
 import tech.ghemotoc.ui.resources.appForums__forumRules
 import tech.ghemotoc.ui.resources.appForums__searchThisForum
 import tech.ghemotoc.ui.resources.common__nav__menu__forums
@@ -132,7 +136,7 @@ private fun ForumButtons(
     val navigator = LocalAppNavigator.current
     val state by list.threads.state.collectAsStateWithLifecycle()
     val hasThreads = (state as? ScreenState.Ready)?.value?.items?.isNotEmpty() == true
-    // An empty forum has the button in the middle of the page instead (board F03d).
+    // An empty forum has the button at the foot of the page instead (board F03d).
     if (!forum.isCategory && hasThreads) {
         IconButton(GhemotocIcons.Plus, stringResource(Res.string.forums__header__newThread), { open(ForumWindow.NewThread) })
     }
@@ -166,11 +170,11 @@ private fun ForumList(page: ForumPage, list: ThreadListLoader, onNewThread: () -
     )
     val hasNone = (state as? ScreenState.Ready)?.value?.items?.isEmpty() == true
     if (hasNone && page.inside.isEmpty() && !page.forum.isCategory) {
-        // An empty forum: what it is for, and its first thread in the middle of the room under it (board F03d).
-        val about = @Composable {
-            if (page.forum.description.isNotBlank()) LineUnderBar(page.forum.description)
+        // An empty forum: only the big words and the button for its first thread (board F03d).
+        // The drawing leaves out what the forum is for; the line comes with the first thread.
+        return EmptyPage(stringResource(Res.string.appEmptyPages__headline__forum)) {
+            ButtonGroup { MainButton(stringResource(Res.string.forums__header__newThread), onNewThread) }
         }
-        return StartPage(startsWithLine = page.forum.description.isNotBlank(), above = about) { NoThreads(onNewThread, Modifier) }
     }
     PageList(startsWithLine = page.forum.description.isNotBlank()) {
         if (page.forum.description.isNotBlank()) item(key = "about") {

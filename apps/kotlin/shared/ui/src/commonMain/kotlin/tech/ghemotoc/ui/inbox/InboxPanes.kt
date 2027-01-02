@@ -26,7 +26,6 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appInbox__closeChats
 import tech.ghemotoc.ui.resources.appInbox__openChats
 import tech.ghemotoc.ui.resources.messages__chat__pickTitle
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 
 /** The note that says the member closed the list; never change it, or everyone's list opens again. */
@@ -72,7 +71,7 @@ internal fun InboxPanes(model: InboxViewModel, page: OpenPage, isOnTop: Boolean,
 /** What stands beside the chats until one is opened. */
 @Composable
 private fun PickAChat() = ListPage(Modifier, bar = { ScreenTopBar() }) {
-    StartPage { StartMessage(stringResource(Res.string.messages__chat__pickTitle), tile = GhemotocIcons.Messages) }
+    StartPage { StartMessage(stringResource(Res.string.messages__chat__pickTitle)) }
 }
 
 /** A chat or the requests. @param onLeave the chat is gone; null goes back. @param onChanged the list of chats is out of date. */

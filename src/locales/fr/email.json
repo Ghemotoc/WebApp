@@ -281,6 +281,6 @@
   "phoneNotifications": {
     "newChapter": "{{name}} a publié un nouveau chapitre.",
     "storyCompleted": "{{name}} a terminé une histoire.",
-    "several": "De nouveaux chapitres sont à lire."
+    "several": "Il y a de nouveaux chapitres à lire."
   }
 }

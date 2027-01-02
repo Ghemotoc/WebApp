@@ -446,6 +446,7 @@
     <string name="writing__rating__13_plus">Tout public</string>
     <string name="writing__rating__16_plus">Jeunes adultes</string>
     <string name="writing__rating__18_plus">Adultes</string>
+    <string name="writing__adultInApps__line">Nos applis ne montrent pas au public les histoires classées Adultes.</string>
     <string name="writing__aiDisclosure__no_ai">Sans IA</string>
     <string name="writing__aiDisclosure__ai_brainstorming">IA pour chercher des idées ou faire un plan</string>
     <string name="writing__aiDisclosure__partly_ai_written">Écrite en partie par l’IA</string>
@@ -589,5 +590,4 @@
     <string name="writing__storyPrompt__takenOff">Le tag est retiré de l’histoire.</string>
     <string name="writing__storyPrompt__takeOffFailed">Impossible de retirer le tag. Réessaie.</string>
     <string name="writing__storyPrompt__weekly">Idée de la semaine</string>
-    <string name="writing__adultInApps__line">Our apps don’t show Adult stories to readers.</string>
 </resources>

@@ -470,6 +470,9 @@
     "16_plus": "Young Adult",
     "18_plus": "Adulți"
   },
+  "adultInApps": {
+    "line": "Aplicațiile noastre nu arată cititorilor poveștile Adulți."
+  },
   "aiDisclosure": {
     "no_ai": "Fără AI",
     "ai_brainstorming": "AI pentru idei sau schiță",

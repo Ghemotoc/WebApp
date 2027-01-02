@@ -12,7 +12,6 @@
   "closesToday": "Slutter i dag, {{time}}",
   "shared": "Delte fortællinger",
   "sharedNote": "Kun {{name}} kan læse dem, indtil skribenten gør dem offentlige.",
-  "noStories": "Ingen har delt en fortælling endnu",
   "noStoriesNote": "Del en, eller vent på lektier.",
   "noOwnStoriesNote": "Skriv en, du vil dele, eller vent på lektier.",
   "publicQuestion": "Vil du gøre den offentlig?",

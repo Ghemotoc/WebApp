@@ -19,7 +19,6 @@
     <string name="appClasses__shared">Historias compartidas</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Solo %1$s puede leerlas, hasta que quien las escribió las haga públicas.</string>
-    <string name="appClasses__noStories">Todavía no hay historias compartidas</string>
     <string name="appClasses__noStoriesNote">Comparte una o espera las tareas.</string>
     <string name="appClasses__noOwnStoriesNote">Escribe una para compartir o espera las tareas.</string>
     <string name="appClasses__publicQuestion">¿Hacerla pública?</string>

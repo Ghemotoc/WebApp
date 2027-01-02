@@ -1,6 +1,6 @@
 /**
  * Tests for StoryLabelsSection's line about the apps (S1-E5-58): only Adult has it, it belongs to
- * the rating's own words, and it is marked as English while it waits for its translation.
+ * the rating's own words, and a Romanian writer reads it in Romanian.
  */
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -39,8 +39,8 @@ describe('StoryLabelsSection', () => {
     },
   );
 
-  it('a Romanian page reads it in English, marked as English, until the translation is in', () => {
+  it('a Romanian writer reads the line in Romanian', () => {
     draw('18_plus', 'ro');
-    expect(screen.getByText(line)).toHaveAttribute('lang', 'en');
+    expect(screen.getByText(/Aplicațiile noastre nu arată cititorilor/)).toBeVisible();
   });
 });

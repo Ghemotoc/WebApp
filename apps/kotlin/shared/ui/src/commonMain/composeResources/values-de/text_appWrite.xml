@@ -7,7 +7,6 @@
     <string name="appWrite__openStories">Liste der Geschichten öffnen</string>
     <string name="appWrite__closeStories">Liste der Geschichten schließen</string>
     <string name="appWrite__start__title">Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.</string>
-    <string name="appWrite__start__body">Andere Mitglieder sehen einen Entwurf erst, wenn das Kapitel veröffentlicht ist.</string>
     <string name="appWrite__kept__heading">Auf diesem Gerät</string>
     <string name="appWrite__kept__body">Diese Texte werden gesendet, sobald die Verbindung wieder da ist.</string>
     <string name="appWrite__note__onDevice">Offline. Auf diesem Gerät gespeichert.</string>
@@ -35,8 +34,8 @@
     <string name="appWrite__compare__other">Anderes Gerät</string>
     <string name="appWrite__compare__failedTitle">Diese Version wurde nicht geladen</string>
     <string name="appWrite__compare__failedBody">Prüfe die Verbindung und versuche es noch einmal.</string>
+    <string name="appWrite__timerClosing">Wenn du die App schließt, stoppt der Timer.</string>
     <string name="appWrite__notPublished">Nicht veröffentlicht</string>
-    <string name="appWrite__empty__title">Noch keine Geschichten</string>
     <string name="appWrite__empty__body">Andere Mitglieder sehen sie erst, wenn das erste Kapitel veröffentlicht ist.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s. %2$s</string>
@@ -97,4 +96,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Timer %1$s</string>
     <string name="appWrite__fields__notANumber">Schreib eine Zahl, zum Beispiel 2, 1,5 oder 1 1/2.</string>
+    <string name="appWrite__characterNames">Namen für Figuren</string>
 </resources>

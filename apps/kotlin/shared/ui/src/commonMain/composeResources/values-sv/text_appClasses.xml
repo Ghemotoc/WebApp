@@ -19,7 +19,6 @@
     <string name="appClasses__shared">Delade berättelser</string>
     <!-- %1 = name -->
     <string name="appClasses__sharedNote">Bara %1$s läser de här tills skribenten gör dem offentliga.</string>
-    <string name="appClasses__noStories">Inga delade berättelser än</string>
     <string name="appClasses__noStoriesNote">Dela en, eller vänta på en uppgift.</string>
     <string name="appClasses__noOwnStoriesNote">Skriv en att dela, eller vänta på en uppgift.</string>
     <string name="appClasses__publicQuestion">Göra den offentlig?</string>

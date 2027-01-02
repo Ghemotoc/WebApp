@@ -33,7 +33,9 @@ import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LinkChip
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.prompts.WEEKLY_PROMPT
+import tech.ghemotoc.ui.prompts.promptNumberOf
 import tech.ghemotoc.ui.prompts.promptTag
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__details
@@ -51,13 +53,13 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * The window.
  *
  * @param onOpenTag opens the stories with that tag.
- * @param onOpenPrompt opens the page of prompts on the one this story was started from.
+ * @param onOpenPrompt opens the page of the prompt this story was started from.
  */
 @Composable
 internal fun StoryDetails(
     story: StoryPageAnswer,
     onOpenTag: (String) -> Unit,
-    onOpenPrompt: (String) -> Unit,
+    onOpenPrompt: (AppRoute) -> Unit,
     onClose: () -> Unit,
 ) {
     WindowPage(stringResource(Res.string.appStory__details), onClose) {
@@ -73,11 +75,15 @@ internal fun StoryDetails(
         val prompt = story.writingPrompt
         if (prompt == null && story.tags.isEmpty()) return@WindowPage
         ChipRow {
-            if (prompt != null) PromptChip(prompt) { onOpenPrompt(prompt.promptId) }
+            if (prompt != null) PromptChip(prompt) { onOpenPrompt(pageOfPrompt(prompt)) }
             story.tags.forEach { tag -> LinkChip(tag, { onOpenTag(tag) }) }
         }
     }
 }
+
+/** A prompt of the library has a page of its own; a weekly one stands among the earlier prompts (S1-E16-83). */
+internal fun pageOfPrompt(prompt: StoryPromptAnswer): AppRoute =
+    prompt.address?.let(::promptNumberOf)?.let { AppRoute.LibraryPrompt(it) } ?: AppRoute.EarlierPrompts(prompt.promptId)
 
 /** The tag of the writing prompt the story was started from: its short name, or what it is (S1-E16-31). */
 @Composable

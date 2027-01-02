@@ -38,7 +38,7 @@ private const val LONGEST_WAIT_IN_MILLIS = 15_000L
 private const val LOOK_AGAIN_IN_MILLIS = 50L
 
 /** An account with one chapter that follows the version rule of save_chapter_draft(). */
-private class OneChapterAccount : DatabaseCalls, TableReads {
+internal class OneChapterAccount : DatabaseCalls, TableReads {
     @Volatile var body = "The lift stopped."
 
     @Volatile var version = 1

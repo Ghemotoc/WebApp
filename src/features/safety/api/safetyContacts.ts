@@ -10,6 +10,8 @@
 import type { Enums } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
+import { withEachHelplineOnce } from '../lib/eachHelplineOnce';
+
 /** What a contact is for, as the database lists them. */
 export type SafetyContactKind = Enums<'safety_contact_kind'>;
 
@@ -41,7 +43,7 @@ export interface SafetyContact {
  *
  * @param client - the shared Supabase client
  * @param countryCode - ISO 3166-1 alpha-2, upper case
- * @returns the contacts; empty when the country has no row
+ * @returns the contacts, each helpline once (S1-E10-46); empty when the country has no row
  * Errors: throws when the read fails.
  */
 export async function fetchSafetyContacts(
@@ -69,7 +71,7 @@ export async function fetchSafetyContacts(
     lastCheckedOn: row.last_checked_on,
   }));
   // The block's order is by kind, then by the file's position inside the kind.
-  return rows.sort(
+  return withEachHelplineOnce(rows).sort(
     (first, second) => shownKinds.indexOf(first.kind) - shownKinds.indexOf(second.kind),
   );
 }

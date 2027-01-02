@@ -439,6 +439,7 @@
     <string name="writing__rating__13_plus">För alla</string>
     <string name="writing__rating__16_plus">Unga vuxna</string>
     <string name="writing__rating__18_plus">Vuxna</string>
+    <string name="writing__adultInApps__line">Våra appar visar inte berättelser märkta Vuxna för läsarna.</string>
     <string name="writing__aiDisclosure__no_ai">Ingen AI</string>
     <string name="writing__aiDisclosure__ai_brainstorming">AI för idéer eller disposition</string>
     <string name="writing__aiDisclosure__partly_ai_written">Delvis skriven av AI</string>
@@ -578,5 +579,4 @@
     <string name="writing__storyPrompt__takenOff">Taggen är borttagen från berättelsen.</string>
     <string name="writing__storyPrompt__takeOffFailed">Det gick inte att ta bort taggen. Försök igen.</string>
     <string name="writing__storyPrompt__weekly">Veckans skrivövning</string>
-    <string name="writing__adultInApps__line">Our apps don’t show Adult stories to readers.</string>
 </resources>

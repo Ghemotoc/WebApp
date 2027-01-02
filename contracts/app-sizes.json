@@ -74,6 +74,51 @@
       "value": "card-title",
       "use": "The heading of an empty list inside a page."
     },
+    "headlineBig": {
+      "value": {
+        "iphone": {
+          "phone": {
+            "font": "Heading",
+            "size": 50,
+            "lineHeight": 58,
+            "weight": 600
+          },
+          "smallTablet": {
+            "font": "Heading",
+            "size": 112,
+            "lineHeight": 130,
+            "weight": 600
+          },
+          "tablet": {
+            "font": "Heading",
+            "size": 112,
+            "lineHeight": 130,
+            "weight": 600
+          }
+        },
+        "android": {
+          "phone": {
+            "font": "Heading",
+            "size": 50,
+            "lineHeight": 58,
+            "weight": 600
+          },
+          "smallTablet": {
+            "font": "Heading",
+            "size": 112,
+            "lineHeight": 130,
+            "weight": 600
+          },
+          "tablet": {
+            "font": "Heading",
+            "size": 104,
+            "lineHeight": 120,
+            "weight": 600
+          }
+        }
+      },
+      "use": "The big words of an empty page at their largest; BigHeadline makes them smaller where a language needs it."
+    },
     "titleWindow": {
       "value": {
         "font": "Heading",
@@ -192,6 +237,32 @@
         "weight": 600
       },
       "use": "The large A at its end."
+    },
+    "timer": {
+      "value": {
+        "font": "Body",
+        "size": 20,
+        "lineHeight": 24,
+        "weight": 600
+      },
+      "use": "The time of the writing timer."
+    },
+    "characterName": {
+      "value": {
+        "iphone": {
+          "font": "Heading",
+          "size": 50,
+          "lineHeight": 58,
+          "weight": 600
+        },
+        "android": {
+          "font": "Heading",
+          "size": 48,
+          "lineHeight": 56,
+          "weight": 600
+        }
+      },
+      "use": "The name for a character on the card of Character names."
     },
     "titleMenuStory": {
       "value": {
@@ -365,6 +436,54 @@
     "belowTyping": {
       "value": 96,
       "use": "Under the last line a writer types, so it can stand above the keyboard."
+    },
+    "emptyPageEdge": {
+      "value": {
+        "phone": 32,
+        "smallTablet": 64,
+        "tablet": 64
+      },
+      "use": "The margin of an empty page with big words."
+    },
+    "emptyPageEdgeNarrow": {
+      "value": 20,
+      "use": "The same on a phone narrower than 390."
+    },
+    "messageTop": {
+      "value": 96,
+      "use": "Between the bar and a message that fills a page of joining, the age check or an invite."
+    },
+    "emptyPageTop": {
+      "value": {
+        "phone": 38,
+        "smallTablet": 46,
+        "tablet": 46
+      },
+      "use": "Between the tabs' place on an empty page and its first line."
+    },
+    "emptyPageTopLow": {
+      "value": 26,
+      "use": "The same on a phone lower than 700."
+    },
+    "emptyPageLine": {
+      "value": {
+        "phone": 20,
+        "smallTablet": 24,
+        "tablet": 24
+      },
+      "use": "Between the big words and the small line under them."
+    },
+    "emptyPageLinks": {
+      "value": 18,
+      "use": "Over the first link's touch area on an empty page, so its words stand 32 under the line."
+    },
+    "emptyPageFoot": {
+      "value": {
+        "phone": 16,
+        "smallTablet": 48,
+        "tablet": 48
+      },
+      "use": "Under the buttons at the foot of an empty page."
     }
   },
   "size": {
@@ -386,15 +505,7 @@
     },
     "buttonInMessage": {
       "value": 240,
-      "use": "The width of a button under the words of an empty page, 300 at the largest text."
-    },
-    "messageTile": {
-      "value": 56,
-      "use": "The tile with the place's own icon on an empty page."
-    },
-    "messageRows": {
-      "value": 360,
-      "use": "The widest the box of rows under an empty page's buttons grows."
+      "use": "The width of a button under the words of an empty list, 300 at the largest text."
     },
     "buttonWidest": {
       "value": 300,
@@ -430,6 +541,14 @@
     "tabsWidest": {
       "value": 300,
       "use": "The widest those tabs grow."
+    },
+    "timerBar": {
+      "value": 120,
+      "use": "The bar of the word target beside the writing timer on a wide page."
+    },
+    "letterTile": {
+      "value": 48,
+      "use": "A letter to pick names by; large text makes it higher."
     },
     "bar": {
       "value": {
@@ -737,9 +856,29 @@
     "buttonBesideCover": {
       "value": 180,
       "use": "The usual width of a button beside a cover, on a wide window."
+    },
+    "emptyPageTabs": {
+      "value": 58,
+      "use": "The place of a page's tabs with the gap over them, also kept free on an empty page without them."
+    },
+    "buttonAtFoot": {
+      "value": 48,
+      "use": "The least height of a button at the foot of an empty page."
+    },
+    "buttonAtFootWidest": {
+      "value": {
+        "phone": 600,
+        "smallTablet": 320,
+        "tablet": 320
+      },
+      "use": "The widest that button grows; on a phone it is as wide as the words."
     }
   },
   "fixed": {
+    "timerRowFrom": {
+      "value": 340,
+      "use": "From this width the buttons of the writing timer stand beside the time; under it they have their own line."
+    },
     "smallTabletFrom": {
       "value": 600,
       "use": "A window this wide takes the small tablet values."
@@ -851,6 +990,18 @@
     "headBesideFromWidth": {
       "value": 600,
       "use": "From this width a story's cover stands beside its title."
+    },
+    "emptyPageWideFrom": {
+      "value": 390,
+      "use": "From this width an empty page on a phone has its wide margin."
+    },
+    "emptyPageTallFrom": {
+      "value": 700,
+      "use": "From this height its big words start lower."
+    },
+    "headlineSmallest": {
+      "value": 32,
+      "use": "The smallest the big words of an empty page get; a longer line breaks at a space."
     }
   }
 }

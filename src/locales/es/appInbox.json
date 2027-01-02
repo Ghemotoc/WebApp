@@ -17,8 +17,6 @@
     "following_other": "{{who}} empezaron a seguirte",
     "chapterNumber": "el capítulo {{number}}"
   },
-  "noNotifications": "Todavía no hay notificaciones",
-  "noMessages": "Todavía no hay mensajes",
   "noRequests": "No hay solicitudes",
   "markAsRead": "Marcar como leído",
   "notificationSettings": "Configuración de notificaciones",

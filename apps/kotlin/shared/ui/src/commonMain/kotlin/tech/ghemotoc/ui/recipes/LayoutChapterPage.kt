@@ -38,6 +38,7 @@ internal fun LayoutChapterPage(sheet: ChapterSheet.Open, model: ChapterEditorVie
         // Before the first change, the page is as the account has it.
         savedLine = { stringResource(saveWord(sheet.save) ?: Res.string.editor__saveWord__saved) },
         hasLineOverFoot = true,
+        countWords = page::countWords,
     ) { room, note -> LayoutForm(page, photos, room, note) }
     PageWithRowPanel(page, photos) { OpenSheet(sheet, model, onChanged, parts) }
     PhotoWindows(sheet.place, photos)

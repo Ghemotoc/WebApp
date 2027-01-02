@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.components
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -44,7 +45,13 @@ fun QuietButton(
 @Composable
 private fun quietLook(isPressed: Boolean): ButtonLook {
     val colors = GhemotocTokens.colors
-    val fill = if (isPressed) colors.chipOn else colors.field
+    // At the foot of an empty page it is only a line in ink on the page's color (S1-E16-80).
+    val isAtFoot = LocalButtonPlace.current == ButtonPlace.PageFoot
+    val fill = when {
+        isPressed -> colors.chipOn
+        isAtFoot -> Color.Transparent
+        else -> colors.field
+    }
     return ButtonLook(
         ButtonDefaults.buttonColors(
             containerColor = fill,
@@ -52,6 +59,10 @@ private fun quietLook(isPressed: Boolean): ButtonLook {
             disabledContainerColor = fill,
             disabledContentColor = if (isPressed) colors.chipOnText else colors.meta,
         ),
-        edge = if (isPressed) colors.chipOn else colors.controlBorder,
+        edge = when {
+            isPressed -> colors.chipOn
+            isAtFoot -> colors.heading
+            else -> colors.controlBorder
+        },
     )
 }

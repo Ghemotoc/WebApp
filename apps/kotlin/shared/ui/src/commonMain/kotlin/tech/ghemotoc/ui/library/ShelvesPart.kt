@@ -32,25 +32,23 @@ import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__library
 import tech.ghemotoc.ui.resources.appLibrary__onlyYouSeeThem
 import tech.ghemotoc.ui.resources.appLibrary__shelfCount
 import tech.ghemotoc.ui.resources.library__lists__count
 import tech.ghemotoc.ui.resources.library__lists__page__emptyTitle
 import tech.ghemotoc.ui.resources.library__lists__seenBy__public
-import tech.ghemotoc.ui.resources.library__start__body
-import tech.ghemotoc.ui.resources.library__start__heading
 import tech.ghemotoc.ui.resources.library__start__makeBookshelf
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -74,14 +72,10 @@ private fun shelvesLine(shelves: List<ShelfAnswer>): String = metaLine(
     if (shelves.none { it.isPublic }) stringResource(Res.string.appLibrary__onlyYouSeeThem) else null,
 )
 
-/** No shelf yet: what one is for, and the button that makes it. */
+/** No shelf yet, a whole page with the button that makes one. @param tabs the Library's tabs. */
 @Composable
-internal fun NoShelves(onMake: () -> Unit) {
-    StartMessage(
-        stringResource(Res.string.library__start__heading),
-        stringResource(Res.string.library__start__body),
-        tile = GhemotocIcons.Library,
-    ) {
+internal fun NoShelves(tabs: @Composable () -> Unit, onMake: () -> Unit) {
+    EmptyPage(stringResource(Res.string.appEmptyPages__headline__library), above = tabs) {
         ButtonGroup { MainButton(stringResource(Res.string.library__start__makeBookshelf), onMake) }
     }
 }

@@ -4,8 +4,7 @@
   "openStories": "Deschide lista de povești",
   "closeStories": "Închide lista de povești",
   "start": {
-    "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru.",
-    "body": "Ceilalți membri nu pot vedea o ciornă până la publicarea capitolului."
+    "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru."
   },
   "kept": {
     "heading": "Pe acest dispozitiv",
@@ -39,9 +38,9 @@
     "failedTitle": "Versiunea nu s-a încărcat",
     "failedBody": "Verifică conexiunea și încearcă din nou."
   },
+  "timerClosing": "Timerul se oprește când închizi aplicația.",
   "notPublished": "Nepublicat",
   "empty": {
-    "title": "Nicio poveste încă",
     "body": "Ceilalți membri nu o pot vedea până la publicarea primului capitol."
   },
   "dayAndMonth": "{{day}} {{month}}",
@@ -99,5 +98,6 @@
     "addAnother": "Adaugă încă unul",
     "timerLine": "Cronometru {{time}}",
     "notANumber": "Scrie un număr, de exemplu 2, 1,5 sau 1 1/2."
-  }
+  },
+  "characterNames": "Nume de personaje"
 }

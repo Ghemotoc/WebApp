@@ -107,7 +107,7 @@ fun AgeCheckScreen(modifier: Modifier = Modifier) {
 
     when (val step = state.step) {
         ScreenState.Loading, ScreenState.Empty -> LoadingAgeCheck(modifier)
-        is ScreenState.Problem -> FormPage(stringResource(Res.string.account__ageCheck__heading), modifier) {
+        is ScreenState.Problem -> FormPage(stringResource(Res.string.account__ageCheck__heading), modifier, startsLower = true) {
             CouldNotLoad(step.problem, rememberFailedTries(step), flow::tryAgain)
         }
         is ScreenState.Ready -> StepPage(step.value, state, flow, modifier)
@@ -116,7 +116,7 @@ fun AgeCheckScreen(modifier: Modifier = Modifier) {
 
 /** The title alone; the question is answered in a moment. */
 @Composable
-private fun LoadingAgeCheck(modifier: Modifier) = FormPage(stringResource(Res.string.account__ageCheck__heading), modifier) {}
+private fun LoadingAgeCheck(modifier: Modifier) = FormPage(stringResource(Res.string.account__ageCheck__heading), modifier, startsLower = true) {}
 
 /** The page for [step]. */
 @Composable
@@ -159,6 +159,7 @@ private fun AskPage(state: AgeCheckState, onStart: () -> Unit, modifier: Modifie
         stringResource(Res.string.account__ageCheck__heading),
         modifier,
         line = stringResource(Res.string.account__ageCheck__selfieBody),
+        startsLower = true,
     ) {
         val label = stringResource(Res.string.account__ageCheck__keptLabel)
         val kept = stringResource(Res.string.account__ageCheck__keptBody)

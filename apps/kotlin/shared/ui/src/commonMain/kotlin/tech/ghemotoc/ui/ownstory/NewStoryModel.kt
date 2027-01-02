@@ -145,6 +145,9 @@ internal class NewStoryModel(private val backend: GhemotocBackend, private val l
         if (answer is DataResult.Success) use(answer.value)
     }
 
+    /** Picks the kind of writing a prompt is for, unless the writer has picked one. */
+    fun startWith(category: String) = answers.update { if (it.category == null) it.copy(category = category) else it }
+
     /** Changes an answer. */
     fun change(edit: (NewStoryForm) -> NewStoryForm) {
         if (stage.value == Making.Busy) return

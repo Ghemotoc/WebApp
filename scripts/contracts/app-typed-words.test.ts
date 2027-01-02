@@ -15,7 +15,7 @@ const pagesFolder = 'apps/kotlin/shared/ui/src/commonMain/kotlin/tech/ghemotoc/u
 const withoutTypedWords = ['AtlasSaving', 'JoiningClass', 'NewStoryFacts', 'Int'];
 
 /** Words that a button sets, and nobody types. */
-const setByAButton = ['pickedCountry', 'suggestion'];
+const setByAButton = ['pickedCountry', 'pickedTopic', 'suggestion'];
 
 const files = new Map(
   readdirSync(pagesFolder, { recursive: true, encoding: 'utf8' })

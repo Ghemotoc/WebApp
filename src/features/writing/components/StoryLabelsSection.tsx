@@ -32,7 +32,6 @@ import {
   type AiDisclosure,
   type StoryRating,
 } from '@/schemas/story';
-import { waitingTextLanguage } from '@/lib/waiting-texts';
 
 import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/storyAnswers';
 import { useRatingsIMayGive } from '../hooks/useRatingsIMayGive';
@@ -148,15 +147,11 @@ function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answe
  * The line under the rating while Adult is picked: the apps never show an Adult story to readers
  * (S1-E5-58), so a writer doesn't count on readers there.
  *
- * @returns the line, marked as English while it waits for its translation
+ * @returns the line, on a line of its own under the rating's words
  */
 function NotInAppsLine() {
-  const { t, i18n } = useTranslation('writing');
-  return (
-    <span className="block" lang={waitingTextLanguage('writing:adultInApps.line', i18n.language)}>
-      {t('adultInApps.line')}
-    </span>
-  );
+  const { t } = useTranslation('writing');
+  return <span className="block">{t('adultInApps.line')}</span>;
 }
 
 /** The rating row with its "i", and the reasons for 16+ and 18+. */

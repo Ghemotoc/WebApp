@@ -44,7 +44,7 @@ class AppleBarTest {
 
     @AfterTest
     fun closePage() {
-        page.close()
+        page.closeForGood()
     }
 
     @Test

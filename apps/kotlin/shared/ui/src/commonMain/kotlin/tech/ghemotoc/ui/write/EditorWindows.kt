@@ -3,7 +3,7 @@
  * and the chapter's plan (S1-E16-43 and S1-E16-41; boards D13, D25c and D25d of 28 Dec 2026).
  * Who calls it: ChapterEditorScreen.
  * What it calls next: EditorTools and ChapterEditorState; PictureWindows.kt and CastWindows.kt for
- * the longer ones, ChapterPlanWindow for the plan.
+ * the longer ones, ChapterPlanWindow for the plan, TimerWindow for the writing timer.
  */
 package tech.ghemotoc.ui.write
 
@@ -42,6 +42,7 @@ import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__format__footnoteHint
 import tech.ghemotoc.ui.resources.appWrite__layoutHint__how_to
@@ -90,6 +91,7 @@ internal fun EditorWindows(place: ChapterPlace, page: ChapterEditorState?, tools
         EditorWindow.Layout -> LayoutWindow(place, page, tools)
         EditorWindow.Kind -> KindWindow(place, page, tools, onKindChanged)
         EditorWindow.Plan -> ChapterPlanWindow(planOf(place), isInAtlas = false) { tools.close(page) }
+        EditorWindow.Timer -> TimerWindow(LocalGhemotocBackend.current.writingDesk.timer) { tools.close(page) }
         else -> if (page != null) TextWindows(open, place, page, tools)
     }
 }
@@ -111,7 +113,7 @@ private fun TextWindows(open: EditorWindow?, place: ChapterPlace, page: ChapterE
         }
         EditorWindow.Cast -> CastWindow(place, page, tools)
         is EditorWindow.Character -> CharacterWindow(open, place, page, tools)
-        EditorWindow.Layout, EditorWindow.Kind, EditorWindow.Plan, null -> Unit
+        EditorWindow.Layout, EditorWindow.Kind, EditorWindow.Plan, EditorWindow.Timer, null -> Unit
     }
 }
 

@@ -11,7 +11,9 @@
  */
 package tech.ghemotoc.ui.navigation
 
+import tech.ghemotoc.data.NamesKind
 import tech.ghemotoc.ui.atlas.AtlasPage
+import tech.ghemotoc.ui.prompts.WritingKind
 import tech.ghemotoc.ui.stories.StoryListKind
 
 /**
@@ -241,13 +243,43 @@ sealed interface AppRoute {
         override val key: String get() = "$CERTIFICATE/$id"
     }
 
+    /** Writing prompts: one by chance, the one of this week and the library (S1-E16-83). */
+    data object Prompts : AppRoute {
+        override val key: String get() = PROMPTS
+    }
+
     /**
-     * Every writing prompt with the stories written from it.
+     * The weekly prompts with the stories written from them.
      *
      * @property promptId the prompt to open on, as a story's tag names it, or null for the page's start.
      */
-    data class Prompts(val promptId: String? = null) : AppRoute {
-        override val key: String get() = listOfNotNull(PROMPTS, promptId).joinToString("/")
+    data class EarlierPrompts(val promptId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(EARLIER_PROMPTS, promptId).joinToString("/")
+    }
+
+    /** The prompts of a kind. @property topic the topic to open on, such as "sci-fi", or null for any. */
+    data class PromptList(val kind: WritingKind, val topic: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(PROMPT_LIST, kind.key, topic).joinToString("/")
+    }
+
+    /** One prompt of the library. @property number its number on the website. */
+    data class LibraryPrompt(val number: Int) : AppRoute {
+        override val key: String get() = "$LIBRARY_PROMPT/$number"
+    }
+
+    /** Names for characters. @property kind first or last names; @property languageSlug such as "swedish", or null for any. */
+    data class CharacterNames(val kind: NamesKind = NamesKind.First, val languageSlug: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(CHARACTER_NAMES, kind.key, languageSlug).joinToString("/")
+    }
+
+    /** The names with one letter. @property letter as the website's address writes it, such as "t" or "a-ring". */
+    data class NamesByLetter(val kind: NamesKind, val languageSlug: String, val letter: String) : AppRoute {
+        override val key: String get() = "$NAMES_BY_LETTER/${kind.key}/$languageSlug/$letter"
+    }
+
+    /** Search names by meaning. The word is never part of the route: nobody keeps it. */
+    data class NameSearch(val kind: NamesKind, val languageSlug: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(NAME_SEARCH, kind.key, languageSlug).joinToString("/")
     }
 
     /** The writing guides. */
@@ -400,6 +432,12 @@ sealed interface AppRoute {
         private const val CERTIFICATES = "certificates"
         private const val CERTIFICATE = "certificate"
         private const val PROMPTS = "prompts"
+        private const val EARLIER_PROMPTS = "earlier-prompts"
+        private const val PROMPT_LIST = "prompt-list"
+        private const val LIBRARY_PROMPT = "library-prompt"
+        private const val CHARACTER_NAMES = "character-names"
+        private const val NAMES_BY_LETTER = "names-by-letter"
+        private const val NAME_SEARCH = "name-search"
         private const val GUIDES = "guides"
         private const val GUIDE = "guide"
         private const val STORY_CHAPTERS = "story-chapters"
@@ -426,7 +464,7 @@ sealed interface AppRoute {
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
-                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides, StoryStats(),
+                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts, EarlierPrompts(), Guides, StoryStats(),
             ).plus(formRoutes).associateBy { it.key }
         }
 
@@ -467,6 +505,8 @@ sealed interface AppRoute {
                 kind == ATLAS && values.size in 2..3 -> atlasPage(values)
                 kind == STORY_WORLD && values.size == 2 -> StoryWorld(storySlug = values[0], itemId = values[1])
                 kind == STORY_LIST && values.size in 2..3 -> storyList(values)
+                kind == NAMES_BY_LETTER && values.size == 3 -> NamesKind.named(values[0])?.let { NamesByLetter(it, values[1], values[2]) }
+                values.size == 2 -> writersPage(kind, values)
                 else -> null
             }
         }
@@ -488,7 +528,9 @@ sealed interface AppRoute {
             JOIN_CLASS -> JoinClass(code = value)
             CLASS_STORIES -> ClassStories(slug = value)
             CERTIFICATE -> Certificate(id = value)
-            PROMPTS -> Prompts(promptId = value)
+            EARLIER_PROMPTS -> EarlierPrompts(promptId = value)
+            LIBRARY_PROMPT -> value.toIntOrNull()?.let { LibraryPrompt(number = it) }
+            PROMPT_LIST, CHARACTER_NAMES, NAME_SEARCH -> writersPage(kind, listOf(value))
             GUIDE -> Guide(guideKey = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
             STORY_SETTINGS -> StorySettings(storySlug = value)
@@ -510,6 +552,18 @@ sealed interface AppRoute {
             LEGAL_DOCUMENT -> LegalDocument(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
+        }
+
+        /** A list of prompts or names with its [values]: which kind and, for some, the topic or the language. */
+        private fun writersPage(kind: String, values: List<String>): AppRoute? {
+            val narrower = values.getOrNull(1)
+            if (kind == PROMPT_LIST) return WritingKind.named(values[0])?.let { PromptList(it, narrower) }
+            val names = NamesKind.named(values[0]) ?: return null
+            return when (kind) {
+                CHARACTER_NAMES -> CharacterNames(names, narrower)
+                NAME_SEARCH -> NameSearch(names, narrower)
+                else -> null
+            }
         }
 
         /** A thread by its number, at one of its posts when [post] names one. */

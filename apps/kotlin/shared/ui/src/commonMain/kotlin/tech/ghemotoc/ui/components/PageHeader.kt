@@ -34,7 +34,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A strip in the bar's colour behind the status bar, as tall as the frame has left free. @param background the bar's colour. */
 @Composable
-fun StatusBarStrip(background: Color = GhemotocTokens.colors.paper) {
+fun StatusBarStrip(background: Color = pageColor()) {
     Box(
         Modifier
             .fillMaxWidth()
