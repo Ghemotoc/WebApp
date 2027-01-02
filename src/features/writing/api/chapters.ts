@@ -36,8 +36,17 @@ export interface MyChapter {
   draftSavedAt: string | null;
   status: ChapterStatus;
   wordCount: number;
-  /** The story; categorySlug says whether Recipe is on offer (COOK-2). */
-  story: { slug: string; title: string; categorySlug: string | null };
+  /**
+   * The story: categorySlug says whether Recipe is on offer (COOK-2); the genres and the language
+   * say whether it is a song or an audio drama, and in which words (S1-E3-27, S1-E3-26).
+   */
+  story: {
+    slug: string;
+    title: string;
+    categorySlug: string | null;
+    genreSlugs: string[];
+    languageCode: string;
+  };
   /** The published copy readers see (S1-E3-03); null until first published. */
   publishedTitle: string | null;
   publishedBody: string | null;
@@ -156,7 +165,7 @@ export async function fetchMyChapter(
   const { data, error } = await client
     .from('chapters')
     .select(
-      'id, code, position, story_id, kind, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, show_line_numbers, own_rating, draft_layout_fields, stories!inner(slug, title, categories(slug))',
+      'id, code, position, story_id, kind, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, show_line_numbers, own_rating, draft_layout_fields, stories!inner(slug, title, genre_slugs, language_code, categories(slug))',
     )
     .eq('code', code)
     .is('deleted_at', null)
@@ -178,6 +187,8 @@ export async function fetchMyChapter(
       slug: data.stories.slug,
       title: data.stories.title,
       categorySlug: data.stories.categories?.slug ?? null,
+      genreSlugs: data.stories.genre_slugs,
+      languageCode: data.stories.language_code,
     },
     publishedTitle: data.published_title,
     publishedBody: data.published_body,

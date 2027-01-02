@@ -81,6 +81,22 @@ describe('a play in the PDF', () => {
   });
 });
 
+describe('songs and audio drama in the PDF', () => {
+  it('writes a part’s name over its stanza, without brackets', () => {
+    const song = '**\\[Chorus\\]**\\\nKeep the light on,\\\nkeep it on.';
+    const [stanza] = contentOf(song, { layout: 'poem', poemAlignment: 'left' });
+    const lines = stanza?.stack as Record<string, unknown>[];
+    expect(lines.map(wordsIn)).toEqual(['Chorus', 'Keep the light on,', 'keep it on.']);
+    expect(lines[0]).toMatchObject({ bold: true, fontSize: 10 });
+  });
+
+  it('puts the word of a sound in the names’ column, not in capitals', () => {
+    const [sound] = contentOf('**\\[Music\\]** One low note.', play);
+    expect(sound?.columns).toMatchObject([{ width: 108, text: [{ text: 'Music' }] }, {}]);
+    expect(wordsIn(sound)).toBe('MusicOne low note.');
+  });
+});
+
 describe('a poem in the PDF', () => {
   const poem = `### Rain\n\nRain on the roof,  \n${step}soft  \n${step}${step}softer\n\nTwo.`;
 

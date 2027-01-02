@@ -106,13 +106,13 @@ test.describe('Names in every language (S1-E18-16)', () => {
     const page = await openAsStaff(browser, 'moderator', '/staff/tags/languages');
     await page.getByLabel('Language of the names').selectOption('sv');
     await expect(
-      page.getByText(/^\d+ names are missing\. Tags: \d+, genres: 173, moods: 12\./),
+      page.getByText(/^\d+ names are missing\. Tags: \d+, genres: 175, moods: 12\./),
     ).toBeVisible();
 
     await page.getByLabel('Sad', { exact: true }).fill('Sorglig');
     await page.getByRole('button', { name: 'Save the names' }).click();
     await expect(page.getByText('1 name saved.')).toBeVisible();
-    await expect(page.getByText(/genres: 173, moods: 11\./)).toBeVisible();
+    await expect(page.getByText(/genres: 175, moods: 11\./)).toBeVisible();
 
     await loadList(
       page,

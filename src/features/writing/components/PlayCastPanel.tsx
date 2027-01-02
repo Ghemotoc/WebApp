@@ -40,7 +40,10 @@ export interface PlayCastPanelProps {
 type OpenForm = { kind: 'none' } | { kind: 'new' } | { kind: 'change'; index: number };
 
 /** The keys box under the list, in the board's order (with Esc added for leaving the text). */
-const KEY_ROWS = ['enter', 'tab', 'bracket', 'name', 'escape'] as const;
+const KEY_ROWS = ['enter', 'tab', 'bracket', 'name', 'sound', 'music', 'escape'] as const;
+
+/** The rows that only an audio drama has (S1-E3-26, board D35). */
+const SOUND_ROWS: string[] = ['sound', 'music'];
 
 /** One character's row: a button with the name, the note and the lines in this chapter. */
 function CastRow(props: {
@@ -70,15 +73,16 @@ function CastRow(props: {
   );
 }
 
-/** The keys under the list (board D14). */
-function KeysList() {
+/** The keys under the list (board D14), with "SOUND:" and "MUSIC:" in an audio drama. */
+function KeysList({ hasSound }: { hasSound: boolean }) {
   const { t } = useEditorTranslation();
+  const rows = KEY_ROWS.filter((key) => hasSound || !SOUND_ROWS.includes(key));
   return (
     <dl
       aria-label={t('play.cast.keysLabel')}
       className="m-0 mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 border-t border-hairline pt-3"
     >
-      {KEY_ROWS.map((key) => (
+      {rows.map((key) => (
         <div key={key} className="contents">
           <dt className="justify-self-start">
             <kbd className="rounded-full bg-tint px-2 font-body type-meta font-semibold whitespace-nowrap text-ink-heading">
@@ -214,7 +218,7 @@ export function PlayCastPanel({ editor, cast, caret }: PlayCastPanelProps) {
         <Notice tone="error">{t(`play.cast.problems.${problemKey(cast.problem)}`)}</Notice>
       )}
       {openForm.kind === 'none' && <CastFoot onAdd={() => editing.setOpenForm({ kind: 'new' })} />}
-      <KeysList />
+      <KeysList hasSound={caret.hasSound} />
     </section>
   );
 }

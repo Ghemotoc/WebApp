@@ -395,18 +395,24 @@
       "act": "Act or scene",
       "name": "Character",
       "line": "Line",
-      "direction": "Direction"
+      "direction": "Direction",
+      "sound": "Sound",
+      "music": "Music"
     },
     "blocksShort": {
       "act": "Scene",
       "name": "Name",
       "line": "Line",
-      "direction": "Direction"
+      "direction": "Direction",
+      "sound": "Sound",
+      "music": "Music"
     },
     "tags": {
       "name": "Character · Enter goes to the line",
       "line": "Line · Enter starts the next name",
       "direction": "Direction · Enter starts the next name",
+      "sound": "Sound · Enter starts the next name",
+      "music": "Music · Enter starts the next name",
       "act": "Act · Enter starts the next name",
       "scene": "Scene · Enter starts the next name",
       "text": "Text · Tab makes it a line"
@@ -448,6 +454,8 @@
         "tab": "change the block type",
         "bracket": "at the start: a stage direction",
         "name": "typed or pasted, becomes a line",
+        "sound": "typed or pasted, becomes a sound",
+        "music": "typed or pasted, becomes music",
         "escape": "then Tab: leave the text"
       },
       "keyNames": {
@@ -455,6 +463,8 @@
         "tab": "Tab",
         "bracket": "(",
         "name": "NAME:",
+        "sound": "SOUND:",
+        "music": "MUSIC:",
         "escape": "Esc"
       }
     },
@@ -470,6 +480,11 @@
   },
   "poem": {
     "toolbarLabel": "Formatting, poem layout",
+    "parts": {
+      "verse": "Verse",
+      "chorus": "Chorus",
+      "bridge": "Bridge"
+    },
     "panelTitle": "This poem",
     "alignment": "Alignment",
     "alignments": {
@@ -499,6 +514,7 @@
       "enterTwice": "new stanza",
       "tab": "indent the line, up to 4 steps",
       "shiftEnter": "never needed: every Enter is a line",
+      "part": "typed or pasted, names the part",
       "escape": "then Tab: leave the text"
     },
     "keyNames": {
@@ -506,6 +522,7 @@
       "enterTwice": "Enter twice",
       "tab": "Tab",
       "shiftEnter": "Shift+Enter",
+      "part": "[Chorus]",
       "escape": "Esc"
     }
   },

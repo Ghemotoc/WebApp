@@ -128,6 +128,26 @@ describe('a play in the Word file', () => {
   });
 });
 
+describe('songs and audio drama in the Word file', () => {
+  it('writes a part’s name small and bold over its stanza, without brackets', async () => {
+    const song = '**\\[Chorus\\]**\\\nKeep the light on,\\\nkeep it on.';
+    const xml = await documentXml([chapter(1, song, { layout: 'poem', poemAlignment: 'left' })]);
+    const name = paragraphWith(xml, 'Chorus');
+    expect(name).toContain('<w:b/>');
+    expect(name).toContain('<w:keepNext/>');
+    expect(name).not.toContain('[');
+    expect(paragraphWith(xml, 'Keep the light on,')).not.toContain('Chorus');
+  });
+
+  it('puts the word of a sound in the names’ column, not in capitals', async () => {
+    const xml = await documentXml([chapter(1, '**\\[Sound\\]** Three knocks.', play)]);
+    const sound = paragraphWith(xml, 'Three knocks.');
+    expect(sound).toContain('w:hanging="2160"');
+    expect(sound).toContain('>Sound<');
+    expect(sound).not.toContain('<w:caps/>');
+  });
+});
+
 describe('a poem in the Word file', () => {
   const poem = `### Rain\n\nRain on the roof,  \n${step}soft  \n${step}${step}softer\n\nA second stanza.`;
 

@@ -373,7 +373,8 @@ function mediaToMarkdown(node: EditorNode): string | null {
   if (node.type === 'chapterEmbed') return embedToMarkdown(node);
   // A script's line is a heading, a quote or a paragraph (S1-E3-25, scriptDocument.ts).
   if (node.type === 'scriptLine') return blockToMarkdown(scriptLineToBlock(node));
-  if (node.type === 'playSpeech' || node.type === 'playDirection') {
+  // An audio drama's sound or music (S1-E3-26) goes the same way.
+  if (['playSpeech', 'playDirection', 'playSound'].includes(node.type)) {
     return inlineToMarkdown(playBlockToParagraph(node).content);
   }
   return null;

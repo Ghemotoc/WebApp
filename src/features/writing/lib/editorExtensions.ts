@@ -24,9 +24,12 @@ import { ChapterFootnoteNode } from './chapterFootnoteNode';
 import { ChapterPictureNode } from './chapterPictureNode';
 import { playNodes } from './playNodes';
 import { PlayMode } from './playMode';
+import { PlaySoundNode } from './playSounds';
 import { ScriptMode } from './scriptMode';
 import { ScriptLineNode } from './scriptNodes';
 import { PoemMode } from './poemMode';
+import { SongMode } from './songMode';
+import { SongPartNode } from './songParts';
 
 /** What the shortcut extension needs from the screen: a way to open the link dialog. */
 export interface ChapterShortcutOptions {
@@ -91,8 +94,13 @@ export function chapterEditorExtensions(options: ChapterShortcutOptions) {
     ChapterFootnoteNode,
     // Poem mode (MUST-2): idle until the chapter is switched to a poem.
     PoemMode,
+    // A song's names over its stanzas (S1-E3-27): only in a poem.
+    SongPartNode,
+    SongMode,
     // The play's blocks and play mode (LAYOUTS-2): idle until the chapter is a play.
     ...playNodes,
+    // An audio drama's Sound and Music lines (S1-E3-26): only in a play.
+    PlaySoundNode,
     PlayMode,
     // The film script's lines and script mode (S1-E3-25): idle until the chapter is a script.
     ScriptLineNode,

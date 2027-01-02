@@ -1,7 +1,7 @@
 /**
  * What the play editor does to its blocks (LAYOUTS-2; board D14-EditorPlay): find the block the
  * caret is in, change its type (the toolbar's "Act or scene", "Character", "Line" and
- * "Direction", and Tab), start the next speech (Enter), and put a suggested name in a speech.
+ * "Direction", an audio drama's "Sound" and "Music", and Tab), start the next speech (Enter), and put a suggested name in a speech.
  *
  * Positions: a speech starts at `blockPosition`; its name's text starts 2 further on (inside the
  * speech, inside the name) and its line's text starts 2 after the name ends. Every change is one
@@ -18,10 +18,14 @@ import {
 } from '@tiptap/pm/model';
 import { TextSelection, type EditorState, type Transaction } from '@tiptap/pm/state';
 
+import type { LayoutWords } from '@/lib/layout-words';
+
 import { PLAY_DIRECTION_NODE, PLAY_LINE_NODE, PLAY_NAME_NODE, PLAY_SPEECH_NODE } from './playNodes';
+import { hasSoundLines, isSoundKind, PLAY_SOUND_NODE } from './playSounds';
 
 /** The kinds of block a play has, as the toolbar and the tag in the margin name them. */
-export type PlayBlockKind = 'name' | 'line' | 'direction' | 'act' | 'scene' | 'text';
+export type PlayBlockKind =
+  'name' | 'line' | 'direction' | 'sound' | 'music' | 'act' | 'scene' | 'text';
 
 /** The top-level block the caret is in. */
 export interface CurrentPlayBlock {
@@ -46,6 +50,9 @@ function nodeType(schema: Schema, name: string): NodeType {
 /** The order Tab moves through (Shift+Tab goes back): board D14, "Tab: change the block type". */
 const TAB_ORDER: PlayBlockKind[] = ['name', 'direction', 'act', 'scene'];
 
+/** The same in an audio drama (S1-E3-26, board D35): Tab also passes Sound and Music. */
+const AUDIO_TAB_ORDER: PlayBlockKind[] = ['name', 'direction', 'sound', 'music', 'act', 'scene'];
+
 /**
  * The kind of a top-level block, with the caret's place for a speech.
  *
@@ -57,6 +64,8 @@ function kindOf(node: ProseMirrorNode, caretParent: ProseMirrorNode): PlayBlockK
       return caretParent.type.name === PLAY_NAME_NODE ? 'name' : 'line';
     case PLAY_DIRECTION_NODE:
       return 'direction';
+    case PLAY_SOUND_NODE:
+      return node.attrs.kind === 'music' ? 'music' : 'sound';
     case 'heading':
       return node.attrs.level === 2 ? 'act' : 'scene';
     case 'paragraph':
@@ -98,13 +107,34 @@ function carriedContent(block: CurrentPlayBlock): Fragment {
   return block.node.firstChild?.content ?? Fragment.empty;
 }
 
+/** A block that holds its words directly: a direction, a sound, an act, a scene or a paragraph. */
+function blockWithWords(
+  schema: Schema,
+  kind: PlayBlockKind,
+  content: Fragment,
+  words: LayoutWords,
+): ProseMirrorNode {
+  if (kind === 'direction') return nodeType(schema, PLAY_DIRECTION_NODE).create(null, content);
+  if (isSoundKind(kind)) {
+    return nodeType(schema, PLAY_SOUND_NODE).create({ kind, word: words[kind] }, content);
+  }
+  if (kind === 'act' || kind === 'scene') {
+    return nodeType(schema, 'heading').create({ level: kind === 'act' ? 2 : 3 }, content);
+  }
+  return nodeType(schema, 'paragraph').create(null, content);
+}
+
 /**
  * A new block of a kind, holding these words.
  *
  * @returns the node and where its text starts, counted from the block's start
  */
-function makeBlock(state: EditorState, kind: PlayBlockKind, content: Fragment) {
-  const { schema } = state;
+function makeBlock(
+  { schema }: EditorState,
+  kind: PlayBlockKind,
+  content: Fragment,
+  words: LayoutWords,
+) {
   if (kind === 'name' || kind === 'line') {
     const speech = nodeType(schema, PLAY_SPEECH_NODE).create(null, [
       nodeType(schema, PLAY_NAME_NODE).create(),
@@ -116,22 +146,8 @@ function makeBlock(state: EditorState, kind: PlayBlockKind, content: Fragment) {
       textSize: kind === 'name' ? 0 : content.size,
     };
   }
-  if (kind === 'direction') {
-    return {
-      node: nodeType(schema, PLAY_DIRECTION_NODE).create(null, content),
-      textStart: 1,
-      textSize: content.size,
-    };
-  }
-  if (kind === 'act' || kind === 'scene') {
-    const heading = nodeType(schema, 'heading').create({ level: kind === 'act' ? 2 : 3 }, content);
-    return { node: heading, textStart: 1, textSize: content.size };
-  }
-  return {
-    node: nodeType(schema, 'paragraph').create(null, content),
-    textStart: 1,
-    textSize: content.size,
-  };
+  const node = blockWithWords(schema, kind, content, words);
+  return { node, textStart: 1, textSize: content.size };
 }
 
 /**
@@ -165,7 +181,8 @@ export function setPlayBlockKind(editor: Editor, kind: PlayBlockKind): boolean {
   if (isSpeech && (kind === 'name' || kind === 'line'))
     return moveWithinSpeech(editor, block, kind);
   // Step 2: the new block replaces the old one, with the old one's words.
-  const made = makeBlock(editor.state, kind, carriedContent(block));
+  const { words } = editor.storage.playMode.sound;
+  const made = makeBlock(editor.state, kind, carriedContent(block), words);
   const transaction = editor.state.tr.replaceWith(
     block.blockPosition,
     block.blockPosition + block.node.nodeSize,
@@ -184,14 +201,16 @@ export function setPlayBlockKind(editor: Editor, kind: PlayBlockKind): boolean {
  *
  * @param kind - the block's kind now
  * @param step - 1 for Tab, -1 for Shift+Tab
+ * @param hasSound - true in an audio drama, where Sound and Music come after Direction
  * @returns the next kind
  */
-export function nextKindForTab(kind: PlayBlockKind, step: 1 | -1): PlayBlockKind {
+export function nextKindForTab(kind: PlayBlockKind, step: 1 | -1, hasSound = false): PlayBlockKind {
+  const order = hasSound ? AUDIO_TAB_ORDER : TAB_ORDER;
   const from = kind === 'line' ? 'name' : kind;
-  const index = TAB_ORDER.indexOf(from);
+  const index = order.indexOf(from);
   // A plain paragraph starts the round at Character.
   if (index === -1) return 'name';
-  return TAB_ORDER[(index + step + TAB_ORDER.length) % TAB_ORDER.length] ?? 'name';
+  return order[(index + step + order.length) % order.length] ?? 'name';
 }
 
 /**
@@ -304,4 +323,37 @@ export function turnIntoSpeech(editor: Editor, block: CurrentPlayBlock, name: st
   );
   editor.view.dispatch(transaction.scrollIntoView());
   return true;
+}
+
+/**
+ * Turns the block the caret is in into an empty line of sound or music ("SOUND:" typed in an audio
+ * drama, S1-E3-26): the word typed is the block's now, so it goes from the text.
+ *
+ * @param editor - the chapter editor
+ * @param block - the block the caret is in
+ * @param kind - sound or music
+ * @returns true, the block having changed
+ */
+export function turnIntoSound(
+  editor: Editor,
+  block: CurrentPlayBlock,
+  kind: 'sound' | 'music',
+): boolean {
+  // Words already written in the speech's line stay, as the sound.
+  const isSpeech = block.node.type.name === PLAY_SPEECH_NODE;
+  const words = (isSpeech ? block.node.lastChild?.content : null) ?? Fragment.empty;
+  const made = makeBlock(editor.state, kind, words, editor.storage.playMode.sound.words);
+  const transaction = editor.state.tr.replaceWith(
+    block.blockPosition,
+    block.blockPosition + block.node.nodeSize,
+    made.node,
+  );
+  transaction.setSelection(TextSelection.create(transaction.doc, block.blockPosition + 1));
+  editor.view.dispatch(transaction.scrollIntoView());
+  return true;
+}
+
+/** Whether this play has Sound and Music (playSounds.ts says when). */
+export function isSoundPlay(editor: Editor): boolean {
+  return hasSoundLines(editor.state, editor.storage.playMode.sound);
 }

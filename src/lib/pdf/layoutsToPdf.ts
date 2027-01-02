@@ -10,12 +10,15 @@
  *   lines together on one page where they fit; a centred poem centres every line and leaves the
  *   indents out; a poem title is a heading. pdfmake can't hang a wrapped line under a line's
  *   start, so a long line wraps to the line's own indent (the Word file hangs it).
+ * - a song's stanza has its name over its lines (S1-E3-27), and an audio drama's sound or music has
+ *   its word in the names' column (S1-E3-26).
  * Who calls it: chapterTextToPdf() and storyToPdf(). What it calls: chapter-layout-blocks.ts and
  * inlineToPdf(); it builds plain objects and never loads pdfmake itself.
  */
 import type { Content, ContentText } from 'pdfmake/interfaces';
-import type { Heading, RootContent } from 'mdast';
+import type { Heading, PhrasingContent, RootContent } from 'mdast';
 
+import { songPartOfLine, soundLineOf } from '@/lib/chapter-bracket-names';
 import { playBlockOf, poemLinesOf, type PoemLine } from '@/lib/chapter-layout-blocks';
 import { scriptPiecesOf, type ScriptKind, type ScriptPiece } from '@/lib/chapter-script-blocks';
 import type { WordChapterLayout } from '@/lib/word/wordTypes';
@@ -32,6 +35,9 @@ const STANZA_GAP = 12;
 
 /** The most lines a stanza may have and still be kept on one page (a longer one may break). */
 const LONGEST_KEPT_STANZA = 24;
+
+/** A song's part name, in points, as in the Word file. */
+const PART_NAME_SIZE = 10;
 
 /** The play's name column, in points: an inch and a half, as in the Word file. */
 const PLAY_NAME_COLUMN = 108;
@@ -87,10 +93,24 @@ function poemBlockToPdf(node: RootContent, isCentred: boolean): Content[] | null
   }
   // A stanza stays on one page where it fits.
   const lines = poemLinesOf(node);
-  const stack = lines.map((line, index) =>
-    poemLineContent(line, isCentred, index === lines.length - 1),
+  const name = songPartOfLine(lines[0]?.content ?? []);
+  const poemLines = name === null ? lines : lines.slice(1);
+  const drawn = poemLines.map((line, index) =>
+    poemLineContent(line, isCentred, index === poemLines.length - 1),
   );
+  const stack = name === null ? drawn : [songPartContent(name, isCentred), ...drawn];
   return [{ stack, unbreakable: lines.length <= LONGEST_KEPT_STANZA }];
+}
+
+/** A song's part name over its stanza (S1-E3-27), bold and small. */
+function songPartContent(name: string, isCentred: boolean): Content {
+  return {
+    text: name,
+    bold: true,
+    fontSize: PART_NAME_SIZE,
+    alignment: isCentred ? 'center' : 'left',
+    margin: [0, 0, 0, 2],
+  };
 }
 
 /** An act (heading 2) in capitals or a scene (heading 3), centred. */
@@ -105,6 +125,24 @@ function playHeadingToPdf(node: Heading): Content {
 }
 
 /**
+ * A name in its column, the line beside it; wrapped lines stay under the line.
+ *
+ * @param name - a character's name or a sound's word, as it is printed
+ * @param line - what follows it
+ * @returns the row
+ */
+function namedLine(name: ContentText, line: PhrasingContent[]): Content {
+  return {
+    columns: [
+      { width: PLAY_NAME_COLUMN, text: [name] },
+      { width: '*', text: inlineToPdf(line, plainStyle) },
+    ],
+    columnGap: 0,
+    margin: [0, 0, 0, PLAY_GAP],
+  };
+}
+
+/**
  * A play's top-level piece: an act or scene heading, a speech or a direction.
  *
  * @param node - the Markdown piece
@@ -114,21 +152,12 @@ function playHeadingToPdf(node: Heading): Content {
 function playBlockToPdf(node: RootContent, previous: RootContent | undefined): Content[] | null {
   if (node.type === 'heading') return [playHeadingToPdf(node)];
   if (node.type !== 'paragraph') return null;
+  // An audio drama's sound or music (S1-E3-26): its word as it is written, not in capitals.
+  const sound = soundLineOf(node);
+  if (sound !== null) return [namedLine({ text: sound.word, bold: true }, sound.line)];
   const block = playBlockOf(node);
   if (block === null) return null;
-  if (block.kind === 'speech') {
-    // The name in its column, the line beside it; wrapped lines stay under the line.
-    return [
-      {
-        columns: [
-          { width: PLAY_NAME_COLUMN, text: [nameRun(block.name)] },
-          { width: '*', text: inlineToPdf(block.line, plainStyle) },
-        ],
-        columnGap: 0,
-        margin: [0, 0, 0, PLAY_GAP],
-      },
-    ];
-  }
+  if (block.kind === 'speech') return [namedLine(nameRun(block.name), block.line)];
   // A direction: italics, indented to the lines, or centred when it opens a scene.
   const text = inlineToPdf(block.words, { ...plainStyle, italics: true });
   if (previous?.type === 'heading') {

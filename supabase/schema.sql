@@ -25599,6 +25599,7 @@ CREATE OR REPLACE FUNCTION "public"."chapters_start_layout"() RETURNS "trigger"
     AS $$
 declare
   form text;
+  genres text[];
   is_screenplay boolean;
 begin
   -- Step 1: a chapter made as a poem (MUST-2's column) or with a layout given keeps it.
@@ -25606,11 +25607,12 @@ begin
     new.layout := 'poem';
   elsif new.layout = 'prose' then
     -- Step 2: otherwise the story decides: its form (S1-E3-01, FORMS-1) and its genres.
-    select categories.slug, 'screenplays' = any (stories.genre_slugs)
-    into form, is_screenplay
+    select categories.slug, stories.genre_slugs
+    into form, genres
     from public.stories
     join public.categories on categories.id = stories.category_id
     where stories.id = new.story_id;
+    is_screenplay := 'screenplays' = any (genres);
     -- Step 3: a story that already writes plays goes on writing plays, whatever its genre.
     if is_screenplay and exists (
       select 1 from public.chapters
@@ -25620,9 +25622,9 @@ begin
       is_screenplay := false;
     end if;
     new.layout := case
-      when form = 'poetry' then 'poem'
+      when form = 'poetry' or 'song_lyrics' = any (genres) then 'poem'
       when is_screenplay then 'script'
-      when form = 'plays' then 'play'
+      when form = 'plays' or 'audio_drama' = any (genres) then 'play'
       else 'prose'
     end;
   end if;
@@ -25636,7 +25638,7 @@ $$;
 ALTER FUNCTION "public"."chapters_start_layout"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."chapters_start_layout"() IS 'Trigger: a new chapter''s layout comes from the story: Poetry a poem, the Screenplays genre a script, Plays a play (LAYOUTS-1, S1-E3-25).';
+COMMENT ON FUNCTION "public"."chapters_start_layout"() IS 'Trigger: a new chapter''s layout comes from the story: Poetry and the Song lyrics genre a poem, the Screenplays genre a script, Plays and the Audio drama genre a play (LAYOUTS-1, S1-E3-25, S1-E3-26, S1-E3-27).';
 
 
 
