@@ -79,6 +79,7 @@ class SearchViewModel(backend: GhemotocBackend, notes: DeviceNotes, language: St
         typed = text
         isTooShort = false
         if (text.isEmpty()) loader.clear()
+        loader.whileTyping(text)
     }
 
     /** Searches for [text], and shows it in the field. @return true when a search started. */
@@ -106,6 +107,9 @@ class SearchActions(
     val browse: () -> Unit,
     val openClassics: () -> Unit,
 )
+
+/** The tags on the page: the week's most read, and those that match what is being typed. */
+class SearchTags(val trending: List<String> = emptyList(), val typed: List<FoundTag> = emptyList())
 
 /** Everything the results page draws. */
 class SearchResults(
@@ -147,6 +151,8 @@ fun SearchScreen(modifier: Modifier = Modifier) {
     val actions = searchActions(model.loader, LocalAppNavigator.current, search)
     val fieldActions = SearchFieldActions(type = model::type, search = { search(model.typed) }, clear = { model.type("") })
     val recent by model.loader.recent.terms.collectAsStateWithLifecycle()
+    val trending by model.loader.trendingTags.collectAsStateWithLifecycle()
+    val typedTags by model.loader.typedTags.collectAsStateWithLifecycle()
 
     val field = focusOnOpening(isFirstPage = model.typed.isEmpty())
     val words = SearchFieldWords(
@@ -155,7 +161,7 @@ fun SearchScreen(modifier: Modifier = Modifier) {
         stringResource(Res.string.search__page__tooShort),
     )
     ListPage(modifier.imePadding(), bar = { SearchHead(words, model.typed, model.isTooShort, fieldActions, field) }) {
-        SearchPage(currentResults(model.loader), recent, actions)
+        SearchPage(currentResults(model.loader), recent, actions, SearchTags(trending, typedTags))
     }
 }
 
@@ -213,9 +219,10 @@ private fun currentResults(loader: SearchLoader): SearchResults? {
  *
  * @param results what was found, or null for the first page.
  * @param recent the last searches, newest first.
+ * @param tags the popular tags and the tags that match the field.
  */
 @Composable
-fun SearchPage(results: SearchResults?, recent: List<String>, actions: SearchActions) {
+fun SearchPage(results: SearchResults?, recent: List<String>, actions: SearchActions, tags: SearchTags = SearchTags()) {
     val list = rememberLazyListState()
     // Another search, tab, filter or order starts at the top; coming back from a story doesn't.
     var shownBefore by remember { mutableStateOf(listOf(results?.searched, results?.tab, results?.request)) }
@@ -226,7 +233,13 @@ fun SearchPage(results: SearchResults?, recent: List<String>, actions: SearchAct
     }
     var isFilterOpen by rememberSaveable { mutableStateOf(false) }
     PageList(list) {
-        if (results == null) searchStart(recent, actions) else searchResults(results, actions, onOpenFilter = { isFilterOpen = true })
+        // While a word is being typed, the tags that match it come first.
+        typedTagRows(tags.typed, actions)
+        if (results == null) {
+            searchStart(recent, tags.trending, actions)
+        } else {
+            searchResults(results, actions, onOpenFilter = { isFilterOpen = true })
+        }
     }
     val filter = results?.filter(actions) ?: return
     if (isFilterOpen) StoryFilterWindow(filter, results.storyTotal, onClose = { isFilterOpen = false })

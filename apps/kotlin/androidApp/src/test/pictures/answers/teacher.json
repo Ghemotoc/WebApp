@@ -1,4 +1,113 @@
 {
+    "trending_tags {\"how_many\":8}": [
+        "set in romania",
+        "choir",
+        "mystery",
+        "winter"
+    ],
+    "search_tags {\"page_offset\":0,\"page_size\":8,\"term\":\"sa\"}": {
+        "total": 3,
+        "tags": [
+            {
+                "name": "salt",
+                "story_count": 6
+            },
+            {
+                "name": "sea",
+                "story_count": 2
+            },
+            {
+                "name": "sad endings",
+                "story_count": 1
+            }
+        ]
+    },
+    "search_tags {\"page_offset\":0,\"page_size\":8,\"term\":\"salt\"}": {
+        "total": 2,
+        "tags": [
+            {
+                "name": "salt",
+                "story_count": 6
+            },
+            {
+                "name": "salt mine",
+                "story_count": 2
+            }
+        ]
+    },
+    "search_tags {\"page_offset\":0,\"page_size\":8,\"term\":\"zzz\"}": {
+        "total": 0,
+        "tags": []
+    },
+    "search_writers {\"page_offset\":0,\"page_size\":24,\"term\":\"salt\"}": {
+        "total": 1,
+        "writers": [
+            {
+                "handle": "saltminer",
+                "display_name": "saltminer",
+                "bio": null,
+                "story_count": 3
+            }
+        ]
+    },
+    "search_writers {\"page_offset\":0,\"page_size\":24,\"term\":\"zzz\"}": {
+        "total": 0,
+        "writers": []
+    },
+    "search_spaces {\"how_many\":20,\"skip\":0,\"term\":\"zzz\"}": {
+        "total": 0,
+        "spaces": []
+    },
+    "search_forum_posts {\"language_code\":\"ro\",\"skip\":0,\"sort\":\"best\",\"term\":\"salt\"}": {
+        "results": [
+            {
+                "kind": "thread",
+                "thread_number": 31,
+                "thread_title": "Salt mines in fiction: what have you read?",
+                "forum_name": "Reading room",
+                "post_number": 1,
+                "author": {
+                    "handle": "mara.writes",
+                    "display_name": "mara.writes",
+                    "initials": "M"
+                },
+                "created_at": "2026-12-22T08:00:00+00:00",
+                "reply_count": 14,
+                "snippet": null
+            },
+            {
+                "kind": "post",
+                "thread_number": 12,
+                "thread_title": "Is present tense harder to keep up?",
+                "forum_name": "Writing help",
+                "post_number": 6,
+                "author": {
+                    "handle": "poppyverse",
+                    "display_name": "poppyverse",
+                    "initials": "P"
+                },
+                "created_at": "2026-12-20T09:00:00+00:00",
+                "reply_count": 14,
+                "snippet": "I wrote the salt chapter in present tense and it held"
+            },
+            {
+                "kind": "thread",
+                "thread_number": 33,
+                "thread_title": "A pinch of salt: recipes that go wrong",
+                "forum_name": "Cookery",
+                "post_number": 1,
+                "author": {
+                    "handle": "aurora.v",
+                    "display_name": "aurora.v",
+                    "initials": "A"
+                },
+                "created_at": "2026-12-02T10:00:00+00:00",
+                "reply_count": 1,
+                "snippet": null
+            }
+        ],
+        "total": 3
+    },
     "my_writing_days {}": {
         "today": "2026-12-24",
         "is_week_shown": true,

@@ -6,6 +6,8 @@
  */
 package tech.ghemotoc.ui.search
 
+import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.state.Listed
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -59,14 +61,16 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
  * @param onOpenFilter opens the Filter window.
  */
 internal fun LazyListScope.searchResults(results: SearchResults, actions: SearchActions, onOpenFilter: () -> Unit) {
-    if (!results.searched.isTag) item(key = "tabs") { PageSection { ResultTabs(results.tab, actions.openTab) } }
+    if (!results.searched.isTag) item(key = "tabs") { PageSection { ResultTabs(results, actions.openTab) } }
     when (results.tab) {
         SearchTab.Stories -> {
             // A search without a story has nothing to filter; one that filters left empty has.
             val hasFilter = results.storyTotal != 0 || results.request?.isFiltered == true
             if (hasFilter) item(key = "head") {
                 PageSection(top = GhemotocSpace.tiny) {
-                    results.filter(actions)?.let { StoryListHead(it, foundCount(results.storyTotal), onOpenFilter) }
+                    // The Stories tab says the number already; a tag has no tabs, so its head says it.
+                    val count = if (results.searched.isTag) foundCount(results.storyTotal) else null
+                    results.filter(actions)?.let { StoryListHead(it, count, onOpenFilter) }
                 }
             }
             foundStories(results, actions)
@@ -78,16 +82,33 @@ internal fun LazyListScope.searchResults(results: SearchResults, actions: Search
     }
 }
 
-/** Stories | Writers | Together | Spaces. */
+/** "Stories 24 | Writers 1 | Together 20+ | Spaces 0", as on the website (S1-E16-112). */
 @Composable
-private fun ResultTabs(open: SearchTab, onOpen: (SearchTab) -> Unit) {
+private fun ResultTabs(results: SearchResults, onOpen: (SearchTab) -> Unit) {
+    val counts = listOf(
+        countWords(results.stories),
+        countWords(results.writers),
+        // The forums' search gives no total, so more to come shows as "20+".
+        countWords(results.together, isTotalKnown = false),
+        countWords(results.spaces),
+    )
     val names = listOf(
         Res.string.search__tabs__stories,
         Res.string.search__tabs__writers,
         Res.string.search__tabs__together,
         Res.string.search__tabs__spaces,
-    ).map { stringResource(it) }
-    TabsRow(names, open.ordinal, onPick = { onOpen(SearchTab.entries[it]) })
+    ).mapIndexed { index, name -> listOf(stringResource(name), counts[index]).filter { it.isNotEmpty() }.joinToString(" ") }
+    TabsRow(names, results.tab.ordinal, onPick = { onOpen(SearchTab.entries[it]) })
+}
+
+/** A tab's count, or nothing while its list is still on its way. */
+internal fun <T> countWords(list: ScreenState<Listed<T>>, isTotalKnown: Boolean = true): String {
+    val listed = (list as? ScreenState.Ready)?.value ?: return ""
+    return when {
+        isTotalKnown -> listed.total.toString()
+        listed.hasMore -> "${listed.items.size}+"
+        else -> listed.items.size.toString()
+    }
 }
 
 /** The stories, or why there are none. */
