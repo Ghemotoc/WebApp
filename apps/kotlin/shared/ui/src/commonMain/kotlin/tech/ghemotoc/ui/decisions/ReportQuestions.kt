@@ -47,6 +47,7 @@ import tech.ghemotoc.ui.resources.reporting__questions__missing
 import tech.ghemotoc.ui.resources.reporting__questions__send
 import tech.ghemotoc.ui.resources.reporting__questions__thanks
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -60,7 +61,7 @@ internal fun ReportQuestions() {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "report-questions") { ReportQuestionViewModel(backend) }.model
     val state by model.loader.state.collectAsStateWithLifecycle()
-    val answer by model.answer.collectAsStateWithLifecycle()
+    val answer by model.answer.collectTyped()
     RefreshOnReturn(model.loader)
     val questions = (state as? ScreenState.Ready)?.value.orEmpty()
     when {
