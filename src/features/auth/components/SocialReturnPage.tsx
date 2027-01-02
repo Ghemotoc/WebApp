@@ -16,6 +16,7 @@ import { Link, Navigate } from 'react-router';
 
 import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
+import { oneTimeStep } from '@/lib/one-time-step';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import {
@@ -79,6 +80,7 @@ function SocialReturnBody() {
   const settled = useQuery({
     queryKey: ['social-return'],
     staleTime: Infinity,
+    meta: oneTimeStep,
     gcTime: 0,
     retry: false,
     queryFn: async (): Promise<SocialReturnOutcome> => {
