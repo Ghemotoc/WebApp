@@ -558,6 +558,8 @@ AS $$
     ('account_deletions', 'kept', 0, 'the record that the account was deleted, with no personal data in it'),
     ('account_last_used', 'delete', 1, null),
     ('age_check_attempts', 'delete', 1, null),
+    ('phone_addresses', 'delete', 1, null),
+    ('push_outbox', 'delete', 1, null),
     ('age_check_sessions', 'delete', 1, null),
     ('age_proof_files', 'delete', 1, 'the files themselves leave Storage through the sweep (storage_files_to_sweep())'),
     ('age_proof_guardian_links', 'delete', 1, null),
@@ -684,6 +686,8 @@ CREATE OR REPLACE FUNCTION public.data_export_tables()
 AS $$
   values
     ('account_deletions', true, null),
+    ('phone_addresses', true, null),
+    ('push_outbox', false, 'a notification waiting to be sent, deleted once it left; the notification itself is in the copy'),
     ('account_last_used', true, null),
     ('age_check_attempts', true, null),
     ('age_check_sessions', false, 'a short-lived link to a Yoti session, deleted once the result is stored; the result is in the account part'),

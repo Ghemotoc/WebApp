@@ -1,8 +1,8 @@
 {
   "label": "Meaning of {{word}}",
-  "none": "We don't have a definition for this word yet.",
+  "none": "We don’t have a definition for this word yet.",
   "looking": "Looking it up…",
-  "failed": "Couldn't look it up.",
+  "failed": "Couldn’t look it up.",
   "noun": "noun",
   "verb": "verb",
   "adjective": "adjective",
