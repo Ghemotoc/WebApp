@@ -4,9 +4,10 @@
  *
  * Why a migration: nobody has to type them in on the staff page. Staff change or delete them at
  * /staff/hub like any other call (GAPS-12d). A call leaves the hub by itself after its last day.
- * Why is_paid is true on three: the organiser pays for the work taken, so the hub shows those calls
+ * Why is_paid is true on four: the organiser pays money for the work, so the hub shows those calls
  * only to members of 18 and over (Laura, LEGAL, 1 Jan 2027, for The Masters Review and Kept; Jim
- * Baen pays its winner by the word).
+ * Baen pays its winner by the word; Writers of the Future pays cash prizes and asks for an address
+ * and a phone number with no word about a parent: Nora, SAFETY, 2 Jan 2027).
  * Who runs it: Supabase's GitHub integration when main changes. Running it again adds nothing.
  */
 insert into public.submission_calls
@@ -51,10 +52,10 @@ from (values
    date '2027-03-01', true),
   ('Writers of the Future, trimestrul 1 din 2027',
    'Writers of the Future, 2027 first quarter',
-   'Science fiction și fantasy în engleză, până la 17.000 de cuvinte, de la scriitori la început. Gratuit. Premii: 1.000, 750 și 500 $. Păstrezi drepturile. Fără AI. Ai sub 18 ani? Întreabă întâi un părinte sau tutore.',
-   'Science fiction and fantasy in English, up to 17,000 words, by new writers. Free. Prizes: $1,000, $750 and $500. You keep the rights. No AI. Under 18? Ask a parent or guardian first.',
+   'Science fiction și fantasy în engleză, până la 17.000 de cuvinte, de la scriitori la început. Gratuit. Premii: 1.000, 750 și 500 $. Păstrezi drepturile. Fără AI.',
+   'Science fiction and fantasy in English, up to 17,000 words, by new writers. Free. Prizes: $1,000, $750 and $500. You keep the rights. No AI.',
    'https://writersofthefuture.com/contest-rules-writers/',
-   date '2027-03-31', false)
+   date '2027-03-31', true)
 ) as new_calls (title_ro, title_en, details_ro, details_en, link_url, closes_on, is_paid)
 -- The organiser's address tells a call that is already on the list.
 where not exists (

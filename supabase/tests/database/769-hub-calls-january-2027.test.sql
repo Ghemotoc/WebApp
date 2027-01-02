@@ -10,8 +10,8 @@ select is(
 select results_eq(
   $$ select closes_on from public.submission_calls
      where is_paid and link_url in ('https://www.oxbelly.com/fiction-writers-program', 'https://writingeastmidlands.co.uk/for-writers/aurora-prize-for-writing/', 'https://www.storyunlikely.com/#contest', 'https://www.baen.com/contest-jbmssa', 'https://mastersreview.com/winter-short-story-award-for-new-writers/', 'https://edgeandbusby.com/kept', 'https://writersofthefuture.com/contest-rules-writers/') order by closes_on $$,
-  $$ values (date '2027-01-31'), (date '2027-01-31'), (date '2027-03-01') $$,
-  'the three that pay for the work are marked as paid');
+  $$ values (date '2027-01-31'), (date '2027-01-31'), (date '2027-03-01'), (date '2027-03-31') $$,
+  'the four that pay money are marked as paid, so under-18s don''t see them');
 
 select * from finish();
 rollback;
