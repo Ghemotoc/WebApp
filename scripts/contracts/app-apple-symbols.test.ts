@@ -25,14 +25,7 @@ const sameEverywhere = [
 ];
 
 /** Only the website draws these today. An app page that needs one gives it Apple's name first. */
-const onlyOnTheWebsite = [
-  'import',
-  'join',
-  'sceneBreak',
-  'split',
-  'tree',
-  'treeStructure',
-];
+const onlyOnTheWebsite = ['import', 'join', 'sceneBreak', 'split', 'tree', 'treeStructure'];
 
 /** Filled and bold drawings are for Android's bar and menus; Apple draws its own. */
 const isForAndroidBars = (name: string) => /(Filled|Bold)$/.test(name);
