@@ -17,7 +17,6 @@ import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__nothingFor
 import tech.ghemotoc.ui.resources.appSearch__checkSpelling
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Shorter words find everything and nothing. */
@@ -76,5 +75,4 @@ internal fun NothingFound(term: String, modifier: Modifier = Modifier.padding(to
     stringResource(Res.string.appForums__nothingFor, term),
     stringResource(Res.string.appSearch__checkSpelling),
     modifier,
-    tile = GhemotocIcons.Search,
 )

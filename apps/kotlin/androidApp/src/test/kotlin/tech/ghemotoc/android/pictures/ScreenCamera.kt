@@ -256,6 +256,9 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
     /** Everything that can be pressed, also under a window in front. */
     val controls: List<SemanticsNode> get() = controlsOnScreen()
 
+    /** What a screen reader offers as headings, from the top. */
+    val headings: List<SemanticsNode> get() = nodes.filter { SemanticsProperties.Heading in it.config }.toList()
+
     /** Takes the cursor out of a text field, as closing the keyboard does. */
     fun leaveTheField() {
         window.clearFocus()

@@ -12,7 +12,6 @@
   "closesToday": "Stenger i dag, {{time}}",
   "shared": "Delte fortellinger",
   "sharedNote": "Bare {{name}} kan lese disse til skribenten gjør dem offentlige.",
-  "noStories": "Ingen fortellinger er delt ennå",
   "noStoriesNote": "Del en, eller vent på en oppgave.",
   "noOwnStoriesNote": "Skriv en du vil dele, eller vent på en oppgave.",
   "publicQuestion": "Gjøre den offentlig?",

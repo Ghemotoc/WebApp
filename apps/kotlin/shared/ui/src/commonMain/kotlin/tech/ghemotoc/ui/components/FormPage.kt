@@ -117,14 +117,15 @@ fun MessagePage(
     }
 }
 
-/** A small centered line, such as when another code can be sent. */
+/** A small line, such as when another code can be sent: in the middle, or at the left under a message. */
 @Composable
 fun SmallLine(text: String, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+    val startsLeft = LocalButtonPlace.current.startsLeft
+    Box(modifier.fillMaxWidth(), contentAlignment = if (startsLeft) Alignment.CenterStart else Alignment.Center) {
         Text(
             text,
             Modifier.widthIn(max = GhemotocSize.widestMessage),
-            style = GhemotocText.meta.centered(),
+            style = if (startsLeft) GhemotocText.meta else GhemotocText.meta.centered(),
             color = GhemotocTokens.colors.meta,
         )
     }

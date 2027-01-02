@@ -12,7 +12,6 @@
   "closesToday": "Stänger i dag, {{time}}",
   "shared": "Delade berättelser",
   "sharedNote": "Bara {{name}} läser de här tills skribenten gör dem offentliga.",
-  "noStories": "Inga delade berättelser än",
   "noStoriesNote": "Dela en, eller vänta på en uppgift.",
   "noOwnStoriesNote": "Skriv en att dela, eller vänta på en uppgift.",
   "publicQuestion": "Göra den offentlig?",

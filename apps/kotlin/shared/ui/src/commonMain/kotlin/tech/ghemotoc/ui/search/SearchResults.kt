@@ -50,7 +50,6 @@ import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.foundCount
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.storyFacts
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -133,7 +132,6 @@ private fun NothingIn(title: StringResource, results: SearchResults) = StartMess
     stringResource(title, results.searched.words),
     stringResource(Res.string.appSearch__checkSpelling),
     Modifier.padding(top = GhemotocSpace.section),
-    tile = GhemotocIcons.Search,
 )
 
 /** Nothing found: the words it may have meant, or the filters to take off. */
@@ -142,7 +140,7 @@ private fun NoStories(results: SearchResults, actions: SearchActions) {
     val words = results.searched.words
     val request = results.request
     if (request != null && request.isFiltered) {
-        StartMessage(stringResource(Res.string.search__stories__noneFiltered), modifier = Modifier.padding(top = GhemotocSpace.section), tile = GhemotocIcons.Search) {
+        StartMessage(stringResource(Res.string.search__stories__noneFiltered), modifier = Modifier.padding(top = GhemotocSpace.section)) {
             ButtonGroup {
                 QuietButton(
                     stringResource(Res.string.discovery__seeAll__clearFilters),
@@ -157,7 +155,6 @@ private fun NoStories(results: SearchResults, actions: SearchActions) {
         stringResource(title, words),
         stringResource(Res.string.appSearch__checkSpelling),
         Modifier.padding(top = GhemotocSpace.section),
-        tile = GhemotocIcons.Search,
     ) {
         if (results.suggestion != null) {
             ButtonGroup {

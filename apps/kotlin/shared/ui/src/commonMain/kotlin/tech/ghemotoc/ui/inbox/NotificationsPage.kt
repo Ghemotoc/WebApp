@@ -10,23 +10,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.StartMessage
-import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.library.RowsSkeleton
 import tech.ghemotoc.ui.navigation.openSitePage
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appInbox__noNotifications
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__notifications
+import tech.ghemotoc.ui.resources.appEmptyPages__line__notifications
 import tech.ghemotoc.ui.resources.notifications__page__title
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** The list. @param state what the loader has. */
 @Composable
@@ -37,7 +36,11 @@ internal fun NotificationsPage(state: ScreenState<NotesPage>, notes: NotesLoader
         // A kind this version of the app doesn't know has no words, so it isn't shown.
         val rows = remember(page.notes, language) { page.notes.mapNotNull { note -> noteText(note, language)?.let { note to it } } }
         if (rows.isEmpty() && !page.hasOlder) {
-            StartPage { StartMessage(stringResource(Res.string.appInbox__noNotifications), tile = GhemotocIcons.Messages) }
+            EmptyPage(
+                stringResource(Res.string.appEmptyPages__headline__notifications),
+                stringResource(Res.string.appEmptyPages__line__notifications),
+                isUnderTabs = true,
+            )
         } else {
             NoteList(rows, page, notes)
         }

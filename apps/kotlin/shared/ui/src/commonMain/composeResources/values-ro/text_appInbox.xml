@@ -33,8 +33,6 @@
         <item quantity="few">%1$s au început să te urmărească</item>
         <item quantity="other">%1$s au început să te urmărească</item>
     </plurals>
-    <string name="appInbox__noNotifications">Nicio notificare deocamdată</string>
-    <string name="appInbox__noMessages">Niciun mesaj deocamdată</string>
     <string name="appInbox__noRequests">Nicio cerere</string>
     <string name="appInbox__markAsRead">Marchează ca citite</string>
     <string name="appInbox__notificationSettings">Setări notificări</string>

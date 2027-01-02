@@ -4,8 +4,7 @@
   "openStories": "Apri l’elenco delle storie",
   "closeStories": "Chiudi l’elenco delle storie",
   "start": {
-    "title": "Qui comincia una storia, una raccolta di poesie o un’opera teatrale.",
-    "body": "Gli altri membri non possono vedere una bozza finché il capitolo non è pubblicato."
+    "title": "Qui comincia una storia, una raccolta di poesie o un’opera teatrale."
   },
   "kept": {
     "heading": "Su questo dispositivo",
@@ -41,7 +40,6 @@
   },
   "notPublished": "Non pubblicato",
   "empty": {
-    "title": "Ancora nessuna storia",
     "body": "Gli altri membri non possono vederla finché non si pubblica il primo capitolo."
   },
   "dayAndMonth": "{{day}} {{month}}",

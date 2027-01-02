@@ -130,7 +130,8 @@ private fun InboxLists(model: InboxViewModel, tab: MutableState<InboxTab>, modif
             bar = {
                 ScreenTopBar(stringResource(Res.string.common__nav__inbox)) {
                     if (tab.value == InboxTab.Messages) {
-                        if (chats.hasRows()) NewChatButton(onNewChat)
+                        // Also without a chat: the empty page has no button of its own (S1-E16-80).
+                        if (chats is ScreenState.Ready) NewChatButton(onNewChat)
                     } else if ((notes as? ScreenState.Ready)?.value?.notes?.isNotEmpty() == true) {
                         NotificationsMenu(onMarkRead = model.notes::markAllRead)
                     }
@@ -145,7 +146,7 @@ private fun InboxLists(model: InboxViewModel, tab: MutableState<InboxTab>, modif
                     InboxTabs(tab.value) { tab.value = it }
                     when (tab.value) {
                         InboxTab.Notifications -> NotificationsPage(notes, model.notes)
-                        InboxTab.Messages -> ChatsPage(chats, model.chats.loader::tryAgain, onNewChat)
+                        InboxTab.Messages -> ChatsPage(chats, model.chats.loader::tryAgain)
                     }
                 }
             }
@@ -204,4 +205,4 @@ private fun NotificationsMenu(onMarkRead: () -> Unit) {
 /** What the Inbox needs, and the ways in. */
 @Composable
 internal fun InboxSignedOut() =
-    StartMessage(stringResource(Res.string.inbox__signedOut), tile = GhemotocIcons.Messages) { JoinOrLogIn() }
+    StartMessage(stringResource(Res.string.inbox__signedOut)) { JoinOrLogIn() }

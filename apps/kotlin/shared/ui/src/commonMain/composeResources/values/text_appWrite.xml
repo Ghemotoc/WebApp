@@ -7,7 +7,6 @@
     <string name="appWrite__openStories">Open story list</string>
     <string name="appWrite__closeStories">Close story list</string>
     <string name="appWrite__start__title">A story, a book of poems or a play starts here.</string>
-    <string name="appWrite__start__body">Other members can't see a draft until the chapter is published.</string>
     <string name="appWrite__kept__heading">On this device</string>
     <string name="appWrite__kept__body">These texts are sent when the connection is back.</string>
     <string name="appWrite__note__onDevice">Offline. Saved on this device.</string>
@@ -36,7 +35,6 @@
     <string name="appWrite__compare__failedTitle">This version didn’t load</string>
     <string name="appWrite__compare__failedBody">Check the connection and try again.</string>
     <string name="appWrite__notPublished">Not published</string>
-    <string name="appWrite__empty__title">No stories yet</string>
     <string name="appWrite__empty__body">Other members can't see it until the first chapter is published.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s %2$s</string>

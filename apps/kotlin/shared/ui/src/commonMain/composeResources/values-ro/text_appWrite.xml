@@ -7,7 +7,6 @@
     <string name="appWrite__openStories">Deschide lista de povești</string>
     <string name="appWrite__closeStories">Închide lista de povești</string>
     <string name="appWrite__start__title">Aici începe o poveste, o carte de poezii sau o piesă de teatru.</string>
-    <string name="appWrite__start__body">Ceilalți membri nu pot vedea o ciornă până la publicarea capitolului.</string>
     <string name="appWrite__kept__heading">Pe acest dispozitiv</string>
     <string name="appWrite__kept__body">Textele acestea se trimit când revine conexiunea.</string>
     <string name="appWrite__note__onDevice">Fără conexiune. Salvat pe acest dispozitiv.</string>
@@ -36,7 +35,6 @@
     <string name="appWrite__compare__failedTitle">Versiunea nu s-a încărcat</string>
     <string name="appWrite__compare__failedBody">Verifică conexiunea și încearcă din nou.</string>
     <string name="appWrite__notPublished">Nepublicat</string>
-    <string name="appWrite__empty__title">Nicio poveste încă</string>
     <string name="appWrite__empty__body">Ceilalți membri nu o pot vedea până la publicarea primului capitol.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s %2$s</string>

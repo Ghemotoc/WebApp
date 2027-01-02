@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Recomposer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
@@ -19,6 +20,7 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
 import org.jetbrains.compose.resources.stringResource
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -46,7 +48,10 @@ class BigHeadlineTest {
         RuntimeEnvironment.setFontScale(textSize)
         val drawn = mutableMapOf<Int, TextLayoutResult>()
         val page = Robolectric.buildActivity(ComponentActivity::class.java).setup()
-        page.get().setContent {
+        // An engine of its own: Android's is one for the whole run, and a page closed in the middle of a
+        // drawing would leave it waiting, so that no later test's page ever came to life.
+        val engine = Recomposer(Dispatchers.Main.immediate)
+        page.get().setContent(engine) {
             GhemotocTheme {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = margin.dp)) {
                     bigHeadlines.forEachIndexed { place, words -> BigHeadline(stringResource(words)) { drawn[place] = it } }
@@ -54,6 +59,7 @@ class BigHeadlineTest {
             }
         }
         shadowOf(Looper.getMainLooper()).idle()
+        engine.cancel()
         page.close()
         return drawn.toSortedMap().values.toList()
     }

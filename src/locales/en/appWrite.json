@@ -4,8 +4,7 @@
   "openStories": "Open story list",
   "closeStories": "Close story list",
   "start": {
-    "title": "A story, a book of poems or a play starts here.",
-    "body": "Other members can't see a draft until the chapter is published."
+    "title": "A story, a book of poems or a play starts here."
   },
   "kept": {
     "heading": "On this device",
@@ -41,7 +40,6 @@
   },
   "notPublished": "Not published",
   "empty": {
-    "title": "No stories yet",
     "body": "Other members can't see it until the first chapter is published."
   },
   "dayAndMonth": "{{day}} {{month}}",

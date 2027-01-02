@@ -1,6 +1,6 @@
 /*
- * The free room of an empty page under tabs that float over it, as on an iPhone (S1-E16-79): the message
- * stands in the middle of what the tabs and the Continue bar leave, and nothing stays behind them.
+ * The free room of an empty page under tabs that float over it, as on an iPhone (S1-E16-79, S1-E16-80): the
+ * big words stand at one height on every tab, the buttons stand over the tabs, and nothing stays behind them.
  * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
  * What it calls next: openApp() with one tab and no Android frame, over the sample answers.
  */
@@ -28,8 +28,8 @@ import tech.ghemotoc.ui.navigation.TopLevelDestination
 /** An iPhone's tabs with the strip under them, in pixels of the pictures' phones (83 at two pixels each). */
 private const val FLOATING_TABS = 166
 
-/** How far from the middle a message may stand: 4 at two pixels each. */
-private const val NEAR_ENOUGH = 8
+/** Two heights in whole pixels may differ by this. */
+private const val NEAR_ENOUGH = 2
 private const val LARGEST = 2f
 
 /** One empty page. @property button the last button under its message. @property hasBar a story to continue waits. */
@@ -40,6 +40,9 @@ private val emptyPages = listOf(
     EmptyPage(TopLevelDestination.Library, "visitor", "Join free"),
     EmptyPage(TopLevelDestination.Library, "teacher", "Make a bookshelf", hasBar = true),
 )
+
+/** Only phones have the Continue bar: on a tablet the menu at the side carries the story. */
+private val phones = setOf(Device.SmallPhone, Device.Phone)
 
 /** Nothing is opened from these pages, so the navigator does nothing. */
 private object StaysHere : AppNavigator {
@@ -59,10 +62,14 @@ internal fun TabUnderFloatingTabs(tab: TopLevelDestination, backend: GhemotocBac
 /** Everything about the free room, in one go. */
 internal fun walkThroughTheFreeRoom() {
     emptyPages.forEach { page ->
-        theMessageStandsInTheMiddle(page, Device.SmallPhone)
-        theMessageStandsInTheMiddle(page, Device.Phone)
+        theButtonsStandOverTheTabs(page, Device.SmallPhone)
+        theButtonsStandOverTheTabs(page, Device.Phone)
         nothingStaysBehindTheTabs(page)
     }
+    theWordsStandAtOneHeight(Device.SmallPhone)
+    theWordsStandAtOneHeight(Device.Phone)
+    theWordsStandAtOneHeight(Device.UprightTablet)
+    theWordsStandAtOneHeight(Device.Tablet)
 }
 
 private fun open(page: EmptyPage, device: Device, textSize: Float = 1f): OpenApp {
@@ -70,7 +77,7 @@ private fun open(page: EmptyPage, device: Device, textSize: Float = 1f): OpenApp
     val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn = page.person != "visitor"), database, files = SamplePhotos, tables = database)
     val app = openApp(Shot("free-room", page.tab, device = device, textSize = textSize, testPage = TestPage.FloatingTabs), backend)
     app.lookFor("${page.button} on ${page.tab}") { app.lastButton(page) != null }
-    if (page.hasBar) app.lookFor("the Continue bar on ${page.tab}") { app.continueBar() != null }
+    if (page.hasBar && device in phones) app.lookFor("the Continue bar on ${page.tab}") { app.continueBar() != null }
     return app
 }
 
@@ -85,15 +92,26 @@ private fun OpenApp.continueBar(): SemanticsNode? = controls.firstOrNull {
 
 private fun SemanticsNode.foot(): Float = positionInRoot.y + size.height
 
-/** Tabs over the foot take their height from the room, so the message moves up by half of it. */
-private fun theMessageStandsInTheMiddle(page: EmptyPage, device: Device) {
+/** From tab to tab the eye finds the first word at the same place. */
+private fun theWordsStandAtOneHeight(device: Device) {
+    val tops = emptyPages.associateWith { page ->
+        val app = open(page, device)
+        app.measureParts()
+        app.headings.last().positionInRoot.y.also { app.close() }
+    }
+    val spread = tops.values.max() - tops.values.min()
+    assertTrue(spread <= NEAR_ENOUGH, "The words start at ${tops.map { (page, top) -> "${page.tab} for ${page.person}: $top" }} on $device.")
+}
+
+/** Tabs over the foot push the buttons up by their whole height. */
+private fun theButtonsStandOverTheTabs(page: EmptyPage, device: Device) {
     val app = open(page, device)
     app.measureParts()
     val without = checkNotNull(app.lastButton(page)).foot()
     app.coverTheFoot(FLOATING_TABS)
     val moved = without - checkNotNull(app.lastButton(page)).foot()
     app.savePicture("free-room-${page.tab.route}-${page.person}-$device")
-    assertTrue(abs(moved - FLOATING_TABS / 2) <= NEAR_ENOUGH, "${page.tab} for ${page.person} on $device moved $moved pixels.")
+    assertTrue(abs(moved - FLOATING_TABS) <= NEAR_ENOUGH, "${page.tab} for ${page.person} on $device moved $moved pixels.")
     app.close()
 }
 

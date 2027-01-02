@@ -4,8 +4,7 @@
   "openStories": "Liste der Geschichten öffnen",
   "closeStories": "Liste der Geschichten schließen",
   "start": {
-    "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück.",
-    "body": "Andere Mitglieder sehen einen Entwurf erst, wenn das Kapitel veröffentlicht ist."
+    "title": "Hier beginnt eine Geschichte, ein Gedichtband oder ein Theaterstück."
   },
   "kept": {
     "heading": "Auf diesem Gerät",
@@ -41,7 +40,6 @@
   },
   "notPublished": "Nicht veröffentlicht",
   "empty": {
-    "title": "Noch keine Geschichten",
     "body": "Andere Mitglieder sehen sie erst, wenn das erste Kapitel veröffentlicht ist."
   },
   "dayAndMonth": "{{day}}. {{month}}",

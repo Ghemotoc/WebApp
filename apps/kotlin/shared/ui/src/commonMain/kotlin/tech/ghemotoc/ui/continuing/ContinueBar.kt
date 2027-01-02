@@ -52,8 +52,10 @@ import androidx.compose.ui.unit.Dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LocalBarRoom
+import tech.ghemotoc.ui.components.WithPageColor
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.components.hasSideMenu
+import tech.ghemotoc.ui.components.pageColor
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.home.continueTarget
@@ -96,12 +98,15 @@ internal fun WithContinueBar(tab: TopLevelDestination, modifier: Modifier, page:
     val reading = if (keeper != null && hasBar) storyToContinue(keeper) else null
     var barHeight by remember { mutableStateOf(0) }
     val room = if (reading == null) GhemotocSpace.none else with(LocalDensity.current) { barHeight.toDp() }
-    Box(modifier) {
-        // The page stays at this place in the tree, so it keeps its scroll when the bar comes or goes.
-        CompositionLocalProvider(LocalBarRoom provides room) { page(Modifier) }
-        if (keeper != null && reading != null) {
-            BarOverPage(Modifier.align(Alignment.BottomCenter), onHeight = { barHeight = it }) {
-                ContinueBar(reading, rememberMinutes(reading), LocalAppNavigator.current)
+    // One color for both: behind the bar an empty page stays lilac (S1-E16-80).
+    WithPageColor {
+        Box(modifier) {
+            // The page stays at this place in the tree, so it keeps its scroll when the bar comes or goes.
+            CompositionLocalProvider(LocalBarRoom provides room) { page(Modifier) }
+            if (keeper != null && reading != null) {
+                BarOverPage(Modifier.align(Alignment.BottomCenter), onHeight = { barHeight = it }) {
+                    ContinueBar(reading, rememberMinutes(reading), LocalAppNavigator.current)
+                }
             }
         }
     }
@@ -119,7 +124,7 @@ private fun BarOverPage(modifier: Modifier, onHeight: (Int) -> Unit, bar: @Compo
     val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
     val foot = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
     val tabsEndThePage = foot.asPaddingValues().calculateBottomPadding() == GhemotocSpace.none
-    val underBar = if (tabsEndThePage) Modifier.fillFoot(GhemotocTokens.colors.paper, GhemotocSpace.small + GhemotocRadii.card) else Modifier
+    val underBar = if (tabsEndThePage) Modifier.fillFoot(pageColor(), GhemotocSpace.small + GhemotocRadii.card) else Modifier
     Column(
         modifier.windowInsetsPadding(foot).fillMaxWidth().onSizeChanged { onHeight(it.height) }.then(underBar),
         horizontalAlignment = Alignment.CenterHorizontally,
