@@ -43,43 +43,43 @@
   },
   "discover": {
     "en": {
-      "file": "discover-en-1fe223c1e3.png",
+      "file": "discover-en-aee9567a31.png",
       "alt": "Stories, poems, plays and essays on {{site}}."
     },
     "ro": {
-      "file": "discover-ro-ed268703de.png",
+      "file": "discover-ro-5b544742dc.png",
       "alt": "Povești, poezii, piese și eseuri pe {{site}}."
     },
     "sv": {
-      "file": "discover-sv-d6917b99f9.png",
+      "file": "discover-sv-22b09c5095.png",
       "alt": "Berättelser, dikter, pjäser och essäer på {{site}}."
     },
     "nb": {
-      "file": "discover-nb-828bba2888.png",
+      "file": "discover-nb-7ccdb71ff6.png",
       "alt": "Fortellinger, dikt, skuespill og essay på {{site}}."
     },
     "da": {
-      "file": "discover-da-b8142738a8.png",
+      "file": "discover-da-f86d026848.png",
       "alt": "Fortællinger, digte, skuespil og essays på {{site}}."
     },
     "de": {
-      "file": "discover-de-298cbb7d4f.png",
+      "file": "discover-de-1e2e1f2efd.png",
       "alt": "Geschichten, Gedichte, Theaterstücke und Essays auf {{site}}."
     },
     "fr": {
-      "file": "discover-fr-3a5c57f962.png",
+      "file": "discover-fr-0ed5e20411.png",
       "alt": "Histoires, poèmes, pièces de théâtre et essais sur {{site}}."
     },
     "es": {
-      "file": "discover-es-a53efe3a64.png",
+      "file": "discover-es-44ad463ee9.png",
       "alt": "Historias, poemas, obras de teatro y ensayos en {{site}}."
     },
     "it": {
-      "file": "discover-it-073d6ac61c.png",
+      "file": "discover-it-a79bc37db5.png",
       "alt": "Storie, poesie, opere teatrali e saggi su {{site}}."
     },
     "pt": {
-      "file": "discover-pt-83f97de0da.png",
+      "file": "discover-pt-3724cd48b3.png",
       "alt": "Histórias, poemas, peças e ensaios no {{site}}."
     }
   },
@@ -253,43 +253,43 @@
   },
   "prompts": {
     "en": {
-      "file": "prompts-en-a1cc9c2f8f.png",
+      "file": "prompts-en-e7019632d5.png",
       "alt": "Writing prompts for stories, poems and plays on {{site}}."
     },
     "ro": {
-      "file": "prompts-ro-4ceda753b2.png",
+      "file": "prompts-ro-e0c7d39243.png",
       "alt": "Teme de scris pentru povești, poezii și piese de teatru pe {{site}}."
     },
     "sv": {
-      "file": "prompts-sv-0f3d8ee789.png",
+      "file": "prompts-sv-3a112198a6.png",
       "alt": "Skrivövningar för berättelser, dikter och pjäser på {{site}}."
     },
     "nb": {
-      "file": "prompts-nb-df2426013f.png",
+      "file": "prompts-nb-3e53cdeb52.png",
       "alt": "Skriveøvelser for fortellinger, dikt og skuespill på {{site}}."
     },
     "da": {
-      "file": "prompts-da-f9a71285b9.png",
+      "file": "prompts-da-27b22831b9.png",
       "alt": "Skriveidéer til fortællinger, digte og skuespil på {{site}}."
     },
     "de": {
-      "file": "prompts-de-91bbe7b0b2.png",
+      "file": "prompts-de-6ffbd72395.png",
       "alt": "Schreibimpulse für Geschichten, Gedichte und Theaterstücke auf {{site}}."
     },
     "fr": {
-      "file": "prompts-fr-338fcedb93.png",
+      "file": "prompts-fr-d2ee7d164b.png",
       "alt": "Idées d’écriture pour histoires, poèmes et pièces de théâtre sur {{site}}."
     },
     "es": {
-      "file": "prompts-es-962643000b.png",
+      "file": "prompts-es-9369d4c28a.png",
       "alt": "Ideas para escribir historias, poemas y obras de teatro en {{site}}."
     },
     "it": {
-      "file": "prompts-it-4b80143395.png",
+      "file": "prompts-it-2598e1f306.png",
       "alt": "Spunti di scrittura per storie, poesie e testi teatrali su {{site}}."
     },
     "pt": {
-      "file": "prompts-pt-3ac6718950.png",
+      "file": "prompts-pt-be518ffcfc.png",
       "alt": "Ideias para escrever histórias, poemas e peças no {{site}}."
     }
   },

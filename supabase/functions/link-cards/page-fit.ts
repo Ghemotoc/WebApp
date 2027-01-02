@@ -265,9 +265,25 @@ function biggestTitle(
   for (const size of column.sizes) {
     const lines = titleLinesAt(pageLines, size, column.width);
     if (lines.length > column.mostLines || hasShortWordAlone(lines)) continue;
+    if (size === column.sizes[0] && standsOnButton(pageLines, lines)) continue;
     if (titleFits(lines, size, lineHeight, column)) return { lines, size };
   }
   return { lines: [], size: 0 };
+}
+
+/** From this many lines on, a title in the biggest size stands almost on the button. */
+const MANY_LINES = 3;
+
+/**
+ * Whether a title in the biggest size comes too near the button (Sasha, 2 January 2027). The home page's
+ * headline may: it breaks its own lines and is the whole picture.
+ *
+ * @param pageLines - the title as the page breaks it
+ * @param lines - its lines on the picture
+ * @returns true when the next smaller size looks better
+ */
+function standsOnButton(pageLines: TitleLine[], lines: TitleLine[]): boolean {
+  return pageLines.length === 1 && lines.length >= MANY_LINES;
 }
 
 /** A word this short never fills a line of its own between or after longer ones ("für", "fra"). */

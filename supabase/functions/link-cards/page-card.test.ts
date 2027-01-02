@@ -88,6 +88,13 @@ describe('the title of a page’s picture', () => {
     expect(titleLineWidth(fitted.titleLines[0] ?? [], fitted.titleSize)).toBeLessThanOrEqual(narrowColumn.width);
   });
 
+  it('leaves room above the button when it takes three lines, and the home page’s own lines stay big', () => {
+    const threeLines = fitPage([lineOf('Noms de famille pour personnages')], '', wideColumn);
+    expect(threeLines.titleSize).toBe(wideColumn.sizes[1]);
+    const home = fitPage([lineOf('Read more.'), lineOf('Write more.'), lineOf('Talk about it.')], '', wideColumn);
+    expect(home.titleSize).toBe(wideColumn.sizes[0]);
+  });
+
   it('breaks where the page breaks it, with the last part in raspberry italics', () => {
     const tree = pageCardTree(cardWith({ title: ['Read more.', 'Write more.'], titleAccent: 'Talk about it.' }), brand);
     const accent = nodesOf(tree).filter((node) => node.props.style?.fontStyle === 'italic');

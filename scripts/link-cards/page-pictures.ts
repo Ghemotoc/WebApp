@@ -249,7 +249,8 @@ const cardMakers: Record<PageWithPicture, (language: InterfaceLanguage) => PageC
   discover: (language) =>
     cardOf(
       'sky',
-      appPageWords('discover', language),
+      // Its line says almost the same as the title in some languages, so it stays away (Sasha).
+      { ...appPageWords('discover', language), line: '' },
       cardWordsByLanguage[language].card.actions.startReading,
       {
         kind: 'covers',
@@ -291,7 +292,8 @@ const cardMakers: Record<PageWithPicture, (language: InterfaceLanguage) => PageC
   prompts: (language) => {
     const words = {
       title: interfaceText(language, 'prompts', 'main.title'),
-      line: sentenceOf(interfaceText(language, 'prompts', 'main.intro')),
+      // The page's line says "below", and under a link there is nothing below (Sasha).
+      line: '',
     };
     return cardOf(
       'yellow',
