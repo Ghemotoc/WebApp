@@ -681,8 +681,8 @@
         "display_name": "Lia Scrie",
         "messages": [],
         "status": null,
-        "is_request_to_me": false,
-        "is_waiting": false,
+        "is_request_to_me": null,
+        "is_waiting": null,
         "said_no_thanks": false,
         "ask_again_from": null,
         "can_send": true,
@@ -1148,6 +1148,7 @@
         "today": "2026-12-23",
         "hints": []
     },
+    "my_privacy_settings {}": { "shows_online_status": false },
     "my_team_message {\"target_notification_id\":\"note-team\"}": {
         "words": "Hello,\n\nWe read something you wrote and wanted to ask how you are. You don't have to answer.\n\nPeople who listen, in every country: https://findahelpline.com.\n\nThe ghemotoc team",
         "sent_at": "2026-12-22T09:00:00+00:00"

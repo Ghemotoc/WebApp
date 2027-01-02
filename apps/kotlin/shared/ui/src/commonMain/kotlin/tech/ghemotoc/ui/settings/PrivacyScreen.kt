@@ -2,7 +2,7 @@
  * Settings › Privacy (APPS-ME-1; as groups since S1-E16-22; board J03, story S1-E13-01 on the
  * website).
  * Who calls it: SettingsPartScreen.
- * What it calls next: PrivacyViewModel. The database holds the rules for under 18s; this page only
+ * What it calls next: PrivacyViewModel, and OnlineStatusKeeper when that choice changes. The database holds the rules for under 18s; this page only
  * leaves out the choices it would refuse.
  */
 package tech.ghemotoc.ui.settings
@@ -19,7 +19,9 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.LibraryAudience
 import tech.ghemotoc.core.database.ProfileAudience
+import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.MemberSettingsRepository
+import tech.ghemotoc.data.OnlineStatusKeeper
 import tech.ghemotoc.data.PrivacySettings
 import tech.ghemotoc.data.PrivacySwitch
 import tech.ghemotoc.data.isOn
@@ -46,6 +48,7 @@ import tech.ghemotoc.ui.resources.appSettings__reading
 import tech.ghemotoc.ui.resources.appSettings__reportsAndDecisions
 import tech.ghemotoc.ui.resources.appSettings__safety
 import tech.ghemotoc.ui.resources.appSettings__showOnline
+import tech.ghemotoc.ui.resources.appSettings__showOnlineHint
 import tech.ghemotoc.ui.resources.appSettings__storiesInSearch
 import tech.ghemotoc.ui.resources.appSettings__suggestToOthers
 import tech.ghemotoc.ui.resources.appSettings__whoSeesProfile
@@ -80,7 +83,7 @@ internal fun PrivacyScreen(modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "privacy") { PrivacyViewModel(backend) }.model
     val title = stringResource(Res.string.privacy__settings__heading)
-    val actions = remember(model) { privacyActions(model, backend.memberSettings) }
+    val actions = remember(model) { privacyActions(model, backend.memberSettings, backend.onlineStatus) }
     SettingsFrame(title, modifier) {
         SavedSettings(model, title, stringResource(Res.string.privacy__settings__saveFailed)) { settings ->
             ProfileGroup(settings, actions)
@@ -91,14 +94,25 @@ internal fun PrivacyScreen(modifier: Modifier) {
 }
 
 /** Each change with the call that saves it. */
-private fun privacyActions(model: SettingsPageModel<PrivacySettings>, repository: MemberSettingsRepository) = PrivacyActions(
+private fun privacyActions(
+    model: SettingsPageModel<PrivacySettings>,
+    repository: MemberSettingsRepository,
+    online: OnlineStatusKeeper,
+) = PrivacyActions(
     pickProfile = { audience ->
         model.change({ it.copy(profileAudience = audience) }, { repository.setProfileAudience(audience) })
     },
     pickLibrary = { audience ->
         model.change({ it.copy(libraryAudience = audience) }, { repository.setLibraryAudience(audience) })
     },
-    setSwitch = { switch, isOn -> model.change({ it.with(switch, isOn) }, { repository.setSwitch(switch, isOn) }) },
+    setSwitch = { switch, isOn ->
+        model.change({ it.with(switch, isOn) }, {
+            repository.setSwitch(switch, isOn).also { answer ->
+                // The app starts or stops saying it at once, not at the next start.
+                if (switch == PrivacySwitch.OnlineStatus && answer is DataResult.Success) online.choiceSaved(isOn)
+            }
+        })
+    },
 )
 
 /** What others see of the member. */
@@ -226,6 +240,7 @@ private fun switchName(switch: PrivacySwitch): StringResource = when (switch) {
 /** What a switch means, where its name doesn't say it; and the parent's answer under 16. */
 @Composable
 private fun switchHint(switch: PrivacySwitch, settings: PrivacySettings): String? = when (switch) {
+    PrivacySwitch.OnlineStatus -> stringResource(Res.string.appSettings__showOnlineHint)
     PrivacySwitch.SuggestMe -> parentLine(settings)
     PrivacySwitch.WritingNow -> stringResource(Res.string.privacy__writingNow__hint)
     PrivacySwitch.StoriesInSearch -> stringResource(Res.string.privacy__storiesInSearch__hint)

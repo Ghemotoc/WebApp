@@ -2,7 +2,7 @@
  * The first screen of each tab, and of Search (APPS-ANDROID-1; agreed with APPS Apple, 17 Dec 2026).
  * Who calls it: the Android frame (PhoneFrame in androidApp) and the iPhone bridges in iosMain.
  * What it calls next: the first screen of each area, with the Continue bar over its foot on a phone
- * (S1-E16-48).
+ * (S1-E16-48) and staff's notice over its top (S1-E16-101).
  *
  * The frames own the bars, safe areas and back gestures. A root screen fills the space it is
  * given and keeps its own content clear of the system bars through the modifier it receives.
@@ -28,16 +28,17 @@ import tech.ghemotoc.ui.write.WriteRoot
  */
 @Composable
 fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
-    val noted = modifier.noteBeingHere()
-    // A closing account sees one page, whichever tab is open.
-    AccountClosingGate(noted) {
-        // Each branch is the entry point an area builder replaces with its screen.
-        WithContinueBar(destination, noted) { room ->
-            when (destination) {
-                TopLevelDestination.Home -> HomeScreen(room)
-                TopLevelDestination.Library -> LibraryScreen(room)
-                TopLevelDestination.Write -> WriteRoot(room)
-                TopLevelDestination.Profile -> ProfileRoot(room)
+    NoticeOverPage(modifier.noteBeingHere(), isHome = destination == TopLevelDestination.Home) { page ->
+        // A closing account sees one page, whichever tab is open.
+        AccountClosingGate(page) {
+            // Each branch is the entry point an area builder replaces with its screen.
+            WithContinueBar(destination, page) { room ->
+                when (destination) {
+                    TopLevelDestination.Home -> HomeScreen(room)
+                    TopLevelDestination.Library -> LibraryScreen(room)
+                    TopLevelDestination.Write -> WriteRoot(room)
+                    TopLevelDestination.Profile -> ProfileRoot(room)
+                }
             }
         }
     }
@@ -51,6 +52,7 @@ fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
  */
 @Composable
 fun SearchRoot(modifier: Modifier = Modifier) {
-    val noted = modifier.noteBeingHere()
-    AccountClosingGate(noted) { SearchScreen(noted) }
+    NoticeOverPage(modifier.noteBeingHere()) { page ->
+        AccountClosingGate(page) { SearchScreen(page) }
+    }
 }

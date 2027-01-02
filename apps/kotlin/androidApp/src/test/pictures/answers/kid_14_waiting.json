@@ -781,6 +781,7 @@
     "parent_email": "parent.kid14waiting@example.com",
     "needs_consent": true
   },
+  "my_privacy_settings {}": { "shows_online_status": false },
   "my_reading_languages {}": null,
   "my_sanctions {}": [],
   "my_unread_notification_count {}": 0,

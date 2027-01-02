@@ -98,6 +98,21 @@ class InboxRepository(private val calls: DatabaseCalls) {
         DataResult.Success(requests.awaitAll())
     }
 
+    /**
+     * The person behind a typed username, only when the member can open a chat with them (S1-E16-101).
+     *
+     * The database answers the same for an unknown name and for somebody the member may not write to
+     * (an adult and a 14-year-old), so the page says the same too. An earlier chat still opens.
+     *
+     * @return null when there is nobody to write to. Without a connection the typed name comes back,
+     *   and the chat page then says what is wrong and offers to try again.
+     */
+    suspend fun personToWrite(handle: String): ChatPersonAnswer? = when (val answer = chat(handle)) {
+        is DataResult.Success -> answer.value.takeIf { it.canSend || it.status != null }
+            ?.let { ChatPersonAnswer(it.handle, it.displayName) }
+        is DataResult.Failure -> ChatPersonAnswer(handle, "@$handle").takeIf { answer.problem != DataProblem.NotFound }
+    }
+
     /** The chat with [handle], or NotFound when nobody can be written to under that name. */
     suspend fun chat(handle: String): DataResult<ChatAnswer> {
         val answer = calls.call(

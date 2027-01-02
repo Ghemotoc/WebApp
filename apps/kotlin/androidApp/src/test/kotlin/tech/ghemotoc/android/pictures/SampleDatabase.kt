@@ -17,6 +17,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import tech.ghemotoc.core.database.NoteActiveMinuteRpc
 import tech.ghemotoc.core.database.SaveReadingPositionRpc
+import tech.ghemotoc.core.database.WebsiteContentRpc
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
@@ -50,6 +51,9 @@ class SampleDatabase(
         if (name == SaveReadingPositionRpc.NAME) return DataResult.Failure(DataProblem.Offline)
         // Sent from every screen, and nothing on screen shows the answer (S1-E16-95).
         if (name == NoteActiveMinuteRpc.NAME) return DataResult.Failure(DataProblem.Offline)
+        // Asked on every page; only the pictures of the notice itself have one (S1-E16-101).
+        if (isAboutNotices(name, args) && NOTICES !in answers) return DataResult.Failure(DataProblem.Offline)
+        if (isAboutNotices(name, args)) return answer(NOTICES, result) { null }
         // A picture of a refusal names the function that says no.
         if (REFUSES + name in answers) return DataResult.Failure(DataProblem.NotAllowed)
         return answer("$name ${args ?: "{}"}", result) { it.callFunction(name, args) }
@@ -68,6 +72,9 @@ class SampleDatabase(
         answer("$table?$columns&$column=$value", kotlinx.serialization.builtins.ListSerializer(row)) {
             it.readTable(table, columns, "&$column=eq.$value")
         }
+
+    private fun isAboutNotices(name: String, args: JsonObject?): Boolean =
+        name == WebsiteContentRpc.NAME && args?.get("wanted_kind")?.jsonPrimitive?.content == "notice"
 
     /** Writes what was recorded, sorted, so a new recording shows only real changes. */
     fun save() {
@@ -113,6 +120,9 @@ class SampleDatabase(
     companion object {
         /** Before a function's name in the answers of one picture: that function says no. */
         const val REFUSES = "refuses "
+
+        /** The key of the live notices in the answers of one picture, in any language. */
+        const val NOTICES = "live notices"
         private const val SETTINGS_QUESTION = "settings?"
         private const val FLAGS_QUESTION = "feature_flags?"
 

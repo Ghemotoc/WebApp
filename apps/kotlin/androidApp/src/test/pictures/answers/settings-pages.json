@@ -1287,6 +1287,7 @@
             "handle": "teacher"
         }
     ],
+    "profiles?marketing_email_opt_in": [{ "marketing_email_opt_in": false }],
     "profiles?handle,pen_name,bio,headline,website_url,initials_colour": [
         {
             "handle": "teacher",

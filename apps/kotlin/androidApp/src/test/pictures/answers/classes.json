@@ -1592,6 +1592,7 @@
     "my_place_in_chapter {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": null,
     "my_place_in_chapter {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": null,
     "my_place_in_chapter {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": null,
+    "my_privacy_settings {}": { "shows_online_status": false },
     "my_reading_languages {}": null,
     "my_unread_notification_count {}": 4,
     "paragraph_comment_counts {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {

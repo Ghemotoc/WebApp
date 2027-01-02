@@ -118,6 +118,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The help pages and questions. */
     val help: HelpRepository = HelpRepository(calls, services.connection)
 
+    /** The notices staff put over every page. */
+    val siteNotices: SiteNotices = SiteNotices(calls, services.connection)
+
     /** What is checked before a member's words go out. */
     val postingRules: PostingRulesRepository = PostingRulesRepository(calls, services.tables)
 
@@ -149,7 +152,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
     val myProfile: MyProfileRepository = MyProfileRepository(calls, services.tables)
 
     /** The member's privacy, message and email settings. */
-    val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls)
+    val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls, services.tables)
 
     /**
      * Whether the account is closing, for every screen. Made on first use, because it follows the
@@ -164,6 +167,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
 
     /** Notes that the member used the app today. Made on first use, like [accountDeletion]. */
     val memberMinutes: MemberMinutes by lazy { MemberMinutes(calls, session) }
+
+    /** Who is online now. Made on first use, like [accountDeletion]. */
+    val onlineStatus: OnlineStatusKeeper by lazy { OnlineStatusKeeper(calls, memberSettings, session) }
 
     /** The member's own stories, drafts and chapters. */
     val writing: WritingRepository = WritingRepository(calls, services.tables)
