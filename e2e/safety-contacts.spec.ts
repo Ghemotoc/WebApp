@@ -49,8 +49,9 @@ test.describe('safety contacts (S1-E10-13a)', () => {
     await expect(block).toContainText('Telefonul Copilului');
     await expect(block).toContainText('116 111');
     await expect(block).toContainText('Mon to Fri 10:00 to 20:00');
-    // Telefonul Copilului is listed twice on purpose: the children's helpline and the youth crisis line.
-    const site = block.getByRole('link', { name: /Official site: Telefonul Copilului/ }).first();
+    // Telefonul Copilului is also the youth crisis line, and its number stands once (S1-E10-46).
+    await expect(block.getByText('116 111')).toHaveCount(1);
+    const site = block.getByRole('link', { name: /Official site: Telefonul Copilului/ });
     await expect(site).toHaveAttribute('href', 'https://www.telefonulcopilului.ro');
     await expect(site).toHaveAttribute('target', '_blank');
     await expect(site).toHaveAttribute('rel', 'noopener noreferrer');

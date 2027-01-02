@@ -72058,7 +72058,8 @@ begin
   if shown_country is not null and shown_country <> 'ZZ' and not is_covered then
     perform public.note_safety_contact_gap(shown_country);
   end if;
-  -- Step 3: the country's contacts, or the directories (Q9c).
+  -- Step 3: the country's contacts, or the directories (Q9c). A youth crisis line with the number of the
+  -- children's helpline is left out, because the same number already stands above it (S1-E10-46).
   return query
     select case when is_covered then shown_country end,
       contacts.kind, contacts.label, contacts.phone_number, contacts.link,
@@ -72066,6 +72067,11 @@ begin
     from public.safety_contacts as contacts
     where contacts.country_code = case when is_covered then shown_country else 'ZZ' end
       and contacts.kind = any (shown_kinds)
+      and not (contacts.kind = 'crisis_youth' and exists (
+        select 1 from public.safety_contacts as helplines
+        where helplines.country_code = contacts.country_code and helplines.kind = 'child_helpline'
+          and regexp_replace(helplines.phone_number, '[^0-9+]', '', 'g')
+            = regexp_replace(contacts.phone_number, '[^0-9+]', '', 'g')))
     order by array_position(shown_kinds, contacts.kind), contacts.position;
 end;
 $_$;
@@ -72074,7 +72080,7 @@ $_$;
 ALTER FUNCTION "public"."safety_contacts_for"("wanted_country" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") IS 'The safety contacts of a country (or of the caller''s account), or the international directories (APPS-3d; S1-E10-13a).';
+COMMENT ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") IS 'The safety contacts of a country (or of the caller''s account), each helpline once, or the international directories. Anyone may use it, signed out too, because nobody in danger should have to log in (APPS-3d; S1-E10-13a; S1-E10-46).';
 
 
 
