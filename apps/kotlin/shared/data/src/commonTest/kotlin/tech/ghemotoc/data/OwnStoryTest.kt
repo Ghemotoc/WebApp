@@ -289,7 +289,6 @@ class OwnStoryTest {
         val made = repository(account).create(newStory.copy(genres = listOf("erotica")))
         assertEquals(false, assertIs<DataResult.Success<MadeStory>>(made).value.hasEverything)
     }
-
 }
 
 class StoryLabelsTest {

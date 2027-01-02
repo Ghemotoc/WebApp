@@ -32,7 +32,7 @@ class StoryGenresTest {
     }
 
     @Test
-    fun `typing finds a genre without its accents, and a name that begins so comes first`() {
+    fun `typing finds a genre without its accents and a name that begins so comes first`() {
         assertEquals(listOf("fantasy", "epic_fantasy"), offered(emptyList(), "fanta").filter { "fantasy" in it })
         assertEquals("science_fiction", genreNamed(list, emptyList(), "stiintifico-fantastic", "en")?.slug)
         assertNull(genreNamed(list, listOf("fantasy"), "Fantasy", "en"))
@@ -44,7 +44,7 @@ class StoryGenresTest {
     }
 
     @Test
-    fun `an adult genre needs the adult rating, also before a rating is picked`() {
+    fun `an adult genre needs the adult rating also before a rating is picked`() {
         assertTrue(needsAdultRating(list, listOf("erotica"), null))
         assertTrue(needsAdultRating(list, listOf("erotica"), StoryRating.V16_PLUS))
         assertFalse(needsAdultRating(list, listOf("erotica"), StoryRating.V18_PLUS))
