@@ -262,6 +262,17 @@ def find(ch, key, after=True):
     return hits
 
 
+def heads_at(ch, t, after=True):
+    """Each line of the book that is this short heading or line, and nothing else: the place after it or before it."""
+    hits = []
+    for ci, c in enumerate(ch):
+        b = c["body"]; at = 0
+        for p in b.split("\n\n"):
+            if norm(p[4:] if p.startswith("### ") else p) == t: hits.append((ci, at + len(p) if after else at))
+            at += len(p) + 2
+    return hits
+
+
 def book(rid, o, base_rows, expect, show):
     ch = [dict(c) for c in (base_rows or o["chapters"])]
     d = json.load(open(N.cached(o["row"]["source_url"]), encoding="utf-8"))
@@ -283,10 +294,16 @@ def book(rid, o, base_rows, expect, show):
                 if not all(present(l, live_t) for l in ls): return False
                 return sum(map(len, ls)) >= 0.8 * len(whole_r) or present(whole_r, live_t)
             here = [row_here(r) for r in rows]
-            if all(here): continue
+            # each row stands somewhere in the book; the table stands there when its rows stand together
+            # a twin: the same rows stand in the book word for word under another head (one table of a pair the page
+            # sets with the same figures), but not under this head
+            blk = norm(" ".join(" ".join(r) for r in rows[1:5]))
+            together = len(rows) < 3 or len(blk) < 12 or norm(" ".join(rows[0] + rows[1])) in live_t or not any(
+                " … " in p_ and blk in norm(p_) for c in ch for p_ in c["body"].split("\n\n"))
+            if all(here) and together: continue
             # the table as the page's own rows, before merged cells are joined: a book that has each of those rows has it
             pl = [row_here(r) for r in u[2]] if len(u) > 2 else []
-            if pl and all(pl): continue
+            if pl and all(pl) and together: continue
             if len(norm(text)) < 6: continue
             if len(rows) == 1 and len(rows[0]) == 1 and any(present(norm(l), live_t) for l in rows[0][0].split("\n") if len(norm(l)) >= 4):
                 # a heading block of lines, some of them in the book: each missing line goes after the line before it
@@ -330,6 +347,7 @@ def book(rid, o, base_rows, expect, show):
             # keys where a short one stands more than once); a unit the book lacks is passed over. Else the same after it.
             def hits_of(kd, v, after):
                 t = norm(v if kd != "t" else " ".join(" ".join(r) for r in v))
+                if kd != "t" and 0 < len(t) < 6: return heads_at(ch, t, after)  # a short heading or line: the book's own line
                 if len(t) < 6: return []
                 hits = []
                 for n in (30, 60, 120, 240):
@@ -343,11 +361,16 @@ def book(rid, o, base_rows, expect, show):
                     if len(h) == 1: return h[0]
                 return None
 
+            skipped = {True: 0, False: 0}  # short units passed over on the way to a place (too short to find)
+
             def anchor(idx, after):
                 seq = range(k - 1 - (1 if head else 0), -1, -1) if after else range(k + 1, len(us))
                 for j in seq:
                     kd, v = us[j]; h = hits_of(kd, v, after)
-                    if not h: continue  # a unit the book lacks
+                    if not h:  # a unit the book lacks, or one too short to find
+                        t_ = norm(v if kd != "t" else " ".join(" ".join(r) for r in v))
+                        if kd != "t" and 0 < len(t_) < 6: skipped[after] += 1
+                        continue
                     if len(h) == 1: return h[0]
                     # it stands more than once: take the one place between the nearest sure places around it
                     lo = bound((us[x] for x in range(j - 1, -1, -1)), True) or (-1, -1)
@@ -357,6 +380,9 @@ def book(rid, o, base_rows, expect, show):
                 return None
             where = anchor(k, True)
             where = (where, True) if where else None
+            if where and skipped[True]:  # short lines of the book stand between: the place after the table, if none do there
+                w = anchor(k, False)
+                if w and not skipped[False]: where = (w, False)
             if not where:
                 w = anchor(k, False); where = (w, False) if w else None
             if not where:
@@ -366,6 +392,12 @@ def book(rid, o, base_rows, expect, show):
                     dbg.append((kd, str(v)[:60], [len(find(ch, t[-n:])) for n in (30, 60, 120, 240)]))
                 raise SystemExit(f"no place: {rid} {rows[:2]} {dbg}")
             (ci, i), after = where; b = ch[ci]["body"]
+            if after:  # tables put at this place before stay before it: the page's order
+                got = set(added)
+                while i < len(b):
+                    j = b.find("\n\n", i + 2); j = len(b) if j < 0 else j
+                    if b[i + 2:j] not in got: break
+                    i = j
             piece = ("\n\n" + "\n\n".join(paras)) if after else ("\n\n".join(paras) + "\n\n")
             ch[ci]["body"] = b[:i] + piece + b[i:]
             added += paras; n_tables += 1
