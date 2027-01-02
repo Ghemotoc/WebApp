@@ -479,10 +479,12 @@
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Strofa %1$s</string>
     <string name="reading__poem__layout">una poesia</string>
+    <string name="reading__poem__songLyrics">song lyrics</string>
     <string name="reading__play__characters">Personaggi</string>
     <string name="reading__play__charactersButton">Personaggi</string>
     <string name="reading__play__close">Chiudi i personaggi</string>
     <string name="reading__play__layout">un testo teatrale</string>
+    <string name="reading__play__audioDrama">an audio drama</string>
     <!-- %1 = language, %2 = name -->
     <string name="reading__editions__translatedFromBy">Tradotto da %2$s. Lingua originale: %1$s</string>
     <string name="reading__unavailableHere__title">Questo libro non è disponibile in questo paese</string>

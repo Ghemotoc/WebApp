@@ -454,10 +454,12 @@
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Strofe %1$s</string>
     <string name="reading__poem__layout">et dikt</string>
+    <string name="reading__poem__songLyrics">song lyrics</string>
     <string name="reading__play__characters">Personer</string>
     <string name="reading__play__charactersButton">Personer</string>
     <string name="reading__play__close">Lukk personlisten</string>
     <string name="reading__play__layout">et skuespill</string>
+    <string name="reading__play__audioDrama">an audio drama</string>
     <!-- %1 = language, %2 = name -->
     <string name="reading__editions__translatedFromBy">Oversatt fra %1$s av %2$s</string>
     <string name="reading__unavailableHere__title">Denne boka er ikke tilgjengelig i dette landet</string>

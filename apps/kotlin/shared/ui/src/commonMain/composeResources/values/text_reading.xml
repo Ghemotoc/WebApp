@@ -454,10 +454,12 @@
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Stanza %1$s</string>
     <string name="reading__poem__layout">a poem</string>
+    <string name="reading__poem__songLyrics">song lyrics</string>
     <string name="reading__play__characters">Characters</string>
     <string name="reading__play__charactersButton">Characters</string>
     <string name="reading__play__close">Close characters</string>
     <string name="reading__play__layout">a play</string>
+    <string name="reading__play__audioDrama">an audio drama</string>
     <!-- %1 = language, %2 = name -->
     <string name="reading__editions__translatedFromBy">Translated from %1$s by %2$s</string>
     <string name="reading__unavailableHere__title">This book isn’t available in this country</string>
