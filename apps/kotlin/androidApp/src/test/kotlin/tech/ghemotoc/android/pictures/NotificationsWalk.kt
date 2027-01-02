@@ -126,7 +126,7 @@ private fun notificationsOnOtherScreens() {
     }
     val page = settingsPage("notify-blocked-large").copy(device = Device.SmallPhone, textSize = 2f)
     val (app, _) = openOn(PhonePermission.Refused, "settings-pages", page)
-    app.waitFor("the switch") { app.shows(SWITCH) }
+    app.waitFor("the reason") { app.shows(OFF_THERE) }
     app.savePicture(page.name)
     app.close()
 }
