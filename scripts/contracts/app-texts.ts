@@ -57,6 +57,8 @@ export const websiteOnlyFiles: readonly string[] = [
   // The names of the icons of forums and spaces, on the website's forms only (S1-E20-28).
   'forumIcons',
   'footerPages',
+  // A writer's paragraphs in Guess the title, on the website's settings only (S1-E11-114).
+  'guessGame',
   // The contents bar of a writing guide, on the website's guide page only (S1-E11-123).
   'guidePage',
   // The yellow note on the website's Help page; the apps don't draw it (S1-E20-04).
@@ -172,6 +174,7 @@ export const appFiles: readonly string[] = [
   'teamMessage',
   'tips',
   'trial',
+  'wordMeaning',
   'writing',
   'writingTimer',
   'yourWriting',

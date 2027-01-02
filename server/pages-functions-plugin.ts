@@ -28,6 +28,7 @@
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
  * POST /api/delete-account-now (server/delete-account-now.ts, S1-E13-16: the email goes to Mailpit),
  * POST /api/translate-case (server/translate-case.ts, S1-E18-04: always the stand-in translator locally),
+ * POST /api/word-meaning (server/word-meaning.ts, S1-E4-18a: the same word files as the site),
  * /api/age-proof/… (server/age-proof.ts, DIDIT-1b: the parent or guardian link, signed with
  * AGE_CHECK_SECRET; the email goes to Mailpit),
  * /api/teacher-check/… (server/teacher-check.ts, S1-E2-11: signed with TEACHER_CHECK_SECRET, the
@@ -136,6 +137,7 @@ import { movedPageForward } from './guide-forwards.ts';
 import { handlePicturePreview } from './picture-preview.ts';
 import { handleNotice } from './notice.ts';
 import { handleWaitlistAlerts } from './waitlist-alerts.ts';
+import { handleWordMeaning } from './word-meaning.ts';
 import { handleConfirmReminders } from './confirm-reminders.ts';
 import { handleAgeCheckEmails } from './age-check-emails.ts';
 import {
@@ -969,6 +971,11 @@ function handlerFor(
   // A shared story or chapter (S1-E4-04); the query, if any, is ignored as on Cloudflare.
   // A shared landing page (S1-E11-14) is answered by the same handler.
   if (isPreviewAddress(url)) return sharedLink;
+  // What a word pressed in the reader means (S1-E4-18a), from the site's own word files.
+  if (url === '/api/word-meaning') {
+    return (request) =>
+      handleWordMeaning(request, (name) => readFile(resolve(`public/dictionary/en/${name}.bin`)));
+  }
   if (url === '/api/password-check') {
     const fetchRange =
       process.env.PASSWORD_CHECK_STUB === '1' ? fetchFromStub : fetchFromHaveIBeenPwned;

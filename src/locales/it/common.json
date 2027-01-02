@@ -312,6 +312,7 @@
     },
     "landing": {
       "passageLabel": "Da un classico",
+      "passageReported": "questo paragrafo",
       "readFromHere": "Leggi da qui",
       "readFromHereLabel": "Leggi da qui: {{title}}",
       "anotherPassage": "Altro brano",

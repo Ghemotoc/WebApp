@@ -32,6 +32,13 @@ export interface TextTree {
 const pluralEnding = /_(zero|one|two|few|many|other)$/;
 
 /**
+ * The plural forms in one fixed order, from small to large. Two versions of Node name the forms of
+ * a language in a different order, and the app texts made from them must be the same on every
+ * computer, so the order comes from this list (PR 1193).
+ */
+const pluralFormsInOrder = ['zero', 'one', 'two', 'few', 'many', 'other'] as const;
+
+/**
  * Reads the waiting list.
  *
  * @param localesFolder - absolute path of src/locales
@@ -99,7 +106,8 @@ function textsFor(language: string, key: string, english: TextTree): [string, st
   const other = textAt(english, `${base}_other`);
   if (base === key || other === undefined) return [[key, text]];
   const one = textAt(english, `${base}_one`) ?? other;
-  const forms = new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+  const formsOfLanguage = new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+  const forms = pluralFormsInOrder.filter((form) => formsOfLanguage.includes(form));
   return forms.map((form) => [`${base}_${form}`, form === 'one' ? one : other]);
 }
 

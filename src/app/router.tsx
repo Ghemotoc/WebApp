@@ -1004,6 +1004,16 @@ const writeRoutes: RouteObject[] = [
       return { Component: StorySettingsPage };
     },
   },
+  // The paragraphs of a story in "Guess the title" on the home page (S1-E11-114); while the
+  // guess_game_members switch is off the page says that there is nothing to pick.
+  {
+    path: '/write/s/:storySlug/settings/guess-the-title',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { GuessGamePage } = await import('@/features/guess-game/components/GuessGamePage');
+      return { Component: GuessGamePage };
+    },
+  },
   // A draft chapter for up to five people before it is published (S1-E3-24); while the
   // first_readers switch is off the page says that there is no such chapter.
   {

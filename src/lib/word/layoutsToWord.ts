@@ -17,14 +17,20 @@
  *   page where they fit, with a blank line's gap after the stanza;
  * - a centred poem centres every line and leaves the indents out (board D15);
  * - a poem title (heading 3) is a Heading 3, centred in a centred poem.
+ * A film script (S1-E3-25) is Courier 12 with script margins: names, scenes and transitions in
+ * capitals, dialogue and "how it is said" indented, transitions at the right.
+ * A song's stanza has its name, small and bold, over its lines (S1-E3-27), and an audio drama's
+ * sound or music stands like a speech with its word in the names' column (S1-E3-26).
  * The words keep their bold, italic, links and footnotes through inlineToWord().
  * Who calls it: chapterTextToWord() and storyToWord(). What it calls: chapter-layout-blocks.ts
  * (which reads the pieces from the Markdown), inlineToWord() and the docx library.
  */
 import { AlignmentType, HeadingLevel, Paragraph, Tab, TabStopType, TextRun } from 'docx';
-import type { Heading, RootContent } from 'mdast';
+import type { Heading, PhrasingContent, RootContent } from 'mdast';
 
+import { songPartOfLine, soundLineOf } from '@/lib/chapter-bracket-names';
 import { playBlockOf, poemLinesOf, type PoemLine } from '@/lib/chapter-layout-blocks';
+import { scriptPiecesOf, type ScriptKind, type ScriptPiece } from '@/lib/chapter-script-blocks';
 import type { CastMember } from '@/schemas/playCast';
 
 import { inlineToWord, plainStyle, textRun } from './inlineToWord';
@@ -38,6 +44,9 @@ const POEM_HANG = 360;
 
 /** The gap after a stanza: one line of 12-point text. */
 const STANZA_GAP = 240;
+
+/** A song's part name: 10 points, in Word's half points. */
+const PART_NAME_SIZE = 20;
 
 /** The play's name column: an inch and a half, about the reader's 148 px column. */
 const PLAY_NAME_COLUMN = 2160;
@@ -104,7 +113,22 @@ function poemBlockToWord(node: RootContent, isCentred: boolean): Paragraph[] | n
     return null;
   }
   const lines = poemLinesOf(node);
-  return lines.map((line, index) => poemLineParagraph(line, isCentred, index === lines.length - 1));
+  const name = songPartOfLine(lines[0]?.content ?? []);
+  const poemLines = name === null ? lines : lines.slice(1);
+  const drawn = poemLines.map((line, index) =>
+    poemLineParagraph(line, isCentred, index === poemLines.length - 1),
+  );
+  return name === null ? drawn : [songPartParagraph(name, isCentred), ...drawn];
+}
+
+/** A song's part name over its stanza (S1-E3-27): bold and small, on the page of its first line. */
+function songPartParagraph(name: string, isCentred: boolean): Paragraph {
+  return new Paragraph({
+    alignment: isCentred ? AlignmentType.CENTER : undefined,
+    spacing: { before: 0, after: 40 },
+    keepNext: true,
+    children: [new TextRun({ text: name, bold: true, size: PART_NAME_SIZE })],
+  });
 }
 
 /** An act (heading 2) in capitals or a scene (heading 3), centred, as real Word headings. */
@@ -118,6 +142,22 @@ function playHeadingToWord(node: Heading): Paragraph {
 }
 
 /**
+ * A name in its column, a tab, then the line; wrapped lines hang under the line.
+ *
+ * @param name - a character's name or a sound's word, as it is printed
+ * @param line - what follows it
+ * @returns the paragraph
+ */
+function namedLine(name: TextRun, line: PhrasingContent[]): Paragraph {
+  return new Paragraph({
+    indent: { left: PLAY_NAME_COLUMN, hanging: PLAY_NAME_COLUMN },
+    tabStops: [{ type: TabStopType.LEFT, position: PLAY_NAME_COLUMN }],
+    spacing: { after: PLAY_GAP },
+    children: [name, new TextRun({ children: [new Tab()] }), ...inlineToWord(line, plainStyle)],
+  });
+}
+
+/**
  * A play's top-level piece: an act or scene heading, a speech or a direction.
  *
  * @param node - the Markdown piece
@@ -127,24 +167,17 @@ function playHeadingToWord(node: Heading): Paragraph {
 function playBlockToWord(node: RootContent, previous: RootContent | undefined): Paragraph[] | null {
   if (node.type === 'heading') return [playHeadingToWord(node)];
   if (node.type !== 'paragraph') return null;
+  // An audio drama's sound or music (S1-E3-26): its word as it is written, not in capitals.
+  const sound = soundLineOf(node);
+  if (sound !== null) {
+    return [namedLine(new TextRun({ text: sound.word, bold: true }), sound.line)];
+  }
   const block = playBlockOf(node);
   if (block === null) return null;
   const spacing = { after: PLAY_GAP };
   if (block.kind === 'speech') {
-    // The name in its column, a tab, then the line; wrapped lines hang under the line.
     const name = new TextRun({ text: block.name, bold: true, allCaps: true });
-    return [
-      new Paragraph({
-        indent: { left: PLAY_NAME_COLUMN, hanging: PLAY_NAME_COLUMN },
-        tabStops: [{ type: TabStopType.LEFT, position: PLAY_NAME_COLUMN }],
-        spacing,
-        children: [
-          name,
-          new TextRun({ children: [new Tab()] }),
-          ...inlineToWord(block.line, plainStyle),
-        ],
-      }),
-    ];
+    return [namedLine(name, block.line)];
   }
   // A direction: italics, indented to the lines, or centred when it opens a scene.
   const words = inlineToWord(block.words, { ...plainStyle, italics: true });
@@ -152,6 +185,42 @@ function playBlockToWord(node: RootContent, previous: RootContent | undefined): 
     return [new Paragraph({ alignment: AlignmentType.CENTER, spacing, children: words })];
   }
   return [new Paragraph({ indent: { left: PLAY_NAME_COLUMN }, spacing, children: words })];
+}
+
+/** A script's Courier 12 (half-points). */
+const SCRIPT_FONT = { font: 'Courier New', size: 24 };
+
+/** Script margins in twentieths of a point from the text's edges (a screenplay's usual places). */
+const SCRIPT_INDENTS: Record<ScriptKind, { left: number; right: number }> = {
+  scene: { left: 0, right: 0 },
+  action: { left: 0, right: 0 },
+  character: { left: 3168, right: 0 },
+  bracket: { left: 2304, right: 2736 },
+  dialogue: { left: 1440, right: 2160 },
+  transition: { left: 0, right: 0 },
+};
+
+/** The space over each kind of line: none where a speech follows its speaker. */
+const SCRIPT_SPACE_BEFORE: Record<ScriptKind, number> = {
+  scene: 480,
+  action: 240,
+  character: 240,
+  bracket: 0,
+  dialogue: 0,
+  transition: 240,
+};
+
+/** One line of a script as its paragraph; names, scenes and transitions print in capitals. */
+function scriptLineParagraph({ kind, content }: ScriptPiece): Paragraph {
+  const isCapitals = kind === 'scene' || kind === 'character' || kind === 'transition';
+  const runs = inlineToWord(content, { ...plainStyle, ...SCRIPT_FONT, allCaps: isCapitals });
+  return new Paragraph({
+    indent: SCRIPT_INDENTS[kind],
+    alignment: kind === 'transition' ? AlignmentType.RIGHT : undefined,
+    spacing: { before: SCRIPT_SPACE_BEFORE[kind], after: 0 },
+    keepNext: kind === 'character' || kind === 'bracket' || kind === 'scene',
+    children: runs,
+  });
 }
 
 /**
@@ -169,6 +238,7 @@ export function layoutBlockToWord(
 ): Paragraph[] | null {
   if (layout.layout === 'poem') return poemBlockToWord(node, layout.poemAlignment === 'centre');
   if (layout.layout === 'play') return playBlockToWord(node, previous);
+  if (layout.layout === 'script') return scriptPiecesOf(node)?.map(scriptLineParagraph) ?? null;
   return null;
 }
 

@@ -129,7 +129,7 @@ export function tidyGenreTypeWords(sentence: string): string {
       .replace(/ (?:poetry|stories) (poem|story)\b/g, ' $1')
       // A plural genre that is itself the form: "sonnets poem" → "sonnet", "elegies poem" → "elegy".
       .replace(
-        /\b(haiku|fairy tale|screenplay|monologue|sonnet|ode|ballad|epigram|fable|novella|play|eleg)(?:s|ies)? (?:poem|story|play)\b/g,
+        /\b(haiku|fairy tale|screenplay|monologue|audio drama|song lyric|sonnet|ode|ballad|epigram|fable|novella|play|eleg)(?:s|ies)? (?:poem|story|play)\b/g,
         (_pair, genre: string) => (genre === 'eleg' ? 'elegy' : genre),
       )
   );

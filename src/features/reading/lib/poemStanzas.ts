@@ -18,9 +18,15 @@
  * parts of a line don't count, and a poem title inside the chapter (h3) starts the count again.
  * Readers see them only when the writer switched them on in the editor's "This poem" box
  * (board D15, NEWLOOK-7b: chapters.show_line_numbers), so they are off unless asked for.
+ * Song lyrics (S1-E3-27, board D34): a stanza whose first line is only a name in bold brackets
+ * (chapter-bracket-names.ts) shows that name small above its lines, without the brackets, and the
+ * name is the group's name for screen readers. It isn't a line of the poem: it has no number, and
+ * a comment or a quote can't choose it as one.
  * Who uses it: ChapterText (src/features/reading/components/), for chapters whose is_poem is true.
  */
 import type { Element, ElementContent, Root } from 'hast';
+
+import { bracketNameOf } from '@/lib/chapter-bracket-names';
 
 /** What the plugin needs. */
 export interface PoemStanzasOptions {
@@ -137,6 +143,59 @@ export function numberLine(line: Element, lineCount: { value: number }): void {
   }
 }
 
+/** The words inside a piece of the tree, joined. */
+function textOf(node: ElementContent): string {
+  if (node.type === 'text') return node.value;
+  return node.type === 'element' ? node.children.map(textOf).join('') : '';
+}
+
+/**
+ * The name that a stanza's first line gives it, as a song has them.
+ *
+ * @param line - the stanza's first line
+ * @returns the name without its brackets, or null for an ordinary line
+ */
+export function songPartNameOf(line: Element | undefined): string | null {
+  const words = (line?.children ?? []).filter((child) => textOf(child).trim() !== '');
+  const [only] = words;
+  if (words.length !== 1 || only?.type !== 'element' || only.tagName !== 'strong') return null;
+  return bracketNameOf(textOf(only));
+}
+
+/** The name above a stanza's lines. */
+function partElement(name: string): Element {
+  return {
+    type: 'element',
+    tagName: 'span',
+    properties: { className: ['tmc-song-part'] },
+    children: [{ type: 'text', value: name }],
+  };
+}
+
+/**
+ * Names one stanza for screen readers and lays out its lines, in place.
+ *
+ * @param stanza - a top-level paragraph of the poem
+ * @param stanzaNumber - its place in the chapter, from 1
+ * @param options - how the writer set up the poem
+ * @param lineCount - the lines so far, which the numbers go on from
+ */
+function drawStanza(
+  stanza: Element,
+  stanzaNumber: number,
+  options: PoemStanzasOptions,
+  lineCount: { value: number },
+) {
+  const allLines = splitPoemLines(stanza.children);
+  const name = songPartNameOf(allLines[0]);
+  const lines = name === null ? allLines : allLines.slice(1);
+  stanza.properties.role = 'group';
+  stanza.properties.ariaLabel = name ?? options.stanzaLabel(stanzaNumber);
+  lines.forEach((line) => applyLineIndent(line, options.isCentred === true));
+  if (options.hasLineNumbers === true) lines.forEach((line) => numberLine(line, lineCount));
+  stanza.children = name === null ? lines : [partElement(name), ...lines];
+}
+
 /**
  * The plugin itself.
  *
@@ -155,12 +214,7 @@ export function poemStanzas(options: PoemStanzasOptions) {
       if (part.children.some(isMedia)) continue;
       // Step 2: name the stanza for screen readers, then lay out its lines.
       stanzaNumber += 1;
-      part.properties.role = 'group';
-      part.properties.ariaLabel = options.stanzaLabel(stanzaNumber);
-      const lines = splitPoemLines(part.children);
-      lines.forEach((line) => applyLineIndent(line, options.isCentred === true));
-      if (options.hasLineNumbers === true) lines.forEach((line) => numberLine(line, lineCount));
-      part.children = lines;
+      drawStanza(part, stanzaNumber, options, lineCount);
     }
   };
 }

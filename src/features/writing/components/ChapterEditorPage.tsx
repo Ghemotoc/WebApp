@@ -62,12 +62,15 @@ import { useChapterPublishing } from '../hooks/useChapterPublishing';
 import { useMissingPartsFocus } from '../hooks/useMissingPartsFocus';
 import { useDeviceDraft } from '../hooks/useDeviceDraft';
 import { useFootnoteEditing } from '../hooks/useFootnoteEditing';
+import { layoutWordsFor } from '@/lib/layout-words';
 import { WritingLanguageContext } from '@/lib/writing-language';
 import { useMyStories } from '../hooks/useMyStories';
 import { usePlayCast } from '../hooks/usePlayCast';
 import { usePoemAlignment } from '../hooks/usePoemAlignment';
 import { usePoemSettings } from '../hooks/usePoemSettings';
 import { usePlayCaret } from '../hooks/usePlayCaret';
+import { useScriptCaret } from '../hooks/useScriptCaret';
+import { useSongCaret } from '../hooks/useSongCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
 import { useShareFirst } from '../hooks/useShareFirst';
 import { useFieldLayouts } from '../hooks/useFieldLayouts';
@@ -179,13 +182,15 @@ function usePoemBox(chapter: MyChapter) {
 
 /**
  * The helpers around the chapter text: the remembered caret (design books item 17), the
- * footnotes (BOOKS-D05b, board D13), a play's cast and caret (LAYOUTS-2, board D14) and a poem's
+ * footnotes (BOOKS-D05b, board D13), a play's cast and caret (LAYOUTS-2, board D14), a script's
+ * caret (S1-E3-25) and a poem's
  * "This poem" box (board D15).
  *
  * @param chapter - the chapter being edited
  * @param editor - the TipTap editor (null until it starts)
  * @param layout - the chapter's Layout, so the play caret runs only in a play
- * @returns footnotes, playCast, playCaret and poemBox
+ * @returns footnotes, playCast, playCaret, scriptCaret, song (null for a poem that isn't one) and
+ *   poemBox
  */
 function useTextHelpers(
   chapter: MyChapter,
@@ -198,9 +203,14 @@ function useTextHelpers(
   // The Characters panel and the suggested names.
   const playCast = usePlayCast(chapter.story.slug, editor);
   const playCaret = usePlayCaret(editor, layout === 'play');
+  const scriptCaret = useScriptCaret(editor, layout === 'script');
+  // A song's buttons: the words they write, and the part the caret is in.
+  const songCaret = useSongCaret(editor, layout === 'poem');
+  const { words } = useStoryWriting(chapter);
+  const song = songCaret.isSong ? { words, kind: songCaret.kind } : null;
   // Alignment, line numbers for readers and own rating.
   const poemBox = usePoemBox(chapter);
-  return { footnotes, playCast, playCaret, ...poemBox };
+  return { footnotes, playCast, playCaret, scriptCaret, song, ...poemBox };
 }
 
 /**
@@ -219,6 +229,22 @@ function useTextCounts(chapter: MyChapter, start: EditorStart) {
     setCharacterCount(text.length);
   }
   return { wordCount, characterCount, countText, countWordsOf, setWordCount };
+}
+
+/**
+ * What the story's genre and language mean for its text: a song or an audio drama, and the words
+ * that the buttons write, in the story's language, else the page's, else English.
+ *
+ * @param chapter - the chapter being edited
+ * @returns the two genres and the words
+ */
+function useStoryWriting({ story }: MyChapter) {
+  const { i18n } = useEditorTranslation();
+  return {
+    isSong: story.genreSlugs.includes('song_lyrics'),
+    isAudioDrama: story.genreSlugs.includes('audio_drama'),
+    words: layoutWordsFor(story.languageCode, i18n.language),
+  };
 }
 
 /** The loaded editor's state: the title, the word count, the TipTap editor and the autosave. */
@@ -244,12 +270,12 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     readEditing: () => editing,
     showWordsOf: counts.countWordsOf,
   });
-  const kind = useChapterKind(chapter); // CHAPTER-KINDS: only a Chapter is numbered.
   const editing = useChapterEditor({
     initialBody: start.body,
     label: t('bodyLabel'),
     namePlaceholder: t('play.namePlaceholder'),
     layout: fields.layout.layout,
+    storyWriting: useStoryWriting(chapter),
     onChange: () => {
       autosave.markChanged();
       counts.countText(editing.editor?.getText() ?? '');
@@ -259,10 +285,10 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   });
   const textHelpers = useTextHelpers(chapter, editing.editor, fields.layout.layout);
   /** A title change: keep it and mark the draft as changed. */
-  function changeTitle(value: string) {
+  const changeTitle = (value: string) => {
     setTitle(value);
     autosave.markChanged();
-  }
+  };
   /** Text the server already has replaces what is on screen: "Keep the other version" after a
    *  conflict, and History's restore (board D20). */
   function replaceText(saved: ReplacingText) {
@@ -281,7 +307,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     readDraft,
     replaceText,
     layout: fields.layout,
-    kind,
+    kind: useChapterKind(chapter), // CHAPTER-KINDS: only a Chapter is numbered.
     recipe: fields.recipe,
     howTo: fields.howTo,
     fields,
@@ -517,7 +543,17 @@ function PaperToolbar(props: {
       onOpenHistory={props.onOpenHistory}
       isPlay={loaded.layout.layout === 'play'}
       playKind={loaded.playCaret.kind}
-      timerButton={<TimerButton focusText={() => focusTextOf(loaded)} />}
+      isScript={loaded.layout.layout === 'script'}
+      scriptKind={loaded.scriptCaret.kind}
+      timerButton={
+        <TimerButton
+          // An audio drama and a film script have more buttons, so the word goes to keep one line.
+          isIconOnly={loaded.playCaret.hasSound || loaded.layout.layout === 'script'}
+          focusText={() => focusTextOf(loaded)}
+        />
+      }
+      hasSound={loaded.playCaret.hasSound}
+      song={loaded.song}
       poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
       nameBar={
         loaded.layout.layout === 'play' && <PlayNameBar editor={editor} caret={loaded.playCaret} />
@@ -538,6 +574,11 @@ function BoxesToolbar(props: { onOpenHistory: () => void; focusText: () => void 
       <TimerButton isAlone focusText={props.focusText} />
     </div>
   );
+}
+
+/** The carets of a play and of a script, for the paper's tags and counts. */
+function caretsOf({ playCaret, scriptCaret }: ReturnType<typeof useLoadedEditor>) {
+  return { playCaret, scriptCaret };
 }
 
 /** The middle column: what needs the writer, the paper with its bar, and the lines under it. */
@@ -592,7 +633,7 @@ function PaperColumn(props: {
         timerRow={<TimerRow focusText={focusText} />}
         hasChoices={!isWide}
         footnotes={loaded.footnotes}
-        playCaret={loaded.playCaret}
+        {...caretsOf(loaded)}
         language={props.language}
       />
       {/* Words against the chapter's target and the long-chapter warning (S1-E17-23, S1-E17-26). */}
@@ -700,6 +741,7 @@ function EditorSheets(props: {
         isCentredPoem={loaded.poemAlignment.alignment === 'centre'}
         hasLineNumbers={loaded.poemSettings.showLineNumbers}
         isPlay={loaded.layout.layout === 'play'}
+        isScript={loaded.layout.layout === 'script'}
         language={props.language}
         onClose={() => panels.setPreviewOpen(false)}
       />

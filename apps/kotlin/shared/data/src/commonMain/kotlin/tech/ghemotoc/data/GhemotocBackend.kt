@@ -139,6 +139,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The first choices after joining, and what the member likes. */
     val firstChoices: FirstChoicesRepository = FirstChoicesRepository(calls, services.tables)
 
+    /** What a selected word means (S1-E4-18b). */
+    val wordMeanings: WordMeaningRepository = WordMeaningRepository(services.website)
+
     /** Bug reports. */
     val bugReports: BugReportRepository = BugReportRepository(services.website, services.auth, services.tables)
 

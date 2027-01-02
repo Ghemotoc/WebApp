@@ -1,0 +1,13 @@
+{
+  "row": {
+    "label": "Gissa titeln",
+    "stop": "Sluta visa",
+    "stopFailed": "Det gick inte. Tryck på Sluta visa igen."
+  },
+  "page": {
+    "heading": "Gissa titeln",
+    "settings": "Berättelsens inställningar",
+    "why": "Besökare på startsidan kan få se de här styckena i Gissa titeln. Under varje stycke väljer de mellan tre titlar, var och en med sin skribent. En av dem är din titel med din pseudonym eller ditt användarnamn. Din titel och ditt namn kan också vara ett felaktigt svar under ett annat stycke. Vi ändrar inte dina ord och använder dem inte till något annat. Du kan sluta när som helst i berättelsens inställningar.",
+    "save": "Visa i spelet"
+  }
+}
