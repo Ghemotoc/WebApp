@@ -118,8 +118,10 @@ $$;
 -- Anywhere in a name: each of these is a clear staff title.
 insert into public.reserved_names (name, reason, match_rule)
 select title, 'staff', 'anywhere' from unnest(array[
-  -- Chinese: official, administrator, customer service, operations, reviewer, site owner
+  -- Chinese: official, administrator, customer service, operations, reviewer, site owner, member of staff.
+  -- The word for a forum's moderator stays a whole word (S1-E18-48): it also stands inside other words.
   '官方', '管理员', '管理員', '客服', '运营', '運營', '审核员', '審核員', '站长', '站長',
+  '工作人员', '工作人員',
   -- Japanese: operations, administrator, staff, support, moderator, official account
   '運営', '管理人', '管理者', 'スタッフ', 'サポート', 'モデレーター', '公式アカウント',
   -- Korean: administrator, management team, operator, operations team, customer service, official

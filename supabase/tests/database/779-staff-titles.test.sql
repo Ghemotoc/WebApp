@@ -27,7 +27,8 @@ grant execute on all functions in schema pg_temp to authenticated;
 select pg_temp.sign_in('01');
 select is(public.check_handle(name), 'looks_like_staff', name || ' is refused')
 from unnest(array['官方客服', '管理员1', '小王管理员', '官方王伟', '公式サポート', '運営チーム', 'サポート係', '운영팀',
-  '김관리자', '고객센터24', 'แอดมินเว็บ', '公式1', 'lia公式', '管理lia']) as names (name);
+  '김관리자', '고객센터24', 'แอดมินเว็บ', '公式1', 'lia公式', '管理lia',
+  '网站工作人员', '工作人員小王', '版主']) as names (name);
 select is(public.check_handle(name), 'ok', name || ' is accepted')
 from unnest(array['图书管理学', '管理学', '数学公式集', '出版主编', '王伟', 'さくら', 'サポーター', '김민준', 'สมชาย']) as names (name);
 
