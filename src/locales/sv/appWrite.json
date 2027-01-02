@@ -4,8 +4,7 @@
   "openStories": "Öppna listan med berättelser",
   "closeStories": "Stäng listan med berättelser",
   "start": {
-    "title": "Här börjar en berättelse, en diktsamling eller en pjäs.",
-    "body": "Andra medlemmar kan inte se ett utkast förrän kapitlet publiceras."
+    "title": "Här börjar en berättelse, en diktsamling eller en pjäs."
   },
   "kept": {
     "heading": "På den här enheten",
@@ -41,7 +40,6 @@
   },
   "notPublished": "Inte publicerat",
   "empty": {
-    "title": "Inga berättelser än",
     "body": "Andra medlemmar kan inte se den förrän det första kapitlet publiceras."
   },
   "dayAndMonth": "{{day}} {{month}}",

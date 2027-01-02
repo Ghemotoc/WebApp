@@ -4,8 +4,7 @@
   "openStories": "Deschide lista de povești",
   "closeStories": "Închide lista de povești",
   "start": {
-    "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru.",
-    "body": "Ceilalți membri nu pot vedea o ciornă până la publicarea capitolului."
+    "title": "Aici începe o poveste, o carte de poezii sau o piesă de teatru."
   },
   "kept": {
     "heading": "Pe acest dispozitiv",
@@ -41,7 +40,6 @@
   },
   "notPublished": "Nepublicat",
   "empty": {
-    "title": "Nicio poveste încă",
     "body": "Ceilalți membri nu o pot vedea până la publicarea primului capitol."
   },
   "dayAndMonth": "{{day}} {{month}}",

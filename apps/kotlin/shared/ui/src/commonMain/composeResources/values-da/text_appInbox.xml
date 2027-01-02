@@ -28,8 +28,6 @@
         <item quantity="one">%1$s er begyndt at følge dig</item>
         <item quantity="other">%1$s er begyndt at følge dig</item>
     </plurals>
-    <string name="appInbox__noNotifications">Ingen notifikationer endnu</string>
-    <string name="appInbox__noMessages">Ingen beskeder endnu</string>
     <string name="appInbox__noRequests">Ingen anmodninger</string>
     <string name="appInbox__markAsRead">Marker som læst</string>
     <string name="appInbox__notificationSettings">Indstillinger for notifikationer</string>

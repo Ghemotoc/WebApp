@@ -28,8 +28,6 @@
         <item quantity="one">%1$s började följa dig</item>
         <item quantity="other">%1$s började följa dig</item>
     </plurals>
-    <string name="appInbox__noNotifications">Inga notiser än</string>
-    <string name="appInbox__noMessages">Inga meddelanden än</string>
     <string name="appInbox__noRequests">Inga förfrågningar</string>
     <string name="appInbox__markAsRead">Markera som läst</string>
     <string name="appInbox__notificationSettings">Inställningar för notiser</string>

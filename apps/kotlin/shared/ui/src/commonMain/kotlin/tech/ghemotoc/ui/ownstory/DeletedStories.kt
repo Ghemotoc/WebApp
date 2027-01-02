@@ -161,6 +161,15 @@ internal fun RecentlyDeletedRow(deleted: List<DeletedStory>) {
     if (isOpen) DeletedWindow(deleted) { isOpen = false }
 }
 
+/** The same as a small link, on the page of a member without a story (S1-E16-80). */
+@Composable
+internal fun RecentlyDeletedLink(deleted: List<DeletedStory>) {
+    if (deleted.isEmpty()) return
+    var isOpen by rememberSaveable { mutableStateOf(false) }
+    LinkButton(stringResource(Res.string.writing__recentlyDeleted__heading), onClick = { isOpen = true })
+    if (isOpen) DeletedWindow(deleted) { isOpen = false }
+}
+
 /** The deleted stories; each can come back until its day. */
 @Composable
 private fun DeletedWindow(deleted: List<DeletedStory>, onClose: () -> Unit) {

@@ -7,7 +7,6 @@
     <string name="appWrite__openStories">Öppna listan med berättelser</string>
     <string name="appWrite__closeStories">Stäng listan med berättelser</string>
     <string name="appWrite__start__title">Här börjar en berättelse, en diktsamling eller en pjäs.</string>
-    <string name="appWrite__start__body">Andra medlemmar kan inte se ett utkast förrän kapitlet publiceras.</string>
     <string name="appWrite__kept__heading">På den här enheten</string>
     <string name="appWrite__kept__body">De här texterna skickas när anslutningen är tillbaka.</string>
     <string name="appWrite__note__onDevice">Offline. Sparat på den här enheten.</string>
@@ -36,7 +35,6 @@
     <string name="appWrite__compare__failedTitle">Det gick inte att hämta versionen</string>
     <string name="appWrite__compare__failedBody">Kontrollera anslutningen och försök igen.</string>
     <string name="appWrite__notPublished">Inte publicerat</string>
-    <string name="appWrite__empty__title">Inga berättelser än</string>
     <string name="appWrite__empty__body">Andra medlemmar kan inte se den förrän det första kapitlet publiceras.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s %2$s</string>

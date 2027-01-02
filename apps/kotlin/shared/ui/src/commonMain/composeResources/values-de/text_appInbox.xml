@@ -28,8 +28,6 @@
         <item quantity="one">%1$s folgt dir jetzt</item>
         <item quantity="other">%1$s folgen dir jetzt</item>
     </plurals>
-    <string name="appInbox__noNotifications">Noch keine Benachrichtigungen</string>
-    <string name="appInbox__noMessages">Noch keine Nachrichten</string>
     <string name="appInbox__noRequests">Keine Anfragen</string>
     <string name="appInbox__markAsRead">Als gelesen markieren</string>
     <string name="appInbox__notificationSettings">Einstellungen für Benachrichtigungen</string>

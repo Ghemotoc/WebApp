@@ -161,7 +161,7 @@ private fun VisitorHome(content: HomeContent.Visitor, actions: HomeActions) = Pa
 private fun LazyListScope.homeShelves(shelves: HomeShelves, actions: HomeActions) {
     if (shelves.trending.stories.isEmpty()) {
         item(key = "trending") {
-            PageSection(top = GhemotocSpace.section) { StartMessage(stringResource(Res.string.common__website__noTrendingYet), tile = GhemotocIcons.Home) }
+            PageSection(top = GhemotocSpace.section) { StartMessage(stringResource(Res.string.common__website__noTrendingYet)) }
         }
     } else if (!shelves.trending.isTooSmall) {
         item(key = "trending") { HomeShelf(stringResource(Res.string.common__website__trending), shelves.trending, actions) }

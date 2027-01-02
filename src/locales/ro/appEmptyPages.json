@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Cine\nîncepe?",
+    "library": "Dă poveștilor\no casă",
+    "shelf": "Raftului ăsta\nîi e foame",
+    "libraryVisitor": "Îți place?\nPăstreaz-o",
+    "write": "A fost\nodată",
+    "writeVisitor": "Scrie\nprimul rând",
+    "messages": "Salută\npe cineva",
+    "notifications": "Noutățile\najung aici",
+    "following": "Urmărește\no poveste bună",
+    "classStories": "Arat-o\nclasei"
+  },
+  "line": {
+    "write": "Ceilalți membri nu pot vedea o ciornă.",
+    "messages": "Alege Mesaj pe un profil sau începe o conversație nouă.",
+    "notifications": "Aici apar răspunsurile, urmăritorii noi și capitolele noi."
+  }
+}

@@ -128,8 +128,10 @@ They live in `shared/ui/.../ui/components/`. A screen never uses Material's own.
   the start on iPhone, at the end on Android), Back in a later step (`onBack`) and the buttons. Words
   in the middle of it are `WindowText`. In a question the main button comes first.
 - `StartMessage`: what stands where a list or a page has nothing to show, with the next step under it.
-  `StartPage` puts it in the middle of the room under the bar; `isWholePage` takes the larger title.
-  Its `foot` stays at the bottom of the page, for a row to another page.
+  It starts at the left. `StartPage` is a page of it, its first line as high as an empty page's.
+- `EmptyPage` (S1-E16-80): a page that has nothing yet, such as an empty Library or the Log in tab. Big
+  words, the last line in italics, at one height on every tab, and the buttons at the foot. Lilac by day
+  from the clock to the foot (`PageColor`). `BigHeadline` finds the size that fits each language.
 - `ContentCard`: the box with one fill and 16 px corners. A page never paints its own.
 - `Notice`: the bar at the foot that says what happened, with one action such as Undo.
 

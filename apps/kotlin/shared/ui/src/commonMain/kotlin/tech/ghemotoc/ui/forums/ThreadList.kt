@@ -23,7 +23,6 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickLink
-import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.longDate
@@ -47,7 +46,6 @@ import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.stories.CountLine
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** What a list of threads can do. @property startThread null for a reader who can't start one. */
@@ -95,7 +93,6 @@ private fun OrderLink(order: ThreadOrder, onPick: (ThreadOrder) -> Unit) {
 internal fun NoThreads(onStart: (() -> Unit)?, modifier: Modifier = Modifier.padding(top = GhemotocSpace.section)) = StartMessage(
     stringResource(Res.string.appForums__noThreads),
     modifier = modifier,
-    tile = GhemotocIcons.People,
     buttons = onStart?.let { start -> { ButtonGroup { MainButton(stringResource(Res.string.forums__header__newThread), start) } } },
 )
 

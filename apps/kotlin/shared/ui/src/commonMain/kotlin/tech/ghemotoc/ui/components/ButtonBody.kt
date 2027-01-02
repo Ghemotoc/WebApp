@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -55,7 +56,7 @@ internal fun ButtonBody(
     Button(
         onClick = onClick,
         enabled = !isResting,
-        modifier = modifier.heightIn(min = if (isSmall) GhemotocSize.buttonSmall else GhemotocSize.button),
+        modifier = modifier.heightIn(min = leastHeight(isSmall)),
         shape = RoundedCornerShape(GhemotocRadii.field),
         border = look.edge?.let { BorderStroke(GhemotocFixed.line, it) },
         colors = look.colors,
@@ -71,6 +72,14 @@ internal fun ButtonBody(
             style = (if (isSmall) GhemotocText.buttonSmall else GhemotocText.button).centered(),
         )
     }
+}
+
+/** A button at the foot of an empty page is a little higher (S1-E16-80). */
+@Composable
+private fun leastHeight(isSmall: Boolean): Dp = when {
+    isSmall -> GhemotocSize.buttonSmall
+    LocalButtonPlace.current == ButtonPlace.PageFoot -> GhemotocSize.buttonAtFoot
+    else -> GhemotocSize.button
 }
 
 /** The room between the edge and the words. */

@@ -105,7 +105,7 @@ internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: 
         if (state == ScreenState.Problem(DataProblem.NotFound)) {
             StartPage { StartMessage(stringResource(Res.string.messages__chat__notFound)) }
         } else {
-            ListPageState(state, title, chat.loader::tryAgain, { RowsSkeleton() }, { InboxSignedOut() }) { ChatMessages(it) }
+            ListPageState(state, title, chat.loader::tryAgain, { RowsSkeleton() }, { StartPage { InboxSignedOut() } }) { ChatMessages(it) }
         }
     }
     if (shown != null) {

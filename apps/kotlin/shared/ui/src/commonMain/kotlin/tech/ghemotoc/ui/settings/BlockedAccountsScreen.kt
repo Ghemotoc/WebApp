@@ -13,6 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BlockedAccount
+import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
@@ -25,8 +26,6 @@ import tech.ghemotoc.ui.resources.people__settings__blockedHeading
 import tech.ghemotoc.ui.resources.people__settings__unblock
 import tech.ghemotoc.ui.resources.people__settings__unblockLabel
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
-import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable
@@ -56,7 +55,7 @@ internal fun BlockedAccountsScreen(modifier: Modifier) {
 @Composable
 private fun NobodyBlocked(title: String, modifier: Modifier) = PushedPage(modifier, title) {
     StartPage(isInMargins = true) {
-        StartMessage(stringResource(Res.string.people__settings__blockedEmpty), tile = GhemotocIcons.Settings)
+        StartMessage(stringResource(Res.string.people__settings__blockedEmpty))
     }
 }
 

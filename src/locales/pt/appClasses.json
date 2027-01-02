@@ -12,7 +12,6 @@
   "closesToday": "Fecha hoje, {{time}}",
   "shared": "Histórias compartilhadas",
   "sharedNote": "Só {{name}} pode ler, até quem escreveu tornar as histórias públicas.",
-  "noStories": "Ainda não há histórias compartilhadas",
   "noStoriesNote": "Compartilhe uma ou espere a tarefa.",
   "noOwnStoriesNote": "Escreva uma para compartilhar ou espere a tarefa.",
   "publicQuestion": "Tornar pública?",
