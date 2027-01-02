@@ -13,9 +13,6 @@ import tech.ghemotoc.data.UsernameAnswer
 /** At least 10 characters (canvas 2.1; also set in supabase/config.toml). */
 private const val SHORTEST_PASSWORD = 10
 
-/** The shortest username check_handle() accepts. */
-private const val SHORTEST_USERNAME = 3
-
 /** An address as the website's zod check reads it: name, @, domain with a dot. */
 private val emailPattern = Regex("^[A-Za-z0-9_'+.-]*[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$")
 
@@ -75,9 +72,6 @@ data class JoinForm(
 
 /** The first [most] digits of what was typed. */
 private fun digits(typed: String, most: Int): String = typed.filter { it in '0'..'9' }.take(most)
-
-/** True when the length alone rules a username out, so the database needn't be asked. */
-internal fun isTooShortForUsername(username: String): Boolean = username.trim().length < SHORTEST_USERNAME
 
 /**
  * What is wrong with the answers, the username aside.

@@ -3,4 +3,5 @@
 <resources>
     <color name="ghemotoc_launch_background">#FFFFFF</color>
     <color name="ghemotoc_icon_background">#F6F1FB</color>
+    <color name="ghemotoc_notification">#2A0E33</color>
 </resources>

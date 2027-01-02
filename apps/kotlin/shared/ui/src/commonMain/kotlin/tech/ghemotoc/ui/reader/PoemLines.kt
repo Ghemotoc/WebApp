@@ -2,9 +2,11 @@
  * Lays out the stanzas and lines of a poem (APPS-HUB-3; Kotlin port of the website's
  * src/features/reading/lib/poemStanzas.ts; board B17).
  * Who calls it: PoemText.
- * What it calls next: nothing.
+ * What it calls next: bracketNameOf() for the name of a song's part (S1-E16-90).
  */
 package tech.ghemotoc.ui.reader
+
+import tech.ghemotoc.core.rules.bracketNameOf
 
 /** Spaces in one indent step, as the editor writes them. */
 private const val SPACES_PER_STEP = 4
@@ -28,8 +30,12 @@ data class PoemLine(val runs: List<TextRun>, val indentSteps: Int, val shownNumb
 
 /** One block of a poem. */
 sealed interface PoemPart {
-    /** A stanza, numbered from 1 for screen readers. */
-    data class Stanza(val number: Int, val lines: List<PoemLine>) : PoemPart
+    /**
+     * A stanza, numbered from 1 for screen readers.
+     *
+     * @property name of a song's part, such as "Chorus"; null in a poem.
+     */
+    data class Stanza(val number: Int, val lines: List<PoemLine>, val name: String? = null) : PoemPart
 
     /** Anything else keeps its ordinary look. */
     data class Other(val part: ChapterPart) : PoemPart
@@ -49,15 +55,21 @@ fun poemParts(parts: List<ChapterPart>, isCentred: Boolean, hasLineNumbers: Bool
         if (part is ChapterPart.Heading && part.level == POEM_TITLE) lineNumber = 0
         if (part !is ChapterPart.Paragraph) return@map PoemPart.Other(part)
         stanzaNumber++
-        val lines = linesOf(part.runs).map { runs ->
+        val written = linesOf(part.runs)
+        // The name of a song's part is no line of it, so it isn't counted.
+        val name = songPartName(written.first())
+        val lines = written.drop(if (name == null) 0 else 1).map { runs ->
             // An empty line is a pause, not a line of the poem.
             if (runs.plainText.isNotBlank()) lineNumber++
             val isNumbered = hasLineNumbers && runs.plainText.isNotBlank() && lineNumber % NUMBER_EVERY == 0
             poemLine(runs, isCentred, lineNumber.takeIf { isNumbered })
         }
-        PoemPart.Stanza(stanzaNumber, lines)
+        PoemPart.Stanza(stanzaNumber, lines, name)
     }
 }
+
+/** "Chorus" for a line that is only "**[Chorus]**", as the website writes the parts of a song. */
+private fun songPartName(line: List<TextRun>): String? = if (line.isAllBold) bracketNameOf(line.plainText) else null
 
 /** Splits a stanza at the writer's line breaks and at plain new lines (older and imported text). */
 private fun linesOf(runs: List<TextRun>): List<List<TextRun>> {

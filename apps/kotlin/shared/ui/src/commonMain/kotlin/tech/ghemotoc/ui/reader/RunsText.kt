@@ -1,7 +1,7 @@
 /*
  * Draws the runs of one paragraph: bold, italic, links and footnote marks (APPS-HUB-3; boards B02
  * and B15).
- * Who calls it: ChapterText, PlayText and PoemText.
+ * Who calls it: ChapterText, PlayText, PlaySounds, PoemText and ScriptText.
  * What it calls next: the phone's browser for a link; onFootnote for a mark.
  */
 package tech.ghemotoc.ui.reader

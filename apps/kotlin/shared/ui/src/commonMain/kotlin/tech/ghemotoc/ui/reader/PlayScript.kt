@@ -1,7 +1,7 @@
 /*
  * Finds the speeches and stage directions of a play (APPS-HUB-3; Kotlin port of the website's
  * src/features/reading/lib/playScript.ts; board B16).
- * Who calls it: PlayText.
+ * Who calls it: PlayText; PlaySounds borrows its last function.
  * What it calls next: nothing.
  *
  * A speech is a paragraph that opens with a bold name and a colon; a direction is a paragraph
@@ -57,7 +57,7 @@ private fun speech(runs: List<TextRun>): PlayPart.Speech? {
 }
 
 /** The runs after the first [count] characters and the spaces behind them. */
-private fun withoutStart(runs: List<TextRun>, count: Int): List<TextRun> {
+internal fun withoutStart(runs: List<TextRun>, count: Int): List<TextRun> {
     val first = runs.firstOrNull() as? TextRun.Words ?: return runs
     val text = first.text.drop(count).trimStart()
     return if (text.isEmpty()) runs.drop(1) else listOf(first.copy(text = text)) + runs.drop(1)

@@ -53,6 +53,7 @@ class ChatRulesTest {
     @Test
     fun `a username that isn't in the list can be written to as it was typed`() {
         assertEquals("Mircea.P", typedHandle(people, " @Mircea.P "))
+        assertEquals("作者", typedHandle(people, "@作者"))
         assertNull(typedHandle(people, "INKWOLF"))
         assertNull(typedHandle(people, "two words"))
         assertNull(typedHandle(people, "ab"))
