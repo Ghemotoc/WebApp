@@ -88,8 +88,41 @@ export const topicsOfKind = {
     'one-room',
     'fantasy',
     'history',
+    'film-scenes',
+    'for-the-ear',
   ],
 } as const satisfies Record<WritingKind, readonly string[]>;
+
+/**
+ * The topics that need a genre so the story starts in the layout that fits (S1-E11-138): film
+ * scenes as a film script, "for the ear" as an audio drama. The database picks the layout from
+ * the genre (chapters_start_layout, S1-E3-25 and S1-E3-26).
+ */
+const genresOfTopics: ReadonlyMap<string, string> = new Map([
+  ['film-scenes', 'screenplays'],
+  ['for-the-ear', 'audio_drama'],
+]);
+
+/**
+ * The genre a story from a prompt of this topic starts with.
+ *
+ * @param topic - the prompt's topic
+ * @returns the genre's slug, or null when the topic needs none
+ */
+export function genreOfPromptTopic(topic: string): string | null {
+  return genresOfTopics.get(topic) ?? null;
+}
+
+/**
+ * Keeps a genre from an address only when a prompt could have put it there.
+ *
+ * @param value - what ?genre= holds, or null
+ * @returns the genres the new story starts with
+ */
+export function genresFromPromptAddress(value: string | null): string[] {
+  const isFromAPrompt = value !== null && [...genresOfTopics.values()].includes(value);
+  return isFromAPrompt ? [value] : [];
+}
 
 /** One page of the prompts. */
 export type PromptsAddress =

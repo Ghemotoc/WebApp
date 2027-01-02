@@ -209,4 +209,8 @@
     <string name="prompts__topics__play__fantasy__heading">Sceneidéer til fantasy</string>
     <string name="prompts__topics__play__history__label">Historie</string>
     <string name="prompts__topics__play__history__heading">Idéer til historiske scener</string>
+    <string name="prompts__topics__play__film_scenes__heading">Film scene prompts</string>
+    <string name="prompts__topics__play__film_scenes__label">Film scenes</string>
+    <string name="prompts__topics__play__for_the_ear__heading">Audio scene prompts</string>
+    <string name="prompts__topics__play__for_the_ear__label">For the ear</string>
 </resources>

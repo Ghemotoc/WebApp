@@ -353,6 +353,14 @@
       "history": {
         "label": "History",
         "heading": "Historical scene prompts"
+      },
+      "film-scenes": {
+        "label": "Film scenes",
+        "heading": "Film scene prompts"
+      },
+      "for-the-ear": {
+        "label": "For the ear",
+        "heading": "Audio scene prompts"
       }
     }
   }

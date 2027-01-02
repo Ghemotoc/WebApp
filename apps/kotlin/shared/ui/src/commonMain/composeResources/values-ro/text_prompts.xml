@@ -212,4 +212,8 @@
     <string name="prompts__topics__play__fantasy__heading">Teme de scene fantasy</string>
     <string name="prompts__topics__play__history__label">Istorie</string>
     <string name="prompts__topics__play__history__heading">Teme de scene istorice</string>
+    <string name="prompts__topics__play__film_scenes__heading">Film scene prompts</string>
+    <string name="prompts__topics__play__film_scenes__label">Film scenes</string>
+    <string name="prompts__topics__play__for_the_ear__heading">Audio scene prompts</string>
+    <string name="prompts__topics__play__for_the_ear__label">For the ear</string>
 </resources>
