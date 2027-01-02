@@ -277,5 +277,10 @@
     "orderRemoved": "Vi har tagit bort innehållet som anges i er avlägsnandeorder. Det finns inte längre tillgängligt någonstans i vår tjänst.",
     "orderActed": "Vi har agerat på er avlägsnandeorder.",
     "orderNoAction": "Vi har inte tagit bort innehållet som anges i er avlägsnandeorder. Vi skriver separat och förklarar våra skäl."
+  },
+  "phoneNotifications": {
+    "newChapter": "{{name}} har publicerat ett nytt kapitel.",
+    "storyCompleted": "{{name}} har avslutat en berättelse.",
+    "several": "Det finns nya kapitel att läsa."
   }
 }

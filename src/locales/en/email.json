@@ -288,5 +288,10 @@
     "orderRemoved": "We removed the content named in your removal order. It is no longer available anywhere on our service.",
     "orderActed": "We acted on your removal order.",
     "orderNoAction": "We did not remove the content named in your removal order. We will write separately with our reasons."
+  },
+  "phoneNotifications": {
+    "newChapter": "{{name}} published a new chapter.",
+    "storyCompleted": "{{name}} finished a story.",
+    "several": "There are new chapters to read."
   }
 }

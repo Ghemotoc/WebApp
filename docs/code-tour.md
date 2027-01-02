@@ -2278,6 +2278,8 @@ email link /unsubscribe?key= (button) or the List-Unsubscribe header (POST /api/
 
 The worker key is the Vault secret `email_worker_key` and Cloudflare's `EMAIL_WORKER_KEY` (the same value); `email_worker_url` in the Vault turns the calls on (not set locally, so local pg_cron never calls out; the e2e test wakes the worker itself). Marketing email has a gate before any sender exists: `marketing_email_allowed()` is true only for an adult who opted in, and `set_marketing_email_opt_in()` refuses anyone under 18 (Q50).
 
+**Phone notifications (S1-E16-42a).** A new chapter or a finished story also queues a row in `push_outbox` for members with a phone (`phone_addresses`, saved by the apps through `save_phone_address()`). pg_cron calls `/api/push-notifications` (`server/push-notifications.ts`), which claims the due rows; `phone_message_for()` checks again that moment (follows, blocks, age, country, quiet hours, sign-out, never Adult), the sender writes one line with no title and sends it to Apple (`server/push-notifications/apns.ts`) or Google (`fcm.ts`). Off until the flag `phone_notifications` is on and the Vault has `push_worker_url`.
+
 Each email is written as plain text and as the branded HTML of board E03 (`server/email-layout.ts`, S1-E11-19): a round-up lists its lines, the link back is the button, and why it came and the unsubscribe link sit under the card.
 
 Tests: `183-notification-emails.test.sql`, `server/notification-emails.test.ts`, `e2e/notification-emails.spec.ts`.

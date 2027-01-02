@@ -288,5 +288,10 @@
     "orderRemoved": "Am eliminat conținutul indicat în ordinul de eliminare. Nu mai este disponibil nicăieri în serviciul nostru.",
     "orderActed": "Am dat curs ordinului de eliminare.",
     "orderNoAction": "Nu am eliminat conținutul indicat în ordinul de eliminare. Vă vom scrie separat motivele."
+  },
+  "phoneNotifications": {
+    "newChapter": "{{name}} a publicat un capitol nou.",
+    "storyCompleted": "{{name}} a terminat o poveste.",
+    "several": "Sunt capitole noi de citit."
   }
 }

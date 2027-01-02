@@ -277,5 +277,10 @@
     "orderRemoved": "Removemos o conteúdo indicado na sua ordem de remoção. Ele não está mais disponível em nenhuma parte do nosso serviço.",
     "orderActed": "Agimos por causa da sua ordem de remoção.",
     "orderNoAction": "Não removemos o conteúdo indicado na sua ordem de remoção. Vamos escrever separadamente para explicar o motivo."
+  },
+  "phoneNotifications": {
+    "newChapter": "{{name}} publicou um capítulo novo.",
+    "storyCompleted": "{{name}} terminou uma história.",
+    "several": "Há capítulos novos para ler."
   }
 }

@@ -277,5 +277,10 @@
     "orderRemoved": "Nous avons retiré le contenu visé par votre injonction de retrait. Il n’est plus disponible nulle part sur notre service.",
     "orderActed": "Nous avons agi à la suite de votre injonction de retrait.",
     "orderNoAction": "Nous n’avons pas retiré le contenu visé par votre injonction de retrait. Nous vous écrirons séparément pour vous en donner les raisons."
+  },
+  "phoneNotifications": {
+    "newChapter": "{{name}} a publié un nouveau chapitre.",
+    "storyCompleted": "{{name}} a terminé une histoire.",
+    "several": "De nouveaux chapitres sont à lire."
   }
 }
