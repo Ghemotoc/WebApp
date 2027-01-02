@@ -20,7 +20,8 @@ import tech.ghemotoc.ui.navigation.TopLevelDestination
 
 private const val QUESTION = "Want to hear about new chapters?"
 private const val SWITCH = "New and last chapters"
-private const val OFF_THERE = "Notifications from ghemotoc are off in the settings of this device."
+/** The reason is read together with its switch. */
+private const val OFF_THERE = "$SWITCH Notifications from ghemotoc are off in the device settings."
 
 /** What the recorded answers don't have: the feature is on, and the story isn't followed yet. */
 private val ANSWERS = mapOf(
