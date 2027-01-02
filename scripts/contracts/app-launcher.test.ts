@@ -66,7 +66,8 @@ describe('android launcher icon', () => {
   });
 
   it('draws the notification icon in white, inside its box', () => {
-    const icon = buildThemeFiles(root).get(`${androidResFolder}/drawable/ic_notification.xml`) ?? '';
+    const icon =
+      buildThemeFiles(root).get(`${androidResFolder}/drawable/ic_notification.xml`) ?? '';
     const scale = Number(/scaleX="([\d.]+)"/.exec(icon)?.[1]);
     const moveY = Number(/translateY="([\d.]+)"/.exec(icon)?.[1]);
     expect(icon).toContain('android:fillColor="#FFFFFFFF"');
