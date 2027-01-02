@@ -32,9 +32,10 @@ class PagesOwner(private val session: SessionRepository, private val notes: Devi
     val leaves: Flow<Unit> = flow {
         session.accountHere.collect { now ->
             if (isSomeoneElse(now)) {
-                notes.write(OWNER_NOTE, null)
                 RecentSearches.forget(notes)
                 emit(Unit)
+                // The note goes last: if the phone stops the app halfway, the next start closes the pages.
+                notes.write(OWNER_NOTE, null)
             }
             if (now is AccountHere.Member) notes.write(OWNER_NOTE, now.key)
         }

@@ -8,8 +8,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -82,6 +84,18 @@ class PagesOwnerTest {
     @Test
     fun `an app that opens again without its member closes what the phone brought back`() {
         start(LIA)
+        start(AccountHere.Nobody)
+        assertEquals(1, closed)
+    }
+
+    @Test
+    fun `an app stopped halfway through a log-out closes the pages at the next start`() {
+        val stopped = scope.launch(start = CoroutineStart.LAZY) {
+            PagesOwner(SharedPhone(MutableStateFlow(AccountHere.Nobody)), notes).leaves.collect { awaitCancellation() }
+        }
+        start(LIA)
+        stopped.start()
+        stopped.cancel()
         start(AccountHere.Nobody)
         assertEquals(1, closed)
     }
