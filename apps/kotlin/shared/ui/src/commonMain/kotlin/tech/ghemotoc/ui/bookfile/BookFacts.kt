@@ -9,7 +9,7 @@ package tech.ghemotoc.ui.bookfile
 import tech.ghemotoc.core.api.CastMember
 
 /** How a chapter is laid out. */
-enum class BookLayout { PROSE, PLAY, POEM }
+enum class BookLayout { PROSE, PLAY, POEM, SCRIPT }
 
 /**
  * One chapter as the reader received it.

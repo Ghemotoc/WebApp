@@ -42,6 +42,7 @@ class SitePathTest {
         assertEquals(AppRoute.AskParent, routeForSitePath("/parent-consent"))
         assertEquals(AppRoute.SettingsPart(SettingsPage.EmailAndSignIn), routeForSitePath("/settings#ways-to-log-in"))
         assertEquals(AppRoute.SettingsPart(SettingsPage.DownloadData), routeForSitePath("/settings#download-my-data"))
+        assertEquals(AppRoute.SettingsPart(SettingsPage.DataRequests), routeForSitePath("/settings#data-requests"))
     }
 
     @Test

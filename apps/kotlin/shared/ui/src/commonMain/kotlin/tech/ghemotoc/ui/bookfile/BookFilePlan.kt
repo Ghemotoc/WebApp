@@ -7,6 +7,7 @@
 package tech.ghemotoc.ui.bookfile
 
 import tech.ghemotoc.core.api.CastMember
+import tech.ghemotoc.core.rules.ScriptKind
 
 /**
  * A piece of a line in one look. A line break inside a paragraph is a "\n" in the text.
@@ -42,11 +43,21 @@ sealed interface BookBlock {
     /** A list; [firstNumber] is null for bullets. */
     data class ItemList(val firstNumber: Int?, val items: List<List<BookBlock>>) : BookBlock
 
-    /** A poem's lines up to the next empty one. */
-    data class Stanza(val isCentred: Boolean, val lines: List<BookPoemLine>) : BookBlock
+    /**
+     * A poem's lines up to the next empty one.
+     *
+     * @property name of a song's part, such as "Chorus"; null in a poem.
+     */
+    data class Stanza(val isCentred: Boolean, val lines: List<BookPoemLine>, val name: String? = null) : BookBlock
 
     /** What someone says in a play. */
     data class Speech(val name: String, val runs: List<BookRun>) : BookBlock
+
+    /** What is heard in an audio drama; [word] is the writer's own, "Sound" or "Music". */
+    data class Sound(val word: String, val runs: List<BookRun>) : BookBlock
+
+    /** One line of a film script. */
+    data class ScriptLine(val kind: ScriptKind, val runs: List<BookRun>) : BookBlock
 
     /** What happens on stage; the one that sets a scene stands in the middle. */
     data class Direction(val isCentred: Boolean, val runs: List<BookRun>) : BookBlock
@@ -68,6 +79,10 @@ sealed interface BookBlock {
     /** A character's name beside their picture, or beside their [initials] without one. */
     data class Face(val name: String, val pictureId: String?, val initials: String) : BookBlock
 }
+
+/** Scenes, names and transitions are written as the writer typed them and printed in capitals. */
+internal val ScriptKind.isInCapitals: Boolean
+    get() = this == ScriptKind.SCENE || this == ScriptKind.CHARACTER || this == ScriptKind.TRANSITION
 
 /** A chapter's heading: its place ("Chapter 3") above its own title, when it has one. */
 data class BookHeading(val place: String, val title: String?) {

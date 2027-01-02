@@ -55,7 +55,6 @@ import tech.ghemotoc.ui.resources.auth__signIn__emailMeCode
 import tech.ghemotoc.ui.resources.auth__signIn__emailMissing
 import tech.ghemotoc.ui.resources.auth__signIn__forgot
 import tech.ghemotoc.ui.resources.auth__signIn__heading
-import tech.ghemotoc.ui.resources.auth__signIn__join
 import tech.ghemotoc.ui.resources.auth__signIn__newHere
 import tech.ghemotoc.ui.resources.auth__signIn__notConfirmed
 import tech.ghemotoc.ui.resources.auth__signIn__password
@@ -66,6 +65,7 @@ import tech.ghemotoc.ui.resources.auth__signIn__submitting
 import tech.ghemotoc.ui.resources.auth__signIn__tooManyAttempts
 import tech.ghemotoc.ui.resources.auth__signIn__unreachable
 import tech.ghemotoc.ui.resources.auth__signIn__wrongDetailsTitle
+import tech.ghemotoc.ui.resources.joinPrompt__dialog__join
 import tech.ghemotoc.ui.state.collectTyped
 
 /**
@@ -101,7 +101,7 @@ private fun LogInForm(state: LogInState, flow: LogInFlow, company: CompanySignIn
         }
         // Discord is on the website only; its members have an email address too.
         SmallLine(stringResource(Res.string.appSignIn__discord))
-        OtherWay(stringResource(Res.string.auth__signIn__newHere), stringResource(Res.string.auth__signIn__join), onJoin)
+        OtherWay(stringResource(Res.string.auth__signIn__newHere), stringResource(Res.string.joinPrompt__dialog__join), onJoin)
     }
 }
 

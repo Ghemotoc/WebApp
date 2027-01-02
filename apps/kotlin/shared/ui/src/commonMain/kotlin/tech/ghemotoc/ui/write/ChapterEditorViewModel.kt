@@ -23,11 +23,17 @@ import tech.ghemotoc.data.WritingDesk
 import tech.ghemotoc.data.draftOf
 import tech.ghemotoc.ui.recipes.LayoutPage
 
-/** Keeps the chapter open while the phone turns, and hands it back when the screen closes. */
+/**
+ * Keeps the chapter open while the phone turns, and hands it back when the screen closes.
+ *
+ * @param onTyped called at each change of the text: a phone's keyboard gives the page no touches, and
+ *   somebody who types is there (S1-E16-95).
+ */
 class ChapterEditorViewModel(
     private val desk: WritingDesk,
     pictures: ChapterPictureRepository,
     code: String,
+    private val onTyped: () -> Unit = { },
 ) : ViewModel() {
     /** Saves what is typed. */
     val saver: ChapterSaver = desk.open(code)
@@ -49,7 +55,10 @@ class ChapterEditorViewModel(
     fun pageFor(sheet: ChapterSheet.Open): ChapterEditorState {
         page?.let { (edition, state) -> if (edition == sheet.edition) return state }
         val layout = writingLayoutOf(sheet.place.layout) ?: WritingLayout.Prose
-        val state = ChapterEditorState(sheet.words, layout) { words -> saver.type { words } }
+        val state = ChapterEditorState(sheet.words, layout) { words ->
+            onTyped()
+            saver.type { words }
+        }
         page = sheet.edition to state
         return state
     }
@@ -63,7 +72,10 @@ class ChapterEditorViewModel(
     internal fun layoutPageFor(sheet: ChapterSheet.Open, words: LayoutTextWords): LayoutPage? {
         layoutPage?.let { (edition, state) -> if (edition == sheet.edition) return state }
         val stored = draftOf(sheet.place.layout, sheet.words.fields) ?: return null
-        val state = LayoutPage(sheet.words, stored, words) { kept -> saver.type { kept } }
+        val state = LayoutPage(sheet.words, stored, words) { kept ->
+            onTyped()
+            saver.type { kept }
+        }
         layoutPage = sheet.edition to state
         return state
     }

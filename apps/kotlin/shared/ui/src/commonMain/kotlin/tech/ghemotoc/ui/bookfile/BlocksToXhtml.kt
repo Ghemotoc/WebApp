@@ -36,6 +36,9 @@ private fun blockToXhtml(block: BookBlock): String = when (block) {
     is BookBlock.Stanza -> stanzaToXhtml(block)
     is BookBlock.Speech ->
         """<p class="speech"><span class="name">${escapeXml(block.name)}</span> ${runsToXhtml(block.runs)}</p>"""
+    is BookBlock.Sound -> """<p class="speech"><strong>${escapeXml(block.word)}</strong> ${runsToXhtml(block.runs)}</p>"""
+    // Classics have no film scripts, as on the website; the words would still be there.
+    is BookBlock.ScriptLine -> "<p>${runsToXhtml(block.runs)}</p>"
     is BookBlock.Direction ->
         """<p class="direction${if (block.isCentred) " centred" else ""}">${runsToXhtml(block.runs)}</p>"""
     is BookBlock.Notes -> notesToXhtml(block.notes)
@@ -62,7 +65,8 @@ private fun stanzaToXhtml(block: BookBlock.Stanza): String {
         // An empty line keeps its height.
         "<p$indent>${runsToXhtml(line.runs).ifEmpty { "&#160;" }}</p>"
     }
-    return """<div class="stanza${if (block.isCentred) " centred" else ""}">$lines</div>"""
+    val name = block.name?.let { "<p><strong>${escapeXml(it)}</strong></p>" }.orEmpty()
+    return """<div class="stanza${if (block.isCentred) " centred" else ""}">$name$lines</div>"""
 }
 
 /** The notes after the text, each with a link back to its number. */
