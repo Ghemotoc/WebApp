@@ -178,7 +178,10 @@ test.describe('words in other alphabets', () => {
     await expect(quote).toHaveCSS('border-right-width', '2px');
     await expect(quote).toHaveCSS('border-left-width', '0px');
     await expect(quote).toHaveCSS('font-synthesis-style', 'none');
-    const comment = await placeOf(page.getByText(hebrewWords, { exact: true }));
+    // The list under the chapter shows the same comment as soon as it has loaded, so the thread in
+    // the side column is named.
+    const thread = page.getByTestId('reader-side-column');
+    const comment = await placeOf(thread.getByText(hebrewWords, { exact: true }));
     expect(comment.gapRight).toBeLessThan(2);
     expect(comment.endsAtTheLeft).toBe(true);
     await checkBothThemes(page, chapterAddress);
