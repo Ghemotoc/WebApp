@@ -37,6 +37,7 @@ import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RowsSkeleton
 import tech.ghemotoc.ui.platform.DayPicker
@@ -75,7 +76,7 @@ fun StoryStatsScreen(storySlug: String?, modifier: Modifier = Modifier) {
             name,
             model.loader::tryAgain,
             loading = { RowsSkeleton() },
-            signedOut = { StartMessage(stringResource(Res.string.storyStats__signedOut)) { JoinOrLogIn() } },
+            signedOut = { StartPage { StartMessage(stringResource(Res.string.storyStats__signedOut)) { JoinOrLogIn() } } },
         ) { StatsPage(it, model) }
     }
 }

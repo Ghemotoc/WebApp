@@ -300,6 +300,8 @@
     <!-- %1 = story, %2 = position -->
     <string name="common__website__homeComment__place">%1$s · Chapter %2$s</string>
     <string name="common__website__landing__passageLabel">From a classic</string>
+    <string name="common__website__landing__passageFromMember">From a member’s story</string>
+    <string name="common__website__landing__passageReported">this paragraph</string>
     <string name="common__website__landing__readFromHere">Read from here</string>
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Read from here: %1$s</string>

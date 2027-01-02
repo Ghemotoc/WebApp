@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -171,7 +170,7 @@ private fun OneCardWindow(link: String, onClose: () -> Unit) {
     }
 }
 
-/** A sentence in the middle of the window, read out when it changes. */
+/** A sentence of the window, read out when it changes. */
 @Composable
 private fun WindowWords(words: String) {
     Text(
@@ -179,7 +178,6 @@ private fun WindowWords(words: String) {
         Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         style = GhemotocText.body,
         color = GhemotocTokens.colors.body,
-        textAlign = TextAlign.Center,
     )
 }
 

@@ -143,6 +143,17 @@ function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answe
   return `${note} ${t(limit === 'under_16' ? 'labels.ratingUnderSixteen' : 'labels.ratingUnderEighteen')}`;
 }
 
+/**
+ * The line under the rating while Adult is picked: the apps never show an Adult story to readers
+ * (S1-E5-58), so a writer doesn't count on readers there.
+ *
+ * @returns the line, on a line of its own under the rating's words
+ */
+function NotInAppsLine() {
+  const { t } = useTranslation('writing');
+  return <span className="block">{t('adultInApps.line')}</span>;
+}
+
 /** The rating row with its "i", and the reasons for 16+ and 18+. */
 function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
   const { t } = useTranslation('writing');
@@ -171,7 +182,12 @@ function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
       <SettingsRow
         id="story-rating"
         label={`${t('labels.rating')} ${t('labels.required')}`}
-        hint={note}
+        hint={
+          <>
+            {note}
+            {chosen === '18_plus' && <NotInAppsLine />}
+          </>
+        }
       >
         <CompactSegments<string>
           legend={`${t('labels.rating')} ${t('labels.required')}`}

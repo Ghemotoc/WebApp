@@ -15,6 +15,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import tech.ghemotoc.android.components.closeForGood
 import tech.ghemotoc.ui.stories.StoryWriterAnswer
 import tech.ghemotoc.ui.stories.authorDescription
 
@@ -27,7 +28,7 @@ class ClassicAuthorNameTest {
         val page = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         page.get().setContent { name = writer.shownName }
         shadowOf(Looper.getMainLooper()).idle()
-        page.close()
+        page.closeForGood()
         return name
     }
 

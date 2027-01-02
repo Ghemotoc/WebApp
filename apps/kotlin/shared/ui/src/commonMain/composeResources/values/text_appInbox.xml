@@ -33,8 +33,6 @@
         <item quantity="few">%1$s started following you</item>
         <item quantity="other">%1$s started following you</item>
     </plurals>
-    <string name="appInbox__noNotifications">No notifications yet</string>
-    <string name="appInbox__noMessages">No messages yet</string>
     <string name="appInbox__noRequests">No requests</string>
     <string name="appInbox__markAsRead">Mark as read</string>
     <string name="appInbox__notificationSettings">Notification settings</string>

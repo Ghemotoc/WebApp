@@ -21,7 +21,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import tech.ghemotoc.ui.covers.firstLetter
+import tech.ghemotoc.core.rules.firstLetterOf
 import tech.ghemotoc.ui.theme.GhemotocText
 
 /** How big the letters are beside the circle. */
@@ -53,7 +53,7 @@ fun circleColourFor(handle: String, stored: String?): CircleColour =
 
 /** The first letters of the first two words, in capitals. */
 fun initialsOf(name: String): String =
-    name.trim().split(Regex("\\s+")).take(2).joinToString("") { firstLetter(it) }.uppercase()
+    name.trim().split(Regex("\\s+")).take(2).joinToString("") { firstLetterOf(it) }.uppercase()
 
 /**
  * The circle. Decoration: the name always stands beside it, so screen readers skip it.

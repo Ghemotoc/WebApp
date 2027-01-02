@@ -13,6 +13,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,8 +35,8 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInCompany
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
-import tech.ghemotoc.ui.components.SmallLine
 import tech.ghemotoc.ui.components.buttonPadding
+import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__company__hasAccount
 import tech.ghemotoc.ui.resources.appSignIn__company__or
@@ -52,6 +53,7 @@ import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
+import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /** How a company wants its button drawn. */
@@ -110,7 +112,13 @@ internal fun CompanyButtonsOrForm(flow: CompanySignInFlow) {
     val state by flow.state.collectAsStateWithLifecycle()
     if (state.companies.isEmpty()) return
     CompanyButtons(flow)
-    SmallLine(stringResource(Res.string.appSignIn__company__or))
+    // It joins two groups of the same width, so it stands between them and not at the left (S1-E16-81).
+    Text(
+        stringResource(Res.string.appSignIn__company__or),
+        Modifier.fillMaxWidth(),
+        style = GhemotocText.meta.centered(),
+        color = GhemotocTokens.colors.meta,
+    )
 }
 
 /** One button; its words wrap at large text instead of being cut. */

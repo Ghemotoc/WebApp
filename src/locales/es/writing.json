@@ -477,6 +477,9 @@
     "16_plus": "Jóvenes adultos",
     "18_plus": "Adultos"
   },
+  "adultInApps": {
+    "line": "Nuestras aplicaciones no muestran a los lectores historias Adultos."
+  },
   "aiDisclosure": {
     "no_ai": "Sin IA",
     "ai_brainstorming": "IA para buscar ideas o hacer el esquema",

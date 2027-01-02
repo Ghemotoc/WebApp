@@ -4,7 +4,7 @@
  * This week's prompt stands in a card with the page's one main button and the days left.
  * Every other prompt has its days, its words and a quiet button; a campaign also leads to its page
  * on the website while that page is open.
- * Who calls it: PromptsScreen.
+ * Who calls it: EarlierPromptsScreen.
  * What it calls next: ShelfCovers, and the window for a new story.
  *
  * The team writes the prompts, so they have no Report button; every story has one on its own page.

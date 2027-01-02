@@ -74,7 +74,7 @@ class TabsOnTopTest {
 
     @AfterTest
     fun closePage() {
-        page.close()
+        page.closeForGood()
     }
 
     @Test

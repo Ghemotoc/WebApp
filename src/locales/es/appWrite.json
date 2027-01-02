@@ -4,8 +4,7 @@
   "openStories": "Abrir la lista de historias",
   "closeStories": "Cerrar la lista de historias",
   "start": {
-    "title": "Aquí empieza una historia, un poemario o una obra de teatro.",
-    "body": "Los demás miembros no pueden ver un borrador hasta que se publica el capítulo."
+    "title": "Aquí empieza una historia, un poemario o una obra de teatro."
   },
   "kept": {
     "heading": "En este dispositivo",
@@ -39,9 +38,9 @@
     "failedTitle": "Esta versión no se cargó",
     "failedBody": "Comprueba la conexión e inténtalo de nuevo."
   },
+  "timerClosing": "Al cerrar la aplicación se detiene el temporizador.",
   "notPublished": "Sin publicar",
   "empty": {
-    "title": "Todavía no hay historias",
     "body": "Los demás miembros no la pueden ver hasta que se publica el primer capítulo."
   },
   "dayAndMonth": "{{day}} de {{month}}",
@@ -102,5 +101,6 @@
     "addAnother": "Agregar otro",
     "timerLine": "Temporizador {{time}}",
     "notANumber": "Escribe un número, por ejemplo 2, 1.5 o 1 1/2."
-  }
+  },
+  "characterNames": "Nombres de personajes"
 }

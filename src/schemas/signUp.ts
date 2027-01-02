@@ -11,6 +11,7 @@
 import { z } from 'zod';
 
 import { readBirthDate, romanianDay } from '@/lib/birthDate';
+import { shortestHandle } from '@/lib/shortestHandle';
 
 /** At least 10 characters (canvas 2.1; also set in supabase/config.toml and on staging). */
 export const minimumPasswordLength = 10;
@@ -23,10 +24,10 @@ export const signUpSchema = z
   .object({
     method: z.enum(['password', 'link']),
     email: z.email('signUp.errors.emailInvalid'),
-    // The username, chosen here since 25 Oct 2026 (Robert): 3 to 30 characters, checked in full
-    // by check_handle() before sending and again by the sign-up trigger. Its problem is a
+    // The username, chosen here since 25 Oct 2026 (Robert): 3 to 30 characters, or 2 in
+    // Chinese, Japanese and Korean (S1-E18-48), checked in full by check_handle() before sending and again by the sign-up trigger. Its problem is a
     // check_handle() answer ("too_short"), which the username field turns into words.
-    handle: z.string().refine((value) => [...value].length >= 3, 'too_short'),
+    handle: z.string().refine((value) => [...value].length >= shortestHandle(value), 'too_short'),
     // One password field, no second copy (board H01d; DESIGN brief 12 Dec 2026, Robert 07:34 UTC):
     // the eye button shows what was typed, so a typo is seen there.
     password: z.string(),

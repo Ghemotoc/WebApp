@@ -115,7 +115,7 @@ internal fun GivePointsWindow(giving: GivingAnswer, state: ChapterPointsState, o
             WindowText(stringResource(Res.string.classPoints__failures__budget))
             return@WindowPage
         }
-        ChipRow(Modifier.fillMaxWidth(), from = Alignment.CenterHorizontally) {
+        ChipRow(Modifier.fillMaxWidth()) {
             for (points in 1..most) {
                 val spoken = pluralStringResource(Res.plurals.classPoints__chapter__give__points, points, points)
                 Chip(points.toString(), isOn = points == picked, spokenName = spoken) { picked = points }

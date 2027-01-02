@@ -33,11 +33,10 @@ import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { languageOwnName } from '@/lib/language-names';
 import { cn } from '@/lib/utils';
-import { useRememberedPlace } from '@/lib/remembered/useRememberedPlace';
 
 import type { StoryEdition } from '../api/editions';
+import { useRememberLanguage } from '../hooks/useRememberLanguage';
 import { firstBlockInView, type LanguageSwitchState } from '../lib/languageSwitchPlace';
-import { saveRememberedEdition } from '../lib/rememberedEdition';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
 import { languageAttributes } from '@/lib/text-direction';
 
@@ -221,23 +220,6 @@ function useCloseFromOutside(isOpen: boolean, close: (refocus: boolean) => void)
     };
   }, [isOpen, close]);
   return wrapperRef;
-}
-
-/**
- * Keeps the language a reader picks for a story: in this browser (lib/rememberedEdition.ts) and,
- * signed in, in the account so every device opens it (design books item 17).
- *
- * @param editions - the story's editions; the first one's address names the story
- * @returns remember(languageCode)
- */
-function useRememberLanguage(editions: StoryEdition[]): (languageCode: string) => void {
-  const firstEditionSlug = editions[0]?.slug ?? null;
-  const { remember } = useRememberedPlace('story_edition', firstEditionSlug);
-  return (languageCode: string) => {
-    if (firstEditionSlug === null) return;
-    saveRememberedEdition(firstEditionSlug, languageCode);
-    remember({ languageCode });
-  };
 }
 
 /**

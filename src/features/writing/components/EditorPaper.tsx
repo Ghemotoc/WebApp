@@ -43,7 +43,9 @@ import { titlePromptKey } from '../lib/chapterTitlePrompt';
 import type { FootnoteEditing } from '../hooks/useFootnoteEditing';
 import type { PoemAlignment } from '../api/chapters';
 import type { PlayCaret } from '../hooks/usePlayCaret';
+import type { ScriptCaret } from '../hooks/useScriptCaret';
 import type { EditorNode } from '../lib/chapterMarkdown';
+import type { ScriptCounts } from '../lib/scriptDocument';
 import { EditingChapterContext } from '../lib/editingChapter';
 import { poemCounts, type PoemCounts } from '../lib/poemCommands';
 import { useEditorTranslation } from '../registerEditorTranslations';
@@ -82,6 +84,8 @@ export interface EditorPaperProps {
   footnotes: FootnoteEditing;
   /** The play's caret and counts (usePlayCaret), read only while the layout is Play. */
   playCaret: PlayCaret;
+  /** The script's caret and counts (useScriptCaret), read only while the layout is Script. */
+  scriptCaret: ScriptCaret;
   /**
    * The story's language: the title and the text carry it, and turn right to left for Hebrew,
    * Yiddish, Arabic or Persian (RTL-1), while the paper's own labels keep the interface's way.
@@ -98,6 +102,8 @@ interface WordCountLineProps {
   noteCount: number;
   /** A play's lines and directions, or null for prose and poems. */
   playCounts: { lines: number; directions: number } | null;
+  /** A script's scenes and lines, or null for every other layout (S1-E3-25). */
+  scriptCounts: ScriptCounts | null;
   /** A poem's lines and stanzas, or null for prose and plays (LAYOUTS-4). */
   poemCounts: PoemCounts | null;
 }
@@ -108,7 +114,8 @@ interface WordCountLineProps {
  * directions (board D14: "412 words · 7 lines · 2 directions") and a poem's lines and stanzas
  * (board D15: "84 words · 11 lines · 3 stanzas").
  */
-function WordCountLine({ wordCount, noteCount, playCounts, poemCounts }: WordCountLineProps) {
+function WordCountLine(props: WordCountLineProps) {
+  const { wordCount, noteCount, playCounts, scriptCounts, poemCounts } = props;
   const { t, i18n } = useEditorTranslation();
   // "1,240 words": the number with the language's own separators.
   const formatted = new Intl.NumberFormat(i18n.language).format(wordCount);
@@ -117,11 +124,16 @@ function WordCountLine({ wordCount, noteCount, playCounts, poemCounts }: WordCou
     parts.push(t('play.lines', { count: playCounts.lines }));
     parts.push(t('play.directions', { count: playCounts.directions }));
   }
+  if (scriptCounts !== null) {
+    parts.unshift(t('script.count'));
+    parts.push(t('script.scenes', { count: scriptCounts.scenes }));
+    parts.push(t('script.lines', { count: scriptCounts.lines }));
+  }
   if (poemCounts !== null) {
     parts.push(t('poem.lines', { count: poemCounts.lines }));
     parts.push(t('poem.stanzas', { count: poemCounts.stanzas }));
   }
-  // Board D05: prose adds the minutes a reader needs, as the reader counts them.
+  // Board D05: prose and scripts add the minutes a reader needs, as the reader counts them.
   if (playCounts === null && poemCounts === null) {
     parts.push(t('paper.minutes', { count: minutesForWords(wordCount) }));
   }
@@ -130,27 +142,43 @@ function WordCountLine({ wordCount, noteCount, playCounts, poemCounts }: WordCou
   return <span className="type-meta text-ink-muted">{parts.join(' · ')}</span>;
 }
 
+/** A script's tag beside the line with the caret, saying what Enter does (S1-E3-25). */
+function ScriptTag(props: {
+  editor: Editor;
+  caret: ScriptCaret;
+  containerRef: RefObject<HTMLDivElement | null>;
+}) {
+  const { t } = useEditorTranslation();
+  const words = props.caret.kind === null ? '' : t(`script.tags.${props.caret.kind}`);
+  return <PlayBlockTag {...props} words={words} />;
+}
+
 /** A play's tag beside the block with the caret and the names suggested under a name. */
 function PlayOverlays(props: {
   editor: Editor;
   caret: PlayCaret;
   containerRef: RefObject<HTMLDivElement | null>;
 }) {
+  const { t } = useEditorTranslation();
   return (
     <>
-      <PlayBlockTag {...props} />
+      <PlayBlockTag
+        {...props}
+        words={props.caret.kind === null ? '' : t(`play.tags.${props.caret.kind}`)}
+      />
       <PlayNameSuggestions {...props} />
     </>
   );
 }
 
-/** The text area's classes for the layout: a poem's lines (centred or not) or a play's blocks. */
+/** The text area's classes for the layout: a poem's lines (centred or not), a play's or a script's. */
 function layoutClass(props: EditorPaperProps): string {
   const layout = props.layout.layout;
   if (layout === 'poem') {
     return props.poemAlignment === 'centre' ? 'tmc-poem tmc-poem--centre' : 'tmc-poem';
   }
   if (layout === 'play') return 'tmc-play';
+  if (layout === 'script') return 'tmc-script';
   return '';
 }
 
@@ -217,6 +245,7 @@ function ChapterTitleField(props: EditorPaperProps) {
  * @returns the prompt, or nothing once there is text
  */
 function EmptyTextPrompt({ editor, isPlay }: { editor: Editor | null; isPlay: boolean }) {
+  // A script's empty first line is a line with its own tag, so it shows no prose prompt either.
   const { t } = useEditorTranslation();
   if (editor === null || isPlay || !editor.isEmpty) return null;
   return (
@@ -229,11 +258,31 @@ function EmptyTextPrompt({ editor, isPlay }: { editor: Editor | null; isPlay: bo
   );
 }
 
+/** What floats over the text: the open footnote's box and a play's or a script's tag. */
+function TextOverlays(
+  props: EditorPaperProps & { editor: Editor; containerRef: RefObject<HTMLDivElement | null> },
+) {
+  const { editor, containerRef } = props;
+  const layout = props.layout.layout;
+  return (
+    <>
+      <FootnoteNotePanel editor={editor} footnotes={props.footnotes} containerRef={containerRef} />
+      {layout === 'play' && (
+        <PlayOverlays editor={editor} caret={props.playCaret} containerRef={containerRef} />
+      )}
+      {layout === 'script' && (
+        <ScriptTag editor={editor} caret={props.scriptCaret} containerRef={containerRef} />
+      )}
+    </>
+  );
+}
+
 /** The title, the text with its notes and overlays: the paper's middle. */
 function PaperText(props: EditorPaperProps) {
   // The text area, where the open note's box is placed under its number.
   const textAreaRef = useRef<HTMLDivElement>(null);
   const isPlay = props.layout.layout === 'play';
+  const isScript = props.layout.layout === 'script';
   const isPoem = props.layout.layout === 'poem' && props.editor !== null;
   // COOK-2a: a recipe shows its boxes; the text stays mounted, hidden, for the switch back.
   const recipeEditor = props.recipeEditor ?? null;
@@ -249,25 +298,18 @@ function PaperText(props: EditorPaperProps) {
         // A play's text keeps the board's own type and its 148 px name column (D14), and a poem its
         // 22 px poem titles (D15), so the look check leaves them out, as it leaves out the
         // reader's story text.
-        data-story-text={isPlay || isPoem ? '' : undefined}
+        data-story-text={isPlay || isPoem || isScript ? '' : undefined}
         {...languageAttributes(props.language)}
         className={`tmc-chapter-text tmc-chapter-text--editor relative mt-6 ${layoutClass(props)}`}
       >
         {/* The blocks inside the text (pictures, cards) read the chapter from here (GAPS-8). */}
         {/* A grey "Start writing here…" while the text is empty (Robert, 13 Dec 2026). */}
-        <EmptyTextPrompt editor={props.editor} isPlay={isPlay} />
+        <EmptyTextPrompt editor={props.editor} isPlay={isPlay || isScript} />
         <EditingChapterContext value={props.chapterId}>
           <EditorContent editor={props.editor} />
         </EditingChapterContext>
         {props.editor !== null && (
-          <FootnoteNotePanel
-            editor={props.editor}
-            footnotes={props.footnotes}
-            containerRef={textAreaRef}
-          />
-        )}
-        {props.editor !== null && isPlay && (
-          <PlayOverlays editor={props.editor} caret={props.playCaret} containerRef={textAreaRef} />
+          <TextOverlays {...props} editor={props.editor} containerRef={textAreaRef} />
         )}
       </div>
       {recipeEditor === null && <EditorFootnoteList footnotes={props.footnotes} />}
@@ -283,6 +325,7 @@ function PaperText(props: EditorPaperProps) {
 export function EditorPaper(props: EditorPaperProps) {
   const { t } = useEditorTranslation();
   const isPlay = props.layout.layout === 'play';
+  const isScript = props.layout.layout === 'script';
   const isPoem = props.layout.layout === 'poem' && props.editor !== null;
   return (
     <div className="flex flex-col rounded-card border border-border bg-editor-paper text-ink lg:min-h-[888px]">
@@ -294,6 +337,7 @@ export function EditorPaper(props: EditorPaperProps) {
           wordCount={props.wordCount}
           noteCount={props.footnotes.footnotes.length}
           playCounts={isPlay ? props.playCaret.counts : null}
+          scriptCounts={isScript ? props.scriptCaret.counts : null}
           poemCounts={isPoem ? poemCounts(props.editor?.getJSON() as EditorNode) : null}
         />
         <span className="type-meta text-ink-muted">{t('paper.typeface')}</span>

@@ -10,10 +10,14 @@
  * In a play (LAYOUTS-2) it hands the switch and the "Name" placeholder to the PlayMode extension,
  * turns the stored speeches and directions into play blocks when the chapter loads, and turns
  * them back into paragraphs when the writer switches the layout away from Play (playDocument.ts).
+ * A song's named stanzas (S1-E3-27, songParts.ts) and an audio drama's sound lines (S1-E3-26,
+ * playSounds.ts) are blocks of their own too; the story's genre and language say which words to use.
  * The stored Markdown is the same either way; the change of blocks is never saved on its own.
  */
 import { useEditor, type Editor } from '@tiptap/react';
 import { useEffect, useRef, useState } from 'react';
+
+import type { LayoutWords } from '@/lib/layout-words';
 
 import type { ChapterLayout } from '../api/chapters';
 
@@ -24,8 +28,20 @@ import {
 } from '../lib/chapterMarkdown';
 import { chapterEditorExtensions } from '../lib/editorExtensions';
 import { fromPlayDocument, toPlayDocument } from '../lib/playDocument';
+import { fromScriptDocument, toScriptDocument } from '../lib/scriptDocument';
 import { keepLineIndents } from '../lib/poemMode';
 import { cleanPastedHtml } from '../lib/pasteCleaning';
+import { fromSongDocument, toSongDocument } from '../lib/songParts';
+
+/** What the story's genre and language mean for the text. */
+export interface StoryWriting {
+  /** The genre is Song lyrics: the bar names stanzas (S1-E3-27). */
+  isSong: boolean;
+  /** The genre is Audio drama: the bar has Sound and Music (S1-E3-26). */
+  isAudioDrama: boolean;
+  /** "Verse", "Sound" and the others, in the story's language. */
+  words: LayoutWords;
+}
 
 /** What the hook needs. */
 export interface ChapterEditorOptions {
@@ -41,11 +57,13 @@ export interface ChapterEditorOptions {
   onBlur: () => void;
   /** The chapter's layout (LAYOUTS-1): a poem keeps its lines, a play has its own blocks. */
   layout: ChapterLayout;
+  /** The story's genre and words, for a song or an audio drama. */
+  storyWriting: StoryWriting;
 }
 
 /**
  * The editor's document for stored Markdown in a layout: a play's speeches and directions become
- * play blocks, anything else is read as it is.
+ * play blocks, a script's lines become script lines, a poem's names become blocks, anything else is read as it is.
  *
  * @param markdown - the chapter body as stored
  * @param layout - the chapter's layout
@@ -53,24 +71,38 @@ export interface ChapterEditorOptions {
  */
 export function documentForLayout(markdown: string, layout: ChapterLayout): EditorNode {
   const document = markdownToEditorDocument(markdown);
-  return layout === 'play' ? toPlayDocument(document) : document;
+  return toLayoutBlocks(document, layout);
+}
+
+/** The blocks a layout edits in: its own for a play, a script or a poem, ordinary ones otherwise. */
+function toLayoutBlocks(document: EditorNode, layout: ChapterLayout): EditorNode {
+  if (layout === 'play') return toPlayDocument(document);
+  if (layout === 'poem') return toSongDocument(document);
+  return layout === 'script' ? toScriptDocument(document) : document;
+}
+
+/** The same document back in ordinary blocks, from the layout it was shown in. */
+function fromLayoutBlocks(document: EditorNode, layout: ChapterLayout): EditorNode {
+  if (layout === 'play') return fromPlayDocument(document);
+  if (layout === 'poem') return fromSongDocument(document);
+  return layout === 'script' ? fromScriptDocument(document) : document;
 }
 
 /**
- * Changes the blocks on screen when the layout changes: into play blocks for a play, back into
- * paragraphs when a play becomes prose or a poem. The words stay; nothing is saved by it.
+ * Changes the blocks on screen when the layout changes: into play blocks or script lines, and back
+ * into paragraphs when either becomes another layout. The words stay; nothing is saved by it.
  */
 function useLayoutBlocks(editor: Editor | null, layout: ChapterLayout) {
   const shownLayout = useRef(layout);
   useEffect(() => {
     if (editor === null || shownLayout.current === layout) return;
-    const wasPlay = shownLayout.current === 'play';
+    const before = shownLayout.current;
     shownLayout.current = layout;
-    // Only a change to or from Play changes the blocks; prose and poems share theirs.
-    if (!wasPlay && layout !== 'play') return;
-    const document = editor.getJSON() as EditorNode;
-    const next = layout === 'play' ? toPlayDocument(document) : fromPlayDocument(document);
-    editor.commands.setContent(next, { emitUpdate: false });
+    // Only a change to or from one of these changes the blocks; the others share theirs.
+    const ownBlocks: ChapterLayout[] = ['play', 'script', 'poem'];
+    if (!ownBlocks.includes(before) && !ownBlocks.includes(layout)) return;
+    const document = fromLayoutBlocks(editor.getJSON() as EditorNode, before);
+    editor.commands.setContent(toLayoutBlocks(document, layout), { emitUpdate: false });
   }, [editor, layout]);
 }
 
@@ -87,6 +119,7 @@ export function useChapterEditor({
   onChange,
   onBlur,
   layout,
+  storyWriting,
 }: ChapterEditorOptions) {
   const [isLinkDialogOpen, setLinkDialogOpen] = useState(false);
   // A ref, so the extension list (built once) always reaches the latest opener.
@@ -113,12 +146,15 @@ export function useChapterEditor({
     onUpdate: onChange,
     onBlur,
   });
-  // Poem mode (MUST-2) and play mode (LAYOUTS-2): the extensions read the switch from their
-  // storage on every key and paste.
+  // Poem mode (MUST-2), play mode (LAYOUTS-2) and script mode (S1-E3-25): the extensions read
+  // the switch from their storage on every key and paste.
   if (editor !== null) {
     editor.storage.poemMode.isPoem = layout === 'poem';
     editor.storage.playMode.isPlay = layout === 'play';
     editor.storage.playMode.namePlaceholder = namePlaceholder;
+    editor.storage.scriptMode.isScript = layout === 'script';
+    editor.storage.songMode.isSongStory = storyWriting.isSong;
+    editor.storage.playMode.sound = storyWriting;
   }
   useLayoutBlocks(editor, layout);
 
@@ -126,8 +162,10 @@ export function useChapterEditor({
   function readBody(): string {
     if (editor === null) return initialBody;
     const document = editor.getJSON() as EditorNode;
-    // A poem keeps the spaces its lines start with, which Markdown would otherwise drop (MUST-2).
-    return editorDocumentToMarkdown(layout === 'poem' ? keepLineIndents(document) : document);
+    if (layout !== 'poem') return editorDocumentToMarkdown(document);
+    // A song's names go back into their stanzas (S1-E3-27), and a poem keeps the spaces its lines
+    // start with, which Markdown would otherwise drop (MUST-2).
+    return editorDocumentToMarkdown(keepLineIndents(fromSongDocument(document)));
   }
 
   /** Shows another version of the text (the conflict's "Keep the other version"). */

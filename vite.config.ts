@@ -29,6 +29,7 @@ import {
   securityHeaders,
 } from './server/security-headers.ts';
 import { startFilesPlugin } from './server/start-files.ts';
+import { waitingTextsPlugin } from './server/waiting-texts.ts';
 import {
   NAMED_CHARACTERS,
   namedCharactersWithList,
@@ -262,6 +263,8 @@ export default defineConfig(({ command, mode }) => {
     // securityHeadersPlugin writes dist/_headers and sends them from the preview server (QA-1c).
     // shrinkFirstScriptsPlugin strips the comments from the scripts before the app (CONTRAST-1).
     plugins: [
+      // A text still waiting for its translation reads in English (S1-E19-04).
+      waitingTextsPlugin(fileURLToPath(new URL('./src/locales', import.meta.url))),
       react(),
       tailwindcss(),
       brandTitlePlugin(brand.productName),

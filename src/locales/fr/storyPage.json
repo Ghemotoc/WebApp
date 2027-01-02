@@ -20,5 +20,13 @@
       "bible": "Découvrir l’univers",
       "timeline": "Ouvrir la chronologie"
     }
+  },
+  "source": "Source",
+  "license": "Licence",
+  "translationLicense": "Licence de la traduction",
+  "authorPage": "Voir la page d’auteur",
+  "editions": {
+    "heading": "Éditions",
+    "readingNow": "Celle que tu lis"
   }
 }

@@ -105,7 +105,7 @@ export function HubHomeCommentInvitations() {
       aria-labelledby="home-comment-invitation-heading"
       className="flex scroll-mt-28 flex-col gap-4"
     >
-      <h2 id="home-comment-invitation-heading" className="eyebrow m-0">
+      <h2 id="home-comment-invitation-heading" className="sr-only">
         {t('hub.invitation.eyebrow')}
       </h2>
       {answerFailed && <Notice tone="error">{t('hub.invitation.failed')}</Notice>}

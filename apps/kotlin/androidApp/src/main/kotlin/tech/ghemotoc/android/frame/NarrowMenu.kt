@@ -31,6 +31,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
@@ -159,8 +163,9 @@ private fun NarrowRow(
             InboxBadge(count, Modifier.align(Alignment.TopEnd))
         }
         Text(
-            name,
-            Modifier.padding(horizontal = GhemotocSpace.tiny),
+            if (Locale.current.language == "ro") name.withRomanianBreaks() else name,
+            // A screen reader gets the name without the hidden hyphens.
+            Modifier.padding(horizontal = GhemotocSpace.tiny).clearAndSetSemantics { text = AnnotatedString(name) },
             fontSize = nameSize,
             // "Einstellungen" and "Cerrar sesión" are wider than the rail: they go on, with a hyphen inside a word.
             style = GhemotocText.tabName.copy(hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
@@ -171,6 +176,15 @@ private fun NarrowRow(
         )
     }
 }
+
+/** Between two consonants that stand between vowels, unless the second one is l or r, which starts the next part with the first. */
+private val romanianBreak = Regex("(?<=[aeiouăâî][bcdfghjklmnpqrsștțvwxz])(?=[bcdfghjkmnpqsștțvwxz][aeiouăâî])", RegexOption.IGNORE_CASE)
+
+/**
+ * The name with a hidden hyphen where a long word may go on in the next line: "Conec-" and "tează-te". Android
+ * knows these places for German, French and others, and not for Romanian.
+ */
+private fun String.withRomanianBreaks(): String = replace(romanianBreak, "\u00AD")
 
 /** The most lines a name takes. */
 private const val NAME_LINES = 2

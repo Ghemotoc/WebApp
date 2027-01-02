@@ -20,7 +20,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.JoinRules
@@ -74,6 +73,7 @@ import tech.ghemotoc.ui.resources.auth__signUp__submit
 import tech.ghemotoc.ui.resources.auth__signUp__submitting
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -96,7 +96,7 @@ internal class JoinFocus {
  */
 @Composable
 internal fun JoinPage(flow: JoinFlow, company: CompanySignInFlow?, modifier: Modifier, onLogIn: () -> Unit) {
-    val state by flow.state.collectAsStateWithLifecycle()
+    val state by flow.state.collectTyped()
     when (val step = state.step) {
         JoinStep.Ways -> if (company != null) JoinWaysPage(company, modifier, flow::openEmailForm, onLogIn)
         JoinStep.Form -> JoinForm(state, flow, modifier)

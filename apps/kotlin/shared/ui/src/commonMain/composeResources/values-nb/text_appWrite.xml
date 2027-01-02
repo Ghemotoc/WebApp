@@ -7,7 +7,6 @@
     <string name="appWrite__openStories">Åpne listen med fortellinger</string>
     <string name="appWrite__closeStories">Lukk listen med fortellinger</string>
     <string name="appWrite__start__title">Her begynner en fortelling, en diktsamling eller et skuespill.</string>
-    <string name="appWrite__start__body">Andre medlemmer kan ikke se et utkast før kapittelet publiseres.</string>
     <string name="appWrite__kept__heading">På denne enheten</string>
     <string name="appWrite__kept__body">Disse tekstene sendes når forbindelsen er tilbake.</string>
     <string name="appWrite__note__onDevice">Uten nett. Lagret på denne enheten.</string>
@@ -35,8 +34,8 @@
     <string name="appWrite__compare__other">Annen enhet</string>
     <string name="appWrite__compare__failedTitle">Versjonen kunne ikke lastes</string>
     <string name="appWrite__compare__failedBody">Kontroller forbindelsen, og prøv igjen.</string>
+    <string name="appWrite__timerClosing">Tidtakeren stopper hvis du lukker appen.</string>
     <string name="appWrite__notPublished">Ikke publisert</string>
-    <string name="appWrite__empty__title">Ingen fortellinger ennå</string>
     <string name="appWrite__empty__body">Andre medlemmer kan ikke se den før det første kapittelet publiseres.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s. %2$s</string>
@@ -97,4 +96,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Tidtaker %1$s</string>
     <string name="appWrite__fields__notANumber">Skriv et tall, for eksempel 2, 1,5 eller 1 1/2.</string>
+    <string name="appWrite__characterNames">Navn på karakterer</string>
 </resources>

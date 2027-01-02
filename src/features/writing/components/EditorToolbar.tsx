@@ -23,9 +23,14 @@
  * (H, a level-3 heading that starts another poem in the chapter), Indent, Outdent, Stanza break,
  * Align left and Centre (pressed for the poem's alignment), Link and fn (no Insert); on phones
  * Italic, Indent, Outdent, Stanza break, Centre and fn.
+ * In a song (S1-E3-27, board D34) Verse, Chorus and Bridge take the place of the poem's line and
+ * alignment buttons; the keys and the "This poem" box still do that work. In an audio drama
+ * (S1-E3-26, board D35) Sound and Music follow Direction.
  * Who uses it: EditorToolbarDock. What it calls: ChapterInsertControls, setPlayBlockKind() and
  * the poem commands (indentPoemLine(), breakPoemStanza()).
  */
+import type { ScriptKind } from '@/lib/chapter-script-blocks';
+import { songPartKinds, soundKinds, type LayoutWords, type SongPartKind } from '@/lib/layout-words';
 import type { Editor } from '@tiptap/react';
 import { useState, type KeyboardEvent, type ReactNode } from 'react';
 
@@ -34,6 +39,8 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import type { PoemAlignmentState } from '../hooks/usePoemAlignment';
 import { breakPoemStanza, indentPoemLine } from '../lib/poemCommands';
 import { setPlayBlockKind, type PlayBlockKind } from '../lib/playCommands';
+import { setScriptKind } from '../lib/scriptMode';
+import { toggleSongPart } from '../lib/songParts';
 
 import { ChapterInsertControls } from './ChapterInsertControls';
 import { HistoryButton } from './HistoryButton';
@@ -60,11 +67,14 @@ type FormattingKey = 'bold' | 'italic' | 'heading' | 'quote' | 'list' | 'link' |
 type PoemButtonKey = 'poemTitle' | 'indent' | 'outdent' | 'stanza' | 'alignLeft' | 'alignCentre';
 
 /** The play's block buttons (LAYOUTS-2): an act or scene, a character's name, a line, a direction. */
-type PlayButtonKey = 'act' | 'name' | 'line' | 'direction';
+type PlayButtonKey = 'act' | 'name' | 'line' | 'direction' | 'sound' | 'music';
+
+/** A film script's line buttons (S1-E3-25). "How it is said" has no button: "(" makes it. */
+type ScriptButtonKey = 'scene' | 'action' | 'character' | 'dialogue' | 'transition';
 
 /** One button: its key in the locale file, its icon, what it does and whether it is "on". */
 interface ToolbarAction {
-  key: FormattingKey | PlayButtonKey | PoemButtonKey;
+  key: FormattingKey | PlayButtonKey | PoemButtonKey | ScriptButtonKey | SongPartKind;
   /** The machine-readable shortcut (aria-keyshortcuts); the title shows the locale's text. */
   keyshortcuts?: string;
   icon: ReactNode;
@@ -74,6 +84,10 @@ interface ToolbarAction {
   className?: string;
   /** A play's block button (a word, not an icon): which block it makes. */
   playKey?: PlayButtonKey;
+  /** A script's line button, a word too: which kind of line it makes. */
+  scriptKey?: ScriptButtonKey;
+  /** A song's button, a word too: which name it puts over the stanza (S1-E3-27). */
+  songKey?: SongPartKind;
 }
 
 /** What the toolbar needs. */
@@ -96,8 +110,23 @@ export interface EditorToolbarProps {
   playKind: PlayBlockKind | null;
   /** True when the chapter's layout is Play: the bar shows the play's buttons. */
   isPlay: boolean;
+  /** The kind of script line the caret is in, or null outside a script (S1-E3-25). */
+  scriptKind: ScriptKind | null;
+  /** True when the chapter's layout is Script: the bar shows the script's buttons. */
+  isScript: boolean;
   /** A poem's alignment and its change (LAYOUTS-4), or null when the chapter isn't a poem. */
   poemAlignment: PoemAlignmentState | null;
+  /** True when the play has Sound and Music (S1-E3-26). */
+  hasSound?: boolean;
+  /** A song's words and the part the caret is in (S1-E3-27); null or nothing for another poem. */
+  song?: SongBar | null;
+}
+
+/** What a song's buttons need. */
+export interface SongBar {
+  words: LayoutWords;
+  /** The part of the stanza with the caret, or null. */
+  kind: SongPartKind | null;
 }
 
 /** What the toolbar's own buttons open. */
@@ -254,14 +283,42 @@ function poemActions(openers: ToolbarOpeners, alignment: PoemAlignmentState): To
  * @returns a play's, a poem's or prose's buttons
  */
 function actionsFor(props: EditorToolbarProps): ToolbarAction[] {
-  if (props.isPlay) return playActions(props, props.playKind);
+  if (props.isPlay) return playActions(props, props.playKind, props.hasSound === true);
+  if (props.isScript) return scriptActions(props, props.scriptKind);
+  if (props.song != null) return songActions(props, props.song);
   if (props.poemAlignment !== null) return poemActions(props, props.poemAlignment);
   return toolbarActions(props);
+}
+
+/**
+ * A song's buttons (S1-E3-27, board D34): Bold, Italic, the three names, Link and fn. The phone's
+ * bar leaves out Bold and Link, as a poem's does.
+ *
+ * @param openers - opens the link dialog and the footnote's note
+ * @param song - the words to write and the part the caret is in
+ * @returns the list
+ */
+function songActions(openers: ToolbarOpeners, song: SongBar): ToolbarAction[] {
+  const partButton = (key: SongPartKind): ToolbarAction => ({
+    key,
+    songKey: key,
+    icon: null,
+    run: (editor) => void toggleSongPart(editor, key, song.words),
+    isOn: () => song.kind === key,
+  });
+  return [
+    { ...boldAction, className: 'max-lg:hidden' },
+    italicAction,
+    ...songPartKinds.map(partButton),
+    { ...linkAction(openers.onLink), className: 'max-lg:hidden' },
+    footnoteAction(openers),
+  ];
 }
 
 /** The bar's name for screen readers: which layout's formatting it is. */
 function toolbarLabelKey(props: EditorToolbarProps): string {
   if (props.isPlay) return 'play.toolbarLabel';
+  if (props.isScript) return 'script.toolbarLabel';
   if (props.poemAlignment !== null) return 'poem.toolbarLabel';
   return 'toolbar.label';
 }
@@ -273,13 +330,18 @@ function isKind(kind: PlayBlockKind | null, wanted: PlayBlockKind[]): boolean {
 
 /**
  * A play's buttons (board D14): Bold and Italic, the four block buttons, then fn. The phone's bar
- * leaves out Bold and fn.
+ * leaves out Bold and fn. An audio drama has Sound and Music after Direction (board D35).
  *
  * @param openers - opens the footnote's note
  * @param playKind - the block the caret is in
+ * @param hasSound - true in an audio drama
  * @returns the list
  */
-function playActions(openers: ToolbarOpeners, playKind: PlayBlockKind | null): ToolbarAction[] {
+function playActions(
+  openers: ToolbarOpeners,
+  playKind: PlayBlockKind | null,
+  hasSound: boolean,
+): ToolbarAction[] {
   const blockButton = (
     key: PlayButtonKey,
     run: (editor: Editor) => void,
@@ -296,8 +358,52 @@ function playActions(openers: ToolbarOpeners, playKind: PlayBlockKind | null): T
     blockButton('name', (editor) => setPlayBlockKind(editor, 'name'), ['name']),
     blockButton('line', (editor) => setPlayBlockKind(editor, 'line'), ['line']),
     blockButton('direction', (editor) => setPlayBlockKind(editor, 'direction'), ['direction']),
+    ...(hasSound ? soundKinds : []).map((kind) =>
+      blockButton(kind, (editor) => setPlayBlockKind(editor, kind), [kind]),
+    ),
     { ...footnoteAction(openers), className: 'max-lg:hidden' },
   ];
+}
+
+/**
+ * A script's buttons (S1-E3-25): Bold and Italic, the five kinds of line, then fn. The phone's bar
+ * leaves out Bold and fn. A bracket line shows as Dialogue pressed.
+ *
+ * @param openers - opens the footnote's note
+ * @param scriptKind - the line the caret is in
+ * @returns the list
+ */
+function scriptActions(openers: ToolbarOpeners, scriptKind: ScriptKind | null): ToolbarAction[] {
+  const pressed = scriptKind === 'bracket' ? 'dialogue' : scriptKind;
+  const lineButton = (key: ScriptButtonKey): ToolbarAction => ({
+    key,
+    scriptKey: key,
+    icon: null,
+    run: (editor) => setScriptKind(editor, key),
+    isOn: () => pressed === key,
+  });
+  return [
+    { ...boldAction, className: 'max-lg:hidden' },
+    italicAction,
+    lineButton('scene'),
+    lineButton('action'),
+    lineButton('character'),
+    lineButton('dialogue'),
+    lineButton('transition'),
+    { ...footnoteAction(openers), className: 'max-lg:hidden' },
+  ];
+}
+
+/** A script line button's word. */
+function ScriptButtonWords({ actionKey }: { actionKey: ScriptButtonKey }) {
+  const { t } = useEditorTranslation();
+  return <span>{t(`script.blocks.${actionKey}`)}</span>;
+}
+
+/** A song's button's word. */
+function SongButtonWords({ actionKey }: { actionKey: SongPartKind }) {
+  const { t } = useEditorTranslation();
+  return <span>{t(`poem.parts.${actionKey}`)}</span>;
 }
 
 /** A play's block button's words: the board's full name from 1024 px, the short one below. */
@@ -338,11 +444,11 @@ function ToolButton(props: {
  * @returns the bar with its buttons
  */
 export function EditorToolbar(props: EditorToolbarProps) {
-  const { editor, chapterId, onOpenPlan, isPlay, poemAlignment } = props;
+  const { editor, chapterId, onOpenPlan, isPlay, isScript, poemAlignment } = props;
   const { t } = useEditorTranslation();
   const actions = actionsFor(props);
   // A play's and a poem's phone bars are one line (boards D14 and D15).
-  const isOneLineOnPhones = isPlay || poemAlignment !== null;
+  const isOneLineOnPhones = isPlay || isScript || poemAlignment !== null;
   // One tab stop: Tab lands on the remembered button, the arrow keys move along the bar.
   const [focusedIndex, setFocusedIndex] = useState(0);
 
@@ -381,11 +487,15 @@ export function EditorToolbar(props: EditorToolbarProps) {
       ))}
       {/* Insert is for prose: a play has no pictures or cards between its speeches, and the
           poem's bar (board D15) has none either. */}
-      {!isPlay && poemAlignment === null && (
+      {!isPlay && !isScript && poemAlignment === null && (
         <ChapterInsertControls editor={editor} chapterId={chapterId} />
       )}
       {/* History at the end of the bar, after a thin line (boards D05 and D20). */}
-      <HistoryButton isPressed={false} onClick={props.onOpenHistory} />
+      <HistoryButton
+        isPressed={false}
+        isIconOnly={props.hasSound === true || isScript}
+        onClick={props.onOpenHistory}
+      />
       {/* The timer, right after History (S1-E3-30, board D29). */}
       {props.timerButton}
       {/* The plan: beside the paper from 1024 px, a sheet below (board D05, tablets and phones). */}
@@ -414,6 +524,22 @@ function buttonTitle(
   return t('toolbar.withShortcut', { name, keys: t(`toolbar.keys.${action.key}`) });
 }
 
+/** The buttons named by their label in toolbar.*, not by a word on them. */
+type IconKey = FormattingKey | PoemButtonKey;
+
+/** True for a button that shows a word: a play's, a script's or a song's. */
+function isWordButton({ playKey, scriptKey, songKey }: ToolbarAction): boolean {
+  return playKey !== undefined || scriptKey !== undefined || songKey !== undefined;
+}
+
+/** What a button shows: its icon, or the word of a play's or a script's block. */
+function ButtonFace({ action }: { action: ToolbarAction }) {
+  if (action.playKey !== undefined) return <PlayButtonWords actionKey={action.playKey} />;
+  if (action.songKey !== undefined) return <SongButtonWords actionKey={action.songKey} />;
+  if (action.scriptKey !== undefined) return <ScriptButtonWords actionKey={action.scriptKey} />;
+  return action.icon;
+}
+
 /**
  * One formatting or block button: an icon in a 44 px square with the 12 px corner, or a play
  * block's words in a 36 px button, pressed when it applies to the caret.
@@ -430,11 +556,11 @@ function ToolbarActionButton(props: {
   const { t } = useEditorTranslation();
   const { action, editor } = props;
   const isOn = action.isOn?.(editor);
-  const isWord = action.playKey !== undefined;
-  const name = isWord ? undefined : t(`toolbar.${action.key}`);
-  const shape = isWord
-    ? 'h-9 shrink-0 px-3 font-body type-meta font-semibold whitespace-nowrap'
-    : 'size-10 shrink-0 lg:size-11';
+  const name = isWordButton(action) ? undefined : t(`toolbar.${action.key as IconKey}`);
+  const shape =
+    name === undefined
+      ? 'h-9 shrink-0 px-3 font-body type-meta font-semibold whitespace-nowrap'
+      : 'size-10 shrink-0 lg:size-11';
   return (
     <button
       id={`chapter-toolbar-${action.key}`}
@@ -456,7 +582,7 @@ function ToolbarActionButton(props: {
         isOn === true ? 'bg-chip-on text-chip-on-text' : 'text-ink-heading hover:bg-tint'
       } ${action.className ?? ''}`}
     >
-      {action.playKey === undefined ? action.icon : <PlayButtonWords actionKey={action.playKey} />}
+      <ButtonFace action={action} />
     </button>
   );
 }

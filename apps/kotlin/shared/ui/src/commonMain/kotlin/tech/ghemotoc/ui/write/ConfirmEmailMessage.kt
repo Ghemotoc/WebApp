@@ -47,7 +47,6 @@ import tech.ghemotoc.ui.resources.auth__signUp__sent__resend
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
 import tech.ghemotoc.ui.signin.secondsUntil
 import tech.ghemotoc.ui.signin.waitingText
-import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** What the page shows about sending again. @property result null until the button was pressed. */
 data class SendingAgain(val isBusy: Boolean = false, val result: LinkAgainResult? = null)
@@ -77,7 +76,6 @@ internal fun ConfirmEmailMessage(link: WaitingLink) {
     StartMessage(
         stringResource(Res.string.auth__finishAccount__email__heading),
         stringResource(Res.string.appWrite__off__confirmBody, link.hiddenAddress),
-        tile = GhemotocIcons.Write,
     ) {
         ButtonGroup {
             val secondsLeft = secondsUntil(link.canSendAgainAt)
@@ -95,7 +93,6 @@ internal fun ConfirmEmailMessage(link: WaitingLink) {
                 waitingLink.forget()
                 navigator.open(AppRoute.Join)
             },
-            isCentered = true,
         )
     }
 }

@@ -20,5 +20,13 @@
       "bible": "Scopri il mondo",
       "timeline": "Apri la linea del tempo"
     }
+  },
+  "source": "Fonte",
+  "license": "Licenza",
+  "translationLicense": "Licenza della traduzione",
+  "authorPage": "Vedi la pagina d’autore",
+  "editions": {
+    "heading": "Edizioni",
+    "readingNow": "Quella che stai leggendo"
   }
 }

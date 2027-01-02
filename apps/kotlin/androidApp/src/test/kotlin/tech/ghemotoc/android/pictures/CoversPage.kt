@@ -25,8 +25,8 @@ import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The pages of [Shot] that show shared parts and not the app. */
-enum class TestPage { Parts, Covers }
+/** The pages of [Shot] that show shared parts and not the app; FloatingTabs is one tab without Android's frame. */
+enum class TestPage { Parts, Covers, FloatingTabs }
 
 /** Too narrow for the writer's name, and wide enough for it. */
 private val WIDTHS = listOf(96.dp, 120.dp)

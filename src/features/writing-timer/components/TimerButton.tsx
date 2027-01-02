@@ -28,6 +28,11 @@ import { TimerPopover } from './TimerPopover';
 export interface TimerButtonProps {
   /** True over a recipe or a how-to, where the word shows at every width. */
   isAlone?: boolean;
+  /**
+   * True on the full bar of an audio drama or a film script (boards D35, D36): only the icon shows
+   * and the word is its tip.
+   */
+  isIconOnly?: boolean;
   /** Puts the cursor back in the chapter's text. */
   focusText: () => void;
 }
@@ -70,7 +75,7 @@ function PanelUnderButton({ isOpen, onClose, onStart }: OpenPanelProps) {
  *
  * @returns both
  */
-export function TimerButton({ isAlone = false, focusText }: TimerButtonProps) {
+export function TimerButton({ isAlone = false, isIconOnly = false, focusText }: TimerButtonProps) {
   const { t } = useTimerTranslation();
   const timer = useTimer();
   const isWide = useIsWideEditor();
@@ -99,6 +104,7 @@ export function TimerButton({ isAlone = false, focusText }: TimerButtonProps) {
         type="button"
         aria-haspopup={timer.isCounting ? undefined : 'dialog'}
         aria-expanded={timer.isCounting ? undefined : isOpen}
+        title={isIconOnly ? t('button') : undefined}
         onClick={press}
         className={cn(
           'inline-flex h-10 shrink-0 items-center gap-2 rounded-field px-3 type-label font-semibold lg:h-11',
@@ -106,7 +112,9 @@ export function TimerButton({ isAlone = false, focusText }: TimerButtonProps) {
         )}
       >
         <ActionIcon name="timer" size={20} />
-        <span className={isAlone ? undefined : 'max-lg:sr-only'}>{t('button')}</span>
+        <span className={cn(!isAlone && 'max-lg:sr-only', isIconOnly && 'sr-only')}>
+          {t('button')}
+        </span>
       </button>
       <Panel isOpen={isOpen} onClose={close} onStart={start} />
     </div>

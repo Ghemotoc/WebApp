@@ -24,6 +24,7 @@ import tech.ghemotoc.data.ProfileStory
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.LineUnderBar
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
@@ -37,7 +38,6 @@ import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SettingRow
-import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.WindowText
@@ -50,13 +50,13 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.ownstory.rememberNewStory
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appClasses__noOwnStoriesNote
-import tech.ghemotoc.ui.resources.appClasses__noStories
 import tech.ghemotoc.ui.resources.appClasses__noStoriesNote
 import tech.ghemotoc.ui.resources.appClasses__publicNote
 import tech.ghemotoc.ui.resources.appClasses__publicQuestion
 import tech.ghemotoc.ui.resources.appClasses__shareStoryNote
 import tech.ghemotoc.ui.resources.appClasses__shared
 import tech.ghemotoc.ui.resources.appClasses__sharedNote
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__classStories
 import tech.ghemotoc.ui.resources.spaces__classPage__chapters
 import tech.ghemotoc.ui.resources.spaces__classPage__share
 import tech.ghemotoc.ui.resources.spaces__classPage__shareCancel
@@ -73,7 +73,6 @@ import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 
@@ -101,7 +100,7 @@ fun ClassStoriesScreen(slug: String, modifier: Modifier = Modifier) {
     LaunchedEffect(sharing.done) { if (sharing.done > 0) window = null }
     val title = stringResource(Res.string.appClasses__shared)
     ListPage(modifier, bar = { ScreenTopBar(title) }) {
-        ListPageState(state, title, loader.page::tryAgain, { RowsSkeleton() }, { JoinOrLogIn() }) { page ->
+        ListPageState(state, title, loader.page::tryAgain, { RowsSkeleton() }, { StartPage { JoinOrLogIn() } }) { page ->
             val share = {
                 loader.loadChoices()
                 window = StoriesWindow.Share
@@ -142,23 +141,20 @@ private fun StoriesList(page: ClassStoriesPage, onShare: () -> Unit, onMakePubli
 @Composable
 private fun NothingShared(page: ClassStoriesPage, onShare: () -> Unit) {
     val newStory = rememberNewStory()
-    StartPage {
-        StartMessage(
-            stringResource(Res.string.appClasses__noStories),
-            when {
-                // A teacher or a member of a closed class can't share, so the line would ask for the impossible.
-                !page.canShare -> null
-                page.hasOwnStory -> stringResource(Res.string.appClasses__noStoriesNote)
-                else -> stringResource(Res.string.appClasses__noOwnStoriesNote)
-            },
-            tile = GhemotocIcons.People,
-            buttons = if (!page.canShare) null else ({
-                ButtonGroup {
-                    if (page.hasOwnStory) ShareButton(onShare) else MainButton(stringResource(Res.string.yourWriting__newStory), newStory.open)
-                }
-            }),
-        )
-    }
+    EmptyPage(
+        stringResource(Res.string.appEmptyPages__headline__classStories),
+        when {
+            // A teacher or a member of a closed class can't share, so the line would ask for the impossible.
+            !page.canShare -> null
+            page.hasOwnStory -> stringResource(Res.string.appClasses__noStoriesNote)
+            else -> stringResource(Res.string.appClasses__noOwnStoriesNote)
+        },
+        buttons = if (!page.canShare) null else ({
+            ButtonGroup {
+                if (page.hasOwnStory) ShareButton(onShare) else MainButton(stringResource(Res.string.yourWriting__newStory), newStory.open)
+            }
+        }),
+    )
 }
 
 @Composable

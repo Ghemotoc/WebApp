@@ -53,7 +53,7 @@ internal fun TabsRow(names: List<String>, picked: Int, onPick: (Int) -> Unit, mo
         val width = fitting ?: usual
         val track = Modifier
             .width(width)
-            .background(GhemotocTokens.colors.surfaceBox, RoundedCornerShape(GhemotocRadii.field))
+            .background(if (isOnLilac()) GhemotocTokens.colors.surfaceBoxInner else GhemotocTokens.colors.surfaceBox, RoundedCornerShape(GhemotocRadii.field))
             .padding(GhemotocSpace.hairline)
             .selectableGroup()
         val tab: @Composable (Int, Modifier) -> Unit = { index, size ->
@@ -84,7 +84,9 @@ private fun doNamesFit(names: List<String>, room: Dp): Boolean {
 @Composable
 private fun TabChoice(name: String, isPicked: Boolean, onPick: () -> Unit, modifier: Modifier) {
     val colors = GhemotocTokens.colors
-    val fill = if (isPicked) Modifier.background(colors.surfaceBoxInner) else Modifier
+    // On an empty page's lilac the two fills change places, so the track still shows (S1-E16-80).
+    val pickedFill = if (isOnLilac()) colors.surfaceBox else colors.surfaceBoxInner
+    val fill = if (isPicked) Modifier.background(pickedFill) else Modifier
     Box(
         modifier
             // Before the clip: Compose then widens the area a finger can press to 48.

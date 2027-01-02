@@ -20,5 +20,13 @@
       "bible": "See the world",
       "timeline": "Open the timeline"
     }
+  },
+  "source": "Source",
+  "license": "License",
+  "translationLicense": "License of the translation",
+  "authorPage": "Open the writer’s page",
+  "editions": {
+    "heading": "Editions",
+    "readingNow": "Reading now"
   }
 }

@@ -26,6 +26,30 @@ describe('quick username rules', () => {
     expect(quickHandleProblem('lia.writes')).toBeNull();
   });
 
+  it('two characters are enough in Chinese, Japanese and Korean, and nowhere else', () => {
+    for (const name of ['作者', 'さき', 'ミー', '민준', '𠮷田']) {
+      expect(quickHandleProblem(name), name).toBeNull();
+    }
+    for (const name of ['王', 'a王', '王1', 'Ян', 'नव', 'ㄱㄴ']) {
+      expect(quickHandleProblem(name), name).toBe('too_short');
+    }
+  });
+
+  it('takes the joining sign inside a word that needs it, and nowhere else', () => {
+    for (const name of ['می\u200Cنویسم', 'क्\u200Cषमा', 'क्\u200Dषमा', 'র\u200D্যাব']) {
+      expect(quickHandleProblem(name), name).toBeNull();
+    }
+    for (const name of [
+      'lia\u200Cwrites',
+      '\u200Cکتاب',
+      'کت\u200C\u200Cاب',
+      'کت\u200Dاب',
+      'क\u200Cमल',
+    ]) {
+      expect(quickHandleProblem(name), name).toBe('invisible_characters');
+    }
+  });
+
   it('refuses invisible characters used to fake names, but keeps joined emoji', () => {
     expect(hasInvisibleCharacters('lia\u200Bwrites')).toBe(true);
     expect(hasInvisibleCharacters('lia\u202Ewrites')).toBe(true);

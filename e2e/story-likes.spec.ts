@@ -78,7 +78,9 @@ test.describe('the story page as drawn on board B01 (bundle 2)', () => {
     // Quiet lines of facts in the meta size (S1-E20-02, board R4-SmallNumbers).
     await expect(state).toHaveCSS('font-size', '13px');
     await expect(page.getByRole('button', { name: 'Like', exact: true })).toHaveCount(0);
-    const labels = page.getByRole('heading', { name: 'Labels from the writer' }).locator('..');
+    // The one box of facts at the right (S1-E20-13) doesn't say the status a second time.
+    const labels = page.getByRole('region', { name: 'About this story' });
+    await expect(labels.getByText('Rating', { exact: true })).toBeVisible();
     await expect(labels.getByText('Status', { exact: true })).toHaveCount(0);
     await page.context().close();
   });

@@ -62,6 +62,9 @@ sealed interface EditorWindow {
     /** The plan of the chapter (S1-E16-41). */
     data object Plan : EditorWindow
 
+    /** The writing timer: a countdown or a stopwatch (S1-E16-82). */
+    data object Timer : EditorWindow
+
     /** The characters of the play. */
     data object Cast : EditorWindow
 

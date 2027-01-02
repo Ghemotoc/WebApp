@@ -18,6 +18,9 @@ export interface RunStyle {
   characterStyle?: string;
   /** Drawn in capitals while the words stay as typed (a play's acts, LAYOUTS-5). */
   allCaps?: boolean;
+  /** Set only for a film script, printed in Courier 12 (S1-E3-25): the font and half-points. */
+  font?: string;
+  size?: number;
 }
 
 /** Plain text: neither bold nor italic. */
@@ -38,6 +41,8 @@ export function textRun(text: string, style: RunStyle): TextRun {
     italics: style.italics,
     style: style.characterStyle,
     allCaps: style.allCaps,
+    font: style.font,
+    size: style.size,
   });
 }
 

@@ -14,6 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
@@ -21,7 +22,6 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.PullToRefresh
-import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RefreshOnReturn
@@ -52,7 +52,7 @@ fun ProfileRoot(modifier: Modifier = Modifier) {
             modifier,
             bar = { PageTitle(stringResource(Res.string.common__nav__logIn), action = { SettingsButton() }) },
         ) {
-            StartPage { Welcome() }
+            Welcome()
         }
         SignInState.SignedIn -> MemberPage(title, modifier)
     }
@@ -72,7 +72,7 @@ private fun MemberPage(title: String, modifier: Modifier) {
         bar = { PageTitle(title, action = { SettingsButton() }) },
         pull = PullToRefresh(isRefreshing, loader::refresh),
     ) {
-        ListPageState(state, title, loader::tryAgain, { MyProfileSkeleton() }, { JoinOrLogIn() }) { profile ->
+        ListPageState(state, title, loader::tryAgain, { MyProfileSkeleton() }, { StartPage { JoinOrLogIn() } }) { profile ->
             PageList { item(key = "profile") { PageSection(top = GhemotocSpace.section) { MyProfilePage(profile) } } }
         }
     }
@@ -94,5 +94,5 @@ private fun Welcome() {
         Res.string.appSignIn__welcome__writeMore,
         Res.string.appSignIn__welcome__talk,
     )
-    StartMessage(lines.map { stringResource(it) }.joinToString("\n"), tile = GhemotocIcons.Profile) { JoinOrLogIn() }
+    EmptyPage(lines.map { stringResource(it) }.joinToString("\n")) { JoinOrLogIn() }
 }

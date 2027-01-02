@@ -20,5 +20,13 @@
       "bible": "Vezi lumea poveștii",
       "timeline": "Deschide cronologia"
     }
+  },
+  "source": "Sursa",
+  "license": "Licență",
+  "translationLicense": "Licența traducerii",
+  "authorPage": "Vezi pagina autorului",
+  "editions": {
+    "heading": "Ediții",
+    "readingNow": "O citești acum"
   }
 }

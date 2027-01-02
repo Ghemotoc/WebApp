@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.help
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -46,6 +47,7 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.byItsLetters
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
 import tech.ghemotoc.ui.library.LibraryPageLoader
@@ -60,6 +62,7 @@ import tech.ghemotoc.ui.resources.support__ticket__team
 import tech.ghemotoc.ui.resources.support__ticket__you
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -112,7 +115,7 @@ internal fun SupportRequestScreen(number: Int, modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "support-request-$number") { SupportRequestModel(backend, number) }
     val state by model.loader.state.collectAsStateWithLifecycle()
-    val answer by model.answer.collectAsStateWithLifecycle()
+    val answer by model.answer.collectTyped()
     RefreshOnReturn(model.loader)
     val title = stringResource(Res.string.support__list__requestNumber, number.toString())
     val takesAnswers = (state as? ScreenState.Ready)?.value?.takesAnswers == true
@@ -152,7 +155,7 @@ private fun MessageBlock(message: SupportMessage) {
         val who = if (message.isFromTeam) Res.string.support__ticket__team else Res.string.support__ticket__you
         Text(stringResource(who), style = GhemotocText.label, color = GhemotocTokens.colors.heading)
         Instant.parseOrNull(message.at)?.let { HintLine(momentText(it)) }
-        Text(message.body, style = GhemotocText.body, color = GhemotocTokens.colors.body)
+        Text(message.body, Modifier.fillMaxWidth(), style = GhemotocText.body.byItsLetters(), color = GhemotocTokens.colors.body)
     }
 }
 

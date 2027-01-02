@@ -8,7 +8,7 @@ package tech.ghemotoc.ui.classes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -27,25 +28,15 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.CenteredHint
-import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LastRow
-import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.FormPage
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.PageList
-import tech.ghemotoc.ui.components.PageSection
+import tech.ghemotoc.ui.components.MessagePage
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SectionTitle
-import tech.ghemotoc.ui.components.SettingRow
-import tech.ghemotoc.ui.components.StartMessage
-import tech.ghemotoc.ui.components.StartPage
+import tech.ghemotoc.ui.components.SmallLine
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WebsiteWindow
-import tech.ghemotoc.ui.components.WindowText
-import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -71,6 +62,8 @@ import tech.ghemotoc.ui.resources.spaces__joinClass__seenTitle
 import tech.ghemotoc.ui.resources.spaces__joinClass__teacherBoxLink
 import tech.ghemotoc.ui.resources.spaces__joinClass__teacherBoxTitle
 import tech.ghemotoc.ui.resources.spaces__joinClass__title
+import tech.ghemotoc.ui.signin.OtherWay
+import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.spaces.SpaceScreen
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -91,13 +84,11 @@ fun JoinClassScreen(code: String?, modifier: Modifier = Modifier) {
         SpaceScreen(joined.slug, modifier)
         return
     }
-    ListPage(modifier, bar = { ScreenTopBar(stringResource(Res.string.spaces__joinClass__title)) }) {
-        val invite = state.invite
-        when {
-            joined != null -> StartPage { StartMessage(stringResource(Res.string.spaces__joinClass__joinedWaiting)) }
-            invite != null -> InvitePage(invite, state, signIn, model.joining)
-            else -> CodePage(typed, state, model.joining, { typed = it }) { isTeacherOpen = true }
-        }
+    val invite = state.invite
+    when {
+        joined != null -> MessagePage(stringResource(Res.string.spaces__joinClass__joinedWaiting), modifier)
+        invite != null -> InvitePage(invite, state, signIn, model.joining, modifier)
+        else -> CodePage(typed, state, model.joining, { typed = it }, { isTeacherOpen = true }, modifier)
     }
     if (isTeacherOpen) TeacherWindow { isTeacherOpen = false }
 }
@@ -110,37 +101,32 @@ private fun CodePage(
     joining: JoinClassLoader,
     onType: (String) -> Unit,
     onTeacher: () -> Unit,
-) = PageList {
-    item(key = "code") {
-        PageSection {
-            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-                CenteredHint(stringResource(Res.string.appClasses__typeCode))
-                TextField(
-                    stringResource(Res.string.spaces__joinClass__code),
-                    typed,
-                    {
-                        joining.typing()
-                        onType(it)
-                    },
-                    typing = codeTyping { joining.find(typed) },
-                    problem = state.codeProblem?.let { stringResource(wordsFor(it)) },
-                    placeholder = stringResource(Res.string.appClasses__codeExample),
-                )
-                ButtonGroup {
-                    MainButton(stringResource(Res.string.spaces__joinClass__check), { joining.find(typed) }, isResting = state.isBusy)
-                }
-                CenteredHint(stringResource(Res.string.spaces__joinClass__notePrivate))
-            }
-        }
+    modifier: Modifier,
+) = FormPage(
+    stringResource(Res.string.spaces__joinClass__title),
+    modifier,
+    line = stringResource(Res.string.appClasses__typeCode),
+) {
+    TextField(
+        stringResource(Res.string.spaces__joinClass__code),
+        typed,
+        {
+            joining.typing()
+            onType(it)
+        },
+        typing = codeTyping { joining.find(typed) },
+        problem = state.codeProblem?.let { stringResource(wordsFor(it)) },
+        placeholder = stringResource(Res.string.appClasses__codeExample),
+    )
+    ButtonGroup {
+        MainButton(stringResource(Res.string.spaces__joinClass__check), { joining.find(typed) }, isResting = state.isBusy)
     }
-    item(key = "teacher") {
-        PageSection(top = GhemotocSpace.section) {
-            Column {
-                SectionTitle(stringResource(Res.string.spaces__joinClass__teacherBoxTitle))
-                LastRow { SettingRow(stringResource(Res.string.spaces__joinClass__teacherBoxLink), onTeacher) }
-            }
-        }
-    }
+    SmallLine(stringResource(Res.string.spaces__joinClass__notePrivate))
+    OtherWay(
+        stringResource(Res.string.spaces__joinClass__teacherBoxTitle),
+        stringResource(Res.string.spaces__joinClass__teacherBoxLink),
+        onTeacher,
+    )
 }
 
 /** Capitals, as codes are printed, and a "go" key that looks the code up. */
@@ -161,25 +147,15 @@ private fun wordsFor(problem: CodeProblem): StringResource = when (problem) {
     CodeProblem.NotLoaded -> Res.string.spaces__joinClass__loadFailed
 }
 
-/** The class's name, what it sees of a pupil, and Join the class. */
+/** The class's name, Join the class, and under it what the class sees of a pupil. */
 @Composable
-private fun InvitePage(invite: InvitedClass, state: JoiningClass, signIn: SignInState, joining: JoinClassLoader) = StartPage {
+private fun InvitePage(invite: InvitedClass, state: JoiningClass, signIn: SignInState, joining: JoinClassLoader, modifier: Modifier) {
     val navigator = LocalAppNavigator.current
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
-        StartMessage(
-            stringResource(Res.string.appClasses__invited, invite.name),
-            stringResource(Res.string.spaces__joinClass__invitedBody),
-            isWholePage = true,
-        )
-        ContentCard {
-            Text(
-                stringResource(Res.string.spaces__joinClass__seenTitle),
-                Modifier.fillMaxWidth().semantics { heading() },
-                style = GhemotocText.titleCard.centered(),
-                color = GhemotocTokens.colors.heading,
-            )
-            WindowText(stringResource(Res.string.spaces__joinClass__seenBody))
-        }
+    MessagePage(
+        stringResource(Res.string.appClasses__invited, invite.name),
+        modifier,
+        line = stringResource(Res.string.spaces__joinClass__invitedBody),
+    ) {
         state.joinProblem?.let { ProblemLine(stringResource(it.words)) }
         ButtonGroup {
             if (signIn == SignInState.SignedOut) {
@@ -189,7 +165,20 @@ private fun InvitePage(invite: InvitedClass, state: JoiningClass, signIn: SignIn
             }
             QuietButton(stringResource(Res.string.spaces__joinClass__notNow), joining::notNow)
         }
+        WhatTheClassSees()
     }
+}
+
+/** What others in the class can see, before somebody joins it. */
+@Composable
+private fun WhatTheClassSees() = Column(Modifier.padding(top = GhemotocSpace.small), Arrangement.spacedBy(GhemotocSpace.tiny)) {
+    Text(
+        stringResource(Res.string.spaces__joinClass__seenTitle),
+        Modifier.semantics { heading() },
+        style = GhemotocText.body.copy(fontWeight = FontWeight.SemiBold),
+        color = GhemotocTokens.colors.heading,
+    )
+    PageText(stringResource(Res.string.spaces__joinClass__seenBody))
 }
 
 /** Where a class space is made on the website. */

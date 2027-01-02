@@ -4,8 +4,7 @@
   "openStories": "Ouvrir la liste des histoires",
   "closeStories": "Fermer la liste des histoires",
   "start": {
-    "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.",
-    "body": "Les autres membres ne peuvent pas voir un brouillon avant la publication du chapitre."
+    "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre."
   },
   "kept": {
     "heading": "Sur cet appareil",
@@ -39,9 +38,9 @@
     "failedTitle": "Impossible de charger cette version",
     "failedBody": "Vérifie la connexion et réessaie."
   },
+  "timerClosing": "Fermer l’appli arrête le minuteur.",
   "notPublished": "Pas encore publié",
   "empty": {
-    "title": "Aucune histoire pour l’instant",
     "body": "Les autres membres ne peuvent pas la voir avant la publication du premier chapitre."
   },
   "dayAndMonth": "{{day}} {{month}}",
@@ -102,5 +101,6 @@
     "addAnother": "Ajouter un autre élément",
     "timerLine": "Minuteur {{time}}",
     "notANumber": "Écris un nombre, par exemple 2, 1,5 ou 1 1/2."
-  }
+  },
+  "characterNames": "Noms de personnages"
 }

@@ -29,6 +29,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,7 +68,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param head what stays in sight under the bar while the content scrolls, such as tabs, or null.
  * @param buttons its buttons, the main one first; they stay in sight while the content scrolls.
  * @param buttonNote a small line under the buttons, or null.
- * @param content between the bar and the buttons, inside the margins.
+ * @param content between the bar and the buttons, inside the margins; its words and buttons start at the left (S1-E16-81).
  */
 @Composable
 internal fun FullWindowPage(
@@ -99,7 +100,7 @@ internal fun FullWindowPage(
                     .padding(horizontal = GhemotocSpace.sheetEdge)
                     // The head keeps its own room under it, so that text never touches it while it scrolls.
                     .padding(top = if (head == null) GhemotocSpace.medium else GhemotocSpace.tiny, bottom = GhemotocSpace.large),
-            ) { content() }
+            ) { CompositionLocalProvider(LocalButtonPlace provides ButtonPlace.InColumn, content = content) }
             if (buttons != null) BottomBar { WindowButtons(buttons, buttonNote) }
         }
     }

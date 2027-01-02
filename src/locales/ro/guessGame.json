@@ -1,0 +1,50 @@
+{
+  "row": {
+    "label": "Ghicește titlul",
+    "before": "Cel mult trei paragrafe pot apărea în jocul de pe pagina principală.",
+    "pick": "Alege paragrafe",
+    "since_one": "<b>Un paragraf în joc</b> din {{day}}.",
+    "since_few": "<b>{{count}} paragrafe în joc</b> din {{day}}.",
+    "since_other": "<b>{{count}} de paragrafe în joc</b> din {{day}}.",
+    "shown_zero": "<b>Niciun paragraf în joc.</b>",
+    "shown_one": "<b>Un paragraf în joc.</b>",
+    "shown_few": "<b>{{count}} paragrafe în joc.</b>",
+    "shown_other": "<b>{{count}} de paragrafe în joc.</b>",
+    "left_one": "Unul a ieșit, pentru că s-a schimbat capitolul.",
+    "left_few": "{{count}} au ieșit, pentru că s-a schimbat capitolul.",
+    "left_other": "{{count}} au ieșit, pentru că s-a schimbat capitolul.",
+    "change": "Schimbă",
+    "again": "Alege din nou",
+    "stop": "Nu mai arăta",
+    "stopFailed": "Nu a mers. Apasă din nou Nu mai arăta.",
+    "tooShort": "Se deschide când povestea e mai lungă. Un paragraf poate fi cel mult o zecime din ea.",
+    "notNow": "Acum nu apare nimic în joc. Povestea trebuie să fie publică, cu clasificarea Pentru toți și deschisă în toate țările."
+  },
+  "page": {
+    "documentTitle": "Ghicește titlul · {{story}}",
+    "heading": "Ghicește titlul",
+    "settings": "Setările poveștii",
+    "lead": "Alege cel mult trei paragrafe pentru jocul de pe pagina principală. Cititorii noi ghicesc povestea, apoi încep să citească.",
+    "pickHeading": "Alege paragrafele",
+    "chapter": "Capitol",
+    "chapterOption": "{{number}}. {{title}}",
+    "chapterUntitled": "Capitolul {{number}}",
+    "picked": "{{count}} din {{limit}} alese. Nu apar aici paragrafele prea lungi, prea scurte sau care numesc titlul ori autorul.",
+    "full": "Trei sunt alese. Debifează unul ca să alegi altul.",
+    "previewHeading": "În joc",
+    "previous": "Paragraful anterior",
+    "next": "Paragraful următor",
+    "previewEmpty": "Aici apare un paragraf ales.",
+    "why": "Vizitatorii paginii principale pot vedea aceste paragrafe în Ghicește titlul. Sub fiecare paragraf aleg între trei titluri, fiecare cu autorul lui. Unul dintre ele este titlul tău, cu pseudonimul sau numele tău de utilizator. Titlul și numele tău pot fi și o variantă greșită sub alt paragraf. Nu schimbăm cuvintele tale și nu le folosim pentru nimic altceva. Poți opri asta oricând din setările poveștii.",
+    "save": "Arată în joc",
+    "saving": "Se salvează…",
+    "cancel": "Anulează",
+    "notFound": "Nu e nimic de ales pentru povestea asta.",
+    "problems": {
+      "not_available": "Povestea asta nu poate fi în joc acum.",
+      "pick_one_to_three": "Alege între unu și trei paragrafe.",
+      "paragraph_changed": "Capitolul s-a schimbat între timp. Alege din nou paragrafele.",
+      "failed": "Nu a mers. Încearcă din nou."
+    }
+  }
+}

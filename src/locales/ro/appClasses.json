@@ -12,7 +12,6 @@
   "closesToday": "Se închide azi, {{time}}",
   "shared": "Povești împărtășite",
   "sharedNote": "Doar {{name}} le citește, până când autorul le face publice.",
-  "noStories": "Nicio poveste împărtășită încă",
   "noStoriesNote": "Împărtășește una sau așteaptă tema.",
   "noOwnStoriesNote": "Scrie una ca s-o împărtășești sau așteaptă tema.",
   "publicQuestion": "O faci publică?",

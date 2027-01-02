@@ -7,7 +7,8 @@
 package tech.ghemotoc.ui.components
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -16,9 +17,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -28,6 +31,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param text what it says; it wraps at large text instead of being cut.
  * @param color the link color, unless it stands on a colored band or deletes something.
  * @param isResting true while a press is being answered.
+ * @param icon a line icon before the words; decoration.
  * @param isCentered true in the middle of a card or a window, so words on two lines are centered too.
  */
 @Composable
@@ -38,15 +42,19 @@ fun LinkButton(
     color: Color = GhemotocTokens.colors.link,
     isResting: Boolean = false,
     isCentered: Boolean = false,
+    icon: ImageVector? = null,
 ) {
-    Box(
+    val ink = if (isResting) GhemotocTokens.colors.meta else color
+    Row(
         modifier
             .clip(RoundedCornerShape(GhemotocRadii.field))
             .clickable(enabled = !isResting, role = Role.Button, onClick = onClick)
             .heightIn(min = GhemotocSize.touch),
-        contentAlignment = Alignment.CenterStart,
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (icon != null) AppIcon(icon, spokenName = null, tint = ink)
         val style = if (isCentered) GhemotocText.buttonSmall.centered() else GhemotocText.buttonSmall
-        Text(text, style = style, color = if (isResting) GhemotocTokens.colors.meta else color)
+        Text(text, style = style, color = ink)
     }
 }

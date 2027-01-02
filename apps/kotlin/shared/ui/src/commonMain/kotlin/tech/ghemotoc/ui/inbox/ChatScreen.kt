@@ -52,6 +52,7 @@ import tech.ghemotoc.ui.resources.messages__deleteChat__failed
 import tech.ghemotoc.ui.resources.messages__deleteChat__title
 import tech.ghemotoc.ui.resources.messages__request__noThanks
 import tech.ghemotoc.ui.state.RepeatWhileInView
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
 
@@ -75,7 +76,7 @@ internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: 
     val leave = onLeave ?: LocalAppNavigator.current::back
     val chat = viewModel(key = "chat-$handle") { ChatViewModel(backend, handle) }.chat
     val state by chat.loader.state.collectAsStateWithLifecycle()
-    val writing by chat.writing.collectAsStateWithLifecycle()
+    val writing by chat.writing.collectTyped()
     var window by rememberSaveable { mutableStateOf<ChatWindow?>(null) }
 
     RepeatWhileInView(chat, CHAT_REFRESH_MILLIS, chat.loader::refreshQuietly)
@@ -104,7 +105,7 @@ internal fun ChatScreen(handle: String, modifier: Modifier = Modifier, onLeave: 
         if (state == ScreenState.Problem(DataProblem.NotFound)) {
             StartPage { StartMessage(stringResource(Res.string.messages__chat__notFound)) }
         } else {
-            ListPageState(state, title, chat.loader::tryAgain, { RowsSkeleton() }, { InboxSignedOut() }) { ChatMessages(it) }
+            ListPageState(state, title, chat.loader::tryAgain, { RowsSkeleton() }, { StartPage { InboxSignedOut() } }) { ChatMessages(it) }
         }
     }
     if (shown != null) {

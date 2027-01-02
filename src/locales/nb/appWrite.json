@@ -4,8 +4,7 @@
   "openStories": "Åpne listen med fortellinger",
   "closeStories": "Lukk listen med fortellinger",
   "start": {
-    "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
-    "body": "Andre medlemmer kan ikke se et utkast før kapittelet publiseres."
+    "title": "Her begynner en fortelling, en diktsamling eller et skuespill."
   },
   "kept": {
     "heading": "På denne enheten",
@@ -39,9 +38,9 @@
     "failedTitle": "Versjonen kunne ikke lastes",
     "failedBody": "Kontroller forbindelsen, og prøv igjen."
   },
+  "timerClosing": "Tidtakeren stopper hvis du lukker appen.",
   "notPublished": "Ikke publisert",
   "empty": {
-    "title": "Ingen fortellinger ennå",
     "body": "Andre medlemmer kan ikke se den før det første kapittelet publiseres."
   },
   "dayAndMonth": "{{day}}. {{month}}",
@@ -99,5 +98,6 @@
     "addAnother": "Legg til en til",
     "timerLine": "Tidtaker {{time}}",
     "notANumber": "Skriv et tall, for eksempel 2, 1,5 eller 1 1/2."
-  }
+  },
+  "characterNames": "Navn på karakterer"
 }

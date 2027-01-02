@@ -62,6 +62,7 @@ class ScreenPicturesTest {
         walkWithTheContinueBar()
         walkThroughTheTabs()
         walkThroughTheEmptyPages()
+        walkThroughTheFreeRoom()
         walkThroughTheTabletMenu()
         walkWithTheKeyboard()
         openTheSampleOfAnExercise()
@@ -70,6 +71,9 @@ class ScreenPicturesTest {
         walkThroughSheets()
         walkThroughASeries()
         compareOnOtherScreens()
+        walkWithTheTimer()
+        walkThroughNamesAndPrompts()
+        timerOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
         walkThroughSearch()
@@ -79,6 +83,9 @@ class ScreenPicturesTest {
         walkThroughStoryStats()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()
+        reportEverything()
+        assertEquals(emptySet(), SpokenNames.missing, "Controls that a screen reader can't name")
+        assertEquals(emptySet(), SpokenNames.tooSmall, "Controls smaller than WCAG 2.2 allows")
         assertEquals(emptySet(), LinesOfFacts.found, "Facts that wrapped and kept their dots (S1-E16-49)")
     }
 
@@ -185,7 +192,9 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
-        ) + commentShots() + noteShots()
+            Shot("reader-hebrew", route = chapterOf("hebrew")),
+            Shot("comments-hebrew", route = AppRoute.ChapterComments("hebrew", "rdr1")),
+        ) + commentShots() + noteShots() + wordShots()
     }
 
     /** A comment that waits for the yes to new terms. */
@@ -332,7 +341,7 @@ class ScreenPicturesTest {
             write.copy(name = "tablet-write-largest", textSize = LARGEST_TEXT),
             write.copy(name = "tablet-write-de-largest", language = "de", textSize = LARGEST_TEXT),
             editor.copy(name = "tablet-editor-ro-closed", language = "ro", taps = listOf("Închide lista de povești")),
-            write.copy(name = "tablet-prompts", route = AppRoute.Prompts()),
+            write.copy(name = "tablet-prompts", route = AppRoute.EarlierPrompts()),
         )
     }
 
@@ -534,10 +543,10 @@ class ScreenPicturesTest {
         )
     }
 
-    /** The writing prompts: one for this week, a campaign without stories and an earlier one. */
+    /** The prompts of the weeks: this one, a campaign without stories and an earlier one. The library has its own walk. */
     private fun promptShots(): List<Shot> {
-        val prompts = Shot("prompts", route = AppRoute.Prompts())
-        return listOf(prompts, prompts.copy(name = "prompts-earlier", route = AppRoute.Prompts("prompt-earlier"))).flatMap(::inEveryLook) +
+        val weeks = Shot("prompts-weeks", route = AppRoute.EarlierPrompts())
+        return listOf(weeks, weeks.copy(name = "prompts-earlier", route = AppRoute.EarlierPrompts("prompt-earlier"))).flatMap(::inEveryLook) +
             listOf(Shot("prompts-writer-tab", TopLevelDestination.Write, isAtFoot = true))
     }
 

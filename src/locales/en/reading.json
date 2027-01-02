@@ -349,13 +349,15 @@
   },
   "poem": {
     "stanza": "Stanza {{number}}",
-    "layout": "a poem"
+    "layout": "a poem",
+    "songLyrics": "song lyrics"
   },
   "play": {
     "characters": "Characters",
     "charactersButton": "Characters",
     "close": "Close characters",
-    "layout": "a play"
+    "layout": "a play",
+    "audioDrama": "an audio drama"
   },
   "editions": {
     "translatedFromBy": "Translated from {{language}} by {{name}}"
@@ -446,5 +448,8 @@
     "hiddenCount_few": "{{count}} missing parts hidden.",
     "hiddenCount_other": "{{count}} missing parts hidden.",
     "navigationPlace": "{{number}} of {{count}} in the library"
+  },
+  "script": {
+    "layout": "a film script"
   }
 }

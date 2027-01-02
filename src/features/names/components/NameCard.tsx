@@ -13,6 +13,7 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { LoadFailedLine } from '@/components/ui/LoadFailedLine';
 import { PaperCard } from '@/components/ui/PaperCard';
+import { firstLetterOf } from '@/lib/first-letter';
 import { cn } from '@/lib/utils';
 
 import type { NameCardData, NameLanguage } from '../api/characterNames';
@@ -83,11 +84,7 @@ export function NameCard({ first, language }: NameCardProps) {
   // While the next name is on its way, the one on the card stays.
   const card = surprise.data?.[0] ?? first;
   return (
-    <PaperCard
-      label={t('card.label')}
-      mark={Array.from(card.name)[0] ?? ''}
-      className="self-center"
-    >
+    <PaperCard label={t('card.label')} mark={firstLetterOf(card.name)} className="self-center">
       <NameOnCard key={card.name} card={card} language={language} />
       {/* Read out after a press only: on arrival the page is read from its heading. */}
       <p aria-live="polite" className="sr-only">

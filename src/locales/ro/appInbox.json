@@ -17,8 +17,6 @@
     "following_other": "{{who}} au început să te urmărească",
     "chapterNumber": "capitolul {{number}}"
   },
-  "noNotifications": "Nicio notificare deocamdată",
-  "noMessages": "Niciun mesaj deocamdată",
   "noRequests": "Nicio cerere",
   "markAsRead": "Marchează ca citite",
   "notificationSettings": "Setări notificări",

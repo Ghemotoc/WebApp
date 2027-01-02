@@ -90,6 +90,7 @@ data class ChaptersRow(
     @SerialName("first_reader_draft") val firstReaderDraft: ChaptersRowFirstReaderDraft? = null,
     @SerialName("first_reader_share_problem") val firstReaderShareProblem: String? = null,
     @SerialName("first_reader_suggestions") val firstReaderSuggestions: JsonElement? = null,
+    @SerialName("guess_game_chapter_fits") val guessGameChapterFits: Boolean? = null,
     @SerialName("is_adult_chapter_refused") val isAdultChapterRefused: Boolean? = null,
     @SerialName("mark_chapter_last") val markChapterLast: Unit? = null,
 )
@@ -416,6 +417,18 @@ data class SettingsRow(
 
 /** A value inside a stories row. */
 @Serializable
+data class StoriesRowGuessGamePicksNow(
+    @SerialName("agreed_at") val agreedAt: String,
+    @SerialName("chapter_code") val chapterCode: String,
+    @SerialName("chapter_id") val chapterId: String,
+    @SerialName("chapter_position") val chapterPosition: Double,
+    @SerialName("chapter_title") val chapterTitle: String,
+    @SerialName("paragraph_key") val paragraphKey: String,
+    @SerialName("passage") val passage: String,
+    @SerialName("place") val place: Double,
+)
+/** A value inside a stories row. */
+@Serializable
 data class StoriesRowStoryAsShown(
     @SerialName("ai_disclosure") val aiDisclosure: AiDisclosure,
     @SerialName("ai_undisclosed_labelled_at") val aiUndisclosedLabelledAt: String? = null,
@@ -532,6 +545,8 @@ data class StoriesRow(
     @SerialName("comment_pause_json") val commentPauseJson: JsonElement? = null,
     @SerialName("edition_is_original") val editionIsOriginal: Boolean? = null,
     @SerialName("edition_is_readable") val editionIsReadable: Boolean? = null,
+    @SerialName("guess_game_picks_now") val guessGamePicksNow: StoriesRowGuessGamePicksNow? = null,
+    @SerialName("guess_game_story_fits") val guessGameStoryFits: Boolean? = null,
     @SerialName("historical_document_json") val historicalDocumentJson: JsonElement? = null,
     @SerialName("link_card_cover_is_plain") val linkCardCoverIsPlain: Boolean? = null,
     @SerialName("link_card_own_cover") val linkCardOwnCover: JsonElement? = null,

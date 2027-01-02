@@ -13,7 +13,7 @@ import type { Editor } from '@tiptap/react';
 import { useEffect, useState } from 'react';
 
 import type { EditorNode } from '../lib/chapterMarkdown';
-import { currentPlayBlock, speechName, type PlayBlockKind } from '../lib/playCommands';
+import { currentPlayBlock, isSoundPlay, speechName, type PlayBlockKind } from '../lib/playCommands';
 import { countPlayBlocks, type PlayCounts } from '../lib/playDocument';
 import { visibleSuggestions, type VisibleSuggestions } from '../lib/playMode';
 
@@ -25,6 +25,8 @@ export interface PlayCaret {
   blockPosition: number;
   /** The name of the speech the caret is in, or ''. */
   speakerName: string;
+  /** True when the play has Sound and Music: an audio drama (S1-E3-26). */
+  hasSound: boolean;
   suggestions: VisibleSuggestions;
   counts: PlayCounts;
 }
@@ -34,6 +36,7 @@ const notAPlay: PlayCaret = {
   kind: null,
   blockPosition: -1,
   speakerName: '',
+  hasSound: false,
   suggestions: { items: [], activeIndex: 0, blockPosition: -1 },
   counts: { lines: 0, directions: 0, linesByName: new Map() },
 };
@@ -45,6 +48,7 @@ function readCaret(editor: Editor): PlayCaret {
     kind: block?.kind ?? null,
     blockPosition: block?.blockPosition ?? -1,
     speakerName: block === null ? '' : speechName(block.node),
+    hasSound: isSoundPlay(editor),
     suggestions: visibleSuggestions(editor),
     counts: countPlayBlocks(editor.getJSON() as EditorNode),
   };

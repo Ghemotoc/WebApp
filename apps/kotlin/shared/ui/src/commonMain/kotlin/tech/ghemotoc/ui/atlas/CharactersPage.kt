@@ -18,6 +18,7 @@ import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageList
@@ -40,11 +41,12 @@ import tech.ghemotoc.ui.resources.atlas__characters__name
 import tech.ghemotoc.ui.resources.atlas__characters__nameRequired
 import tech.ghemotoc.ui.resources.atlas__characters__newCharacter
 import tech.ghemotoc.ui.resources.atlas__characters__roleLabel
+import tech.ghemotoc.ui.resources.names__use__findName
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 
 /** The role a new character starts with, as on the website. */
-private const val FIRST_ROLE = "supporting"
+internal const val FIRST_ROLE = "supporting"
 
 /** The page. */
 @Composable
@@ -121,6 +123,11 @@ private fun NewCharacterWindow(storySlug: String, model: AtlasPageModel<AtlasCas
         },
         onClose = close,
     ) {
+        // Somebody without a name in mind finds one and comes back with it (S1-E16-83).
+        LinkButton(stringResource(Res.string.names__use__findName), {
+            close()
+            navigator.open(AppRoute.CharacterNames())
+        })
         val roles = characterRoles.map { PickChoice(it, roleName(it)) }
         LastRow { PickRow(stringResource(Res.string.atlas__characters__roleLabel), roles, role) { role = it } }
     }

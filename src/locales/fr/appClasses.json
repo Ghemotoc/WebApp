@@ -12,7 +12,6 @@
   "closesToday": "Ferme aujourd’hui, {{time}}",
   "shared": "Histoires partagées",
   "sharedNote": "Seule la classe {{name}} peut les lire, jusqu’à ce que l’élève les rende publiques.",
-  "noStories": "Aucune histoire partagée pour l’instant",
   "noStoriesNote": "Partages-en une, ou attends un devoir.",
   "noOwnStoriesNote": "Écris-en une à partager, ou attends un devoir.",
   "publicQuestion": "La rendre publique ?",

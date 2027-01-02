@@ -28,8 +28,6 @@
         <item quantity="one">%1$s begynte å følge deg</item>
         <item quantity="other">%1$s begynte å følge deg</item>
     </plurals>
-    <string name="appInbox__noNotifications">Ingen varsler ennå</string>
-    <string name="appInbox__noMessages">Ingen meldinger ennå</string>
     <string name="appInbox__noRequests">Ingen forespørsler</string>
     <string name="appInbox__markAsRead">Merk som lest</string>
     <string name="appInbox__notificationSettings">Innstillinger for varsler</string>

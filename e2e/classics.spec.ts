@@ -95,7 +95,7 @@ test.describe('staff Classics (S1-E11-16)', () => {
     await expect(card.getByText('Published', { exact: true })).toBeVisible();
     const slug = runSql(`select slug from public.stories where title = '${workTitle}';`);
     const reader = await openAs(browser, 'adult_writer', `/s/${slug}`);
-    // Board B21: the author in the hero. The source stands once, under the blurb, and not in the
+    // Board B21: the author in the hero. The source stands once, in the box of facts, and not in the
     // numbers (S1-E5-44); the link below is found only when there is exactly one.
     await expect(reader.getByText(authorName, { exact: true }).first()).toBeVisible();
     const facts = reader.getByRole('list', { name: 'About this story' });

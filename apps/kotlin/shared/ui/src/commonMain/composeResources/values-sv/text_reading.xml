@@ -454,10 +454,12 @@
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Strof %1$s</string>
     <string name="reading__poem__layout">en dikt</string>
+    <string name="reading__poem__songLyrics">song lyrics</string>
     <string name="reading__play__characters">Karaktärer</string>
     <string name="reading__play__charactersButton">Karaktärer</string>
     <string name="reading__play__close">Stäng karaktärer</string>
     <string name="reading__play__layout">en pjäs</string>
+    <string name="reading__play__audioDrama">an audio drama</string>
     <!-- %1 = language, %2 = name -->
     <string name="reading__editions__translatedFromBy">Översatt från %1$s av %2$s</string>
     <string name="reading__unavailableHere__title">Boken är inte tillgänglig i det här landet</string>
@@ -573,4 +575,5 @@
         <item quantity="few">%1$s delar som saknas är dolda.</item>
         <item quantity="other">%1$s delar som saknas är dolda.</item>
     </plurals>
+    <string name="reading__script__layout">a film script</string>
 </resources>

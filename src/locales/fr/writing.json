@@ -477,6 +477,9 @@
     "16_plus": "Jeunes adultes",
     "18_plus": "Adultes"
   },
+  "adultInApps": {
+    "line": "Nos applis ne montrent pas au public les histoires classées Adultes."
+  },
   "aiDisclosure": {
     "no_ai": "Sans IA",
     "ai_brainstorming": "IA pour chercher des idées ou faire un plan",

@@ -19,9 +19,13 @@ internal val LocalBarRoom = compositionLocalOf { Dp.Hairline }
 
 /**
  * What a window over the page holds. It lies over the page's bar, so it leaves no room for it, and
- * on some phones it is outside the page's theme, so the limit on large text is set again.
+ * keeps the quiet color and places its own buttons. On some phones it is outside the page's theme, so the limit on large text is set again.
  */
 @Composable
 internal fun InWindow(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalBarRoom provides GhemotocSpace.none) { WithOwnBar { WithTextLimit(content = content) } }
+    CompositionLocalProvider(
+        LocalBarRoom provides GhemotocSpace.none,
+        LocalPageColor provides null,
+        LocalButtonPlace provides ButtonPlace.Anywhere,
+    ) { WithOwnBar { WithTextLimit(content = content) } }
 }

@@ -5,10 +5,13 @@
  * lists, so the form answers them at once without asking the server. The database is still the
  * judge: check_handle(), check_pen_name() and the set_my_* functions apply every rule again,
  * including the word lists, look-alikes and "taken" (supabase/migrations/…_s1_e2_04_handles.sql).
- * Keep the two in step: the same limits (3 to 30, 50) and the same invisible characters.
+ * Keep the two in step: the same limits (3 to 30, 50; 2 in Chinese, Japanese and Korean, S1-E18-48),
+ * the same invisible characters and the same places where a word needs a joining sign.
  * Who calls it: hooks/useHandleCheck.ts and the name fields; displayName() is used wherever a
  * person's name is shown.
  */
+
+import { shortestHandle } from '@/lib/shortestHandle';
 
 /** Every refusal the database can give for a username, plus 'ok'. */
 export type HandleOutcome =
@@ -41,8 +44,8 @@ const knownHandleOutcomes: readonly string[] = [
   'too_soon',
 ];
 
-/** Username length in characters (S1-E2-04; board 2.5: "3 to 30 characters"). */
-export const handleLength = { minimum: 3, maximum: 30 };
+/** The longest username, in characters (S1-E2-04). The shortest is shortestHandle(). */
+const handleMaximumLength = 30;
 
 /** The longest pen name, in characters (profiles_pen_name_length). */
 export const penNameMaximumLength = 50;
@@ -58,6 +61,18 @@ const invisibleCharacters =
 /** A joiner or emoji variation selector next to a letter, digit or space, or at an edge. */
 const misplacedJoiner =
   /(^|[\p{L}\p{N}\s])\u200D|\u200D($|[\p{L}\p{N}\s])|(^|[\p{L}\p{N}\s])\uFE0F/u;
+
+/**
+ * The joining signs U+200C and U+200D where a word needs them (S1-E18-48): between two letters of
+ * the Arabic alphabet, as in Persian; in the alphabets of India and Sri Lanka after the mark that
+ * ends a letter's vowel; and in Bengali between ra and that mark. The same places as
+ * without_word_joiners() in the database.
+ */
+const wordJoiners = [
+  /([\u0620-\u064A\u066E-\u06D3\u06D5\u06EE\u06EF\u06FA-\u06FF\u0750-\u077F\u08A0-\u08C7])\u200C(?=[\u0620-\u064A\u066E-\u06D3\u06D5\u06EE\u06EF\u06FA-\u06FF\u0750-\u077F\u08A0-\u08C7])/gu,
+  /([\u094D\u09CD\u0A4D\u0ACD\u0B4D\u0BCD\u0C4D\u0CCD\u0D4D\u0DCA])[\u200C\u200D](?=[\u0904-\u0939\u0985-\u09B9\u0A05-\u0A39\u0A85-\u0AB9\u0B05-\u0B39\u0B85-\u0BB9\u0C05-\u0C39\u0C85-\u0CB9\u0D05-\u0D39\u0D85-\u0DC6])/gu,
+  /(\u09B0)\u200D(?=\u09CD)/gu,
+];
 
 /** Any kind of space, including the wide and no-break ones. */
 const anySpace = /[\s\u00A0\u2000-\u200A\u202F\u205F\u3000]/u;
@@ -79,7 +94,8 @@ export function countCharacters(text: string): number {
  * @returns true when it holds one
  */
 export function hasInvisibleCharacters(text: string): boolean {
-  return invisibleCharacters.test(text) || misplacedJoiner.test(text);
+  const judged = wordJoiners.reduce((name, joiner) => name.replace(joiner, '$1'), text);
+  return invisibleCharacters.test(judged) || misplacedJoiner.test(judged);
 }
 
 /**
@@ -90,8 +106,8 @@ export function hasInvisibleCharacters(text: string): boolean {
  */
 export function quickHandleProblem(candidate: string): HandleOutcome | null {
   const length = countCharacters(candidate);
-  if (length < handleLength.minimum) return 'too_short';
-  if (length > handleLength.maximum) return 'too_long';
+  if (length < shortestHandle(candidate)) return 'too_short';
+  if (length > handleMaximumLength) return 'too_long';
   if (hasInvisibleCharacters(candidate)) return 'invisible_characters';
   if (anySpace.test(candidate)) return 'spaces';
   return null;

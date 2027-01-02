@@ -136,9 +136,13 @@ test.describe('editions of a classic (TRANSLATE-1d)', () => {
     const slug = runSql(`select slug from public.stories where title = '${editionTitle}';`);
     const reader = await openAs(browser, 'adult_writer', `/s/${slug}`);
     await expect(reader.getByText(/Translated from .* by Ana Vlad/)).toBeVisible();
-    const about = reader.getByRole('heading', { name: 'About this edition' }).locator('..');
+    const about = reader.getByRole('region', { name: 'About this edition' });
     await expect(about).toContainText('Ana Vlad');
     await expect(about).toContainText(/Translated for /);
+    // "Editions" names both languages and marks the one on screen (S1-E20-13).
+    const editions = reader.getByRole('region', { name: 'Editions' });
+    await expect(editions.getByRole('listitem')).toHaveCount(2);
+    await expect(editions.getByText('Reading now')).toHaveCount(1);
   });
 
   test('the open Editions panel passes axe in all 12 views', async ({ browser }) => {

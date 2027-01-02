@@ -20,5 +20,13 @@
       "bible": "Ver el mundo",
       "timeline": "Abrir la cronología"
     }
+  },
+  "source": "Fuente",
+  "license": "Licencia",
+  "translationLicense": "Licencia de la traducción",
+  "authorPage": "Ver la página de autor",
+  "editions": {
+    "heading": "Ediciones",
+    "readingNow": "La que estás leyendo"
   }
 }

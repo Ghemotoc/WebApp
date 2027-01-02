@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
@@ -50,6 +49,7 @@ import tech.ghemotoc.ui.resources.forums__newThread__leave__leave
 import tech.ghemotoc.ui.resources.forums__newThread__leave__title
 import tech.ghemotoc.ui.resources.forums__newThread__missingBody
 import tech.ghemotoc.ui.resources.forums__newThread__missingTitle
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
@@ -65,7 +65,7 @@ internal fun NewThreadWindow(place: ThreadPlace, onClose: () -> Unit) {
     // One view model for each time the window opens, or a sent thread would still be in it.
     val opening = rememberSaveable { Random.nextInt() }
     val loader = viewModel(key = "new-thread-${place.forumSlug}-$opening") { NewThreadViewModel(backend, notes, language, place) }.thread
-    val state by loader.state.collectAsStateWithLifecycle()
+    val state by loader.state.collectTyped()
     var isAsking by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state.started) {
         state.started?.let {

@@ -34,7 +34,6 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.PullToRefresh
-import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.menu.LocalMenuShelves
@@ -100,7 +99,7 @@ fun LibraryScreen(modifier: Modifier = Modifier) {
             when (content) {
                 is LibraryContent.Member -> MemberLibrary(content, part, onPick = { part = it }, actions)
                 // Ready without a member is the visitor's page.
-                else -> StartPage { LibrarySignedOut() }
+                else -> LibrarySignedOut()
             }
         }
     }
@@ -127,8 +126,7 @@ private fun MemberLibrary(
         PageSection { TabsRow(LibraryPart.entries.map { stringResource(it.title) }, part.ordinal, onPick = { onPick(LibraryPart.entries[it]) }) }
     }
     if (part == LibraryPart.Shelves && member.shelves.isEmpty()) {
-        // No shelf yet: how to begin, in the middle of the room under the tabs.
-        StartPage(above = tabs) { NoShelves(actions.makeShelf) }
+        NoShelves(tabs, actions.makeShelf)
     } else {
         PageList {
             item(key = "parts") { tabs() }

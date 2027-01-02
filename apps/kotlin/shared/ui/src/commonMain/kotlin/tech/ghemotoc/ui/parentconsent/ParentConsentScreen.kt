@@ -12,7 +12,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.stringResource
@@ -71,6 +70,7 @@ import tech.ghemotoc.ui.signin.BusyButton
 import tech.ghemotoc.ui.signin.EmailField
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.CouldNotLoad
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.story.interfaceLanguage
 
@@ -80,7 +80,7 @@ fun ParentConsentScreen(modifier: Modifier = Modifier) {
     val backend = LocalGhemotocBackend.current
     val language = interfaceLanguage()
     val flow = viewModel(key = "ask-parent") { ParentConsentViewModel(backend, language) }.flow
-    val state by flow.state.collectAsStateWithLifecycle()
+    val state by flow.state.collectTyped()
     // The parent may have answered while the app was away.
     LifecycleResumeEffect(flow) {
         flow.load()

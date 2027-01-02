@@ -49,9 +49,17 @@ object GhemotocText {
     val titleMessage: TextStyle
         @Composable get() = GhemotocTypeScale.heading.toTextStyle()
 
+    /** A word in the reader, over what it means. */
+    val titleWord: TextStyle
+        @Composable get() = GhemotocTypeScale.subheading.toTextStyle()
+
     /** The heading of an empty list inside a page. */
     val titleEmpty: TextStyle
         @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
+
+    /** The big words of an empty page at their largest; BigHeadline makes them smaller where a language needs it. */
+    val headlineBig: TextStyle
+        @Composable get() = forSystem(iphone = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 50, 58, 600, 0.0, false), smallTablet = GhemotocTextStyle(GhemotocFontRole.Heading, 112, 130, 600, 0.0, false), tablet = GhemotocTextStyle(GhemotocFontRole.Heading, 112, 130, 600, 0.0, false)), android = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 50, 58, 600, 0.0, false), smallTablet = GhemotocTextStyle(GhemotocFontRole.Heading, 112, 130, 600, 0.0, false), tablet = GhemotocTextStyle(GhemotocFontRole.Heading, 104, 120, 600, 0.0, false))).toTextStyle()
 
     /** The title of a window that asks something. */
     val titleWindow: TextStyle
@@ -116,6 +124,14 @@ object GhemotocText {
     /** The large A at its end. */
     val letterLarge: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 28, 32, 600, 0.0, false).toTextStyle()
+
+    /** The time of the writing timer. */
+    val timer: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 20, 24, 600, 0.0, false).toTextStyle()
+
+    /** The name for a character on the card of Character names. */
+    val characterName: TextStyle
+        @Composable get() = forSystem(iphone = GhemotocTextStyle(GhemotocFontRole.Heading, 50, 58, 600, 0.0, false), android = GhemotocTextStyle(GhemotocFontRole.Heading, 48, 56, 600, 0.0, false)).toTextStyle()
 
     /** The story to continue, at the foot of the side menu. */
     val titleMenuStory: TextStyle
@@ -267,6 +283,38 @@ object GhemotocSpace {
     /** Under the last line a writer types, so it can stand above the keyboard. */
     val belowTyping: Dp
         @Composable get() = 96.dp
+
+    /** The margin of an empty page with big words. */
+    val emptyPageEdge: Dp
+        @Composable get() = forWindow(phone = 32.dp, smallTablet = 64.dp, tablet = 64.dp)
+
+    /** The same on a phone narrower than 390. */
+    val emptyPageEdgeNarrow: Dp
+        @Composable get() = 20.dp
+
+    /** Between the bar and a message that fills a page of joining, the age check or an invite. */
+    val messageTop: Dp
+        @Composable get() = 96.dp
+
+    /** Between the tabs' place on an empty page and its first line. */
+    val emptyPageTop: Dp
+        @Composable get() = forWindow(phone = 38.dp, smallTablet = 46.dp, tablet = 46.dp)
+
+    /** The same on a phone lower than 700. */
+    val emptyPageTopLow: Dp
+        @Composable get() = 26.dp
+
+    /** Between the big words and the small line under them. */
+    val emptyPageLine: Dp
+        @Composable get() = forWindow(phone = 20.dp, smallTablet = 24.dp, tablet = 24.dp)
+
+    /** Over the first link's touch area on an empty page, so its words stand 32 under the line. */
+    val emptyPageLinks: Dp
+        @Composable get() = 18.dp
+
+    /** Under the buttons at the foot of an empty page. */
+    val emptyPageFoot: Dp
+        @Composable get() = forWindow(phone = 16.dp, smallTablet = 48.dp, tablet = 48.dp)
 }
 
 /** Every height, width and icon. A height is always a least height, so large text fits. */
@@ -287,17 +335,9 @@ object GhemotocSize {
     val buttonSmall: Dp
         @Composable get() = 36.dp
 
-    /** The width of a button under the words of an empty page, 300 at the largest text. */
+    /** The width of a button under the words of an empty list, 300 at the largest text. */
     val buttonInMessage: Dp
         @Composable get() = 240.dp
-
-    /** The tile with the place's own icon on an empty page. */
-    val messageTile: Dp
-        @Composable get() = 56.dp
-
-    /** The widest the box of rows under an empty page's buttons grows. */
-    val messageRows: Dp
-        @Composable get() = 360.dp
 
     /** The width of a button in a group, less on a narrower page. */
     val buttonWidest: Dp
@@ -331,6 +371,14 @@ object GhemotocSize {
     val tabsWidest: Dp
         @Composable get() = 300.dp
 
+    /** The bar of the word target beside the writing timer on a wide page. */
+    val timerBar: Dp
+        @Composable get() = 120.dp
+
+    /** A letter to pick names by; large text makes it higher. */
+    val letterTile: Dp
+        @Composable get() = 48.dp
+
     /** The top bar. */
     val bar: Dp
         @Composable get() = forSystem(iphone = 48.dp, android = 56.dp)
@@ -362,6 +410,22 @@ object GhemotocSize {
     /** A writer's circle on their page. */
     val portraitLarge: Dp
         @Composable get() = 72.dp
+
+    /** The tile of a forum or space in a list (S1-E16-74). */
+    val forumTile: Dp
+        @Composable get() = forWindow(phone = 32.dp, smallTablet = 40.dp, tablet = 40.dp)
+
+    /** The icon on that tile. */
+    val forumTileIcon: Dp
+        @Composable get() = forWindow(phone = 20.dp, smallTablet = 22.dp, tablet = 22.dp)
+
+    /** The tile at the largest text. */
+    val forumTileLarge: Dp
+        @Composable get() = 44.dp
+
+    /** The icon on it at the largest text. */
+    val forumTileIconLarge: Dp
+        @Composable get() = 28.dp
 
     /** The arrow of a drop-down. */
     val iconArrow: Dp
@@ -543,6 +607,14 @@ object GhemotocSize {
     val selectionHandle: Dp
         @Composable get() = 16.dp
 
+    /** The meaning of a selected word, at its widest. */
+    val wordCard: Dp
+        @Composable get() = 360.dp
+
+    /** The meanings in that card; longer ones scroll, so the buttons under them stay in sight. */
+    val wordMeanings: Dp
+        @Composable get() = 260.dp
+
     /** The panel of the open menu at the left of a tablet; 8 stay free on both sides of it. */
     val menu: Dp
         @Composable get() = 248.dp
@@ -610,10 +682,25 @@ object GhemotocSize {
     /** The usual width of a button beside a cover, on a wide window. */
     val buttonBesideCover: Dp
         @Composable get() = 180.dp
+
+    /** The place of a page's tabs with the gap over them, also kept free on an empty page without them. */
+    val emptyPageTabs: Dp
+        @Composable get() = 58.dp
+
+    /** The least height of a button at the foot of an empty page. */
+    val buttonAtFoot: Dp
+        @Composable get() = 48.dp
+
+    /** The widest that button grows; on a phone it is as wide as the words. */
+    val buttonAtFootWidest: Dp
+        @Composable get() = forWindow(phone = 600.dp, smallTablet = 320.dp, tablet = 320.dp)
 }
 
 /** Lines, corners and the widths where a layout changes: the same in every window. */
 object GhemotocFixed {
+    /** From this width the buttons of the writing timer stand beside the time; under it they have their own line. */
+    val timerRowFrom = 340.dp
+
     /** A window this wide takes the small tablet values. */
     val smallTabletFrom = 600.dp
 
@@ -697,4 +784,13 @@ object GhemotocFixed {
 
     /** From this width a story's cover stands beside its title. */
     val headBesideFromWidth = 600.dp
+
+    /** From this width an empty page on a phone has its wide margin. */
+    val emptyPageWideFrom = 390.dp
+
+    /** From this height its big words start lower. */
+    val emptyPageTallFrom = 700.dp
+
+    /** The smallest the big words of an empty page get; a longer line breaks at a space. */
+    val headlineSmallest = 32.dp
 }

@@ -51,6 +51,9 @@ class WritingDesk internal constructor(
     /** The account on this phone; without one, a text belongs to nobody and is never sent. */
     private val account: String get() = session.accountKey.orEmpty()
 
+    /** The timer beside the text; it goes on from chapter to chapter (S1-E16-82). */
+    val timer = WritingTimer()
+
     /** Opens chapter [code] for writing. Call [leave] when its screen closes. */
     fun open(code: String): ChapterSaver {
         val known = savers.value[code]
@@ -86,6 +89,8 @@ class WritingDesk internal constructor(
         scope.launch {
             session.signInState.distinctUntilChanged().collectLatest { state ->
                 waitingForWriter.value = emptySet()
+                // The next member on this phone starts without somebody else's timer.
+                if (state == SignInState.SignedOut) timer.close()
                 while (state == SignInState.SignedIn) {
                     // Opening is enough: a saver sends what this phone has and the account lacks.
                     keptDrafts().map { it.place.code }

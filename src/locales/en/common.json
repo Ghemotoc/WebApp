@@ -323,6 +323,8 @@
     },
     "landing": {
       "passageLabel": "From a classic",
+      "passageFromMember": "From a member’s story",
+      "passageReported": "this paragraph",
       "readFromHere": "Read from here",
       "readFromHereLabel": "Read from here: {{title}}",
       "anotherPassage": "Another one",

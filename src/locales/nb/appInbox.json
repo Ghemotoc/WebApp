@@ -12,8 +12,6 @@
     "following_other": "{{who}} begynte å følge deg",
     "chapterNumber": "kapittel {{number}}"
   },
-  "noNotifications": "Ingen varsler ennå",
-  "noMessages": "Ingen meldinger ennå",
   "noRequests": "Ingen forespørsler",
   "markAsRead": "Merk som lest",
   "notificationSettings": "Innstillinger for varsler",

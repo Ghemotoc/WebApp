@@ -305,6 +305,7 @@
     <!-- %1 = story, %2 = position -->
     <string name="common__website__homeComment__place">%1$s · Capitolo %2$s</string>
     <string name="common__website__landing__passageLabel">Da un classico</string>
+    <string name="common__website__landing__passageReported">questo paragrafo</string>
     <string name="common__website__landing__readFromHere">Leggi da qui</string>
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Leggi da qui: %1$s</string>
@@ -315,6 +316,7 @@
     <!-- %1 = title -->
     <string name="common__website__landing__guessWrong">Non è questo. È &lt;b&gt;%1$s&lt;/b&gt;.</string>
     <string name="common__website__landing__quoteMark">“</string>
+    <string name="common__website__landing__passageFromMember">From a member’s story</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">
         <item quantity="one">%1$s persona sta scrivendo adesso</item>

@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Qui\ncommence ?",
+    "library": "Offre un toit\naux histoires",
+    "shelf": "Cette étagère\na faim",
+    "libraryVisitor": "Coup de cœur ?\nGarde-le",
+    "write": "Il était\nune fois",
+    "writeVisitor": "Écris la\npremière ligne",
+    "messages": "Dis bonjour",
+    "notifications": "Les nouvelles\narrivent ici",
+    "following": "Suis une\nbonne histoire",
+    "classStories": "Fais-la lire\nà la classe"
+  },
+  "line": {
+    "write": "Les autres membres ne peuvent pas voir un brouillon.",
+    "messages": "Choisis Message sur un profil ou commence une nouvelle conversation.",
+    "notifications": "Les réponses, les nouveaux abonnés et les nouveaux chapitres s’affichent ici."
+  }
+}

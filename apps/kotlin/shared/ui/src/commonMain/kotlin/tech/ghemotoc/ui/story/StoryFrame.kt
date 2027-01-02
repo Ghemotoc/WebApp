@@ -242,9 +242,9 @@ private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, loader: S
                 onClose()
                 navigator.open(AppRoute.StoryList(StoryListKind.Tag, tag))
             },
-            onOpenPrompt = { promptId ->
+            onOpenPrompt = { page ->
                 onClose()
-                navigator.open(AppRoute.Prompts(promptId))
+                navigator.open(page)
             },
             onClose = onClose,
         )

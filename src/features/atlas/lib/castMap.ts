@@ -9,6 +9,8 @@
  *   map say the same (WCAG 2.2, 1.4.1).
  * Who calls it: RelationshipMap, CastDrawing and its parts. What it calls: categoryOf.
  */
+import { firstLetterOf } from '@/lib/first-letter';
+
 import type { CharacterRelationship, StoryCharacter } from '../api/characters';
 
 import type { LayoutOrder } from './castLayout';
@@ -270,7 +272,7 @@ export function faceLettersOf(name: string): string {
   const kept = words.filter((word) => !smallWords.has(word.toLowerCase()));
   return (kept.length === 0 ? words : kept)
     .slice(0, 2)
-    .map((word) => [...word][0] ?? '')
+    .map(firstLetterOf)
     .join('')
     .toLocaleUpperCase();
 }

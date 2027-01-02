@@ -60,7 +60,8 @@ describe('cover designs', () => {
     expect(newLookCoverPalette.raspberry).toBe('#CA064B');
     expect(newLookCoverPalette.ink).toBe('#2A0E33');
     expect(newLookCoverPalette.pink).toBe('#FFD3F0');
-    expect(classicCoverColourKeys).toEqual(writerColourKeys);
+    // S1-E20-06: a classic never takes the strong blue.
+    expect(classicCoverColourKeys).toEqual(writerColourKeys.filter((key) => key !== 'blue'));
   });
 
   it('give every default colour of a writer design one of the twelve', () => {

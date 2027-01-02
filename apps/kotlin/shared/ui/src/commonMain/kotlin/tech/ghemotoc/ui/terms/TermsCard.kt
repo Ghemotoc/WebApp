@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -61,9 +60,9 @@ internal fun TermsCard(updates: List<LegalUpdate>, onAccepted: () -> Unit) {
 
 /** The same at the top of Write, where the yes opens writing again. */
 @Composable
-internal fun TermsMessage(updates: List<LegalUpdate>, modifier: Modifier, tile: ImageVector? = null, onAccepted: () -> Unit) {
+internal fun TermsMessage(updates: List<LegalUpdate>, modifier: Modifier, onAccepted: () -> Unit) {
     val lines = termsChanges(updates) + stringResource(Res.string.legal__update__body)
-    StartMessage(termsTitle(updates), lines.joinToString(" "), modifier, tile = tile) { TermsButtons(updates, onAccepted) }
+    StartMessage(termsTitle(updates), lines.joinToString(" "), modifier) { TermsButtons(updates, onAccepted) }
 }
 
 /** "Accept and continue" and "Read what changed". */

@@ -261,6 +261,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">The forum threads you follow.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">How far each forum thread was read.</string>
     <string name="dataExport__guide__tables__forum_threads">The forum threads you started.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">Paragraphs shown in Guess the title, and the day of the yes.</string>
     <string name="dataExport__guide__tables__held_about_you">Sanctions, what moderators hid or removed, staff changes to stories with reasons, restrictions, copied-work notes, data requests, the scrambled sign-up address and any staff roles. Staff names and internal notes stay out.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">The text about a historical document that you accepted before reading it: its version and when.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Comments staff asked to show on the home page, and the answer.</string>
@@ -278,6 +279,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">Which notifications you get by email.</string>
     <string name="dataExport__guide__tables__notifications">Notifications.</string>
     <string name="dataExport__guide__tables__parental_consents">What a parent or guardian agreed to, and when.</string>
+    <string name="dataExport__guide__tables__phone_addresses">Phones that get notifications, and when the app was last opened there.</string>
     <string name="dataExport__guide__tables__picture_checks">The checks on pictures you uploaded.</string>
     <string name="dataExport__guide__tables__quote_cards">The quote cards you made.</string>
     <string name="dataExport__guide__tables__reading_goals">Reading goal: stories a month and their form.</string>

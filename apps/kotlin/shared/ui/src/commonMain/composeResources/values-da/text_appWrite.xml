@@ -7,7 +7,6 @@
     <string name="appWrite__openStories">Åbn listen med fortællinger</string>
     <string name="appWrite__closeStories">Luk listen med fortællinger</string>
     <string name="appWrite__start__title">Her begynder en fortælling, en digtsamling eller et skuespil.</string>
-    <string name="appWrite__start__body">Andre medlemmer kan ikke se en kladde, før kapitlet bliver publiceret.</string>
     <string name="appWrite__kept__heading">På denne enhed</string>
     <string name="appWrite__kept__body">Disse tekster bliver sendt, når forbindelsen er tilbage.</string>
     <string name="appWrite__note__onDevice">Offline. Gemt på denne enhed.</string>
@@ -35,8 +34,8 @@
     <string name="appWrite__compare__other">Anden enhed</string>
     <string name="appWrite__compare__failedTitle">Versionen kunne ikke hentes</string>
     <string name="appWrite__compare__failedBody">Tjek forbindelsen, og prøv igen.</string>
+    <string name="appWrite__timerClosing">Timeren stopper, hvis du lukker appen.</string>
     <string name="appWrite__notPublished">Ikke publiceret</string>
-    <string name="appWrite__empty__title">Ingen fortællinger endnu</string>
     <string name="appWrite__empty__body">Andre medlemmer kan ikke se den, før det første kapitel bliver publiceret.</string>
     <!-- %1 = day, %2 = month -->
     <string name="appWrite__dayAndMonth">%1$s. %2$s</string>
@@ -97,4 +96,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Timer %1$s</string>
     <string name="appWrite__fields__notANumber">Skriv et tal, for eksempel 2, 1,5 eller 1 1/2.</string>
+    <string name="appWrite__characterNames">Navne til karakterer</string>
 </resources>

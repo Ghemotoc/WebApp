@@ -87,6 +87,7 @@ import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.signin.PasswordField
 import tech.ghemotoc.ui.signin.SendAgainButton
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The page. @param modifier size and padding from the frame. */
@@ -96,7 +97,7 @@ internal fun DeleteAccountScreen(modifier: Modifier) {
     val navigator = LocalAppNavigator.current
     val model = viewModel(key = "delete-account") { DeleteAccountViewModel(backend) }.model
     val page by model.loader.state.collectAsStateWithLifecycle()
-    val state by model.state.collectAsStateWithLifecycle()
+    val state by model.state.collectTyped()
     var isConfirming by rememberSaveable { mutableStateOf(false) }
     // Closed: whoever keeps the account later comes back to Settings, not to this page.
     LaunchedEffect(state.isDone) { if (state.isDone) navigator.back() }

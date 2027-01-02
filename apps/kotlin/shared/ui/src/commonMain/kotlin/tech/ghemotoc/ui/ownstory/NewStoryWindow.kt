@@ -75,6 +75,7 @@ import tech.ghemotoc.ui.resources.writing__newStory__title
 import tech.ghemotoc.ui.resources.writing__newStory__whatAreYouWriting
 import tech.ghemotoc.ui.resources.writing__setIn__label
 import tech.ghemotoc.ui.resources.writing__storyCard__settings
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -91,16 +92,18 @@ internal class NewStoryStarter(val open: () -> Unit)
  * The window, kept ready beside the button that opens it.
  *
  * @param promptId the writing prompt the story starts from, or null.
+ * @param category the kind of writing it starts with, such as "poetry" for a prompt for poems, or null.
  * @param onOpen where the new story opens; Write on a tablet opens it beside its list.
  */
 @Composable
 internal fun rememberNewStory(
     promptId: String? = null,
+    category: String? = null,
     onOpen: (AppRoute) -> Unit = LocalAppNavigator.current::open,
 ): NewStoryStarter {
     var isOpen by rememberSaveable { mutableStateOf(false) }
     if (isOpen) {
-        NewStoryWindow(promptId, onClose = { isOpen = false }) { made ->
+        NewStoryWindow(promptId, category, onClose = { isOpen = false }) { made ->
             isOpen = false
             onOpen(pageAfter(made))
         }
@@ -114,13 +117,16 @@ private fun pageAfter(made: MadeStory): AppRoute =
 
 /** The window. @param onMade the story is there and the window closes. */
 @Composable
-private fun NewStoryWindow(promptId: String?, onClose: () -> Unit, onMade: (MadeStory) -> Unit) {
+private fun NewStoryWindow(promptId: String?, category: String?, onClose: () -> Unit, onMade: (MadeStory) -> Unit) {
     val backend = LocalGhemotocBackend.current
     val language = interfaceLanguage()
     val model = viewModel(key = "new-story") { NewStoryModel(backend, language) }
     val making by model.making.collectAsStateWithLifecycle()
     val step by model.step.collectAsStateWithLifecycle()
-    LaunchedEffect(model) { model.load() }
+    LaunchedEffect(model) {
+        model.load()
+        if (category != null) model.startWith(category)
+    }
     val made = (making as? Making.Made)?.story
     if (made != null) {
         val finish = {
@@ -160,7 +166,7 @@ private fun privateNote(isPoetry: Boolean): String =
 /** Next, and on the last step the button that makes the story. */
 @Composable
 private fun GoOnButton(model: NewStoryModel, step: NewStoryStep, making: Making, onPress: () -> Unit) {
-    val form by model.form.collectAsStateWithLifecycle()
+    val form by model.form.collectTyped()
     val words = when {
         step != NewStoryStep.entries.last() -> Res.string.writing__newStory__next
         making == Making.Busy -> Res.string.writing__newStory__creating
@@ -173,7 +179,7 @@ private fun GoOnButton(model: NewStoryModel, step: NewStoryStep, making: Making,
 /** The fields of a step. */
 @Composable
 private fun StepFields(model: NewStoryModel, step: NewStoryStep, making: Making) {
-    val form by model.form.collectAsStateWithLifecycle()
+    val form by model.form.collectTyped()
     val facts by model.facts.collectAsStateWithLifecycle()
     val showsMissing by model.showsMissing.collectAsStateWithLifecycle()
     val missing = if (showsMissing) form.missingIn(step) else emptySet()

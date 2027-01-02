@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.unit.Dp
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.messages__list__new
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -89,6 +90,8 @@ internal fun titleLook(title: TextStyle = GhemotocText.titleRow, linesUnder: Int
  * @param marked words of [line] to draw in bold: what a search looked for.
  * @param before stands in front of the words, such as a person's circle.
  * @param after stands at the very end, such as a button or the arrow.
+ * @param lineStart where the line under the row starts: beside a tile it starts under the words, and
+ *   at the largest text the tile stands level with the first line of the name.
  */
 @Composable
 internal fun ListRow(
@@ -102,6 +105,7 @@ internal fun ListRow(
     marked: String? = null,
     before: @Composable () -> Unit = {},
     after: @Composable () -> Unit = {},
+    lineStart: Dp = GhemotocSpace.none,
 ) {
     val isLarge = hasLargeText()
     val tap = if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen)
@@ -113,7 +117,7 @@ internal fun ListRow(
         Row(
             Modifier.fillMaxWidth().heightIn(min = height).padding(vertical = GhemotocSpace.rowEnds),
             horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = if (isLarge && lineStart > GhemotocSpace.none) Alignment.Top else Alignment.CenterVertically,
         ) {
             before()
             Column(Modifier.weight(1f)) {
@@ -123,7 +127,7 @@ internal fun ListRow(
             if (!isLarge && end != null) EndFact(end)
             after()
         }
-        if (LocalHasLineUnder.current && !isOpen) HorizontalDivider(color = GhemotocTokens.colors.border)
+        if (LocalHasLineUnder.current && !isOpen) HorizontalDivider(Modifier.padding(start = lineStart), color = GhemotocTokens.colors.border)
     }
 }
 
@@ -132,6 +136,8 @@ internal fun ListRow(
 private fun RowWords(title: String, line: AnnotatedString?, look: RowLook, isLarge: Boolean, isNew: Boolean) {
     Text(
         title,
+        // The whole width, so that a title in Arabic or Hebrew starts at the right.
+        Modifier.fillMaxWidth(),
         style = look.title,
         color = look.color,
         // Cut text keeps its whole wording for screen readers.

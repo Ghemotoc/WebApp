@@ -9,7 +9,7 @@
  * boxes beside it in the board's order: The basics (title, blurb, language, category, genres,
  * set in, tags, and the prompt it was started from, S1-E11-105), Cover (the cover, its look and title font, and the rank badges it shows,
  * CMS-1g), Rating and labels, Comments and sharing (who can comment, Pause new comments, CALM-8,
- * the sharing switches and the cards' colour), Status and who reads it (Ongoing | Completed and
+ * the sharing switches, the cards' colour and the paragraphs in Guess the title, S1-E11-114), Status and who reads it (Ongoing | Completed and
  * StoryWhoCanReadSection), Where it shows, Languages and class (StoryLanguagesRow, sharing with
  * a class, CLASSES part c, and a contest, S1-E11-15) and Delete story; then Save changes, Cancel
  * (which puts every answer back) and "Changes apply when Save changes is pressed.". A cover made
@@ -32,6 +32,7 @@ import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { displayName } from '@/features/account/lib/nameRules';
 import { StoryContestCard } from '@/features/contests/components/StoryContestCard';
 import { StoryClassCard } from '@/features/spaces/components/StoryClassCard';
+import { GuessGameRow } from '@/features/guess-game/components/GuessGameRow';
 import { RankBadgePicker } from '@/features/tags/components/RankBadgePicker';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { WritingLanguageContext } from '@/lib/writing-language';
@@ -218,6 +219,8 @@ function LaterBoxes({
           set={form.set}
           pausedUntil={story.commentsPausedUntil}
         />
+        {/* S1-E11-114: paragraphs in the home page's game; saved on a page of its own. */}
+        <GuessGameRow slug={story.slug} />
       </StorySettingsBox>
       <StorySettingsBox id="settings-status" heading={t('settingsNav.status')}>
         <StoryStatusField answers={form.answers} set={form.set} />

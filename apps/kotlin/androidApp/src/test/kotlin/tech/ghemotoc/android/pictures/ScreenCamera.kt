@@ -132,6 +132,7 @@ enum class Device(val qualifiers: String) {
  * @property taps the names of the controls to press before the picture, in order.
  * @property heldOn the words in a text to press for long, after the taps.
  * @property heldUntil where the finger goes next, so that everything between is selected.
+ * @property spoken the words of a paragraph, and what a screen reader picks in that paragraph's own menu.
  * @property tapsOnWords the controls to press once those words are selected.
  * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
@@ -152,6 +153,7 @@ data class Shot(
     val taps: List<String> = emptyList(),
     val heldOn: String? = null,
     val heldUntil: String? = null,
+    val spoken: Pair<String, String>? = null,
     val tapsOnWords: List<String> = emptyList(),
     val scrolledTo: String? = null,
     val isAfterAWait: Boolean = false,
@@ -162,7 +164,8 @@ data class Shot(
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
-    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database, auth = FakeAuth())
+    val session = FixedSession(isSignedIn)
+    val backend = GhemotocBackend.forTesting(session, database, files = SamplePhotos, tables = database, auth = FakeAuth(), website = SampleWords)
     val app = openApp(shot, backend)
     if (shot.isBent) app.bend(isHalfOpen = true)
     shot.searchFor?.let { app.typeAndSend(it) }
@@ -172,6 +175,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     // What came late made the page longer, so its foot is looked for again.
     shot.taps.forEach { words -> app.tapOn(words, whileWaiting = { if (shot.isAtFoot) app.scrollToFoot() }) }
     shot.heldOn?.let { app.holdOn(it, shot.heldUntil) }
+    shot.spoken?.let { (words, action) -> app.pickSpoken(words, action) }
     shot.tapsOnWords.forEach { app.tapOn(it) }
     shot.scrolledTo?.let { app.scrollTo(it) }
     if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
@@ -206,6 +210,7 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
                 when (shot.testPage) {
                     TestPage.Parts -> PartsPage()
                     TestPage.Covers -> CoversPage()
+                    TestPage.FloatingTabs -> TabUnderFloatingTabs(shot.tab, backend)
                     null -> PhoneFrame(navigation, pretendFold.value)
                 }
             }
@@ -214,7 +219,8 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     controller.get().showApp()
     letItSettle()
 
-    // Step 3: the tab, then the screen on top of it.
+    // Step 3: the tab, then the screen on top of it. A test page has no tabs to go to.
+    if (shot.testPage != null) return OpenApp(controller, showApp)
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
     shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
@@ -254,6 +260,9 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
     /** Everything that can be pressed, also under a window in front. */
     val controls: List<SemanticsNode> get() = controlsOnScreen()
 
+    /** What a screen reader offers as headings, from the top. */
+    val headings: List<SemanticsNode> get() = nodes.filter { SemanticsProperties.Heading in it.config }.toList()
+
     /** Takes the cursor out of a text field, as closing the keyboard does. */
     fun leaveTheField() {
         window.clearFocus()
@@ -268,6 +277,16 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
             .build()
         ViewCompat.dispatchApplyWindowInsets(controller.get().window.decorView, keyboard)
         letItSettle()
+    }
+
+    /** Lets the phone's own bars cover [height] pixels of the page's foot, as an iPhone's tabs do. */
+    fun coverTheFoot(height: Int) {
+        val bars = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, height))
+            .build()
+        ViewCompat.dispatchApplyWindowInsets(controller.get().window.decorView, bars)
+        letItSettle()
+        measureParts()
     }
 
     /** Draws the screen once: Robolectric measures a new screen only then, so its parts are there after it. */
@@ -286,6 +305,10 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         val picture = emptyPicture()
         WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
         WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).forEach { LinesOfFacts.lookAt(it.semanticsOwner.unmergedRootSemanticsNode, name) }
+        val density = controller.get().resources.displayMetrics.density
+        WindowInspector.getGlobalWindowViews().mapNotNull(::composeRootIn).forEach { app ->
+            SpokenNames.lookAt(app.semanticsOwner.rootSemanticsNode, name, density)
+        }
         val file = File(PICTURES_FOLDER, "$name.png").apply { parentFile.mkdirs() }
         file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -332,6 +355,12 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
      * @param until words in the same text that the finger then moves to, or null.
      */
     fun holdOn(words: String, until: String?) {
+        pressLongOn(words, until)
+        check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
+    }
+
+    /** Keeps a finger on [words] in a text with more to offer, such as a message, and lets go. */
+    fun pressLongOn(words: String, until: String? = null) {
         measureParts()
         waitFor({ textWith(words) != null })
         // A page that sizes itself by its bars stands where it should only the second time.
@@ -349,7 +378,6 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         page.touch(MotionEvent.ACTION_UP, start, text.middleOf(until ?: words))
         letItSettle()
         measureParts()
-        check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
     }
 
     /** Keeps a finger on the control called [words], and runs [meanwhile] before it lets go. */
@@ -391,12 +419,13 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         measureParts()
     }
 
-    /** Where [words] stand on the screen. */
+    /** Where [words] stand on the screen; the middle of a row that is read as one, such as a message. */
     private fun SemanticsNode.middleOf(words: String): Offset {
         val layouts = mutableListOf<TextLayoutResult>()
         config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         val layout = layouts.first()
-        return layout.getBoundingBox(layout.layoutInput.text.text.withPlainSpaces().indexOf(words.withPlainSpaces())).center + positionInWindow
+        val place = layout.layoutInput.text.text.withPlainSpaces().indexOf(words.withPlainSpaces())
+        return if (place < 0) boundsInWindow.center else layout.getBoundingBox(place).center + positionInWindow
     }
 
     private fun View.touch(action: Int, start: Long, finger: Offset) {
@@ -409,6 +438,16 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         )
         dispatchTouchEvent(event)
         event.recycle()
+    }
+
+    /** Does what a screen reader does when somebody picks [action] in the menu of the paragraph with [words]. */
+    fun pickSpoken(words: String, action: String) {
+        fun offered() = generateSequence(textWith(words)) { it.parent }
+            .flatMap { it.config.getOrNull(SemanticsActions.CustomActions).orEmpty() }
+            .firstOrNull { it.label == action }
+        waitFor({ offered() != null })
+        checkNotNull(offered()) { "The paragraph doesn't offer: $action" }.action()
+        letItSettle()
     }
 
     /** The text with [words], once it, or the poem it is a line of, has more to offer than reading. */

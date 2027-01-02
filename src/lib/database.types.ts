@@ -2553,6 +2553,7 @@ export type Database = {
           } | null;
           first_reader_share_problem: string | null;
           first_reader_suggestions: Json | null;
+          guess_game_chapter_fits: boolean | null;
           is_adult_chapter_refused: boolean | null;
           mark_chapter_last: undefined | null;
         };
@@ -2564,6 +2565,7 @@ export type Database = {
           | 'first_reader_draft'
           | 'first_reader_share_problem'
           | 'first_reader_suggestions'
+          | 'guess_game_chapter_fits'
           | 'is_adult_chapter_refused'
           | 'mark_chapter_last';
         Insert: {
@@ -6194,6 +6196,56 @@ export type Database = {
         };
         Relationships: [];
       };
+      guess_game_picks: {
+        Row: {
+          chapter_id: string;
+          created_at: string;
+          id: string;
+          paragraph_key: string;
+          story_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          chapter_id: string;
+          created_at?: string;
+          id?: string;
+          paragraph_key: string;
+          story_id: string;
+          user_id: string;
+        };
+        Update: {
+          chapter_id?: string;
+          created_at?: string;
+          id?: string;
+          paragraph_key?: string;
+          story_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'guess_game_picks_chapter_id_fkey';
+            columns: ['chapter_id'];
+            isOneToOne: false;
+            referencedRelation: 'chapters';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'guess_game_picks_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: false;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'guess_game_picks_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       guide_reviews: {
         Row: {
           created_at: string;
@@ -8088,12 +8140,14 @@ export type Database = {
           first_reader_note_json: Json | null;
           notification_is_shown: boolean | null;
           notification_json: Json | null;
+          phone_notification_may_send: boolean | null;
         };
         ComputedFields:
           | 'first_reader_note_is_shown'
           | 'first_reader_note_json'
           | 'notification_is_shown'
-          | 'notification_json';
+          | 'notification_json'
+          | 'phone_notification_may_send';
         Insert: {
           actor_count?: number;
           actor_user_ids?: string[];
@@ -8542,6 +8596,48 @@ export type Database = {
           },
           {
             foreignKeyName: 'parental_consents_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      phone_addresses: {
+        Row: {
+          address: string;
+          created_at: string;
+          id: string;
+          last_opened_at: string;
+          platform: string;
+          session_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          address: string;
+          created_at?: string;
+          id?: string;
+          last_opened_at?: string;
+          platform: string;
+          session_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          address?: string;
+          created_at?: string;
+          id?: string;
+          last_opened_at?: string;
+          platform?: string;
+          session_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'phone_addresses_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -9227,6 +9323,83 @@ export type Database = {
             columns: ['support_ticket_id'];
             isOneToOne: false;
             referencedRelation: 'support_tickets';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      push_daily_counts: {
+        Row: {
+          created_at: string;
+          day: string;
+          failed_count: number;
+          id: string;
+          sent_count: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          failed_count?: number;
+          id?: string;
+          sent_count?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          failed_count?: number;
+          id?: string;
+          sent_count?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      push_outbox: {
+        Row: {
+          attempts: number;
+          claimed_at: string | null;
+          created_at: string;
+          id: string;
+          notification_id: string;
+          send_after: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          claimed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          notification_id: string;
+          send_after?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          attempts?: number;
+          claimed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          notification_id?: string;
+          send_after?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_outbox_notification_id_fkey';
+            columns: ['notification_id'];
+            isOneToOne: true;
+            referencedRelation: 'notifications';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'push_outbox_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
         ];
@@ -11670,6 +11843,17 @@ export type Database = {
           comment_pause_json: Json | null;
           edition_is_original: boolean | null;
           edition_is_readable: boolean | null;
+          guess_game_picks_now: {
+            agreed_at: string;
+            chapter_code: string;
+            chapter_id: string;
+            chapter_position: number;
+            chapter_title: string;
+            paragraph_key: string;
+            passage: string;
+            place: number;
+          } | null;
+          guess_game_story_fits: boolean | null;
           historical_document_json: Json | null;
           link_card_cover_is_plain: boolean | null;
           link_card_own_cover: Json | null;
@@ -11743,6 +11927,8 @@ export type Database = {
           | 'comment_pause_json'
           | 'edition_is_original'
           | 'edition_is_readable'
+          | 'guess_game_picks_now'
+          | 'guess_game_story_fits'
           | 'historical_document_json'
           | 'link_card_cover_is_plain'
           | 'link_card_own_cover'
@@ -14574,6 +14760,7 @@ export type Database = {
       account_has_email: { Args: { target_user_id: string }; Returns: boolean };
       account_is_new: { Args: { target_user_id: string }; Returns: boolean };
       account_last_used_on: { Args: { target_user_id: string }; Returns: string };
+      account_may_get_phone_notifications: { Args: { target_user_id: string }; Returns: boolean };
       account_set_up_before_now: { Args: { target_user_id: string }; Returns: boolean };
       account_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
       account_state: {
@@ -16627,6 +16814,7 @@ export type Database = {
         }[];
       };
       admin_waiting_decision_email_count: { Args: Record<PropertyKey, never>; Returns: number };
+      admin_waiting_link_pictures: { Args: Record<PropertyKey, never>; Returns: number };
       admin_waitlist: {
         Args: {
           page_offset?: number;
@@ -19213,6 +19401,7 @@ export type Database = {
       delete_my_account_now: { Args: Record<PropertyKey, never>; Returns: Json };
       delete_my_story: { Args: { story_slug: string }; Returns: Json };
       delete_my_team_message: { Args: { target_notification_id: string }; Returns: undefined };
+      delete_phone_address: { Args: { phone_address?: string }; Returns: boolean };
       delete_plan_act: { Args: { act_id: string; story_slug: string }; Returns: Json };
       delete_reading_list: { Args: { list_id: string }; Returns: Json };
       delete_removed_pictures: { Args: { ending_case_id: string }; Returns: number };
@@ -19957,6 +20146,7 @@ export type Database = {
       free_limit_reached: { Args: { current_count: number; limit_name: string }; Returns: boolean };
       free_pro_end: { Args: { end_from_joining: string; reason: string }; Returns: string };
       free_story_slug: { Args: { wanted_slug: string }; Returns: string };
+      game_passage: { Args: { skip_slug?: string; wanted_language?: string }; Returns: Json };
       generate_invite_code: { Args: Record<PropertyKey, never>; Returns: string };
       genre_name_in: {
         Args: {
@@ -20034,6 +20224,64 @@ export type Database = {
         };
         Returns: string;
       };
+      guess_game_chapter_fits: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      guess_game_is_under_review: {
+        Args: { item_kind: Database['public']['Enums']['reportable_type']; target_id: string };
+        Returns: boolean;
+      };
+      guess_game_paragraphs: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: {
+          paragraph_key: string;
+          passage: string;
+          place: number;
+        }[];
+      };
+      guess_game_picks_now: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: {
+          agreed_at: string;
+          chapter_code: string;
+          chapter_id: string;
+          chapter_position: number;
+          chapter_title: string;
+          paragraph_key: string;
+          passage: string;
+          place: number;
+        }[];
+      };
+      guess_game_story_fits: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      guess_game_writer_fits: { Args: { person_id: string }; Returns: boolean };
       guide_by_address: {
         Args: { guide_address: string; visitor_country?: string; wanted_language?: string };
         Returns: {
@@ -21610,6 +21858,14 @@ export type Database = {
       };
       my_follows: { Args: Record<PropertyKey, never>; Returns: Json };
       my_greeting: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_guess_game: { Args: { story_slug: string }; Returns: Json };
+      my_guess_game_paragraphs: {
+        Args: { chapter_code: string; story_slug: string };
+        Returns: {
+          paragraph_key: string;
+          passage: string;
+        }[];
+      };
       my_home_comment_invitations: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -22262,6 +22518,17 @@ export type Database = {
         Returns: Database['public']['Enums']['age_band'];
       };
       person_time_zone: { Args: { person_id: string }; Returns: string };
+      phone_message_expires_at: { Args: { target_user_id: string }; Returns: string };
+      phone_message_for: { Args: { target_user_id: string }; Returns: Json };
+      phone_notification_may_send: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['notifications']['Row'],
+            Database['public']['Tables']['notifications']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       pick_character_names: {
         Args: {
           how_many: number;
@@ -22276,6 +22543,7 @@ export type Database = {
         Args: { opening_only: boolean; skip_slug: string; wanted_language: string };
         Returns: Json;
       };
+      pick_member_passage: { Args: { skip_slug: string; wanted_language: string }; Returns: Json };
       picture_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
       picture_is_visible: { Args: { bucket: string; path: string }; Returns: boolean };
       picture_item_content: { Args: { picture_id: string }; Returns: Json };
@@ -22690,6 +22958,7 @@ export type Database = {
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_writing_days: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_phone_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
       purge_records_without_case: { Args: Record<PropertyKey, never>; Returns: number };
@@ -22697,6 +22966,16 @@ export type Database = {
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unconfirmed_accounts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unfinished_social_sign_ups: { Args: Record<PropertyKey, never>; Returns: number };
+      push_worker_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
+      push_worker_finish: {
+        Args: {
+          dead_address_ids: string[];
+          failed_ids: string[];
+          sent_ids: string[];
+          worker_key: string;
+        };
+        Returns: undefined;
+      };
       queue_appeal_outcome: {
         Args: {
           appeal: Omit<
@@ -23752,6 +24031,7 @@ export type Database = {
       run_link_card_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_meaning_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_notification_jobs: { Args: Record<PropertyKey, never>; Returns: number };
+      run_push_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_retention_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_storage_sweep: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_support_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -23864,6 +24144,7 @@ export type Database = {
         Args: { criteria: Json; target_template_id?: string; template_name: string };
         Returns: Json;
       };
+      save_my_guess_game_picks: { Args: { picks: Json; story_slug: string }; Returns: Json };
       save_my_preferences: {
         Args: { read_categories: string[]; topic_tag_ids: string[]; write_categories: string[] };
         Returns: undefined;
@@ -23873,6 +24154,10 @@ export type Database = {
       save_one_name: {
         Args: { key: string; kind: string; new_name: string; wanted_language: string };
         Returns: string;
+      };
+      save_phone_address: {
+        Args: { phone_address: string; phone_platform: string };
+        Returns: boolean;
       };
       save_reading_goal: {
         Args: { wanted_category_slug: string; wanted_stories_per_month: number };
@@ -24291,6 +24576,7 @@ export type Database = {
         };
         Returns: number;
       };
+      shortest_handle: { Args: { name: string }; Returns: number };
       show_passed_avatar: {
         Args: {
           picture: Omit<
@@ -25093,6 +25379,7 @@ export type Database = {
         Returns: Json;
       };
       stop_first_readers: { Args: { chapter_code: string }; Returns: Json };
+      stop_my_guess_game: { Args: { story_slug: string }; Returns: undefined };
       stop_reading_habit: { Args: Record<PropertyKey, never>; Returns: undefined };
       storage_files_to_sweep: {
         Args: { max_files?: number };
@@ -25938,6 +26225,7 @@ export type Database = {
       with_ban_notice: { Args: { items: Json; target_user_id: string }; Returns: Json };
       with_comma_below: { Args: { value: string }; Returns: string };
       withdraw_contest_entry: { Args: { target_contest_id: string }; Returns: undefined };
+      without_word_joiners: { Args: { name: string }; Returns: string };
       word_total: { Args: { any_text: string }; Returns: number };
       words_between_spaces: { Args: { words: string }; Returns: string };
       words_in_language: { Args: { texts: Json; wanted_language: string }; Returns: Json };

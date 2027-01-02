@@ -4,8 +4,7 @@
   "openStories": "Apri l’elenco delle storie",
   "closeStories": "Chiudi l’elenco delle storie",
   "start": {
-    "title": "Qui comincia una storia, una raccolta di poesie o un’opera teatrale.",
-    "body": "Gli altri membri non possono vedere una bozza finché il capitolo non è pubblicato."
+    "title": "Qui comincia una storia, una raccolta di poesie o un’opera teatrale."
   },
   "kept": {
     "heading": "Su questo dispositivo",
@@ -39,9 +38,9 @@
     "failedTitle": "Questa versione non si è caricata",
     "failedBody": "Controlla la connessione e riprova."
   },
+  "timerClosing": "Se chiudi l’app, il timer si ferma.",
   "notPublished": "Non pubblicato",
   "empty": {
-    "title": "Ancora nessuna storia",
     "body": "Gli altri membri non possono vederla finché non si pubblica il primo capitolo."
   },
   "dayAndMonth": "{{day}} {{month}}",
@@ -102,5 +101,6 @@
     "addAnother": "Aggiungi un altro",
     "timerLine": "Timer {{time}}",
     "notANumber": "Scrivi un numero, per esempio 2, 1,5 o 1 1/2."
-  }
+  },
+  "characterNames": "Nomi di personaggi"
 }

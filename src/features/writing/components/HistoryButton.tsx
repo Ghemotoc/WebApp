@@ -18,6 +18,11 @@ export interface HistoryButtonProps {
   isPressed: boolean;
   /** True where no other button is beside it: no line before it, and the word always shows. */
   isAlone?: boolean;
+  /**
+   * True on the full bar of an audio drama or a film script (boards D35, D36): only the icon shows
+   * and the word is its tip.
+   */
+  isIconOnly?: boolean;
   onClick: () => void;
 }
 
@@ -26,7 +31,12 @@ export interface HistoryButtonProps {
  *
  * @returns the two, side by side
  */
-export function HistoryButton({ isPressed, isAlone = false, onClick }: HistoryButtonProps) {
+export function HistoryButton({
+  isPressed,
+  isAlone = false,
+  isIconOnly = false,
+  onClick,
+}: HistoryButtonProps) {
   const { t } = useEditorTranslation();
   return (
     <>
@@ -36,6 +46,7 @@ export function HistoryButton({ isPressed, isAlone = false, onClick }: HistoryBu
       <button
         type="button"
         aria-pressed={isPressed}
+        title={isIconOnly ? t('history.button') : undefined}
         onClick={onClick}
         className={cn(
           'inline-flex h-10 shrink-0 items-center gap-2 rounded-field px-3 type-label font-semibold lg:h-11',
@@ -43,7 +54,9 @@ export function HistoryButton({ isPressed, isAlone = false, onClick }: HistoryBu
         )}
       >
         <ActionIcon name="history" size={20} />
-        <span className={isAlone ? undefined : 'max-lg:sr-only'}>{t('history.button')}</span>
+        <span className={cn(!isAlone && 'max-lg:sr-only', isIconOnly && 'sr-only')}>
+          {t('history.button')}
+        </span>
       </button>
     </>
   );

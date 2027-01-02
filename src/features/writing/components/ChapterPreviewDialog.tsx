@@ -35,8 +35,22 @@ export interface ChapterPreviewDialogProps {
   hasLineNumbers?: boolean;
   /** True for a play, drawn with the names column as the reader will see it (LAYOUTS-3). */
   isPlay?: boolean;
+  /** True for a film script (S1-E3-25). */
+  isScript?: boolean;
   language: string;
   onClose: () => void;
+}
+
+/** Opens and closes the native dialog as `isOpen` changes, and answers its ref. */
+function useNativeDialog(isOpen: boolean) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog === null) return;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
+  return dialogRef;
 }
 
 /**
@@ -52,21 +66,14 @@ export function ChapterPreviewDialog({
   isCentredPoem = false,
   hasLineNumbers = false,
   isPlay = false,
+  isScript = false,
   language,
   onClose,
 }: ChapterPreviewDialogProps) {
   const { t } = useEditorTranslation();
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogRef = useNativeDialog(isOpen);
   const { pictures } = useMyPictureStates(pictureIdsIn(markdown));
   const { embeds } = useMyEmbeds(embedIdsIn(markdown));
-
-  // Open and close the native dialog as the prop changes.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (dialog === null) return;
-    if (isOpen && !dialog.open) dialog.showModal();
-    if (!isOpen && dialog.open) dialog.close();
-  }, [isOpen]);
 
   return (
     <dialog
@@ -97,6 +104,7 @@ export function ChapterPreviewDialog({
             isCentredPoem={isCentredPoem}
             hasLineNumbers={hasLineNumbers}
             isPlay={isPlay}
+            isScript={isScript}
             language={language}
             className="tmc-chapter-text--reader"
             pictures={pictures}

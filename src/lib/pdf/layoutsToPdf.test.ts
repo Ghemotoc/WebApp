@@ -81,6 +81,22 @@ describe('a play in the PDF', () => {
   });
 });
 
+describe('songs and audio drama in the PDF', () => {
+  it('writes a part’s name over its stanza, without brackets', () => {
+    const song = '**\\[Chorus\\]**\\\nKeep the light on,\\\nkeep it on.';
+    const [stanza] = contentOf(song, { layout: 'poem', poemAlignment: 'left' });
+    const lines = stanza?.stack as Record<string, unknown>[];
+    expect(lines.map(wordsIn)).toEqual(['Chorus', 'Keep the light on,', 'keep it on.']);
+    expect(lines[0]).toMatchObject({ bold: true, fontSize: 10 });
+  });
+
+  it('puts the word of a sound in the names’ column, not in capitals', () => {
+    const [sound] = contentOf('**\\[Music\\]** One low note.', play);
+    expect(sound?.columns).toMatchObject([{ width: 108, text: [{ text: 'Music' }] }, {}]);
+    expect(wordsIn(sound)).toBe('MusicOne low note.');
+  });
+});
+
 describe('a poem in the PDF', () => {
   const poem = `### Rain\n\nRain on the roof,  \n${step}soft  \n${step}${step}softer\n\nTwo.`;
 
@@ -140,5 +156,20 @@ describe('storyToPdf with layouts', () => {
       assets,
     });
     expect(new TextDecoder('latin1').decode(bytes).startsWith('%PDF-')).toBe(true);
+  });
+});
+
+describe('a film script in the PDF', () => {
+  const markdown = '### INT. Kitchen\n\n**Mara**\n\n> You came back.\n\n## CUT TO:';
+
+  it('indents names and speeches and sets transitions at the right', () => {
+    const [, name, speech, transition] = contentOf(markdown, {
+      layout: 'script',
+      poemAlignment: 'left',
+    });
+    expect(wordsIn(name)).toBe('MARA');
+    expect(name).toMatchObject({ margin: [158, 12, 0, 0] });
+    expect(speech).toMatchObject({ margin: [72, 0, 108, 0] });
+    expect(transition).toMatchObject({ alignment: 'right' });
   });
 });

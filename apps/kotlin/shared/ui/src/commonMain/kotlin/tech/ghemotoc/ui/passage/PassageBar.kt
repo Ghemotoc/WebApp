@@ -1,8 +1,10 @@
 /*
  * What stands over the chapter while words are selected: a dot at each end and the bar with Note,
- * Quote, Copy and Share (S1-E16-36; board B12).
+ * Quote, Copy and Share (S1-E16-36; board B12). For a single word the bar grows into a card that says
+ * what it means (S1-E4-18b; boards B12b to B12e).
  * Who calls it: ReaderPage, over its list.
- * What it calls next: PassageChoice for the places and the moves; PassageActions for the buttons.
+ * What it calls next: PassageChoice for the places and the moves; PassageActions for the buttons;
+ * WordMeanings for the word.
  */
 package tech.ghemotoc.ui.passage
 
@@ -11,16 +13,23 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,9 +37,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -52,6 +62,7 @@ import tech.ghemotoc.ui.resources.appReader__selectedText
 import tech.ghemotoc.ui.resources.forums__post__quote
 import tech.ghemotoc.ui.resources.reading__reader__partComments__tooLong
 import tech.ghemotoc.ui.resources.sharing__button__button
+import tech.ghemotoc.ui.resources.wordMeaning__label
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
@@ -60,9 +71,12 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
+import tech.ghemotoc.ui.words.WordMeanings
+import tech.ghemotoc.ui.words.WordState
+import tech.ghemotoc.ui.words.oneWordIn
 
-/** The room a bar has: the page between the reader's own bars. @property gap between the bar and the words. */
-class BarRoom(val width: Int, val top: Int, val bottom: Int, val gap: Int)
+/** The room a bar has: the page between the reader's own bars. @property gap between the bar and the words. @property centersWide true for a card. */
+class BarRoom(val width: Int, val top: Int, val bottom: Int, val gap: Int, val centersWide: Boolean = false)
 
 /**
  * Where the bar goes: over the words, or under them when there is no room above, in the middle of
@@ -75,6 +89,8 @@ fun barPlace(bar: IntSize, words: Rect, room: BarRoom, under: Int): IntOffset {
     val below = words.bottom.toInt() + under + room.gap
     val lowest = (room.bottom - bar.height).coerceAtLeast(room.top)
     val y = if (above >= room.top) above else below.coerceIn(room.top, lowest)
+    // A card on a phone takes nearly the whole width, so it stands in the middle of the page (Sasha, 2 Jan 2027).
+    if (room.centersWide && bar.width * 2 > room.width) return IntOffset((room.width - bar.width) / 2, y)
     val furthest = (room.width - bar.width - room.gap).coerceAtLeast(room.gap)
     return IntOffset((words.center.x.toInt() - bar.width / 2).coerceIn(room.gap, furthest), y)
 }
@@ -93,26 +109,50 @@ internal fun PassageTools(choice: PassageChoice, actions: PassageActions, room: 
         SelectionDot(choice, isEnd = false) { corner }
         SelectionDot(choice, isEnd = true) { corner }
         val words = choice.words()
-        if (words != null && !choice.isMoving) {
-            PassageBar(words, choice, actions, Modifier.besideWords(choice, room) { corner })
+        if (words != null && !choice.isMoving) ToolsBeside(words, choice, actions, { isCard -> Modifier.besideWords(choice, room, isCard) { corner } })
+    }
+}
+
+/**
+ * The card for a single word, or the bar for more. Nothing shows while a word has just been asked for.
+ *
+ * @param place puts the one or the other beside the words.
+ */
+@Composable
+private fun ToolsBeside(words: ChosenWords, choice: PassageChoice, actions: PassageActions, place: @Composable (isCard: Boolean) -> Modifier) {
+    val lookUp = actions.meaning
+    val word = if (lookUp == null) null else oneWordIn(words.text)
+    if (lookUp == null || word == null) {
+        if (actions.hasButtons) PassageBox(place(false)) { PassageButtons(words, choice, actions) }
+        return
+    }
+    LaunchedEffect(lookUp, word) { lookUp.ask(word) }
+    if (lookUp.stateOf(word) == WordState.JustAsked) return
+    PassageBox(place(true).width(GhemotocSize.wordCard), stringResource(Res.string.wordMeaning__label, word)) {
+        WordMeanings(word, lookUp, choice::clear, Modifier.weight(1f, fill = false))
+        if (actions.hasButtons) {
+            HorizontalDivider(thickness = GhemotocFixed.line, color = LocalGhemotocColors.current.border)
+            PassageButtons(words, choice, actions)
         }
     }
 }
 
 /** Puts the bar beside the selected words, wherever they scroll; it isn't drawn while they are out of sight. */
 @Composable
-private fun Modifier.besideWords(choice: PassageChoice, room: PaddingValues, corner: () -> Offset): Modifier {
+private fun Modifier.besideWords(choice: PassageChoice, room: PaddingValues, isCard: Boolean, corner: () -> Offset): Modifier {
     val space = GhemotocSpace.small
     val dot = GhemotocSize.selectionHandle
     return layout { bar, limits ->
         val gap = space.roundToPx()
-        val placed = bar.measure(limits.copy(minWidth = 0, minHeight = 0, maxWidth = (limits.maxWidth - 2 * gap).coerceAtLeast(0)))
         val top = room.calculateTopPadding().roundToPx() + gap
         val bottom = limits.maxHeight - room.calculateBottomPadding().roundToPx() - gap
+        // No higher than the page, so a card's meanings scroll on a phone on its side.
+        val space = Constraints(maxWidth = (limits.maxWidth - 2 * gap).coerceAtLeast(0), maxHeight = (bottom - top).coerceAtLeast(0))
+        val placed = bar.measure(space)
         layout(limits.maxWidth, limits.maxHeight) {
             val words = choice.place()?.box?.translate(-corner()) ?: return@layout
             if (words.bottom < top || words.top > bottom) return@layout
-            placed.place(barPlace(IntSize(placed.width, placed.height), words, BarRoom(limits.maxWidth, top, bottom, gap), dot.roundToPx()))
+            placed.place(barPlace(IntSize(placed.width, placed.height), words, BarRoom(limits.maxWidth, top, bottom, gap, isCard), dot.roundToPx()))
         }
     }
 }
@@ -160,28 +200,40 @@ private fun SelectionDot(choice: PassageChoice, isEnd: Boolean, corner: () -> Of
     }
 }
 
-/** The bar. Each button also ends the selection. */
+/** The box that floats over the page. @param name what a screen reader calls it. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PassageBar(words: ChosenWords, choice: PassageChoice, actions: PassageActions, modifier: Modifier) {
-    val part = choice.passage?.part ?: return
-    val shape = RoundedCornerShape(GhemotocRadii.field)
+private fun PassageBox(
+    modifier: Modifier,
+    name: String = stringResource(Res.string.appReader__selectedText),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(GhemotocRadii.card)
     val colors = LocalGhemotocColors.current
-    // At night a dialog's fill is almost the page's own, so the bar takes the lighter one of a card.
+    // At night a dialog's fill is almost the page's own, so the box takes the lighter one of a card.
     val fill = if (colors === GhemotocNightColors) colors.tint else colors.surfaceDialog
-    val name = stringResource(Res.string.appReader__selectedText)
+    // The soft shadow of our small windows (WindowPage.kt); Android's own hardly shows on white.
+    val shadow = Shadow(radius = GhemotocSpace.wide, color = BottomSheetDefaults.ScrimColor)
+    Column(
+        modifier
+            .dropShadow(shape, shadow)
+            .background(fill, shape)
+            .border(GhemotocFixed.line, colors.border, shape)
+            .clip(shape)
+            .semantics { paneTitle = name },
+        content = content,
+    )
+}
+
+/** The buttons. Each one also ends the selection. */
+@Composable
+private fun PassageButtons(words: ChosenWords, choice: PassageChoice, actions: PassageActions) {
+    val part = choice.passage?.part ?: return
     val done = { act: () -> Unit ->
         choice.clear()
         act()
     }
-    FlowRow(
-        modifier
-            .shadow(GhemotocSpace.small, shape)
-            .background(fill, shape)
-            .border(GhemotocFixed.line, colors.border, shape)
-            .clip(shape)
-            .semantics { paneTitle = name }
-            .padding(horizontal = GhemotocSpace.tiny),
-    ) {
+    FlowRow(Modifier.padding(horizontal = GhemotocSpace.tiny)) {
         actions.note?.let { note ->
             if (words.fitsANote) {
                 BarButton(stringResource(Res.string.appReader__note)) { done { note(part, words) } }

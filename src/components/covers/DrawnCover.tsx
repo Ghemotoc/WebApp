@@ -38,6 +38,7 @@ import type { CSSProperties } from 'react';
 
 import { anthemFlagAddress, anthemFlagRatio } from '@/lib/anthemFlags';
 import { coverFlagRoom, coverTitleFitVariables, type CoverFlagRoom } from '@/lib/cover-title';
+import { firstLetterOf } from '@/lib/first-letter';
 import { cn } from '@/lib/utils';
 
 import {
@@ -159,7 +160,7 @@ function glyphStrengthOn(background: string): string {
  */
 function InitialWords({ title, penName }: CoverWordsProps) {
   // The first letter, so "Șapte" gives "Ș"; Array.from keeps a letter with a mark whole.
-  const firstLetter = Array.from(title.trim())[0] ?? '';
+  const firstLetter = firstLetterOf(title);
   return (
     <>
       <span className="cover-glyph" aria-hidden="true">

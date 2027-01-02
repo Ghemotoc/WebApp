@@ -22,10 +22,12 @@ import { JoinBand } from '@/components/ui/JoinBand';
 import {
   joinHeroBlockClasses,
   joinHeroLeadClasses,
+  joinHeroLongTitleClasses,
   joinHeroTitleClasses,
 } from '@/components/ui/joinBandStyles';
 
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
+import { hasWordOf } from '@/lib/long-words';
 
 import { useSignInForm } from '../hooks/useSignInForm';
 import { pathAfterSignIn } from '../lib/nextPath';
@@ -43,12 +45,15 @@ import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
  */
 function SignInIntro() {
   const { t } = useAuthTranslation();
+  const firstLine = t('signIn.band.title1');
+  const size = hasWordOf(firstLine, 9) ? joinHeroLongTitleClasses : joinHeroTitleClasses;
   return (
     <div className={joinHeroBlockClasses}>
-      <h1 className={joinHeroTitleClasses}>
-        {t('signIn.band.title1')}
+      <h1 className={`${size} headline-with-accent`}>
+        {firstLine}
         <br />
-        {t('signIn.band.title2')}
+        {/* The last line is raspberry and italic (S1-E20-29). */}
+        <span className="headline-accent">{t('signIn.band.title2')}</span>
       </h1>
       <p className={joinHeroLeadClasses}>{t('signIn.band.lead')}</p>
     </div>

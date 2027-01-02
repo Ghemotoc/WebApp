@@ -9,11 +9,12 @@
  * Library. Staff switch the writing days (flag writing_days) and the reading goal (flag
  * reading_goal) on Staff › Hub; the card shows while either has something to show. Only the member
  * sees it.
- * Who shows it: MemberHomePage. What it calls: useWritingDays, WritingWeekBody, useReadingGoal and
- * ReadingGoalRing.
+ * Who shows it: MemberHomePage. What it calls: useWritingDays, WritingWeekBody, useReadingGoal,
+ * ReadingGoalRing and BoxCard.
  */
 import { Link } from 'react-router';
 
+import { BoxCard } from '@/components/ui/BoxCard';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import type { ReadingGoal } from '@/features/library/api/readingGoal';
 import { ReadingGoalRing } from '@/features/library/components/ReadingGoalRing';
@@ -69,20 +70,16 @@ export function HomeWritingWeek() {
   const { weekDays, shownGoal } = useThisWeekParts();
   if (weekDays === null && shownGoal === null) return null;
   return (
-    <section
-      aria-labelledby="home-writing-week"
-      className="flex flex-col rounded-card border border-hairline bg-paper p-6"
-    >
-      <div className="mb-3 flex items-baseline justify-between gap-4">
-        <h2 id="home-writing-week" className="m-0 type-subheading text-ink-heading">
-          {t('hub.writingDays.homeHeading')}
-        </h2>
-        {weekDays !== null && (
+    <BoxCard
+      title={t('hub.writingDays.homeHeading')}
+      titleAside={
+        weekDays !== null && (
           <Link to={writingDaysSettingsPath} className={buttonClassName({ variant: 'text' })}>
             {t('hub.writingDays.changeTarget')}
           </Link>
-        )}
-      </div>
+        )
+      }
+    >
       {weekDays !== null && (
         <WritingWeekBody
           days={weekDays}
@@ -93,6 +90,6 @@ export function HomeWritingWeek() {
       {shownGoal !== null && (
         <HomeReadingGoal readingGoal={shownGoal} isUnderWeek={weekDays !== null} />
       )}
-    </section>
+    </BoxCard>
   );
 }

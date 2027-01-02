@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Quem\ncomeça?",
+    "library": "Uma casa\npara histórias",
+    "shelf": "Esta estante\nestá com fome",
+    "libraryVisitor": "Gostou?\nEntão guarde",
+    "write": "Era\numa vez",
+    "writeVisitor": "Escreva a\nprimeira linha",
+    "messages": "Diga oi",
+    "notifications": "As novidades\nchegam aqui",
+    "following": "Siga uma\nboa história",
+    "classStories": "Mostre\npara a turma"
+  },
+  "line": {
+    "write": "Os outros membros não podem ver um rascunho.",
+    "messages": "Escolha Mensagem em um perfil ou comece uma nova conversa.",
+    "notifications": "Aqui aparecem as respostas, os novos seguidores e os novos capítulos."
+  }
+}

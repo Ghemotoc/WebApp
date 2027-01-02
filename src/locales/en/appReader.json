@@ -14,6 +14,7 @@
   "moreForComment": "More for the comment by {{name}}",
   "note": "Note",
   "selectedText": "Selected text",
+  "lookUpWord": "Look up a word",
   "quote": {
     "words": "“{{words}}”",
     "photos": "A quote card is saved to Photos when you choose Save Image."

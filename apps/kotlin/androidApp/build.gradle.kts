@@ -55,10 +55,10 @@ android {
         applicationId = "tech.ghemotoc.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        // Google Play refuses an upload whose versionCode isn't higher than the last one:
-        // raise both by hand with each upload until a release job numbers them (APPS-ANDROID-5).
-        versionCode = 1
-        versionName = "0.1.0"
+        // Google Play refuses an upload whose versionCode isn't higher than the last one, so the job that
+        // makes the file for Google gives both (android-release.yml, S1-E16-86). Every other build is 1.
+        versionCode = privateSetting("GHEMOTOC_VERSION_CODE")?.toInt() ?: 1
+        versionName = privateSetting("GHEMOTOC_VERSION_NAME") ?: "0.1.0"
         // Read by AppBackend.kt at start-up.
         buildConfigField("String", "DATABASE_URL", buildConfigString(databaseUrl))
         buildConfigField("String", "DATABASE_PUBLIC_KEY", buildConfigString(databasePublicKey))
@@ -80,6 +80,13 @@ android {
                 keyPassword = uploadKeyPassword
             }
         }
+    }
+
+    // Only the apps' languages stay in the package (S1-E16-39). The libraries bring about 80, among
+    // them a made-up English for testers that could win over the real one. pt-rPT is theirs, for
+    // phones from Portugal. app-languages.test.ts compares this with the list of the apps' languages.
+    androidResources {
+        localeFilters += listOf("en", "ro", "sv", "nb", "da", "de", "fr", "es", "it", "pt", "pt-rPT")
     }
 
     buildTypes {

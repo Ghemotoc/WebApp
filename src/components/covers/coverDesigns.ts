@@ -113,10 +113,13 @@ export const coverColourKeys = Object.keys(coverPalette) as CoverColourKey[];
 export const writerColourKeys = Object.keys(newLookCoverPalette) as NewLookColourKey[];
 
 /**
- * The colours a classic's cover takes: the same twelve, in the order the database picks from
- * (classic_cover_colour() hashes the story's ID over this list; approved 4 Dec 2026).
+ * The colours a classic's cover takes: the twelve without the strong blue, which stood out in a
+ * row of covers (S1-E20-06). The database picks one from the story's ID (classic_cover_colour()).
+ * Writers can still pick blue for their own story.
  */
-export const classicCoverColourKeys: readonly NewLookColourKey[] = writerColourKeys;
+export const classicCoverColourKeys: readonly NewLookColourKey[] = writerColourKeys.filter(
+  (key) => key !== 'blue',
+);
 
 /**
  * The approved map from each older colour to its new-look colour (handover Rules tab, "How each

@@ -4,8 +4,7 @@
   "openStories": "Open story list",
   "closeStories": "Close story list",
   "start": {
-    "title": "A story, a book of poems or a play starts here.",
-    "body": "Other members can't see a draft until the chapter is published."
+    "title": "A story, a book of poems or a play starts here."
   },
   "kept": {
     "heading": "On this device",
@@ -39,9 +38,9 @@
     "failedTitle": "This version didn’t load",
     "failedBody": "Check the connection and try again."
   },
+  "timerClosing": "Closing the app stops the timer.",
   "notPublished": "Not published",
   "empty": {
-    "title": "No stories yet",
     "body": "Other members can't see it until the first chapter is published."
   },
   "dayAndMonth": "{{day}} {{month}}",
@@ -99,5 +98,6 @@
     "addAnother": "Add another",
     "timerLine": "Timer {{time}}",
     "notANumber": "Write a number, such as 2, 1.5 or 1 1/2."
-  }
+  },
+  "characterNames": "Character names"
 }

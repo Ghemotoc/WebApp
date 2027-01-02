@@ -8,7 +8,8 @@
  * What it writes: one Compose Multiplatform strings file per locale file, in
  * apps/kotlin/shared/ui/src/commonMain/composeResources/values[-<language>]/text_<file>.xml,
  * and the iPhone shell's string catalog (iosApp/iosApp/Localizable.xcstrings) for the few texts
- * SwiftUI draws itself, such as the tab bar.
+ * SwiftUI draws itself, such as the tab bar. Android gets one small file per language with our own
+ * words for the few texts its screen library brings along (S1-E16-39).
  * English is the default folder (`values/`), because an app opens in the phone's language when we
  * have it and in English otherwise, like the website (LANG-3; S1-E18-15). The list of languages and
  * the files that name them come from app-languages.ts.
@@ -20,6 +21,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { readFilledLocale } from '../../server/waiting-texts';
 
 import { appLanguages, buildLanguageFiles, defaultLanguage } from './app-languages';
 import { isStaffPath, staffFiles } from './staff-texts';
@@ -54,6 +57,8 @@ export const websiteOnlyFiles: readonly string[] = [
   // The names of the icons of forums and spaces, on the website's forms only (S1-E20-28).
   'forumIcons',
   'footerPages',
+  // A writer's paragraphs in Guess the title, on the website's settings only (S1-E11-114).
+  'guessGame',
   // The contents bar of a writing guide, on the website's guide page only (S1-E11-123).
   'guidePage',
   // The yellow note on the website's Help page; the apps don't draw it (S1-E20-04).
@@ -62,12 +67,8 @@ export const websiteOnlyFiles: readonly string[] = [
   'llms',
   // The manuscript import; the apps have none (S1-E3-31).
   'manuscriptImport',
-  // The pages with names for characters (S1-E3-28).
-  'names',
   'pageHeads',
   'pageNumbers',
-  // The library of writing prompts, on the website's pages only (S1-E11-129).
-  'prompts',
   // The box with this week's prompt on the website's /prompts; the apps draw theirs another way (S1-E11-121).
   'promptBox',
   // The ways to the prompts and the Writers' hub in the website's menus and pages (S1-E21-01).
@@ -78,8 +79,6 @@ export const websiteOnlyFiles: readonly string[] = [
   'storyPage',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
   'translationCredit',
-  // The chapter editor's timer, on the website first; it moves to appFiles when the apps get it (S1-E3-30).
-  'writingTimer',
 ];
 
 /**
@@ -95,6 +94,7 @@ export const appFiles: readonly string[] = [
   'appAtlas',
   'appClasses',
   'appDownload',
+  'appEmptyPages',
   'appForums',
   'appGuides',
   'appHelp',
@@ -146,12 +146,14 @@ export const appFiles: readonly string[] = [
   'manageChapters',
   'matureGate',
   'messages',
+  'names',
   'notices',
   'notifications',
   'parentConsent',
   'people',
   'premium',
   'privacy',
+  'prompts',
   'reading',
   'readingSettings',
   'recipes',
@@ -172,7 +174,9 @@ export const appFiles: readonly string[] = [
   'teamMessage',
   'tips',
   'trial',
+  'wordMeaning',
   'writing',
+  'writingTimer',
   'yourWriting',
 ];
 
@@ -222,6 +226,24 @@ export const iosStringCatalog = 'apps/kotlin/iosApp/iosApp/Localizable.xcstrings
 
 /** Where the sentences iOS shows for {@link iosPermissionKeys} go; Apple fixes the file's name. */
 export const iosPermissionCatalog = 'apps/kotlin/iosApp/iosApp/InfoPlist.xcstrings';
+
+/**
+ * Texts of Android's own screen library that are wrong in some languages, and the text of ours that
+ * takes their place (S1-E16-39). A screen reader says `close_sheet` on the dimmed page behind a
+ * window; the library's German, Swedish and Portuguese words for it are "close the spreadsheet".
+ */
+export const androidLibraryKeys: Readonly<Record<string, string>> = {
+  close_sheet: 'appLibrary:close',
+};
+
+/** Where Android's files for {@link androidLibraryKeys} go, one folder per language. */
+export const androidResourcesFolder = 'apps/kotlin/androidApp/src/main/res';
+
+/**
+ * Folders that need a file of their own although the app has no such language: the library has words
+ * for Portugal, and on a phone from Portugal those would win over ours for Portuguese.
+ */
+const androidRegionFolders: Readonly<Record<string, readonly string[]>> = { pt: ['pt-rPT'] };
 
 /** A translation file: text, lists of text, or nested groups of them. */
 export type TranslationNode = string | string[] | { [key: string]: TranslationNode };
@@ -467,9 +489,9 @@ function textsOfFile(
   fileName: string,
   seenNames: Set<string>,
 ): AppText[] {
-  const tree = JSON.parse(readFileSync(join(root, source), 'utf8')) as {
-    [key: string]: TranslationNode;
-  };
+  // A text that waits for its translation comes back in English (S1-E19-04).
+  const [language = ''] = source.split('/').slice(-2);
+  const tree = readFilledLocale(join(root, localesFolder), language, fileName);
   const entries: AppText[] = [];
   flattenGroup(tree, [fileName], entries);
   for (const entry of entries) {
@@ -486,7 +508,7 @@ function textsOfFile(
  * @param root the repository root.
  * @param languages the languages the apps have.
  * @returns the texts, the same list for each language's file.
- * @throws Error when a key path is missing in a language.
+ * @throws Error when a key path is missing in a language and isn't on the waiting list.
  */
 export function eachLanguageTexts(root: string, languages: readonly string[]): AppText[] {
   const entries: AppText[] = [];
@@ -494,8 +516,11 @@ export function eachLanguageTexts(root: string, languages: readonly string[]): A
     for (const keyPath of eachLanguageKeyPaths) {
       // Step 1: walk down from the file to the text or the group of texts.
       const [fileName = '', ...keys] = keyPath.split('.');
-      const source = join(root, localesFolder, language, `${fileName}.json`);
-      let node = JSON.parse(readFileSync(source, 'utf8')) as TranslationNode | undefined;
+      let node: TranslationNode | undefined = readFilledLocale(
+        join(root, localesFolder),
+        language,
+        fileName,
+      );
       for (const key of keys) {
         node = typeof node === 'object' && !Array.isArray(node) ? node[key] : undefined;
       }
@@ -564,6 +589,40 @@ export function buildAppTextFiles(root: string): Map<string, string> {
   const shellTexts = Object.fromEntries(iosShellKeys.map((key) => [key, key]));
   files.set(iosStringCatalog, iosStringCatalogFile(root, appLanguages, shellTexts));
   files.set(iosPermissionCatalog, iosStringCatalogFile(root, appLanguages, iosPermissionKeys));
+  for (const [path, contents] of androidLibraryFiles(root, appLanguages)) files.set(path, contents);
+  return files;
+}
+
+/**
+ * Builds Android's files with our words for the texts of its screen library.
+ *
+ * @param root the repository root.
+ * @param languages the languages the apps have.
+ * @returns a map from path (relative to the root) to contents.
+ * @throws Error when one of our texts is missing in a language.
+ */
+export function androidLibraryFiles(
+  root: string,
+  languages: readonly string[],
+): Map<string, string> {
+  const files = new Map<string, string>();
+  for (const language of languages) {
+    const texts = Object.entries(androidLibraryKeys).map(([name, key]): AppText => ({
+      kind: 'string',
+      name,
+      text: lookUpText(root, language, key),
+    }));
+    // Android, unlike Compose, drops a bare apostrophe, so it gets a backslash.
+    const contents = stringsFile(`${localesFolder}/${language}`, texts).replace(
+      /<string .*/g,
+      (line) => line.replace(/'/g, "\\'"),
+    );
+    const ownFolder = language === defaultLanguage ? 'values' : `values-${language}`;
+    const regionFolders = (androidRegionFolders[language] ?? []).map((code) => `values-${code}`);
+    for (const folder of [ownFolder, ...regionFolders]) {
+      files.set(`${androidResourcesFolder}/${folder}/text_library.xml`, contents);
+    }
+  }
   return files;
 }
 
@@ -577,11 +636,12 @@ export function buildAppTextFiles(root: string): Map<string, string> {
  * @throws Error when the key is missing or is not a plain text.
  */
 export function lookUpText(root: string, language: string, key: string): string {
-  const [fileName, keyPath = ''] = key.split(':');
-  const tree = JSON.parse(
-    readFileSync(join(root, localesFolder, language, `${fileName}.json`), 'utf8'),
-  ) as TranslationNode;
-  let node: TranslationNode | undefined = tree;
+  const [fileName = '', keyPath = ''] = key.split(':');
+  let node: TranslationNode | undefined = readFilledLocale(
+    join(root, localesFolder),
+    language,
+    fileName,
+  );
   for (const part of keyPath.split('.')) {
     node = typeof node === 'object' && !Array.isArray(node) ? node[part] : undefined;
   }
