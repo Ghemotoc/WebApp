@@ -11,6 +11,7 @@ import { Link } from 'react-router';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { promptWritePath } from '@/features/hub/lib/promptAddresses';
+import { genreOfPromptTopic } from '@/lib/promptLibrary';
 
 import type { LibraryPrompt } from '../api/promptLibrary';
 import { usePromptsTranslation } from '../registerPromptsTranslations';
@@ -24,7 +25,7 @@ const looks = {
 
 /** What the link needs. */
 interface StartPromptLinkProps {
-  prompt: Pick<LibraryPrompt, 'prompt_id' | 'name' | 'words_language' | 'writing_kind'>;
+  prompt: Pick<LibraryPrompt, 'prompt_id' | 'name' | 'words_language' | 'writing_kind' | 'topic'>;
   look: keyof typeof looks;
 }
 
@@ -38,7 +39,7 @@ export function StartPromptLink({ prompt, look }: StartPromptLinkProps) {
   const { userId } = useSession();
   return (
     <Link
-      to={promptWritePath(prompt.prompt_id, userId !== null)}
+      to={promptWritePath(prompt.prompt_id, userId !== null, genreOfPromptTopic(prompt.topic))}
       // The page behind it is for members, so search engines don't follow it.
       rel="nofollow"
       className={looks[look]}

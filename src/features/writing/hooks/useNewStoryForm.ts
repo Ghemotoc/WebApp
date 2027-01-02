@@ -23,6 +23,7 @@ import { useNavigate, useSearchParams, type NavigateFunction } from 'react-route
 import { requireClient } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { promptIdFrom, startStoryFromPrompt } from '@/features/hub/api/hubPrompts';
+import { genresFromPromptAddress } from '@/lib/promptLibrary';
 import { hubPromptsKey } from '@/features/hub/hooks/useHubPrompts';
 import { newStorySchema, type NewStoryInput } from '@/schemas/story';
 import { trackEvent } from '@/lib/analytics/track';
@@ -255,6 +256,8 @@ function useWhereStoryStarted() {
     },
     startedFromSketch: searchParams.get('from') === 'sketch',
     promptId: promptIdFrom(searchParams.get('prompt')),
+    // S1-E11-138: a film or audio prompt starts the story with the genre that sets its layout.
+    startGenres: genresFromPromptAddress(searchParams.get('genre')),
   };
 }
 
@@ -278,9 +281,11 @@ interface CreateRequest {
 export function useNewStoryForm() {
   const { i18n } = useTranslation();
   // The story starts in the language the writer reads the site in (only on the first render).
-  const [answers, setAnswers] = useState<StoryAnswers>(() =>
-    emptyAnswers(startingStoryLanguage(i18n.resolvedLanguage ?? i18n.language)),
-  );
+  const { atlasPathAfter, startedFromSketch, promptId, startGenres } = useWhereStoryStarted();
+  const [answers, setAnswers] = useState<StoryAnswers>(() => ({
+    ...emptyAnswers(startingStoryLanguage(i18n.resolvedLanguage ?? i18n.language)),
+    genreSlugs: startGenres,
+  }));
   const [errors, setErrors] = useState<StoryFieldErrors>({});
   const [formError, setFormError] = useState<NewStoryFormError | null>(null);
   // Nothing is saved before the last step, so a reload asks first once something is typed (S1-E3-22).
@@ -288,7 +293,6 @@ export function useNewStoryForm() {
   const { userId } = useSession();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const { atlasPathAfter, startedFromSketch, promptId } = useWhereStoryStarted();
 
   const create = useMutation({
     mutationFn: async ({ input }: CreateRequest) => createStory(await requireClient(), input),
