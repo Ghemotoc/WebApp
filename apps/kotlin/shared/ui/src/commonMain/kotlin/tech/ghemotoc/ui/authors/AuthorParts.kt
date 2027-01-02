@@ -245,7 +245,7 @@ internal fun AuthorLife(author: AuthorPageAnswer) {
     ) {
         texts.bio?.let { SectionTitle(stringResource(lifeHeading(author.pronoun))) }
         if (languages.size > 1) {
-            ChipRow { languages.forEach { code -> Chip(languageName(code, code), isOn = code == shown) { picked = code } } }
+            ChipRow { languages.forEach { code -> Chip(languageName(code, code).replaceFirstChar { it.uppercase() }, isOn = code == shown) { picked = code } } }
         }
         texts.bio?.let { bio ->
             // An empty line in the text starts a new paragraph.
@@ -301,8 +301,7 @@ internal fun AuthorStartHere(author: AuthorPageAnswer, onOpenStory: (String) -> 
         best.blurb?.takeIf { it.isNotBlank() }?.let {
             Text(it, style = GhemotocText.long.inLanguage(best.languageCode), color = GhemotocTokens.colors.body)
         }
-        ButtonGroup {
-            QuietButton(stringResource(Res.string.authorPages__startReading), { onOpenStory(best.slug) })
-        }
+        // Not in a ButtonGroup: the button starts in line with the cover and the text above it.
+        QuietButton(stringResource(Res.string.authorPages__startReading), { onOpenStory(best.slug) })
     }
 }

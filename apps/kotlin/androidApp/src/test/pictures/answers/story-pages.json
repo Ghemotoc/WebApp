@@ -114,7 +114,12 @@
                 "url": "https://example.org/ana-vesper"
             }
         ],
-        "portrait": null,
+        "portrait": {
+            "path": "ana-vesper.jpg",
+            "credit": "Invented studio",
+            "licence": "cc_by",
+            "source_url": "https://example.org/ana-vesper-portrait"
+        },
         "works_count": 4,
         "kinds": [
             {
