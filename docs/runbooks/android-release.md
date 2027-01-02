@@ -63,7 +63,8 @@ that key must be replaced. The job also stops when it finds one.
 `GHEMOTOC_FIREBASE_SENDER_ID`, from the Android app in the Firebase project's settings. Limit that key to
 the app's ID and a signing fingerprint first, because every copy of the app carries it. Take the fingerprint of
 Google's app signing key (Play Console, App signing), not of our upload key: Google signs the app again, so
-with only ours the notifications would fail on phones that get the app from the store. Without all four values
+with only ours the notifications would fail on phones that get the app from the store. Limit it to two services
+too, Firebase Installations API and FCM Registration API, and never the Generative Language API. Without all four values
 the app is made without notifications. Never put the service account's file here: it belongs to the server.
 
 ## 3. Make a file
