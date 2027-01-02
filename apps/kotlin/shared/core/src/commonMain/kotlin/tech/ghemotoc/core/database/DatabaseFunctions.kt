@@ -4742,6 +4742,26 @@ object StoryLikeStateRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function story_list_genres(). */
+object StoryListGenresRpc {
+    /** The name to call it by. */
+    const val NAME = "story_list_genres"
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("group_key") val groupKey: String? = null,
+        @SerialName("name_en") val nameEn: String? = null,
+        @SerialName("name_ro") val nameRo: String? = null,
+        @SerialName("names") val names: JsonElement? = null,
+        @SerialName("slug") val slug: String? = null,
+        @SerialName("story_count") val storyCount: Double? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
 /** The database function story_list_moods(). */
 object StoryListMoodsRpc {
     /** The name to call it by. */

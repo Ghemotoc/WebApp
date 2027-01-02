@@ -270,6 +270,26 @@ class OwnStoryTest {
         offline.delete("harbor", "Harbor lights")
         assertNull(offline.justDeleted.value)
     }
+
+    @Test
+    fun `genres and moods of a new story go to the database once it is made`() = runTest {
+        val account = StoryAccount(newAccount)
+        repository(account).create(newStory.copy(genres = listOf("fantasy"), moods = listOf("cosy")))
+        assertEquals(
+            listOf("create_story", "set_my_story_genres", "set_my_story_moods", "create_chapter"),
+            account.names,
+        )
+        val sent = account.sentTo("set_my_story_genres").getValue("wanted_genres").jsonArray
+        assertEquals(listOf("fantasy"), sent.map { it.jsonPrimitive.content })
+    }
+
+    @Test
+    fun `a genre the database refuses leaves the story made and says a setting is missing`() = runTest {
+        val account = StoryAccount(newAccount + ("set_my_story_genres" to "offline"))
+        val made = repository(account).create(newStory.copy(genres = listOf("erotica")))
+        assertEquals(false, assertIs<DataResult.Success<MadeStory>>(made).value.hasEverything)
+    }
+
 }
 
 class StoryLabelsTest {

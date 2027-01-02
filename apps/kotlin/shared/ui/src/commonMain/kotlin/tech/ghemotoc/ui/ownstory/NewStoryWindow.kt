@@ -30,8 +30,10 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.LONGEST_BLURB
 import tech.ghemotoc.data.LONGEST_STORY_TITLE
 import tech.ghemotoc.data.MadeStory
+import tech.ghemotoc.data.needsAdultRating
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.FullWindowPage
+import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SettingRow
@@ -53,6 +55,7 @@ import tech.ghemotoc.ui.resources.appReader__placeInBook
 import tech.ghemotoc.ui.resources.appWrite__empty__body
 import tech.ghemotoc.ui.resources.writing__cover__untitled
 import tech.ghemotoc.ui.resources.writing__errors__blurbMissing
+import tech.ghemotoc.ui.resources.writing__genres__needsAdultRating
 import tech.ghemotoc.ui.resources.writing__errors__pickCategory
 import tech.ghemotoc.ui.resources.writing__errors__titleMissing
 import tech.ghemotoc.ui.resources.writing__errors__titleTooLong
@@ -198,6 +201,10 @@ private fun StepFields(model: NewStoryModel, step: NewStoryStep, making: Making)
                 LabelFields(labels, facts.age, if (showsMissing) labels.missing() else emptySet()) { changed ->
                     model.change { it.copy(labels = changed) }
                 }
+                // The rating is picked here, after the genres, so the word about an 18+ genre shows here too.
+                if (!form.isPoetry && needsAdultRating(facts.choices.genres, form.genres, labels.rating)) {
+                    HintLine(stringResource(Res.string.writing__genres__needsAdultRating))
+                }
             }
         }
         if (making is Making.Failed) {
@@ -251,6 +258,8 @@ private fun AboutFields(form: NewStoryForm, facts: NewStoryFacts, missing: Set<M
     BlurbField(stringResource(blurbLabel), form.blurb, blurbProblem(missing), Modifier.focusRequester(blurbFocus)) { typed ->
         change { it.copy(blurb = typed) }
     }
+    if (!form.isPoetry) GenresField(form.genres, facts.choices, form.labels.rating) { genres -> change { it.copy(genres = genres) } }
+    MoodsField(form.moods, facts.choices) { moods -> change { it.copy(moods = moods) } }
     if (!form.isPoetry) SetInRow(form.setIn) { picked -> change { it.copy(setIn = picked) } }
     TagsField(form.tags, facts.knownTags) { tags -> change { it.copy(tags = tags) } }
 }
