@@ -40,6 +40,7 @@ This page holds only what a person must judge. Tests and shared parts hold the r
 ## Texts
 
 - No text typed in the code. Interface text lives in `src/locales/`, in every open language. Text of website pages, help, questions and guides comes from the staff editor.
+- **English first:** a new text may wait for its translation. Write it in `en` and list it in `src/locales/waiting-for-translation.json`; the other languages show the English words. Texts about law, notices, joining, age, parents, ratings, reports, safety and choices about data don't wait, nor do `email`, `statements` and `linkCards`; the check refuses them. Words of the first HTML read through `pageTextsIn()` may wait. Test: `npm run i18n:check`.
 - Romanian uses ș and ț. How to word a text: design lines 9 and 10.
 
 ## Design

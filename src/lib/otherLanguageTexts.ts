@@ -45,17 +45,18 @@ export function rememberedTexts(language: string, namespace: string): object | u
  * @param language - the page's language ("sv", "ro-RO")
  * @param namespace - the text file's name ("searchPages")
  * @param written - the English and the Romanian texts, which the caller imports itself
- * @returns the Romanian texts for Romanian; a remembered language's, with English for a text it
+ * @returns the Romanian texts for Romanian or a remembered language's, with English for a text it
  *   doesn't have yet; English for every other
  */
 export function textsInLanguage<EnglishTexts extends object>(
   language: string,
   namespace: string,
-  written: { en: EnglishTexts; ro: EnglishTexts },
+  written: { en: EnglishTexts; ro: object },
 ): EnglishTexts {
   // Step 1: "ro-RO" reads as "ro".
   const code = language.toLowerCase().split('-')[0] ?? language;
-  if (code === 'ro') return written.ro;
+  // A Romanian text that still waits for its translation reads in English (S1-E19-04).
+  if (code === 'ro') return withEnglishBehind(written.ro, written.en);
   // Step 2: a language whose texts are here, laid over the English ones.
   const own = knownTexts.get(code)?.[namespace];
   return own === undefined ? written.en : withEnglishBehind(own, written.en);

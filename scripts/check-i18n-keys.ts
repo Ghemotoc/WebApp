@@ -13,11 +13,20 @@
  *    scripts/check-other-languages.ts. A language may be half done; only one that is listed as
  *    complete must have every text.
  * 4. English text uses American spelling (S1-E18-19): scripts/check-american-spelling.ts.
+ * 5. A text on the waiting list (src/locales/waiting-for-translation.json; S1-E19-04) may be in
+ *    English only. Once every language has it, the check says to take it off the list. Legal,
+ *    age, parent, report and safety texts may not wait: scripts/texts-in-every-language.ts.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import {
+  fillWaitingTexts,
+  readWaitingKeys,
+  waitingListFile,
+  type TextTree,
+} from '../server/waiting-texts';
 import { normaliseRomanianLetters } from '../src/lib/romanian-text';
 
 import { findBritishSpellings } from './check-american-spelling';
@@ -27,6 +36,7 @@ import {
   otherLanguages,
   type LanguageFindings,
 } from './check-other-languages';
+import { reasonNotToWait } from './texts-in-every-language';
 
 /** The languages that must have the same keys. */
 export const localeLanguages = ['ro', 'en'] as const;
@@ -107,22 +117,92 @@ export function findCedillaLetters(
 }
 
 /**
+ * Reads one translation file as it is written.
+ *
+ * @param localesFolder - absolute path of src/locales
+ * @param language - the folder's name, such as "en"
+ * @param fileName - such as "common.json"
+ * @returns its contents; empty when there is no such file
+ */
+function readTree(localesFolder: string, language: string, fileName: string): TextTree {
+  const path = join(localesFolder, language, fileName);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as TextTree) : {};
+}
+
+/**
+ * Whether every language has its own words for one listed text.
+ *
+ * @param localesFolder - absolute path of src/locales
+ * @param namespace - the file's name without .json
+ * @param key - the English key
+ * @returns true when no language would still show English
+ */
+function isTranslatedEverywhere(localesFolder: string, namespace: string, key: string): boolean {
+  return ['ro', ...otherLanguages].every((language) => {
+    const tree = readTree(localesFolder, language, `${namespace}.json`);
+    // Filling with only this text changes nothing when the language has it already.
+    const filled = fillWaitingTexts(tree, {
+      language,
+      namespace,
+      english: readTree(localesFolder, 'en', `${namespace}.json`),
+      waitingKeys: [`${namespace}:${key}`],
+    });
+    return flattenTranslations(filled).size === flattenTranslations(tree).size;
+  });
+}
+
+/**
+ * Runs check 5 on the waiting list itself.
+ *
+ * @param localesFolder - absolute path of src/locales
+ * @returns one problem per line that shouldn't be on the list
+ */
+export function checkWaitingList(localesFolder: string): TranslationProblem[] {
+  const problems: TranslationProblem[] = [];
+  for (const entry of readWaitingKeys(localesFolder)) {
+    const [namespace = '', key = ''] = entry.split(':');
+    const line = `${waitingListFile}: "${entry}"`;
+    const whyNot = reasonNotToWait(entry);
+    const english = flattenTranslations(readTree(localesFolder, 'en', `${namespace}.json`));
+    if (!english.has(key)) {
+      problems.push(`${line} is not an English text; write it as "file:key" or take it off`);
+    } else if (whyNot !== undefined) {
+      problems.push(`${line} ${whyNot}`);
+    } else if (isTranslatedEverywhere(localesFolder, namespace, key)) {
+      problems.push(`${line} has every language now; take it off the list`);
+    }
+  }
+  return problems;
+}
+
+/**
  * Reads one language's translation files.
  *
  * @param localesFolder - absolute path of src/locales
  * @param language - the folder's name, such as "ro"
- * @returns each namespace with its flattened translations
+ * @returns each namespace with its flattened translations, as the site will have them: a text on
+ *   the waiting list that the language lacks is there in English
  * Errors: throws if a file is not valid JSON, naming the file.
  */
 function readLanguage(localesFolder: string, language: string): Map<string, Map<string, string>> {
   const namespaces = new Map<string, Map<string, string>>();
   const languageFolder = join(localesFolder, language);
+  const waitingKeys = language === 'en' ? [] : readWaitingKeys(localesFolder);
 
   for (const fileName of readdirSync(languageFolder).filter((name) => name.endsWith('.json'))) {
     const filePath = join(languageFolder, fileName);
     try {
       const tree = JSON.parse(readFileSync(filePath, 'utf8')) as TranslationTree;
-      namespaces.set(fileName.replace(/\.json$/, ''), flattenTranslations(tree));
+      const namespace = fileName.replace(/\.json$/, '');
+      const filled = waitingKeys.some((entry) => entry.startsWith(`${namespace}:`))
+        ? fillWaitingTexts(tree, {
+            language,
+            namespace,
+            english: readTree(localesFolder, 'en', fileName),
+            waitingKeys,
+          })
+        : tree;
+      namespaces.set(namespace, flattenTranslations(filled));
     } catch (error) {
       throw new Error(`${language}/${fileName} is not valid JSON: ${String(error)}`);
     }
@@ -184,7 +264,13 @@ export function checkOtherLanguages(localesFolder: string): LanguageFindings {
 function main(): void {
   const localesFolder = fileURLToPath(new URL('../src/locales', import.meta.url));
   const others = checkOtherLanguages(localesFolder);
-  const problems = [...checkLocales(localesFolder), ...others.problems];
+  const problems = [
+    ...checkLocales(localesFolder),
+    ...others.problems,
+    ...checkWaitingList(localesFolder),
+  ];
+  const waiting = readWaitingKeys(localesFolder).length;
+  if (waiting > 0) console.log(`${waiting} text(s) wait for translation (${waitingListFile}).`);
 
   // Warnings first: they never fail the build, but a translator wants to see them.
   for (const warning of others.warnings) console.warn(`warning: ${warning}`);

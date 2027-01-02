@@ -21,6 +21,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { readFilledLocale } from '../../server/waiting-texts';
+
 import { appLanguages, buildLanguageFiles, defaultLanguage } from './app-languages';
 import { isStaffPath, staffFiles } from './staff-texts';
 
@@ -467,9 +469,9 @@ function textsOfFile(
   fileName: string,
   seenNames: Set<string>,
 ): AppText[] {
-  const tree = JSON.parse(readFileSync(join(root, source), 'utf8')) as {
-    [key: string]: TranslationNode;
-  };
+  // A text that waits for its translation comes back in English (S1-E19-04).
+  const [language = ''] = source.split('/').slice(-2);
+  const tree = readFilledLocale(join(root, localesFolder), language, fileName);
   const entries: AppText[] = [];
   flattenGroup(tree, [fileName], entries);
   for (const entry of entries) {
@@ -486,7 +488,7 @@ function textsOfFile(
  * @param root the repository root.
  * @param languages the languages the apps have.
  * @returns the texts, the same list for each language's file.
- * @throws Error when a key path is missing in a language.
+ * @throws Error when a key path is missing in a language and isn't on the waiting list.
  */
 export function eachLanguageTexts(root: string, languages: readonly string[]): AppText[] {
   const entries: AppText[] = [];
@@ -494,8 +496,11 @@ export function eachLanguageTexts(root: string, languages: readonly string[]): A
     for (const keyPath of eachLanguageKeyPaths) {
       // Step 1: walk down from the file to the text or the group of texts.
       const [fileName = '', ...keys] = keyPath.split('.');
-      const source = join(root, localesFolder, language, `${fileName}.json`);
-      let node = JSON.parse(readFileSync(source, 'utf8')) as TranslationNode | undefined;
+      let node: TranslationNode | undefined = readFilledLocale(
+        join(root, localesFolder),
+        language,
+        fileName,
+      );
       for (const key of keys) {
         node = typeof node === 'object' && !Array.isArray(node) ? node[key] : undefined;
       }
@@ -577,11 +582,12 @@ export function buildAppTextFiles(root: string): Map<string, string> {
  * @throws Error when the key is missing or is not a plain text.
  */
 export function lookUpText(root: string, language: string, key: string): string {
-  const [fileName, keyPath = ''] = key.split(':');
-  const tree = JSON.parse(
-    readFileSync(join(root, localesFolder, language, `${fileName}.json`), 'utf8'),
-  ) as TranslationNode;
-  let node: TranslationNode | undefined = tree;
+  const [fileName = '', keyPath = ''] = key.split(':');
+  let node: TranslationNode | undefined = readFilledLocale(
+    join(root, localesFolder),
+    language,
+    fileName,
+  );
   for (const part of keyPath.split('.')) {
     node = typeof node === 'object' && !Array.isArray(node) ? node[part] : undefined;
   }
