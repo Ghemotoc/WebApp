@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { readIconSets } from '../icons/phosphor-sets';
 
 import { phosphorPath } from './phosphor-icons';
+import { fixedMoves } from './svg-moves';
 
 /** Where the generated Kotlin goes. */
 export const kotlinForumLooksFile =
@@ -81,7 +82,8 @@ export function readForumIconPaths(root: string): [string, string][] {
  * @returns the file's contents.
  */
 export function kotlinForumLooks(icons: [string, string][], banners: BannerColour[]): string {
-  const iconLines = icons.map(([name, path]) => `    "${name}" to\n        "${path}",`);
+  // Android 8 misreads a relative move, so each one is written as an absolute one (S1-E16-39).
+  const iconLines = icons.map(([name, path]) => `    "${name}" to\n        "${fixedMoves(path)}",`);
   const bannerLines = banners.map(
     ({ name, colour, isDeep }) =>
       `    "${name}" to BannerLook(Color(0xFF${colour.toUpperCase()}), isDeep = ${isDeep}),`,
