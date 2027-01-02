@@ -60,6 +60,16 @@ class LogInFlowTest {
     }
 
     @Test
+    fun theAddressOfSomebodyWhoJustJoinedStandsThereAlready() {
+        flow.startWith("lia@example.com")
+        assertEquals("lia@example.com", shown.email)
+        // What the person typed is never changed.
+        flow.changeEmail("other@example.com")
+        flow.startWith("lia@example.com")
+        assertEquals("other@example.com", shown.email)
+    }
+
+    @Test
     fun anEmptyFieldIsNamedAndNothingIsSent() {
         flow.submitPassword()
         assertEquals(LogInMessage.EmailMissing, shown.message)

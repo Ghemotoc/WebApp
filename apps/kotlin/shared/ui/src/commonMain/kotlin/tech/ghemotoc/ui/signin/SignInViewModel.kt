@@ -63,12 +63,13 @@ class SignInViewModel(
     /** Almost there. */
     val finish: JoinFlow by lazy { joinFlow(isFinishing = true) }
 
-    /** "Already a member? Log in". */
+    /** "Already a member? Log in"; after joining, with the address the link went to. */
     fun openLogIn() {
+        (join.state.value.step as? JoinStep.EmailSent)?.let { logIn.startWith(it.email) }
         currentPage.value = SignInPage.LogIn
     }
 
-    /** "New here? Join for free". */
+    /** "New here? Join free". */
     fun openJoin() {
         currentPage.value = SignInPage.Join
     }
