@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.story.GateStep
 import tech.ghemotoc.ui.story.HistoricalAcceptance
 import tech.ghemotoc.ui.story.StoryPageRepository
 import tech.ghemotoc.ui.story.VisitAnswers
+import tech.ghemotoc.ui.words.WordLookUp
 
 /** A pause this long in the scrolling saves the place, as on the website. */
 const val SAVE_AFTER_MILLIS = 3_000L
@@ -211,4 +212,13 @@ class ReaderViewModel(backend: GhemotocBackend, address: ReaderAddress) : ViewMo
 
     /** Whether the chapter's passages may be shared, and the links to them. */
     val sharing = PassageSharing(viewModelScope, backend.calls, CommentedChapter(address.storySlug, address.chapterCode))
+
+    private val wordMeanings = backend.wordMeanings
+    private var lookUp: WordLookUp? = null
+
+    /** Looks up words of a story in [language], or null when it has no word list (S1-E4-18b). */
+    fun lookUpIn(language: String): WordLookUp? {
+        val list = wordMeanings.listFor(language) ?: return null
+        return lookUp?.takeIf { it.list === list } ?: WordLookUp(viewModelScope, wordMeanings, list).also { lookUp = it }
+    }
 }

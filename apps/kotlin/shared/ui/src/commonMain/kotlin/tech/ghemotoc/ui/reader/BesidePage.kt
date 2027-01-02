@@ -117,5 +117,6 @@ internal fun passageActions(
         share = notes?.takeIf { maySharePassages }?.let {
             { index -> it.counts.blockAt(index)?.let { block -> share(model.sharing.linkTo(block, GhemotocBrand.siteUrl)) } }
         },
+        meaning = model.lookUpIn(chapter.story.languageCode),
     )
 }

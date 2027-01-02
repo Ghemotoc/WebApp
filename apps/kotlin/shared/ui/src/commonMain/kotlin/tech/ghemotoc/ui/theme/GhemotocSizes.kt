@@ -49,6 +49,10 @@ object GhemotocText {
     val titleMessage: TextStyle
         @Composable get() = GhemotocTypeScale.heading.toTextStyle()
 
+    /** A word in the reader, over what it means. */
+    val titleWord: TextStyle
+        @Composable get() = GhemotocTypeScale.subheading.toTextStyle()
+
     /** The heading of an empty list inside a page. */
     val titleEmpty: TextStyle
         @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
@@ -602,6 +606,14 @@ object GhemotocSize {
     /** The dot at each end of selected words; the finger still has 48. */
     val selectionHandle: Dp
         @Composable get() = 16.dp
+
+    /** The meaning of a selected word, at its widest. */
+    val wordCard: Dp
+        @Composable get() = 360.dp
+
+    /** The meanings in that card; longer ones scroll, so the buttons under them stay in sight. */
+    val wordMeanings: Dp
+        @Composable get() = 260.dp
 
     /** The panel of the open menu at the left of a tablet; 8 stay free on both sides of it. */
     val menu: Dp
