@@ -101,5 +101,6 @@
     "addAnother": "Agregar otro",
     "timerLine": "Temporizador {{time}}",
     "notANumber": "Escribe un número, por ejemplo 2, 1.5 o 1 1/2."
-  }
+  },
+  "characterNames": "Nombres de personajes"
 }

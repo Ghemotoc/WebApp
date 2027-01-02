@@ -454,6 +454,42 @@ object ChapterTranslationSourceRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function character_names_list(). */
+object CharacterNamesListRpc {
+    /** The name to call it by. */
+    const val NAME = "character_names_list"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("name_language") val nameLanguage: String,
+        @SerialName("name_letter") val nameLetter: String? = null,
+        @SerialName("page_number") val pageNumber: Double? = null,
+        @SerialName("wanted_kind") val wantedKind: String,
+        @SerialName("wanted_language") val wantedLanguage: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function character_names_page(). */
+object CharacterNamesPageRpc {
+    /** The name to call it by. */
+    const val NAME = "character_names_page"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("name_language") val nameLanguage: String? = null,
+        @SerialName("wanted_kind") val wantedKind: String,
+        @SerialName("wanted_language") val wantedLanguage: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function check_handle(). */
 object CheckHandleRpc {
     /** The name to call it by. */
@@ -1584,6 +1620,22 @@ object LeaveSpaceRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function library_prompt_page(). */
+object LibraryPromptPageRpc {
+    /** The name to call it by. */
+    const val NAME = "library_prompt_page"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("prompt_number") val promptNumber: Double,
+        @SerialName("wanted_language") val wantedLanguage: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function like_chapter(). */
 object LikeChapterRpc {
     /** The name to call it by. */
@@ -2620,6 +2672,38 @@ object ProfileReaderLevelRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function prompt_library_list(). */
+object PromptLibraryListRpc {
+    /** The name to call it by. */
+    const val NAME = "prompt_library_list"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("wanted_kind") val wantedKind: String,
+        @SerialName("wanted_language") val wantedLanguage: String,
+        @SerialName("wanted_topic") val wantedTopic: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function prompt_library_page(). */
+object PromptLibraryPageRpc {
+    /** The name to call it by. */
+    const val NAME = "prompt_library_page"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("wanted_language") val wantedLanguage: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function prompts_page(). */
 object PromptsPageRpc {
     /** The name to call it by. */
@@ -2703,6 +2787,43 @@ object QuoteCardStateRpc {
     data class Args(
         @SerialName("chapter_code") val chapterCode: String,
         @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function random_character_names(). */
+object RandomCharacterNamesRpc {
+    /** The name to call it by. */
+    const val NAME = "random_character_names"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("how_many") val howMany: Double? = null,
+        @SerialName("name_language") val nameLanguage: String? = null,
+        @SerialName("name_letter") val nameLetter: String? = null,
+        @SerialName("wanted_kind") val wantedKind: String,
+        @SerialName("wanted_language") val wantedLanguage: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function random_library_prompt(). */
+object RandomLibraryPromptRpc {
+    /** The name to call it by. */
+    const val NAME = "random_library_prompt"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("but_not") val butNot: Double? = null,
+        @SerialName("wanted_kind") val wantedKind: String? = null,
+        @SerialName("wanted_language") val wantedLanguage: String,
+        @SerialName("wanted_topic") val wantedTopic: String? = null,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -3318,6 +3439,24 @@ object ScheduleChapterRpc {
         @SerialName("chapter_code") val chapterCode: String,
         @SerialName("publish_at") val publishAt: String,
         @SerialName("tell_followers") val tellFollowers: Boolean? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function search_character_names(). */
+object SearchCharacterNamesRpc {
+    /** The name to call it by. */
+    const val NAME = "search_character_names"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("name_language") val nameLanguage: String? = null,
+        @SerialName("typed_words") val typedWords: String,
+        @SerialName("wanted_kind") val wantedKind: String,
+        @SerialName("wanted_language") val wantedLanguage: String,
     )
 
     /** Reads what it returns: JsonElement. */

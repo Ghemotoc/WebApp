@@ -99,4 +99,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Timer %1$s</string>
     <string name="appWrite__fields__notANumber">Escreva um número, por exemplo 2, 1,5 ou 1 1/2.</string>
+    <string name="appWrite__characterNames">Nomes de personagens</string>
 </resources>

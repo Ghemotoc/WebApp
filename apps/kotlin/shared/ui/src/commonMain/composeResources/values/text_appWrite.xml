@@ -96,4 +96,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Timer %1$s</string>
     <string name="appWrite__fields__notANumber">Write a number, such as 2, 1.5 or 1 1/2.</string>
+    <string name="appWrite__characterNames">Character names</string>
 </resources>

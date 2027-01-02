@@ -101,5 +101,6 @@
     "addAnother": "Ajouter un autre élément",
     "timerLine": "Minuteur {{time}}",
     "notANumber": "Écris un nombre, par exemple 2, 1,5 ou 1 1/2."
-  }
+  },
+  "characterNames": "Noms de personnages"
 }

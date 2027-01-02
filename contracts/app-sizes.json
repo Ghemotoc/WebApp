@@ -247,6 +247,23 @@
       },
       "use": "The time of the writing timer."
     },
+    "characterName": {
+      "value": {
+        "iphone": {
+          "font": "Heading",
+          "size": 50,
+          "lineHeight": 58,
+          "weight": 600
+        },
+        "android": {
+          "font": "Heading",
+          "size": 48,
+          "lineHeight": 56,
+          "weight": 600
+        }
+      },
+      "use": "The name for a character on the card of Character names."
+    },
     "titleMenuStory": {
       "value": {
         "font": "Heading",
@@ -528,6 +545,10 @@
     "timerBar": {
       "value": 120,
       "use": "The bar of the word target beside the writing timer on a wide page."
+    },
+    "letterTile": {
+      "value": 48,
+      "use": "A letter to pick names by; large text makes it higher."
     },
     "bar": {
       "value": {

@@ -16,8 +16,11 @@ import tech.ghemotoc.data.daysUntil
 import tech.ghemotoc.ui.prompts.PromptAnswer
 import tech.ghemotoc.ui.prompts.PromptsRepository
 import tech.ghemotoc.ui.prompts.firstItem
+import tech.ghemotoc.ui.prompts.WritingKind
 import tech.ghemotoc.ui.prompts.promptOfTheWeek
+import tech.ghemotoc.ui.prompts.promptNumberOf
 import tech.ghemotoc.ui.prompts.promptTag
+import tech.ghemotoc.ui.prompts.topicsOf
 
 class PromptsTest {
     private fun prompt(id: String, kind: String = "weekly", isCurrent: Boolean = false) =
@@ -74,5 +77,19 @@ class PromptsTest {
     fun `a day is read from its text, and any other text is none`() {
         assertEquals(CalendarDay(2027, 1, 18), dayNamed("2027-01-18"))
         assertNull(dayNamed("soon"))
+    }
+
+    @Test
+    fun `a library prompt opens from the number at the end of its address`() {
+        assertEquals(2073, promptNumberOf("the-robots-bedtime-question-2073"))
+        assertEquals(12, promptNumberOf("12"))
+        for (address in listOf("fantasy", "story-", "0", "story-007x")) assertNull(promptNumberOf(address), address)
+    }
+
+    @Test
+    fun `topics without a prompt are left out, in the order of the website`() {
+        val counts = mapOf("poem" to mapOf("nature" to 3, "love" to 1, "sad" to 0))
+        assertEquals(listOf("love", "nature"), counts.topicsOf(WritingKind.Poem))
+        assertEquals(emptyList(), counts.topicsOf(WritingKind.Play))
     }
 }

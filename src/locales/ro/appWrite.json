@@ -98,5 +98,6 @@
     "addAnother": "Adaugă încă unul",
     "timerLine": "Cronometru {{time}}",
     "notANumber": "Scrie un număr, de exemplu 2, 1,5 sau 1 1/2."
-  }
+  },
+  "characterNames": "Nume de personaje"
 }

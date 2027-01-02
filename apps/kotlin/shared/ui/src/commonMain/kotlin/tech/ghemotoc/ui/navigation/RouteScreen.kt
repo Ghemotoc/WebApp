@@ -48,6 +48,12 @@ import tech.ghemotoc.ui.library.ShelfScreen
 import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
 import tech.ghemotoc.ui.ownstory.StorySettingsScreen
 import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
+import tech.ghemotoc.ui.names.CharacterNamesScreen
+import tech.ghemotoc.ui.names.NameSearchScreen
+import tech.ghemotoc.ui.names.NamesByLetterScreen
+import tech.ghemotoc.ui.prompts.EarlierPromptsScreen
+import tech.ghemotoc.ui.prompts.OnePromptScreen
+import tech.ghemotoc.ui.prompts.PromptListScreen
 import tech.ghemotoc.ui.prompts.PromptsScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.search.SearchScreen
@@ -131,7 +137,13 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.ClassStories -> ClassStoriesScreen(route.slug, modifier)
         AppRoute.Certificates -> CertificatesScreen(modifier)
         is AppRoute.Certificate -> CertificateScreen(route.id, modifier)
-        is AppRoute.Prompts -> PromptsScreen(route.promptId, modifier)
+        AppRoute.Prompts -> PromptsScreen(modifier)
+        is AppRoute.EarlierPrompts -> EarlierPromptsScreen(route.promptId, modifier)
+        is AppRoute.PromptList -> PromptListScreen(route.kind, route.topic, modifier)
+        is AppRoute.LibraryPrompt -> OnePromptScreen(route.number, modifier)
+        is AppRoute.CharacterNames -> CharacterNamesScreen(route.kind, route.languageSlug, modifier)
+        is AppRoute.NamesByLetter -> NamesByLetterScreen(route, modifier)
+        is AppRoute.NameSearch -> NameSearchScreen(route.kind, route.languageSlug, modifier)
         AppRoute.Guides -> GuidesScreen(modifier)
         is AppRoute.Guide -> GuideScreen(route.guideKey, modifier)
         is AppRoute.StoryChapters -> {

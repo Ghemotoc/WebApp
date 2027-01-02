@@ -72,6 +72,7 @@ class ScreenPicturesTest {
         walkThroughASeries()
         compareOnOtherScreens()
         walkWithTheTimer()
+        walkThroughNamesAndPrompts()
         timerOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
@@ -340,7 +341,7 @@ class ScreenPicturesTest {
             write.copy(name = "tablet-write-largest", textSize = LARGEST_TEXT),
             write.copy(name = "tablet-write-de-largest", language = "de", textSize = LARGEST_TEXT),
             editor.copy(name = "tablet-editor-ro-closed", language = "ro", taps = listOf("Închide lista de povești")),
-            write.copy(name = "tablet-prompts", route = AppRoute.Prompts()),
+            write.copy(name = "tablet-prompts", route = AppRoute.EarlierPrompts()),
         )
     }
 
@@ -542,10 +543,10 @@ class ScreenPicturesTest {
         )
     }
 
-    /** The writing prompts: one for this week, a campaign without stories and an earlier one. */
+    /** The prompts of the weeks: this one, a campaign without stories and an earlier one. The library has its own walk. */
     private fun promptShots(): List<Shot> {
-        val prompts = Shot("prompts", route = AppRoute.Prompts())
-        return listOf(prompts, prompts.copy(name = "prompts-earlier", route = AppRoute.Prompts("prompt-earlier"))).flatMap(::inEveryLook) +
+        val weeks = Shot("prompts-weeks", route = AppRoute.EarlierPrompts())
+        return listOf(weeks, weeks.copy(name = "prompts-earlier", route = AppRoute.EarlierPrompts("prompt-earlier"))).flatMap(::inEveryLook) +
             listOf(Shot("prompts-writer-tab", TopLevelDestination.Write, isAtFoot = true))
     }
 

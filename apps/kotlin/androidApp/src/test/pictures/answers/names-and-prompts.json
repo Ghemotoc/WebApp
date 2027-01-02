@@ -1,0 +1,2516 @@
+{
+ "prompt_library_page": {
+  "card": {
+   "name": "The robot’s bedtime question",
+   "topic": "fantasy",
+   "words": "A robot that looks after children asks the parents a question, after the children are asleep. It wants to know what happens to it when they’re grown up. What do the parents tell it, and what do they tell each other afterward?",
+   "number": 2073,
+   "address": "the-robots-bedtime-question-2073",
+   "written": {
+    "play": 0,
+    "poem": 0,
+    "other": 0,
+    "story": 0
+   },
+   "prompt_id": "69d70942-e93a-484c-9fe2-17fd9f968351",
+   "writing_kind": "play",
+   "words_language": "en"
+  },
+  "week": {
+   "prompt_id": "prompt-week",
+   "prompt_kind": "weekly",
+   "words": "A character finds a letter addressed to them, dated next year.",
+   "words_language": "en",
+   "tag_name": "A letter from next year",
+   "starts_on": "2026-12-21",
+   "ends_on": "2099-12-27",
+   "is_current": true,
+   "campaign_slug": null,
+   "total": 6,
+   "stories": [
+    {
+     "id": "00000000-0000-4000-9100-000000000001",
+     "slug": "sample-1",
+     "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+     "cover": {
+      "kind": "automatic",
+      "style": "label",
+      "accent": null,
+      "design": null,
+      "background": null,
+      "title_font": "reading"
+     },
+     "reads": 1924,
+     "title": "The Salt Mine Choir",
+     "rating": "all_ages",
+     "writer": {
+      "rank": null,
+      "handle": "adult_writer",
+      "display_name": "Lia Scrie",
+      "classic_author": null
+     },
+     "app_only": false,
+     "languages": [],
+     "category_slug": "fiction",
+     "chapter_count": 6,
+     "language_code": "en",
+     "completion_status": "ongoing",
+     "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000007",
+     "slug": "sample-7",
+     "blurb": "Short poems, one stop long.",
+     "cover": {
+      "kind": "automatic",
+      "style": "label",
+      "accent": null,
+      "design": null,
+      "background": null,
+      "title_font": "reading"
+     },
+     "reads": 1924,
+     "title": "Letters I Wrote on the Tram",
+     "rating": "all_ages",
+     "writer": {
+      "rank": null,
+      "handle": "adult_writer",
+      "display_name": "Lia Scrie",
+      "classic_author": null
+     },
+     "app_only": false,
+     "languages": [],
+     "category_slug": "poetry",
+     "chapter_count": 6,
+     "language_code": "en",
+     "completion_status": "ongoing",
+     "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000009",
+     "slug": "sample-9",
+     "blurb": "A play for four people and one very late dinner.",
+     "cover": {
+      "kind": "automatic",
+      "style": "label",
+      "accent": null,
+      "design": null,
+      "background": null,
+      "title_font": "reading"
+     },
+     "reads": 1924,
+     "title": "A Kitchen Trial",
+     "rating": "all_ages",
+     "writer": {
+      "rank": null,
+      "handle": "adult_writer",
+      "display_name": "Lia Scrie",
+      "classic_author": null
+     },
+     "app_only": false,
+     "languages": [],
+     "category_slug": "plays",
+     "chapter_count": 6,
+     "language_code": "en",
+     "completion_status": "completed",
+     "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000002",
+     "slug": "sample-2",
+     "blurb": "The night ferry has one rule: nobody asks where it goes.",
+     "cover": {
+      "kind": "automatic",
+      "style": "label",
+      "accent": null,
+      "design": null,
+      "background": null,
+      "title_font": "reading"
+     },
+     "reads": 1911,
+     "title": "Ferry to Nowhere in Particular",
+     "rating": "all_ages",
+     "writer": {
+      "rank": null,
+      "handle": "adult_writer",
+      "display_name": "Lia Scrie",
+      "classic_author": null
+     },
+     "app_only": false,
+     "languages": [],
+     "category_slug": "fiction",
+     "chapter_count": 6,
+     "language_code": "en",
+     "completion_status": "ongoing",
+     "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000003",
+     "slug": "sample-3",
+     "blurb": "A dog, a field and the longest summer.",
+     "cover": {
+      "kind": "automatic",
+      "style": "label",
+      "accent": null,
+      "design": null,
+      "background": null,
+      "title_font": "reading"
+     },
+     "reads": 1911,
+     "title": "Poppy",
+     "rating": "all_ages",
+     "writer": {
+      "rank": null,
+      "handle": "adult_writer",
+      "display_name": "Lia Scrie",
+      "classic_author": null
+     },
+     "app_only": false,
+     "languages": [],
+     "category_slug": "fiction",
+     "chapter_count": 6,
+     "language_code": "en",
+     "completion_status": "completed",
+     "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000004",
+     "slug": "sample-4",
+     "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+     "cover": {
+      "kind": "automatic",
+      "style": "label",
+      "accent": null,
+      "design": null,
+      "background": null,
+      "title_font": "reading"
+     },
+     "reads": 1911,
+     "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+     "rating": "13_plus",
+     "writer": {
+      "rank": null,
+      "handle": "adult_writer",
+      "display_name": "Lia Scrie",
+      "classic_author": null
+     },
+     "app_only": false,
+     "languages": [],
+     "category_slug": "fiction",
+     "chapter_count": 6,
+     "language_code": "en",
+     "completion_status": "ongoing",
+     "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+    }
+   ]
+  },
+  "kinds": {
+   "play": [
+    {
+     "name": "The borrowed car",
+     "topic": "two-people",
+     "words": "A son gives the car back with a full tank, and he’s washed it too. His mother has never seen him wash anything, so she puts the kettle on and waits. What does she ask him first?",
+     "number": 57,
+     "address": "the-borrowed-car-57",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "cb425010-02ef-4bce-9a46-3007a8d5329d",
+     "writing_kind": "play",
+     "words_language": "en"
+    },
+    {
+     "name": "Dinner at seven",
+     "topic": "family",
+     "words": "Somebody brings a new love home to meet the parents. One handshake with Dad, and two faces go pale. “Have you two met?” asks Mom. How do they know each other?",
+     "number": 59,
+     "address": "dinner-at-seven-59",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "dabacda5-6541-431d-b462-dd866539d0c6",
+     "writing_kind": "play",
+     "words_language": "en"
+    },
+    {
+     "name": "The quiet library",
+     "topic": "comedy",
+     "words": "A couple is breaking up in a library, so they have to do the whole thing in a whisper. Then the librarian leans over and tells one of them, very quietly, “You’re wrong.” What do they say back?",
+     "number": 61,
+     "address": "the-quiet-library-61",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "2b8c373e-b2c4-4d3f-a6e3-e4aa71156f2b",
+     "writing_kind": "play",
+     "words_language": "en"
+    },
+    {
+     "name": "Earth calling",
+     "topic": "fantasy",
+     "words": "An astronaut has waited two years for a voice from Earth. Tonight there is one, and it belongs to a six-year-old who should be asleep. Somebody has to wake the parents. What does the child want first?",
+     "number": 71,
+     "address": "earth-calling-71",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "c47588d4-eddc-4cda-b7a8-e1d3c0e0f675",
+     "writing_kind": "play",
+     "words_language": "en"
+    },
+    {
+     "name": "The good idea",
+     "topic": "work",
+     "words": "Somebody at work presents a brilliant idea, and everybody claps. But it was stolen from a colleague this morning, and the thief doesn’t know that it can’t work. What does the colleague ask, with everybody listening?",
+     "number": 145,
+     "address": "the-good-idea-145",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "dff3f4c5-2ac6-4aa9-8cde-7a0daef82404",
+     "writing_kind": "play",
+     "words_language": "en"
+    }
+   ],
+   "poem": [
+    {
+     "name": "The empty chair",
+     "topic": "missing-you",
+     "words": "There’s one chair at the table that nobody sits on anymore, and nobody moves it either. Some swear they’ve heard a voice near it. Tonight a guest who doesn’t know pulls it out and sits down, and the noises start. What exactly does it say?",
+     "number": 6,
+     "address": "the-empty-chair-6",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "47f90179-0113-4de3-bf17-40a333f3ae70",
+     "writing_kind": "poem",
+     "words_language": "en"
+    },
+    {
+     "name": "Six in the morning",
+     "topic": "home",
+     "words": "It’s six in the morning, and somebody in the kitchen is trying not to wake the house. The spoon clinks, the floor creaks and the kettle starts to sing. Make the whole poem out of sounds. Who wakes up first?",
+     "number": 7,
+     "address": "six-in-the-morning-7",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "88f3e919-d344-459e-a1b2-0a2c2e621800",
+     "writing_kind": "poem",
+     "words_language": "en"
+    },
+    {
+     "name": "The coat pocket",
+     "topic": "small-things",
+     "words": "Somebody puts on Grandpa’s old coat, and there are two train tickets in the pocket. He always said he’d never left the village. Investigate his trip, but more importantly, who was he with?",
+     "number": 8,
+     "address": "the-coat-pocket-8",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "44e0ee25-a510-4575-9146-5325b9792ef3",
+     "writing_kind": "poem",
+     "words_language": "en"
+    },
+    {
+     "name": "Without saying it",
+     "topic": "love",
+     "words": "Two people meet at the station after a year apart, and neither of them can say “I missed you.” So they talk about the weather, the train and the sandwiches. How do we hear it anyway?",
+     "number": 9,
+     "address": "without-saying-it-9",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "f4c476b6-b82a-4810-8515-7b0b4a4b2c86",
+     "writing_kind": "poem",
+     "words_language": "en"
+    },
+    {
+     "name": "Wind with no manners",
+     "topic": "nature",
+     "words": "The wind takes hats, slams doors and reads other people’s newspapers, and it has never once said sorry. Write it a complaint. What does it answer?",
+     "number": 904,
+     "address": "wind-with-no-manners-904",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "fb4a058d-a98f-4113-9e76-0ad2b9c94e2e",
+     "writing_kind": "poem",
+     "words_language": "en"
+    }
+   ],
+   "story": [
+    {
+     "name": "The old address",
+     "topic": "everyday-life",
+     "words": "A parcel comes for somebody who moved away nineteen years ago, so the new tenant takes it to the right house. One look at the sender’s name, and the door slams shut. What’s in the parcel?",
+     "number": 1,
+     "address": "the-old-address-1",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 2
+     },
+     "prompt_id": "71fff644-b9a5-4f65-b198-9ff0d76c8566",
+     "writing_kind": "story",
+     "words_language": "en"
+    },
+    {
+     "name": "The quiet dragon",
+     "topic": "fantasy",
+     "words": "A dragon has moved in at the end of the street, and only wants some peace and quiet. Then a child rings the bell to sell cookies. What does the dragon do?",
+     "number": 11,
+     "address": "the-quiet-dragon-11",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "a5ca5993-2e49-4d60-8f23-4b3033d4e185",
+     "writing_kind": "story",
+     "words_language": "en"
+    },
+    {
+     "name": "The wrong table",
+     "topic": "romance",
+     "words": "Somebody sits down at the wrong table for a first date, and the person there is too polite to say so. They’re having a lovely time when the real date walks in with flowers. What do the three of them say?",
+     "number": 79,
+     "address": "the-wrong-table-79",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "6976aed7-e671-4cbd-8ec6-0a1d776737f3",
+     "writing_kind": "story",
+     "words_language": "en"
+    },
+    {
+     "name": "The photograph",
+     "topic": "horror",
+     "words": "A family looks through their vacation photos, and the same stranger stands at the back of every one, a little closer each time. The last one was taken this morning, in their kitchen. Pull off the mask. What does the stranger want?",
+     "number": 87,
+     "address": "the-photograph-87",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "2571bdcb-7935-4c7b-a57c-92da668ab6e4",
+     "writing_kind": "story",
+     "words_language": "en"
+    },
+    {
+     "name": "The terrible waiter",
+     "topic": "comedy",
+     "words": "A waiter gets every order wrong, and the guests love it so much that there’s a long line outside. Tonight one guest gets exactly the right food, and is furious about it. What does the waiter say?",
+     "number": 97,
+     "address": "the-terrible-waiter-97",
+     "written": {
+      "play": 0,
+      "poem": 0,
+      "other": 0,
+      "story": 0
+     },
+     "prompt_id": "e8487c0a-0232-4e7f-9f82-3ef409de15bc",
+     "writing_kind": "story",
+     "words_language": "en"
+    }
+   ]
+  },
+  "topics": {
+   "play": {
+    "love": 56,
+    "work": 70,
+    "comedy": 74,
+    "family": 70,
+    "school": 49,
+    "fantasy": 65,
+    "friends": 57,
+    "history": 52,
+    "mystery": 61,
+    "one-room": 51,
+    "monologue": 83,
+    "strangers": 64,
+    "two-people": 87,
+    "short-plays": 49
+   },
+   "poem": {
+    "sad": 34,
+    "city": 57,
+    "food": 48,
+    "home": 55,
+    "love": 58,
+    "time": 52,
+    "work": 46,
+    "night": 45,
+    "family": 51,
+    "nature": 67,
+    "people": 65,
+    "animals": 49,
+    "feelings": 55,
+    "childhood": 44,
+    "the-world": 40,
+    "friendship": 43,
+    "missing-you": 51,
+    "short-poems": 38,
+    "for-somebody": 45,
+    "small-things": 57
+   },
+   "story": {
+    "comedy": 56,
+    "family": 56,
+    "horror": 57,
+    "school": 37,
+    "sci-fi": 56,
+    "twists": 38,
+    "animals": 38,
+    "fantasy": 61,
+    "friends": 53,
+    "history": 54,
+    "mystery": 55,
+    "romance": 59,
+    "dialogue": 59,
+    "adventure": 56,
+    "characters": 58,
+    "your-novel": 60,
+    "fairy-tales": 41,
+    "first-lines": 45,
+    "everyday-life": 61
+   }
+  }
+ },
+ "prompt_library_list": {
+  "total": 67,
+  "topics": {
+   "play": {
+    "love": 56,
+    "work": 70,
+    "comedy": 74,
+    "family": 70,
+    "school": 49,
+    "fantasy": 65,
+    "friends": 57,
+    "history": 52,
+    "mystery": 61,
+    "one-room": 51,
+    "monologue": 83,
+    "strangers": 64,
+    "two-people": 87,
+    "short-plays": 49
+   },
+   "poem": {
+    "sad": 34,
+    "city": 57,
+    "food": 48,
+    "home": 55,
+    "love": 58,
+    "time": 52,
+    "work": 46,
+    "night": 45,
+    "family": 51,
+    "nature": 67,
+    "people": 65,
+    "animals": 49,
+    "feelings": 55,
+    "childhood": 44,
+    "the-world": 40,
+    "friendship": 43,
+    "missing-you": 51,
+    "short-poems": 38,
+    "for-somebody": 45,
+    "small-things": 57
+   },
+   "story": {
+    "comedy": 56,
+    "family": 56,
+    "horror": 57,
+    "school": 37,
+    "sci-fi": 56,
+    "twists": 38,
+    "animals": 38,
+    "fantasy": 61,
+    "friends": 53,
+    "history": 54,
+    "mystery": 55,
+    "romance": 59,
+    "dialogue": 59,
+    "adventure": 56,
+    "characters": 58,
+    "your-novel": 60,
+    "fairy-tales": 41,
+    "first-lines": 45,
+    "everyday-life": 61
+   }
+  },
+  "prompts": [
+   {
+    "name": "Wind with no manners",
+    "topic": "nature",
+    "words": "The wind takes hats, slams doors and reads other people’s newspapers, and it has never once said sorry. Write it a complaint. What does it answer?",
+    "number": 904,
+    "address": "wind-with-no-manners-904",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "fb4a058d-a98f-4113-9e76-0ad2b9c94e2e",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "The first snow",
+    "topic": "nature",
+    "words": "A street is noisy all year, and tonight the first snow has switched it off. A boy opens his window at five in the morning. What can he hear that he’s never heard before?",
+    "number": 43,
+    "address": "the-first-snow-43",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "fd1536ae-c286-4de2-b804-8d66fc1e6f44",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "The stubborn weed",
+    "topic": "nature",
+    "words": "A small plant grows through the middle of a parking lot, and by now every car drives around it. One driver was the first. What did she see in it, on a morning when she was already late?",
+    "number": 44,
+    "address": "the-stubborn-weed-44",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "75e9af26-1b6b-4378-95cc-d733d83215c1",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "What the tide leaves",
+    "topic": "nature",
+    "words": "A woman walks on the beach early in the morning, and the sea has left one white dancing shoe there, full of sand. Whose was it, and how did it get into the sea?",
+    "number": 45,
+    "address": "what-the-tide-leaves-45",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "2e0790a4-f550-4074-82b7-691b7c3c2216",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "The old tree’s year",
+    "topic": "nature",
+    "words": "A tree stands in the middle of a schoolyard and hears children all year. Then summer comes, and they all go home. What does the tree hear now?",
+    "number": 106,
+    "address": "the-old-trees-year-106",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "66de7263-7a33-4835-921e-afe1f75a48f6",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "After the storm",
+    "topic": "nature",
+    "words": "The storm is over, the neighbors’ pajamas are hanging in the apple tree, and there’s a garden chair on the roof. Nobody has a chair like that. What else has come to visit?",
+    "number": 107,
+    "address": "after-the-storm-107",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "1c5b6a29-8d0e-4978-a064-dcd841cdd8c6",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "What the mountain sees",
+    "topic": "nature",
+    "words": "A mountain has been looking at the same village for ten thousand years, and nothing much has happened. Then somebody built a ski lift on its shoulder. What does it say about the last hundred years?",
+    "number": 891,
+    "address": "what-the-mountain-sees-891",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "cc779279-797f-4834-bd36-affa825a387d",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "The first green",
+    "topic": "nature",
+    "words": "After the long winter there’s one green thing in a brown field. Make the poem as small as it is. What is it, and who sees it first?",
+    "number": 892,
+    "address": "the-first-green-892",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "8b889b59-bcf0-4185-8834-0c7dc0a7f4c9",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "The river’s to-do list",
+    "topic": "nature",
+    "words": "Imagine a river with a list of things to do before it gets to the sea. What’s on it, and what does it always put off?",
+    "number": 893,
+    "address": "the-rivers-to-do-list-893",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "2481a3f8-c1c3-44a4-84df-820eed8140ae",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "A stone in the hand",
+    "topic": "nature",
+    "words": "A girl picks up a stone and puts it in her pocket. It’s three hundred million years old, and nobody has ever carried it before. What does it think of its first walk?",
+    "number": 894,
+    "address": "a-stone-in-the-hand-894",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "5401bebd-afb5-404f-811a-d94fea0784f5",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "The quarrel of the crows",
+    "topic": "nature",
+    "words": "Two crows have been arguing on the roof since six. Write down what it’s about, from both sides.",
+    "number": 895,
+    "address": "the-quarrel-of-the-crows-895",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "3e6a2590-0eed-41bb-b003-2cb713a47208",
+    "writing_kind": "poem",
+    "words_language": "en"
+   },
+   {
+    "name": "The forest after the fire",
+    "topic": "nature",
+    "words": "There’s been a fire in the forest, and everything’s black. Then there’s something tiny and very green. Start with short lines and let them grow. What does it see when it looks around?",
+    "number": 896,
+    "address": "the-forest-after-the-fire-896",
+    "written": {
+     "play": 0,
+     "poem": 0,
+     "other": 0,
+     "story": 0
+    },
+    "prompt_id": "28566061-4aa9-4b2a-a450-4998236e6956",
+    "writing_kind": "poem",
+    "words_language": "en"
+   }
+  ],
+  "languages": [
+   "da",
+   "de",
+   "en",
+   "es",
+   "fr",
+   "it",
+   "nb",
+   "pt",
+   "ro",
+   "sv"
+  ]
+ },
+ "library_prompt_page": {
+  "total": 0,
+  "prompt": {
+   "name": "The old address",
+   "topic": "everyday-life",
+   "words": "A parcel comes for somebody who moved away nineteen years ago, so the new tenant takes it to the right house. One look at the sender’s name, and the door slams shut. What’s in the parcel?",
+   "number": 1,
+   "address": "the-old-address-1",
+   "written": {
+    "play": 0,
+    "poem": 0,
+    "other": 0,
+    "story": 2
+   },
+   "prompt_id": "71fff644-b9a5-4f65-b198-9ff0d76c8566",
+   "writing_kind": "story",
+   "words_language": "en"
+  },
+  "stories": [
+   {
+    "id": "00000000-0000-4000-9100-000000000001",
+    "slug": "sample-1",
+    "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+    "cover": {
+     "kind": "automatic",
+     "style": "label",
+     "accent": null,
+     "design": null,
+     "background": null,
+     "title_font": "reading"
+    },
+    "reads": 1924,
+    "title": "The Salt Mine Choir",
+    "rating": "all_ages",
+    "writer": {
+     "rank": null,
+     "handle": "adult_writer",
+     "display_name": "Lia Scrie",
+     "classic_author": null
+    },
+    "app_only": false,
+    "languages": [],
+    "category_slug": "fiction",
+    "chapter_count": 6,
+    "language_code": "en",
+    "completion_status": "ongoing",
+    "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+   },
+   {
+    "id": "00000000-0000-4000-9100-000000000007",
+    "slug": "sample-7",
+    "blurb": "Short poems, one stop long.",
+    "cover": {
+     "kind": "automatic",
+     "style": "label",
+     "accent": null,
+     "design": null,
+     "background": null,
+     "title_font": "reading"
+    },
+    "reads": 1924,
+    "title": "Letters I Wrote on the Tram",
+    "rating": "all_ages",
+    "writer": {
+     "rank": null,
+     "handle": "adult_writer",
+     "display_name": "Lia Scrie",
+     "classic_author": null
+    },
+    "app_only": false,
+    "languages": [],
+    "category_slug": "poetry",
+    "chapter_count": 6,
+    "language_code": "en",
+    "completion_status": "ongoing",
+    "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+   },
+   {
+    "id": "00000000-0000-4000-9100-000000000009",
+    "slug": "sample-9",
+    "blurb": "A play for four people and one very late dinner.",
+    "cover": {
+     "kind": "automatic",
+     "style": "label",
+     "accent": null,
+     "design": null,
+     "background": null,
+     "title_font": "reading"
+    },
+    "reads": 1924,
+    "title": "A Kitchen Trial",
+    "rating": "all_ages",
+    "writer": {
+     "rank": null,
+     "handle": "adult_writer",
+     "display_name": "Lia Scrie",
+     "classic_author": null
+    },
+    "app_only": false,
+    "languages": [],
+    "category_slug": "plays",
+    "chapter_count": 6,
+    "language_code": "en",
+    "completion_status": "completed",
+    "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+   },
+   {
+    "id": "00000000-0000-4000-9100-000000000002",
+    "slug": "sample-2",
+    "blurb": "The night ferry has one rule: nobody asks where it goes.",
+    "cover": {
+     "kind": "automatic",
+     "style": "label",
+     "accent": null,
+     "design": null,
+     "background": null,
+     "title_font": "reading"
+    },
+    "reads": 1911,
+    "title": "Ferry to Nowhere in Particular",
+    "rating": "all_ages",
+    "writer": {
+     "rank": null,
+     "handle": "adult_writer",
+     "display_name": "Lia Scrie",
+     "classic_author": null
+    },
+    "app_only": false,
+    "languages": [],
+    "category_slug": "fiction",
+    "chapter_count": 6,
+    "language_code": "en",
+    "completion_status": "ongoing",
+    "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+   },
+   {
+    "id": "00000000-0000-4000-9100-000000000003",
+    "slug": "sample-3",
+    "blurb": "A dog, a field and the longest summer.",
+    "cover": {
+     "kind": "automatic",
+     "style": "label",
+     "accent": null,
+     "design": null,
+     "background": null,
+     "title_font": "reading"
+    },
+    "reads": 1911,
+    "title": "Poppy",
+    "rating": "all_ages",
+    "writer": {
+     "rank": null,
+     "handle": "adult_writer",
+     "display_name": "Lia Scrie",
+     "classic_author": null
+    },
+    "app_only": false,
+    "languages": [],
+    "category_slug": "fiction",
+    "chapter_count": 6,
+    "language_code": "en",
+    "completion_status": "completed",
+    "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+   },
+   {
+    "id": "00000000-0000-4000-9100-000000000004",
+    "slug": "sample-4",
+    "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+    "cover": {
+     "kind": "automatic",
+     "style": "label",
+     "accent": null,
+     "design": null,
+     "background": null,
+     "title_font": "reading"
+    },
+    "reads": 1911,
+    "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+    "rating": "13_plus",
+    "writer": {
+     "rank": null,
+     "handle": "adult_writer",
+     "display_name": "Lia Scrie",
+     "classic_author": null
+    },
+    "app_only": false,
+    "languages": [],
+    "category_slug": "fiction",
+    "chapter_count": 6,
+    "language_code": "en",
+    "completion_status": "ongoing",
+    "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+   }
+  ],
+  "is_listed": true,
+  "languages": [
+   "da",
+   "de",
+   "en",
+   "es",
+   "fr",
+   "it",
+   "nb",
+   "pt",
+   "ro",
+   "sv"
+  ],
+  "is_worth_listing": false
+ },
+ "random_library_prompt": {
+  "name": "The adopted tree",
+  "topic": "family",
+  "words": "Two parents planted a tree on the day they adopted their son. By now the tree and the boy have both had some trouble with the wind. Measure them against each other. Who’s taller, and who needs the stick?",
+  "number": 1212,
+  "address": "the-adopted-tree-1212",
+  "written": {
+   "play": 0,
+   "poem": 0,
+   "other": 0,
+   "story": 0
+  },
+  "prompt_id": "d1c754fd-049d-4129-90c3-289506d7d589",
+  "writing_kind": "poem",
+  "words_language": "en"
+ },
+ "character_names_page": {
+  "card": {
+   "name": "Anya",
+   "meaning": "Grace",
+   "languages": [],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  "list": null,
+  "names": [
+   {
+    "name": "Lúcia",
+    "meaning": "Light",
+    "languages": [
+     {
+      "code": "pt",
+      "slug": "portuguese",
+      "label": "Portuguese",
+      "names": "Portuguese names",
+      "last_one": "Portuguese last name",
+      "first_one": "Portuguese first name",
+      "last_many": "Portuguese last names",
+      "first_many": "Portuguese first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Danijel",
+    "meaning": "God is my judge",
+    "languages": [
+     {
+      "code": "bs",
+      "slug": "bosnian",
+      "label": "Bosnian",
+      "names": "Bosnian names",
+      "last_one": "Bosnian last name",
+      "first_one": "Bosnian first name",
+      "last_many": "Bosnian last names",
+      "first_many": "Bosnian first names"
+     },
+     {
+      "code": "hr",
+      "slug": "croatian",
+      "label": "Croatian",
+      "names": "Croatian names",
+      "last_one": "Croatian last name",
+      "first_one": "Croatian first name",
+      "last_many": "Croatian last names",
+      "first_many": "Croatian first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Emanoil",
+    "meaning": "God is with us",
+    "languages": [
+     {
+      "code": "ro",
+      "slug": "romanian",
+      "label": "Romanian",
+      "names": "Romanian names",
+      "last_one": "Romanian last name",
+      "first_one": "Romanian first name",
+      "last_many": "Romanian last names",
+      "first_many": "Romanian first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Frederick",
+    "meaning": "Peace, ruler",
+    "languages": [
+     {
+      "code": "en",
+      "slug": "english",
+      "label": "English",
+      "names": "English names",
+      "last_one": "English last name",
+      "first_one": "English first name",
+      "last_many": "English last names",
+      "first_many": "English first names"
+     },
+     {
+      "code": "nl",
+      "slug": "dutch",
+      "label": "Dutch",
+      "names": "Dutch names",
+      "last_one": "Dutch last name",
+      "first_one": "Dutch first name",
+      "last_many": "Dutch last names",
+      "first_many": "Dutch first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Szczepan",
+    "meaning": "Crown",
+    "languages": [
+     {
+      "code": "pl",
+      "slug": "polish",
+      "label": "Polish",
+      "names": "Polish names",
+      "last_one": "Polish last name",
+      "first_one": "Polish first name",
+      "last_many": "Polish last names",
+      "first_many": "Polish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Stefán",
+    "meaning": "Crown",
+    "languages": [
+     {
+      "code": "is",
+      "slug": "icelandic",
+      "label": "Icelandic",
+      "names": "Icelandic names",
+      "last_one": "Icelandic last name",
+      "first_one": "Icelandic first name",
+      "last_many": "Icelandic last names",
+      "first_many": "Icelandic first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Mikkel",
+    "meaning": "Who is like God?",
+    "languages": [
+     {
+      "code": "da",
+      "slug": "danish",
+      "label": "Danish",
+      "names": "Danish names",
+      "last_one": "Danish last name",
+      "first_one": "Danish first name",
+      "last_many": "Danish last names",
+      "first_many": "Danish first names"
+     },
+     {
+      "code": "nb",
+      "slug": "norwegian",
+      "label": "Norwegian",
+      "names": "Norwegian names",
+      "last_one": "Norwegian last name",
+      "first_one": "Norwegian first name",
+      "last_many": "Norwegian last names",
+      "first_many": "Norwegian first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Eirik",
+    "meaning": "Ruler",
+    "languages": [
+     {
+      "code": "nb",
+      "slug": "norwegian",
+      "label": "Norwegian",
+      "names": "Norwegian names",
+      "last_one": "Norwegian last name",
+      "first_one": "Norwegian first name",
+      "last_many": "Norwegian last names",
+      "first_many": "Norwegian first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Albertas",
+    "meaning": "Noble, bright",
+    "languages": [
+     {
+      "code": "lt",
+      "slug": "lithuanian",
+      "label": "Lithuanian",
+      "names": "Lithuanian names",
+      "last_one": "Lithuanian last name",
+      "first_one": "Lithuanian first name",
+      "last_many": "Lithuanian last names",
+      "first_many": "Lithuanian first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Pekka",
+    "meaning": "Rock",
+    "languages": [
+     {
+      "code": "fi",
+      "slug": "finnish",
+      "label": "Finnish",
+      "names": "Finnish names",
+      "last_one": "Finnish last name",
+      "first_one": "Finnish first name",
+      "last_many": "Finnish last names",
+      "first_many": "Finnish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   }
+  ],
+  "language": null,
+  "languages": [
+   {
+    "code": "da",
+    "slug": "danish",
+    "label": "Danish",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "z"
+    ]
+   },
+   {
+    "code": "fr",
+    "slug": "french",
+    "label": "French",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "x",
+     "y",
+     "z"
+    ]
+   },
+   {
+    "code": "de",
+    "slug": "german",
+    "label": "German",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "x",
+     "y",
+     "z"
+    ]
+   },
+   {
+    "code": "pl",
+    "slug": "polish",
+    "label": "Polish",
+    "letters": []
+   },
+   {
+    "code": "ro",
+    "slug": "romanian",
+    "label": "Romanian",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "r",
+     "s",
+     "s-comma",
+     "t",
+     "v",
+     "z"
+    ]
+   },
+   {
+    "code": "sv",
+    "slug": "swedish",
+    "label": "Swedish",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "y",
+     "z",
+     "a-ring",
+     "o-umlaut"
+    ]
+   },
+   {
+    "code": null,
+    "slug": "not-known",
+    "label": null,
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "x",
+     "y",
+     "z",
+     "other"
+    ]
+   }
+  ],
+  "has_meanings": true,
+  "has_uncertain": false,
+  "has_last_names": true,
+  "has_other_kind": false,
+  "language_count": 88,
+  "is_worth_listing": true
+ },
+ "character_names_page swedish": {
+  "card": {
+   "name": "Agnes",
+   "meaning": "Pure",
+   "languages": [
+    {
+     "code": "de",
+     "slug": "german",
+     "label": "German",
+     "names": "German names",
+     "last_one": "German last name",
+     "first_one": "German first name",
+     "last_many": "German last names",
+     "first_many": "German first names"
+    },
+    {
+     "code": "sv",
+     "slug": "swedish",
+     "label": "Swedish",
+     "names": "Swedish names",
+     "last_one": "Swedish last name",
+     "first_one": "Swedish first name",
+     "last_many": "Swedish last names",
+     "first_many": "Swedish first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  "list": {
+   "page": 1,
+   "letter": "a",
+   "letters": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "y",
+    "z",
+    "a-ring",
+    "o-umlaut"
+   ],
+   "language": {
+    "code": "sv",
+    "slug": "swedish",
+    "label": "Swedish",
+    "names": "Swedish names",
+    "last_one": "Swedish last name",
+    "first_one": "Swedish first name",
+    "last_many": "Swedish last names",
+    "first_many": "Swedish first names"
+   },
+   "has_meanings": true,
+   "is_worth_listing": false
+  },
+  "names": [
+   {
+    "name": "Kristin",
+    "meaning": "Follower of Christ",
+    "languages": [
+     {
+      "code": "nb",
+      "slug": "norwegian",
+      "label": "Norwegian",
+      "names": "Norwegian names",
+      "last_one": "Norwegian last name",
+      "first_one": "Norwegian first name",
+      "last_many": "Norwegian last names",
+      "first_many": "Norwegian first names"
+     },
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Sverre",
+    "meaning": "Wild",
+    "languages": [
+     {
+      "code": "nb",
+      "slug": "norwegian",
+      "label": "Norwegian",
+      "names": "Norwegian names",
+      "last_one": "Norwegian last name",
+      "first_one": "Norwegian first name",
+      "last_many": "Norwegian last names",
+      "first_many": "Norwegian first names"
+     },
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Einar",
+    "meaning": "Warrior",
+    "languages": [
+     {
+      "code": "nb",
+      "slug": "norwegian",
+      "label": "Norwegian",
+      "names": "Norwegian names",
+      "last_one": "Norwegian last name",
+      "first_one": "Norwegian first name",
+      "last_many": "Norwegian last names",
+      "first_many": "Norwegian first names"
+     },
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Fredrik",
+    "meaning": "Peace, ruler",
+    "languages": [
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     },
+     {
+      "code": "nl",
+      "slug": "dutch",
+      "label": "Dutch",
+      "names": "Dutch names",
+      "last_one": "Dutch last name",
+      "first_one": "Dutch first name",
+      "last_many": "Dutch last names",
+      "first_many": "Dutch first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Erika",
+    "meaning": "Ruler",
+    "languages": [
+     {
+      "code": "en",
+      "slug": "english",
+      "label": "English",
+      "names": "English names",
+      "last_one": "English last name",
+      "first_one": "English first name",
+      "last_many": "English last names",
+      "first_many": "English first names"
+     },
+     {
+      "code": "de",
+      "slug": "german",
+      "label": "German",
+      "names": "German names",
+      "last_one": "German last name",
+      "first_one": "German first name",
+      "last_many": "German last names",
+      "first_many": "German first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Stellan",
+    "meaning": "Crown",
+    "languages": [
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Sigrid",
+    "meaning": "Victory, beautiful",
+    "languages": [
+     {
+      "code": "nb",
+      "slug": "norwegian",
+      "label": "Norwegian",
+      "names": "Norwegian names",
+      "last_one": "Norwegian last name",
+      "first_one": "Norwegian first name",
+      "last_many": "Norwegian last names",
+      "first_many": "Norwegian first names"
+     },
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Harald",
+    "meaning": "Army leader",
+    "languages": [
+     {
+      "code": "nb",
+      "slug": "norwegian",
+      "label": "Norwegian",
+      "names": "Norwegian names",
+      "last_one": "Norwegian last name",
+      "first_one": "Norwegian first name",
+      "last_many": "Norwegian last names",
+      "first_many": "Norwegian first names"
+     },
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Irina",
+    "meaning": "Peace",
+    "languages": [
+     {
+      "code": "ro",
+      "slug": "romanian",
+      "label": "Romanian",
+      "names": "Romanian names",
+      "last_one": "Romanian last name",
+      "first_one": "Romanian first name",
+      "last_many": "Romanian last names",
+      "first_many": "Romanian first names"
+     },
+     {
+      "code": "sv",
+      "slug": "swedish",
+      "label": "Swedish",
+      "names": "Swedish names",
+      "last_one": "Swedish last name",
+      "first_one": "Swedish first name",
+      "last_many": "Swedish last names",
+      "first_many": "Swedish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Louise",
+    "meaning": "Famous in battle",
+    "languages": [
+     {
+      "code": "fr",
+      "slug": "french",
+      "label": "French",
+      "names": "French names",
+      "last_one": "French last name",
+      "first_one": "French first name",
+      "last_many": "French last names",
+      "first_many": "French first names"
+     },
+     {
+      "code": "de",
+      "slug": "german",
+      "label": "German",
+      "names": "German names",
+      "last_one": "German last name",
+      "first_one": "German first name",
+      "last_many": "German last names",
+      "first_many": "German first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   }
+  ],
+  "language": {
+   "code": "sv",
+   "slug": "swedish",
+   "label": "Swedish",
+   "names": "Swedish names",
+   "last_one": "Swedish last name",
+   "first_one": "Swedish first name",
+   "last_many": "Swedish last names",
+   "first_many": "Swedish first names"
+  },
+  "languages": [
+   {
+    "code": "da",
+    "slug": "danish",
+    "label": "Danish",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "z"
+    ]
+   },
+   {
+    "code": "fr",
+    "slug": "french",
+    "label": "French",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "x",
+     "y",
+     "z"
+    ]
+   },
+   {
+    "code": "de",
+    "slug": "german",
+    "label": "German",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "x",
+     "y",
+     "z"
+    ]
+   },
+   {
+    "code": "pl",
+    "slug": "polish",
+    "label": "Polish",
+    "letters": []
+   },
+   {
+    "code": "ro",
+    "slug": "romanian",
+    "label": "Romanian",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "r",
+     "s",
+     "s-comma",
+     "t",
+     "v",
+     "z"
+    ]
+   },
+   {
+    "code": "sv",
+    "slug": "swedish",
+    "label": "Swedish",
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "y",
+     "z",
+     "a-ring",
+     "o-umlaut"
+    ]
+   },
+   {
+    "code": null,
+    "slug": "not-known",
+    "label": null,
+    "letters": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r",
+     "s",
+     "t",
+     "u",
+     "v",
+     "w",
+     "x",
+     "y",
+     "z",
+     "other"
+    ]
+   }
+  ],
+  "has_meanings": true,
+  "has_uncertain": false,
+  "has_last_names": true,
+  "has_other_kind": true,
+  "language_count": 88,
+  "is_worth_listing": true
+ },
+ "character_names_list": {
+  "page": 1,
+  "names": [
+   {
+    "name": "Tage",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Teres",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thage",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thea",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Theres",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Therése",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Theresia",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thilda",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thiodolf",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thommy",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thor-Leif",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thora",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thorhilda",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thorsten",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Thuva",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Tindra",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Tjorven",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Tomas",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Tonette",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Tonie",
+    "meaning": null,
+    "is_uncertain": false,
+    "meaning_language": "en"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "starts_with": "Ta"
+   },
+   {
+    "page": 2,
+    "starts_with": "To"
+   }
+  ],
+  "letter": "t",
+  "letters": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "h",
+   "i",
+   "j",
+   "k",
+   "l",
+   "m",
+   "n",
+   "o",
+   "p",
+   "q",
+   "r",
+   "s",
+   "t",
+   "u",
+   "v",
+   "w",
+   "y",
+   "z",
+   "a-ring",
+   "o-umlaut"
+  ],
+  "language": {
+   "code": "sv",
+   "slug": "swedish",
+   "label": "Swedish",
+   "names": "Swedish names",
+   "last_one": "Swedish last name",
+   "first_one": "Swedish first name",
+   "last_many": "Swedish last names",
+   "first_many": "Swedish first names"
+  },
+  "has_meanings": false,
+  "is_worth_listing": false
+ },
+ "search_character_names": {
+  "names": [
+   {
+    "name": "Stela",
+    "meaning": "Star",
+    "languages": [
+     {
+      "code": "pl",
+      "slug": "polish",
+      "label": "Polish",
+      "names": "Polish names",
+      "last_one": "Polish last name",
+      "first_one": "Polish first name",
+      "last_many": "Polish last names",
+      "first_many": "Polish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Stella",
+    "meaning": "Star",
+    "languages": [
+     {
+      "code": "it",
+      "slug": "italian",
+      "label": "Italian",
+      "names": "Italian names",
+      "last_one": "Italian last name",
+      "first_one": "Italian first name",
+      "last_many": "Italian last names",
+      "first_many": "Italian first names"
+     },
+     {
+      "code": "nl",
+      "slug": "dutch",
+      "label": "Dutch",
+      "names": "Dutch names",
+      "last_one": "Dutch last name",
+      "first_one": "Dutch first name",
+      "last_many": "Dutch last names",
+      "first_many": "Dutch first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Seren",
+    "meaning": "Star",
+    "languages": [
+     {
+      "code": "tr",
+      "slug": "turkish",
+      "label": "Turkish",
+      "names": "Turkish names",
+      "last_one": "Turkish last name",
+      "first_one": "Turkish first name",
+      "last_many": "Turkish last names",
+      "first_many": "Turkish first names"
+     },
+     {
+      "code": "cy",
+      "slug": "welsh",
+      "label": "Welsh",
+      "names": "Welsh names",
+      "last_one": "Welsh last name",
+      "first_one": "Welsh first name",
+      "last_many": "Welsh last names",
+      "first_many": "Welsh first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Estella",
+    "meaning": "Star",
+    "languages": [],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Estela",
+    "meaning": "Star",
+    "languages": [
+     {
+      "code": "es",
+      "slug": "spanish",
+      "label": "Spanish",
+      "names": "Spanish names",
+      "last_one": "Spanish last name",
+      "first_one": "Spanish first name",
+      "last_many": "Spanish last names",
+      "first_many": "Spanish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   },
+   {
+    "name": "Estrella",
+    "meaning": "Star",
+    "languages": [
+     {
+      "code": "es",
+      "slug": "spanish",
+      "label": "Spanish",
+      "names": "Spanish names",
+      "last_one": "Spanish last name",
+      "first_one": "Spanish first name",
+      "last_many": "Spanish last names",
+      "first_many": "Spanish first names"
+     }
+    ],
+    "is_uncertain": false,
+    "meaning_language": "en"
+   }
+  ],
+  "is_spelling": false
+ },
+ "random_character_names": [
+  {
+   "name": "Lúcia",
+   "meaning": "Light",
+   "languages": [
+    {
+     "code": "pt",
+     "slug": "portuguese",
+     "label": "Portuguese",
+     "names": "Portuguese names",
+     "last_one": "Portuguese last name",
+     "first_one": "Portuguese first name",
+     "last_many": "Portuguese last names",
+     "first_many": "Portuguese first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Danijel",
+   "meaning": "God is my judge",
+   "languages": [
+    {
+     "code": "bs",
+     "slug": "bosnian",
+     "label": "Bosnian",
+     "names": "Bosnian names",
+     "last_one": "Bosnian last name",
+     "first_one": "Bosnian first name",
+     "last_many": "Bosnian last names",
+     "first_many": "Bosnian first names"
+    },
+    {
+     "code": "hr",
+     "slug": "croatian",
+     "label": "Croatian",
+     "names": "Croatian names",
+     "last_one": "Croatian last name",
+     "first_one": "Croatian first name",
+     "last_many": "Croatian last names",
+     "first_many": "Croatian first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Emanoil",
+   "meaning": "God is with us",
+   "languages": [
+    {
+     "code": "ro",
+     "slug": "romanian",
+     "label": "Romanian",
+     "names": "Romanian names",
+     "last_one": "Romanian last name",
+     "first_one": "Romanian first name",
+     "last_many": "Romanian last names",
+     "first_many": "Romanian first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Frederick",
+   "meaning": "Peace, ruler",
+   "languages": [
+    {
+     "code": "en",
+     "slug": "english",
+     "label": "English",
+     "names": "English names",
+     "last_one": "English last name",
+     "first_one": "English first name",
+     "last_many": "English last names",
+     "first_many": "English first names"
+    },
+    {
+     "code": "nl",
+     "slug": "dutch",
+     "label": "Dutch",
+     "names": "Dutch names",
+     "last_one": "Dutch last name",
+     "first_one": "Dutch first name",
+     "last_many": "Dutch last names",
+     "first_many": "Dutch first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Szczepan",
+   "meaning": "Crown",
+   "languages": [
+    {
+     "code": "pl",
+     "slug": "polish",
+     "label": "Polish",
+     "names": "Polish names",
+     "last_one": "Polish last name",
+     "first_one": "Polish first name",
+     "last_many": "Polish last names",
+     "first_many": "Polish first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Stefán",
+   "meaning": "Crown",
+   "languages": [
+    {
+     "code": "is",
+     "slug": "icelandic",
+     "label": "Icelandic",
+     "names": "Icelandic names",
+     "last_one": "Icelandic last name",
+     "first_one": "Icelandic first name",
+     "last_many": "Icelandic last names",
+     "first_many": "Icelandic first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Mikkel",
+   "meaning": "Who is like God?",
+   "languages": [
+    {
+     "code": "da",
+     "slug": "danish",
+     "label": "Danish",
+     "names": "Danish names",
+     "last_one": "Danish last name",
+     "first_one": "Danish first name",
+     "last_many": "Danish last names",
+     "first_many": "Danish first names"
+    },
+    {
+     "code": "nb",
+     "slug": "norwegian",
+     "label": "Norwegian",
+     "names": "Norwegian names",
+     "last_one": "Norwegian last name",
+     "first_one": "Norwegian first name",
+     "last_many": "Norwegian last names",
+     "first_many": "Norwegian first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Eirik",
+   "meaning": "Ruler",
+   "languages": [
+    {
+     "code": "nb",
+     "slug": "norwegian",
+     "label": "Norwegian",
+     "names": "Norwegian names",
+     "last_one": "Norwegian last name",
+     "first_one": "Norwegian first name",
+     "last_many": "Norwegian last names",
+     "first_many": "Norwegian first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Albertas",
+   "meaning": "Noble, bright",
+   "languages": [
+    {
+     "code": "lt",
+     "slug": "lithuanian",
+     "label": "Lithuanian",
+     "names": "Lithuanian names",
+     "last_one": "Lithuanian last name",
+     "first_one": "Lithuanian first name",
+     "last_many": "Lithuanian last names",
+     "first_many": "Lithuanian first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  },
+  {
+   "name": "Pekka",
+   "meaning": "Rock",
+   "languages": [
+    {
+     "code": "fi",
+     "slug": "finnish",
+     "label": "Finnish",
+     "names": "Finnish names",
+     "last_one": "Finnish last name",
+     "first_one": "Finnish first name",
+     "last_many": "Finnish last names",
+     "first_many": "Finnish first names"
+    }
+   ],
+   "is_uncertain": false,
+   "meaning_language": "en"
+  }
+ ],
+ "create_story_character": "character-1"
+}

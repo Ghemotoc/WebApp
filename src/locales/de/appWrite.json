@@ -98,5 +98,6 @@
     "addAnother": "Weitere hinzufügen",
     "timerLine": "Timer {{time}}",
     "notANumber": "Schreib eine Zahl, zum Beispiel 2, 1,5 oder 1 1/2."
-  }
+  },
+  "characterNames": "Namen für Figuren"
 }

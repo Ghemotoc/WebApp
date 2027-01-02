@@ -7,7 +7,11 @@
  */
 package tech.ghemotoc.ui.navigation
 
+import tech.ghemotoc.data.NamesKind
 import tech.ghemotoc.ui.library.OwnList
+import tech.ghemotoc.ui.prompts.WritingKind
+import tech.ghemotoc.ui.prompts.promptNumberOf
+import tech.ghemotoc.ui.prompts.topicsOfKind
 
 /** A chapter's address may name a passage, "/p12" or "/p12-15"; the app opens the chapter. */
 private const val STORY_PARTS = 2
@@ -22,6 +26,12 @@ private const val SPACE_PARTS = 3
 
 /** "/guides/start/how-to-start-a-story". */
 private const val GUIDE_PARTS = 3
+
+/** "/prompts/stories/fantasy". */
+private const val TOPIC_PARTS = 3
+
+/** "/character-names/swedish/t", and "/2" after it for a letter with many names. */
+private const val LETTER_PARTS = 3
 
 /** "/write/s/the-salt-mine-choir/settings". */
 private const val SETTINGS_PARTS = 4
@@ -58,8 +68,9 @@ fun routeForSitePath(path: String): AppRoute? {
         "spaces" -> spaceRoute(parts)
         "class" -> AppRoute.JoinClass(parts.getOrNull(1)).takeIf { parts.size <= 2 }
         "certificates" -> certificateRoute(parts)
-        // "/prompts#<ID>" names one prompt.
-        "prompts" -> AppRoute.Prompts(place.ifEmpty { null }).takeIf { parts.size == 1 }
+        "prompts" -> promptRoute(parts, place)
+        "character-names" -> namesRoute(NamesKind.First, parts)
+        "character-last-names" -> namesRoute(NamesKind.Last, parts)
         "guides" -> guideRoute(parts)
         "inbox" -> inboxRoute(path.substringBefore('#')).takeIf { parts.size == 1 }
         // "/my-reports#S-000123" names one decision.
@@ -110,6 +121,32 @@ private fun writeRoute(parts: List<String>): AppRoute? {
         "languages" -> AppRoute.StoryLanguages(parts[2])
         else -> null
     }
+}
+
+/**
+ * The library of prompts, a list of it, one prompt, or the weekly prompts (pageOfOnePart() in src/lib/promptLibrary.ts).
+ *
+ * @param place "/prompts#<ID>" names one weekly prompt: a link from before the library stood there.
+ */
+private fun promptRoute(parts: List<String>, place: String): AppRoute? {
+    val kind = WritingKind.entries.firstOrNull { it.address == parts.getOrNull(1) }
+    return when (parts.size) {
+        1 -> if (place.isEmpty()) AppRoute.Prompts else AppRoute.EarlierPrompts(place)
+        2 -> when {
+            parts[1] == "earlier" -> AppRoute.EarlierPrompts()
+            kind != null -> AppRoute.PromptList(kind)
+            else -> promptNumberOf(parts[1])?.let { AppRoute.LibraryPrompt(it) }
+        }
+        TOPIC_PARTS -> kind?.takeIf { parts[2] in topicsOfKind.getValue(it) }?.let { AppRoute.PromptList(it, parts[2]) }
+        else -> null
+    }
+}
+
+/** The names, those of one language, or those with one letter; the later parts of a long letter open at its start. */
+private fun namesRoute(kind: NamesKind, parts: List<String>): AppRoute? = when (parts.size) {
+    1, 2 -> AppRoute.CharacterNames(kind, parts.getOrNull(1))
+    LETTER_PARTS, LETTER_PARTS + 1 -> AppRoute.NamesByLetter(kind, parts[1], parts[2])
+    else -> null
 }
 
 /** The guides or one of them; an area's page and an author's are on the website. */

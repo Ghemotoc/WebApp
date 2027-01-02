@@ -125,6 +125,10 @@ object GhemotocText {
     val timer: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 20, 24, 600, 0.0, false).toTextStyle()
 
+    /** The name for a character on the card of Character names. */
+    val characterName: TextStyle
+        @Composable get() = forSystem(iphone = GhemotocTextStyle(GhemotocFontRole.Heading, 50, 58, 600, 0.0, false), android = GhemotocTextStyle(GhemotocFontRole.Heading, 48, 56, 600, 0.0, false)).toTextStyle()
+
     /** The story to continue, at the foot of the side menu. */
     val titleMenuStory: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 15, 20, 600, 0.0, false).toTextStyle()
@@ -366,6 +370,10 @@ object GhemotocSize {
     /** The bar of the word target beside the writing timer on a wide page. */
     val timerBar: Dp
         @Composable get() = 120.dp
+
+    /** A letter to pick names by; large text makes it higher. */
+    val letterTile: Dp
+        @Composable get() = 48.dp
 
     /** The top bar. */
     val bar: Dp

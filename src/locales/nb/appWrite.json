@@ -98,5 +98,6 @@
     "addAnother": "Legg til en til",
     "timerLine": "Tidtaker {{time}}",
     "notANumber": "Skriv et tall, for eksempel 2, 1,5 eller 1 1/2."
-  }
+  },
+  "characterNames": "Navn på karakterer"
 }

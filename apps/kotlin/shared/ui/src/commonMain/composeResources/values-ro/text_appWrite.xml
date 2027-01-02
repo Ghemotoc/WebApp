@@ -96,4 +96,5 @@
     <!-- %1 = time -->
     <string name="appWrite__fields__timerLine">Cronometru %1$s</string>
     <string name="appWrite__fields__notANumber">Scrie un număr, de exemplu 2, 1,5 sau 1 1/2.</string>
+    <string name="appWrite__characterNames">Nume de personaje</string>
 </resources>
