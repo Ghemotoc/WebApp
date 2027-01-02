@@ -68,7 +68,7 @@ private fun LazyListScope.trendingChips(tags: List<String>, actions: SearchActio
 internal fun LazyListScope.typedTagRows(tags: List<FoundTag>, actions: SearchActions) {
     if (tags.isEmpty()) return
     item(key = "typed-tags") {
-        PageSection(top = GhemotocSpace.tiny) {
+        PageSection {
             ChipRow {
                 tags.forEach { tag ->
                     val name = stringResource(Res.string.search__trending__tag, tag.name)

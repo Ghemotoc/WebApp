@@ -60,16 +60,23 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
  *
  * @param onOpenFilter opens the Filter window.
  */
-internal fun LazyListScope.searchResults(results: SearchResults, actions: SearchActions, onOpenFilter: () -> Unit) {
-    if (!results.searched.isTag) item(key = "tabs") { PageSection { ResultTabs(results, actions.openTab) } }
+internal fun LazyListScope.searchResults(
+    results: SearchResults,
+    actions: SearchActions,
+    onOpenFilter: () -> Unit,
+    isCountOnTabs: Boolean = true,
+    onTabsMeasured: (isCountOnTabs: Boolean) -> Unit = {},
+) {
+    if (!results.searched.isTag) item(key = "tabs") { PageSection { ResultTabs(results, actions.openTab, onTabsMeasured) } }
     when (results.tab) {
         SearchTab.Stories -> {
             // A search without a story has nothing to filter; one that filters left empty has.
             val hasFilter = results.storyTotal != 0 || results.request?.isFiltered == true
             if (hasFilter) item(key = "head") {
                 PageSection(top = GhemotocSpace.tiny) {
-                    // The Stories tab says the number already; a tag has no tabs, so its head says it.
-                    val count = if (results.searched.isTag) foundCount(results.storyTotal) else null
+                    // The head says the number only when no tab does: a tag has no tabs, and narrow
+                    // tabs show their words alone.
+                    val count = if (results.searched.isTag || !isCountOnTabs) foundCount(results.storyTotal) else null
                     results.filter(actions)?.let { StoryListHead(it, count, onOpenFilter) }
                 }
             }
@@ -84,7 +91,7 @@ internal fun LazyListScope.searchResults(results: SearchResults, actions: Search
 
 /** "Stories 24 | Writers 1 | Together 20+ | Spaces 0", as on the website (S1-E16-112). */
 @Composable
-private fun ResultTabs(results: SearchResults, onOpen: (SearchTab) -> Unit) {
+private fun ResultTabs(results: SearchResults, onOpen: (SearchTab) -> Unit, onMeasured: (isCountOnTabs: Boolean) -> Unit) {
     val counts = listOf(
         countWords(results.stories),
         countWords(results.writers),
@@ -97,8 +104,15 @@ private fun ResultTabs(results: SearchResults, onOpen: (SearchTab) -> Unit) {
         Res.string.search__tabs__writers,
         Res.string.search__tabs__together,
         Res.string.search__tabs__spaces,
-    ).mapIndexed { index, name -> listOf(stringResource(name), counts[index]).filter { it.isNotEmpty() }.joinToString(" ") }
-    TabsRow(names, results.tab.ordinal, onPick = { onOpen(SearchTab.entries[it]) })
+    ).map { stringResource(it) }
+    val counted = names.mapIndexed { index, name -> listOf(name, counts[index]).filter { it.isNotEmpty() }.joinToString(" ") }
+    TabsRow(
+        counted,
+        results.tab.ordinal,
+        onPick = { onOpen(SearchTab.entries[it]) },
+        words = names,
+        onWordsOnly = { onMeasured(!it) },
+    )
 }
 
 /** A tab's count, or nothing while its list is still on its way. */
