@@ -25,6 +25,7 @@ import tech.ghemotoc.android.notifying.NotificationQuestion
 import tech.ghemotoc.android.notifying.PressedNotifications
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.platform.appChoicesFor
+import tech.ghemotoc.ui.teamtexts.FollowTeamTexts
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /** Hosts the phone frame, drawn edge to edge with the system bars kept clear. */
@@ -54,6 +55,7 @@ class MainActivity : ComponentActivity() {
         // database settings, so screens show "could not load" instead of crashing (APPS-ANDROID-9).
         setContent {
             CompositionLocalProvider(LocalGhemotocBackend provides AppBackend.backend) {
+                FollowTeamTexts()
                 GhemotocTheme {
                     PhoneFrame()
                 }

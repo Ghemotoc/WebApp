@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.series
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.JoinKind
 import tech.ghemotoc.data.OtherAnswer
 import tech.ghemotoc.ui.atlas.withoutLinkMarks
@@ -24,6 +23,7 @@ import tech.ghemotoc.ui.resources.appAtlas__series__moveOrKeep
 import tech.ghemotoc.ui.resources.atlas__series__atlas__shared__characters
 import tech.ghemotoc.ui.resources.atlas__series__atlas__shared__ideas
 import tech.ghemotoc.ui.resources.atlas__series__atlas__shared__world
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The page. @param onChange one answer changed. */

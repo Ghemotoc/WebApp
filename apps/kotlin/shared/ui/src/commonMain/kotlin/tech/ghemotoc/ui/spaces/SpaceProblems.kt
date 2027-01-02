@@ -8,8 +8,6 @@ package tech.ghemotoc.ui.spaces
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.forums.waitMinutes
@@ -25,6 +23,8 @@ import tech.ghemotoc.ui.resources.spaces__failures__signed_out
 import tech.ghemotoc.ui.resources.spaces__failures__too_many
 import tech.ghemotoc.ui.resources.spaces__failures__too_many_unknown
 import tech.ghemotoc.ui.resources.spaces__failures__unreachable
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Every refusal of joining and leaving. @property hint the short code the database sends with it, or null. */
 enum class SpaceRefusal(val hint: String?, internal val words: StringResource) {

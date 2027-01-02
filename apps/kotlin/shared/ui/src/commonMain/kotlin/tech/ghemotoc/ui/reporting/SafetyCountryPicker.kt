@@ -18,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.coveredCountries
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickField
@@ -29,6 +28,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.safety__block__chooseCountry
 import tech.ghemotoc.ui.resources.safety__block__notYourCountry
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

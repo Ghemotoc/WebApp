@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.atlas
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.OwnDetail
@@ -40,6 +39,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__parts__label
 import tech.ghemotoc.ui.resources.atlas__readers__parts__look_and_voice
 import tech.ghemotoc.ui.resources.atlas__readers__parts__notes
 import tech.ghemotoc.ui.story.chapterTitle
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The database's name for the writer's notes, the one part of a sheet that isn't a ready-made group. */
 private const val NOTES = "notes"

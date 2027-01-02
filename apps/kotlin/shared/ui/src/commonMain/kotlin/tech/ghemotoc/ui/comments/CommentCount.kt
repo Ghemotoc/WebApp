@@ -17,13 +17,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.components.LinkChip
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.comments__section__eyebrow
 import tech.ghemotoc.ui.resources.reading__reader__endMeta__comments
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** What the chip knows. @property hasPage false when comments are off and there are none to read. */
 data class CommentCount(val total: Int = 0, val hasPage: Boolean = true)

@@ -24,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import okio.FileSystem
 import okio.SYSTEM
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.OwnChapterRow
 import tech.ghemotoc.data.OwnData
@@ -58,6 +57,7 @@ import tech.ghemotoc.ui.resources.dataExport__word__chapterNumber
 import tech.ghemotoc.ui.resources.manageChapters__download
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

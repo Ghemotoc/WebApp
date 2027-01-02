@@ -15,7 +15,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.LibraryAudience
 import tech.ghemotoc.core.database.ProfileAudience
@@ -69,6 +68,7 @@ import tech.ghemotoc.ui.resources.privacy__storiesInSearch__hint
 import tech.ghemotoc.ui.resources.privacy__suggest__parentAgreed
 import tech.ghemotoc.ui.resources.privacy__suggest__waiting
 import tech.ghemotoc.ui.resources.privacy__writingNow__hint
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** What the page's rows can change. */
 private class PrivacyActions(

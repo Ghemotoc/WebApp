@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.MyChapter
 import tech.ghemotoc.data.MyStory
@@ -68,6 +67,7 @@ import tech.ghemotoc.ui.resources.writing__storyCard__chapters
 import tech.ghemotoc.ui.resources.writing__storyCard__settings
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.stories.TitleRow
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

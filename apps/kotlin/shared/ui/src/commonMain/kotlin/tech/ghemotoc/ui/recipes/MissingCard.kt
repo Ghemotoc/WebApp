@@ -24,13 +24,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.MissingPart
 import tech.ghemotoc.ui.components.RowInGroup
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.editor__recipe__missingTitle
 import tech.ghemotoc.ui.resources.editor__recipe__stepEmpty
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

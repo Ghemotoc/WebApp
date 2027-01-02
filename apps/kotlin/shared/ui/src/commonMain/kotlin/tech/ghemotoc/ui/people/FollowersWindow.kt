@@ -7,8 +7,6 @@
 package tech.ghemotoc.ui.people
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.components.shownDay
@@ -19,6 +17,8 @@ import tech.ghemotoc.ui.resources.people__followers__followedOn
 import tech.ghemotoc.ui.resources.people__followers__onlyYou
 import tech.ghemotoc.ui.resources.people__followers__title
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.getString
+import tech.ghemotoc.ui.teamtexts.stringResource
 import kotlin.time.Instant
 
 /** The window. */

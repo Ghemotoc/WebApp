@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.ownstory
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.AiDisclosure
 import tech.ghemotoc.core.database.AgeBand
 import tech.ghemotoc.core.database.StoryRating
@@ -42,6 +41,7 @@ import tech.ghemotoc.ui.resources.writing__visibility__options__private
 import tech.ghemotoc.ui.resources.writing__visibility__options__public
 import tech.ghemotoc.ui.resources.writing__visibility__options__unlisted
 import tech.ghemotoc.ui.story.categoryName
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The category whose chapters are poems, and the one written in scenes. */
 internal const val POETRY = "poetry"

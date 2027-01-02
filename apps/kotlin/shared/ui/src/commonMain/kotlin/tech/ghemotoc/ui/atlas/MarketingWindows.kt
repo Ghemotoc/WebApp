@@ -12,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.MarketingDetail
@@ -41,6 +40,7 @@ import tech.ghemotoc.ui.resources.atlas__marketing__details__saveFailed
 import tech.ghemotoc.ui.resources.atlas__marketing__details__tooMany
 import tech.ghemotoc.ui.resources.atlas__marketing__hints__back_cover_blurb
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The longest name and text of the writer's own note (the database's limits). */
 private const val LONGEST_DETAIL_NAME = 80

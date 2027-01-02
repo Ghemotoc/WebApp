@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
@@ -46,6 +45,7 @@ import tech.ghemotoc.ui.resources.comments__section__resumeNotActive
 import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
 

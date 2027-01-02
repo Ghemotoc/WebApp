@@ -16,7 +16,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
@@ -29,6 +28,7 @@ import tech.ghemotoc.ui.resources.reading__contents__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

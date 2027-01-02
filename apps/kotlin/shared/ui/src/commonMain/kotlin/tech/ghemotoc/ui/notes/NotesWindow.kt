@@ -28,8 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.comments.CommentActing
 import tech.ghemotoc.ui.comments.CommentNoticeLine
@@ -63,6 +61,8 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSpace

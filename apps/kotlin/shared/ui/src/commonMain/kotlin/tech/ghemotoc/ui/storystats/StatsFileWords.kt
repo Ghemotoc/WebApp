@@ -7,7 +7,6 @@
 package tech.ghemotoc.ui.storystats
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryStats
 import tech.ghemotoc.data.StatsDays
 import tech.ghemotoc.data.written
@@ -33,6 +32,7 @@ import tech.ghemotoc.ui.resources.storyStats__totals__followers
 import tech.ghemotoc.ui.resources.storyStats__totals__likes
 import tech.ghemotoc.ui.resources.storyStats__totals__reads
 import tech.ghemotoc.ui.resources.storyStats__totals__shares
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The file's words. [stats] says which chapters, countries, languages and places need a name. */
 @Composable

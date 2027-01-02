@@ -12,7 +12,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.MainButton
@@ -29,6 +28,7 @@ import tech.ghemotoc.ui.resources.people__safety__blockShort
 import tech.ghemotoc.ui.resources.people__safety__unblock
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

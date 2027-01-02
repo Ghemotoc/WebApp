@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.MyStory
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
@@ -50,6 +49,7 @@ import tech.ghemotoc.ui.resources.names__use__title
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

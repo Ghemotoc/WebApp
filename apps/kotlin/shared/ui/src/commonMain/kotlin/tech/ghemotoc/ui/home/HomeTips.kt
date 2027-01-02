@@ -21,7 +21,6 @@ import androidx.compose.ui.semantics.semantics
 import kotlin.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.LocalHasLineUnder
@@ -32,6 +31,7 @@ import tech.ghemotoc.ui.resources.appHome__genresInSearch
 import tech.ghemotoc.ui.resources.appHome__hideTips
 import tech.ghemotoc.ui.resources.appHome__statsTip
 import tech.ghemotoc.ui.resources.editor__recipe__tips
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

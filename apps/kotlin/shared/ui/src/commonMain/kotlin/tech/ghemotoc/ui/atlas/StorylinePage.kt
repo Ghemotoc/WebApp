@@ -19,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ActChapters
 import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.ScreenState
@@ -53,6 +52,7 @@ import tech.ghemotoc.ui.resources.atlas__storyline__board__noAct
 import tech.ghemotoc.ui.resources.atlas__storyline__heading
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__edit
 import tech.ghemotoc.ui.story.isPoetry
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** What the page shows. @property isPoetry true when each chapter is a poem. */

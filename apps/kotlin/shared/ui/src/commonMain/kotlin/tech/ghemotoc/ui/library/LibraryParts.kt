@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.EmptyPage
@@ -42,6 +41,7 @@ import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

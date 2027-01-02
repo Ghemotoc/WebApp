@@ -9,8 +9,6 @@ import androidx.compose.runtime.Composable
 import kotlin.time.Clock
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.ChapterPlace
@@ -52,6 +50,8 @@ import tech.ghemotoc.ui.stories.partCount
 import tech.ghemotoc.ui.story.categoryName
 import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The kind of a chapter with a number; the others go by a name, such as Prologue. */
 internal const val PLAIN_CHAPTER = "chapter"

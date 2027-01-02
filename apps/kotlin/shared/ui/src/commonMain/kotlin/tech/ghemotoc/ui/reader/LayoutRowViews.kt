@@ -29,7 +29,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.rules.HIGHEST_SERVINGS
@@ -56,6 +55,7 @@ import tech.ghemotoc.ui.resources.recipes__servings__more
 import tech.ghemotoc.ui.resources.recipes__servings__now
 import tech.ghemotoc.ui.resources.recipes__servings__recipeServes
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

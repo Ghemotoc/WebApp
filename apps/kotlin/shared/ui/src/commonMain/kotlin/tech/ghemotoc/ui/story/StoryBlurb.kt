@@ -24,12 +24,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__details
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

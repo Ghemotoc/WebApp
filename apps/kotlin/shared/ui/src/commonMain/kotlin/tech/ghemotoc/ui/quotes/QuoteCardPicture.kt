@@ -32,7 +32,6 @@ import androidx.compose.ui.text.style.TextAlign
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okio.Path
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.platform.PhoneFile
@@ -43,6 +42,7 @@ import tech.ghemotoc.ui.resources.appReader__quote__words
 import tech.ghemotoc.ui.resources.sharing__quote__altText
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocLightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace

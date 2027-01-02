@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.relationshipSwatches
 import tech.ghemotoc.data.swatchOf
@@ -51,6 +50,7 @@ import tech.ghemotoc.ui.resources.atlas__connections__map__swatches__red
 import tech.ghemotoc.ui.resources.atlas__connections__map__swatches__violet
 import tech.ghemotoc.ui.resources.atlas__connections__map__swatches__yellow
 import tech.ghemotoc.ui.resources.atlas__readers__characters__done
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

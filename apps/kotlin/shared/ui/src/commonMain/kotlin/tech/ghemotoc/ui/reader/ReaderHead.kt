@@ -15,7 +15,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import kotlin.math.roundToInt
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.components.ContentCard
@@ -29,6 +28,7 @@ import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__whyWePubli
 import tech.ghemotoc.ui.resources.reading__reader__goToSavedPlace
 import tech.ghemotoc.ui.resources.reading__reader__savedPlace
 import tech.ghemotoc.ui.resources.reading__reader__savedPlace_poem
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

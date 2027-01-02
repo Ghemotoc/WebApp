@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.MainButton
@@ -23,6 +22,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__characters__done
 import tech.ghemotoc.ui.resources.atlas__readers__characters__keptPrivate
 import tech.ghemotoc.ui.resources.atlas__readers__item__groupLabel
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**

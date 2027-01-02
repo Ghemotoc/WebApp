@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.ChapterAppearance
 import tech.ghemotoc.data.Mention
@@ -39,6 +38,7 @@ import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__kinds__idea
 import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__kinds__scene
 import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__loadFailed
 import tech.ghemotoc.ui.story.chapterTitle
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** "Appears in", with the chapters whose plan has the character. @param chapters null when that couldn't be read. */

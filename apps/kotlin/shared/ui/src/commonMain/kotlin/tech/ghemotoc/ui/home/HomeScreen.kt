@@ -18,7 +18,6 @@ import androidx.compose.ui.text.intl.Locale
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.rules.appLanguageFor
 import tech.ghemotoc.data.ScreenState
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.resources.appHome__visitorTitle
 import tech.ghemotoc.ui.resources.common__nav__home
 import tech.ghemotoc.ui.signin.CheckSavedSession
 import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * What a tap on Home can do.

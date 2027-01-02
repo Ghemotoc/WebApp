@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.SharedPart
 import tech.ghemotoc.data.SharedSection
@@ -70,6 +69,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__preview__note
 import tech.ghemotoc.ui.resources.atlas__readers__preview__nothing
 import tech.ghemotoc.ui.resources.reading__storyPage__world__areas__family_tree
 import tech.ghemotoc.ui.resources.reading__storyPage__world__areas__relationship_map
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

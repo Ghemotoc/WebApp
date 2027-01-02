@@ -9,7 +9,6 @@ package tech.ghemotoc.ui.recipes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.LayoutLimits
 import tech.ghemotoc.core.rules.MissingPart
 import tech.ghemotoc.core.rules.RecipeDraft
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.resources.editor__recipe__servesUnitHint
 import tech.ghemotoc.ui.resources.editor__recipe__storyBehindHint
 import tech.ghemotoc.ui.resources.editor__recipe__tips
 import tech.ghemotoc.ui.resources.editor__recipe__total
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 @Composable

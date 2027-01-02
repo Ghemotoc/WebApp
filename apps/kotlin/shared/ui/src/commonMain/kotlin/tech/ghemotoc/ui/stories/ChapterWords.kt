@@ -10,7 +10,6 @@ package tech.ghemotoc.ui.stories
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__poemNumber
 import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__acknowledgements
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.resources.common__chapterKinds__names__preface
 import tech.ghemotoc.ui.resources.common__chapterKinds__names__prologue
 import tech.ghemotoc.ui.resources.common__chapterKinds__names__references
 import tech.ghemotoc.ui.resources.library__lists__page__chapterNumberOnly
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The kind of a plain, numbered chapter. */
 const val NUMBERED_CHAPTER = "chapter"

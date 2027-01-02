@@ -32,8 +32,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.BarMenu
@@ -100,6 +98,8 @@ import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
 import tech.ghemotoc.ui.stories.timeAtEnd
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize

@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AccountClosing
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.FactsText
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.withoutLastWordAlone
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace

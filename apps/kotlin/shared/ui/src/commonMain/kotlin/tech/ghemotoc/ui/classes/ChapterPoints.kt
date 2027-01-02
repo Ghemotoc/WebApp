@@ -14,8 +14,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -27,6 +25,8 @@ import tech.ghemotoc.ui.resources.classPoints__chapter__teacher__shown
 import tech.ghemotoc.ui.resources.classPoints__chapter__teacher__title
 import tech.ghemotoc.ui.resources.classPoints__table__title
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The button and its window. @param title the chapter's name, for the writer's window. */
 @Composable

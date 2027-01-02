@@ -20,7 +20,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlanFields
 import tech.ghemotoc.data.PlanChange
 import tech.ghemotoc.ui.components.FieldTyping
@@ -38,6 +37,7 @@ import tech.ghemotoc.ui.resources.atlas__chapterPlan__worldSort
 import tech.ghemotoc.ui.resources.atlas__chapterPlan__worldSortHint
 import tech.ghemotoc.ui.resources.atlas__chapterPlan__worldSortInvalid
 import tech.ghemotoc.ui.resources.atlas__characters__details__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * A value with a window of its own.

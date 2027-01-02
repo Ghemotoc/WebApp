@@ -7,8 +7,6 @@
 package tech.ghemotoc.ui.spaces
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.components.shownDay
@@ -22,6 +20,8 @@ import tech.ghemotoc.ui.resources.spaces__members__title
 import tech.ghemotoc.ui.resources.spaces__row__ownerDeleted
 import tech.ghemotoc.ui.resources.spaces__runs__owner
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.getString
+import tech.ghemotoc.ui.teamtexts.stringResource
 import kotlin.time.Instant
 
 /** The window. @param slug the space's address. */

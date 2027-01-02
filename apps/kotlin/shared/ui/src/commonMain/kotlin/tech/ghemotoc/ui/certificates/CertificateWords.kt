@@ -10,7 +10,6 @@ package tech.ghemotoc.ui.certificates
 import androidx.compose.runtime.Composable
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.ui.classes.ClassResult
@@ -66,6 +65,7 @@ import tech.ghemotoc.ui.resources.eachLanguage__ro__certificates__sheet__issuedS
 import tech.ghemotoc.ui.resources.eachLanguage__ro__certificates__sheet__kicker
 import tech.ghemotoc.ui.resources.eachLanguage__ro__certificates__sheet__teacherRole
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The sentences for each result. Each marks the programme's name with <b>. */
 internal class CertificateSentences(

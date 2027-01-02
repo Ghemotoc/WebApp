@@ -14,7 +14,6 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.AppLanguages
 import tech.ghemotoc.core.api.ConsentFailure
 import tech.ghemotoc.core.api.ConsentRequest
@@ -73,6 +72,7 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The screen. @param modifier size and padding from the frame. */
 @Composable

@@ -15,7 +15,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ReaderComment
 import tech.ghemotoc.data.ReaderCommentsPage
 import tech.ghemotoc.ui.components.LastRow
@@ -43,6 +42,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.stories.timeAgo
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.resources.writing__allComments__everyStory
 import tech.ghemotoc.ui.resources.writing__allComments__heading

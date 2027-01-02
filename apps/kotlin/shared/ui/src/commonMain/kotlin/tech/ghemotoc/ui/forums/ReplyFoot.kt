@@ -20,7 +20,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.FieldBox
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.resources.forums__reply__logIn
 import tech.ghemotoc.ui.resources.forums__reply__missing
 import tech.ghemotoc.ui.resources.forums__reply__notActive
 import tech.ghemotoc.ui.search.CrossIcon
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

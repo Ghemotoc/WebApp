@@ -18,13 +18,13 @@ import tech.ghemotoc.ui.resources.library__thanks__button
 import tech.ghemotoc.ui.resources.library__thanks__hint
 import tech.ghemotoc.ui.resources.library__thanks__sent
 import kotlinx.serialization.Serializable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.SendFinishedThanksRpc
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.call
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

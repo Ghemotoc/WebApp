@@ -20,7 +20,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.AtlasRelationship
@@ -66,6 +65,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.manageChapters__rename
 import tech.ghemotoc.ui.resources.manageChapters__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**

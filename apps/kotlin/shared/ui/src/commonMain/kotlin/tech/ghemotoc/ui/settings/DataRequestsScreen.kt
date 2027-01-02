@@ -23,7 +23,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataRequest
 import tech.ghemotoc.data.dayNamed
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -72,6 +71,7 @@ import tech.ghemotoc.ui.resources.dataRequests__mine__yesLabel
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

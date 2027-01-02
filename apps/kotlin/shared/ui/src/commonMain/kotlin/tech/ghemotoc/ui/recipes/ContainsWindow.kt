@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.RecipeFields
 import tech.ghemotoc.core.rules.RecipeDraft
 import tech.ghemotoc.ui.components.CheckRow
@@ -27,6 +26,7 @@ import tech.ghemotoc.ui.resources.editor__footnote__done
 import tech.ghemotoc.ui.resources.editor__recipe__contains
 import tech.ghemotoc.ui.resources.editor__recipe__containsHint
 import tech.ghemotoc.ui.resources.editor__recipe__diet
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** "Contains" and "Diet" with what is ticked. */

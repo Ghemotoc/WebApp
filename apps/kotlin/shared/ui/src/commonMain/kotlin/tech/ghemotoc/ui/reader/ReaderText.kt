@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.Dp
 import kotlin.time.Clock
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.rules.isRightToLeft
 import tech.ghemotoc.data.ChapterLayoutFields
@@ -19,6 +18,7 @@ import tech.ghemotoc.ui.components.RunningWith
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__newerApp
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**

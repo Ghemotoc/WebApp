@@ -15,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.ChapterChange
 import tech.ghemotoc.data.ChapterStage
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.resources.manageChapters__moveDialog__keep
 import tech.ghemotoc.ui.resources.manageChapters__moveDialog__title
 import tech.ghemotoc.ui.resources.manageChapters__preview
 import tech.ghemotoc.ui.resources.manageChapters__unpublish
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**

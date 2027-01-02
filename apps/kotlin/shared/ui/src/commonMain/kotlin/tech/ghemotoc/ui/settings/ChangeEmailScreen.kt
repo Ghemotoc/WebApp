@@ -24,7 +24,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
@@ -65,6 +64,7 @@ import tech.ghemotoc.ui.signin.LinkLine
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.signin.SendAgainButton
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

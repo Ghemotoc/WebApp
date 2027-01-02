@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.HowToDraft
 import tech.ghemotoc.core.rules.LayoutLimits
 import tech.ghemotoc.core.rules.MissingPart
@@ -29,6 +28,7 @@ import tech.ghemotoc.ui.resources.editor__recipe__storyBehind
 import tech.ghemotoc.ui.resources.editor__titlePromptHowTo
 import tech.ghemotoc.ui.resources.editor__titlePromptRecipe
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.write.EditorColumn
 import tech.ghemotoc.ui.write.TitleField

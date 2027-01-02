@@ -11,7 +11,6 @@ package tech.ghemotoc.ui.stories
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.authorNames__ancientEgyptian
@@ -33,6 +32,7 @@ import tech.ghemotoc.ui.resources.authorNames__taoist
 import tech.ghemotoc.ui.resources.authorNames__traditional
 import tech.ghemotoc.ui.resources.authorNames__unknownLyricist
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The descriptions the database holds, in lower case, and their words. */
 private val DESCRIPTIONS: Map<String, StringResource> = mapOf(

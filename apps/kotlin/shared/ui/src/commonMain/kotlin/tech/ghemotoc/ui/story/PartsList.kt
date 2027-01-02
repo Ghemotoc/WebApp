@@ -12,8 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.text.font.FontWeight
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListRow
@@ -32,6 +30,8 @@ import tech.ghemotoc.ui.resources.reading__missingParts__showNext
 import tech.ghemotoc.ui.resources.reading__missingParts__showRun
 import tech.ghemotoc.ui.resources.reading__storyPage__numberedChapter
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

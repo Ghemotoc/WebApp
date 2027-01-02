@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.reader
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.HowToFields
 import tech.ghemotoc.core.api.RecipeFields
 import tech.ghemotoc.core.rules.RecipeAmount
@@ -58,6 +57,7 @@ import tech.ghemotoc.ui.resources.recipes__units__tsp
 import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** "1 h 20 min". */
 @Composable

@@ -18,8 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.HeadingWithLink
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
@@ -58,6 +56,8 @@ import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

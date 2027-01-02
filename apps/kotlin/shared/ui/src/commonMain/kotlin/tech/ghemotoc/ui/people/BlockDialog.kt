@@ -14,7 +14,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BlockRepository
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
@@ -29,6 +28,7 @@ import tech.ghemotoc.ui.resources.people__blockDialog__confirm
 import tech.ghemotoc.ui.resources.people__blockDialog__failed
 import tech.ghemotoc.ui.resources.people__blockDialog__saving
 import tech.ghemotoc.ui.resources.people__blockDialog__title
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Keeps a block on its way while the phone turns. */
 class BlockViewModel(blocks: BlockRepository) : ViewModel() {

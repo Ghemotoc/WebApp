@@ -18,7 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.FieldTyping
@@ -31,6 +30,7 @@ import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.editor__footnote__count
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** From this part of its limit on, a field says how long its text is. */

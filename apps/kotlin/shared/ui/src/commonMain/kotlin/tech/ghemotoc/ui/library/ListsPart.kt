@@ -9,12 +9,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__listsNote
 import tech.ghemotoc.ui.resources.library__tabs__following
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

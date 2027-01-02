@@ -13,7 +13,6 @@ package tech.ghemotoc.ui.recipes
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.HowToFields
 import tech.ghemotoc.core.api.RecipeFields
 import tech.ghemotoc.core.rules.HowToTextWords
@@ -95,6 +94,7 @@ import tech.ghemotoc.ui.resources.editor__recipe__units__tbsp
 import tech.ghemotoc.ui.resources.editor__recipe__units__to_taste
 import tech.ghemotoc.ui.resources.editor__recipe__units__tsp
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Stands for a number or a word that is filled in later; no text of the app holds these. */
 private const val FIRST = "\u0001"

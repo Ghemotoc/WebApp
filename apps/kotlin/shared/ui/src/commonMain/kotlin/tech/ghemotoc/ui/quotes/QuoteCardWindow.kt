@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
@@ -53,6 +52,7 @@ import tech.ghemotoc.ui.resources.sharing__quote__saveImage
 import tech.ghemotoc.ui.resources.sharing__quote__savedImage
 import tech.ghemotoc.ui.resources.sharing__quote__switchedOff
 import tech.ghemotoc.ui.resources.sharing__quote__title
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

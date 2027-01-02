@@ -29,8 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import kotlin.math.roundToInt
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LinkButton
@@ -57,6 +55,8 @@ import tech.ghemotoc.ui.resources.guides__guides__next
 import tech.ghemotoc.ui.resources.guides__guides__report
 import tech.ghemotoc.ui.resources.reading__reader__minutesLeft
 import tech.ghemotoc.ui.resources.sharing__button__button
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

@@ -6,8 +6,6 @@
 package tech.ghemotoc.ui.library
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProgressBar
@@ -20,6 +18,8 @@ import tech.ghemotoc.ui.resources.library__goal__noneTitle
 import tech.ghemotoc.ui.resources.library__goal__progress
 import tech.ghemotoc.ui.resources.library__goal__set
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The box. @param onChange opens the page that sets the goal. */
 @Composable

@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.ui.components.IconButton
@@ -42,6 +41,7 @@ import tech.ghemotoc.ui.resources.atlas__characters__nameRequired
 import tech.ghemotoc.ui.resources.atlas__characters__newCharacter
 import tech.ghemotoc.ui.resources.atlas__characters__roleLabel
 import tech.ghemotoc.ui.resources.names__use__findName
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 

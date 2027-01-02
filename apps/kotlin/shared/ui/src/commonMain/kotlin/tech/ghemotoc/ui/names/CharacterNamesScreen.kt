@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.NameLanguage
 import tech.ghemotoc.data.NamesKind
 import tech.ghemotoc.data.NamesPage
@@ -78,6 +77,7 @@ import tech.ghemotoc.ui.resources.names__use__button
 import tech.ghemotoc.ui.resources.names__use__buttonLabel
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

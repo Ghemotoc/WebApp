@@ -26,7 +26,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ListPage
@@ -55,6 +54,7 @@ import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Keeps the search and its results while a story is open on top or the phone turns. */
 class SearchViewModel(backend: GhemotocBackend, notes: DeviceNotes, language: String) : ViewModel() {

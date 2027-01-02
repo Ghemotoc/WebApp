@@ -14,7 +14,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.platform.rememberTimerSound
@@ -25,6 +24,7 @@ import tech.ghemotoc.ui.resources.recipes__timer__finished
 import tech.ghemotoc.ui.resources.recipes__timer__pause
 import tech.ghemotoc.ui.resources.recipes__timer__resume
 import tech.ghemotoc.ui.resources.recipes__timer__start
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** How often a running timer looks at the clock. */
 private val LookEvery = 500.milliseconds

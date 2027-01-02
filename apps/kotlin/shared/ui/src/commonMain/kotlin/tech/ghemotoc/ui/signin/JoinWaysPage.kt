@@ -17,7 +17,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.FormPage
 import tech.ghemotoc.ui.components.QuietButton
@@ -32,6 +31,7 @@ import tech.ghemotoc.ui.resources.auth__signUp__terms__privacyLink
 import tech.ghemotoc.ui.resources.auth__signUp__terms__termsLink
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__haveAccount
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

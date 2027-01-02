@@ -22,7 +22,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.ui.components.BarMenu
@@ -60,6 +59,7 @@ import tech.ghemotoc.ui.resources.messages__chat__moreFor
 import tech.ghemotoc.ui.resources.messages__chat__reportLabel
 import tech.ghemotoc.ui.resources.messages__request__deleted
 import tech.ghemotoc.ui.resources.messages__request__noThanks
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The page. @param modifier size and padding from the frame. @param onChanged a request was answered. */

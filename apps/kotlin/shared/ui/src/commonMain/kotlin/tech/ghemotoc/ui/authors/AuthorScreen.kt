@@ -30,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.Chip
 import tech.ghemotoc.ui.components.ChipRow
@@ -70,6 +69,7 @@ import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.storyFactsOfOneWriter
 import tech.ghemotoc.ui.stories.storyGrid
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** What a tap on the page can do. */

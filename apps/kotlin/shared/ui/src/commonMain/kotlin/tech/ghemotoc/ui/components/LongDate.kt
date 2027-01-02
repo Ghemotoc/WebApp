@@ -7,8 +7,6 @@
 package tech.ghemotoc.ui.components
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.CalendarDay
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.ui.resources.Res
@@ -16,6 +14,8 @@ import tech.ghemotoc.ui.resources.appProfile__longDate
 import tech.ghemotoc.ui.resources.appWrite__dayAndMonth
 import tech.ghemotoc.ui.signin.monthNames
 import tech.ghemotoc.ui.stories.keptTogether
+import tech.ghemotoc.ui.teamtexts.getString
+import tech.ghemotoc.ui.teamtexts.stringResource
 import kotlin.time.Instant
 
 /** The day [moment] falls on for the reader, in the order their language writes it. */

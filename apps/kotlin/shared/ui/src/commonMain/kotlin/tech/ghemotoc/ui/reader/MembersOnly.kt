@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.resources.Res
@@ -22,6 +21,7 @@ import tech.ghemotoc.ui.resources.matureGate__matureGate__checkAgeMeta
 import tech.ghemotoc.ui.resources.matureGate__matureGate__lawAsks
 import tech.ghemotoc.ui.resources.matureGate__matureGate__logInFirst
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

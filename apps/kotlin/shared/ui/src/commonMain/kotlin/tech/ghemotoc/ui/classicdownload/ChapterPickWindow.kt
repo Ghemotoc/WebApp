@@ -22,7 +22,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.api.StoryPageChapterAnswer
 import tech.ghemotoc.ui.components.ChoiceRow
@@ -40,6 +39,7 @@ import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.story.isPoetry
 import tech.ghemotoc.ui.story.publishedChapters
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * The list, opened at the chapter that is picked.

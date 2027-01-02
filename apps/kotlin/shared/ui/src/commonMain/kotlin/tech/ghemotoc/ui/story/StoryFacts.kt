@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.story
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ClassicAuthorAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.platform.languageName
@@ -30,6 +29,7 @@ import tech.ghemotoc.ui.resources.reading__storyPage__sourceLabel
 import tech.ghemotoc.ui.resources.reading__storyPage__writerHeading
 import tech.ghemotoc.ui.resources.reading__storyPage__yes
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** One fact. @property address where a tap on the value goes, or null for plain words. */
 internal class StoryFact(val label: StringResource, val value: String, val address: String? = null)

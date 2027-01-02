@@ -20,7 +20,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.DataResult
@@ -67,6 +66,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__intro
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.atlas__readers__notPublished
 import tech.ghemotoc.ui.resources.atlas__readers__previewLink
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** What the page shows. @property isPublished false while readers can't open the story at all. */

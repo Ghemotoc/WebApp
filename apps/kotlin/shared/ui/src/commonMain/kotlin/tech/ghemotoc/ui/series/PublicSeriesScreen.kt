@@ -45,8 +45,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
@@ -110,6 +108,8 @@ import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.ratingName
 import tech.ghemotoc.ui.story.StoryLibrary
 import tech.ghemotoc.ui.story.shelfName
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

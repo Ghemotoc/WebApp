@@ -10,7 +10,6 @@
 package tech.ghemotoc.ui.bookfile
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ClassicDownloadAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
@@ -45,6 +44,7 @@ import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.story.isPoetry
 import tech.ghemotoc.ui.story.shownWriter
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The database's words for a book whose author nobody knows. */
 private val unknownAuthor = Regex("^(anonymous|unknown)\\b", RegexOption.IGNORE_CASE)

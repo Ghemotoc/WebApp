@@ -29,11 +29,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import kotlin.math.roundToInt
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.LARGEST_TEXT_SIZE
 import tech.ghemotoc.core.rules.SMALLEST_TEXT_SIZE
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.readingSettings__settings__textSize
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

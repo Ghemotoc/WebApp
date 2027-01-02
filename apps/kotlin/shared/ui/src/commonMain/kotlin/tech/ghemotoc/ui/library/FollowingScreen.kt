@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.ForwardArrow
@@ -47,6 +46,7 @@ import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.stories.timeAtEnd
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 

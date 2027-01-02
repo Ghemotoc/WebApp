@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.WindowPage
@@ -20,6 +19,7 @@ import tech.ghemotoc.ui.resources.appAtlas__series__addAsBook
 import tech.ghemotoc.ui.resources.appAtlas__series__changeFailed
 import tech.ghemotoc.ui.resources.atlas__series__add__none
 import tech.ghemotoc.ui.resources.atlas__series__atlas__addStory
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The window. @param books the addresses of the books the series has now. */
 @Composable

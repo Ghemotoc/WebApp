@@ -13,7 +13,6 @@ import kotlin.time.Instant
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.ResourceEnvironment
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.dayOf
@@ -22,6 +21,7 @@ import tech.ghemotoc.ui.resources.allStringResources
 import tech.ghemotoc.ui.resources.appProfile__longDate
 import tech.ghemotoc.ui.signin.monthNames
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.getString
 
 /** The app texts for a file. @property language the interface language. */
 class FileWords(val language: String, private val environment: ResourceEnvironment) {

@@ -25,7 +25,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
@@ -65,6 +64,7 @@ import tech.ghemotoc.ui.resources.spaces__joinClass__title
 import tech.ghemotoc.ui.signin.OtherWay
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.spaces.SpaceScreen
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

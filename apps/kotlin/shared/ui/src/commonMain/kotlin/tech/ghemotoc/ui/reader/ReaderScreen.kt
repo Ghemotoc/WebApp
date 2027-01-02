@@ -26,7 +26,6 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.database.ReportableType
@@ -63,6 +62,7 @@ import tech.ghemotoc.ui.story.GateWork
 import tech.ghemotoc.ui.story.StoryGate
 import tech.ghemotoc.ui.story.NotInTheApp
 import tech.ghemotoc.ui.story.StoryMessage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 
 /** Puts another chapter in place of this one: the story's address, then the chapter's code. */

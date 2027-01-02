@@ -26,7 +26,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.notes.PartNotes
 import tech.ghemotoc.ui.reader.TextMarks
 import tech.ghemotoc.ui.resources.Res
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.resources.comments__paragraph__notesTitleLoading
 import tech.ghemotoc.ui.resources.forums__post__quote
 import tech.ghemotoc.ui.resources.reading__reader__partComments__comment
 import tech.ghemotoc.ui.resources.sharing__button__button
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**

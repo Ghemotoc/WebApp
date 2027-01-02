@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.inbox
 import androidx.compose.runtime.Composable
 import kotlin.time.Clock
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.data.dayOf
@@ -33,6 +32,7 @@ import tech.ghemotoc.ui.resources.inbox__filters__requests
 import tech.ghemotoc.ui.resources.messages__list__removed
 import tech.ghemotoc.ui.resources.messages__list__you
 import tech.ghemotoc.ui.stories.timeAtEnd
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The list, with the requests above it while one waits. */

@@ -18,7 +18,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.LegalUpdate
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ContentCard
@@ -37,6 +36,7 @@ import tech.ghemotoc.ui.resources.legal__update__body
 import tech.ghemotoc.ui.resources.legal__update__failed
 import tech.ghemotoc.ui.resources.legal__update__read
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

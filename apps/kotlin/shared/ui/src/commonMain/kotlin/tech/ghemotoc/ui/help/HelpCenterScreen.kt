@@ -28,8 +28,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.HelpContent
 import tech.ghemotoc.data.HelpPage
 import tech.ghemotoc.data.HelpQuestion
@@ -66,6 +64,8 @@ import tech.ghemotoc.ui.search.SearchRow
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

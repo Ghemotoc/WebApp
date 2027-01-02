@@ -15,8 +15,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChoicesPage
 import tech.ghemotoc.data.County
 import tech.ghemotoc.data.FirstChoices
@@ -36,6 +34,8 @@ import tech.ghemotoc.ui.resources.account__onboarding__name__regionLabel
 import tech.ghemotoc.ui.resources.account__onboarding__name__regionNone
 import tech.ghemotoc.ui.story.categoryName
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

@@ -14,8 +14,6 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FormPage
 import tech.ghemotoc.ui.components.LinkButton
@@ -67,6 +65,8 @@ import tech.ghemotoc.ui.resources.auth__signIn__unreachable
 import tech.ghemotoc.ui.resources.auth__signIn__wrongDetailsTitle
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__join
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * Draws the step [flow] is on.

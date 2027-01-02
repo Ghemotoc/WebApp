@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.PictureView
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.pictures.LoadedPicture
@@ -35,6 +34,7 @@ import tech.ghemotoc.ui.pictures.PictureAnswer
 import tech.ghemotoc.ui.pictures.rememberPictureAnswer
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__pictures__beingChecked
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

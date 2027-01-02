@@ -15,7 +15,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.ReportReceipt
@@ -38,6 +37,7 @@ import tech.ghemotoc.ui.resources.reporting__dialog__detailsHint
 import tech.ghemotoc.ui.resources.reporting__dialog__send
 import tech.ghemotoc.ui.resources.reporting__dialog__sending
 import tech.ghemotoc.ui.resources.reporting__sent__body
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

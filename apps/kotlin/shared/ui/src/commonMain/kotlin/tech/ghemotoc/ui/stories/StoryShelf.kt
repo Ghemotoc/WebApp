@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
@@ -39,6 +38,7 @@ import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__shelf__viewMore
 import tech.ghemotoc.ui.resources.common__shelf__viewMoreHint
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

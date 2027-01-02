@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Clock
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.CalendarDay
 import tech.ghemotoc.data.MyStory
 import tech.ghemotoc.data.PickedTime
@@ -55,6 +54,7 @@ import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.write.pickedDayText
 

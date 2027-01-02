@@ -17,7 +17,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import kotlin.time.Clock
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.ChapterStage
 import tech.ghemotoc.data.ChapterStanding
@@ -62,6 +61,7 @@ import tech.ghemotoc.ui.resources.editor__publish__updateButton
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSize

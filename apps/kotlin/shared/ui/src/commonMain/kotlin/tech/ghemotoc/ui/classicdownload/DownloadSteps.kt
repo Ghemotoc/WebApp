@@ -18,8 +18,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.bookfile.BookFormat
 import tech.ghemotoc.ui.bookfile.FileButtons
@@ -68,6 +66,8 @@ import tech.ghemotoc.ui.resources.classicDownload__working__pdf
 import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.story.isPoetry
 import tech.ghemotoc.ui.story.publishedChapters
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

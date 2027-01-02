@@ -22,13 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.atlas__connections__map__swatches__pink
 import tech.ghemotoc.ui.resources.atlas__connections__map__swatches__yellow
 import tech.ghemotoc.ui.resources.sharing__quote__background
 import tech.ghemotoc.ui.resources.sharing__quote__colours__lilac
 import tech.ghemotoc.ui.resources.sharing__quote__colours__sky
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

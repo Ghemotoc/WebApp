@@ -16,7 +16,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MessagePage
@@ -46,6 +45,7 @@ import tech.ghemotoc.ui.resources.auth__signUp__sent__body
 import tech.ghemotoc.ui.resources.auth__signUp__sent__heading
 import tech.ghemotoc.ui.resources.auth__signUp__sent__resend
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 

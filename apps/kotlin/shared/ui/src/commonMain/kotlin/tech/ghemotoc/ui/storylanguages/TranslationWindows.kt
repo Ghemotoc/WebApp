@@ -13,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.StoryEdition
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
@@ -35,6 +34,7 @@ import tech.ghemotoc.ui.resources.storyLanguages__remove__body
 import tech.ghemotoc.ui.resources.storyLanguages__remove__failed
 import tech.ghemotoc.ui.resources.storyLanguages__remove__no
 import tech.ghemotoc.ui.resources.storyLanguages__remove__yes
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The open window, or nothing. @param onRemoved the language is gone, and its page with it. */

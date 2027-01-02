@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.input.ImeAction
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
@@ -42,6 +41,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.search__form__clearLabel
 import tech.ghemotoc.ui.resources.search__form__submit
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

@@ -19,7 +19,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.data.StoryEvent
 import tech.ghemotoc.ui.components.FieldTyping
@@ -48,6 +47,7 @@ import tech.ghemotoc.ui.resources.atlas__storyline__timeline__delete
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__edit
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__removed
 import tech.ghemotoc.ui.resources.manageChapters__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The longest description (the database's limit). */
 private const val LONGEST_DESCRIPTION = 5000

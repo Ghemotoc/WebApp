@@ -17,7 +17,6 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.AtlasRelationship
@@ -70,6 +69,7 @@ import tech.ghemotoc.ui.resources.atlas__connections__clash__save
 import tech.ghemotoc.ui.resources.atlas__connections__clash__title
 import tech.ghemotoc.ui.resources.atlas__connections__noCharacters
 import tech.ghemotoc.ui.resources.atlas__connections__otherWay
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

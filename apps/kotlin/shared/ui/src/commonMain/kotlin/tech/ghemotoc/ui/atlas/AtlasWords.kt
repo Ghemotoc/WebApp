@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.atlas
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.ui.resources.Res
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.resources.manageChapters__state__draft
 import tech.ghemotoc.ui.resources.manageChapters__state__published
 import tech.ghemotoc.ui.resources.manageChapters__state__scheduled
 import tech.ghemotoc.ui.story.chapterTitle
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The category whose chapters are poems. */
 internal const val POETRY = "poetry"

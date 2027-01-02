@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.LayoutLimits
 import tech.ghemotoc.core.rules.recipeUnits
 import tech.ghemotoc.ui.components.FieldTyping
@@ -40,6 +39,7 @@ import tech.ghemotoc.ui.resources.editor__recipe__timer
 import tech.ghemotoc.ui.resources.editor__recipe__timerHint
 import tech.ghemotoc.ui.resources.editor__recipe__tip
 import tech.ghemotoc.ui.resources.editor__recipe__unit
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.write.rememberFirstField
 

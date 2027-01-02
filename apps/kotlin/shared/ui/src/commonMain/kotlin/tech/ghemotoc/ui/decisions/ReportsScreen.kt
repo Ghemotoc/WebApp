@@ -18,7 +18,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.Decision
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SentReport
@@ -45,6 +44,7 @@ import tech.ghemotoc.ui.resources.statements__reports__sent
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

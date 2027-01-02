@@ -30,7 +30,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.HistoricalDocumentAnswer
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -59,6 +58,7 @@ import tech.ghemotoc.ui.resources.matureGate__matureGate__logInFirst
 import tech.ghemotoc.ui.resources.matureGate__matureGate__saveFailed
 import tech.ghemotoc.ui.resources.matureGate__matureGate__title
 import tech.ghemotoc.ui.resources.matureGate__matureGate__work
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

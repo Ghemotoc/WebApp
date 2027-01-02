@@ -16,7 +16,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ClassicDownloadAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.data.ClassicDownloadRepository
@@ -32,6 +31,7 @@ import tech.ghemotoc.ui.resources.classicDownload__title
 import tech.ghemotoc.ui.story.StoryPageContent
 import tech.ghemotoc.ui.story.currentChapterCode
 import tech.ghemotoc.ui.story.publishedChapters
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * What a file is made from.

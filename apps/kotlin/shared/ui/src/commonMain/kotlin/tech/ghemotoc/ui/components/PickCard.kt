@@ -21,12 +21,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appDownload__checkConnection
 import tech.ghemotoc.ui.resources.names__helper__back
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace

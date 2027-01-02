@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.HintLine
@@ -52,6 +51,7 @@ import tech.ghemotoc.ui.resources.editor__picture__label
 import tech.ghemotoc.ui.resources.editor__picture__replace
 import tech.ghemotoc.ui.resources.editor__play__cast__save
 import tech.ghemotoc.ui.resources.editor__play__nameBar__add
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

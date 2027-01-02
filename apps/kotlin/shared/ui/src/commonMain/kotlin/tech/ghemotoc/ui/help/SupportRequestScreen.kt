@@ -29,7 +29,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.number
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.SupportTicketStatus
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -63,6 +62,7 @@ import tech.ghemotoc.ui.resources.support__ticket__you
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

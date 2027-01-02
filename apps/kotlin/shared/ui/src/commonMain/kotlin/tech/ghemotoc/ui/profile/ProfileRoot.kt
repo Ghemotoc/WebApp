@@ -12,7 +12,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.IconButton
@@ -35,6 +34,7 @@ import tech.ghemotoc.ui.resources.appSignIn__welcome__talk
 import tech.ghemotoc.ui.resources.appSignIn__welcome__writeMore
 import tech.ghemotoc.ui.resources.common__nav__logIn
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

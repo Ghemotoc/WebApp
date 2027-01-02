@@ -19,8 +19,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.QuietButton
@@ -52,6 +50,8 @@ import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.foundCount
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.storyFacts
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

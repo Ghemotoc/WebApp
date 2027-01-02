@@ -25,7 +25,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.CharacterNamesRepository
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.FoundNames
@@ -54,6 +53,7 @@ import tech.ghemotoc.ui.search.SearchFieldWords
 import tech.ghemotoc.ui.search.TypedSearch
 import tech.ghemotoc.ui.search.TypedSearchBar
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

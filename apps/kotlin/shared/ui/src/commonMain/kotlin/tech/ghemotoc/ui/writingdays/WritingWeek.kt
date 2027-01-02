@@ -31,8 +31,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.WritingDay
 import tech.ghemotoc.data.WritingDayState
 import tech.ghemotoc.data.WritingDays
@@ -53,6 +51,8 @@ import tech.ghemotoc.ui.resources.hub__hub__writingDays__missedDay
 import tech.ghemotoc.ui.resources.hub__hub__writingDays__noTargetThisWeek
 import tech.ghemotoc.ui.resources.hub__hub__writingDays__ofTargetThisWeek
 import tech.ghemotoc.ui.resources.hub__hub__writingDays__streak
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii

@@ -18,8 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.story.ThankWriter
 import tech.ghemotoc.ui.classes.ChapterPoints
@@ -40,6 +38,8 @@ import tech.ghemotoc.ui.resources.reading__reader__backToStory
 import tech.ghemotoc.ui.resources.reading__reader__latestChapter
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

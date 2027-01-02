@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.ChapterPlan
 import tech.ghemotoc.data.PlanChange
@@ -70,6 +69,7 @@ import tech.ghemotoc.ui.resources.editor__saveWord__unsaved
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 
 /**

@@ -20,8 +20,6 @@ import androidx.compose.ui.Modifier
 import kotlin.time.Clock
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.data.dayOf
@@ -74,6 +72,8 @@ import tech.ghemotoc.ui.resources.classPoints__table__title
 import tech.ghemotoc.ui.resources.common__errorPage__tryAgain
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** What the class's rows need. @property teacherName the owner's name, who picks the winner. */

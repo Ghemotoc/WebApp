@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryStats
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.SectionTitle
@@ -34,6 +33,7 @@ import tech.ghemotoc.ui.resources.storyStats__chapters__empty
 import tech.ghemotoc.ui.resources.storyStats__readThrough__heading
 import tech.ghemotoc.ui.resources.storyStats__readThrough__note
 import tech.ghemotoc.ui.resources.storyStats__readThrough__oneStory
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

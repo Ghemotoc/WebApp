@@ -31,7 +31,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInCompany
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
@@ -46,6 +45,7 @@ import tech.ghemotoc.ui.resources.auth__signIn__tooManyAttempts
 import tech.ghemotoc.ui.resources.auth__social__continueWithApple
 import tech.ghemotoc.ui.resources.auth__social__continueWithGoogle
 import tech.ghemotoc.ui.resources.auth__social__logInFailed
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocBrandLogos
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocNightColors

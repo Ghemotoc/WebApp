@@ -18,8 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.AtlasOverview
 import tech.ghemotoc.data.AtlasWorld
@@ -73,6 +71,8 @@ import tech.ghemotoc.ui.resources.atlas__storyline__heading
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__heading
 import tech.ghemotoc.ui.resources.atlas__storyline__views__lanes
 import tech.ghemotoc.ui.stories.timeAtEnd
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

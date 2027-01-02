@@ -13,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.AnnotatedString
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.TickRow
@@ -24,6 +23,7 @@ import tech.ghemotoc.ui.resources.comments__part__pickLines
 import tech.ghemotoc.ui.resources.comments__part__pickSentences
 import tech.ghemotoc.ui.resources.comments__part__wholeParagraph
 import tech.ghemotoc.ui.resources.comments__part__wholeStanza
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

@@ -7,13 +7,13 @@
 package tech.ghemotoc.ui.components
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.navigation.openSitePage
 import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__openInBrowser
 import tech.ghemotoc.ui.resources.appForums__shareLink
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * The window.

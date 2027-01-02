@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import kotlinx.serialization.Serializable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
@@ -20,6 +19,7 @@ import tech.ghemotoc.ui.resources.discovery__suggestions__becauseYouRead
 import tech.ghemotoc.ui.resources.discovery__suggestions__whyBecause
 import tech.ghemotoc.ui.stories.ShelfCovers
 import tech.ghemotoc.ui.stories.StoryCardAnswer
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

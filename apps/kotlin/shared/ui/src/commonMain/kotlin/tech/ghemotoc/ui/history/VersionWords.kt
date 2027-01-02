@@ -10,7 +10,6 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.RestoreAnswer
 import tech.ghemotoc.data.VersionReason
 import tech.ghemotoc.data.clockTime
@@ -30,6 +29,7 @@ import tech.ghemotoc.ui.resources.editor__history__reasons__published
 import tech.ghemotoc.ui.resources.editor__history__reasons__restored
 import tech.ghemotoc.ui.resources.notifications__days__today
 import tech.ghemotoc.ui.resources.notifications__days__yesterday
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** "Today, 13:40" for the start of a row; "1 December, 18:00" for an older one. Empty for a date the app can't read. */
 @Composable

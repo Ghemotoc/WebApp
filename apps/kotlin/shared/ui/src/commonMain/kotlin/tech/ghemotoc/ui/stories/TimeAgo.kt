@@ -14,8 +14,6 @@ import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.PluralStringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__agoShort__days
@@ -32,6 +30,8 @@ import tech.ghemotoc.ui.resources.appHome__ago__months
 import tech.ghemotoc.ui.resources.appHome__ago__now
 import tech.ghemotoc.ui.resources.appHome__ago__weeks
 import tech.ghemotoc.ui.resources.appHome__ago__years
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 private const val SECONDS_IN_A_MINUTE = 60L
 private const val SECONDS_IN_AN_HOUR = 3_600L

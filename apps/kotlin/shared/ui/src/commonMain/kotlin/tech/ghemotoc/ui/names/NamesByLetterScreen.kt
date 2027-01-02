@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.CharacterNamesRepository
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -45,6 +44,7 @@ import tech.ghemotoc.ui.resources.appWrite__characterNames
 import tech.ghemotoc.ui.resources.names__letters__more
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Keeps the names; "More names" adds the next 200. */

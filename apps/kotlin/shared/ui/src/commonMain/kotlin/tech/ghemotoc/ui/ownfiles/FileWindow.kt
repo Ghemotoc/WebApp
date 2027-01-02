@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.bookfile.FileButtons
 import tech.ghemotoc.ui.bookfile.FileIsReady
 import tech.ghemotoc.ui.bookfile.FileOutcome
@@ -43,6 +42,7 @@ import tech.ghemotoc.ui.resources.classicDownload__saved
 import tech.ghemotoc.ui.resources.classicDownload__stop
 import tech.ghemotoc.ui.resources.classicDownload__tryAgain
 import tech.ghemotoc.ui.resources.classicDownload__unavailable
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

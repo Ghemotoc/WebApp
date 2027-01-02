@@ -14,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterSheet
 import tech.ghemotoc.data.ChapterVersion
 import tech.ghemotoc.data.ScreenState
@@ -43,6 +42,7 @@ import tech.ghemotoc.ui.resources.editor__history__kept
 import tech.ghemotoc.ui.resources.editor__history__now
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.write.CopyButton
 import tech.ghemotoc.ui.write.WritingLayout

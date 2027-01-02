@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.inbox
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.ListPageState
@@ -26,6 +25,7 @@ import tech.ghemotoc.ui.resources.notifications__page__title
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The list. @param state what the loader has. */
 @Composable

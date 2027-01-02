@@ -13,8 +13,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.NoticeAction
 import tech.ghemotoc.ui.components.SettingRow
@@ -37,6 +35,8 @@ import tech.ghemotoc.ui.resources.support__list__write
 import tech.ghemotoc.ui.resources.trial__bugReport__title
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.rememberAnswer
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Which window is open over a page of Help. */
 private enum class HelpWindow { Ask, Bug }

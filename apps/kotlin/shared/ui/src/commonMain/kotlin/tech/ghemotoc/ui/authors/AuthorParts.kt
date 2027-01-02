@@ -29,7 +29,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.PictureStateAnswer
 import tech.ghemotoc.data.PictureView
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -69,6 +68,7 @@ import tech.ghemotoc.ui.resources.authorPages__yearBeforeChrist
 import tech.ghemotoc.ui.stories.CoverCard
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

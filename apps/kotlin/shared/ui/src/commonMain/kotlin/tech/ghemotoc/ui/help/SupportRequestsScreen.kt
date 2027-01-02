@@ -19,7 +19,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
 import kotlinx.datetime.number
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.SupportTicketStatus
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SupportRequestLine
@@ -46,6 +45,7 @@ import tech.ghemotoc.ui.resources.support__list__title
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Keeps the list while the phone turns. */

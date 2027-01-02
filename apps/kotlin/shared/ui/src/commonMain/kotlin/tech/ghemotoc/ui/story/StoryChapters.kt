@@ -13,7 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageSection
@@ -28,6 +27,7 @@ import tech.ghemotoc.ui.resources.reading__storyPage__foldRange
 import tech.ghemotoc.ui.resources.reading__storyPage__foldRange_poem
 import tech.ghemotoc.ui.resources.reading__storyPage__foldRead
 import tech.ghemotoc.ui.resources.reading__storyPage__showCount
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

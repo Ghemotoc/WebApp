@@ -24,7 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.CharacterDetailsRepository
 import tech.ghemotoc.data.DataProblem
@@ -54,6 +53,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.common__pictures__failed__not_allowed
 import tech.ghemotoc.ui.resources.common__pictures__failed__unreachable
 import tech.ghemotoc.ui.resources.manageChapters__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

@@ -24,7 +24,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.components.ChoiceRows
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.resources.prompts__topic__line
 import tech.ghemotoc.ui.resources.prompts__topic__topics
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

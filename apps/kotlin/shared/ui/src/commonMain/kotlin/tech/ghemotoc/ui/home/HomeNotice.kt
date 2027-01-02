@@ -22,7 +22,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AccountGaps
 import tech.ghemotoc.data.AgeCheck
 import tech.ghemotoc.data.ConsentStatus
@@ -55,6 +54,7 @@ import tech.ghemotoc.ui.resources.parentConsent__sendAgain
 import tech.ghemotoc.ui.resources.parentConsent__sentAgain
 import tech.ghemotoc.ui.resources.parentConsent__sentHeading
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.terms.TermsCard
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

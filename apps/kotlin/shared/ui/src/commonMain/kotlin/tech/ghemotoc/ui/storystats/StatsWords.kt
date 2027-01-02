@@ -12,8 +12,6 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.decimalText
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.StatsPeriod
@@ -41,6 +39,8 @@ import tech.ghemotoc.ui.resources.yourWriting__dashboard__totals__down
 import tech.ghemotoc.ui.resources.yourWriting__dashboard__totals__up
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** What a country's code is for the ones that are put together. */
 private const val OTHER = "other"

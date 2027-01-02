@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.storyworld
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.SharedWorld
 import tech.ghemotoc.data.ShowsFrom
@@ -38,6 +37,7 @@ import tech.ghemotoc.ui.resources.atlas__characters__groups__lookAndVoice
 import tech.ghemotoc.ui.resources.atlas__connections__heading
 import tech.ghemotoc.ui.resources.atlas__publicPlan__world__more
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** A character: the face, the facts, the text and how they are connected. */

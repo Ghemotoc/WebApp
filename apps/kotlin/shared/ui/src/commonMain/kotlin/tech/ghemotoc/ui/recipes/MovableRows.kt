@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.zIndex
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.HintLine
@@ -45,6 +44,7 @@ import tech.ghemotoc.ui.resources.editor__footnote__edit
 import tech.ghemotoc.ui.resources.editor__recipe__moveDown
 import tech.ghemotoc.ui.resources.editor__recipe__moveUp
 import tech.ghemotoc.ui.resources.editor__recipe__remove
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

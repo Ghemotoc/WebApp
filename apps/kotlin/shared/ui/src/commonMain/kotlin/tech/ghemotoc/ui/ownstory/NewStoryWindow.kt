@@ -25,7 +25,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.LONGEST_BLURB
 import tech.ghemotoc.data.LONGEST_STORY_TITLE
@@ -80,6 +79,7 @@ import tech.ghemotoc.ui.resources.writing__setIn__label
 import tech.ghemotoc.ui.resources.writing__storyCard__settings
 import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The website's page for a new story, where a cover can be made in Canva. */

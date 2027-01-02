@@ -22,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AccountClosing
 import tech.ghemotoc.data.ONLINE_REFRESH_MILLIS
 import tech.ghemotoc.data.SignInState
@@ -32,6 +31,7 @@ import tech.ghemotoc.ui.notifying.PhoneNotificationsGate
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.accountDeletion__closing__kept
 import tech.ghemotoc.ui.state.RepeatWhileInView
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Draws [content], or the closing page. @param modifier size and padding from the frame. */
 @Composable

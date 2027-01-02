@@ -15,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.AgeBand
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.data.ChapterRatingAnswer
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.resources.editor__poem__ratingFailed
 import tech.ghemotoc.ui.resources.editor__poem__ratingNote
 import tech.ghemotoc.ui.resources.editor__poem__ratingSame
 import tech.ghemotoc.ui.state.CouldNotLoad
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The rating of the book, and how old its writer is. */

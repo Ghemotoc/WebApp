@@ -26,7 +26,6 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
@@ -37,6 +36,7 @@ import tech.ghemotoc.ui.platform.OnSystemBack
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appWrite__fields__addAnother
 import tech.ghemotoc.ui.resources.editor__footnote__done
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

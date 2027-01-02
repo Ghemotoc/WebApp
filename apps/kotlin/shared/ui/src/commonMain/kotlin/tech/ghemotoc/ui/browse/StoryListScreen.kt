@@ -47,7 +47,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.Genre
 import tech.ghemotoc.data.GhemotocBackend
@@ -99,6 +98,7 @@ import tech.ghemotoc.ui.stories.sortName
 import tech.ghemotoc.ui.stories.storyFactsOfOneWriter
 import tech.ghemotoc.ui.stories.storyGrid
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

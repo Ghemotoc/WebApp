@@ -22,7 +22,6 @@ import kotlin.time.Clock
 import okio.FileSystem
 import okio.SYSTEM
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.MySeries
@@ -68,6 +67,7 @@ import tech.ghemotoc.ui.resources.atlas__download__wholeSeriesNote
 import tech.ghemotoc.ui.resources.atlas__download__wholeSeriesNoteTwo
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

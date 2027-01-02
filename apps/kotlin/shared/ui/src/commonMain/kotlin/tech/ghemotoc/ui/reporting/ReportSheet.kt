@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.DataResult
@@ -32,6 +31,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__done
 import tech.ghemotoc.ui.resources.reporting__sent__heading
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Keeps a report and the safety contacts while the phone turns. */
 class ReportViewModel(reports: ReportRepository, private val safetyContacts: SafetyContactRepository) : ViewModel() {

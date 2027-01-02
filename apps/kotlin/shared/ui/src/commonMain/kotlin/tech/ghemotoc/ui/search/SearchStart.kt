@@ -12,8 +12,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ChipRow
 import tech.ghemotoc.ui.components.IconButtonBox
@@ -34,6 +32,8 @@ import tech.ghemotoc.ui.resources.search__trending__heading
 import tech.ghemotoc.ui.resources.search__trending__tag
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.listTitle
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

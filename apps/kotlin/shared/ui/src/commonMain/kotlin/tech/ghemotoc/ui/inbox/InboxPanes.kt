@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.BesideList
 import tech.ghemotoc.ui.components.ColumnShown
 import tech.ghemotoc.ui.components.ColumnWords
@@ -26,6 +25,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appInbox__closeChats
 import tech.ghemotoc.ui.resources.appInbox__openChats
 import tech.ghemotoc.ui.resources.messages__chat__pickTitle
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 
 /** The note that says the member closed the list; never change it, or everyone's list opens again. */

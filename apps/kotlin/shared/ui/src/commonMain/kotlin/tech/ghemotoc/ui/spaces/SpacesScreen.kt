@@ -22,7 +22,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.forums.spaceTile
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -65,6 +64,7 @@ import tech.ghemotoc.ui.search.foundItems
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.state.PagedLoader
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

@@ -42,8 +42,6 @@ import androidx.compose.ui.semantics.semantics
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.TimerClock
 import tech.ghemotoc.data.TimerPage
@@ -73,6 +71,8 @@ import tech.ghemotoc.ui.resources.writingTimer__targetReached
 import tech.ghemotoc.ui.resources.writingTimer__underAMinute
 import tech.ghemotoc.ui.resources.writingTimer__wordsOfTarget
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize

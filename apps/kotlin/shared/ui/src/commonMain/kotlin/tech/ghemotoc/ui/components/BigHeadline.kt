@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.em
 import kotlin.math.floor
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appEmptyPages__headline__classStories
 import tech.ghemotoc.ui.resources.appEmptyPages__headline__following
@@ -46,6 +45,7 @@ import tech.ghemotoc.ui.resources.appEmptyPages__headline__writeVisitor
 import tech.ghemotoc.ui.resources.appSignIn__welcome__readMore
 import tech.ghemotoc.ui.resources.appSignIn__welcome__talk
 import tech.ghemotoc.ui.resources.appSignIn__welcome__writeMore
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

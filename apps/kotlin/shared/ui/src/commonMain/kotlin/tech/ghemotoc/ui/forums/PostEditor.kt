@@ -22,7 +22,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.FieldTyping
@@ -37,6 +36,7 @@ import tech.ghemotoc.ui.resources.forums__editor__format__link
 import tech.ghemotoc.ui.resources.forums__editor__format__linkWords
 import tech.ghemotoc.ui.resources.forums__editor__format__list
 import tech.ghemotoc.ui.resources.forums__editor__format__quote
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

@@ -15,7 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.ImeAction
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.data.Genre
 import tech.ghemotoc.data.MOST_GENRES
@@ -48,6 +47,7 @@ import tech.ghemotoc.ui.resources.writing__moods__hint
 import tech.ghemotoc.ui.resources.writing__moods__label
 import tech.ghemotoc.ui.resources.writing__moods__loadFailed
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**

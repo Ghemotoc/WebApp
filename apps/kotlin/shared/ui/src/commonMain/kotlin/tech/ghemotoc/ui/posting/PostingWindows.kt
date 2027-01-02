@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.HelpPage
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
@@ -39,6 +38,7 @@ import tech.ghemotoc.ui.resources.safety__rulesWalkthrough__intro
 import tech.ghemotoc.ui.resources.safety__rulesWalkthrough__next
 import tech.ghemotoc.ui.resources.safety__rulesWalkthrough__progress
 import tech.ghemotoc.ui.resources.safety__rulesWalkthrough__skip
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The community guidelines among the legal pages. */
 private const val GUIDELINES = "guidelines"

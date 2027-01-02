@@ -24,8 +24,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.HOW_TO_LAYOUT
 import tech.ghemotoc.data.RECIPE_LAYOUT
@@ -77,6 +75,8 @@ import tech.ghemotoc.ui.resources.editor__poem__lineNumbersNote
 import tech.ghemotoc.ui.resources.editor__toolbar__link
 import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.stories.chapterKinds
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**

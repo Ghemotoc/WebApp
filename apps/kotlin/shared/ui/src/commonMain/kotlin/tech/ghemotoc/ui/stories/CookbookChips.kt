@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.Chip
 import tech.ghemotoc.ui.components.ChipRow
 import tech.ghemotoc.ui.components.hasLargeText
@@ -35,6 +34,7 @@ import tech.ghemotoc.ui.resources.discovery__cookbooks__chips__how_to
 import tech.ghemotoc.ui.resources.discovery__cookbooks__chips__quick
 import tech.ghemotoc.ui.resources.discovery__cookbooks__chips__recipes
 import tech.ghemotoc.ui.resources.discovery__cookbooks__chips__vegetarian
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The genres with the chips, in the order Browse lists them; "food_writing" is Food and drink. */

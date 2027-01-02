@@ -7,8 +7,6 @@
 package tech.ghemotoc.ui.comments
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.forums.waitMinutes
@@ -28,6 +26,8 @@ import tech.ghemotoc.ui.resources.comments__failures__too_many
 import tech.ghemotoc.ui.resources.comments__failures__too_many_links
 import tech.ghemotoc.ui.resources.comments__failures__too_many_unknown
 import tech.ghemotoc.ui.resources.comments__failures__unreachable
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** What stands in front of the moment new comments open again. */
 private const val PAUSED_UNTIL = "paused_until:"

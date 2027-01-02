@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.CenteredHint
@@ -53,6 +52,7 @@ import tech.ghemotoc.ui.resources.messages__failures__refused
 import tech.ghemotoc.ui.resources.messages__failures__too_many
 import tech.ghemotoc.ui.resources.messages__failures__unreachable
 import tech.ghemotoc.ui.resources.messages__settings__change
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

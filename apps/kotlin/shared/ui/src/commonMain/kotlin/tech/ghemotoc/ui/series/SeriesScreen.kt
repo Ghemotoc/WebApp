@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.MyStory
 import tech.ghemotoc.data.ScreenState
@@ -69,6 +68,7 @@ import tech.ghemotoc.ui.resources.atlas__series__dialog__nameRequired
 import tech.ghemotoc.ui.resources.atlas__series__premiumNote
 import tech.ghemotoc.ui.resources.atlas__series__settingsPanel__remove
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.write.storyFacts
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.write.WriteSkeleton

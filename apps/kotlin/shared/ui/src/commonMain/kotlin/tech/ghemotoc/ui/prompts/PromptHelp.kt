@@ -12,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import org.jetbrains.compose.resources.ExperimentalResourceApi
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ChipRow
 import tech.ghemotoc.ui.components.HelpStep
 import tech.ghemotoc.ui.components.LinkChip
@@ -30,6 +29,7 @@ import tech.ghemotoc.ui.resources.prompts__helper__play
 import tech.ghemotoc.ui.resources.prompts__helper__poem
 import tech.ghemotoc.ui.resources.prompts__helper__step
 import tech.ghemotoc.ui.resources.prompts__helper__story
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** How many questions there are. */
 private const val QUESTIONS = 2

@@ -3028,6 +3028,28 @@ object PublishedGuidesRpc {
     val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
 }
 
+/** The database function published_interface_text(). */
+object PublishedInterfaceTextRpc {
+    /** The name to call it by. */
+    const val NAME = "published_interface_text"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("wanted_locale") val wantedLocale: String,
+    )
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("text") val text: String? = null,
+        @SerialName("text_key") val textKey: String? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
 /** The database function quote_card_state(). */
 object QuoteCardStateRpc {
     /** The name to call it by. */

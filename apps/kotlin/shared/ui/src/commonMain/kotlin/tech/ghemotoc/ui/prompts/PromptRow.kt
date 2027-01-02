@@ -31,8 +31,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.DownChevron
 import tech.ghemotoc.ui.components.LinkButton
@@ -53,6 +51,8 @@ import tech.ghemotoc.ui.resources.prompts__start__play
 import tech.ghemotoc.ui.resources.prompts__start__poem
 import tech.ghemotoc.ui.resources.prompts__start__story
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

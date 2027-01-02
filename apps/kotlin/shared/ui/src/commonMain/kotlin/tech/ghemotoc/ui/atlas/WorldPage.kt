@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasWorld
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -57,6 +56,7 @@ import tech.ghemotoc.ui.resources.atlas__bible__sections__heading
 import tech.ghemotoc.ui.resources.atlas__ideas__add__button
 import tech.ghemotoc.ui.resources.atlas__readers__characters__keptPrivate
 import tech.ghemotoc.ui.resources.atlas__readers__item__heading
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.PageSection
@@ -26,6 +25,7 @@ import tech.ghemotoc.ui.resources.editions__chaptersIn
 import tech.ghemotoc.ui.resources.editions__readInList
 import tech.ghemotoc.ui.resources.editions__translatedBy
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

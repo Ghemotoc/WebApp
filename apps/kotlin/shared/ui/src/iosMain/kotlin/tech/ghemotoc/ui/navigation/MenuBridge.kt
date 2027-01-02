@@ -49,6 +49,7 @@ import tech.ghemotoc.ui.menu.MenuShelf
 import tech.ghemotoc.ui.menu.MenuShelves
 import tech.ghemotoc.ui.menu.rememberLogOut
 import tech.ghemotoc.ui.platform.DefaultsNotes
+import tech.ghemotoc.ui.teamtexts.FollowTeamTexts
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /** What the menu of an iPad keeps up to date, one for the whole app. */
@@ -171,6 +172,7 @@ fun MenuFootViewController(
             LocalContinueReading provides continueReading,
             LocalAppNavigator provides PhoneNavigator(openRouteKey, goBack = {}),
         ) {
+            FollowTeamTexts()
             val density = LocalDensity.current
             // The foot takes the height it needs, whatever room SwiftUI gives it, and then says how much.
             MenuFoot(

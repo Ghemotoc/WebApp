@@ -27,8 +27,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.SectionTitle
@@ -58,6 +56,8 @@ import tech.ghemotoc.ui.resources.library__habit__todayMinutes
 import tech.ghemotoc.ui.resources.library__habit__todayOf
 import tech.ghemotoc.ui.resources.library__habit__turnOn
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

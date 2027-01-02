@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.JoinBook
 import tech.ghemotoc.data.JoinLine
 import tech.ghemotoc.data.JoinPair
@@ -40,6 +39,7 @@ import tech.ghemotoc.ui.resources.atlas__series__join__pair__pickSeries
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__seriesSide
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__useSeries
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__useSeriesHint
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.QuietButton
@@ -20,6 +19,7 @@ import tech.ghemotoc.ui.resources.classCompetitions__winner__readChapter
 import tech.ghemotoc.ui.stories.PassageText
 import tech.ghemotoc.ui.stories.classicAuthorName
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

@@ -12,7 +12,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import org.jetbrains.compose.resources.pluralStringResource
 import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.home.ContinueTarget
 import tech.ghemotoc.ui.home.continueTarget
@@ -21,6 +20,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__reader__minutesLeft
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.story.chapterTitle
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
 
 /** The minutes the whole chapter takes, or null until they are known. */
 @Composable

@@ -15,8 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ListedLanguage
 import tech.ghemotoc.data.NamesKind
 import tech.ghemotoc.data.NamesPage
@@ -50,6 +48,8 @@ import tech.ghemotoc.ui.resources.names__list__findLanguage
 import tech.ghemotoc.ui.resources.names__list__languagesFound
 import tech.ghemotoc.ui.resources.names__list__noLanguage
 import tech.ghemotoc.ui.resources.names__list__notSure
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens

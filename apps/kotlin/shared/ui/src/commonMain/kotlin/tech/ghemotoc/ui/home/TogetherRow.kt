@@ -19,11 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__nav__together
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize

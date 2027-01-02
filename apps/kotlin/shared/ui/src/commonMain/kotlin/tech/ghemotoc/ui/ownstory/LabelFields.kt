@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.AgeBand
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.core.database.StoryRatingReason
@@ -49,6 +48,7 @@ import tech.ghemotoc.ui.resources.writing__labels__reasonNames__self_harm
 import tech.ghemotoc.ui.resources.writing__labels__reasonNames__sexual_content
 import tech.ghemotoc.ui.resources.writing__labels__reasonNames__strong_language
 import tech.ghemotoc.ui.resources.writing__labels__reasons
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The three parts, in the order of the page. */

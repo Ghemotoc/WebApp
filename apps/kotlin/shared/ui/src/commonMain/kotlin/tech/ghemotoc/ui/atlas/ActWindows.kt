@@ -13,8 +13,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ActChapters
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.components.QuietButton
@@ -35,6 +33,8 @@ import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__nameTaken
 import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__save
 import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__saveFailed
 import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__tooMany
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Asks for the name of a new act, which goes after the last one. */
 @Composable

@@ -7,8 +7,6 @@ package tech.ghemotoc.ui.stories
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.CompletionStatus
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.ui.resources.Res
@@ -44,6 +42,8 @@ import tech.ghemotoc.ui.resources.writing__rating__16_plus
 import tech.ghemotoc.ui.resources.writing__rating__18_plus
 import tech.ghemotoc.ui.resources.writing__rating__all_ages
 import tech.ghemotoc.ui.story.categoryName
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** An order's name. */
 internal fun sortName(sort: StorySort): StringResource = when (sort) {

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LocalHasLineUnder
@@ -45,6 +44,7 @@ import tech.ghemotoc.ui.resources.spaces__rules__title
 import tech.ghemotoc.ui.resources.spaces__runs__owner
 import tech.ghemotoc.ui.resources.spaces__runs__title
 import tech.ghemotoc.ui.resources.spaces__space__reportLabel
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The window that is open, if one is. */

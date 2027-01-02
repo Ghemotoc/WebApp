@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.decisions
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
@@ -23,6 +22,7 @@ import tech.ghemotoc.ui.resources.statements__appeals__open_form
 import tech.ghemotoc.ui.resources.statements__appeals__send
 import tech.ghemotoc.ui.resources.statements__appeals__sending
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The limit counts appeals in an hour, so an hour is always long enough. */
 private const val MINUTES_IN_AN_HOUR = 60

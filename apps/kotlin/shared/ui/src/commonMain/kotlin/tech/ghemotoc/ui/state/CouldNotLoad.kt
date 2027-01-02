@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.ui.components.MainButton
@@ -39,6 +38,7 @@ import tech.ghemotoc.ui.resources.appStates__problems__tooMany
 import tech.ghemotoc.ui.resources.appStates__reportBug
 import tech.ghemotoc.ui.resources.appStates__tryAgain
 import tech.ghemotoc.ui.resources.common__notFound__heading
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**

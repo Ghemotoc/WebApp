@@ -23,7 +23,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.FieldBox
@@ -57,6 +56,7 @@ import tech.ghemotoc.ui.resources.comments__section__off
 import tech.ghemotoc.ui.resources.comments__section__paused
 import tech.ghemotoc.ui.resources.comments__section__resumeNow
 import tech.ghemotoc.ui.search.CrossIcon
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

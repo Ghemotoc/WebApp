@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.atlas
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.AtlasRelationship
 import tech.ghemotoc.data.CUSTOM_KIND
@@ -55,6 +54,7 @@ import tech.ghemotoc.ui.resources.atlas__connections__sentences__sibling_of
 import tech.ghemotoc.ui.resources.atlas__connections__sentences__sibling_of_he
 import tech.ghemotoc.ui.resources.atlas__connections__sentences__sibling_of_she
 import tech.ghemotoc.ui.resources.atlas__connections__sentences__works_for
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The sentence that also says which cousin. */
 internal const val COUSIN_SENTENCE = "cousin_of"

@@ -22,7 +22,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.ONLINE_REFRESH_MILLIS
@@ -43,6 +42,7 @@ import tech.ghemotoc.ui.resources.people__safety__unblockFailed
 import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What is open over the page. */

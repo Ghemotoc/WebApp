@@ -25,8 +25,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.Chip
@@ -78,6 +76,8 @@ import tech.ghemotoc.ui.resources.classPoints__chapter__teacher__reportNote
 import tech.ghemotoc.ui.resources.classPoints__chapter__teacher__save
 import tech.ghemotoc.ui.resources.classPoints__chapter__teacher__title
 import tech.ghemotoc.ui.resources.classPoints__failures__budget
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

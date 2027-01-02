@@ -12,7 +12,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -21,6 +20,7 @@ import tech.ghemotoc.ui.resources.legal__update__body
 import tech.ghemotoc.ui.resources.legal__update__failed
 import tech.ghemotoc.ui.signin.LinkLine
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * What is known about a refusal.

@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.AppLanguages
 import tech.ghemotoc.core.database.StoryLanguagesWrittenInRpc
 import tech.ghemotoc.data.DataResult
@@ -63,6 +62,7 @@ import tech.ghemotoc.ui.resources.common__language__settingsHeading
 import tech.ghemotoc.ui.resources.common__language__sv
 import tech.ghemotoc.ui.stories.defaultLanguages
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The name of each language in its own words; one line for every language of the website. */
 private val languageNames = mapOf(

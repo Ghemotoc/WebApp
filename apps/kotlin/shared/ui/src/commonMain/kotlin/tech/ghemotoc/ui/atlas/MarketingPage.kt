@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.MarketingNotes
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.HeadingWithLink
@@ -50,6 +49,7 @@ import tech.ghemotoc.ui.resources.atlas__marketing__useOnStoryPage__empty
 import tech.ghemotoc.ui.resources.atlas__marketing__useOnStoryPage__failed
 import tech.ghemotoc.ui.resources.atlas__marketing__useOnStoryPage__hint
 import tech.ghemotoc.ui.resources.atlas__nav__marketing
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

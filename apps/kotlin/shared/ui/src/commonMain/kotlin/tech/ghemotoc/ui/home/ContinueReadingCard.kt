@@ -7,7 +7,6 @@
 package tech.ghemotoc.ui.home
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ActionCard
 import tech.ghemotoc.ui.components.CardAction
 import tech.ghemotoc.ui.components.ReadingBar
@@ -17,6 +16,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__continue__button
 import tech.ghemotoc.ui.resources.library__continue__buttonLabel
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * The card.

@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DetailPlace
 import tech.ghemotoc.data.OwnDetail
@@ -58,6 +57,7 @@ import tech.ghemotoc.ui.resources.atlas__fieldsSection__remove
 import tech.ghemotoc.ui.resources.atlas__fieldsSection__removedNote
 import tech.ghemotoc.ui.resources.atlas__fieldsSection__restore
 import tech.ghemotoc.ui.resources.atlas__marketing__details__nameTaken
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The longest name of a detail or a group (the database's limit). */
 private const val LONGEST_DETAIL = 60

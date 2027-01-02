@@ -20,7 +20,6 @@ import tech.ghemotoc.ui.resources.reading__storyPage__rankBadge
 import tech.ghemotoc.ui.resources.reading__storyPage__rankOf
 import tech.ghemotoc.ui.resources.reading__storyPage__rankedHeading
 import tech.ghemotoc.ui.resources.reading__storyPage__rankingPlace
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.SectionTitle
@@ -28,6 +27,7 @@ import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.stories.ShelfCovers
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryListKind
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

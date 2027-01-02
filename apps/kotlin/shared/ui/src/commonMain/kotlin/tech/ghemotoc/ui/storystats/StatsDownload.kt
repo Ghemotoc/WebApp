@@ -16,7 +16,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 import okio.Path
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryStats
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ForwardArrow
@@ -32,6 +31,7 @@ import tech.ghemotoc.ui.platform.writeFile
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appDownload__notSaved
 import tech.ghemotoc.ui.resources.storyStats__download
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

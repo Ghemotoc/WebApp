@@ -20,7 +20,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DeletedStory
 import tech.ghemotoc.ui.components.LinkButton
@@ -55,6 +54,7 @@ import tech.ghemotoc.ui.resources.writing__recentlyDeleted__goneOnLine
 import tech.ghemotoc.ui.resources.writing__recentlyDeleted__heading
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** How long a deleted story can come back (the website's Recently deleted). */
 private val KEPT_FOR = 30.days

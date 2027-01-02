@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
@@ -28,6 +27,7 @@ import tech.ghemotoc.ui.resources.appearance__eyebrow
 import tech.ghemotoc.ui.resources.appearance__heading
 import tech.ghemotoc.ui.resources.appearance__modes__night
 import tech.ghemotoc.ui.resources.readingSettings__settings__textSize
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable

@@ -19,7 +19,6 @@ import androidx.compose.ui.text.style.TextAlign
 import okio.FileSystem
 import okio.IOException
 import okio.SYSTEM
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.platform.BookSaveOutcome
@@ -33,6 +32,7 @@ import tech.ghemotoc.ui.resources.appDownload__ready
 import tech.ghemotoc.ui.resources.appDownload__readyHint
 import tech.ghemotoc.ui.resources.appDownload__save
 import tech.ghemotoc.ui.resources.appDownload__saveOrOpen
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

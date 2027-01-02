@@ -11,12 +11,12 @@ import androidx.compose.runtime.Composable
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
-import org.jetbrains.compose.resources.pluralStringResource
 import tech.ghemotoc.core.database.ForumNewThreadCountsRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.forums__newForYou__count
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
 
 /** One forum with something new. @property forumSlug a space's is "space-" and its own. */
 @Serializable

@@ -11,7 +11,6 @@ package tech.ghemotoc.ui.decisions
 import androidx.compose.runtime.Composable
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.Decision
 import tech.ghemotoc.data.SentReport
 import tech.ghemotoc.ui.components.longDate
@@ -96,6 +95,7 @@ import tech.ghemotoc.ui.resources.statements__reports__unknownItem
 import tech.ghemotoc.ui.resources.statements__reports__status__no_action
 import tech.ghemotoc.ui.resources.statements__reports__status__removed
 import tech.ghemotoc.ui.resources.statements__reports__status__waiting
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The kinds of decision that last until a day. */
 private val timedActions = setOf("suspend", "reporting_pause")

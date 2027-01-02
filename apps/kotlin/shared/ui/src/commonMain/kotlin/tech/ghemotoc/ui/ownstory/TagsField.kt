@@ -12,7 +12,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.KnownTag
 import tech.ghemotoc.data.MOST_TAGS
 import tech.ghemotoc.data.hasLongTag
@@ -37,6 +36,7 @@ import tech.ghemotoc.ui.resources.writing__newStory__suggestedTags
 import tech.ghemotoc.ui.resources.writing__newStory__tagPlaceholder
 import tech.ghemotoc.ui.resources.writing__newStory__tags
 import tech.ghemotoc.ui.resources.writing__newStory__tagsFull
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** How many tags are suggested at once. */

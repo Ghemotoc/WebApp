@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.MissingTranslationAnswer
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.MainButton
@@ -33,6 +32,7 @@ import tech.ghemotoc.ui.resources.reading__reader__backToStory
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

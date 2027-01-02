@@ -35,7 +35,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.NoticeKind
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.data.SiteNotice
@@ -51,6 +50,7 @@ import tech.ghemotoc.ui.resources.common__website__noticeClose
 import tech.ghemotoc.ui.resources.common__website__noticeLabel
 import tech.ghemotoc.ui.resources.common__website__noticeMore
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

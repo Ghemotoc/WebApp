@@ -29,8 +29,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.MainButton
@@ -88,6 +86,8 @@ import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.signin.PasswordField
 import tech.ghemotoc.ui.signin.SendAgainButton
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The page. @param modifier size and padding from the frame. */

@@ -15,7 +15,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
@@ -54,6 +53,7 @@ import tech.ghemotoc.ui.resources.legal__sideHeading
 import tech.ghemotoc.ui.resources.notifications__emailSettings__heading
 import tech.ghemotoc.ui.resources.privacy__settings__heading
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The list. @param modifier size and padding from the frame. */

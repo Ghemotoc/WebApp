@@ -21,7 +21,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.datetime.number
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasRepository
 import tech.ghemotoc.data.AtlasWorld
 import tech.ghemotoc.data.DataResult
@@ -68,6 +67,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.manageChapters__save
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** What the page shows. @property mentions what links to the entry, or null when that couldn't be read. */

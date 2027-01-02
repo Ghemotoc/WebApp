@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.LegalVersion
 import tech.ghemotoc.data.liveVersion
 import tech.ghemotoc.ui.components.HintLine
@@ -66,6 +65,7 @@ import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.settings.appLanguageName
 import tech.ghemotoc.ui.signin.legalPage
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The document that names the ages to join by country; the website draws that list under it. */

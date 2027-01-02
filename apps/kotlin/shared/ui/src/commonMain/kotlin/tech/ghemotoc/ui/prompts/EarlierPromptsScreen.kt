@@ -18,7 +18,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.ui.browse.ShelvesSkeleton
 import tech.ghemotoc.ui.components.ListPage
@@ -33,6 +32,7 @@ import tech.ghemotoc.ui.resources.hub__promptsPage__intro
 import tech.ghemotoc.ui.resources.prompts__week__earlier
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

@@ -30,7 +30,6 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.IconButton
@@ -47,6 +46,7 @@ import tech.ghemotoc.ui.resources.auth__signIn__codeCard__back
 import tech.ghemotoc.ui.resources.auth__signIn__hidePasswordLabel
 import tech.ghemotoc.ui.resources.auth__signIn__linkCard__sendAgainIn
 import tech.ghemotoc.ui.resources.auth__signIn__showPasswordLabel
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

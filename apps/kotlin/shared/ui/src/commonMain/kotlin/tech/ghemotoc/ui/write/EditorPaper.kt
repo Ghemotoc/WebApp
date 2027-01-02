@@ -58,7 +58,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ListRow
@@ -78,6 +77,7 @@ import tech.ghemotoc.ui.resources.editor__footnote__editLabel
 import tech.ghemotoc.ui.resources.editor__footnote__notesHeading
 import tech.ghemotoc.ui.resources.editor__titleLabel
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

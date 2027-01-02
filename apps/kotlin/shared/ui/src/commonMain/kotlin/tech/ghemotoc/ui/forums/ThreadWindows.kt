@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
@@ -35,6 +34,7 @@ import tech.ghemotoc.ui.resources.appForums__threadTitle
 import tech.ghemotoc.ui.resources.forums__post__cancel
 import tech.ghemotoc.ui.resources.forums__post__delete
 import tech.ghemotoc.ui.resources.forums__post__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSpace

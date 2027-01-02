@@ -33,7 +33,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReactionKind
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.IconButtonBox
@@ -47,6 +46,7 @@ import tech.ghemotoc.ui.resources.comments__reactions__names__laugh
 import tech.ghemotoc.ui.resources.comments__reactions__names__sad
 import tech.ghemotoc.ui.resources.comments__reactions__names__star
 import tech.ghemotoc.ui.resources.comments__reactions__names__wow
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize

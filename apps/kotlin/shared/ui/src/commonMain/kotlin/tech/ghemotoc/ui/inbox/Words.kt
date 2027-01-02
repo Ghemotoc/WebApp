@@ -10,9 +10,9 @@ import androidx.compose.runtime.Composable
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.clockTime
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** A line in the reader's language, once [read] on a screen. */
 sealed interface Words {

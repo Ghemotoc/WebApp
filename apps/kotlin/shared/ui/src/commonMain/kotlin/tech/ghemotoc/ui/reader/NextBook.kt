@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextAlign
 import kotlinx.serialization.builtins.nullable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.PublicSeriesRpc
 import tech.ghemotoc.core.database.StorySeriesLineRpc
 import tech.ghemotoc.data.DataResult
@@ -33,6 +32,7 @@ import tech.ghemotoc.ui.series.PublicSeriesAnswer
 import tech.ghemotoc.ui.series.PublicSeriesBook
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.StorySeriesLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

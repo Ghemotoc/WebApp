@@ -14,8 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.MOST_WRITING_DAYS
@@ -49,6 +47,8 @@ import tech.ghemotoc.ui.settings.SavedSettings
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsPageModel
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Keeps the page while the phone turns. */

@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.PageSection
@@ -20,6 +19,7 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.pagetext.OpenPageModel
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__storyPage__world__areas__bible
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** "Story world", or nothing while nothing is shared; the story page is whole without it, so it never shows a problem. */

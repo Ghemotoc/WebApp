@@ -23,7 +23,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.LinkAgainResult
 import tech.ghemotoc.data.WaitingLink
 import tech.ghemotoc.data.WaitingLinkKeeper
@@ -47,6 +46,7 @@ import tech.ghemotoc.ui.resources.auth__signUp__sent__resend
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
 import tech.ghemotoc.ui.signin.secondsUntil
 import tech.ghemotoc.ui.signin.waitingText
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** What the page shows about sending again. @property result null until the button was pressed. */
 data class SendingAgain(val isBusy: Boolean = false, val result: LinkAgainResult? = null)

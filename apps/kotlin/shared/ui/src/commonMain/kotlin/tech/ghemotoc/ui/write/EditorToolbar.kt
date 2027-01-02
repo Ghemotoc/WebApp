@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.POEM_CENTRED
 import tech.ghemotoc.data.POEM_LEFT
@@ -77,6 +76,7 @@ import tech.ghemotoc.ui.resources.editor__toolbar__list
 import tech.ghemotoc.ui.resources.editor__toolbar__outdent
 import tech.ghemotoc.ui.resources.editor__toolbar__stanza
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

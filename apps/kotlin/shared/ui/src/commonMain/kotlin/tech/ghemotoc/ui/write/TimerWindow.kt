@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.TimerSettings
 import tech.ghemotoc.data.WritingTimer
 import tech.ghemotoc.data.isWordTarget
@@ -48,6 +47,7 @@ import tech.ghemotoc.ui.resources.writingTimer__start
 import tech.ghemotoc.ui.resources.writingTimer__stopwatch
 import tech.ghemotoc.ui.resources.writingTimer__targetProblem
 import tech.ghemotoc.ui.resources.writingTimer__wordTarget
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** What the Minutes field holds at first. */

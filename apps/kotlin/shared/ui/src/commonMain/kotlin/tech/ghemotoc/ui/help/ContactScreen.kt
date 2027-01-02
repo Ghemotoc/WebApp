@@ -15,7 +15,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
@@ -27,6 +26,7 @@ import tech.ghemotoc.ui.resources.contact__form__email
 import tech.ghemotoc.ui.resources.contact__pageName
 import tech.ghemotoc.ui.resources.support__list__write
 import tech.ghemotoc.ui.settings.SettingsFrame
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The form where authorities send an order; it checks who asks. */
 private const val AUTHORITIES_ADDRESS = "${GhemotocBrand.siteUrl}/report?kind=removal_order"

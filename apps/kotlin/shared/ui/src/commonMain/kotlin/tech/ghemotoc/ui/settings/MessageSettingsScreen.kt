@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.MessageAudience
 import tech.ghemotoc.data.MessageAgeGroup
 import tech.ghemotoc.data.MessageSettings
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.resources.messages__about__audience__people_i_follow
 import tech.ghemotoc.ui.resources.messages__settings__intro
 import tech.ghemotoc.ui.resources.messages__settings__saveFailed
 import tech.ghemotoc.ui.resources.people__settings__blockedHeading
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable

@@ -22,7 +22,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.OwnProfile
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.ProblemLine
@@ -37,6 +36,7 @@ import tech.ghemotoc.ui.resources.account__settings__heading
 import tech.ghemotoc.ui.resources.common__nav__logIn
 import tech.ghemotoc.ui.resources.common__nav__logOut
 import tech.ghemotoc.ui.resources.common__nav__logOutFailed
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize

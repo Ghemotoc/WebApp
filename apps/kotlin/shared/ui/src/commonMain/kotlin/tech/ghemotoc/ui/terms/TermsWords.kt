@@ -6,13 +6,13 @@
 package tech.ghemotoc.ui.terms
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.LegalUpdate
 import tech.ghemotoc.ui.legal.documentName
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.legal__update__change
 import tech.ghemotoc.ui.resources.legal__update__titleMany
 import tech.ghemotoc.ui.resources.legal__update__titleOne
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** "We’ve updated the Terms", or "We’ve updated our rules" for more than one document. */
 @Composable

@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.StoryNote
 import tech.ghemotoc.data.StoryNotes
 import tech.ghemotoc.ui.components.LastRow
@@ -35,6 +34,7 @@ import tech.ghemotoc.ui.resources.atlas__ideas__outcome
 import tech.ghemotoc.ui.resources.atlas__ideas__outcomeHint
 import tech.ghemotoc.ui.resources.atlas__ideas__tickFailed
 import tech.ghemotoc.ui.resources.manageChapters__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The longest note and the longest outcome (the database's limits). */
 private const val LONGEST_BODY = 1000

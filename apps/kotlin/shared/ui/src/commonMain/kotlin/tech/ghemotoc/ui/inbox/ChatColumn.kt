@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ColumnHead
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.ListPage
@@ -41,6 +40,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__nav__inbox
 import tech.ghemotoc.ui.resources.inbox__filters__messages
 import tech.ghemotoc.ui.resources.inbox__filters__requests
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

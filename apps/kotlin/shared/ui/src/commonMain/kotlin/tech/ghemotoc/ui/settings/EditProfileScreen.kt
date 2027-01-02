@@ -24,7 +24,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.LONGEST_BIO
 import tech.ghemotoc.data.LONGEST_HEADLINE
 import tech.ghemotoc.data.NameOutcome
@@ -81,6 +80,7 @@ import tech.ghemotoc.ui.resources.privacy__personalDetails__explain
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 private const val BIO_LINES = 4

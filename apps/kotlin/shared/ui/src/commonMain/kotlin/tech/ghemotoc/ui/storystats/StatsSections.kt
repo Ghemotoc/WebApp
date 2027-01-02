@@ -17,7 +17,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryStats
 import tech.ghemotoc.core.rules.CalendarDay
 import tech.ghemotoc.data.PickedTime
@@ -65,6 +64,7 @@ import tech.ghemotoc.ui.resources.storyStats__totals__reads
 import tech.ghemotoc.ui.resources.storyStats__totals__shares
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.write.clockText

@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.classes.resultWord
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -45,6 +44,7 @@ import tech.ghemotoc.ui.resources.certificates__my__revoked
 import tech.ghemotoc.ui.resources.certificates__my__title
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Where anyone checks a certificate's code. */

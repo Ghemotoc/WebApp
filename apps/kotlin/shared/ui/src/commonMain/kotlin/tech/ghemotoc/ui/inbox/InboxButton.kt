@@ -22,14 +22,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.AppleBarSpot
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LocalAppleBarButtons
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__nav__inbox
 import tech.ghemotoc.ui.resources.common__nav__inboxUnread
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

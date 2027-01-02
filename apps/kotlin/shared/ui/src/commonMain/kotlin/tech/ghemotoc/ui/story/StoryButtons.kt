@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.IconButton
@@ -34,6 +33,7 @@ import tech.ghemotoc.ui.resources.reading__storyLikes__liked
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
 import tech.ghemotoc.ui.resources.recipes__book__startCooking
 import tech.ghemotoc.ui.resources.sharing__button__button
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

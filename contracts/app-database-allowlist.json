@@ -231,6 +231,7 @@
     "public_series",
     "publish_chapter",
     "published_guides",
+    "published_interface_text",
     "quote_card_state",
     "random_character_names",
     "random_library_prompt",

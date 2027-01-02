@@ -32,8 +32,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.FollowersPoint
 import tech.ghemotoc.data.FollowersRange
 import tech.ghemotoc.data.FollowersStep
@@ -68,6 +66,8 @@ import tech.ghemotoc.ui.resources.yourWriting__dashboard__followers__viewLabel
 import tech.ghemotoc.ui.signin.monthNames
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

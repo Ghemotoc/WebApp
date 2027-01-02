@@ -21,7 +21,6 @@ import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -43,6 +42,7 @@ import tech.ghemotoc.ui.resources.accountDeletion__closing__stateTitle
 import tech.ghemotoc.ui.resources.common__nav__logOutFailed
 import tech.ghemotoc.ui.resources.notifications__actions__downloadMyData
 import tech.ghemotoc.ui.settings.DownloadDataWindow
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The page. @param deleteAfter when the account is deleted for good. */
 @Composable

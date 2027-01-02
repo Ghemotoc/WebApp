@@ -22,7 +22,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.LoggedInDevice
@@ -73,6 +72,7 @@ import tech.ghemotoc.ui.resources.loginMethods__notes__passwordLinkSent
 import tech.ghemotoc.ui.resources.loginMethods__notes__tooManyAttempts
 import tech.ghemotoc.ui.resources.loginMethods__passkey__detail
 import tech.ghemotoc.ui.resources.loginMethods__passkey__name
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Settings › Account on the website. */
 private const val ACCOUNT_ADDRESS = "${GhemotocBrand.siteUrl}/settings#account"

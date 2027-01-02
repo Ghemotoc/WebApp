@@ -15,8 +15,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPage
@@ -44,6 +42,8 @@ import tech.ghemotoc.ui.resources.guides__guides__minutesShort
 import tech.ghemotoc.ui.resources.guides__guides__title
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The website's page with the prompts, the learning path and the live sessions. */

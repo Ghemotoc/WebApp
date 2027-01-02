@@ -13,7 +13,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.CommentPause
 import tech.ghemotoc.data.StoryDetails
 import tech.ghemotoc.data.StoryLabels
@@ -63,6 +62,7 @@ import tech.ghemotoc.ui.settings.SavedSettings
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.storylanguages.languageNameHere
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page. @param storySlug one of the member's stories. */

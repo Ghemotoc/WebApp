@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.classes
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.WindowPage
@@ -19,6 +18,7 @@ import tech.ghemotoc.ui.resources.classCompetitions__notice__pickedStory
 import tech.ghemotoc.ui.resources.classCompetitions__notice__pickedYou
 import tech.ghemotoc.ui.resources.classCompetitions__notice__title
 import tech.ghemotoc.ui.resources.classCompetitions__winner__readChapter
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The window. @param onSeen it was closed, with the chapter or without. */
 @Composable

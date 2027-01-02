@@ -32,7 +32,6 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.builtins.serializer
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.SetTopicFollowRpc
 import tech.ghemotoc.core.database.TopicFollowStateRpc
 import tech.ghemotoc.core.database.TopicTagsRpc
@@ -57,6 +56,7 @@ import tech.ghemotoc.ui.resources.people__follow__readOnly
 import tech.ghemotoc.ui.stories.CountLine
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

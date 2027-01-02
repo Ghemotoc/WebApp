@@ -13,8 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.WorldSection
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ListRow
@@ -49,6 +47,8 @@ import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.manageChapters__rename
 import tech.ghemotoc.ui.resources.manageChapters__save
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The step the window is on. */
 private enum class SectionStep { List, Add, Rename, Delete }

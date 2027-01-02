@@ -10,10 +10,10 @@ package tech.ghemotoc.ui.recipes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterSheet
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.editor__saveWord__saved
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.write.ChapterEditorViewModel
 import tech.ghemotoc.ui.write.EditorMenu
 import tech.ghemotoc.ui.write.EditorPageParts

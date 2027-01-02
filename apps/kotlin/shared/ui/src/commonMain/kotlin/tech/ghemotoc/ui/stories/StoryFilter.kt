@@ -21,8 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.CompletionStatus
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.data.map
@@ -52,6 +50,8 @@ import tech.ghemotoc.ui.resources.search__filters__status
 import tech.ghemotoc.ui.resources.search__understood__remove
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.story.nameIn
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

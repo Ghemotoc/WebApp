@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.notifying
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.PhoneNotificationState
 import tech.ghemotoc.data.PhoneNotifications
@@ -21,6 +20,7 @@ import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__failed
 import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__group
 import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__openSettings
 import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__row
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** Draws nothing while notifications aren't offered: the switch is off, or this build can't send any. */
 @Composable

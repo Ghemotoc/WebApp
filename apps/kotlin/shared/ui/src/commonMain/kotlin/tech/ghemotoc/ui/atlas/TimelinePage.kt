@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.PlanVisibility
@@ -42,6 +41,7 @@ import tech.ghemotoc.ui.resources.atlas__publicPlan__timeline__none
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__chapter
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__deleteFailed
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__heading
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** What the page shows. @property visibility what readers see of the story. */

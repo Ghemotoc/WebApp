@@ -39,7 +39,8 @@ with APPS-2 and the builders.
 - `shared/ui/src/commonMain/composeResources/values/` holds English, the default, and `values-ro/`,
   `values-sv/` and so on hold the other languages, one `text_<file>.xml` per locale file. The list of
   languages is `scripts/contracts/app-languages.ts`: its header says how to open one (S1-E18-15). Screens read them with
-  `stringResource(Res.string.common__nav__home)` (package `tech.ghemotoc.ui.resources`): the name is
+  `stringResource(Res.string.common__nav__home)` (package `tech.ghemotoc.ui.resources`; the functions come from `tech.ghemotoc.ui.teamtexts`, which put
+  a text the team changed on the website first, S1-E16-115): the name is
   the locale file and the key path joined by two underscores. Plurals are `Res.plurals.<name>` with
   `pluralStringResource`; an i18next `_zero` text is also its own string, `<name>_zero`, for a count of 0.
 - `iosApp/iosApp/Localizable.xcstrings` holds the few texts SwiftUI draws itself (the tab bar),

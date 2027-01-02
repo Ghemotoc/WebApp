@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BarMenu
@@ -52,6 +51,7 @@ import tech.ghemotoc.ui.resources.notifications__page__markFailed
 import tech.ghemotoc.ui.resources.notifications__page__title
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.state.RepeatWhileInView
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

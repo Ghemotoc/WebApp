@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReadingLineSpacing
 import tech.ghemotoc.core.database.ReadingLineWidth
 import tech.ghemotoc.core.database.ReadingPaper
@@ -72,6 +71,7 @@ import tech.ghemotoc.ui.resources.readingSettings__settings__widths__wide
 import tech.ghemotoc.ui.resources.settingsReading__chapters__previewText
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace

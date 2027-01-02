@@ -24,7 +24,6 @@ import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.comments.isOpen
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -46,6 +45,7 @@ import tech.ghemotoc.ui.resources.guides__guides__joinToTry
 import tech.ghemotoc.ui.resources.guides__guides__readExample
 import tech.ghemotoc.ui.resources.guides__guides__startDraft
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

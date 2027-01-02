@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ProblemLine
@@ -22,6 +21,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__pictures__failed__wrong_type
 import tech.ghemotoc.ui.resources.editor__errors__tooManyPictures
 import tech.ghemotoc.ui.resources.editor__layoutPicture__add
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.CharacterName
 import tech.ghemotoc.data.NamesKind
 import tech.ghemotoc.data.letterOfSlug
@@ -45,6 +44,7 @@ import tech.ghemotoc.ui.resources.names__use__short
 import tech.ghemotoc.ui.resources.names__use__shortLabel
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize

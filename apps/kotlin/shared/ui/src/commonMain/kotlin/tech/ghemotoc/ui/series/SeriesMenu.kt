@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.series
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.MySeries
 import tech.ghemotoc.ui.atlas.AtlasSaving
 import tech.ghemotoc.ui.atlas.DeleteWindow
@@ -25,6 +24,7 @@ import tech.ghemotoc.ui.resources.atlas__series__settingsPanel__deleteNo
 import tech.ghemotoc.ui.resources.atlas__series__settingsPanel__deleteYes
 import tech.ghemotoc.ui.resources.manageChapters__rename
 import tech.ghemotoc.ui.resources.manageChapters__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The windows the menu opens. */
 internal enum class SeriesWindow { Rename, Delete }

@@ -23,13 +23,13 @@ import com.google.firebase.installations.FirebaseInstallations
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
-import org.jetbrains.compose.resources.getString
 import tech.ghemotoc.android.BuildConfig
 import tech.ghemotoc.android.R
 import tech.ghemotoc.data.PhoneAddressSource
 import tech.ghemotoc.data.PhonePermission
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSettings__phoneNotifications__row
+import tech.ghemotoc.ui.teamtexts.getString
 
 /** The Firebase project of this build, or null when one of its four values is missing. */
 internal fun firebaseOptions(

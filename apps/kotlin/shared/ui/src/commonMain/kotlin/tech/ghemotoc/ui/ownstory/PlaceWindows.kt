@@ -19,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.ImeAction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.AppLanguages
 import tech.ghemotoc.data.MOST_HIDDEN_IN
 import tech.ghemotoc.data.MOST_SET_IN
@@ -50,6 +49,7 @@ import tech.ghemotoc.ui.resources.writing__setIn__search
 import tech.ghemotoc.ui.resources.writing__whereItShows__intro
 import tech.ghemotoc.ui.search.SearchRow
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The most names a search shows; a longer word finds fewer. */
 private const val MOST_FOUND = 40

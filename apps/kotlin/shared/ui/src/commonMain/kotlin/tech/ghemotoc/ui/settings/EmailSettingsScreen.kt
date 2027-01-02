@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.EmailDelivery
 import tech.ghemotoc.core.database.NotificationKind
 import tech.ghemotoc.data.EmailChoice
@@ -37,6 +36,7 @@ import tech.ghemotoc.ui.resources.notifications__emailSettings__news__label
 import tech.ghemotoc.ui.resources.notifications__emailSettings__requiredLabel
 import tech.ghemotoc.ui.resources.notifications__emailSettings__requiredValue
 import tech.ghemotoc.ui.resources.notifications__emailSettings__saveFailed
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable

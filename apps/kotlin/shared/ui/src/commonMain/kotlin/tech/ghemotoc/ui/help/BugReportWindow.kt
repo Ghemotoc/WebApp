@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BugReportRepository
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
@@ -42,6 +41,7 @@ import tech.ghemotoc.ui.resources.trial__bugReport__title
 import tech.ghemotoc.ui.resources.trial__bugReport__unsent
 import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The longest text of each field, so that both together stay under what the website takes. */
 private const val LONGEST_FIELD = 1_900

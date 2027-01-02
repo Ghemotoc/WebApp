@@ -25,7 +25,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.api.StoryPromptAnswer
 import tech.ghemotoc.ui.components.ChipRow
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.resources.reading__storyPage__contentNoteHeading
 import tech.ghemotoc.ui.resources.reading__storyPage__promptTagLabel
 import tech.ghemotoc.ui.resources.reading__storyPage__weeklyPrompt
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

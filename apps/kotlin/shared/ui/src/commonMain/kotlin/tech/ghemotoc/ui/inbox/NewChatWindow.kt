@@ -18,7 +18,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
@@ -40,6 +39,7 @@ import tech.ghemotoc.ui.resources.messages__chat__newChat
 import tech.ghemotoc.ui.resources.messages__newChat__empty
 import tech.ghemotoc.ui.resources.messages__newChat__loadFailed
 import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** How long the typing has to rest before the username is looked up. */
 private const val FIND_AFTER_MILLIS = 400L

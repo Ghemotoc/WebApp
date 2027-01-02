@@ -14,7 +14,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.LanguageAnswer
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.MainButton
@@ -40,6 +39,7 @@ import tech.ghemotoc.ui.resources.storyLanguages__add__problems__titleMissing
 import tech.ghemotoc.ui.resources.storyLanguages__add__problems__tooMany
 import tech.ghemotoc.ui.resources.storyLanguages__add__submit
 import tech.ghemotoc.ui.resources.storyLanguages__add__title
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The window. @param onDone gets the new edition's address. */

@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -42,6 +41,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.guides__guides__notFound
 import tech.ghemotoc.ui.resources.guides__guides__notFoundHeading
 import tech.ghemotoc.ui.resources.guides__guides__title
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * The guide.

@@ -15,7 +15,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.time.Clock
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.CoverKind
 import tech.ghemotoc.data.CommentPause
 import tech.ghemotoc.data.KnownTag
@@ -54,6 +53,7 @@ import tech.ghemotoc.ui.resources.writing__settings__saveFailed
 import tech.ghemotoc.ui.resources.writing__settings__saving
 import tech.ghemotoc.ui.resources.writing__status__label
 import tech.ghemotoc.ui.resources.writing__visibility__label
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The open window, or nothing. */

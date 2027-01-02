@@ -19,7 +19,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.random.Random
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.MainButton
@@ -51,6 +50,7 @@ import tech.ghemotoc.ui.resources.forums__newThread__missingBody
 import tech.ghemotoc.ui.resources.forums__newThread__missingTitle
 import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
 import tech.ghemotoc.ui.theme.GhemotocSpace

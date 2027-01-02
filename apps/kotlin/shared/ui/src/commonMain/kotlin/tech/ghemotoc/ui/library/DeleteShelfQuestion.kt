@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.library
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.WindowPage
@@ -16,6 +15,7 @@ import tech.ghemotoc.ui.resources.appLibrary__cancel
 import tech.ghemotoc.ui.resources.appLibrary__delete
 import tech.ghemotoc.ui.resources.appLibrary__deleteBody
 import tech.ghemotoc.ui.resources.appLibrary__deleteQuestion
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The question. @param onKeep Cancel, the back gesture or a tap outside. */
 @Composable

@@ -12,11 +12,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__nothingFor
 import tech.ghemotoc.ui.resources.appSearch__checkSpelling
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Shorter words find everything and nothing. */

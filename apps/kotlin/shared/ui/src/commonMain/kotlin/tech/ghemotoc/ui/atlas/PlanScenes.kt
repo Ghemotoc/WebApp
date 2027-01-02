@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlan
 import tech.ghemotoc.data.ChapterScene
 import tech.ghemotoc.data.Teller
@@ -49,6 +48,7 @@ import tech.ghemotoc.ui.resources.atlas__chapterPlan__scenes__yes
 import tech.ghemotoc.ui.resources.atlas__chapterPlan__status
 import tech.ghemotoc.ui.resources.atlas__characters__details__save
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The scenes in their order, and "Add scene". */
 @Composable

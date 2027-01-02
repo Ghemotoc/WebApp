@@ -18,7 +18,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.AtlasChapter
@@ -48,6 +47,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__previewLink
 import tech.ghemotoc.ui.resources.reading__storyPage__world__areas__bible
 import tech.ghemotoc.ui.story.StoryPageRepository
 import tech.ghemotoc.ui.story.VisitAnswers
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.write.WriteSkeleton

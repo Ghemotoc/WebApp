@@ -7,8 +7,6 @@
 package tech.ghemotoc.ui.reader
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.covers.coverWriterName
 import tech.ghemotoc.ui.platform.languageName
@@ -32,6 +30,8 @@ import tech.ghemotoc.ui.stories.classicAuthorName
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The chapter's kind; older answers have none, and are plain chapters. */
 private val ChapterAnswer.shownKind: String get() = kind ?: NUMBERED_CHAPTER

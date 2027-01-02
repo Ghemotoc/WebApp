@@ -42,7 +42,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.CoverKind
 import tech.ghemotoc.core.database.CoverStyle
 import tech.ghemotoc.core.database.CoverTitleFont
@@ -80,6 +79,7 @@ import tech.ghemotoc.ui.resources.writing__cover__look__styles__custom
 import tech.ghemotoc.ui.resources.writing__cover__look__styles__initial
 import tech.ghemotoc.ui.resources.writing__cover__look__styles__label
 import tech.ghemotoc.ui.resources.writing__cover__look__styles__picture
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii

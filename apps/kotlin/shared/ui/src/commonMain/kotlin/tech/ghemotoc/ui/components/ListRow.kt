@@ -35,10 +35,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.Dp
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.messages__list__new
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

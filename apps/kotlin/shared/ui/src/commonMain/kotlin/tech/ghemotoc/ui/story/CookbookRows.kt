@@ -15,8 +15,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageChapterAnswer
 import tech.ghemotoc.ui.components.Chip
 import tech.ghemotoc.ui.components.ChipRow
@@ -42,6 +40,8 @@ import tech.ghemotoc.ui.resources.recipes__contents__under30
 import tech.ghemotoc.ui.resources.recipes__diets__vegetarian
 import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

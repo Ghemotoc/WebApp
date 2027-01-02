@@ -25,7 +25,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.PickChoice
@@ -48,6 +47,7 @@ import tech.ghemotoc.ui.resources.auth__signUp__birthDate__day
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__month
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__monthPlaceholder
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__year
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

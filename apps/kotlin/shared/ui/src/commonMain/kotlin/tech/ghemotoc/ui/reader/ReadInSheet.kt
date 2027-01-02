@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.reader
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.api.StoryEditionAnswer
 import tech.ghemotoc.ui.components.ChoiceRows
@@ -15,6 +14,7 @@ import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.editions__readInList
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The languages that have this chapter. One that hasn't got it yet has no address to open. */
 internal val ChapterAnswer.readableEditions: List<StoryEditionAnswer> get() = editions.filter { it.isCurrent || it.chapterCode != null }

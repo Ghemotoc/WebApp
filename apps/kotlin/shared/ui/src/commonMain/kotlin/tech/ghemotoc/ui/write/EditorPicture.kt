@@ -38,7 +38,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.unit.Dp
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.ownstory.part
 import tech.ghemotoc.ui.pictures.ChapterPicture
@@ -49,6 +48,7 @@ import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.resources.editor__pictureDialog__altLabel
 import tech.ghemotoc.ui.resources.editor__picture__remove
 import tech.ghemotoc.ui.resources.editor__picture__replace
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace

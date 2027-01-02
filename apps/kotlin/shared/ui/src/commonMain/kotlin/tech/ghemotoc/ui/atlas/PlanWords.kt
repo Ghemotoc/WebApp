@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.atlas
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.PlanCharacter
 import tech.ghemotoc.data.Teller
 import tech.ghemotoc.ui.components.PickChoice
@@ -23,6 +22,7 @@ import tech.ghemotoc.ui.resources.atlas__chapterPlan__statuses__drafting
 import tech.ghemotoc.ui.resources.atlas__chapterPlan__statuses__idea
 import tech.ghemotoc.ui.resources.atlas__chapterPlan__statuses__outlined
 import tech.ghemotoc.ui.resources.atlas__chapterPlan__statuses__revising
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The most words a chapter can aim for (the database's limit). */
 private const val LARGEST_TARGET = 1_000_000

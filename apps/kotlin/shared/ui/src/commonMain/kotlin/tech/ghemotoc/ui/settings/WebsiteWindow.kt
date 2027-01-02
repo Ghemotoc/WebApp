@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalUriHandler
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.WindowPage
@@ -16,6 +15,7 @@ import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLinks__open
 import tech.ghemotoc.ui.resources.appLinks__share
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * The window.

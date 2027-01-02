@@ -12,7 +12,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.TranslationChapter
@@ -47,6 +46,7 @@ import tech.ghemotoc.ui.resources.storyLanguages__page__heading
 import tech.ghemotoc.ui.resources.storyLanguages__remove__button
 import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.story.chapterTitle
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 

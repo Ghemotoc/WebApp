@@ -14,11 +14,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.search__form__submit
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**

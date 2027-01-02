@@ -45,7 +45,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.android.R
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.IconButton
@@ -65,6 +64,7 @@ import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__closeMenu
 import tech.ghemotoc.ui.resources.appHome__openMenu
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii

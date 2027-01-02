@@ -18,7 +18,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ReportQuestion
@@ -48,6 +47,7 @@ import tech.ghemotoc.ui.resources.reporting__questions__send
 import tech.ghemotoc.ui.resources.reporting__questions__thanks
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens

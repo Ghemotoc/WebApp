@@ -40,7 +40,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import kotlin.time.Clock
 import kotlin.time.Instant
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.core.rules.CalendarDay
@@ -70,6 +69,7 @@ import tech.ghemotoc.ui.resources.messages__chat__startHint
 import tech.ghemotoc.ui.resources.messages__chat__today
 import tech.ghemotoc.ui.resources.messages__chat__you
 import tech.ghemotoc.ui.story.chapterCountLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

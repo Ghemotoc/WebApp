@@ -23,7 +23,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextDecoration
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SafetyContact
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.FactsText
@@ -34,6 +33,7 @@ import tech.ghemotoc.ui.resources.safety__block__fallbackCall
 import tech.ghemotoc.ui.resources.safety__block__heading
 import tech.ghemotoc.ui.resources.safety__block__intro
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

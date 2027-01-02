@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.HintLine
@@ -51,6 +50,7 @@ import tech.ghemotoc.ui.resources.atlas__characters__groups__inTheStory
 import tech.ghemotoc.ui.resources.atlas__characters__groups__inside
 import tech.ghemotoc.ui.resources.atlas__readers__characters__fromChapter
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__noLines
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText

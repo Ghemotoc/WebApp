@@ -18,7 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.CastMember
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.ui.components.FieldTyping
@@ -47,6 +46,7 @@ import tech.ghemotoc.ui.resources.editor__play__cast__problems__duplicate_name
 import tech.ghemotoc.ui.resources.editor__play__cast__problems__too_many
 import tech.ghemotoc.ui.resources.editor__play__cast__remove
 import tech.ghemotoc.ui.resources.editor__play__cast__save
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

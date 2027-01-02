@@ -43,6 +43,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.search.AppleSearch
 import tech.ghemotoc.ui.search.AppleSearchShown
 import tech.ghemotoc.ui.search.LocalAppleSearch
+import tech.ghemotoc.ui.teamtexts.FollowTeamTexts
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -175,6 +176,7 @@ internal fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, scre
                 // The iPad's menu has the shelves opened last; an iPhone has no menu (MenuBridge.kt).
                 LocalMenuShelves provides padMenu?.shelves,
             ) {
+                FollowTeamTexts()
                 // Step 3: once the reader closes, the story to continue moves on.
                 FollowReading(route, continueReading)
                 // Step 4: a pull past the page's end brings the words under an iPhone's tabs.

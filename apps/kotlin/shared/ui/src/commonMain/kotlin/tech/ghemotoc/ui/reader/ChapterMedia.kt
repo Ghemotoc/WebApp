@@ -24,13 +24,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.EmbedStateAnswer
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__embed__cookies
 import tech.ghemotoc.ui.resources.reading__embed__notLoaded
 import tech.ghemotoc.ui.resources.reading__embed__removed
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize

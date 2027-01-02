@@ -49,7 +49,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LocalBarRoom
 import tech.ghemotoc.ui.components.WithPageColor
@@ -72,6 +71,7 @@ import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.withoutLastWordAlone
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

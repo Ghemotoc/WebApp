@@ -37,7 +37,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.PictureStateAnswer
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.CenteredBar
@@ -54,6 +53,7 @@ import tech.ghemotoc.ui.resources.recipes__cook__previous
 import tech.ghemotoc.ui.resources.recipes__cook__screenOn
 import tech.ghemotoc.ui.resources.recipes__cook__stepOf
 import tech.ghemotoc.ui.state.systemReducesMotion
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

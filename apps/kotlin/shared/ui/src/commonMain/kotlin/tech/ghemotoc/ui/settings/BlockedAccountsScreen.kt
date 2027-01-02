@@ -11,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BlockedAccount
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.QuietButton
@@ -26,6 +25,7 @@ import tech.ghemotoc.ui.resources.people__settings__blockedHeading
 import tech.ghemotoc.ui.resources.people__settings__unblock
 import tech.ghemotoc.ui.resources.people__settings__unblockLabel
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable

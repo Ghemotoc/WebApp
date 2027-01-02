@@ -8,7 +8,6 @@
 package tech.ghemotoc.ui.settings
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.MessageEmails
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickRow
@@ -26,6 +25,7 @@ import tech.ghemotoc.ui.resources.messages__emails__quietLabel
 import tech.ghemotoc.ui.resources.messages__emails__quietUntil
 import tech.ghemotoc.ui.resources.messages__emails__romanianClock
 import tech.ghemotoc.ui.resources.messages__emails__under18Hint
+import tech.ghemotoc.ui.teamtexts.stringResource
 
 /**
  * The group. Only times the database takes can be picked, so no choice is refused.

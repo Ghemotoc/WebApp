@@ -35,8 +35,6 @@ import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.AppIcon
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.components.windowSize
@@ -45,6 +43,8 @@ import tech.ghemotoc.ui.menu.openMenuPlace
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__lists__count
 import tech.ghemotoc.ui.resources.library__tabs__shelves
+import tech.ghemotoc.ui.teamtexts.pluralStringResource
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize

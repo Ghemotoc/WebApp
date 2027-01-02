@@ -13,7 +13,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.resources.Res
@@ -22,6 +21,7 @@ import tech.ghemotoc.ui.resources.appLibrary__noOtherShelf
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.TitleRow
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSize
 
 /** The sheet. @param story the one that moves. */

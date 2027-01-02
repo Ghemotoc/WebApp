@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.round
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.notes.ChosenWords
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.ads__sponsor__copy
@@ -63,6 +62,7 @@ import tech.ghemotoc.ui.resources.forums__post__quote
 import tech.ghemotoc.ui.resources.reading__reader__partComments__tooLong
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.resources.wordMeaning__label
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii

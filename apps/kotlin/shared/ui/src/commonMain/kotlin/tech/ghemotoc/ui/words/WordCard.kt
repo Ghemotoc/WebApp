@@ -36,7 +36,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.WordMeaningResponse
 import tech.ghemotoc.core.api.WordMeaningResponse.GroupsItem.Kind
 import tech.ghemotoc.data.WordList
@@ -53,6 +52,7 @@ import tech.ghemotoc.ui.resources.wordMeaning__looking
 import tech.ghemotoc.ui.resources.wordMeaning__none
 import tech.ghemotoc.ui.resources.wordMeaning__noun
 import tech.ghemotoc.ui.resources.wordMeaning__verb
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocSize

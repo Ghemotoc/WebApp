@@ -121,6 +121,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The notices staff put over every page. */
     val siteNotices: SiteNotices = SiteNotices(calls, services.connection)
 
+    /** The interface texts the team changed after this version of the app was made. */
+    val teamTexts: TeamTexts = TeamTexts(calls, services.device)
+
     /** What is checked before a member's words go out. */
     val postingRules: PostingRulesRepository = PostingRulesRepository(calls, services.tables)
 

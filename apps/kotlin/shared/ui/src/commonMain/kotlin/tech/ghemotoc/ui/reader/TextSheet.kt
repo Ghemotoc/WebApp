@@ -9,7 +9,6 @@ package tech.ghemotoc.ui.reader
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReadingPaper
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsChange
@@ -30,6 +29,7 @@ import tech.ghemotoc.ui.resources.appReader__font
 import tech.ghemotoc.ui.resources.appReader__text
 import tech.ghemotoc.ui.resources.readingSettings__settings__saveFailed
 import tech.ghemotoc.ui.resources.reading__footnote__heading
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.phoneTextScale
 

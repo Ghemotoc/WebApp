@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.PictureStateAnswer
 import tech.ghemotoc.data.PictureView
 import tech.ghemotoc.ui.components.LinkButton
@@ -49,6 +48,7 @@ import tech.ghemotoc.ui.resources.common__pictures__chapter__beingChecked
 import tech.ghemotoc.ui.resources.common__pictures__chapter__beingCheckedNote
 import tech.ghemotoc.ui.resources.common__pictures__chapter__figureLabel
 import tech.ghemotoc.ui.resources.common__pictures__chapter__removed
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace

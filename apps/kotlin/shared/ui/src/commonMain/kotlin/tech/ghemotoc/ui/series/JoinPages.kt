@@ -19,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.datetime.number
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.JoinBook
 import tech.ghemotoc.data.JoinPair
 import tech.ghemotoc.data.OtherAnswer
@@ -50,6 +49,7 @@ import tech.ghemotoc.ui.resources.atlas__series__join__pair__body
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__heading
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__role
 import tech.ghemotoc.ui.resources.atlas__series__join__pair__tags
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The three ways out for two items with the same name. */

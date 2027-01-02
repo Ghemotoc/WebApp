@@ -17,7 +17,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
@@ -29,6 +28,7 @@ import tech.ghemotoc.ui.resources.appLibrary__nameLabel
 import tech.ghemotoc.ui.resources.appLibrary__newShelf
 import tech.ghemotoc.ui.resources.appLibrary__newShelfHint
 import tech.ghemotoc.ui.state.collectTyped
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The sheet; it closes itself once the shelf is made. */

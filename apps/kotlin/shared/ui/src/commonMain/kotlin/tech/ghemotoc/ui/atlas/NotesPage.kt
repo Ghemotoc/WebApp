@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.StoryNote
 import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.CheckRow
@@ -53,6 +52,7 @@ import tech.ghemotoc.ui.resources.atlas__ideas__kinds__todo
 import tech.ghemotoc.ui.resources.atlas__ideas__moreNamed
 import tech.ghemotoc.ui.resources.atlas__ideas__removed
 import tech.ghemotoc.ui.resources.atlas__ideas__tickFailed
+import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
