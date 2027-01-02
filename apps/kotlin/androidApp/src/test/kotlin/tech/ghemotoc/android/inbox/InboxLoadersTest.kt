@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import tech.ghemotoc.android.home.FakeHomeDatabase
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
@@ -167,6 +168,23 @@ class InboxLoadersTest {
         database.answers["conversation_with"] = "null"
         val chat = ChatLoader(scope, signIn, repository, "nobody")
         assertEquals(ScreenState.Problem(DataProblem.NotFound), chat.loader.state.value)
+    }
+
+    @Test
+    fun `New chat offers a typed username only when a chat can open`() = runBlocking {
+        fun answer(canSend: Boolean, status: String) =
+            """{"handle":"mira","display_name":"mira","status":$status,"can_send":$canSend,"is_waiting":null}"""
+        database.answers["conversation_with"] = answer(canSend = true, status = "null")
+        assertEquals("mira", repository.personToWrite("Mira")?.handle)
+        // A 16-year-old who takes no messages from adults: known to the database, but not to write to.
+        database.answers["conversation_with"] = answer(canSend = false, status = "null")
+        assertNull(repository.personToWrite("mira"))
+        // An earlier chat can still be read.
+        database.answers["conversation_with"] = answer(canSend = false, status = "\"request\"")
+        assertEquals("mira", repository.personToWrite("mira")?.handle)
+        // A 14-year-old, for an adult, and a name nobody has: the same answer.
+        database.answers["conversation_with"] = "null"
+        assertNull(repository.personToWrite("mira"))
     }
 
     @Test
