@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.SharedWorld
+import tech.ghemotoc.data.ShowsFrom
 import tech.ghemotoc.data.WorldEntry
 import tech.ghemotoc.data.moreEntries
 import tech.ghemotoc.ui.atlas.CastNames
@@ -19,6 +20,7 @@ import tech.ghemotoc.ui.atlas.CharacterHead
 import tech.ghemotoc.ui.atlas.EntryRow
 import tech.ghemotoc.ui.atlas.PersonLine
 import tech.ghemotoc.ui.atlas.SheetText
+import tech.ghemotoc.ui.atlas.guardLine
 import tech.ghemotoc.ui.atlas.lookAndVoice
 import tech.ghemotoc.ui.atlas.moreOfSheet
 import tech.ghemotoc.ui.atlas.relationshipSentence
@@ -28,7 +30,6 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.pageRows
-import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.pagetext.PageMarkdown
 import tech.ghemotoc.ui.resources.Res
@@ -41,8 +42,9 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** A character: the face, the facts, the text and how they are connected. */
 @Composable
-internal fun SharedCharacterPage(character: AtlasCharacter, world: SharedWorld, storySlug: String) = PageList {
+internal fun SharedCharacterPage(character: AtlasCharacter, world: SharedWorld, place: SharedPlace) = PageList {
     item(key = "face") { PageSection { CharacterHead(character, world.chapterNumber(character.firstAppearance)) } }
+    guard(character.showsFrom)
     item(key = "basics") { CharacterFacts(character) }
     if (lookAndVoice.any { character.detail(it.field) != null }) {
         item(key = "look") {
@@ -55,11 +57,16 @@ internal fun SharedCharacterPage(character: AtlasCharacter, world: SharedWorld, 
         }
     }
     moreOfSheet(character)
-    connectionRows(character, world, storySlug)
+    connectionRows(character, world, place)
+}
+
+/** The chapter the page waits for, in the writer's preview only. */
+private fun LazyListScope.guard(showsFrom: ShowsFrom?) {
+    if (showsFrom != null) item(key = "guard") { PageSection { HintLine(guardLine(showsFrom).orEmpty()) } }
 }
 
 /** The people this reader may see who are connected to the character. */
-private fun LazyListScope.connectionRows(character: AtlasCharacter, world: SharedWorld, storySlug: String) {
+private fun LazyListScope.connectionRows(character: AtlasCharacter, world: SharedWorld, place: SharedPlace) {
     val names = CastNames(world.characters)
     val links = world.relationships.filter { link ->
         (link.from == character.id || link.to == character.id) && names.find(link.from) != null && names.find(link.to) != null
@@ -71,13 +78,14 @@ private fun LazyListScope.connectionRows(character: AtlasCharacter, world: Share
     pageRows(links, key = { it.id }) { link ->
         val navigator = LocalAppNavigator.current
         val other = names.find(if (link.from == character.id) link.to else link.from) ?: return@pageRows
-        PersonLine(other, relationshipSentence(link, character.id, names)) { navigator.open(AppRoute.StoryWorld(storySlug, other.id)) }
+        PersonLine(other, relationshipSentence(link, character.id, names)) { navigator.open(place.pageOf(other.id)) }
     }
 }
 
 /** An entry: its text, then others to read. */
 @Composable
-internal fun SharedEntryPage(entry: WorldEntry, world: SharedWorld, storySlug: String) = PageList {
+internal fun SharedEntryPage(entry: WorldEntry, world: SharedWorld, place: SharedPlace) = PageList {
+    guard(entry.showsFrom)
     item(key = "text") {
         PageSection {
             if (entry.body.isBlank()) {
@@ -95,6 +103,6 @@ internal fun SharedEntryPage(entry: WorldEntry, world: SharedWorld, storySlug: S
     }
     pageRows(more, key = { it.id }) { other ->
         val navigator = LocalAppNavigator.current
-        EntryRow(other.title, line = null) { navigator.open(AppRoute.StoryWorld(storySlug, other.id)) }
+        EntryRow(other.title, line = null) { navigator.open(place.pageOf(other.id)) }
     }
 }

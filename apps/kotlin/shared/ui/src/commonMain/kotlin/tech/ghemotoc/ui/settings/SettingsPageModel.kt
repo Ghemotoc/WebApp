@@ -74,4 +74,11 @@ class SettingsPageModel<T>(
             waiting.update { it - change }
         }
     }
+
+    /**
+     * The same as [change], for a page where the database works something out from the choice, such
+     * as a streak: once it is saved, the page is read again.
+     */
+    fun changeAndReadAgain(apply: (T) -> T, save: suspend () -> DataResult<Unit>) =
+        change(apply) { save().also { if (it is DataResult.Success) loader.reloadAfterChange() } }
 }

@@ -3,7 +3,7 @@
  * (S1-E16-28; boards E23 and E24), with their picture and the writer's own details (S1-E16-41).
  * Who calls it: AtlasScreen.
  * What it calls next: AtlasRepository; CharacterGroups, CharacterPictureWindow,
- * CharacterDetailsWindow and RelationshipWindow.
+ * CharacterDetailsWindow, RelationshipWindow and ReaderWindows.
  */
 package tech.ghemotoc.ui.atlas
 
@@ -20,6 +20,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
+import tech.ghemotoc.data.AtlasRelationship
+import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.then
@@ -32,7 +34,6 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appAtlas__characterHint
 import tech.ghemotoc.ui.resources.atlas__bible__entry__more
 import tech.ghemotoc.ui.resources.atlas__characters__delete__button
 import tech.ghemotoc.ui.resources.atlas__characters__delete__confirm
@@ -47,16 +48,18 @@ import tech.ghemotoc.ui.resources.atlas__connections__heading
 import tech.ghemotoc.ui.resources.atlas__connections__list__none
 import tech.ghemotoc.ui.resources.atlas__fieldsSection__heading
 import tech.ghemotoc.ui.resources.atlas__ideas__add__button
+import tech.ghemotoc.ui.resources.atlas__readers__item__characterHint
+import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.manageChapters__rename
 import tech.ghemotoc.ui.resources.manageChapters__save
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
-/** What the page shows. @property isPrivate true when the database keeps this character from readers. */
-internal data class CharacterContent(val cast: AtlasCast, val keptPrivate: Set<String>)
+/** What the page shows. @property visibility what readers see of the story. */
+internal data class CharacterContent(val cast: AtlasCast, val visibility: PlanVisibility)
 
 /** The window that is open. */
-private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Relationship }
+private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Relationship, Readers }
 
 /** The page. */
 @Composable
@@ -64,13 +67,14 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "atlas-character-$characterId") {
         AtlasPageModel(backend) {
-            backend.atlas.cast(storySlug).then { cast -> backend.atlas.keptPrivate(storySlug).map { CharacterContent(cast, it) } }
+            backend.atlas.cast(storySlug).then { cast -> backend.readerView.visibility(storySlug).map { CharacterContent(cast, it) } }
         }
     }
     val state by model.loader.state.collectAsStateWithLifecycle()
     val saving by model.saving.collectAsStateWithLifecycle()
     var window by rememberSaveable { mutableStateOf<CharacterWindow?>(null) }
-    var groupKey by rememberSaveable { mutableStateOf("") }
+    // The group of the sheet or the relationship the open window is about.
+    var partKey by rememberSaveable { mutableStateOf("") }
     val character = (state as? ScreenState.Ready)?.value?.cast?.characters?.firstOrNull { it.id == characterId }
     val lines = listOf(
         stringResource(Res.string.manageChapters__rename) to { window = CharacterWindow.Rename },
@@ -89,38 +93,40 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
         if (character == null) {
             ItemGone(model.loader::tryAgain)
         } else {
-            val edit = { group: SheetGroup ->
-                groupKey = group.place.key
-                window = CharacterWindow.Group
+            val open = { part: CharacterWindow, key: String ->
+                partKey = key
+                window = part
             }
-            CharacterSheet(character, content, model, edit, onAdd = { window = CharacterWindow.Relationship })
-            window?.let { OpenWindow(it, groupKey, character, content.cast, model) { window = null } }
+            CharacterSheet(character, content, model, open)
+            window?.let { OpenWindow(it, partKey, character, content, model) { window = null } }
         }
     }
 }
 
-/** The page itself, from the face to the switch. */
+/** The page itself, from the face to what readers see. @param onOpen opens a window about a part of the sheet. */
 @Composable
 private fun CharacterSheet(
     character: AtlasCharacter,
     content: CharacterContent,
     model: AtlasPageModel<CharacterContent>,
-    onEdit: (SheetGroup) -> Unit,
-    onAdd: () -> Unit,
+    onOpen: (CharacterWindow, String) -> Unit,
 ) {
-    val atlas = LocalGhemotocBackend.current.atlas
+    val save: SaveChange = { change -> model.save(change) }
     PageList {
         item(key = "face") { PageSection { CharacterHead(character, firstChapterOf(character, content.cast)) } }
         sheetGroups(content.cast).forEach { group ->
-            item(key = group.place.key) { GroupOnSheet(group, character) { onEdit(group) } }
+            item(key = group.place.key) { GroupOnSheet(group, character) { onOpen(CharacterWindow.Group, group.place.key) } }
         }
-        relationshipRows(character, content.cast, content.cast.story.slug, onAdd)
-        item(key = "private") {
+        relationshipRows(character, content, onOpen)
+        item(key = "readers") {
             PageSection(top = GhemotocSpace.section) {
-                KeepPrivateSwitch(Res.string.appAtlas__characterHint, character.id in content.keptPrivate) { isPrivate ->
-                    model.save({ atlas.setKeptPrivate(character.id, isPrivate) })
-                }
+                val heading = stringResource(Res.string.atlas__readers__item__heading)
+                val item = PlanItem(character.id, content.cast.story.slug)
+                VisibilityRows(item, content.visibility, Res.string.atlas__readers__item__characterHint, save, heading)
             }
+        }
+        item(key = "parts") {
+            PageSection(top = GhemotocSpace.section) { SheetPartRows(character.id, content.cast.details, content.visibility, save) }
         }
     }
 }
@@ -129,8 +135,9 @@ private fun CharacterSheet(
 private fun firstChapterOf(character: AtlasCharacter, cast: AtlasCast): Int? =
     cast.chapters.firstOrNull { it.code == character.firstAppearance }?.position
 
-/** Relationships as this character's own sentences; a tap opens the other person. */
-private fun LazyListScope.relationshipRows(character: AtlasCharacter, cast: AtlasCast, storySlug: String, onAdd: () -> Unit) {
+/** Relationships as this character's own sentences; a tap opens the other person, the dots what readers see of it. */
+private fun LazyListScope.relationshipRows(character: AtlasCharacter, content: CharacterContent, onOpen: (CharacterWindow, String) -> Unit) {
+    val cast = content.cast
     val names = CastNames(cast.characters)
     val links = cast.relationships.filter { it.from == character.id || it.to == character.id }
     item(key = "relationships") {
@@ -138,32 +145,38 @@ private fun LazyListScope.relationshipRows(character: AtlasCharacter, cast: Atla
             Column {
                 val add = stringResource(Res.string.atlas__ideas__add__button)
                 val spoken = stringResource(Res.string.atlas__connections__add__heading)
-                HeadingWithLink(stringResource(Res.string.atlas__connections__heading), add, spoken, onAdd)
+                HeadingWithLink(stringResource(Res.string.atlas__connections__heading), add, spoken) { onOpen(CharacterWindow.Relationship, "") }
                 if (links.isEmpty()) HintLine(stringResource(Res.string.atlas__connections__list__none))
             }
         }
     }
     pageRows(links, key = { it.id }) { link ->
         val navigator = LocalAppNavigator.current
-        val other = names.find(if (link.from == character.id) link.to else link.from)
+        val other = names.find(link.otherThan(character.id))
         if (other != null) {
-            PersonLine(other, relationshipSentence(link, character.id, names)) {
-                navigator.open(AppRoute.Atlas(storySlug, AtlasPage.Character, other.id))
+            val sentence = relationshipSentence(link, character.id, names)
+            val dots = @Composable { ReadersDots(sentence) { onOpen(CharacterWindow.Readers, link.id) } }
+            PersonLine(other, withPrivacy(sentence, link.id, content.visibility), dots) {
+                navigator.open(AppRoute.Atlas(cast.story.slug, AtlasPage.Character, other.id))
             }
         }
     }
 }
 
-/** The window the writer opened. @param groupKey which group of the sheet, for that window. */
+/** The person at the other end. */
+private fun AtlasRelationship.otherThan(characterId: String): String = if (from == characterId) to else from
+
+/** The window the writer opened. @param partKey the group of the sheet or the relationship it is about. */
 @Composable
 private fun OpenWindow(
     window: CharacterWindow,
-    groupKey: String,
+    partKey: String,
     character: AtlasCharacter,
-    cast: AtlasCast,
+    content: CharacterContent,
     model: AtlasPageModel<CharacterContent>,
     onClosed: () -> Unit,
 ) {
+    val cast = content.cast
     val close = {
         model.failureSeen()
         onClosed()
@@ -173,8 +186,12 @@ private fun OpenWindow(
         CharacterWindow.Delete -> DeleteCharacterWindow(character, model, close)
         CharacterWindow.Picture -> CharacterPictureWindow(character, cast.story.id, model, close)
         CharacterWindow.Details -> CharacterDetailsWindow(cast.story.slug, cast.details, model, close)
-        CharacterWindow.Group -> sheetGroups(cast).firstOrNull { it.place.key == groupKey }?.let { GroupWindow(it, character, model, close) }
+        CharacterWindow.Group -> sheetGroups(cast).firstOrNull { it.place.key == partKey }?.let { GroupWindow(it, character, model, close) }
         CharacterWindow.Relationship -> RelationshipWindow(character, cast, model, close)
+        CharacterWindow.Readers -> cast.relationships.firstOrNull { it.id == partKey }?.let { link ->
+            val sentence = relationshipSentence(link, character.id, CastNames(cast.characters))
+            ReadersWindow(PlanItem(link.id, cast.story.slug), sentence, content.visibility, model, canWait = true, close)
+        }
     }
 }
 

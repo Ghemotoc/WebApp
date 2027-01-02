@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -51,6 +52,8 @@ import tech.ghemotoc.ui.resources.appStory__gone
 import tech.ghemotoc.ui.resources.appStory__notInTheApp
 import tech.ghemotoc.ui.resources.classicDownload__saved
 import tech.ghemotoc.ui.resources.library__button__saveFailed
+import tech.ghemotoc.ui.resources.library__thanks__failed
+import tech.ghemotoc.ui.resources.library__thanks__notActive
 import tech.ghemotoc.ui.resources.people__follow__failed
 import tech.ghemotoc.ui.resources.people__follow__readOnly
 import tech.ghemotoc.ui.resources.reading__likes__failed
@@ -88,13 +91,17 @@ internal fun StoryFrame(
     modifier: Modifier,
     bar: @Composable (StoryPageContent?, StoryActions) -> Unit,
     loading: @Composable () -> Unit,
-    page: @Composable (StoryPageContent, StoryActions) -> Unit,
+    page: @Composable (StoryPageContent, StoryActions, StoryAround) -> Unit,
     onOpenEdition: (storySlug: String) -> Unit = {},
 ) {
     val backend = LocalGhemotocBackend.current
     val story = viewModel(key = "story-$storySlug") { StoryScreenViewModel(backend, storySlug) }.story
     val state by story.loader.state.collectAsStateWithLifecycle()
     val content = (state as? ScreenState.Ready)?.value
+    val around by story.around.collectAsStateWithLifecycle()
+    // Nothing about a story that still asks first, or that this country can't open.
+    val mayReadAround = content != null && content.gate == null && content.story.unavailableHere != true
+    LaunchedEffect(story, mayReadAround) { if (mayReadAround) story.readAround() }
     // Which one is open survives turning the phone, as the typed report itself does.
     // Saved by name, because the iPhone keeps only plain values.
     var overlayName by rememberSaveable { mutableStateOf<String?>(null) }
@@ -109,7 +116,7 @@ internal fun StoryFrame(
     Box(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         Column(Modifier.fillMaxSize().frosted(content?.gate != null)) {
             bar(content, actions)
-            StoryBody(state, actions, onTryAgain = story.loader::tryAgain, loading) { page(it, actions) }
+            StoryBody(state, actions, onTryAgain = story.loader::tryAgain, loading) { page(it, actions, around) }
         }
         StoryNoticeLine(story, Modifier.align(Alignment.BottomCenter))
     }
@@ -148,6 +155,11 @@ private fun storyActions(
             if (content?.isMember == true) onOverlay(StoryOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")
         },
         block = { onOverlay(StoryOverlay.BLOCK) },
+        thank = story::thank,
+        around = AroundActions(
+            openList = { kind, key, mood -> navigator.open(AppRoute.StoryList(kind, key, mood = mood)) },
+            openStory = { navigator.open(AppRoute.Story(it)) },
+        ),
     )
 }
 
@@ -281,5 +293,7 @@ private fun wordsFor(notice: StoryNotice): String = when (notice) {
     StoryNotice.FollowNotAllowed -> stringResource(Res.string.people__follow__readOnly)
     StoryNotice.LikeNotSaved -> stringResource(Res.string.reading__likes__failed)
     StoryNotice.LikeNotAllowed -> stringResource(Res.string.reading__storyLikes__readOnly)
+    StoryNotice.ThanksNotSent -> stringResource(Res.string.library__thanks__failed)
+    StoryNotice.ThanksNotActive -> stringResource(Res.string.library__thanks__notActive)
     is StoryNotice.FileSaved -> stringResource(Res.string.classicDownload__saved, notice.fileName)
 }

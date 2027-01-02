@@ -150,11 +150,11 @@ class StoryListActions(
  * @param onlyIn the one language to list, or null for the list's own rule.
  */
 @Composable
-fun StoryListScreen(kind: StoryListKind, listKey: String?, onlyIn: String?, modifier: Modifier = Modifier) {
+fun StoryListScreen(kind: StoryListKind, listKey: String?, onlyIn: String?, modifier: Modifier = Modifier, mood: String? = null) {
     val backend = LocalGhemotocBackend.current
     val navigator = LocalAppNavigator.current
     val language = interfaceLanguage()
-    val first = StoryListRequest(kind, listKey, language = onlyIn)
+    val first = StoryListRequest(kind, listKey, language = onlyIn, mood = mood)
     val model = viewModel(key = "list-$language-$first") { StoryListViewModel(backend, language, first) }
     val loader = model.loader
     val request by loader.request.collectAsStateWithLifecycle()

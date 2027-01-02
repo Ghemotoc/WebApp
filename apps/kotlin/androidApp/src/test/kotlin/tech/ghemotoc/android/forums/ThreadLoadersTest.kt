@@ -61,6 +61,8 @@ class ThreadLoadersTest {
             "forum_thread_list" to LIST,
             "forum_index" to """[{"id":"f","slug":"help","name":"Help"},{"id":"g","slug":"swap","name":"Swap","parent_id":"f"}]""",
             "my_followed_threads" to "[]",
+            "forum_new_for_you" to "[]",
+            "mark_forum_thread_answer" to """{"answer_post_number":2}""",
             "space_list" to """{"total":0,"has_more":false,"spaces":[]}""",
             "forum_posting_rules" to """{"hint":"Paste the lines","word_limit":null}""",
             "start_forum_thread" to """{"thread_number":30,"forum_slug":"help"}""",
@@ -225,8 +227,40 @@ class ThreadLoadersTest {
             """[{"title":"Tense","number":12,"new_count":4},{"title":"Maps","number":13},{"title":"Names","number":14,"new_count":1}]"""
         database.answers["forum_new_thread_counts"] = counts
         val page = (readTogether(forums, SpaceRepository(database), isMember = true) as DataResult.Success).value
-        assertEquals(listOf(12L, 14L), page.followedWithNews.map { it.number })
+        assertEquals(listOf(12L, 14L), page.news.map { it.number })
         assertEquals(listOf(13L), page.followedWithoutNews.map { it.number })
+    }
+
+    @Test
+    fun `new since the last visit lists the website's threads first and each one once`() = runBlocking {
+        database.answers["forum_new_for_you"] =
+            """[{"number":30,"title":"Rhyme","forum_name":"Help","new_count":2,"last_post_at":"2027-01-02T10:00:00+00:00"},
+            {"number":12,"title":"Tense","forum_name":"Help","new_count":4,"last_post_at":"2027-01-01T10:00:00+00:00"}]"""
+        database.answers["my_followed_threads"] =
+            """[{"title":"Tense","number":12,"new_count":4},{"title":"Rhyme","number":30},{"title":"Maps","number":13}]"""
+        database.answers["forum_new_thread_counts"] = counts
+        val page = (readTogether(forums, SpaceRepository(database), isMember = true) as DataResult.Success).value
+        assertEquals(listOf(30L, 12L), page.news.map { it.number })
+        assertEquals(listOf(13L), page.followedWithoutNews.map { it.number })
+    }
+
+    @Test
+    fun `the starter marks the reply that answered and the thread is read again`() {
+        val thread = thread()
+        val reply = thread.loader.page!!.answer.posts[1]
+        database.answers["forum_thread"] = threadJson(1..3).replace(""""id":"p2",""", """"id":"p2","is_answer":true,""")
+        thread.toggleAnswer(reply)
+        assertTrue("mark_forum_thread_answer" in database.asked)
+        assertTrue(thread.loader.page!!.answer.posts[1].isAnswer)
+        assertNull(thread.acting.value.notice)
+    }
+
+    @Test
+    fun `a refused mark says why`() {
+        val thread = thread()
+        database.problems["mark_forum_thread_answer"] = DataProblem.Offline
+        thread.toggleAnswer(thread.loader.page!!.answer.posts[1])
+        assertEquals(ThreadNotice.AnswerFailed, thread.acting.value.notice)
     }
 
     @Test
@@ -234,6 +268,7 @@ class ThreadLoadersTest {
         val page = (readTogether(forums, SpaceRepository(database), isMember = false) as DataResult.Success).value
         assertTrue(page.followed.isEmpty() && page.joined.isEmpty() && page.newCounts.isEmpty())
         assertFalse("forum_new_thread_counts" in database.asked || "my_followed_threads" in database.asked)
+        assertFalse("forum_new_for_you" in database.asked)
     }
 
     @Test

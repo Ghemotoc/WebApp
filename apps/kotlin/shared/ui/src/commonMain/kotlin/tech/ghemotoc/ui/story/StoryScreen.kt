@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.ContentCard
@@ -65,14 +66,14 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
             }
         },
         loading = { StorySkeleton() },
-        page = { content, actions -> StoryPage(content, actions) },
+        page = { content, actions, around -> StoryPage(content, actions, around) },
         onOpenEdition = { shownSlug = it },
     )
 }
 
 /** The page of a story that is there; what previews and tests draw. */
 @Composable
-internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
+internal fun StoryPage(content: StoryPageContent, actions: StoryActions, around: StoryAround = StoryAround()) {
     val story = content.story
     // The folded chapters stay open when the reader comes back from one of them.
     var isOpen by rememberSaveable(story.slug) { mutableStateOf(false) }
@@ -101,6 +102,11 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
         }
         content.series?.let { line -> item(key = "series") { SeriesLineRow(line, onOpen = { actions.openSeries(line.seriesSlug) }) } }
         item(key = "story-world") { StoryWorldRow(story.slug) }
+        val library = content.library
+        if (content.isMember && !story.isOwner && library?.shelf == LibraryShelf.FINISHED) {
+            item(key = "thanks") { PageSection(top = GhemotocSpace.section) { ThankWriter(library.thanksSent, actions.thank) } }
+        }
+        storyAround(around, { story.shownWriter }, actions.around)
     }
 }
 

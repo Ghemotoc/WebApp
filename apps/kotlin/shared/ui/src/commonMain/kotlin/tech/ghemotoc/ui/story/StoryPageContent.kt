@@ -18,9 +18,14 @@ import tech.ghemotoc.ui.home.ReadingPlaceAnswer
  *
  * @property shelf the member's shelf, or null when the story is on none.
  * @property place where they stopped, or null before the first chapter.
+ * @property thanksSent they already thanked the writer for finishing it.
  */
 @Serializable
-data class StoryLibrary(val shelf: LibraryShelf? = null, val place: ReadingPlaceAnswer? = null)
+data class StoryLibrary(
+    val shelf: LibraryShelf? = null,
+    val place: ReadingPlaceAnswer? = null,
+    @SerialName("thanks_sent") val thanksSent: Boolean = false,
+)
 
 /** The answer of story_follow_state() and follow_story(). */
 @Serializable

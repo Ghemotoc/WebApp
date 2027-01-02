@@ -97,4 +97,5 @@
     <string name="appWrite__fields__timerLine">Tidtaker %1$s</string>
     <string name="appWrite__fields__notANumber">Skriv et tall, for eksempel 2, 1,5 eller 1 1/2.</string>
     <string name="appWrite__characterNames">Navn på karakterer</string>
+    <string name="appWrite__writingDaysHint">Only you see this. A day counts when new words are saved.</string>
 </resources>

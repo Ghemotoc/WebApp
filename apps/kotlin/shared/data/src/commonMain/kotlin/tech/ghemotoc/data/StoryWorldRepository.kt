@@ -33,7 +33,16 @@ data class SharedSection(
 @Serializable
 data class SharedChapter(val code: String, val title: String = "")
 
-/** What readers see. @property areas the parts the writer opened. */
+/** The chapter an item waits for. Only the writer's own preview names it (S1-E17-35). */
+@Serializable
+data class ShowsFrom(val position: Int, val title: String = "")
+
+/**
+ * What readers see.
+ *
+ * @property areas the parts the writer opened.
+ * @property isPublished false only in the preview of a story that isn't out yet.
+ */
 @Serializable
 data class SharedWorld(
     val story: AtlasStory = AtlasStory(),
@@ -43,6 +52,7 @@ data class SharedWorld(
     val sections: List<SharedSection> = emptyList(),
     val events: List<SharedEvent> = emptyList(),
     val chapters: List<SharedChapter> = emptyList(),
+    @SerialName("is_published") val isPublished: Boolean = true,
 ) {
     /** Every entry, section after section. */
     val entries: List<WorldEntry> get() = sections.flatMap { it.entries }
@@ -58,6 +68,7 @@ data class SharedEvent(
     val title: String,
     @SerialName("display_date") val displayDate: String = "",
     val description: String = "",
+    @SerialName("show_from") val showsFrom: ShowsFrom? = null,
 )
 
 /** Reads the shared part of an Atlas. */

@@ -89,6 +89,19 @@ data class ThreadLock(
     val next: NextThread? = null,
 )
 
+/**
+ * A thread with posts the member hasn't read: one line of "New since the last visit" (S1-E16-110;
+ * the website's NewForYou). @property newCount how many posts are new.
+ */
+@Serializable
+data class NewThreadAnswer(
+    val number: Long,
+    val title: String,
+    @SerialName("forum_name") val forumName: String? = null,
+    @SerialName("new_count") val newCount: Int = 0,
+    @SerialName("last_post_at") val lastPostAt: String? = null,
+)
+
 /** The reply that answered the question. */
 @Serializable
 data class ThreadAnswerMark(val number: Int)
@@ -144,6 +157,8 @@ data class PostAnswer(
     @SerialName("can_edit") val canEdit: Boolean = false,
     @SerialName("can_delete") val canDelete: Boolean = false,
     @SerialName("is_answer") val isAnswer: Boolean = false,
+    /** The member started the thread and may mark this reply as the one that answered it. */
+    @SerialName("can_mark_answer") val canMarkAnswer: Boolean = false,
     @SerialName("hidden_by") val hiddenBy: String? = null,
     val votes: VotesAnswer? = null,
 ) {

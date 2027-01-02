@@ -31,6 +31,8 @@ import tech.ghemotoc.data.ClassicDownloadRepository
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
+import tech.ghemotoc.data.Genre
+import tech.ghemotoc.data.Mood
 import tech.ghemotoc.data.StoryRepository
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
@@ -43,7 +45,12 @@ import tech.ghemotoc.ui.bookfile.mayHaveDownload
 data class HistoricalAcceptance(val textVersion: String, val locale: String, val shownText: String)
 
 /** Reads and changes one story for one reader. */
-class StoryPageRepository(private val calls: DatabaseCalls, private val visit: VisitAnswers) {
+class StoryPageRepository(
+    private val calls: DatabaseCalls,
+    private val visit: VisitAnswers,
+    private val genres: suspend () -> List<Genre> = { emptyList() },
+    private val moods: suspend () -> List<Mood> = { emptyList() },
+) {
     private val stories = StoryRepository(calls)
 
     /** Reads what a downloaded classic is made of. */
@@ -125,6 +132,12 @@ class StoryPageRepository(private val calls: DatabaseCalls, private val visit: V
     /** Puts the parts together, with the question in front of the work when there is one. */
     private fun contentFor(story: StoryPageAnswer, isMember: Boolean, library: StoryLibrary?, follow: StoryFollow?) =
         StoryPageContent(story, isMember, library, follow, gateFor(story, isMember, visit))
+
+    /** What stands around the story: ranks, lists and suggestions. */
+    suspend fun around(storySlug: String): StoryAround = calls.storyAround(storySlug, genres, moods)
+
+    /** Thanks the writer for a finished story. */
+    suspend fun thank(storySlug: String): ThanksOutcome = calls.sendThanks(storySlug)
 
     /** The member's shelf and place. */
     suspend fun library(storySlug: String): DataResult<StoryLibrary?> = calls.call(

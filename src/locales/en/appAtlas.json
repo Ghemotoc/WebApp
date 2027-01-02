@@ -16,7 +16,6 @@
   "upToChapter": "Up to chapter {{number}}",
   "eventFailed": "The event wasn’t deleted. Try again.",
   "deleteEvent": "Delete “{{title}}”? This can’t be undone.",
-  "characterHint": "Readers see this character while Characters, the map or tree is public.",
   "actHeading": "Act {{number}}. {{name}}",
   "limit": "One story can’t hold more on the Free plan.",
   "person": "Person",

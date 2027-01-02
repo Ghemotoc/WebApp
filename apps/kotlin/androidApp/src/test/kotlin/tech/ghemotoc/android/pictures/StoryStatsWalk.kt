@@ -1,5 +1,6 @@
 /*
- * Opens Story stats from a story and looks at its numbers (S1-E16-38), and takes the pictures of the
+ * Opens Story stats from a story and looks at its numbers (S1-E16-38), at the numbers of every story with
+ * the followers over time (S1-E16-108), and takes the pictures of the
  * page for a writer with the premium numbers and for one without.
  * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
  * What it calls next: openApp() over StatsAccount; the fingers of EditorWalk.kt.
@@ -12,6 +13,7 @@ import kotlin.test.assertTrue
 import android.content.Intent
 import java.io.File
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -64,6 +66,12 @@ private fun readThrough(count: Int): String {
     }}]}"""
 }
 
+/** The followers at the end of each of thirteen weeks; the first two have too few to tell. */
+private val followerWeeks: String = (0..12).joinToString(",", """{"points":[""", "]}") { week ->
+    val day = java.time.LocalDate.of(2026, 10, 5).plusWeeks(week.toLong())
+    """{"starts_on":"$day","total":${if (week < 2) null else 100 + week * week},"gained":${if (week < 2) null else week * 2 - 1}}"""
+}
+
 /** The writer of one story, with [numbers] for whatever is asked. */
 private class StatsAccount(@Volatile var numbers: String, private val own: OwnStoryAccount = OwnStoryAccount(storyRow(STORY))) :
     DatabaseCalls,
@@ -74,7 +82,14 @@ private class StatsAccount(@Volatile var numbers: String, private val own: OwnSt
     /** What the page asked for last. */
     @Volatile var asked: JsonObject? = null
 
+    /** How many days of followers it asked for last. */
+    @Volatile var askedDays: JsonElement? = null
+
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
+        if (name == "writer_followers_line") {
+            askedDays = args?.get("range_days")
+            return if (isOffline) DataResult.Failure(DataProblem.Offline) else DataResult.Success(DataJson.decodeFromString(result, followerWeeks))
+        }
         if (name != "story_stats") return own.call(name, args, result)
         asked = args
         if (isOffline) return DataResult.Failure(DataProblem.Offline)
@@ -89,6 +104,7 @@ private fun open(account: StatsAccount, shot: Shot): OpenApp =
 fun walkThroughStoryStats() {
     openStatsFromTheStory()
     comeBackOnline()
+    lookAtTheFollowers()
     pictureTheNumbers()
     saveTheFile()
 }
@@ -136,6 +152,31 @@ private fun comeBackOnline() {
     app.close()
 }
 
+/** Every story together: the line of followers, the same numbers as rows, and another time. */
+private fun lookAtTheFollowers() {
+    val account = StatsAccount(premiumNumbers("null"))
+    val app = open(account, Shot("story-stats-followers", route = AppRoute.StoryStats(), device = Device.TallPhone))
+    app.lookFor("the followers now") { app.shows("244 followers") }
+    assertEquals(JsonPrimitive(90), account.askedDays, "Ninety days at first, as on the website.")
+    assertTrue(app.showsPart("42 likes, 47 comments"), "Every writer sees the numbers of each chapter.")
+    app.savePicture("story-stats-followers")
+    app.tapOn("Show as")
+    app.tapOn("Table")
+    app.lookFor("a week in the table") { app.showsPart("244 followers") && app.showsPart("+23") }
+    assertTrue(app.showsPart("fewer than 5 followers"), "A small number is never told.")
+    app.savePicture("story-stats-followers-table")
+    app.tapOn("Time range")
+    app.tapOn("12 months")
+    app.lookFor("the longer time") { account.askedDays == JsonPrimitive(365) }
+    app.close()
+
+    // The followers belong to the writer, so the numbers of one story have none.
+    val one = open(StatsAccount(premiumNumbers(readThrough(3))), Shot("story-stats-one", route = AppRoute.StoryStats("harbor"), device = Device.TallPhone))
+    one.lookFor("the numbers") { one.shows("Totals") }
+    assertFalse(one.showsPart("Followers over time"))
+    one.close()
+}
+
 private fun picture(shot: Shot, numbers: String) {
     val app = open(StatsAccount(numbers), shot)
     app.lookFor("the numbers of ${shot.name}") { app.showsPart(if (shot.language == "ro") "Total" else "Totals") }
@@ -157,5 +198,7 @@ private fun pictureTheNumbers() {
     picture(one.copy(name = "tablet-story-stats", device = Device.TabletNight), premium)
     val longBook = premiumNumbers(readThrough(15), (4..15).map { chapter(it, 100 + it, 9, 11) })
     picture(one.copy(name = "story-stats-long-book", device = Device.TallPhone), longBook)
+    picture(one.copy(name = "story-stats-every-large", route = AppRoute.StoryStats(), device = Device.TallPhone, textSize = LARGEST), freeNumbers)
+    picture(one.copy(name = "story-stats-every-night", route = AppRoute.StoryStats(), device = Device.PhoneNight), freeNumbers)
     picture(one.copy(name = "story-stats-every", route = AppRoute.StoryStats(), device = Device.TallPhone), premiumNumbers("null"))
 }

@@ -19,7 +19,6 @@
   "upToChapter": "Até o capítulo {{number}}",
   "eventFailed": "O evento não foi excluído. Tente de novo.",
   "deleteEvent": "Excluir “{{title}}”? Não dá para desfazer.",
-  "characterHint": "Os leitores veem este personagem enquanto Personagens, o mapa ou a árvore forem públicos.",
   "actHeading": "Ato {{number}}. {{name}}",
   "limit": "No plano Grátis, uma história não comporta mais.",
   "person": "Pessoa",
