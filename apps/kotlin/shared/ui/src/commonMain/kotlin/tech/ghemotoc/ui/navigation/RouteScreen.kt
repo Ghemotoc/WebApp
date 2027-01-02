@@ -78,6 +78,7 @@ import tech.ghemotoc.ui.write.ChapterEditorPage
 import tech.ghemotoc.ui.write.StoryChaptersScreen
 import tech.ghemotoc.ui.writer.WriterScreen
 import tech.ghemotoc.ui.writer.WriterShelvesScreen
+import tech.ghemotoc.ui.writingdays.WritingDaysScreen
 
 /**
  * Draws one pushed screen.
@@ -155,6 +156,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         }
         is AppRoute.StorySettings -> StorySettingsScreen(route.storySlug, modifier)
         is AppRoute.StoryStats -> StoryStatsScreen(route.storySlug, modifier)
+        AppRoute.WritingDays -> WritingDaysScreen(modifier)
         is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
         is AppRoute.StoryLanguages -> StoryLanguagesScreen(route.storySlug, modifier)
         is AppRoute.TranslationChapters -> TranslationChaptersScreen(route.editionSlug, modifier)

@@ -97,4 +97,5 @@
     <string name="appWrite__fields__timerLine">Timer %1$s</string>
     <string name="appWrite__fields__notANumber">Skriv et tal, for eksempel 2, 1,5 eller 1 1/2.</string>
     <string name="appWrite__characterNames">Navne til karakterer</string>
+    <string name="appWrite__writingDaysHint">Only you see this. A day counts when new words are saved.</string>
 </resources>

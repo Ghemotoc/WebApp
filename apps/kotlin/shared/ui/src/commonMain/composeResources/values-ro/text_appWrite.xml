@@ -97,4 +97,5 @@
     <string name="appWrite__fields__timerLine">Cronometru %1$s</string>
     <string name="appWrite__fields__notANumber">Scrie un număr, de exemplu 2, 1,5 sau 1 1/2.</string>
     <string name="appWrite__characterNames">Nume de personaje</string>
+    <string name="appWrite__writingDaysHint">Only you see this. A day counts when new words are saved.</string>
 </resources>

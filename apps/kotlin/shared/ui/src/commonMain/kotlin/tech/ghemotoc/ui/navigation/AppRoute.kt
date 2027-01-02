@@ -327,6 +327,11 @@ sealed interface AppRoute {
         override val key: String get() = listOfNotNull(STORY_STATS, storySlug).joinToString("/")
     }
 
+    /** This week's writing days, the words of the month and the member's own target (S1-E16-103). */
+    data object WritingDays : AppRoute {
+        override val key: String get() = WRITING_DAYS
+    }
+
     /** The chapter editor. @property chapterCode the member's own chapter. */
     data class ChapterEditor(val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
@@ -443,6 +448,7 @@ sealed interface AppRoute {
         private const val STORY_CHAPTERS = "story-chapters"
         private const val STORY_SETTINGS = "story-settings"
         private const val STORY_STATS = "story-stats"
+        private const val WRITING_DAYS = "writing-days"
         private const val CHAPTER_EDITOR = "chapter-editor"
         private const val STORY_LANGUAGES = "story-languages"
         private const val TRANSLATION_CHAPTERS = "translation-chapters"
@@ -464,7 +470,7 @@ sealed interface AppRoute {
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
-                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts, EarlierPrompts(), Guides, StoryStats(),
+                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts, EarlierPrompts(), Guides, StoryStats(), WritingDays,
             ).plus(formRoutes).associateBy { it.key }
         }
 

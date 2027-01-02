@@ -61,7 +61,7 @@ import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A weekday's whole name, for screen readers, and its short one under the bar. */
-private enum class Weekday(val whole: StringResource, val short: StringResource) {
+internal enum class Weekday(val whole: StringResource, val short: StringResource) {
     Monday(Res.string.appLibrary__day__mon, Res.string.appLibrary__dayShort__mon),
     Tuesday(Res.string.appLibrary__day__tue, Res.string.appLibrary__dayShort__tue),
     Wednesday(Res.string.appLibrary__day__wed, Res.string.appLibrary__dayShort__wed),
