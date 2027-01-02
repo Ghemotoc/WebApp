@@ -121,8 +121,9 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     // Completed shows once, in the line of facts under the writer (S1-E20-02).
     const facts = page.getByRole('list', { name: 'About this story' });
     await expect(facts.getByText('Completed', { exact: true })).toBeVisible();
-    const labels = page.getByText('Labels from the writer').locator('..');
-    await expect(labels.getByText('Off')).toBeVisible();
+    // Comments are off, so the box of facts at the right has that row (S1-E20-13).
+    const commentsRow = page.getByText('Comments', { exact: true }).locator('..');
+    await expect(commentsRow.getByText('Off', { exact: true })).toBeVisible();
 
     const teenPage = await openAsPersona(browser, 'teen_17', `/s/${slug}`);
     await expect(
