@@ -1974,6 +1974,7 @@
     "percent": 60
   },
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": null,
+  "my_privacy_settings {}": { "shows_online_status": false },
   "my_reading_languages {}": [
     "en"
   ],
@@ -3173,5 +3174,633 @@
   "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"hebrew\"}": {
     "allowed": false,
     "already_made": false
-  }
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"film\"}": {
+    "liked": true,
+    "like_count": 214
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"film\"}": {
+    "id": "00000000-0000-4000-9600-000000000060",
+    "body": "### Int. kitchen, sixth floor - night\n\nThe lamp over the table is the only light. Mara counts spoons. There is one too few.\n\n**Mara**\n\n> (without looking up)\n>\n> You took it again.\n\n**Radu**\n\n> I was going to bring it back. After the soup.\n\nShe puts the last spoon down, very slowly.\n\n## Cut to:\n\n### Ext. stairwell - later\n\nRadu sits on the top step with the spoon in his coat.\n\n**Radu (v.o.)**\n\n> Nobody tells you how loud a building is at night.",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "film",
+      "title": "The Last Spoon",
+      "writer": {
+        "handle": "adult_writer",
+        "display_name": "Lia Scrie",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "The sixth floor",
+    "total": 15,
+    "embeds": {},
+    "layout": "script",
+    "number": 14,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {},
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 14,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": null,
+    "needs_sign_in": false,
+    "previous_code": "rdr0",
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 7,
+    "last_kind_number": null,
+    "next_kind_number": 15,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"film\"}": null,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"film\"}": true,
+  "paragraph_comment_counts {\"chapter_code\":\"rdr1\",\"story_slug\":\"film\"}": {
+    "comments_enabled": true,
+    "paragraphs": [],
+    "earlier": 0,
+    "parts": [],
+    "answered": [],
+    "chapter_comments": 0,
+    "readers_reached_end": 0
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"film\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"film-hebrew\"}": {
+    "liked": true,
+    "like_count": 214
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"film-hebrew\"}": {
+    "id": "00000000-0000-4000-9600-000000000061",
+    "body": "### פנים. מטבח - לילה\n\nהמנורה מעל השולחן דולקת. מרה סופרת כפיות.\n\n**מרה**\n\n> (בשקט)\n>\n> לקחת אותה שוב.\n\n## חיתוך",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "film-hebrew",
+      "title": "הכפית האחרונה",
+      "writer": {
+        "handle": "adult_writer",
+        "display_name": "Lia Scrie",
+        "classic_author": null
+      },
+      "language_code": "he",
+      "historical_document": null
+    },
+    "title": "הקומה השישית",
+    "total": 15,
+    "embeds": {},
+    "layout": "script",
+    "number": 14,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {},
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 14,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": null,
+    "needs_sign_in": false,
+    "previous_code": "rdr0",
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 7,
+    "last_kind_number": null,
+    "next_kind_number": 15,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"film-hebrew\"}": null,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"film-hebrew\"}": true,
+  "paragraph_comment_counts {\"chapter_code\":\"rdr1\",\"story_slug\":\"film-hebrew\"}": {
+    "comments_enabled": true,
+    "paragraphs": [],
+    "earlier": 0,
+    "parts": [],
+    "answered": [],
+    "chapter_comments": 0,
+    "readers_reached_end": 0
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"film-hebrew\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"song\"}": {
+    "liked": true,
+    "like_count": 214
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"song\"}": {
+    "id": "00000000-0000-4000-9600-000000000062",
+    "body": "**[Verse 1]**\\\nThe lift stopped on the fourth floor\\\nand nobody came down,\\\nso we counted all the doorbells\\\nthat still worked in this town\n\n**[Chorus]**\\\nLeave the light on, leave it on,\\\nI am two stairs from your door\n\n**[Verse 2]**\\\nYour coat was on the railing,\\\nthe rain was on the stairs\n\n**[Outro]**\\\nLeave it on",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "song",
+      "title": "Songs from the Stairs",
+      "writer": {
+        "handle": "adult_writer",
+        "display_name": "Lia Scrie",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "Leave the Light On",
+    "total": 15,
+    "embeds": {},
+    "layout": "poem",
+    "number": 14,
+    "edition": null,
+    "is_poem": true,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {},
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 14,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": null,
+    "needs_sign_in": false,
+    "previous_code": "rdr0",
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 7,
+    "last_kind_number": null,
+    "next_kind_number": 15,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"song\"}": null,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"song\"}": true,
+  "paragraph_comment_counts {\"chapter_code\":\"rdr1\",\"story_slug\":\"song\"}": {
+    "comments_enabled": true,
+    "paragraphs": [],
+    "earlier": 0,
+    "parts": [],
+    "answered": [],
+    "chapter_comments": 0,
+    "readers_reached_end": 0
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"song\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"audio\"}": {
+    "liked": true,
+    "like_count": 214
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"audio\"}": {
+    "id": "00000000-0000-4000-9600-000000000063",
+    "body": "## Episode one\n\n### The stairwell\n\n*Night. An old building.*\n\n**[Sound]** Rain on a tin roof. A door, far below.\n\n**MARA:** Is somebody there?\n\n**[Music]** A radio two floors up, playing something slow.\n\n**RADU:** *(out of breath)* Only me. The lift is dead again.\n\n**[Sound]** Keys fall, one step at a time.",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "audio",
+      "title": "The Building at Night",
+      "writer": {
+        "handle": "adult_writer",
+        "display_name": "Lia Scrie",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "The stairwell",
+    "total": 15,
+    "embeds": {},
+    "layout": "play",
+    "number": 14,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {},
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 14,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": null,
+    "needs_sign_in": false,
+    "previous_code": "rdr0",
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 7,
+    "last_kind_number": null,
+    "next_kind_number": 15,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"audio\"}": null,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"audio\"}": true,
+  "paragraph_comment_counts {\"chapter_code\":\"rdr1\",\"story_slug\":\"audio\"}": {
+    "comments_enabled": true,
+    "paragraphs": [],
+    "earlier": 0,
+    "parts": [],
+    "answered": [],
+    "chapter_comments": 0,
+    "readers_reached_end": 0
+  },
+  "quote_card_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"audio\"}": {
+    "allowed": false,
+    "already_made": false
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"film\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 3,
+    "has_more": false,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000051",
+        "author": {
+          "handle": "nur",
+          "display_name": "نور"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "كانت المحطة هادئة. قرأتها مرتين.\n\n- القمر\n- البحر",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000052",
+        "author": {
+          "handle": "mara",
+          "display_name": "Mara"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "שלום לכולם. קראתי את הפרק הראשון.\n\nI read the English one too.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000053",
+        "author": {
+          "handle": "lia",
+          "display_name": "Lia"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "It ends the way it starts.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"film-hebrew\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 3,
+    "has_more": false,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000051",
+        "author": {
+          "handle": "nur",
+          "display_name": "نور"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "كانت المحطة هادئة. قرأتها مرتين.\n\n- القمر\n- البحر",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000052",
+        "author": {
+          "handle": "mara",
+          "display_name": "Mara"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "שלום לכולם. קראתי את הפרק הראשון.\n\nI read the English one too.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000053",
+        "author": {
+          "handle": "lia",
+          "display_name": "Lia"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "It ends the way it starts.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"song\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 3,
+    "has_more": false,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000051",
+        "author": {
+          "handle": "nur",
+          "display_name": "نور"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "كانت المحطة هادئة. قرأتها مرتين.\n\n- القمر\n- البحر",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000052",
+        "author": {
+          "handle": "mara",
+          "display_name": "Mara"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "שלום לכולם. קראתי את הפרק הראשון.\n\nI read the English one too.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000053",
+        "author": {
+          "handle": "lia",
+          "display_name": "Lia"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "It ends the way it starts.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "chapter_comments {\"chapter_code\":\"rdr1\",\"oldest_first\":false,\"story_slug\":\"audio\"}": {
+    "comments_enabled": true,
+    "audience_allows_me": true,
+    "comments_paused_until": null,
+    "can_resume_comments": false,
+    "total": 3,
+    "has_more": false,
+    "comments": [
+      {
+        "id": "00000000-0000-4000-9700-000000000051",
+        "author": {
+          "handle": "nur",
+          "display_name": "نور"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "كانت المحطة هادئة. قرأتها مرتين.\n\n- القمر\n- البحر",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000052",
+        "author": {
+          "handle": "mara",
+          "display_name": "Mara"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "שלום לכולם. קראתי את הפרק הראשון.\n\nI read the English one too.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      },
+      {
+        "id": "00000000-0000-4000-9700-000000000053",
+        "author": {
+          "handle": "lia",
+          "display_name": "Lia"
+        },
+        "is_writer": false,
+        "is_mine": false,
+        "created_at": "2026-12-23T08:00:00+00:00",
+        "is_spoiler": false,
+        "state": "live",
+        "body": "It ends the way it starts.",
+        "can_delete": false,
+        "reactions": {
+          "counts": {
+            "heart": 4,
+            "fire": 1,
+            "star": 2
+          },
+          "mine": "heart"
+        },
+        "downvoted_by_me": false,
+        "paragraph": null,
+        "quote": null,
+        "replies": []
+      }
+    ]
+  },
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000060\"}": null,
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000061\"}": null,
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000062\"}": null,
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000063\"}": null
 }

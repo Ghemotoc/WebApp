@@ -12,6 +12,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import tech.ghemotoc.core.database.ConversationStatus
 import tech.ghemotoc.core.database.MyConversationsRpc
+import tech.ghemotoc.core.rules.isTooLongForUsername
+import tech.ghemotoc.core.rules.isTooShortForUsername
 import tech.ghemotoc.ui.covers.coverWriterName
 
 /** One chat in the list. @property preview the first words of the newest message, or null once it was removed. */
@@ -119,9 +121,6 @@ fun peopleMatching(people: List<ChatPersonAnswer>, typed: String): List<ChatPers
     return people.filter { it.displayName.contains(wanted, ignoreCase = true) || it.handle.contains(wanted, ignoreCase = true) }
 }
 
-/** How long a username can be (check_handle() in the database). */
-private val handleLength = 3..30
-
 /**
  * The username that was typed, for someone who isn't in the list.
  *
@@ -130,6 +129,7 @@ private val handleLength = 3..30
 fun typedHandle(people: List<ChatPersonAnswer>, typed: String): String? {
     val handle = typed.trim().removePrefix("@")
     // A username is one word; "/" can't be part of an address.
-    val isPossible = handle.length in handleLength && handle.none { it.isWhitespace() || it == '/' }
+    val isPossible = !isTooShortForUsername(handle) && !isTooLongForUsername(handle) &&
+        handle.none { it.isWhitespace() || it == '/' }
     return handle.takeIf { isPossible && people.none { person -> person.handle.equals(it, ignoreCase = true) } }
 }

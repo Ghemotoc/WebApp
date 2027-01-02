@@ -125,6 +125,8 @@ function OpenStep({
         backTo={backTo}
         onSave={flow.save}
         onChooseAnother={flow.chooseAnother}
+        onSwitchLines={flow.switchLines}
+        hasLostCuts={flow.hasLostCuts}
       />
     );
   }

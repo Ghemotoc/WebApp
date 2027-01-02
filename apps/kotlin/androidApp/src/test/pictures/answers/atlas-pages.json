@@ -970,6 +970,7 @@
     "parent_email": null,
     "needs_consent": false
   },
+  "my_privacy_settings {}": { "shows_online_status": false },
   "my_sanctions {}": [],
   "my_series {}": [
     {

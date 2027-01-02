@@ -69,6 +69,8 @@ function NewThreadBody({ entries, forum, onPick }: NewThreadBodyProps) {
   const options = newThreadForumOptions(entries, t('newThread.pickForum'));
   return (
     <NewThreadForm
+      // Another person gets a form of their own.
+      key={userId}
       forumSlug={forumSlug}
       cancelTo={cancelTo}
       initialBody={initialBody}

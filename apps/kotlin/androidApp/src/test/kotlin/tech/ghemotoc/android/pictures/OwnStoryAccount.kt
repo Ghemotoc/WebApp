@@ -70,6 +70,8 @@ internal class OwnStoryAccount(@Volatile var story: JsonObject? = null) : Databa
             "create_chapter" -> return """{"outcome":"ok","code":"ch1"}"""
             "update_my_story" -> args.getValue("changes").jsonObject.forEach { (column, value) -> change(column, value) }
             "set_my_story_visibility" -> change("visibility", args.values.first { it.jsonPrimitive.content != "harbor" })
+            "set_my_story_genres" -> change("genre_slugs", args.getValue("wanted_genres"))
+            "set_my_story_moods" -> change("mood_slugs", args.getValue("wanted_moods"))
             "delete_my_story" -> change("deleted_at", JsonPrimitive(kotlin.time.Clock.System.now().toString()))
             "restore_my_story" -> change("deleted_at", JsonNull)
             "set_chapter_rating" -> return "\"ok\""
@@ -87,6 +89,8 @@ internal class OwnStoryAccount(@Volatile var story: JsonObject? = null) : Databa
         "stories" -> decoded(row, listOfNotNull(story))
         // Without a username writing would be off.
         "profiles" -> decoded(row, listOf(DataJson.parseToJsonElement("""{"handle":"ana","pen_name":"Ana Marin"}""")))
+        "genres" -> decoded(row, listOf("Fantasy" to "all_ages", "Mystery" to "all_ages", "Erotica" to "18_plus").map { (name, rating) -> genre(name, rating) })
+        "moods" -> decoded(row, listOf("Sad", "Scary", "Cosy").map(::mood))
         else -> DataResult.Success(emptyList())
     }
 
@@ -100,6 +104,12 @@ internal class OwnStoryAccount(@Volatile var story: JsonObject? = null) : Databa
         }
 
     private fun knownTag(name: String): JsonElement = DataJson.parseToJsonElement("""{"name":"$name","is_recommended":true}""")
+
+    private fun genre(name: String, rating: String): JsonElement =
+        DataJson.parseToJsonElement("""{"slug":"${name.lowercase()}","name_en":"$name","name_ro":"$name","minimum_rating":"$rating"}""")
+
+    private fun mood(name: String): JsonElement =
+        DataJson.parseToJsonElement("""{"slug":"${name.lowercase()}","name_en":"$name","name_ro":"$name","position":1}""")
 
     private fun editorRow(code: String): JsonElement = buildJsonObject {
         put("code", JsonPrimitive(code))
@@ -117,12 +127,14 @@ internal class OwnStoryAccount(@Volatile var story: JsonObject? = null) : Databa
         val changes = setOf(
             "create_story", "create_chapter", "update_my_story", "set_my_story_visibility", "set_my_story_app_only",
             "set_my_story_cover_look", "set_my_story_set_in_countries", "set_my_story_hidden_countries", "set_story_class",
+            "set_my_story_genres", "set_my_story_moods",
             "delete_my_story", "restore_my_story", "set_chapter_rating",
         )
 
         /** What the pages ask and nothing changes. */
         val readings = mapOf(
             "age_band" to "\"18_plus\"",
+            "story_list_genres" to """[{"slug":"mystery","story_count":4}]""",
             "world_language_codes" to """["en","ro","sv","de","fr","ja"]""",
             "story_class_share" to """{"class_only":false,"class":null,"choices":[{"slug":"8b","name":"Class 8B"}]}""",
         )

@@ -4,6 +4,7 @@ package tech.ghemotoc.android.inbox
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.inbox.ChatAnswer
@@ -39,6 +40,15 @@ class ChatRulesTest {
     }
 
     @Test
+    fun `a chat with nobody's words yet opens, though the database answers null for its state`() {
+        // What conversation_with() answers before the first message (S1-E16-23).
+        val answer = """{"handle": "blocker", "status": null, "can_send": true, "messages": [], "is_waiting": null,
+            "display_name": "blocker", "ask_again_from": null, "said_no_thanks": false, "is_request_to_me": null,
+            "adults_switch_stops": false}"""
+        assertEquals(ChatFoot.Write, chatFoot(DataJson.decodeFromString<ChatAnswer>(answer)))
+    }
+
+    @Test
     fun `a request is answered before anything is written`() {
         assertEquals(ChatFoot.AnswerRequest, chatFoot(chat.copy(isRequestToMe = true, canSend = true)))
     }
@@ -53,6 +63,7 @@ class ChatRulesTest {
     @Test
     fun `a username that isn't in the list can be written to as it was typed`() {
         assertEquals("Mircea.P", typedHandle(people, " @Mircea.P "))
+        assertEquals("作者", typedHandle(people, "@作者"))
         assertNull(typedHandle(people, "INKWOLF"))
         assertNull(typedHandle(people, "two words"))
         assertNull(typedHandle(people, "ab"))

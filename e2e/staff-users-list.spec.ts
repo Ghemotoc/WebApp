@@ -106,7 +106,7 @@ test.describe('the Members list (S1-E11-02 follow-up)', () => {
     await members.getByRole('button', { name: 'Filter and sort' }).click();
 
     // Country: Romania keeps only accounts in Romania.
-    await members.getByLabel('Country').selectOption({ label: 'Romania' });
+    await members.getByLabel('Country', { exact: true }).selectOption({ label: 'Romania' });
     await expect(page).toHaveURL(/country=RO/);
     await expect(members.getByRole('button', { name: 'Filter and sort: 1 on' })).toBeVisible();
     await expect(memberRows(page).first()).toBeVisible();

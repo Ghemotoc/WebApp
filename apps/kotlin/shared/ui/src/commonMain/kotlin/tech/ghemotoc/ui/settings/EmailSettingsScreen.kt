@@ -1,8 +1,8 @@
 /*
- * Settings › Notifications: which emails arrive (APPS-ME-1; as rows since S1-E16-22; board J02,
- * story S1-E7-02 on the website). The phone's own notifications come with the push story (S1-E7-03).
+ * Settings › Notifications: the switch for this device (S1-E16-42) and which emails arrive
+ * (APPS-ME-1; as rows since S1-E16-22; board J02, story S1-E7-02 on the website).
  * Who calls it: SettingsPartScreen.
- * What it calls next: EmailSettingsViewModel.
+ * What it calls next: PhoneNotificationsGroup and EmailSettingsViewModel.
  */
 package tech.ghemotoc.ui.settings
 
@@ -14,11 +14,14 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.EmailDelivery
 import tech.ghemotoc.core.database.NotificationKind
 import tech.ghemotoc.data.EmailChoice
+import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickRow
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
+import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.notifying.PhoneNotificationsGroup
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSettings__byEmail
 import tech.ghemotoc.ui.resources.appSettings__newChapters
@@ -30,6 +33,7 @@ import tech.ghemotoc.ui.resources.notifications__emailSettings__heading
 import tech.ghemotoc.ui.resources.notifications__emailSettings__kinds__comment_on_chapter
 import tech.ghemotoc.ui.resources.notifications__emailSettings__kinds__comment_reply
 import tech.ghemotoc.ui.resources.notifications__emailSettings__kinds__new_follower
+import tech.ghemotoc.ui.resources.notifications__emailSettings__news__label
 import tech.ghemotoc.ui.resources.notifications__emailSettings__requiredLabel
 import tech.ghemotoc.ui.resources.notifications__emailSettings__requiredValue
 import tech.ghemotoc.ui.resources.notifications__emailSettings__saveFailed
@@ -45,12 +49,18 @@ internal fun EmailSettingsScreen(modifier: Modifier) {
             model,
             title,
             stringResource(Res.string.notifications__emailSettings__saveFailed),
-        ) { choices ->
-            EmailGroup(choices) { kind, delivery ->
+        ) { settings ->
+            PhoneNotificationsGroup(backend.phoneNotifications)
+            EmailGroup(settings.choices) { kind, delivery ->
                 model.change(
-                    { rows -> rows.withDelivery(kind, delivery) },
+                    { it.copy(choices = it.choices.withDelivery(kind, delivery)) },
                     { backend.memberSettings.setEmail(kind, delivery) },
                 )
+            }
+            settings.wantsNews?.let { isOn ->
+                NewsEmails(isOn) { isWanted ->
+                    model.change({ it.copy(wantsNews = isWanted) }, { backend.memberSettings.setNewsEmails(isWanted) })
+                }
             }
         }
     }
@@ -80,6 +90,15 @@ private fun EmailGroup(choices: List<EmailChoice>, onPick: (NotificationKind, Em
             )
         }
     }
+}
+
+/**
+ * News emails: off until the member says yes here (Law 506/2004), a yes of its own beside the
+ * notifications (S1-E16-99). The words are the website's, because they are what the member agrees to.
+ */
+@Composable
+private fun NewsEmails(isOn: Boolean, onChange: (Boolean) -> Unit) {
+    LastRow { SwitchRow(stringResource(Res.string.notifications__emailSettings__news__label), hint = null, isOn, onChange) }
 }
 
 private fun emailKindName(kind: NotificationKind): StringResource? = when (kind) {

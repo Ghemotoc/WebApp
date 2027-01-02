@@ -13,6 +13,7 @@
  *     a narrower window, it is a rail with the same pages.
  *   - Each page keeps its own history: leaving it and coming back shows the screen left open.
  *   - Tapping the open page goes back to its first screen.
+ *   - When a member logs out, every page closes, so the next person finds none of them (S1-E16-92).
  *   - A screen a shared screen opens (story, chapter, writer, settings) joins the open page's history.
  *   - Back inside a page goes back one screen; back on another page's first screen goes to Home;
  *     back on Home leaves the app. The back swipe previews the screen underneath (predictive
@@ -54,6 +55,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import tech.ghemotoc.android.notifying.OpenPressedNotification
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.components.hasSideMenu
@@ -71,6 +73,8 @@ import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.navigation.TabWords
 import tech.ghemotoc.ui.navigation.showsTabWords
+import tech.ghemotoc.ui.platform.PagesOwner
+import tech.ghemotoc.ui.platform.rememberDeviceNotes
 
 /**
  * The whole Android app: the menu or the tabs, and the open screen.
@@ -97,6 +101,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
     val onClockStrip = remember<(ClockStrip, Boolean) -> Unit> {
         { strip, takesIt -> if (takesIt) clockStrip = strip else if (clockStrip === strip) clockStrip = null }
     }
+    ClosePagesWithTheirOwner(navController)
     val onPageTapped: (MenuPage) -> Unit = { tapped -> navController.openPage(tapped, openPage) }
 
     // Step 2: the reader takes the whole screen; most other screens have the menu or the tabs.
@@ -136,6 +141,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
                 LocalFold provides fold,
                 LocalMenuShelves provides menuShelves,
             ) {
+                OpenPressedNotification(appNavigator)
                 PutOpenPageBesideItsList(navController, backStackEntry)
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                     if (menu != SideMenu.None) {
@@ -223,6 +229,35 @@ private fun NavHostController.openShelf(id: String, current: MenuPage?) {
     popBackStack(route = MenuPage.Library.rootRoute, inclusive = false)
     navigate(pushedScreenRoute(MenuPage.Library, AppRoute.Shelf(id)))
 }
+
+/** Closes every page when the member they belong to has left (S1-E16-92). */
+@Composable
+private fun ClosePagesWithTheirOwner(navController: NavHostController) {
+    val session = LocalGhemotocBackend.current.session
+    val notes = rememberDeviceNotes()
+    val owner = remember(session, notes) { PagesOwner(session, notes) }
+    LaunchedEffect(owner, navController) { owner.leaves.collect { navController.closeEveryPage() } }
+}
+
+/**
+ * Takes every screen of every page away, with what was typed there, and opens the same tab at its start.
+ * The Inbox and Together, which only a member's menu has, give way to Home.
+ */
+private fun NavHostController.closeEveryPage() {
+    val open = pageForScreen(currentBackStackEntry?.destination?.route)
+    // Step 1: the pages in the open history, Home's first screen too.
+    openHomeAnew()
+    // Step 2: the pages left earlier, which Android keeps to bring back. To forget them it puts them on top of
+    // Home for a moment and can take Home away with them, so Home opens anew once more.
+    MenuPage.entries.forEach { page -> clearBackStack(page.route) }
+    openHomeAnew()
+    // Step 3: the tab the person was on, opened as by a tap. Profile now says "Log in".
+    val tab = open?.tab?.let(MenuPage::of) ?: MenuPage.start
+    if (tab != MenuPage.start) openPage(tab, current = MenuPage.start)
+}
+
+/** Home's first screen, made anew, with nothing under it. */
+private fun NavHostController.openHomeAnew() = navigate(MenuPage.start.route) { popUpTo(graph.id) { inclusive = true } }
 
 /** True once the app knows that nobody is signed in. */
 @Composable

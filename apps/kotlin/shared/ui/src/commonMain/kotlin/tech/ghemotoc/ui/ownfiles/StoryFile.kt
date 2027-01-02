@@ -100,6 +100,7 @@ private val OwnChapterRow.asSource: BookChapterSource
         layout = when (layout) {
             PLAY -> BookLayout.PLAY
             "poem" -> BookLayout.POEM
+            "script" -> BookLayout.SCRIPT
             else -> BookLayout.PROSE
         },
         isCentredPoem = poemAlignment == "centre",

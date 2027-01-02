@@ -98,6 +98,10 @@ private const val ITEM_GAP = 4f
 private const val SPEECH_GAP = 6f
 private const val NOTE_GAP = 3f
 
+/** The name of a song's part: its size, and the space under it. */
+private const val PART_NAME_SIZE = 10f
+private const val PART_NAME_GAP = 2f
+
 /** The space above and under a heading, and the text that must fit under it. */
 private const val BEFORE_HEADING = 14f
 private const val AFTER_HEADING = 8f
@@ -177,10 +181,10 @@ private fun piecesOf(block: BookBlock, room: PdfRoom): List<PdfPiece> = when (bl
     is BookBlock.Quote -> withGapAfter(piecesOf(block.blocks, room.inside(QUOTE_INSET, QUOTE_INSET)))
     is BookBlock.ItemList -> withGapAfter(itemList(block, room))
     is BookBlock.Stanza -> stanza(block, room)
-    is BookBlock.Speech -> {
-        val name = BookRun("${block.name.uppercase()}  ", isBold = true)
-        listOf(room.hanging(listOf(name) + block.runs, HANGING_INDENT, SPEECH_GAP))
-    }
+    is BookBlock.Speech -> listOf(named(block.name.uppercase(), block.runs, room))
+    // The word of a sound stands as the writer typed it, so nobody takes it for a speaker.
+    is BookBlock.Sound -> listOf(named(block.word, block.runs, room))
+    is BookBlock.ScriptLine -> listOf(scriptLine(block, room))
     is BookBlock.Direction -> listOf(direction(block, room))
     is BookBlock.Notes -> listOf(sceneBreak(room)) + block.notes.mapIndexed { index, note ->
         room.hanging(listOf(BookRun("${index + 1}. $note")), HANGING_INDENT, NOTE_GAP, NOTE_SIZE)
@@ -224,6 +228,10 @@ private fun heading(block: BookBlock.Heading, room: PdfRoom): PdfPiece {
 private fun sceneBreak(room: PdfRoom): PdfPiece =
     PdfPiece.Rule(room.left + (room.width - RULE_WIDTH) / 2, RULE_WIDTH, RULE_SPACE)
 
+/** A name or a word in bold, then what belongs to it. */
+private fun named(name: String, runs: List<BookRun>, room: PdfRoom): PdfPiece =
+    room.hanging(listOf(BookRun("$name  ", isBold = true)) + runs, HANGING_INDENT, SPEECH_GAP)
+
 /** A play's direction, in italics. */
 private fun direction(block: BookBlock.Direction, room: PdfRoom): PdfPiece {
     val runs = block.runs.map { it.copy(isItalic = true) }
@@ -255,7 +263,14 @@ private fun stanza(block: BookBlock.Stanza, room: PdfRoom): List<PdfPiece> {
         val after = if (index == block.lines.lastIndex) PIECE_GAP else 0f
         poemLine(line, block.isCentred, after, room)
     }
-    return if (lines.size > LINES_KEPT_TOGETHER) lines else listOf(PdfPiece.Together(lines))
+    val named = listOfNotNull(block.name?.let { songPartName(it, block.isCentred, room) }) + lines
+    return if (lines.size > LINES_KEPT_TOGETHER) named else listOf(PdfPiece.Together(named))
+}
+
+/** "Chorus", small and bold above its lines. */
+private fun songPartName(name: String, isCentred: Boolean, room: PdfRoom): PdfPiece {
+    val words = room.words(listOf(BookRun(name, isBold = true)), PART_NAME_SIZE, PART_NAME_GAP)
+    return if (isCentred) words.centred() else words
 }
 
 private fun poemLine(line: BookPoemLine, isCentred: Boolean, after: Float, room: PdfRoom): PdfPiece {

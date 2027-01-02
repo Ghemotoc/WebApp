@@ -6,6 +6,7 @@
   GhemotocDatabaseHost, GhemotocDatabasePublicKey: the database host and its public key from
   Config.xcconfig (APPS-IOS-8), read by iOSApp.swift at launch. The public key is the same one the
   website ships to every browser; the secret key never goes here (CLAUDE.md rule 2).
+  GhemotocPushNotifications: YES in a build that may get notifications, from Config.xcconfig (S1-E16-42c).
   ITSAppUsesNonExemptEncryption: the app only uses Apple's own HTTPS (URLSession) and no encryption
   of its own, which is exempt, so App Store Connect asks no export compliance question per build.
   CFBundleURLTypes: the app's own address, which the website opens after the age check to bring the
@@ -51,6 +52,8 @@
 	<string>$(DATABASE_HOST)</string>
 	<key>GhemotocDatabasePublicKey</key>
 	<string>$(DATABASE_PUBLIC_KEY)</string>
+	<key>GhemotocPushNotifications</key>
+	<string>$(PUSH_NOTIFICATIONS)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>

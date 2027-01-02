@@ -20,6 +20,7 @@ import okio.Buffer
 import okio.ByteString.Companion.toByteString
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import tech.ghemotoc.core.api.CastMember
 import tech.ghemotoc.data.DataJson
@@ -124,6 +125,21 @@ class BookFileCasesTest {
     /** Every file of a ZIP, read by Java's own reader, which checks each checksum. */
     private fun filesOf(zip: ByteArray): Map<String, ByteArray> = ZipInputStream(ByteArrayInputStream(zip)).use { input ->
         generateSequence { input.nextEntry }.associate { it.name to input.readBytes() }
+    }
+
+    @Test
+    fun aSongAndAnAudioDramaKeepTheirNamesInABook() {
+        val book = list("books").first()
+        fun textOf(markdown: String, layout: BookLayout): String {
+            val chapter = BookChapterSource("Chapter 1", 1, "", markdown, layout)
+            val plan = planBookFile(factsOf(book.getValue("facts").jsonObject), listOf(chapter), wordsOf(book.getValue("words").jsonObject))
+            val epub = Buffer().also { writeBookEpub(plan, cover.toByteString(), it) }.readByteArray()
+            return filesOf(epub).values.joinToString("") { it.decodeToString() }
+        }
+        val song = textOf("**\\[Chorus\\]**\\\nKeep the light on.", BookLayout.POEM)
+        assertTrue("<p><strong>Chorus</strong></p><p>Keep the light on.</p>" in song)
+        val sound = textOf("**\\[Sound\\]** Three knocks.", BookLayout.PLAY)
+        assertTrue("<strong>Sound</strong> Three knocks." in sound)
     }
 
     @Test

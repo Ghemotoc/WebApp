@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { interfaceLanguages } from '@/schemas/interfaceLanguages';
 
 import {
+  genreOfPromptTopic,
+  genresFromPromptAddress,
   onePromptWords,
   parsePromptsPath,
   promptListPath,
@@ -67,6 +69,15 @@ describe('the words of the writing prompts', () => {
         expect(named, `${file} ${kind}`).toEqual([...topicsOfKind[kind]].sort());
       }
     }
+  });
+
+  it('gives film and audio prompts the genre that sets their layout', () => {
+    expect(genreOfPromptTopic('film-scenes')).toBe('screenplays');
+    expect(genreOfPromptTopic('for-the-ear')).toBe('audio_drama');
+    expect(genreOfPromptTopic('nature')).toBeNull();
+    expect(genresFromPromptAddress('audio_drama')).toEqual(['audio_drama']);
+    expect(genresFromPromptAddress('romance')).toEqual([]);
+    expect(genresFromPromptAddress(null)).toEqual([]);
   });
 
   it('offers only the topics that have a prompt, in the page’s order', () => {

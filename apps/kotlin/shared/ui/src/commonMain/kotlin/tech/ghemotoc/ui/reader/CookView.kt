@@ -36,8 +36,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.PictureStateAnswer
@@ -47,6 +45,7 @@ import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.pictures.PlainPicture
+import tech.ghemotoc.ui.platform.FullWindow
 import tech.ghemotoc.ui.platform.KeepScreenOn
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.recipes__cook__exit
@@ -75,8 +74,7 @@ internal fun CookView(
     look: TextLook,
     pictures: Map<String, PictureStateAnswer>,
 ) {
-    val full = DialogProperties(usePlatformDefaultWidth = false)
-    Dialog(onDismissRequest = cook::closeCookView, properties = full) {
+    FullWindow(onBack = cook::closeCookView) {
         KeepScreenOn()
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
         WithTextLimit { CookPage(cook, steps, look, pictures) }

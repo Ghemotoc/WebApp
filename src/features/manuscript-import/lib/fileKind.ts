@@ -7,7 +7,7 @@
 import { ManuscriptProblem } from './manuscriptFile';
 
 /** The kinds the import reads. Word, OpenDocument and EPUB files are zip files: zipKind.ts says which. */
-export type ManuscriptKind = 'zip' | 'rtf' | 'webPage' | 'markdown' | 'plain';
+export type ManuscriptKind = 'pdf' | 'zip' | 'rtf' | 'webPage' | 'markdown' | 'plain';
 
 /** The first bytes of every zip file; .docx, .odt and .epub are zip files. */
 const ZIP_START = [0x50, 0x4b, 0x03, 0x04];
@@ -17,6 +17,9 @@ const OLD_OFFICE_START = [0xd0, 0xcf, 0x11, 0xe0];
 
 /** The first letters of every RTF file: {\rtf */
 const RTF_START = [0x7b, 0x5c, 0x72, 0x74, 0x66];
+
+/** The first letters of every PDF file: %PDF- */
+const PDF_START = [0x25, 0x50, 0x44, 0x46, 0x2d];
 
 /** How much of a file is searched for a zero byte, which no text has. */
 const SEARCHED_BYTES = 64 * 1024;
@@ -63,7 +66,7 @@ const TEXT_KINDS: Partial<Record<string, ManuscriptKind>> = {
 };
 
 /** The endings of our other kinds. */
-const OTHER_ENDINGS = new Set(['.docx', '.odt', '.rtf', '.epub', '']);
+const OTHER_ENDINGS = new Set(['.docx', '.odt', '.rtf', '.epub', '.pdf', '']);
 
 /** How a web page starts when its name says something else, as in a story saved as ".doc". */
 const PAGE_START = /^\s*(?:<\?xml[^>]*>\s*)?<(?:!doctype html|html)\b/i;
@@ -87,6 +90,7 @@ function textKind(bytes: Uint8Array, ending: string): ManuscriptKind | undefined
  */
 export function manuscriptKind(bytes: Uint8Array, ending: string): ManuscriptKind {
   // Step 1: the files that say what they are. Zip files are told apart once they are opened.
+  if (startsWith(bytes, PDF_START)) return 'pdf';
   if (startsWith(bytes, ZIP_START)) return 'zip';
   if (startsWith(bytes, RTF_START)) return 'rtf';
   if (startsWith(bytes, OLD_OFFICE_START)) {

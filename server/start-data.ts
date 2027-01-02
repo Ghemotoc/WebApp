@@ -280,6 +280,34 @@ function helpReads(page: StartPage): StartRead[] {
   ];
 }
 
+/**
+ * One writing guide (GuidePage), at /guides/<area>/<guide> (S1-E5-46): the guide, every guide's
+ * card, and the areas and authors it names. "authors" is never an area's address. The page is
+ * private and never cached, so a guide staff change shows its new words at the next visit.
+ *
+ * @param path - the path without its language
+ * @param page - the language and country
+ * @returns the reads, or null when the address isn't one guide
+ */
+function guideReads(path: string, page: StartPage): StartRead[] | null {
+  const [, area, guide] = /^\/guides\/([^/]+)\/([^/]+)$/.exec(path) ?? [];
+  if (area === undefined || guide === undefined || area === 'authors') return null;
+  // The database functions take the same arguments, in the same order, as the app sends them.
+  const visitor = page.country === null ? {} : { visitor_country: page.country };
+  const byLanguage = { ...visitor, wanted_language: page.language };
+  return [
+    websitePlaces,
+    {
+      target: 'rpc/guide_by_address',
+      body: { guide_address: guide, ...byLanguage },
+      isForEveryone: true,
+    },
+    { target: 'rpc/guide_cards', body: byLanguage, isForEveryone: true },
+    websiteContent('guide_area', page),
+    websiteContent('guide_author', page),
+  ];
+}
+
 /** Read (DiscoverPage). */
 function discoverReads(page: StartPage): StartRead[] {
   return [
@@ -478,6 +506,7 @@ export function startReadsFor(page: StartPage): StartRead[] {
   const reads =
     wholePathReads[path]?.(page) ??
     namedPageReads(path, page) ??
+    guideReads(path, page) ??
     namesReads(path, page) ??
     promptsReads(path, page) ??
     listReads(path, page);

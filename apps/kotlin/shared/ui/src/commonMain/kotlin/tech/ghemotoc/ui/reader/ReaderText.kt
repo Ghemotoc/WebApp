@@ -1,13 +1,14 @@
 /*
- * Picks how a chapter's text is laid out: prose, a play, a poem, a recipe or a how-to (APPS-HUB-3;
- * the website's S1-E3-16 layouts).
+ * Picks how a chapter's text is laid out: prose, a play, a poem, a film script, a recipe or a how-to
+ * (APPS-HUB-3, S1-E16-90; the website's S1-E3-16 layouts).
  * Who calls it: ReaderPage, once per chapter, then once for each part on screen.
- * What it calls next: ChapterPartView, PlayPartView, PoemPartView or LayoutRowView.
+ * What it calls next: ChapterPartView, PlayPartView, PoemPartView, ScriptPartView or LayoutRowView.
  */
 package tech.ghemotoc.ui.reader
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.Dp
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
@@ -18,6 +19,7 @@ import tech.ghemotoc.ui.components.RunningWith
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__newerApp
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
  * A chapter's text, ready to draw one part at a time.
@@ -29,6 +31,7 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
     /** What each part weighs, for the progress line. */
     val length = ChapterLength(parts)
     private val play = if (chapter.layout == "play") playParts(parts) else null
+    private val script = if (chapter.layout == "script") scriptParts(parts) else null
     private val poem = if (chapter.isPoem == true) {
         poemParts(parts, chapter.poemAlignment == CENTRED, chapter.showLineNumbers == true)
     } else {
@@ -41,11 +44,23 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
     /** The chapter's pictures by their id, for the photos of the steps. */
     val pictures get() = chapter.pictures
 
+    /** The space under the part at [index]. */
+    @Composable
+    fun gapUnder(index: Int): Dp {
+        if (script != null) return scriptGap(script[index], script.getOrNull(index + 1)).size
+        val isSongPart = (poem?.getOrNull(index + 1) as? PoemPart.Stanza)?.name != null
+        return when {
+            isSongPart -> GhemotocSpace.songParts
+            hasGapUnder(index) -> GhemotocSpace.paragraphs
+            else -> GhemotocSpace.none
+        }
+    }
+
     /**
      * Whether a paragraph's space goes under the part at [index]. The rows of a recipe and a guide
      * keep the space over them, so only the photo of the dish needs one, between the name and itself.
      */
-    fun hasGapUnder(index: Int): Boolean {
+    private fun hasGapUnder(index: Int): Boolean {
         val next = parts.getOrNull(index + 1)
         return next is ChapterPart.Picture || (parts[index] !is LayoutRow && next !is LayoutRow)
     }
@@ -77,6 +92,7 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
         when {
             part is LayoutRow && cook != null -> LayoutRowView(part, chapter, cook, look)
             play != null -> PlayPartView(play[index], chapter, look, marks)
+            script != null -> ScriptPartView(script[index], chapter, look, marks)
             poem != null -> PoemPartView(poem[index], chapter, look, marks)
             else -> ChapterPartView(parts[index], chapter, look, marks)
         }

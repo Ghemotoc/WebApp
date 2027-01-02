@@ -16,6 +16,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 
+import { oneTimeStep } from '@/lib/one-time-step';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import { hasResetSession, openResetLink } from '../api/signIn';
@@ -51,6 +52,7 @@ function useResetLink(tokenHash: string | null) {
   return useQuery({
     queryKey: ['reset-link', tokenHash],
     staleTime: Infinity,
+    meta: oneTimeStep,
     retry: false,
     queryFn: async () => {
       const client = await getSupabaseClient();

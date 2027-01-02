@@ -5,6 +5,7 @@
  *
  * It isn't a ScreenStateLoader because these pages come back into view often and depend on who is
  * signed in: a quiet refresh keeps the page as it was instead of flashing the skeleton.
+ * After a block or an unblock every open page reads itself again (S1-E16-92).
  */
 package tech.ghemotoc.ui.state
 
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import tech.ghemotoc.data.BlockRepository
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
@@ -48,6 +50,9 @@ open class PageLoader<T>(
 
     init {
         scope.launch { signInState.distinctUntilChanged().collect { startFor(it) } }
+        // The page may show words of the person who was just blocked. What is no longer there has to go, so
+        // a problem is shown instead of the old page.
+        scope.launch { BlockRepository.changes.collect { load(keepsPageOnProblem = false) } }
     }
 
     /** Try again on Could not load: back to the skeleton, then the answer. */

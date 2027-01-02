@@ -263,19 +263,22 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
     /** What a screen reader offers as headings, from the top. */
     val headings: List<SemanticsNode> get() = nodes.filter { SemanticsProperties.Heading in it.config }.toList()
 
+    /** How tall the screen is. */
+    val heightInPixels: Int get() = controller.get().window.decorView.height
+
     /** Takes the cursor out of a text field, as closing the keyboard does. */
     fun leaveTheField() {
         window.clearFocus()
         letItSettle()
     }
 
-    /** Opens a keyboard of [height] pixels, or closes it: the bars it stands on have gone by then. */
+    /** Opens a keyboard of [height] pixels under the window in front, or closes it: the bars it stands on have gone by then. */
     fun openKeyboard(height: Int) {
         val keyboard = WindowInsetsCompat.Builder()
             .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height))
             .setVisible(WindowInsetsCompat.Type.ime(), height > 0)
             .build()
-        ViewCompat.dispatchApplyWindowInsets(controller.get().window.decorView, keyboard)
+        ViewCompat.dispatchApplyWindowInsets(window.rootView, keyboard)
         letItSettle()
     }
 
@@ -591,7 +594,7 @@ private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalW
 }
 
 /** What a control is called: its spoken name, or else the first words in it. */
-private fun nameOf(node: SemanticsNode): String? =
+internal fun nameOf(node: SemanticsNode): String? =
     everythingIn(node).firstNotNullOfOrNull { part ->
         part.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()?.withPlainSpaces()
             ?: part.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text?.withPlainSpaces()

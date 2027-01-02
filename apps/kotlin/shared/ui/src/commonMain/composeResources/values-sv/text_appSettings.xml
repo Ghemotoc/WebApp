@@ -42,4 +42,15 @@
     <string name="appSettings__answersCome">Svaren kommer i %1$s och via mejl.</string>
     <string name="appSettings__neverShown">Ålder och e-postadress visas aldrig.</string>
     <string name="appSettings__anotherAddress">Använd en annan adress</string>
+    <string name="appSettings__phoneNotifications__ask">Vill du veta när det kommer nya kapitel?</string>
+    <string name="appSettings__phoneNotifications__askLine">Du får en notis när det finns ett nytt kapitel eller när en berättelse tar slut. Inget annat skickas. Du kan slå på eller av det senare i Inställningar.</string>
+    <string name="appSettings__phoneNotifications__turnOn">Slå på</string>
+    <string name="appSettings__phoneNotifications__noThanks">Nej tack</string>
+    <string name="appSettings__phoneNotifications__group">På den här enheten</string>
+    <string name="appSettings__phoneNotifications__row">Nya och sista kapitel</string>
+    <!-- %1 = productName -->
+    <string name="appSettings__phoneNotifications__blocked">Notiser från %1$s är avstängda i enhetens inställningar.</string>
+    <string name="appSettings__phoneNotifications__openSettings">Öppna enhetens inställningar</string>
+    <string name="appSettings__phoneNotifications__failed">Det gick inte att slå på notiser. Försök igen senare.</string>
+    <string name="appSettings__showOnlineHint">Only people you follow can see it.</string>
 </resources>

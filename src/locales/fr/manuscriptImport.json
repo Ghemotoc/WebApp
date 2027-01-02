@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Dépose un fichier ici",
-      "kinds": "Word (.docx), LibreOffice (.odt), texte enrichi (.rtf), EPUB (.epub), page web (.html), texte brut (.txt) ou Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), texte enrichi (.rtf), EPUB (.epub), page web (.html), texte brut (.txt) ou Markdown (.md)",
       "rights": "Importe seulement ce que tu as écrit ou ce que tu as le droit de partager.",
       "kept": "Nous ne gardons pas le fichier. Les chapitres sont enregistrés comme brouillons, et les autres membres ne peuvent pas les voir tant que tu ne les publies pas."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "Nous ne pouvons pas lire les fichiers {{extension}}. Enregistre-le en .docx, .txt ou .md et choisis le nouveau fichier.",
-    "unknown": "Nous ne pouvons pas lire ce fichier. Choisis un fichier .docx, .odt, .rtf, .epub, .html, .txt ou .md.",
+    "unknown": "Nous ne pouvons pas lire ce fichier. Choisis un fichier .docx, .pdf, .odt, .rtf, .epub, .html, .txt ou .md.",
     "password": "Ce fichier a un mot de passe. Enregistre une copie sans mot de passe et choisis-la.",
     "locked": "Ce livre est protégé contre la copie, donc nous ne pouvons pas l’ouvrir. Choisis un autre fichier.",
     "broken": "Nous n’avons pas pu lire ce fichier. Enregistre-le de nouveau en .docx et choisis le nouveau fichier.",

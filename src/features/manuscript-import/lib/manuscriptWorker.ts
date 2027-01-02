@@ -5,7 +5,7 @@
  * moment. The file comes from the writer's own computer and is never sent anywhere.
  * Who calls it: readManuscript(), which starts one worker for each file. What it calls: fileKind.ts,
  * textFile.ts with textSections.ts and, only for a file of that kind, readWordFile.ts,
- * readOpenDocument.ts, readEpub.ts or rtfText.ts.
+ * readOpenDocument.ts, readEpub.ts, rtfText.ts or pdf/readPdf.ts.
  */
 import { manuscriptKind } from './fileKind';
 import { ManuscriptProblem, nothingLeftOut, type ManuscriptAnswer } from './manuscriptFile';
@@ -46,6 +46,11 @@ async function readZip(bytes: Uint8Array): Promise<ReadAnswer> {
 /** Reads the file as the kind it really is. */
 async function read({ bytes, ending, languageCode }: ManuscriptOrder): Promise<ReadAnswer> {
   const kind = manuscriptKind(bytes, ending);
+  if (kind === 'pdf') {
+    const { readPdf } = await import('./pdf/readPdf');
+    const sections = await readPdf(bytes, languageCode);
+    return { result: 'read', manuscript: { form: 'pdf', ...sections }, leftOut: nothingLeftOut };
+  }
   if (kind === 'zip') return readZip(bytes);
   if (kind === 'rtf') {
     const { readRtf } = await import('./rtfText');

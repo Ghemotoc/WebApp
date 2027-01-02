@@ -61,4 +61,16 @@ class StatementRepositoryTest {
         assertEquals("It was a joke.", sent?.get("explanation")?.jsonPrimitive?.content)
         assertEquals("S-000041", sent?.get("statement_reference")?.jsonPrimitive?.content)
     }
+
+    @Test
+    fun aQuestionIsReadAndItsAnswerSentWithoutTheSpacesAroundIt() = runTest {
+        val waiting = """[{"request_id":"q1","report_reference":"R-000031","reason":"added_later","question":"Where?","asked_at":"2027-01-02T08:00:00Z"}]"""
+        val read = assertIs<DataResult.Success<List<ReportQuestion>>>(StatementRepository(FakeDatabaseCalls(waiting)).openQuestions())
+        assertEquals(ReportQuestion("q1", "R-000031", "added_later", "Where?"), read.value.single())
+
+        val calls = FakeDatabaseCalls("{}")
+        assertEquals(DataResult.Success(Unit), StatementRepository(calls).answerQuestion("q1", " In the second comment. "))
+        assertEquals(listOf("answer_report_detail_request"), calls.names)
+        assertEquals("""{"answer_text":"In the second comment.","target_request_id":"q1"}""", calls.sentArgs.single().toString())
+    }
 }

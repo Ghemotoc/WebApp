@@ -155,6 +155,18 @@ class StoryPageLoaderTest {
     }
 
     @Test
+    fun `only a saved follow is told, for the question about notifications`() {
+        var told = 0
+        val story = StoryPageLoader(scope, signIn, StoryPageRepository(database, visit), "salt", onFollowed = { told++ })
+        story.follow(true)
+        assertEquals(1, told)
+        story.follow(false)
+        database.problems["follow_story"] = DataProblem.Offline
+        story.follow(true)
+        assertEquals(1, told)
+    }
+
+    @Test
     fun `liking a story shows at once, and a refusal says why`() {
         val story = open()
         assertEquals(false, story.shown.like?.liked)

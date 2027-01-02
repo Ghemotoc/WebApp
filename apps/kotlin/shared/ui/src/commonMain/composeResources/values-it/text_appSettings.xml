@@ -42,4 +42,15 @@
     <string name="appSettings__answersCome">Le risposte arrivano per email e qui: %1$s.</string>
     <string name="appSettings__neverShown">L’età e l’email non si vedono mai.</string>
     <string name="appSettings__anotherAddress">Usa un altro indirizzo</string>
+    <string name="appSettings__phoneNotifications__ask">Vuoi sapere quando esce un nuovo capitolo?</string>
+    <string name="appSettings__phoneNotifications__askLine">Ricevi una notifica quando c’è un nuovo capitolo o quando una storia finisce. Non viene inviato nient’altro. Puoi attivarle o disattivarle più tardi nelle Impostazioni.</string>
+    <string name="appSettings__phoneNotifications__turnOn">Attiva</string>
+    <string name="appSettings__phoneNotifications__noThanks">No, grazie</string>
+    <string name="appSettings__phoneNotifications__group">Su questo dispositivo</string>
+    <string name="appSettings__phoneNotifications__row">Nuovi e ultimi capitoli</string>
+    <!-- %1 = productName -->
+    <string name="appSettings__phoneNotifications__blocked">Le notifiche di %1$s sono disattivate nelle impostazioni del dispositivo.</string>
+    <string name="appSettings__phoneNotifications__openSettings">Apri le impostazioni del dispositivo</string>
+    <string name="appSettings__phoneNotifications__failed">Non è stato possibile attivare le notifiche. Riprova più tardi.</string>
+    <string name="appSettings__showOnlineHint">Only people you follow can see it.</string>
 </resources>

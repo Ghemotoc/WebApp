@@ -91,12 +91,13 @@ class PublicSeriesRepository(private val calls: DatabaseCalls) {
 /** Why a follow didn't change. */
 enum class SeriesNotice { NotSaved, NotAllowed }
 
-/** One series' page. @param scope runs the calls. */
+/** One series' page. @param scope runs the calls. @param onFollowed the reader now follows it. */
 class PublicSeriesLoader(
     private val scope: CoroutineScope,
     signInState: Flow<SignInState>,
     private val repository: PublicSeriesRepository,
     private val seriesSlug: String,
+    private val onFollowed: () -> Unit = {},
 ) {
     /** The page's loading rules and state. */
     val loader = PageLoader(scope, signInState) { isMember -> repository.page(seriesSlug, isMember) }
@@ -118,7 +119,10 @@ class PublicSeriesLoader(
         isSaving = true
         scope.launch {
             when (val answer = repository.setFollow(seriesSlug, shouldFollow)) {
-                is DataResult.Success -> loader.change { it.copy(isFollowing = answer.value) }
+                is DataResult.Success -> {
+                    loader.change { it.copy(isFollowing = answer.value) }
+                    if (shouldFollow) onFollowed()
+                }
                 is DataResult.Failure -> {
                     val isRefused = answer.problem == DataProblem.NotAllowed
                     currentNotice.value = if (isRefused) SeriesNotice.NotAllowed else SeriesNotice.NotSaved
@@ -132,5 +136,11 @@ class PublicSeriesLoader(
 /** Keeps the page while the phone turns. */
 class PublicSeriesViewModel(backend: GhemotocBackend, seriesSlug: String) : ViewModel() {
     /** The page. */
-    val series = PublicSeriesLoader(viewModelScope, backend.session.signInState, PublicSeriesRepository(backend.calls), seriesSlug)
+    val series = PublicSeriesLoader(
+        viewModelScope,
+        backend.session.signInState,
+        PublicSeriesRepository(backend.calls),
+        seriesSlug,
+        backend.phoneNotifications::followed,
+    )
 }

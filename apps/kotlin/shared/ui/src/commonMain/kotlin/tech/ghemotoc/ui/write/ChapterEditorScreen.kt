@@ -149,7 +149,9 @@ internal fun EditorShell(
     content: @Composable (ChapterSheet.Open, ChapterEditorViewModel) -> Unit,
 ) {
     val backend = LocalGhemotocBackend.current
-    val model = viewModel(key = "write-$code") { ChapterEditorViewModel(backend.writingDesk, backend.chapterPictures, code) }
+    val model = viewModel(key = "write-$code") {
+        ChapterEditorViewModel(backend.writingDesk, backend.chapterPictures, code, backend.memberMinutes::touched)
+    }
     val sheet by model.saver.sheet.collectAsStateWithLifecycle()
     // The phone may stop an app in the background without asking, so the text goes out at once.
     LifecycleResumeEffect(model) { onPauseOrDispose { model.saver.saveNow() } }

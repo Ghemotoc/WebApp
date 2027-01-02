@@ -57,6 +57,8 @@ internal data class NewStoryForm(
     val visibility: StoryVisibility = StoryVisibility.PUBLIC,
     val isAppOnly: Boolean = false,
     val labels: StoryLabels = StoryLabels(),
+    val genres: List<String> = emptyList(),
+    val moods: List<String> = emptyList(),
 ) {
     val isPoetry: Boolean get() = category == POETRY
 
@@ -88,6 +90,9 @@ internal data class NewStoryForm(
         isAppOnly = isAppOnly,
         labels = labels,
         promptId = promptId,
+        // A book of poems has no genres.
+        genres = if (isPoetry) emptyList() else genres,
+        moods = moods,
     )
 }
 
@@ -98,6 +103,7 @@ internal data class NewStoryFacts(
     val knownTags: List<KnownTag> = emptyList(),
     val languages: List<String> = AppLanguages.codes,
     val writer: String = "",
+    val choices: StoryChoiceLists = StoryChoiceLists(),
 )
 
 /** Where making the story stands. */
@@ -133,6 +139,17 @@ internal class NewStoryModel(private val backend: GhemotocBackend, private val l
         viewModelScope.launch { backend.ownStories.ageBand().let { age -> known.update { it.copy(age = age) } } }
         viewModelScope.launch { backend.ownStories.canBeAppOnly().let { can -> known.update { it.copy(canBeAppOnly = can) } } }
         viewModelScope.launch { ifRead(backend.tags.known()) { tags -> known.update { it.copy(knownTags = tags) } } }
+        viewModelScope.launch { ifRead(backend.genres.all()) { all -> known.update { it.copy(choices = it.choices.copy(genres = all)) } } }
+        viewModelScope.launch {
+            backend.ownStories.genreUse().let { use -> known.update { it.copy(choices = it.choices.copy(genreUse = use)) } }
+        }
+        viewModelScope.launch {
+            val answer = backend.moods.all()
+            known.update {
+                val moods = (answer as? DataResult.Success)?.value.orEmpty()
+                it.copy(choices = it.choices.copy(moods = moods, areMoodsLost = answer is DataResult.Failure))
+            }
+        }
         viewModelScope.launch { ifRead(backend.ownStories.languageCodes()) { codes -> known.update { it.copy(languages = codes) } } }
         viewModelScope.launch {
             ifRead(backend.myProfile.own()) { me ->

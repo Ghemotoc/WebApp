@@ -61,6 +61,12 @@ jobs:
         env:
           GHEMOTOC_DATABASE_URL: ${{ vars.GHEMOTOC_DATABASE_URL }}
           GHEMOTOC_DATABASE_PUBLIC_KEY: ${{ vars.GHEMOTOC_DATABASE_PUBLIC_KEY }}
+          # Which Firebase project sends the notifications (S1-E16-42b). Public values, in every app that
+          # uses Firebase; while one is missing the app is built without notifications.
+          GHEMOTOC_FIREBASE_PROJECT_ID: ${{ vars.GHEMOTOC_FIREBASE_PROJECT_ID }}
+          GHEMOTOC_FIREBASE_APP_ID: ${{ vars.GHEMOTOC_FIREBASE_APP_ID }}
+          GHEMOTOC_FIREBASE_API_KEY: ${{ vars.GHEMOTOC_FIREBASE_API_KEY }}
+          GHEMOTOC_FIREBASE_SENDER_ID: ${{ vars.GHEMOTOC_FIREBASE_SENDER_ID }}
           GHEMOTOC_VERSION_NAME: ${{ inputs.version_name }}
           # Google refuses a number that isn't higher than the last one; GitHub counts the runs up.
           GHEMOTOC_VERSION_CODE: ${{ github.run_number }}

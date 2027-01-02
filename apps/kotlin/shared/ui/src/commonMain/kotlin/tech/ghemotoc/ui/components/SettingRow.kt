@@ -33,6 +33,7 @@ internal class LeadingTile(val lineStart: Dp, val content: @Composable () -> Uni
  * @param line a small line under the name.
  * @param icon decoration in front of [name], or null for none.
  * @param hasArrow false for a row that does something here instead of opening a page.
+ * @param keepsArrow true to keep the arrow with the largest text, for a row that leaves the app.
  * @param color of the icon and the name; the warning color for a deletion.
  * @param tile a picture tile in front of the name, such as a forum's icon; the line under the row
  *   then starts under the words.
@@ -46,10 +47,11 @@ internal fun SettingRow(
     line: String? = null,
     icon: ImageVector? = null,
     hasArrow: Boolean = true,
+    keepsArrow: Boolean = false,
     color: Color = GhemotocTokens.colors.heading,
     tile: LeadingTile? = null,
 ) {
-    val hasRoomForArrow = !hasLargeText()
+    val hasRoomForArrow = keepsArrow || !hasLargeText()
     val isLong = value != null && value.length > LONGEST_VALUE
     ListRow(
         name,

@@ -41,8 +41,10 @@ import tech.ghemotoc.ui.resources.writing__commentPause__lengths__7d
 import tech.ghemotoc.ui.resources.writing__commentPause__offNote
 import tech.ghemotoc.ui.resources.writing__comments__label
 import tech.ghemotoc.ui.resources.writing__cover__heading
+import tech.ghemotoc.ui.resources.writing__genres__label
 import tech.ghemotoc.ui.resources.writing__labels__heading
 import tech.ghemotoc.ui.resources.writing__labels__rating
+import tech.ghemotoc.ui.resources.writing__moods__label
 import tech.ghemotoc.ui.resources.writing__newStory__blurb
 import tech.ghemotoc.ui.resources.writing__newStory__category
 import tech.ghemotoc.ui.resources.writing__newStory__tags
@@ -65,6 +67,8 @@ internal fun OpenSettingWindow(settings: StorySettings, model: StorySettingsMode
         SettingWindow.Blurb -> BlurbWindow(story, model)
         SettingWindow.Cover -> CoverWindow(settings, model)
         SettingWindow.Tags -> TagsWindow(story, settings.knownTags, model)
+        SettingWindow.Genres -> GenresWindow(story, settings.choices, model)
+        SettingWindow.Moods -> MoodsWindow(story, settings.choices, model)
         SettingWindow.SetIn, SettingWindow.HiddenIn -> CountryWindow(open, story, model)
         SettingWindow.SchoolClass -> ClassWindow(settings.classShare, model)
         SettingWindow.Rating, SettingWindow.Labels, SettingWindow.Ai -> LabelWindow(open, settings, model)
@@ -148,6 +152,24 @@ private fun TagsWindow(story: StoryDetails, known: List<KnownTag>, model: StoryS
         if (!draft.isTooLong) model.saveStory({ it.withTags(tags, known) }) { setTags(story.slug, tags) }
     }
     SaveWindow(stringResource(Res.string.writing__newStory__tags), model, save) { TagsField(draft, known) { draft = it } }
+}
+
+/** The genres; the database refuses an 18+ one on a story that isn't Adult. */
+@Composable
+private fun GenresWindow(story: StoryDetails, choices: StoryChoiceLists, model: StorySettingsModel) {
+    var chosen by model.draft("genres") { story.genres }
+    val save = { model.saveStory({ it.copy(genres = chosen) }) { setGenres(story.slug, chosen) } }
+    SaveWindow(stringResource(Res.string.writing__genres__label), model, save) {
+        GenresField(chosen, choices, story.labels.rating) { chosen = it }
+    }
+}
+
+/** The moods. */
+@Composable
+private fun MoodsWindow(story: StoryDetails, choices: StoryChoiceLists, model: StorySettingsModel) {
+    var chosen by model.draft("moods") { story.moods }
+    val save = { model.saveStory({ it.copy(moods = chosen) }) { setMoods(story.slug, chosen) } }
+    SaveWindow(stringResource(Res.string.writing__moods__label), model, save) { MoodsField(chosen, choices) { chosen = it } }
 }
 
 /** The story with these tags, under the names the app knows. */

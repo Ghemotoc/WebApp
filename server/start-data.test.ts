@@ -268,6 +268,29 @@ describe('the answers the server sends along', () => {
   });
 });
 
+describe('a writing guide comes with its page (S1-E5-46)', () => {
+  const targetsOf = (path: string) =>
+    startReadsFor({ path, language: 'de', country: 'RO' }).map((read) => read.target);
+
+  it('asks for the guide, the cards, the areas and the authors', () => {
+    const reads = startReadsFor({
+      path: '/guides/start/some-guide',
+      language: 'de',
+      country: null,
+    });
+    expect(reads.find((read) => read.target === 'rpc/guide_by_address')?.body).toEqual({
+      guide_address: 'some-guide',
+      wanted_language: 'de',
+    });
+    expect(targetsOf('/guides/start/some-guide')).toContain('rpc/guide_cards');
+  });
+
+  it('asks for no guide on an area’s or an author’s page', () => {
+    expect(targetsOf('/guides/start')).not.toContain('rpc/guide_by_address');
+    expect(targetsOf('/guides/authors/robert')).not.toContain('rpc/guide_by_address');
+  });
+});
+
 describe('the pages that go out without the answers', () => {
   const noDocument = { 'User-Agent': browserHeaders['User-Agent'] };
   const noName = { 'Sec-Fetch-Dest': 'document' };

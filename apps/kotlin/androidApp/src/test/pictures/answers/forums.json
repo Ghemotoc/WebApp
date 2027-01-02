@@ -2358,6 +2358,7 @@
         "parent_email": null,
         "needs_consent": false
     },
+    "my_privacy_settings {}": { "shows_online_status": false },
     "my_reading_languages {}": null,
     "my_unread_notification_count {}": 4,
     "record_forum_thread_view {\"thread_number\":12}": true,
@@ -3709,6 +3710,20 @@
             "first_unread_post": null,
             "new_count": 0,
             "last_post_at": "2026-11-20T09:00:00+00:00"
+        },
+        {
+            "title": "Reading aloud to find the rhythm",
+            "number": 901,
+            "first_unread_post": null,
+            "new_count": 0,
+            "last_post_at": "2026-11-12T09:00:00+00:00"
+        },
+        {
+            "title": "How long is a short story?",
+            "number": 902,
+            "first_unread_post": null,
+            "new_count": 0,
+            "last_post_at": "2026-11-05T09:00:00+00:00"
         }
     ],
     "record_forum_thread_view {\"thread_number\":41}": true,

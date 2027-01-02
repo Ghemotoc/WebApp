@@ -197,7 +197,7 @@ private fun ChapterList(
 /** One item for each part of the text. */
 private fun LazyListScope.textItems(text: ReaderText, look: TextLook, part: @Composable (index: Int) -> Unit) {
     items(text.parts.size, key = { "part-$it" }) { index ->
-        TextWidth(look.column, text.hasGapUnder(index)) { part(index) }
+        TextWidth(look.column, text.gapUnder(index)) { part(index) }
     }
 }
 
@@ -232,14 +232,14 @@ private fun HeadItems(content: ReaderContent.Chapter, isOfferOpen: Boolean, onGo
     }
 }
 
-/** Keeps an item inside the margins, clear of a camera at the side, with a paragraph's space under it when it [hasGap]. */
+/** Keeps an item inside the margins, clear of a camera at the side, with a [gap] under it. */
 @Composable
-internal fun TextWidth(widest: Dp, hasGap: Boolean = true, content: @Composable () -> Unit) {
+internal fun TextWidth(widest: Dp, gap: Dp = GhemotocSpace.paragraphs, content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(horizontal = GhemotocSpace.readerMargin)
-            .then(if (hasGap) Modifier.padding(bottom = GhemotocSpace.paragraphs) else Modifier),
+            .padding(bottom = gap),
         contentAlignment = Alignment.TopCenter,
     ) {
         Box(Modifier.widthIn(max = widest).fillMaxWidth()) { content() }

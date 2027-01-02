@@ -9,6 +9,7 @@
     <string name="appSettings__whoSeesProfile">Who can see it</string>
     <string name="appSettings__peopleWithAccount">People with an account</string>
     <string name="appSettings__showOnline">Show when online</string>
+    <string name="appSettings__showOnlineHint">Only people you follow can see it.</string>
     <string name="appSettings__suggestToOthers">Suggest to other readers</string>
     <string name="appSettings__onProfile">On the profile</string>
     <string name="appSettings__reading">Reading</string>
@@ -42,4 +43,14 @@
     <string name="appSettings__answersCome">Answers come to %1$s and email.</string>
     <string name="appSettings__neverShown">Age and email are never shown.</string>
     <string name="appSettings__anotherAddress">Use another address</string>
+    <string name="appSettings__phoneNotifications__ask">Want to hear about new chapters?</string>
+    <string name="appSettings__phoneNotifications__askLine">A notification comes when there’s a new chapter, or when a story ends. Nothing else is sent. Settings can turn it on or off later.</string>
+    <string name="appSettings__phoneNotifications__turnOn">Turn on</string>
+    <string name="appSettings__phoneNotifications__noThanks">No thanks</string>
+    <string name="appSettings__phoneNotifications__group">On this device</string>
+    <string name="appSettings__phoneNotifications__row">New and last chapters</string>
+    <!-- %1 = productName -->
+    <string name="appSettings__phoneNotifications__blocked">Notifications from %1$s are off in the device settings.</string>
+    <string name="appSettings__phoneNotifications__openSettings">Open device settings</string>
+    <string name="appSettings__phoneNotifications__failed">Couldn’t turn on notifications. Try again later.</string>
 </resources>
