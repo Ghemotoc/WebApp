@@ -5,7 +5,8 @@
  * them and nothing is stored about the person (CLAUDE.md rule 12). Storage can be missing or full
  * (a private window, blocked site data): every read and write is wrapped, and the page then simply
  * shows no recent searches.
- * Who uses it: SearchForm (adds a term on Search) and RecentSearches (lists, removes, clears).
+ * Who uses it: SearchForm (adds a term on Search) and RecentSearches (lists, removes, clears);
+ * useForgetLastPerson empties it after a log-out.
  */
 
 /** The localStorage key. */

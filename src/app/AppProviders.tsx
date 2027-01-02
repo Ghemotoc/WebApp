@@ -16,6 +16,7 @@ import { I18nextProvider } from 'react-i18next';
 import { pauseBeforeRetry, shouldRetryQuery } from '@/lib/query-retry';
 import { UndoProvider } from '@/lib/undo/UndoProvider';
 
+import { useForgetLastPerson } from './useForgetLastPerson';
 import { useNamesInNewLanguage } from './useNamesInNewLanguage';
 
 /** What AppProviders needs: the page to wrap and the translation instance to use. */
@@ -44,6 +45,8 @@ export function AppProviders({ children, i18n }: AppProvidersProps) {
   );
   // S1-E18-29: classics' descriptions ("Hindu scripture") follow the reader's language.
   useNamesInNewLanguage(queryClient, i18n);
+  // Each person who logs in starts with an empty page memory.
+  useForgetLastPerson(queryClient);
 
   return (
     <QueryClientProvider client={queryClient}>
