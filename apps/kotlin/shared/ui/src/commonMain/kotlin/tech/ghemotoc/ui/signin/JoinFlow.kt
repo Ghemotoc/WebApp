@@ -26,6 +26,7 @@ import tech.ghemotoc.core.rules.CalendarDay
 import tech.ghemotoc.core.rules.ageOnDay
 import tech.ghemotoc.core.rules.ageRuleOutcome
 import tech.ghemotoc.core.rules.birthDateOutcome
+import tech.ghemotoc.core.rules.isTooShortForUsername
 import tech.ghemotoc.core.rules.joiningAge
 import tech.ghemotoc.core.rules.romanianDay
 import tech.ghemotoc.data.DataResult
@@ -187,7 +188,7 @@ class JoinFlow(
         // Step 1: say everything that is missing or wrong at once.
         val form = current.value.form
         val problems = problemsIn(form, today(), isFinishing)
-        if (isTooShortForUsername(form.username)) {
+        if (isTooShortForUsername(form.username.trim())) {
             usernameJob?.cancel()
             current.update { it.copy(username = UsernameCheck.Answered(UsernameAnswer.TooShort)) }
         }
@@ -248,7 +249,7 @@ class JoinFlow(
     /** Asks about a username once typing rests; a newer one replaces the question. */
     private fun checkUsernameSoon(username: String) {
         usernameJob?.cancel()
-        if (isTooShortForUsername(username)) {
+        if (isTooShortForUsername(username.trim())) {
             // Two letters into typing isn't a mistake yet, so nothing is said until Join free.
             current.update { it.copy(username = UsernameCheck.NotAsked) }
             return

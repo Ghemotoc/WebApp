@@ -1,0 +1,18 @@
+{
+  "$comment": "Shared cases for src/lib/shortestHandle.ts and its Kotlin port (S1-E18-48): the fewest characters a username may have.",
+  "shortest": [
+    { "name": "作者", "expected": 2 },
+    { "name": "さき", "expected": 2 },
+    { "name": "ミー", "expected": 2 },
+    { "name": "민준", "expected": 2 },
+    { "name": "𠮷田", "expected": 2 },
+    { "name": "王", "expected": 2 },
+    { "name": "a王", "expected": 3 },
+    { "name": "王1", "expected": 3 },
+    { "name": "Ян", "expected": 3 },
+    { "name": "नव", "expected": 3 },
+    { "name": "ㄱㄴ", "expected": 3 },
+    { "name": "lia", "expected": 3 },
+    { "name": "", "expected": 3 }
+  ]
+}

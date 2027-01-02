@@ -3,7 +3,7 @@
  * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
  * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
  * chapter blocks, chapter pictures, cover titles, contact details in a text, which way a
- * language runs and the paragraphs of a translation. A downloaded classic is checked in
+ * language runs, the paragraphs of a translation and how short a username can be. A downloaded classic is checked in
  * src/features/classic-download/lib/bookFileCases.test.ts. How a chapter's
  * text looks is checked in src/features/reading/lib/readingLookCases.test.ts: that rule reads
  * files through "@/", which the scripts can't. A case that fails here means the website's rule changed:
@@ -35,6 +35,7 @@ import {
   type CoverTitleLook,
 } from '../../src/lib/cover-title';
 import { firstLetterOf } from '../../src/lib/first-letter';
+import { shortestHandle } from '../../src/lib/shortestHandle';
 import { keptApart, textDirectionFromLetters, textDirectionOf } from '../../src/lib/text-direction';
 
 /** Reads one case file. */
@@ -257,5 +258,15 @@ describe('the shared cases of a translation beside its original', () => {
 
   it.each(file.count)('counts $expected in $fields', ({ fields, expected }) => {
     expect(translatedCount(fields)).toBe(expected);
+  });
+});
+
+type UsernameCases = { shortest: { name: string; expected: number }[] };
+
+describe('the shared username length cases', () => {
+  const file = cases<UsernameCases>('username-length');
+
+  it.each(file.shortest)('asks at least $expected characters of "$name"', (testCase) => {
+    expect(shortestHandle(testCase.name)).toBe(testCase.expected);
   });
 });
