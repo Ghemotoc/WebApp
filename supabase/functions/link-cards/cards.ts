@@ -60,8 +60,6 @@ export interface StoryCardDetails {
   completion: 'ongoing' | 'completed';
   chapter_count: number;
   year: number | null;
-  /** The start of a classic's first chapter, for its quote (canvas Version 49); null for a story. */
-  opening?: string | null;
   /**
    * A classic published as a historical document (HISTDOC-1, board B25): its card says
    * "Historical document · Adult", quotes nothing and draws the plain cover. Older details leave it out.
@@ -306,7 +304,6 @@ export interface CardWords {
     story: string;
     matureStory: string;
     classic: string;
-    classicQuote: string;
     writer: string;
     chapter: string;
     untitledChapter: string;

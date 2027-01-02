@@ -5,7 +5,7 @@
  * Books bring signs that the fonts in fonts/ don't hold: an invisible joiner before a dash, a hyphen
  * that doesn't break, a double dash. The drawing library draws an empty box for each of them.
  *
- * Who calls it: worker.ts (drawableSigns) before a card is drawn; cards.ts and opening-line.ts
+ * Who calls it: worker.ts (drawableSigns) before a card is drawn; cards.ts
  * (fontsHold). What it calls: the letter tables in font-widths.ts.
  * The database finds the cards that were drawn before this rule with the same signs:
  * link_card_has_rare_signs().

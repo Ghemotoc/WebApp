@@ -20237,6 +20237,25 @@ COMMENT ON FUNCTION "public"."archived_story_document"("archived_story_id" "uuid
 
 
 
+CREATE OR REPLACE FUNCTION "public"."ask_for_link_picture"("story_slug" "text") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- An empty version makes the worker draw the picture, also when its words are the same.
+  update public.link_cards set stale = true, drawn_version = null
+  from public.stories
+  where stories.slug = story_slug and link_cards.subject_kind = 'story' and link_cards.subject_id = stories.id
+    and not link_cards.stale and public.link_card_lacks_book(link_cards);
+$$;
+
+
+ALTER FUNCTION "public"."ask_for_link_picture"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."ask_for_link_picture"("story_slug" "text") IS 'Everybody: has a classic''s older link picture drawn again when its link is opened. Changes something once for each classic and returns nothing (S1-E18-67).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."atlas_book_for"("in_story_slug" "text", "home_story_id" "uuid") RETURNS "uuid"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50230,13 +50249,15 @@ CREATE OR REPLACE FUNCTION "public"."link_card_fingerprint"("details" "jsonb") R
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select md5(public.link_card_drawing_version()
-    || case when public.link_card_quotes_verse(details) then ':verse' else '' end
-    || ':' || details::text);
+  select md5(public.link_card_drawing_version() || ':' || details::text);
 $$;
 
 
 ALTER FUNCTION "public"."link_card_fingerprint"("details" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_fingerprint"("details" "jsonb") IS 'Internal: a text that changes when a link picture would look different, so that the worker knows which to draw again.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_fixed_details"("kind" "text", "subject" "uuid") RETURNS "jsonb"
@@ -50375,6 +50396,28 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_home_words"("card_language" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_lacks_book"("card" "public"."link_cards") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select card.subject_kind = 'story' and card.file_path is not null
+    and exists (select 1 from public.settings
+                where settings.key = 'classic_link_pictures_start'
+                  and now() >= (settings.value ->> 'starts_at')::timestamptz
+                  and (card.drawn_at is null or card.drawn_at < (settings.value ->> 'starts_at')::timestamptz))
+    and exists (select 1 from public.stories
+                where stories.id = card.subject_id and stories.classic_author_id is not null
+                  and stories.context_note is null);
+$$;
+
+
+ALTER FUNCTION "public"."link_card_lacks_book"("card" "public"."link_cards") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_lacks_book"("card" "public"."link_cards") IS 'Internal: true when a classic''s link picture was drawn before it showed the book (S1-E18-67).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_landing_block"("block" "jsonb", "card_language" "text") RETURNS "jsonb"
@@ -50849,6 +50892,7 @@ CREATE OR REPLACE FUNCTION "public"."link_card_of"("kind" "text", "subject" "uui
     SET "search_path" TO ''
     AS $$
   select jsonb_build_object('path', link_cards.file_path, 'alt', link_cards.alt_text)
+    || case when public.link_card_lacks_book(link_cards) then '{"is_outdated": true}'::jsonb else '{}'::jsonb end
   from public.link_cards
   where link_cards.subject_kind = kind and link_cards.subject_id = subject
     and link_cards.file_path is not null;
@@ -50856,6 +50900,10 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_of"("kind" "text", "subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_of"("kind" "text", "subject" "uuid") IS 'Internal: a subject''s drawn link picture as { path, alt }, with is_outdated when it should be asked for again (S1-E18-67).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") RETURNS "jsonb"
@@ -50932,21 +50980,6 @@ COMMENT ON FUNCTION "public"."link_card_queue_deletion"("names" "text"[]) IS 'In
 
 
 
-CREATE OR REPLACE FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") RETURNS boolean
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $$
-  select coalesce(details ->> 'opening', '') ~ '( {2,}|\\)\n';
-$$;
-
-
-ALTER FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") IS 'Internal: true when a link card quotes a poem or a play in verse (S1-E5-21).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."link_card_site_covers"("card_language" "text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -51015,15 +51048,13 @@ begin
   card_language := public.link_card_language(story.language_code);
   -- Step 2: the details. Every story's cover is drawn in its colour, except an Adult story with
   -- sexual content or nudity, or an Erotica (18+) genre: that one gets the plain cover ('plain';
-  -- Robert, 11 Dec 2026, replacing P07's plain cover for every Young Adult and Adult story). An
-  -- automatic or uploaded cover sends the automatic design's colour, the one the site draws for
-  -- it (automatic_cover_background()).
+  -- Robert, 11 Dec 2026). An automatic or uploaded cover sends the automatic design's colour, the
+  -- one the site draws for it (automatic_cover_background()).
   return jsonb_build_object(
     'kind', case when story.classic_author_id is null then 'story' else 'classic' end,
     'language', card_language,
     'title', story.title,
-    -- LINKCARDS-FIT (canvas Version 94): a classic names its author; anyone else is named by
-    -- pen name, else "@username", as every card writes a member's name.
+    -- A classic names its author; anyone else is named by pen name, else "@username".
     'writer', (select coalesce(
                  (select classic_authors.name from public.classic_authors
                   where classic_authors.id = story.classic_author_id),
@@ -51040,29 +51071,12 @@ begin
     'year', case when story.classic_author_id is not null then story.first_published_year end,
     -- HISTDOC-1 (board B25): the card says "Historical text" and "Adult", never its genre.
     'historical_document', story.context_note is not null,
-    -- Canvas Version 49 (Robert, 11 Dec 2026): a classic's card quotes its opening line, so the
-    -- start of its first published chapter goes along; the drawing finds the first sentence.
-    -- HISTDOC-1 (board B25): a historical document's card quotes nothing; nor does an Adult classic's,
-    -- nor one whose first chapter is 18+ by itself (ADULT-18b).
-    -- S1-E5-55: nor a book that isn't open in every country. A picture is the same file for
-    -- everybody, so it shows only what the book's page shows everywhere (as get_shared_passage()).
-    'opening', case when story.classic_author_id is not null and story.context_note is null
-                         and story.rating <> '18_plus'
-                         and cardinality(story.hidden_in_countries) = 0 then
-      (select case when public.chapter_rating_shown(story, chapters) <> '18_plus'
-                   then left(chapters.published_body, 1200) end
-       from public.chapters
-       where chapters.story_id = story.id and chapters.status = 'published' and chapters.deleted_at is null
-         and not public.is_moderated_away('chapter', chapters.id)
-       order by chapters.position limit 1) end,
     'cover', jsonb_build_object(
       'kind', story.cover_kind,
       'background', case when story.cover_kind = 'drawn' then story.cover_background
                          else public.automatic_cover_background(story.id) end,
       'style', story.cover_style,
-      -- ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC, board P02 follows the cover): an official
-      -- national anthem's card draws its cover in the flag's colour, as the site does; the card's
-      -- details change, so its stored picture is redrawn on its own.
+      -- ANTHEM-FLAGS-1: an official national anthem's cover has the flag's colour, as on the site.
       'anthem_flag', (select works.flag_country from public.classic_works as works
                       where works.story_id = story.id and works.anthem_kind = 'national_official'),
       -- HISTDOC-1 (board B25): a historical document always draws the plain cover.
@@ -51076,7 +51090,7 @@ $$;
 ALTER FUNCTION "public"."link_card_story_details"("story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."link_card_story_details"("story_id" "uuid") IS 'Internal: what a story''s link picture may show; a classic''s opening only when the book is open in every country (S1-E5-55).';
+COMMENT ON FUNCTION "public"."link_card_story_details"("story_id" "uuid") IS 'Internal: what a story''s or a classic''s link picture may show: public details and the cover, never a line of its text (S1-E18-67).';
 
 
 
@@ -51154,7 +51168,9 @@ begin
     select * from public.link_cards
     where link_cards.stale
       and (link_cards.claimed_at is null or link_cards.claimed_at < now() - interval '5 minutes')
-    order by (link_cards.subject_kind in ('site', 'join', 'invite')) desc, link_cards.updated_at
+    -- S1-E18-67: a picture that only gets its new look waits behind every new story and every change.
+    order by (link_cards.subject_kind in ('site', 'join', 'invite')) desc,
+      (link_cards.drawn_version is null and link_cards.file_path is not null), link_cards.updated_at
     -- S1-E18-36: look at up to 200, because most cards the hourly job makes due have not changed.
     -- Only a changed card counts towards the batch; a batch of four unchanged ones used to end the call.
     limit 200
@@ -51178,7 +51194,8 @@ begin
     -- it, and give up on this card for now after three in a row.
     if card.claimed_at is not null then
       if card.draw_failures + 1 >= 3 then
-        update public.link_cards set stale = false, claimed_at = null, draw_failures = 0
+        -- S1-E18-67: the time of the last try, so that a visitor can't ask for the same failure again.
+        update public.link_cards set stale = false, claimed_at = null, draw_failures = 0, drawn_at = now()
         where link_cards.id = card.id;
         raise warning 'link card % (%) stopped drawing three times in a row; due again on its next change',
           card.id, card.subject_kind;
@@ -51211,7 +51228,7 @@ $$;
 ALTER FUNCTION "public"."link_card_worker_claim"("batch_size" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) IS 'The link cards due for drawing with what each may show (the site, join and invitation cards first), and the files of withdrawn cards; service role only (NEWLOOK-13b, LINKCARDS-V88).';
+COMMENT ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) IS 'The link cards due for drawing with what each may show (the site, join and invitation cards first, pictures that only get a new look last), and the files of withdrawn cards; service role only (NEWLOOK-13b, LINKCARDS-V88, S1-E18-67).';
 
 
 
@@ -51252,7 +51269,9 @@ begin
     update public.link_cards set claimed_at = null where link_cards.id = card.id;
   elsif card.draw_failures + 1 >= 3 then
     update public.link_cards
-    set claimed_at = null, draw_failures = 0, stale = public.link_card_cover_is_outdated(card)
+    set claimed_at = null, draw_failures = 0, stale = public.link_card_cover_is_outdated(card),
+        -- S1-E18-67: the time of the last try, so that a visitor can't ask for the same failure again.
+        drawn_at = now()
     where link_cards.id = card.id;
     raise warning 'link card % (%) failed to draw three times in a row; due again on its next change',
       card.id, card.subject_kind;
@@ -51265,6 +51284,10 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_worker_release"("target_card_id" "uuid", "is_failure" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_worker_release"("target_card_id" "uuid", "is_failure" boolean) IS 'Service role: lets go of a card that was claimed and not drawn; after three failures in a row it waits for its next change (LINKCARDS-V88, S1-E18-67).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_worker_save"("items" "jsonb") RETURNS "jsonb"
@@ -52828,62 +52851,6 @@ ALTER FUNCTION "public"."mark_order_item_disabled"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."mark_order_item_disabled"() IS 'Trigger: an authority order''s item that comes down gets its time and six months'' preservation (S1-E10-09).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."mark_poem_link_cards"("group_size" integer DEFAULT 100) RETURNS integer
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  walk jsonb := public.setting_value('poem_link_cards_walk');
-  looked integer;
-  marked integer;
-  last_card uuid;
-begin
-  -- Step 1: wait while other cards are due, or while books are being loaded.
-  if exists (select 1 from public.link_cards where link_cards.stale)
-     or exists (select 1 from public.classic_works where classic_works.created_at > now() - interval '30 minutes') then
-    return 0;
-  end if;
-  -- Step 2: the next cards of classic works, in the order of their IDs.
-  with next_cards as (
-    select link_cards.id, link_cards.subject_id
-    from public.link_cards
-    join public.stories on stories.id = link_cards.subject_id and stories.classic_author_id is not null
-    where link_cards.subject_kind = 'story'
-      and (walk ->> 'after' is null or link_cards.id > (walk ->> 'after')::uuid)
-    order by link_cards.id
-    limit greatest(group_size, 1)
-  ), marked_cards as (
-    -- Step 3: only a card whose fingerprint would change, so one drawn since then is left alone.
-    update public.link_cards set stale = true
-    from next_cards
-    cross join lateral public.link_card_story_details(next_cards.subject_id) as details
-    where link_cards.id = next_cards.id and public.link_card_quotes_verse(details)
-      and link_cards.drawn_version is distinct from public.link_card_fingerprint(details)
-    returning link_cards.id
-  )
-  select (select count(*) from next_cards), (select count(*) from marked_cards),
-    (select next_cards.id from next_cards order by next_cards.id desc limit 1)
-  into looked, marked, last_card;
-  -- Step 4: remember the place; nothing left to look at ends the job.
-  update public.settings set value = jsonb_build_object('after', coalesce(last_card::text, walk ->> 'after'),
-    'looked', (walk ->> 'looked')::integer + looked, 'marked', (walk ->> 'marked')::integer + marked,
-    'is_done', looked = 0)
-  where settings.key = 'poem_link_cards_walk';
-  if looked = 0 then
-    perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'mark-poem-link-cards';
-  end if;
-  return marked;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."mark_poem_link_cards"("group_size" integer) OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."mark_poem_link_cards"("group_size" integer) IS 'Internal: marks the link cards of classic poems due in small groups, then removes its own job (S1-E5-21); pg_cron every 5 minutes.';
 
 
 
@@ -111554,6 +111521,12 @@ REVOKE ALL ON FUNCTION "public"."archived_story_document"("archived_story_id" "u
 
 
 
+REVOKE ALL ON FUNCTION "public"."ask_for_link_picture"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."ask_for_link_picture"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."ask_for_link_picture"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."atlas_book_for"("in_story_slug" "text", "home_story_id" "uuid") FROM PUBLIC;
 
 
@@ -115796,6 +115769,10 @@ REVOKE ALL ON FUNCTION "public"."link_card_home_words"("card_language" "text") F
 
 
 
+REVOKE ALL ON FUNCTION "public"."link_card_lacks_book"("card" "public"."link_cards") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_landing_block"("block" "jsonb", "card_language" "text") FROM PUBLIC;
 
 
@@ -115885,10 +115862,6 @@ REVOKE ALL ON FUNCTION "public"."link_card_own_cover"("story" "public"."stories"
 
 
 REVOKE ALL ON FUNCTION "public"."link_card_queue_deletion"("names" "text"[]) FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") FROM PUBLIC;
 
 
 
@@ -116106,10 +116079,6 @@ GRANT ALL ON FUNCTION "public"."mark_notifications_read"("notification_ids" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."mark_order_item_disabled"() FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."mark_poem_link_cards"("group_size" integer) FROM PUBLIC;
 
 
 

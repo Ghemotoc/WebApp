@@ -524,32 +524,6 @@ function isTitle(part: CardNode): boolean {
 }
 
 /**
- * The quotation mark of a quote card, large and faint behind the words, so the words sit higher
- * (board .lp-bq, canvas Version 96, Robert, 12 Dec 2026, P02 comment): 720 px Literata, 36 px in
- * from the left and 150 px above the top, in the words' color at 10 %. The frame cuts what runs
- * past its edge; satori paints in order, so it goes before the words.
- *
- * @param colour - the mark's color
- * @returns the mark, placed by the frame
- */
-export function backgroundQuoteMark(colour: string): CardNode {
-  return words(
-    {
-      position: 'absolute',
-      left: 36,
-      top: -150,
-      fontFamily: READING_FONT,
-      fontWeight: 600,
-      fontSize: 720,
-      lineHeight: 1,
-      color: colour,
-      opacity: 0.1,
-    },
-    '\u201C',
-  );
-}
-
-/**
  * A title without the full stop or ellipsis it ends with, so the alt text's own ending follows it
  * cleanly ("A home for writing." → "A home for writing on Example.", not "writing. on Example.").
  *

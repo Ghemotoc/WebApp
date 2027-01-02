@@ -1,9 +1,8 @@
 -- Database tests for the link picture of a book that isn't open in every country (S1-E5-55).
 -- What it proves:
--- - a classic that is open everywhere quotes its opening line on its picture, as before;
--- - one that is closed in a country quotes nothing, and keeps its title, author and year;
--- - closing a book makes its picture due again with other details, and opening it brings the line back;
--- - a member's story never quotes its text, open or closed;
+-- - no picture quotes the book's text, whether the book is open everywhere or closed in a country (S1-E18-67);
+-- - a classic that is closed in a country keeps its title, author and year;
+-- - closing or opening a book changes nothing on its picture, so nothing is drawn;
 -- - members and visitors can't call the function.
 -- No table or policy is added, so there is no new allowed and denied pair (CLAUDE.md rule 1).
 -- Test data: one classic author with two books and one member's story, inserted directly; rolled back.
@@ -39,12 +38,12 @@ $$;
 
 /* ---------- 2. What each picture shows ---------- */
 
-select is(pg_temp.card('t740-open') ->> 'opening', 'It was cold.', 'a classic open in every country quotes its opening');
-select is(pg_temp.card('t740-closed') ->> 'opening', null, 'one that is closed in a country quotes nothing');
+select ok(pg_temp.card('t740-open')::text not like '%It was cold%', 'a classic open in every country quotes nothing');
+select ok(pg_temp.card('t740-closed')::text not like '%It was cold%', 'nor does one that is closed in a country');
 select is(pg_temp.card('t740-closed') ->> 'title', 't740-closed', 'it still shows its title');
 select is(pg_temp.card('t740-closed') ->> 'writer', 'Test Author', 'its author');
 select is(pg_temp.card('t740-closed') ->> 'year', '1880', 'and its year');
-select is(pg_temp.card('t740-member') ->> 'opening', null, 'a member''s story quotes nothing, as before');
+select ok(pg_temp.card('t740-member')::text not like '%It was cold%', 'nor does a member''s story');
 
 /* ---------- 3. A book that closes or opens later ---------- */
 
@@ -53,18 +52,18 @@ create function pg_temp.draw_cards() returns void language sql as $$
   update public.link_cards set stale = false, claimed_at = null, file_path = gen_random_uuid() || '.png',
     alt_text = 'A card', drawn_version = public.link_card_fingerprint(public.link_card_details(subject_kind, subject_id));
 $$;
-/** The opening in the details the worker is given for the one book that is due, or why there is none. */
+/** The title the worker is given when a book is drawn again; nothing when it isn't. */
 create function pg_temp.drawn_again(book text) returns text language sql as $$
-  select coalesce(card -> 'details' ->> 'opening', 'no opening')
+  select card -> 'details' ->> 'title'
   from jsonb_array_elements(public.link_card_worker_claim(50) -> 'due') as card
   where card -> 'details' ->> 'title' = book;
 $$;
 select pg_temp.draw_cards();
 update public.stories set hidden_in_countries = '{US}' where slug = 't740-open';
-select is(pg_temp.drawn_again('t740-open'), 'no opening', 'closing a book draws its picture again, without the line');
+select is(pg_temp.drawn_again('t740-open'), null, 'closing a book changes nothing on its picture');
 select pg_temp.draw_cards();
 update public.stories set hidden_in_countries = '{}' where slug = 't740-open';
-select is(pg_temp.drawn_again('t740-open'), 'It was cold.', 'opening it everywhere brings the line back');
+select is(pg_temp.drawn_again('t740-open'), null, 'nor does opening it everywhere');
 select pg_temp.draw_cards();
 update public.stories set hidden_in_countries = '{US,MX}' where slug = 't740-closed';
 select is(pg_temp.drawn_again('t740-closed'), null, 'one more country changes nothing, so nothing is drawn');

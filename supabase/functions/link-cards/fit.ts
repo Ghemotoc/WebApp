@@ -13,8 +13,6 @@
  *   a word with "…". A title with no spaces stays on one line down to 56 px, then is cut.
  * - The home page's headline takes one sentence a line ("Read more." / "Write more." / "Talk about
  *   it.", Robert, 12 Dec 2026).
- * - A quote keeps at most 40 letters (cut at a sentence end, else a word with "…"), at 108, 96, 84
- *   or 76 px in at most three lines, broken at the mark nearest its middle.
  * - The writer line ("by @username") is 42, 36 or 30 px on its own line; a pen name then wraps to
  *   two lines, a username is cut with "…". It never drops.
  * - Other lines are 42 or 36 px on one line, then two lines at 36, cut with "…".
@@ -211,7 +209,7 @@ export function balancedTwoLines(text: string, style: TextStyle, width: number):
   return best;
 }
 
-/** Lines of words in one size: what a fitted title, quote or line is drawn as. */
+/** Lines of words in one size: what a fitted title or line is drawn as. */
 export interface FittedLines {
   lines: string[];
   fontSize: number;
@@ -399,92 +397,6 @@ export function fitTitleInLines(pageLines: string[], width: number, start: Title
   return fitTitle(whole, width, start);
 }
 
-/** The quote sizes (Version 96, rule 6): 108, 96, 84 or 76 px, 1.1 line height, at most three lines. */
-const QUOTE_SIZES = [108, 96, 84, 76];
-const QUOTE_LEADING = 1.1;
-/** A quote keeps at most 40 characters (Version 96, Robert, 12 Dec 2026). */
-export const QUOTE_MOST_LETTERS = 40;
-/** A sentence end counts as a cut only in the quote's second half (from the 20th letter). */
-const QUOTE_SENTENCE_FROM = 20;
-
-/**
- * A quote broken at the comma, colon or semicolon nearest its middle, when both halves fit
- * ("Marley was dead: / to begin with.").
- *
- * @param quote - the words
- * @param style - the font and size
- * @param width - the room in pixels
- * @returns the two lines, or null when no such mark gives two lines that fit
- */
-function breakAtMark(quote: string, style: TextStyle, width: number): [string, string] | null {
-  const middle = quote.length / 2;
-  const marks = [...quote.matchAll(/[,:;](?=\s)/gu)].map((match) => (match.index ?? 0) + 1);
-  marks.sort((left, right) => Math.abs(left - middle) - Math.abs(right - middle));
-  for (const position of marks) {
-    const first = quote.slice(0, position).trim();
-    const second = quote.slice(position).trim();
-    if (first !== '' && second !== '' && fitsOneLine(first, style, width) && fitsOneLine(second, style, width)) {
-      return [first, second];
-    }
-  }
-  return null;
-}
-
-/**
- * A quote's lines at one size: one line, else two at a mark, else two balanced, else wrapped.
- *
- * @param quote - the words
- * @param style - the font and size
- * @param width - the room in pixels
- * @returns the lines (perhaps more than three)
- */
-function quoteLinesAt(quote: string, style: TextStyle, width: number): string[] {
-  if (fitsOneLine(quote, style, width)) return [quote];
-  return breakAtMark(quote, style, width) ?? balancedTwoLines(quote, style, width) ?? wrapWords(quote, style, width);
-}
-
-/**
- * A quote cut to 40 letters at most (Version 96, rule 6): at the last sentence end within them
- * when one falls in their second half, else at the last whole word, with "…".
- *
- * @param quote - the words
- * @returns the words to draw
- */
-export function cutQuote(quote: string): string {
-  const text = quote.trim().replace(/\s+/gu, ' ');
-  const letters = [...text];
-  if (letters.length <= QUOTE_MOST_LETTERS) return text;
-  const head = letters.slice(0, QUOTE_MOST_LETTERS + 1).join('');
-  // Step 1: the last sentence end inside the first 41 letters, if it is past the 20th.
-  const sentenceEnds = [...head.matchAll(/[.!?…](?=\s|$)/gu)].map((match) => match.index ?? 0);
-  const lastEnd = sentenceEnds[sentenceEnds.length - 1];
-  if (lastEnd !== undefined && lastEnd >= QUOTE_SENTENCE_FROM) return head.slice(0, lastEnd + 1);
-  // Step 2: the last whole word that leaves room for "…".
-  const room = letters.slice(0, QUOTE_MOST_LETTERS - 1).join('');
-  const lastSpace = room.lastIndexOf(' ');
-  const cut = lastSpace > QUOTE_MOST_LETTERS / 2 ? room.slice(0, lastSpace) : room;
-  return `${cut.replace(/[\s,;:·–—-]+$/u, '')}…`;
-}
-
-/**
- * A quote's size and lines: cut to 40 letters, then the biggest of 108, 96, 84 and 76 px at
- * which it takes no more lines than the card's height leaves it; past that, 76 px cut with "…".
- *
- * @param quote - the quote, without quotation marks
- * @param width - the room in pixels
- * @param maxLines - the most lines: 3 (the default) or 2
- * @returns the size and lines
- */
-export function fitQuote(quote: string, width: number, maxLines = 3): FittedLines {
-  const text = cutQuote(quote);
-  for (const fontSize of QUOTE_SIZES) {
-    const lines = quoteLinesAt(text, titleStyle(fontSize), width);
-    if (lines.length <= maxLines) return { lines, fontSize, lineHeight: Math.round(fontSize * QUOTE_LEADING) };
-  }
-  const fontSize = QUOTE_SIZES[QUOTE_SIZES.length - 1] ?? 76;
-  return { lines: clampLines(text, titleStyle(fontSize), width, maxLines), fontSize, lineHeight: Math.round(fontSize * QUOTE_LEADING) };
-}
-
 /** The writer line's sizes (Version 96, rule 4): 42, 36 or 30 px on one line, 1.24 line height. */
 const WRITER_SIZES = [42, 36, 30];
 const WRITER_LEADING = 1.24;
@@ -513,17 +425,6 @@ export function fitWriter(text: string, name: string, width: number): FittedLine
   // A username is one word: cut it by letters, so "by @averylongusern…" keeps most of the name.
   const lines = name.trim().includes(' ') ? clampLines(line, style, width, 2) : [cutLettersWithEllipsis(line, style, width)];
   return { lines, fontSize: WRITER_SMALLEST, lineHeight: WRITER_WRAP_HEIGHT };
-}
-
-/**
- * Whether a writer line fits on one line at a size the writer line takes.
- *
- * @param text - the whole line
- * @param width - the room in pixels
- * @returns true when it needs no second line
- */
-export function writerFitsOneLine(text: string, width: number): boolean {
-  return WRITER_SIZES.some((fontSize) => fitsOneLine(text.trim(), { font: 'inter-600', fontSize }, width));
 }
 
 /** The other lines' sizes (Version 96, rule 5): 42 or 36 px on one line (1.3), then two lines at 36/46. */

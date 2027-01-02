@@ -9,7 +9,7 @@
 --   that holds the earlier visibility; running it again changes nothing;
 -- - a date of birth given or corrected later, or an age check, does the same; coming of age lets
 --   the writer open the story again;
--- - a classic whose first chapter is 18+ by itself quotes no opening line on its card;
+-- - no line of a classic goes on its card, whether its first chapter is 18+ or not (S1-E18-67);
 -- - visitors and members can't call the internal functions.
 begin;
 
@@ -199,10 +199,10 @@ insert into public.chapters (story_id, user_id, code, position, draft_title, dra
 select stories.id, stories.user_id, 'c5920041', 1, 'One', 'Once upon a time.', 4, 'published', 'One',
   'Once upon a time.', 4, now()
 from public.stories where slug = 'classic-592';
-select is(public.link_card_story_details('00000000-0000-4000-9592-000000000041') ->> 'opening',
-  'Once upon a time.', 'a classic''s card quotes its opening line');
+select ok(public.link_card_story_details('00000000-0000-4000-9592-000000000041')::text not like '%Once upon a time%',
+  'a classic''s card quotes no line of the book');
 update public.chapters set own_rating = '18_plus' where code = 'c5920041';
-select is(public.link_card_story_details('00000000-0000-4000-9592-000000000041') ->> 'opening', null,
+select ok(public.link_card_story_details('00000000-0000-4000-9592-000000000041')::text not like '%Once upon a time%',
   'not when its first chapter is 18+ by itself');
 select ok(pg_temp.opens('c5920041') is not null, 'the classic''s chapter still follows the reader''s age, not a writer''s');
 select ok(not public.writer_is_known_under_18(user_id), 'the classics account isn''t under 18')

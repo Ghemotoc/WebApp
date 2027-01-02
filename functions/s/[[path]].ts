@@ -18,6 +18,7 @@
 import { fetchBookContents } from '../../server/book-contents-html';
 import { fetchChapterBody } from '../../server/chapter-text-html';
 import { fetchLinkPreview, handleSharedLink } from '../../server/link-preview';
+import { askForNewPicture } from '../../server/old-link-picture';
 import { openLanguagesOf } from '../../server/open-languages';
 import {
   fetchSampleAtlasHead,
@@ -37,6 +38,8 @@ interface PagesContext {
     VITE_SUPABASE_URL?: string;
     VITE_SUPABASE_ANON_KEY?: string;
   };
+  /** Lets a piece of work finish after the answer went out. */
+  waitUntil: (work: Promise<unknown>) => void;
 }
 
 /**
@@ -61,7 +64,12 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   }
   const answer = handleSharedLink(context.request, {
     fetchIndexHtml,
-    findPreview: (address, chooseLanguage) => fetchLinkPreview(settings, address, chooseLanguage),
+    findPreview: async (address, chooseLanguage) => {
+      const preview = await fetchLinkPreview(settings, address, chooseLanguage);
+      // S1-E18-67: a classic's older picture is drawn again; the page never waits for it.
+      context.waitUntil(askForNewPicture(settings, preview));
+      return preview;
+    },
     // S1-E18-35: the languages a link may ask its preview for.
     findOpenLanguages: () => openLanguagesOf(settings),
     // A classic's chapter text, written into the first HTML (SEO-FIX-2).

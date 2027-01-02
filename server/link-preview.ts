@@ -177,6 +177,8 @@ export interface LinkPreview {
 export interface LinkCard {
   url: string;
   alt: string;
+  /** True when the picture is from before the new look and may be asked for again (S1-E18-67). */
+  isOutdated?: boolean;
 }
 
 /** The size of a drawn link card (supabase/functions/link-cards/cards.ts, board P07). */
@@ -192,12 +194,13 @@ const LINK_CARD_HEIGHT = 630;
  */
 export function linkCardFrom(
   supabaseUrl: string,
-  card: { path: string; alt: string } | null | undefined,
+  card: { path: string; alt: string; is_outdated?: boolean } | null | undefined,
 ): LinkCard | null {
   if (card === null || card === undefined || card.path === '') return null;
   return {
     url: `${supabaseUrl}/storage/v1/object/public/link-cards/${encodeURIComponent(card.path)}`,
     alt: card.alt,
+    ...(card.is_outdated === true ? { isOutdated: true } : {}),
   };
 }
 
@@ -307,7 +310,7 @@ interface PreviewRow {
   updated_at?: string | null;
   editions?: { slug: string; language_code: string }[] | null;
   // NEWLOOK-13b: the drawn link card, null while none is drawn.
-  card?: { path: string; alt: string } | null;
+  card?: { path: string; alt: string; is_outdated?: boolean } | null;
 }
 
 /**

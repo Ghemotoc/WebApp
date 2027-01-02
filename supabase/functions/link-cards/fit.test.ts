@@ -2,24 +2,20 @@
  * Tests for the cards' fit system (fit.ts; P07 "How the words fit" and P08 "The longest words",
  * canvas Version 96, Robert, 12 Dec 2026): widths come from the fonts' own letter widths, a title
  * steps down on one line to 72 px, then takes two balanced lines, then three cut lines; a word with
- * no spaces stays on one line to 56 px; the home headline takes one sentence a line; quotes keep 40
- * letters; the writer line never drops; the quiet line and the facts give way in the board's order.
+ * no spaces stays on one line to 56 px; the home headline takes one sentence a line; the writer line never drops; the quiet line and the facts give way in the board's order.
  */
 import { describe, expect, it } from 'vitest';
 
 import {
   balancedTwoLines,
-  cutQuote,
   fitFacts,
   fitOtherLine,
   fitQuietLine,
-  fitQuote,
   fitPageTitle,
   fitTitle,
   wrapWords,
   fitTitleInLines,
   fitWriter,
-  QUOTE_MOST_LETTERS,
   textWidth,
   titleStyle,
 } from './fit.ts';
@@ -131,27 +127,6 @@ describe('titles the page already breaks (the home headline)', () => {
 
   it('puts a one-sentence title on one line', () => {
     expect(fitTitleInLines(['Read and write'], TITLE_ROOM, 'sentence').lines).toEqual(['Read and write']);
-  });
-});
-
-describe('quotes (Version 96, rule 6)', () => {
-  it('breaks at the colon nearest the middle', () => {
-    const fitted = fitQuote('Marley was dead: to begin with.', 1056 + 170 - 120);
-    expect(fitted.lines).toEqual(['Marley was dead:', 'to begin with.']);
-    expect(fitted.lineHeight).toBe(Math.round(fitted.fontSize * 1.1));
-  });
-
-  it('keeps at most 40 letters, cut at a sentence end past the 20th letter', () => {
-    expect(cutQuote('It is a truth universally acknowledged. That a single man')).toBe('It is a truth universally acknowledged.');
-    // A sentence end before the 20th letter is too early to cut at, so the cut falls at a word.
-    expect(cutQuote('Call me Ishmael. Some years ago, never mind how long')).toBe('Call me Ishmael. Some years ago, never…');
-    const cut = cutQuote('It was the best of times, it was the worst of times, it was the age of wisdom');
-    expect([...cut].length).toBeLessThanOrEqual(QUOTE_MOST_LETTERS);
-    expect(cut).toMatch(/[^,\s]…$/);
-  });
-
-  it('never takes more than three lines', () => {
-    expect(fitQuote('It was the best of times, it was the worst of times.', 600).lines.length).toBeLessThanOrEqual(3);
   });
 });
 
