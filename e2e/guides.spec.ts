@@ -242,14 +242,21 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
       const body = request.postDataJSON() as { wanted_kind?: string; guide_address?: string };
       asked.push([name, body.guide_address ?? body.wanted_kind].filter(Boolean).join(' '));
     });
-    await page.goto(guideAddress);
+    const firstAnswer = await page.goto(guideAddress);
     const nextGuide = page.getByRole('link', { name: 'How to come up with a story idea' });
     await expect(nextGuide).toBeVisible();
-    // Step 2: this guide and the cards, and no list of whole guides.
-    expect(asked).toContain('guide_by_address how-to-start-a-story');
-    expect(asked).toContain('guide_cards');
-    expect(asked).not.toContain('website_content guide');
-    expect(asked.filter((name) => name.startsWith('guide_by_address'))).toHaveLength(1);
+    // Step 2: this guide and the cards came along with the page (S1-E5-46), no other guide and no
+    // list of whole guides did, and the browser asks for none of them again.
+    const html = (await firstAnswer?.text()) ?? '';
+    const [, sentAlong = '{}'] = /id="start-data">(.*?)<\/script>/s.exec(html) ?? [];
+    const answers = JSON.parse(sentAlong) as { everyone?: Record<string, unknown> };
+    const brought = Object.keys(answers.everyone ?? {});
+    const broughtGuides = brought.filter((name) => name.startsWith('rpc/guide_by_address'));
+    expect(broughtGuides).toHaveLength(1);
+    expect(broughtGuides[0]).toContain('"guide_address":"how-to-start-a-story"');
+    expect(brought.some((name) => name.startsWith('rpc/guide_cards'))).toBe(true);
+    expect(brought.some((name) => name.includes('"wanted_kind":"guide"'))).toBe(false);
+    expect(asked.filter((name) => /^guide_|^website_content guide$/.test(name))).toEqual([]);
     // Step 3: the keyboard reaches a card, and its guide is asked for; opening it asks nothing more.
     await nextGuide.focus();
     const early = 'guide_by_address finding-a-story-idea';

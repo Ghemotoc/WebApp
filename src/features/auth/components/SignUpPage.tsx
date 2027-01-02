@@ -35,6 +35,7 @@ import { chooseLegalVersion } from '@/features/legal/lib/chooseLegalVersion';
 import { useAgeCheckCountries } from '../hooks/useAgeCheckCountries';
 import { useAgeRules } from '../hooks/useAgeRules';
 import { useInviteAndMarket } from '../hooks/useInviteAndMarket';
+import { useInviteRule } from '../hooks/useInviteRule';
 import type { useInviteCheck } from '../hooks/useInviteCheck';
 import { useSignUpForm, type LoadedSignUp } from '../hooks/useSignUpForm';
 import { isEarlyMemberOfferOpen } from '../lib/earlyMemberOffer';
@@ -43,6 +44,7 @@ import { rememberPathAfterSignUp } from '../lib/pathAfterSignUp';
 
 import type { InviteGateReason } from './InviteGate';
 import { SignUpCardFlow } from './SignUpCardFlow';
+import { SignUpCardPlaceholder } from './SignUpCardPlaceholder';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
@@ -214,7 +216,8 @@ export function SignUpPage() {
   const { code } = useParams();
   useRememberNextPath();
   const flags = useFeatureFlags();
-  const isInviteOnly = flags.isOn('invite_only', true);
+  // S1-E2-37: until the switches load, grey shapes; never the invitation words by guess.
+  const { isKnown, isInviteOnly } = useInviteRule(flags);
   // The waiting list (WAITLIST-1): while on, a code skips the queue and nobody needs one.
   const isWaitlistOn = flags.isOn('waitlist', false);
   const isAdultsOnly = flags.isOn('adults_only', true);
@@ -229,7 +232,7 @@ export function SignUpPage() {
   const gateReason = inviteGateReason(isInviteOnly && !isWaitlistOn, codeUsed, invite);
 
   const isSent = form.sentTo !== null;
-  const card = (
+  const card = isKnown ? (
     <>
       {isSent ? null : (
         <SignUpHeading
@@ -247,6 +250,8 @@ export function SignUpPage() {
       />
       {isSent ? null : <HaveAccountLine />}
     </>
+  ) : (
+    <SignUpCardPlaceholder />
   );
   return (
     <>

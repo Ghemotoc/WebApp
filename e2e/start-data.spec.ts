@@ -26,6 +26,7 @@ const startPages = [
   '/forums',
   '/prompts/earlier',
   '/help',
+  '/guides/start/beating-writers-block',
 ];
 
 /**
@@ -34,7 +35,15 @@ const startPages = [
  * which never happens on a site with stories. e2e/prompts-page.spec.ts checks the prompts' page
  * with prompts on it, and e2e/prompt-library.spec.ts the library's own first screen.
  */
-const stillPages = startPages.filter((path) => path !== '/discover' && path !== '/prompts/earlier');
+const stillPages = [
+  ...startPages.filter((path) => path !== '/discover' && path !== '/prompts/earlier'),
+  // These ask for their words themselves, and still keep the footer below the first screen
+  // (S1-E5-46).
+  '/guides',
+  '/guides/start',
+  '/guides/authors/robert',
+  '/help/how-to-covers-and-pictures',
+];
 
 /**
  * What Read asks for itself, because it shows below the first screen (S1-E4-14): its lower rows,
@@ -96,7 +105,10 @@ for (const path of startPages) {
     await page.goto(path, { waitUntil: 'networkidle' });
     await expect(page.locator('h1').first()).toBeVisible();
     const firstScreenReads = reads.filter(
-      (read) => path !== '/discover' || !belowTheFirstScreen.test(read),
+      (read) =>
+        (path !== '/discover' || !belowTheFirstScreen.test(read)) &&
+        // The story a guide points to shows further down the page (S1-E5-46).
+        !(path.startsWith('/guides/') && read.startsWith('rpc/get_story_page')),
     );
     expect(firstScreenReads).toEqual([]);
     await context.close();

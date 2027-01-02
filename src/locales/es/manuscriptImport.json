@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Suelta un archivo aquí",
-      "kinds": "Word (.docx), LibreOffice (.odt), texto enriquecido (.rtf), EPUB (.epub), página web (.html), texto sin formato (.txt) o Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), texto enriquecido (.rtf), EPUB (.epub), página web (.html), texto sin formato (.txt) o Markdown (.md)",
       "rights": "Importa solo lo que hayas escrito o tengas derecho a compartir.",
       "kept": "No guardamos el archivo. Los capítulos se guardan como borradores, y otros miembros no pueden verlos hasta que los publiques."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "No podemos leer archivos {{extension}}. Guárdalo como .docx, .txt o .md y elige el archivo nuevo.",
-    "unknown": "No podemos leer este archivo. Elige un archivo .docx, .odt, .rtf, .epub, .html, .txt o .md.",
+    "unknown": "No podemos leer este archivo. Elige un archivo .docx, .pdf, .odt, .rtf, .epub, .html, .txt o .md.",
     "password": "Este archivo tiene contraseña. Guarda una copia sin contraseña y elige la copia.",
     "locked": "Este libro está protegido contra copia, así que no podemos abrirlo. Elige otro archivo.",
     "broken": "No pudimos leer este archivo. Guárdalo de nuevo como .docx y elige el archivo nuevo.",

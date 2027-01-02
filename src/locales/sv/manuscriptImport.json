@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Släpp en fil här",
-      "kinds": "Word (.docx), LibreOffice (.odt), RTF (.rtf), EPUB (.epub), webbsida (.html), vanlig text (.txt) eller Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), RTF (.rtf), EPUB (.epub), webbsida (.html), vanlig text (.txt) eller Markdown (.md)",
       "rights": "Importera bara det du själv har skrivit eller har rätt att dela.",
       "kept": "Vi sparar inte filen. Kapitlen sparas som utkast, och andra medlemmar kan inte se dem förrän du publicerar."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "Vi kan inte läsa {{extension}}-filer. Spara den som .docx, .txt eller .md och välj den nya filen.",
-    "unknown": "Vi kan inte läsa den här filen. Välj en fil som är .docx, .odt, .rtf, .epub, .html, .txt eller .md.",
+    "unknown": "Vi kan inte läsa den här filen. Välj en fil som är .docx, .pdf, .odt, .rtf, .epub, .html, .txt eller .md.",
     "password": "Filen har ett lösenord. Spara en kopia utan lösenord och välj kopian.",
     "locked": "Den här boken är låst mot kopiering, så vi kan inte öppna den. Välj en annan fil.",
     "broken": "Vi kunde inte läsa filen. Spara den som .docx igen och välj den nya filen.",

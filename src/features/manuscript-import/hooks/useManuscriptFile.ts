@@ -10,10 +10,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { fileEnding } from '../lib/fileKind';
+import type { FoundChapter } from '../lib/findChapters';
 import { MAXIMUM_CHAPTERS } from '../lib/importLimits';
 import type { FileProblem, LeftOut } from '../lib/manuscriptFile';
 import { readManuscript } from '../lib/readManuscript';
-import { restingPoints } from '../lib/restingPoints';
+import { restingPoints, type Rest } from '../lib/restingPoints';
 import { makeReviewChapter, type ReviewChapter } from '../lib/reviewChapters';
 
 /** A manuscript that was read. */
@@ -23,16 +24,38 @@ export interface ReadManuscript {
   leftOut: LeftOut;
   /** False when no chapter heading was found, so everything is one chapter. */
   hasHeadings: boolean;
+  /**
+   * Only for a PDF: whether every line is kept, and the chapters the other way, for the switch on
+   * the review page.
+   */
+  pdf?: { keepsLines: boolean; otherChapters: ReviewChapter[] };
+}
+
+/** What the reading needs to know about the story. */
+export interface StoryOfFile {
+  languageCode: string;
+  /** True for a story of poems, which keeps the lines of a PDF. */
+  isPoetry: boolean;
 }
 
 /** Why a file didn't work, with what its message needs. */
 export type ShownProblem =
   { kind: FileProblem; extension: string } | { kind: 'tooMany'; count: number };
 
+/** Writes each found chapter as it will be saved, with a rest between two. */
+async function asReviewChapters(chapters: FoundChapter[], rest: Rest): Promise<ReviewChapter[]> {
+  const reviewChapters: ReviewChapter[] = [];
+  for (const { title, blocks } of chapters) {
+    await rest();
+    reviewChapters.push(makeReviewChapter(title, blocks));
+  }
+  return reviewChapters;
+}
+
 /** Turns a file into chapters, or says what is wrong with it. */
 async function chaptersOfFile(
   file: File,
-  languageCode: string,
+  { languageCode, isPoetry }: StoryOfFile,
   signal: AbortSignal,
 ): Promise<ReadManuscript | ShownProblem> {
   const extension = fileEnding(file.name);
@@ -46,30 +69,36 @@ async function chaptersOfFile(
   ]);
   signal.throwIfAborted();
   const rest = restingPoints(signal);
-  const { sections, leftOut } = await manuscriptSections(answer.manuscript, answer.leftOut, rest);
-  const { chapters, hasHeadings } = findChapters(sections, languageCode);
+  /** The chapters of the file; for a PDF, with lines kept or joined. */
+  const chaptersWith = async (keepsLines: boolean) => {
+    const read = await manuscriptSections(answer.manuscript, answer.leftOut, rest, keepsLines);
+    return { leftOut: read.leftOut, ...findChapters(read.sections, languageCode) };
+  };
+  // A poem keeps its lines unless the writer says otherwise (S1-E3-41).
+  const keepsLines = isPoetry && answer.manuscript.form === 'pdf';
+  const { chapters, hasHeadings, leftOut } = await chaptersWith(keepsLines);
   // Step 3: a file without text, and one with too many chapters, stop here.
   if (chapters.length === 0) return { kind: 'empty', extension };
   if (chapters.length > MAXIMUM_CHAPTERS) return { kind: 'tooMany', count: chapters.length };
   // Step 4: each chapter is written as it will be saved.
-  const reviewChapters: ReviewChapter[] = [];
-  for (const { title, blocks } of chapters) {
-    await rest();
-    reviewChapters.push(makeReviewChapter(title, blocks));
-  }
-  return { fileName: file.name, chapters: reviewChapters, leftOut, hasHeadings };
+  const read = { fileName: file.name, leftOut, hasHeadings };
+  const reviewChapters = await asReviewChapters(chapters, rest);
+  if (answer.manuscript.form !== 'pdf') return { ...read, chapters: reviewChapters };
+  const other = await chaptersWith(!keepsLines);
+  const otherChapters = await asReviewChapters(other.chapters, rest);
+  return { ...read, chapters: reviewChapters, pdf: { keepsLines, otherChapters } };
 }
 
 /**
  * Keeps the reading of one file at a time.
  *
- * @param languageCode - the story's language, for the word for "chapter"
+ * @param story - its language, and whether it is a story of poems
  * @param onRead - called with the chapters once a file was read
  * @returns the name of the file being read (or null), the problem with the last one (or null),
  *   read(file), cancel() and wasCancelled
  */
 export function useManuscriptFile(
-  languageCode: string,
+  story: StoryOfFile,
   onRead: (manuscript: ReadManuscript) => void,
 ) {
   const [readingName, setReadingName] = useState<string | null>(null);
@@ -89,7 +118,7 @@ export function useManuscriptFile(
     setWasCancelled(false);
     setReadingName(file.name);
     try {
-      const result = await chaptersOfFile(file, languageCode, controller.signal);
+      const result = await chaptersOfFile(file, story, controller.signal);
       if (controller.signal.aborted) return;
       setReadingName(null);
       if ('kind' in result) setProblem(result);

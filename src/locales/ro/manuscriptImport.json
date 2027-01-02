@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Trage un fișier aici",
-      "kinds": "Word (.docx), LibreOffice (.odt), text formatat (.rtf), EPUB (.epub), pagină web (.html), text simplu (.txt) sau Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), text formatat (.rtf), EPUB (.epub), pagină web (.html), text simplu (.txt) sau Markdown (.md)",
       "rights": "Importă doar ce ai scris tu sau ce ai dreptul să distribui.",
       "kept": "Nu păstrăm fișierul. Capitolele se salvează ca ciorne, iar alți membri nu le pot vedea până nu publici."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "Nu putem citi fișiere {{extension}}. Salvează‑l ca .docx, .txt sau .md și alege fișierul nou.",
-    "unknown": "Nu putem citi fișierul ăsta. Alege un fișier .docx, .odt, .rtf, .epub, .html, .txt sau .md.",
+    "unknown": "Nu putem citi fișierul ăsta. Alege un fișier .docx, .pdf, .odt, .rtf, .epub, .html, .txt sau .md.",
     "password": "Fișierul are parolă. Salvează o copie fără parolă și alege copia.",
     "locked": "Cartea asta e blocată împotriva copierii, așa că nu o putem deschide. Alege alt fișier.",
     "broken": "Nu am putut citi fișierul. Salvează‑l din nou ca .docx și alege fișierul nou.",
