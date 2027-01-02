@@ -46,7 +46,6 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appAtlas__readersIntro
 import tech.ghemotoc.ui.resources.atlas__readers__areas__hint
 import tech.ghemotoc.ui.resources.atlas__readers__areas__hints__bible
 import tech.ghemotoc.ui.resources.atlas__readers__areas__hints__characters
@@ -64,6 +63,7 @@ import tech.ghemotoc.ui.resources.atlas__readers__characters__heading
 import tech.ghemotoc.ui.resources.atlas__readers__characters__hint
 import tech.ghemotoc.ui.resources.atlas__readers__characters__none
 import tech.ghemotoc.ui.resources.atlas__readers__heading
+import tech.ghemotoc.ui.resources.atlas__readers__intro
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.atlas__readers__notPublished
 import tech.ghemotoc.ui.resources.atlas__readers__previewLink
@@ -129,7 +129,7 @@ private fun Intro(storySlug: String, isPublished: Boolean) {
     val navigator = LocalAppNavigator.current
     PageSection {
         Column {
-            HintLine(stringResource(Res.string.appAtlas__readersIntro))
+            HintLine(stringResource(Res.string.atlas__readers__intro))
             if (!isPublished) WindowText(stringResource(Res.string.atlas__readers__notPublished))
             LastRow {
                 SettingRow(stringResource(Res.string.atlas__readers__previewLink), { navigator.open(AppRoute.Atlas(storySlug, AtlasPage.Preview)) })

@@ -44,7 +44,6 @@
     <!-- %1 = number -->
     <string name="appAtlas__plan__title">Plan du chapitre %1$s</string>
     <string name="appAtlas__plan__whatHappens">Ce qui se passe</string>
-    <string name="appAtlas__readersIntro">Other members can’t see the plan until an area is on. Keep one character or entry back with Keep private on its page, and one relationship on the website.</string>
     <!-- %1 = count -->
     <plurals name="appAtlas__events">
         <item quantity="one">%1$s événement</item>

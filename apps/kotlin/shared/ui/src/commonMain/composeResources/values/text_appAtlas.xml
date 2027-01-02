@@ -5,7 +5,6 @@
     <string name="appAtlas__readersSee">Readers see %1$s.</string>
     <!-- %1 = characters, %2 = entries -->
     <string name="appAtlas__readersSeeCounts">Readers see %1$s and %2$s.</string>
-    <string name="appAtlas__readersIntro">Other members can’t see the plan until an area is on. Keep one character or entry back with Keep private on its page, and one relationship on the website.</string>
     <string name="appAtlas__onWebsite">On the website</string>
     <string name="appAtlas__newAct">New act</string>
     <string name="appAtlas__newEvent">New event</string>

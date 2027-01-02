@@ -1,5 +1,5 @@
 /*
- * Changes what readers see of a story's Atlas, the way a finger does (S1-E16-104), then looks at the
+ * Changes what readers see of a story's Atlas, the way a finger does (S1-E16-104, S1-E16-106), then looks at the
  * preview, at the pages that hold the same choices and at other screens.
  * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
  * What it calls next: openApp() over ReadersAccount; the fingers of EditorWalk.kt.
@@ -29,6 +29,7 @@ private const val LARGEST = 2f
 private const val STORY = "sample-5"
 private const val MIRA = "c1"
 private const val BLOCK = "e1"
+private const val SECTION = "s1"
 
 /** The writer of the Atlas pictures; the choices are kept as the database keeps them. */
 private class ReadersAccount(private val sample: SampleDatabase = SampleDatabase("atlas-pages", live = null)) :
@@ -37,12 +38,17 @@ private class ReadersAccount(private val sample: SampleDatabase = SampleDatabase
     /** What was changed, by the name of what it changes. */
     val changed = mutableMapOf<String, JsonElement>()
 
+    /** Who is kept private now, by the item's ID. */
+    val keptPrivate = mutableMapOf<String, JsonElement>()
+
     /** True while the database can't take a change. */
     @Volatile var refuses = false
 
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> = when (name) {
         "set_story_public_areas" -> keep("areas", args?.get("areas"), result)
-        "set_plan_item_privacy" -> keep("is_private", args?.get("keep_private"), result)
+        "set_plan_item_privacy" -> keep("is_private", args?.get("keep_private"), result).also {
+            if (!refuses) keptPrivate[checkNotNull(args?.get("item_id")).jsonPrimitive.content] = checkNotNull(args["keep_private"])
+        }
         "set_plan_item_show_from" -> keep("show_from", args?.get("chapter_code"), result)
         "set_character_public_parts" -> keep("parts", args?.get("parts"), result)
         "story_plan_visibility" -> when (val said = sample.call(name, args, JsonElement.serializer())) {
@@ -61,9 +67,10 @@ private class ReadersAccount(private val sample: SampleDatabase = SampleDatabase
     /** The recorded answer with Mira's choices and the areas as they are now. */
     private fun withChanges(recorded: JsonObject): JsonObject {
         val code = changed["show_from"]?.jsonPrimitive?.content.orEmpty()
-        val mira = mapOf("is_private" to (changed["is_private"] ?: JsonPrimitive(false))) +
+        val mira = mapOf("is_private" to (keptPrivate[MIRA] ?: JsonPrimitive(false))) +
             if (code.isEmpty()) emptyMap() else mapOf("show_from" to JsonPrimitive(code))
-        val items = recorded.getValue("items").jsonObject + (MIRA to JsonObject(mira))
+        val items = recorded.getValue("items").jsonObject +
+            keptPrivate.mapValues { (_, isPrivate) -> JsonObject(mapOf("is_private" to isPrivate)) } + (MIRA to JsonObject(mira))
         val parts = recorded.getValue("sheet_parts").jsonObject + changed["parts"]?.let { mapOf(MIRA to it) }.orEmpty()
         return JsonObject(
             recorded + mapOf(
@@ -86,6 +93,8 @@ private fun words(vararg parts: String) = JsonArray(parts.map(::JsonPrimitive))
 fun walkThroughWhatReadersSee() {
     chooseForMira()
     lookAtThePreview()
+    keepOneRelationshipPrivate()
+    keepOneSectionPrivate()
     val readers = page("readers", AtlasPage.Readers)
     listOf(
         readers.copy(name = "readers-night", device = Device.PhoneNight),
@@ -94,6 +103,8 @@ fun walkThroughWhatReadersSee() {
         readers.copy(name = "readers-tablet", device = Device.Tablet),
         page("readers-on-entry", AtlasPage.Entry, BLOCK).copy(isAtFoot = true),
         page("readers-on-character", AtlasPage.Character, MIRA).copy(isAtFoot = true),
+        page("readers-on-character-large", AtlasPage.Character, MIRA).copy(isAtFoot = true, textSize = LARGEST),
+        page("readers-on-world-large", AtlasPage.World).copy(textSize = LARGEST),
     ).forEach { shot ->
         val app = open(ReadersAccount(), shot)
         app.lookFor("the page ${shot.name}") { app.showsPart(if (shot.language == "de") "Mira" else "see") }
@@ -109,7 +120,6 @@ private fun chooseForMira() {
     app.tapOn("What readers see")
     app.lookFor("the character who waits") { app.showsPart("From chapter 4: Forty lamps · no part of the sheet") }
     app.lookFor("the character kept back") { app.showsPart("Kept private") }
-    app.lookFor("where one relationship is kept back") { app.showsPart("and one relationship on the website.") }
     app.savePicture("readers")
     app.tapOn("Timeline")
     app.lookFor("the new area") { account.changed["areas"] == words("characters", "bible", "timeline") }
@@ -151,5 +161,40 @@ private fun lookAtThePreview() {
     app.tapOn("Anton Dalca")
     app.lookFor("the page of a waiting character") { app.showsPart("Shows from chapter 4: Forty lamps") }
     app.savePicture("preview-character")
+    app.close()
+}
+
+/** The dots of a relationship on a character's page open its own choices, and the row says it is kept back (S1-E16-106). */
+private fun keepOneRelationshipPrivate() {
+    val account = ReadersAccount()
+    val app = open(account, page("readers-relationship-page", AtlasPage.Character, MIRA).copy(isAtFoot = true))
+    app.tapOn("What readers see of Mira Dalca is the daughter of Anton Dalca")
+    app.lookFor("the chapter it can wait for") { app.showsPart("Readers see it from") }
+    app.savePicture("window-readers-relationship")
+    account.refuses = true
+    app.tapOn("Keep private")
+    app.lookFor("why it didn't save") { app.showsPart("That wasn’t saved. Try again.") }
+    account.refuses = false
+    app.tapOn("Keep private")
+    app.lookFor("the relationship to be kept back") { account.keptPrivate.values.singleOrNull() == JsonPrimitive(true) }
+    app.tapOn("Done")
+    app.lookFor("the row to say so") { app.showsPart("of Anton Dalca · Kept private") }
+    app.savePicture("readers-relationship-kept")
+    app.close()
+}
+
+/** A whole section of the story world is kept back; it never waits for a chapter (S1-E16-106). */
+private fun keepOneSectionPrivate() {
+    val account = ReadersAccount()
+    val app = open(account, page("readers-section-page", AtlasPage.World))
+    app.tapOn("What readers see of World and places")
+    app.lookFor("the window") { app.showsPart("Keep private") }
+    assertFalse(app.showsPart("Readers see it from"), "A section can't wait for a chapter, on the website either.")
+    app.savePicture("window-readers-section")
+    app.tapOn("Keep private")
+    app.lookFor("the section to be kept back") { account.keptPrivate == mapOf<String, JsonElement>(SECTION to JsonPrimitive(true)) }
+    app.tapOn("Done")
+    app.lookFor("the heading to say so") { app.showsPart("Kept private") }
+    app.savePicture("readers-section-kept")
     app.close()
 }

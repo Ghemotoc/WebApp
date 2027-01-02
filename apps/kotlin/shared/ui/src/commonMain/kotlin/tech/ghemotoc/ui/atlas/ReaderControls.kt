@@ -1,7 +1,7 @@
 /*
- * What readers see of one character, entry or event, as rows the writer changes (S1-E16-104;
+ * What readers see of one item of the plan, as rows the writer changes (S1-E16-104, S1-E16-106;
  * ItemVisibilityControls, SheetPartsControls and lib/readerSummary.ts on the website).
- * Who calls it: ReadersPage, CharacterPage, EntryPage and TimelinePage.
+ * Who calls it: ReadersPage, CharacterPage, EntryPage, TimelinePage and ReaderWindows.
  * What it calls next: ReaderViewRepository, through the save it is given.
  */
 package tech.ghemotoc.ui.atlas
@@ -67,9 +67,17 @@ internal class PlanItem(val id: String, val storySlug: String)
  *
  * @param hint when readers see the item at all; null where the window says enough.
  * @param save saves a change and reads the page again.
+ * @param canWait false for a section of the story world, which can't wait for a chapter.
  */
 @Composable
-internal fun VisibilityRows(item: PlanItem, visibility: PlanVisibility, hint: StringResource?, save: SaveChange, title: String? = null) {
+internal fun VisibilityRows(
+    item: PlanItem,
+    visibility: PlanVisibility,
+    hint: StringResource?,
+    save: SaveChange,
+    title: String? = null,
+    canWait: Boolean = true,
+) {
     val readerView = LocalGhemotocBackend.current.readerView
     val isPrivate = visibility.of(item.id).isPrivate
     SettingsGroup(title) {
@@ -78,7 +86,7 @@ internal fun VisibilityRows(item: PlanItem, visibility: PlanVisibility, hint: St
                 save { readerView.setKeptPrivate(item.id, isOn) }
             })
         }
-        if (!isPrivate) {
+        if (canWait && !isPrivate) {
             row {
                 val start = PickChoice(FROM_START, stringResource(Res.string.atlas__readers__item__fromStart))
                 val chapters = visibility.chapters.map { PickChoice(it.code, waitingChapterName(it)) }

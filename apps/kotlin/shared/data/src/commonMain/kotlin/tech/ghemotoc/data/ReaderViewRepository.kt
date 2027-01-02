@@ -1,6 +1,6 @@
 /*
  * "What readers see": which parts of a story's Atlas readers get, and from which chapter
- * (S1-E16-104; src/features/atlas/api/readerView.ts on the website, S1-E17-32 and S1-E17-35).
+ * (S1-E16-104, S1-E16-106; src/features/atlas/api/readerView.ts on the website, S1-E17-32 and S1-E17-35).
  * Who calls it: the Atlas screens, through GhemotocBackend.readerView, and AtlasRepository.
  * What it calls next: the functions behind the website's page. Only the writer gets an answer, and
  * the database alone decides what a reader sees.
@@ -31,7 +31,7 @@ data class WaitingChapter(val code: String, val position: Int, val title: String
  * Every choice of one story.
  *
  * @property areas the parts readers get, named as in SharedPart.
- * @property items by the ID of a character, entry or event.
+ * @property items by the ID of a character, relationship, section, entry or event.
  * @property sheetParts by a character's ID: the open groups of the sheet and the IDs of the open
  *   details of the writer's own.
  */
@@ -83,7 +83,7 @@ class ReaderViewRepository(private val calls: DatabaseCalls) {
             SetStoryPublicAreasRpc.Args.serializer(),
         )
 
-    /** Keeps a character, an entry or an event back from readers, or lets them see it. */
+    /** Keeps an item back from readers, or lets them see it: a character, relationship, section, entry or event. */
     suspend fun setKeptPrivate(itemId: String, isPrivate: Boolean): DataResult<Unit> =
         calls.change(SetPlanItemPrivacyRpc.NAME, SetPlanItemPrivacyRpc.Args(itemId, isPrivate), SetPlanItemPrivacyRpc.Args.serializer())
 
