@@ -5559,6 +5559,21 @@ object WriterFollowStateRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function writer_followers_line(). */
+object WriterFollowersLineRpc {
+    /** The name to call it by. */
+    const val NAME = "writer_followers_line"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("range_days") val rangeDays: Double,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function writers_hub_calls(). */
 object WritersHubCallsRpc {
     /** The name to call it by. */

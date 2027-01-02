@@ -1,8 +1,9 @@
 /*
  * The numbers of Story stats, one group under the other (S1-E16-38; boards D22 and D23). A writer
- * without the premium numbers sees the totals and the chapters, as on the website.
+ * without the premium numbers sees the totals and the chapters, as on the website. For every story
+ * the followers over time stand under the totals (S1-E16-108).
  * Who calls it: StoryStatsScreen.
- * What it calls next: SettingsGroup and SettingRow; ReadThroughBars; StatsWords for every number.
+ * What it calls next: SettingsGroup and SettingRow; ReadThroughBars and FollowersGroup; StatsWords for every number.
  */
 package tech.ghemotoc.ui.storystats
 
@@ -11,6 +12,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryStats
@@ -70,7 +75,7 @@ import tech.ghemotoc.ui.write.weekdayNames
  *
  * @property storyTitle the title of the story, or "Every story", for the file's name.
  * @property isEveryStory true when chapters of several stories stand together, so each says whose it is.
- * @property showsEarlier true once the writer asked for the earlier chapters of a long book.
+ * @property model holds the line of followers, which loads on its own.
  */
 internal class StatsPageContent(
     val stats: StoryStats,
@@ -78,8 +83,7 @@ internal class StatsPageContent(
     val days: StatsDays,
     val storyTitle: String,
     val isEveryStory: Boolean,
-    val showsEarlier: Boolean,
-    val onShowEarlier: (Boolean) -> Unit,
+    val model: StoryStatsViewModel,
 )
 
 /** Every group this writer has, and the file of them last. */
@@ -92,10 +96,14 @@ private fun LazyListScope.numberGroups(page: StatsPageContent) {
     val stats = page.stats
     if (!stats.deep) {
         group("totals") { FreeTotals(page) }
-        group("chapters") { ChapterRows(page, Res.string.storyStats__chapters__heading) { FreeChapterRow(it, page) } }
+        followers(page)
+        group("chapters") { ChapterRows(page, Res.string.storyStats__chapters__heading) { ChapterCountRow(it, page) } }
         return
     }
     group("totals") { PremiumTotals(page) }
+    followers(page)
+    // The website has these numbers on its Writing page; the app has one page for numbers.
+    group("chapters") { ChapterRows(page, Res.string.storyStats__chapters__heading) { ChapterCountRow(it, page) } }
     group("read-through") { ReadThroughGroup(stats.readThrough, page.words) }
     stats.countries?.let { group("countries") { CountryRows(it, page.words) } }
     // A story in one language has nothing to compare.
@@ -104,6 +112,11 @@ private fun LazyListScope.numberGroups(page: StatsPageContent) {
     stats.hours?.let { group("hours") { BestHour(it) } }
     group("rates") { ChapterRows(page, Res.string.storyStats__rates__heading) { RateRow(it, page) } }
     stats.saves?.let { group("saves") { SaveRows(it, page.words) } }
+}
+
+/** The line of followers belongs to the writer, so one story alone has none. */
+private fun LazyListScope.followers(page: StatsPageContent) {
+    if (page.isEveryStory) group("followers") { FollowersGroup(page.model, page.words) }
 }
 
 /** A group with the room above it that sets it apart. */
@@ -206,25 +219,27 @@ private val NO_DAY = CalendarDay(year = 2026, month = 1, day = 1)
 private fun ChapterRows(page: StatsPageContent, title: StringResource, row: @Composable (StoryStats.ChaptersItem) -> Unit) {
     val chapters = page.stats.chapters
     val folded = chaptersFoldedAway(chapters.size)
+    // Each group opens its own earlier chapters, and another story starts folded again.
+    var showsEarlier by rememberSaveable(page.storyTitle) { mutableStateOf(false) }
     SettingsGroup(stringResource(title)) {
         if (chapters.isEmpty()) row { HintLine(stringResource(Res.string.storyStats__chapters__empty)) }
         if (folded > 0) {
             row {
-                val words = if (page.showsEarlier) {
+                val words = if (showsEarlier) {
                     stringResource(Res.string.storyStats__chapters__showFewer)
                 } else {
                     stringResource(Res.string.storyStats__chapters__showEarlier, folded)
                 }
-                SettingRow(words, onOpen = { page.onShowEarlier(!page.showsEarlier) }, hasArrow = false, color = GhemotocTokens.colors.link)
+                SettingRow(words, onOpen = { showsEarlier = !showsEarlier }, hasArrow = false, color = GhemotocTokens.colors.link)
             }
         }
-        chapters.drop(if (page.showsEarlier) 0 else folded).forEach { chapter -> row { row(chapter) } }
+        chapters.drop(if (showsEarlier) 0 else folded).forEach { chapter -> row { row(chapter) } }
     }
 }
 
 /** "Chapter 1", its likes and comments, and its reads. */
 @Composable
-private fun FreeChapterRow(chapter: StoryStats.ChaptersItem, page: StatsPageContent) {
+private fun ChapterCountRow(chapter: StoryStats.ChaptersItem, page: StatsPageContent) {
     val words = page.words
     val likes = words.counted(Res.plurals.reading__storyPage__likes, chapter.likes)
     val comments = words.counted(Res.plurals.reading__storyPage__comments, chapter.comments)
