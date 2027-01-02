@@ -15,6 +15,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
@@ -25,8 +26,6 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
-import tech.ghemotoc.ui.components.StartMessage
-import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.covers.coverWriterName
@@ -35,6 +34,7 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.people.PersonRow
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__following
 import tech.ghemotoc.ui.resources.library__following__empty
 import tech.ghemotoc.ui.resources.library__following__heading
 import tech.ghemotoc.ui.resources.library__following__lastUpdate
@@ -47,7 +47,6 @@ import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.stories.timeAtEnd
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 
@@ -63,7 +62,7 @@ fun FollowingScreen(modifier: Modifier = Modifier) {
     ListPage(modifier, bar = { ScreenTopBar(title) }) {
         ListPageState(state, title, loader::tryAgain, { RowsSkeleton() }, { LibrarySignedOut() }) { follows ->
             if (follows.total == 0) {
-                StartPage { NothingFollowed(onFind = { navigator.open(AppRoute.Browse) }) }
+                NothingFollowed(onFind = { navigator.open(AppRoute.Browse) })
             } else {
                 PageList { followedGroups(follows, navigator::open) }
             }
@@ -74,7 +73,7 @@ fun FollowingScreen(modifier: Modifier = Modifier) {
 /** Nobody and nothing followed yet (board X54b). */
 @Composable
 private fun NothingFollowed(onFind: () -> Unit) {
-    StartMessage(stringResource(Res.string.library__following__empty), tile = GhemotocIcons.Library) {
+    EmptyPage(stringResource(Res.string.appEmptyPages__headline__following), stringResource(Res.string.library__following__empty)) {
         ButtonGroup { MainButton(stringResource(Res.string.library__start__findStory), onFind) }
     }
 }

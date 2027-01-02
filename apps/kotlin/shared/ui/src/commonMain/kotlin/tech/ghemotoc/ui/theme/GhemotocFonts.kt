@@ -35,6 +35,7 @@ import tech.ghemotoc.ui.resources.inter_semibold
 import tech.ghemotoc.ui.resources.literata_italic
 import tech.ghemotoc.ui.resources.literata_regular
 import tech.ghemotoc.ui.resources.literata_semibold
+import tech.ghemotoc.ui.resources.literata_semibold_italic
 import tech.ghemotoc.ui.resources.opendyslexic_bold
 import tech.ghemotoc.ui.resources.opendyslexic_italic
 import tech.ghemotoc.ui.resources.opendyslexic_regular
@@ -94,6 +95,7 @@ internal fun bundledFonts(): GhemotocFonts {
         Font(Res.font.literata_regular, FontWeight.Normal),
         Font(Res.font.literata_italic, FontWeight.Normal, FontStyle.Italic),
         Font(Res.font.literata_semibold, FontWeight.SemiBold),
+        Font(Res.font.literata_semibold_italic, FontWeight.SemiBold, FontStyle.Italic),
     )
     val inter = FontFamily(
         Font(Res.font.inter_regular, FontWeight.Normal),

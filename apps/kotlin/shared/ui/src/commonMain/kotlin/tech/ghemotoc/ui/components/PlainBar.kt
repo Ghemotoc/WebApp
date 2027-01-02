@@ -19,11 +19,12 @@ import androidx.compose.ui.graphics.Color
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The page's color, with the line at its foot on a phone. */
+/** The page's color, with the line at its foot on a phone; an empty page has none. */
 @Composable
 internal fun Modifier.plainBar(): Modifier {
-    val bar = background(GhemotocTokens.colors.paper)
-    return if (hasSideMenu(windowSize())) bar else bar.lineAtFoot(GhemotocTokens.colors.border)
+    val bar = background(pageColor())
+    // An empty page and its bar are one surface (S1-E16-80).
+    return if (hasSideMenu(windowSize()) || isOnEmptyPage()) bar else bar.lineAtFoot(GhemotocTokens.colors.border)
 }
 
 /** A fine line along the foot, inside the bar, so that the bar keeps its height. */

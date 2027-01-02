@@ -28,16 +28,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.BarLink
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.NoticeAction
-import tech.ghemotoc.ui.components.StartMessage
-import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.sentenceUnderAppleTitle
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.menu.LocalMenuShelves
@@ -47,6 +47,7 @@ import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__shelf
 import tech.ghemotoc.ui.resources.appLibrary__edit
 import tech.ghemotoc.ui.resources.appLibrary__emptyShelf
 import tech.ghemotoc.ui.resources.appLibrary__moveToAnother
@@ -55,7 +56,6 @@ import tech.ghemotoc.ui.resources.appLibrary__openStory
 import tech.ghemotoc.ui.resources.appLibrary__removeFrom
 import tech.ghemotoc.ui.resources.appLibrary__removed
 import tech.ghemotoc.ui.resources.appLibrary__undo
-import tech.ghemotoc.ui.resources.library__lists__page__emptyTitle
 import tech.ghemotoc.ui.resources.library__lists__page__reportLabel
 import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
 import tech.ghemotoc.ui.resources.library__start__findStory
@@ -98,13 +98,19 @@ fun ShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
         }
     }
     LaunchedEffect(menu, shelfNow) { if (menu != null && shelfNow != null) menu.opened(shelfNow) }
+    val isSignedOut = state == ScreenState.Problem(DataProblem.SignedOut)
     PushedPage(
         modifier,
         title = shelfNow?.name,
+        hasMargins = !isSignedOut && shelfNow?.storyCount != 0,
         buttons = { shelfNow?.let { shelf -> ShelfButtons(shelfActions(shelf) { reported = it }) } },
     ) {
-        LibraryPage(state, stringResource(Res.string.library__title), model.loader::tryAgain, { ShelfSkeleton() }) {
-            ShelfPage(it, model, onMove = { story -> moving = story })
+        if (isSignedOut) {
+            LibrarySignedOut()
+        } else {
+            LibraryPage(state, stringResource(Res.string.library__title), model.loader::tryAgain, { ShelfSkeleton() }) {
+                ShelfPage(it, model, onMove = { story -> moving = story })
+            }
         }
         NoticeBar(model, Modifier.align(Alignment.BottomCenter))
     }
@@ -152,7 +158,7 @@ private fun ShelfPage(
     val navigator = LocalAppNavigator.current
     val shelf = content.shelf
     if (shelf.storyCount == 0) {
-        return StartPage(isInMargins = true) { NoStories(shelf, onFind = { navigator.open(AppRoute.Browse) }) }
+        return NoStories(shelf, onFind = { navigator.open(AppRoute.Browse) })
     }
     val openStory: (StoryCardAnswer) -> Unit = { navigator.open(AppRoute.Story(it.slug)) }
     val openWords = stringResource(Res.string.appLibrary__openStory)
@@ -204,7 +210,7 @@ private fun ShelfHeader(shelf: ShelfAnswer) {
 @Composable
 private fun NoStories(shelf: ShelfAnswer, onFind: () -> Unit) {
     val line = if (shelf.isOwn) stringResource(Res.string.appLibrary__emptyShelf) else null
-    StartMessage(stringResource(Res.string.library__lists__page__emptyTitle), line, tile = GhemotocIcons.Library) {
+    EmptyPage(stringResource(Res.string.appEmptyPages__headline__shelf), line) {
         ButtonGroup { MainButton(stringResource(Res.string.library__start__findStory), onFind) }
     }
 }

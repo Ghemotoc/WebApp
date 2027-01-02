@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Hvem\nbegynner?",
+    "library": "Gi fortellinger\net hjem",
+    "shelf": "Denne hylla\ner sulten",
+    "libraryVisitor": "Liker du den?\nLagre den",
+    "write": "Det var\nen gang",
+    "writeVisitor": "Skriv den\nførste linjen",
+    "messages": "Si hei",
+    "notifications": "Nyhetene\nlander her",
+    "following": "Følg en\ngod fortelling",
+    "classStories": "Vis den\ntil klassen"
+  },
+  "line": {
+    "write": "Andre medlemmer kan ikke se et utkast.",
+    "messages": "Velg Melding på en profil, eller start en ny samtale.",
+    "notifications": "Her vises svar, nye følgere og nye kapitler."
+  }
+}

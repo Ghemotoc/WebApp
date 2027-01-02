@@ -1,6 +1,6 @@
 /*
- * Empty pages and the pages of a visitor (S1-E16-54): one shape, its buttons under each other with one
- * width, and a visitor asked to join once. It takes the pictures too.
+ * Empty pages and the pages of a visitor (S1-E16-54, S1-E16-80): one shape, its buttons under each other at
+ * the foot with one width, and a visitor asked to join once. It takes the pictures too.
  * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
  * What it calls next: openApp() over the sample answers, some of them made empty.
  */
@@ -29,6 +29,9 @@ private val looks = listOf("" to Device.Phone, "-night" to Device.PhoneNight, "-
 /** What a member with nothing on the shelves gets from the database. */
 internal val nothingYet = mapOf(
     "my_reading_lists {}" to "[]",
+    "my_conversations {}" to "[]",
+    "my_notifications {}" to """{"unread":0,"has_more":false,"notifications":[]}""",
+    "my_unread_notification_count {}" to "0",
     "my_follows {}" to """{"tags":[],"genres":[],"stories":[],"writers":[]}""",
     """reading_list {"list_id":"$SHELF"}""" to
         """{"id":"$SHELF","name":"Rainy days","owner":{"handle":"teacher","pen_name":null},"covers":[],"is_own":true,"entries":[],"is_public":false,"story_count":0}""",
@@ -68,7 +71,8 @@ private fun aVisitorIsAskedToJoinOnce() {
         looks.forEach { (look, device) ->
             val app = open(Shot("visitor-pages", tab, device = device), "visitor")
             app.lookFor("the button on $tab") { app.buttons("Join free").size == 1 }
-            assertEquals(240, app.buttons("Join free").single().width())
+            val expected = if (device == Device.Tablet) 320 else 326
+            assertEquals(expected, app.buttons("Join free").single().width(), "As wide as the words on a phone.")
             app.savePicture("empty-visitor-${tab.route}$look")
             app.close()
         }
@@ -183,11 +187,15 @@ private fun picturesOfMembersEmptyPages() {
         "forums" to Shot("empty-forum", route = AppRoute.Forum("playwrights")),
         "classes" to Shot("empty-class", route = AppRoute.ClassStories("class-7a")),
         "newcomer" to Shot("empty-class-no-story", route = AppRoute.ClassStories("class-8b")),
+        "inbox" to Shot("empty-notifications", route = AppRoute.Inbox),
+        "inbox" to Shot("empty-messages", route = AppRoute.Inbox, taps = listOf("Messages")),
     )
     pages.forEach { (person, shot) ->
         (looks + ("-largest" to Device.SmallPhone)).forEach { (look, device) ->
             val isLargest = look == "-largest"
             val app = open(shot.copy(device = device, textSize = if (isLargest) LARGEST else 1f), person)
+            if (shot.taps.isNotEmpty()) app.measureParts()
+            shot.taps.forEach { app.tapOn(it) }
             app.savePicture("${shot.name}$look")
             app.close()
         }

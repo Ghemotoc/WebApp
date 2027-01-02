@@ -29,19 +29,20 @@ import tech.ghemotoc.data.DeletedStory
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.OpenAloneWhenNarrow
+import tech.ghemotoc.ui.components.PageLinks
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.PullToRefresh
-import tech.ghemotoc.ui.components.RowsUnderMessage
 import tech.ghemotoc.ui.components.SettingRow
-import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.hasRoomForColumn
 import tech.ghemotoc.ui.components.rememberOpenPage
@@ -52,12 +53,13 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalIsMenuPage
 import tech.ghemotoc.ui.ownstory.DeletedNotice
 import tech.ghemotoc.ui.ownstory.NewStoryStarter
+import tech.ghemotoc.ui.ownstory.RecentlyDeletedLink
 import tech.ghemotoc.ui.ownstory.RecentlyDeletedRow
 import tech.ghemotoc.ui.ownstory.rememberNewStory
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appWrite__empty__body
-import tech.ghemotoc.ui.resources.appWrite__empty__title
-import tech.ghemotoc.ui.resources.appWrite__start__body
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__write
+import tech.ghemotoc.ui.resources.appEmptyPages__headline__writeVisitor
+import tech.ghemotoc.ui.resources.appEmptyPages__line__write
 import tech.ghemotoc.ui.resources.appWrite__start__title
 import tech.ghemotoc.ui.resources.common__nav__menu__writingGuides
 import tech.ghemotoc.ui.resources.common__nav__write
@@ -110,17 +112,17 @@ private fun VisitorMessage() {
     // An app can stay open for weeks, so the 30 days are looked at here too.
     remember(waitingLink) { waitingLink.refresh() }
     val link by waitingLink.link.collectAsStateWithLifecycle()
-    StartPage {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            when (val waiting = link) {
-                null -> StartMessage(
-                    stringResource(Res.string.appWrite__start__title),
-                    stringResource(Res.string.appWrite__start__body),
-                    tile = GhemotocIcons.Write,
-                ) { JoinFree() }
-                else -> ConfirmEmailMessage(waiting)
+    when (val waiting = link) {
+        null -> EmptyPage(
+            stringResource(Res.string.appEmptyPages__headline__writeVisitor),
+            stringResource(Res.string.appWrite__start__title),
+            links = { PageLinks { PromptsAndGuidesLinks() } },
+        ) { JoinFree() }
+        else -> StartPage {
+            Column {
+                ConfirmEmailMessage(waiting)
+                PageLinks { PromptsAndGuidesLinks() }
             }
-            RowsUnderMessage { PromptsAndGuides() }
         }
     }
 }
@@ -172,7 +174,7 @@ private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>
             if (problem != null && problem != DataProblem.SignedOut && kept.isNotEmpty()) {
                 KeptTextsPage(kept, problem, model.loader::tryAgain)
             } else {
-                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { JoinOrLogIn() }) { ReadyPage(it, newStory, model.loader::reloadAfterChange) }
+                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { StartPage { JoinOrLogIn() } }) { ReadyPage(it, newStory, model.loader::reloadAfterChange) }
             }
         }
     }
@@ -182,13 +184,11 @@ private fun StoriesAlone(model: WriteViewModel, state: ScreenState<WriteContent>
 @Composable
 private fun ReadyPage(content: WriteContent, newStory: NewStoryStarter, onSolved: () -> Unit) {
     when {
-        content.stories.isEmpty() -> StartPage {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (content.off != null) WritingOffMessage(content.off, tile = GhemotocIcons.Write, onSolved = onSolved) else NoStoriesYet(newStory)
-                RowsUnderMessage {
-                    RecentlyDeletedRow(content.deleted)
-                    PromptsAndGuides()
-                }
+        content.stories.isEmpty() && content.off == null -> NoStoriesYet(content.deleted, newStory)
+        content.stories.isEmpty() && content.off != null -> StartPage {
+            Column {
+                WritingOffMessage(content.off, onSolved = onSolved)
+                NoStoriesLinks(content.deleted)
             }
         }
         else -> StoriesPage(content, onSolved)
@@ -197,16 +197,23 @@ private fun ReadyPage(content: WriteContent, newStory: NewStoryStarter, onSolved
 
 /** Nothing written so far, and the button that starts a story. */
 @Composable
-private fun NoStoriesYet(newStory: NewStoryStarter) {
-    StartMessage(
-        stringResource(Res.string.appWrite__empty__title),
-        stringResource(Res.string.appWrite__empty__body),
-        tile = GhemotocIcons.Write,
+private fun NoStoriesYet(deleted: List<DeletedStory>, newStory: NewStoryStarter) {
+    EmptyPage(
+        stringResource(Res.string.appEmptyPages__headline__write),
+        stringResource(Res.string.appEmptyPages__line__write),
+        links = { NoStoriesLinks(deleted) },
     ) {
         ButtonGroup {
             MainButton(stringResource(Res.string.yourWriting__newStory), newStory.open)
         }
     }
+}
+
+/** What a member without a story can open: deleted stories, prompts and guides. */
+@Composable
+private fun NoStoriesLinks(deleted: List<DeletedStory>) = PageLinks {
+    RecentlyDeletedLink(deleted)
+    PromptsAndGuidesLinks()
 }
 
 /** The member's stories, one column on every device. */
@@ -249,4 +256,12 @@ private fun PromptsAndGuides() {
     val navigator = LocalAppNavigator.current
     SettingRow(stringResource(Res.string.hub__promptsPage__pageTitle), onOpen = { navigator.open(AppRoute.Prompts()) })
     LastRow { SettingRow(stringResource(Res.string.common__nav__menu__writingGuides), onOpen = { navigator.open(AppRoute.Guides) }) }
+}
+
+/** The same two ways on a page without stories, as small links (S1-E16-80). */
+@Composable
+private fun PromptsAndGuidesLinks() {
+    val navigator = LocalAppNavigator.current
+    LinkButton(stringResource(Res.string.hub__promptsPage__pageTitle), onClick = { navigator.open(AppRoute.Prompts()) })
+    LinkButton(stringResource(Res.string.common__nav__menu__writingGuides), onClick = { navigator.open(AppRoute.Guides) })
 }

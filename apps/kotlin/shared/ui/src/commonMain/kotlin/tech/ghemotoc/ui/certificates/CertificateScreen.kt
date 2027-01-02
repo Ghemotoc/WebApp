@@ -84,7 +84,7 @@ fun CertificateScreen(id: String, modifier: Modifier = Modifier) {
     }
     val title = stringResource(Res.string.certificates__sheet__label)
     ListPage(modifier, bar = { ScreenTopBar(title) }) {
-        ListPageState(state, title, loader::tryAgain, { RowsSkeleton() }, { JoinOrLogIn() }) { certificates ->
+        ListPageState(state, title, loader::tryAgain, { RowsSkeleton() }, { StartPage { JoinOrLogIn() } }) { certificates ->
             val certificate = certificates.firstOrNull { it.id == id }
             if (certificate == null) {
                 StartPage { StartMessage(stringResource(Res.string.certificates__page__notFound)) }

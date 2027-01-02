@@ -35,7 +35,6 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Pulling the page down reads it again. @property isRunning true until the answer is there. */
 class PullToRefresh(val isRunning: Boolean, val refresh: () -> Unit)
@@ -57,14 +56,16 @@ fun ListPage(
     foot: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
-    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
-        StatusBarStrip()
-        bar()
-        // The foot already keeps clear of the phone's own bars, so the content doesn't do it again.
-        val room = Modifier.weight(1f)
-        val belowTheBar = if (foot == null) room else room.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
-        Pulled(pull, belowTheBar, content)
-        foot?.invoke()
+    WithPageColor {
+        Column(modifier.fillMaxSize().background(pageColor())) {
+            StatusBarStrip()
+            bar()
+            // The foot already keeps clear of the phone's own bars, so the content doesn't do it again.
+            val room = Modifier.weight(1f)
+            val belowTheBar = if (foot == null) room else room.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+            Pulled(pull, belowTheBar, content)
+            foot?.invoke()
+        }
     }
 }
 
@@ -116,7 +117,7 @@ fun <T> LazyListScope.pageRows(rows: List<T>, key: (T) -> Any, row: @Composable 
  *
  * @param pageName for a screen reader's "Loading Home".
  * @param loading grey blocks in the shape of the page.
- * @param signedOut the ways in, for a page that needs an account; null shows the usual message.
+ * @param signedOut a whole page with the ways in, for a page that needs an account; null shows the usual message.
  * @param ready the page itself.
  */
 @Composable
@@ -133,13 +134,12 @@ fun <T> ListPageState(
         ScreenState.Loading -> PageList {
             item(key = "loading") { PageSection { LoadingPlaceholder(pageName, blocks = loading) } }
         }
-        is ScreenState.Problem -> StartPage {
+        is ScreenState.Problem ->
             if (state.problem == DataProblem.SignedOut && signedOut != null) {
                 signedOut()
             } else {
-                CouldNotLoad(state.problem, failedTries, onTryAgain)
+                StartPage { CouldNotLoad(state.problem, failedTries, onTryAgain) }
             }
-        }
         // Each page says itself what an empty list means, so no loader sends Empty here.
         ScreenState.Empty -> Unit
         is ScreenState.Ready -> ready(state.value)

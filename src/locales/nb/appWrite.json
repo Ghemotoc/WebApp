@@ -4,8 +4,7 @@
   "openStories": "Åpne listen med fortellinger",
   "closeStories": "Lukk listen med fortellinger",
   "start": {
-    "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
-    "body": "Andre medlemmer kan ikke se et utkast før kapittelet publiseres."
+    "title": "Her begynner en fortelling, en diktsamling eller et skuespill."
   },
   "kept": {
     "heading": "På denne enheten",
@@ -41,7 +40,6 @@
   },
   "notPublished": "Ikke publisert",
   "empty": {
-    "title": "Ingen fortellinger ennå",
     "body": "Andre medlemmer kan ikke se den før det første kapittelet publiseres."
   },
   "dayAndMonth": "{{day}}. {{month}}",
