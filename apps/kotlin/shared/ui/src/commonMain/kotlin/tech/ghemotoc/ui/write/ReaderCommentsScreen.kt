@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ReaderComment
 import tech.ghemotoc.data.ReaderCommentsPage
+import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
@@ -120,7 +121,8 @@ private fun CommentCard(comment: ReaderComment) {
     )
     val replyLabel = stringResource(Res.string.yourWriting__dashboard__comments__replyLabel, comment.displayName, number)
     Column {
-        PersonRow(comment.displayName, comment.handle, where, onOpen = { navigator.open(AppRoute.Writer(comment.handle)) })
+        // No line here: it would part the person from their words.
+        LastRow { PersonRow(comment.displayName, comment.handle, where, onOpen = { navigator.open(AppRoute.Writer(comment.handle)) }) }
         PostText(if (comment.isShortened) comment.body + "…" else comment.body)
         LinkButton(
             stringResource(Res.string.yourWriting__dashboard__comments__reply),
