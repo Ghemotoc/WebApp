@@ -765,14 +765,14 @@
     <string name="editor__script__toolbarLabel">Formatting, script layout</string>
     <!-- %1 = count -->
     <plurals name="editor__script__lines">
-        <item quantity="many">%1$s lines</item>
         <item quantity="one">%1$s line</item>
+        <item quantity="many">%1$s lines</item>
         <item quantity="other">%1$s lines</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="editor__script__scenes">
-        <item quantity="many">%1$s scenes</item>
         <item quantity="one">%1$s scene</item>
+        <item quantity="many">%1$s scenes</item>
         <item quantity="other">%1$s scenes</item>
     </plurals>
     <!-- %1 = count -->
