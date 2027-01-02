@@ -35,7 +35,15 @@ const startPages = [
  * which never happens on a site with stories. e2e/prompts-page.spec.ts checks the prompts' page
  * with prompts on it, and e2e/prompt-library.spec.ts the library's own first screen.
  */
-const stillPages = startPages.filter((path) => path !== '/discover' && path !== '/prompts/earlier');
+const stillPages = [
+  ...startPages.filter((path) => path !== '/discover' && path !== '/prompts/earlier'),
+  // These ask for their words themselves, and still keep the footer below the first screen
+  // (S1-E5-46).
+  '/guides',
+  '/guides/start',
+  '/guides/authors/robert',
+  '/help/how-to-covers-and-pictures',
+];
 
 /**
  * What Read asks for itself, because it shows below the first screen (S1-E4-14): its lower rows,

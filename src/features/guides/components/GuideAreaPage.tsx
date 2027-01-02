@@ -193,8 +193,9 @@ export function GuideAreaPage({ areaKey }: { areaKey: string }) {
     return <Navigate replace to={linkTo(guidePath(guideHere.content.area, guideHere.entryKey))} />;
   }
   return (
-    // Board A12: the main column and a 400 px side column from 1200 px (kit .hm).
-    <PageContainer className="grid grid-cols-1 gap-12 pt-10 pb-16 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+    // Board A12: the main column and a 400 px side column from 1200 px (kit .hm). At least as tall
+    // as the window, so the footer doesn't show first and jump (S1-E5-46).
+    <PageContainer className="grid min-h-dvh grid-cols-1 content-start gap-12 pt-10 pb-16 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
       {isShown && <AreaContent area={area} guides={areaGuides} otherAreas={otherAreas} />}
       {!isShown && (readFailed || isLoaded) && <GuideMissing readFailed={readFailed} />}
     </PageContainer>

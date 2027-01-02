@@ -101,9 +101,10 @@ function AuthorContent({ author, state }: { author: GuideAuthorEntry; state: Gui
   // Step 1: their live guides, in the Guides home's order, each with its area's name.
   const guides = state.guides.filter((guide) => guide.content.author === author.entryKey);
   const areaTitles = new Map(state.areas.map((area) => [area.entryKey, area.content.title]));
-  // Step 2: the band, then the cards.
+  // Step 2: the band, then the cards, which can come a moment later. The page is at least as tall
+  // as the window, so the footer doesn't show under the band first and jump (S1-E5-46).
   return (
-    <>
+    <div className="min-h-dvh">
       {/* SEO-FIX-4: "Robert · Author of writing guides · SiteName". */}
       <SearchTitle title={name} kind="guide_author" language={author.languageCode} />
       <AuthorBand author={author} guides={guides} />
@@ -117,7 +118,7 @@ function AuthorContent({ author, state }: { author: GuideAuthorEntry; state: Gui
           </section>
         </PageContainer>
       )}
-    </>
+    </div>
   );
 }
 
@@ -132,7 +133,8 @@ export function GuideAuthorPage({ authorKey }: { authorKey: string }) {
   const author = state.authors.find((candidate) => candidate.entryKey === authorKey);
   if (author !== undefined) return <AuthorContent author={author} state={state} />;
   return (
-    <PageContainer narrow className="flex flex-col gap-8 pt-8 pb-16">
+    // At least as tall as the window, so the footer doesn't show first and jump (S1-E5-46).
+    <PageContainer narrow className="flex min-h-dvh flex-col gap-8 pt-8 pb-16">
       {(state.readFailed || state.isLoaded) && <GuideMissing readFailed={state.readFailed} />}
     </PageContainer>
   );

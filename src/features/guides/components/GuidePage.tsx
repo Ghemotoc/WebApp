@@ -175,7 +175,9 @@ export function GuidePage({ areaKey, guideKey }: GuidePageProps) {
   // Step 3: it isn't here once both reads have ended without it.
   const hasEnded = (read.isLoaded || read.readFailed) && (state.isLoaded || state.readFailed);
   return (
-    <PageContainer className="flex flex-col gap-12 pt-8 pb-24 md:gap-16 min-[1200px]:pt-12">
+    // At least as tall as the window: the footer stays below the first screen while the guide is
+    // on its way, so it never shows for a moment and jumps down (S1-E5-46).
+    <PageContainer className="flex min-h-dvh flex-col gap-12 pt-8 pb-24 md:gap-16 min-[1200px]:pt-12">
       {isAtItsAddress && <GuideArticle guide={guide} state={state} />}
       {!isAtItsAddress && hasEnded && (
         <GuideMissing readFailed={read.readFailed || state.readFailed} />
