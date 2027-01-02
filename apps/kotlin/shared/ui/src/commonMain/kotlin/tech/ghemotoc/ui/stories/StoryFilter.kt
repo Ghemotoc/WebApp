@@ -40,6 +40,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSearch__any
 import tech.ghemotoc.ui.resources.appSearch__filter
 import tech.ghemotoc.ui.resources.appSearch__showStories
+import tech.ghemotoc.ui.resources.discovery__popularIn__label
 import tech.ghemotoc.ui.resources.discovery__seeAll__clearFilters
 import tech.ghemotoc.ui.resources.search__filters__language
 import tech.ghemotoc.ui.resources.search__filters__length
@@ -165,6 +166,12 @@ internal fun StoryFilterWindow(filter: StoryFilterState, total: Int?, onClose: (
 @Composable
 private fun FilterRows(filter: StoryFilterState) {
     val request = filter.request
+    val countries = filter.choices.countries
+    if (request.kind == StoryListKind.Popular && countries.isNotEmpty()) {
+        PickRow(stringResource(Res.string.discovery__popularIn__label), popularPlaceChoices(countries), request.key) {
+            filter.change(request.copy(key = it))
+        }
+    }
     SortRow(request, filter.change)
     // The Completed list holds only finished stories.
     if (request.kind != StoryListKind.Completed) {

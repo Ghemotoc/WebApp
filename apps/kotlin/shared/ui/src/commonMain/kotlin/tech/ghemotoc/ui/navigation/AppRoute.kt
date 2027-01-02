@@ -96,7 +96,7 @@ sealed interface AppRoute {
         val mood: String? = null,
     ) : AppRoute {
         override val key: String
-            get() = listOfNotNull(STORY_LIST, kind.key, language ?: NO_LANGUAGE, listKey?.let(::escaped), mood?.let(::escaped))
+            get() = listOfNotNull(STORY_LIST, kind.address, language ?: NO_LANGUAGE, listKey?.let(::escaped), mood?.let(::escaped))
                 .joinToString("/")
     }
 
@@ -609,7 +609,7 @@ sealed interface AppRoute {
 
         /** The list with its [values]: kind, language and, for some, a key. */
         private fun storyList(values: List<String>): AppRoute? {
-            val kind = StoryListKind.fromKey(values[0]) ?: return null
+            val kind = StoryListKind.fromAddress(values[0]) ?: return null
             return StoryList(
                 kind,
                 values.getOrNull(2)?.let(::unescaped),

@@ -11,12 +11,16 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import tech.ghemotoc.android.home.listJson
+import tech.ghemotoc.android.pictures.FixedSession
 import tech.ghemotoc.android.search.FakeListDatabase
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GenresRepository
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.SignUpConnection
 import tech.ghemotoc.data.TableReads
+import tech.ghemotoc.ui.browse.BrowseContent
 import tech.ghemotoc.ui.browse.BrowseRepository
 import tech.ghemotoc.ui.stories.CookbookChip
 import tech.ghemotoc.ui.stories.EVERY_LANGUAGE
@@ -51,17 +55,27 @@ class BrowseRepositoryTest {
             "my_reading_languages" -> """["sv","en"]"""
             "featured_stories_now" -> "[]"
             "cookbook_genre_counts" -> "{}"
+            "popular_in_countries_with_members" -> """["RO","SE"]"""
+            "my_onboarding" -> """{"country_code":"RO"}"""
+            "rising_writers" -> "[]"
+            "writers_to_follow_now" -> """{"source":"automatic","writers":[]}"""
             else -> listJson(*Array(5) { "${question.about}-${question["language"]}-$it" })
         }
     }
     private val lists = StoryListRepository(database, "ro")
-    private val pages = BrowseRepository(database, lists, GenresRepository(FakeGenres()))
+    private val pages = browseFrom("SE")
+
+    /** Browse for somebody whose connection is in [country]. */
+    private fun browseFrom(country: String?): BrowseRepository {
+        val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn = false), database, connection = { SignUpConnection(country = country) })
+        return BrowseRepository(database, lists, GenresRepository(FakeGenres()), backend.popularPlaces)
+    }
 
     @Test
     fun `a member's own picks come first, a visitor has none`() = runBlocking<Unit> {
         val member = (pages.browse(isMember = true) as DataResult.Success).value
         val visitor = (pages.browse(isMember = false) as DataResult.Success).value
-        val lists = listOf(StoryListKind.Trending, StoryListKind.Completed, StoryListKind.Classics, StoryListKind.Cookbooks)
+        val lists = listOf(StoryListKind.Popular, StoryListKind.Completed, StoryListKind.Classics, StoryListKind.Cookbooks)
         assertEquals(listOf(StoryListKind.Picked) + lists, member.shelves.map { it.request.kind })
         assertEquals(lists, visitor.shelves.map { it.request.kind })
     }
@@ -71,16 +85,16 @@ class BrowseRepositoryTest {
         val before = database.answer
         database.answer = { if (it.about == "picked") listJson() else before(it) }
         val browse = (pages.browse(isMember = true) as DataResult.Success).value
-        assertEquals(StoryListKind.Trending, browse.shelves.first().request.kind)
+        assertEquals(StoryListKind.Popular, browse.shelves.first().request.kind)
     }
 
     @Test
     fun `a public shelf under five fills up with other languages, the reader's first`() = runBlocking<Unit> {
         val before = database.answer
         val few = listJson("a")
-        database.answer = { if (it.about == "trending" && it["language"] != null) few else before(it) }
-        val shelf = (pages.browse(isMember = true) as DataResult.Success).value.shelves.single { it.request.kind == StoryListKind.Trending }
-        val asked = database.questions.filter { it.about == "trending" }
+        database.answer = { if (it.about == "popular" && it["language"] != null) few else before(it) }
+        val shelf = (pages.browse(isMember = true) as DataResult.Success).value.shelves.single { it.request.kind == StoryListKind.Popular }
+        val asked = database.questions.filter { it.about == "popular" }
         assertEquals(listOf("sv,en", null), asked.map { it["language"] })
         assertEquals(listOf(null, "sv,en"), asked.map { it["languages_first"] })
         assertEquals(5, shelf.stories.size)
@@ -93,10 +107,10 @@ class BrowseRepositoryTest {
     @Test
     fun `a public shelf still under five doesn't show, a member's own picks do`() = runBlocking<Unit> {
         val before = database.answer
-        database.answer = { if (it.about in setOf("trending", "picked")) listJson("a") else before(it) }
+        database.answer = { if (it.about in setOf("popular", "picked")) listJson("a") else before(it) }
         val kinds = (pages.browse(isMember = true) as DataResult.Success).value.shelves.map { it.request.kind }
         assertTrue(StoryListKind.Picked in kinds)
-        assertFalse(StoryListKind.Trending in kinds)
+        assertFalse(StoryListKind.Popular in kinds)
         assertEquals(1, database.questions.count { it.about == "picked" })
     }
 
@@ -108,6 +122,90 @@ class BrowseRepositoryTest {
         assertEquals("ward", (pages.browse(isMember = false) as DataResult.Success).value.featured?.slug)
         database.answer = { if (it.about == "featured_stories_now") null else before(it) }
         assertNull((pages.browse(isMember = false) as DataResult.Success).value.featured)
+    }
+
+    /** Popular as the database answers it: ranked by the country, or by everyone for one with too few read stories. */
+    private fun popularRankedBy(vararg rankedCountries: String) {
+        val before = database.answer
+        database.answer = {
+            val country = it["popular_in"]?.takeIf { code -> code in rankedCountries }
+            val ranking = if (country == null) "null" else "\"$country\""
+            if (it.about == "popular") before(it)?.replace("\"popular_in\":null", "\"popular_in\":$ranking") else before(it)
+        }
+    }
+
+    private fun popularOf(browse: BrowseContent) = browse.shelves.single { it.request.kind == StoryListKind.Popular }
+
+    @Test
+    fun `popular starts on the member's own country, and for a visitor on the connection's`() = runBlocking<Unit> {
+        popularRankedBy("RO", "SE")
+        val member = (pages.browse(isMember = true) as DataResult.Success).value
+        val visitor = (pages.browse(isMember = false) as DataResult.Success).value
+        assertEquals(listOf("RO", "SE"), listOf(member, visitor).map { popularOf(it).request.key })
+        assertEquals(listOf("RO", "SE"), member.popularCountries)
+        // The country goes in its own place, never as the list's key.
+        assertTrue(database.questions.filter { it.about == "popular" }.all { it["list_key"] == null })
+    }
+
+    @Test
+    fun `a country without members starts on everywhere, with the choice there`() = runBlocking<Unit> {
+        popularRankedBy("RO", "SE")
+        val browse = (browseFrom("JP").browse(isMember = false) as DataResult.Success).value
+        assertNull(popularOf(browse).request.key)
+        assertEquals(listOf("RO", "SE"), browse.popularCountries)
+    }
+
+    @Test
+    fun `a country with too few read stories shows everyone's order and no countries`() = runBlocking<Unit> {
+        popularRankedBy("SE")
+        val browse = (pages.browse(isMember = true) as DataResult.Success).value
+        assertEquals(5, popularOf(browse).stories.size)
+        assertTrue(browse.popularCountries.isEmpty())
+    }
+
+    @Test
+    fun `another country changes only Popular`() = runBlocking<Unit> {
+        popularRankedBy("RO", "SE")
+        val browse = (pages.browse(isMember = true) as DataResult.Success).value
+        val swedish = (pages.popularIn("SE", isMember = true) as DataResult.Success).value
+        val changed = browse.withPopular(swedish)
+        assertEquals("SE", popularOf(changed).rankedIn)
+        assertEquals(browse.shelves.map { it.request.kind }, changed.shelves.map { it.request.kind })
+        assertEquals(browse.shelves.filter { it.request.kind != StoryListKind.Popular }, changed.shelves.filter { it.request.kind != StoryListKind.Popular })
+    }
+
+    @Test
+    fun `three rising writers and the ones to follow stand in the database's order, with Follow for a member`() = runBlocking<Unit> {
+        val before = database.answer
+        val writers = listOf("ana", "bo", "cy", "di").joinToString(",", "[", "]") { """{"handle":"$it","display_name":"$it","latest_story":null}""" }
+        database.answer = {
+            when (it.about) {
+                "rising_writers" -> writers
+                "writers_to_follow_now" -> """{"source":"picked","writers":[{"handle":"bo","display_name":"bo"}]}"""
+                "writer_follow_state" -> """{"following":${it["wanted_handle"] == "bo"},"follower_count":2}"""
+                else -> before(it)
+            }
+        }
+        val member = (pages.browse(isMember = true) as DataResult.Success).value.writers
+        assertEquals(listOf("ana" to false, "bo" to true, "cy" to false), member.rising.map { it.handle to it.isFollowing })
+        assertEquals(listOf<Boolean?>(true), member.toFollow.map { it.isFollowing })
+        val stopped = member.following("bo", isFollowing = false)
+        assertEquals(listOf<Boolean?>(false, false), listOf(stopped.rising[1].isFollowing, stopped.toFollow.single().isFollowing))
+        // A visitor sees the writers without a button, and nobody asks whom they follow.
+        database.questions.clear()
+        val visitor = (pages.browse(isMember = false) as DataResult.Success).value.writers
+        assertTrue(visitor.rising.all { it.isFollowing == null })
+        assertTrue(database.questions.none { it.name == "writer_follow_state" })
+    }
+
+    @Test
+    fun `the page is whole without its writers and its countries`() = runBlocking<Unit> {
+        val before = database.answer
+        val extras = setOf("rising_writers", "writers_to_follow_now", "popular_in_countries_with_members")
+        database.answer = { if (it.about in extras) null else before(it) }
+        val browse = (pages.browse(isMember = true) as DataResult.Success).value
+        assertTrue(browse.writers.rising.isEmpty() && browse.writers.toFollow.isEmpty() && browse.popularCountries.isEmpty())
+        assertNull(popularOf(browse).request.key)
     }
 
     @Test
@@ -178,7 +276,7 @@ class BrowseRepositoryTest {
     @Test
     fun `one list that doesn't come is a problem for the page, never a silent gap`() = runBlocking<Unit> {
         val before = database.answer
-        database.answer = { if (it.about == "trending") null else before(it) }
+        database.answer = { if (it.about == "popular") null else before(it) }
         assertIs<DataResult.Failure>(pages.browse(isMember = false))
         database.answer = { if (it["language"] == "en") null else before(it) }
         assertIs<DataResult.Failure>(pages.classics(isMember = false))

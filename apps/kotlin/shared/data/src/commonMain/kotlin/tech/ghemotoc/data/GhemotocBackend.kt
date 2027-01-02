@@ -145,6 +145,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The first choices after joining, and what the member likes. */
     val firstChoices: FirstChoicesRepository = FirstChoicesRepository(calls, services.tables)
 
+    /** The countries of "Popular in", and the reader's own. */
+    val popularPlaces: PopularPlacesRepository = PopularPlacesRepository(calls, firstChoices, services.connection)
+
     /** What a selected word means (S1-E4-18b). */
     val wordMeanings: WordMeaningRepository = WordMeaningRepository(services.website)
 
@@ -311,13 +314,14 @@ class GhemotocBackend private constructor(services: BackendServices) {
             uploads: FileUploads = UnavailableFileUploads,
             accountFiles: AccountFiles = UnavailableAccountFiles,
             neverBackedUp: DeviceStore = MemoryDeviceStore(),
+            connection: ConnectionSource = ConnectionSource { SignUpConnection() },
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
                 calls = calls,
                 auth = auth,
                 files = files,
-                connection = { SignUpConnection() },
+                connection = connection,
                 leakedHashes = { null },
                 tables = tables,
                 website = website,

@@ -5,4 +5,4 @@
 package tech.ghemotoc.ui.teamtexts
 
 /** Changes when a placeholder of a text gets another number. */
-internal const val PLACEHOLDER_VERSION = "bc580e7f00b3"
+internal const val PLACEHOLDER_VERSION = "c09f7ea4ca7c"

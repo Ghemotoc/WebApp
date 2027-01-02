@@ -36,6 +36,7 @@ private const val SHELF_ROWS = 5
  *
  * @param onOpenStory opens a story's page.
  * @param onOpenList opens the whole list.
+ * @param underTitle a line between the name and the covers, such as the country of Popular.
  */
 @Composable
 internal fun ShelfSection(
@@ -43,12 +44,14 @@ internal fun ShelfSection(
     content: StoryShelfContent,
     onOpenStory: (StoryCardAnswer) -> Unit,
     onOpenList: (StoryListRequest) -> Unit,
+    underTitle: @Composable () -> Unit = {},
 ) {
     val openList = { onOpenList(content.request) }
     ShelfColumn {
         // The title is a button as tall as a finger, with room of its own above its words.
         Column(Modifier.padding(top = GhemotocSpace.medium)) {
             SectionTitle(title, content.total.toString(), openList, Modifier.padding(horizontal = GhemotocSpace.pageMargin))
+            underTitle()
             val viewMore = ViewMore(title, content.total, openList).takeIf { content.hasMore }
             ShelfCoversInColumn(content.stories, onOpenStory, rowsAtMost = SHELF_ROWS, viewMore)
         }

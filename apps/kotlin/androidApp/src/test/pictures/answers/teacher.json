@@ -108,6 +108,482 @@
         ],
         "total": 3
     },
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"popular\",\"page_offset\":0,\"page_size\":20,\"popular_in\":\"RO\",\"sort_order\":\"popular\"}": {
+        "total": 8,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000002",
+                "slug": "sample-2",
+                "blurb": "The night ferry has one rule: nobody asks where it goes.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ferry to Nowhere in Particular",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000005",
+                "slug": "sample-5",
+                "blurb": "Two neighbours, one broken lift and eleven floors of gossip.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Under the Lift",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000006",
+                "slug": "sample-6",
+                "blurb": "The night nurse counts nine beds. The day nurse counts eight.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ward Nine",
+                "rating": "16_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": "RO"
+    },
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"popular\",\"page_offset\":0,\"page_size\":24,\"popular_in\":\"RO\",\"sort_order\":\"popular\"}": {
+        "total": 8,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000002",
+                "slug": "sample-2",
+                "blurb": "The night ferry has one rule: nobody asks where it goes.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ferry to Nowhere in Particular",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000005",
+                "slug": "sample-5",
+                "blurb": "Two neighbours, one broken lift and eleven floors of gossip.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Under the Lift",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000006",
+                "slug": "sample-6",
+                "blurb": "The night nurse counts nine beds. The day nurse counts eight.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ward Nine",
+                "rating": "16_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": "RO"
+    },
     "my_writing_days {}": {
         "today": "2026-12-24",
         "is_week_shown": true,
@@ -6146,6 +6622,7 @@
     ],
     "my_onboarding {}": {
         "outcome": "ok",
+        "country_code": "RO",
         "is_due": false,
         "has_handle": true,
         "age_band": "18_plus"
@@ -6387,6 +6864,11 @@
             }
         ]
     },
+    "popular_in_countries_with_members {}": [
+        "GB",
+        "RO",
+        "SE"
+    ],
     "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"da\"}": {
         "spaces": [
             {
@@ -6508,6 +6990,18 @@
         "public_bookshelves": 0
     },
     "profile_avatar_look {\"profile_handle\":\"adult_writer\"}": {
+        "recipe": null,
+        "initials_colour": "lilac"
+    },
+    "profile_avatar_look {\"profile_handle\":\"blocked\"}": {
+        "recipe": null,
+        "initials_colour": "lilac"
+    },
+    "profile_avatar_look {\"profile_handle\":\"kid_14_ok\"}": {
+        "recipe": null,
+        "initials_colour": "lilac"
+    },
+    "profile_avatar_look {\"profile_handle\":\"teen_17\"}": {
         "recipe": null,
         "initials_colour": "lilac"
     },
@@ -8862,6 +9356,32 @@
     "record_chapter_read {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": true,
     "record_chapter_read {\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": true,
     "record_chapter_read {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": true,
+    "rising_writers {\"page_size\":20}": [
+        {
+            "handle": "adult_writer",
+            "display_name": "Lia Scrie",
+            "category_slug": "fiction",
+            "headline": "Ghost stories from the salt towns",
+            "story_count": 4,
+            "follower_count": 640
+        },
+        {
+            "handle": "teen_17",
+            "display_name": "Ana M.",
+            "category_slug": "poetry",
+            "headline": null,
+            "story_count": 2,
+            "follower_count": 0
+        },
+        {
+            "handle": "blocked",
+            "display_name": "Radu Pana",
+            "category_slug": "fiction",
+            "headline": null,
+            "story_count": 1,
+            "follower_count": 12
+        }
+    ],
     "safety_contacts_for {\"wanted_country\":\"BR\"}": [
         {
             "country_code": "BR",
@@ -9712,6 +10232,14 @@
         "following": true,
         "follower_count": 2
     },
+    "writer_follow_state {\"wanted_handle\":\"blocked\"}": {
+        "following": false,
+        "follower_count": 3
+    },
+    "writer_follow_state {\"wanted_handle\":\"kid_14_ok\"}": {
+        "following": false,
+        "follower_count": 3
+    },
     "writer_follow_state {\"wanted_handle\":\"teacher\"}": {
         "following": false,
         "follower_count": 0
@@ -10341,5 +10869,38 @@
     "story_rank_place {\"story_slug\":\"sample-1\"}": null,
     "story_list_links {\"story_slug\":\"sample-1\"}": [],
     "more_by_writer {\"story_slug\":\"sample-1\"}": {"stories": []},
+    "writer_follow_state {\"wanted_handle\":\"teen_17\"}": {
+        "following": false,
+        "follower_count": 3
+    },
+    "writers_to_follow_now {}": {
+        "source": "automatic",
+        "writers": [
+            {
+                "handle": "blocked",
+                "display_name": "Radu Pana",
+                "category_slug": "fiction",
+                "headline": null,
+                "story_count": 1,
+                "follower_count": 12
+            },
+            {
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "category_slug": "fiction",
+                "headline": "Ghost stories from the salt towns",
+                "story_count": 4,
+                "follower_count": 640
+            },
+            {
+                "handle": "kid_14_ok",
+                "display_name": "kid_14_ok",
+                "category_slug": "essay",
+                "headline": null,
+                "story_count": 1,
+                "follower_count": 3
+            }
+        ]
+    },
     "stories_like_this {\"story_slug\":\"sample-1\"}": {"stories": []}
 }

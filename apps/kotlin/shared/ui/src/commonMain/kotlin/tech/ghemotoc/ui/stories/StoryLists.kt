@@ -24,10 +24,18 @@ private const val ENGLISH = "en"
 /** The language of a list that keeps to none, also in its address (the website's everyLanguage). */
 const val EVERY_LANGUAGE = "any"
 
-/** The lists the app shows. @property key the database's name for it (browse_stories()'s list_kind). */
-enum class StoryListKind(val key: String) {
+/**
+ * The lists the app shows.
+ *
+ * @property key the database's name for it (browse_stories()'s list_kind).
+ * @property address its name in the app's own addresses, which tells two lists with the same [key] apart.
+ */
+enum class StoryListKind(val key: String, val address: String = key) {
     Following("following"),
     Trending("trending"),
+
+    /** The most read, in one country or everywhere; the request's key is the country (MARKETS-2d). */
+    Popular("popular", address = "popular_in"),
     Picked("picked"),
     Rising("rising"),
     Completed("completed"),
@@ -59,8 +67,8 @@ enum class StoryListKind(val key: String) {
         }
 
     companion object {
-        /** The list called [key], or null for a name this version doesn't know. */
-        fun fromKey(key: String): StoryListKind? = entries.firstOrNull { it.key == key }
+        /** The list with this [address], or null for a name this version doesn't know. */
+        fun fromAddress(address: String): StoryListKind? = entries.firstOrNull { it.address == address }
     }
 }
 
@@ -82,7 +90,8 @@ enum class StoryLength(val key: String) {
 /**
  * Which list, with its filters.
  *
- * @property key the category, the genre, the tag, the writer or the search words, for those lists.
+ * @property key the category, the genre, the tag, the writer or the search words, for those lists; for
+ *   Popular the country, or null for everywhere.
  * @property rating only stories with this rating's name; ALL_AGES stands for Everyone, which is stored
  *   as ALL_AGES or V13_PLUS (S1-E3-15).
  * @property language only this language, EVERY_LANGUAGE for no filter, or null for the list's own rule.
@@ -116,12 +125,12 @@ data class StoryListRequest(
     /** The database's list: with a chip on, a genre lists only its books of recipes and guides. */
     internal val askedKind: StoryListKind get() = if (cookbookChips.isEmpty()) kind else StoryListKind.Cookbooks
 
-    /** What the database takes as the list's key: a genre goes in a place of its own, and the chips here. */
+    /** What the database takes as the list's key: a genre and a country go in places of their own, and the chips here. */
     internal val askedKey: String?
         get() = when {
             // In one order, so that the same chips always ask the same question.
             cookbookChips.isNotEmpty() -> CookbookChip.entries.filter { it in cookbookChips }.joinToString(",") { it.key }
-            kind == StoryListKind.Genre -> null
+            kind == StoryListKind.Genre || kind == StoryListKind.Popular -> null
             else -> key
         }
 
@@ -164,6 +173,7 @@ class StoryListRepository(private val calls: DatabaseCalls, private val interfac
         val args = BrowseStoriesRpc.Args(
             listKind = request.askedKind.key,
             listKey = request.askedKey,
+            popularIn = request.key.takeIf { request.kind == StoryListKind.Popular },
             genreSlug = request.key.takeIf { request.kind == StoryListKind.Genre },
             completion = request.completion,
             storyRating = request.rating.takeUnless { it.isForEveryone },
@@ -227,8 +237,19 @@ const val SHELF_SIZE = 20
 /** The fewest stories a public shelf shows (S1-E5-24; the website's shelfMinimum.ts). */
 const val SHELF_MINIMUM = 5
 
-/** One shelf and the list it is the start of. @property total how many the whole list holds. */
-data class StoryShelfContent(val request: StoryListRequest, val stories: List<StoryCardAnswer>, val total: Int) {
+/**
+ * One shelf and the list it is the start of.
+ *
+ * @property total how many the whole list holds.
+ * @property rankedIn the country whose readers gave Popular its order, or null for everyone's: a country
+ *   with too few read stories gets everyone's order.
+ */
+data class StoryShelfContent(
+    val request: StoryListRequest,
+    val stories: List<StoryCardAnswer>,
+    val total: Int,
+    val rankedIn: String? = null,
+) {
     /** True when the list goes on past the shelf. */
     val hasMore: Boolean get() = total > stories.size
 
@@ -241,12 +262,13 @@ data class StoryShelfContent(val request: StoryListRequest, val stories: List<St
 
     /** A list for everyone in the reader's languages; a genre's or a tag's page has a row of its own. */
     private val isPublic: Boolean
-        get() = request.kind.followsReadingLanguages && request.kind != StoryListKind.Picked && request.key == null
+        get() = request.kind.followsReadingLanguages && request.kind != StoryListKind.Picked &&
+            (request.key == null || request.kind == StoryListKind.Popular)
 }
 
 /** The shelf at the start of [list]; Completed shows at most one Bible and one anthem (S1-E11-85). */
 fun shelfOf(request: StoryListRequest, list: StoryListAnswer): StoryShelfContent {
     val stories = list.stories.take(SHELF_SIZE)
     val shown = if (request.kind == StoryListKind.Completed) oneOfAKind(stories) else stories
-    return StoryShelfContent(request, shown, list.total)
+    return StoryShelfContent(request, shown, list.total, list.popularIn)
 }

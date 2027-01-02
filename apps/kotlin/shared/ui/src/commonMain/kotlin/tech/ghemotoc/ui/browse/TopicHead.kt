@@ -170,15 +170,15 @@ internal fun TopicHead(
 ) {
     Column(Modifier.fillMaxWidth()) {
         if (count != null || state.isFollowing != null) {
-            CountLine(count) { if (state.isFollowing != null) FollowTopic(state.isFollowing, title, onFollow) }
+            CountLine(count) { if (state.isFollowing != null) FollowSmall(state.isFollowing, title, onFollow) }
         }
         if (state.tags.isNotEmpty()) TagLine(topic, state.tags, onOpenTag)
     }
 }
 
-/** Follow, or Following with a tick, which stays pressed. */
+/** Follow, or Following with a tick, which stays pressed. @param title the genre, tag or writer, said with the button. */
 @Composable
-private fun FollowTopic(isFollowing: Boolean, title: String, onFollow: (Boolean) -> Unit) = QuietButton(
+internal fun FollowSmall(isFollowing: Boolean, title: String, onFollow: (Boolean) -> Unit) = QuietButton(
     stringResource(if (isFollowing) Res.string.people__follow__following else Res.string.people__follow__follow),
     onClick = { onFollow(!isFollowing) },
     icon = if (isFollowing) GhemotocIcons.Check else null,

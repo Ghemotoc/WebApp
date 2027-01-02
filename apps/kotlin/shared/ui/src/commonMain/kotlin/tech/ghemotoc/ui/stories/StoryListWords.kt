@@ -20,6 +20,7 @@ import tech.ghemotoc.ui.resources.discovery__lists__cookbooks
 import tech.ghemotoc.ui.resources.discovery__lists__following
 import tech.ghemotoc.ui.resources.discovery__lists__new
 import tech.ghemotoc.ui.resources.discovery__lists__picked
+import tech.ghemotoc.ui.resources.discovery__lists__popular
 import tech.ghemotoc.ui.resources.discovery__lists__rising
 import tech.ghemotoc.ui.resources.discovery__lists__search
 import tech.ghemotoc.ui.resources.discovery__lists__tag
@@ -104,6 +105,7 @@ internal fun listTitle(request: StoryListRequest): String = listTitle(request.ki
 internal fun listTitle(kind: StoryListKind, key: String? = null, language: String? = null): String = when (kind) {
     StoryListKind.Following -> stringResource(Res.string.discovery__lists__following)
     StoryListKind.Trending -> stringResource(Res.string.common__website__trending)
+    StoryListKind.Popular -> stringResource(Res.string.discovery__lists__popular)
     StoryListKind.Picked -> stringResource(Res.string.discovery__lists__picked)
     StoryListKind.Rising -> stringResource(Res.string.discovery__lists__rising)
     StoryListKind.Completed -> stringResource(Res.string.discovery__lists__completed)

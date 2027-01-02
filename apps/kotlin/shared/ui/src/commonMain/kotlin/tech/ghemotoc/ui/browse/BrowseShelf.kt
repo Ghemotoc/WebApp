@@ -30,15 +30,16 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 internal fun AppNavigator.openWholeList(request: StoryListRequest) =
     open(AppRoute.StoryList(request.kind, request.key, request.language))
 
-/** A shelf of Browse or Classics. */
+/** A shelf of Browse or Classics. @param underTitle a line between its name and its covers. */
 @Composable
-internal fun BrowseShelf(title: String, content: StoryShelfContent) {
+internal fun BrowseShelf(title: String, content: StoryShelfContent, underTitle: @Composable () -> Unit = {}) {
     val navigator = LocalAppNavigator.current
     ShelfSection(
         title,
         content,
         onOpenStory = { navigator.open(AppRoute.Story(it.slug)) },
         onOpenList = navigator::openWholeList,
+        underTitle = underTitle,
     )
 }
 

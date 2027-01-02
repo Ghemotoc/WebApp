@@ -69,6 +69,7 @@ import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.platform.countryName
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSearch__storiesBy
 import tech.ghemotoc.ui.resources.discovery__seeAll__clearFilters
@@ -94,6 +95,7 @@ import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.foundCount
 import tech.ghemotoc.ui.stories.hasCookbookChips
 import tech.ghemotoc.ui.stories.listTitle
+import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.sortName
 import tech.ghemotoc.ui.stories.storyFactsOfOneWriter
 import tech.ghemotoc.ui.stories.storyGrid
@@ -128,7 +130,12 @@ class StoryListViewModel(backend: GhemotocBackend, language: String, first: Stor
         first.topic?.let { TopicLoader(viewModelScope, backend.session.signInState, backend.calls, it).apply { read() } }
 
     /** What the Filter window offers. */
-    val filters = FilterChoicesLoader(viewModelScope, backend.moods, backend.calls)
+    val filters = FilterChoicesLoader(
+        viewModelScope,
+        backend.moods,
+        backend.calls,
+        backend.popularPlaces.takeIf { first.kind == StoryListKind.Popular },
+    )
 }
 
 /** What a tap on a list can do. */
@@ -282,6 +289,11 @@ private fun ListHead(
     val topic = request.topic
     when {
         request.kind == StoryListKind.Writer -> CountLine(count) { SortLink(request, filter.change) }
+        // Popular says where: "1,240 stories · Sweden".
+        request.kind == StoryListKind.Popular -> {
+            val country = request.key?.let { countryName(it, interfaceLanguage()) }
+            StoryListHead(filter, metaLine(count, country), onOpenFilter)
+        }
         topic == null || topicState == null -> StoryListHead(filter, count, onOpenFilter)
         // Follow stands at the end of the count, so the filters get a line of their own, named by the order (board A06).
         else -> Column {

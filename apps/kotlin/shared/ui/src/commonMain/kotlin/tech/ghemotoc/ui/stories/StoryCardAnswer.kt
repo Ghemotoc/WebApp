@@ -98,9 +98,10 @@ data class StoryCardAnswer(
         )
 }
 
-/** One page of browse_stories(). */
+/** One page of browse_stories(). @property popularIn the country whose order Popular is in, or null for everyone's. */
 @Serializable
 data class StoryListAnswer(
     val total: Int = 0,
     val stories: List<StoryCardAnswer> = emptyList(),
+    @SerialName("popular_in") val popularIn: String? = null,
 )

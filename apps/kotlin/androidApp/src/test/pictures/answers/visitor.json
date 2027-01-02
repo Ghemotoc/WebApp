@@ -440,6 +440,520 @@
         ],
         "popular_in": null
     },
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"cookbooks\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
+        "popular_in": null,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9300-000000000001",
+                "slug": "cook-1",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "The Sunday Kitchen",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000002",
+                "slug": "cook-2",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Soups for the Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000003",
+                "slug": "cook-3",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Bread Without a Mixer",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000004",
+                "slug": "cook-4",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Twelve Jams",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000005",
+                "slug": "cook-5",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "One Pot, Six Evenings",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000006",
+                "slug": "cook-6",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Pies and Crusts",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000007",
+                "slug": "cook-7",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Bread on a Budget",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000008",
+                "slug": "cook-8",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Lunchbox Notes",
+                "rating": "16_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "ana.grows",
+                    "display_name": "ana.grows",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000009",
+                "slug": "cook-9",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Tea and Something",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            }
+        ],
+        "total": 54
+    },
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"popular\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
+        "total": 8,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000002",
+                "slug": "sample-2",
+                "blurb": "The night ferry has one rule: nobody asks where it goes.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ferry to Nowhere in Particular",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000005",
+                "slug": "sample-5",
+                "blurb": "Two neighbours, one broken lift and eleven floors of gossip.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Under the Lift",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T20:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000008",
+                "slug": "sample-8",
+                "blurb": "Every apple is painted. Someone has started eating them.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Counterfeit Orchard",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
+            }
+        ],
+        "popular_in": null
+    },
     "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "total": 19,
         "stories": [
@@ -1328,6 +1842,192 @@
         ],
         "popular_in": null
     },
+    "browse_stories {\"list_kind\":\"classics\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
+        "total": 6,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000008",
+                "slug": "sample-8",
+                "blurb": "Every apple is painted. Someone has started eating them.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Counterfeit Orchard",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000010",
+                "slug": "sample-10",
+                "blurb": "An essay about losing to a nine-year-old, forty-one times.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "On Being Bad at Chess",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000011",
+                "slug": "sample-11",
+                "blurb": "The power goes out at nine. The stories start at five past.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Block C, 1974",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000012",
+                "slug": "sample-12",
+                "blurb": "Snow covers the map faster than she can draw it.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Cartographer’s Unreasonably Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000021",
+                "slug": "sample-21",
+                "blurb": "They only sing when the town lies.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Clockwork Sparrows",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000022",
+                "slug": "sample-22",
+                "blurb": "A family saga, one lunch at a time.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Seven Sundays",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T00:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "cookbook_genre_counts {\"language\":\"en\"}": {
+        "cookery": 264,
+        "crafts_and_making": 48,
+        "food_writing": 48,
+        "home_and_garden": 71
+    },
     "country_age_rules?id,country_code,region_code,minimum_age,parental_consent_below,signup_blocked_below": [
         {
             "id": "9e53bb78-6825-4752-89a0-850fa8f81487",
@@ -1938,6 +2638,107 @@
         {
             "key": "picture_uploads",
             "is_enabled": true
+        }
+    ],
+    "featured_stories_now {}": [
+        {
+            "id": "00000000-0000-4000-9100-000000000003",
+            "slug": "sample-3",
+            "blurb": "A dog, a field and the longest summer.",
+            "cover": {
+                "kind": "automatic",
+                "style": "label",
+                "accent": null,
+                "design": null,
+                "background": null,
+                "title_font": "reading"
+            },
+            "reads": 1911,
+            "title": "Poppy",
+            "rating": "all_ages",
+            "writer": {
+                "rank": null,
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "app_only": false,
+            "languages": [],
+            "category_slug": "fiction",
+            "chapter_count": 6,
+            "language_code": "en",
+            "completion_status": "completed",
+            "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+        }
+    ],
+    "genres?slug,name_en,name_ro,names,position,minimum_rating": [
+        {
+            "slug": "cookery",
+            "name_en": "Cookery",
+            "name_ro": "Bucătărie",
+            "names": {
+                "sv": "Matlagning",
+                "nb": "Matlaging",
+                "da": "Madlavning",
+                "de": "Kochen",
+                "fr": "Recettes",
+                "es": "Cocina",
+                "it": "Cucina",
+                "pt": "Culinária"
+            },
+            "position": 628,
+            "minimum_rating": "all_ages"
+        },
+        {
+            "slug": "crafts_and_making",
+            "name_en": "Crafts and making",
+            "name_ro": "Lucru manual",
+            "names": {
+                "sv": "Hantverk och pyssel",
+                "nb": "Håndarbeid og hobby",
+                "da": "Håndarbejde og håndværk",
+                "de": "Basteln und Selbermachen",
+                "fr": "Loisirs créatifs",
+                "es": "Manualidades",
+                "it": "Artigianato e fai da te",
+                "pt": "Artesanato"
+            },
+            "position": 629,
+            "minimum_rating": "all_ages"
+        },
+        {
+            "slug": "home_and_garden",
+            "name_en": "Home and garden",
+            "name_ro": "Casă și grădină",
+            "names": {
+                "sv": "Hem och trädgård",
+                "nb": "Hus og hage",
+                "da": "Hus og have",
+                "de": "Haus und Garten",
+                "fr": "Maison et jardin",
+                "es": "Hogar y jardín",
+                "it": "Casa e giardino",
+                "pt": "Casa e jardim"
+            },
+            "position": 630,
+            "minimum_rating": "all_ages"
+        },
+        {
+            "slug": "food_writing",
+            "name_en": "Food and drink",
+            "name_ro": "Gastronomie",
+            "names": {
+                "sv": "Mat och dryck",
+                "nb": "Mat og drikke",
+                "da": "Mad og drikke",
+                "de": "Essen und Trinken",
+                "fr": "Cuisine et boissons",
+                "es": "Comida y bebida",
+                "it": "Cibo e bevande",
+                "pt": "Comida e bebida"
+            },
+            "position": 609,
+            "minimum_rating": "all_ages"
         }
     ],
     "get_chapter {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
@@ -2878,6 +3679,53 @@
             "legal_documents": {
                 "slug": "privacy"
             }
+        }
+    ],
+    "popular_in_countries_with_members {}": [
+        "GB",
+        "RO",
+        "SE"
+    ],
+    "profile_avatar_look {\"profile_handle\":\"adult_writer\"}": {
+        "recipe": null,
+        "initials_colour": "lilac"
+    },
+    "profile_avatar_look {\"profile_handle\":\"blocked\"}": {
+        "recipe": null,
+        "initials_colour": "lilac"
+    },
+    "profile_avatar_look {\"profile_handle\":\"kid_14_ok\"}": {
+        "recipe": null,
+        "initials_colour": "lilac"
+    },
+    "profile_avatar_look {\"profile_handle\":\"teen_17\"}": {
+        "recipe": null,
+        "initials_colour": "lilac"
+    },
+    "rising_writers {\"page_size\":20}": [
+        {
+            "handle": "adult_writer",
+            "display_name": "Lia Scrie",
+            "category_slug": "fiction",
+            "headline": "Ghost stories from the salt towns",
+            "story_count": 4,
+            "follower_count": 640
+        },
+        {
+            "handle": "teen_17",
+            "display_name": "Ana M.",
+            "category_slug": "poetry",
+            "headline": null,
+            "story_count": 2,
+            "follower_count": 0
+        },
+        {
+            "handle": "blocked",
+            "display_name": "Radu Pana",
+            "category_slug": "fiction",
+            "headline": null,
+            "story_count": 1,
+            "follower_count": 12
         }
     ],
     "settings?key,value": [
@@ -5312,6 +6160,35 @@
         "total": 0,
         "has_more": false,
         "comments": []
+    },
+    "writers_to_follow_now {}": {
+        "source": "automatic",
+        "writers": [
+            {
+                "handle": "blocked",
+                "display_name": "Radu Pana",
+                "category_slug": "fiction",
+                "headline": null,
+                "story_count": 1,
+                "follower_count": 12
+            },
+            {
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "category_slug": "fiction",
+                "headline": "Ghost stories from the salt towns",
+                "story_count": 4,
+                "follower_count": 640
+            },
+            {
+                "handle": "kid_14_ok",
+                "display_name": "kid_14_ok",
+                "category_slug": "essay",
+                "headline": null,
+                "story_count": 1,
+                "follower_count": 3
+            }
+        ]
     },
     "paragraph_comment_counts {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
         "comments_enabled": true,
