@@ -1,0 +1,50 @@
+{
+  "row": {
+    "label": "Guess the title",
+    "before": "Up to three paragraphs can show in the game on the home page.",
+    "pick": "Pick paragraphs",
+    "since_one": "<b>{{count}} paragraph in the game</b> since {{day}}.",
+    "since_few": "<b>{{count}} paragraphs in the game</b> since {{day}}.",
+    "since_other": "<b>{{count}} paragraphs in the game</b> since {{day}}.",
+    "shown_zero": "<b>No paragraph in the game.</b>",
+    "shown_one": "<b>{{count}} paragraph in the game.</b>",
+    "shown_few": "<b>{{count}} paragraphs in the game.</b>",
+    "shown_other": "<b>{{count}} paragraphs in the game.</b>",
+    "left_one": "One left because the chapter changed.",
+    "left_few": "{{count}} left because the chapter changed.",
+    "left_other": "{{count}} left because the chapter changed.",
+    "change": "Change",
+    "again": "Pick again",
+    "stop": "Stop showing",
+    "stopFailed": "That didn’t work. Press Stop showing again.",
+    "tooShort": "This opens when the story is longer. One paragraph can be a tenth of it at most.",
+    "notNow": "Nothing shows in the game now. The story has to be public, rated Everyone and open in every country."
+  },
+  "page": {
+    "documentTitle": "Guess the title · {{story}}",
+    "heading": "Guess the title",
+    "settings": "Story settings",
+    "lead": "Pick up to three paragraphs for the game on the home page. New readers guess the story, then start reading.",
+    "pickHeading": "Pick the paragraphs",
+    "chapter": "Chapter",
+    "chapterOption": "{{number}}. {{title}}",
+    "chapterUntitled": "Chapter {{number}}",
+    "picked": "{{count}} of {{limit}} picked. Paragraphs that are too long, too short or name the title or the writer are left out.",
+    "full": "Three are picked. Clear one to pick another.",
+    "previewHeading": "In the game",
+    "previous": "Previous paragraph",
+    "next": "Next paragraph",
+    "previewEmpty": "A picked paragraph shows here.",
+    "why": "Visitors to the home page may see these paragraphs in Guess the title. They see the title and your pen name or username after they guess. We don’t change your words and we use them for nothing else. You can stop at any time in the story’s settings.",
+    "save": "Show in the game",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "notFound": "There’s nothing to pick for this story.",
+    "problems": {
+      "not_available": "This story can’t be in the game right now.",
+      "pick_one_to_three": "Pick one to three paragraphs.",
+      "paragraph_changed": "The chapter changed in the meantime. Pick the paragraphs again.",
+      "failed": "That didn’t work. Try again."
+    }
+  }
+}

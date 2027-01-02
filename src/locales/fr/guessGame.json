@@ -1,0 +1,13 @@
+{
+  "row": {
+    "label": "Devine le titre",
+    "stop": "Ne plus montrer",
+    "stopFailed": "Ça n’a pas marché. Appuie encore sur Ne plus montrer."
+  },
+  "page": {
+    "heading": "Devine le titre",
+    "settings": "Paramètres de l’histoire",
+    "why": "Les personnes qui visitent la page d’accueil peuvent voir ces paragraphes dans Devine le titre. Après leur réponse, elles voient le titre et ton nom de plume ou ton nom d’utilisateur. Nous ne changeons pas tes mots et ne les utilisons pour rien d’autre. Tu peux arrêter à tout moment dans les paramètres de l’histoire.",
+    "save": "Montrer dans le jeu"
+  }
+}

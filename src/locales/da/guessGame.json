@@ -1,0 +1,13 @@
+{
+  "row": {
+    "label": "Gæt titlen",
+    "stop": "Stop visningen",
+    "stopFailed": "Det gik ikke. Tryk på Stop visningen igen."
+  },
+  "page": {
+    "heading": "Gæt titlen",
+    "settings": "Indstillinger for fortællingen",
+    "why": "Besøgende på forsiden kan få vist disse afsnit i Gæt titlen. Efter gættet ser de titlen og dit pseudonym eller brugernavn. Vi ændrer ikke dine ord, og vi bruger dem ikke til andet. Du kan stoppe når som helst i indstillingerne for fortællingen.",
+    "save": "Vis i spillet"
+  }
+}

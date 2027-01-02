@@ -1,0 +1,13 @@
+{
+  "row": {
+    "label": "Titel erraten",
+    "stop": "Nicht mehr zeigen",
+    "stopFailed": "Das hat nicht geklappt. Drücke noch einmal auf Nicht mehr zeigen."
+  },
+  "page": {
+    "heading": "Titel erraten",
+    "settings": "Einstellungen der Geschichte",
+    "why": "Wer die Startseite besucht, kann diese Absätze in Titel erraten sehen. Nach dem Raten erscheinen der Titel und dein Pseudonym oder Benutzername. Wir ändern deine Worte nicht und verwenden sie für nichts anderes. Du kannst das jederzeit in den Einstellungen der Geschichte beenden.",
+    "save": "Im Spiel zeigen"
+  }
+}

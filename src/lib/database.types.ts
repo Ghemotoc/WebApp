@@ -2553,6 +2553,7 @@ export type Database = {
           } | null;
           first_reader_share_problem: string | null;
           first_reader_suggestions: Json | null;
+          guess_game_chapter_fits: boolean | null;
           is_adult_chapter_refused: boolean | null;
           mark_chapter_last: undefined | null;
         };
@@ -2564,6 +2565,7 @@ export type Database = {
           | 'first_reader_draft'
           | 'first_reader_share_problem'
           | 'first_reader_suggestions'
+          | 'guess_game_chapter_fits'
           | 'is_adult_chapter_refused'
           | 'mark_chapter_last';
         Insert: {
@@ -6193,6 +6195,56 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      guess_game_picks: {
+        Row: {
+          chapter_id: string;
+          created_at: string;
+          id: string;
+          paragraph_key: string;
+          story_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          chapter_id: string;
+          created_at?: string;
+          id?: string;
+          paragraph_key: string;
+          story_id: string;
+          user_id: string;
+        };
+        Update: {
+          chapter_id?: string;
+          created_at?: string;
+          id?: string;
+          paragraph_key?: string;
+          story_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'guess_game_picks_chapter_id_fkey';
+            columns: ['chapter_id'];
+            isOneToOne: false;
+            referencedRelation: 'chapters';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'guess_game_picks_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: false;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'guess_game_picks_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       guide_reviews: {
         Row: {
@@ -11791,6 +11843,17 @@ export type Database = {
           comment_pause_json: Json | null;
           edition_is_original: boolean | null;
           edition_is_readable: boolean | null;
+          guess_game_picks_now: {
+            agreed_at: string;
+            chapter_code: string;
+            chapter_id: string;
+            chapter_position: number;
+            chapter_title: string;
+            paragraph_key: string;
+            passage: string;
+            place: number;
+          } | null;
+          guess_game_story_fits: boolean | null;
           historical_document_json: Json | null;
           link_card_cover_is_plain: boolean | null;
           link_card_own_cover: Json | null;
@@ -11864,6 +11927,8 @@ export type Database = {
           | 'comment_pause_json'
           | 'edition_is_original'
           | 'edition_is_readable'
+          | 'guess_game_picks_now'
+          | 'guess_game_story_fits'
           | 'historical_document_json'
           | 'link_card_cover_is_plain'
           | 'link_card_own_cover'
@@ -20081,6 +20146,7 @@ export type Database = {
       free_limit_reached: { Args: { current_count: number; limit_name: string }; Returns: boolean };
       free_pro_end: { Args: { end_from_joining: string; reason: string }; Returns: string };
       free_story_slug: { Args: { wanted_slug: string }; Returns: string };
+      game_passage: { Args: { skip_slug?: string; wanted_language?: string }; Returns: Json };
       generate_invite_code: { Args: Record<PropertyKey, never>; Returns: string };
       genre_name_in: {
         Args: {
@@ -20158,6 +20224,64 @@ export type Database = {
         };
         Returns: string;
       };
+      guess_game_chapter_fits: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      guess_game_is_under_review: {
+        Args: { item_kind: Database['public']['Enums']['reportable_type']; target_id: string };
+        Returns: boolean;
+      };
+      guess_game_paragraphs: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: {
+          paragraph_key: string;
+          passage: string;
+          place: number;
+        }[];
+      };
+      guess_game_picks_now: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: {
+          agreed_at: string;
+          chapter_code: string;
+          chapter_id: string;
+          chapter_position: number;
+          chapter_title: string;
+          paragraph_key: string;
+          passage: string;
+          place: number;
+        }[];
+      };
+      guess_game_story_fits: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      guess_game_writer_fits: { Args: { person_id: string }; Returns: boolean };
       guide_by_address: {
         Args: { guide_address: string; visitor_country?: string; wanted_language?: string };
         Returns: {
@@ -21734,6 +21858,14 @@ export type Database = {
       };
       my_follows: { Args: Record<PropertyKey, never>; Returns: Json };
       my_greeting: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_guess_game: { Args: { story_slug: string }; Returns: Json };
+      my_guess_game_paragraphs: {
+        Args: { chapter_code: string; story_slug: string };
+        Returns: {
+          paragraph_key: string;
+          passage: string;
+        }[];
+      };
       my_home_comment_invitations: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -22411,6 +22543,7 @@ export type Database = {
         Args: { opening_only: boolean; skip_slug: string; wanted_language: string };
         Returns: Json;
       };
+      pick_member_passage: { Args: { skip_slug: string; wanted_language: string }; Returns: Json };
       picture_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
       picture_is_visible: { Args: { bucket: string; path: string }; Returns: boolean };
       picture_item_content: { Args: { picture_id: string }; Returns: Json };
@@ -24011,6 +24144,7 @@ export type Database = {
         Args: { criteria: Json; target_template_id?: string; template_name: string };
         Returns: Json;
       };
+      save_my_guess_game_picks: { Args: { picks: Json; story_slug: string }; Returns: Json };
       save_my_preferences: {
         Args: { read_categories: string[]; topic_tag_ids: string[]; write_categories: string[] };
         Returns: undefined;
@@ -25245,6 +25379,7 @@ export type Database = {
         Returns: Json;
       };
       stop_first_readers: { Args: { chapter_code: string }; Returns: Json };
+      stop_my_guess_game: { Args: { story_slug: string }; Returns: undefined };
       stop_reading_habit: { Args: Record<PropertyKey, never>; Returns: undefined };
       storage_files_to_sweep: {
         Args: { max_files?: number };

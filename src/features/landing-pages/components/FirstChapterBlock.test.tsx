@@ -33,6 +33,7 @@ const passage = {
   chapterTitle: 'Playing Pilgrims',
   // No guess on this block (HERO-1's choices only play on the home page's hero).
   choices: [],
+  memberChapterId: null,
 };
 
 describe('FirstChapterBlock', () => {

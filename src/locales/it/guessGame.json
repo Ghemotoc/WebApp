@@ -1,0 +1,13 @@
+{
+  "row": {
+    "label": "Indovina il titolo",
+    "stop": "Non mostrare più",
+    "stopFailed": "Non ha funzionato. Premi di nuovo Non mostrare più."
+  },
+  "page": {
+    "heading": "Indovina il titolo",
+    "settings": "Impostazioni della storia",
+    "why": "Chi visita la pagina iniziale può vedere questi paragrafi in Indovina il titolo. Dopo la risposta vede il titolo e il tuo pseudonimo o nome utente. Non cambiamo le tue parole e non le usiamo per nient’altro. Puoi smettere in qualsiasi momento nelle impostazioni della storia.",
+    "save": "Mostra nel gioco"
+  }
+}

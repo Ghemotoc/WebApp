@@ -1,0 +1,13 @@
+{
+  "row": {
+    "label": "Adivina el título",
+    "stop": "Dejar de mostrar",
+    "stopFailed": "No ha funcionado. Pulsa Dejar de mostrar otra vez."
+  },
+  "page": {
+    "heading": "Adivina el título",
+    "settings": "Configuración de la historia",
+    "why": "Quienes visitan la página de inicio pueden ver estos párrafos en Adivina el título. Después de responder, ven el título y tu seudónimo o nombre de usuario. No cambiamos tus palabras ni las usamos para nada más. Puedes dejar de mostrarlos cuando quieras en la configuración de la historia.",
+    "save": "Mostrar en el juego"
+  }
+}

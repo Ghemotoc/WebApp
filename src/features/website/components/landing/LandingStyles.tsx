@@ -4,11 +4,12 @@
  * big quotation mark behind the passage, the hero's larger text and the small editor's boxes. The
  * thread that joins the three steps has its own file, ThreadStyles (S1-E11-92).
  *
- * Why a style element here, not in src/styles: only the home page uses it, so it travels with that
- * page. React 19 hoists a <style> with an href and a precedence into the head once (inline styles
+ * Why a style element here, not in src/styles: only the home page's parts need it, so it travels
+ * with them. React 19 hoists a <style> with an href and a precedence into the head once (inline styles
  * are allowed by the security headers, server/security-headers.ts). The same way as
  * AboutMotionStyles.
- * Who draws it: WebsiteHomePage. What it calls: nothing. Colors come only from tokens.css.
+ * Who draws it: WebsiteHomePage, and GuessPreview for the paper card (S1-E11-114).
+ * What it calls: nothing. Colors come only from tokens.css.
  */
 
 /**
