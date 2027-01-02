@@ -11,6 +11,7 @@ import { requireClient } from '@/features/account/hooks/useMyNames';
 import {
   addNameWord,
   addReservedName,
+  fetchNamesLikeStaff,
   fetchNameWords,
   fetchReservedNames,
   removeNameWord,
@@ -47,7 +48,7 @@ async function applyChange(change: NameRuleChange): Promise<void> {
  *
  * @param wordLanguage - which list to search, 'ro' or 'en'
  * @param wordSearch - part of a word; empty for the first ones
- * @returns the names, the words, their totals and load state, and change()
+ * @returns the names, the members' names like staff, the words, their totals and load state, and change()
  */
 export function useNameRules(wordLanguage: string, wordSearch: string) {
   const queryClient = useQueryClient();
@@ -55,6 +56,11 @@ export function useNameRules(wordLanguage: string, wordSearch: string) {
     queryKey: ['settings-admin', 'reserved-names'],
     retry: false,
     queryFn: async () => fetchReservedNames(await requireClient()),
+  });
+  const likeStaff = useQuery({
+    queryKey: ['settings-admin', 'names-like-staff'],
+    retry: false,
+    queryFn: async () => fetchNamesLikeStaff(await requireClient()),
   });
   const words = useQuery({
     queryKey: ['settings-admin', 'name-words', wordLanguage, wordSearch],
@@ -67,10 +73,14 @@ export function useNameRules(wordLanguage: string, wordSearch: string) {
   });
   return {
     names: names.data ?? [],
+    /** Names of members that hold a staff title; undefined until they are read. */
+    namesLikeStaff: likeStaff.data,
     words: words.data?.words ?? [],
     wordTotal: words.data?.total ?? 0,
     loadFailure:
-      shownFailureOf(names.isError, names.error) ?? shownFailureOf(words.isError, words.error),
+      shownFailureOf(names.isError, names.error) ??
+      shownFailureOf(likeStaff.isError, likeStaff.error) ??
+      shownFailureOf(words.isError, words.error),
     change: (change: NameRuleChange) => mutation.mutateAsync(change),
     isChanging: mutation.isPending,
     changeFailure: shownFailureOf(mutation.isError, mutation.error),

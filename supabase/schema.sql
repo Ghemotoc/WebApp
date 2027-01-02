@@ -10585,6 +10585,34 @@ COMMENT ON FUNCTION "public"."admin_name_tag"("tag_id" "uuid", "names" "jsonb") 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_names_like_staff"() RETURNS TABLE("user_id" "uuid", "name_kind" "text", "name" "text")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not public.staff_may('settings', 'view') then
+    raise exception 'Only staff can see these names.' using errcode = 'insufficient_privilege';
+  end if;
+  return query
+  select profiles.id, given.kind, given.name
+  from public.profiles
+  cross join lateral (values ('handle', profiles.handle), ('pen_name', profiles.pen_name)) as given (kind, name)
+  where profiles.deleted_at is null and given.name is not null
+    and public.reserved_reason_of_name(given.name) = 'staff'
+    and not public.name_is_approved(profiles.id, given.kind, given.name)
+    and not public.is_any_staff_account(profiles.id)
+  order by lower(given.name);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_names_like_staff"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_names_like_staff"() IS 'Staff who may see the settings: members whose username or pen name holds a staff title and wasn''t approved. Changes nothing (S1-E18-62).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_names_to_write"("wanted_language" "text") RETURNS TABLE("kind" "text", "key" "text", "english" "text", "romanian" "text", "is_waiting" boolean)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -26870,11 +26898,7 @@ begin
     return word_outcome;
   end if;
   -- Step 4: someone else's name that looks the same.
-  if exists (
-    select 1 from public.profiles
-    where profiles.handle_skeleton = public.username_skeleton(candidate)
-      and profiles.id is distinct from caller_id
-  ) then
+  if public.handle_is_taken(candidate, caller_id) then
     return 'taken';
   end if;
   return 'ok';
@@ -37693,7 +37717,9 @@ begin
   if suffix = '' or candidate is null then
     return false;
   end if;
-  return right(public.username_skeleton(candidate), char_length(suffix)) = suffix;
+  return exists (
+    select 1 from unnest(public.username_readings(candidate)) as reading (text)
+    where right(public.username_skeleton(reading.text), char_length(suffix)) = suffix);
 end;
 $$;
 
@@ -43362,6 +43388,48 @@ COMMENT ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_lan
 
 
 
+CREATE OR REPLACE FUNCTION "public"."handle_is_taken"("candidate" "text", "except_user_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  -- Worked out once, so the unique index on handle_skeleton finds the member at any size.
+  looks text[] := array(select public.username_skeleton(reading.text)
+                        from unnest(public.username_readings(candidate)) as reading (text));
+  latin text := public.latin_capitals(candidate);
+  latin_look text := public.username_skeleton(latin);
+  other_alphabets text[] := array[
+    public.username_skeleton(translate(latin, 'ABCEHIJKMOPSTXY3', 'АВСЕНІЈКМОРЅТХУЗ')),
+    public.username_skeleton(translate(latin, 'ABCEHIKMNOPTXYZ', 'ΑΒϹΕΗΙΚΜΝΟΡΤΧΥΖ'))];
+begin
+  -- Step 1: a member whose name looks like one of the readings.
+  if exists (
+    select 1 from public.profiles
+    where profiles.handle_skeleton = any (looks) and profiles.id is distinct from except_user_id
+  ) then
+    return true;
+  end if;
+  -- Step 2: a name in capitals can look like a whole name in another alphabet. The forms find the
+  -- member; then the two names must be drawn the same, capitals included.
+  return exists (
+    select 1 from (
+      select profiles.handle from public.profiles
+      where profiles.handle_skeleton = any (other_alphabets) and profiles.id is distinct from except_user_id
+      offset 0
+    ) as found
+    where public.username_skeleton(public.latin_capitals(found.handle)) = latin_look
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."handle_is_taken"("candidate" "text", "except_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."handle_is_taken"("candidate" "text", "except_user_id" "uuid") IS 'Internal: whether another member has a username that looks the same, in any reading of its capitals; one account can be left out (S1-E18-64).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."handle_new_auth_user"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -45349,6 +45417,22 @@ ALTER FUNCTION "public"."is_story_restricted"("target_story_id" "uuid") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."is_story_restricted"("target_story_id" "uuid") IS 'True while staff have the story restricted: it stays out of Discover, shelves, search and tags (S1-E11-08).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_title_without_spaces"("title" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select (public.shortest_handle(title) = 2 and char_length(title) >= 2)
+    or title ~ '^[\u0E00-\u0EFF\u1000-\u109F\u1780-\u17FF]{4,}$';
+$_$;
+
+
+ALTER FUNCTION "public"."is_title_without_spaces"("title" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_title_without_spaces"("title" "text") IS 'Internal: true for a title of at least two Chinese, Japanese or Korean characters, or four in Thai, Lao, Khmer or Burmese, where words stand without spaces (S1-E18-62).';
 
 
 
@@ -49125,6 +49209,30 @@ ALTER FUNCTION "public"."latest_place_json"("target_story_id" "uuid") OWNER TO "
 
 
 COMMENT ON FUNCTION "public"."latest_place_json"("target_story_id" "uuid") IS 'Internal: the caller''s latest readable place in a story (S1-E4-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."latin_capitals"("name" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(string_agg(coalesce(look_alikes.prototype_text, characters.character), ''
+    order by characters.position), '')
+  from regexp_split_to_table(
+      public.strip_combining_marks(normalize(public.without_word_joiners(name), nfkc)), '')
+    with ordinality as characters (character, position)
+  left join public.confusable_characters as look_alikes
+    on look_alikes.source_text = characters.character
+    and characters.character !~ '[\u0001-\u007F]'
+    and lower(characters.character) <> characters.character
+    and look_alikes.prototype_text ~ '^[A-Za-z0-9]$';
+$_$;
+
+
+ALTER FUNCTION "public"."latin_capitals"("name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."latin_capitals"("name" "text") IS 'Internal: a name with the capitals of other alphabets written as the Latin capitals they are drawn like, for comparing names (Unicode TR39, S1-E18-64).';
 
 
 
@@ -53407,10 +53515,7 @@ declare
 begin
   -- check_handle() compares against everyone but the caller (here the staff member), so a
   -- "taken" answer is read again against everyone but the member.
-  if outcome = 'taken' and not exists (
-      select 1 from public.profiles
-      where profiles.handle_skeleton = public.username_skeleton(candidate)
-        and profiles.id <> target_user_id) then
+  if outcome = 'taken' and not public.handle_is_taken(candidate, target_user_id) then
     return null;
   end if;
   return nullif(outcome, 'ok');
@@ -57043,7 +57148,11 @@ CREATE OR REPLACE FUNCTION "public"."name_has_listed_word"("name" "text") RETURN
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with forms as (select public.name_matching_words(name) as words)
+  -- "materialized" keeps Postgres from working the words out again for every row of the list.
+  with forms as materialized (
+    select public.name_matching_words(reading.text) as words
+    from unnest(public.username_readings(name)) as reading (text)
+  )
   select exists (
     select 1
     from public.username_word_lists as listed, forms
@@ -57168,24 +57277,32 @@ CREATE OR REPLACE FUNCTION "public"."name_matching_words"("name" "text") RETURNS
     AS $_$
   with folded as (
     select translate(public.username_skeleton(name), '34578@$!', 'eastbasi') as text
+  ),
+  -- S1-E18-62: signs that belong to a letter go, so they don't cut the word. The list after the
+  -- letters is the punctuation of these alphabets, which does cut it.
+  joined as (
+    select regexp_replace(folded.text,
+      '(?![[:alnum:]\u037E\u0387\u055A-\u055F\u0589\u05BE\u05C0\u05C3\u05F3\u05F4\u060C\u061B\u061F\u066A-\u066D\u06D4\u0964\u0965\u0E2F\u10FB])[\u0300-\u1FFF\u302A-\u302F\u3099\u309A]',
+      '', 'g') as text
+    from folded
   )
-  select array[regexp_replace(folded.text, '[^[:alnum:]]', '', 'g')]
+  select array[regexp_replace(joined.text, '[^[:alnum:]]', '', 'g')]
     || coalesce(
       array(
         select word
-        from regexp_split_to_table(folded.text, '[^[:alnum:]]+') as words (word)
+        from regexp_split_to_table(joined.text, '[^[:alnum:]]+') as words (word)
         where word <> ''
       ),
       '{}'
     )
-  from folded;
+  from joined;
 $_$;
 
 
 ALTER FUNCTION "public"."name_matching_words"("name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."name_matching_words"("name" "text") IS 'The whole name and its words, folded for matching against reserved names and swearwords (S1-E2-04).';
+COMMENT ON FUNCTION "public"."name_matching_words"("name" "text") IS 'Internal: the whole name and its words, folded for matching against reserved names and swearwords, in every alphabet (S1-E2-04, S1-E18-62).';
 
 
 
@@ -57269,29 +57386,27 @@ CREATE OR REPLACE FUNCTION "public"."name_reserved_reason"("name" "text") RETURN
     SET "search_path" TO ''
     AS $$
 declare
-  matching_words text[] := public.name_matching_words(name);
-  whole_name text := matching_words[1];
-  reserved_reason text;
+  reserved_reason text := public.reserved_reason_of_name(name);
 begin
   -- Step 1: staff titles and app addresses from reserved_names; staff wins when both match.
-  select reserved.reason into reserved_reason
-  from public.reserved_names as reserved
-  where (reserved.match_rule = 'whole_name' and whole_name = reserved.folded_name)
-    or (reserved.match_rule <> 'whole_name' and reserved.folded_name = any (matching_words))
-    or (reserved.match_rule = 'anywhere' and char_length(reserved.folded_name) >= 6
-        and strpos(whole_name, reserved.folded_name) > 0)
-  order by reserved.reason = 'staff' desc
-  limit 1;
   if reserved_reason is not null then
     return reserved_reason;
   end if;
   -- Step 2: the brand names from settings, folded the same way, count as imitating staff.
   if exists (
+    with forms as materialized (
+      select public.name_matching_words(reading.text) as words
+      from unnest(public.username_readings(name)) as reading (text)
+    ),
+    brand_form as materialized (
+      select (public.name_matching_words(brand.word))[1] as folded
+      from jsonb_array_elements_text(coalesce(public.setting_value('reserved_brand_words'), '[]')) as brand (word)
+    )
     select 1
-    from jsonb_array_elements_text(coalesce(public.setting_value('reserved_brand_words'), '[]')) as brand (word)
-    cross join lateral (select (public.name_matching_words(brand.word))[1] as folded) as brand_form
-    where brand_form.folded = any (matching_words)
-      or (char_length(brand_form.folded) >= 6 and strpos(whole_name, brand_form.folded) > 0)
+    from forms
+    cross join brand_form
+    where brand_form.folded = any (forms.words)
+      or (char_length(brand_form.folded) >= 6 and strpos(forms.words[1], brand_form.folded) > 0)
   ) then
     return 'staff';
   end if;
@@ -60706,13 +60821,13 @@ CREATE OR REPLACE FUNCTION "public"."pick_member_passage"("wanted_language" "tex
       'is_member', true,
       'choices', '[]'::jsonb)
   from (
-    -- Step 1: the stories with a yes, shuffled. "offset 0" keeps Postgres from asking every rule below
-    -- of every story before it sorts.
-    select stories.* from public.stories
+    -- Step 1: the stories with a yes, each with a random number. "offset 0" keeps Postgres from asking
+    -- every rule below of every story before it sorts.
+    select stories.*, random() as luck from public.stories
     where stories.language_code = wanted_language
       and stories.slug is distinct from skip_slug
       and exists (select 1 from public.guess_game_picks where guess_game_picks.story_id = stories.id)
-    order by random() offset 0
+    order by luck offset 0
   ) as shuffled
   join public.profiles on profiles.id = shuffled.user_id
   join public.stories as story on story.id = shuffled.id
@@ -60724,6 +60839,9 @@ CREATE OR REPLACE FUNCTION "public"."pick_member_passage"("wanted_language" "tex
   where public.guess_game_story_fits(story)
     and public.visitor_may_open_rating(story.rating)
     and not public.is_blocked_with(story.user_id)
+  -- Step 4: the lowest number wins. The order is asked for here too, because a join may change the
+  -- order of step 1, and then the same story would come up every time.
+  order by shuffled.luck
   limit 1;
 $$;
 
@@ -66879,9 +66997,11 @@ CREATE OR REPLACE FUNCTION "public"."refresh_sitemap_rows"() RETURNS integer
 declare
   address_count integer;
 begin
-  -- Step 1: drop the old copy (inside this transaction; readers still see it until commit).
+  -- Step 1: one run at a time. The lock goes by itself at the end of the transaction.
+  perform pg_advisory_xact_lock(hashtext('refresh_sitemap_rows'));
+  -- Step 2: drop the old copy (inside this transaction; readers still see it until commit).
   delete from public.sitemap_rows where true;
-  -- Step 2: number the addresses by path, so a book's chapters sit side by side in one file.
+  -- Step 3: number the addresses by path, so a book's chapters sit side by side in one file.
   insert into public.sitemap_rows (position, path, changed_on)
   select row_number() over (order by entries.path), entries.path, entries.changed_on
   from public.sitemap_entries() as entries;
@@ -70876,6 +70996,71 @@ ALTER FUNCTION "public"."require_website_staff"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."require_website_staff"() IS 'Internal: refuses anyone who may not edit the website (S1-E11-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reserved_reason_of_name"("name" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with readings as materialized (
+    select reading.text from unnest(public.username_readings(name)) as reading (text)
+  ),
+  reasons as (
+    -- Step 1: each reading against the whole list.
+    select public.reserved_reason_of_words(public.name_matching_words(readings.text)) as reason
+    from readings
+    union all
+    -- Step 2: each reading without the digits beside a word, against the clear staff titles.
+    select reserved.reason
+    from readings
+    cross join lateral unnest(public.words_without_edge_digits(readings.text)) as plain (text)
+    cross join lateral (select public.name_matching_words(plain.text) as words offset 0) as matching
+    join public.reserved_names as reserved
+      on reserved.with_digits and reserved.folded_name = any (matching.words)
+    where plain.text <> readings.text
+  )
+  select reasons.reason from reasons where reasons.reason is not null
+  order by reasons.reason = 'staff' desc limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."reserved_reason_of_name"("name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reserved_reason_of_name"("name" "text") IS 'Internal: staff when a name holds a staff title in any of its readings, system when it is an app address, else null (S1-E18-64).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select reserved.reason
+  from public.reserved_names as reserved
+  where (reserved.match_rule = 'whole_name' and matching_words[1] = reserved.folded_name)
+    or (reserved.match_rule <> 'whole_name' and reserved.folded_name = any (matching_words))
+    or (reserved.match_rule = 'anywhere' and strpos(matching_words[1], reserved.folded_name) > 0
+        and (char_length(reserved.folded_name) >= 6 or public.is_title_without_spaces(reserved.name)))
+    -- A short title such as 公式 with only Latin letters or digits beside it.
+    or (reserved.match_rule = 'whole_word' and public.is_title_without_spaces(reserved.name)
+        and regexp_replace(matching_words[1], '[a-z0-9]', '', 'g') = reserved.folded_name)
+    -- S1-E18-64: a title that counts at the start or the end of a word, letters a to z and digits
+    -- beside it left out.
+    or (reserved.at_edge and exists (
+      select 1 from unnest(matching_words) as part (word)
+      cross join lateral (select btrim(part.word, 'abcdefghijklmnopqrstuvwxyz0123456789') as text) as plain
+      where starts_with(plain.text, reserved.folded_name)
+        or right(plain.text, char_length(reserved.folded_name)) = reserved.folded_name))
+  order by reserved.reason = 'staff' desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) IS 'Internal: staff when the words of a name hold a staff title, system when the name is an app address, else null (S1-E2-04, S1-E18-62).';
 
 
 
@@ -89922,6 +90107,32 @@ COMMENT ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new
 
 
 
+CREATE OR REPLACE FUNCTION "public"."username_readings"("name" "text") RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with latin as materialized (select public.latin_capitals(name) as text)
+  select array(
+    select distinct reading.text
+    from latin
+    cross join lateral (values
+      (coalesce(name, '')),
+      (latin.text),
+      (case when name ~ '[\u0400-\u052F]' then translate(latin.text, 'ABCEHIJKMOPSTXY3', 'АВСЕНІЈКМОРЅТХУЗ') end),
+      (case when name ~ '[\u0370-\u03FF\u1F00-\u1FFF]' then translate(latin.text, 'ABCEHIKMNOPTXYZ', 'ΑΒϹΕΗΙΚΜΝΟΡΤΧΥΖ') end)
+    ) as reading (text)
+    where reading.text is not null
+  );
+$$;
+
+
+ALTER FUNCTION "public"."username_readings"("name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."username_readings"("name" "text") IS 'Internal: a name as typed and with its capitals read in Latin, Cyrillic or Greek, so names are compared the same way in every alphabet (S1-E18-64).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."username_skeleton"("name" "text") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -90527,7 +90738,20 @@ begin
     select chosen.entry_key as judged_key,
       chosen.language_code <> 'en'
         and english.entry_key is not null
-        and not public.cms_is_fully_translated(chosen.content, english.content) as shows_english
+        and not public.cms_is_fully_translated(chosen.content, coalesce(
+          -- S1-E11-122: a guide is compared with the English text of the day its translation was
+          -- published, so a newer and longer English guide doesn't push the translation away.
+          case when wanted_kind = 'guide' then (
+            select earlier.content
+            from public.cms_versions as earlier
+            where earlier.content_kind = 'guide' and earlier.entry_key = chosen.entry_key
+              and earlier.language_code = 'en' and earlier.market_code is not distinct from english.market_code
+              and earlier.status = 'published' and not earlier.is_removal
+              and earlier.show_from <= chosen.show_from and earlier.published_at <= chosen.published_at
+            order by earlier.show_from desc, earlier.published_at desc
+            limit 1
+          ) end,
+          english.content)) as shows_english
     from chosen
     left join english on english.entry_key = chosen.entry_key
   )
@@ -90564,7 +90788,7 @@ $$;
 ALTER FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") IS 'The live website content of one kind for a visitor''s country and language: the wanted language before English, the country''s wording before the shared page; a translation with anything missing gives way to the whole English page (S1-E11-06; LOCALISE-1; LOCALISE-2). Help pages carry their group and come in the order of the groups (S1-E20-04).';
+COMMENT ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") IS 'The live website content of one kind for a visitor''s country and language: the wanted language before English, the country''s wording before the shared page; a translation with anything missing gives way to the whole English page (S1-E11-06; LOCALISE-1; LOCALISE-2). Help pages carry their group and come in the order of the groups (S1-E20-04). A guide keeps its translation when a newer English one goes live (S1-E11-122).';
 
 
 
@@ -90816,6 +91040,29 @@ ALTER FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "
 
 
 COMMENT ON FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "text") IS 'Internal: a text''s words in one language, or in English while it has none (S1-E18-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."words_without_edge_digits"("name" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  -- Digits of the Latin, Arabic, Persian, Hindi and Bengali way of writing. An underscore parts words.
+  with cut as (
+    select regexp_replace(typed.text, '(^|[^[:alnum:]])[0-9٠-٩۰-۹०-९০-৯]+', '\1', 'g') as at_start,
+           regexp_replace(typed.text, '[0-9٠-٩۰-۹०-९০-৯]+($|[^[:alnum:]])', '\1', 'g') as at_end
+    from (select normalize(coalesce(name, ''), nfkc) as text) as typed
+  )
+  select array[cut.at_start, cut.at_end,
+    regexp_replace(cut.at_start, '[0-9٠-٩۰-۹०-९০-৯]+($|[^[:alnum:]])', '\1', 'g')]
+  from cut;
+$_$;
+
+
+ALTER FUNCTION "public"."words_without_edge_digits"("name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."words_without_edge_digits"("name" "text") IS 'Internal: a name without the digits at the edges of its words, for staff titles with a number beside them (S1-E18-64).';
 
 
 
@@ -96369,6 +96616,8 @@ CREATE TABLE IF NOT EXISTS "public"."reserved_names" (
     "match_rule" "text" DEFAULT 'anywhere'::"text" NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "with_digits" boolean DEFAULT false NOT NULL,
+    "at_edge" boolean DEFAULT false NOT NULL,
     CONSTRAINT "reserved_names_match_rule_is_known" CHECK (("match_rule" = ANY (ARRAY['anywhere'::"text", 'whole_word'::"text", 'whole_name'::"text"]))),
     CONSTRAINT "reserved_names_reason_is_known" CHECK (("reason" = ANY (ARRAY['staff'::"text", 'system'::"text"])))
 );
@@ -96379,6 +96628,14 @@ ALTER TABLE "public"."reserved_names" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."reserved_names" IS 'kind: platform
 Words a username or pen name may not imitate: staff titles and app addresses (S1-E2-04). Brand names are in settings.';
+
+
+
+COMMENT ON COLUMN "public"."reserved_names"."with_digits" IS 'True for a clear staff title that also counts with only digits beside it. False for words that are everyday words too (S1-E18-64).';
+
+
+
+COMMENT ON COLUMN "public"."reserved_names"."at_edge" IS 'True for a title that counts at the start or the end of a word, in an alphabet without spaces (S1-E18-64).';
 
 
 
@@ -110002,6 +110259,11 @@ GRANT ALL ON FUNCTION "public"."admin_name_tag"("tag_id" "uuid", "names" "jsonb"
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_names_like_staff"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_names_like_staff"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_names_to_write"("wanted_language" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_names_to_write"("wanted_language" "text") TO "authenticated";
 
@@ -114513,6 +114775,10 @@ GRANT ALL ON FUNCTION "public"."guide_cards"("visitor_country" "text", "wanted_l
 
 
 
+REVOKE ALL ON FUNCTION "public"."handle_is_taken"("candidate" "text", "except_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."handle_new_auth_user"() FROM PUBLIC;
 
 
@@ -114838,6 +115104,10 @@ REVOKE ALL ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") FROM PU
 
 GRANT ALL ON FUNCTION "public"."is_story_restricted"("target_story_id" "uuid") TO "anon";
 GRANT ALL ON FUNCTION "public"."is_story_restricted"("target_story_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_title_without_spaces"("title" "text") FROM PUBLIC;
 
 
 
@@ -115303,6 +115573,10 @@ REVOKE ALL ON FUNCTION "public"."latest_material_legal_version"("target_document
 
 
 REVOKE ALL ON FUNCTION "public"."latest_place_json"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."latin_capitals"("name" "text") FROM PUBLIC;
 
 
 
@@ -118347,6 +118621,14 @@ REVOKE ALL ON FUNCTION "public"."require_website_staff"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."reserved_reason_of_name"("name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."restore_archived_rows"("table_name" "text", "archived_rows" "jsonb", "new_user_id" "uuid") FROM PUBLIC;
 
 
@@ -120826,6 +121108,10 @@ REVOKE ALL ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "
 
 
 
+REVOKE ALL ON FUNCTION "public"."username_readings"("name" "text") FROM PUBLIC;
+
+
+
 GRANT ALL ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") TO "authenticated";
 
@@ -120955,6 +121241,10 @@ REVOKE ALL ON FUNCTION "public"."words_between_spaces"("words" "text") FROM PUBL
 
 
 REVOKE ALL ON FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."words_without_edge_digits"("name" "text") FROM PUBLIC;
 
 
 

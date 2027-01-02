@@ -3,8 +3,8 @@
  * part b; idea IDEA-20261031-13, Robert's comments of 31 Oct 2026; redrawn to board C01-Library
  * in READSET-2, Robert, 28 Nov 2026).
  *
- * - Off (the start): the heading "Keep a private reading streak", a short line on what it does
- *   and "Turn it on". Nothing is counted until then.
+ * - Off (the start): the heading "Keep a private reading streak" ("Reading days" under 18), a
+ *   short line on what it does and "Turn it on". Nothing is counted until then.
  * - On (board C01 of the website new look, NEWLOOK-6): a bordered box with "Reading days" and
  *   "Change target" at the top right (Settings › Reading, where the target, the reminder and
  *   "Turn off and delete the minutes" live since READSET-1), the last seven days as bars
@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/Button';
 import { FactTip } from '@/components/ui/FactTip';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
+import { useMyAgeBand } from '@/features/account/hooks/useMyAgeBand';
 import type { ReadingHabit } from '@/features/reading-habit/api/readingHabit';
 import { useReadingHabit } from '@/features/reading-habit/hooks/useReadingHabit';
 
@@ -88,10 +89,12 @@ export function ReadingHabitNote() {
   const { t } = useLibraryTranslation();
   const readingHabit = useReadingHabit();
   const { habit, loadFailed } = readingHabit;
+  const isAdult = useMyAgeBand() === '18_plus';
   if (loadFailed) return <Notice tone="error">{t('habit.loadFailed')}</Notice>;
   if (habit === undefined) return null;
   // The heading invites while the streak is off, and names it once it is on (board New-Library).
-  const heading = habit === null ? t('habit.offHeading') : t('habit.heading');
+  // Under 18 there is no streak, so it is never promised (S1-E20-30).
+  const heading = habit === null && isAdult ? t('habit.offHeading') : t('habit.heading');
   return (
     <section
       id="reading-days"

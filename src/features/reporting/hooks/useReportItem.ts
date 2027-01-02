@@ -27,15 +27,18 @@ function failureOf(hasFailed: boolean, error: unknown): ReportFailure | null {
 /**
  * Follows one report.
  *
+ * @param onSent - called when the report has arrived, also when the dialog was closed before that
  * @returns send(), its state, the receipt, and whether someone is signed in
  */
-export function useReportItem() {
+export function useReportItem(onSent: () => void) {
   const { userId, isKnown } = useSession();
   const send = useMutation({
     mutationFn: async (request: ReportRequest) => sendReport(await requireClient(), request),
-    // The reason and the kind of item only, never the item or the reporter (analytics catalogue).
-    onSuccess: (_receipt, request) =>
-      trackEvent('report_submitted', { reason: request.reason, item_type: request.itemType }),
+    onSuccess: (_receipt, request) => {
+      // The reason and the kind of item only, never the item or the reporter (analytics catalogue).
+      trackEvent('report_submitted', { reason: request.reason, item_type: request.itemType });
+      onSent();
+    },
   });
   return {
     isSignedIn: userId !== null,

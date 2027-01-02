@@ -394,6 +394,7 @@ data class RegionsRow(
 /** A row of the reserved_names table. */
 @Serializable
 data class ReservedNamesRow(
+    @SerialName("at_edge") val atEdge: Boolean,
     @SerialName("created_at") val createdAt: String,
     @SerialName("folded_name") val foldedName: String,
     @SerialName("id") val id: String,
@@ -401,6 +402,7 @@ data class ReservedNamesRow(
     @SerialName("name") val name: String,
     @SerialName("reason") val reason: String,
     @SerialName("updated_at") val updatedAt: String,
+    @SerialName("with_digits") val withDigits: Boolean,
 )
 
 /** A row of the settings table. */

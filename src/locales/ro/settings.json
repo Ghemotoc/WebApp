@@ -219,6 +219,13 @@
     "matchLabel": "Îl blochează",
     "add": "Rezervă",
     "remove": "Eliberează {{name}}",
+    "likeStaff": {
+      "heading": "Membri cu un titlu de echipă",
+      "intro": "Acești membri și-au ales numele înainte ca titlul să fie pe listă. Îl păstrează până decide echipa.",
+      "empty": "Niciun membru nu are un titlu de echipă în nume.",
+      "handle": "Nume de utilizator",
+      "pen_name": "Pseudonim"
+    },
     "rules": {
       "anywhere": "Oriunde într-un nume",
       "whole_word": "Ca cuvânt întreg",

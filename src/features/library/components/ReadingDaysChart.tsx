@@ -3,7 +3,8 @@
  * redrawn to board C01 of the website new look, kit `.bars7`, NEWLOOK-6).
  *
  * As drawn: seven columns 12 px apart in a 110 px tall area, oldest on the left and today on the
- * right. Each bar (at most 36 px wide, rounded at the top) is sky blue, today's is the ink colour,
+ * right. Each bar (at most 36 px wide, rounded at the top) is the control edge colour, so it can be
+ * told from the box (S1-E20-30), today's is the ink colour,
  * and its height is the day's minutes against the tallest of the target and the week's longest
  * day. A dashed line marks the daily target with "20 min" at its right end. Under each bar its
  * short weekday, and "Today" in bold under the last one. Screen readers get a list with each
@@ -86,7 +87,10 @@ function DayColumn(props: { day: ReadingDay; scale: number; isToday: boolean }) 
     >
       <span
         aria-hidden="true"
-        className={cn('block w-full max-w-9 rounded-t-cover', isToday ? 'bg-ink' : 'bg-card-sky')}
+        className={cn(
+          'block w-full max-w-9 rounded-t-cover',
+          isToday ? 'bg-ink' : 'bg-control-border',
+        )}
         style={{ height: `${String(heightFor(day.minutes, scale))}px` }}
       />
       <span
