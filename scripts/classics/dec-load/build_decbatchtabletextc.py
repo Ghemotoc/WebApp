@@ -34,6 +34,7 @@ BOOKS = {  # id: (tables expected, the waiting file it builds on or None)
 }
 SITE = re.compile(r"public domain|domaine public|dominio público|domeni|eigedom|общественное достояние|Wikipedi|licen[cs]|"
                   r"Problems playing|copyright|Dane tekstu|Textdaten|\[edytuj\]", re.I)
+LIMIT, CHECK = 100000, True  # decbatchtabletextd reads the tables of longer parts and re-cuts them itself
 DOTS = re.compile(r"(\. ?){6,}|(·\s*){3,}|(…\s*){2,}")
 
 
@@ -142,6 +143,11 @@ def units_full(html):
             rows = [r for r in rows if not (len(r) > 2 and all(c in ("-", "—", "–") for c in r[1:]))]  # a row of pictures
             plain = [[cell(x) for x in tr if x.tag in ("td", "th")] for tr in el.iter("tr")]
             plain = [[c for c in r if c not in LAYOUT] for r in plain]; plain = [r for r in plain if r]
+            # a publisher's price list (title … Rs. … As. … P.): not the book's text
+            priced = [r for r in rows if len(r) >= 3 and all(re.fullmatch(r"[\d൦-൯]+", c) for c in r[-3:])]
+            if rows and (any(r[-3:] == ["Rs.", "As.", "P."] for r in rows) or len(priced) * 2 >= len(rows)): continue
+            # a printer's list of errata by page and line (ലക്കം … വരി … അബദ്ധം … സുബദ്ധം): not the book's text
+            if rows and rows[0][:2] == ["ലക്കം", "വരി"]: continue
             if rows: out.append(("t", rows, plain)); continue
             rows = [r for r in rows if not (len(r) > 2 and all(c in ("-", "—", "–") for c in r[1:]))]  # a row of pictures
             if rows: out.append(("t", rows))
@@ -190,7 +196,13 @@ def rows_in(ch, rows, rn, real, lo=None):
         out = []
         for ci, c in enumerate(ch):
             t, am = normmap(c["body"])
-            for m in re.finditer(re.escape(x), t): out.append((ci, am[m.start()] - 1, am[m.end() - 1]))
+            b = c["body"]
+            for m in re.finditer(re.escape(x), t):
+                s_, e_ = am[m.start()] - 1, am[m.end() - 1]
+                # a row the book has is a line of its own: nothing of another sentence on its line before or after
+                l0 = b.rfind("\n", 0, max(s_, 0)) + 1; l1 = b.find("\n", e_); l1 = len(b) if l1 < 0 else l1
+                if norm(b[l0:max(s_, 0)]) or norm(b[e_:l1]): continue
+                out.append((ci, s_, e_))
         out = [h for h in out if (h[0], h[1]) > lo]
         return out
     line = lambda r: " … ".join(c.replace("\n", " ") for c in r)
@@ -358,11 +370,11 @@ def book(rid, o, base_rows, expect, show):
             ch[ci]["body"] = b[:i] + piece + b[i:]
             added += paras; n_tables += 1
             show.write(f"--- {rid} ch {ci + 1}: …{b[max(0, i - 80):i]!r}\n    + {piece[:300]!r}\n    → {b[i:i + 80]!r}\n")
-    big = [(c["title"], len(c["body"])) for c in ch if len(c["body"]) > 100000]
+    big = [(c["title"], len(c["body"])) for c in ch if len(c["body"]) > LIMIT]
     if big:
         print("TOO LONG, left out:", rid, big, [len(c["body"]) for c in (base_rows or o["chapters"])], file=sys.stderr); return None, 0
     if expect and n_tables != expect: print("COUNT", rid, n_tables, "of", expect, file=sys.stderr)
-    B.check({"chapters": base_rows or o["chapters"], "row": o["row"]} if base_rows else o, ch, [w for p in added for w in B.tok(p)])
+    if CHECK: B.check({"chapters": base_rows or o["chapters"], "row": o["row"]} if base_rows else o, ch, [w for p in added for w in B.tok(p)])
     return ch, n_tables
 
 
