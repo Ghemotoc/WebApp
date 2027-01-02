@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { checkLocales, checkWaitingList } from '../scripts/check-i18n-keys';
 import { otherLanguages } from '../scripts/check-other-languages';
@@ -61,6 +61,26 @@ describe('a text that waits for its translation', () => {
       days_few: '{{count}} days',
       days_other: '{{count}} days',
     });
+  });
+
+  it('writes the plural forms in the same order, whatever order the computer names them in', () => {
+    const english = { days_one: '{{count}} day', days_other: '{{count}} days' };
+    const waitingKeys = ['writing:days_one', 'writing:days_other'];
+    const keysInFrench = () =>
+      Object.keys(
+        fillWaitingTexts({}, { language: 'fr', namespace: 'writing', english, waitingKeys }),
+      );
+    // One Node version says "many, one, other" for French, another says "one, many, other".
+    const options = new Intl.PluralRules('fr').resolvedOptions();
+    const spy = vi.spyOn(Intl.PluralRules.prototype, 'resolvedOptions');
+    for (const pluralCategories of [
+      ['many', 'one', 'other'],
+      ['one', 'many', 'other'],
+    ] as Intl.LDMLPluralRule[][]) {
+      spy.mockReturnValue({ ...options, pluralCategories });
+      expect(keysInFrench()).toEqual(['days_one', 'days_many', 'days_other']);
+    }
+    spy.mockRestore();
   });
 
   it('passes the check when it is on the list and fails when it is not', () => {
