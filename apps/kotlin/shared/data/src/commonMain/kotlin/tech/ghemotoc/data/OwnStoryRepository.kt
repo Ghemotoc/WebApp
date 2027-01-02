@@ -13,7 +13,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
@@ -30,10 +32,13 @@ import tech.ghemotoc.core.database.RestoreMyStoryRpc
 import tech.ghemotoc.core.database.SetChapterRatingRpc
 import tech.ghemotoc.core.database.SetMyStoryAppOnlyRpc
 import tech.ghemotoc.core.database.SetMyStoryCoverLookRpc
+import tech.ghemotoc.core.database.SetMyStoryGenresRpc
 import tech.ghemotoc.core.database.SetMyStoryHiddenCountriesRpc
+import tech.ghemotoc.core.database.SetMyStoryMoodsRpc
 import tech.ghemotoc.core.database.SetMyStorySetInCountriesRpc
 import tech.ghemotoc.core.database.SetMyStoryVisibilityRpc
 import tech.ghemotoc.core.database.StartStoryFromPromptRpc
+import tech.ghemotoc.core.database.StoryListGenresRpc
 import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.core.database.StoryVisibility
 import tech.ghemotoc.core.database.UpdateMyStoryRpc
@@ -51,6 +56,8 @@ private const val APP_ONLY_FLAG = "app_only_stories"
  *
  * @property storyId made by the form: it picks the cover.
  * @property promptId the writing prompt it starts from, or null.
+ * @property genres at most three; none for a book of poems.
+ * @property moods at most two.
  */
 data class NewStory(
     val storyId: String,
@@ -66,6 +73,8 @@ data class NewStory(
     val isAppOnly: Boolean,
     val labels: StoryLabels,
     val promptId: String? = null,
+    val genres: List<String> = emptyList(),
+    val moods: List<String> = emptyList(),
 )
 
 /**
@@ -88,6 +97,10 @@ enum class ChapterRatingAnswer(internal val word: String) {
 /** The answer of most functions here. */
 @Serializable
 private data class StoryOutcome(val outcome: String, val slug: String? = null)
+
+/** One genre in use, and on how many stories the member may see. */
+@Serializable
+private data class GenreUse(val slug: String, @SerialName("story_count") val storyCount: Int = 0)
 
 /** The address of a story. */
 @Serializable
@@ -129,6 +142,12 @@ class OwnStoryRepository(
     suspend fun canBeAppOnly(): Boolean {
         val flags = tables.rowsWhere("feature_flags", "key,is_enabled", "key", APP_ONLY_FLAG, FlagRow.serializer())
         return (flags as? DataResult.Success)?.value?.any { it.isEnabled } == true
+    }
+
+    /** How many stories carry each genre in use, for the suggestions; empty when it can't be read. */
+    suspend fun genreUse(): Map<String, Int> {
+        val answer = calls.call(StoryListGenresRpc.NAME, null, ListSerializer(GenreUse.serializer()))
+        return (answer as? DataResult.Success)?.value.orEmpty().associate { it.slug to it.storyCount }
     }
 
     /** The code of every language a story can be in. */
@@ -180,6 +199,9 @@ class OwnStoryRepository(
             if (new.visibility != StoryVisibility.PUBLIC) setVisibility(slug, new.visibility) else null,
             if (new.isAppOnly) setAppOnly(slug, true) else null,
             if (new.setIn.isNotEmpty()) setSetIn(slug, new.setIn) else null,
+            // The database refuses an 18+ genre on a younger story: the writer then sees Story settings.
+            if (new.genres.isNotEmpty()) setGenres(slug, new.genres) else null,
+            if (new.moods.isNotEmpty()) setMoods(slug, new.moods) else null,
         )
         val hasPrompt = new.promptId == null || tieToPrompt(slug, new.promptId)
         return hasPrompt && answers.all { it is DataResult.Success }
@@ -274,6 +296,20 @@ class OwnStoryRepository(
     /** Keeps the story in the app, or opens it to the web too. */
     suspend fun setAppOnly(slug: String, isAppOnly: Boolean): DataResult<Unit> =
         settle(SetMyStoryAppOnlyRpc.NAME, SetMyStoryAppOnlyRpc.Args(slug, isAppOnly), SetMyStoryAppOnlyRpc.Args.serializer())
+
+    /** Changes the genres to exactly [genres]; Refused for an 18+ genre on a younger story. */
+    suspend fun setGenres(slug: String, genres: List<String>): DataResult<Unit> = settle(
+        SetMyStoryGenresRpc.NAME,
+        SetMyStoryGenresRpc.Args(slug, genres),
+        SetMyStoryGenresRpc.Args.serializer(),
+    )
+
+    /** Changes the moods to exactly [moods]. */
+    suspend fun setMoods(slug: String, moods: List<String>): DataResult<Unit> = settle(
+        SetMyStoryMoodsRpc.NAME,
+        SetMyStoryMoodsRpc.Args(slug, moods),
+        SetMyStoryMoodsRpc.Args.serializer(),
+    )
 
     /** Changes the countries it takes place in. */
     suspend fun setSetIn(slug: String, countries: List<String>): DataResult<Unit> = settle(
