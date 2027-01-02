@@ -2,7 +2,7 @@
  * While the signed-in account is closing, the closing page takes the place of every screen
  * (APPS-ME-2; story S1-E13-03, board J18; the website's AccountClosingGate).
  * Who calls it: TabRoot, SearchRoot and RouteScreen, so both phones have it on every screen.
- * What it calls next: AccountDeletionKeeper, ClosingAccountPage and ReopeningPage.
+ * What it calls next: AccountDeletionKeeper, ClosingAccountPage, ReopeningPage and PhoneNotificationsGate.
  *
  * Why a gate: a closing account can't write and is hidden from everyone, so any other screen
  * would only show errors. Log in and Join free stay outside it.
@@ -26,6 +26,7 @@ import tech.ghemotoc.data.AccountClosing
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.notifying.PhoneNotificationsGate
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.accountDeletion__closing__kept
 
@@ -42,6 +43,7 @@ internal fun AccountClosingGate(modifier: Modifier, content: @Composable () -> U
         is AccountClosing.Requested -> ClosingAccountPage(now.deleteAfter, modifier)
         is AccountClosing.Reopening -> ReopeningPage(now.hasFailed, keeper::tryReopening, modifier)
     }
+    PhoneNotificationsGate()
     WelcomeBack(isClosing = closing != AccountClosing.No, modifier)
 }
 

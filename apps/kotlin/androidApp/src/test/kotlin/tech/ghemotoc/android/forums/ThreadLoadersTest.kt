@@ -220,6 +220,16 @@ class ThreadLoadersTest {
     }
 
     @Test
+    fun `followed threads with new posts stand apart from the others`() = runBlocking {
+        database.answers["my_followed_threads"] =
+            """[{"title":"Tense","number":12,"new_count":4},{"title":"Maps","number":13},{"title":"Names","number":14,"new_count":1}]"""
+        database.answers["forum_new_thread_counts"] = counts
+        val page = (readTogether(forums, SpaceRepository(database), isMember = true) as DataResult.Success).value
+        assertEquals(listOf(12L, 14L), page.followedWithNews.map { it.number })
+        assertEquals(listOf(13L), page.followedWithoutNews.map { it.number })
+    }
+
+    @Test
     fun `a visitor's Together asks nothing about them`() = runBlocking {
         val page = (readTogether(forums, SpaceRepository(database), isMember = false) as DataResult.Success).value
         assertTrue(page.followed.isEmpty() && page.joined.isEmpty() && page.newCounts.isEmpty())

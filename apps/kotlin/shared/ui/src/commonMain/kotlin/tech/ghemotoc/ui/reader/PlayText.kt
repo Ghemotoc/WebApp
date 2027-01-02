@@ -2,7 +2,8 @@
  * Draws a play: the name above each line, stage directions in italics, acts in the middle
  * (APPS-HUB-3; board B15, the website's LAYOUTS-2).
  * Who calls it: ReaderText.
- * What it calls next: RunsText, and ChapterPartView for everything else.
+ * What it calls next: RunsText, SoundView for an audio drama's sounds (S1-E16-90), and
+ * ChapterPartView for everything else.
  */
 package tech.ghemotoc.ui.reader
 
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -42,9 +44,16 @@ fun PlayPartView(part: PlayPart, chapter: ChapterAnswer, look: TextLook, marks: 
         )
         is PlayPart.Other -> when (val other = part.part) {
             is ChapterPart.Heading -> ActHeading(other, look)
-            else -> ChapterPartView(other, chapter, look)
+            else -> OrdinaryPart(other, chapter, look, marks)
         }
     }
+}
+
+/** A line of sound or music in its box, and anything else as in prose. */
+@Composable
+private fun OrdinaryPart(part: ChapterPart, chapter: ChapterAnswer, look: TextLook, marks: TextMarks) {
+    val sound = remember(part) { soundLine(part) }
+    if (sound == null) ChapterPartView(part, chapter, look, marks) else SoundView(sound, look, marks)
 }
 
 /** The name and the line; a screen reader reads them together. */

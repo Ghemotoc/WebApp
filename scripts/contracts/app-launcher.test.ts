@@ -64,4 +64,14 @@ describe('android launcher icon', () => {
     expect(night).toContain('<color name="ghemotoc_launch_background">#0E0E10</color>');
     expect(night).not.toContain('ghemotoc_icon_background');
   });
+
+  it('draws the notification icon in white, inside its box', () => {
+    const icon =
+      buildThemeFiles(root).get(`${androidResFolder}/drawable/ic_notification.xml`) ?? '';
+    const scale = Number(/scaleX="([\d.]+)"/.exec(icon)?.[1]);
+    const moveY = Number(/translateY="([\d.]+)"/.exec(icon)?.[1]);
+    expect(icon).toContain('android:fillColor="#FFFFFFFF"');
+    expect(emblem.viewBoxHeight * scale + 2 * moveY).toBeCloseTo(24, 3);
+    expect(moveY).toBeGreaterThanOrEqual(0.999);
+  });
 });

@@ -4,7 +4,11 @@
   What the signed iPhone app may ask iOS for (S1-E16-12). Used only once TEAM_ID is set (Brand.xcconfig).
   webcredentials: Google's and Apple's sign-in sheet may end at an address on our website.
   applinks: our website's age check address opens the app.
-  iOS checks both against the website's /.well-known/apple-app-site-association.
+  Notifications (S1-E16-42c) need one key more, aps-environment. It comes in once Apple's App ID has
+  "Push Notifications", because a build with it can't be signed before that. Without it Apple gives the
+  app no address. Set PUSH_NOTIFICATIONS to YES in Config.xcconfig in the same change: until then the app
+  never offers notifications.
+  iOS checks both addresses against the website's /.well-known/apple-app-site-association.
 -->
 <plist version="1.0">
 <dict>

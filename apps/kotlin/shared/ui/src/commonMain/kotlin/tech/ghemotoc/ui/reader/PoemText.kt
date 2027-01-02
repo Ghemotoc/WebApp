@@ -57,11 +57,12 @@ internal const val CENTRED = "centre"
 /** How a poem's stanzas look. */
 private class StanzaLook(val text: TextLook, val isCentred: Boolean, val hasNumbers: Boolean)
 
-/** A stanza, line by line, named by its number for screen readers. */
+/** A stanza, line by line, named for screen readers by its number or, in a song, by its part. */
 @Composable
 private fun StanzaView(stanza: PoemPart.Stanza, look: StanzaLook, marks: TextMarks) {
-    val spokenName = stringResource(Res.string.reading__poem__stanza, stanza.number)
+    val spokenName = stanza.name ?: stringResource(Res.string.reading__poem__stanza, stanza.number)
     Column(marks.modifier.fillMaxWidth().semantics { contentDescription = spokenName }) {
+        if (stanza.name != null) SongPartName(stanza.name, look)
         stanza.lines.forEachIndexed { index, line ->
             Row(Modifier.fillMaxWidth()) {
                 if (look.hasNumbers) LineNumber(line.shownNumber)
@@ -78,6 +79,25 @@ private fun StanzaView(stanza: PoemPart.Stanza, look: StanzaLook, marks: TextMar
         }
     }
 }
+
+/** "Chorus", small over its lines. The stanza already has it as its name, so it is read once. */
+@Composable
+private fun SongPartName(name: String, look: StanzaLook) {
+    Text(
+        name,
+        Modifier.fillMaxWidth()
+            .padding(start = if (look.hasNumbers) GhemotocSize.lineNumbers else GhemotocSpace.none, bottom = GhemotocSpace.tiny)
+            .clearAndSetSemantics { },
+        style = look.text.scaled(PART_NAME_SIZE, FontWeight.SemiBold).copy(
+            fontFamily = GhemotocTokens.fonts.body,
+            color = GhemotocTokens.colors.meta,
+            textAlign = if (look.isCentred) TextAlign.Center else TextAlign.Start,
+        ),
+    )
+}
+
+/** The name of a song's part beside its lines. */
+private const val PART_NAME_SIZE = 0.78f
 
 /** The line's own indent, and a deeper one for what wraps onto the next row. */
 private fun lineStyle(body: TextStyle, line: PoemLine, isCentred: Boolean): TextStyle {

@@ -46,6 +46,11 @@ fun buildConfigString(value: String?): String {
 val databaseUrl = privateSetting("GHEMOTOC_DATABASE_URL")
 val databasePublicKey = privateSetting("GHEMOTOC_DATABASE_PUBLIC_KEY")
 
+// Which Firebase project sends the notifications (S1-E16-42), four values read like the database's.
+// They are in every app that uses Firebase, so they are no secret, but the repository is public and a
+// copy of it must not send on our account. Without all four the app never offers notifications.
+val firebaseSettings = listOf("FIREBASE_PROJECT_ID", "FIREBASE_APP_ID", "FIREBASE_API_KEY", "FIREBASE_SENDER_ID")
+
 android {
     // The app ID decided on 1 Dec 2026 (master plan): the same on Android and iPhone.
     namespace = "tech.ghemotoc.android"
@@ -62,9 +67,13 @@ android {
         // Read by AppBackend.kt at start-up.
         buildConfigField("String", "DATABASE_URL", buildConfigString(databaseUrl))
         buildConfigField("String", "DATABASE_PUBLIC_KEY", buildConfigString(databasePublicKey))
+        // Google's service for notifications (S1-E16-42), read by GooglePhoneAddress.kt.
+        firebaseSettings.forEach { name ->
+            buildConfigField("String", name, buildConfigString(privateSetting("GHEMOTOC_$name")))
+        }
     }
 
-    // BuildConfig carries the two database settings above into the code.
+    // BuildConfig carries the settings above into the code.
     buildFeatures {
         buildConfig = true
     }
@@ -134,6 +143,10 @@ dependencies {
     implementation(libs.navigation.compose)
     // Reads the generated texts in :shared:ui (APPS-2b) with stringResource(Res.string.…).
     implementation(libs.compose.components.resources)
+    // Google's service for notifications, started by hand and only after the member's yes (S1-E16-42).
+    implementation(libs.firebase.messaging)
+    // It brings a Fragment of 2019, with which the question for permission can fail; this only lifts the version.
+    constraints { implementation(libs.androidx.fragment) }
     // Plain JVM tests of the frame's rules (which tab a route belongs to, what a tab tap does).
     // kotlin-test with its JUnit 4 binding, so kotlin.test.Test runs under the Android unit-test runner.
     testImplementation(kotlin("test-junit"))

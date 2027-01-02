@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one channel of the app's notifications (S1-E16-42). Its name on the phone is translated and
+     set by GooglePhoneAddress.kt; this is the ID, which never changes once members have it. -->
+<resources>
+    <string name="notification_channel" translatable="false">new-chapters</string>
+</resources>

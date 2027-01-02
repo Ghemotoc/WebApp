@@ -42,4 +42,14 @@
     <string name="appSettings__answersCome">Răspunsurile vin în %1$s și pe e-mail.</string>
     <string name="appSettings__neverShown">Vârsta și e-mailul nu apar niciodată.</string>
     <string name="appSettings__anotherAddress">Folosește altă adresă</string>
+    <string name="appSettings__phoneNotifications__ask">Vrei să afli de capitolele noi?</string>
+    <string name="appSettings__phoneNotifications__askLine">Primești o notificare când apare un capitol nou sau când se încheie o poveste. Nu trimitem nimic altceva. Le poți porni sau opri mai târziu din Setări.</string>
+    <string name="appSettings__phoneNotifications__turnOn">Pornește</string>
+    <string name="appSettings__phoneNotifications__noThanks">Nu, mulțumesc</string>
+    <string name="appSettings__phoneNotifications__group">Pe acest dispozitiv</string>
+    <string name="appSettings__phoneNotifications__row">Capitole noi și finaluri</string>
+    <!-- %1 = productName -->
+    <string name="appSettings__phoneNotifications__blocked">Notificările de la %1$s sunt oprite în setările dispozitivului.</string>
+    <string name="appSettings__phoneNotifications__openSettings">Deschide setările dispozitivului</string>
+    <string name="appSettings__phoneNotifications__failed">Nu am putut porni notificările. Încearcă din nou mai târziu.</string>
 </resources>
