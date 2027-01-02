@@ -14,10 +14,13 @@
  */
 import { useMemo, useRef } from 'react';
 
+import { hasWordOf } from '@/lib/long-words';
+
 import { type JoinBubble, JoinBubbles } from './JoinBubbles';
 import {
   joinHeroBlockClasses,
   joinHeroLeadClasses,
+  joinHeroLongTitleClasses,
   joinHeroTitleSmallerClasses,
 } from './joinBandStyles';
 import { type JoinBubbleBoard, useJoinBubblePlacement } from './useJoinBubblePlacement';
@@ -66,17 +69,24 @@ export function JoinHeroWithBubbles({ titleLines, lead, bubbles }: JoinHeroWithB
     ...bubbles.flatMap((bubble) => [bubble.title, bubble.text]),
   ].join('|');
   const plan = useJoinBubblePlacement(elements, joinBoard, wordsKey);
+  // "Trasnocha." is wider at 72 px than the column of a 1024 px window.
+  const size = titleLines.some((line) => hasWordOf(line, 9))
+    ? joinHeroLongTitleClasses
+    : joinHeroTitleSmallerClasses;
   return (
     <div
       ref={block}
       className={joinHeroBlockClasses}
       style={plan === null ? undefined : { minHeight: plan.blockMinHeight }}
     >
-      <h1 ref={title} className={joinHeroTitleSmallerClasses}>
+      <h1 ref={title} className={`${size} headline-with-accent`}>
         {titleLines.map((line, index) => (
           <span key={`${index}-${line}`}>
             {index > 0 && <br />}
-            {line}
+            {/* The last line is raspberry and italic (S1-E20-29). */}
+            <span className={index === titleLines.length - 1 ? 'headline-accent' : undefined}>
+              {line}
+            </span>
           </span>
         ))}
       </h1>

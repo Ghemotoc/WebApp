@@ -74,6 +74,38 @@
 @import '@fontsource/noto-serif-myanmar/600.css';
 
 /*
+ * What a headline's italic words are drawn in until Literata's italic file has arrived
+ * (S1-E20-29): a bold italic that the device has, drawn about as wide as Literata's and on lines
+ * of the same height. So on a slow phone no headline moves or changes its number of lines. They
+ * download nothing. Georgia is on Apple and Windows devices, Noto Serif on Android; the second
+ * face is for devices that only have a narrower one.
+ * The overrides are Literata's own ascent (117.7%) and descent (30.8%) divided by size-adjust.
+ */
+@font-face {
+  font-family: 'Italic Until Literata';
+  font-style: italic;
+  font-weight: 600;
+  src:
+    local('Georgia Bold Italic'), local('Georgia-BoldItalic'), local('Noto Serif Bold Italic'),
+    local('NotoSerif-BoldItalic');
+  size-adjust: 92%;
+  ascent-override: 127.9%;
+  descent-override: 33.5%;
+}
+
+@font-face {
+  font-family: 'Narrow Italic Until Literata';
+  font-style: italic;
+  font-weight: 600;
+  src:
+    local('Times New Roman Bold Italic'), local('TimesNewRomanPS-BoldItalicMT'),
+    local('Liberation Serif Bold Italic');
+  size-adjust: 112%;
+  ascent-override: 105.1%;
+  descent-override: 27.5%;
+}
+
+/*
  * Chinese characters are shared by Chinese, Japanese and Korean, but each draws many of them
  * differently. --font-story (tokens.css) puts Simplified Chinese first; words marked as
  * Traditional or Classical Chinese, Cantonese, Japanese or Korean put their own face first, so a

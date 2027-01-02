@@ -38,7 +38,7 @@ export function PersonFactsBlock({
       <div className="flex min-w-0 flex-col gap-6">
         <AboutSectionHeading heading={words('heading')} />
         {statement !== '' && (
-          <p className="m-0 font-heading type-h2 text-ink-heading">
+          <p className="m-0 font-heading type-h2 wrap-break-word hyphens-auto text-ink-heading sm:hyphens-manual">
             <BoldWords words={statement} boldClassName="font-semibold text-link" />
           </p>
         )}

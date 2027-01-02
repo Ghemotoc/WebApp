@@ -65,7 +65,7 @@ function HeroHeadline({ page }: { page: HomePageContent }) {
   return (
     // The size follows the column, so it is no fixed step of the type scale (data-look-exempt).
     <div className="landing-headline" style={size} data-look-exempt>
-      <h1 className="m-0 font-story font-semibold break-words text-ink-heading">
+      <h1 className="headline-with-accent m-0 font-story font-semibold break-words text-ink-heading">
         <HeadlineLines first={first} second={second} />
       </h1>
     </div>

@@ -1203,6 +1203,30 @@ dialog.box-surface
 }
 
 /*
+ * The raspberry words of a big headline (S1-E20-29; Robert, 1 Jan 2027, 23:55 UTC: "I like it with
+ * the italic", with more room between the letters): Home's last line, a landing title's raspberry
+ * words, "back." on Log in and "Read on." on Join. Size and weight come from the headline.
+ * - headline-accent goes on the words: the link colour, Literata's real italic, 3% more room and no
+ *   joined letters. A writing system without italics stays upright: the browser may not lean it.
+ *   Until the italic file arrives, a narrower italic stands in (fonts.css), so nothing moves.
+ * - headline-with-accent goes on the whole headline: taller lines, because italic letters reach
+ *   further up and down. It is outside the utilities, so it also wins over the type-* styles that
+ *   a headline takes on wider screens, each with a line height of its own.
+ */
+@utility headline-accent {
+  color: var(--link);
+  font-family:
+    'Literata Variable', 'Italic Until Literata', 'Narrow Italic Until Literata', var(--font-story);
+  font-style: italic;
+  font-synthesis-style: none;
+  font-variant-ligatures: none;
+  letter-spacing: 0.03em;
+}
+.headline-with-accent {
+  line-height: 1.16;
+}
+
+/*
  * The page title (".h1" of the liquid glass boards, bundle G8), on the new look's scale
  * (NEWLOOK-1a, Rules › Type): Literata 600, the title style 34/38 on phones and tablets and the
  * display style 48/52 from 1024 px.
