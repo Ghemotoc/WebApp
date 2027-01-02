@@ -142,10 +142,11 @@ export function AddToReadingList({
   // Stable, so the panel's outside-press listener isn't added again on every draw.
   const closePanel = useCallback(() => setIsOpen(false), []);
   return (
-    <div className="relative">
+    <div className="relative flex">
       <Button
         ref={buttonRef}
         variant="secondary"
+        className="flex-auto"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls={isOpen ? panelId : undefined}

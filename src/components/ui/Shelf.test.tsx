@@ -57,6 +57,22 @@ describe('Shelf', () => {
     );
   });
 
+  it('writes a large total the way the language of the page does', () => {
+    renderWithProviders(
+      <Shelf title="Classics" items={items(21)} totalCount={22500} seeAllHref="/classics" />,
+      'en',
+    );
+    renderWithProviders(
+      <Shelf title="Clasice" items={items(21)} totalCount={22500} seeAllHref="/classics" />,
+      'ro',
+    );
+
+    // Both the link at the top and the last card say it.
+    expect(screen.getByRole('link', { name: 'View 22,500 in Classics' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Vezi 22.500 în Clasice' })).toBeInTheDocument();
+    expect(screen.getByText('22,500 in Classics')).toBeInTheDocument();
+  });
+
   it('puts every item in a list, so each cover is one list item', () => {
     renderWithProviders(<Shelf title="Classics" items={items(3)} />, 'en');
 

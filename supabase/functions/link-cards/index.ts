@@ -31,10 +31,14 @@
  */
 import { initLayout, initRaster, Resvg, satori } from './vendor/drawing.js';
 
+import { initWebp, readWebp } from './vendor/webp.js';
+
 import { cardWordsByLanguage } from './card-words.ts';
 import { CARD_HEIGHT, CARD_WIDTH } from './cards.ts';
 import type { CardBrand, CardNode } from './cards.ts';
+import { readCoverPicture, type CoverPicture } from './cover-picture.ts';
 import type { DrawingFont } from './vendor/drawing.js';
+import type { PixelPicture } from './vendor/webp.js';
 import { CARDS_A_CALL, CARDS_FIRST_CALL, handleLinkCards } from './worker.ts';
 
 /** The parts of Deno's global this file uses (declared here so the repository's type check reads it). */
@@ -168,6 +172,59 @@ async function drawCard(tree: CardNode): Promise<Uint8Array> {
   }
 }
 
+/** The WebP reader, started the first time that a card shows a writer's own cover. */
+let startedWebp: Promise<void> | null = null;
+
+/**
+ * Starts the reader for WebP covers (vendor/webp.wasm, a static file of this function) on first use. If
+ * starting fails, the next cover tries again.
+ *
+ * @returns when it is ready
+ */
+function webpReader(): Promise<void> {
+  startedWebp ??= readOwnFile('vendor/webp.wasm').then(initWebp).catch((problem: unknown) => {
+    startedWebp = null;
+    throw problem;
+  });
+  return startedWebp;
+}
+
+/**
+ * Draws an SVG and gives its points: how a JPEG or PNG cover is read.
+ *
+ * @param svg - the SVG with the picture inside
+ * @returns the points
+ */
+async function pixelsOfSvg(svg: string): Promise<PixelPicture> {
+  await drawingEngines();
+  const renderer = new Resvg(svg);
+  try {
+    const image = renderer.render();
+    // A copy, because freeing the picture also frees its points.
+    const picture = { data: new Uint8Array(image.pixels), width: image.width, height: image.height };
+    image.free();
+    return picture;
+  } finally {
+    renderer.free();
+  }
+}
+
+/**
+ * Makes a writer's own cover ready for a card (S1-E18-61).
+ *
+ * @param bytes - the cover's file
+ * @returns the small picture and its color, or null for a file that is no picture we keep
+ */
+function readCover(bytes: Uint8Array): Promise<CoverPicture | null> {
+  return readCoverPicture(bytes, {
+    webp: async (file) => {
+      await webpReader();
+      return readWebp(file);
+    },
+    svg: pixelsOfSvg,
+  });
+}
+
 /** The Edge Runtime's hook for work after the answer (Supabase background tasks). */
 const edgeRuntime = (globalThis as { EdgeRuntime?: { waitUntil: (task: Promise<unknown>) => void } }).EdgeRuntime;
 
@@ -202,6 +259,7 @@ Deno.serve(async (request) => {
     brand: await brandOnce,
     wordsByLanguage: cardWordsByLanguage,
     draw: drawCard,
+    readCover,
     newName: () => crypto.randomUUID(),
     batchSize,
     runLater: edgeRuntime === undefined ? undefined : (task) => edgeRuntime.waitUntil(task),

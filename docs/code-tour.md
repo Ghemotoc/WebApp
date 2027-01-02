@@ -886,6 +886,7 @@ The schedule itself is `docs/retention.md`; every keep time is a setting (`*_kee
 stories / chapters / profiles / spaces / forum_threads / moderated_items change → link_card_mark_*() triggers → link_cards.stale
 every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → supabase/functions/link-cards/index.ts
   → worker.ts: link_card_worker_claim() (what each card may show, by the P07 rules; withdrawn files deleted at once)
+  → Storage delete of the files in link_card_files_to_delete → link_card_worker_files_deleted()
   → drawings.ts, more-drawings.ts, card-parts.ts + cards.ts (plain trees) → satori + resvg from vendor/drawing.js (index.ts, fonts in fonts/) → PNG
   → Storage upload to link-cards/<random>.png → link_card_worker_save()
 a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
@@ -900,6 +901,11 @@ once, in small groups: mark-poem-link-cards → mark_poem_link_cards() (cards th
 once, in small groups: mark-link-cards-in-every-language → mark_link_cards_in_every_language() (S1-E18-36)
 once, in small groups: mark-link-cards-with-rare-signs → mark_link_cards_with_rare_signs() (an empty box for a
   sign the fonts lack, S1-E5-56) → link_cards.stale; the drawing itself: drawable-signs.ts
+once, in small groups: redraw-link-cards-in-cover-colors → redraw_link_cards_in_cover_colors() (stories, chapters
+  and threads in the colors of their cover, S1-E18-60) → link_cards.stale; the colors: card-look.ts
+an uploaded cover → link_card_own_cover() (only what a visitor may see) → own-cover.ts → cover-picture.ts; the cover
+  changed, hidden or taken down → link_card_on_picture_change, link_card_on_moderation_change → link_card_worker_claim()
+  hands both files over to be deleted (S1-E18-61)
 a website page → server/website-head.ts → website_link_card() → the help page's or guide's card, else the site card
 a landing page → server/landing-preview.ts → landing_link_card() → the page's card in the address's language
 /sign-up, /join/<code>, /sign-in, /staff/sign-in → functions/sign-up.ts, join/[[path]].ts, sign-in.ts, staff/sign-in.ts
@@ -1813,26 +1819,24 @@ delete_my_story(): deleted_at = now(); restore within content_purge_days (30);
   │  null unless: not deleted, first_published_at set (or the caller owns it) and
   │  not is_moderated_away('story', id) (Lane C's contract) and rating_allows(rating) (S1-E3-06)
   ▼
-StoryHero, the lilac band of board B01 (NEWLOOK-5a): the 260 px cover hanging out of the band,
-the title, the writer with followers and Follow, one line of facts (StoryFactsLine, S1-E20-02: the
-category as a link to its list, the state, the chapters, the words, the rating with its (i) and "In
-21 libraries", which get_story_page() counts with story_library_total()), Read in, and on the
-right StoryHeroActions (the main button, the reader's thread "Chapter 14 · 93% · 1 min left",
-Add to library, Follow story and, until NEWLOOK-5b, Like);
-then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Words, Reads, Likes,
-Updates from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList
-(the first two and last three chapters and the reader's own, the rest folded,
-lib/chapterFolding.ts; StoryChapterRow draws each row with its words under the title, and its
-tick, percentage or New). The words (V85) are the published text's, chapters.published_word_count,
-set by every publish and by the classics loader, read through get_story_page()'s chapter list and
-written by lib/storyWords.ts ("2,140 words", "2.140 de cuvinte"); the reader's bar and the Next
-line at a chapter's end take the same counts, so they need no extra request;
-then the lower band in three columns (design version V83): on the left Tags (StoryTagChips),
-Ranked (RankBadges) and StoryLabels ("Labels from the writer" with "First published": a
+StoryHero, the lilac band (S1-E20-13): the cover, the title, the writer, two lines of facts
+(StoryFactsLine: the category as a link, the state, "Updates on Fridays" from lib/updateRhythm.ts
+and the rating with its (i); then the chapters, words, reads, likes and "In 21 libraries", which
+get_story_page() counts with story_library_total()), Read in and the blurb. StoryHeroActions comes
+before the blurb on a phone: a reader's place "Chapter 14 · 93% read · 1 min left" with the main
+button, then Add to library, Follow story, Like and Thank, then StorySmallLinks (Share, Report, Block);
+then two columns. StoryMainColumn: StoryChapters → StoryChapterList (a reader with a place sees the
+first two, the last three and their own chapter, anyone else the first eight; the rest are folded
+but stay in the HTML, lib/chapterFolding.ts; StoryChapterRow draws each row with its words, and its
+tick, percentage or New), StoryWorldLinks (what the writer shares from the Story Atlas), RankBadges
+beside StoryTagChips, StoryMoreLinks and the one advert in StoryAdSlot. StorySideColumn: the
+writer's box or a classic's author, StoryLabels ("Labels from the writer" with "First published": a
 classic's first_published_year, copied from classic_works by a trigger, or the year of
-first_published_at; the content note under it); in the middle StoryMiddleColumn (Shared by the
-writer, StoryWorldLinks, or a classic's About this edition, then the one advert in StoryAdSlot,
-centred in a 360 px box); on the right StorySideColumn (the writer's card);
+first_published_at; the content note under it), a classic's source and About this edition;
+the words (V85) are the published text's, chapters.published_word_count, set by every publish and by
+the classics loader, read through get_story_page()'s chapter list and written by lib/storyWords.ts
+("2,140 words", "2.140 de cuvinte"); the reader's bar and the Next line at a chapter's end take the
+same counts, so they need no extra request;
 the Report link is Lane C's shared
 <ReportButton itemType="story"> → report_item('story', id), S1-E10-01)
 ```
@@ -2336,7 +2340,7 @@ pg_cron compute-story-scores (every hour) → compute_story_scores()
   read-through; story_share_points(): shares (chapter_shares totals, S1-E4-05); each halved every ranking_half_life_days; weights ranking_weight_*; never downvotes
   ▼  story_scores (one number per story; staff may read it, readers only see the order)
 browse_stories('popular' | 'rising', …, sort_order 'popular') orders by it; list_default_sort()
-get_story_page() → 'stats' {reads, likes, comments} → StoryAtGlance's Reads and Likes rows
+get_story_page() → 'stats' {reads, likes, comments} → StoryFactsLine's reads and likes
 ```
 
 Popular is every list's default except New stories (newest), Recently updated and the follows shelf (last chapter). New and rising holds writers whose first story came out within `rising_writer_days`. Discover's shelf order is the public setting `discover_shelves`, read through `usePublicSettings().wordsOf()`. "How ranking works" links to the terms, section 10 since Terms 1.0 (DSA art. 27), which `LegalSectionCard` gives the id `section-10`.

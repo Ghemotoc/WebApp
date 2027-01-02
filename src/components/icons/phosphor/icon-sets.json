@@ -301,12 +301,15 @@
     }
   },
   "prompts": {
-    "about": "More to try, under the writing prompts.",
+    "about": "The writing prompts: More to try (S1-E11-129) and one icon for each kind of writing (S1-E20-25).",
     "forApps": false,
     "icons": {
       "idea": ["lightbulb", "regular"],
       "write": ["pencil-simple", "regular"],
-      "where": ["eye", "regular"]
+      "where": ["eye", "regular"],
+      "story": ["book-open", "regular"],
+      "poem": ["feather", "regular"],
+      "play": ["mask-happy", "regular"]
     }
   },
   "forum": {

@@ -1,0 +1,24 @@
+{
+  "updatesOn": {
+    "0": "Neues immer sonntags",
+    "1": "Neues immer montags",
+    "2": "Neues immer dienstags",
+    "3": "Neues immer mittwochs",
+    "4": "Neues immer donnerstags",
+    "5": "Neues immer freitags",
+    "6": "Neues immer samstags"
+  },
+  "show": "{{what}} anzeigen",
+  "atlas": {
+    "heading": "Aus dem Story Atlas",
+    "line": "{{name}} plant die Geschichte im Story Atlas und teilt diese Teile mit den Lesenden.",
+    "more": "{{value}} weitere",
+    "open": {
+      "characters": "Figuren kennenlernen",
+      "relationship_map": "Karte öffnen",
+      "family_tree": "Stammbaum öffnen",
+      "bible": "Welt ansehen",
+      "timeline": "Zeitachse öffnen"
+    }
+  }
+}

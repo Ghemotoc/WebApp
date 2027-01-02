@@ -9,7 +9,7 @@
  * A translation under an open license has a second line: "Translated by Mira Lane · License of the
  * translation: CC BY 4.0 · Layout changed". Such a license asks for the name, the license and what we
  * changed (S1-E5-40; the words are LEGAL's, 27 Dec 2026).
- * Who uses it: StoryPage's StoryColumns, for a classic.
+ * Who uses it: StorySideColumn, for a classic.
  * What it calls: classicSourceLicence (the licence from the source link's host).
  */
 import { useTranslation } from 'react-i18next';

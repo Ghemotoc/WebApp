@@ -1,8 +1,7 @@
 /**
  * sharedStoryOf: what sharing a whole story needs (IDEAS-1c), taken from the story page's data.
  * No user ID, only what the link preview shows.
- * Who calls it: StoryAtGlance (Share) and StoryHeroActions (Share where the story is hidden in the
- * reader's country). What it calls: nothing.
+ * Who calls it: StorySmallLinks (Share), also where the story is hidden in the reader's country. What it calls: nothing.
  */
 import type { SharedStory } from '@/features/sharing/lib/sharedStory';
 

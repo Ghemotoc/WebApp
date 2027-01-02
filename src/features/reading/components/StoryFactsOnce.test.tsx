@@ -1,8 +1,8 @@
 /**
- * Tests that a classic's page names its source and license once (S1-E5-44): under the blurb
- * (ClassicCredit), and not again in the numbers or in "About this edition".
+ * Tests that a classic's page names its source and license once (S1-E5-44): under the labels
+ * (ClassicCredit), and not again in the line of facts or in "About this edition".
  *
- * Who runs it: `npm test`. What it calls: StoryAtGlance and AboutEditionCard.
+ * Who runs it: `npm test`. What it calls: StoryFactsLine and AboutEditionCard.
  */
 import { screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -13,7 +13,7 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 import type { StoryPageData } from '../api/storyPage';
 
 import { AboutEditionCard } from './StoryLanguageNote';
-import { StoryAtGlance } from './StoryAtGlance';
+import { StoryFactsLine } from './StoryFactsLine';
 
 /** What a test changes: where the text came from and on what ground it may be shown. */
 interface ClassicFacts {
@@ -72,10 +72,10 @@ const standardEbooks = 'https://standardebooks.org/ebooks/william-shakespeare/ha
 const wikisource = 'https://en.wikisource.org/wiki/Hamlet';
 
 describe('a classic’s source and license', () => {
-  it('are not in the numbers, because the line under the blurb has them', () => {
+  it('are not in the line of facts, because the line under the labels has them', () => {
     const story = classicWith({ sourceUrl: standardEbooks });
-    draw(<StoryAtGlance story={{ ...story, stats: { ...story.stats, reads: 3 } }} />);
-    expect(screen.getByText('Reads')).toBeInTheDocument();
+    draw(<StoryFactsLine story={{ ...story, stats: { ...story.stats, reads: 3 } }} />);
+    expect(screen.getByText('3 reads')).toBeInTheDocument();
     expect(screen.queryByText('Source')).not.toBeInTheDocument();
     expect(screen.queryByText('Standard Ebooks')).not.toBeInTheDocument();
   });

@@ -30,6 +30,8 @@ import tech.ghemotoc.data.LegalVersion
 import tech.ghemotoc.data.liveVersion
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.PickChoice
+import tech.ghemotoc.ui.components.PickLink
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
@@ -48,6 +50,7 @@ import tech.ghemotoc.ui.resources.appHelp__closeTextOf
 import tech.ghemotoc.ui.resources.appHelp__fullTextOf
 import tech.ghemotoc.ui.resources.appLibrary__close
 import tech.ghemotoc.ui.resources.appLinks__opens
+import tech.ghemotoc.ui.resources.common__language__settingsHeading
 import tech.ghemotoc.ui.resources.legal__country__agesHeading
 import tech.ghemotoc.ui.resources.legal__documents__accessibility__name
 import tech.ghemotoc.ui.resources.legal__documents__contact__name
@@ -120,7 +123,7 @@ internal fun LegalDocumentScreen(slug: String, modifier: Modifier) {
     val model = viewModel(key = "legal-document-$slug") { OpenPageModel { legal.document(slug) } }
     val state by model.state.collectAsStateWithLifecycle()
     val title = documentName(slug) ?: stringResource(Res.string.legal__sideHeading)
-    // The app's language until the reader picks the other one.
+    // The app's language until the reader picks another one.
     val appLanguage = interfaceLanguage()
     var language by rememberSaveable(appLanguage) { mutableStateOf(appLanguage) }
     SettingsFrame(title, modifier) {
@@ -137,7 +140,10 @@ internal fun LegalDocumentScreen(slug: String, modifier: Modifier) {
     }
 }
 
-/** Version and date, with the other language beside them, or under them at large text. */
+/**
+ * Version and date, with the language of the text beside them, or under them at large text. It opens the
+ * other languages in a menu: as links, ten languages filled three lines above the text (S1-E16-76).
+ */
 @Composable
 private fun DocumentHead(shown: LegalVersion, languages: List<String>, onPick: (String) -> Unit) {
     FlowRow(
@@ -146,7 +152,10 @@ private fun DocumentHead(shown: LegalVersion, languages: List<String>, onPick: (
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         MetaText(versionLine(shown))
-        languages.filter { it != shown.language }.forEach { LinkButton(appLanguageName(it), onClick = { onPick(it) }) }
+        if (languages.size > 1) {
+            val choices = languages.map { PickChoice(it, appLanguageName(it)) }
+            PickLink(stringResource(Res.string.common__language__settingsHeading), choices, shown.language, onPick)
+        }
     }
 }
 

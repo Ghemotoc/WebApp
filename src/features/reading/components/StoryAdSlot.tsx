@@ -1,13 +1,11 @@
 /**
- * StoryAdSlot: the story page's one advert (story S1-E12-01). Since design version V83 (board B01;
- * Robert, 12 Dec 2026, 10:22 UTC) it sits in the middle column of the lower band, 40 px under
- * "Shared by the writer", centred in a 360 px box for a 336 by 280 advert; the old 300 by 250 box
- * in the right-hand column is gone.
+ * StoryAdSlot: the story page's one advert (story S1-E12-01), 336 by 280. Since S1-E20-13 it stands
+ * last in the main column, under the chapters, the Story Atlas and the tags.
  *
  * The slot is chosen from the story's category and language only, never from the reader
  * (CLAUDE.md rule 7); the server leaves it out on a class-only story (Q70).
  * While ads are paused (`ads_paused`) PageAdSlot draws nothing, exactly as on every other page.
- * Who uses it: StoryMiddleColumn. What it calls: PageAdSlot (pick_banner()).
+ * Who uses it: StoryMainColumn. What it calls: PageAdSlot (pick_banner()).
  */
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 

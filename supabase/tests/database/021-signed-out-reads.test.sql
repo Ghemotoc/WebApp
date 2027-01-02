@@ -249,6 +249,7 @@ select results_eq(
        ('learning_path_steps', 0::bigint),
        ('library_entries', 0::bigint),
        -- Link preview cards: staff only; visitors get a card's file through get_link_preview() (NEWLOOK-13b).
+       ('link_card_files_to_delete', 0::bigint),
        ('link_cards', 0::bigint),
        -- Genre and tag page backgrounds: staff choices read through list_page_background() (G12b).
        ('list_page_backgrounds', 0::bigint),

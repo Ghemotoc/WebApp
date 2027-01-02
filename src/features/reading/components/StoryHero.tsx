@@ -1,34 +1,33 @@
 /**
- * StoryHero: the story page's hero band (story S1-E3-05; redrawn to board B01 in NEWLOOK-5a, kit
- * `.shero`), replacing the old StoryHeader's box.
+ * StoryHero: the start of the story page, on the lilac band (story S1-E20-13, board R8-StoryPage
+ * of the design review; approved by Robert, 31 Dec 2026).
  *
- * A full-width band in the hero fill, 24 px above and 40 below, with three columns from 1200 px
- * (the 260 px cover, the words, the actions; 48 px apart, lined up at the bottom). From 1024 px
- * the cover is 200 px and the actions move under the words; under 1024 px everything stacks. From
- * 1024 px the cover hangs 96 px below the band into the page, over the numbers column (StoryPage
- * leaves that room, kit `.scols .left` padding-top 88 px).
- * The words, in the board's order: the title in the display style (72 px for a short title,
- * smaller as it grows: kit `tlong`, `tlong2`), the writer's row (32 px face, name, "1,204
- * followers" from the first one on, the 36 px Follow), then the facts in one line
- * (StoryFactsLine; S1-E20-02, board R4-SmallNumbers). A translated classic says who
- * translated it, a book in a series says so (StorySeriesLine, PREMIUM-2a) and a story in several
- * languages offers "Read in" (TRANSLATE-1b), under the writer's row.
- * Who shows it: StoryPage. What it calls: StoryCoverArt, StoryFactsLine, StoryHeroActions,
- * useFollow (the writer's follower count), FollowButton.
+ * The path ("Read / Mystery / The Salt Mine Choir"), then the cover inside the band, the words and,
+ * at the right, what a reader can do (StoryHeroActions). The words: the title alone as the page's
+ * h1, the writer with face and link, two lines of facts (StoryFactsLine) and the whole blurb. An
+ * anthem says whose it is, a translation who translated it, a book in a series which series
+ * (StorySeriesLine, PREMIUM-2a), and a story in several languages offers "Read in" (TRANSLATE-1b).
+ * The writer's followers and the Follow button stand once, in the writer's box (StoryWriterCard).
+ *
+ * In the page's order, and so on a phone and for a keyboard, the buttons come right after the
+ * facts and before the blurb: a long blurb never pushes "Start reading" off the first screen, and
+ * every width reads in the same order. From 1200 px the buttons stand in a third column of 380 px,
+ * the same as the side column under them.
+ * Who shows it: StoryPage. What it calls: Breadcrumb, StoryCoverArt, StoryFactsLine,
+ * StoryHeroActions, StoryLanguageNote.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { StorySeriesLine } from '@/features/atlas/components/StorySeriesLine';
 import { authorPagePath } from '@/features/authors/lib/authorAddress';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
-import { FollowButton } from '@/features/people/components/FollowButton';
-import { useFollow } from '@/features/people/hooks/useFollow';
+import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
-import { hasSome } from '@/lib/publicCounts';
 import { languageAttributes } from '@/lib/text-direction';
 
 import type { StoryPageData } from '../api/storyPage';
@@ -37,28 +36,29 @@ import { AnthemLine } from './AnthemLine';
 import { ReadInSwitch } from './ReadInSwitch';
 import { StoryFactsLine } from './StoryFactsLine';
 import { StoryHeroActions } from './StoryHeroActions';
-import { TranslationCredit } from './StoryLanguageNote';
-
-/** Up to this many characters a title takes the biggest size (kit `.d-1`). */
-const SHORT_TITLE_LENGTH = 30;
-
-/** Up to this many it takes the next size down (kit `.tlong`); longer ones `.tlong2`. */
-const MEDIUM_TITLE_LENGTH = 60;
+import { StoryLanguageNote, TranslationCredit } from './StoryLanguageNote';
 
 /**
- * The title's type classes, by its length and the screen's width.
+ * The path above the title: Read, the category, the story.
  *
- * @param title - the story's title
- * @returns the classes
+ * @returns the breadcrumb
  */
-function titleTypeClasses(title: string): string {
-  if (title.length <= SHORT_TITLE_LENGTH) {
-    return 'type-title min-[600px]:type-display min-[1024px]:type-display-2 min-[1200px]:type-display-1';
-  }
-  if (title.length <= MEDIUM_TITLE_LENGTH) {
-    return 'type-title min-[600px]:type-display min-[1200px]:type-display-2';
-  }
-  return 'type-title min-[1200px]:type-display';
+function StoryPath({ story }: { story: StoryPageData }) {
+  const { t } = useTranslation('reading');
+  const { categorySlug } = story;
+  return (
+    <Breadcrumb
+      label={t('storyPage.breadcrumb')}
+      steps={[
+        { label: t('storyPage.breadcrumbDiscover'), to: '/discover' },
+        {
+          label: t(`categories.${categorySlug}`, { ns: 'writing', defaultValue: categorySlug }),
+          to: listAddress(plainList('category', categorySlug)),
+        },
+        { label: story.title, lang: story.languageCode },
+      ]}
+    />
+  );
 }
 
 /**
@@ -80,17 +80,15 @@ function ClassicAuthorName({ name, pageSlug }: { name: string; pageSlug?: string
 }
 
 /**
- * The writer's row (kit `.shero .who`): face, name, followers and Follow; for a classic, the
- * author's name, a link to the author's page when there is one (no account, S1-E5-06), and
- * "Translated by Gertrude Bell" (board B21).
+ * Who wrote it: the face and the name, a link to the profile; for a classic, the author's name, a
+ * link to the author's page when there is one (no account, S1-E5-06), and "Translated by Gertrude
+ * Bell" (board B21).
  *
- * @returns the row
+ * @returns the line
  */
-function WriterRow({ story }: { story: StoryPageData }) {
-  const { t, i18n } = useTranslation('reading');
+function WriterLine({ story }: { story: StoryPageData }) {
+  const { t } = useTranslation('reading');
   const { writer } = story;
-  const follow = useFollow({ kind: 'writer', handle: writer.handle });
-  // A classic: the author's name, plain, and the translator in the meta type (board B21).
   if (writer.classicAuthor !== null) {
     const translator = writer.classicAuthor.translatorName;
     return (
@@ -104,43 +102,27 @@ function WriterRow({ story }: { story: StoryPageData }) {
       </p>
     );
   }
-  const followers = follow.state?.followerCount ?? null;
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Link
-        to={`/u/${encodeURIComponent(writer.handle)}`}
-        className="flex items-center gap-3 font-semibold text-ink no-underline hover:underline"
-      >
-        <PersonAvatar name={writer.displayName} handle={writer.handle} size="small" />
+    <Link
+      to={`/u/${encodeURIComponent(writer.handle)}`}
+      className="flex min-w-0 items-center gap-3 self-start font-semibold text-link no-underline"
+    >
+      <PersonAvatar name={writer.displayName} handle={writer.handle} size="small" />
+      <span className="min-w-0 wrap-anywhere underline underline-offset-3">
         {writer.displayName}
-      </Link>
-      {hasSome(followers) && (
-        <span className="type-meta text-ink-muted">
-          {t('storyPage.writerFollowers', {
-            count: followers,
-            value: new Intl.NumberFormat(i18n.language).format(followers),
-          })}
-        </span>
-      )}
-      {!story.isOwner && (
-        <FollowButton
-          target={{ kind: 'writer', handle: writer.handle }}
-          targetLabel={writer.displayName}
-          size="small"
-        />
-      )}
-    </div>
+      </span>
+    </Link>
   );
 }
 
 /**
- * The cover, 260 px from 1200 px, hanging 96 px below the band from 1024 px.
+ * The cover, inside the band: 160 px wide, 220 px from 1200 px.
  *
  * @returns the cover
  */
 function HeroCover({ story }: { story: StoryPageData }) {
   return (
-    <div className="relative z-10 w-[160px] max-w-full min-[1024px]:row-span-2 min-[1024px]:-mb-24 min-[1024px]:w-[200px] min-[1024px]:self-end min-[1200px]:row-span-1 min-[1200px]:w-[260px]">
+    <div className="w-[160px] max-w-full min-[768px]:row-span-3 min-[1024px]:w-[200px] min-[1200px]:row-span-2 min-[1200px]:w-[220px]">
       <StoryCoverArt
         story={story}
         className="w-full"
@@ -160,32 +142,61 @@ function HeroCover({ story }: { story: StoryPageData }) {
 }
 
 /**
+ * The band's columns. One on a phone; from 768 px the cover beside the words, the buttons and the
+ * blurb; from 1200 px the buttons in a column of their own. The last row takes the height that is
+ * left, so a tall cover never pulls the words apart.
+ */
+const bandGrid =
+  'grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 min-[768px]:grid-cols-[160px_minmax(0,1fr)] min-[768px]:grid-rows-[auto_auto_1fr] min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1200px]:grid-cols-[220px_minmax(0,1fr)_380px] min-[1200px]:grid-rows-[auto_1fr] min-[1200px]:gap-x-12';
+
+/**
+ * The words above the buttons: the title, the writer, the facts and what else the story says about
+ * itself.
+ *
+ * @returns the words, 12 px apart
+ */
+function HeroWords({ story }: { story: StoryPageData }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-3">
+      <h1 id="story-title" {...languageAttributes(story.languageCode)} className="page-title">
+        {story.title}
+      </h1>
+      <WriterLine story={story} />
+      <StoryFactsLine story={story} />
+      <AnthemLine story={story} />
+      <TranslationCredit story={story} />
+      <StorySeriesLine storySlug={story.slug} />
+      <ReadInSwitch editions={story.editions} chapterNumber={null} look="field" />
+    </div>
+  );
+}
+
+/**
  * Renders the band.
  *
  * @returns the hero section
  */
 export function StoryHero({ story }: { story: StoryPageData }) {
   return (
-    <section aria-labelledby="story-title" className="bg-hero">
-      <PageContainer className="grid items-end gap-6 pt-6 pb-10 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-x-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_auto] min-[1200px]:gap-12">
-        <HeroCover story={story} />
-        {/* The words, 16 px apart: the title, the writer's row, the facts. */}
-        <div className="flex min-w-0 flex-col gap-4">
-          <h1
-            id="story-title"
-            {...languageAttributes(story.languageCode)}
-            className={`m-0 min-w-0 break-words text-ink-heading ${titleTypeClasses(story.title)}`}
-          >
-            {story.title}
-          </h1>
-          <WriterRow story={story} />
-          <StoryFactsLine story={story} />
-          <AnthemLine story={story} />
-          <TranslationCredit story={story} />
-          <StorySeriesLine storySlug={story.slug} />
-          <ReadInSwitch editions={story.editions} chapterNumber={null} look="field" />
+    <section aria-labelledby="story-title" className="border-b border-hero-line bg-hero">
+      <PageContainer className="flex flex-col gap-6 pt-6 pb-10 min-[1024px]:pb-14">
+        <StoryPath story={story} />
+        <div className={bandGrid}>
+          <HeroCover story={story} />
+          <HeroWords story={story} />
+          <div className="min-w-0 min-[768px]:max-w-[380px] min-[1200px]:col-start-3 min-[1200px]:row-span-2 min-[1200px]:row-start-1">
+            <StoryHeroActions story={story} />
+          </div>
+          {/* The whole blurb, then which language is shown and why (TRANSLATE-1b). */}
+          <div className="flex min-w-0 flex-col gap-3 empty:hidden min-[768px]:col-start-2">
+            {story.blurb !== '' && (
+              <p {...languageAttributes(story.languageCode)} className="m-0 type-lead text-ink">
+                {story.blurb}
+              </p>
+            )}
+            <StoryLanguageNote story={story} />
+          </div>
         </div>
-        <StoryHeroActions story={story} />
       </PageContainer>
     </section>
   );

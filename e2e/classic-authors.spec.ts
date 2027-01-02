@@ -103,10 +103,10 @@ test.describe('classics show their real author (S1-E5-06)', () => {
     await expect(labels.getByText('1888', { exact: true })).toBeVisible();
 
     // Beside the cover: the title starts to the right of the cover and above its bottom edge.
-    // The hero is a section named by the title (NEWLOOK-5a); its page column's first box is the
-    // cover, the box after it holds the facts and the title.
+    // The hero is a section named by the title (NEWLOOK-5a); the box right before
+    // the title's own is the cover (S1-E20-13).
     const hero = page.getByRole('region', { name: 'Old lighthouse tales' });
-    const coverBox = await hero.locator('[data-page-column] > div').first().boundingBox();
+    const coverBox = await hero.locator('div:has(+ div h1)').boundingBox();
     const titleBox = await title.boundingBox();
     expect(coverBox).not.toBeNull();
     expect(titleBox).not.toBeNull();

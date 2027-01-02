@@ -312,7 +312,7 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
       .first();
     await expect(seeAll).toBeVisible();
     await heading.evaluate((element) => (element.textContent = 'Gemeinfreie Klassiker'));
-    await seeAll.evaluate((element) => (element.textContent = '23449 ansehen'));
+    await seeAll.evaluate((element) => (element.textContent = '23.449 ansehen'));
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 800 });
       const room = await heading.evaluate((element) => element.clientWidth - element.scrollWidth);

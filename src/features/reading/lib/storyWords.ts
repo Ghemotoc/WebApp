@@ -4,7 +4,7 @@
  * a chapter's own count in words, "2,140 words" (V85, Robert, 12 Dec 2026; boards B01, B02 and
  * B05).
  * Who calls it: ChapterEndAbout and ChapterEndLine (the end of a chapter), ChapterBar (the
- * reader's bar), StoryChapterRow (the story page's chapter rows) and StoryAtGlance (the story
+ * reader's bar), StoryChapterRow (the story page's chapter rows) and StoryFactsLine (the story
  * page's numbers).
  * What it calls: nothing; the chapters come from get_story_page() through useStoryPage, whose
  * counts are the published text's (chapters.published_word_count, set on every publish).

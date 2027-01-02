@@ -31,6 +31,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { storyNumber } from './support/storyNumbers';
 
 const storyId = '00000000-0000-4000-9000-000000000001';
 const slug = 'statia-meteo-seed01';
@@ -232,9 +233,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     // The first chapter's published text counts 2,140 words; the second, 3 (seedChapters).
     runSql(`update public.chapters set published_word_count = 2140 where code = 'readera1';`);
     const page = await openAsPersona(browser, 'teacher', `/s/${slug}`);
-    // The published chapters' words added up, in the line of facts (S1-E20-02).
-    const facts = page.getByRole('list', { name: 'About this story' });
-    await expect(facts.getByText('2,143 words', { exact: true })).toBeVisible();
+    // The published chapters' words added up, in the line of numbers (S1-E20-13).
+    await expect(storyNumber(page, 'word')).toHaveText('2,143 words');
     // Board B01: each chapter row shows its words under the title, in the muted meta type.
     const firstWords = page.locator('[data-chapter-words]').first();
     await expect(firstWords).toHaveText('2,140 words');

@@ -1,12 +1,12 @@
 /**
- * updateRhythm: the weekday a story's chapters usually come out on, for "Updates: Fridays" on the
- * story page (NEWLOOK-5a, board B01's at-a-glance list).
+ * updateRhythm: the weekday a story's chapters usually come out on, for "Updates on Fridays" in the
+ * line of facts on the story page (S1-E20-13).
  *
  * Worked out from the chapters' own publishing dates, so it needs nothing new from the database:
  * when at least three of the last four published chapters came out on the same weekday (Romanian
  * time, the platform's calendar, CALM-8b), that weekday is the rhythm. Otherwise there is none and
  * the page says when the last chapter came out instead.
- * Who calls it: StoryAtGlance. What it calls: Intl.DateTimeFormat with a fixed English locale, only
+ * Who calls it: StoryFactsLine. What it calls: Intl.DateTimeFormat with a fixed English locale, only
  * to read the weekday number, never to show text.
  */
 import { ROMANIA_TIME_ZONE } from '@/lib/romania-time';

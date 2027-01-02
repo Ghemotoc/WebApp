@@ -1,29 +1,39 @@
 /**
- * StoryFactsLine: what a story is, in one line under its writer (S1-E20-02, board R4-SmallNumbers
- * of the design review, approved by Robert, 31 Dec 2026): "Play · 21 chapters · 32,640 words ·
- * Everyone · In 21 libraries". It replaces the boxes above the title (NEWLOOK-5a).
+ * StoryFactsLine: what a story is, in two short lines under its writer (S1-E20-02, board
+ * R4-SmallNumbers; two lines since S1-E20-13, board R8-StoryPage; both approved by Robert,
+ * 31 Dec 2026): "Mystery · Ongoing · Updates on Fridays · Young Adult" and "15 chapters · 32,400
+ * words · 3,912 reads · 640 likes · In 21 libraries".
  *
- * In order: the category, a link to its page; Classic, or Ongoing or Completed with the writer's
- * fan fiction and parody ticks and staff's "AI not disclosed"; the chapters, or the poems of a
- * Poetry story (board B19); the words in them; the rating with an "i" that says what it means
- * (S1-E3-15); and how many readers have the story in their library. Every number shows from the
- * first one on, so the line never says zero.
+ * The first line says what kind of story it is: the category, a link to its page; Classic, or
+ * Ongoing or Completed with the writer's fan fiction and parody ticks and staff's "AI not
+ * disclosed"; the weekday the chapters come out on, or the day of the last one
+ * (lib/updateRhythm.ts; never on a classic, which is finished); and the rating with an "i" that
+ * says what it means (S1-E3-15).
+ * The second line counts: the chapters, or the poems of a Poetry story (board B19); the words in
+ * them; reads, likes and libraries. A reader sees a number from the first one on, so the line
+ * never says zero; the writer sees the exact reads and likes, zero included (S1-E20-02).
+ * The board says "readers", but the platform keeps daily read totals only, never who read
+ * (architecture 1.6, `chapter_reads`), so the line says reads.
  * A classic we only partly have says "43 of 495 parts" in place of its chapters (board B21), and
  * an official national anthem says so (ANTHEM-FLAGS-1, board B24).
  * Who shows it: StoryHero. What it calls: InfoTooltip for the rating, listAddress for the link,
- * publishedWordTotal (lib/storyPageNumbers.ts) and useMissingParts.
+ * MetaLine for the numbers, publishedWordTotal (lib/storyPageNumbers.ts) and useMissingParts.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
+import { MetaLine } from '@/components/ui/MetaLine';
 import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import { chapterUnitOf } from '@/lib/chapter-kinds';
+import { formatLocalShortDate } from '@/lib/local-time';
 import { hasSome } from '@/lib/publicCounts';
 
 import type { StoryPageData } from '../api/storyPage';
 import { useMissingParts } from '../hooks/useMissingParts';
 import { publishedWordTotal } from '../lib/storyPageNumbers';
+import { updateWeekday } from '../lib/updateRhythm';
+import { useStoryPageTranslation } from '../registerStoryPageTranslations';
 
 /** The reading namespace's translate function. */
 type Translate = ReturnType<typeof useTranslation<'reading'>>['t'];
@@ -88,6 +98,57 @@ function lengthFacts(
 }
 
 /**
+ * When new chapters come: "Updates on Fridays" while the chapters of an ongoing story keep a
+ * weekday, else "Updated 24 December".
+ *
+ * @param story - the story
+ * @returns the words, or null for a classic and before any chapter is out
+ */
+function useUpdatesFact(story: StoryPageData): string | null {
+  const { t, i18n } = useTranslation('reading');
+  const { t: pageText } = useStoryPageTranslation();
+  if (story.writer.classicAuthor !== null) return null;
+  // Step 1: the weekday, worked out from the days the chapters came out on.
+  const dates = story.chapters
+    .map((chapter) => chapter.publishedAt)
+    .filter((date): date is string => date !== null);
+  const weekday = story.completionStatus === 'ongoing' ? updateWeekday(dates) : null;
+  if (weekday !== null) return pageText(`updatesOn.${weekday}`);
+  // Step 2: without one, the day of the last chapter.
+  if (story.lastChapterPublishedAt === null) return null;
+  const date = formatLocalShortDate(new Date(story.lastChapterPublishedAt), i18n.language);
+  return t('storyPage.updated', { date });
+}
+
+/**
+ * How many people found the story: reads, likes and libraries, each from the first one on. The
+ * writer sees the exact reads and likes, zero included.
+ *
+ * @param story - the story
+ * @param t - the translate function
+ * @param language - the interface language, for the numbers
+ * @returns the facts; none before the story is out
+ */
+function audienceFacts(story: StoryPageData, t: Translate, language: string): string[] {
+  if (!story.isPublic) return [];
+  const whole = new Intl.NumberFormat(language);
+  const { reads, likes, libraries } = story.stats;
+  const facts: string[] = [];
+  if (story.isOwner || hasSome(reads)) {
+    facts.push(t('storyPage.reads', { count: reads, value: whole.format(reads) }));
+  }
+  if (story.isOwner || hasSome(likes)) {
+    facts.push(t('storyPage.likes', { count: likes, value: whole.format(likes) }));
+  }
+  if (hasSome(libraries)) {
+    facts.push(
+      t('storyPage.inLibraries', { count: libraries, formatted: whole.format(libraries) }),
+    );
+  }
+  return facts;
+}
+
+/**
  * The rating with its "i".
  *
  * @returns the list item
@@ -110,41 +171,51 @@ function RatingFact({ rating }: { rating: StoryPageData['labels']['rating'] }) {
 }
 
 /**
- * Renders the line.
+ * The category, a link to its page.
+ *
+ * @returns the list item
+ */
+function CategoryFact({ categorySlug }: { categorySlug: string }) {
+  const { t } = useTranslation('reading');
+  return (
+    <li>
+      <Link
+        to={listAddress(plainList('category', categorySlug))}
+        className="hit-target font-semibold text-link underline underline-offset-3"
+      >
+        {t(`categories.${categorySlug}`, { ns: 'writing', defaultValue: categorySlug })}
+      </Link>
+    </li>
+  );
+}
+
+/**
+ * Renders the two lines.
  *
  * @param props.story - the story
- * @returns the list of facts, drawn as one line that wraps on a phone
+ * @returns the two lists of facts, each drawn as one line that wraps on a phone
  */
 export function StoryFactsLine({ story }: { story: StoryPageData }) {
   const { t, i18n } = useTranslation('reading');
   const missing = useMissingParts(story.slug, story.writer.classicAuthor !== null);
-  const { libraries } = story.stats;
-  const facts = [...stateFacts(story, t), ...lengthFacts(story, missing.length, t, i18n.language)];
+  const updates = useUpdatesFact(story);
+  // Step 1: what the story is.
+  const facts = updates === null ? stateFacts(story, t) : [...stateFacts(story, t), updates];
+  // Step 2: how long it is and how many found it.
+  const numbers = [
+    ...lengthFacts(story, missing.length, t, i18n.language),
+    ...audienceFacts(story, t, i18n.language),
+  ];
   return (
-    <ul aria-label={t('storyPage.factsLabel')} className="meta-line items-center gap-y-1">
-      <li>
-        <Link
-          to={listAddress(plainList('category', story.categorySlug))}
-          className="hit-target text-link underline underline-offset-3"
-        >
-          {t(`categories.${story.categorySlug}`, {
-            ns: 'writing',
-            defaultValue: story.categorySlug,
-          })}
-        </Link>
-      </li>
-      {facts.map((fact) => (
-        <li key={fact}>{fact}</li>
-      ))}
-      <RatingFact rating={story.labels.rating} />
-      {hasSome(libraries) && (
-        <li>
-          {t('storyPage.inLibraries', {
-            count: libraries,
-            formatted: new Intl.NumberFormat(i18n.language).format(libraries),
-          })}
-        </li>
-      )}
-    </ul>
+    <div className="flex min-w-0 flex-col gap-1">
+      <ul aria-label={t('storyPage.factsLabel')} className="meta-line items-center gap-y-1">
+        <CategoryFact categorySlug={story.categorySlug} />
+        {facts.map((fact) => (
+          <li key={fact}>{fact}</li>
+        ))}
+        <RatingFact rating={story.labels.rating} />
+      </ul>
+      <MetaLine label={t('storyPage.statsLabel')} facts={numbers.map((text) => ({ text }))} />
+    </div>
   );
 }

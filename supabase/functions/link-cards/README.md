@@ -37,12 +37,25 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   stays on one line down to 56. A quote keeps 40 letters at most (108, 96, 84 or 76 px). The
   writer line ("by @username", Version 95: always its own line) is 42, 36 or 30 px: a pen name
   then wraps to two lines, a username is cut by letters. Other lines 42 or 36, then two lines at
-  36. The kicker's second part drops first; the facts beside the button drop last fact first (a
+  36. The quiet line stays on one line, 36 down to 28 px; the facts beside the button drop last fact first (a
   lone fact cut with "…", or dropped when fewer than 12 letters fit). Tested by `fit.test.ts`.
+- `card-look.ts` (Robert, 1 Jan 2027, S1-E18-60): the colors of a work's card, in two tables by the
+  cover's color: one for a card that shows the cover, one for a classic's card, which shows none. The words
+  on the button have the card's color. A plain cover keeps one plain card, so its real color never shows.
+  Tested by `card-look.test.ts`, which measures every pair.
+- `own-cover.ts`, `cover-picture.ts`, `cover-colour.ts` (S1-E18-61): the cover that a writer uploaded. The
+  database sends its address (`cover.picture`) only when a visitor may see the picture. The worker opens the
+  file, makes it 300 × 450 and finds the nearest of the twelve colors. A picture that can't be read, or a
+  card over 600 KB, gets the automatic cover. Such a card takes up to twice as long, so it is drawn alone in
+  a call, and apps may keep its picture for an hour instead of a year. When the cover may not show any more,
+  the files that show it go within minutes: their names wait in `link_card_files_to_delete` until Storage
+  has deleted them. Tested by `worker.test.ts`, `cover-picture.test.ts` and database test 765, with the
+  covers in `test-covers/`.
+- `function-files.test.ts`: every file that the function reaches is named in full, because Deno asks for it.
 - `top-fit.ts` (Version 96): fits a card's words together with `fittedTop()`. The words above the
   button get 398 px (518 with no button); past that, in order, the quote and then the title lose
-  a line, the story's line goes to one, the line under the title drops, the kicker drops. The
-  writer line never drops. Every drawing (`drawings.ts`, `more-drawings.ts`,
+  a line, the story's line goes to one, the quiet line drops, the line under the title drops. The
+  writer line never drops, nor do "For mature readers", "Historical text" and "Adult". Every drawing (`drawings.ts`, `more-drawings.ts`,
   `website-drawings.ts`) builds its words as `TopPart`s. Tested by `top-fit.test.ts`.
 - `drawable-signs.ts` (S1-E5-56): takes invisible signs out of a card's words and writes the signs
   that the fonts lack with ones that read the same, so no empty box shows. Tested by

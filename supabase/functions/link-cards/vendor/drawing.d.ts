@@ -41,10 +41,14 @@ export function satori(
  */
 export function initRaster(resvgWasm: ArrayBuffer | Uint8Array): Promise<void>;
 
-/** The PNG resvg drew. */
+/** The picture resvg drew. */
 export interface RenderedImage {
   /** The PNG file's bytes. */
   asPng(): Uint8Array;
+  /** Its points, four numbers each: red, green, blue and how solid it is. */
+  readonly pixels: Uint8Array;
+  readonly width: number;
+  readonly height: number;
   /** Frees the image's memory inside the wasm module. */
   free(): void;
 }

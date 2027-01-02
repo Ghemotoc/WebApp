@@ -1,25 +1,26 @@
 /**
- * StoryHeroActions: the right-hand column of the story page's hero (NEWLOOK-5a; board B01
- * `.shero .acts`): the 52 px main button ("Start reading", "Continue chapter 14" or "Read again"),
- * the reader's thread under it (a 4 px bar and "Chapter 14 · 93% · 1 min left"), then "Add to
- * library", "Follow story" and, once finished, "Thank the writer".
+ * StoryHeroActions: what a reader can do with a story, at the right of the story page's band
+ * (S1-E20-13, board R8-StoryPage; approved by Robert, 31 Dec 2026).
  *
- * Follow story (StoryFollowButton) is drawn on board B01 since canvas Version 35 (Robert, 6 Dec
- * 2026, 07:49 UTC): under Add to library, only while the story is Ongoing and never on a classic.
- * The story's own Like is
- * not on B01 either: board B02 draws it in the reader, so it stays here as a quiet button only
- * until NEWLOOK-5b moves it there (docs/board-fixes.md, "B01 Like"). In a country where the story is hidden the
- * column says "Sorry, this book isn't available in your country" with Share alone (COUNTRY-3).
+ * Top to bottom: the page's one raspberry button ("Start reading", "Continue chapter 14" or "Read
+ * again"). A reader with a place sees it on a white card with that place: "Chapter 14 · What the
+ * salt keeps", a bar and "93% read · 1 min left". Then the quiet buttons: Add to library, Follow
+ * story (only while the story is Ongoing, never on a classic), Like, once finished "Thank the
+ * writer", and a classic's Download. Last, Share, Report and Block as small links.
+ * The writer of the story sees only Share. In a country where the story is hidden the column says
+ * "Sorry, this book isn't available in your country" in place of the buttons (COUNTRY-3).
+ * The story's own Like stays here until it moves into the reader (board B02,
+ * docs/board-fixes.md, "B01 Like").
  * Who shows it: StoryHero. What it calls: StoryReadButton, StoryLibraryButton, StoryFinishedThanks
  * (useStoryLibraryState → story_library_state()), StoryLikeButton, StoryFollowButton,
- * StoryShareButton, and ClassicDownloadButton on a classic (S1-E5-31).
+ * StorySmallLinks, and ClassicDownloadButton on a classic (S1-E5-31).
  *
  * A visitor (no account, or not logged in) sees the same Add to library and Follow story buttons as
  * links to the log-in page, with "Log in to follow, like or save." under them (board B01 notes,
  * "Visitors see Log in to follow, like or save."; AUDIT-2, 12 Dec 2026). After logging in they
  * come back to this story (`next`, checked by pathAfterSignIn).
  */
-import { lazy, Suspense, useId } from 'react';
+import { lazy, Suspense, useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 
@@ -34,14 +35,13 @@ import {
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
 import { useLibraryTranslation } from '@/features/library/registerLibraryTranslations';
 import { usePeopleTranslation } from '@/features/people/registerPeopleTranslations';
-import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
 import { chapterPhrase, chapterUnitOf, unitContext } from '@/lib/chapter-kinds';
 
 import type { StoryPageChapter, StoryPageData } from '../api/storyPage';
 import { cookbookKind, isLaidOutChapter } from '../lib/cookbookContents';
-import { sharedStoryOf } from '../lib/sharedStoryOf';
 import { StoryFollowButton } from './StoryFollowButton';
 import { StoryLikeButton } from './StoryLikeButton';
+import { StorySmallLinks } from './StorySmallLinks';
 import { minutesLeft } from '../lib/readingTimeLeft';
 
 // COOK-4d (board K05 hero): a cookbook's "Start cooking" and "Print the book" travel in the recipe
@@ -56,42 +56,58 @@ const ClassicDownloadButton = lazy(
 /** Board B01's reading speed for "1 min left": 200 words a minute, as the reader counts it. */
 const WORDS_PER_MINUTE = 200;
 
+/** The quiet buttons: side by side where their words fit, under each other where they don't. */
+const QUIET_BUTTONS = 'flex flex-wrap gap-2 *:flex-auto';
+
 /**
- * The reader's thread under the main button: the bar and "Chapter 14 · 93% · 1 min left". Only for
- * a reader with a place who hasn't finished the story.
+ * How long the rest of a chapter takes to read.
  *
- * @returns the bar and the line, or nothing
+ * @param chapter - the chapter the reader stopped in, if the page has it
+ * @param percent - how far in they are
+ * @returns the minutes, or null while the chapter has no word count
  */
-function ReadingThread({ story }: { story: StoryPageData }) {
+function minutesLeftIn(chapter: StoryPageChapter | undefined, percent: number): number | null {
+  const words = chapter?.wordCount ?? null;
+  if (words === null) return null;
+  return minutesLeft(Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)), percent);
+}
+
+/**
+ * The white card of a reader with a place: the chapter they stopped in, a bar, "93% read · 1 min
+ * left" and the main button. Anyone else (a new reader, a visitor, somebody who finished) sees the
+ * button alone.
+ *
+ * @param props.children - the main button
+ * @returns the card with the button, or the button
+ */
+function ReadingPlaceCard({ story, children }: { story: StoryPageData; children: ReactNode }) {
   const { t } = useTranslation('reading');
   const { state } = useStoryLibraryState(story.slug);
   const place = state?.place ?? null;
-  if (place === null || state?.shelf === 'finished') return null;
-  // Step 1: the minutes left in that chapter, from its word count where the page has it.
-  const words = story.chapters.find((chapter) => chapter.code === place.chapterCode)?.wordCount;
-  const minutes =
-    words === null || words === undefined
-      ? null
-      : minutesLeft(Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)), place.percent);
-  // Step 2: the line, the chapter's name first ("Chapter 14" or "Prologue").
-  const chapterName = chapterPhrase(
+  if (place === null || state?.shelf === 'finished') return children;
+  // Step 1: the chapter's name ("Chapter 14" or "Prologue"), then its title when it has one.
+  const chapter = story.chapters.find((each) => each.code === place.chapterCode);
+  const name = chapterPhrase(
     t,
     place.kindPlace,
     { numbered: 'storyPage.threadChapter', named: 'storyPage.threadChapterNamed' },
     unitContext(chapterUnitOf(story.categorySlug)),
   );
-  const parts = [chapterName, t('storyPage.placePercent', { percent: place.percent })];
-  if (minutes !== null) parts.push(t('reader.minutesLeft', { count: minutes }));
+  const hasTitle = chapter !== undefined && chapter.title.trim() !== '';
+  const heading = hasTitle ? `${name} · ${chapter.title}` : name;
+  // Step 2: how far in, and the minutes left where the chapter has a word count.
+  const facts = [t('storyPage.threadBarLabel', { percent: place.percent })];
+  const minutes = minutesLeftIn(chapter, place.percent);
+  if (minutes !== null) facts.push(t('reader.minutesLeft', { count: minutes }));
   return (
-    <div className="mt-1 grid gap-2">
-      <div
-        role="img"
-        aria-label={t('storyPage.threadBarLabel', { percent: place.percent })}
-        className="h-1 overflow-hidden rounded-full bg-border"
-      >
+    <div className="flex min-w-0 flex-col gap-3 rounded-card border border-hero-line bg-paper p-5">
+      <p className="m-0 type-label font-semibold wrap-anywhere text-ink">{heading}</p>
+      {/* The line under the bar says the same in words, so the bar is for the eye only. */}
+      <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-border">
         <div className="h-1 bg-link" style={{ width: `${place.percent}%` }} />
       </div>
-      <p className="m-0 type-meta text-ink-muted">{parts.join(' · ')}</p>
+      <p className="m-0 type-meta text-ink-muted">{facts.join(' · ')}</p>
+      {children}
     </div>
   );
 }
@@ -112,23 +128,23 @@ function ClassicDownload({ story }: { story: StoryPageData }) {
 }
 
 /**
- * A member's quiet buttons under the thread.
+ * A member's quiet buttons under the main one.
  *
  * @returns the buttons
  */
 function MemberButtons({ story }: { story: StoryPageData }) {
   return (
-    <>
+    <div className={QUIET_BUTTONS}>
       <StoryLibraryButton storySlug={story.slug} />
-      {/* Until NEWLOOK-5b, when the Like moves into the reader (board B02). */}
-      {story.isPublic && <StoryLikeButton storySlug={story.slug} />}
       {/* Board B01 (Version 35): Follow story only while the story is Ongoing, never a classic. */}
       {offersFollowStory(story) && (
         <StoryFollowButton storySlug={story.slug} storyTitle={story.title} />
       )}
+      {/* Until NEWLOOK-5b, when the Like moves into the reader (board B02). */}
+      {story.isPublic && <StoryLikeButton storySlug={story.slug} />}
       <StoryFinishedThanks storySlug={story.slug} />
       <ClassicDownload story={story} />
-    </>
+    </div>
   );
 }
 
@@ -159,19 +175,21 @@ function VisitorButtons({ story }: { story: StoryPageData }) {
   // Step 1: the log-in page, told to come back to this story afterwards.
   const here = `${location.pathname}${location.search}`;
   const signInPath = `/sign-in?next=${encodeURIComponent(here)}`;
-  const linkLook = buttonClassName({ variant: 'secondary' }, 'w-full');
+  const linkLook = buttonClassName({ variant: 'secondary' });
   // Step 2: the same quiet buttons a member sees, each described by the line under them.
   return (
     <>
-      <Link to={signInPath} className={linkLook} aria-describedby={promptId}>
-        {tLibrary('button.addToLibrary')}
-      </Link>
-      {offersFollowStory(story) && (
+      <div className={QUIET_BUTTONS}>
         <Link to={signInPath} className={linkLook} aria-describedby={promptId}>
-          {tPeople('follow.followStory')}
+          {tLibrary('button.addToLibrary')}
         </Link>
-      )}
-      <ClassicDownload story={story} />
+        {offersFollowStory(story) && (
+          <Link to={signInPath} className={linkLook} aria-describedby={promptId}>
+            {tPeople('follow.followStory')}
+          </Link>
+        )}
+        <ClassicDownload story={story} />
+      </div>
       <p id={promptId} className="m-0 type-meta text-ink-muted">
         {t('storyPage.visitorPrompt')}
       </p>
@@ -210,7 +228,7 @@ function MainReadButton({ story }: { story: StoryPageData }) {
 }
 
 /**
- * What a reader (anyone but the writer) sees: the main button, their thread, then a member's
+ * What a reader (anyone but the writer) sees: the main button with their place, then a member's
  * buttons (with Print the book in a cookbook, COOK-4d) or, once the session is known to be
  * empty, a visitor's.
  *
@@ -228,8 +246,9 @@ function ReaderActions({
   const printableCount = story.chapters.filter(isLaidOutChapter).length;
   return (
     <>
-      <MainReadButton story={story} />
-      <ReadingThread story={story} />
+      <ReadingPlaceCard story={story}>
+        <MainReadButton story={story} />
+      </ReadingPlaceCard>
       {userId !== null && <MemberButtons story={story} />}
       {userId !== null && cookbookKind(story.chapters) !== null && (
         <Suspense fallback={null}>
@@ -244,23 +263,19 @@ function ReaderActions({
 /**
  * Renders the column.
  *
- * @returns the buttons, or the notice where the story is hidden
+ * @returns the buttons, or the notice where the story is hidden, then the small links
  */
 export function StoryHeroActions({ story }: { story: StoryPageData }) {
   const { t } = useTranslation('reading');
   const { userId, isKnown } = useSession();
-  // COUNTRY-3: hidden in the reader's country, the page opens but nothing here reads it.
-  if (story.unavailableHere) {
-    return (
-      <div className="flex flex-col gap-3">
-        <Notice tone="info">{t('unavailableHere.title')}</Notice>
-        <StoryShareButton story={sharedStoryOf(story)} />
-      </div>
-    );
-  }
   return (
-    <div className="flex flex-col items-stretch gap-2 min-[1200px]:min-w-[200px]">
-      {!story.isOwner && <ReaderActions story={story} userId={userId} isKnown={isKnown} />}
+    <div className="flex min-w-0 flex-col items-stretch gap-3">
+      {/* COUNTRY-3: hidden in the reader's country, the page opens but nothing here reads it. */}
+      {story.unavailableHere && <Notice tone="info">{t('unavailableHere.title')}</Notice>}
+      {!story.unavailableHere && !story.isOwner && (
+        <ReaderActions story={story} userId={userId} isKnown={isKnown} />
+      )}
+      <StorySmallLinks story={story} />
     </div>
   );
 }

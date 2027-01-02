@@ -5,20 +5,14 @@
  *
  * Who shows it: the router, at /s/:storySlug; shared links, story cards and Your writing's "See
  * story page" lead here.
- * What it shows, top to bottom (board B01, redrawn in NEWLOOK-5a): the hero band across the
- * window (StoryHero: cover, title, the writer's row, the line of facts and the read buttons); then three
- * columns from 1200 px, 260 px, the rest and 380 px (`.scols`): the numbers and Share, Report and
- * Block under the hanging cover (StoryAtGlance), the blurb, and the chapters (StoryChapterList;
- * for a classic with missing parts ClassicContentsList, board B21). From 1024 px the first column
- * narrows to 200 px and the chapters move under the blurb; under 1024 px everything stacks. Then
- * the lower band in three columns of its own (`.srows`, design version V83; Robert, 12 Dec 2026,
- * 10:22 UTC): Tags, Ranked and "Labels from the writer" with the content note (StoryTagChips,
- * RankBadges, StoryLabels); "Shared by the writer" and one 336 by 280 advert under it
- * (StoryMiddleColumn; a classic's edition box in the Atlas's place); the writer's box
- * (StorySideColumn). From 1024 px to 1199 px the band is two equal columns with the writer's box
- * spread under them (kit `.w1024 .srows`); under 1024 px it stacks left, middle, right. Last,
- * "More by" and "Stories like this"
- * (StorySuggestions, S1-E15-06). The owner sees a note while nothing is published yet.
+ * What it shows, top to bottom (S1-E20-13, board R8-StoryPage of the design review; approved by
+ * Robert, 31 Dec 2026): the lilac band across the window (StoryHero: the path, the cover, title,
+ * writer, facts, blurb and, at the right, the one raspberry button with the reader's place). Then
+ * two columns from 1024 px: the story on the left (StoryMainColumn: chapters, Story Atlas, Ranked,
+ * Tags, the advert), people and labels on the right (StorySideColumn: the writer's box, the
+ * edition, the labels). Under 1024 px the right column follows the left one. Last, "More by" and
+ * "Stories like this" (StorySuggestions, S1-E15-06). The owner sees a note while nothing is
+ * published yet.
  * A signed-out visitor on a 16+ or 18+ story gets its title and NoPreviewNotice instead of "not
  * available" (S1-E4-04; they count as under 16, Q6).
  * A story hidden in the reader's country still opens (COUNTRY-3, 28 Nov 2026): StoryHeroActions says
@@ -42,41 +36,24 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { UnavailableHereNotice } from '@/features/country-block/components/UnavailableHereNotice';
 import { useUnavailableHere } from '@/features/country-block/hooks/useUnavailableHere';
 import { StorySuggestions } from '@/features/suggestions/components/StorySuggestions';
-import { RankBadges } from '@/features/tags/components/RankBadges';
 import { brand } from '@/config/brand';
-import { chapterUnitOf } from '@/lib/chapter-kinds';
-import { languageAttributes } from '@/lib/text-direction';
 import { storyPageTitle } from '@/lib/workCredit';
 
 import type { StoryPageData } from '../api/storyPage';
-import { cookbookKind } from '../lib/cookbookContents';
-import { useMissingParts } from '../hooks/useMissingParts';
 import { useOpeningEdition } from '../hooks/useOpeningEdition';
 import { useStoryPage } from '../hooks/useStoryPage';
 import { useStoryPreview } from '../hooks/useStoryPreview';
 import { useWorkCredit } from '../hooks/useWorkCredit';
 
 import { NoPreviewNotice } from './NoPreviewNotice';
-import { ClassicContentsList } from './ClassicContentsList';
-import { ClassicCredit } from './ClassicCredit';
-import { StoryChapterList, type ChapterListEdition } from './StoryChapterList';
 import { CopiedWorkNote } from './CopiedWorkNote';
-import { StoryAtGlance } from './StoryAtGlance';
 import { StoryHero } from './StoryHero';
-import { AboutEditionCard, StoryLanguageNote } from './StoryLanguageNote';
-import { MissingPartsBox } from './MissingPartsBox';
-import { StoryMiddleColumn } from './StoryMiddleColumn';
-import { StoryMoreLinks } from './StoryMoreLinks';
-import { StoryTagChips } from './StoryTagChips';
-import { StoryLabels } from './StoryLabels';
+import { StoryMainColumn } from './StoryMainColumn';
 import { StorySideColumn } from './StorySideColumn';
 import { useStoryStatement } from '../hooks/useStoryStatement';
 import { useStoryLanguageNames } from '../hooks/useStoryLanguageNames';
 
 /** MATURE-1: the gate (boards B23 and B23b), loaded only for a mature work. */
-/** A cookbook's contents (COOK-4c): a lazy chunk, so ordinary story pages never load it. */
-const CookbookContents = lazy(() => import('../recipe/CookbookContents'));
-
 const MatureGate = lazy(async () => {
   const module = await import('./MatureGate');
   return { default: module.MatureGate };
@@ -117,65 +94,6 @@ function StoryMissing({ storySlug }: { storySlug: string }) {
 }
 
 /**
- * What the chapter list needs to know about a story in several languages (TRANSLATE-1b).
- *
- * @param story - the story the page shows
- * @returns the edition on screen, or null for a story in one language
- */
-function chapterListEdition(story: StoryPageData): ChapterListEdition | null {
-  if (story.editions.length < 2 || story.edition === null) return null;
-  return { languageCode: story.languageCode, facts: story.edition };
-}
-
-/**
- * The chapter list, after the "In the app only" notice when that applies.
- *
- * @returns the notice and the list
- */
-function StoryChapters({ story }: { story: StoryPageData }) {
-  const { t } = useTranslation('reading');
-  // B21: a classic we only partly have lists its missing parts in their place, greyed out.
-  const missing = useMissingParts(story.slug, story.writer.classicAuthor !== null);
-  if (missing.length > 0 && !story.isOwner) {
-    return (
-      <ClassicContentsList chapters={story.chapters} storySlug={story.slug} missing={missing} />
-    );
-  }
-  const chapterList = (
-    <StoryChapterList
-      chapters={story.chapters}
-      isOwner={story.isOwner}
-      storySlug={story.slug}
-      edition={chapterListEdition(story)}
-      nextChapter={story.nextChapter}
-      unit={chapterUnitOf(story.categorySlug)}
-    />
-  );
-  // COOK-4c (board K05): readers of a cookbook get its recipes as contents; the owner keeps the
-  // list with drafts and scheduled chapters in words.
-  const cookbook = story.isOwner ? null : cookbookKind(story.chapters);
-  return (
-    <>
-      {/* GAPS-15 (S1-E3-08): the chapters open in the app; the list stays to browse. */}
-      {story.appOnly && (
-        <Notice tone="info">{t('storyPage.appOnly', { writer: story.writer.displayName })}</Notice>
-      )}
-      {cookbook === null ? (
-        chapterList
-      ) : (
-        <Suspense fallback={chapterList}>
-          <CookbookContents chapters={story.chapters} storySlug={story.slug} kind={cookbook} />
-        </Suspense>
-      )}
-    </>
-  );
-}
-
-/** The first row's three columns (kit `.scols`); the lower band has its own (lowerBandGrid). */
-const columnGrid =
-  'grid grid-cols-[minmax(0,1fr)] gap-8 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
-
-/**
  * The notes above the hero: "Other members can't see this" before anything is published, and a
  * moderator's "copied from a published work" note (S1-E10-08).
  *
@@ -193,75 +111,11 @@ function StoryNotes({ story }: { story: StoryPageData }) {
 }
 
 /**
- * The first row under the hero (kit `.scols`): numbers and links, the blurb, the chapters.
- *
- * @returns the row
+ * The two columns under the band: the story left, people and labels right, 320 px from 1024 px and
+ * 380 px from 1200 px. Narrower, the side column follows the story.
  */
-function StoryColumns({ story }: { story: StoryPageData }) {
-  return (
-    <div className={`${columnGrid} items-start pt-8`}>
-      {/* The 96 px top padding leaves room for the cover hanging 96 px out of the band (kit 88 px). */}
-      <div className="min-[1024px]:pt-24">
-        <StoryAtGlance story={story} />
-      </div>
-      <div className="flex min-w-0 flex-col gap-6">
-        {story.blurb !== '' && (
-          <p {...languageAttributes(story.languageCode)} className="m-0 type-lead text-ink">
-            {story.blurb}
-          </p>
-        )}
-        {/* B21: a classic's source and licence, in the meta type, under the blurb. */}
-        {story.writer.classicAuthor !== null && (
-          <ClassicCredit author={story.writer.classicAuthor} />
-        )}
-        <StoryLanguageNote story={story} />
-      </div>
-      <div className="min-w-0 min-[1024px]:col-start-2 min-[1200px]:col-start-3">
-        <StoryChapters story={story} />
-      </div>
-    </div>
-  );
-}
-
-/**
- * The lower band's three columns (kit `.srows`): 260 px, the rest and 380 px from 1200 px, 48 px
- * apart; two equal columns 40 px apart from 1024 px (kit `.w1024 .srows`); one column below that.
- * The band keeps its own widths, apart from the first row's, as the kit does.
- */
-const lowerBandGrid =
-  'grid grid-cols-[minmax(0,1fr)] gap-12 min-[1024px]:grid-cols-2 min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
-
-/**
- * The lower band (kit `.srows`, design version V83, board B01): on the left Tags, Ranked and the
- * labels with the content note; in the middle "Shared by the writer" and the advert; on the right
- * the writer's box. Under 1024 px the three stack in that order. A classic opens the left column
- * with "About this edition" (and "Why some are missing" for a collection we only partly have),
- * above its tags, and its middle holds only the advert (boards B09, B21 and B24; Robert, 16 Dec
- * 2026, 20:16 UTC: "about this edition ... is gonna go on the left side").
- *
- * @returns the band
- */
-function StoryLowerRow({ story }: { story: StoryPageData }) {
-  return (
-    <div className={`${lowerBandGrid} items-start pt-16 min-[1024px]:pt-18`}>
-      {/* Left (kit `.col-48`): Tags, Ranked, then the labels and the content note, 48 px apart;
-          a classic's edition box and missing parts come first. */}
-      <div className="grid min-w-0 content-start gap-12">
-        {story.writer.classicAuthor !== null && <AboutEditionCard story={story} />}
-        {story.writer.classicAuthor !== null && <MissingPartsBox story={story} />}
-        <StoryTagChips tags={story.tags} prompt={story.writingPrompt ?? null} />
-        {/* MORELINKS-1: the saved-search pages the story's labels lead to ("Sad poems"). */}
-        <StoryMoreLinks storySlug={story.slug} />
-        <RankBadges slug={story.slug} />
-        <StoryLabels story={story} />
-      </div>
-      {/* Middle: the parts of the plan the writer shares (S1-E17-33), then the advert. */}
-      <StoryMiddleColumn story={story} />
-      {/* Right (kit `.col-24`): the writer's box. */}
-      <StorySideColumn story={story} />
-    </div>
-  );
-}
+const columnGrid =
+  'grid grid-cols-[minmax(0,1fr)] items-start gap-12 pt-10 min-[1024px]:grid-cols-[minmax(0,1fr)_320px] min-[1024px]:pt-12 min-[1200px]:grid-cols-[minmax(0,1fr)_380px]';
 
 /**
  * The browser tab's title: "Letters by Ion Creangă, translated by Ana Vlad · SiteName"
@@ -311,13 +165,18 @@ export function StoryPage() {
   }
 
   return (
-    <div className="tmc-rise pb-16 min-[1024px]:pb-20">
+    // The entrance ends with no transform left behind (fill-mode backwards). A transform would hold
+    // the "Add to a bookshelf" panel, which a phone draws at the foot of the window, at the foot of
+    // the whole page instead.
+    <div className="tmc-rise pb-16 [animation-fill-mode:backwards]! min-[1024px]:pb-20">
       <StoryDocumentTitle story={story} />
       <StoryNotes story={story} />
       <StoryHero story={story} />
       <PageContainer className="flex flex-col">
-        <StoryColumns story={story} />
-        <StoryLowerRow story={story} />
+        <div className={columnGrid}>
+          <StoryMainColumn story={story} />
+          <StorySideColumn story={story} />
+        </div>
         {/* "More by" and "Stories like this" (S1-E15-06), across the page's width. */}
         <div className="pt-16 min-[1024px]:pt-20">
           <StorySuggestions storySlug={story.slug} />
