@@ -186,6 +186,12 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The numbers of the member's own stories. */
     val storyStats: StoryStatsRepository = StoryStatsRepository(calls)
 
+    /** The comments readers wrote under the member's own chapters. */
+    val readerComments: ReaderCommentsRepository = ReaderCommentsRepository(calls)
+
+    /** The member's writing days, the words of the month and the streak. */
+    val writingDays: WritingDaysRepository = WritingDaysRepository(calls)
+
     /** The tags people already use. */
     val tags: TagsRepository = TagsRepository(services.tables)
     /** The earlier versions of the member's own chapters. */
@@ -217,6 +223,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
 
     /** The member's own data requests (S1-E16-100). */
     val dataRequests: DataRequestRepository = DataRequestRepository(calls, services.accountFiles)
+
+    /** What readers see of the member's own Atlas, and from which chapter. */
+    val readerView: ReaderViewRepository = ReaderViewRepository(calls)
 
     /** What writers share of an Atlas with readers. */
     val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)

@@ -67,7 +67,9 @@ import tech.ghemotoc.ui.resources.appForums__saidLine
 import tech.ghemotoc.ui.resources.appForums__takeBackDownvote
 import tech.ghemotoc.ui.resources.appForums__takeBackUpvote
 import tech.ghemotoc.ui.resources.appInbox__viewProfile
+import tech.ghemotoc.ui.resources.forums__answer__mark
 import tech.ghemotoc.ui.resources.forums__answer__pill
+import tech.ghemotoc.ui.resources.forums__answer__unmark
 import tech.ghemotoc.ui.resources.forums__list__replies
 import tech.ghemotoc.ui.resources.forums__locked__byTeam
 import tech.ghemotoc.ui.resources.forums__locked__goTo
@@ -305,6 +307,10 @@ private fun PostMenu(post: PostAnswer, name: String, page: ThreadPage, loader: T
     val copy = rememberCopyText()
     val label = stringResource(Res.string.forums__post__reportLabel, post.number, name)
     BarMenu(stringResource(Res.string.appForums__morePost, post.number)) { close ->
+        if (post.canMarkAnswer) {
+            val words = if (post.isAnswer) Res.string.forums__answer__unmark else Res.string.forums__answer__mark
+            MenuLine(stringResource(words), close) { loader.toggleAnswer(post) }
+        }
         if (page.thread.canReply) MenuLine(stringResource(Res.string.forums__post__quote), close) { loader.quote(post, name) }
         if (post.canEdit) MenuLine(stringResource(Res.string.forums__post__edit), close) { open(ThreadWindow.Edit(post, page.titleWith(post))) }
         if (post.votes?.canVote == true) {

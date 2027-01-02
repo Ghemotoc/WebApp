@@ -987,6 +987,14 @@
       "value": 2,
       "use": "The bar of a day without reading."
     },
+    "chartLine": {
+      "value": 2,
+      "use": "How thick the line of a chart is, such as followers over time."
+    },
+    "chartDot": {
+      "value": 4,
+      "use": "From the middle of the dot at a line's end to its edge."
+    },
     "chartDash": {
       "value": 4,
       "use": "One dash of the line at the target."

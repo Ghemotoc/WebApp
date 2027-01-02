@@ -1,11 +1,13 @@
 /*
  * A day in words, "23 December 2026" (APPS-ME-2) or "23 December" (S1-E16-31).
  * Who calls it: Settings › Delete account, the closing page, Write and the page of writing prompts.
+ * The lists of followers and of a space's members use it too (S1-E16-105).
  * What it calls next: the month names Join free also uses.
  */
 package tech.ghemotoc.ui.components
 
 import androidx.compose.runtime.Composable
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.CalendarDay
 import tech.ghemotoc.data.dayOf
@@ -25,6 +27,12 @@ fun longDate(moment: Instant): String = longDate(dayOf(moment))
 fun longDate(day: CalendarDay): String {
     val month = stringResource(monthNames[day.month - 1])
     return stringResource(Res.string.appProfile__longDate, day.day.toString(), month, day.year.toString()).keepingTogether(day, month)
+}
+
+/** The same outside a screen, for words put together before they are drawn. */
+suspend fun shownDay(day: CalendarDay): String {
+    val month = getString(monthNames[day.month - 1])
+    return getString(Res.string.appProfile__longDate, day.day.toString(), month, day.year.toString()).keepingTogether(day, month)
 }
 
 /** The day without its year, "14 November". */

@@ -85,6 +85,10 @@ class ScreenPicturesTest {
         walkThroughTheDownloadWindow()
         walkThroughOwnFiles()
         walkThroughStoryStats()
+        walkThroughReaderComments()
+        walkThroughWritingDays()
+        walkThroughReadingDays()
+        walkThroughWhatReadersSee()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()
         reportEverything()
@@ -147,6 +151,9 @@ class ScreenPicturesTest {
             series.copy(name = "reader-series-menu", taps = listOf("More options")),
             series.copy(name = "reader-series-not-here", route = AppRoute.Series("not-here")),
             long.copy(name = "story-long-foot", isAtFoot = true),
+            long.copy(name = "story-long-foot-night", isAtFoot = true, device = Device.PhoneNight),
+            long.copy(name = "story-long-foot-large", isAtFoot = true, textSize = LARGEST_TEXT),
+            long.copy(name = "story-long-foot-tablet", isAtFoot = true, device = Device.Tablet),
             classic,
             classic.copy(name = "classic-missing-open", taps = listOf("5 to 10")),
             classic.copy(name = "classic-missing-night", device = Device.PhoneNight),
@@ -509,6 +516,7 @@ class ScreenPicturesTest {
             newThread.copy(name = "forum-new-thread-problems", taps = listOf("New thread", "Post")),
             thread.copy(name = "thread-foot", isAtFoot = true),
             thread.copy(name = "thread-quote", taps = listOf("Reply")),
+            Shot("thread-mark-answer", route = AppRoute.Thread(OWN_THREAD, post = 1), taps = listOf("More for post 2")),
             Shot("thread-edit-first-post", route = AppRoute.Thread(OWN_THREAD, post = 1), taps = listOf("More for post 1", "Edit")),
             Shot("thread-in-a-space-to-join", route = AppRoute.Thread(SPACE_THREAD)),
             Shot("forum-search-nothing", route = AppRoute.ForumSearch(), searchFor = "tence"),

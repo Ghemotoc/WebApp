@@ -8,6 +8,8 @@ package tech.ghemotoc.ui.atlas
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.storyworld.SharedPlace
+import tech.ghemotoc.ui.storyworld.StoryWorldScreen
 
 /** One page of the Atlas. @property pageName its name in the route's key. */
 enum class AtlasPage(val pageName: String) {
@@ -20,6 +22,8 @@ enum class AtlasPage(val pageName: String) {
     Timeline("timeline"),
     Notes("notes"),
     Marketing("marketing"),
+    Readers("readers"),
+    Preview("preview"),
     ;
 
     companion object {
@@ -33,7 +37,7 @@ enum class AtlasPage(val pageName: String) {
  *
  * @param storySlug whose Atlas.
  * @param itemId the character, the entry or the section of the story world; null where the page
- *   shows the whole of its part.
+ *   shows the whole of its part. The preview opens a character or an entry with it too.
  * @param modifier size and padding from the frame.
  */
 @Composable
@@ -48,5 +52,7 @@ internal fun AtlasScreen(storySlug: String, page: AtlasPage, itemId: String?, mo
         AtlasPage.Timeline -> TimelinePage(storySlug, modifier)
         AtlasPage.Notes -> NotesPage(storySlug, modifier)
         AtlasPage.Marketing -> MarketingPage(storySlug, modifier)
+        AtlasPage.Readers -> ReadersPage(storySlug, modifier)
+        AtlasPage.Preview -> StoryWorldScreen(SharedPlace(storySlug, isPreview = true), itemId, modifier)
     }
 }

@@ -15,11 +15,13 @@ sealed interface LibraryContent {
      *
      * @property followed how many writers, stories, genres and tags they follow.
      * @property readingDays null while they keep reading days off.
+     * @property readingGoal not shown while the team has it off, or when it couldn't be read.
      */
     data class Member(
         val overview: LibraryAnswer,
         val shelves: List<ShelfAnswer>,
         val followed: Int,
         val readingDays: ReadingHabitAnswer?,
+        val readingGoal: ReadingGoalAnswer = ReadingGoalAnswer(),
     ) : LibraryContent
 }

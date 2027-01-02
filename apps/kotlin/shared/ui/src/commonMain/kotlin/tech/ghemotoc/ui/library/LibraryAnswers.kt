@@ -102,7 +102,11 @@ data class FollowsAnswer(
 @Serializable
 data class ReadingDayAnswer(val day: String, val minutes: Int = 0)
 
-/** The answer of my_reading_habit(); the function answers null while reading days are off. */
+/**
+ * The answer of my_reading_habit(); the function answers null while reading days are off.
+ *
+ * @property isUnder18 true also while the age isn't known: no reminder in quiet hours then.
+ */
 @Serializable
 data class ReadingHabitAnswer(
     val target: Int? = null,
@@ -110,7 +114,32 @@ data class ReadingHabitAnswer(
     val reminderTime: String? = null,
     val minutesToday: Int = 0,
     val lastSevenDays: List<ReadingDayAnswer> = emptyList(),
+    val isUnder18: Boolean = true,
 )
+
+/** A reading goal. @property categorySlug the one story form it counts, or null for any story. */
+@Serializable
+data class ReadingGoalChoice(
+    @SerialName("stories_per_month") val storiesPerMonth: Int,
+    @SerialName("category_slug") val categorySlug: String? = null,
+)
+
+/**
+ * The answer of my_reading_goal().
+ *
+ * @property isShown false while the team has switched the reading goal off.
+ * @property goal null before the member sets one: it is a choice.
+ * @property finishedThisMonth the stories on Finished since the first of the month that count.
+ */
+@Serializable
+data class ReadingGoalAnswer(
+    @SerialName("is_shown") val isShown: Boolean = false,
+    val goal: ReadingGoalChoice? = null,
+    @SerialName("finished_this_month") val finishedThisMonth: Int = 0,
+) {
+    /** How much of the goal is reached, from 0 to 1. */
+    val part: Float get() = goal?.let { (finishedThisMonth / it.storiesPerMonth.toFloat()).coerceIn(0f, 1f) } ?: 0f
+}
 
 /** The outcome of a change to a shelf: "ok", or "not_found" when the shelf is gone. */
 @Serializable

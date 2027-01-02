@@ -6,23 +6,16 @@
  */
 package tech.ghemotoc.ui.classicdownload
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -36,6 +29,7 @@ import tech.ghemotoc.ui.bookfile.fileWordsAlign
 import tech.ghemotoc.ui.bookfile.pdf.NoPdfReason
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.ProgressBar
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
@@ -74,7 +68,6 @@ import tech.ghemotoc.ui.resources.classicDownload__working__pdf
 import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.story.isPoetry
 import tech.ghemotoc.ui.story.publishedChapters
-import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -221,7 +214,7 @@ private fun Progress(steps: DownloadSteps) {
             color = GhemotocTokens.colors.body,
             textAlign = fileWordsAlign,
         )
-        ProgressBar(steps.arrived, steps.total)
+        ProgressBar(steps.arrived.toFloat() / steps.total)
         Text(
             progressWords(steps.arrived, steps.total, isPoetry),
             // A new number at every chapter would never let a screen reader finish.
@@ -240,23 +233,6 @@ private fun Progress(steps: DownloadSteps) {
 private fun progressWords(arrived: Int, total: Int, isPoetry: Boolean): String {
     val words = if (isPoetry) Res.plurals.classicDownload__progress_poem else Res.plurals.classicDownload__progress
     return pluralStringResource(words, total, arrived, total)
-}
-
-/** The bar, filled as far as the work has come. */
-@Composable
-private fun ProgressBar(arrived: Int, total: Int) {
-    val colors = GhemotocTokens.colors
-    val part = arrived.toFloat() / total
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .semantics { progressBarRangeInfo = ProgressBarRangeInfo(part, 0f..1f) }
-            .clip(RoundedCornerShape(GhemotocFixed.cornerProgress))
-            .height(GhemotocFixed.progressLine)
-            .background(colors.border),
-    ) {
-        Box(Modifier.fillMaxWidth(part).height(GhemotocFixed.progressLine).background(colors.plumFrom))
-    }
 }
 
 /** What went wrong and what to do about it. */

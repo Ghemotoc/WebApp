@@ -2,8 +2,8 @@
  * Reads and changes the member's Library (APPS-LIB-1).
  * Who calls it: the Library's loaders and models.
  * What it calls next: the functions behind the website's Library: my_library(),
- * my_reading_lists(), reading_list(), browse_stories(), my_follows(), my_reading_habit() and the
- * four that change a shelf. They leave out ratings above the reader's age, blocked writers and
+ * my_reading_lists(), reading_list(), browse_stories(), my_follows(), ReadingDaysRepository
+ * and the four that change a shelf. They leave out ratings above the reader's age, blocked writers and
  * stories staff hid, so the app adds no rule of its own (CLAUDE.md rule 18).
  */
 package tech.ghemotoc.ui.library
@@ -19,7 +19,6 @@ import tech.ghemotoc.core.database.CreateReadingListRpc
 import tech.ghemotoc.core.database.DeleteReadingListRpc
 import tech.ghemotoc.core.database.MyFollowsRpc
 import tech.ghemotoc.core.database.MyLibraryRpc
-import tech.ghemotoc.core.database.MyReadingHabitRpc
 import tech.ghemotoc.core.database.MyReadingListsRpc
 import tech.ghemotoc.core.database.ReadingListRpc
 import tech.ghemotoc.core.database.SetStoryInReadingListRpc
@@ -51,6 +50,8 @@ enum class StoryListSource(val listKind: String) {
 
 /** The Library's reads and changes. */
 class LibraryRepository(private val calls: DatabaseCalls) {
+    private val readingDays = ReadingDaysRepository(calls)
+
     /**
      * The Library tab for the signed-in member.
      *
@@ -58,17 +59,20 @@ class LibraryRepository(private val calls: DatabaseCalls) {
      *   look as if the member had lost their shelves.
      */
     suspend fun library(): DataResult<LibraryContent> = coroutineScope {
-        // Four answers, side by side.
+        // Five answers, side by side.
         val overview = async { overview() }
         val shelves = async { shelves() }
         val follows = async { follows() }
-        val habit = async {
-            calls.call(MyReadingHabitRpc.NAME, null, ReadingHabitAnswer.serializer().nullable)
-        }
+        val habit = async { readingDays.habit() }
+        val goal = async { readingDays.goal() }
         overview.await().then { library ->
             shelves.await().then { ownShelves ->
                 follows.await().then { followed ->
-                    habit.await().map { days -> LibraryContent.Member(library, ownShelves, followed.total, days) }
+                    habit.await().map { days ->
+                        // Without the goal the Library is still whole, so its problem hides only the goal.
+                        val readingGoal = (goal.await() as? DataResult.Success)?.value ?: ReadingGoalAnswer()
+                        LibraryContent.Member(library, ownShelves, followed.total, days, readingGoal)
+                    }
                 }
             }
         }

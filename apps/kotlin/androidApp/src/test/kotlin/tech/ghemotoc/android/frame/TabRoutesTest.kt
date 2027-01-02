@@ -136,6 +136,8 @@ class PushedScreenTest {
         AppRoute.ChapterHistory(chapterCode = "c-1"),
         AppRoute.StoryStats(),
         AppRoute.StoryStats(storySlug = "salt"),
+        AppRoute.WritingDays,
+        AppRoute.ReadingDays,
     ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test

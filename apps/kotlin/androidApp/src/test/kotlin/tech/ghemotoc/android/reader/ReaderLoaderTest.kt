@@ -286,4 +286,27 @@ class ReaderLoaderTest {
         assertNull(open().shown.nextBook)
         assertFalse("public_series" in database.askedNames)
     }
+
+    /** The last chapter of a finished story, with the reader's shelf. */
+    private fun atTheEnd(shelf: String) {
+        database.answers["get_chapter"] = chapterJson(more = ""","next_code":null,"last_chapter_number":2""")
+        database.answers["story_library_state"] = """{"shelf":"$shelf","place":null,"thanks_sent":false}"""
+        database.answers["send_finished_thanks"] = """{"outcome":"ok"}"""
+        database.answers["story_series_line"] = "null"
+    }
+
+    @Test
+    fun `a finished reader can thank the writer after the last chapter`() {
+        atTheEnd("finished")
+        val loader = open()
+        assertEquals(false, loader.shown.thanks?.isSent)
+        loader.thank()
+        assertEquals(true, loader.shown.thanks?.isSent)
+    }
+
+    @Test
+    fun `no thanks is offered while the story is not on the Finished shelf`() {
+        atTheEnd("reading")
+        assertNull(open().shown.thanks)
+    }
 }

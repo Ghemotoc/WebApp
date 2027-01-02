@@ -76,6 +76,7 @@ class ReaderActions(
     val openComments: () -> Unit,
     val notes: NoteActions? = null,
     val passages: PassageActions = PassageActions(),
+    val thank: () -> Unit = {},
 )
 
 /**

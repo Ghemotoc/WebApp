@@ -27,7 +27,9 @@ import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.AtlasRepository
 import tech.ghemotoc.data.AtlasWorld
 import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.Mention
+import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.WorldEntry
 import tech.ghemotoc.data.map
@@ -66,6 +68,7 @@ import tech.ghemotoc.ui.resources.atlas__bible__heading
 import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__heading
 import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__loadFailed
 import tech.ghemotoc.ui.resources.atlas__readers__item__entryHint
+import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.atlas__series__join__kind__character
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__chapter
@@ -78,7 +81,7 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 private data class EntryContent(
     val world: AtlasWorld,
     val entry: WorldEntry?,
-    val isPrivate: Boolean,
+    val visibility: PlanVisibility,
     val mentions: List<Mention>?,
 )
 
@@ -93,7 +96,7 @@ private enum class EntryWindow { Edit, Delete }
 @Composable
 internal fun EntryPage(storySlug: String, entryId: String, modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
-    val model = viewModel(key = "atlas-entry-$entryId") { AtlasPageModel(backend) { readEntry(backend.atlas, storySlug, entryId) } }
+    val model = viewModel(key = "atlas-entry-$entryId") { AtlasPageModel(backend) { readEntry(backend, storySlug, entryId) } }
     val state by model.loader.state.collectAsStateWithLifecycle()
     val saving by model.saving.collectAsStateWithLifecycle()
     var window by rememberSaveable { mutableStateOf<EntryWindow?>(null) }
@@ -119,21 +122,20 @@ internal fun EntryPage(storySlug: String, entryId: String, modifier: Modifier) {
     }
 }
 
-/** Reads the entry, its switch and what links to it. */
-private suspend fun readEntry(atlas: AtlasRepository, storySlug: String, entryId: String): DataResult<EntryContent> =
-    atlas.world(storySlug).then { world ->
+/** Reads the entry, what readers see of it and what links to it. */
+private suspend fun readEntry(backend: GhemotocBackend, storySlug: String, entryId: String): DataResult<EntryContent> =
+    backend.atlas.world(storySlug).then { world ->
         val entry = world.entries.firstOrNull { it.id == entryId }
-        atlas.keptPrivate(storySlug).map { keptPrivate ->
+        backend.readerView.visibility(storySlug).map { visibility ->
             // The list of links is extra: without it the page still shows the entry.
-            val mentions = entry?.let { (atlas.mentionsOf(storySlug, it.id, it.title) as? DataResult.Success)?.value }
-            EntryContent(world, entry, entryId in keptPrivate, mentions)
+            val mentions = entry?.let { (backend.atlas.mentionsOf(storySlug, it.id, it.title) as? DataResult.Success)?.value }
+            EntryContent(world, entry, visibility, mentions)
         }
     }
 
-/** The section, the text, the tags, the links and the switch. */
+/** The section, the text, the tags, the links and what readers see. */
 @Composable
 private fun EntrySheet(entry: WorldEntry, content: EntryContent, storySlug: String, model: AtlasPageModel<EntryContent>) {
-    val atlas = LocalGhemotocBackend.current.atlas
     val section = content.world.sections.firstOrNull { it.id == entry.sectionId }
     PageList {
         item(key = "text") {
@@ -145,11 +147,10 @@ private fun EntrySheet(entry: WorldEntry, content: EntryContent, storySlug: Stri
             }
         }
         mentionRows(content.mentions, storySlug)
-        item(key = "private") {
+        item(key = "readers") {
             PageSection(top = GhemotocSpace.section) {
-                KeepPrivateSwitch(Res.string.atlas__readers__item__entryHint, content.isPrivate) { isPrivate ->
-                    model.save({ atlas.setKeptPrivate(entry.id, isPrivate) })
-                }
+                val heading = stringResource(Res.string.atlas__readers__item__heading)
+                VisibilityRows(PlanItem(entry.id, storySlug), content.visibility, Res.string.atlas__readers__item__entryHint, { model.save(it) }, heading)
             }
         }
     }

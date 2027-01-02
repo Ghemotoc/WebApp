@@ -46,6 +46,8 @@ import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__pictures__chapter__reportLabel
+import tech.ghemotoc.ui.resources.library__thanks__failed
+import tech.ghemotoc.ui.resources.library__thanks__notActive
 import tech.ghemotoc.ui.resources.reading__likes__failed
 import tech.ghemotoc.ui.resources.reading__likes__readOnly
 import tech.ghemotoc.ui.resources.reading__reader__chapterBar
@@ -300,6 +302,7 @@ private fun readerActions(
             if (content.isMember) windows.show(ReaderOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")
         },
         like = model.reader::like,
+        thank = model.reader::thank,
         comments = model.comments,
         openComments = beside.openComments ?: { navigator.open(AppRoute.ChapterComments(slug, address.chapterCode)) },
         notes = beside.notes.actions,
@@ -335,6 +338,8 @@ private fun ReaderNoticeLine(reader: ReaderLoader, modifier: Modifier) {
         null -> null
         ReaderNotice.LikeNotSaved -> stringResource(Res.string.reading__likes__failed)
         ReaderNotice.LikeNotAllowed -> stringResource(Res.string.reading__likes__readOnly)
+        ReaderNotice.ThanksNotSent -> stringResource(Res.string.library__thanks__failed)
+        ReaderNotice.ThanksNotActive -> stringResource(Res.string.library__thanks__notActive)
     }
     Notice(words, reader::noticeShown, modifier)
 }

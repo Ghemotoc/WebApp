@@ -778,6 +778,12 @@ object GhemotocFixed {
     /** The bar of a day without reading. */
     val chartShortestBar = 2.dp
 
+    /** How thick the line of a chart is, such as followers over time. */
+    val chartLine = 2.dp
+
+    /** From the middle of the dot at a line's end to its edge. */
+    val chartDot = 4.dp
+
     /** One dash of the line at the target. */
     val chartDash = 4.dp
 

@@ -57,6 +57,7 @@ internal fun SpaceWindows(window: SpaceWindow?, page: SpacePage, acting: SpaceAc
         SpaceWindow.NewThread -> NewThreadWindow(ThreadPlace.InSpace(space.forumSlug, space.name, rulesOf(space)), onClose)
         SpaceWindow.RulesAndPeople -> RulesAndPeople(page, onClose)
         SpaceWindow.Leave -> LeaveSpaceWindow(space, acting, loader, onClose)
+        SpaceWindow.Members -> MembersWindow(page.space.slug, onClose)
         SpaceWindow.Report -> {
             val label = stringResource(Res.string.spaces__space__reportLabel, space.name)
             ReportSheet(ReportedItem(ReportableType.SPACE, space.id, label), onClose)
