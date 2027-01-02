@@ -16,6 +16,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { oneTimeStep } from '@/lib/one-time-step';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import { confirmEmail } from '../api/signUp';
@@ -36,6 +37,7 @@ function useConfirmation(tokenHash: string | null): ConfirmationState {
   const confirmation = useQuery({
     queryKey: ['confirm-email', tokenHash],
     staleTime: Infinity,
+    meta: oneTimeStep,
     retry: false,
     queryFn: async () => {
       const client = await getSupabaseClient();

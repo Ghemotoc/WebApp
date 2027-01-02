@@ -49,6 +49,9 @@ enum class SettingsPage(val pageName: String) {
     /** A copy of the data. */
     DownloadData("download"),
 
+    /** What the member asked us to do with their data. */
+    DataRequests("data-requests"),
+
     /** The ways to get help. */
     Help("help"),
 

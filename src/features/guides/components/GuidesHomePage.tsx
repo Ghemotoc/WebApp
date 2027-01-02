@@ -73,8 +73,9 @@ export function GuidesHomePage() {
   const hasSideColumn = userId !== null;
   return (
     <PageContainer
+      // At least as tall as the window, so the footer doesn't show first and jump (S1-E5-46).
       className={cn(
-        'grid grid-cols-1 gap-12 pt-10 pb-16',
+        'grid min-h-dvh grid-cols-1 content-start gap-12 pt-10 pb-16',
         hasSideColumn && 'min-[1200px]:grid-cols-[minmax(0,1fr)_400px]',
       )}
     >

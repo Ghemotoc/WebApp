@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.account.AccountClosingGate
+import tech.ghemotoc.ui.account.noteBeingHere
 import tech.ghemotoc.ui.agecheck.AgeCheckScreen
 import tech.ghemotoc.ui.atlas.AtlasScreen
 import tech.ghemotoc.ui.browse.BrowseScreen
@@ -88,9 +89,11 @@ import tech.ghemotoc.ui.writer.WriterShelvesScreen
 fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
     // Logging in as someone else stays possible while an account is closing.
     if (route.isWayIn) {
-        ScreenOf(route, modifier)
+        NoticeOverPage(modifier) { page -> ScreenOf(route, page) }
     } else {
-        AccountClosingGate(modifier) { ScreenOf(route, modifier) }
+        NoticeOverPage(modifier.noteBeingHere(isReading = route is AppRoute.Chapter)) { page ->
+            AccountClosingGate(page) { ScreenOf(route, page) }
+        }
     }
 }
 

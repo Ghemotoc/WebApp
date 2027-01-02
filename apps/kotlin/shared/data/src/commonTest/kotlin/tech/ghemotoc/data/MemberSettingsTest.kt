@@ -89,7 +89,7 @@ class MemberSettingsTest {
 
     @Test
     fun anAnswerWithoutAFieldReadsAsTheMostPrivateChoice() = runTest {
-        val repository = MemberSettingsRepository(DatabaseByName(mapOf("my_privacy_settings" to "{}")))
+        val repository = MemberSettingsRepository(DatabaseByName(mapOf("my_privacy_settings" to "{}")), UnavailableTableReads)
         val settings = assertIs<DataResult.Success<PrivacySettings>>(repository.privacy()).value
         assertTrue(settings.isUnder18)
         assertEquals(LibraryAudience.ONLY_ME, settings.libraryAudience)
@@ -104,7 +104,7 @@ class MemberSettingsTest {
         }
         val names = PrivacySwitch.entries.map { switch ->
             val calls = FakeDatabaseCalls("{}")
-            assertIs<DataResult.Success<Unit>>(MemberSettingsRepository(calls).setSwitch(switch, true))
+            assertIs<DataResult.Success<Unit>>(MemberSettingsRepository(calls, UnavailableTableReads).setSwitch(switch, true))
             assertTrue(calls.sentArgs.single()!!.values.single().jsonPrimitive.boolean)
             calls.names.single()
         }
@@ -116,10 +116,45 @@ class MemberSettingsTest {
     fun anEmailKindFromANewerWebsiteIsSkipped() = runTest {
         val answer = """[{"kind":"new_chapter","delivery":"daily"},{"kind":"from_the_future","delivery":"off"}]"""
         val calls = DatabaseByName(mapOf("my_notification_email_settings" to answer, "set_notification_email" to "{}"))
-        val repository = MemberSettingsRepository(calls)
+        val repository = MemberSettingsRepository(calls, UnavailableTableReads)
         val expected = listOf(EmailChoice(NotificationKind.NEW_CHAPTER, EmailDelivery.DAILY))
         assertEquals(DataResult.Success(expected), repository.emails())
         repository.setEmail(NotificationKind.NEW_CHAPTER, EmailDelivery.OFF)
         assertEquals("off", calls.sentArgs["set_notification_email"]!!.getValue("delivery").jsonPrimitive.content)
+    }
+
+    /** The Notifications page of a member, whose row says [news] about news emails. */
+    private suspend fun emailSettings(isUnder18: Boolean, news: String?): DataResult<EmailSettings> {
+        val calls = DatabaseByName(
+            mapOf("my_notification_email_settings" to "[]", "my_privacy_settings" to """{"is_under_18":$isUnder18}"""),
+        )
+        return MemberSettingsRepository(calls, PreparedTables(news?.let { mapOf("profiles" to it) }.orEmpty())).emailSettings()
+    }
+
+    @Test
+    fun newsEmailsAreOffUntilTheMemberSaysYes() = runTest {
+        val no = EmailSettings(emptyList(), wantsNews = false)
+        assertEquals(DataResult.Success(no), emailSettings(isUnder18 = false, """[{"marketing_email_opt_in":false}]"""))
+        assertEquals(DataResult.Success(no), emailSettings(isUnder18 = false, "[]"))
+        val yes = emailSettings(isUnder18 = false, """[{"marketing_email_opt_in":true}]""")
+        assertEquals(DataResult.Success(no.copy(wantsNews = true)), yes)
+    }
+
+    @Test
+    fun newsEmailsAreNotOfferedUnder18() = runTest {
+        val answer = emailSettings(isUnder18 = true, """[{"marketing_email_opt_in":true}]""")
+        assertNull(assertIs<DataResult.Success<EmailSettings>>(answer).value.wantsNews)
+    }
+
+    @Test
+    fun aChoiceThatCannotBeReadIsAProblemAndNotANo() = runTest {
+        assertEquals(DataResult.Failure(DataProblem.Offline), emailSettings(isUnder18 = false, news = null))
+    }
+
+    @Test
+    fun theYesToNewsEmailsGoesWhereTheWebsiteKeepsIt() = runTest {
+        val calls = DatabaseByName(mapOf("set_marketing_email_opt_in" to "{}"))
+        assertEquals(DataResult.Success(Unit), MemberSettingsRepository(calls, UnavailableTableReads).setNewsEmails(true))
+        assertEquals("""{"wanted":true}""", calls.sentArgs["set_marketing_email_opt_in"].toString())
     }
 }

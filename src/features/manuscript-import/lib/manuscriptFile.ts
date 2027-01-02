@@ -30,11 +30,13 @@ export type ManuscriptText =
   /** A web page or the pages of a book, as their file wrote them (pagesHtml.ts). */
   | { form: 'pages'; pages: WebPage[]; styles: string[] }
   /** A Markdown or plain text file, already cut into editor blocks. */
-  | { form: 'sections'; sections: ManuscriptSection[] };
+  | { form: 'sections'; sections: ManuscriptSection[] }
+  /** A PDF, both ways: wrapped lines joined into paragraphs, and every line kept (S1-E3-41). */
+  | { form: 'pdf'; joined: ManuscriptSection[]; kept: ManuscriptSection[] };
 
 /** Why a file can't be read; each has one plain message on the page. */
 export type FileProblem =
-  /** Another kind of file, known by its ending: .pages, .doc, .pdf. */
+  /** Another kind of file, known by its ending: .pages, .doc. */
   | 'kind'
   /** No ending we can name, or a content that doesn't match any kind. */
   | 'unknown'
@@ -43,6 +45,8 @@ export type FileProblem =
   | 'locked'
   | 'broken'
   | 'empty'
+  /** A PDF whose pages are pictures, with no text to read. */
+  | 'noText'
   /** Over 50 MB. */
   | 'tooBig'
   /** Over 30 seconds. */

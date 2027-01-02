@@ -22,7 +22,7 @@ internal const val DETAIL_COLUMNS =
         "cover_title_font,completion_status,visibility,is_app_only,hidden_in_countries,set_in_countries," +
         "comments_enabled,comment_audience,comments_paused_until,deleted_at,rating,is_fan_fiction,is_parody," +
         "deals_with_abuse_or_coercion,content_note,ai_disclosure,rating_reasons,categories(slug)," +
-        "story_tags(tags(name,tag_names(language_code,name)))"
+        "story_tags(tags(name,tag_names(language_code,name))),genre_slugs,mood_slugs"
 
 /** The longest title and blurb the database takes. */
 const val LONGEST_STORY_TITLE: Int = 200
@@ -77,6 +77,8 @@ data class StoryDetails(
     val comments: CommentRule,
     val pausedUntil: String?,
     val labels: StoryLabels,
+    val genres: List<String> = emptyList(),
+    val moods: List<String> = emptyList(),
 )
 
 @Serializable
@@ -104,6 +106,8 @@ internal data class DetailRow(
     @SerialName("is_app_only") private val isAppOnly: Boolean = false,
     @SerialName("hidden_in_countries") private val hiddenIn: List<String>? = null,
     @SerialName("set_in_countries") private val setIn: List<String>? = null,
+    @SerialName("genre_slugs") private val genreSlugs: List<String>? = null,
+    @SerialName("mood_slugs") private val moodSlugs: List<String>? = null,
     @SerialName("comments_enabled") private val commentsEnabled: Boolean = true,
     @SerialName("comment_audience") private val commentAudience: String = "everyone",
     @SerialName("comments_paused_until") private val pausedUntil: String? = null,
@@ -135,6 +139,8 @@ internal data class DetailRow(
         comments = commentRule(),
         pausedUntil = pausedUntil,
         labels = labels(),
+        genres = genreSlugs.orEmpty(),
+        moods = moodSlugs.orEmpty(),
     )
 
     /** An upload without a style is the picture alone, as on the website. */

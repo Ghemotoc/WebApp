@@ -103,6 +103,7 @@
     "jszip": "3.10.1",
     "mammoth": "1.13.1",
     "mdast-util-from-markdown": "2.1.0",
+    "pdfjs-dist": "6.5.438",
     "pdfmake": "0.3.12",
     "qrcode-generator": "2.0.4",
     "react": "^19.3.1",

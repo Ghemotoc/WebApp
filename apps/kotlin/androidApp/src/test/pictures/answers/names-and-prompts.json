@@ -1,4 +1,5 @@
 {
+ "my_privacy_settings {}": { "shows_online_status": false },
  "prompt_library_page": {
   "card": {
    "name": "The robot’s bedtime question",

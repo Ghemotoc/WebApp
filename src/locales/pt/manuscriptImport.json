@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Solte um arquivo aqui",
-      "kinds": "Word (.docx), LibreOffice (.odt), texto RTF (.rtf), EPUB (.epub), página da web (.html), texto simples (.txt) ou Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), texto RTF (.rtf), EPUB (.epub), página da web (.html), texto simples (.txt) ou Markdown (.md)",
       "rights": "Importe só o que você escreveu ou tem o direito de compartilhar.",
       "kept": "Não guardamos o arquivo. Os capítulos são salvos como rascunhos, e os outros membros não podem vê-los até você publicar."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "Não conseguimos ler arquivos {{extension}}. Salve como .docx, .txt ou .md e escolha o arquivo novo.",
-    "unknown": "Não conseguimos ler este arquivo. Escolha um arquivo .docx, .odt, .rtf, .epub, .html, .txt ou .md.",
+    "unknown": "Não conseguimos ler este arquivo. Escolha um arquivo .docx, .pdf, .odt, .rtf, .epub, .html, .txt ou .md.",
     "password": "Este arquivo tem senha. Salve uma cópia sem senha e escolha a cópia.",
     "locked": "Este livro está protegido contra cópia, então não conseguimos abri-lo. Escolha outro arquivo.",
     "broken": "Não conseguimos ler este arquivo. Salve de novo como .docx e escolha o arquivo novo.",

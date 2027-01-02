@@ -28,7 +28,7 @@ class EditProfileModelTest {
         CoroutineScope(Job() + Dispatchers.Unconfined),
         MutableStateFlow(SignInState.SignedIn),
         MyProfileRepository(account, account),
-        MemberSettingsRepository(account),
+        MemberSettingsRepository(account, account),
     )
 
     @Test

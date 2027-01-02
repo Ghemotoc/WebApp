@@ -27,6 +27,7 @@ import { expectLookRules } from './support/lookCheck';
 import { goToLastNewStoryStep, startNewStory } from './support/newStoryWizard';
 import { expectNoDoodles } from './support/noDoodles';
 import { expectNoOverlaps } from './support/noOverlap';
+import { lockedPdf, pdfFile } from './support/pdfFiles';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from './support/test';
@@ -148,6 +149,22 @@ const htmlFile = {
     '<!doctype html><h1>Ploaia</h1><p>A plouat tare.</p><img src="https://example.com/a.png"><script>document.title = "x"</script><h1>Soarele</h1><p>Apoi a ieșit soarele.</p>',
   ),
 };
+
+/** Two chapters of a PDF, each with lines that the program wrapped. */
+const longLine = 'The grey water came over the old sea wall all night';
+const storyPages = [
+  [
+    { text: 'The ferry', size: 18 },
+    { text: longLine.replace('old ', '') },
+    { text: 'and then it stopped.' },
+    { text: 'Nobody on the island had seen such a thing before.' },
+  ],
+  [
+    { text: 'The shop', size: 18 },
+    { text: 'The shelves emptied slowly, first the oranges and' },
+    { text: 'then the coffee.' },
+  ],
+];
 
 /** Opens an address in English as adult_writer. */
 async function openAsWriter(browser: Browser, path: string, width = 1440): Promise<Page> {
@@ -315,12 +332,12 @@ test.describe('import a manuscript (S1-E3-31)', () => {
     const page = await openAsWriter(browser, address);
     const button = page.getByRole('button', { name: 'Choose a file' });
     await chooseFile(page, {
-      name: 'book.pdf',
-      mimeType: 'application/pdf',
-      buffer: Buffer.from('%PDF-1.7'),
+      name: 'book.pages',
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from([0x00, 0x01, 0x02]),
     });
     await expect(page.getByRole('alert')).toHaveText(
-      'We can’t read .pdf files. Save it as .docx, .txt or .md and choose the new file.',
+      'We can’t read .pages files. Save it as .docx, .txt or .md and choose the new file.',
     );
     await expect(button).toBeFocused();
     await checkStep(page, 'step 1 with a problem');
@@ -452,6 +469,55 @@ test.describe('import a manuscript (S1-E3-31)', () => {
     const page = await openAsWriter(browser, '/write/s/scrisori-din-cutia-postala-seed03/import');
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Choose a file' })).toHaveCount(0);
+    await page.context().close();
+  });
+
+  test('a PDF gives its chapters and whole paragraphs, and one press keeps every line', async ({
+    browser,
+  }) => {
+    const page = await openAsWriter(browser, address);
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('example.com')) asked.push(request.url());
+    });
+    // The file carries a script and a link to another site; neither is ever used.
+    await chooseFile(page, pdfFile('story.pdf', storyPages, { script: true }));
+    await expect(rows(page)).toHaveCount(2);
+    await expect(rows(page).nth(0)).toContainText('The ferry');
+    await expect(rows(page).nth(0)).toContainText('all night and then it stopped.');
+    await expect(rows(page).nth(1)).toContainText('The shop');
+    await expect(page.getByText('Some lines of a PDF can break in the wrong place')).toBeVisible();
+    const keepLines = page.getByRole('button', { name: 'Keep every line' });
+    await expect(keepLines).toHaveAttribute('aria-pressed', 'false');
+    await checkStep(page, 'the review of a PDF');
+    await keepLines.click();
+    await expect(keepLines).toHaveAttribute('aria-pressed', 'true');
+    await expect(rows(page)).toHaveCount(2);
+    expect(asked).toEqual([]);
+    await page.context().close();
+  });
+
+  test('a PDF that can’t be read says why', async ({ browser }) => {
+    const page = await openAsWriter(browser, address);
+    const alert = page.getByRole('alert');
+    await chooseFile(page, lockedPdf('locked.pdf'));
+    await expect(alert).toContainText('password');
+    await chooseFile(
+      page,
+      pdfFile(
+        'long.pdf',
+        Array.from({ length: 2001 }, () => []),
+      ),
+    );
+    await expect(alert).toContainText('long');
+    await chooseFile(page, pdfFile('scan.pdf', [[]]));
+    await expect(alert).toContainText('This PDF is a picture of the pages');
+    await chooseFile(page, {
+      name: 'broken.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('%PDF-1.7 and nothing else'),
+    });
+    await expect(alert).toContainText('We couldn’t read this file.');
     await page.context().close();
   });
 });

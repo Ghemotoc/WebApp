@@ -97,6 +97,9 @@ class LogInFlow(
     /** What the page draws. */
     val state: StateFlow<LogInState> = current.asStateFlow()
 
+    /** Puts [email] in the field, unless something stands there already. */
+    fun startWith(email: String) = current.update { if (it.email.isBlank()) it.copy(email = email) else it }
+
     /** The email field changed. */
     fun changeEmail(email: String) = current.update { it.copy(email = email, message = null) }
 

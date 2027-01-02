@@ -42,11 +42,13 @@ import tech.ghemotoc.ui.resources.writing__commentPause__until
 import tech.ghemotoc.ui.resources.writing__comments__label
 import tech.ghemotoc.ui.resources.writing__cover__heading
 import tech.ghemotoc.ui.resources.writing__deleteStory__button
+import tech.ghemotoc.ui.resources.writing__genres__label
 import tech.ghemotoc.ui.resources.writing__labels__contentNote
 import tech.ghemotoc.ui.resources.writing__labels__fanFiction
 import tech.ghemotoc.ui.resources.writing__labels__heading
 import tech.ghemotoc.ui.resources.writing__labels__parody
 import tech.ghemotoc.ui.resources.writing__labels__rating
+import tech.ghemotoc.ui.resources.writing__moods__label
 import tech.ghemotoc.ui.resources.writing__newStory__blurb
 import tech.ghemotoc.ui.resources.writing__newStory__category
 import tech.ghemotoc.ui.resources.writing__newStory__tags
@@ -59,6 +61,7 @@ import tech.ghemotoc.ui.resources.writing__visibility__label
 import tech.ghemotoc.ui.resources.yourWriting__dashboard__totals__readers
 import tech.ghemotoc.ui.settings.SavedSettings
 import tech.ghemotoc.ui.settings.SettingsFrame
+import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.storylanguages.languageNameHere
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -73,7 +76,7 @@ fun StorySettingsScreen(storySlug: String, modifier: Modifier = Modifier) {
     val title = stringResource(Res.string.writing__storyCard__settings)
     SettingsFrame(title, modifier) {
         SavedSettings(model.page, title, stringResource(Res.string.writing__settings__saveFailed)) { settings ->
-            StoryRows(settings.details, model::open)
+            StoryRows(settings.details, settings.choices, model::open)
             ReaderRows(settings, model::open)
             CommentRowsOf(settings.details, model)
             LabelRowsOf(settings.details.labels, model::open)
@@ -89,11 +92,24 @@ private fun SettingsRows.opening(name: StringResource, window: SettingWindow, op
 
 /** What the story is. */
 @Composable
-private fun StoryRows(story: StoryDetails, open: (SettingWindow) -> Unit) = SettingsGroup(stringResource(Res.string.appStory__story)) {
+private fun StoryRows(story: StoryDetails, choices: StoryChoiceLists, open: (SettingWindow) -> Unit) = SettingsGroup(
+    stringResource(Res.string.appStory__story),
+) {
     opening(Res.string.writing__newStory__title, SettingWindow.Title, open) { story.title }
     opening(Res.string.writing__newStory__blurb, SettingWindow.Blurb, open) { null }
     opening(Res.string.writing__cover__heading, SettingWindow.Cover, open) { stringResource(story.cover.style.word) }
     opening(Res.string.writing__newStory__category, SettingWindow.Category, open) { categoryWord(story.categorySlug) }
+    // A book of poems has no genres.
+    if (story.categorySlug != POETRY) {
+        opening(Res.string.writing__genres__label, SettingWindow.Genres, open) {
+            val language = interfaceLanguage()
+            story.genres.mapNotNull { slug -> choices.genres.firstOrNull { it.slug == slug }?.nameIn(language) }.joinToString().ifEmpty { null }
+        }
+    }
+    opening(Res.string.writing__moods__label, SettingWindow.Moods, open) {
+        val language = interfaceLanguage()
+        story.moods.mapNotNull { slug -> choices.moods.firstOrNull { it.slug == slug }?.nameIn(language) }.joinToString().ifEmpty { null }
+    }
     opening(Res.string.writing__newStory__tags, SettingWindow.Tags, open) { story.tags.size.toString() }
     // A book of poems isn't set anywhere.
     if (story.categorySlug != POETRY) {

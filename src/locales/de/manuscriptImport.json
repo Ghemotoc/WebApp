@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Datei hier ablegen",
-      "kinds": "Word (.docx), LibreOffice (.odt), RTF (.rtf), EPUB (.epub), Webseite (.html), reiner Text (.txt) oder Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), RTF (.rtf), EPUB (.epub), Webseite (.html), reiner Text (.txt) oder Markdown (.md)",
       "rights": "Importiere nur, was du selbst geschrieben hast oder teilen darfst.",
       "kept": "Wir behalten die Datei nicht. Die Kapitel werden als Entwürfe gespeichert, und andere Mitglieder können sie erst sehen, wenn du sie veröffentlichst."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "{{extension}}-Dateien können wir nicht lesen. Speichere sie als .docx, .txt oder .md und wähle die neue Datei.",
-    "unknown": "Diese Datei können wir nicht lesen. Wähle eine .docx-, .odt-, .rtf-, .epub-, .html-, .txt- oder .md-Datei.",
+    "unknown": "Diese Datei können wir nicht lesen. Wähle eine .docx, .pdf-, .odt-, .rtf-, .epub-, .html-, .txt- oder .md-Datei.",
     "password": "Diese Datei hat ein Passwort. Speichere eine Kopie ohne Passwort und wähle die Kopie.",
     "locked": "Dieses Buch ist gegen Kopieren gesperrt, deshalb können wir es nicht öffnen. Wähle eine andere Datei.",
     "broken": "Wir konnten die Datei nicht lesen. Speichere sie noch einmal als .docx und wähle die neue Datei.",

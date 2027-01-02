@@ -53,7 +53,10 @@ function SpaceNewThreadBody({ space }: { space: Space }) {
         </Link>
       </Notice>
     );
-  return <NewThreadForm forumSlug={space.forumSlug} cancelTo={`/spaces/${space.slug}`} />;
+  // Another person gets a form of their own.
+  return (
+    <NewThreadForm key={userId} forumSlug={space.forumSlug} cancelTo={`/spaces/${space.slug}`} />
+  );
 }
 
 /**

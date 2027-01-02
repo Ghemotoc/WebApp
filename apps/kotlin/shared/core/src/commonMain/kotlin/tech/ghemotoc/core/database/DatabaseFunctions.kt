@@ -206,6 +206,22 @@ object AgeBandRpc {
     val result: KSerializer<AgeBand> = AgeBand.serializer()
 }
 
+/** The database function answer_data_request(). */
+object AnswerDataRequestRpc {
+    /** The name to call it by. */
+    const val NAME = "answer_data_request"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("is_mine") val isMine: Boolean,
+        @SerialName("request_reference") val requestReference: String,
+    )
+
+    /** Reads what it returns: String. */
+    val result: KSerializer<String> = String.serializer()
+}
+
 /** The database function answer_message_request(). */
 object AnswerMessageRequestRpc {
     /** The name to call it by. */
@@ -1994,6 +2010,15 @@ object MyDataExportRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_data_requests(). */
+object MyDataRequestsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_data_requests"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function my_discover_cards(). */
 object MyDiscoverCardsRpc {
     /** The name to call it by. */
@@ -2441,6 +2466,21 @@ object NeedsRulesWalkthroughRpc {
 object NewChatPeopleRpc {
     /** The name to call it by. */
     const val NAME = "new_chat_people"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function note_active_minute(). */
+object NoteActiveMinuteRpc {
+    /** The name to call it by. */
+    const val NAME = "note_active_minute"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("is_reading") val isReading: Boolean? = null,
+    )
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
@@ -4740,6 +4780,26 @@ object StoryLikeStateRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function story_list_genres(). */
+object StoryListGenresRpc {
+    /** The name to call it by. */
+    const val NAME = "story_list_genres"
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("group_key") val groupKey: String? = null,
+        @SerialName("name_en") val nameEn: String? = null,
+        @SerialName("name_ro") val nameRo: String? = null,
+        @SerialName("names") val names: JsonElement? = null,
+        @SerialName("slug") val slug: String? = null,
+        @SerialName("story_count") val storyCount: Double? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
 }
 
 /** The database function story_list_moods(). */

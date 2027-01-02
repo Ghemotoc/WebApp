@@ -1,0 +1,140 @@
+# Opens the iPhone and iPad app on GitHub's Macs and takes pictures of its pages (S1-E16-85).
+#
+# Who starts it: a person or an agent, with "Run workflow", or a push to a branch whose name starts
+# with claude/iphone-look. It never runs on a pull request and no merge waits for it.
+# What it runs: the app, built for the simulator and unsigned as in apps.yml, on a small iPhone, a large
+# iPhone and an iPad. Apple's own XCUITest presses and types (apps/kotlin/iosApp/LookTests).
+# What the app reads: scripts/iphone-look/server.ts on the same Mac. Classics come from the live site as
+# every visitor sees them; everything else is invented and saved in the repository. So no member is on
+# a picture, and the public key never gets into the app or the log.
+# How it goes: one Mac builds the app, then another Mac looks at it for each device, two at the same time.
+# What it never does: log in, send a form, sign the app or read a secret.
+# What it keeps, for 7 days: the pictures, and a short film of a step that failed.
+name: iPhone look
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/iphone-look*']
+
+concurrency:
+  group: iphone-look-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build for the simulator
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      WORK: ${{ github.workspace }}/../iphone-look
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Pick the newest Xcode
+        run: |
+          newest_xcode="$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$newest_xcode"
+          xcodebuild -version
+
+      # The key here is a placeholder: the server on the next Macs asks for none. The app only talks to
+      # it over plain http, which Apple allows for the same machine after this one line. Nobody keeps this app.
+      - name: Build the app and the presses (simulator, unsigned)
+        working-directory: apps/kotlin/iosApp
+        run: |
+          printf 'DATABASE_HOST=127.0.0.1:8080\nDATABASE_PUBLIC_KEY=sb_publishable_none\n' > Configuration/Database.xcconfig
+          plutil -insert NSAppTransportSecurity -json '{"NSAllowsLocalNetworking":true}' iosApp/Info.plist
+          xcodebuild build-for-testing -quiet -project iosApp.xcodeproj -scheme Look \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$WORK/build" \
+            ARCHS=arm64 CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
+
+      # Packed first, because an upload forgets which files may be started.
+      - name: Hand the app to the next Macs
+        run: tar -czf built-app.tar.gz -C "$WORK/build/Build/Products" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-app
+          path: built-app.tar.gz
+          retention-days: 1
+
+  look:
+    name: Pictures on ${{ matrix.device }}
+    needs: build
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      # A problem on one device says nothing about the others.
+      fail-fast: false
+      # GitHub gives us few Macs at a time and drops a job that waits 15 minutes for one.
+      max-parallel: 2
+      matrix:
+        device: [small-iphone, large-iphone, ipad]
+    env:
+      WORK: ${{ github.workspace }}/../iphone-look
+      DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Pick the newest Xcode
+        run: |
+          newest_xcode="$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$newest_xcode"
+          xcodebuild -version
+
+      - name: Start the server
+        run: |
+          mkdir -p "$WORK"
+          node scripts/iphone-look/server.ts > "$WORK/server.log" 2>&1 &
+          for _ in $(seq 60); do
+            grep -q '^Ready$' "$WORK/server.log" && exit 0
+            sleep 1
+          done
+          cat "$WORK/server.log"
+          exit 1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: built-app
+
+      - name: Look at the app
+        run: |
+          mkdir -p "$WORK/app"
+          tar -xzf built-app.tar.gz -C "$WORK/app"
+          xcrun simctl list runtimes --json | node scripts/iphone-look/pick-simulators.ts > "$WORK/devices"
+          read -r name type system < <(grep "^$DEVICE " "$WORK/devices")
+          echo "$name $type $system"
+          device="$(xcrun simctl create "$name" "$type" "$system")"
+          xcrun simctl bootstatus "$device" -b > /dev/null
+          # A new simulator covers its keyboard with a tip until somebody closes it.
+          xcrun simctl spawn "$device" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+          # A step that hangs ends after four minutes, so the next ones still run.
+          problems=0
+          xcodebuild test-without-building -xctestrun "$(ls "$WORK"/app/*.xctestrun)" -destination "id=$device" \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 240 \
+            -resultBundlePath "$WORK/$name.xcresult" || problems=1
+          # The pictures are kept also when a step failed: they show why.
+          xcrun xcresulttool export attachments --path "$WORK/$name.xcresult" --output-path "$WORK/$name"
+          node scripts/iphone-look/name-pictures.ts "$WORK/$name" "pictures/$name"
+          exit "$problems"
+
+      - name: What the server had no answer for
+        if: ${{ !cancelled() }}
+        run: cat "$WORK/server.log"
+
+      - name: Keep the pictures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-look-${{ matrix.device }}
+          path: pictures/
+          if-no-files-found: warn
+          retention-days: 7

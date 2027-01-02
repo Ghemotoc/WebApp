@@ -1,6 +1,7 @@
 /*
  * Asks for a page's content again while somebody looks at it (S1-E16-23; its own file since S1-E16-24).
- * Who calls it: the Inbox, a chat, and the pages of the forums and spaces.
+ * Who calls it: the Inbox, a chat, the pages of the forums and spaces, a writer's page, and
+ * AccountClosingGate for the whole app.
  * What it calls next: whatever the page passes, usually its loader's quiet refresh.
  */
 package tech.ghemotoc.ui.state

@@ -12,6 +12,7 @@ import { Link } from 'react-router';
 import { BoxNote } from '@/components/ui/BoxNote';
 import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { Chip } from '@/components/ui/Chip';
 import { Notice } from '@/components/ui/Notice';
 
 import type { ReadManuscript } from '../hooks/useManuscriptFile';
@@ -31,6 +32,10 @@ interface ReviewStepProps {
   backTo: string;
   onSave: () => void;
   onChooseAnother: () => void;
+  /** A PDF only: reads it again with lines kept or joined. */
+  onSwitchLines: () => void;
+  /** True once that switch has undone a split or a join. */
+  hasLostCuts: boolean;
 }
 
 /** What didn't come along, and that no headings were found: one line each. */
@@ -53,6 +58,24 @@ function ImportNotes({ manuscript, review }: Pick<ReviewStepProps, 'manuscript' 
         </span>
       ))}
     </BoxNote>
+  );
+}
+
+/** For a PDF: the warning that it can come out wrong, and the switch that keeps every line. */
+function PdfChoice(props: Pick<ReviewStepProps, 'manuscript' | 'onSwitchLines' | 'hasLostCuts'>) {
+  const { t } = useImportTranslation();
+  const { pdf } = props.manuscript;
+  if (pdf === undefined) return null;
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <BoxNote>{t('review.pdfNote')}</BoxNote>
+      <Chip isPressed={pdf.keepsLines} onPressedChange={props.onSwitchLines}>
+        {t('review.keepLines')}
+      </Chip>
+      <p role="status" className="m-0 type-meta text-ink-muted">
+        {props.hasLostCuts ? t('review.cutsUndone') : t('review.keepLinesHint')}
+      </p>
+    </div>
   );
 }
 
@@ -85,6 +108,11 @@ export function ReviewStep(props: ReviewStepProps) {
     <>
       <CountLine review={review} />
       <ImportNotes manuscript={props.manuscript} review={review} />
+      <PdfChoice
+        manuscript={props.manuscript}
+        onSwitchLines={props.onSwitchLines}
+        hasLostCuts={props.hasLostCuts}
+      />
       <ol ref={listRef} className="m-0 list-none border-t border-hairline p-0">
         {review.chapters.map((chapter, index) => (
           <ReviewRow

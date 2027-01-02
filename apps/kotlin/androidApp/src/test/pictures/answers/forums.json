@@ -2358,6 +2358,7 @@
         "parent_email": null,
         "needs_consent": false
     },
+    "my_privacy_settings {}": { "shows_online_status": false },
     "my_reading_languages {}": null,
     "my_unread_notification_count {}": 4,
     "record_forum_thread_view {\"thread_number\":12}": true,

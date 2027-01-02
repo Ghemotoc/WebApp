@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.byItsLetters
@@ -35,6 +36,7 @@ import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__band__followers
+import tech.ghemotoc.ui.resources.people__band__online
 import tech.ghemotoc.ui.resources.people__band__stories
 import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
@@ -44,9 +46,9 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The band. */
+/** The band. @param isOnline the writer shows as online to the reader. */
 @Composable
-internal fun WriterHead(content: WriterContent) {
+internal fun WriterHead(content: WriterContent, isOnline: Boolean) {
     val profile = content.profile
     Column(
         Modifier
@@ -63,7 +65,7 @@ internal fun WriterHead(content: WriterContent) {
             GhemotocText.titleStory,
             Modifier.padding(top = GhemotocSpace.small).semantics { heading() },
         )
-        val numbers = writerNumbers(content)
+        val numbers = writerNumbers(content, isOnline)
         if (numbers.isNotEmpty()) HeadLine(numbers, GhemotocText.meta)
         if (profile.headline.isNotBlank()) {
             HeadLine(profile.headline, GhemotocText.body, Modifier.padding(top = GhemotocSpace.small))
@@ -88,20 +90,22 @@ private fun HeadLine(text: String, style: TextStyle, modifier: Modifier = Modifi
 }
 
 /**
- * "@inkwolf · 6 stories · 1,284 followers"; the username only beside a pen name. A writer who shares
- * the profile with fewer people shows no numbers, as on the website (S1-E13-01).
+ * "Online · @inkwolf · 6 stories · 1,284 followers"; the username only beside a pen name. A writer who
+ * shares the profile with fewer people shows no numbers, as on the website (S1-E13-01).
  */
 @Composable
-private fun writerNumbers(content: WriterContent): String {
+private fun writerNumbers(content: WriterContent, isOnline: Boolean): String {
     val language = interfaceLanguage()
     val profile = content.profile
     val username = "@${profile.handle}".takeIf { profile.displayName != profile.handle }
-    if (profile.isLimited) return username.orEmpty()
+    val online = if (isOnline) stringResource(Res.string.people__band__online) else null
+    if (profile.isLimited) return metaLine(online, username)
     val stories = profile.stories.size
     val followers = content.follow.followerCount
     // Someone the reader blocks shows no stories, so counting them would say something untrue.
     val storyWords = pluralStringResource(Res.plurals.people__band__stories, stories, groupedNumber(stories, language))
     return metaLine(
+        online,
         username,
         storyWords.keptTogether().takeUnless { profile.iBlocked },
         pluralStringResource(Res.plurals.people__band__followers, followers, groupedNumber(followers, language)).keptTogether(),

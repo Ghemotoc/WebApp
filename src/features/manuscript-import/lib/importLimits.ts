@@ -18,5 +18,8 @@ export const MAXIMUM_PARTS = 2000;
 /** How long reading may take before the page stops it: 30 seconds. */
 export const MAXIMUM_READING_MILLISECONDS = 30_000;
 
+/** The most pages a PDF may have (S1-E3-41; Sam, 2 Jan 2027). */
+export const MAXIMUM_PDF_PAGES = 2000;
+
 /** The most chapters one import may bring in. */
 export const MAXIMUM_CHAPTERS = 200;
