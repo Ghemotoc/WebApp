@@ -73,7 +73,7 @@ android {
         }
     }
 
-    // BuildConfig carries the two database settings above into the code.
+    // BuildConfig carries the settings above into the code.
     buildFeatures {
         buildConfig = true
     }
