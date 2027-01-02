@@ -36,12 +36,15 @@ interface DatabaseCalls {
 /**
  * The JSON settings for every call: unknown fields are skipped, so a new database column
  * doesn't break an older app, and a null optional argument is left out, so the function's
- * own default applies (the generated Args give optional arguments a null default).
+ * own default applies (the generated Args give optional arguments a null default). A null for a
+ * field that can't be null reads as that field's default: conversation_with() answers
+ * "is_waiting": null before the first message, and one such null must not close a whole page.
  */
 val DataJson: Json = Json {
     ignoreUnknownKeys = true
     explicitNulls = false
     encodeDefaults = false
+    coerceInputValues = true
 }
 
 /**
