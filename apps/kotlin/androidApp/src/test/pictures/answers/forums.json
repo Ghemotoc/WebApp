@@ -955,7 +955,7 @@
             "has_unread": false
         }
     ],
-    "forum_new_for_you {\"how_many\":5,\"language_code\":\"de\"}": [
+    "forum_new_for_you {\"how_many\":20,\"language_code\":\"de\"}": [
         {
             "title": "Is present tense harder to keep up?",
             "forum_slug": "writing-help",
@@ -984,7 +984,7 @@
             "last_post_at": "2026-12-22T10:00:00+00:00"
         }
     ],
-    "forum_new_for_you {\"how_many\":5,\"language_code\":\"en\"}": [
+    "forum_new_for_you {\"how_many\":20,\"language_code\":\"en\"}": [
         {
             "title": "Is present tense harder to keep up?",
             "forum_slug": "writing-help",
@@ -1013,7 +1013,7 @@
             "last_post_at": "2026-12-22T10:00:00+00:00"
         }
     ],
-    "forum_new_for_you {\"how_many\":5,\"language_code\":\"fr\"}": [
+    "forum_new_for_you {\"how_many\":20,\"language_code\":\"fr\"}": [
         {
             "title": "Is present tense harder to keep up?",
             "forum_slug": "writing-help",
@@ -1042,7 +1042,7 @@
             "last_post_at": "2026-12-22T10:00:00+00:00"
         }
     ],
-    "forum_new_for_you {\"how_many\":5,\"language_code\":\"ro\"}": [
+    "forum_new_for_you {\"how_many\":20,\"language_code\":\"ro\"}": [
         {
             "title": "Is present tense harder to keep up?",
             "forum_slug": "writing-help",
@@ -3494,6 +3494,7 @@
             {
                 "id": "00000000-0000-4000-9500-000000000002",
                 "number": 2,
+                "can_mark_answer": true,
                 "author": {
                     "handle": "aurora.v",
                     "display_name": "aurora.v",
@@ -3514,6 +3515,7 @@
             {
                 "id": "00000000-0000-4000-9500-000000000003",
                 "number": 3,
+                "can_mark_answer": true,
                 "author": {
                     "handle": "teo_ink",
                     "display_name": "teo_ink",
@@ -3580,6 +3582,7 @@
             {
                 "id": "00000000-0000-4000-9500-000000000002",
                 "number": 2,
+                "can_mark_answer": true,
                 "author": {
                     "handle": "aurora.v",
                     "display_name": "aurora.v",
@@ -3600,6 +3603,7 @@
             {
                 "id": "00000000-0000-4000-9500-000000000003",
                 "number": 3,
+                "can_mark_answer": true,
                 "author": {
                     "handle": "teo_ink",
                     "display_name": "teo_ink",
@@ -3666,6 +3670,7 @@
             {
                 "id": "00000000-0000-4000-9500-000000000002",
                 "number": 2,
+                "can_mark_answer": true,
                 "author": {
                     "handle": "aurora.v",
                     "display_name": "aurora.v",
@@ -3686,6 +3691,7 @@
             {
                 "id": "00000000-0000-4000-9500-000000000003",
                 "number": 3,
+                "can_mark_answer": true,
                 "author": {
                     "handle": "teo_ink",
                     "display_name": "teo_ink",

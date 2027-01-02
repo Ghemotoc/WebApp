@@ -141,6 +141,7 @@
     "list_page_line",
     "make_quote_card",
     "mark_conversation_read",
+    "mark_forum_thread_answer",
     "mark_forum_thread_read",
     "mark_forums_read",
     "mark_learning_step",

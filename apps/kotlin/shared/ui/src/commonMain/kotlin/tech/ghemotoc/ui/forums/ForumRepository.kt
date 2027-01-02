@@ -16,9 +16,11 @@ import tech.ghemotoc.core.database.DeleteForumPostRpc
 import tech.ghemotoc.core.database.EditForumPostRpc
 import tech.ghemotoc.core.database.FollowForumThreadRpc
 import tech.ghemotoc.core.database.ForumIndexRpc
+import tech.ghemotoc.core.database.ForumNewForYouRpc
 import tech.ghemotoc.core.database.ForumPostingRulesRpc
 import tech.ghemotoc.core.database.ForumThreadListRpc
 import tech.ghemotoc.core.database.ForumThreadRpc
+import tech.ghemotoc.core.database.MarkForumThreadAnswerRpc
 import tech.ghemotoc.core.database.MarkForumThreadReadRpc
 import tech.ghemotoc.core.database.MarkForumsReadRpc
 import tech.ghemotoc.core.database.MyFollowedThreadsRpc
@@ -57,6 +59,14 @@ class ForumRepository(private val calls: DatabaseCalls, private val language: St
 
     /** How many threads are new for this member, by the forum's address. */
     suspend fun newCounts(): Map<String, Int> = newThreadCounts(calls)
+
+    /** The threads with posts this member hasn't read, the latest first, as the website lists them. */
+    suspend fun newForYou(howMany: Int): DataResult<List<NewThreadAnswer>> = calls.call(
+        ForumNewForYouRpc.NAME,
+        ForumNewForYouRpc.Args(howMany = howMany.toDouble(), languageCode = language),
+        ForumNewForYouRpc.Args.serializer(),
+        ListSerializer(NewThreadAnswer.serializer()),
+    )
 
     /** The threads this member follows, the latest post first. */
     suspend fun followed(howMany: Int): DataResult<List<FollowedThreadAnswer>> = calls.call(
@@ -159,6 +169,18 @@ class ForumRepository(private val calls: DatabaseCalls, private val language: St
         }
         return calls.call(VoteForumPostRpc.NAME, args, String.serializer().nullable)
     }
+
+    /**
+     * The thread's starter marks the reply that answered it. The database refuses anybody else.
+     *
+     * @param postNumber the reply, or null to take the mark away (the database's own default).
+     */
+    suspend fun markAnswer(number: Long, postNumber: Int?): DataResult<JsonElement> = calls.call(
+        MarkForumThreadAnswerRpc.NAME,
+        MarkForumThreadAnswerRpc.Args(threadNumber = number.toDouble(), postNumber = postNumber?.toDouble()),
+        MarkForumThreadAnswerRpc.Args.serializer(),
+        MarkForumThreadAnswerRpc.result,
+    )
 
     /** Follows the thread or stops. */
     suspend fun follow(number: Long, wanted: Boolean): DataResult<Boolean> = calls.call(

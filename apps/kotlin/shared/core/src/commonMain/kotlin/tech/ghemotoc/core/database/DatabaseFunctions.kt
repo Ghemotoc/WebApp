@@ -1784,6 +1784,22 @@ object MarkConversationReadRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function mark_forum_thread_answer(). */
+object MarkForumThreadAnswerRpc {
+    /** The name to call it by. */
+    const val NAME = "mark_forum_thread_answer"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("post_number") val postNumber: Double? = null,
+        @SerialName("thread_number") val threadNumber: Double,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function mark_forum_thread_read(). */
 object MarkForumThreadReadRpc {
     /** The name to call it by. */

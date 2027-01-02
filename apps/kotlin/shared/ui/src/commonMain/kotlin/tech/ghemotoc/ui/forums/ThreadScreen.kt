@@ -42,6 +42,10 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__firstNewPost
 import tech.ghemotoc.ui.resources.appForums__reportThread
 import tech.ghemotoc.ui.resources.common__nav__together
+import tech.ghemotoc.ui.resources.forums__answer__failures__gone
+import tech.ghemotoc.ui.resources.forums__answer__failures__not_reply
+import tech.ghemotoc.ui.resources.forums__answer__failures__not_starter
+import tech.ghemotoc.ui.resources.forums__answer__failures__unreachable
 import tech.ghemotoc.ui.resources.forums__post__linkCopied
 import tech.ghemotoc.ui.resources.forums__thread__follow__failed
 import tech.ghemotoc.ui.resources.forums__thread__follow__follow
@@ -139,6 +143,10 @@ private fun noticeWords(notice: ThreadNotice): StringResource = when (notice) {
     ThreadNotice.FollowFailed -> Res.string.forums__thread__follow__failed
     ThreadNotice.MoreFailed -> Res.string.forums__thread__loadFailed
     ThreadNotice.LinkCopied -> Res.string.forums__post__linkCopied
+    ThreadNotice.AnswerNotStarter -> Res.string.forums__answer__failures__not_starter
+    ThreadNotice.AnswerNotReply -> Res.string.forums__answer__failures__not_reply
+    ThreadNotice.AnswerGone -> Res.string.forums__answer__failures__gone
+    ThreadNotice.AnswerFailed -> Res.string.forums__answer__failures__unreachable
 }
 
 /** Follow thread, Go to first new post, Share and Report thread (board F05b). */
