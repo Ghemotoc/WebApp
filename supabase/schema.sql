@@ -66997,9 +66997,11 @@ CREATE OR REPLACE FUNCTION "public"."refresh_sitemap_rows"() RETURNS integer
 declare
   address_count integer;
 begin
-  -- Step 1: drop the old copy (inside this transaction; readers still see it until commit).
+  -- Step 1: one run at a time. The lock goes by itself at the end of the transaction.
+  perform pg_advisory_xact_lock(hashtext('refresh_sitemap_rows'));
+  -- Step 2: drop the old copy (inside this transaction; readers still see it until commit).
   delete from public.sitemap_rows where true;
-  -- Step 2: number the addresses by path, so a book's chapters sit side by side in one file.
+  -- Step 3: number the addresses by path, so a book's chapters sit side by side in one file.
   insert into public.sitemap_rows (position, path, changed_on)
   select row_number() over (order by entries.path), entries.path, entries.changed_on
   from public.sitemap_entries() as entries;
@@ -71033,7 +71035,7 @@ COMMENT ON FUNCTION "public"."reserved_reason_of_name"("name" "text") IS 'Intern
 CREATE OR REPLACE FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
   select reserved.reason
   from public.reserved_names as reserved
   where (reserved.match_rule = 'whole_name' and matching_words[1] = reserved.folded_name)
@@ -71043,9 +71045,12 @@ CREATE OR REPLACE FUNCTION "public"."reserved_reason_of_words"("matching_words" 
     -- A short title such as 公式 with only Latin letters or digits beside it.
     or (reserved.match_rule = 'whole_word' and public.is_title_without_spaces(reserved.name)
         and regexp_replace(matching_words[1], '[a-z0-9]', '', 'g') = reserved.folded_name)
+    -- 版主 (a forum's moderator) at the end, with or without Latin letters or digits after it: 小说版主.
+    -- In the middle it can be parts of two other words, as in 出版主编 (chief editor), so there it stays free.
+    or (reserved.name = '版主' and matching_words[1] ~ (reserved.folded_name || '[a-z0-9]*$'))
   order by reserved.reason = 'staff' desc
   limit 1;
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) OWNER TO "postgres";

@@ -104,5 +104,13 @@ select throws_ok($$select public.handle_is_taken('a', null)$$, '42501', null, 'a
 select throws_ok($$select public.reserved_reason_of_name('a')$$, '42501', null, 'a member can not call reserved_reason_of_name');
 select throws_ok($$select public.words_without_edge_digits('a')$$, '42501', null, 'a member can not call words_without_edge_digits');
 
+/* ---------- 5. The Chinese word for a forum's moderator at the end of a name ---------- */
+
+select pg_temp.sign_in('01');
+select is(public.check_handle(name), 'looks_like_staff', name || ' is refused')
+from unnest(array['小说版主', '小说版主1', '版主']) as names (name);
+select is(public.check_handle(name), 'ok', name || ' is accepted')
+from unnest(array['出版主编', '出版主义', '小说家']) as names (name);
+
 select * from finish();
 rollback;
