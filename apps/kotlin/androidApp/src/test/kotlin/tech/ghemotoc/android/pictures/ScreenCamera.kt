@@ -162,7 +162,8 @@ data class Shot(
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
-    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database, auth = FakeAuth())
+    val session = FixedSession(isSignedIn)
+    val backend = GhemotocBackend.forTesting(session, database, files = SamplePhotos, tables = database, auth = FakeAuth(), website = SampleWords)
     val app = openApp(shot, backend)
     if (shot.isBent) app.bend(isHalfOpen = true)
     shot.searchFor?.let { app.typeAndSend(it) }

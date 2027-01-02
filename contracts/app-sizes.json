@@ -70,6 +70,10 @@
       "value": "heading",
       "use": "The heading of a full page: a gate, or a page that did not load."
     },
+    "titleWord": {
+      "value": "subheading",
+      "use": "A word in the reader, over what it means."
+    },
     "titleEmpty": {
       "value": "card-title",
       "use": "The heading of an empty list inside a page."
@@ -788,6 +792,14 @@
     "selectionHandle": {
       "value": 16,
       "use": "The dot at each end of selected words; the finger still has 48."
+    },
+    "wordCard": {
+      "value": 360,
+      "use": "The meaning of a selected word, at its widest."
+    },
+    "wordMeanings": {
+      "value": 260,
+      "use": "The meanings in that card; longer ones scroll, so the buttons under them stay in sight."
     },
     "menu": {
       "value": 248,
