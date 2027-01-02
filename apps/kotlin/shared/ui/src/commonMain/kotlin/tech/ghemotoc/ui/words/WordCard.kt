@@ -1,6 +1,6 @@
 /*
  * What a selected word means, over the buttons for selected words (S1-E4-18b; boards B12 to B12e, B30).
- * Who calls it: PassageBar, when exactly one word is selected.
+ * Who calls it: PassageBar, when exactly one word is selected; WordsWindow, for a word picked from a list.
  * What it calls next: WordLookUp for the answer; the two links open in the browser.
  *
  * Every definition names its source and its licence (Laura, 1 Jan 2027).
@@ -92,9 +92,28 @@ internal fun WordMeanings(word: String, lookUp: WordLookUp, onClose: () -> Unit,
     }
 }
 
+/**
+ * The same answer without the card's head, for a window that has the word as its name (S1-E16-91).
+ *
+ * @param word as it stands in the story.
+ */
+@Composable
+internal fun WordAnswer(word: String, lookUp: WordLookUp) {
+    val state = lookUp.stateOf(word)
+    val lines = remember(word, state) { LinesOnCard() }
+    Column(
+        // Read out once, when the answer is there.
+        Modifier.semantics(mergeDescendants = state !is WordState.Found) { liveRegion = LiveRegionMode.Polite },
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+    ) {
+        // The kind always stands over its meanings here, because the window's name has no room for it.
+        CardText(state, word, lookUp, lines, alwaysHasKinds = true)
+    }
+}
+
 /** What the card says in each [state]. @param lines learns where the meanings stand. */
 @Composable
-private fun CardText(state: WordState, word: String, lookUp: WordLookUp, lines: LinesOnCard) {
+private fun CardText(state: WordState, word: String, lookUp: WordLookUp, lines: LinesOnCard, alwaysHasKinds: Boolean = false) {
     when (state) {
         WordState.JustAsked -> Unit
         WordState.Looking -> WordLine(stringResource(Res.string.wordMeaning__looking))
@@ -107,7 +126,7 @@ private fun CardText(state: WordState, word: String, lookUp: WordLookUp, lines: 
             }
         }
         is WordState.Found -> {
-            MeaningLines(state.meaning, hasKinds = state.meaning.groups.size > 1, lines)
+            MeaningLines(state.meaning, hasKinds = alwaysHasKinds || state.meaning.groups.size > 1, lines)
             SourceLine(lookUp.list)
         }
     }

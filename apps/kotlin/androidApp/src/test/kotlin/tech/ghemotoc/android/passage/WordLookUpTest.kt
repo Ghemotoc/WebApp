@@ -23,6 +23,7 @@ import tech.ghemotoc.data.WebsiteCalls
 import tech.ghemotoc.ui.words.WordLookUp
 import tech.ghemotoc.ui.words.WordState
 import tech.ghemotoc.ui.words.oneWordIn
+import tech.ghemotoc.ui.words.wordsToLookUp
 
 private const val KETTLE = """{"word":"kettle","groups":[{"kind":"noun","meanings":["a metal pot"]}]}"""
 
@@ -53,6 +54,13 @@ class WordLookUpTest {
         assertEquals("well-known", oneWordIn("well-known"))
         assertNull(oneWordIn("the kettle"))
         assertNull(oneWordIn("…"))
+    }
+
+    @Test
+    fun `a paragraph's words are listed once each and in their order`() {
+        val text = "“The kettle sang,” said o'Neil\u2014the well-known cook… In 1912, the lid fell."
+        val words = listOf("The", "kettle", "sang", "said", "o'Neil", "well-known", "cook", "In", "lid", "fell")
+        assertEquals(words, wordsToLookUp(text))
     }
 
     @Test

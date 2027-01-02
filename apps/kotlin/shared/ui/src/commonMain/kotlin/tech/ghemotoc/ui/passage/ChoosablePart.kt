@@ -2,7 +2,8 @@
  * A paragraph, a stanza or a speech whose words can be selected (S1-E16-36; board B12).
  * Who calls it: ReaderPage, for each part of a chapter where the reader can do something with words.
  * What it calls next: PassageChoice for a long press; the notes for a tap on underlined words. A
- * screen reader gets the same as actions of the paragraph, because a long press is hard there.
+ * screen reader gets the same as actions of the paragraph, because a long press is hard there. The
+ * meaning of one word is among them: it opens a list of the paragraph's words (S1-E16-91).
  */
 package tech.ghemotoc.ui.passage
 
@@ -30,6 +31,7 @@ import tech.ghemotoc.ui.notes.PartNotes
 import tech.ghemotoc.ui.reader.TextMarks
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.ads__sponsor__copy
+import tech.ghemotoc.ui.resources.appReader__lookUpWord
 import tech.ghemotoc.ui.resources.comments__paragraph__notesTitleLoading
 import tech.ghemotoc.ui.resources.forums__post__quote
 import tech.ghemotoc.ui.resources.reading__reader__partComments__comment
@@ -67,7 +69,7 @@ internal fun ChoosablePart(part: PassagePart, choice: PassageChoice, onTap: () -
         }
     }
     val marks = TextMarks(
-        Modifier.spokenActions(part).selecting(part.index, choice, tapped),
+        Modifier.spokenActions(part, choice).selecting(part.index, choice, tapped),
         // A poem's lines are drawn one by one, so words over two lines are looked for line by line.
         notedWords.flatMap { it.split('\n') },
         // Kept, because a new modifier each time would place the text again and again.
@@ -104,7 +106,7 @@ private fun Modifier.selecting(index: Int, choice: PassageChoice, onTap: (Offset
 
 /** The same actions on the whole part, in a screen reader's own menu. */
 @Composable
-private fun Modifier.spokenActions(part: PassagePart): Modifier {
+private fun Modifier.spokenActions(part: PassagePart, choice: PassageChoice): Modifier {
     val actions = part.actions
     val whole = { wordsAt(part.plain, WordSpan(0, part.plain.length)) }
     val hasNotes = part.notes != null && part.notes.count > 0
@@ -114,6 +116,7 @@ private fun Modifier.spokenActions(part: PassagePart): Modifier {
         actions.quote?.let { Res.string.forums__post__quote to { it(part.index, whole()) } },
         actions.copy?.let { Res.string.ads__sponsor__copy to { it(whole().text) } },
         actions.share?.let { Res.string.sharing__button__button to { it(part.index) } },
+        actions.meaning?.takeIf { part.plain.any(Char::isLetter) }?.let { Res.string.appReader__lookUpWord to { choice.listWords(part.index) } },
     ).map { (name, act) ->
         CustomAccessibilityAction(stringResource(name)) {
             act()

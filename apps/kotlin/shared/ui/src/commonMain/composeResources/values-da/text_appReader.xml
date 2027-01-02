@@ -23,4 +23,5 @@
     <!-- %1 = words -->
     <string name="appReader__quote__words">»%1$s«</string>
     <string name="appReader__quote__photos">Et citatkort gemmes i Fotos, når du vælger Arkiver billede.</string>
+    <string name="appReader__lookUpWord">Look up a word</string>
 </resources>

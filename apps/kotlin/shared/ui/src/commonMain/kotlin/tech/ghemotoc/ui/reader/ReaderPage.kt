@@ -51,6 +51,7 @@ import tech.ghemotoc.ui.passage.ChoosablePart
 import tech.ghemotoc.ui.passage.PassageChoice
 import tech.ghemotoc.ui.passage.PassagePart
 import tech.ghemotoc.ui.passage.PassageTools
+import tech.ghemotoc.ui.passage.WordsWindow
 import tech.ghemotoc.ui.platform.OnSystemBack
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -190,6 +191,7 @@ private fun ChapterList(
         item(key = "end") { TextWidth(look.column) { ChapterEnd(content, actions) } }
     }
     PassageTools(choice, actions.passages, room)
+    WordsWindow(choice, actions.passages.meaning)
 }
 
 /** One item for each part of the text. */

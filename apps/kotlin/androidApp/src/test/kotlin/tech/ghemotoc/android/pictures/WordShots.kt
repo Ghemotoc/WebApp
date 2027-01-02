@@ -24,6 +24,9 @@ internal fun wordShots(): List<Shot> {
         found.copy(name = "word-no-answer", heldOn = "hymnbook"),
         // Two words: the bar, without a word about a dictionary.
         found.copy(name = "word-two-words", heldUntil = "keeps"),
+        // A screen reader's way to the same meaning (S1-E16-91).
+        found.copy(name = "word-list", heldOn = null, spoken = "stone" to "Look up a word"),
+        found.copy(name = "word-from-list", heldOn = null, spoken = "stone" to "Look up a word", tapsOnWords = listOf("stone")),
         // The cross ends the selection and the chapter is as before.
         found.copy(name = "word-closed", tapsOnWords = listOf("Close")),
     )

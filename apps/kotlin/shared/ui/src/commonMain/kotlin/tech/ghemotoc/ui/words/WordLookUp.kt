@@ -52,6 +52,19 @@ fun oneWordIn(text: String): String? {
     return word.takeIf { it.isNotEmpty() && it.none(Char::isWhitespace) }
 }
 
+/** What ends a word: spaces, dashes, slashes and three dots. An apostrophe or a short hyphen doesn't. */
+private val BETWEEN_WORDS = Regex("[\\s\u2013\u2014\u2026/]+|\\.{2,}")
+
+/**
+ * The words of [text] in its own order, each of them once, without the signs around them (S1-E16-91).
+ * Numbers alone are left out, because no word list explains them.
+ */
+fun wordsToLookUp(text: String): List<String> =
+    text.split(BETWEEN_WORDS)
+        .mapNotNull(::oneWordIn)
+        .filter { it.any(Char::isLetter) }
+        .distinctBy { it.lowercase() }
+
 /**
  * Looks up one word at a time.
  *
