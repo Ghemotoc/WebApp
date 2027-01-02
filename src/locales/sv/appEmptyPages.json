@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Vem\nbörjar?",
+    "library": "Ge berättelser\nett hem",
+    "shelf": "Hyllan\när hungrig",
+    "libraryVisitor": "Gillar du den?\nSpara den",
+    "write": "Det var\nen gång",
+    "writeVisitor": "Skriv\nförsta raden",
+    "messages": "Säg hej",
+    "notifications": "Nyheterna\nlandar här",
+    "following": "Följ en\nbra berättelse",
+    "classStories": "Visa den\nför klassen"
+  },
+  "line": {
+    "write": "Andra medlemmar kan inte se ett utkast.",
+    "messages": "Välj Meddelande på en profil eller starta en ny chatt.",
+    "notifications": "Här syns svar, nya följare och nya kapitel."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Who goes\nfirst?",
+    "library": "Give stories\na home",
+    "shelf": "This shelf\nis hungry",
+    "libraryVisitor": "Love it?\nKeep it",
+    "write": "Once upon\na time",
+    "writeVisitor": "Write the\nfirst line",
+    "messages": "Say hello",
+    "notifications": "News\nlands here",
+    "following": "Follow a\ngood story",
+    "classStories": "Show\nthe class"
+  },
+  "line": {
+    "write": "Other members can’t see a draft.",
+    "messages": "Choose Message on a profile, or start a new chat.",
+    "notifications": "Replies, new followers and new chapters show here."
+  }
+}

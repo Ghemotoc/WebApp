@@ -53,6 +53,10 @@ object GhemotocText {
     val titleEmpty: TextStyle
         @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
 
+    /** The big words of an empty page at their largest; BigHeadline makes them smaller where a language needs it. */
+    val headlineBig: TextStyle
+        @Composable get() = forSystem(iphone = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 50, 58, 600, 0.0, false), smallTablet = GhemotocTextStyle(GhemotocFontRole.Heading, 112, 130, 600, 0.0, false), tablet = GhemotocTextStyle(GhemotocFontRole.Heading, 112, 130, 600, 0.0, false)), android = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 50, 58, 600, 0.0, false), smallTablet = GhemotocTextStyle(GhemotocFontRole.Heading, 112, 130, 600, 0.0, false), tablet = GhemotocTextStyle(GhemotocFontRole.Heading, 104, 120, 600, 0.0, false))).toTextStyle()
+
     /** The title of a window that asks something. */
     val titleWindow: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false).toTextStyle()
@@ -697,4 +701,7 @@ object GhemotocFixed {
 
     /** From this width a story's cover stands beside its title. */
     val headBesideFromWidth = 600.dp
+
+    /** The smallest the big words of an empty page get; a longer line breaks at a space. */
+    val headlineSmallest = 32.dp
 }

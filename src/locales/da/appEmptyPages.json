@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Hvem\nbegynder?",
+    "library": "Giv fortællinger\net hjem",
+    "shelf": "Hylden\ner sulten",
+    "libraryVisitor": "Elsker du den?\nGem den",
+    "write": "Der var\nengang",
+    "writeVisitor": "Skriv den\nførste linje",
+    "messages": "Sig hej",
+    "notifications": "Nyhederne\nlander her",
+    "following": "Følg en\ngod fortælling",
+    "classStories": "Vis den\ntil klassen"
+  },
+  "line": {
+    "write": "Andre medlemmer kan ikke se en kladde.",
+    "messages": "Vælg Besked på en profil, eller begynd en ny chat.",
+    "notifications": "Her vises svar, nye følgere og nye kapitler."
+  }
+}

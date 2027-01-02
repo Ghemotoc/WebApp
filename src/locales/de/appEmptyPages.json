@@ -1,0 +1,19 @@
+{
+  "headline": {
+    "forum": "Wer\nfängt an?",
+    "library": "Gib Geschichten\nein Zuhause",
+    "shelf": "Dieses Regal\nhat Hunger",
+    "libraryVisitor": "Gefällt’s dir?\nBehalt es",
+    "write": "Es war\neinmal",
+    "writeVisitor": "Schreib den\nersten Satz",
+    "messages": "Sag hallo",
+    "notifications": "Neues\nlandet hier",
+    "following": "Folge einer\nguten Geschichte",
+    "classStories": "Zeig sie\nder Klasse"
+  },
+  "line": {
+    "write": "Andere Mitglieder können einen Entwurf nicht sehen.",
+    "messages": "Wähle „Nachricht“ in einem Profil oder starte einen neuen Chat.",
+    "notifications": "Hier erscheinen Antworten, neue Follower und neue Kapitel."
+  }
+}

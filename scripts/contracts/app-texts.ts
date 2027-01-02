@@ -96,6 +96,7 @@ export const appFiles: readonly string[] = [
   'appAtlas',
   'appClasses',
   'appDownload',
+  'appEmptyPages',
   'appForums',
   'appGuides',
   'appHelp',

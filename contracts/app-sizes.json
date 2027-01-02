@@ -74,6 +74,51 @@
       "value": "card-title",
       "use": "The heading of an empty list inside a page."
     },
+    "headlineBig": {
+      "value": {
+        "iphone": {
+          "phone": {
+            "font": "Heading",
+            "size": 50,
+            "lineHeight": 58,
+            "weight": 600
+          },
+          "smallTablet": {
+            "font": "Heading",
+            "size": 112,
+            "lineHeight": 130,
+            "weight": 600
+          },
+          "tablet": {
+            "font": "Heading",
+            "size": 112,
+            "lineHeight": 130,
+            "weight": 600
+          }
+        },
+        "android": {
+          "phone": {
+            "font": "Heading",
+            "size": 50,
+            "lineHeight": 58,
+            "weight": 600
+          },
+          "smallTablet": {
+            "font": "Heading",
+            "size": 112,
+            "lineHeight": 130,
+            "weight": 600
+          },
+          "tablet": {
+            "font": "Heading",
+            "size": 104,
+            "lineHeight": 120,
+            "weight": 600
+          }
+        }
+      },
+      "use": "The big words of an empty page at their largest; BigHeadline makes them smaller where a language needs it."
+    },
     "titleWindow": {
       "value": {
         "font": "Heading",
@@ -827,6 +872,10 @@
     "headBesideFromWidth": {
       "value": 600,
       "use": "From this width a story's cover stands beside its title."
+    },
+    "headlineSmallest": {
+      "value": 32,
+      "use": "The smallest the big words of an empty page get; a longer line breaks at a space."
     }
   }
 }
