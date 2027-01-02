@@ -4577,7 +4577,7 @@
             "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
         }
     ],
-    "genres?slug,name_en,name_ro,names": [
+    "genres?slug,name_en,name_ro,names,position,minimum_rating": [
         {
             "slug": "cookery",
             "name_en": "Cookery",
@@ -4591,7 +4591,9 @@
                 "es": "Cocina",
                 "it": "Cucina",
                 "pt": "Culinária"
-            }
+            },
+            "position": 628,
+            "minimum_rating": "all_ages"
         },
         {
             "slug": "crafts_and_making",
@@ -4606,7 +4608,9 @@
                 "es": "Manualidades",
                 "it": "Artigianato e fai da te",
                 "pt": "Artesanato"
-            }
+            },
+            "position": 629,
+            "minimum_rating": "all_ages"
         },
         {
             "slug": "home_and_garden",
@@ -4621,7 +4625,9 @@
                 "es": "Hogar y jardín",
                 "it": "Casa e giardino",
                 "pt": "Casa e jardim"
-            }
+            },
+            "position": 630,
+            "minimum_rating": "all_ages"
         },
         {
             "slug": "food_writing",
@@ -4636,7 +4642,9 @@
                 "es": "Comida y bebida",
                 "it": "Cibo e bevande",
                 "pt": "Comida e bebida"
-            }
+            },
+            "position": 609,
+            "minimum_rating": "all_ages"
         }
     ],
     "get_chapter {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {

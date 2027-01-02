@@ -47,6 +47,8 @@ private fun startAStory() {
     app.savePicture("new-story-2-missing")
     app.type(STORY, "Title")
     app.type("A town that never sleeps.", "Blurb")
+    app.tapOn("Add the genre Mystery")
+    app.tapOn("Cosy")
     app.savePicture("new-story-2-about")
     // Closed by mistake: what was typed is still there.
     app.tapOn("Back")
@@ -71,6 +73,8 @@ private fun startAStory() {
     app.tapOn("Create and write chapter one")
     app.waitFor("the first chapter") { app.shows("Chapter text") }
     assertEquals(STORY, account.has("title"))
+    assertEquals("[\"mystery\"]", account.story?.get("genre_slugs").toString(), "The genre goes with the story.")
+    assertEquals("[\"cosy\"]", account.story?.get("mood_slugs").toString(), "The mood goes with the story.")
     app.close()
 }
 
@@ -127,7 +131,7 @@ private fun changeDeleteAndRestoreIt() {
 /** The windows that need no walk of their own, each closed again. */
 private fun pictureWindows(app: OpenApp) {
     val windows = listOf(
-        "Blurb", "Cover", "Category", "Tags", "Set in", "Status", "Read on", "Hidden in", "Share with a class",
+        "Blurb", "Cover", "Category", "Genres", "Moods", "Tags", "Set in", "Status", "Read on", "Hidden in", "Share with a class",
         "Who can comment", "Pause new comments", "Rating", "Labels", "AI",
     )
     windows.forEach { name ->
