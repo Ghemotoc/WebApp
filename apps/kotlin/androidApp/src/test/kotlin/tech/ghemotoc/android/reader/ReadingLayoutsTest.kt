@@ -1,18 +1,28 @@
 /*
- * Plays and poems as the reader lays them out (APPS-HUB-3; the website's playScript.test.ts and
- * poemStanzas.test.ts).
+ * Plays, poems, songs, audio dramas and film scripts as the reader lays them out (APPS-HUB-3,
+ * S1-E16-90; the website's playScript.test.ts, poemStanzas.test.ts and filmScript.test.ts).
  */
 package tech.ghemotoc.android.reader
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
+import tech.ghemotoc.core.rules.ScriptKind
+import tech.ghemotoc.core.rules.SoundKind
+import tech.ghemotoc.ui.passage.ShownText
+import tech.ghemotoc.ui.passage.startsIn
 import tech.ghemotoc.ui.reader.PlayPart
 import tech.ghemotoc.ui.reader.PoemPart
+import tech.ghemotoc.ui.reader.ScriptGap
+import tech.ghemotoc.ui.reader.ScriptPart
 import tech.ghemotoc.ui.reader.chapterParts
 import tech.ghemotoc.ui.reader.plainText
 import tech.ghemotoc.ui.reader.playParts
 import tech.ghemotoc.ui.reader.poemParts
+import tech.ghemotoc.ui.reader.scriptGap
+import tech.ghemotoc.ui.reader.scriptParts
+import tech.ghemotoc.ui.reader.soundLine
 
 class ReadingLayoutsTest {
     private fun play(markdown: String) = playParts(chapterParts(markdown))
@@ -66,5 +76,60 @@ class ReadingLayoutsTest {
         val numbers = poem("$six\n\n### Second\n\n$six", hasNumbers = true).flatMap { it.lines }.mapNotNull { it.shownNumber }
         assertEquals(listOf(5, 5), numbers)
         assertEquals(0, poem(six).single().lines.count { it.shownNumber != null })
+    }
+
+    @Test
+    fun `a song's part has its name, which is no line of it`() {
+        val song = poem("**[Verse 1]**\\\nRain on the roof\\\nall night\n\n**\\[Chorus\\]**\nStay\n\n[…]\nand go", hasNumbers = true)
+        assertEquals(listOf("Verse 1", "Chorus", null), song.map { it.name })
+        assertEquals(listOf("Rain on the roof", "all night"), song[0].lines.map { it.runs.plainText })
+        // Verse 1 and the chorus hold three lines, so the last stanza's second line is the fifth.
+        assertEquals(listOf(null, 5), song[2].lines.map { it.shownNumber })
+    }
+
+    private fun sound(markdown: String) = soundLine(chapterParts(markdown).single())
+
+    @Test
+    fun `a bold word for sound or music in brackets opens a line that is heard`() {
+        val knocks = sound("**[Sunet]** Three *slow* knocks.")
+        assertEquals(SoundKind.SOUND, knocks?.kind)
+        assertEquals("Sunet", knocks?.word)
+        assertEquals("Three slow knocks.", knocks?.line?.plainText)
+        assertEquals(SoundKind.MUSIC, sound("**[Music]** An old radio.")?.kind)
+    }
+
+    @Test
+    fun `a character called Music still speaks, and other brackets stay as they are`() {
+        assertNull(sound("**MUSIC:** I am here."))
+        assertNull(sound("**[Mara]** waits."))
+        assertNull(sound("[Sound] not bold"))
+    }
+
+    private val film = scriptParts(
+        chapterParts("## Cut to:\n\n### Int. kitchen\n\nA clock.\n\n**Mara**\n\n> (quietly)\n>\n> I can't.\n\n**Mara** waits.\n\n- a cup"),
+    )
+
+    @Test
+    fun `a film script has its six kinds of line`() {
+        val kinds = film.map { (it as? ScriptPart.Line)?.kind }
+        val spoken = listOf(ScriptKind.TRANSITION, ScriptKind.SCENE, ScriptKind.ACTION, ScriptKind.CHARACTER)
+        assertEquals(spoken + listOf(null, ScriptKind.ACTION, null), kinds)
+        val speech = assertIs<ScriptPart.Speech>(film[4])
+        assertEquals(listOf(ScriptKind.BRACKET, ScriptKind.DIALOGUE), speech.lines.map { (it as ScriptPart.Line).kind })
+        assertIs<ScriptPart.Other>(film.last())
+    }
+
+    @Test
+    fun `a speech stands right under its speaker and a scene has the most room`() {
+        val gaps = film.indices.map { scriptGap(film[it], film.getOrNull(it + 1)) }
+        val first = listOf(ScriptGap.ABOVE_SCENE, ScriptGap.UNDER_SCENE, ScriptGap.LINES, ScriptGap.NONE)
+        assertEquals(first + List(3) { ScriptGap.LINES }, gaps)
+    }
+
+    @Test
+    fun `a name drawn in capitals is found in the writer's text`() {
+        assertEquals(listOf<Int?>(0), startsIn("Mara", listOf(ShownText("MARA"))))
+        // The same letters as written still win over other capitals.
+        assertEquals(listOf<Int?>(6), startsIn("RAIN, rain", listOf(ShownText("rain"))))
     }
 }

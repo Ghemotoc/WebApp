@@ -3,7 +3,8 @@
  * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
  * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
  * chapter blocks, chapter pictures, cover titles, contact details in a text, which way a
- * language runs, the paragraphs of a translation and how short a username can be. A downloaded classic is checked in
+ * language runs, the paragraphs of a translation, how short a username can be and the lines of a
+ * song, an audio drama and a film script. A downloaded classic is checked in
  * src/features/classic-download/lib/bookFileCases.test.ts. How a chapter's
  * text looks is checked in src/features/reading/lib/readingLookCases.test.ts: that rule reads
  * files through "@/", which the scripts can't. A case that fails here means the website's rule changed:
@@ -20,7 +21,10 @@ import {
   type CalendarDay,
 } from '../../src/lib/birthDate';
 import { blockNumberAt, chapterBlocks, parseSpot, spotFor } from '../../src/lib/chapter-blocks';
+import { bracketNameOf } from '../../src/lib/chapter-bracket-names';
 import { pictureIdFromAddress } from '../../src/lib/chapter-pictures';
+import { scriptKindOf } from '../../src/lib/chapter-script-blocks';
+import { soundKindOf } from '../../src/lib/layout-words';
 import {
   composeTranslation,
   splitParagraphs,
@@ -268,5 +272,33 @@ describe('the shared username length cases', () => {
 
   it.each(file.shortest)('asks at least $expected characters of "$name"', (testCase) => {
     expect(shortestHandle(testCase.name)).toBe(testCase.expected);
+  });
+});
+
+type LineCases = {
+  bracketName: { text: string; expected: string | null }[];
+  soundKind: { word: string; expected: string | null }[];
+  scriptKind: {
+    headingLevel: number;
+    isQuoted: boolean;
+    isAllBold: boolean;
+    words: string;
+    expected: string;
+  }[];
+};
+
+describe('the shared cases for the lines of songs, audio dramas and film scripts', () => {
+  const file = cases<LineCases>('chapter-lines');
+
+  it.each(file.bracketName)('reads the name $expected in "$text"', (testCase) => {
+    expect(bracketNameOf(testCase.text)).toBe(testCase.expected);
+  });
+
+  it.each(file.soundKind)('knows "$word" as $expected', (testCase) => {
+    expect(soundKindOf(testCase.word)).toBe(testCase.expected);
+  });
+
+  it.each(file.scriptKind)('calls "$words" a line of $expected', ({ expected, ...shape }) => {
+    expect(scriptKindOf(shape)).toBe(expected);
   });
 });

@@ -44,7 +44,7 @@ class ScreenPicturesTest {
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", termsOverComment(), mapOf(TERMS_QUESTION to NEW_TERMS, "${SampleDatabase.REFUSES}post_comment" to "true"))
-        photograph("reader-pages", readerShots() + cookingShots())
+        photograph("reader-pages", readerShots() + cookingShots() + scriptShots())
         photograph(READER, memberShots() + poemNoteShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots() + bookShots())
         photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
         photograph("forums", forumShots() + inLongLanguages(forumShots()))

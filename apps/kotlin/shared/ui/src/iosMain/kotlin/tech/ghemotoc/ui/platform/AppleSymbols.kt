@@ -110,6 +110,7 @@ private val symbols: Map<String, String> = mapOf(
     "sideMenu" to "sidebar.left",
     "sliders" to "slider.horizontal.3",
     "spark" to "lightbulb",
+    "speaker" to "speaker.wave.2",
     "star" to "star",
     "sun" to "sun.max",
     "table" to "tablecells",
