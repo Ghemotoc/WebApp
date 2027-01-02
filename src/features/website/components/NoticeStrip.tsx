@@ -7,8 +7,9 @@
  * signed-in people, and only once the session is known, so a visitor never sees it flash
  * (NOTICE-1; Robert, 22 Dec 2026). The text is in the visitor's
  * language from the notice's texts. Its colours come from the info-pill tokens per type, it is a
- * labelled region, it never moves focus and never animates (criterion 5). Closing it hides it for
- * this visit only, in session storage, so no consent is needed (criterion 6). Notices carry no
+ * labelled region, it never moves focus and never animates (criterion 5). Closing it hides it
+ * for good on this device (closedNotices; criterion 6; Robert, 1 Jan 2027), and a later notice
+ * shows again. Following its link doesn't close it. Notices carry no
  * sponsor names or logos: text and one link to our own pages only.
  * Layout (NOTICE-1): like the offer strip above the header (OfferBanner), the words and the link
  * are centred across the whole page and the × sits at the far edge.
@@ -80,7 +81,7 @@ export function NoticeStrip() {
   const text = notice.content.texts[notice.languageCode] ?? '';
   if (text === '') return null;
 
-  /** Hides the notice for the rest of this visit. */
+  /** Hides the notice for good on this device. */
   function close() {
     rememberNoticeClosed(closeKey);
     setClosedNow(closeKey);
