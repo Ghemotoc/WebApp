@@ -26,6 +26,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
+import tech.ghemotoc.core.rules.hasItalics
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.reading.paperColours
@@ -158,7 +159,7 @@ private fun styledWords(
                 val text = if (joinsLines) run.text.replace('\n', ' ') else run.text
                 val style = SpanStyle(
                     fontWeight = if (run.isBold) FontWeight.SemiBold else null,
-                    fontStyle = if (run.isItalic) FontStyle.Italic else null,
+                    fontStyle = if (run.isItalic && hasItalics(run.text)) FontStyle.Italic else null,
                     textDecoration = if (run.isCrossedOut) TextDecoration.LineThrough else null,
                 )
                 withStyle(style) {

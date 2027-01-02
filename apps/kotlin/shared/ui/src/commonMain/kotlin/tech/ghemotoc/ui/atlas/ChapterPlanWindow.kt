@@ -68,6 +68,7 @@ import tech.ghemotoc.ui.resources.atlas__nav__characters
 import tech.ghemotoc.ui.resources.editor__saveWord__saved
 import tech.ghemotoc.ui.resources.editor__saveWord__unsaved
 import tech.ghemotoc.core.rules.groupedNumber
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSize
 
@@ -220,7 +221,7 @@ internal fun PlanFrame(
 /** What happens in the chapter. It has no button: the line under it says when it is safe. */
 @Composable
 private fun SummaryField(saved: String, model: ChapterPlanModel) {
-    val typed by model.summary.collectAsStateWithLifecycle()
+    val typed by model.summary.collectTyped()
     val text = typed
     TextField(
         stringResource(Res.string.appAtlas__plan__whatHappens),

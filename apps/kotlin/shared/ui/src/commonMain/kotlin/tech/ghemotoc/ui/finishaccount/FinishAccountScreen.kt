@@ -67,6 +67,7 @@ import tech.ghemotoc.ui.signin.LinkLine
 import tech.ghemotoc.ui.signin.SendAgainButton
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -79,7 +80,7 @@ internal fun FinishAccountScreen(modifier: Modifier) {
     val leave = LocalAppNavigator.current::back
     val model = viewModel(key = "finish-account") { FinishAccountViewModel(backend) }.model
     val page by model.loader.state.collectAsStateWithLifecycle()
-    val state by model.state.collectAsStateWithLifecycle()
+    val state by model.state.collectTyped()
     // The link in the email may have been pressed while the app was away.
     LifecycleResumeEffect(model) {
         model.loader.refreshQuietly()

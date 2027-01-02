@@ -64,6 +64,7 @@ import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.LinkLine
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.signin.SendAgainButton
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -74,7 +75,7 @@ internal fun ChangeEmailScreen(modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "change-email") { ChangeEmailViewModel(backend) }.model
     val page by model.loader.state.collectAsStateWithLifecycle()
-    val state by model.state.collectAsStateWithLifecycle()
+    val state by model.state.collectTyped()
     val title = stringResource(Res.string.account__email__change)
     SettingsFrame(title, modifier) {
         LibraryPage(page, title, model.loader::tryAgain, { SettingsSkeleton() }, signedOut = { JoinOrLogIn() }) {

@@ -31,6 +31,7 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__done
 import tech.ghemotoc.ui.resources.reporting__sent__heading
+import tech.ghemotoc.ui.state.collectTyped
 
 /** Keeps a report and the safety contacts while the phone turns. */
 class ReportViewModel(reports: ReportRepository, private val safetyContacts: SafetyContactRepository) : ViewModel() {
@@ -105,7 +106,7 @@ fun ReportSheet(item: ReportedItem, onClose: () -> Unit) {
     val flow = model.flow
     val contacts by model.contacts.collectAsStateWithLifecycle()
     val pickedCountry by model.pickedCountry.collectAsStateWithLifecycle()
-    val state by flow.state.collectAsStateWithLifecycle()
+    val state by flow.state.collectTyped()
     val close = {
         flow.close()
         onClose()

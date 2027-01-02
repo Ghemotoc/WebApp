@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -147,7 +148,8 @@ private fun WordsUnderCover(story: StoryCardAnswer) {
     val colors = GhemotocTokens.colors
     Text(
         story.title,
-        Modifier.padding(top = GhemotocSpace.tiny),
+        // The whole width, so that a title in Arabic or Hebrew starts at the right.
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.tiny),
         style = GhemotocText.titleUnderCover.inLanguage(story.languageCode),
         color = colors.heading,
         // Cut text keeps its whole wording for screen readers.

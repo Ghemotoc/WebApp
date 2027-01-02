@@ -52,6 +52,7 @@ import tech.ghemotoc.ui.resources.forums__thread__reportLabel
 import tech.ghemotoc.ui.resources.forums__votes__failed
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.state.RepeatWhileInView
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
@@ -85,7 +86,7 @@ fun ThreadScreen(number: Long, openAt: Int?, modifier: Modifier = Modifier) {
     val language = interfaceLanguage()
     val thread = viewModel(key = "thread-$number-$openAt-$language") { ThreadViewModel(backend, language, number, openAt) }.thread
     val state by thread.loader.state.collectAsStateWithLifecycle()
-    val acting by thread.acting.collectAsStateWithLifecycle()
+    val acting by thread.acting.collectTyped()
     var window by remember { mutableStateOf<ThreadWindow?>(null) }
 
     RepeatWhileInView(thread, THREAD_REFRESH_MILLIS, thread.loader::refreshQuietly)

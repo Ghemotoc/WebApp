@@ -11,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -51,6 +50,7 @@ import tech.ghemotoc.ui.resources.support__new__sending
 import tech.ghemotoc.ui.resources.support__new__subject
 import tech.ghemotoc.ui.resources.support__new__title
 import tech.ghemotoc.ui.resources.support__reply__missing
+import tech.ghemotoc.ui.state.collectTyped
 
 /** The quiet button at the foot of a page of Help, with the window it opens. A visitor gets none. */
 @Composable
@@ -67,7 +67,7 @@ internal fun AskForHelpWindow(onClose: () -> Unit) {
     val support = LocalGhemotocBackend.current.support
     val navigator = LocalAppNavigator.current
     val model = viewModel(key = "ask-for-help") { AskForHelpModel(support) }
-    val state by model.state.collectAsStateWithLifecycle()
+    val state by model.state.collectTyped()
     LaunchedEffect(state.sentNumber) {
         val number = state.sentNumber ?: return@LaunchedEffect
         model.sentShown()

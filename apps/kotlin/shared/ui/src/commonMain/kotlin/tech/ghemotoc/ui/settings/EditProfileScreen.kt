@@ -80,6 +80,7 @@ import tech.ghemotoc.ui.resources.people__settings__websiteLabel
 import tech.ghemotoc.ui.resources.privacy__personalDetails__explain
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 private const val BIO_LINES = 4
@@ -91,7 +92,7 @@ internal fun EditProfileScreen(modifier: Modifier) {
     val navigator = LocalAppNavigator.current
     val model = viewModel(key = "edit-profile") { EditProfileViewModel(backend) }.model
     val content by model.loader.state.collectAsStateWithLifecycle()
-    val form by model.state.collectAsStateWithLifecycle()
+    val form by model.state.collectTyped()
     val title = stringResource(Res.string.common__nav__editProfile)
     LaunchedEffect(form.isClosed) { if (form.isClosed) navigator.back() }
     PushedPage(

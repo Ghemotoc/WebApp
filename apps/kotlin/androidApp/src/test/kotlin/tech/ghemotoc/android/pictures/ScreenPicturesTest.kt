@@ -62,6 +62,7 @@ class ScreenPicturesTest {
         walkWithTheContinueBar()
         walkThroughTheTabs()
         walkThroughTheEmptyPages()
+        walkThroughTheFreeRoom()
         walkThroughTheTabletMenu()
         walkWithTheKeyboard()
         openTheSampleOfAnExercise()
@@ -79,6 +80,8 @@ class ScreenPicturesTest {
         walkThroughStoryStats()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()
+        assertEquals(emptySet(), SpokenNames.missing, "Controls that a screen reader can't name")
+        assertEquals(emptySet(), SpokenNames.tooSmall, "Controls smaller than WCAG 2.2 allows")
         assertEquals(emptySet(), LinesOfFacts.found, "Facts that wrapped and kept their dots (S1-E16-49)")
     }
 
@@ -185,6 +188,8 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
+            Shot("reader-hebrew", route = chapterOf("hebrew")),
+            Shot("comments-hebrew", route = AppRoute.ChapterComments("hebrew", "rdr1")),
         ) + commentShots() + noteShots()
     }
 

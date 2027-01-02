@@ -19,6 +19,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import tech.ghemotoc.core.rules.startsRightToLeft
+import tech.ghemotoc.ui.components.RunningWith
+import tech.ghemotoc.ui.components.byItsLetters
 import tech.ghemotoc.ui.reader.ChapterPart
 import tech.ghemotoc.ui.reader.RunsText
 import tech.ghemotoc.ui.reader.TextLook
@@ -45,8 +48,11 @@ private fun PostParts(parts: List<ChapterPart>, look: TextLook, modifier: Modifi
                 is ChapterPart.Paragraph -> PostLine(part.runs, look)
                 // The website has no headings in posts either: the words stay, as a paragraph.
                 is ChapterPart.Heading -> PostLine(part.runs, look)
-                is ChapterPart.Quote -> PostParts(part.parts, look, Modifier.padding(start = GhemotocSpace.quoteIndent))
-                is ChapterPart.ItemList -> PostList(part, look)
+                // The indent and the bullets stand where the words start.
+                is ChapterPart.Quote -> RunningWith(startsRightToLeft(wordsOf(part))) {
+                    PostParts(part.parts, look, Modifier.padding(start = GhemotocSpace.quoteIndent))
+                }
+                is ChapterPart.ItemList -> RunningWith(startsRightToLeft(wordsOf(part))) { PostList(part, look) }
                 // Pictures, cards and a recipe's rows don't exist in posts.
                 else -> Unit
             }
@@ -72,10 +78,10 @@ private fun PostList(list: ChapterPart.ItemList, look: TextLook) {
     }
 }
 
-/** The interface's body text. Posts have no footnotes and no pictures. */
+/** The interface's body text; each paragraph starts at the side its first letter asks for. Posts have no footnotes and no pictures. */
 @Composable
 private fun postLook(): TextLook {
-    val body = GhemotocText.body.copy(color = GhemotocTokens.colors.body)
+    val body = GhemotocText.body.byItsLetters().copy(color = GhemotocTokens.colors.body)
     return TextLook(body, plain = body, column = GhemotocSize.widestMessage, onFootnote = {}, onReportPicture = null)
 }
 
