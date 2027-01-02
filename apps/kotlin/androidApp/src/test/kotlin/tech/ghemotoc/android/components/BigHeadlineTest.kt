@@ -60,7 +60,7 @@ class BigHeadlineTest {
         }
         shadowOf(Looper.getMainLooper()).idle()
         engine.cancel()
-        page.close()
+        page.closeForGood()
         return drawn.toSortedMap().values.toList()
     }
 

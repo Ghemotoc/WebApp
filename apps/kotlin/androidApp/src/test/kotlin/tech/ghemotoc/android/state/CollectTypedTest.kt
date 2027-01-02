@@ -20,6 +20,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import tech.ghemotoc.android.components.closeForGood
 import tech.ghemotoc.ui.state.collectTyped
 
 @RunWith(RobolectricTestRunner::class)
@@ -35,7 +36,7 @@ class CollectTypedTest {
     @AfterTest
     fun closePage() {
         engine.cancel()
-        page.close()
+        page.closeForGood()
     }
 
     @Test
