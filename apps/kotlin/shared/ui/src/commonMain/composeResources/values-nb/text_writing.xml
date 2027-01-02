@@ -439,6 +439,7 @@
     <string name="writing__rating__13_plus">For alle</string>
     <string name="writing__rating__16_plus">Unge voksne</string>
     <string name="writing__rating__18_plus">Voksne</string>
+    <string name="writing__adultInApps__line">Appene våre viser ikke lesere fortellinger merket Voksne.</string>
     <string name="writing__aiDisclosure__no_ai">Ingen KI</string>
     <string name="writing__aiDisclosure__ai_brainstorming">KI til idémyldring eller disposisjon</string>
     <string name="writing__aiDisclosure__partly_ai_written">Delvis skrevet av KI</string>

@@ -277,5 +277,10 @@
     "orderRemoved": "Wir haben den in Ihrer Entfernungsanordnung genannten Inhalt entfernt. Er ist nirgendwo in unserem Dienst mehr verfügbar.",
     "orderActed": "Wir sind aufgrund Ihrer Entfernungsanordnung tätig geworden.",
     "orderNoAction": "Wir haben den in Ihrer Entfernungsanordnung genannten Inhalt nicht entfernt. Die Gründe teilen wir Ihnen in einem gesonderten Schreiben mit."
+  },
+  "phoneNotifications": {
+    "newChapter": "{{name}} hat ein neues Kapitel veröffentlicht.",
+    "storyCompleted": "{{name}} hat eine Geschichte abgeschlossen.",
+    "several": "Es gibt neue Kapitel zu lesen."
   }
 }

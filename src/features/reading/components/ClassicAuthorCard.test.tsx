@@ -1,6 +1,7 @@
 /**
  * Tests for a classic's author box (ANTHEM-FLAGS-1; DESIGN, 16 Dec 2026, 20:37 UTC, boards B09,
- * B21 and B24): the name, the year of death and the count in the library, nothing else.
+ * B21 and B24; S1-E20-13): the name, the year of death, the count in the library and the way to the
+ * writer's page.
  */
 import { screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -53,7 +54,7 @@ describe('a classic’s author box', () => {
     expect(screen.queryByRole('button', { name: /Follow/ })).toBeNull();
   });
 
-  it('links the count to the author’s page when there is one (S1-E5-17)', () => {
+  it('links to the author’s page when there is one, and the count is plain (S1-E5-17)', () => {
     renderWithProviders(
       <MemoryRouter>
         <ClassicAuthorCard author={author({ pageSlug: 'ion-creanga' })} />
@@ -61,10 +62,23 @@ describe('a classic’s author box', () => {
       'en',
     );
 
-    expect(screen.getByRole('link', { name: '12 classics' })).toHaveAttribute(
+    expect(screen.getByText('12 classics')).toBeVisible();
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Open the writer’s page' })).toHaveAttribute(
       'href',
       '/authors/ion-creanga',
     );
+  });
+
+  it('writes a year before Christ the way people say it', () => {
+    renderWithProviders(
+      <MemoryRouter>
+        <ClassicAuthorCard author={author({ name: 'Plato', diedYear: -348 })} />
+      </MemoryRouter>,
+      'en',
+    );
+
+    expect(screen.getByText('Died 348 BC')).toBeVisible();
   });
 
   it('leaves out the year for a living or unknown author and the count when it is unknown', () => {

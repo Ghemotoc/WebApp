@@ -585,6 +585,30 @@
       "value": 72,
       "use": "A writer's circle on their page."
     },
+    "forumTile": {
+      "value": {
+        "phone": 32,
+        "smallTablet": 40,
+        "tablet": 40
+      },
+      "use": "The tile of a forum or space in a list (S1-E16-74)."
+    },
+    "forumTileIcon": {
+      "value": {
+        "phone": 20,
+        "smallTablet": 22,
+        "tablet": 22
+      },
+      "use": "The icon on that tile."
+    },
+    "forumTileLarge": {
+      "value": 44,
+      "use": "The tile at the largest text."
+    },
+    "forumTileIconLarge": {
+      "value": 28,
+      "use": "The icon on it at the largest text."
+    },
     "iconArrow": {
       "value": 14,
       "use": "The arrow of a drop-down."

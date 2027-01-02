@@ -336,6 +336,13 @@ class RuleCasesTest {
         for (words in listOf("הוא מחכה.", "ينتظر", "वह रुकता है", "เขารอ", "그는 기다린다", "彼は待つ", "他在等")) assertFalse(hasItalics(words), words)
     }
 
+    @Test
+    fun aNameStartsWithItsWholeFirstLetter() {
+        for (case in listOf(casesOf(RuleCases.FIRST_LETTER), "cases")) {
+            assertEquals(text(case, "letter"), firstLetterOf(text(case, "text")), text(case, "why"))
+        }
+    }
+
     // Translations ------------------------------------------------------------
 
     @Test

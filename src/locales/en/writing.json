@@ -470,6 +470,9 @@
     "16_plus": "Young Adult",
     "18_plus": "Adult"
   },
+  "adultInApps": {
+    "line": "Our apps don’t show Adult stories to readers."
+  },
   "aiDisclosure": {
     "no_ai": "No AI",
     "ai_brainstorming": "AI for brainstorming or outlining",

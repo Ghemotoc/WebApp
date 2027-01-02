@@ -90,32 +90,46 @@ function labelName(slug: string | null | undefined, name: string | undefined): s
 }
 
 /**
- * Names a saved search's labels in the interface language: the form from the writing locale
- * file, the genre and mood from the database.
+ * Gives a function that names a saved search's labels in the interface language: the form from the
+ * writing locale file, the genre and mood from the database. One call of the hook can name a whole
+ * list of searches.
+ *
+ * @returns a function from the filters (null on any other list) to the labels and whether one is
+ *   unknown
+ */
+function useSavedSearchNamer(): (parts: SavedSearchParts | null) => SavedSearchNames {
+  const { t, i18n } = useDiscoveryTranslation();
+  const { genres, isLoaded } = useGenres();
+  const { moods } = useMoods();
+  return (parts) => {
+    // Step 1: no saved search names nothing.
+    if (parts === null) return { labels: noLabels, isUnknown: false };
+    // Step 2: find the genre and mood the path names.
+    const genre = genres.find((known) => known.slug === parts.genreSlug);
+    const mood = moods.find((known) => known.slug === parts.moodSlug);
+    const { categorySlug } = parts;
+    // Step 3: each name in the interface language; a missing one is empty until it loads.
+    const labels: SavedSearchLabels = {
+      categoryName:
+        categorySlug === null ? null : t(`categories.${categorySlug}`, { ns: 'writing' }),
+      genreSlug: parts.genreSlug,
+      genreName: labelName(parts.genreSlug, genre && genreName(genre, i18n.language)),
+      moodName: labelName(parts.moodSlug, mood && moodName(mood, i18n.language)),
+      form: savedSearchForm(parts, genre?.groupKey ?? null),
+    };
+    // Step 4: an unknown genre (or an 18+ one the reader may not see) makes no such list.
+    return { labels, isUnknown: parts.genreSlug !== null && isLoaded && genre === undefined };
+  };
+}
+
+/**
+ * Names one saved search's labels.
  *
  * @param parts - the filters, or null on any other list
  * @returns the labels and whether one is unknown
  */
 export function useSavedSearchNames(parts: SavedSearchParts | null): SavedSearchNames {
-  const { t, i18n } = useDiscoveryTranslation();
-  const { genres, isLoaded } = useGenres();
-  const { moods } = useMoods();
-  // Step 1: no saved search names nothing.
-  if (parts === null) return { labels: noLabels, isUnknown: false };
-  // Step 2: find the genre and mood the path names.
-  const genre = genres.find((known) => known.slug === parts.genreSlug);
-  const mood = moods.find((known) => known.slug === parts.moodSlug);
-  const { categorySlug } = parts;
-  // Step 3: each name in the interface language; a missing one is empty until it loads.
-  const labels: SavedSearchLabels = {
-    categoryName: categorySlug === null ? null : t(`categories.${categorySlug}`, { ns: 'writing' }),
-    genreSlug: parts.genreSlug,
-    genreName: labelName(parts.genreSlug, genre && genreName(genre, i18n.language)),
-    moodName: labelName(parts.moodSlug, mood && moodName(mood, i18n.language)),
-    form: savedSearchForm(parts, genre?.groupKey ?? null),
-  };
-  // Step 4: an unknown genre (or an 18+ one the reader may not see) makes no such list.
-  return { labels, isUnknown: parts.genreSlug !== null && isLoaded && genre === undefined };
+  return useSavedSearchNamer()(parts);
 }
 
 /**
@@ -139,15 +153,25 @@ export function useSavedSearchTitle(
 }
 
 /**
- * A saved-search page's name for search results, the same as the server's first HTML ("Sad poems
- * and verse").
+ * The names of several saved-search pages for search results, the same as the server's first HTML
+ * ("Sad poems and verse").
+ *
+ * @param searches - the filters of each page
+ * @returns the names, in the same order; empty for one whose words have not loaded yet
+ */
+export function useSavedSearchLinkNames(searches: readonly SavedSearchParts[]): string[] {
+  const { i18n } = useDiscoveryTranslation();
+  const namesOf = useSavedSearchNamer();
+  return searches.map((parts) => savedSearchName(namesOf(parts).labels, i18n.language));
+}
+
+/**
+ * One saved-search page's name for search results.
  *
  * @param parts - the filters the path fixes, or null on any other list
  * @returns the name, or null on any other list
  */
 export function useSavedSearchName(parts: SavedSearchParts | null): string | null {
-  const { i18n } = useDiscoveryTranslation();
-  const { labels } = useSavedSearchNames(parts);
-  if (parts === null) return null;
-  return savedSearchName(labels, i18n.language);
+  const [name] = useSavedSearchLinkNames(parts === null ? [] : [parts]);
+  return name ?? null;
 }

@@ -1,8 +1,9 @@
 /**
- * The "Comments" row in "Labels from the writer" (story S1-E3-05; bundle CALM-8; in the main
- * column since CALM-7c): Off, On, or while the
- * writer has paused new comments, until when, in the reader's own local time (CALM-8b), so a reader knows before opening a
- * chapter.
+ * The box of facts on the story page (S1-E20-13): a row shows only when it says something, and each
+ * fact stands once. The Comments row (S1-E3-05; bundle CALM-8) is there only while comments are off
+ * or paused, until when in the reader's own local time (CALM-8b).
+ *
+ * Who runs it: `npm test`. What it calls: StoryLabels.
  */
 import { screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -12,6 +13,7 @@ import type { SupportedLanguage } from '@/lib/i18n';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { inTimeZone, pinViewerTimeZone } from '@/test/viewerTimeZone';
 
+import type { StoryEdition } from '../api/editions';
 import type { StoryPageData } from '../api/storyPage';
 
 import { StoryLabels } from './StoryLabels';
@@ -69,7 +71,7 @@ function storyWith(changes: Partial<StoryPageData>): StoryPageData {
  *
  * @param story - the story page's data
  * @param language - the interface language
- * @returns the row's value as text
+ * @returns the row's value as text, or null without the row
  */
 function commentsRowOf(story: StoryPageData, language: SupportedLanguage) {
   renderWithProviders(
@@ -78,8 +80,8 @@ function commentsRowOf(story: StoryPageData, language: SupportedLanguage) {
     </MemoryRouter>,
     language,
   );
-  const label = screen.getByText(language === 'en' ? 'Comments' : 'Comentarii');
-  return label.nextElementSibling?.textContent;
+  const label = screen.queryByText(language === 'en' ? 'Comments' : 'Comentarii');
+  return label?.nextElementSibling?.textContent ?? null;
 }
 
 describe('StoryLabels, the Comments row', () => {
@@ -93,8 +95,8 @@ describe('StoryLabels, the Comments row', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('says On while comments are open', () => {
-    expect(commentsRowOf(storyWith({}), 'en')).toBe('On');
+  it('is left out while comments are open', () => {
+    expect(commentsRowOf(storyWith({}), 'en')).toBeNull();
   });
 
   it('says Off when the writer turned comments off', () => {
@@ -118,9 +120,9 @@ describe('StoryLabels, the Comments row', () => {
     expect(commentsRowOf(story, 'ro')).toBe('Oprite până sâmbătă, 21 noiembrie, 17:40');
   });
 
-  it('says On again once the pause has ended, even before the page is read again', () => {
+  it('goes away once the pause has ended, even before the page is read again', () => {
     const story = storyWith({ commentsPausedUntil: '2026-11-20T16:39:00Z' });
-    expect(commentsRowOf(story, 'en')).toBe('On');
+    expect(commentsRowOf(story, 'en')).toBeNull();
   });
 });
 
@@ -136,26 +138,118 @@ const CLASSIC_AUTHOR = {
   anthemFlag: null,
 };
 
-describe('StoryLabels, a classic', () => {
-  it('is About this work, without the rows only a writer chooses', () => {
-    const story = storyWith({
-      writer: {
-        displayName: 'Ion Creangă',
-        handle: 'classics',
-        bio: '',
-        classicAuthor: CLASSIC_AUTHOR,
-      },
-    });
-    renderWithProviders(
-      <MemoryRouter>
-        <StoryLabels story={story} />
-      </MemoryRouter>,
-      'en',
-    );
-    expect(screen.getByRole('heading', { name: 'About this work' })).toBeInTheDocument();
-    expect(screen.queryByText('Fan fiction')).not.toBeInTheDocument();
-    expect(screen.queryByText('Parody')).not.toBeInTheDocument();
-    expect(screen.queryByText('AI use')).not.toBeInTheDocument();
-    expect(screen.getByText('Rating')).toBeInTheDocument();
+/** Draws the box in English. */
+function draw(story: StoryPageData) {
+  renderWithProviders(
+    <MemoryRouter>
+      <StoryLabels story={story} />
+    </MemoryRouter>,
+    'en',
+  );
+}
+
+/** The labels of the rows, in order. */
+function rowLabels(): (string | null)[] {
+  return screen.getAllByRole('term').map((term) => term.textContent);
+}
+
+describe('StoryLabels, a member’s story', () => {
+  it('shows only the rows that say something', () => {
+    draw(storyWith({}));
+    expect(screen.getByRole('region', { name: 'About this story' })).toBeInTheDocument();
+    expect(rowLabels()).toEqual(['Rating', 'Language', 'AI use', 'First published']);
+  });
+
+  it('adds Fan fiction, Parody and the app only when they are true', () => {
+    const { labels } = storyWith({});
+    draw(storyWith({ appOnly: true, labels: { ...labels, isFanFiction: true, isParody: true } }));
+    expect(rowLabels()).toEqual([
+      'Rating',
+      'Language',
+      'Fan fiction',
+      'Parody',
+      'AI use',
+      'Where to read',
+      'First published',
+    ]);
+  });
+
+  it('shows the writer’s content note in the same box', () => {
+    const { labels } = storyWith({});
+    draw(storyWith({ labels: { ...labels, contentNote: 'A storm at sea.' } }));
+    const box = screen.getByRole('region', { name: 'About this story' });
+    expect(box).toHaveTextContent('A storm at sea.');
   });
 });
+
+/** A classic by Ion Creangă, changed as a test needs. */
+function classicWith(changes: Partial<StoryPageData>): StoryPageData {
+  return storyWith({
+    writer: {
+      displayName: 'Ion Creangă',
+      handle: 'classics',
+      bio: '',
+      classicAuthor: CLASSIC_AUTHOR,
+    },
+    ...changes,
+  });
+}
+
+describe('StoryLabels, a classic', () => {
+  it('is About this work, without the rows only a writer chooses', () => {
+    draw(classicWith({}));
+    expect(screen.getByRole('heading', { name: 'About this work' })).toBeInTheDocument();
+    expect(rowLabels()).toEqual(['Rating', 'Language', 'First published', 'Source']);
+  });
+
+  it('is About this edition in several languages, and names the translator once', () => {
+    draw(
+      classicWith({
+        languageCode: 'en',
+        writer: {
+          displayName: 'Ion Creangă',
+          handle: 'classics',
+          bio: '',
+          classicAuthor: { ...CLASSIC_AUTHOR, translatorName: 'Ana Vlad' },
+        },
+        editions: [
+          edition({ languageCode: 'ro', isOriginal: true }),
+          edition({ languageCode: 'en', isCurrent: true, translatorName: 'Ana Vlad' }),
+        ],
+        edition: {
+          originalLanguage: 'ro',
+          isOriginal: false,
+          chaptersHere: 1,
+          chaptersInStory: 1,
+          translatorName: 'Ana Vlad',
+          isClassic: true,
+          translationRights: 'made_for_platform',
+        },
+      }),
+    );
+    expect(screen.getByRole('heading', { name: 'About this edition' })).toBeInTheDocument();
+    expect(rowLabels()).toEqual([
+      'Rating',
+      'Language',
+      'First published',
+      'Original language',
+      'Translator',
+      'Rights',
+      'Source',
+    ]);
+  });
+});
+
+/** One language of a story, changed as a test needs. */
+function edition(changes: Partial<StoryEdition>): StoryEdition {
+  return {
+    languageCode: 'en',
+    slug: `edition-${changes.languageCode ?? 'en'}`,
+    title: 'Memories',
+    isOriginal: false,
+    translatorName: null,
+    isCurrent: false,
+    chapterCode: null,
+    ...changes,
+  };
+}

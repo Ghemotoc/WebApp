@@ -10,6 +10,7 @@
  */
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
+import { firstLetterOf } from '@/lib/first-letter';
 import { formatCalendarDate } from '@/lib/local-time';
 
 import type { GuideAuthorEntry } from '../lib/arrangeGuides';
@@ -44,7 +45,7 @@ export function GuideByline({ author, updatedOn, minutes }: GuideBylineProps) {
           aria-hidden="true"
           className="grid size-8 shrink-0 place-items-center rounded-full bg-card-yellow type-meta font-semibold text-on-card"
         >
-          {name.charAt(0).toUpperCase()}
+          {firstLetterOf(name).toUpperCase()}
         </span>
       )}
       <p className="m-0 type-meta text-ink-muted">

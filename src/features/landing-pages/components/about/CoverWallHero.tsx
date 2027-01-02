@@ -14,6 +14,7 @@ import type { MouseEvent } from 'react';
 
 import { AboutIcon } from '@/components/icons/AboutIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { hasWordOf } from '@/lib/long-words';
 
 import { landingBlockAnchor } from '../../lib/anchors';
 import { wordsOf } from '../../lib/blocks';
@@ -71,6 +72,23 @@ function FollowTheThread({ hero, content, language }: HeroLookProps) {
 }
 
 /**
+ * Picks the title's size on computers: 72 px, or smaller steps while the window is narrow when a
+ * long word ("fortellinger", "ingarbugliata") would be cut in two beside the covers. The raspberry
+ * words are italic and wider, so they count as long sooner.
+ *
+ * @param hero - the hero block
+ * @param language - the language it is read in
+ * @returns the size classes
+ */
+function titleSizeFor({ hero, language }: HeroLookProps): string {
+  if (hero === undefined) return 'lg:type-display-1';
+  const isLong =
+    hasWordOf(wordsOf(hero, language, 'title'), 12) ||
+    hasWordOf(wordsOf(hero, language, 'title_accent'), 10);
+  return isLong ? 'lg:type-display min-[1360px]:type-display-1' : 'lg:type-display-1';
+}
+
+/**
  * Renders the hero.
  *
  * @returns the header
@@ -83,7 +101,7 @@ export default function CoverWallHero(props: HeroLookProps) {
     <header className="relative grid overflow-hidden rounded-card bg-card-lilac p-6 text-on-card sm:p-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:p-16">
       <AboutMotionStyles />
       <div className="flex min-w-0 flex-col gap-6">
-        <HeroTitle hero={hero} language={language} titleSize="lg:type-display-1" />
+        <HeroTitle hero={hero} language={language} titleSize={titleSizeFor(props)} />
         {intro !== '' && <p className="m-0 type-lead text-ink">{intro}</p>}
         <FollowTheThread {...props} />
       </div>

@@ -26,6 +26,13 @@ export const joinHeroBlockClasses =
 export const joinHeroTitleClasses =
   'm-0 type-display break-words text-ink-heading min-[1024px]:type-display-1 min-[1360px]:type-display-hero';
 
+/**
+ * The title of Log in or Join when it holds a long word ("Willkommen", "Trasnocha."), smaller
+ * where the word would be wider than the column and cut in two (S1-E20-29).
+ */
+export const joinHeroLongTitleClasses =
+  'm-0 type-display break-words text-ink-heading min-[1100px]:type-display-2 min-[1200px]:type-display-1 min-[1360px]:type-display-hero-m';
+
 /** Join's three-line title, 88 px from 1360 px (canvas V78, kit `.hjl h1.m`). */
 export const joinHeroTitleSmallerClasses =
   'm-0 type-display break-words text-ink-heading min-[1024px]:type-display-1 min-[1360px]:type-display-hero-m';

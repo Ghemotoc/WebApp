@@ -7,7 +7,8 @@
  * how many safeguarding cases wait for someone else (SafeguardingWaitingLine, S1-E10-20);
  * for picture reviewers, suspected abuse images whose file is not deleted yet (UndeletedAbuseFiles,
  * S1-E10-28); for safeguarding staff, reversed decisions about such images that wait for a second
- * person or for the police to be told (OpenReversals, S1-E10-29);
+ * person or for the police to be told (OpenReversals, S1-E10-29), and how many old link pictures
+ * are not deleted yet (WaitingLinkPictures, S1-E10-45);
  * any open removal order with its time left; the Needs you list of waiting items from the areas
  * the person can act on (StaffTodayList → staff_today()); the Numbers box, closed by default and
  * remembered (TodayNumbersBox → staff_dashboard()); and, for owners and anyone named in
@@ -20,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { OpenReversals } from '@/features/moderation/components/OpenReversals';
 import { UndeletedAbuseFiles } from '@/features/moderation/components/UndeletedAbuseFiles';
+import { WaitingLinkPictures } from '@/features/moderation/components/WaitingLinkPictures';
 
 import { PictureOpeningsPanel } from './PictureOpeningsPanel';
 import { SafeguardingWaitingLine } from './today/SafeguardingWaitingLine';
@@ -45,6 +47,7 @@ export function StaffHomePage() {
       </header>
       <SafeguardingWaitingLine />
       <UndeletedAbuseFiles caseId={null} />
+      <WaitingLinkPictures />
       <OpenReversals />
       <StaffTodayList />
       <TodayNumbersBox />

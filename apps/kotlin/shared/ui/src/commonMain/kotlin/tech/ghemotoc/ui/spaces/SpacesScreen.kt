@@ -23,6 +23,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.forums.spaceTile
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
@@ -156,7 +157,7 @@ private fun LazyListScope.joinedSpaces(joined: List<JoinedRow>, open: (SpaceAnsw
     if (joined.isEmpty()) return
     item(key = "joined-title") { PageSection { SectionTitle(stringResource(Res.string.spaces__list__joined)) } }
     pageRows(joined, key = { "joined-${it.space.slug}" }) {
-        SettingRow(it.space.name, { open(it.space) }, value = newCountWords(it.newCount))
+        SettingRow(it.space.name, { open(it.space) }, value = newCountWords(it.newCount), tile = spaceTile(it.space))
     }
 }
 
@@ -165,7 +166,10 @@ private fun NoOtherSpaces() = CenteredHint(stringResource(Res.string.appForums__
 
 /** A space to join: its name, who it is for and how many are in it. */
 @Composable
-internal fun SpaceRow(space: SpaceAnswer, onOpen: () -> Unit) = ListRow(space.name, spaceFacts(space), titleLook(), onOpen)
+internal fun SpaceRow(space: SpaceAnswer, onOpen: () -> Unit) {
+    val tile = spaceTile(space)
+    ListRow(space.name, spaceFacts(space), titleLook(), onOpen, before = tile.content, lineStart = tile.lineStart)
+}
 
 /** Spaces are made on the website: opens it, or sends its address to another device (board W02). */
 @Composable

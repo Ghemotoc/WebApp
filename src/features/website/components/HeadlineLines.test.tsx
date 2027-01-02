@@ -1,5 +1,6 @@
 /**
- * Unit tests for the home page headline's two lines (bundle LOGO-2; raspberry since NEWLOOK-3b).
+ * Unit tests for the home page headline's two lines (bundle LOGO-2; raspberry since NEWLOOK-3b,
+ * italic since S1-E20-29).
  * Who runs it: `npm test` (Vitest).
  */
 import { render, screen } from '@testing-library/react';
@@ -10,14 +11,14 @@ import { sentencesOf } from '@/lib/sentences';
 import { HeadlineLines } from './HeadlineLines';
 
 describe('HeadlineLines', () => {
-  it('draws the first line in the heading colour and the second in raspberry, with no underline', () => {
+  it('draws the first line in the heading colour and the second in raspberry italics, with no underline', () => {
     const { container } = render(
       <h1>
         <HeadlineLines first="Write freely." second="Get read." />
       </h1>,
     );
     expect(screen.getByText('Write freely.')).toHaveClass('text-ink-heading');
-    expect(screen.getByText('Get read.')).toHaveClass('text-link');
+    expect(screen.getByText('Get read.')).toHaveClass('headline-accent');
     // The gold underline was a decorative SVG; nothing draws one now.
     expect(container.querySelector('svg')).toBeNull();
     // The heading still reads as one sentence.
@@ -32,7 +33,7 @@ describe('HeadlineLines', () => {
     );
     expect(screen.getByText('Read more.')).toHaveClass('block', 'text-ink-heading');
     expect(screen.getByText('Write more.')).toHaveClass('block', 'text-ink-heading');
-    expect(screen.getByText('Talk about it.')).toHaveClass('text-link');
+    expect(screen.getByText('Talk about it.')).toHaveClass('headline-accent');
     expect(screen.getByRole('heading')).toHaveTextContent('Read more. Write more. Talk about it.');
   });
 

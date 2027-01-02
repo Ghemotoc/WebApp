@@ -784,6 +784,12 @@
     "tryAgainFor": "Încearcă din nou, cazul {{reference}}",
     "deleted": "Fișierul e șters."
   },
+  "waitingLinkPictures": {
+    "waiting_one": "O imagine de link veche nu e ștearsă încă, după 30 de minute. Poate arăta încă o copertă scoasă de pe site. Site-ul încearcă din nou la fiecare două minute. Dacă rândul acesta e tot aici peste o oră, anunță un proprietar.",
+    "waiting_few": "{{count}} imagini de link vechi nu sunt șterse încă, după 30 de minute. Pot arăta încă niște coperte scoase de pe site. Site-ul încearcă din nou la fiecare două minute. Dacă rândul acesta e tot aici peste o oră, anunță un proprietar.",
+    "waiting_other": "{{count}} de imagini de link vechi nu sunt șterse încă, după 30 de minute. Pot arăta încă niște coperte scoase de pe site. Site-ul încearcă din nou la fiecare două minute. Dacă rândul acesta e tot aici peste o oră, anunță un proprietar.",
+    "failed": "Nu am putut verifica dacă mai sunt imagini de link vechi care așteaptă să fie șterse. Reîncarcă pagina."
+  },
   "reversal": {
     "heading": "Anulează decizia",
     "intro": "Folosește asta când decizia despre imagine a fost greșită. Imaginea, contul, dovada și o contestație deschisă se schimbă împreună. Membrul primește un singur răspuns.",

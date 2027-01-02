@@ -8088,12 +8088,14 @@ export type Database = {
           first_reader_note_json: Json | null;
           notification_is_shown: boolean | null;
           notification_json: Json | null;
+          phone_notification_may_send: boolean | null;
         };
         ComputedFields:
           | 'first_reader_note_is_shown'
           | 'first_reader_note_json'
           | 'notification_is_shown'
-          | 'notification_json';
+          | 'notification_json'
+          | 'phone_notification_may_send';
         Insert: {
           actor_count?: number;
           actor_user_ids?: string[];
@@ -8542,6 +8544,48 @@ export type Database = {
           },
           {
             foreignKeyName: 'parental_consents_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      phone_addresses: {
+        Row: {
+          address: string;
+          created_at: string;
+          id: string;
+          last_opened_at: string;
+          platform: string;
+          session_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          address: string;
+          created_at?: string;
+          id?: string;
+          last_opened_at?: string;
+          platform: string;
+          session_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          address?: string;
+          created_at?: string;
+          id?: string;
+          last_opened_at?: string;
+          platform?: string;
+          session_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'phone_addresses_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -9227,6 +9271,83 @@ export type Database = {
             columns: ['support_ticket_id'];
             isOneToOne: false;
             referencedRelation: 'support_tickets';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      push_daily_counts: {
+        Row: {
+          created_at: string;
+          day: string;
+          failed_count: number;
+          id: string;
+          sent_count: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          failed_count?: number;
+          id?: string;
+          sent_count?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          failed_count?: number;
+          id?: string;
+          sent_count?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      push_outbox: {
+        Row: {
+          attempts: number;
+          claimed_at: string | null;
+          created_at: string;
+          id: string;
+          notification_id: string;
+          send_after: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          claimed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          notification_id: string;
+          send_after?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          attempts?: number;
+          claimed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          notification_id?: string;
+          send_after?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_outbox_notification_id_fkey';
+            columns: ['notification_id'];
+            isOneToOne: true;
+            referencedRelation: 'notifications';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'push_outbox_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
         ];
@@ -14574,6 +14695,7 @@ export type Database = {
       account_has_email: { Args: { target_user_id: string }; Returns: boolean };
       account_is_new: { Args: { target_user_id: string }; Returns: boolean };
       account_last_used_on: { Args: { target_user_id: string }; Returns: string };
+      account_may_get_phone_notifications: { Args: { target_user_id: string }; Returns: boolean };
       account_set_up_before_now: { Args: { target_user_id: string }; Returns: boolean };
       account_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
       account_state: {
@@ -16627,6 +16749,7 @@ export type Database = {
         }[];
       };
       admin_waiting_decision_email_count: { Args: Record<PropertyKey, never>; Returns: number };
+      admin_waiting_link_pictures: { Args: Record<PropertyKey, never>; Returns: number };
       admin_waitlist: {
         Args: {
           page_offset?: number;
@@ -19213,6 +19336,7 @@ export type Database = {
       delete_my_account_now: { Args: Record<PropertyKey, never>; Returns: Json };
       delete_my_story: { Args: { story_slug: string }; Returns: Json };
       delete_my_team_message: { Args: { target_notification_id: string }; Returns: undefined };
+      delete_phone_address: { Args: { phone_address?: string }; Returns: boolean };
       delete_plan_act: { Args: { act_id: string; story_slug: string }; Returns: Json };
       delete_reading_list: { Args: { list_id: string }; Returns: Json };
       delete_removed_pictures: { Args: { ending_case_id: string }; Returns: number };
@@ -22262,6 +22386,17 @@ export type Database = {
         Returns: Database['public']['Enums']['age_band'];
       };
       person_time_zone: { Args: { person_id: string }; Returns: string };
+      phone_message_expires_at: { Args: { target_user_id: string }; Returns: string };
+      phone_message_for: { Args: { target_user_id: string }; Returns: Json };
+      phone_notification_may_send: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['notifications']['Row'],
+            Database['public']['Tables']['notifications']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       pick_character_names: {
         Args: {
           how_many: number;
@@ -22690,6 +22825,7 @@ export type Database = {
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_writing_days: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_phone_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
       purge_records_without_case: { Args: Record<PropertyKey, never>; Returns: number };
@@ -22697,6 +22833,16 @@ export type Database = {
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unconfirmed_accounts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unfinished_social_sign_ups: { Args: Record<PropertyKey, never>; Returns: number };
+      push_worker_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
+      push_worker_finish: {
+        Args: {
+          dead_address_ids: string[];
+          failed_ids: string[];
+          sent_ids: string[];
+          worker_key: string;
+        };
+        Returns: undefined;
+      };
       queue_appeal_outcome: {
         Args: {
           appeal: Omit<
@@ -23752,6 +23898,7 @@ export type Database = {
       run_link_card_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_meaning_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_notification_jobs: { Args: Record<PropertyKey, never>; Returns: number };
+      run_push_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_retention_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_storage_sweep: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_support_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -23873,6 +24020,10 @@ export type Database = {
       save_one_name: {
         Args: { key: string; kind: string; new_name: string; wanted_language: string };
         Returns: string;
+      };
+      save_phone_address: {
+        Args: { phone_address: string; phone_platform: string };
+        Returns: boolean;
       };
       save_reading_goal: {
         Args: { wanted_category_slug: string; wanted_stories_per_month: number };

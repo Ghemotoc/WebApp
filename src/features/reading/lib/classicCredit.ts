@@ -8,7 +8,7 @@
  * (CC BY-SA 4.0), Standard Ebooks (CC0) and Project Gutenberg Australia (public-domain
  * transcriptions). Reading the host is sturdier than reading the edition's title.
  * `creditNamesPublicDomain()` says whether that line already tells readers the text is free.
- * Who uses it: ClassicCredit (the credit line under a classic's blurb) and StoryLanguageNote.
+ * Who uses it: ClassicCredit (the source and license rows of a classic) and EditionFactRows.
  * What it calls: nothing.
  */
 

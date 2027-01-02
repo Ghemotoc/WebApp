@@ -100,7 +100,7 @@ export function HubSpotlightInvitations() {
   if (invitations.length === 0) return null;
   return (
     <section aria-labelledby="hub-invitations" className="flex flex-col gap-4">
-      <h2 id="hub-invitations" className="eyebrow m-0">
+      <h2 id="hub-invitations" className="sr-only">
         {t('hub.invitation.eyebrow')}
       </h2>
       {answerFailed && <Notice tone="error">{t('hub.invitation.failed')}</Notice>}

@@ -123,7 +123,7 @@ private fun LazyListScope.followedThreads(
 private fun LazyListScope.forumsAndSpaces(content: TogetherContent, navigator: AppNavigator) {
     section(key = "forums-heading") { SectionTitle(stringResource(Res.string.common__nav__menu__forums)) }
     pageRows(content.forums, key = { "forum-${it.slug}" }) { forum ->
-        ForumLine(forum) { navigator.open(AppRoute.Forum(forum.slug)) }
+        ForumLine(forum, isBesideTiles = true) { navigator.open(AppRoute.Forum(forum.slug)) }
     }
     val hasSpaces = content.joined.isNotEmpty()
     section(key = "spaces-heading") { SpacesHeading(hasSpaces) { navigator.open(AppRoute.Spaces) } }
@@ -131,7 +131,8 @@ private fun LazyListScope.forumsAndSpaces(content: TogetherContent, navigator: A
         // The rows after the spaces belong to the same list, so the last space has its line too.
         CompositionLocalProvider(LocalHasLineUnder provides true) {
             val count = content.newCounts[space.forumSlug] ?: 0
-            SettingRow(space.name, { navigator.open(AppRoute.Space(space.slug)) }, value = newCountWords(count))
+            val open = { navigator.open(AppRoute.Space(space.slug)) }
+            SettingRow(space.name, open, value = newCountWords(count), tile = spaceTile(space))
         }
     }
     item(key = "spaces-ways") { SpaceWays(hasSpaces, navigator) }
@@ -170,6 +171,19 @@ private fun FollowedThreadRow(thread: FollowedThreadAnswer, onOpen: () -> Unit) 
     }
 }
 
-/** One forum, with "3 new" at its end while it has threads the member hasn't read. */
+/**
+ * One forum, with its icon in front and "3 new" at its end while it has threads the member hasn't
+ * read. A subforum has no icon (S1-E20-28).
+ *
+ * @param isBesideTiles true in a list that also has forums with an icon, so a subforum leaves the
+ *   icon's room empty and its name stands under theirs.
+ */
 @Composable
-internal fun ForumLine(forum: ForumRow, onOpen: () -> Unit) = SettingRow(forum.name, onOpen, value = newCountWords(forum.newCount))
+internal fun ForumLine(forum: ForumRow, isBesideTiles: Boolean, onOpen: () -> Unit) {
+    val tile = when {
+        forum.level == FORUM_LEVEL -> forumTile(forum.icon)
+        isBesideTiles -> emptyTile()
+        else -> null
+    }
+    SettingRow(forum.name, onOpen, value = newCountWords(forum.newCount), tile = tile)
+}

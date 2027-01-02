@@ -5,7 +5,7 @@
  * several languages shows them, so the text stays out of the first page's download and the
  * chapter reader's script budget (S1-E4-01b), as the appearance namespace does. The one line the
  * reader's header needs ("Translated from … by …") stays in reading.json.
- * Who calls it: ReadInSwitch, StoryLanguageNote, StoryChapterList and MissingTranslationNotice,
+ * Who calls it: ReadInSwitch, AlsoInLine, EditionFactRows, StoryChapterList and MissingTranslationNotice,
  * through the hook.
  * What it calls: src/lib/namespace-translations.ts.
  */

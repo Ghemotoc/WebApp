@@ -97,6 +97,13 @@ press the button until they answer.
 cases wait, on Today. Staff › Roles warns while nobody active holds the safeguarding or the picture
 review permission.
 
+**Copies in link pictures.** The picture that shows when someone shares a story's link can hold a copy
+of the cover (S1-E18-61). Hiding, removing or changing the cover deletes these copies by themselves,
+and the site tries again every two minutes. If a copy is still there after 30 minutes, Today tells
+safeguarding staff how many (S1-E10-45). It names no file, story or picture. If the line is still there
+after an hour, tell an owner, who asks the technical lead. A copy that an app or a browser has already
+saved is out of our reach.
+
 The image is never kept, and there is no quarantine bucket. "Evidence about the image" on the case
 page shows what is kept: the times, the file's SHA-256 fingerprint, the IP addresses, the
 description, and how long it is kept (5 years). Rewrite the description in plain words (**Change the

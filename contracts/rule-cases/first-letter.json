@@ -1,0 +1,22 @@
+{
+  "$comment": "Shared cases for firstLetterOf() in src/lib/first-letter.ts and in the apps (S1-E18-52): a text and its first letter as a reader sees it.",
+  "cases": [
+    { "text": "", "letter": "", "why": "an empty text has none" },
+    { "text": " inkwolf ", "letter": "i", "why": "the space before a name doesn't count" },
+    { "text": "ștefan", "letter": "ș", "why": "one character" },
+    { "text": "e\u0301lan", "letter": "e\u0301", "why": "an accent written on its own" },
+    { "text": "हिमांशु", "letter": "हि", "why": "Hindi: a vowel sign" },
+    { "text": "क्षमा", "letter": "क्ष", "why": "Hindi: two consonants drawn as one" },
+    { "text": "श्रीकांत", "letter": "श्री", "why": "Hindi: two consonants and a vowel sign" },
+    { "text": "ক্ষমা", "letter": "ক্ষ", "why": "Bengali: two consonants drawn as one" },
+    { "text": "হিমেল", "letter": "হি", "why": "Bengali: a vowel sign" },
+    { "text": "แก้ว", "letter": "แก้", "why": "Thai: the vowel stands before its consonant" },
+    { "text": "เกษม", "letter": "เก", "why": "Thai: the vowel stands before its consonant" },
+    { "text": "กี่", "letter": "กี่", "why": "Thai: a vowel and a tone over the consonant" },
+    { "text": "தமிழ்", "letter": "த", "why": "Tamil: one letter" },
+    { "text": "ன்மா", "letter": "ன்", "why": "Tamil draws two consonants apart" },
+    { "text": "한국", "letter": "한", "why": "Korean: one block" },
+    { "text": "𠮷田", "letter": "𠮷", "why": "Japanese: a rare character in two halves" },
+    { "text": "क् ", "letter": "क्", "why": "a joining sign with nothing after it" }
+  ]
+}

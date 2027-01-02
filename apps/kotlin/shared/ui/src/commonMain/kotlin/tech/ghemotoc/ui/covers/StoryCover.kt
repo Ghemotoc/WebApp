@@ -64,6 +64,7 @@ import tech.ghemotoc.core.rules.MINIMUM_COVER_TITLE_SIZE
 import tech.ghemotoc.core.rules.coverTitleFit
 import tech.ghemotoc.core.rules.coverTitleWords
 import tech.ghemotoc.core.rules.coverWriterFit
+import tech.ghemotoc.core.rules.firstLetterOf
 import tech.ghemotoc.core.rules.roomForTitle
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocNightColors
@@ -293,7 +294,7 @@ private fun BoxScope.BigInitial(words: CoverWords) {
     val background = words.choice.background
     val strength = if (background.hasWhiteWords) 0.32f else 0.14f
     Text(
-        text = firstLetter(words.title),
+        text = firstLetterOf(words.title),
         modifier = Modifier
             .align(Alignment.BottomEnd)
             .offset(x = words.share(8.0), y = words.share(16.0 * 1.5)),
@@ -303,14 +304,6 @@ private fun BoxScope.BigInitial(words: CoverWords) {
         overflow = TextOverflow.Visible,
         style = coverTextStyle(words.choice.font, words.share(112.0), lineHeight = 1f),
     )
-}
-
-/** The first letter of [title], keeping one outside the basic plane whole. */
-internal fun firstLetter(title: String): String {
-    val trimmed = title.trim()
-    if (trimmed.isEmpty()) return ""
-    val isPair = trimmed.first().isHighSurrogate() && trimmed.length > 1
-    return trimmed.take(if (isPair) 2 else 1)
 }
 
 /**

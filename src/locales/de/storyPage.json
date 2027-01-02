@@ -20,5 +20,13 @@
       "bible": "Welt ansehen",
       "timeline": "Zeitachse öffnen"
     }
+  },
+  "source": "Quelle",
+  "license": "Lizenz",
+  "translationLicense": "Lizenz der Übersetzung",
+  "authorPage": "Autorenseite ansehen",
+  "editions": {
+    "heading": "Ausgaben",
+    "readingNow": "Diese liest du gerade"
   }
 }

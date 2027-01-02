@@ -18,6 +18,7 @@
  * - tech/ghemotoc/core/GhemotocBrand.kt in shared/core: the product name, site and addresses.
  * - The app name under the icon: Android values/ghemotoc_brand.xml, iPhone Brand.xcconfig (APPS-2g).
  * - GhemotocIcons.kt and the iPhone tab image sets (app-icons.ts).
+ * - ForumLooks.kt: the forum and space icons and banner colours (app-forum-looks.ts, S1-E16-74).
  * - The iPhone shell's colour sets (AccentColor, ghemotoc.page) with day and night.
  * - The Android launcher icon layers and launch colours (app-launcher.ts).
  * Staff stay on the website (Robert, 1 Dec 2026): the staff and high-contrast blocks are never
@@ -28,6 +29,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appSigning } from '../../src/config/appSigning';
 import { brandDefaults } from '../../src/config/brand';
+import { buildForumLookFiles } from './app-forum-looks';
 import { buildIconFiles } from './app-icons';
 import { buildLauncherFiles } from './app-launcher';
 import { buildSizeFiles } from './app-sizes';
@@ -427,6 +429,7 @@ export function buildThemeFiles(root: string): Map<string, string> {
   ]);
   for (const [path, contents] of iosColourSetFiles(css)) files.set(path, contents);
   for (const [path, contents] of buildIconFiles(root)) files.set(path, contents);
+  for (const [path, contents] of buildForumLookFiles(root)) files.set(path, contents);
   for (const [path, contents] of buildTypeFiles(root)) files.set(path, contents);
   for (const [path, contents] of buildSizeFiles(root)) files.set(path, contents);
   for (const [path, contents] of appNameFiles()) files.set(path, contents);
