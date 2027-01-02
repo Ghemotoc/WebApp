@@ -351,6 +351,12 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
      * @param until words in the same text that the finger then moves to, or null.
      */
     fun holdOn(words: String, until: String?) {
+        pressLongOn(words, until)
+        check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
+    }
+
+    /** Keeps a finger on [words] in a text with more to offer, such as a message, and lets go. */
+    fun pressLongOn(words: String, until: String? = null) {
         measureParts()
         waitFor({ textWith(words) != null })
         // A page that sizes itself by its bars stands where it should only the second time.
@@ -368,7 +374,6 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         page.touch(MotionEvent.ACTION_UP, start, text.middleOf(until ?: words))
         letItSettle()
         measureParts()
-        check(nodes.any { SemanticsProperties.PaneTitle in it.config }) { "A long press on \"$words\" selected nothing" }
     }
 
     /** Keeps a finger on the control called [words], and runs [meanwhile] before it lets go. */
@@ -410,12 +415,13 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
         measureParts()
     }
 
-    /** Where [words] stand on the screen. */
+    /** Where [words] stand on the screen; the middle of a row that is read as one, such as a message. */
     private fun SemanticsNode.middleOf(words: String): Offset {
         val layouts = mutableListOf<TextLayoutResult>()
         config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         val layout = layouts.first()
-        return layout.getBoundingBox(layout.layoutInput.text.text.withPlainSpaces().indexOf(words.withPlainSpaces())).center + positionInWindow
+        val place = layout.layoutInput.text.text.withPlainSpaces().indexOf(words.withPlainSpaces())
+        return if (place < 0) boundsInWindow.center else layout.getBoundingBox(place).center + positionInWindow
     }
 
     private fun View.touch(action: Int, start: Long, finger: Offset) {
