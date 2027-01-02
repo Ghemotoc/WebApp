@@ -16,5 +16,6 @@
   "peopleFilled": ["users", "fill"],
   "logOut": ["sign-out", "regular"],
   "logOutBold": ["sign-out", "bold"],
-  "logIn": ["sign-in", "regular"]
+  "logIn": ["sign-in", "regular"],
+  "speaker": ["speaker-high", "regular"]
 }

@@ -276,6 +276,26 @@ object GhemotocSpace {
     val paragraphs: Dp
         @Composable get() = 20.dp
 
+    /** Between two parts of a song. */
+    val songParts: Dp
+        @Composable get() = 24.dp
+
+    /** Between two lines of a film script. */
+    val scriptLines: Dp
+        @Composable get() = 16.dp
+
+    /** Before what a character says in a film script, on a phone. */
+    val scriptDialogue: Dp
+        @Composable get() = 32.dp
+
+    /** Before how it is said in a film script, on a phone. */
+    val scriptBracket: Dp
+        @Composable get() = 64.dp
+
+    /** Before a character's name in a film script, on a phone. */
+    val scriptCharacter: Dp
+        @Composable get() = 96.dp
+
     /** Before the words of a quote. */
     val quoteIndent: Dp
         @Composable get() = 24.dp

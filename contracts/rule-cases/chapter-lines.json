@@ -1,0 +1,105 @@
+{
+  "$comment": "Shared cases for bracketNameOf() in src/lib/chapter-bracket-names.ts, soundKindOf() in src/lib/layout-words.ts and scriptKindOf() in src/lib/chapter-script-blocks.ts, and for their Kotlin ports (S1-E16-90): how the parts of a song, the sounds of an audio drama and the lines of a film script are known.",
+  "bracketName": [
+    { "text": "[Chorus]", "expected": "Chorus" },
+    { "text": " [ Verse 2 ] ", "expected": "Verse 2" },
+    { "text": "[Припев]", "expected": "Припев" },
+    { "text": "[副歌]", "expected": "副歌" },
+    { "text": "[…]", "expected": null },
+    { "text": "[1]", "expected": null },
+    { "text": "[]", "expected": null },
+    { "text": "Chorus", "expected": null },
+    { "text": "[Chorus] again", "expected": null },
+    { "text": "[a [b]]", "expected": null },
+    { "text": "[one\ntwo]", "expected": null },
+    {
+      "text": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    { "text": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]", "expected": null }
+  ],
+  "soundKind": [
+    { "word": "Sound", "expected": "sound" },
+    { "word": "Sunet", "expected": "sound" },
+    { "word": "Ljud", "expected": "sound" },
+    { "word": "Lyd", "expected": "sound" },
+    { "word": "GERÄUSCH", "expected": "sound" },
+    { "word": "Son", "expected": "sound" },
+    { "word": "Sonido", "expected": "sound" },
+    { "word": "Suono", "expected": "sound" },
+    { "word": "Som", "expected": "sound" },
+    { "word": "SFX", "expected": "sound" },
+    { "word": "fx", "expected": "sound" },
+    { "word": "Sound effect", "expected": "sound" },
+    { "word": "sound effects", "expected": "sound" },
+    { "word": " music ", "expected": "music" },
+    { "word": "Muzică", "expected": "music" },
+    { "word": "Musik", "expected": "music" },
+    { "word": "Musikk", "expected": "music" },
+    { "word": "Musique", "expected": "music" },
+    { "word": "MÚSICA", "expected": "music" },
+    { "word": "Musica", "expected": "music" },
+    { "word": "Chorus", "expected": null },
+    { "word": "Mara", "expected": null },
+    { "word": "", "expected": null }
+  ],
+  "scriptKind": [
+    {
+      "headingLevel": 3,
+      "isQuoted": false,
+      "isAllBold": false,
+      "words": "INT. KITCHEN",
+      "expected": "scene"
+    },
+    {
+      "headingLevel": 2,
+      "isQuoted": false,
+      "isAllBold": false,
+      "words": "CUT TO:",
+      "expected": "transition"
+    },
+    {
+      "headingLevel": 0,
+      "isQuoted": false,
+      "isAllBold": true,
+      "words": "Mara",
+      "expected": "character"
+    },
+    { "headingLevel": 0, "isQuoted": false, "isAllBold": true, "words": " ", "expected": "action" },
+    {
+      "headingLevel": 0,
+      "isQuoted": false,
+      "isAllBold": false,
+      "words": "She waits.",
+      "expected": "action"
+    },
+    {
+      "headingLevel": 0,
+      "isQuoted": false,
+      "isAllBold": false,
+      "words": "(rain)",
+      "expected": "action"
+    },
+    {
+      "headingLevel": 0,
+      "isQuoted": true,
+      "isAllBold": false,
+      "words": "I can't.",
+      "expected": "dialogue"
+    },
+    {
+      "headingLevel": 0,
+      "isQuoted": true,
+      "isAllBold": true,
+      "words": "No.",
+      "expected": "dialogue"
+    },
+    {
+      "headingLevel": 0,
+      "isQuoted": true,
+      "isAllBold": false,
+      "words": " (quietly)",
+      "expected": "bracket"
+    }
+  ]
+}

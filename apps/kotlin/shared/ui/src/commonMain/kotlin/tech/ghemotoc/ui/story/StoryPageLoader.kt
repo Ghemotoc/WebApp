@@ -50,12 +50,14 @@ enum class GateStep { Asking, Saving, Failed }
  * @param scope runs the calls.
  * @param signInState from SessionRepository.
  * @param storySlug the story's address.
+ * @param onFollowed the reader now follows the story (S1-E16-42).
  */
 class StoryPageLoader(
     private val scope: CoroutineScope,
     signInState: Flow<SignInState>,
     private val repository: StoryPageRepository,
     private val storySlug: String,
+    private val onFollowed: () -> Unit = {},
 ) {
     /** The page's loading rules and state. */
     val loader = PageLoader(scope, signInState) { isMember -> repository.page(storySlug, isMember) }
@@ -96,7 +98,10 @@ class StoryPageLoader(
     /** Follows the story, or stops following it. */
     fun follow(shouldFollow: Boolean) = save {
         when (val answer = repository.setFollow(storySlug, shouldFollow)) {
-            is DataResult.Success -> loader.change { it.copy(follow = answer.value) }
+            is DataResult.Success -> {
+                loader.change { it.copy(follow = answer.value) }
+                if (shouldFollow) onFollowed()
+            }
             is DataResult.Failure -> {
                 val isRefused = answer.problem == DataProblem.NotAllowed
                 currentNotice.value = if (isRefused) StoryNotice.FollowNotAllowed else StoryNotice.FollowNotSaved
@@ -154,5 +159,6 @@ class StoryScreenViewModel(backend: GhemotocBackend, storySlug: String) : ViewMo
         signInState = backend.session.signInState,
         repository = StoryPageRepository(backend.calls, VisitAnswers.current),
         storySlug = storySlug,
+        onFollowed = backend.phoneNotifications::followed,
     )
 }

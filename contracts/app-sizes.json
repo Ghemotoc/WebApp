@@ -433,6 +433,26 @@
       "value": 20,
       "use": "Between two paragraphs of a chapter."
     },
+    "songParts": {
+      "value": 24,
+      "use": "Between two parts of a song."
+    },
+    "scriptLines": {
+      "value": 16,
+      "use": "Between two lines of a film script."
+    },
+    "scriptDialogue": {
+      "value": 32,
+      "use": "Before what a character says in a film script, on a phone."
+    },
+    "scriptBracket": {
+      "value": 64,
+      "use": "Before how it is said in a film script, on a phone."
+    },
+    "scriptCharacter": {
+      "value": 96,
+      "use": "Before a character's name in a film script, on a phone."
+    },
     "quoteIndent": {
       "value": 24,
       "use": "Before the words of a quote."

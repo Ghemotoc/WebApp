@@ -48,7 +48,8 @@ fun startsIn(plain: String, texts: List<ShownText>): List<Int?> {
     val whole = oneLineOf(plain)
     var from = 0
     return texts.map { shown ->
-        val start = whole.indexOf(shown.words, from)
+        // A name in a film script is drawn in capitals and written as the writer likes (S1-E16-90).
+        val start = whole.indexOf(shown.words, from).takeIf { it >= 0 } ?: whole.indexOf(shown.words, from, ignoreCase = true)
         if (start < 0) return@map null
         from = start + shown.words.length
         start
