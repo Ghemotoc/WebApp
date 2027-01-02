@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -297,29 +298,33 @@ private fun WindowBar(title: String, onClose: (() -> Unit)?, onBack: (() -> Unit
     // A button brings its own room around its icon.
     val start = if (onBack == null) GhemotocSpace.sheetEdge else GhemotocSpace.tiny
     val end = if (onClose == null) GhemotocSpace.sheetEdge else GhemotocSpace.tiny
+    // The first line of the title stands in the middle of the bar, and the buttons stand beside that line.
+    val firstLine = with(LocalDensity.current) { GhemotocText.titleWindow.lineHeight.toDp() }
+    val overTitle = ((GhemotocSize.bar - firstLine) / 2).coerceAtLeast(GhemotocSpace.small)
+    val besideFirstLine = Modifier.padding(top = (overTitle + (firstLine - GhemotocSize.touch) / 2).coerceAtLeast(GhemotocSpace.none))
     Row(
         Modifier.fillMaxWidth().padding(start = start, end = end).heightIn(min = GhemotocSize.bar),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
-        if (onBack != null) IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack)
+        if (onBack != null) IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack, besideFirstLine)
         // A question may be long, so it wraps instead of ending in "…". A new step is read out.
         Text(
             title,
-            Modifier.weight(1f).padding(vertical = GhemotocSpace.small).semantics {
+            Modifier.weight(1f).padding(top = overTitle, bottom = GhemotocSpace.small).semantics {
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
             style = GhemotocText.titleWindow,
             color = GhemotocTokens.colors.heading,
         )
-        if (onClose != null) CloseButton(onClose)
+        if (onClose != null) CloseButton(onClose, besideFirstLine)
     }
 }
 
 /** The cross. */
 @Composable
-private fun CloseButton(onClose: () -> Unit) =
-    IconButton(GhemotocIcons.Close, stringResource(Res.string.appLibrary__close), onClose)
+private fun CloseButton(onClose: () -> Unit, modifier: Modifier = Modifier) =
+    IconButton(GhemotocIcons.Close, stringResource(Res.string.appLibrary__close), onClose, modifier)
 
 /** The words of a question or an answer. */
 @Composable
