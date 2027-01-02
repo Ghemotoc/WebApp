@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.5, 31 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.5.1, 4 January 2027. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -473,7 +473,7 @@ What we store on your device. Only what ghemotoc needs to work, because you aske
 - tmc-atlas-visits, atlas-storyline-view and atlas-tree-swipe-seen: which Story Atlas hints you’ve seen and the view you chose. Until you clear your browser’s storage.
 - website-content:…: the last copy of a website page you opened, shown if the page can’t load. Until a newer copy replaces it.
 - reader-counted-chapters, forum-counted-threads and tmc-atlas-visit-counted: that this visit already counted a chapter, a thread or a Story Atlas visit. This way we count nothing twice. Deleted when you close the tab.
-- closed-notices: the notices you closed at the top of the page. Deleted when you close the tab.
+- closed-notices: the notices you closed at the top of the page. Until you clear your browser’s storage.
 - offer-banner-hidden: the offer you closed at the top of the page. Until you clear your browser’s storage.
 - joinPrompt.visit and joinPrompt.notNow: whether we already asked you to join, and that you said “Not now”. This way we don’t ask you too often. The first is deleted when you close the tab. The second stays until you clear your browser’s storage.
 - kept-sketch: what you wrote in the small editor on the home page, so it becomes a draft in your new account. Deleted when you sign up. We don’t use it after 30 days.

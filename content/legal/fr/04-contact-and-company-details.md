@@ -1,6 +1,6 @@
 # Contact et mentions légales
 
-**Version 1.2, 24 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.3, 4 janvier 2027. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 
@@ -70,7 +70,7 @@ Voici notre point de contact pour les injonctions de retrait au titre du règlem
 
 Comment envoyer une injonction : utilisez notre formulaire de signalement et choisissez « Injonction de retrait d’une autorité ». Il ne faut pas de compte. Le formulaire accuse réception tout de suite, avec l’heure à laquelle nous l’avons reçue. Si le formulaire n’est pas disponible, écrivez à [authorities email].
 
-Dans l’heure. Nous retirons le contenu dans l’heure qui suit la réception d’une injonction de retrait, ou nous en bloquons l’accès dans tous les pays de l’UE. Une personne de notre équipe est d’astreinte en permanence pour le faire.
+Dans l’heure. Nous retirons le contenu dans l’heure qui suit la réception d’une injonction de retrait, ou nous en bloquons l’accès dans tous les pays de l’UE.
 
 Après le retrait, nous conservons le contenu retiré et les données connexes pendant six mois, comme le règlement l’exige. Nous en informons la personne qui l’a publié, sauf si vous nous demandez de ne pas le faire.
 

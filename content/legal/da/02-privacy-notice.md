@@ -1,6 +1,6 @@
 # Privatlivspolitik
 
-**Version 1.5, 31. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
+**Version 1.5.1, 4. januar 2027. Teksten er ikke gennemgået af en jurist endnu.**
 
 ## Kort fortalt
 
@@ -471,7 +471,7 @@ Det, vi gemmer på din enhed. Kun det, ghemotoc har brug for for at virke, fordi
 - tmc-atlas-visits, atlas-storyline-view og atlas-tree-swipe-seen: hvilke tip til Story Atlas du har set, og den visning, du har valgt. Indtil du rydder din browsers lager.
 - website-content:…: den seneste kopi af en side på webstedet, du har åbnet, som bliver vist, hvis siden ikke kan hentes. Indtil en nyere kopi erstatter den.
 - reader-counted-chapters, forum-counted-threads og tmc-atlas-visit-counted: at dette besøg allerede har talt et kapitel, en tråd eller et besøg i Story Atlas. Så tæller vi intet to gange. Slettes, når du lukker fanen.
-- closed-notices: de meddelelser, du har lukket øverst på siden. Slettes, når du lukker fanen.
+- closed-notices: de meddelelser, du har lukket øverst på siden. Indtil du rydder din browsers lager.
 - offer-banner-hidden: det tilbud, du har lukket øverst på siden. Indtil du rydder din browsers lager.
 - joinPrompt.visit og joinPrompt.notNow: om vi allerede har spurgt, om du vil være medlem, og at du sagde »Ikke nu«. Så spørger vi dig ikke for ofte. Den første slettes, når du lukker fanen. Den anden bliver, indtil du rydder din browsers lager.
 - kept-sketch: det, du skrev i den lille editor på forsiden, så det bliver til en kladde på din nye konto. Slettes, når du opretter en konto. Vi bruger det ikke efter 30 dage.

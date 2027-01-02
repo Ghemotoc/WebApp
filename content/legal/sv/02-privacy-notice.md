@@ -1,6 +1,6 @@
 # Integritetspolicy
 
-**Version 1.5, 31 december 2026. Texten är inte granskad av en jurist än.**
+**Version 1.5.1, 4 januari 2027. Texten är inte granskad av en jurist än.**
 
 ## I korthet
 
@@ -471,7 +471,7 @@ Det vi lagrar på din enhet. Bara det som ghemotoc behöver för att fungera, f�
 - tmc-atlas-visits, atlas-storyline-view och atlas-tree-swipe-seen: vilka tips i Story Atlas du har sett och vilken vy du har valt. Tills du rensar webbläsarens lagring.
 - website-content:…: den senaste kopian av en webbsida du öppnade, som visas om sidan inte går att ladda. Tills en nyare kopia ersätter den.
 - reader-counted-chapters, forum-counted-threads och tmc-atlas-visit-counted: att det här besöket redan har räknat ett kapitel, en tråd eller ett besök i Story Atlas. Då räknar vi inget två gånger. Raderas när du stänger fliken.
-- closed-notices: meddelandena du har stängt högst upp på sidan. Raderas när du stänger fliken.
+- closed-notices: meddelandena du har stängt högst upp på sidan. Tills du rensar webbläsarens lagring.
 - offer-banner-hidden: erbjudandet du har stängt högst upp på sidan. Tills du rensar webbläsarens lagring.
 - joinPrompt.visit och joinPrompt.notNow: om vi redan har frågat om du vill gå med, och att du svarade ”Inte nu”. Då frågar vi dig inte för ofta. Den första raderas när du stänger fliken. Den andra finns kvar tills du rensar webbläsarens lagring.
 - kept-sketch: det du skrev i den lilla editorn på startsidan, så att det blir ett utkast i ditt nya konto. Raderas när du skapar ett konto. Vi använder det inte efter 30 dagar.

@@ -1,6 +1,6 @@
 # Normas de la comunidad
 
-**Versión 1.1, 24 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.2, 4 de enero de 2027. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 
@@ -74,6 +74,8 @@ En ghemotoc hay lectores y personas que escriben tanto jóvenes como adultos. Pr
 - Grooming: una persona adulta que intenta crear una relación privada con alguien menor de 18 años. Por ejemplo, le pide imágenes, datos personales o que guarde un secreto, o le pide que pase a otra aplicación.
 - Compartir imágenes íntimas de cualquier persona, o amenazar con compartirlas.
 - Amenazas reales de hacer daño a alguien, o planes para hacerlo.
+
+Clásicos antiguos. Hay una sola excepción, y solo nuestro equipo puede usarla. Algunos libros antiguos de nuestra biblioteca contienen escenas que estas normas no permiten en textos nuevos. Conservamos estos libros porque forman parte de la historia de la literatura. Siempre están clasificados como Adultos, nadie menor de 18 años tiene permiso para abrirlos, y algunos siguen cerrados en algunos países por la ley de esos países. La excepción es solo para el propio libro antiguo. Nunca vale para una historia nueva, una fan fiction, un comentario o una imagen.
 
 Imágenes. Puedes subir cualquier imagen que no muestre a una persona real y que nunca contenga desnudos ni contenido sexual. Esto vale también para las historias para Adultos y para los dibujos.
 

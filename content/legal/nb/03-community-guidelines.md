@@ -1,6 +1,6 @@
 # Retningslinjer for fellesskapet
 
-**Versjon 1.1, 24. desember 2026. Teksten er ikke gjennomgått av en jurist ennå.**
+**Versjon 1.2, 4. januar 2027. Teksten er ikke gjennomgått av en jurist ennå.**
 
 ## Kort sagt
 
@@ -74,6 +74,8 @@ ghemotoc har både unge og voksne lesere og skribenter. Å holde unge trygge kom
 - Grooming: at en voksen prøver å bygge opp et privat forhold til noen under 18 år. For eksempel ber den voksne om bilder, personlige opplysninger eller hemmelighold, eller ber dem om å gå over til en annen app.
 - Å dele eller true med å dele intime bilder av noen.
 - Reelle trusler om å skade noen, eller planer om det.
+
+Gamle klassikere. Det finnes ett eneste unntak, og bare teamet vårt kan bruke det. Noen gamle bøker i biblioteket vårt inneholder scener som disse retningslinjene ikke tillater i nye tekster. Vi beholder disse bøkene fordi de er en del av litteraturhistorien. De har alltid aldersgrensen Voksne, ingen under 18 år har lov til å åpne dem, og noen av dem er stengt i enkelte land på grunn av loven der. Unntaket gjelder bare selve den gamle boken. Det gjelder aldri en ny fortelling, fanfiksjon, en kommentar eller et bilde.
 
 Bilder. Du kan laste opp alle bilder som ikke viser en virkelig person, og som aldri viser nakenhet eller noe seksuelt. Dette gjelder også fortellinger for Voksne og tegninger.
 

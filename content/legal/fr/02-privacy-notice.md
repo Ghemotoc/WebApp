@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Version 1.5, 31 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.5.1, 4 janvier 2027. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 
@@ -471,7 +471,7 @@ Ce que nous conservons sur ton appareil. Seulement ce dont ghemotoc a besoin pou
 - tmc-atlas-visits, atlas-storyline-view et atlas-tree-swipe-seen : les conseils du Story Atlas que tu as vus et la vue que tu as choisie. Jusqu’à ce que tu effaces le stockage de ton navigateur.
 - website-content:… : la dernière copie d’une page du site que tu as ouverte, montrée si la page ne se charge pas. Jusqu’à ce qu’une copie plus récente la remplace.
 - reader-counted-chapters, forum-counted-threads et tmc-atlas-visit-counted : le fait que cette visite a déjà compté un chapitre, une discussion ou une visite du Story Atlas. Ainsi, nous ne comptons rien deux fois. Supprimé quand tu fermes l’onglet.
-- closed-notices : les avis que tu as fermés en haut de la page. Supprimé quand tu fermes l’onglet.
+- closed-notices : les avis que tu as fermés en haut de la page. Jusqu’à ce que tu effaces le stockage de ton navigateur.
 - offer-banner-hidden : l’offre que tu as fermée en haut de la page. Jusqu’à ce que tu effaces le stockage de ton navigateur.
 - joinPrompt.visit et joinPrompt.notNow : si nous t’avons déjà proposé de t’inscrire, et le fait que tu as répondu « Pas maintenant ». Ainsi, nous ne te le demandons pas trop souvent. Le premier est supprimé quand tu fermes l’onglet. Le second reste jusqu’à ce que tu effaces le stockage de ton navigateur.
 - kept-sketch : ce que tu as écrit dans le petit éditeur de la page d’accueil, pour en faire un brouillon dans ton nouveau compte. Supprimé à ton inscription. Nous ne l’utilisons plus après 30 jours.

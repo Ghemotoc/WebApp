@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.3, 31 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.4, 4 ianuarie 2027. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -170,7 +170,7 @@ Oameni reali. Poți scrie ficțiune despre persoane publice reale dacă o marche
 - să pui într-o poveste informațiile private ale unor oameni reali;
 - să folosești ficțiunea ca să hărțuiești, să ameninți sau să ridiculizezi o persoană privată.
 
-Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, după partea ei cea mai puternică. „i”-ul de lângă fiecare clasificare spune pentru cine este, la fel ca Regulile comunității. Cititorii mai tineri decât o clasificare nu pot găsi și nu pot deschide povestea, iar scriitorii mai tineri decât ea nu pot publica la acea clasificare. Așadar, doar membrii de la 18 ani în sus pot citi sau publica povești pentru Adulți. Dacă credem că o clasificare e prea mică, o ridicăm și îți spunem de ce. Nu coborâm niciodată o clasificare aleasă de tine. O clasificare nu permite niciodată ceva ce Regulile comunității interzic.
+Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, după partea ei cea mai puternică. „i”-ul de lângă fiecare clasificare spune pentru cine este, la fel ca Regulile comunității. Cititorii mai tineri decât o clasificare nu pot găsi și nu pot deschide povestea, iar scriitorii mai tineri decât ea nu pot publica la acea clasificare. Așadar, doar membrii de la 18 ani în sus pot citi sau publica povești pentru Adulți. Aplicațiile noastre, când vor exista, nu arată texte clasificate Adulți. Membrii de la 18 ani în sus le pot citi pe site. Dacă credem că o clasificare e prea mică, o ridicăm și îți spunem de ce. Nu coborâm niciodată o clasificare aleasă de tine. O clasificare nu permite niciodată ceva ce Regulile comunității interzic.
 
 Scrisul cu AI. Când publici, alege „Fără AI”, „AI pentru idei sau schiță” sau „Scrisă parțial cu AI”. Uneori mai mulți cititori raportează că o poveste e scrisă cu AI, iar scriitorul nu a spus asta. Dacă moderatorii noștri confirmă, povestea primește eticheta „Scrisă cu AI, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de AI ca să decidem, pentru că greșesc des.
 
@@ -236,7 +236,7 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 
 **Text complet**
 
-Echipa noastră moderează ghemotoc, în română și engleză. Nu folosim companii de moderare din afară. Nu îți scanăm automat scrisul. Acționăm pe baza raportărilor. Când cineva raportează ceva sau când deschidem un caz în alt mod, salvăm o copie a textului așa cum era în acel moment, ca o schimbare de mai târziu să nu îl ascundă. Doar cei din echipă care pot deschide cazul văd această copie. Dacă moderatorii noștri nu cunosc limba unei raportări, textul poate fi tradus automat pentru ei. Decizia o ia întotdeauna o persoană. Oricine poate raporta, cu sau fără cont. Se pot raporta povești, capitole, comentarii, profiluri, spații, discuții, postări, imagini și mesaje. Ne ocupăm întâi de tot ce poate pune un copil în pericol.
+Echipa noastră moderează ghemotoc, în română și engleză. Nu folosim companii de moderare din afară. Nu scanăm automat textele publicate. Înainte să postezi ceva, rulează câteva verificări simple. Refuzăm numele de utilizator și pseudonimele cu înjurături, precum și numele care seamănă cu echipa noastră sau cu alt membru. Refuzăm linkurile nesigure și codul în orice text. În prima zi, un cont nou poate pune doar câteva linkuri într-un comentariu. Dacă un comentariu are cuvinte care pot răni, te întrebăm dacă vrei totuși să îl trimiți, iar tu decizi. Limităm și cât de lung poate fi un text și cât de des poți posta. Nicio verificare automată nu retrage un text deja publicat. Acționăm pe baza raportărilor. Când cineva raportează ceva sau când deschidem un caz în alt mod, salvăm o copie a textului așa cum era în acel moment, ca o schimbare de mai târziu să nu îl ascundă. Doar cei din echipă care pot deschide cazul văd această copie. Dacă moderatorii noștri nu cunosc limba unei raportări, textul poate fi tradus automat pentru ei. Decizia o ia întotdeauna o persoană. Oricine poate raporta, cu sau fără cont. Se pot raporta povești, capitole, comentarii, profiluri, spații, discuții, postări, imagini și mesaje. Ne ocupăm întâi de tot ce poate pune un copil în pericol.
 
 Ce putem face. Dacă ceva încalcă legea, acești termeni sau Regulile comunității, putem:
 

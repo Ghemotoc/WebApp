@@ -1,6 +1,6 @@
 # Contact și datele companiei
 
-**Versiunea 1.2, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.3, 4 ianuarie 2027. Un avocat nu a verificat-o încă.**
 
 > Aceasta este traducerea în română a primei ciorne în engleză. Nu a fost verificată de un avocat și nu este finală. Robert o citește înainte de lansare, iar un avocat român verifică ambele versiuni.
 
@@ -72,7 +72,7 @@ Acesta este punctul nostru de contact pentru ordinele de eliminare conform Regul
 
 Cum trimiteți un ordin: folosiți formularul nostru de raportare și alegeți „Ordin de eliminare de la o autoritate”. Nu aveți nevoie de cont. Formularul confirmă imediat primirea, cu ora la care l-am primit. Dacă formularul nu este disponibil, scrieți la [emailul pentru autorități].
 
-În cel mult o oră. Eliminăm conținutul în cel mult o oră de la primirea unui ordin de eliminare sau blocăm accesul la el în toate țările UE. Cineva din echipa noastră este de serviciu în permanență ca să poată face asta.
+În cel mult o oră. Eliminăm conținutul în cel mult o oră de la primirea unui ordin de eliminare sau blocăm accesul la el în toate țările UE.
 
 După eliminare, păstrăm conținutul eliminat și datele legate de el timp de șase luni, cum cere Regulamentul. O anunțăm pe persoana care l-a publicat, cu excepția cazului în care ne cereți să nu o facem.
 

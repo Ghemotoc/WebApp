@@ -1,6 +1,6 @@
 # Kontakt og juridiske oplysninger
 
-**Version 1.2, 24. december 2026. Teksten er ikke gennemgået af en jurist endnu.**
+**Version 1.3, 4. januar 2027. Teksten er ikke gennemgået af en jurist endnu.**
 
 ## Kort fortalt
 
@@ -70,7 +70,7 @@ Dette er vores kontaktpunkt for påbud om fjernelse efter forordning (EU) 2021/7
 
 Sådan sender du et påbud: Brug vores rapportformular, og vælg »Påbud om fjernelse fra en myndighed«. Det kræver ingen konto. Formularen bekræfter modtagelsen med det samme med det tidspunkt, vi modtog det. Hvis formularen ikke er tilgængelig, så skriv til [authorities email].
 
-Inden for én time. Vi fjerner indholdet inden for én time, efter at vi har modtaget et påbud om fjernelse, eller vi spærrer adgangen til det i alle EU-lande. Der er altid nogen fra vores team på vagt til at gøre det.
+Inden for én time. Vi fjerner indholdet inden for én time, efter at vi har modtaget et påbud om fjernelse, eller vi spærrer adgangen til det i alle EU-lande.
 
 Efter fjernelsen beholder vi det fjernede indhold og tilhørende data i seks måneder, som forordningen kræver. Vi fortæller det til den person, der lagde det op, medmindre I beder os lade være.
 

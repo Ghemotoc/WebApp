@@ -1,6 +1,6 @@
 # Community-Richtlinien
 
-**Version 1.1, 24. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.2, 4. Januar 2027. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 
@@ -74,6 +74,8 @@ Auf ghemotoc lesen und schreiben junge Menschen ebenso wie Erwachsene. Junge Men
 - Grooming: Eine erwachsene Person versucht, eine private Beziehung zu jemandem unter 18 aufzubauen. Sie bittet zum Beispiel um Bilder, persönliche Angaben oder Geheimhaltung oder darum, zu einer anderen App zu wechseln.
 - Intime Bilder von jemandem zu teilen oder damit zu drohen.
 - Echte Drohungen, jemanden zu verletzen, oder Pläne dafür.
+
+Alte Klassiker. Es gibt eine einzige Ausnahme, und nur unser Team kann sie nutzen. Einige alte Bücher in unserer Bibliothek enthalten Szenen, die diese Richtlinien in neuen Texten nicht erlauben. Wir behalten diese Bücher, weil sie zur Literaturgeschichte gehören. Sie haben immer die Freigabe Erwachsene, niemand unter 18 darf sie öffnen, und einige bleiben in manchen Ländern wegen der dortigen Gesetze geschlossen. Die Ausnahme gilt nur für das alte Buch selbst. Sie gilt nie für eine neue Geschichte, Fanfiction, einen Kommentar oder ein Bild.
 
 Bilder. Du kannst jedes Bild hochladen, das keine reale Person und nie Nacktheit oder etwas Sexuelles zeigt. Das gilt auch für Geschichten mit der Freigabe Erwachsene und für Zeichnungen.
 

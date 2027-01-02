@@ -1,6 +1,6 @@
 # Vilkår
 
-**Versjon 1.3, 31. desember 2026. Teksten er ikke gjennomgått av en jurist ennå.**
+**Versjon 1.4, 4. januar 2027. Teksten er ikke gjennomgått av en jurist ennå.**
 
 ## Kort sagt
 
@@ -170,7 +170,7 @@ Virkelige personer. Du kan skrive fiksjon om virkelige offentlige personer hvis 
 - legge private opplysninger om virkelige personer i en fortelling;
 - bruke fiksjon til å trakassere, true eller håne en privatperson.
 
-Aldersgrenser. Sett aldersgrensen For alle, Unge voksne eller Voksne på hver fortelling, ut fra den sterkeste delen. Symbolet «i» ved siden av hver aldersgrense sier hvem den er for, og det gjør også Retningslinjer for fellesskapet. Lesere som er yngre enn en aldersgrense, kan ikke finne eller åpne fortellingen, og skribenter som er yngre enn en aldersgrense, kan ikke publisere med den. Derfor kan bare medlemmer som er 18 år eller eldre, lese eller publisere fortellinger for Voksne. Hvis vi mener at en aldersgrense er for lav, hever vi den og forteller deg hvorfor. Vi senker aldri en aldersgrense du har valgt. En aldersgrense tillater aldri noe som Retningslinjer for fellesskapet forbyr.
+Aldersgrenser. Sett aldersgrensen For alle, Unge voksne eller Voksne på hver fortelling, ut fra den sterkeste delen. Symbolet «i» ved siden av hver aldersgrense sier hvem den er for, og det gjør også Retningslinjer for fellesskapet. Lesere som er yngre enn en aldersgrense, kan ikke finne eller åpne fortellingen, og skribenter som er yngre enn en aldersgrense, kan ikke publisere med den. Derfor kan bare medlemmer som er 18 år eller eldre, lese eller publisere fortellinger for Voksne. Appene våre viser, når de finnes, ingen verk med aldersgrensen Voksne. Medlemmer som er 18 år eller eldre, kan lese dem på nettstedet. Hvis vi mener at en aldersgrense er for lav, hever vi den og forteller deg hvorfor. Vi senker aldri en aldersgrense du har valgt. En aldersgrense tillater aldri noe som Retningslinjer for fellesskapet forbyr.
 
 Å skrive med KI. Når du publiserer, velger du «Ingen KI», «KI til idémyldring eller disposisjon» eller «Delvis skrevet av KI». Noen ganger rapporterer flere lesere at KI har skrevet en fortelling, og at skribenten ikke har sagt det. Hvis moderatorene våre bekrefter det, får fortellingen merkingen «Skrevet av KI uten at det er oppgitt», og du får en advarsel. Vi bruker aldri resultater fra KI-detektorer til å avgjøre det, fordi de ofte tar feil.
 
@@ -236,7 +236,7 @@ Hvert bekreftede brudd på opphavsretten er en anmerkning. En anmerkning varer i
 
 **Hele teksten**
 
-Vårt eget team modererer ghemotoc, på rumensk og engelsk. Vi bruker ingen eksterne modereringsselskaper. Vi skanner ikke tekstene dine automatisk. Vi handler ut fra rapporter. Når noen rapporterer noe, eller når vi åpner en sak om det på en annen måte, lagrer vi en kopi av teksten slik den var i det øyeblikket, slik at en senere endring ikke skjuler den. Bare de i teamet som har lov til å åpne saken, kan se kopien. Hvis moderatorene våre ikke kan lese språket i en rapport, kan vi la en maskin oversette den for dem. Det er alltid et menneske som avgjør. Hvem som helst kan rapportere en fortelling, et kapittel, en kommentar, en profil, et rom, en tråd, et innlegg, et bilde eller en melding, med eller uten konto. Vi tar først det som kan sette et barn i fare.
+Vårt eget team modererer ghemotoc, på rumensk og engelsk. Vi bruker ingen eksterne modereringsselskaper. Vi skanner ikke publiserte tekster automatisk. Noen enkle kontroller blir gjort før noe legges ut. Vi godtar ikke brukernavn og pseudonymer med banneord, og heller ikke navn som ligner på teamet vårt eller på et annet medlem. Vi godtar ikke utrygge lenker eller kode i noen tekst. Det første døgnet kan en ny konto bare legge noen få lenker i en kommentar. Hvis en kommentar har ord som kan såre, spør vi om du fortsatt vil sende den, og du bestemmer. Vi begrenser også hvor lang en tekst kan være, og hvor ofte du kan legge ut noe. Ingen automatisk kontroll fjerner en tekst som allerede er publisert. Vi handler ut fra rapporter. Når noen rapporterer noe, eller når vi åpner en sak om det på en annen måte, lagrer vi en kopi av teksten slik den var i det øyeblikket, slik at en senere endring ikke skjuler den. Bare de i teamet som har lov til å åpne saken, kan se kopien. Hvis moderatorene våre ikke kan lese språket i en rapport, kan vi la en maskin oversette den for dem. Det er alltid et menneske som avgjør. Hvem som helst kan rapportere en fortelling, et kapittel, en kommentar, en profil, et rom, en tråd, et innlegg, et bilde eller en melding, med eller uten konto. Vi tar først det som kan sette et barn i fare.
 
 Hva vi kan gjøre. Hvis noe bryter loven, disse vilkårene eller Retningslinjer for fellesskapet, kan vi:
 

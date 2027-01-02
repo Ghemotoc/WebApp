@@ -1,6 +1,6 @@
 # Regole della community
 
-**Versione 1.1, 24 dicembre 2026. Non ancora controllata da un avvocato.**
+**Versione 1.2, 4 gennaio 2027. Non ancora controllata da un avvocato.**
 
 ## In breve
 
@@ -74,6 +74,8 @@ ghemotoc ha lettori e autori giovani oltre che adulti. Proteggere i giovani vien
 - Adescamento: un adulto che cerca di costruire una relazione privata con chi ha meno di 18 anni. Per esempio, l’adulto chiede immagini, dati personali o segretezza, o chiede di spostarsi su un’altra app.
 - Condividere o minacciare di condividere immagini intime di qualcuno.
 - Minacce reali di fare del male a qualcuno, o progetti di farlo.
+
+Vecchi classici. C’è una sola eccezione, e può usarla solo il nostro team. Alcuni vecchi libri della nostra biblioteca contengono scene che queste regole non ammettono nei testi nuovi. Teniamo questi libri perché fanno parte della storia della letteratura. Sono sempre classificati Adulti, chi ha meno di 18 anni non ha il permesso di aprirli, e alcuni restano chiusi in certi paesi a causa della legge di quei paesi. L’eccezione vale solo per il vecchio libro in sé. Non vale mai per una storia nuova, una fan fiction, un commento o un’immagine.
 
 Immagini. Puoi caricare qualsiasi immagine che non mostri nessuna persona reale e che non contenga mai nudità o contenuti sessuali. Vale anche per le storie Adulti e per i disegni.
 

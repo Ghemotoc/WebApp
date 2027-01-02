@@ -1,6 +1,6 @@
 # Règles de la communauté
 
-**Version 1.1, 24 décembre 2026. Aucun avocat n’a encore relu ce texte.**
+**Version 1.2, 4 janvier 2027. Aucun avocat n’a encore relu ce texte.**
 
 ## En bref
 
@@ -74,6 +74,8 @@ Sur ghemotoc, des jeunes lisent et écrivent, et des adultes aussi. La sécurit�
 - La sollicitation d’enfants à des fins sexuelles (grooming) : un adulte qui essaie de créer une relation privée avec une personne de moins de 18 ans. Par exemple, l’adulte demande des images, des détails personnels ou le secret, ou lui demande de passer sur une autre appli.
 - Partager ou menacer de partager des images intimes de quelqu’un.
 - De vraies menaces de faire du mal à quelqu’un, ou des projets pour le faire.
+
+Classiques anciens. Il existe une seule exception, et seule notre équipe peut l’utiliser. Certains livres anciens de notre bibliothèque contiennent des scènes que ces règles ne permettent pas dans de nouveaux textes. Nous gardons ces livres, car ils font partie de l’histoire de la littérature. Ils sont toujours classés Adultes, aucune personne de moins de 18 ans n’a le droit de les ouvrir, et certains restent fermés dans certains pays à cause de la loi qui s’y applique. L’exception vaut seulement pour le livre ancien lui-même. Elle ne couvre jamais une nouvelle histoire, une fan fiction, un commentaire ou une image.
 
 Images. Tu peux téléverser toute image qui ne montre aucune personne réelle et qui ne contient jamais de nudité ni de contenu sexuel. Cela vaut aussi pour les histoires Adultes et pour les dessins.
 

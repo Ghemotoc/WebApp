@@ -1,4 +1,4 @@
--- Database test for Terms of use 1.1 and Privacy notice 1.4 (1.3 and 1.5 since S1-E10-40, which keep every line checked here), Community guidelines 1.1, Accessibility
+-- Database test for Terms of use 1.1 and Privacy notice 1.4 (1.3 and 1.5 since S1-E10-40, and Privacy 1.5.1 since S1-E11-10, which keep every line checked here), Community guidelines 1.1, Accessibility
 -- statement 1.1 and Contact and company details 1.2 (story S1-E14-12).
 -- Covers: the five versions are current in English and Romanian and nobody accepts again; the pages
 -- say how long a ban lasts, that a banned person gets a copy of their data and when their content is
@@ -27,9 +27,9 @@ create temporary table current_pages on commit drop as
 select results_eq(
   $$ select slug || ' ' || language || ' ' || version_label from current_pages
      where language in ('en', 'ro') order by slug, language $$,
-  array['accessibility en 1.1', 'accessibility ro 1.1', 'contact en 1.2', 'contact ro 1.2',
-        'guidelines en 1.1', 'guidelines ro 1.1', 'privacy en 1.5', 'privacy ro 1.5',
-        'terms en 1.3', 'terms ro 1.3'],
+  array['accessibility en 1.1', 'accessibility ro 1.1', 'contact en 1.3', 'contact ro 1.3',
+        'guidelines en 1.2', 'guidelines ro 1.2', 'privacy en 1.5.1', 'privacy ro 1.5.1',
+        'terms en 1.4', 'terms ro 1.4'],
   'the five new versions are current in English and Romanian');
 
 -- Step 2: no important change.

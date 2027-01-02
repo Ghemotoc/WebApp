@@ -509,11 +509,12 @@ update public.feature_flags set is_enabled = false where key = 'didit_live';
 -- it off inside its own transaction to prove the no-check path.
 update public.feature_flags set is_enabled = false where key = 'picture_uploads';
 update public.feature_flags set is_enabled = true where key = 'picture_check';
--- The one-off site notice about Privacy notice 1.6 has already ended locally and in CI
--- (LEGAL-COUNTRY-1, migration …101306): it shows for 30 days on the live site, but the older tests
+-- The one-off site notices have already ended locally and in CI: about Privacy notice 1.6
+-- (LEGAL-COUNTRY-1, migration …101306) and about reports that keep the text (S1-E10-40). Each shows for 30 days on the live site, but the older tests
 -- expect no notice until they publish their own, and tests must not change on the day it ends.
 -- supabase/tests/database/566-privacy-1-6-and-site-notice.test.sql brings it back inside its own
--- transaction to prove what visitors read.
+-- transaction to prove what visitors read, and 750-notice-reports-keep-the-text.test.sql does the
+-- same for the second one.
 update public.cms_versions
 set show_from = public.romania_today() - 2, show_until = public.romania_today() - 1
-where content_kind = 'notice' and entry_key = 'privacy-notice-1-6';
+where content_kind = 'notice' and entry_key in ('privacy-notice-1-6', 'reports-keep-the-text');

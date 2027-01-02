@@ -50,7 +50,8 @@ select is(
         versions.version_label collate "C"))
    from public.legal_document_versions as versions
    join public.legal_documents as documents on documents.id = versions.document_id
-   where versions.version_label !~ '^[1-9][0-9]*[.][0-9]+$'),
+   -- Labels with three parts, such as Privacy 1.5.1, are newer versions too (S1-E11-10).
+   where versions.version_label !~ '^[1-9][0-9]*([.][0-9]+)+$'),
   '91129109d2bf248825d60017352bea4a',
   'every older version keeps its text, language, importance and go-live time');
 

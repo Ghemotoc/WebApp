@@ -1,6 +1,6 @@
 # Kontakt und Impressum
 
-**Version 1.2, 24. Dezember 2026. Der Text wurde noch nicht anwaltlich geprüft.**
+**Version 1.3, 4. Januar 2027. Der Text wurde noch nicht anwaltlich geprüft.**
 
 ## Kurz gesagt
 
@@ -70,7 +70,7 @@ Das ist unsere Kontaktstelle für Entfernungsanordnungen nach der Verordnung (EU
 
 So senden Sie eine Anordnung: Nutzen Sie unser Meldeformular und wählen Sie „Entfernungsanordnung einer Behörde“. Ein Konto ist nicht nötig. Das Formular bestätigt den Eingang sofort, mit der Uhrzeit. Wenn das Formular nicht erreichbar ist, schreiben Sie an [authorities email].
 
-Innerhalb einer Stunde. Wir entfernen die Inhalte innerhalb einer Stunde nach Eingang einer Entfernungsanordnung oder sperren den Zugang dazu in jedem EU-Land. Dafür ist jederzeit jemand aus unserem Team in Bereitschaft.
+Innerhalb einer Stunde. Wir entfernen die Inhalte innerhalb einer Stunde nach Eingang einer Entfernungsanordnung oder sperren den Zugang dazu in jedem EU-Land.
 
 Nach dem Entfernen bewahren wir die entfernten Inhalte und die zugehörigen Daten sechs Monate auf, wie die Verordnung es verlangt. Wir sagen es der Person, die sie gepostet hat, außer Sie weisen uns an, das nicht zu tun.
 

@@ -1,6 +1,6 @@
 # Contacto e información legal
 
-**Versión 1.2, 24 de diciembre de 2026. Todavía no la ha revisado un abogado.**
+**Versión 1.3, 4 de enero de 2027. Todavía no la ha revisado un abogado.**
 
 ## En resumen
 
@@ -70,7 +70,7 @@ Este es nuestro punto de contacto para las órdenes de retirada según el Reglam
 
 Cómo enviar una orden: use nuestro formulario de denuncia y elija “Orden de retirada de una autoridad”. No hace falta una cuenta. El formulario confirma la recepción de inmediato, con la hora en que la recibimos. Si el formulario no está disponible, escriba a [authorities email].
 
-En el plazo de una hora. Retiramos el contenido en el plazo de una hora desde que recibimos una orden de retirada, o bloqueamos el acceso a él en todos los países de la UE. Siempre hay una persona de nuestro equipo de guardia para hacerlo.
+En el plazo de una hora. Retiramos el contenido en el plazo de una hora desde que recibimos una orden de retirada, o bloqueamos el acceso a él en todos los países de la UE.
 
 Después de la retirada, conservamos el contenido retirado y los datos relacionados durante seis meses, como exige el Reglamento. Se lo decimos a la persona que lo publicó, a menos que usted nos diga que no lo hagamos.
 

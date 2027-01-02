@@ -1,6 +1,6 @@
 # Kontakt og juridiske opplysninger
 
-**Versjon 1.2, 24. desember 2026. Teksten er ikke gjennomgått av en jurist ennå.**
+**Versjon 1.3, 4. januar 2027. Teksten er ikke gjennomgått av en jurist ennå.**
 
 ## Kort sagt
 
@@ -70,7 +70,7 @@ Dette er kontaktpunktet vårt for pålegg om å fjerne innhold etter forordning 
 
 Slik sender du et pålegg: Bruk rapportskjemaet vårt, og velg «Pålegg om fjerning fra en myndighet». Du trenger ikke en konto. Skjemaet bekrefter med en gang at vi har fått pålegget, med klokkeslettet vi fikk det. Hvis skjemaet er utilgjengelig, kan du skrive til [authorities email].
 
-Innen én time. Vi fjerner innholdet innen én time etter at vi har fått et pålegg om det, eller vi sperrer tilgangen til det i alle EU-land. Noen i teamet vårt har alltid vakt for å gjøre dette.
+Innen én time. Vi fjerner innholdet innen én time etter at vi har fått et pålegg om det, eller vi sperrer tilgangen til det i alle EU-land.
 
 Etter fjerningen beholder vi det fjernede innholdet og data som hører til det, i seks måneder, slik forordningen krever. Vi sier fra til den som la det ut, med mindre dere ber oss om å la være.
 
