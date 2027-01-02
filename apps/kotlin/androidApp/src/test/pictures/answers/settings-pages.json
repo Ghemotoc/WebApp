@@ -1005,6 +1005,15 @@
         "can_show_stories_in_search": true
     },
     "my_reading_languages {}": null,
+    "my_report_detail_requests {}": [
+        {
+            "request_id": "00000000-0000-4000-8000-000000000097",
+            "report_reference": "R-000031",
+            "reason": "spam",
+            "question": "Which link in the comment did you open, and where did it lead? A few words are enough.",
+            "asked_at": "2026-12-28T10:00:00+00:00"
+        }
+    ],
     "my_reports {}": [
         {
             "reference": "R-000031",

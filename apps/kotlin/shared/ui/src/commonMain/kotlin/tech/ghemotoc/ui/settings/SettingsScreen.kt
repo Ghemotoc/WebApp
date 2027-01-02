@@ -24,6 +24,7 @@ import tech.ghemotoc.ui.components.RowTo
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.decisions.ReportQuestions
 import tech.ghemotoc.ui.decisions.ReportsScreen
 import tech.ghemotoc.ui.firstchoices.LikesScreen
 import tech.ghemotoc.ui.help.ContactScreen
@@ -71,6 +72,8 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
             // A tablet's menu opens this page for a visitor too (S1-E16-53).
             PageList(pagesForVisitors)
         } else {
+            // First, like on the website: somebody waits for the answer.
+            ReportQuestions()
             PageList(listedPages)
             LogOut()
         }

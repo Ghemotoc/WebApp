@@ -11,6 +11,9 @@ import tech.ghemotoc.ui.navigation.TopLevelDestination
 
 private const val LARGEST = 2f
 
+/** The row with a moderator's question, in answers/settings-pages.json. */
+private const val ABOUT_REPORT = "About report R-000031 (Spam)"
+
 /** One settings page, under the name "settings-help". */
 private fun shotOf(page: SettingsPage): Shot =
     Shot("settings-${page.pageName}", TopLevelDestination.Profile, AppRoute.SettingsPart(page))
@@ -31,6 +34,10 @@ internal fun settingsShots(): List<Shot> {
     return SettingsPage.entries.map(::shotOf) + listOf(
         shotOf(SettingsPage.Language).copy(name = "settings-language-sv", language = "sv"),
         settings.copy(name = "settings-list-large", textSize = LARGEST),
+        // A moderator's question about a report stands first (S1-E16-97).
+        settings.copy(name = "window-report-question", taps = listOf(ABOUT_REPORT)),
+        settings.copy(name = "window-report-question-missing", taps = listOf(ABOUT_REPORT, "Send answer")),
+        settings.copy(name = "window-report-question-large", textSize = LARGEST, taps = listOf(ABOUT_REPORT)),
         shotOf(SettingsPage.Messages).copy(name = "settings-messages-night", device = Device.PhoneNight),
         shotOf(SettingsPage.Language).copy(name = "settings-language-ro", language = "ro"),
         shotOf(SettingsPage.Privacy).copy(name = "settings-privacy-ro-large", language = "ro", textSize = LARGEST),
