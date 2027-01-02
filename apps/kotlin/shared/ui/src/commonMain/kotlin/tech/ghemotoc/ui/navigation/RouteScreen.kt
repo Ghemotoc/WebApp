@@ -46,12 +46,12 @@ import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
 import tech.ghemotoc.ui.library.ShelfScreen
-import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
-import tech.ghemotoc.ui.ownstory.StorySettingsScreen
-import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.names.CharacterNamesScreen
 import tech.ghemotoc.ui.names.NameSearchScreen
 import tech.ghemotoc.ui.names.NamesByLetterScreen
+import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
+import tech.ghemotoc.ui.ownstory.StorySettingsScreen
+import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.prompts.EarlierPromptsScreen
 import tech.ghemotoc.ui.prompts.OnePromptScreen
 import tech.ghemotoc.ui.prompts.PromptListScreen
@@ -73,6 +73,7 @@ import tech.ghemotoc.ui.storylanguages.StoryLanguagesScreen
 import tech.ghemotoc.ui.storylanguages.TranslateChapterScreen
 import tech.ghemotoc.ui.storylanguages.TranslationChaptersScreen
 import tech.ghemotoc.ui.storystats.StoryStatsScreen
+import tech.ghemotoc.ui.storyworld.SharedPlace
 import tech.ghemotoc.ui.storyworld.StoryWorldScreen
 import tech.ghemotoc.ui.write.ChapterEditorPage
 import tech.ghemotoc.ui.write.StoryChaptersScreen
@@ -163,7 +164,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.TranslateChapter -> TranslateChapterScreen(route.chapterCode, modifier)
         is AppRoute.ChapterHistory -> ChapterHistoryScreen(route.chapterCode, modifier)
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
-        is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)
+        is AppRoute.StoryWorld -> StoryWorldScreen(SharedPlace(route.storySlug), route.itemId, modifier)
         is AppRoute.StorySeries -> SeriesScreen(route.storySlug, modifier)
         is AppRoute.Series -> PublicSeriesScreen(route.seriesSlug, modifier)
         is AppRoute.HelpTopic -> HelpTopicScreen(route.topic, modifier)

@@ -5,6 +5,7 @@
     <string name="appAtlas__readersSee">Readers see %1$s.</string>
     <!-- %1 = characters, %2 = entries -->
     <string name="appAtlas__readersSeeCounts">Readers see %1$s and %2$s.</string>
+    <string name="appAtlas__readersIntro">Other members can’t see the plan until an area is on. Keep one character or entry back with Keep private on its page, and one relationship on the website.</string>
     <string name="appAtlas__onWebsite">On the website</string>
     <string name="appAtlas__newAct">New act</string>
     <string name="appAtlas__newEvent">New event</string>
@@ -13,7 +14,6 @@
     <string name="appAtlas__eventFailed">The event wasn’t deleted. Try again.</string>
     <!-- %1 = title -->
     <string name="appAtlas__deleteEvent">Delete “%1$s”? This can’t be undone.</string>
-    <string name="appAtlas__characterHint">Readers see this character while Characters, the map or tree is public.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Act %1$s. %2$s</string>
     <string name="appAtlas__limit">One story can’t hold more on the Free plan.</string>

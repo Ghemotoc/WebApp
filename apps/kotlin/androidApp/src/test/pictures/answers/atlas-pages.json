@@ -1082,6 +1082,11 @@
           "summary": "Her father, who built the lift.",
           "occupation": "Engineer"
         },
+        "show_from": {
+          "code": "smp00504",
+          "position": 4,
+          "title": "Forty lamps"
+        },
         "first_appearance": "smp00502",
         "updated_at": "2026-12-20T10:00:00+00:00"
       },
@@ -2215,8 +2220,35 @@
       },
       "e3": {
         "is_private": true
+      },
+      "c2": {
+        "is_private": false,
+        "show_from": "smp00504"
       }
-    }
+    },
+    "sheet_parts": {
+      "c1": [
+        "basics",
+        "look_and_voice"
+      ]
+    },
+    "chapters": [
+      {
+        "code": "smp00501",
+        "position": 1,
+        "title": "The first Thursday"
+      },
+      {
+        "code": "smp00503",
+        "position": 3,
+        "title": ""
+      },
+      {
+        "code": "smp00504",
+        "position": 4,
+        "title": "Forty lamps"
+      }
+    ]
   },
   "story_storyline {\"story_slug\":\"sample-5\"}": {
     "outcome": "ok",

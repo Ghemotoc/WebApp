@@ -3,6 +3,7 @@
   "keys": [
     "appReader:lookUpWord",
     "appSettings:showOnlineHint",
+    "appAtlas:readersIntro",
     "appWrite:writingDaysHint",
     "common:website.landing.passageFromMember",
     "editor:layout.hints.script",

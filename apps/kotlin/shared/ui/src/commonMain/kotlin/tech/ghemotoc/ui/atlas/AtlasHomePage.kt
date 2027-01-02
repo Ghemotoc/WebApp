@@ -160,6 +160,7 @@ private fun PartsOfAtlas(overview: AtlasOverview, storySlug: String, isPoetry: B
             val count = pluralStringResource(Res.plurals.appAtlas__open, overview.counts.ideas, overview.counts.ideas)
             SettingRow(stringResource(Res.string.atlas__ideas__heading), { open(AtlasPage.Notes, null) }, value = count)
         }
+        row { SettingRow(stringResource(Res.string.atlas__readers__heading), { open(AtlasPage.Readers, null) }) }
         row { SettingRow(stringResource(Res.string.atlas__nav__marketing), { open(AtlasPage.Marketing, null) }) }
         row { SettingRow(stringResource(Res.string.appAtlas__onWebsite), onWebsite) }
     }
@@ -285,5 +286,5 @@ private fun websiteLines(address: String, areas: List<String>): List<Pair<String
         add(Res.string.atlas__readers__areas__names__family_tree to "$address/connections")
     }
     if (AtlasArea.STORYLINE in areas) add(Res.string.atlas__storyline__views__lanes to "$address/storyline")
-    add(Res.string.atlas__readers__heading to "$address/readers")
+    add(Res.string.atlas__home__heading to address)
 }

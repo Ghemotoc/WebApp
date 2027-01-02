@@ -3858,6 +3858,22 @@ object SetCharacterPictureRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function set_character_public_parts(). */
+object SetCharacterPublicPartsRpc {
+    /** The name to call it by. */
+    const val NAME = "set_character_public_parts"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("character_id") val characterId: String,
+        @SerialName("parts") val parts: List<String>,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function set_checks_personal_details(). */
 object SetChecksPersonalDetailsRpc {
     /** The name to call it by. */
@@ -4234,6 +4250,23 @@ object SetPlanItemPrivacyRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function set_plan_item_show_from(). */
+object SetPlanItemShowFromRpc {
+    /** The name to call it by. */
+    const val NAME = "set_plan_item_show_from"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("chapter_code") val chapterCode: String,
+        @SerialName("in_story_slug") val inStorySlug: String? = null,
+        @SerialName("item_id") val itemId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function set_profile_audience(). */
 object SetProfileAudienceRpc {
     /** The name to call it by. */
@@ -4367,6 +4400,22 @@ object SetStoryInReadingListRpc {
     data class Args(
         @SerialName("is_in") val isIn: Boolean,
         @SerialName("list_id") val listId: String,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function set_story_public_areas(). */
+object SetStoryPublicAreasRpc {
+    /** The name to call it by. */
+    const val NAME = "set_story_public_areas"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("areas") val areas: List<String>,
         @SerialName("story_slug") val storySlug: String,
     )
 

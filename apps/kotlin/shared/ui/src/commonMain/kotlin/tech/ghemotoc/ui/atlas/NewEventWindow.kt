@@ -19,7 +19,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.StoryEvent
-import tech.ghemotoc.data.Storyline
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.TextField
@@ -46,7 +45,7 @@ private data class EventDraft(val title: String = "", val date: String = "", val
 
 /** The window. */
 @Composable
-internal fun NewEventWindow(storySlug: String, model: AtlasPageModel<Storyline>, onClose: () -> Unit) {
+internal fun NewEventWindow(storySlug: String, model: AtlasPageModel<TimelineContent>, onClose: () -> Unit) {
     val atlas = LocalGhemotocBackend.current.atlas
     val saving by model.saving.collectAsStateWithLifecycle()
     var draft by remember { mutableStateOf(EventDraft()) }

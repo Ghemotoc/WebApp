@@ -19,7 +19,6 @@
   "upToChapter": "Jusqu’au chapitre {{number}}",
   "eventFailed": "L’événement n’a pas été supprimé. Réessaie.",
   "deleteEvent": "Supprimer « {{title}} » ? On ne peut pas annuler.",
-  "characterHint": "Le public voit ce personnage tant que Personnages, la carte ou l’arbre est public.",
   "actHeading": "Acte {{number}}. {{name}}",
   "limit": "Avec la formule Gratuit, une histoire ne peut pas en contenir plus.",
   "person": "Personne",

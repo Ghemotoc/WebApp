@@ -221,6 +221,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The member's own data requests (S1-E16-100). */
     val dataRequests: DataRequestRepository = DataRequestRepository(calls, services.accountFiles)
 
+    /** What readers see of the member's own Atlas, and from which chapter. */
+    val readerView: ReaderViewRepository = ReaderViewRepository(calls)
+
     /** What writers share of an Atlas with readers. */
     val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)
 

@@ -20,6 +20,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
+import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.then
@@ -32,7 +33,6 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appAtlas__characterHint
 import tech.ghemotoc.ui.resources.atlas__bible__entry__more
 import tech.ghemotoc.ui.resources.atlas__characters__delete__button
 import tech.ghemotoc.ui.resources.atlas__characters__delete__confirm
@@ -47,13 +47,15 @@ import tech.ghemotoc.ui.resources.atlas__connections__heading
 import tech.ghemotoc.ui.resources.atlas__connections__list__none
 import tech.ghemotoc.ui.resources.atlas__fieldsSection__heading
 import tech.ghemotoc.ui.resources.atlas__ideas__add__button
+import tech.ghemotoc.ui.resources.atlas__readers__item__characterHint
+import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.manageChapters__rename
 import tech.ghemotoc.ui.resources.manageChapters__save
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
-/** What the page shows. @property isPrivate true when the database keeps this character from readers. */
-internal data class CharacterContent(val cast: AtlasCast, val keptPrivate: Set<String>)
+/** What the page shows. @property visibility what readers see of the story. */
+internal data class CharacterContent(val cast: AtlasCast, val visibility: PlanVisibility)
 
 /** The window that is open. */
 private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Relationship }
@@ -64,7 +66,7 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "atlas-character-$characterId") {
         AtlasPageModel(backend) {
-            backend.atlas.cast(storySlug).then { cast -> backend.atlas.keptPrivate(storySlug).map { CharacterContent(cast, it) } }
+            backend.atlas.cast(storySlug).then { cast -> backend.readerView.visibility(storySlug).map { CharacterContent(cast, it) } }
         }
     }
     val state by model.loader.state.collectAsStateWithLifecycle()
@@ -99,7 +101,7 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
     }
 }
 
-/** The page itself, from the face to the switch. */
+/** The page itself, from the face to what readers see. */
 @Composable
 private fun CharacterSheet(
     character: AtlasCharacter,
@@ -108,19 +110,22 @@ private fun CharacterSheet(
     onEdit: (SheetGroup) -> Unit,
     onAdd: () -> Unit,
 ) {
-    val atlas = LocalGhemotocBackend.current.atlas
+    val save: SaveChange = { change -> model.save(change) }
     PageList {
         item(key = "face") { PageSection { CharacterHead(character, firstChapterOf(character, content.cast)) } }
         sheetGroups(content.cast).forEach { group ->
             item(key = group.place.key) { GroupOnSheet(group, character) { onEdit(group) } }
         }
         relationshipRows(character, content.cast, content.cast.story.slug, onAdd)
-        item(key = "private") {
+        item(key = "readers") {
             PageSection(top = GhemotocSpace.section) {
-                KeepPrivateSwitch(Res.string.appAtlas__characterHint, character.id in content.keptPrivate) { isPrivate ->
-                    model.save({ atlas.setKeptPrivate(character.id, isPrivate) })
-                }
+                val heading = stringResource(Res.string.atlas__readers__item__heading)
+                val item = PlanItem(character.id, content.cast.story.slug)
+                VisibilityRows(item, content.visibility, Res.string.atlas__readers__item__characterHint, save, heading)
             }
+        }
+        item(key = "parts") {
+            PageSection(top = GhemotocSpace.section) { SheetPartRows(character.id, content.cast.details, content.visibility, save) }
         }
     }
 }

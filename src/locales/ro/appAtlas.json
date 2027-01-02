@@ -16,7 +16,6 @@
   "upToChapter": "Până la capitolul {{number}}",
   "eventFailed": "Evenimentul nu a fost șters. Încearcă din nou.",
   "deleteEvent": "Ștergi „{{title}}”? Nu se mai poate recupera.",
-  "characterHint": "Cititorii văd personajul cât timp Personaje, harta sau arborele sunt publice.",
   "actHeading": "Actul {{number}}. {{name}}",
   "limit": "O poveste nu poate avea mai multe pe planul Gratuit.",
   "person": "Persoană",
