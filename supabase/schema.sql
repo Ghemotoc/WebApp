@@ -22867,6 +22867,16 @@ declare
   meaning_ids uuid[];
   first_languages text[] := case when coalesce(btrim(languages_first), '') <> ''
     then string_to_array(replace(languages_first, ' ', ''), ',') end;
+  -- S1-E5-59: a word can fit thousands of stories ("ma", "the"). Only this many, the most popular,
+  -- are scored by relevance; reading every title and word list is what ran past the time limit.
+  scored_limit constant integer := 500;
+  -- S1-E5-59: stories whose title is exactly the search. They are always scored and come first.
+  -- Found through the index stories_folded_title. A title hidden by moderators doesn't count, so
+  -- the order never gives it away.
+  exact_title_ids uuid[] := case when list_kind = 'search' then array(
+    select stories.id from public.stories
+    where stories.deleted_at is null and stories.title_hidden_at is null
+      and public.search_fold(stories.title) = public.search_fold(list_key)) end;
 begin
   -- Step 1: check what was asked for.
   if list_kind is null or not public.is_story_list_kind(list_kind) then
@@ -22968,19 +22978,45 @@ begin
            or public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
                                                  highest_rating, left_out_labels))
   ),
-  -- Step 2a: a search's word score, read from the kept search row instead of building it again
-  -- for every story, and (SEARCH-2d) whether the words matched at all.
-  scored as (
+  -- Step 2a (S1-E5-59): a search by relevance numbers its matches by the popularity kept in
+  -- story_scores, the reader's languages first. No title or word list is read for this.
+  ranked as (
     select listed.*,
-      case when ordering = 'relevance' then
-        (case when public.search_fold(listed.title) like search_pattern then 2 else 0 end)
+      case when ordering = 'relevance' then row_number() over (order by
+        case when first_languages is not null then listed.language_code = any(first_languages) end desc,
+        -- Almost every classic still has popularity 0, so the title decides first: the search as
+        -- whole words in the title, then inside it. The kept search text starts with the title
+        -- without accents, so nothing is folded here.
+        case when ' ' || left(words.search_text, char_length(listed.title) + 3) || ' '
+                  like '% ' || btrim(search_pattern, '%') || ' %' then 2
+             when left(words.search_text, char_length(listed.title) + 3) like search_pattern then 1
+             else 0 end desc,
+        coalesce(popularity.score, 0) desc, listed.slug) end as popular_place
+    from listed
+    left join public.story_search_documents as words
+      on ordering = 'relevance' and words.story_id = listed.id
+    left join public.story_scores as popularity
+      on ordering = 'relevance' and popularity.story_id = listed.id
+  ),
+  -- Step 2a: a search's word score, read from the kept search row instead of building it again
+  -- for every story, and (SEARCH-2d) whether the words matched at all. Only the first 500 by
+  -- title and popularity, the exact titles and the stories found by meaning get one (S1-E5-59); the others
+  -- follow them in the same order.
+  scored as (
+    select ranked.*,
+      case when wanted.is_scored then
+        (case when public.search_fold(ranked.title) like search_pattern then 2 else 0 end)
         + ts_rank(coalesce(documents.document, ''::tsvector), search_terms) end as word_score,
-      case when ordering = 'relevance' and meaning_ids is not null then
+      case when wanted.is_scored and meaning_ids is not null then
         documents.document @@ search_terms or documents.search_text like search_pattern
         end as is_word_match
-    from listed
+    from ranked
+    cross join lateral (select ordering = 'relevance'
+      and (ranked.popular_place <= scored_limit or ranked.id = any (exact_title_ids)
+           or ranked.id = any (meaning_ids)
+           or ranked.edition_of_story_id = any (meaning_ids)) is true as is_scored) as wanted
     left join public.story_search_documents as documents
-      on ordering = 'relevance' and documents.story_id = listed.id
+      on wanted.is_scored and documents.story_id = ranked.id
   ),
   -- Step 2b (SEARCH-2d): each word match's place among the word matches, best first.
   placed as (
@@ -22995,11 +23031,13 @@ begin
         -- CLASSICS-ORDER (Robert, 27 Nov 2026, 20:33 UTC): stories in the reader's languages
         -- first, then every other language, each part in the list's own order.
         case when first_languages is not null then listed.language_code = any(first_languages) end desc,
+        -- S1-E5-59: a story whose title is exactly the search comes first.
+        case when ordering = 'relevance' then listed.id = any (exact_title_ids) end desc,
         -- Relevance, as story_search_rank(): 2 for the term inside the title, plus the word rank
         -- (word_score, worked out in "scored"). SEARCH-2d: with stories found by meaning, the two
         -- orders are fused by Reciprocal Rank Fusion: 1 / (60 + place among the word matches)
         -- plus 1 / (60 + place among the meaning matches), 60 being the usual constant.
-        case when ordering = 'relevance' and meaning_ids is null then listed.word_score end desc,
+        case when ordering = 'relevance' and meaning_ids is null then listed.word_score end desc nulls last,
         case when ordering = 'relevance' and meaning_ids is not null then
           coalesce(1.0 / (60 + listed.word_place), 0)
           + coalesce(1.0 / (60 + coalesce(array_position(meaning_ids, listed.id),
