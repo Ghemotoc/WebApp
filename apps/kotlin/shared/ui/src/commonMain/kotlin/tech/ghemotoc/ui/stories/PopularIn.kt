@@ -6,13 +6,9 @@
  */
 package tech.ghemotoc.ui.stories
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickLink
 import tech.ghemotoc.ui.platform.countryName
@@ -22,8 +18,6 @@ import tech.ghemotoc.ui.resources.discovery__popularIn__label
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.teamtexts.stringResource
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Everywhere first, then the countries by their names in the app's language. */
 @Composable
@@ -34,20 +28,16 @@ internal fun popularPlaceChoices(countries: List<String>): List<PickChoice<Strin
 }
 
 /**
- * The line: "Popular in" and the country as a link that opens the others.
+ * The country in use as a link that opens the others, close under the shelf's name. "Popular in" is only
+ * spoken: the name above already says it (Sasha, 2 Jan 2027).
  *
  * @param picked the country in use, or null for everywhere.
  */
 @Composable
 internal fun PopularInLine(countries: List<String>, picked: String?, onPick: (String?) -> Unit, modifier: Modifier = Modifier) {
     val label = stringResource(Res.string.discovery__popularIn__label)
-    FlowRow(
-        modifier,
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        // The link says both words, so a screen reader hears them once.
-        Text(label, Modifier.clearAndSetSemantics { }, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
-        PickLink(label, popularPlaceChoices(countries), picked, onPick)
+    Box(modifier) {
+        // Twice 8 under the words moves them 8 up.
+        PickLink(label, popularPlaceChoices(countries), picked, roomUnder = GhemotocSpace.large, onPick = onPick)
     }
 }

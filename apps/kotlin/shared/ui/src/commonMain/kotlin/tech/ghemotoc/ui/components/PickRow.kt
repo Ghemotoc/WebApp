@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Text
@@ -25,6 +26,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -62,9 +64,20 @@ internal fun <Value> PickRow(name: String, choices: List<PickChoice<Value>>, pic
     )
 }
 
-/** The choice in use as a link; it opens the others. @param label what is chosen, for screen readers. */
+/**
+ * The choice in use as a link; it opens the others.
+ *
+ * @param label what is chosen, for screen readers.
+ * @param roomUnder moves the words up inside the finger's 48, for a link that stands close under a title.
+ */
 @Composable
-internal fun <Value> PickLink(label: String, choices: List<PickChoice<Value>>, picked: Value, onPick: (Value) -> Unit) {
+internal fun <Value> PickLink(
+    label: String,
+    choices: List<PickChoice<Value>>,
+    picked: Value,
+    roomUnder: Dp = GhemotocSpace.none,
+    onPick: (Value) -> Unit,
+) {
     var isOpen by remember { mutableStateOf(false) }
     val current = nameOf(choices, picked)
     val link = GhemotocTokens.colors.link
@@ -74,7 +87,8 @@ internal fun <Value> PickLink(label: String, choices: List<PickChoice<Value>>, p
                 .clip(RoundedCornerShape(GhemotocRadii.field))
                 .clickable(role = Role.DropdownList) { isOpen = true }
                 .semantics { contentDescription = "$label: $current" }
-                .heightIn(min = GhemotocSize.touch),
+                .heightIn(min = GhemotocSize.touch)
+                .padding(bottom = roomUnder),
             horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
             verticalAlignment = Alignment.CenterVertically,
         ) {
