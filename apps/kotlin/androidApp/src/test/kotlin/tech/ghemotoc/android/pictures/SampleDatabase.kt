@@ -15,6 +15,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import tech.ghemotoc.core.database.NoteActiveMinuteRpc
 import tech.ghemotoc.core.database.SaveReadingPositionRpc
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
@@ -47,6 +48,8 @@ class SampleDatabase(
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
         // The place in a chapter changes with every pixel of the page, and nothing on screen shows the answer.
         if (name == SaveReadingPositionRpc.NAME) return DataResult.Failure(DataProblem.Offline)
+        // Sent from every screen, and nothing on screen shows the answer (S1-E16-95).
+        if (name == NoteActiveMinuteRpc.NAME) return DataResult.Failure(DataProblem.Offline)
         // A picture of a refusal names the function that says no.
         if (REFUSES + name in answers) return DataResult.Failure(DataProblem.NotAllowed)
         return answer("$name ${args ?: "{}"}", result) { it.callFunction(name, args) }

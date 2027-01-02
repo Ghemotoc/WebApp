@@ -162,6 +162,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Tells the account which clock the phone follows. Made on first use, like [accountDeletion]. */
     val timeZone: TimeZoneKeeper by lazy { TimeZoneKeeper(calls, services.tables, session) }
 
+    /** Notes that the member used the app today. Made on first use, like [accountDeletion]. */
+    val memberMinutes: MemberMinutes by lazy { MemberMinutes(calls, session) }
+
     /** The member's own stories, drafts and chapters. */
     val writing: WritingRepository = WritingRepository(calls, services.tables)
 
