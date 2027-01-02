@@ -263,6 +263,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">Le discussioni dei forum che segui.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">Fin dove hai letto ogni discussione dei forum.</string>
     <string name="dataExport__guide__tables__forum_threads">Le discussioni dei forum che hai aperto.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">I paragrafi mostrati in Indovina il titolo, e il giorno del sì.</string>
     <string name="dataExport__guide__tables__held_about_you">Le sanzioni, che cosa hanno nascosto o rimosso i moderatori, le modifiche del team alle storie con i motivi, le limitazioni, le note su opere copiate, le richieste sui dati, l’indirizzo dell’iscrizione reso illeggibile ed eventuali ruoli nel team. I nomi del team e le note interne restano fuori.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">Il testo su un documento storico che hai accettato prima di leggerlo: la versione e la data.</string>
     <string name="dataExport__guide__tables__home_comment_picks">I commenti che il team ha chiesto di mostrare nella pagina iniziale, e la risposta.</string>
@@ -280,6 +281,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">Quali notifiche ricevi per email.</string>
     <string name="dataExport__guide__tables__notifications">Le notifiche.</string>
     <string name="dataExport__guide__tables__parental_consents">Che cosa ha accettato un genitore o tutore, e quando.</string>
+    <string name="dataExport__guide__tables__phone_addresses">I telefoni che ricevono notifiche, e quando l’app è stata aperta lì l’ultima volta.</string>
     <string name="dataExport__guide__tables__picture_checks">I controlli sulle immagini che hai caricato.</string>
     <string name="dataExport__guide__tables__quote_cards">Le citazioni illustrate che hai creato.</string>
     <string name="dataExport__guide__tables__reading_goals">L’obiettivo di lettura: storie al mese e di che tipo.</string>

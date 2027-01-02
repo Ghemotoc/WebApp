@@ -259,6 +259,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">Die Threads im Forum, denen du folgst.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">Wie weit jeder Thread im Forum gelesen wurde.</string>
     <string name="dataExport__guide__tables__forum_threads">Die Threads im Forum, die du begonnen hast.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">Absätze, die in Titel erraten gezeigt werden, und der Tag der Zustimmung.</string>
     <string name="dataExport__guide__tables__held_about_you">Sperren und andere Maßnahmen, was das Moderationsteam ausgeblendet oder entfernt hat, Änderungen unseres Teams an Geschichten mit Gründen, Einschränkungen, Hinweise auf kopierte Werke, Datenanfragen, die IP-Adresse von der Registrierung in umgewandelter Form (als Hash) und mögliche Rollen im Team. Namen aus unserem Team und interne Notizen sind nicht dabei.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">Der Text über ein historisches Dokument, dem du vor dem Lesen zugestimmt hast: die Version und wann.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Kommentare, die unser Team auf der Startseite zeigen wollte, und die Antwort.</string>
@@ -276,6 +277,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">Welche Benachrichtigungen du per E-Mail bekommst.</string>
     <string name="dataExport__guide__tables__notifications">Benachrichtigungen.</string>
     <string name="dataExport__guide__tables__parental_consents">Wozu ein Elternteil oder eine sorgeberechtigte Person eingewilligt hat und wann.</string>
+    <string name="dataExport__guide__tables__phone_addresses">Telefone, die Benachrichtigungen bekommen, und wann die App dort zuletzt geöffnet wurde.</string>
     <string name="dataExport__guide__tables__picture_checks">Die Prüfungen der Bilder, die du hochgeladen hast.</string>
     <string name="dataExport__guide__tables__quote_cards">Die Zitatkarten, die du erstellt hast.</string>
     <string name="dataExport__guide__tables__reading_goals">Leseziel: Geschichten pro Monat und ihre Form.</string>

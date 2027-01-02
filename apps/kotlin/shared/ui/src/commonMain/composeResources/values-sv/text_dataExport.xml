@@ -259,6 +259,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">Forumtrådarna du följer.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">Hur långt du har läst i varje forumtråd.</string>
     <string name="dataExport__guide__tables__forum_threads">Forumtrådarna du har startat.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">Stycken som visas i Gissa titeln, och dagen då du sa ja.</string>
     <string name="dataExport__guide__tables__held_about_you">Sanktioner, vad moderatorerna har dolt eller tagit bort, teamets ändringar av berättelser med skäl, begränsningar, noteringar om kopierade verk, begäranden om uppgifter, den omkodade IP-adressen från registreringen och eventuella roller i teamet. Teamets namn och interna anteckningar ingår inte.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">Texten om ett historiskt dokument som du godkände innan du läste det: versionen och när.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Kommentarer som teamet bad att få visa på startsidan, och svaret.</string>
@@ -276,6 +277,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">Vilka notiser du får via mejl.</string>
     <string name="dataExport__guide__tables__notifications">Notiser.</string>
     <string name="dataExport__guide__tables__parental_consents">Vad en förälder eller vårdnadshavare har sagt ja till, och när.</string>
+    <string name="dataExport__guide__tables__phone_addresses">Telefoner som får notiser, och när appen senast öppnades där.</string>
     <string name="dataExport__guide__tables__picture_checks">Kontrollerna av bilder du har laddat upp.</string>
     <string name="dataExport__guide__tables__quote_cards">Citatkorten du har skapat.</string>
     <string name="dataExport__guide__tables__reading_goals">Läsmål: berättelser i månaden och vilken form.</string>
