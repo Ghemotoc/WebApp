@@ -19,7 +19,6 @@
   "upToChapter": "Hasta el capítulo {{number}}",
   "eventFailed": "El suceso no se eliminó. Inténtalo de nuevo.",
   "deleteEvent": "¿Eliminar “{{title}}”? No se puede deshacer.",
-  "characterHint": "Los lectores ven este personaje mientras Personajes, el mapa o el árbol sean públicos.",
   "actHeading": "Acto {{number}}. {{name}}",
   "limit": "En el plan Gratis, una historia no admite más.",
   "person": "Persona",

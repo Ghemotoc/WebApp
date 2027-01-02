@@ -28,16 +28,20 @@ import tech.ghemotoc.core.database.ReadingPaper
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsChange
+import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.data.TimeLeftPlace
 import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickRow
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.reading.SizeSlider
 import tech.ghemotoc.ui.reading.fontName
 import tech.ghemotoc.ui.reading.fontsInOrder
@@ -49,6 +53,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appProfile__stories
 import tech.ghemotoc.ui.resources.appReader__font
 import tech.ghemotoc.ui.resources.appSettings__reading
+import tech.ghemotoc.ui.resources.library__habit__heading
 import tech.ghemotoc.ui.resources.readingSettings__settings__followDevice
 import tech.ghemotoc.ui.resources.readingSettings__settings__lineSpacing
 import tech.ghemotoc.ui.resources.readingSettings__settings__lineWidth
@@ -84,10 +89,22 @@ internal fun ReadingLookScreen(modifier: Modifier) {
             state.isLoaded -> {
                 if (state.couldNotSave) ProblemLine(stringResource(Res.string.readingSettings__settings__saveFailed))
                 LookControls(state.settings, keeper::change)
+                ReadingDaysRow()
             }
             state.couldNotLoad -> CouldNotLoad(DataProblem.Unknown, failedTries = 0, onTryAgain = keeper::tryAgain)
             else -> LoadingPlaceholder(title) { SettingsSkeleton() }
         }
+    }
+}
+
+/** The way to reading days and the reading goal, which only a member has (S1-E16-109). */
+@Composable
+private fun ReadingDaysRow() {
+    val signIn by LocalGhemotocBackend.current.session.signInState.collectAsStateWithLifecycle(SignInState.Checking)
+    val navigator = LocalAppNavigator.current
+    if (signIn != SignInState.SignedIn) return
+    SettingsGroup {
+        row { SettingRow(stringResource(Res.string.library__habit__heading), onOpen = { navigator.open(AppRoute.ReadingDays) }) }
     }
 }
 

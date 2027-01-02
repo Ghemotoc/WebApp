@@ -81,6 +81,7 @@ import tech.ghemotoc.ui.resources.spaces__join__logIn
 import tech.ghemotoc.ui.resources.spaces__join__noteApprove
 import tech.ghemotoc.ui.resources.spaces__join__noteOtherGroup
 import tech.ghemotoc.ui.resources.spaces__join__requestSent
+import tech.ghemotoc.ui.resources.spaces__members__title
 import tech.ghemotoc.ui.resources.spaces__space__members
 import tech.ghemotoc.ui.resources.spaces__space__notFound
 import tech.ghemotoc.ui.resources.spaces__space__notFoundNote
@@ -96,7 +97,7 @@ import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The windows a space can open. */
-internal enum class SpaceWindow { NewThread, RulesAndPeople, Leave, Report, ReportContest }
+internal enum class SpaceWindow { NewThread, RulesAndPeople, Members, Leave, Report, ReportContest }
 
 /** The page. @param slug the space's address. @param modifier size and padding from the frame. */
 @Composable
@@ -170,6 +171,9 @@ private fun SpaceButtons(space: SpaceAnswer, hasContest: Boolean, open: (SpaceWi
             MenuLine(stringResource(Res.string.certificates__my__title), close) { navigator.open(AppRoute.Certificates) }
         }
         MenuLine(stringResource(Res.string.appForums__rulesAndPeople), close) { open(SpaceWindow.RulesAndPeople) }
+        if (space.viewer.seesMembers) {
+            MenuLine(stringResource(Res.string.spaces__members__title), close) { open(SpaceWindow.Members) }
+        }
         // An owner hands the space over first, on the website.
         if (space.viewer.isIn && !space.viewer.isOwner) {
             val leave = if (space.isClass) Res.string.appClasses__leaveClass else Res.string.spaces__join__leave

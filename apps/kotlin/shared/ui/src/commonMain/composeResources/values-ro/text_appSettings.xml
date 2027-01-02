@@ -8,7 +8,7 @@
     <string name="appSettings__newChapters">Capitole noi</string>
     <string name="appSettings__whoSeesProfile">Cine îl poate vedea</string>
     <string name="appSettings__peopleWithAccount">Cei cu cont</string>
-    <string name="appSettings__showOnline">Arată starea online</string>
+    <string name="appSettings__showOnline">Arată când sunt online</string>
     <string name="appSettings__suggestToOthers">Recomandă altor cititori</string>
     <string name="appSettings__onProfile">Pe profil</string>
     <string name="appSettings__reading">Citit</string>

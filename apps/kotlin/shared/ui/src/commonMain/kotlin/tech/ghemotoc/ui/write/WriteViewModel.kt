@@ -22,6 +22,7 @@ import tech.ghemotoc.data.DeletedStory
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.MyChapter
 import tech.ghemotoc.data.MyStory
+import tech.ghemotoc.data.WritingDays
 import tech.ghemotoc.data.WritingOff
 import tech.ghemotoc.ui.library.LibraryPageLoader
 
@@ -31,8 +32,14 @@ import tech.ghemotoc.ui.library.LibraryPageLoader
  * @property off why this account can't write now, or null when it can.
  * @property stories the member's stories, the one worked on last first.
  * @property deleted the stories that can still come back.
+ * @property writingDays this week, or null when it couldn't be read; the page for it then says so.
  */
-data class WriteContent(val off: WritingOff?, val stories: List<MyStory>, val deleted: List<DeletedStory> = emptyList()) {
+data class WriteContent(
+    val off: WritingOff?,
+    val stories: List<MyStory>,
+    val deleted: List<DeletedStory> = emptyList(),
+    val writingDays: WritingDays? = null,
+) {
     /** The draft to go on with: the newest one of any story, or null when nothing is being drafted. */
     val lastDraft: Pair<MyStory, MyChapter>?
         get() = stories.mapNotNull { story -> story.latestDraft?.let { story to it } }.maxByOrNull { it.second.editedAt.orEmpty() }
@@ -119,13 +126,17 @@ class WriteViewModel(private val backend: GhemotocBackend) : ViewModel() {
         said.value = null
     }
 
-    /** The stories and the reason, side by side. */
+    /** The stories, the reason and this week, side by side. */
     private suspend fun load(): DataResult<WriteContent> = coroutineScope {
         val off = async { backend.writeAccess.reason() }
+        val days = async { backend.writingDays.now() }
         when (val writing = backend.writing.everything()) {
-            is DataResult.Success -> DataResult.Success(WriteContent(off.await(), writing.value.stories, writing.value.deleted))
+            is DataResult.Success -> DataResult.Success(
+                WriteContent(off.await(), writing.value.stories, writing.value.deleted, (days.await() as? DataResult.Success)?.value),
+            )
             is DataResult.Failure -> {
                 off.cancel()
+                days.cancel()
                 writing
             }
         }

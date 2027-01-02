@@ -29,7 +29,6 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MainButton
@@ -39,14 +38,12 @@ import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartPage
-import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__limit
-import tech.ghemotoc.ui.resources.atlas__readers__item__keepPrivate
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.write.WriteSkeleton
@@ -187,13 +184,5 @@ internal fun ItemMenu(name: String, lines: List<Pair<String, () -> Unit>>) {
         DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }, containerColor = GhemotocTokens.colors.paper) {
             lines.forEach { (words, onPick) -> MenuLine(words, onClose = { isOpen = false }, onPick = onPick) }
         }
-    }
-}
-
-/** "Keep private", with what readers see while it is off. */
-@Composable
-internal fun KeepPrivateSwitch(hint: StringResource, isPrivate: Boolean, onChange: (Boolean) -> Unit) {
-    LastRow {
-        SwitchRow(stringResource(Res.string.atlas__readers__item__keepPrivate), stringResource(hint), isPrivate, onChange)
     }
 }

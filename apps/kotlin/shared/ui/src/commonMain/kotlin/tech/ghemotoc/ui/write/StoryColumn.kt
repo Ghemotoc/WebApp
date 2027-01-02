@@ -93,7 +93,7 @@ private fun StoryList(content: WriteContent, open: AppRoute, onOpen: (AppRoute) 
         item(key = "links") {
             Column(Modifier.padding(horizontal = GhemotocSpace.wide)) {
                 HorizontalDivider(Modifier.padding(top = GhemotocSpace.small), color = GhemotocTokens.colors.border)
-                WriterLinks(content.deleted)
+                WriterLinks(content)
                 PageFoot()
             }
         }

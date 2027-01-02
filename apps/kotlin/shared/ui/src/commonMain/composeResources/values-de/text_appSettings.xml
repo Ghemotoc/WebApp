@@ -8,7 +8,7 @@
     <string name="appSettings__newChapters">Neue Kapitel</string>
     <string name="appSettings__whoSeesProfile">Wer es sehen kann</string>
     <string name="appSettings__peopleWithAccount">Menschen mit einem Konto</string>
-    <string name="appSettings__showOnline">Zeigen, wenn ich online bin</string>
+    <string name="appSettings__showOnline">Zeigen, wann ich online bin</string>
     <string name="appSettings__suggestToOthers">Anderen Lesenden vorschlagen</string>
     <string name="appSettings__onProfile">Im Profil</string>
     <string name="appSettings__reading">Lesen</string>

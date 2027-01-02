@@ -55,12 +55,6 @@ class AtlasRepositoryTest {
     }
 
     @Test
-    fun onlyItemsKeptBackCountAsPrivate() = runTest {
-        val answer = """{"outcome":"ok","areas":[],"items":{"a":{"is_private":true,"show_from":null},"b":{"is_private":false}}}"""
-        assertEquals(setOf("a"), valueOf(AtlasRepository(FakeDatabaseCalls(answer)).keptPrivate("x")))
-    }
-
-    @Test
     fun aRelationshipIsSentWithoutTheStepsItDoesNotHave() = runTest {
         val calls = FakeDatabaseCalls("""{"outcome":"ok","id":"r9"}""")
         AtlasRepository(calls).addRelationship(NewRelationship("c1", "c2", "mentors"))
