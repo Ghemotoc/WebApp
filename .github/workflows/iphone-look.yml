@@ -116,10 +116,11 @@ jobs:
           xcrun simctl bootstatus "$device" -b > /dev/null
           # A new simulator covers its keyboard with a tip until somebody closes it.
           xcrun simctl spawn "$device" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
-          # A step that hangs ends after four minutes, so the next ones still run.
+          # A step that hangs ends after seven minutes, so the next ones still run. The first step
+          # needs about two of them, because a new iPad takes that long to open its first app.
           problems=0
           xcodebuild test-without-building -xctestrun "$(ls "$WORK"/app/*.xctestrun)" -destination "id=$device" \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 240 \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 420 \
             -resultBundlePath "$WORK/$name.xcresult" || problems=1
           # The pictures are kept also when a step failed: they show why.
           xcrun xcresulttool export attachments --path "$WORK/$name.xcresult" --output-path "$WORK/$name"
