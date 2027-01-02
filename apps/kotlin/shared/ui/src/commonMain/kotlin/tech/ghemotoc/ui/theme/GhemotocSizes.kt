@@ -363,6 +363,22 @@ object GhemotocSize {
     val portraitLarge: Dp
         @Composable get() = 72.dp
 
+    /** The tile of a forum or space in a list (S1-E16-74). */
+    val forumTile: Dp
+        @Composable get() = forWindow(phone = 32.dp, smallTablet = 40.dp, tablet = 40.dp)
+
+    /** The icon on that tile. */
+    val forumTileIcon: Dp
+        @Composable get() = forWindow(phone = 20.dp, smallTablet = 22.dp, tablet = 22.dp)
+
+    /** The tile at the largest text. */
+    val forumTileLarge: Dp
+        @Composable get() = 44.dp
+
+    /** The icon on it at the largest text. */
+    val forumTileIconLarge: Dp
+        @Composable get() = 28.dp
+
     /** The arrow of a drop-down. */
     val iconArrow: Dp
         @Composable get() = 14.dp

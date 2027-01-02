@@ -25,12 +25,14 @@ data class ForumPerson(val handle: String, @SerialName("display_name") val displ
  *
  * @property newCount how many of its threads hold something new for the member.
  * @property parentSlug the category or forum it stands in, or null for a category.
+ * @property icon the name of its icon (S1-E20-28), which only a forum of the first level shows.
  */
 data class ForumRow(
     val slug: String,
     val name: String,
     val description: String,
     val level: Int,
+    val icon: String? = null,
     val threadCount: Int,
     val newCount: Int,
     val parentSlug: String?,
@@ -218,6 +220,7 @@ private fun ForumIndexRpc.Row.toForumRow(parentSlug: String?, level: Int, newCou
     name = name.orEmpty(),
     description = description.orEmpty(),
     level = level,
+    icon = icon,
     threadCount = threadCount?.toInt() ?: 0,
     newCount = newCounts[slug] ?: 0,
     parentSlug = parentSlug,

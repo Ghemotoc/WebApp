@@ -177,7 +177,8 @@ private fun ForumList(page: ForumPage, list: ThreadListLoader, onNewThread: () -
             LineUnderBar(page.forum.description)
         }
         pageRows(page.inside, key = { "forum-${it.slug}" }) { inside ->
-            ForumLine(inside) { navigator.open(AppRoute.Forum(inside.slug)) }
+            val isBesideTiles = page.inside.any { it.level == FORUM_LEVEL }
+            ForumLine(inside, isBesideTiles) { navigator.open(AppRoute.Forum(inside.slug)) }
         }
         if (!page.forum.isCategory) threadRows(state, order ?: ThreadOrder.Latest, failedTries, actions)
     }

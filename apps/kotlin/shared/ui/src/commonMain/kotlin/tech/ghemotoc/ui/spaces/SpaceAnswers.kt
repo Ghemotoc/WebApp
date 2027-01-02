@@ -7,6 +7,7 @@ package tech.ghemotoc.ui.spaces
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import tech.ghemotoc.core.api.PictureStateAnswer
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.forums.ForumPerson
 
@@ -42,7 +43,14 @@ data class SpaceViewer(
 
 private const val OWNER = "owner"
 
-/** One space. @property rules one rule a line, as the owner wrote them. */
+/**
+ * One space.
+ *
+ * @property rules one rule a line, as the owner wrote them.
+ * @property banner the name of its banner color, which its tile takes (S1-E16-74).
+ * @property icon the name of its icon (S1-E20-28).
+ * @property logoPicture its logo, which takes the icon's place once it passed its check.
+ */
 @Serializable
 data class SpaceAnswer(
     val id: String,
@@ -56,6 +64,9 @@ data class SpaceAnswer(
     val kind: String = "open",
     @SerialName("is_locked") val isLocked: Boolean = false,
     val owner: ForumPerson? = null,
+    val banner: String = "plum",
+    val icon: String? = null,
+    @SerialName("logo_picture") val logoPicture: PictureStateAnswer? = null,
     @SerialName("member_count") val memberCount: Int = 0,
     val viewer: SpaceViewer = SpaceViewer(),
 ) {
