@@ -3401,6 +3401,132 @@ html {
   background: transparent;
 }
 
+/* The word card (S1-E4-18a, board B30-ReaderWord): 360 px, 16 px corners, the box edge and the
+   pop-over shadow, on a white (night: #232327) card. */
+.tmc-word-card {
+  position: fixed;
+  z-index: 41;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 24px));
+  padding: 12px 16px 4px;
+  border: 1px solid var(--line-box);
+  border-radius: 16px;
+  background: var(--surface-box-inner);
+  box-shadow: var(--shadow-popover);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  font-style: normal;
+  text-align: start;
+  white-space: normal;
+}
+.tmc-word-card--foot {
+  right: 12px;
+  bottom: 16px;
+  left: 12px;
+  width: auto;
+}
+.tmc-word-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tmc-word-card__word {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--heading);
+  font-family: var(--font-story);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.tmc-word-card__kind,
+.tmc-word-card__source {
+  color: var(--meta);
+  font-size: 13px;
+  line-height: 18px;
+}
+.tmc-word-card__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tmc-word-card__body {
+  max-height: min(260px, 40vh);
+  overflow-y: auto;
+  padding-top: 4px;
+}
+.tmc-word-card .tmc-word-card__list {
+  margin: 0;
+  padding-inline-start: 20px;
+  list-style: decimal;
+}
+.tmc-word-card .tmc-word-card__list li {
+  margin: 0 0 8px;
+  padding: 0;
+}
+.tmc-word-card__source {
+  padding-top: 12px;
+}
+.tmc-word-card__source a,
+.tmc-word-card__retry {
+  color: var(--link);
+  text-decoration: underline;
+}
+.tmc-word-card__retry {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.tmc-word-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line-box);
+}
+.tmc-word-card__actions:not(:has(button, a)) {
+  display: none;
+}
+.tmc-word-card__actions .tmc-select-pill__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--heading);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tmc-word-card__close:focus-visible,
+.tmc-word-card__retry:focus-visible,
+.tmc-word-card__source a:focus-visible,
+.tmc-word-card__actions .tmc-select-pill__button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 /* The bar at the foot on a touch screen (board B12, frames 2 and 3). */
 .tmc-select-bar {
   position: fixed;

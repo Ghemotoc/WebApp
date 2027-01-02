@@ -85,6 +85,9 @@ export const websiteOnlyFiles: readonly string[] = [
   'translationCredit',
   // The chapter editor's timer, on the website first; it moves to appFiles when the apps get it (S1-E3-30).
   'writingTimer',
+  // The word card of the reader, on the website first; it moves to appFiles when the apps get it
+  // (S1-E4-18b).
+  'wordMeaning',
 ];
 
 /**

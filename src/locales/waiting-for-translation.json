@@ -76,6 +76,15 @@
     "reading:play.audioDrama",
     "reading:poem.songLyrics",
     "reading:script.layout",
+    "wordMeaning:adjective",
+    "wordMeaning:adverb",
+    "wordMeaning:basedOn",
+    "wordMeaning:failed",
+    "wordMeaning:label",
+    "wordMeaning:looking",
+    "wordMeaning:none",
+    "wordMeaning:noun",
+    "wordMeaning:verb",
     "writing:adultInApps.line"
   ]
 }
