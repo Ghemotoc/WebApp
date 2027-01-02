@@ -45,6 +45,7 @@ import tech.ghemotoc.ui.legal.LegalDocumentScreen
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
+import tech.ghemotoc.ui.library.ReadingDaysScreen
 import tech.ghemotoc.ui.library.ShelfScreen
 import tech.ghemotoc.ui.names.CharacterNamesScreen
 import tech.ghemotoc.ui.names.NameSearchScreen
@@ -158,6 +159,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.StorySettings -> StorySettingsScreen(route.storySlug, modifier)
         is AppRoute.StoryStats -> StoryStatsScreen(route.storySlug, modifier)
         AppRoute.WritingDays -> WritingDaysScreen(modifier)
+        AppRoute.ReadingDays -> ReadingDaysScreen(modifier)
         is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
         is AppRoute.StoryLanguages -> StoryLanguagesScreen(route.storySlug, modifier)
         is AppRoute.TranslationChapters -> TranslationChaptersScreen(route.editionSlug, modifier)

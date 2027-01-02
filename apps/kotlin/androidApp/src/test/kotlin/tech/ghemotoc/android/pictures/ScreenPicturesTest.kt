@@ -86,6 +86,7 @@ class ScreenPicturesTest {
         walkThroughOwnFiles()
         walkThroughStoryStats()
         walkThroughWritingDays()
+        walkThroughReadingDays()
         walkThroughWhatReadersSee()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()

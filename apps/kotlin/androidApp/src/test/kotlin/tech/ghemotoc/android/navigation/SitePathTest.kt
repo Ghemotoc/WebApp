@@ -63,6 +63,11 @@ class SitePathTest {
     }
 
     @Test
+    fun `reading days open in the app`() {
+        assertEquals(AppRoute.ReadingDays, routeForSitePath("/settings#reading-days"))
+    }
+
+    @Test
     fun `a page the app doesn't have opens on the website`() {
         assertNull(routeForSitePath("/settings#teacher-badge"))
         assertNull(routeForSitePath("/spaces/class-7b/settings"))

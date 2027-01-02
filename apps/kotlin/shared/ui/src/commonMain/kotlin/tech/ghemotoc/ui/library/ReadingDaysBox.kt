@@ -1,6 +1,6 @@
 /*
  * Minutes read in the last seven days, against the member's target (APPS-LIB-1; board X18).
- * Who calls it: HistoryPart, only while the member has reading days on.
+ * Who calls it: HistoryPart; while reading days are off it shows the invitation instead (S1-E16-109).
  * What it calls next: the chart's rules in ReadingDays.kt.
  */
 package tech.ghemotoc.ui.library
@@ -30,6 +30,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__dayShort__fri
@@ -48,11 +49,14 @@ import tech.ghemotoc.ui.resources.appLibrary__day__tue
 import tech.ghemotoc.ui.resources.appLibrary__day__wed
 import tech.ghemotoc.ui.resources.appLibrary__reminderAt
 import tech.ghemotoc.ui.resources.appLibrary__target
+import tech.ghemotoc.ui.resources.library__habit__changeTarget
 import tech.ghemotoc.ui.resources.library__habit__chartDay
 import tech.ghemotoc.ui.resources.library__habit__heading
+import tech.ghemotoc.ui.resources.library__habit__offBody
 import tech.ghemotoc.ui.resources.library__habit__todayBar
 import tech.ghemotoc.ui.resources.library__habit__todayMinutes
 import tech.ghemotoc.ui.resources.library__habit__todayOf
+import tech.ghemotoc.ui.resources.library__habit__turnOn
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -73,14 +77,27 @@ internal enum class Weekday(val whole: StringResource, val short: StringResource
 
 /** The box: heading, target, chart, and today in words. */
 @Composable
-internal fun ReadingDaysBox(habit: ReadingHabitAnswer) {
-    ContentCard(gap = GhemotocSpace.medium) {
+internal fun ReadingDaysBox(habit: ReadingHabitAnswer, onChange: () -> Unit) {
+    ContentCard(gap = GhemotocSpace.medium, endsInLink = true) {
         Column {
             SectionTitle(stringResource(Res.string.library__habit__heading))
             if (habit.target != null) MetaText(stringResource(Res.string.appLibrary__target, habit.target))
         }
         DaysChart(habit)
-        MetaText(todayLine(habit))
+        Column {
+            MetaText(todayLine(habit))
+            LinkButton(stringResource(Res.string.library__habit__changeTarget), onChange)
+        }
+    }
+}
+
+/** The same place while reading days are off: what they are and the way to turn them on. */
+@Composable
+internal fun ReadingDaysInvite(onOpen: () -> Unit) {
+    ContentCard(endsInLink = true) {
+        SectionTitle(stringResource(Res.string.library__habit__heading))
+        MetaText(stringResource(Res.string.library__habit__offBody))
+        LinkButton(stringResource(Res.string.library__habit__turnOn), onOpen)
     }
 }
 
@@ -131,7 +148,7 @@ private fun RowScope.DayBar(day: ReadingDayAnswer, isToday: Boolean, top: Int, t
             // A day with no reading keeps a thin foot, so the week still shows seven days.
             val height = maxOf(GhemotocSize.chart * shareOfChart(day.minutes, top), GhemotocFixed.chartShortestBar)
             val shape = RoundedCornerShape(topStart = GhemotocFixed.cornerChartBar, topEnd = GhemotocFixed.cornerChartBar)
-            Box(Modifier.width(GhemotocSize.chartBarWidth).height(height).background(if (isToday) colors.accent else colors.track, shape))
+            Box(Modifier.width(GhemotocSize.chartBarWidth).height(height).background(if (isToday) colors.accent else colors.controlBorder, shape))
         }
         BarText(shortDay, isToday)
     }

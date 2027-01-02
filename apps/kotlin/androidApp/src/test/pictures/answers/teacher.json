@@ -6072,6 +6072,12 @@
         "shows_stories_in_search": true,
         "can_show_stories_in_search": true
     },
+    "my_reading_goal {}": {
+        "is_shown": true,
+        "month_start": "2026-12-01",
+        "goal": null,
+        "finished_this_month": 0
+    },
     "my_reading_habit {}": null,
     "my_reading_languages {}": null,
     "my_reading_lists {}": [
