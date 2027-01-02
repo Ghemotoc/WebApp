@@ -168,7 +168,8 @@ private fun lookAtThePreview() {
 private fun keepOneRelationshipPrivate() {
     val account = ReadersAccount()
     val app = open(account, page("readers-relationship-page", AtlasPage.Character, MIRA).copy(isAtFoot = true))
-    app.tapOn("What readers see of Mira Dalca is the daughter of Anton Dalca")
+    app.tapOn("More for Mira Dalca is the daughter of Anton Dalca")
+    app.tapOn("What readers see")
     app.lookFor("the chapter it can wait for") { app.showsPart("Readers see it from") }
     app.savePicture("window-readers-relationship")
     account.refuses = true

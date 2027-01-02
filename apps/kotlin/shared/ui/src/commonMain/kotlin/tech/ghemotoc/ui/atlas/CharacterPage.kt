@@ -1,9 +1,10 @@
 /*
  * One character: the groups of their sheet, their relationships and whether readers see them
- * (S1-E16-28; boards E23 and E24), with their picture and the writer's own details (S1-E16-41).
+ * (S1-E16-28; boards E23 and E24), with their picture and the writer's own details (S1-E16-41). A
+ * relationship can be changed, colored and deleted from its dots (S1-E16-113).
  * Who calls it: AtlasScreen.
- * What it calls next: AtlasRepository; CharacterGroups, CharacterPictureWindow,
- * CharacterDetailsWindow, RelationshipWindow and ReaderWindows.
+ * What it calls next: AtlasRepository and AtlasChangeRepository; CharacterGroups, CharacterPictureWindow,
+ * CharacterDetailsWindow, RelationshipWindow, RelationshipColors and ReaderWindows.
  */
 package tech.ghemotoc.ui.atlas
 
@@ -23,6 +24,7 @@ import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.AtlasRelationship
 import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.categoryOf
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.then
 import tech.ghemotoc.ui.components.HeadingWithLink
@@ -44,7 +46,11 @@ import tech.ghemotoc.ui.resources.atlas__characters__name
 import tech.ghemotoc.ui.resources.atlas__characters__nameRequired
 import tech.ghemotoc.ui.resources.atlas__characters__picture__heading
 import tech.ghemotoc.ui.resources.atlas__connections__add__heading
+import tech.ghemotoc.ui.resources.atlas__connections__change__open
 import tech.ghemotoc.ui.resources.atlas__connections__heading
+import tech.ghemotoc.ui.resources.atlas__connections__list__delete
+import tech.ghemotoc.ui.resources.atlas__connections__list__deletedUndo
+import tech.ghemotoc.ui.resources.atlas__connections__list__failed
 import tech.ghemotoc.ui.resources.atlas__connections__list__none
 import tech.ghemotoc.ui.resources.atlas__fieldsSection__heading
 import tech.ghemotoc.ui.resources.atlas__ideas__add__button
@@ -59,7 +65,7 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 internal data class CharacterContent(val cast: AtlasCast, val visibility: PlanVisibility)
 
 /** The window that is open. */
-private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Relationship, Readers }
+private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Relationship, Change, Color, Readers }
 
 /** The page. */
 @Composable
@@ -87,7 +93,7 @@ internal fun CharacterPage(storySlug: String, characterId: String, modifier: Mod
         character?.name,
         stringResource(Res.string.atlas__characters__heading),
         modifier,
-        notice = failureWords(saving.failure, Res.string.atlas__readers__item__saveFailed).takeIf { window == null },
+        notice = failureWords(saving.failure, Res.string.atlas__connections__list__failed).takeIf { window == null },
         buttons = { if (character != null) ItemMenu(stringResource(Res.string.atlas__bible__entry__more, character.name), lines) },
     ) { content ->
         if (character == null) {
@@ -117,7 +123,7 @@ private fun CharacterSheet(
         sheetGroups(content.cast).forEach { group ->
             item(key = group.place.key) { GroupOnSheet(group, character) { onOpen(CharacterWindow.Group, group.place.key) } }
         }
-        relationshipRows(character, content, onOpen)
+        relationshipRows(character, content, model, onOpen)
         item(key = "readers") {
             PageSection(top = GhemotocSpace.section) {
                 val heading = stringResource(Res.string.atlas__readers__item__heading)
@@ -135,8 +141,13 @@ private fun CharacterSheet(
 private fun firstChapterOf(character: AtlasCharacter, cast: AtlasCast): Int? =
     cast.chapters.firstOrNull { it.code == character.firstAppearance }?.position
 
-/** Relationships as this character's own sentences; a tap opens the other person, the dots what readers see of it. */
-private fun LazyListScope.relationshipRows(character: AtlasCharacter, content: CharacterContent, onOpen: (CharacterWindow, String) -> Unit) {
+/** Relationships as this character's own sentences; a tap opens the other person, the dots what can be done with it. */
+private fun LazyListScope.relationshipRows(
+    character: AtlasCharacter,
+    content: CharacterContent,
+    model: AtlasPageModel<CharacterContent>,
+    onOpen: (CharacterWindow, String) -> Unit,
+) {
     val cast = content.cast
     val names = CastNames(cast.characters)
     val links = cast.relationships.filter { it.from == character.id || it.to == character.id }
@@ -155,12 +166,33 @@ private fun LazyListScope.relationshipRows(character: AtlasCharacter, content: C
         val other = names.find(link.otherThan(character.id))
         if (other != null) {
             val sentence = relationshipSentence(link, character.id, names)
-            val dots = @Composable { ReadersDots(sentence) { onOpen(CharacterWindow.Readers, link.id) } }
-            PersonLine(other, withPrivacy(sentence, link.id, content.visibility), dots) {
+            val dots = @Composable { RelationshipMenu(link, sentence, model) { onOpen(it, link.id) } }
+            val category = @Composable { CategoryLine(categoryOf(link.kind), cast.categoryColors) }
+            PersonLine(other, withPrivacy(sentence, link.id, content.visibility), dots, category) {
                 navigator.open(AppRoute.Atlas(cast.story.slug, AtlasPage.Character, other.id))
             }
         }
     }
+}
+
+/** The dots of a relationship: change it, what readers see of it, its color, and delete it with Undo. */
+@Composable
+private fun RelationshipMenu(
+    link: AtlasRelationship,
+    sentence: String,
+    model: AtlasPageModel<CharacterContent>,
+    onOpen: (CharacterWindow) -> Unit,
+) {
+    val changes = LocalGhemotocBackend.current.atlasChanges
+    val lines = listOf(
+        stringResource(Res.string.atlas__connections__change__open) to { onOpen(CharacterWindow.Change) },
+        stringResource(Res.string.atlas__readers__item__heading) to { onOpen(CharacterWindow.Readers) },
+        colorWords(categoryOf(link.kind)) to { onOpen(CharacterWindow.Color) },
+        stringResource(Res.string.atlas__connections__list__delete) to {
+            model.saveWithUndo(Res.string.atlas__connections__list__deletedUndo, { changes.deleteRelationship(link.id) }, changes::restoreRelationship)
+        },
+    )
+    AtBarEdge { ItemMenu(stringResource(Res.string.atlas__bible__entry__more, sentence), lines) }
 }
 
 /** The person at the other end. */
@@ -187,7 +219,9 @@ private fun OpenWindow(
         CharacterWindow.Picture -> CharacterPictureWindow(character, cast.story.id, model, close)
         CharacterWindow.Details -> CharacterDetailsWindow(cast.story.slug, cast.details, model, close)
         CharacterWindow.Group -> sheetGroups(cast).firstOrNull { it.place.key == partKey }?.let { GroupWindow(it, character, model, close) }
-        CharacterWindow.Relationship -> RelationshipWindow(character, cast, model, close)
+        CharacterWindow.Relationship -> RelationshipWindow(character, cast, model, onClose = close)
+        CharacterWindow.Change -> cast.relationships.firstOrNull { it.id == partKey }?.let { RelationshipWindow(character, cast, model, it, close) }
+        CharacterWindow.Color -> cast.relationships.firstOrNull { it.id == partKey }?.let { CategoryColorWindow(categoryOf(it.kind), cast, model, close) }
         CharacterWindow.Readers -> cast.relationships.firstOrNull { it.id == partKey }?.let { link ->
             val sentence = relationshipSentence(link, character.id, CastNames(cast.characters))
             ReadersWindow(PlanItem(link.id, cast.story.slug), sentence, content.visibility, model, canWait = true, close)

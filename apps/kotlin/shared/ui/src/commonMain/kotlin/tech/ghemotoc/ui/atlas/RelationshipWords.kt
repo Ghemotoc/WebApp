@@ -10,9 +10,11 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.AtlasRelationship
+import tech.ghemotoc.data.CUSTOM_KIND
 import tech.ghemotoc.data.cousinSteps
 import tech.ghemotoc.data.wordingFor
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.atlas__connections__add__customOption
 import tech.ghemotoc.ui.resources.atlas__connections__cousin__degree1
 import tech.ghemotoc.ui.resources.atlas__connections__cousin__degree2
 import tech.ghemotoc.ui.resources.atlas__connections__cousin__degree3
@@ -54,9 +56,6 @@ import tech.ghemotoc.ui.resources.atlas__connections__sentences__sibling_of_he
 import tech.ghemotoc.ui.resources.atlas__connections__sentences__sibling_of_she
 import tech.ghemotoc.ui.resources.atlas__connections__sentences__works_for
 
-/** The kind the writer named in their own words. */
-internal const val CUSTOM = "custom"
-
 /** The sentence that also says which cousin. */
 internal const val COUSIN_SENTENCE = "cousin_of"
 
@@ -76,7 +75,7 @@ internal class CastNames(characters: List<AtlasCharacter>) {
 @Composable
 internal fun relationshipSentence(link: AtlasRelationship, tellerId: String, cast: CastNames): String {
     // Seen from the second character, own words with a way back are told that way round.
-    if (link.kind == CUSTOM && link.reverseLabel.isNotEmpty() && link.to == tellerId) {
+    if (link.kind == CUSTOM_KIND && link.reverseLabel.isNotEmpty() && link.to == tellerId) {
         return stringResource(
             Res.string.atlas__connections__sentences__custom,
             cast.nameOf(link.to),
@@ -88,7 +87,7 @@ internal fun relationshipSentence(link: AtlasRelationship, tellerId: String, cas
     val first = cast.nameOf(if (wording.isFlipped) link.to else link.from)
     val second = cast.nameOf(if (wording.isFlipped) link.from else link.to)
     return when (wording.sentence) {
-        CUSTOM -> stringResource(Res.string.atlas__connections__sentences__custom, first, link.customLabel, second)
+        CUSTOM_KIND -> stringResource(Res.string.atlas__connections__sentences__custom, first, link.customLabel, second)
         COUSIN_SENTENCE -> stringResource(Res.string.atlas__connections__sentences__cousin_of, first, cousinWords(link), second)
         else -> stringResource(sentenceOf(wording.sentence), first, second)
     }
@@ -156,5 +155,6 @@ internal fun relationshipKindName(kind: String): StringResource = when (kind) {
     "works_for" -> Res.string.atlas__connections__kinds__works_for
     "enemy_of" -> Res.string.atlas__connections__kinds__enemy_of
     "resents" -> Res.string.atlas__connections__kinds__resents
+    CUSTOM_KIND -> Res.string.atlas__connections__add__customOption
     else -> Res.string.atlas__connections__kinds__killed
 }

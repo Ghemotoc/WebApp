@@ -10,9 +10,6 @@
     <string name="appAtlas__newEvent">New event</string>
     <!-- %1 = number -->
     <string name="appAtlas__upToChapter">Up to chapter %1$s</string>
-    <string name="appAtlas__eventFailed">The event wasn’t deleted. Try again.</string>
-    <!-- %1 = title -->
-    <string name="appAtlas__deleteEvent">Delete “%1$s”? This can’t be undone.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Act %1$s. %2$s</string>
     <string name="appAtlas__limit">One story can’t hold more on the Free plan.</string>

@@ -80,9 +80,20 @@ private fun CharacterRow(character: AtlasCharacter, storySlug: String) {
     RowTo(route) { PersonLine(character, characterLine(character)) { navigator.open(route) } }
 }
 
-/** A character in any list, for the writer and for readers. @param after what stands at the end of the row. */
+/**
+ * A character in any list, for the writer and for readers.
+ *
+ * @param after what stands at the end of the row.
+ * @param under what stands under the line.
+ */
 @Composable
-internal fun PersonLine(character: AtlasCharacter, line: String, after: @Composable () -> Unit = {}, onOpen: () -> Unit) {
+internal fun PersonLine(
+    character: AtlasCharacter,
+    line: String,
+    after: @Composable () -> Unit = {},
+    under: @Composable () -> Unit = {},
+    onOpen: () -> Unit,
+) {
     ListRow(
         character.name,
         line.ifEmpty { null },
@@ -90,6 +101,7 @@ internal fun PersonLine(character: AtlasCharacter, line: String, after: @Composa
         onOpen,
         before = { CharacterFace(character, GhemotocSize.portraitRow) },
         after = after,
+        under = under,
     )
 }
 

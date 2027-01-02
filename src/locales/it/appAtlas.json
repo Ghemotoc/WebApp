@@ -17,8 +17,6 @@
   "newAct": "Nuovo atto",
   "newEvent": "Nuovo evento",
   "upToChapter": "Fino al capitolo {{number}}",
-  "eventFailed": "L’evento non è stato eliminato. Riprova.",
-  "deleteEvent": "Eliminare “{{title}}”? Non si può annullare.",
   "actHeading": "Atto {{number}}. {{name}}",
   "limit": "Con il piano Gratis una storia non può contenerne di più.",
   "person": "Persona",

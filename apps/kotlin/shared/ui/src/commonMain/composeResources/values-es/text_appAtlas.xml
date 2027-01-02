@@ -10,9 +10,6 @@
     <string name="appAtlas__newEvent">Suceso nuevo</string>
     <!-- %1 = number -->
     <string name="appAtlas__upToChapter">Hasta el capítulo %1$s</string>
-    <string name="appAtlas__eventFailed">El suceso no se eliminó. Inténtalo de nuevo.</string>
-    <!-- %1 = title -->
-    <string name="appAtlas__deleteEvent">¿Eliminar “%1$s”? No se puede deshacer.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Acto %1$s. %2$s</string>
     <string name="appAtlas__limit">En el plan Gratis, una historia no admite más.</string>

@@ -7,11 +7,11 @@
 package tech.ghemotoc.ui.ownfiles
 
 import tech.ghemotoc.data.AtlasRelationship
+import tech.ghemotoc.data.CUSTOM_KIND
 import tech.ghemotoc.data.PlanCharacterRow
 import tech.ghemotoc.data.PlanRelationshipRow
 import tech.ghemotoc.data.wordingFor
 import tech.ghemotoc.ui.atlas.COUSIN_SENTENCE
-import tech.ghemotoc.ui.atlas.CUSTOM
 import tech.ghemotoc.ui.atlas.cousinNames
 import tech.ghemotoc.ui.atlas.presetName
 import tech.ghemotoc.ui.atlas.sentenceOf
@@ -57,7 +57,7 @@ internal class PlanWording(private val rows: PlanRows, private val words: FileWo
         val first = nameOf(link.from)
         val second = nameOf(link.to)
         return when (sentence) {
-            CUSTOM -> words.text(Res.string.atlas__connections__sentences__custom, first, link.customLabel, second)
+            CUSTOM_KIND -> words.text(Res.string.atlas__connections__sentences__custom, first, link.customLabel, second)
             COUSIN_SENTENCE -> {
                 val which = cousinNames(link).map { words.text(it).trim() }.joinToString(" ")
                 words.text(Res.string.atlas__connections__sentences__cousin_of, first, which, second)
@@ -68,7 +68,7 @@ internal class PlanWording(private val rows: PlanRows, private val words: FileWo
 
     /** The way back of a relationship in the writer's own words, or null without one. */
     suspend fun otherWayOf(row: PlanRelationshipRow): String? {
-        if (row.kind != CUSTOM || row.reverseLabel.isEmpty()) return null
+        if (row.kind != CUSTOM_KIND || row.reverseLabel.isEmpty()) return null
         return words.text(Res.string.atlas__connections__sentences__custom, nameOf(row.to), row.reverseLabel, nameOf(row.from))
     }
 }

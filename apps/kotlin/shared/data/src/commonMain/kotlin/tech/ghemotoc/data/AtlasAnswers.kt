@@ -47,7 +47,7 @@ data class AtlasCharacter(
     }
 }
 
-/** How two characters are connected, read from [from] to [to]. */
+/** How two characters are connected, read from [from] to [to]. @property note only the writer gets it. */
 @Serializable
 data class AtlasRelationship(
     val id: String = "",
@@ -58,6 +58,7 @@ data class AtlasRelationship(
     @SerialName("reverse_label") val reverseLabel: String = "",
     @SerialName("cousin_degree") val cousinDegree: Int? = null,
     @SerialName("cousin_removed") val cousinRemoved: Int? = null,
+    val note: String = "",
     @SerialName("show_from") val showsFrom: ShowsFrom? = null,
 )
 
@@ -99,7 +100,13 @@ data class OwnDetail(
     @SerialName("own_group") val ownGroup: String? = null,
 )
 
-/** Every character of a story and how they are connected. @property details the writer's own, in their order. */
+/**
+ * Every character of a story and how they are connected.
+ *
+ * @property details the writer's own, in their order.
+ * @property categoryColors the colors the writer picked, by the category of the relationship; one they
+ *   never changed isn't here (swatchOf() in AtlasRules knows its color).
+ */
 @Serializable
 data class AtlasCast(
     val story: AtlasStory = AtlasStory(),
@@ -107,6 +114,7 @@ data class AtlasCast(
     val relationships: List<AtlasRelationship> = emptyList(),
     val chapters: List<AtlasChapter> = emptyList(),
     @SerialName("fields") val details: List<OwnDetail> = emptyList(),
+    @SerialName("relationship_colours") val categoryColors: Map<String, String> = emptyMap(),
 )
 
 /** A part of the story world. @property preset which ready-made one, or null; @property name the writer's own name for it. */
@@ -156,12 +164,18 @@ data class Storyline(
     val events: List<StoryEvent> = emptyList(),
 )
 
-/** A question, an idea, a to-do or a decision. @property doneAt when it was ticked off, or null. */
+/**
+ * A question, an idea, a to-do or a decision.
+ *
+ * @property outcome what the writer decided or did, or "".
+ * @property doneAt when it was ticked off, or null.
+ */
 @Serializable
 data class StoryNote(
     val id: String,
     val kind: String,
     val body: String,
+    val outcome: String = "",
     @SerialName("done_at") val doneAt: String? = null,
 )
 

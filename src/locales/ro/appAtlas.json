@@ -14,8 +14,6 @@
   "newAct": "Act nou",
   "newEvent": "Eveniment nou",
   "upToChapter": "Până la capitolul {{number}}",
-  "eventFailed": "Evenimentul nu a fost șters. Încearcă din nou.",
-  "deleteEvent": "Ștergi „{{title}}”? Nu se mai poate recupera.",
   "actHeading": "Actul {{number}}. {{name}}",
   "limit": "O poveste nu poate avea mai multe pe planul Gratuit.",
   "person": "Persoană",

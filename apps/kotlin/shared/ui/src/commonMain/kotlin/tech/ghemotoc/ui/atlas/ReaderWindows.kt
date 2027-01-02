@@ -32,10 +32,14 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
  */
 @Composable
 internal fun ReadersDots(name: String, onOpen: () -> Unit) {
+    AtBarEdge { MoreOptionsButton(stringResource(Res.string.atlas__readers__item__groupLabel, name), onOpen) }
+}
+
+/** Puts the dots of a row under the buttons of the bar. */
+@Composable
+internal fun AtBarEdge(dots: @Composable () -> Unit) {
     // The bar keeps only a tiny gap at its edge, so the dots go out of the page's margin by the rest.
-    Box(Modifier.offset(x = GhemotocSpace.medium - GhemotocSpace.tiny)) {
-        MoreOptionsButton(stringResource(Res.string.atlas__readers__item__groupLabel, name), onOpen)
-    }
+    Box(Modifier.offset(x = GhemotocSpace.medium - GhemotocSpace.tiny)) { dots() }
 }
 
 /**

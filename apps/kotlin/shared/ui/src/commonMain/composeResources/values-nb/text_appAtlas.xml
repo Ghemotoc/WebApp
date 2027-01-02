@@ -10,9 +10,6 @@
     <string name="appAtlas__newEvent">Ny hendelse</string>
     <!-- %1 = number -->
     <string name="appAtlas__upToChapter">Til og med kapittel %1$s</string>
-    <string name="appAtlas__eventFailed">Hendelsen ble ikke slettet. Prøv igjen.</string>
-    <!-- %1 = title -->
-    <string name="appAtlas__deleteEvent">Slette «%1$s»? Det kan ikke angres.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Akt %1$s. %2$s</string>
     <string name="appAtlas__limit">En fortelling har ikke plass til mer i abonnementet Gratis.</string>

@@ -66,7 +66,7 @@ internal fun CategoryRows(picked: String?, onPick: (String) -> Unit) = ChoiceRow
             else -> null
         }
     },
-    onPick,
+    onPick = onPick,
 )
 
 /** Public, Unlisted or Private. */
@@ -84,7 +84,7 @@ internal fun VisibilityRows(picked: StoryVisibility, onPick: (StoryVisibility) -
             },
         )
     },
-    onPick,
+    onPick = onPick,
 )
 
 /** On the web and in the app, or in the app only. */
@@ -117,7 +117,7 @@ internal fun CommentRows(picked: CommentRule, onPick: (CommentRule) -> Unit) = C
             },
         )
     },
-    onPick,
+    onPick = onPick,
 )
 
 /** Ongoing or Completed. */
