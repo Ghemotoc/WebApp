@@ -24442,6 +24442,7 @@ export type Database = {
         };
         Returns: number;
       };
+      shortest_handle: { Args: { name: string }; Returns: number };
       show_passed_avatar: {
         Args: {
           picture: Omit<
@@ -26089,6 +26090,7 @@ export type Database = {
       with_ban_notice: { Args: { items: Json; target_user_id: string }; Returns: Json };
       with_comma_below: { Args: { value: string }; Returns: string };
       withdraw_contest_entry: { Args: { target_contest_id: string }; Returns: undefined };
+      without_word_joiners: { Args: { name: string }; Returns: string };
       word_total: { Args: { any_text: string }; Returns: number };
       words_between_spaces: { Args: { words: string }; Returns: string };
       words_in_language: { Args: { texts: Json; wanted_language: string }; Returns: Json };

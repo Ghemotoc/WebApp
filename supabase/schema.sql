@@ -18039,6 +18039,24 @@ COMMENT ON FUNCTION "public"."random_initials_colour"() IS 'Internal: one of the
 
 
 
+CREATE OR REPLACE FUNCTION "public"."shortest_handle"("name" "text") RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  -- Chinese characters (々 and 〇 included), hiragana, katakana and whole Korean syllables.
+  select case when coalesce(name, '') ~
+    '^[\u3005\u3007\u3041-\u3096\u30A1-\u30FA\u30FC\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3\uF900-\uFAFF\U00020000-\U000323AF]+$'
+    then 2 else 3 end;
+$_$;
+
+
+ALTER FUNCTION "public"."shortest_handle"("name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."shortest_handle"("name" "text") IS 'Internal: the fewest characters a username may have: 2 when it is written in Chinese, Japanese or Korean only, otherwise 3 (S1-E18-48). Used by check_handle() and the rule on profiles.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "id" "uuid" NOT NULL,
     "birth_year" smallint,
@@ -18120,7 +18138,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_birthday_month_check" CHECK ((("birthday_month" >= 1) AND ("birthday_month" <= 12))),
     CONSTRAINT "profiles_colour_mode_known" CHECK (("colour_mode" = ANY (ARRAY['light'::"text", 'night'::"text", 'device'::"text"]))),
     CONSTRAINT "profiles_country_code_is_alpha2" CHECK (("country_code" ~ '^[A-Z]{2}$'::"text")),
-    CONSTRAINT "profiles_handle_length" CHECK ((("handle" IS NULL) OR (("char_length"("handle") >= 3) AND ("char_length"("handle") <= 30)))),
+    CONSTRAINT "profiles_handle_length" CHECK ((("handle" IS NULL) OR (("char_length"("handle") >= "public"."shortest_handle"("handle")) AND ("char_length"("handle") <= 30)))),
     CONSTRAINT "profiles_headline_length" CHECK (("char_length"("headline") <= 80)),
     CONSTRAINT "profiles_headline_one_line" CHECK (("headline" !~ '[\r\n]'::"text")),
     CONSTRAINT "profiles_initials_colour_known" CHECK (("initials_colour" = ANY ("public"."initials_colour_names"()))),
@@ -26824,8 +26842,9 @@ declare
   caller_id uuid := (select auth.uid());
   word_outcome text;
 begin
-  -- Step 1: length in characters (code points), the same count the form uses.
-  if coalesce(char_length(candidate), 0) < 3 then
+  -- Step 1: length in characters (code points), the same count the form uses. Two are enough in
+  -- Chinese, Japanese and Korean (S1-E18-48).
+  if coalesce(char_length(candidate), 0) < public.shortest_handle(candidate) then
     return 'too_short';
   end if;
   if char_length(candidate) > 30 then
@@ -26865,7 +26884,7 @@ $$;
 ALTER FUNCTION "public"."check_handle"("candidate" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."check_handle"("candidate" "text") IS 'Says whether a username is allowed for the signed-in person, and why not (S1-E2-04).';
+COMMENT ON FUNCTION "public"."check_handle"("candidate" "text") IS 'Says whether a username is allowed for the signed-in person, and why not (S1-E2-04; two characters in Chinese, Japanese and Korean, S1-E18-48).';
 
 
 
@@ -43225,22 +43244,24 @@ CREATE OR REPLACE FUNCTION "public"."has_invisible_characters"("name" "text") RE
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $_$
-  select coalesce(name, '') ~ (
+  -- S1-E18-48: the joining signs that a word needs are taken out first. What is left is judged as before.
+  select checked.name ~ (
       '[\u0001-\u001F\u007F-\u009F\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F'
       || '\u200B\u200C\u200E\u200F\u2028-\u202E\u2060-\u206F\u3164\uFE00-\uFE0E\uFEFF\uFFA0'
       || '\uFFF0-\uFFFB\U000E0000-\U000E007F\U000E0100-\U000E01EF]'
     )
     -- A joiner at either end or touching a letter, digit or space hides between ordinary letters.
-    or coalesce(name, '') ~ '(^|[[:alnum:][:space:]])\u200D|\u200D($|[[:alnum:][:space:]])'
+    or checked.name ~ '(^|[[:alnum:][:space:]])\u200D|\u200D($|[[:alnum:][:space:]])'
     -- The emoji variation selector only ever follows a symbol.
-    or coalesce(name, '') ~ '(^|[[:alnum:][:space:]])\uFE0F';
+    or checked.name ~ '(^|[[:alnum:][:space:]])\uFE0F'
+  from (select public.without_word_joiners(name) as name) as checked;
 $_$;
 
 
 ALTER FUNCTION "public"."has_invisible_characters"("name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."has_invisible_characters"("name" "text") IS 'True when a name holds invisible or control characters used to fake names (S1-E2-04).';
+COMMENT ON FUNCTION "public"."has_invisible_characters"("name" "text") IS 'True when a name holds invisible or control characters used to fake names; the joining sign inside a word that needs it isn''t one (S1-E2-04, S1-E18-48).';
 
 
 
@@ -57020,8 +57041,10 @@ CREATE OR REPLACE FUNCTION "public"."name_slug"("name" "text") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
+  -- S1-E18-48: without the joining signs, so two names that differ only by one count as the same.
   select public.strip_combining_marks(
-    public.fold_look_alike_characters(public.strip_combining_marks(lower(normalize(coalesce(name, ''), nfkc))))
+    public.fold_look_alike_characters(public.strip_combining_marks(
+      lower(normalize(public.without_word_joiners(name), nfkc))))
   );
 $$;
 
@@ -57029,7 +57052,7 @@ $$;
 ALTER FUNCTION "public"."name_slug"("name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."name_slug"("name" "text") IS 'The web-address form of a username: NFKC, lower case, accents and look-alikes folded (S1-E2-04).';
+COMMENT ON FUNCTION "public"."name_slug"("name" "text") IS 'The web-address form of a username: NFKC, lower case, accents and look-alikes folded, joining signs left out (S1-E2-04, S1-E18-48).';
 
 
 
@@ -90305,6 +90328,30 @@ ALTER FUNCTION "public"."withdraw_contest_entry"("target_contest_id" "uuid") OWN
 
 
 COMMENT ON FUNCTION "public"."withdraw_contest_entry"("target_contest_id" "uuid") IS 'Withdraws the writer''s contest entry before entries close (S1-E11-15 criterion 3).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."without_word_joiners"("name" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- The signs are U+200C (keeps two letters apart) and U+200D (joins them). They are taken out only
+  -- where a word needs them, so what is left over is a sign that hides (Unicode Annex 31, part 2.3).
+  select regexp_replace(regexp_replace(regexp_replace(coalesce(name, ''),
+    -- Step 1: between two letters of the Arabic alphabet, as in Persian: only the first sign.
+    '([\u0620-\u064A\u066E-\u06D3\u06D5\u06EE\u06EF\u06FA-\u06FF\u0750-\u077F\u08A0-\u08C7])\u200C(?=[\u0620-\u064A\u066E-\u06D3\u06D5\u06EE\u06EF\u06FA-\u06FF\u0750-\u077F\u08A0-\u08C7])', '\1', 'g'),
+    -- Step 2: in the alphabets of India and Sri Lanka, between the mark that ends a letter's
+    -- vowel and the next letter: both signs.
+    '([\u094D\u09CD\u0A4D\u0ACD\u0B4D\u0BCD\u0C4D\u0CCD\u0D4D\u0DCA])[\u200C\u200D](?=[\u0904-\u0939\u0985-\u09B9\u0A05-\u0A39\u0A85-\u0AB9\u0B05-\u0B39\u0B85-\u0BB9\u0C05-\u0C39\u0C85-\u0CB9\u0D05-\u0D39\u0D85-\u0DC6])', '\1', 'g'),
+    -- Step 3: in Bengali, after the letter ra and before that mark (র‍্য).
+    '(\u09B0)\u200D(?=\u09CD)', '\1', 'g');
+$$;
+
+
+ALTER FUNCTION "public"."without_word_joiners"("name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."without_word_joiners"("name" "text") IS 'Internal: a name without the invisible joining signs that Persian and the alphabets of India need inside a word. A sign anywhere else stays, so has_invisible_characters() still finds it (S1-E18-48).';
 
 
 
