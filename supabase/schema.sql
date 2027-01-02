@@ -29219,16 +29219,25 @@ CREATE OR REPLACE FUNCTION "public"."classic_cover_colour"("story_id" "uuid") RE
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow', 'green', 'turquoise',
+  -- The first eight characters of the ID's hash pick from the twelve, as before, so classics that
+  -- were not blue keep their color. Where that pick is blue (the tenth), the next eight characters
+  -- pick again from the other eleven.
+  select case
+    when ('x' || lpad(substr(md5(story_id::text), 1, 8), 16, '0'))::bit(64)::bigint % 12 <> 9
+    then (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow', 'green', 'turquoise',
                 'sky', 'blue', 'lilac', 'pink'])[
-    1 + (('x' || lpad(substr(md5(story_id::text), 1, 8), 16, '0'))::bit(64)::bigint % 12)::int];
+      1 + (('x' || lpad(substr(md5(story_id::text), 1, 8), 16, '0'))::bit(64)::bigint % 12)::int]
+    else (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow', 'green', 'turquoise',
+                'sky', 'lilac', 'pink'])[
+      1 + (('x' || lpad(substr(md5(story_id::text), 9, 8), 16, '0'))::bit(64)::bigint % 11)::int]
+  end;
 $$;
 
 
 ALTER FUNCTION "public"."classic_cover_colour"("story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."classic_cover_colour"("story_id" "uuid") IS 'The solid colour a classic cover takes, one of the twelve new-look colours picked from the story ID so it never changes (NEWLOOK-1b, 4 Dec 2026).';
+COMMENT ON FUNCTION "public"."classic_cover_colour"("story_id" "uuid") IS 'The solid color a classic cover takes, picked from the story ID so it never changes: one of the cover colors, never the strong blue (NEWLOOK-1b, 4 Dec 2026; S1-E20-06).';
 
 
 
