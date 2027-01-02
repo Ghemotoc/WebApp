@@ -81,7 +81,7 @@ private fun CommentsList(page: ReaderCommentsPage, model: ReaderCommentsViewMode
     val story by model.story.collectAsStateWithLifecycle()
     val older by model.older.collectAsStateWithLifecycle()
     PageList {
-        item(key = "lead") { PageSection(top = GhemotocSpace.small) { PageText(stringResource(Res.string.writing__allComments__lead)) } }
+        item(key = "lead") { PageSection { PageText(stringResource(Res.string.writing__allComments__lead)) } }
         // With one story there is nothing to pick between.
         if (page.stories.size > 1) {
             item(key = "story") { PageSection { StoryPick(page, story.slug, model::pickStory) } }
