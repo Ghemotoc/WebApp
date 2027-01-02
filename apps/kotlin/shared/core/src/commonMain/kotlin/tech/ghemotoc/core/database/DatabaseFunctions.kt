@@ -1846,6 +1846,21 @@ object MarkNotificationsReadRpc {
     val result: KSerializer<Double> = Double.serializer()
 }
 
+/** The database function more_by_writer(). */
+object MoreByWriterRpc {
+    /** The name to call it by. */
+    const val NAME = "more_by_writer"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function move_chapter(). */
 object MoveChapterRpc {
     /** The name to call it by. */
@@ -4655,6 +4670,21 @@ object StopReadingHabitRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function stories_like_this(). */
+object StoriesLikeThisRpc {
+    /** The name to call it by. */
+    const val NAME = "stories_like_this"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function story_bible(). */
 object StoryBibleRpc {
     /** The name to call it by. */
@@ -4860,6 +4890,29 @@ object StoryListGenresRpc {
         @SerialName("names") val names: JsonElement? = null,
         @SerialName("slug") val slug: String? = null,
         @SerialName("story_count") val storyCount: Double? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
+/** The database function story_list_links(). */
+object StoryListLinksRpc {
+    /** The name to call it by. */
+    const val NAME = "story_list_links"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("category_slug") val categorySlug: String? = null,
+        @SerialName("genre_slug") val genreSlug: String? = null,
+        @SerialName("mood_slug") val moodSlug: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */

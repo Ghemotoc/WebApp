@@ -3849,5 +3849,17 @@
   "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000060\"}": null,
   "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000061\"}": null,
   "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000062\"}": null,
-  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000063\"}": null
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000063\"}": null,
+  "story_tag_ranks {\"story_slug\":\"choir-one\"}": [],
+  "story_rank_place {\"story_slug\":\"choir-one\"}": null,
+  "story_list_links {\"story_slug\":\"choir-one\"}": [],
+  "more_by_writer {\"story_slug\":\"choir-one\"}": {"stories": []},
+  "stories_like_this {\"story_slug\":\"choir-one\"}": {"stories": []},
+  "story_tag_ranks {\"story_slug\":\"last\"}": [],
+  "story_rank_place {\"story_slug\":\"last\"}": null,
+  "story_list_links {\"story_slug\":\"last\"}": [],
+  "more_by_writer {\"story_slug\":\"last\"}": {"stories": []},
+  "stories_like_this {\"story_slug\":\"last\"}": {"stories": []},
+  "story_library_state {\"story_slug\":\"last\"}": {"shelf": "finished", "place": null, "thanks_sent": false},
+  "story_library_state {\"story_slug\":\"choir-one\"}": {"shelf": "reading", "place": null, "thanks_sent": false}
 }

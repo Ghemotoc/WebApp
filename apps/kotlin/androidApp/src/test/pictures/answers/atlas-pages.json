@@ -2358,5 +2358,15 @@
       "is_public": false,
       "story_count": 4
     }
-  ]
+  ],
+  "story_tag_ranks {\"story_slug\":\"not-shared\"}": [],
+  "story_rank_place {\"story_slug\":\"not-shared\"}": null,
+  "story_list_links {\"story_slug\":\"not-shared\"}": [],
+  "more_by_writer {\"story_slug\":\"not-shared\"}": {"stories": []},
+  "stories_like_this {\"story_slug\":\"not-shared\"}": {"stories": []},
+  "story_tag_ranks {\"story_slug\":\"sample-1\"}": [],
+  "story_rank_place {\"story_slug\":\"sample-1\"}": null,
+  "story_list_links {\"story_slug\":\"sample-1\"}": [],
+  "more_by_writer {\"story_slug\":\"sample-1\"}": {"stories": []},
+  "stories_like_this {\"story_slug\":\"sample-1\"}": {"stories": []}
 }

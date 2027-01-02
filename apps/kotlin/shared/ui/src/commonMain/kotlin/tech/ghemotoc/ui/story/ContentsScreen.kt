@@ -55,7 +55,7 @@ fun ContentsScreen(storySlug: String, modifier: Modifier = Modifier) {
                 }
             }
         },
-        page = { content, actions -> ContentsPage(content, onOpen = actions.openChapter) },
+        page = { content, actions, _ -> ContentsPage(content, onOpen = actions.openChapter) },
     )
 }
 

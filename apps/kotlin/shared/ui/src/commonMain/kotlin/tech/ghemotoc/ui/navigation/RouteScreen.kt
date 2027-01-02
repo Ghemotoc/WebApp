@@ -112,7 +112,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
             CommentsScreen(CommentedChapter(route.storySlug, route.chapterCode), route.commentId, modifier)
         is AppRoute.Writer -> WriterScreen(route.handle, modifier)
         is AppRoute.WriterShelves -> WriterShelvesScreen(route.handle, modifier)
-        is AppRoute.StoryList -> StoryListScreen(route.kind, route.listKey, route.language, modifier)
+        is AppRoute.StoryList -> StoryListScreen(route.kind, route.listKey, route.language, modifier, route.mood)
         AppRoute.Browse -> BrowseScreen(modifier)
         AppRoute.Classics -> ClassicsScreen(modifier)
         AppRoute.Search -> SearchScreen(modifier)

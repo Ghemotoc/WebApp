@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import tech.ghemotoc.ui.story.ThanksOutcome
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
@@ -42,7 +43,7 @@ import tech.ghemotoc.ui.words.WordLookUp
 const val SAVE_AFTER_MILLIS = 3_000L
 
 /** A like that didn't go through. */
-enum class ReaderNotice { LikeNotSaved, LikeNotAllowed }
+enum class ReaderNotice { LikeNotSaved, LikeNotAllowed, ThanksNotSent, ThanksNotActive }
 
 /** The chapters counted since the app opened: opening one twice is one read. */
 class ReadChapters {
@@ -76,6 +77,7 @@ class ReaderLoader(
     private val currentGateStep = MutableStateFlow(GateStep.Asking)
     private var hasVisitorAnswered = false
     private var isSavingLike = false
+    private var isThanking = false
     private var waiting: Job? = null
     private var savedPercent: Int? = null
     private var shownPercent: Int? = null
@@ -128,6 +130,22 @@ class ReaderLoader(
      * The reader moved through the text. The place is saved when they stop for a moment, so a
      * long scroll is one call.
      */
+    /** Thanks the writer, from the end of the last chapter. */
+    fun thank() {
+        if (isThanking) return
+        isThanking = true
+        scope.launch {
+            when (repository.thank(address.storySlug)) {
+                ThanksOutcome.SENT -> loader.change { page ->
+                    if (page is ReaderContent.Chapter) page.copy(thanks = Thanks(isSent = true)) else page
+                }
+                ThanksOutcome.NOT_ACTIVE -> currentNotice.value = ReaderNotice.ThanksNotActive
+                ThanksOutcome.FAILED -> currentNotice.value = ReaderNotice.ThanksNotSent
+            }
+            isThanking = false
+        }
+    }
+
     fun movedTo(percent: Double) {
         shownPercent = percent.roundToInt()
         waiting?.cancel()
@@ -154,10 +172,21 @@ class ReaderLoader(
         val percent = shownPercent ?: return
         if (chapter?.isMember != true || percent == savedPercent) return
         val answer = repository.savePlace(address.storySlug, address.chapterCode, percent, address.deviceKind)
-        if (answer is DataResult.Success) savedPercent = percent
+        if (answer is DataResult.Success) {
+            savedPercent = percent
+            offerThanks()
+        }
     }
 
     /** What to ask in front of the chapter, or null when its text is there. */
+    /** After the place was saved at the story's end, the story may now be on the Finished shelf. */
+    private suspend fun offerThanks() {
+        val shown = chapter ?: return
+        if (shown.thanks != null || !mayThank(shown.answer)) return
+        val thanks = repository.thanks(address.storySlug) ?: return
+        loader.change { page -> if (page is ReaderContent.Chapter) page.copy(thanks = thanks) else page }
+    }
+
     fun questionFor(answer: ChapterAnswer): GateQuestion? = when {
         doorOf(answer) != ReaderDoor.GATE -> null
         // The visitor's answer went with the call and the text still didn't come: an account opens it.

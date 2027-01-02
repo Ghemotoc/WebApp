@@ -13,6 +13,11 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.nullable
+import tech.ghemotoc.ui.story.sendThanks
+import tech.ghemotoc.ui.story.ThanksOutcome
+import tech.ghemotoc.ui.story.StoryLibrary
+import tech.ghemotoc.core.database.StoryLibraryStateRpc
+import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.api.MissingTranslationAnswer
 import tech.ghemotoc.core.database.ChapterLikeStateRpc
@@ -36,6 +41,9 @@ data class ChapterLike(val liked: Boolean = false, @SerialName("like_count") val
 private data class SavedPlace(val percent: Double)
 
 /** What opening a chapter shows. */
+/** Whether the reader already thanked the writer of the story they finished. */
+data class Thanks(val isSent: Boolean)
+
 sealed interface ReaderContent {
     /**
      * The chapter.
@@ -52,6 +60,8 @@ sealed interface ReaderContent {
         val like: ChapterLike?,
         val savedPercent: Double?,
         val nextBook: NextBook? = null,
+        /** "Thank the writer" after the last chapter, or null when the reader may not (S1-E16-107). */
+        val thanks: Thanks? = null,
     ) : ReaderContent
 
     /** This language doesn't have the chapter yet. */
@@ -92,6 +102,7 @@ class ReaderRepository(private val calls: DatabaseCalls) {
             }
             val like = async { like(storySlug, answer.code) }
             val place = async { place(storySlug, answer.code) }
+            val thanks = async { if (mayThank(answer)) thanks(storySlug) else null }
             ReaderContent.Chapter(
                 answer = answer,
                 parts = parts,
@@ -99,10 +110,28 @@ class ReaderRepository(private val calls: DatabaseCalls) {
                 like = like.await(),
                 savedPercent = place.await()?.takeIf { isWorthGoingBackTo(it) },
                 nextBook = nextBook.await(),
+                thanks = thanks.await(),
             )
         }
 
     /** The likes, or null when they can't be read. */
+    /**
+     * "Thank the writer" for a story the reader's shelf has under Finished, or null. The database
+     * moves a story there when the place at the end of its last chapter is saved.
+     */
+    suspend fun thanks(storySlug: String): Thanks? {
+        val library = calls.call(
+            StoryLibraryStateRpc.NAME,
+            StoryLibraryStateRpc.Args(storySlug),
+            StoryLibraryStateRpc.Args.serializer(),
+            StoryLibrary.serializer().nullable,
+        ).orNull() ?: return null
+        return Thanks(library.thanksSent).takeIf { library.shelf == LibraryShelf.FINISHED }
+    }
+
+    /** Thanks the writer of a finished story. */
+    suspend fun thank(storySlug: String): ThanksOutcome = calls.sendThanks(storySlug)
+
     private suspend fun like(storySlug: String, chapterCode: String): ChapterLike? = calls.call(
         ChapterLikeStateRpc.NAME,
         ChapterLikeStateRpc.Args(chapterCode = chapterCode, storySlug = storySlug),
@@ -150,4 +179,8 @@ class ReaderRepository(private val calls: DatabaseCalls) {
 }
 
 /** The value, or null for a problem that only costs an extra. */
+/** Only at the story's end, and never to oneself. */
+internal fun mayThank(chapter: ChapterAnswer): Boolean =
+    chapter.isStoryEnd && !chapter.isFirstPartOnly && chapter.isOwner != true
+
 private fun <T> DataResult<T>.orNull(): T? = (this as? DataResult.Success)?.value

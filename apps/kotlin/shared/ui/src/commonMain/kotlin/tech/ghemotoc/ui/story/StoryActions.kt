@@ -36,6 +36,8 @@ class StoryActions(
     val share: () -> Unit,
     val report: () -> Unit,
     val block: () -> Unit,
+    val thank: () -> Unit = {},
+    val around: AroundActions = AroundActions({ _, _, _ -> }, {}),
 )
 
 /** The chapter the reader is at, or null before they start. */
