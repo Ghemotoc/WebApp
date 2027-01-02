@@ -19,6 +19,8 @@ import tech.ghemotoc.core.database.AddPlanActRpc
 import tech.ghemotoc.core.database.AddStoryEventRpc
 import tech.ghemotoc.core.database.AddStoryIdeaRpc
 import tech.ghemotoc.core.database.AtlasSectionCountsRpc
+import tech.ghemotoc.core.database.CharacterAppearancesRpc
+import tech.ghemotoc.core.database.CharacterMentionsRpc
 import tech.ghemotoc.core.database.CreateBibleEntryRpc
 import tech.ghemotoc.core.database.CreateStoryCharacterRpc
 import tech.ghemotoc.core.database.DeleteBibleEntryRpc
@@ -65,6 +67,12 @@ data class NewRelationship(
 
 @Serializable
 private data class SearchAnswer(val results: List<Mention> = emptyList())
+
+@Serializable
+private data class AppearancesAnswer(val chapters: List<ChapterAppearance> = emptyList())
+
+@Serializable
+private data class MentionsAnswer(val items: List<Mention> = emptyList())
 
 /** Reads and changes the member's own Atlas. */
 class AtlasRepository(private val calls: DatabaseCalls) {
@@ -118,6 +126,22 @@ class AtlasRepository(private val calls: DatabaseCalls) {
             SearchAnswer.serializer(),
         ).map { answer -> answer.results.filter { it.kind in mentionKinds && it.ref != entryId }.distinctBy { it.kind to it.ref } }
 
+    /** The chapters of this story whose plan has the character, in their order. */
+    suspend fun appearancesOf(storySlug: String, characterId: String): DataResult<List<ChapterAppearance>> = calls.ask(
+        CharacterAppearancesRpc.NAME,
+        CharacterAppearancesRpc.Args(characterId, storySlug),
+        CharacterAppearancesRpc.Args.serializer(),
+        AppearancesAnswer.serializer(),
+    ).map { it.chapters }
+
+    /** What in this story links to the character by their name or another name of theirs. */
+    suspend fun mentionsOfCharacter(storySlug: String, characterId: String): DataResult<List<Mention>> = calls.ask(
+        CharacterMentionsRpc.NAME,
+        CharacterMentionsRpc.Args(characterId, storySlug),
+        CharacterMentionsRpc.Args.serializer(),
+        MentionsAnswer.serializer(),
+    ).map { it.items }
+
     /** Adds a character; its ID. */
     suspend fun addCharacter(storySlug: String, name: String, role: String): DataResult<String> =
         calls.make(CreateStoryCharacterRpc.NAME, CreateStoryCharacterRpc.Args(name, role, storySlug), CreateStoryCharacterRpc.Args.serializer())
@@ -152,12 +176,17 @@ class AtlasRepository(private val calls: DatabaseCalls) {
     suspend fun addEntry(sectionId: String, title: String): DataResult<String> =
         calls.make(CreateBibleEntryRpc.NAME, CreateBibleEntryRpc.Args(title, sectionId), CreateBibleEntryRpc.Args.serializer())
 
-    /** Saves an entry's title, text and tags. */
-    suspend fun saveEntry(entryId: String, title: String, body: String, tags: List<String>): DataResult<Unit> {
+    /** Saves an entry's title, text, tags and section. */
+    suspend fun saveEntry(entry: WorldEntry): DataResult<Unit> {
         val changes = JsonObject(
-            mapOf("title" to JsonPrimitive(title), "body" to JsonPrimitive(body), "tags" to JsonArray(tags.map(::JsonPrimitive))),
+            mapOf(
+                "title" to JsonPrimitive(entry.title),
+                "body" to JsonPrimitive(entry.body),
+                "tags" to JsonArray(entry.tags.map(::JsonPrimitive)),
+                "section_id" to JsonPrimitive(entry.sectionId),
+            ),
         )
-        return calls.change(UpdateBibleEntryRpc.NAME, UpdateBibleEntryRpc.Args(changes, entryId), UpdateBibleEntryRpc.Args.serializer())
+        return calls.change(UpdateBibleEntryRpc.NAME, UpdateBibleEntryRpc.Args(changes, entry.id), UpdateBibleEntryRpc.Args.serializer())
     }
 
     /** Deletes an entry. Nothing brings it back. */

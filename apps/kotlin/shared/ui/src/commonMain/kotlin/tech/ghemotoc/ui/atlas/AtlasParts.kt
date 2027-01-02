@@ -122,8 +122,8 @@ internal fun failureWords(failure: DataResult.Failure?, usual: StringResource): 
 /** The database's word for a plan that holds no more. */
 private const val FREE_LIMIT = "free_limit"
 
-/** The words of a window that asks for one name. @property missing what it says while the field is empty. */
-internal class NameWords(val title: String, val label: String, val button: String, val missing: String)
+/** The words of a window that asks for one name. @property missing what it says while the field is empty, or null when it may be. */
+internal class NameWords(val title: String, val label: String, val button: String, val missing: String?)
 
 /**
  * A window with one field.
@@ -152,7 +152,7 @@ internal fun NameWindow(
     var isMissing by rememberSaveable { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     val save: () -> Unit = {
-        isMissing = name.isBlank()
+        isMissing = words.missing != null && name.isBlank()
         if (isMissing) focus.requestFocus() else onSave(name.trim())
     }
     WindowPage(

@@ -30,6 +30,22 @@ object AcceptCurrentLegalVersionsRpc {
     val result: KSerializer<Double> = Double.serializer()
 }
 
+/** The database function add_bible_section(). */
+object AddBibleSectionRpc {
+    /** The name to call it by. */
+    const val NAME = "add_bible_section"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("section_name") val sectionName: String,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function add_chapter_scene(). */
 object AddChapterSceneRpc {
     /** The name to call it by. */
@@ -492,6 +508,38 @@ object ChapterTranslationSourceRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function character_appearances(). */
+object CharacterAppearancesRpc {
+    /** The name to call it by. */
+    const val NAME = "character_appearances"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("character_id") val characterId: String,
+        @SerialName("in_story_slug") val inStorySlug: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function character_mentions(). */
+object CharacterMentionsRpc {
+    /** The name to call it by. */
+    const val NAME = "character_mentions"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("character_id") val characterId: String,
+        @SerialName("in_story_slug") val inStorySlug: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function character_names_list(). */
 object CharacterNamesListRpc {
     /** The name to call it by. */
@@ -902,6 +950,21 @@ object DeleteBibleEntryRpc {
     @Serializable
     data class Args(
         @SerialName("entry_id") val entryId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function delete_bible_section(). */
+object DeleteBibleSectionRpc {
+    /** The name to call it by. */
+    const val NAME = "delete_bible_section"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("section_id") val sectionId: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -1924,6 +1987,22 @@ object MoreByWriterRpc {
     @Serializable
     data class Args(
         @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function move_bible_section(). */
+object MoveBibleSectionRpc {
+    /** The name to call it by. */
+    const val NAME = "move_bible_section"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("new_position") val newPosition: Double,
+        @SerialName("section_id") val sectionId: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -3175,6 +3254,22 @@ object RemoveSeriesStoryRpc {
 
     /** Reads what it returns: Unit. */
     val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function rename_bible_section(). */
+object RenameBibleSectionRpc {
+    /** The name to call it by. */
+    const val NAME = "rename_bible_section"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("section_id") val sectionId: String,
+        @SerialName("section_name") val sectionName: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function rename_character_detail_group(). */

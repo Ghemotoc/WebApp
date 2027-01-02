@@ -170,17 +170,13 @@ private fun changeAndBringBackANote() {
 /** The same windows at night, in the largest text and on a tablet. */
 private fun lookAtThePlanOtherwise() {
     val looks = mapOf<String, (Shot) -> Shot>(
-        "night" to { it.copy(device = Device.PhoneNight) },
+        "night" to { it.copy(device = Device.TallPhoneNight) },
         "large" to { it.copy(textSize = LARGEST) },
-        "tablet" to { it.copy(device = Device.Tablet) },
+        "tablet" to { it.copy(device = Device.UprightTablet) },
     )
     looks.forEach { (name, look) ->
-        val app = openMira(PlanKeeper(), look)
-        // The relationships stand under the first screen of a short phone.
-        app.lookFor("the menu") {
-            app.scrollToFoot()
-            app.showsPart("Allies")
-        }
+        val app = open(PlanKeeper(), AtlasPage.Character, "c1", look)
+        app.lookFor("the menu") { app.showsPart("Allies") }
         app.savePicture("plan-relationships-$name")
         app.tapOn(MENTORS)
         app.tapOn("Color for Allies")

@@ -13,11 +13,15 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import tech.ghemotoc.core.database.AddBibleSectionRpc
 import tech.ghemotoc.core.database.ChangeCharacterRelationshipRpc
+import tech.ghemotoc.core.database.DeleteBibleSectionRpc
 import tech.ghemotoc.core.database.DeleteCharacterRelationshipRpc
 import tech.ghemotoc.core.database.DeletePlanActRpc
 import tech.ghemotoc.core.database.DeleteStoryEventRpc
 import tech.ghemotoc.core.database.DeleteStoryIdeaRpc
+import tech.ghemotoc.core.database.MoveBibleSectionRpc
+import tech.ghemotoc.core.database.RenameBibleSectionRpc
 import tech.ghemotoc.core.database.RenamePlanActRpc
 import tech.ghemotoc.core.database.RestoreCharacterRelationshipRpc
 import tech.ghemotoc.core.database.RestoreStoryEventRpc
@@ -120,6 +124,22 @@ class AtlasChangeRepository(private val calls: DatabaseCalls) {
     /** Puts a note back. */
     suspend fun restoreNote(storySlug: String, removed: RemovedItem): DataResult<Unit> =
         calls.change(RestoreStoryIdeaRpc.NAME, RestoreStoryIdeaRpc.Args(removed.row, storySlug), RestoreStoryIdeaRpc.Args.serializer())
+
+    /** Adds a section of the writer's own at the end of the story world. */
+    suspend fun addSection(storySlug: String, name: String): DataResult<Unit> =
+        calls.change(AddBibleSectionRpc.NAME, AddBibleSectionRpc.Args(name, storySlug), AddBibleSectionRpc.Args.serializer())
+
+    /** Renames a section. An empty [name] gives a ready-made section its own name back. */
+    suspend fun renameSection(sectionId: String, name: String): DataResult<Unit> =
+        calls.change(RenameBibleSectionRpc.NAME, RenameBibleSectionRpc.Args(sectionId, name), RenameBibleSectionRpc.Args.serializer())
+
+    /** Puts a section at [position], counted from 1; the others make room. */
+    suspend fun moveSection(sectionId: String, position: Int): DataResult<Unit> =
+        calls.change(MoveBibleSectionRpc.NAME, MoveBibleSectionRpc.Args(position.toDouble(), sectionId), MoveBibleSectionRpc.Args.serializer())
+
+    /** Deletes an empty section; the hint "not_empty" says that it holds entries. Nothing brings it back. */
+    suspend fun deleteSection(sectionId: String): DataResult<Unit> =
+        calls.change(DeleteBibleSectionRpc.NAME, DeleteBibleSectionRpc.Args(sectionId), DeleteBibleSectionRpc.Args.serializer())
 
     /** Deletes with [name] and keeps the row that the answer holds under [key]. */
     private suspend fun <A> remove(name: String, args: A, argsSerializer: KSerializer<A>, key: String): DataResult<RemovedItem> =
